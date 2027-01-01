@@ -73,7 +73,7 @@ class HeroDeadCorpse extends Entity {
     }
 
     public function startLethalFall(): Void {
-        this.spr.get_anim().play("lethalFall", null, null).loop(null);
+        this.spr.anim.play("lethalFall", null, null).loop(null);
         this.hasGravity = true;
         this.frict = 0.99;
         this.gravity *= 0.8;
@@ -158,7 +158,7 @@ class HeroDeadCorpse extends Entity {
             if (flag3) {
                 this.frict = 0.92;
                 this._level.viewport.shakeS(0.0, 1.0, 1.0);
-                this.spr.get_anim().play("lethalSlam", null, null);
+                this.spr.anim.play("lethalSlam", null, null);
                 var spr2: HSprite = this.spr;
                 spr2.rotation = 0.0;
             } else {
@@ -169,7 +169,7 @@ class HeroDeadCorpse extends Entity {
                     }
                     if (this.speed > 0.25) {
                         this.speed -= 0.02;
-                        this.spr.get_anim().setSpeed(this.speed);
+                        this.spr.anim.setSpeed(this.speed);
                     }
                 }
             }

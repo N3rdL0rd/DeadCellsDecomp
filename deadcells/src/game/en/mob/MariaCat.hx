@@ -57,7 +57,7 @@ class MariaCat extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/Cat.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Cat0_n));
-        this.spr.get_anim().registerStateAnim("jumpFly", 20, null, function(): Bool {
+        this.spr.anim.registerStateAnim("jumpFly", 20, null, function(): Bool {
         var frames: Float;
         if (this.cd.has("teleJumping")) {
             frames = this.cd.getF("teleJumping");
@@ -66,10 +66,10 @@ class MariaCat extends en.Mob {
         }
         return frames / this.cd.baseFps >= 0.1;
     });
-        this.spr.get_anim().registerStateAnim("run", 1, 1.1, () -> this.isWalking() && this.getMoveSpeedMul() > 1.0);
-        this.spr.get_anim().registerStateAnim("trot", 1, 1.1, () -> this.isWalking());
-        this.spr.get_anim().registerStateAnim("IdleGround", 0, null, null);
-        this.spr.get_anim().registerTransition("trot", "run", "TrottoRun", null, null, null);
+        this.spr.anim.registerStateAnim("run", 1, 1.1, () -> this.isWalking() && this.getMoveSpeedMul() > 1.0);
+        this.spr.anim.registerStateAnim("trot", 1, 1.1, () -> this.isWalking());
+        this.spr.anim.registerStateAnim("IdleGround", 0, null, null);
+        this.spr.anim.registerTransition("trot", "run", "TrottoRun", null, null, null);
     }
 
     public override function canBeHit(): Bool {
@@ -123,7 +123,7 @@ class MariaCat extends en.Mob {
         this.teleJump.chooseDestination = this.getFleePosition;
         this.teleJump.dynOnChargeStart = function(): Void { this.teleJump.defaultOnChargeStart(); };
         this.teleJump.onJumpEndCallback = function() {
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         this.spr.rotation = 0.0;
     };
         this.maxJumpDistance = cast(this.teleJump.infos.props.distance, Float);
@@ -206,7 +206,7 @@ class MariaCat extends en.Mob {
         }
         (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).score(function(item4) {
             var levelMap7: LevelMap = self.getLevelMap();
-            return (levelMap7.platformGrid[item4.x + (item4.y + 1) * levelMap7.wid] != self.get_pf() ? 35.0 : 0.0);
+            return (levelMap7.platformGrid[item4.x + (item4.y + 1) * levelMap7.wid] != self.pf ? 35.0 : 0.0);
         });
         (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).score(function(item5) {
             return (self.getLevelMap().getRoomAt(item5.x, item5.y).rType == "Lore" ? -10000.0 : 0.0);
@@ -254,7 +254,7 @@ class MariaCat extends en.Mob {
             cd2.setF("wtfACat", 2.0 * this.cd.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
             cd3.setF("noWtf", 99999.0 * this.cd.baseFps, false);
-            this.spr.get_anim().play("jumpLand", null, null);
+            this.spr.anim.play("jumpLand", null, null);
             var gameHero2: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero2 == null ? this.dir : (this.getFootX() > gameHero2.getFootX() ? -1 : 1));
             var dx: Float = -dir * 0.4;

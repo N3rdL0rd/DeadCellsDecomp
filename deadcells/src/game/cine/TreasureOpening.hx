@@ -14,7 +14,7 @@ class TreasureOpening extends GameCinematic {
             100;
             this.heroWalkUntil(hero, chest.getFootX() - 38.0, 1, (null : (Void -> Void)));
             end("walk");
-            hero.spr.get_anim().play("kickChest", null, null);
+            hero.spr.anim.play("kickChest", null, null);
             600;
             pr.Game.ME.curLevel.fx.footKick(hero);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_break, 0.75, null, null);
@@ -26,7 +26,7 @@ class TreasureOpening extends GameCinematic {
                 1000;
             }
             pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
-            hero.spr.get_anim().stopWithStateAnims();
+            hero.spr.anim.stopWithStateAnims();
             pr.Game.ME.curLevel.viewport.track(hero, null);
             hero.setAffectS(5, 0.3);
             this.destroyed = true;

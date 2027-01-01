@@ -294,7 +294,7 @@ class Lighthouse extends DynamicBiomeDisp {
     public function addWater(): Void {
         var w: Water = new Water(null);
         var t: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        t.wrap = h3d.mat.Data.Wrap.Repeat;
         w.shader.normal = t;
         var tile: h2d.Tile = hxd.Res.textures.lighthouseWaterGradient.toTile().clone();
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
@@ -303,7 +303,7 @@ class Lighthouse extends DynamicBiomeDisp {
         g.x = 0.0;
         g.y = this.reflectY;
         g.scaleY = (this.frontY - this.reflectY) / tile.height;
-        g.set_tileWrap(true);
+        g.tileWrap = true;
         g.blendMode = h2d.BlendMode.None;
         (cast g.addShader(w.shader) : SSReflection);
         this.level.scroller.hasReflectBg = false;
@@ -582,10 +582,12 @@ class Lighthouse extends DynamicBiomeDisp {
         Assets.disposeAtlas(DynamicLoadAtlas.LevelFire);
     }
 
+    public var minXBgWallPx(get, never): Int;
     public function get_minXBgWallPx(): Int {
         return this.manager.fireMinX * 24;
     }
 
+    public var maxXBgWallPx(get, never): Int;
     public function get_maxXBgWallPx(): Int {
         return this.manager.fireMaxX * 24;
     }
@@ -803,8 +805,8 @@ class Lighthouse extends DynamicBiomeDisp {
             p.alphaFlicker = 0.6;
             p.frictX = 0.97;
             p.frictY = 0.999;
-            p.set_delayS((Math.random() * 0.05 + 0.2 * i / n : Float));
-            p.set_lifeS(0.3 + Math.random() * 0.7);
+            p.delayS = (Math.random() * 0.05 + 0.2 * i / n : Float);
+            p.lifeS = 0.3 + Math.random() * 0.7;
         }
         i = 0;
         while (i < n) {
@@ -819,7 +821,7 @@ class Lighthouse extends DynamicBiomeDisp {
             p.scaleMul = 0.985;
             p.dx = 0.1 + Math.random() * 0.19999999999999998;
             p.dy = -(0.4 + Math.random() * 0.7000000000000001);
-            p.set_lifeS(1.0 + Math.random() * 0.10000000000000009);
+            p.lifeS = 1.0 + Math.random() * 0.10000000000000009;
         }
     }
 
@@ -837,7 +839,7 @@ class Lighthouse extends DynamicBiomeDisp {
     }
 
     public function setSmogGradientBossFightMode(inBossFight: Bool): Void {
-        if (this.manager == null || this.manager.get_allAmazonsDefeated() || pr.Game.ME.isBossRush()) {
+        if (this.manager == null || this.manager.allAmazonsDefeated || pr.Game.ME.isBossRush()) {
             return;
         }
         this.manager.smogGradientInBossFightMode = inBossFight;
@@ -2089,9 +2091,9 @@ class Lighthouse extends DynamicBiomeDisp {
         smogGradientFrontSB2.x = this.level.viewport.x;
         smogGradientFrontSB2.y = this.manager.fireTargetY + this.smogGradientFrontOffset;
         var smogEmitter: Emitter = this.smogEmitter;
-        var minXBgWallPx: Float = this.get_minXBgWallPx();
+        var minXBgWallPx: Float = this.minXBgWallPx;
         var y: Float = this.manager.fireTargetY + this.smogEmitterVerticalOffsetCase * 24.0;
-        var wid: Null<Float> = (this.get_maxXBgWallPx() - this.get_minXBgWallPx() : Float);
+        var wid: Null<Float> = (this.maxXBgWallPx - this.minXBgWallPx : Float);
         smogEmitter.x = minXBgWallPx;
         smogEmitter.y = y;
         if (wid != null) {

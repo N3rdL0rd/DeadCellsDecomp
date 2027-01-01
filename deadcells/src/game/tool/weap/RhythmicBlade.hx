@@ -36,7 +36,7 @@ class RhythmicBlade extends tool.Weapon {
         this.beatFx = hSprite;
         this.currentFxScroller = this.owner._level.scroller;
         this.currentFxScroller.addChildAt(this.beatFx, Const.DP_FOREGROUND_FX);
-        this.beatFx.set_visible(false);
+        this.beatFx.visible = false;
         this.tw = new libs.misc.Tweenie(60.0);
     }
 
@@ -72,9 +72,9 @@ class RhythmicBlade extends tool.Weapon {
                     plays = 99999;
                 }
                 var p: HSprite = Assets.fxWeapon.h_get(group, smooth, ownerSpr);
-                p.get_anim().play(group, plays, null);
+                p.anim.play(group, plays, null);
                 if (cast(flag, Bool)) {
-                    p.get_anim().killAfterPlay();
+                    p.anim.killAfterPlay();
                 }
                 if (cinf.fxProps.fxOffset != null) {
                     var x: Float;
@@ -84,7 +84,7 @@ class RhythmicBlade extends tool.Weapon {
                     y = p.y + cast(cinf.fxProps.fxOffset[1], Float);
                     p.y = y;
                 }
-                var anim: AnimManager = p.get_anim();
+                var anim: AnimManager = p.anim;
                 var cinfAnimSpd2: Float;
                 if (cinf.animSpd == null) {
                     cinfAnimSpd2 = 1.0;
@@ -127,7 +127,7 @@ class RhythmicBlade extends tool.Weapon {
                 } else {
                     var propsCount: Null<Int> = curSkillInf.props.count;
                     var propsRange: Null<Float> = curSkillInf.props.range;
-                    var anim: AnimManager = this.owner.spr.get_anim();
+                    var anim: AnimManager = this.owner.spr.anim;
                     if (!anim.destroyed && anim.stack.length > 0) {
                         if (anim.stack[0].group == curSkillInf.animId) {
                             var absDiff: Float = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
@@ -161,7 +161,7 @@ class RhythmicBlade extends tool.Weapon {
             } else {
                 var propsCount: Null<Int> = curSkillInf.props.count;
                 var propsRange: Null<Float> = curSkillInf.props.range;
-                var anim: AnimManager = this.owner.spr.get_anim();
+                var anim: AnimManager = this.owner.spr.anim;
                 if (!anim.destroyed && anim.stack.length > 0) {
                     if (anim.stack[0].group == curSkillInf.animId) {
                         var absDiff: Float = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
@@ -186,7 +186,7 @@ class RhythmicBlade extends tool.Weapon {
             return;
         }
         this.beatFxActivated = true;
-        this.beatFx.set_visible(true);
+        this.beatFx.visible = true;
         this.beatFx.set(null, correct ? "fxOudeNoteGreen" : "fxOudeNoteRed");
         if (correct) {
             this.owner._level.fx.wakeUpFree(this.beatFx.x, this.beatFx.y, 7864216, 2.0);
@@ -199,7 +199,7 @@ class RhythmicBlade extends tool.Weapon {
     }
 
     public function resetBeatFx(): Void {
-        this.beatFx.set_visible(false);
+        this.beatFx.visible = false;
         this.beatFx.alpha = 1.0;
                 this.beatFx.set(null, "fxOudeNoteWhite");
         this.beatFxActivated = false;
@@ -234,15 +234,15 @@ class RhythmicBlade extends tool.Weapon {
                 var n: Int = (value > 0.0 ? 1 : -1);
                 var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
-                if (owner2.get_pf() == null) {
+                if (owner2.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
-                        left = owner2.get_pf().left;
+                        left = owner2.pf.left;
                     } else {
-                        var pf: Platform = owner2.get_pf();
+                        var pf: Platform = owner2.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = ownerCellX - left;
@@ -263,15 +263,15 @@ class RhythmicBlade extends tool.Weapon {
                     var n2: Int = (value6 > 0.0 ? 1 : -1);
                     var value7: Float = 0.5 + (owner3.dx + owner3.bdx + (value6 < 0.0 ? -value6 : value6)) * 5.0;
                     var absDiff: Float;
-                    if (owner3.get_pf() == null) {
+                    if (owner3.pf == null) {
                         absDiff = 0.0;
                     } else {
                         var ownerCellX: Float = owner3.cx + owner3.xr;
                         var left2: Int;
                         if (n2 == -1) {
-                            left2 = owner3.get_pf().left;
+                            left2 = owner3.pf.left;
                         } else {
-                            var pf2: Platform = owner3.get_pf();
+                            var pf2: Platform = owner3.pf;
                             left2 = pf2.left + pf2.wid - 1 + 1;
                         }
                         var diff: Float = ownerCellX - left2;
@@ -319,7 +319,7 @@ class RhythmicBlade extends tool.Weapon {
         }
         if (this.shouldCrit && super.get_cycle() == 2) {
             var weapon: tool.weap.RhythmicBlade = this;
-            weapon.set_cycle(weapon.get_cycle() - 1);
+            weapon.cycle = weapon.cycle - 1;
         }
         return anyHit;
     }
@@ -346,8 +346,8 @@ class RhythmicBlade extends tool.Weapon {
             this.beatFx.alpha = this.beatFxAlpha;
         } else {
             var beatFx3: HSprite = this.beatFx;
-            var headX: Float = this.owner.get_headX();
-            var y: Float = this.owner.get_headY() - 24.0;
+            var headX: Float = this.owner.headX;
+            var y: Float = this.owner.headY - 24.0;
             beatFx3.x = headX;
             beatFx3.y = y;
         }
@@ -359,7 +359,7 @@ class RhythmicBlade extends tool.Weapon {
         } else {
             var propsCount: Null<Int> = curSkillInf.props.count;
             var propsRange: Null<Float> = curSkillInf.props.range;
-            var anim: AnimManager = this.owner.spr.get_anim();
+            var anim: AnimManager = this.owner.spr.anim;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group == curSkillInf.animId) {
                     var absDiff: Float = Math.abs(this.owner.spr.frame - cast(propsCount, Int));
@@ -372,7 +372,7 @@ class RhythmicBlade extends tool.Weapon {
             }
         }
         if (flag) {
-            this.beatFx.set_visible(true);
+            this.beatFx.visible = true;
         } else {
             if (this.beatFx.visible && !this.beatFxActivated) {
                 this.updateBeatFx(false);
@@ -397,7 +397,7 @@ class RhythmicBlade extends tool.Weapon {
         } else {
             var propsCount: Null<Int> = curSkillInf.props.count;
             var propsRange: Null<Float> = curSkillInf.props.range;
-            var anim: AnimManager = this.owner.spr.get_anim();
+            var anim: AnimManager = this.owner.spr.anim;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group == curSkillInf.animId) {
                     var absDiff: Float = Math.abs(this.owner.spr.frame - cast(propsCount, Int));

@@ -177,9 +177,9 @@ class IceShards extends tool.Weapon {
                 b.maxBounces = cast(Data.affix.byId.get("Bouncy").props.count, Int);
             }
             var fx3: Fx = this.owner._level.fx;
-            fx3.shoot(super.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), b.getTailColor());
+            fx3.shoot(super.get_shootX(), this.shootY, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), b.getTailColor());
         }
-        FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(c, Int), 48.0, 0.8, null, null);
+        FlashLight.create(this.owner._level, super.get_shootX(), this.shootY, cast(c, Int), 48.0, 0.8, null, null);
         return false;
     }
 }

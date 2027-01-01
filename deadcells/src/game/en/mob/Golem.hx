@@ -54,14 +54,14 @@ class Golem extends en.Mob {
         this.orgues = ([] : Array<DecorSprite>);
         var lib: SpriteLib = Assets.lib.get("atlas/golem.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.golem_n));
-        this.spr.get_anim().registerStateAnim("stun", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 11, null, function(): Bool {
         if (this.cd != null) {
             return this.cd.has("tempDeath");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var flag: Bool = this.isOnGround();
         var flag2: Bool;
         if (!flag) {
@@ -71,19 +71,19 @@ class Golem extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("Idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "Idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "Idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("Idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "Idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "Idle", "stunIdle", null, null, null);
         var hSprite: HSprite = Assets.fxEnemy.h_get("fxGolemPunch", 0.5, 0.5);
         this.fxPunch = hSprite;
-        this.fxPunch.get_anim().play("fxGolemPunch", null, null).loop(null);
+        this.fxPunch.anim.play("fxGolemPunch", null, null).loop(null);
         this.fxPunch.alpha = 0.0;
         this._level.scroller.addChildAt(this.fxPunch, this.curLayer + 1);
         if (this.isAngry) {
@@ -94,7 +94,7 @@ class Golem extends en.Mob {
     public override function onCooldownEnd(k: String, idx: Int): Void {
         super.onCooldownEnd(k, idx);
         if (k == "dashing") {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
             super.lockAiS(super.getOldSkillInfos("megaPunch").lockAiAfter);
             this.cd.unset("dashing");
             this.tw.createMs(this.fxPunch.alpha, 0.0, 100.0);
@@ -110,17 +110,17 @@ class Golem extends en.Mob {
         atk.addFrontRect(cast(inf.props.distance, Float), 3.0, null, null, null);
         atk.dynOnChargeStart = () -> {
         atk.playChargeSfx(null, null);
-        this.spr.get_anim().play("atkLoad", null, null).loop(null);
+        this.spr.anim.play("atkLoad", null, null).loop(null);
         return;
     };
         atk.dynOnCharging = function(r): Void { this._level.fx.chargePunchGolem(this.__uid, this.getFootX() - this.dir * 50, this.getCenterY(), 96.0, r, 15700282); };
         atk.dynOnExecute = function(r: Float): Void {
-                this.spr.get_anim().play("atk", null, null).loop(null).stopOnLastFrame();
+                this.spr.anim.play("atk", null, null).loop(null).stopOnLastFrame();
                 this.cd.setF("dashing", 0.5 * this.cd.baseFps, false);
-                this.get_mvWalk().hJump(this.dir * cast(inf.props.distance, Float) * 1.5, 0.0, 3.0, false);
-                this.get_mvWalk().onEndJump = function() {
+                this.mvWalk.hJump(this.dir * cast(inf.props.distance, Float) * 1.5, 0.0, 3.0, false);
+                this.mvWalk.onEndJump = function() {
                 var this2: en.mob.Golem = this;
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
                 var lockAfter: Float = this.getOldSkillInfos("megaPunch").lockAiAfter;
                 this.lockAiS(lockAfter);
                 this.cd.unset("dashing");
@@ -366,11 +366,11 @@ class Golem extends en.Mob {
                             if (!Std.is(next, en.PerfectDodgeCollision)) {
                                 if (next.affects[3].length <= 0) {
                                     this.cd.setF("recentContact", 0.5 * this.cd.baseFps, false);
-                                    this.get_mvWalk().cancelJump();
+                                    this.mvWalk.cancelJump();
                                     this.cancelVelocities();
                                     next.bump((this.dir * 2) * ((createFromMob.isSuccess() ? 1.0 : 0.3)), -0.1, null);
                                     var this3: en.mob.Golem = this;
-                                    this.spr.get_anim().stopWithStateAnims();
+                                    this.spr.anim.stopWithStateAnims();
                                     var lockAfter: Float = this.getOldSkillInfos("megaPunch").lockAiAfter;
                                     this.lockAiS(lockAfter);
                                     this.cd.unset("dashing");
@@ -389,12 +389,12 @@ class Golem extends en.Mob {
             stunGroundAttack.addFrontRect(cast(inf2.props.range, Int), 3.0, null, null, null);
             stunGroundAttack.setTimers(inf2.charge, inf2.coolDown, null);
             stunGroundAttack.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("smashLoad", null, null).loop(null);
+        this.spr.anim.play("smashLoad", null, null).loop(null);
         stunGroundAttack.playChargeSfx(null, null);
         return;
     };
             stunGroundAttack.dynOnAttackAnim = function(): Void {
-                this.spr.get_anim().play("smash", null, null);
+                this.spr.anim.play("smash", null, null);
             };
             stunGroundAttack.dynOnExecute = (inf) -> {
         var levelMap2: LevelMap;
@@ -430,7 +430,7 @@ class Golem extends en.Mob {
         while (o.hasNext()) {
             var o: Entity = o.next();
             var flag9: Bool;
-            if (o.get_pf() == this.get_pf()) {
+            if (o.pf == this.pf) {
                 flag9 = o.isOnGround();
             } else {
                 flag9 = false;
@@ -469,7 +469,7 @@ class Golem extends en.Mob {
             this._level.fx.golemTpBolt(this.getFootX(), this.getCenterY(), nemesisTarget2.getFootX(), nemesisTarget3.getCenterY(), 16715008, 16745984, atk, true, null);
         }
         this._level.fx.chargeCaster(this.nemesisTarget, atk, 16745984);
-        if (this.nemesisTarget.isOnGround() && this.nemesisTarget.get_pf() == this.get_pf()) {
+        if (this.nemesisTarget.isOnGround() && this.nemesisTarget.pf == this.pf) {
             atk2.interrupt();
         }
         return;
@@ -742,7 +742,7 @@ class Golem extends en.Mob {
                             var value20: Float = this.dir * 2;
                             var value21: Float = (createFromMob.isSuccess() ? 1.0 : 0.3);
                             next.bump(value20 * value21, -0.1, null);
-                            this.spr.get_anim().stopWithStateAnims();
+                            this.spr.anim.stopWithStateAnims();
                             super.lockAiS(super.getOldSkillInfos("megaPunch").lockAiAfter);
                             this.cd.unset("dashing");
 
@@ -810,7 +810,7 @@ class Golem extends en.Mob {
         } else {
             flag3 = false;
         }
-        if (flag3 && this.nemesisTarget.canBeDetected() && super.get_pf() != null && this.nemesisTarget.get_pf() != super.get_pf()) {
+        if (flag3 && this.nemesisTarget.canBeDetected() && super.get_pf() != null && this.nemesisTarget.pf != super.get_pf()) {
             var levelMap3: LevelMap = this.getLevelMap();
             var cx: Int = this.cx + this.dir * 2;
             var cy2: Int = this.cy;
@@ -831,7 +831,7 @@ class Golem extends en.Mob {
             }
         }
         if (this.cd.has("jumping") && (super.isUnconscious() || super.moveBlocked())) {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
             super.lockAiS(super.getOldSkillInfos("megaPunch").lockAiAfter);
             this.cd.unset("dashing");
             this.tw.createMs(this.fxPunch.alpha, 0.0, 100.0);
@@ -864,7 +864,7 @@ class Golem extends en.Mob {
             tool.OnionSkin.fromEntity(this, null, 16737792);
         }
         for (e in this.orgues) {
-            e.e.set_visible(e.t >= 0.0);
+            e.e.visible = e.t >= 0.0;
             e.t += 0.01 * super.get_tmod();
             if (e.t < 0.4) {
                 var eE: HSprite = e.e;

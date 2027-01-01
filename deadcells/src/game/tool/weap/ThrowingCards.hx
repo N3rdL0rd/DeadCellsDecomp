@@ -100,13 +100,13 @@ class ThrowingCards extends tool.Weapon {
                     var glowColor8: Int = cast(curSkillInf4.glowColor, Int);
                     var line: en.BulletTail = en.BulletTail.Line(glowColor8, 0.7, null);
                     b.tail = line;
-                    this.owner._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, b.getTailColor());
+                    this.owner._level.fx.shoot(this.shootX, this.shootY, ang, b.getTailColor());
                     ammo.destroy();
                 }
                 var cardAmmoList3: Array<en.bu.CardAmmo> = cast this.cardAmmoList;
                 cardAmmoList3.splice(0, cardAmmoList3.length);
         }
-        FlashLight.create(this.owner._level, this.get_shootX(), this.get_shootY(), 15297046, 48.0, 0.8, null, null);
+        FlashLight.create(this.owner._level, this.shootX, this.shootY, 15297046, 48.0, 0.8, null, null);
         return false;
     }
 
@@ -136,7 +136,7 @@ class ThrowingCards extends tool.Weapon {
         b.maxDist = (cast Const.value0("ShootRange")) * 1.25 * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         var c: Int = super.get_cycle();
-        this.owner._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, b.getTailColor());
+        this.owner._level.fx.shoot(this.shootX, this.shootY, ang, b.getTailColor());
         return b;
     }
 

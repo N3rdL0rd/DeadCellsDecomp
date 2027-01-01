@@ -34,7 +34,7 @@ class CollectorEnergyBall extends Entity {
         super.initGfx();
         var fxCollector: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxCollector);
         super.initSprite(fxCollector, "fxEnergyBall", 0.5, 0.5, null, null, null, null);
-        this.spr.get_anim().play("fxEnergyBall", null, null).loop(null);
+        this.spr.anim.play("fxEnergyBall", null, null).loop(null);
         this.spr.scaleX = 0.0;
         this.spr.scaleY = 0.0;
         super.set_easeSpritePos(true);

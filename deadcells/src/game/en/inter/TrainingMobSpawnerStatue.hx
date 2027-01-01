@@ -28,6 +28,7 @@ class TrainingMobSpawnerStatue extends en.Interactive {
         this.selectedMob = "Zombie";
     }
 
+    public var training(get, never): tool.training.TrainingMode;
     public function get_training(): tool.training.TrainingMode {
         return this._level.game.training;
     }
@@ -91,7 +92,7 @@ class TrainingMobSpawnerStatue extends en.Interactive {
         if (this.selectedMob == "NoMob") {
             return;
         }
-        this.spawnedMob = en.Mob.create(this.selectedMob, this._level, this.cx, this.cy, this.get_training().getDmgTier(), this.get_training().getLifeTier());
+        this.spawnedMob = en.Mob.create(this.selectedMob, this._level, this.cx, this.cy, this.training.getDmgTier(), this.training.getLifeTier());
         this.hasSpawned = true;
         this.visible = false;
         this.frontLight.globalAlpha = 0.0;
@@ -132,7 +133,7 @@ class TrainingMobSpawnerStatue extends en.Interactive {
             this.spr = Assets.getSprMob(this.selectedMob, false);
         }
         this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_MAIN_BACK);
-        this.spr.get_anim().stopWithoutStateAnims(null, null);
+        this.spr.anim.stopWithoutStateAnims(null, null);
         this.spr.setCenterRatio(0.5, this.offsetY);
         (cast this.spr.addShader(new shader.Stone(1.25, 3.0)) : shader.Stone);
         this.nrmShader = (cast this.spr.getShader(shader.NormalMap) : shader.NormalMap);

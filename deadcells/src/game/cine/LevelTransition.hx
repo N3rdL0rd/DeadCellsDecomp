@@ -93,6 +93,7 @@ class LevelTransition extends GameCinematic {
         return new cine.LevelTransition(id, null, null, null, true);
     }
 
+    public var isADlcPLevel(get, never): Bool;
     public function get_isADlcPLevel(): Bool {
         return this.mainId != null && Data.level.byId.get(this.mainId).dlcId == Data.DlcKind.Purple && Data.level.byId.get(this.mainId).group != Data.Level_group.Transition;
     }
@@ -109,7 +110,7 @@ class LevelTransition extends GameCinematic {
         }
         hl.Gc.major();
         var hasALevelTransitionCine: Bool = this.walk != null || this.jump != null || this.climb != null;
-        if (this.get_isADlcPLevel()) {
+        if (this.isADlcPLevel) {
             this.onEnteredLevel = function() {
                 new PurpleLevelIntro(this.mainId, pr.Game.ME.hero);
             };
@@ -187,7 +188,7 @@ class LevelTransition extends GameCinematic {
                     hero2.setPosCase(this.jump.startCx, this.jump.startCy, null, null);
                     Main.ME.fadeOut(this.multFade);
                     pr.Game.ME.hud.hide(true);
-                    this.topBar.set_visible(this.bottomBar.set_visible(true));
+                    this.topBar.visible = this.bottomBar.visible = true;
                     this.tw.createMs(this.bars, 0>1.0, TType.TEaseOut, 400.0);
                     500;
                     if (this.jump.delay != null) {
@@ -195,7 +196,7 @@ class LevelTransition extends GameCinematic {
                         end("beginDelay");
                     }
                     if (moonwalkEasterEgg) {
-                        hero2.spr.get_anim().playOverlap("moonwalk", 1.0);
+                        hero2.spr.anim.playOverlap("moonwalk", 1.0);
                     }
                     hero2.collisionMode = CollisionMode.Normal;
                     hero2.hasGravity = true;
@@ -208,11 +209,11 @@ class LevelTransition extends GameCinematic {
                         if (hero2.isOnGround()) {
                             lastTw[0].endWithoutCallbacks();
                             if (moonwalkEasterEgg) {
-                                hero2.spr.get_anim().clearOverlapAnim();
+                                hero2.spr.anim.clearOverlapAnim();
                                 hero2.dir = -1;
                             }
                             pr.Game.ME.curLevel.fx.landSmoke(hero2.getFootX(), hero2.getFootY(), 20);
-                            hero2.spr.get_anim().play("land", null, null).stopOnLastFrame();
+                            hero2.spr.anim.play("land", null, null).stopOnLastFrame();
                             hero2.gravity = Const.value0("Gravity");
                             pr.Game.ME.curLevel.viewport.bumpAng(-Math.PI * 0.5, cast 1);
                             pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.5, 0.5);
@@ -222,7 +223,7 @@ class LevelTransition extends GameCinematic {
                     end("touchGround");
                     500;
                     @:step {
-                        (hero2).spr.get_anim().play("rise", null, null).setSpeed(0.75);
+                        (hero2).spr.anim.play("rise", null, null).setSpeed(0.75);
                     };
                     setIsAlwaysUpdated(false);
                     this.hideBars(function() {
@@ -248,7 +249,7 @@ class LevelTransition extends GameCinematic {
                         1000;
                         hero2.setPosCase(this.climb.cx, this.climb.cy, null, null);
                         @:step {
-                            var play: AnimManager = hero2.spr.get_anim().play("endClimb", null, null);
+                            var play: AnimManager = hero2.spr.anim.play("endClimb", null, null);
                             play.setSpeed(0.5);
                             var f = this.cm.signal;
                             play.onEnd(function(): Void {
@@ -257,7 +258,7 @@ class LevelTransition extends GameCinematic {
                         };
                         end("climb");
                         @:step {
-                            var play: AnimManager = hero2.spr.get_anim().play("rise", null, null);
+                            var play: AnimManager = hero2.spr.anim.play("rise", null, null);
                             play.setSpeed(0.5);
                             var f = this.cm.signal;
                             play.onEnd(function(): Void {

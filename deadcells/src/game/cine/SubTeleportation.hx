@@ -40,12 +40,12 @@ class SubTeleportation extends GameCinematic {
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rune_tp, null, null, null);
             200;
             pr.Game.ME.curLevel.viewport.stopTracking();
-            hero.spr.get_anim().play("secretPortal", null, null).setSpeed(1.4);
+            hero.spr.anim.play("secretPortal", null, null).setSpeed(1.4);
             500;
             teleporter.cd.setF("used", teleporter.cd.baseFps, false);
             pr.Game.ME.curLevel.fx.electricPillar(teleporter.getFootX(), teleporter.getFootY(), 24.0, 60.0, 2071776);
             pr.Game.ME.curLevel.fx.handClap(hero.getFootX() + hero.dir * 6, hero.getFootY() - 50.0);
-            hero.spr.get_anim().suspend();
+            hero.spr.anim.suspend();
             pr.Game.ME.curLevel.fx.customMask(59537, 1.0, 0.0, 0.0, 1.0, null);
             pr.Game.ME.curLevel.fx.entityTeleport(hero.getFootX(), hero.getCenterY(), (t.cx + 0.5) * 24.0, (t.cy + 1) * 24 - hero.hei * 0.5, c);
             hero.setPosCase(t.cx + xOff, t.cy, null, null);
@@ -58,10 +58,10 @@ class SubTeleportation extends GameCinematic {
                 onComplete();
             }
             200;
-            hero.spr.get_anim().stopWithoutStateAnims("secretPortal", 23);
+            hero.spr.anim.stopWithoutStateAnims("secretPortal", 23);
             150;
-            hero.spr.get_anim().unsuspend();
-            hero.spr.get_anim().stopWithStateAnims();
+            hero.spr.anim.unsuspend();
+            hero.spr.anim.stopWithStateAnims();
             hero.disableRepellingForS(1.0, true);
             50;
             this.destroyed = true;

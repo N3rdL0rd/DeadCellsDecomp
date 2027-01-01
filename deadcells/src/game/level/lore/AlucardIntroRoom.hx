@@ -25,8 +25,8 @@ class AlucardIntroRoom extends LoreManager {
         switch (id) {
             case "stealAluShield":
                 tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "AlucardShield", e.cx, e.cy - 1);
-                this.get_viewport().bumpDir(pr.Game.ME.hero.dir, null);
-                this.get_viewport().shakeS(0.2, 0.4, 1.0);
+                this.viewport.bumpDir(pr.Game.ME.hero.dir, null);
+                this.viewport.shakeS(0.2, 0.4, 1.0);
                 var la: level.LevelAudio = this.level.lAudio;
                 la.playEvent(hxd.Res.sfx.cine.rtc_alucard_shield_loot, null, null, null);
             case "wakeAlucard":

@@ -137,13 +137,13 @@ class SideDoor extends en.inter.Exit {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.grid != null) {
-            this.grid.set_visible(this.fxLockFactor > 0.0 && !this.isOutOfGame && this.visible);
+            this.grid.visible = this.fxLockFactor > 0.0 && !this.isOutOfGame && this.visible;
         }
         if (this.gadd != null) {
             this.gadd.visible = !this.isOutOfGame && this.visible;
         }
         if (this.front != null) {
-            this.front.set_visible(!this.isOutOfGame && this.visible);
+            this.front.visible = !this.isOutOfGame && this.visible;
         }
     }
 
@@ -163,7 +163,7 @@ class SideDoor extends en.inter.Exit {
             var grid: HSprite = this.grid;
             grid.x = this.spr.x;
             grid.y = this.spr.y;
-            this.grid.set_visible(this.fxLockFactor > 0.0);
+            this.grid.visible = this.fxLockFactor > 0.0;
             var l: Int = this.grid.group.anim.length - 1;
             var n: Int = Math.round(l * this.fxLockFactor);
             var f: Int;

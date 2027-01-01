@@ -67,23 +67,23 @@ class Saying extends Process {
         this.root.addChildAt(this.box, 0);
         if (Std.is(e, en.Hero)) {
             var input1566 = (cast(Text.COLORS.get("HT"), Int));
-            this.tf.set_textColor(input1566);
+            this.tf.textColor = input1566;
         } else {
             if (Std.is(e, en.inter.npc.Collector)) {
                 var input1746 = (cast(Text.COLORS.get("CO"), Int));
-                this.tf.set_textColor(input1746);
+                this.tf.textColor = input1746;
             }
         }
         this.text = str;
         var tf4: Text = this.tf;
-        tf4.maxWidthWanted = Std.int(this.uMaxWid * this.get_pixelScale());
+        tf4.maxWidthWanted = Std.int(this.uMaxWid * this.pixelScale);
         tf4.onResize();
-        this.tf.set_text(this.text);
+        this.tf.text = this.text;
         var tf5: Text = this.tf;
-        this.tWid = Std.int(tf5.get_textWidth() * tf5.scaleX);
+        this.tWid = Std.int(tf5.textWidth * tf5.scaleX);
         var tf2: Text = this.tf;
-        this.tHei = Std.int(tf2.get_textHeight() * tf2.scaleY);
-        this.tf.set_text("");
+        this.tHei = Std.int(tf2.textHeight * tf2.scaleY);
+        this.tf.text = "";
         this.tags = ([] : Array<SayingTag>);
         var stringBuf: StringBuf = new StringBuf();
         var stringBuf2: StringBuf = new StringBuf();
@@ -120,14 +120,14 @@ class Saying extends Process {
         this.ox = ((offsetX == null ? (2 + Std.random(7)) * (Std.random(2) * 2 - 1) : cast(offsetX, Int)));
         this.oy = ((offsetY == null ? -Std.random(9) : cast(offsetY, Int)));
         this.onResize();
-        this.tf.set_text("");
+        this.tf.text = "";
         if (e._level.isBlur) {
             super.blur();
         }
     }
 
     public function hideBg(): Void {
-        this.box.set_visible(false);
+        this.box.visible = false;
     }
 
     public override function onDispose(): Void {
@@ -141,20 +141,20 @@ class Saying extends Process {
         super.onResize();
         var tf2: Text = this.tf;
         var uMaxWid: Float = this.uMaxWid;
-        tf2.maxWidthWanted = Std.int(this.get_pixelScale() * uMaxWid);
+        tf2.maxWidthWanted = Std.int(this.pixelScale * uMaxWid);
         tf2.onResize();
         this.tf.onResize();
-        this.tf.set_text(this.text);
+        this.tf.text = this.text;
         var tf5: Text = this.tf;
-        this.tWid = Std.int(tf5.get_textWidth() * tf5.scaleX);
+        this.tWid = Std.int(tf5.textWidth * tf5.scaleX);
         var tf3: Text = this.tf;
-        this.tHei = Std.int(tf3.get_textHeight() * tf3.scaleY);
+        this.tHei = Std.int(tf3.textHeight * tf3.scaleY);
         this.box.onResize(this.tWid, this.tHei);
         var tf4: Text = this.tf;
         var box3: UIBox = this.box;
-        var x: Float = Std.int(box3.wid + Std.int(box3.padH * box3.get_pixelScale()) * 2 - this.tWid) * 0.5;
+        var x: Float = Std.int(box3.wid + Std.int(box3.padH * box3.pixelScale) * 2 - this.tWid) * 0.5;
         var box2: UIBox = this.box;
-        var y: Float = Std.int(box2.hei + Std.int(box2.padV * box2.get_pixelScale()) * 2 - this.tHei) * 0.5;
+        var y: Float = Std.int(box2.hei + Std.int(box2.padV * box2.pixelScale) * 2 - this.tHei) * 0.5;
         tf4.x = x;
         tf4.y = y;
     }
@@ -163,28 +163,28 @@ class Saying extends Process {
         super.postUpdate();
         var s: Float = this.e._level.scroller.scaleX;
         var root2: h2d.Layers = this.root;
-        var value: Float = this.e.get_globalUiX() - this.tWid * 0.5;
+        var value: Float = this.e.globalUiX - this.tWid * 0.5;
         var value2: Float;
         if (this.box.visible) {
             var box2: UIBox = this.box;
-            value2 = (box2.wid + Std.int(box2.padH * box2.get_pixelScale()) * 2) * 0.3 * -this.e.dir;
+            value2 = (box2.wid + Std.int(box2.padH * box2.pixelScale) * 2) * 0.3 * -this.e.dir;
         } else {
             value2 = 0.0;
         }
         var ox2: Float = this.ox;
-        var x: Int = Std.int(value + value2 + Std.int(this.get_pixelScale() * ox2));
+        var x: Int = Std.int(value + value2 + Std.int(this.pixelScale * ox2));
         root2.x = x;
         var root3: h2d.Layers = this.root;
-        var value3: Float = this.e.get_globalUiY() - this.e.hei * s;
+        var value3: Float = this.e.globalUiY - this.e.hei * s;
         var box3: UIBox = this.box;
-        var value4: Float = value3 - (box3.hei + Std.int(box3.padV * box3.get_pixelScale()) * 2) - Std.int(this.get_pixelScale() * 20.0);
+        var value4: Float = value3 - (box3.hei + Std.int(box3.padV * box3.pixelScale) * 2) - Std.int(this.pixelScale * 20.0);
         var oy2: Float = this.oy;
-        var y: Int = Std.int(value4 - Std.int(this.get_pixelScale() * oy2));
+        var y: Int = Std.int(value4 - Std.int(this.pixelScale * oy2));
         root3.y = y;
         while (true) {
             var rootY: Float = this.root.y;
-            var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            if (!(rootY < customStageHeight * 0.11) || !(this.root.y < this.e.get_globalUiY())) {
+            var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            if (!(rootY < customStageHeight * 0.11) || !(this.root.y < this.e.globalUiY)) {
                 break;
             }
             var root4: h2d.Layers = this.root;
@@ -206,7 +206,7 @@ class Saying extends Process {
     public function skip(): Float {
         var old: Float = this.charId;
         this.charId = this.chars.length;
-        this.tf.set_text(this.text);
+        this.tf.text = this.text;
         return this.chars.length - old;
     }
 
@@ -281,7 +281,7 @@ class Saying extends Process {
                             }
                         }
                     }
-                    this.tf.set_text(t);
+                    this.tf.text = t;
                     var c: Null<Int> = this.chars[Std.int(this.charId)];
                     if (c == 33 || c == 65281) {
                         this.shake = 0.5;

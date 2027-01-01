@@ -29,7 +29,7 @@ class DookuMagmaBall extends en.Bullet {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku), "dookuMiniFireBall", 0.5, 0.5, null, true, null, null);
-        this.spr.get_anim().play("dookuMiniFireBall", null, null).loop(null);
+        this.spr.anim.play("dookuMiniFireBall", null, null).loop(null);
         this.sprScaleX = this.sprScaleY = 1.0;
         this.alphaTween = this.tw.createMs(this.spr.alpha, 0>1.0, 250.0);
         var color: Int = this.color;

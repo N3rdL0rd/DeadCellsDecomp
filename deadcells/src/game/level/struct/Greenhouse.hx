@@ -79,6 +79,7 @@ class GreenhouseData {
         return this.depth + (this.height - this.maze.startNode.y - 1);
     }
 
+    public var topRooms(get, never): Array<RoomNode>;
     public function get_topRooms(): Array<RoomNode> {
         var ret: Array<RoomNode> = ([] : Array<RoomNode>);
         var width: Int = this.width;
@@ -88,6 +89,7 @@ class GreenhouseData {
         return ret;
     }
 
+    public var bottomRooms(get, never): Array<RoomNode>;
     public function get_bottomRooms(): Array<RoomNode> {
         var ret: Array<RoomNode> = ([] : Array<RoomNode>);
         var width: Int = this.width;
@@ -97,6 +99,7 @@ class GreenhouseData {
         return ret;
     }
 
+    public var leftRooms(get, never): Array<RoomNode>;
     public function get_leftRooms(): Array<RoomNode> {
         var ret: Array<RoomNode> = ([] : Array<RoomNode>);
         var height: Int = this.height;
@@ -106,6 +109,7 @@ class GreenhouseData {
         return ret;
     }
 
+    public var rightRooms(get, never): Array<RoomNode>;
     public function get_rightRooms(): Array<RoomNode> {
         var ret: Array<RoomNode> = ([] : Array<RoomNode>);
         var height: Int = this.height;
@@ -150,7 +154,7 @@ class Greenhouse extends level.LevelStruct {
         var lastRightGH: Pkg_level_struct_Greenhouse_GreenhouseData = this.rightGreenhouses[this.rightGreenhouses.length - 1];
         var lastLefttGH: Pkg_level_struct_Greenhouse_GreenhouseData = this.leftGreenhouses[this.leftGreenhouses.length - 1];
         var availableRooms2: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (item in availableRooms.concat(lastRightGH.get_bottomRooms()).concat(lastLefttGH.get_bottomRooms())) {
+        for (item in availableRooms.concat(lastRightGH.bottomRooms).concat(lastLefttGH.bottomRooms)) {
             if (item.children.length < 2) {
                 availableRooms2.push(item);
             }
@@ -158,7 +162,7 @@ class Greenhouse extends level.LevelStruct {
         var selectedRoom: RoomNode = this.rng.arraySplice(cast availableRooms2);
         if (selectedRoom == null) {
             availableRooms = ([] : Array<RoomNode>);
-            for (item2 in availableRooms2.concat(lastRightGH.get_topRooms()).concat(lastLefttGH.get_topRooms())) {
+            for (item2 in availableRooms2.concat(lastRightGH.topRooms).concat(lastLefttGH.topRooms)) {
                 if (item2.children.length < 2) {
                     availableRooms.push(item2);
                 }
@@ -252,7 +256,7 @@ class Greenhouse extends level.LevelStruct {
             for (dest in origin.children) {
                 var roomOrigin: RoomNode = roomCorrespondance.get(origin);
                 var dir: LinkConstraint;
-                switch (dest.get_direction()) {
+                switch (dest.direction) {
                     case tool.NodeDirection.None:
                         throw "NO PATH";
                     case tool.NodeDirection.Up:
@@ -361,7 +365,7 @@ class Greenhouse extends level.LevelStruct {
         for (gh in this.rightGreenhouses.concat(cast this.leftGreenhouses)) {
             if (gh.getMaxDepth() >= 0) {
                 var bots2: Array<SecretRoomSpot> = ([] : Array<SecretRoomSpot>);
-                for (bottomRoom in gh.get_bottomRooms()) {
+                for (bottomRoom in gh.bottomRooms) {
                     bots2.push({ room: bottomRoom, node: gh.getMazeNode(bottomRoom), data: gh });
                 }
                 var bots = bots2;
@@ -462,12 +466,12 @@ class Greenhouse extends level.LevelStruct {
         var pool: Array<QueenLoreSpot> = ([] : Array<QueenLoreSpot>);
         for (gh in this.rightGreenhouses.concat(cast this.leftGreenhouses)) {
             var list: Array<QueenLoreSpot> = ([] : Array<QueenLoreSpot>);
-            for (rightRoom in gh.get_rightRooms()) {
+            for (rightRoom in gh.rightRooms) {
                 list.push({ node: rightRoom, toRight: true, gh: gh });
             }
             pool = cast pool.concat(list);
             var list2: Array<QueenLoreSpot> = ([] : Array<QueenLoreSpot>);
-            for (leftRoom in gh.get_leftRooms()) {
+            for (leftRoom in gh.leftRooms) {
                 list2.push({ node: leftRoom, toRight: false, gh: gh });
             }
             pool = cast pool.concat(list2);
@@ -553,14 +557,14 @@ class Greenhouse extends level.LevelStruct {
             if (!dh.all[i7].out) {
                 var item6: QueenLoreSpot = dh.all[i7].item;
                 var all2: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i7];
-                all2.score += (item6.gh == ghFarRight && item6.gh.get_rightRooms().indexOf(item6.node, null) != -1 ? 5.0 : 0.0);
+                all2.score += (item6.gh == ghFarRight && item6.gh.rightRooms.indexOf(item6.node, null) != -1 ? 5.0 : 0.0);
             }
         }
         for (i8 in 0...dh.elementsCount) {
             if (!dh.all[i8].out) {
                 var item7: QueenLoreSpot = dh.all[i8].item;
                 var all3: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i8];
-                all3.score += (item7.gh == ghFarLeft && item7.gh.get_leftRooms().indexOf(item7.node, null) != -1 ? 5.0 : 0.0);
+                all3.score += (item7.gh == ghFarLeft && item7.gh.leftRooms.indexOf(item7.node, null) != -1 ? 5.0 : 0.0);
             }
         }
         for (i9 in 0...dh.elementsCount) {

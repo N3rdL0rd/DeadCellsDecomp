@@ -46,7 +46,7 @@ class TrainingDoor extends en.Interactive {
         this._level.scroller.addChildAt(this.hsDoor, this.curLayer);
         var hSprite2: HSprite = Assets.common.h_get("smallDoorMetaGradient", 0, 1, 1);
         this.hsDarkDoor = hSprite2;
-        this.hsDarkDoor.set_visible(false);
+        this.hsDarkDoor.visible = false;
         this.hsDarkDoor.x = -1.0;
         this.hsDarkDoor.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.hsDarkDoor, "MainBackWalls");
@@ -59,7 +59,7 @@ class TrainingDoor extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.hsFront, "MainBackWalls");
         this._level.scroller.addChildAt(this.hsFront, this.curLayer);
         if (this.isOpen) {
-            this.hsDarkDoor.set_visible(true);
+            this.hsDarkDoor.visible = true;
             this.hsDoor.scaleX = 0.25;
         }
     }
@@ -97,13 +97,13 @@ class TrainingDoor extends en.Interactive {
 
     public override function onOutOfGameChange(): Void {
         if (this.hsFront != null) {
-            this.hsFront.set_visible(!this.isOutOfGame && this.visible);
+            this.hsFront.visible = !this.isOutOfGame && this.visible;
         }
         if (this.hsDoor != null) {
-            this.hsDoor.set_visible(!this.isOutOfGame && this.visible);
+            this.hsDoor.visible = !this.isOutOfGame && this.visible;
         }
         if (this.hsDarkDoor != null) {
-            this.hsDarkDoor.set_visible(this.isOpen && !this.isOutOfGame && this.visible);
+            this.hsDarkDoor.visible = this.isOpen && !this.isOutOfGame && this.visible;
         }
     }
 
@@ -133,7 +133,7 @@ class TrainingDoor extends en.Interactive {
     public function open(): Void {
         this.isOpen = true;
         this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_iron2, this.getFootX(), this.getCenterY(), null, null, null);
-        this.hsDarkDoor.set_visible(true);
+        this.hsDarkDoor.visible = true;
         this.tw.createMs(this.hsDoor.scaleX, 0.2, TType.TEaseIn, 400.0).end(function() {
 
         this.tw.createMs(this.hsDoor.scaleX, 0.3, TType.TEaseOut, 1700.0);

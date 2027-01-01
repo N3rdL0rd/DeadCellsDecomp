@@ -43,9 +43,9 @@ class Morpher extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/morpher.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.morpher_n));
-        this.spr.get_anim().registerStateAnim("explodeLoad", 21, 2.5, () -> this.phase == 3);
-        this.spr.get_anim().registerStateAnim("explodeLoad", 20, cast 1, () -> this.phase == 2);
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("explodeLoad", 21, 2.5, () -> this.phase == 3);
+        this.spr.anim.registerStateAnim("explodeLoad", 20, cast 1, () -> this.phase == 2);
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
@@ -56,8 +56,8 @@ class Morpher extends en.Mob {
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
@@ -67,18 +67,18 @@ class Morpher extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "atkLoad", "idleAtkLoad", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "explodeLoad", "idleExplodeLoad", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "atkLoad", "idleAtkLoad", null, null, null);
+        this.spr.anim.registerTransition("idle", "explodeLoad", "idleExplodeLoad", null, null, null);
         this.sprScaleX = this.sprScaleY = 0.9 + Math.random() * 0.09999999999999998;
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function initSkills(): Void {
@@ -88,12 +88,12 @@ class Morpher extends en.Mob {
         atk.canUse = () -> this.phase == 0;
         atk.addFrontCircle(inf.radius, false, null);
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoad", null, null).loop(null);
+        this.spr.anim.play("atkLoad", null, null).loop(null);
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play("atk", null, null);
+            this.spr.anim.play("atk", null, null);
             atk.playReleaseSfx(null, null);
             this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX(), this.getCenterY(), this.dir, 0.75, atk.getCastSpeed(), null);
         };
@@ -108,7 +108,7 @@ class Morpher extends en.Mob {
         s.dynOnChargeStart = function(): Void { this.phase = 2; };
         s.dynOnCharging = function(inf): Void { this._level.fx.morpherAnnounce(this.getFootX(), this.getCenterY(), inf1.radius * 24.0, inf, 14361636, 16760576); };
         s.dynOnExecute = (inf) -> {
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         this.lockAiS(99999.0);
         this.phase = 3;
         this.setLocksAround(cast 10);

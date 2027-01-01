@@ -46,9 +46,9 @@ class Librarian extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/Librarian.atlas");
         var dpForeground: Int = Const.DP_FOREGROUND;
         super.initSprite(lib, null, 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Librarian0_n));
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
         var fxLibrarian: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxLibrarian);
         if (fxLibrarian != null) {
             if (fxLibrarian.pages.length > 1) {
@@ -60,7 +60,7 @@ class Librarian extends en.Mob {
             this._level.scroller.addChildAt(this.sbFx, Const.DP_FOREGROUND_FX);
             this.fxLaserBeam = new HSprite(fxLibrarian, "fxLaserLoad");
             this.fxLaserBeam.setCenterRatio(0.5, 0.5);
-            var loop: AnimManager = this.fxLaserBeam.get_anim().play("fxLaserLoad", null, null).loop(null);
+            var loop: AnimManager = this.fxLaserBeam.anim.play("fxLaserLoad", null, null).loop(null);
             if (!loop.destroyed && loop.stack.length > 0) {
                 loop.stack[loop.stack.length - 1].speed = 0.5;
             }
@@ -152,7 +152,7 @@ class Librarian extends en.Mob {
     };
         this.laserBeamSkill.dynOnAttackAnim = function() {
         var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxLibrarian, "fxLaserBeam", this.getFootX(), this.getFootY(), this.dir, 90, 1.0, this.laserBeamSkill.getCastSpeed());
-        this.spr.get_anim().play("atk", null, null);
+        this.spr.anim.play("atk", null, null);
         this._level.fx.attachToEntity(p, this, null, null);
     };
         this.laserBeamSkill.dynOnExecute = (r) -> {
@@ -425,7 +425,7 @@ class Librarian extends en.Mob {
         this.baseWeight = 1.0;
         this.isUsingLasers = false;
         this.removeAllAffects(5);
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         this.laserBeamSkill.startCooldown(null);
         var arg0LaserBeamSkill: OldSkill = this.laserBeamSkill;
         arg0LaserBeamSkill.coolDownF *= 4.0;
@@ -526,7 +526,7 @@ class Librarian extends en.Mob {
                 this.baseWeight = 1.0;
                 this.isUsingLasers = false;
                 super.removeAllAffects(5);
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
                 this.laserBeamSkill.startCooldown(null);
                 var laserBeamSkill3: OldSkill = this.laserBeamSkill;
                 laserBeamSkill3.coolDownF *= 4.0;
@@ -564,7 +564,7 @@ class Librarian extends en.Mob {
             if (flag && this.aTarget.canBeDetected()) {
                 this.isUsingLasers = true;
                 this.curLaser = cast(super.getOldSkillInfos("laserBeam").props.count, Int);
-                this.spr.get_anim().play("idleLoadAtk", null, null).play("loadAtk", 99999, true);
+                this.spr.anim.play("idleLoadAtk", null, null).play("loadAtk", 99999, true);
                 this.laserBeamSkill.startCooldown(null);
             }
             if (this.aTarget == null) {
@@ -634,7 +634,7 @@ class Librarian extends en.Mob {
                 this.baseWeight = 1.0;
                 this.isUsingLasers = false;
                 super.removeAllAffects(5);
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
                 this.laserBeamSkill.startCooldown(null);
                 var laserBeamSkill: OldSkill;
                 laserBeamSkill = this.laserBeamSkill;
@@ -757,29 +757,29 @@ class Librarian extends en.Mob {
                 }
                 this._level.fx.collectorLaserBeam(this, value3, value4 - laserBeamArea5.heiPx * 0.5, this.getFootX(), this.getGround() * 24, 14477078, 16733440);
             }
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             var anim3: AnimManager;
             var flag: Bool;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group != "atk") {
-                    anim3 = this.spr.get_anim();
+                    anim3 = this.spr.anim;
                     flag = !(!anim3.destroyed && anim3.stack.length > 0 && anim3.stack[0].group == "idleLoadAtk");
                 } else {
                     flag = false;
                 }
             } else {
-                anim3 = this.spr.get_anim();
+                anim3 = this.spr.anim;
                 flag = !(!anim3.destroyed && anim3.stack.length > 0 && anim3.stack[0].group == "idleLoadAtk");
             }
             var flag2: Bool;
             if (flag) {
-                var anim2: AnimManager = this.spr.get_anim();
+                var anim2: AnimManager = this.spr.anim;
                 flag2 = !(!anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "loadAtk");
             } else {
                 flag2 = false;
             }
             if (flag2) {
-                this.spr.get_anim().play("loadAtk", null, null).loop(null);
+                this.spr.anim.play("loadAtk", null, null).loop(null);
             }
         } else {
             var fxLaserBeam4: HSprite = this.fxLaserBeam;

@@ -105,7 +105,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
         this._level.lDisp.applyLayerConf(this.hsDoor, "MainBackWalls");
         this._level.scroller.addChildAt(this.hsDoor, this.curLayer);
         if (this.frozenLabelValue != null) {
-            this.pText.set_text(this.frozenLabelValue);
+            this.pText.text = this.frozenLabelValue;
         }
     }
 
@@ -199,13 +199,13 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.hsFront != null) {
-            this.hsFront.set_visible(!this.isOutOfGame && this.visible);
+            this.hsFront.visible = !this.isOutOfGame && this.visible;
         }
         if (this.hsDoor != null) {
-            this.hsDoor.set_visible(!this.isOutOfGame && this.visible);
+            this.hsDoor.visible = !this.isOutOfGame && this.visible;
         }
         if (this.hsDarkDoor != null) {
-            this.hsDarkDoor.set_visible(this.state == 1 && !this.isOutOfGame && this.visible);
+            this.hsDarkDoor.visible = this.state == 1 && !this.isOutOfGame && this.visible;
         }
     }
 

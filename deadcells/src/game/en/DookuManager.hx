@@ -81,7 +81,7 @@ class DookuManager extends Entity {
             this.hero.lockMap = true;
             var viewport: Viewport = this._level.viewport;
             var getter = function(): Dynamic { return viewport.zoom; };
-            var setter = function(value: Dynamic): Void { viewport.set_zoom(cast(value, Float)); };
+            var setter = function(value: Dynamic): Void { viewport.zoom = cast(value, Float); };
             var nFalse: Null<Bool> = null;
             viewport.tw.create_(getter, setter, null, 0.76, null, 150.0, nFalse).update(viewport.updateSizes);
             this.startBeastPhase(this.dookuBeast, true);

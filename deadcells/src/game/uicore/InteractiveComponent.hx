@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package uicore;
 
+import tool.GameAction;
 import libs.signals.Signal1;
 
 typedef ActionStatus = {
@@ -47,7 +48,7 @@ class InteractiveComponent {
         this.interactive.y = bounds.yMin;
         this.interactive.width = bounds.xMax - bounds.xMin;
         this.interactive.height = bounds.yMax - bounds.yMin;
-        this.interactive.set_cursor(this.actionSignals.validateSignal.get_hasListeners() ? hxd.Cursor.Button : hxd.Cursor.Default);
+        this.interactive.cursor = this.actionSignals.validateSignal.get_hasListeners() ? hxd.Cursor.Button : hxd.Cursor.Default;
     }
 
     public function getActionSignal(action: Int): Signal1 {
@@ -153,7 +154,7 @@ class InteractiveComponent {
             return;
         }
         var actionStatus: ActionStatus = { pressed: true, mouse: true, handled: false };
-        this.parent.handleAction(14, actionStatus);
+        this.parent.handleAction(GameAction.VALIDATE, actionStatus);
     }
 
     public function push(event: hxd.Event): Void {
@@ -164,9 +165,9 @@ class InteractiveComponent {
         this.selectFromMouse(event, false);
         var actionStatus: ActionStatus = { pressed: true, mouse: true, handled: false };
         if (event.wheelDelta > 0.0) {
-            this.parent.handleAction(27, actionStatus);
+            this.parent.handleAction(GameAction.MAP_DOWN, actionStatus);
         } else {
-            this.parent.handleAction(26, actionStatus);
+            this.parent.handleAction(GameAction.MAP_UP, actionStatus);
         }
         event.propagate = !actionStatus.handled;
     }

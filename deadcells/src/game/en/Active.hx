@@ -405,7 +405,7 @@ class Active extends Entity {
     public function deploy(): Void {
         this.deployPoint = new tool.CPoint(this.cx, this.cy);
         this.spr.alpha = 1.0;
-        this.spr.set_visible(true);
+        this.spr.visible = true;
         this.spr.color.set(1.0, 1.0, 1.0);
     }
 

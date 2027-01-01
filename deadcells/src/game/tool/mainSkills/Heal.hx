@@ -12,6 +12,7 @@ class Heal extends tool.HeroMainSkill {
         super(hero, game, skillInfos);
     }
 
+    public var healings(get, set): Int;
     public function get_healings(): Int {
         return this.blackboard.healings;
     }
@@ -21,6 +22,7 @@ class Heal extends tool.HeroMainSkill {
         return v;
     }
 
+    public var maxHealings(get, never): Int;
     public function get_maxHealings(): Int {
         return this.blackboard.get_maxHealings();
     }
@@ -88,18 +90,18 @@ class Heal extends tool.HeroMainSkill {
         var isDown: Bool;
         if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
             var parent: tool.Controller = heroController.parent;
-            if (!parent.padIsDown(parent.get_bindings().padA[inputBinding]) && !parent.padIsDown(parent.get_bindings().padB[inputBinding]) && !parent.padIsDown(parent.get_bindings().padC[inputBinding])) {
-                var primary: Int = parent.get_bindings().primary[inputBinding];
+            if (!parent.padIsDown(parent.bindings.padA[inputBinding]) && !parent.padIsDown(parent.bindings.padB[inputBinding]) && !parent.padIsDown(parent.bindings.padC[inputBinding])) {
+                var primary: Int = parent.bindings.primary[inputBinding];
                 var isDown2: Bool = parent.mode & tool.Controller.ENABLE_KEY == 0
                     || primary < 0 ? false : hxd.Key.isDown(primary);
                 if (!isDown2) {
-                    var secondary: Int = parent.get_bindings().secondary[inputBinding];
+                    var secondary: Int = parent.bindings.secondary[inputBinding];
                     isDown = parent.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0 ? false : hxd.Key.isDown(secondary);
                 } else {
                     isDown = true;
                 }
                 if (!isDown) {
-                    var third: Int = parent.get_bindings().third[inputBinding];
+                    var third: Int = parent.bindings.third[inputBinding];
                     var isDown3: Bool = parent.mode & tool.Controller.ENABLE_KEY == 0
                         || third < 0 ? false : hxd.Key.isDown(third);
                     isDown = isDown3;
@@ -141,11 +143,11 @@ class Heal extends tool.HeroMainSkill {
     }
 
     public override function canUse(): Bool {
-        return super.canUse() && this.get_healings() > 0;
+        return super.canUse() && this.healings > 0;
     }
 
     public function onOwnerFullHeal(): Void {
-        this.set_healings(this.get_maxHealings());
+        this.healings = this.maxHealings;
     }
 
     public override function onPickItem(from: Entity, i: tool.InventItem): Void {
@@ -190,7 +192,7 @@ class Heal extends tool.HeroMainSkill {
         if (!this.isEnabled()) {
             return;
         }
-        if (mob != null && !mob.isTrashMob() && mob.elite && this.get_healings() < this.get_maxHealings() && this.hero.inventory.hasItem("P_CorruptedHealing")) {
+        if (mob != null && !mob.isTrashMob() && mob.elite && this.healings < this.maxHealings && this.hero.inventory.hasItem("P_CorruptedHealing")) {
             var max: Int;
             var inf = Data.item.byId.get("P_CorruptedHealing");
             this.hero._level.game.data.corruptedHealingKillCount++;
@@ -227,8 +229,8 @@ class Heal extends tool.HeroMainSkill {
     }
 
     public function onFountainRefill(): Void {
-        this.set_healings(this.get_maxHealings());
-        HUD.ME.setHealings(this.get_healings(), this.get_maxHealings());
+        this.healings = this.maxHealings;
+        HUD.ME.setHealings(this.healings, this.maxHealings);
     }
 
     public override function onUnlockItem(kind: String): Void {
@@ -239,15 +241,15 @@ class Heal extends tool.HeroMainSkill {
         }
         switch (kind) {
             case "Flask1", "Flask2", "Flask3", "Flask4":
-                self.set_healings(self.get_healings() + 1);
-                HUD.ME.setHealings(this.get_healings(), this.get_maxHealings());
+                self.healings = self.healings + 1;
+                HUD.ME.setHealings(this.healings, this.maxHealings);
         }
     }
 
     public override function canUseInteractive(inter: en.Interactive): Bool {
         var result: Bool;
         if (this.isEnabled() && Std.is(inter, en.inter.Fountain)) {
-            result = this.get_healings() < this.get_maxHealings();
+            result = this.healings < this.maxHealings;
         } else {
             return super.canUseInteractive(inter);
         }
@@ -291,7 +293,7 @@ class Heal extends tool.HeroMainSkill {
         } else {
             flag = false;
         }
-        if (flag && this.get_healings() >= this.get_maxHealings()) {
+        if (flag && this.healings >= this.maxHealings) {
             return false;
         }
         return super.isItemUseful(item);
@@ -305,11 +307,11 @@ class Heal extends tool.HeroMainSkill {
         if (!this.isEnabled()) {
             return;
         }
-        if (this.get_healings() < this.get_maxHealings()) {
-            (cast this : tool.mainSkills.Heal).set_healings(this.get_healings() + 1);
+        if (this.healings < this.maxHealings) {
+            (cast this : tool.mainSkills.Heal).healings = this.healings + 1;
             this.hero._level.game.log.text(Lang.t._("Fiole de santé +1"), 16744461, Assets.getItem(k), null);
         }
-        HUD.ME.setHealings(this.get_healings(), this.get_maxHealings());
+        HUD.ME.setHealings(this.healings, this.maxHealings);
         var audio = Audio.ME;
         audio.playUIEvent(hxd.Res.sfx.inter.pick_flask, null);
     }

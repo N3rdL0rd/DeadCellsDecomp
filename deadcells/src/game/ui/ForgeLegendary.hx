@@ -78,11 +78,11 @@ class ForgeLegendary extends Process {
         cd2.setF("lock", 0.15 * this.cd.baseFps, true, null);
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 10, cast 10);
         this.root.addChildAt(this.fb, 1);
-        this.fb.set_isVertical(true);
-        this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.fb.isVertical = true;
+        this.fb.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.fb.padBot = cast 10;
         this.title = Assets.makeMedievalText(Lang.t._("FORGE LÉGENDAIRE"), null, this.fb, null);
-        this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.title.textAlign = h2d.Text.Align.MultilineCenter;
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fb);
         this.line = hSprite;
         var layoutKey: String = "co_alphaLine";
@@ -95,20 +95,20 @@ class ForgeLegendary extends Process {
         this.cursor = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         super.createControlLabel(cast ([{ acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }] : Array<ExtendedControllerAction>));
         this.fCount = new h2d.Flow(null);
-        this.fCount.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
+        this.fCount.horizontalAlign = h2d.Flow.FlowAlign.Right;
         this.root.addChildAt(this.fCount, 1);
         this.count = new Count(Assets.ui.getTile("iconCell"), this.fCount);
         this.choices = ([] : Array<ForgeChoice>);
         this.fBars = new h2d.Flow(this.fb);
-        this.fBars.set_isVertical(true);
-        this.fBars.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
-        this.fBars.onBeforeReflow = function(): Void { this.fBars.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0)); };
+        this.fBars.isVertical = true;
+        this.fBars.horizontalAlign = h2d.Flow.FlowAlign.Left;
+        this.fBars.onBeforeReflow = function(): Void { this.fBars.verticalSpacing = Std.int(this.pixelScale * 5.0); };
         this.count.setValue(pr.Game.ME.hero.cells, false);
-        this.title.set_text(Lang.t._("FORGE LÉGENDAIRE"));
-        this.subText.set_text(Lang.t._("Investir des cellules augmente de façon {permanente@PE} la fréquence des objets de qualité."));
+        this.title.text = Lang.t._("FORGE LÉGENDAIRE");
+        this.subText.text = Lang.t._("Investir des cellules augmente de façon {permanente@PE} la fréquence des objets de qualité.");
         var countW: Count = this.count;
         var cellColor: Int = cast(Text.COLORS.get("CE"), Int);
-        countW.text.set_textColor(cellColor);
+        countW.text.textColor = cellColor;
         this.initLegendaryForge();
         var assetsFx2: SpriteLib = Assets.fx;
         if (assetsFx2.pages.length > 1) {
@@ -128,11 +128,11 @@ class ForgeLegendary extends Process {
         this.currentIdx = 0;
         this.onResize();
         var fb3: FlowBox = this.fb;
-        var screenHei: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var screenHei: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         fb3.y -= screenHei;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
 
-        this.tw.createMs(this.fb.y, this.fb.y + ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(this.fb.y, this.fb.y + ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)), TType.TBurnIn, 150.0).onEnd = function() {
         this.tw.createMs(this.fCount.alpha, 1.0, 100.0);
 
         this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
@@ -143,16 +143,16 @@ class ForgeLegendary extends Process {
         for(upLevel in 1...Main.ME.user.itemMeta.f_getMaxUpgradeLevel()+1) {
             var f: FlowBox = FlowBox.createBoxMain(this.fBars, 10, 10, 0);
             f.box.alpha = 0.2;
-            f.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
-            f.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+            f.horizontalAlign = h2d.Flow.FlowAlign.Left;
+            f.verticalAlign = h2d.Flow.FlowAlign.Middle;
             var lFlow: h2d.Flow = new h2d.Flow(f);
-            lFlow.set_isVertical(true);
+            lFlow.isVertical = true;
             var tf: Text = Assets.makeText(null, null, true, lFlow);
             var subTf: Text = Assets.makeText(null, null, false, lFlow);
             var bar: Bar = new Bar((Main.ME.user.itemMeta.f_isBarComplete(upLevel) ? "life" : "cell"), f);
             var ch = this.registerChoice(f, bar, this.onTryToInvest.bind(upLevel), upLevel);
-            f.set_enableInteractive(true);
-            f.interactive.set_cursor(hxd.Cursor.Button);
+            f.enableInteractive = true;
+            f.interactive.cursor = hxd.Cursor.Button;
             f.interactive.onPush = (e) -> {
                 var indexOf: Int = this.choices.indexOf(ch, null);
                 this.updateCursor(indexOf);
@@ -167,7 +167,7 @@ class ForgeLegendary extends Process {
                 return;
             };
             var quantityText: Text = Assets.makeText(null, null, true, f);
-            f.getProperties(quantityText).set_isAbsolute(true);
+            f.getProperties(quantityText).isAbsolute = true;
             var steps: Array<h2d.Graphics> = ([] : Array<h2d.Graphics>);
             var segment = 0.05; if(segment>0.0) {
                 var f_getIngameLootRatio5: Float = Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel);
@@ -178,13 +178,13 @@ class ForgeLegendary extends Process {
                 for (i2 in 1...n) {
                     var step: h2d.Graphics = (steps[i2 - 1] != null ? steps[i2 - 1] : new h2d.Graphics(bar));
                     step.clear();
-                    step.lineStyle(Std.int((this:ForgeLegendary).get_pixelScale()), 16777215, 0.4);
-                    {                 var value3: Float = bar.padX + value2 * i2 - (Std.int((this:ForgeLegendary).get_pixelScale()) >> 1);
-                        var value4: Float = bar.padY + Std.int((this:ForgeLegendary).get_pixelScale() * 2.0);
+                    step.lineStyle(Std.int((this:ForgeLegendary).pixelScale), 16777215, 0.4);
+                    {                 var value3: Float = bar.padX + value2 * i2 - (Std.int((this:ForgeLegendary).pixelScale) >> 1);
+                        var value4: Float = bar.padY + Std.int((this:ForgeLegendary).pixelScale * 2.0);
                         step.flush();
                         step.addVertex(value3, value4, step.curR, step.curG, step.curB, step.curA, value3 * step.ma + value4 * step.mc + step.mx, value3 * step.mb + value4 * step.md + step.my); }
-                    {                 var value5: Float = bar.padX + value2 * i2 - (Std.int((this:ForgeLegendary).get_pixelScale()) >> 1);
-                        var value6: Float = bar.padY + bar.innerHei - Std.int((this:ForgeLegendary).get_pixelScale() * 2.0);
+                    {                 var value5: Float = bar.padX + value2 * i2 - (Std.int((this:ForgeLegendary).pixelScale) >> 1);
+                        var value6: Float = bar.padY + bar.innerHei - Std.int((this:ForgeLegendary).pixelScale * 2.0);
                         step.addVertex(value5, value6, step.curR, step.curG, step.curB, step.curA, value5 * step.ma + value6 * step.mc + step.mx, value5 * step.mb + value6 * step.md + step.my); }
                     if (steps[i2 - 1] == null) {
                         steps.push(step);
@@ -195,18 +195,18 @@ class ForgeLegendary extends Process {
                 var r: Float = Main.ME.user.itemMeta.f_getRawInvestedRatio(upLevel);
                 var f_getIngameLootRatio2: Float = Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel);
                 var maxRatio: Float = (Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel) < f_getIngameLootRatio2 ? Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel) : Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel));
-                var maxWidth: Null<Int> = f.set_maxWidth(this.fb.minWidth);
-                f.set_minWidth(maxWidth);
+                var maxWidth: Null<Int> = f.maxWidth = this.fb.minWidth;
+                f.minWidth = maxWidth;
                 var pct: Int = Std.int(Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel) * 100.0);
                 var cellInvested: Float = Main.ME.user.itemMeta.f_getInvestedCells(upLevel);
                 var maxCellsOnCurrentBC:Float = (cellInvested < Main.ME.user.itemMeta.f_getMaxCellsOnCurrentBC(upLevel) ? Main.ME.user.itemMeta.f_getMaxCellsOnCurrentBC(upLevel) : cellInvested);
-                tf.set_text("");
-                subTf.set_text("");
+                tf.text = "";
+                subTf.text = "";
                 if (pct > 0 || Main.ME.user.itemMeta.f_canInvestOn(upLevel)) {
                     var label = Lang.t._("::pct::% des objets trouvés seront de qualité \"::q::\".",{ pct: pct, q: Lang.getRawItemUpgradeSuffix(upLevel, false) });
-                    tf.set_text(label);
-                    tf.set_textColor(16777215);
-                    var maxWidthWanted:Float = Std.int(this.get_pixelScale() * 280.0);
+                    tf.text = label;
+                    tf.textColor = 16777215;
+                    var maxWidthWanted:Float = Std.int(this.pixelScale * 280.0);
                     tf.maxWidthWanted = maxWidthWanted;
                     tf.onResize();
                     if (ch.previousPrct != -1 && ch.previousPrct < pct) {
@@ -217,18 +217,18 @@ class ForgeLegendary extends Process {
                             var cache = Assets.fxTile;
                             var tile = cache._fxDotWhite[Std.random(cache._fxDotWhite.length)];
                             var px = t.x;
-                            var width:Float = Std.int(tf.get_textWidth() * tf.scaleX);
+                            var width:Float = Std.int(tf.textWidth * tf.scaleX);
                             var randX = Math.random() * width;
                             var py = t.y;
-                            var height:Float = Std.int(tf.get_textHeight() * tf.scaleY);
+                            var height:Float = Std.int(tf.textHeight * tf.scaleY);
                             var randY = Math.random() * height;
                             var p = this.fxPool.alloc(this.fxSb, tile, px + randX, py + randY, (null : AllocPos), null);
                             var col = cast(Text.COLORS.get("CE"),Int);
                             p.colorize(col);
                             p.dx=(0.1+Math.random()*2.9)*(Std.random(2)*2-1);
                             p.dy=(0.1+Math.random()*2.9)*(Std.random(2)*2-1);
-                            p.setScale((1.0+Math.random())*this.get_pixelScale());
-                            p.set_lifeS(0.1+Math.random()*0.4);
+                            p.setScale((1.0+Math.random())*this.pixelScale);
+                            p.lifeS = 0.1+Math.random()*0.4;
                         }
                     }
                     ch.previousPrct = pct;
@@ -240,7 +240,7 @@ class ForgeLegendary extends Process {
                         primaryRight.set(null, "life" + "StartEnd"); }
                     {         var primary: HSprite = bar.primary;
                         primary.set(null, "life" + "Full"); }
-                    tf.set_textColor(2415488);
+                    tf.textColor = 2415488;
                 } else {
                     var text: Text;
                     if (tf.text.length == 0) {
@@ -252,14 +252,14 @@ class ForgeLegendary extends Process {
                     var f_getIngameLootRatio3: Float = Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel);
                     var nReq: Int = userItemMeta.f_getMinBCRequiredCurrent(upLevel, f_getIngameLootRatio3);
                     if (upLevel>1 && !Main.ME.user.itemMeta.f_isBarComplete(upLevel-1)) {
-                        text.set_textColor(16711680);
-                        text.set_text(Lang.t._("VERROUILLÉ ( Jauge précédente incomplète )"));
+                        text.textColor = 16711680;
+                        text.text = Lang.t._("VERROUILLÉ ( Jauge précédente incomplète )");
                     } else if (Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel)==0.0 || (pct>0 && !Main.ME.user.itemMeta.f_canInvestOn(upLevel))) {
-                        text.set_textColor(16711680);
+                        text.textColor = 16711680;
                         if (nReq == 1) {
-                            text.set_text(Lang.t._("VERROUILLÉ ( ::num:: Cellule de boss requise )",{ num: nReq }));
+                            text.text = Lang.t._("VERROUILLÉ ( ::num:: Cellule de boss requise )",{ num: nReq });
                         } else {
-                            text.set_text(Lang.t._("VERROUILLÉ ( ::num:: Cellules de boss requises )",{ num: nReq }));
+                            text.text = Lang.t._("VERROUILLÉ ( ::num:: Cellules de boss requises )",{ num: nReq });
                         }
                     }
                 }
@@ -269,17 +269,17 @@ class ForgeLegendary extends Process {
                 lFlow.getProperties(tf).minWidth = minWidth;
                 var minWidth2: Int = Std.int(cast(f.maxWidth, Int) * 0.6);
                 lFlow.getProperties(subTf).minWidth = minWidth2;
-                var n2: Int = Std.int(this.get_pixelScale() * 7.0);
-                lFlow.set_verticalSpacing(n2);
+                var n2: Int = Std.int(this.pixelScale * 7.0);
+                lFlow.verticalSpacing = n2;
                 lFlow.reflow();
-                quantityText.set_text(Lang.t.untranslated(cellInvested + "/" + maxCellsOnCurrentBC));
+                quantityText.text = Lang.t.untranslated(cellInvested + "/" + maxCellsOnCurrentBC);
                 quantityText.onResize();
                 var wid = Std.int(cast(f.minWidth,Int)*0.35*maxRatio);
-                var hei = Std.int(this.get_pixelScale()*12.0);
+                var hei = Std.int(this.pixelScale*12.0);
                 bar.setInnerSize(wid,hei);
                 bar.updatePrimary(0.0, cellInvested / maxCellsOnCurrentBC);
-                var visible: Bool = bar.set_visible(maxRatio != 0.0);
-                quantityText.set_visible(visible);
+                var visible: Bool = bar.visible = maxRatio != 0.0;
+                quantityText.visible = visible;
                 var segment = 0.05; if(segment>0.0) {
                     var f_getIngameLootRatio5: Float = Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel);
                     var f_getIngameLootRatio: Float = (Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel) < f_getIngameLootRatio5 ? Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel) : Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel));
@@ -289,13 +289,13 @@ class ForgeLegendary extends Process {
                     for (i2 in 1...n) {
                         var step: h2d.Graphics = (steps[i2 - 1] != null ? steps[i2 - 1] : new h2d.Graphics(bar));
                         step.clear();
-                        step.lineStyle(Std.int((this:ForgeLegendary).get_pixelScale()), 16777215, 0.4);
-                        {                 var value3: Float = bar.padX + value2 * i2 - (Std.int((this:ForgeLegendary).get_pixelScale()) >> 1);
-                            var value4: Float = bar.padY + Std.int((this:ForgeLegendary).get_pixelScale() * 2.0);
+                        step.lineStyle(Std.int((this:ForgeLegendary).pixelScale), 16777215, 0.4);
+                        {                 var value3: Float = bar.padX + value2 * i2 - (Std.int((this:ForgeLegendary).pixelScale) >> 1);
+                            var value4: Float = bar.padY + Std.int((this:ForgeLegendary).pixelScale * 2.0);
                             step.flush();
                             step.addVertex(value3, value4, step.curR, step.curG, step.curB, step.curA, value3 * step.ma + value4 * step.mc + step.mx, value3 * step.mb + value4 * step.md + step.my); }
-                        {                 var value5: Float = bar.padX + value2 * i2 - (Std.int((this:ForgeLegendary).get_pixelScale()) >> 1);
-                            var value6: Float = bar.padY + bar.innerHei - Std.int((this:ForgeLegendary).get_pixelScale() * 2.0);
+                        {                 var value5: Float = bar.padX + value2 * i2 - (Std.int((this:ForgeLegendary).pixelScale) >> 1);
+                            var value6: Float = bar.padY + bar.innerHei - Std.int((this:ForgeLegendary).pixelScale * 2.0);
                             step.addVertex(value5, value6, step.curR, step.curG, step.curB, step.curA, value5 * step.ma + value6 * step.mc + step.mx, value5 * step.mb + value6 * step.md + step.my); }
                         if (steps[i2 - 1] == null) {
                             steps.push(step);
@@ -305,10 +305,10 @@ class ForgeLegendary extends Process {
                 return;
             };
             f.onAfterReflow = () -> {
-                var x: Float = bar.x - Std.int(quantityText.get_textWidth() * quantityText.scaleX) - Std.int(this.get_pixelScale() * 3.0);
+                var x: Float = bar.x - Std.int(quantityText.textWidth * quantityText.scaleX) - Std.int(this.pixelScale * 3.0);
                 var y2: Float = bar.y;
                 var outerHei: Int = bar.outerHei;
-                var textHeight: Int = quantityText.get_textHeight();
+                var textHeight: Int = quantityText.textHeight;
                 var y: Float = y2 + (outerHei - Std.int(textHeight * quantityText.scaleY) >> 1);
                 quantityText.x = x;
                 quantityText.y = y;
@@ -316,7 +316,7 @@ class ForgeLegendary extends Process {
             };
         }
         this.fBars.addChild(this.cursor);
-        this.fBars.getProperties(this.cursor).set_isAbsolute(true);
+        this.fBars.getProperties(this.cursor).isAbsolute = true;
     }
 
     public function updateChoice(): Void {
@@ -348,22 +348,22 @@ class ForgeLegendary extends Process {
             var tile: h2d.Tile = (Main.ME.user.itemMeta.f_canInvestOn(this.choices[this.currentIdx].upLevel) ? Assets.ui.getTile("boxSelect") : Assets.ui.getTile("boxSelectRed"));
             this.cursor.tile = tile;
             var cursor3: h2d.ScaleGrid = this.cursor;
-            var x: Float = pt.x - Std.int(this.get_pixelScale() * 3.0);
-            var y: Float = pt.y - Std.int(this.get_pixelScale() * 3.0);
+            var x: Float = pt.x - Std.int(this.pixelScale * 3.0);
+            var y: Float = pt.y - Std.int(this.pixelScale * 3.0);
             cursor3.x = x;
             cursor3.y = y;
             var cursor4: h2d.ScaleGrid = this.cursor;
             var fBox: UIBox = this.choices[this.currentIdx].f.box;
-            var n: Int = fBox.wid + Std.int(fBox.padH * fBox.get_pixelScale()) * 2;
-            var n2: Int = Std.int(this.get_pixelScale() * 6.0);
-            var pixelScale: Float = this.get_pixelScale();
-            cursor4.set_width(Std.int((n + n2) / pixelScale));
+            var n: Int = fBox.wid + Std.int(fBox.padH * fBox.pixelScale) * 2;
+            var n2: Int = Std.int(this.pixelScale * 6.0);
+            var pixelScale: Float = this.pixelScale;
+            cursor4.width = Std.int((n + n2) / pixelScale);
             var cursor2: h2d.ScaleGrid = this.cursor;
             var fBox2: UIBox = this.choices[this.currentIdx].f.box;
-            var n3: Int = fBox2.hei + Std.int(fBox2.padV * fBox2.get_pixelScale()) * 2;
-            var n4: Int = Std.int(this.get_pixelScale() * 6.0);
-            var pixelScale2: Float = this.get_pixelScale();
-            cursor2.set_height(Std.int((n3 + n4) / pixelScale2));
+            var n3: Int = fBox2.hei + Std.int(fBox2.padV * fBox2.pixelScale) * 2;
+            var n4: Int = Std.int(this.pixelScale * 6.0);
+            var pixelScale2: Float = this.pixelScale;
+            cursor2.height = Std.int((n3 + n4) / pixelScale2);
         }
     }
 
@@ -393,7 +393,7 @@ class ForgeLegendary extends Process {
             var to: h2d.col.Point = this.root.globalToLocal(bar.localToGlobal(null));
             var tx: Float = to.x + bar.padX + bar.innerWid * bar.primaryPos.to;
             var icon: h2d.Bitmap = Assets.ui.getBitmap("iconCell");
-            var pixelScale2: Float = this.get_pixelScale();
+            var pixelScale2: Float = this.pixelScale;
             icon.scaleX = pixelScale2;
             icon.scaleY = pixelScale2;
             icon.blendMode = h2d.BlendMode.Add;
@@ -425,8 +425,8 @@ class ForgeLegendary extends Process {
             p.dy = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
             this2 = this;
 
-            p.scaleX = p.scaleY = this2.get_pixelScale();
-            p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+            p.scaleX = p.scaleY = this2.pixelScale;
+            p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
         }
         if (icon != null && icon.parent != null) {
             icon.parent.removeChild(icon);
@@ -533,29 +533,29 @@ class ForgeLegendary extends Process {
         this.count.onResize();
         this.fCount.reflow();
         var fCount: h2d.Flow = this.fCount;
-        var x2: Float = this.fControlLabel.x + this.fControlLabel.get_outerWidth() - this.fCount.get_outerWidth();
-        var y2: Float = this.fControlLabel.y - this.fCount.get_outerHeight() - Std.int(this.get_pixelScale() * 10.0);
+        var x2: Float = this.fControlLabel.x + this.fControlLabel.outerWidth - this.fCount.outerWidth;
+        var y2: Float = this.fControlLabel.y - this.fCount.outerHeight - Std.int(this.pixelScale * 10.0);
         fCount.x = x2;
         fCount.y = y2;
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var layoutKey: String = "co_windowWid";
         var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey;
         }
-        fb2.set_minWidth(fb3.set_maxWidth(Std.int(customStageWidth * (cast(v02, Float) * 0.01))));
+        fb2.minWidth = fb3.maxWidth = Std.int(customStageWidth * (cast(v02, Float) * 0.01));
         this.updateChoice();
         this.title.onResize();
-        var paddingBottom: Int = Std.int(this.get_pixelScale() * 5.0);
+        var paddingBottom: Int = Std.int(this.pixelScale * 5.0);
         this.fb.getProperties(this.title).paddingBottom = paddingBottom;
         this.subText.onResize();
-        var paddingBottom2: Int = Std.int(this.get_pixelScale() * 10.0);
+        var paddingBottom2: Int = Std.int(this.pixelScale * 10.0);
         this.fb.getProperties(this.subText).paddingTop = this.fb.getProperties(this.subText).paddingBottom = paddingBottom2;
         var line2: HSprite = this.line;
         var fbMinWidth: Null<Int> = this.fb.minWidth;
-        var value: Float = this.get_pixelScale() * 12.0;
+        var value: Float = this.pixelScale * 12.0;
         var n: Int = cast(fbMinWidth, Int) - Std.int(value);
         var line3: HSprite = this.line;
         var iPoint: h2d.col.IPoint;
@@ -595,15 +595,15 @@ class ForgeLegendary extends Process {
         line3.rawTile.dy = iPoint.y;
         line2.scaleX = n / line3.rawTile.width;
         var line4: HSprite = this.line;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         line4.scaleY = pixelScale;
-        this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
+        this.fb.verticalSpacing = Std.int(this.pixelScale * 2.0);
         this.fb.reflow();
         var fb4: FlowBox = this.fb;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        setPos(fb4, customStageWidth2 - this.fb.get_outerWidth() >> 1, Std.int(this.fCount.y - this.fb.get_outerHeight()) >> 1);
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        setPos(fb4, customStageWidth2 - this.fb.outerWidth >> 1, Std.int(this.fCount.y - this.fb.outerHeight) >> 1);
         var cursor: h2d.ScaleGrid = this.cursor;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         cursor.scaleX = pixelScale2;
         cursor.scaleY = pixelScale2;
         this.updateCursor(this.currentIdx);
@@ -702,7 +702,7 @@ class ForgeLegendary extends Process {
 
                 this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
 
-                this.tw.createMs(this.fb.y, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                this.tw.createMs(this.fb.y, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                 if (pr.Game.ME != null) {
                     pr.Game.ME.resume();
                 }
@@ -725,7 +725,7 @@ class ForgeLegendary extends Process {
         super.postUpdate();
         if (this.cd.has("nopeEffect")) {
             var flowBox: FlowBox = this.choices[this.currentIdx].f;
-            var x: Float = this.cpBaseX + Math.cos(this.ftime / 1.25) * Std.int(this.get_pixelScale() * 5.0);
+            var x: Float = this.cpBaseX + Math.cos(this.ftime / 1.25) * Std.int(this.pixelScale * 5.0);
             flowBox.x = x;
         }
     }

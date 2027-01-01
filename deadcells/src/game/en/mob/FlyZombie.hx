@@ -37,14 +37,14 @@ class FlyZombie extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/flyZombie.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.flyZombie0_n));
-        this.spr.get_anim().registerStateAnim("stun", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 11, null, function(): Bool {
         if (this.cd != null) {
             return this.cd.has("tempDeath");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
@@ -55,7 +55,7 @@ class FlyZombie extends en.Mob {
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
@@ -65,22 +65,22 @@ class FlyZombie extends en.Mob {
         }
         return false;
     });
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         anim.registerStateAnim("walk", 1, this.infos.props.moveSpeedMul, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
         en.mob.S_ZombieFly.preloadGfx();
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.5);
+        this.spr.anim.setStateAnimSpeed("walk", 2.5);
     }
 
     public override function reveal(): Void {
         super.reveal();
-        var play: AnimManager = this.spr.get_anim().play("rise", null, null);
+        var play: AnimManager = this.spr.anim.play("rise", null, null);
         var speed: Float = 0.6 + Math.random() * 0.09999999999999998;
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = speed;
@@ -95,12 +95,12 @@ class FlyZombie extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, false, null);
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoadA", null, null).loop(null);
+        this.spr.anim.play("atkLoadA", null, null).loop(null);
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play("atkA", null, null);
+        this.spr.anim.play("atkA", null, null);
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -119,12 +119,12 @@ class FlyZombie extends en.Mob {
         atk3.canUse = () -> this.children.length < cast(inf4.props.count, Int);
         this.birdCageSkillInfo = inf4;
         atk3.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoadA", null, null).loop(null);
+        this.spr.anim.play("atkLoadA", null, null).loop(null);
         atk3.playChargeSfx(null, null);
         return;
     };
         atk3.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play("atkA", null, null);
+        this.spr.anim.play("atkA", null, null);
         atk3.playReleaseSfx(null, null);
         return;
     };
@@ -183,7 +183,7 @@ class FlyZombie extends en.Mob {
         atk2.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.ToolCdInst;
         this.cd.setF("rushing", 99999.0 * this.cd.baseFps, false);
-        this.spr.get_anim().setStateAnimSpeed("walk", cast(inf2.props.speed, Float));
+        this.spr.anim.setStateAnimSpeed("walk", cast(inf2.props.speed, Float));
         var move: tool.AutoMove = this.move;
         move.goto(this.cx + toX * this.dir, this.cy);
         return;
@@ -222,7 +222,7 @@ class FlyZombie extends en.Mob {
             tool.OnionSkin.fromEntity(this, null, null);
             if (!this.move.hasTarget() || super.hasSkillCharging()) {
                 this.cd.unset("rushing");
-                this.spr.get_anim().setStateAnimSpeed("walk", 1.0);
+                this.spr.anim.setStateAnimSpeed("walk", 1.0);
                 this.move.stop();
                 var oldSkill2: OldSkill = super.getOldSkill("cc");
                 if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {

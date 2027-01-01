@@ -74,14 +74,14 @@ class S_Cat extends en.pet.PetMob {
             var lib: SpriteLib = Assets.lib.get("atlas/Cat.atlas");
             super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Cat0_n));
         }
-        this.spr.get_anim().registerStateAnim("jumpFly", 20, null, function(): Bool {
+        this.spr.anim.registerStateAnim("jumpFly", 20, null, function(): Bool {
             if (this.cd.has("teleJumping")) {
                 return this.cd.getF("teleJumping") / this.cd.baseFps >= 0.1;
             }
             return false;
         });
-        this.spr.get_anim().registerStateAnim("AtkSpecialLoop", 5, 1.5, () -> this.cd.has("clawFury"));
-        this.spr.get_anim().registerStateAnim("FallLocked", 3, 1.5, function(): Bool {
+        this.spr.anim.registerStateAnim("AtkSpecialLoop", 5, 1.5, () -> this.cd.has("clawFury"));
+        this.spr.anim.registerStateAnim("FallLocked", 3, 1.5, function(): Bool {
             var levelMap: LevelMap;
             var levelMap2: LevelMap;
             var yr2: Float;
@@ -130,16 +130,16 @@ class S_Cat extends en.pet.PetMob {
             }
             return flag2 && this.parent.dy > 0.0;
         });
-        this.spr.get_anim().registerStateAnim("run", 1, 1.1, () -> this.isWalking() && this.getMoveSpeedMul() > this.baseMoveSpeedMul);
-        this.spr.get_anim().registerStateAnim("trot", 1, 1.1, () -> this.isWalking());
-        this.spr.get_anim().registerStateAnim("Idle", 1, 1.1, () -> this.attached);
-        this.spr.get_anim().registerStateAnim("IdleGround", 0, null, null);
-        this.spr.get_anim().registerTransition("trot", "run", "TrottoRun", null, null, null);
+        this.spr.anim.registerStateAnim("run", 1, 1.1, () -> this.isWalking() && this.getMoveSpeedMul() > this.baseMoveSpeedMul);
+        this.spr.anim.registerStateAnim("trot", 1, 1.1, () -> this.isWalking());
+        this.spr.anim.registerStateAnim("Idle", 1, 1.1, () -> this.attached);
+        this.spr.anim.registerStateAnim("IdleGround", 0, null, null);
+        this.spr.anim.registerTransition("trot", "run", "TrottoRun", null, null, null);
     }
 
     public function mariaCineEnd(): Void {
         super.setPosCase(this.parent.cx + this.parent.dir * 2, this.parent.cy, null, null);
-        this.spr.get_anim().play("Petting", null, null);
+        this.spr.anim.play("Petting", null, null);
         this.sayAside(Lang.t._("DLCP_CAT_PET"));
         this._level.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_cat_pet, null, null, null);
     }
@@ -348,11 +348,11 @@ class S_Cat extends en.pet.PetMob {
     public override function initSkills(): Void {
         super.initSkills();
         this.teleJump.chargeAnimSequence = function() {
-        this.spr.get_anim().play(this.teleJumpInf.chargeAnim, null, null).setSpeed(cast(this.teleJumpInf.chargeAnimSpd, Float));
+        this.spr.anim.play(this.teleJumpInf.chargeAnim, null, null).setSpeed(cast(this.teleJumpInf.chargeAnimSpd, Float));
     };
         this.teleJump.onJumpEndCallback = function() {
         this.spr.rotation = 0.0;
-        this.spr.get_anim().play("jumpLand", null, null);
+        this.spr.anim.play("jumpLand", null, null);
         this.lockAiS(0.6);
         this.aTarget = null;
     };
@@ -367,13 +367,13 @@ class S_Cat extends en.pet.PetMob {
         this.randomClawSkillAreaDetect = new tool.Area(randomClawSkillInf.radius * this.statusMultiplier * 0.6 * 24.0, null);
         this.randomClawSkillAreaDetect.setRelativePos(this, cast(randomClawSkillInf.props.x, Float) * 24.0, cast(randomClawSkillInf.props.y, Float) * 24.0);
         this.randomClawSkill.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(randomClawSkillInf.chargeAnim, null, null).loop(null).setSpeed(cast(randomClawSkillInf.chargeAnimSpd, Float));
+        this.spr.anim.play(randomClawSkillInf.chargeAnim, null, null).loop(null).setSpeed(cast(randomClawSkillInf.chargeAnimSpd, Float));
         this.randomClawSkill.playChargeSfx(null, null);
         this.lockAiS(randomClawSkillInf.charge);
         return;
     };
         this.randomClawSkill.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(randomClawSkillInf.execAnim, null, null).setSpeed(cast(randomClawSkillInf.execAnimSpd, Float));
+        this.spr.anim.play(randomClawSkillInf.execAnim, null, null).setSpeed(cast(randomClawSkillInf.execAnimSpd, Float));
         this._level.fx.playWeaponFx(this, randomClawSkillInf.fxId, 1.0, null, null, null);
         this.randomClawSkill.playReleaseSfx(null, null);
         return;
@@ -428,7 +428,7 @@ class S_Cat extends en.pet.PetMob {
         this.randomClawSkillBArea = new tool.Area(randomClawSkillBInf.radius * this.statusMultiplier * 24.0, null);
         this.randomClawSkillBArea.setRelativePos(this, cast(randomClawSkillBInf.props.x, Float) * 24.0, cast(randomClawSkillBInf.props.y, Float) * 24.0);
         this.randomClawSkillB.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(randomClawSkillBInf.execAnim, null, null).setSpeed(cast(randomClawSkillBInf.execAnimSpd, Float));
+        this.spr.anim.play(randomClawSkillBInf.execAnim, null, null).setSpeed(cast(randomClawSkillBInf.execAnimSpd, Float));
         this.randomClawSkillB.playChargeSfx(null, null);
         this.lockAiS(randomClawSkillBInf.charge);
         return;
@@ -476,7 +476,7 @@ class S_Cat extends en.pet.PetMob {
         var parent3: en.Hero = (cast this.parent : en.Hero);
         parent3.startCooldownForItem(itemEquipped, itemEquipped.getItemData().props.cooldown);
         this.cd.setF("chargingClawFury", this.furySkillInf.charge * this.cd.baseFps, false);
-        this.spr.get_anim().play("AtkSpecialLaunch", null, null);
+        this.spr.anim.play("AtkSpecialLaunch", null, null);
         this.setAffectS(4, totalDuration, true);
         catInitPosX[0] = this.getFootX();
         catInitPosY[0] = this.getFootY();
@@ -484,14 +484,14 @@ class S_Cat extends en.pet.PetMob {
         var parent2: Entity = this.parent;
         catTargetPosY[0] = parent2.getCenterY();
         (cast this.parent : en.Hero).onInvisibilityBreakingAction();
-        (cast this.parent : en.Hero).spr.get_anim().playCustomSequence("AtkBatVolley", 4, 20, null).setSpeed(cast(this.furySkillInf.props.speed, Float));
+        (cast this.parent : en.Hero).spr.anim.playCustomSequence("AtkBatVolley", 4, 20, null).setSpeed(cast(this.furySkillInf.props.speed, Float));
         return;
     };
         this.furySkill.dynOnCharging = function(value: Float): Void {
             this.setPosPixel((catInitPosX[0] + (catTargetPosX[0] - catInitPosX[0]) * value : Float), (catInitPosY[0] + (catTargetPosY[0] - catInitPosY[0]) * value - furyChargeParabola(value) * 24.0 : Float));
         };
         this.furySkill.dynOnAttackAnim = function() {
-        this.spr.get_anim().play(this.furySkillInf.execAnim, null, null).setSpeed(cast(this.furySkillInf.execAnimSpd, Float));
+        this.spr.anim.play(this.furySkillInf.execAnim, null, null).setSpeed(cast(this.furySkillInf.execAnimSpd, Float));
         this._level.fx.catSpecialFury(this.parent, this.furySkillInf.fxId);
         this.furySkill.playReleaseSfx(null, null);
     };
@@ -545,7 +545,7 @@ class S_Cat extends en.pet.PetMob {
 
     public function trackParent(): Void {
         this.dx = this.dy = 0.0;
-        super.setPosPixel(this.parent.get_headX() - this.dir * 24 * 0.3, this.parent.get_headY() + 9.600000000000001);
+        super.setPosPixel(this.parent.headX - this.dir * 24 * 0.3, this.parent.headY + 9.600000000000001);
         this.dir = this.parent.dir;
     }
 
@@ -560,8 +560,8 @@ class S_Cat extends en.pet.PetMob {
         if (this.parent.life <= 0 || this.cd.has("teleJumping") || this.cd.has("chargingClawFury") || this.cd.has("clawFury") || this._level.game.hasCinematic()) {
             return;
         }
-        if (this.parent.get_pf() != null && this.parent.get_pf() != super.get_pf() && !this.attached) {
-            if (!(this.aTarget != null && this.aTarget.get_pf() == super.get_pf())) {
+        if (this.parent.pf != null && this.parent.pf != super.get_pf() && !this.attached) {
+            if (!(this.aTarget != null && this.aTarget.pf == super.get_pf())) {
                 var cd2: tool.Cooldown = this.cd;
                 cd2.unset("jumpToParent");
                 this.teleJump.prepare(null);
@@ -572,7 +572,7 @@ class S_Cat extends en.pet.PetMob {
                 }
             }
         } else {
-            if (this.parent.get_pf() == super.get_pf()) {
+            if (this.parent.pf == super.get_pf()) {
                 var cd4: tool.Cooldown = this.cd;
                 cd4.unset("jumpToParent");
             }
@@ -1759,7 +1759,7 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public override function petReaction(): Void {
-        this.spr.get_anim().play("Petting", null, null);
+        this.spr.anim.play("Petting", null, null);
         this.sayAside(Lang.t._("DLCP_CAT_PET"));
         this._level.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_cat_pet, null, null, null);
     }

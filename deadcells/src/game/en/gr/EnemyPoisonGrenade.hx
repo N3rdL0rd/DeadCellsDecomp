@@ -59,7 +59,7 @@ class EnemyPoisonGrenade extends en.Grenade {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.sec != null) {
-            this.sec.set_visible(!this.isOutOfGame && this.visible);
+            this.sec.visible = !this.isOutOfGame && this.visible;
         }
     }
 

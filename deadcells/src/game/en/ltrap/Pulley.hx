@@ -70,6 +70,7 @@ class Pulley extends en.LevelTrap {
         }
     }
 
+    public var chainLeftEndPointX(get, never): Float;
     public function get_chainLeftEndPointX(): Float {
         if (this.directionPlacement == 1) {
             var gearLeftX: Float = this.gearLeft.x;
@@ -122,6 +123,7 @@ class Pulley extends en.LevelTrap {
         return this.ball.getFootX() + randX;
     }
 
+    public var chainLeftEndPointY(get, never): Float;
     public function get_chainLeftEndPointY(): Float {
         if (this.directionPlacement == 1) {
             if (this.end && !this.endHeroPull && this.triggeredFromHero) {
@@ -134,6 +136,7 @@ class Pulley extends en.LevelTrap {
         return this.ball.getCenterY() - this.ball.hei / 2.0 + 2.0;
     }
 
+    public var chainLeftStartPointX(get, never): Float;
     public function get_chainLeftStartPointX(): Float {
         var gearLeftX: Float = this.gearLeft.x;
         var gearLeft: HSprite = this.gearLeft;
@@ -179,10 +182,12 @@ class Pulley extends en.LevelTrap {
         return gearLeftX - gearLeft.rawTile.width / 2.0 + 4.0;
     }
 
+    public var chainLeftStartPointY(get, never): Float;
     public function get_chainLeftStartPointY(): Float {
         return this.gearLeft.y;
     }
 
+    public var chainRightEndPointX(get, never): Float;
     public function get_chainRightEndPointX(): Float {
         if (this.directionPlacement == 1) {
             var randX: Int = (this.chainRight.mode != tool.ChainMode.ForwardKinematic ? 0 : -2 + Std.random(5));
@@ -232,6 +237,7 @@ class Pulley extends en.LevelTrap {
         return gearRightX + gearRight.rawTile.width / 2.0 - 4.0;
     }
 
+    public var chainRightEndPointY(get, never): Float;
     public function get_chainRightEndPointY(): Float {
         if (this.directionPlacement == 1) {
             return this.ball.getCenterY() - this.ball.hei / 2.0 + 2.0;
@@ -242,6 +248,7 @@ class Pulley extends en.LevelTrap {
         return this.getCenterY() + this.heightChainRight;
     }
 
+    public var chainRightStartPointX(get, never): Float;
     public function get_chainRightStartPointX(): Float {
         var gearRightX: Float = this.gearRight.x;
         var gearRight: HSprite = this.gearRight;
@@ -291,6 +298,7 @@ class Pulley extends en.LevelTrap {
         return this.gearRight.y;
     }
 
+    public var ballCenterX(get, never): Float;
     public function get_ballCenterX(): Float {
         if (this.ball == null) {
             return this.getFootX();
@@ -337,16 +345,16 @@ class Pulley extends en.LevelTrap {
         super.initSprite(Assets.gameElements, "fixation", 0.5, 1.25, Const.DP_FOREGROUND, null, null, null);
         this.chainLeft = new en.ltrap.Pulley.PulleyChain();
         this.chainLeft.init(this._level, 1, null, null);
-        this.chainLeft.getEndX = () -> this.get_chainLeftEndPointX();
-        this.chainLeft.getEndY = () -> this.get_chainLeftEndPointY();
-        this.chainLeft.getStartX = () -> this.get_chainLeftStartPointX();
-        this.chainLeft.getStartY = () -> this.get_chainLeftStartPointY();
+        this.chainLeft.getEndX = () -> this.chainLeftEndPointX;
+        this.chainLeft.getEndY = () -> this.chainLeftEndPointY;
+        this.chainLeft.getStartX = () -> this.chainLeftStartPointX;
+        this.chainLeft.getStartY = () -> this.chainLeftStartPointY;
         this.chainRight = new en.ltrap.Pulley.PulleyChain();
         this.chainRight.init(this._level, 1, null, null);
-        this.chainRight.getStartX = () -> this.get_chainRightStartPointX();
+        this.chainRight.getStartX = () -> this.chainRightStartPointX;
         this.chainRight.getStartY = () -> this.get_chainRightStartPointY();
-        this.chainRight.getEndX = () -> this.get_chainRightEndPointX();
-        this.chainRight.getEndY = () -> this.get_chainRightEndPointY();
+        this.chainRight.getEndX = () -> this.chainRightEndPointX;
+        this.chainRight.getEndY = () -> this.chainRightEndPointY;
         var hSprite: HSprite = Assets.gameElements.h_get("gear", 0, 0.5, 0.5, __dcNs, __dcNp);
         this.gearLeft = hSprite;
         var hSprite2: HSprite = Assets.gameElements.h_get("gear", 0, 0.5, 0.5, __dcNs, __dcNp);
@@ -418,7 +426,7 @@ class Pulley extends en.LevelTrap {
         return false;
     }, true, 0.6, null);
             this._level.lAudio.playEventAt(hxd.Res.sfx.inter.pulley_gear, this.getFootX(), this.getCenterY(), null, null, null);
-            var heroXOnRope: Float = (this.directionPlacement == 1 ? this.get_chainLeftEndPointX() - 10.0 : this.get_chainRightEndPointX() - 10.0);
+            var heroXOnRope: Float = (this.directionPlacement == 1 ? this.chainLeftEndPointX - 10.0 : this.chainRightEndPointX - 10.0);
             this.heroXOnRope = heroXOnRope;
             pr.Game.ME.hero.setPosPixel(this.heroXOnRope, cy * 24);
             var hero: en.Hero = pr.Game.ME.hero;
@@ -440,7 +448,7 @@ class Pulley extends en.LevelTrap {
         this.triggerPlate.active = false;
         if (fromHero) {
             this._level.lAudio.playEvent(hxd.Res.sfx.env.lighthouse_rope, null, null, null);
-            var heroXOnRope: Float = (this.directionPlacement == 1 ? this.get_chainLeftEndPointX() - 10.0 : this.get_chainRightEndPointX() - 10.0);
+            var heroXOnRope: Float = (this.directionPlacement == 1 ? this.chainLeftEndPointX - 10.0 : this.chainRightEndPointX - 10.0);
             this.heroXOnRope = heroXOnRope;
             pr.Game.ME.hero.setPosPixel(this.heroXOnRope, pr.Game.ME.hero.getCenterY());
             pr.Game.ME.hero.lockControlsS(0.8);
@@ -684,9 +692,9 @@ class Pulley extends en.LevelTrap {
         }
         if (flag9 && pr.Game.ME.hero.collisionMode != CollisionMode.Ladder) {
             if (this.directionPlacement == 1) {
-                this.trigger(Math.ceil(this.get_chainLeftStartPointX() / 24.0 - 1.0), pr.Game.ME.hero.cy);
+                this.trigger(Math.ceil(this.chainLeftStartPointX / 24.0 - 1.0), pr.Game.ME.hero.cy);
             } else {
-                this.trigger(Math.ceil(this.get_chainRightStartPointX() / 24.0 - 1.0), pr.Game.ME.hero.cy);
+                this.trigger(Math.ceil(this.chainRightStartPointX / 24.0 - 1.0), pr.Game.ME.hero.cy);
             }
             this.trigger_execute(true, this.triggerPlate.cx, pr.Game.ME.hero.cy);
         }
@@ -837,7 +845,7 @@ class Pulley extends en.LevelTrap {
                     value = gearLeftX - gearLeft2.rawTile.width / 2.0 + 4.0;
                 }
                 var x: Float = value;
-                ball2.setPosPixel(x, ((this.directionPlacement == 1 ? this.get_chainRightStartPointY() + this.startWeightChainLenght * 24.0 : this.get_chainLeftStartPointY() + this.startWeightChainLenght * 24.0)) + this.ball.hei);
+                ball2.setPosPixel(x, ((this.directionPlacement == 1 ? this.get_chainRightStartPointY() + this.startWeightChainLenght * 24.0 : this.chainLeftStartPointY + this.startWeightChainLenght * 24.0)) + this.ball.hei);
             } else {
                 var ball3: en.SuspendedWeight = this.ball;
                 var value3: Float;
@@ -929,7 +937,7 @@ class Pulley extends en.LevelTrap {
                     value3 = gearLeftX2 - gearLeft3.rawTile.width / 2.0 + 4.0;
                 }
                 var x: Float = value3;
-                ball3.setPosPixel(x, ((this.directionPlacement == 1 ? this.get_chainRightStartPointY() + this.startWeightChainLenght * 24.0 : this.get_chainLeftStartPointY() + this.startWeightChainLenght * 24.0)) + this.ball.hei);
+                ball3.setPosPixel(x, ((this.directionPlacement == 1 ? this.get_chainRightStartPointY() + this.startWeightChainLenght * 24.0 : this.chainLeftStartPointY + this.startWeightChainLenght * 24.0)) + this.ball.hei);
             }
         }
         var gearLeft4: HSprite = this.gearLeft;
@@ -969,10 +977,10 @@ class Pulley extends en.LevelTrap {
         super.onOutOfGameChange();
         var isVisible: Bool = !this.isOutOfGame && this.visible;
         if (this.wood != null) {
-            this.wood.set_visible(isVisible);
+            this.wood.visible = isVisible;
         }
-        this.gearLeft.set_visible(isVisible);
-        this.gearRight.set_visible(isVisible);
+        this.gearLeft.visible = isVisible;
+        this.gearRight.visible = isVisible;
         this.chainLeft.setVisible(isVisible);
         this.chainRight.setVisible(isVisible);
     }
@@ -1006,7 +1014,7 @@ class Pulley extends en.LevelTrap {
                 var heroDy: Float = pr.Game.ME.hero.dy;
                 pr.Game.ME.hero.dy = -1.3 + heroDy / 6.0;
                 pr.Game.ME.hero.collisionMode = CollisionMode.Normal;
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
                 this.endHeroPull = true;
                 if (pr.Game.ME.hero.cd != null) {
                     pr.Game.ME.hero.cd.unset("jumpLock");
@@ -1021,8 +1029,8 @@ class Pulley extends en.LevelTrap {
             }
         }
         if (this.triggeredFromHero) {
-            this.heightChainLeft = this.get_chainLeftEndPointY() - this.get_chainLeftStartPointY();
-            this.heightChainRight = this.get_chainRightEndPointY() - this.get_chainRightStartPointY();
+            this.heightChainLeft = this.chainLeftEndPointY - this.chainLeftStartPointY;
+            this.heightChainRight = this.chainRightEndPointY - this.get_chainRightStartPointY();
         } else {
             var oldHeightChainRight: Float = this.heightChainRight;
             var oldHeightChainLeft: Float = this.heightChainLeft;

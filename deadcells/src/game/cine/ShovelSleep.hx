@@ -33,12 +33,12 @@ class ShovelSleep extends GameCinematic {
                 this.cm.signal("continue");
             });
             end("continue");
-            hero.spr.get_anim().play("sit", null, null).stopOnLastFrame().onEnd(() -> this.cm.signal("next"));
+            hero.spr.anim.play("sit", null, null).stopOnLastFrame().onEnd(() -> this.cm.signal("next"));
             end("next");
             500;
             hero._level.scroller.croppingStep = 10.0;
             hero._level.scroller.croppingWidthFactor = 1.5;
-            hero.spr.get_anim().play("sitSleep", null, null).setSpeed(0.4).stopOnLastFrame();
+            hero.spr.anim.play("sitSleep", null, null).setSpeed(0.4).stopOnLastFrame();
             hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
             pr.Game.ME.hud.hide(null);
             hero.closeSay();
@@ -51,7 +51,7 @@ class ShovelSleep extends GameCinematic {
             campFire.spr.set(null, "SKR_ash");
             campFire.spr.setCenterRatio(0.75, 1.0);
             tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "KingScepter", campFire.cx + 2, campFire.cy);
-            hero.spr.get_anim().stopWithStateAnims();
+            hero.spr.anim.stopWithStateAnims();
             hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
             900;
             this.tw.createMs(hero._level.scroller.croppingRatio, 0.0, 2000);

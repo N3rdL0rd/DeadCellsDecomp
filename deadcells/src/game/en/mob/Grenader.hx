@@ -30,8 +30,8 @@ class Grenader extends en.Mob {
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -76,7 +76,7 @@ class Grenader extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, cast 2, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, cast 2, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -128,9 +128,9 @@ class Grenader extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 
     public override function initSkills(): Void {
@@ -184,7 +184,7 @@ class Grenader extends en.Mob {
         var tPoint_cx = tPoint_cx2;
         var tPoint_cy = tPoint_cy2;
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoad", null, null).loop(null);
+        this.spr.anim.play("atkLoad", null, null).loop(null);
         tLocked = false;
         var aTargetCy: Int = this.aTarget.cy;
         var rtCellX2: Array<Int> = tPoint_cx;
@@ -210,7 +210,7 @@ class Grenader extends en.Mob {
         return;
     };
         atk.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play("atk", null, null);
+            this.spr.anim.play("atk", null, null);
             atk.playReleaseSfx(null, null);
         };
         atk.dynOnExecute = (this_) -> {
@@ -237,7 +237,7 @@ class Grenader extends en.Mob {
         s.setTimers(inf2.charge, inf2.coolDown, null);
         s.useSoundsFromMob(inf2);
         s.dynOnChargeStart = () -> {
-        var play: AnimManager = this.spr.get_anim().play("backDash", null, null);
+        var play: AnimManager = this.spr.anim.play("backDash", null, null);
         if (!play.destroyed && play.stack.length > 0) {
             var rtCellX3: AnimInstance = play.stack[play.stack.length - 1];
             rtCellX3.speed = cast(inf2.props.speed, Float);
@@ -248,7 +248,7 @@ class Grenader extends en.Mob {
         var n: Int;
         var cdInst: tool.Cooldown.ToolCdInst;
         s.playReleaseSfx(null, null);
-        var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
+        var mvWalk: tool.mv.MobWalk = this.mvWalk;
         var aTarget: Entity = this.aTarget;
         mvWalk.hJump(-(aTarget == null ? this.dir : (this.getFootX() > aTarget.getFootX() ? -1 : 1)) * cast(inf2.props.distance, Float), 0.5, 0.75, false);
         this.cd.setF("smokeLand", 2.0 * this.cd.baseFps, false);

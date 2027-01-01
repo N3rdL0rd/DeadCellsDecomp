@@ -71,6 +71,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         this.bossRushModifiers = { enabled: false, modifiersEnabled: true };
     }
 
+    public var inBossFight(get, never): Bool;
     public function get_inBossFight(): Bool {
         if (!this.inFirstBossFight && !this.inSecondBossFight) {
             return this.inThirdBossFight;
@@ -152,7 +153,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         this.setDotsResistance(false);
         this.cd.setF("tpInsideRoom", 99999.0 * this.cd.baseFps, false);
         this.tpAwayFromHeroBool = false;
-        this.spr.get_anim().play("jumpLoad", null, null).stopOnLastFrame();
+        this.spr.anim.play("jumpLoad", null, null).stopOnLastFrame();
         if (!this.cd.has("tpInsideBossRoom")) {
             this.cd.setF("tpInsideBossRoom", delay * this.cd.baseFps, false);
         }
@@ -588,7 +589,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public function findTPSpotBehindHero(closeCombatServant: Bool = false): Bool {
-        if (this.aTarget == null || this.aTarget.get_pf() == null) {
+        if (this.aTarget == null || this.aTarget.pf == null) {
         if (this.aTarget != null && this.inBossRoom()) {
             var levelMap: LevelMap = this.getLevelMap();
             var targetGroundCaseY: Int = levelMap.getGroundY(this.aTarget.cx, this.aTarget.cy);
@@ -606,7 +607,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             return false;
         }
             var pfCells: Array<Int> = ([] : Array<Int>);
-            var pf: Platform = this.aTarget.get_pf();
+            var pf: Platform = this.aTarget.pf;
             var x: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (true) {
                 if (!x.hasNext()) {
@@ -614,11 +615,11 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 }
                 var x: Int = x.next();
                 var levelMap2: LevelMap = this.getLevelMap();
-                var belowWalkY: Int = this.aTarget.get_pf().walkY + 1;
+                var belowWalkY: Int = this.aTarget.pf.walkY + 1;
                 var flag: Bool;
                 if (levelMap2.hasColl(x, belowWalkY)) {
                     var levelMap3: LevelMap = this.getLevelMap();
-                    var walkY3: Int = this.aTarget.get_pf().walkY;
+                    var walkY3: Int = this.aTarget.pf.walkY;
                     flag = !(levelMap3.hasColl(x, walkY3));
                 } else {
                     flag = false;
@@ -626,7 +627,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 var flag2: Bool;
                 if (flag) {
                     var levelMap4: LevelMap = this.getLevelMap();
-                    var cellIdx: Int = x + (this.aTarget.get_pf().walkY + 1) * levelMap4.wid;
+                    var cellIdx: Int = x + (this.aTarget.pf.walkY + 1) * levelMap4.wid;
                     var flag3: Bool;
                     if (cellIdx >= levelMap4.fastSpots.length) {
                         flag3 = false;
@@ -665,12 +666,12 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             for (i in 0...(dh.elementsCount)) {
                 if (!dh.all[i].out && (function(x: Int): Bool {
         var levelMap5: LevelMap = this.getLevelMap();
-        var room: Room = levelMap5.getRoomAt(x, this.aTarget.get_pf().walkY);
+        var room: Room = levelMap5.getRoomAt(x, this.aTarget.pf.walkY);
         if (room != null && room.hasMarker("CustomEntity", "noChaseBelow")) {
                 for (marker in (cast room.getMarkerRects("CustomEntity", "noChaseBelow") : Array<tool.CRect>)) {
                 var flag4: Bool;
                 if (marker != null) {
-                    var walkY2: Int = this.aTarget.get_pf().walkY;
+                    var walkY2: Int = this.aTarget.pf.walkY;
                     flag4 = x >= marker.cx && marker.cx + marker.wid - 1 >= x && walkY2 >= marker.cy && marker.cy + marker.hei - 1 >= walkY2;
                 } else {
                     flag4 = false;
@@ -703,7 +704,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 return false;
             }
             var teleportTo3: tool.CPoint = this.teleportTo;
-            var walkY4: Int = this.aTarget.get_pf().walkY;
+            var walkY4: Int = this.aTarget.pf.walkY;
             teleportTo3.cx = cast(x2, Int);
             teleportTo3.cy = walkY4;
             return true;
@@ -722,7 +723,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
 
     public function delayedDrinkPotion(): Void {
         this.setAffectS(5, 2.5);
-        this.spr.get_anim().play("drink", null, null).stopOnLastFrame();
+        this.spr.anim.play("drink", null, null).stopOnLastFrame();
         super.cleanDOT();
         this.delayer.addS(null, function() {
         var powerHeal: pow.Heal = new pow.Heal(this, this.maxLife - this.life, cast 3, null);
@@ -1136,9 +1137,9 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             super.removeAllAffects(8);
             this.tpAwayFromHeroBool = true;
             super.interruptSkills();
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
             if (!this.onWall && !this.spinning && !this.dashPhase) {
-                this.spr.get_anim().play("jumpLoad", null, null).stopOnLastFrame();
+                this.spr.anim.play("jumpLoad", null, null).stopOnLastFrame();
             }
             this.endBossFightBool = _endBossFight;
             if (!_endBossFight) {
@@ -1190,7 +1191,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         this.move.stop();
         super.interruptSkills();
         this.cd.setF("fleeDuringChase", 1.25 * this.cd.baseFps, false);
-        this.spr.get_anim().play("rise", null, null).reverse().stopOnLastFrame().setSpeed(0.6);
+        this.spr.anim.play("rise", null, null).reverse().stopOnLastFrame().setSpeed(0.6);
         this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_b_charge4, cast 1, null, null);
         this._level.fx.servantChaseDefeat(this);
     }
@@ -1225,7 +1226,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     flag = false;
                 }
                 if (flag) {
-                    s.amazon.spr.get_anim().play("rage", null, null);
+                    s.amazon.spr.anim.play("rage", null, null);
                 }
                 if (this._level.game.bossRush.getDifficulty() == tool.bossRush.BossRushModeDifficulty.Hard) {
                     s.amazon.bossRushModifiers.modifiersEnabled = true;

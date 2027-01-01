@@ -228,9 +228,9 @@ class HookChainTimeKeeper extends Process {
         this.dy = 20.0 * Math.sin(ang);
         this.cd.setF("extending", 0.5 * this.cd.baseFps, true, null);
         this.isBack = false;
-        this.grappling.set_visible(true);
+        this.grappling.visible = true;
         for (p in this.parts) {
-            p.set_visible(true);
+            p.visible = true;
         }
         var e: Event = this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_hookshot, this.owner.getFootX(), this.owner.getCenterY(), null, null, null);
         e.holdWhile(this.isExtending, false, 0.1, null);
@@ -324,9 +324,9 @@ class HookChainTimeKeeper extends Process {
             this.wx = this.owner.shootXHook();
             this.wy = this.owner.shootYHook();
             this.hooked = null;
-            this.grappling.set_visible(false);
+            this.grappling.visible = false;
             for (p in this.parts) {
-                p.set_visible(false);
+                p.visible = false;
             }
             return;
         }

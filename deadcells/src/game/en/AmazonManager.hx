@@ -99,10 +99,12 @@ class AmazonManager extends Entity {
         this.colLayer = 0;
     }
 
+    public var currentTimeInBossRoom(get, never): Float;
     public function get_currentTimeInBossRoom(): Float {
         return this.timeInBossRoom[this.phase];
     }
 
+    public var allAmazonsDefeated(get, never): Bool;
     public function get_allAmazonsDefeated(): Bool {
         var amazonTactic: en.mob.AmazonTactic;
         var amazonBrutal: en.mob.AmazonBrutal;
@@ -325,7 +327,7 @@ class AmazonManager extends Entity {
         this.checkActiveAmazon();
         this.updateCurrentRoom();
         this.noChase = false;
-        if (this.get_allAmazonsDefeated() && !this.openedDoors) {
+        if (this.allAmazonsDefeated && !this.openedDoors) {
             tool.log.LogUtils.logInformation("Killed all amazons", cast { fileName: "src/en/AmazonManager.hx", lineNumber: 328, className: "en.AmazonManager", methodName: "fixedUpdate" });
             this.openedDoors = true;
             this._level.viewport.tweenZoom(1.0, 500.0);
@@ -843,7 +845,7 @@ class AmazonManager extends Entity {
                 }
             }
             this.currentFireSpeed = 0.0;
-            if (this.fireScroll && this.currentHeroRoom != null && !this.get_allAmazonsDefeated()) {
+            if (this.fireScroll && this.currentHeroRoom != null && !this.allAmazonsDefeated) {
                 if (!this.playerQuitedLastBossFight && this.currentHeroRoom.rType != "Boss") {
                     flag4 = this._level.game.hero.getFootY() < this.heroYOnBossRoomStart;
                 } else {
@@ -855,7 +857,7 @@ class AmazonManager extends Entity {
                 }
                 var fireBeforeBossLimit: Float = this.getFireStopBeforeBossSpotY();
                 if ((this.amazonSurvival == null || this.amazonSurvival.didIntroduce) && (this.currentHeroRoom.rType != "Boss" || this.playerQuitedLastBossFight)) {
-                    if((this.activeAmazon.length==0||!this.activeAmazon[0].amazon.get_inBossFight()) && (!this._level.game.hasCinematic() || this.currentHeroRoom.tplName == "LH_Entrance") && fireBeforeBossLimit < this.fireTargetY){
+                    if((this.activeAmazon.length==0||!this.activeAmazon[0].amazon.inBossFight) && (!this._level.game.hasCinematic() || this.currentHeroRoom.tplName == "LH_Entrance") && fireBeforeBossLimit < this.fireTargetY){
                         var minFireSpeed = 1.2;
                         var maxFireSpeed = 2.8;
                         var minFireSpeedDistance = 120;
@@ -915,7 +917,7 @@ class AmazonManager extends Entity {
                     }
                 }
             }}
-        if(this.currentHeroRoom!=null&&this.activeAmazon.length>0&&this.activeAmazon[0].amazon.inBossRoom()&&this.activeAmazon[0].amazon.get_inBossFight() && !this.noChase && !this._level.game.hasCinematic() && this.currentHeroRoom.rType == "Boss") {
+        if(this.currentHeroRoom!=null&&this.activeAmazon.length>0&&this.activeAmazon[0].amazon.inBossRoom()&&this.activeAmazon[0].amazon.inBossFight && !this.noChase && !this._level.game.hasCinematic() && this.currentHeroRoom.rType == "Boss") {
             var bossLifebar3: LifeBar = HUD.ME.bossLifebar;
             var oldStateLife: Float = bossLifebar3.oldState.life;
             var bossLifebar2=HUD.ME.bossLifebar;
@@ -971,7 +973,7 @@ class AmazonManager extends Entity {
         var minVolumeDist: Int = 288;
         var maxVolumeDist: Int = 576;
         var value: Float = (maxVolumeDist - dist) / (maxVolumeDist - minVolumeDist);
-        this.fireAmbientChannel.set_volume((value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value)));
+        this.fireAmbientChannel.volume = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
     }
 
     public function activateDeactivateAmazonsBossRoom(): Void {
@@ -1262,7 +1264,7 @@ class AmazonManager extends Entity {
     }
 
     public function checkSanicAchievement(): Void {
-        if (this.get_allAmazonsDefeated()) {
+        if (this.allAmazonsDefeated) {
             this.sanicAchievementChecked = true;
             var finalTime: Float = this._level.game.data.gameTimeS - this.gameTimeAtStartS;
             this.shouldDropSanicBlueprint = finalTime <= cast(Data.truelle.byId.get("BlueErinaceusAchievement").value0, Float);

@@ -70,7 +70,7 @@ class WorkshopManager {
     public function listItems(): Void {
         Sys.print("Loading items...");
         var q: Query = Query.userList(this.user, 0, 0, 1, this.appId, this.appId, 1);
-        q.set_returnKeyValueTags(true);
+        q.returnKeyValueTags = true;
         q.send((success: Bool) -> {
             if (!success) {
                 Sys.println("Error!");

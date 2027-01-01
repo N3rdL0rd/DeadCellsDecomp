@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.misc.Tweenie.TType;
@@ -44,38 +45,38 @@ class ModalPopUp extends Process {
         this.texts = ([] : Array<Text>);
         this.icons = ([] : Array<h2d.Bitmap>);
         this.fb = FlowBox.createBoxValidationWithBiomeParam(this.root, cast 16, cast 20);
-        this.fb.set_isVertical(true);
-        this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.fb.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        this.fb.isVertical = true;
+        this.fb.horizontalAlign = h2d.Flow.FlowAlign.Middle;
+        this.fb.verticalAlign = h2d.Flow.FlowAlign.Middle;
         this.flowControl = new h2d.Flow(null);
-        this.flowControl.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        this.flowControl.verticalAlign = h2d.Flow.FlowAlign.Middle;
         this.controlIcon = new ControlLabel([14], Lang.t._("Continuer"), null, null, null, null);
         this.flowControl.addChild(this.controlIcon);
         this.flowControl.onBeforeReflow = function() {
         this.controlIcon.reflow();
-        this.flowControl.set_horizontalSpacing(Std.int(this.get_pixelScale() * 4.0));
+        this.flowControl.horizontalSpacing = Std.int(this.pixelScale * 4.0);
     };
         this.flowControl.onAfterReflow = function() {
         var arg0FlowControl: h2d.Flow = this.flowControl;
-        var x: Float = this.fb.x + (this.fb.get_outerWidth() - this.flowControl.get_outerWidth() >> 1);
+        var x: Float = this.fb.x + (this.fb.outerWidth - this.flowControl.outerWidth >> 1);
         var arg0Fb: FlowBox = this.fb;
         var box: UIBox = arg0Fb.box;
-        var value: Float = box.padV * box.get_pixelScale();
+        var value: Float = box.padV * box.pixelScale;
         var value2: Float = arg0Fb.y - Std.int(value);
         var fbBox: UIBox = this.fb.box;
-        var y: Float = value2 + (fbBox.hei + Std.int(fbBox.padV * fbBox.get_pixelScale()) * 2) - this.flowControl.get_outerHeight() - Std.int(this.get_pixelScale() * 4.0);
+        var y: Float = value2 + (fbBox.hei + Std.int(fbBox.padV * fbBox.pixelScale) * 2) - this.flowControl.outerHeight - Std.int(this.pixelScale * 4.0);
         arg0FlowControl.x = x;
         arg0FlowControl.y = y;
     };
         this.root.addChildAt(this.flowControl, 2);
         this.onResize();
-        this.root.set_visible(false);
+        this.root.visible = false;
     }
 
     public function text(str: String, col: Null<Int> = 16777215, big: Bool = false): Void {
         var tf: Text = new Text(this.fb, big, null);
-        tf.set_textColor(cast(col, Int));
-        tf.set_text(str);
+        tf.textColor = cast(col, Int);
+        tf.text = str;
         this.texts.push(tf);
         this.onResize();
     }
@@ -120,26 +121,26 @@ class ModalPopUp extends Process {
             t.onResize();
         }
         for (i in this.icons) {
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             i.scaleX = pixelScale;
             i.scaleY = pixelScale;
         }
-        this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 10.0));
+        this.fb.verticalSpacing = Std.int(this.pixelScale * 10.0);
         var fb2: FlowBox = this.fb;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        fb2.set_maxWidth(Std.int(customStageWidth * 0.5));
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        fb2.maxWidth = Std.int(customStageWidth * 0.5);
         var fb3: FlowBox = this.fb;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        fb3.set_minHeight(Std.int(customStageHeight * 0.4));
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        fb3.minHeight = Std.int(customStageHeight * 0.4);
         this.fb.reflow();
         var fb4: FlowBox = this.fb;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var value: Float = customStageWidth2 - this.fb.get_outerWidth();
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var value: Float = customStageWidth2 - this.fb.outerWidth;
         var x: Int = Std.int(value) >> 1;
         fb4.x = x;
         var fb5: FlowBox = this.fb;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var value2: Float = customStageHeight2 - this.fb.get_outerHeight();
+        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var value2: Float = customStageHeight2 - this.fb.outerHeight;
         var y: Int = Std.int(value2) >> 1;
         fb5.y = y;
         this.flowControl.reflow();
@@ -151,10 +152,10 @@ class ModalPopUp extends Process {
             return;
         }
         if (!this.root.visible) {
-            this.root.set_visible(true);
-            this.tw.createMs(this.root.y, (((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) : Int) : Float)>this.root.y, TType.TElasticEnd, 200.0);
+            this.root.visible = true;
+            this.tw.createMs(this.root.y, (((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) : Int) : Float)>this.root.y, TType.TElasticEnd, 200.0);
         }
-        if (!this.cd.has("lock") && (this.controller.isPressed(14) || this.controller.isPressed(16))) {
+        if (!this.cd.has("lock") && (this.controller.isPressed(GameAction.VALIDATE) || this.controller.isPressed(GameAction.CANCEL))) {
             this.close();
         }
     }

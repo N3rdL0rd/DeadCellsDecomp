@@ -89,12 +89,12 @@ class TriggeredDoor extends en.inter.Door {
         super.onDie();
         var face: HSprite = this.face;
                 face.set(null, "collectorDoorBroken");
-        this.side.set_visible(false);
+        this.side.visible = false;
     }
 
     public override function updateDoorSkin(): Void {
         super.updateDoorSkin();
-        this.side.set_visible(this.spr.visible && this.life > 0);
+        this.side.visible = this.spr.visible && this.life > 0;
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

@@ -60,14 +60,14 @@ class Lancer extends en.Mob {
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
             if (this.isOnGround()) {
                 return false;
             }
             return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
         });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, null, function(): Bool {
             var flag: Bool = this.isOnGround();
             var tooFar: Bool = flag && (this.dx < 0.0 ? -this.dx : this.dx) >= 0.03;
             if (tooFar && !this.isUnconscious() && !this.moveBlocked()) {
@@ -75,25 +75,25 @@ class Lancer extends en.Mob {
             }
             return false;
         });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("idle", "atkLoad", "idleAtkLoad", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "atkUpLoad", "idleAtkUpLoad", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "atkBotLoad", "idleAtkBotLoad", null, null, null);
-        this.spr.get_anim().registerTransition("atk", "idle", "atkIdle", null, null, null);
-        this.spr.get_anim().registerTransition("atkUp", "idle", "atkUpIdle", null, null, null);
-        this.spr.get_anim().registerTransition("atkBot", "idle", "atkBotIdle", null, null, null);
-        this.spr.get_anim().registerTransition("walk", "atkLoad", "idleAtkLoad", null, null, null);
-        this.spr.get_anim().registerTransition("walk", "atkUpLoad", "idleAtkUpLoad", null, null, null);
-        this.spr.get_anim().registerTransition("walk", "atkBotLoad", "idleAtkBotLoad", null, null, null);
-        this.spr.get_anim().registerTransition("atk", "walk", "atkIdle", null, null, null);
-        this.spr.get_anim().registerTransition("atkUp", "walk", "atkUpIdle", null, null, null);
-        this.spr.get_anim().registerTransition("atkBot", "walk", "atkBotIdle", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("idle", "atkLoad", "idleAtkLoad", null, null, null);
+        this.spr.anim.registerTransition("idle", "atkUpLoad", "idleAtkUpLoad", null, null, null);
+        this.spr.anim.registerTransition("idle", "atkBotLoad", "idleAtkBotLoad", null, null, null);
+        this.spr.anim.registerTransition("atk", "idle", "atkIdle", null, null, null);
+        this.spr.anim.registerTransition("atkUp", "idle", "atkUpIdle", null, null, null);
+        this.spr.anim.registerTransition("atkBot", "idle", "atkBotIdle", null, null, null);
+        this.spr.anim.registerTransition("walk", "atkLoad", "idleAtkLoad", null, null, null);
+        this.spr.anim.registerTransition("walk", "atkUpLoad", "idleAtkUpLoad", null, null, null);
+        this.spr.anim.registerTransition("walk", "atkBotLoad", "idleAtkBotLoad", null, null, null);
+        this.spr.anim.registerTransition("atk", "walk", "atkIdle", null, null, null);
+        this.spr.anim.registerTransition("atkUp", "walk", "atkUpIdle", null, null, null);
+        this.spr.anim.registerTransition("atkBot", "walk", "atkBotIdle", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function initSkills(): Void {
@@ -111,7 +111,7 @@ class Lancer extends en.Mob {
         atk.hitFrame = r.hitFrame * 2;
         atk.useSoundsFromMob(r);
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoad", null, null).loop(null);
+        this.spr.anim.play("atkLoad", null, null).loop(null);
         atk.playChargeSfx(null, null);
         announced = false;
         return;
@@ -128,7 +128,7 @@ class Lancer extends en.Mob {
             }
         };
         atk.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play("atk", null, null);
+            this.spr.anim.play("atk", null, null);
             var fx2: Fx = this._level.fx;
             var cellX: Float = this.cx + this.xr;
             var cellY: Float = this.cy + this.yr;
@@ -144,15 +144,15 @@ class Lancer extends en.Mob {
                 var signBumpCCHor: Int = (bumpCCHor > 0.0 ? 1 : -1);
                 var value5: Float = 0.5 + (this.dx + this.bdx + (bumpCCHor < 0.0 ? -bumpCCHor : bumpCCHor)) * 5.0;
                 var absDiff: Float;
-                if (this.get_pf() == null) {
+                if (this.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var cellX: Float = this.cx + this.xr;
                     var left: Int;
                     if (signBumpCCHor == -1) {
-                        left = this.get_pf().left;
+                        left = this.pf.left;
                     } else {
-                        var pf: Platform = this.get_pf();
+                        var pf: Platform = this.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = cellX - left;
@@ -464,13 +464,13 @@ class Lancer extends en.Mob {
         atk1.hitFrame = inf.hitFrame * 2;
         atk1.useSoundsFromMob(inf);
         atk1.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoad", null, null).loop(null);
+        this.spr.anim.play("atkLoad", null, null).loop(null);
         atk1.playChargeSfx(null, null);
         return;
     };
         atk1.dynOnCharging = (r) -> {};
         atk1.dynOnAttackAnim = function() {
-        this.spr.get_anim().play("atk", null, null).setSpeed(2.0);
+        this.spr.anim.play("atk", null, null).setSpeed(2.0);
         this.atkFx = this._level.fx.playEnmAnimTop("lancerFxAtk", this.getFootX(), this.getFootY(), this.dir, cast 1, cast 2, null);
     };
         atk1.dynOnExecute = (r) -> {
@@ -507,15 +507,15 @@ class Lancer extends en.Mob {
             var signBumpCCHor: Int = (bumpCCHor > 0.0 ? 1 : -1);
             var value34: Float = 0.5 + (this.dx + this.bdx + (bumpCCHor < 0.0 ? -bumpCCHor : bumpCCHor)) * 5.0;
             var absDiff: Float;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 var left2: Int;
                 if (signBumpCCHor == -1) {
-                    left2 = this.get_pf().left;
+                    left2 = this.pf.left;
                 } else {
-                    pf = this.get_pf();
+                    pf = this.pf;
                     left2 = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = cellX - left2;
@@ -755,7 +755,7 @@ class Lancer extends en.Mob {
         atk2.hitFrame = inf2.hitFrame * 2;
         atk2.useSoundsFromMob(inf2);
         atk2.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoad", null, null).loop(null);
+        this.spr.anim.play("atkLoad", null, null).loop(null);
         atk2.playChargeSfx(null, null);
         if (this.aTarget != null) {
             this.lookAt(this.aTarget);
@@ -764,7 +764,7 @@ class Lancer extends en.Mob {
     };
         atk2.dynOnCharging = (r) -> {};
         atk2.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play("atk", null, null);
+        this.spr.anim.play("atk", null, null);
         var fx2: Fx = this._level.fx;
         var cellX: Float = this.cx + this.xr;
         var cellY: Float = this.cy + this.yr;
@@ -822,15 +822,15 @@ class Lancer extends en.Mob {
             var signBumpCCHor: Int = (bumpCCHor > 0.0 ? 1 : -1);
             var value37: Float = 0.5 + (this.dx + this.bdx + (bumpCCHor < 0.0 ? -bumpCCHor : bumpCCHor)) * 5.0;
             var absDiff: Float;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 var left3: Int;
                 if (signBumpCCHor == -1) {
-                    left3 = this.get_pf().left;
+                    left3 = this.pf.left;
                 } else {
-                    pf = this.get_pf();
+                    pf = this.pf;
                     left3 = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = cellX - left3;
@@ -1145,7 +1145,7 @@ class Lancer extends en.Mob {
         atk3.hitFrame = inf3.hitFrame * 2;
         atk3.useSoundsFromMob(inf3);
         atk3.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkUpLoad", null, null).loop(null);
+        this.spr.anim.play("atkUpLoad", null, null).loop(null);
         atk3.playChargeSfx(null, null);
         announced4 = false;
         return;
@@ -1199,7 +1199,7 @@ class Lancer extends en.Mob {
         var dir: Int = this.dir;
         var castSpeed: Float = atk3.getCastSpeed();
         this.atkFx = fx2.playEnmAnim("lancerFxAtkUp", cellX * 24.0, cellY * 24.0, dir, cast 1, castSpeed, null);
-        this.spr.get_anim().play("atkUp", null, null);
+        this.spr.anim.play("atkUp", null, null);
         return;
     };
         atk3.dynOnChargeComplete = function(): Void { atk3.playReleaseSfx(null, null); };
@@ -1485,7 +1485,7 @@ class Lancer extends en.Mob {
         atk4.hitFrame = inf4.hitFrame * 2;
         atk4.useSoundsFromMob(inf4);
         atk4.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkBotLoad", null, null).loop(null);
+        this.spr.anim.play("atkBotLoad", null, null).loop(null);
         atk4.playChargeSfx(null, null);
         announced2 = false;
         return;
@@ -1539,7 +1539,7 @@ class Lancer extends en.Mob {
         var dir: Int = this.dir;
         var castSpeed: Float = atk4.getCastSpeed();
         this.atkFx = fx2.playEnmAnim("lancerFxAtkBot", cellX * 24.0, cellY * 24.0, dir, cast 1, castSpeed, null);
-        this.spr.get_anim().play("atkBot", null, null);
+        this.spr.anim.play("atkBot", null, null);
         return;
     };
         atk4.dynOnChargeComplete = function(): Void { atk4.playReleaseSfx(null, null); };
@@ -2729,7 +2729,7 @@ class Lancer extends en.Mob {
                 } else {
                     flag9 = false;
                 }
-                if (flag9 && o2.canBeHitBy(this) && o2.canBeDetected() && o2.get_pf() != null && o2.get_pf() != super.get_pf()) {
+                if (flag9 && o2.canBeHitBy(this) && o2.canBeDetected() && o2.pf != null && o2.pf != super.get_pf()) {
                     var oldSkill4: OldSkill = super.getOldSkill("ccTop");
                     oldSkill4.prepare(null);
                     break;
@@ -3166,7 +3166,7 @@ class Lancer extends en.Mob {
                 } else {
                     flag15 = false;
                 }
-                if (flag15 && o2.canBeHitBy(this) && o2.canBeDetected() && o2.get_pf() != null && o2.get_pf() != super.get_pf()) {
+                if (flag15 && o2.canBeHitBy(this) && o2.canBeDetected() && o2.pf != null && o2.pf != super.get_pf()) {
                     var oldSkill6: OldSkill = super.getOldSkill("ccBot");
                     oldSkill6.prepare(null);
                     break;

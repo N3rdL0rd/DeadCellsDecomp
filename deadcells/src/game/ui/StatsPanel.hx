@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import achievements.EAchievement;
 import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
@@ -47,10 +48,10 @@ class StatsPanel extends Process {
         this.controller = Boot.ME.controller.createAccess("StatsPanel", true);
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 5, cast 7);
         this.root.addChildAt(this.fb, 0);
-        this.fb.set_isVertical(true);
-        this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.fb.isVertical = true;
+        this.fb.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.title = Assets.makeText(Lang.t._("PROGRESSION"), null, true, this.fb);
-        this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.title.textAlign = h2d.Text.Align.MultilineCenter;
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fb);
         this.line = hSprite;
         this.line.alpha = 0.2;
@@ -59,49 +60,49 @@ class StatsPanel extends Process {
         cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }];
         super.createControlLabel(controls);
         this.fStats = new h2d.Flow(this.fb);
-        this.fStats.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+        this.fStats.verticalAlign = h2d.Flow.FlowAlign.Top;
         var hSprite3: HSprite = Assets.ui.h_get("selectLeftRight", 0, 0, 0.5, this.fStats);
         this.selection = hSprite3;
-        this.fStats.getProperties(this.selection).set_isAbsolute(true);
+        this.fStats.getProperties(this.selection).isAbsolute = true;
         var fCategory: h2d.Flow = new h2d.Flow(this.fStats);
-        fCategory.set_isVertical(true);
+        fCategory.isVertical = true;
         fCategory.onBeforeReflow = () -> {
             var n2: Int = Std.int(cast(this.fStats.minWidth, Int) * 0.35);
-            var maxWidth: Null<Int> = fCategory.set_maxWidth(n2);
-            fCategory.set_minWidth(maxWidth);
+            var maxWidth: Null<Int> = fCategory.maxWidth = n2;
+            fCategory.minWidth = maxWidth;
             var customStageHeight: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
                 customStageHeight = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
             } else {
-                customStageHeight = hxd.Window.getInstance().get_height();
+                customStageHeight = hxd.Window.getInstance().height;
             }
             var centerFactorX: Float = customStageHeight * 0.7;
             var centerFactorY: Int = Std.int(centerFactorX);
-            var maxHeight: Null<Int> = fCategory.set_maxHeight(centerFactorY);
-            fCategory.set_minHeight(maxHeight);
-            var n3: Int = Std.int(this.get_pixelScale() * 5.0);
-            fCategory.set_paddingLeft(n3);
-            fCategory.set_paddingRight(n3);
-            fCategory.set_verticalSpacing(((Std.int(this.get_pixelScale() * 3.0)) : Int));
+            var maxHeight: Null<Int> = fCategory.maxHeight = centerFactorY;
+            fCategory.minHeight = maxHeight;
+            var n3: Int = Std.int(this.pixelScale * 5.0);
+            fCategory.paddingLeft = n3;
+            fCategory.paddingRight = n3;
+            fCategory.verticalSpacing = ((Std.int(this.pixelScale * 3.0)) : Int);
             fCategory.removeChildren();
             this.stats = ([] : Array<Text>);
             this.stats.push(Assets.makeText(Lang.t._("Améliorations"), null, true, fCategory));
-            var n4: Int = Std.int(this.get_pixelScale() * 10.0);
+            var n4: Int = Std.int(this.pixelScale * 10.0);
             fCategory.addSpacing(n4);
             this.stats.push(Assets.makeText(Lang.t._("Armes"), null, true, fCategory));
             this.stats.push(Assets.makeText(Lang.t._("Compétences"), null, true, fCategory));
             this.stats.push(Assets.makeText(Lang.t._("Mutations"), null, true, fCategory));
-            fCategory.addSpacing(((Std.int(this.get_pixelScale() * 10.0)) : Int));
+            fCategory.addSpacing(((Std.int(this.pixelScale * 10.0)) : Int));
             this.stats.push(Assets.makeText(Lang.t._("Général"), null, true, fCategory));
             this.stats.push(Assets.makeText(Lang.t._("Exploration"), null, true, fCategory));
             this.stats.push(Assets.makeText(Lang.t._("Biomes"), null, true, fCategory));
             this.stats.push(Assets.makeText(Lang.t._("Monstres"), null, true, fCategory));
             this.stats.push(Assets.makeText(Lang.t._("Morts"), null, true, fCategory));
-            fCategory.addSpacing(((Std.int(this.get_pixelScale() * 10.0)) : Int));
+            fCategory.addSpacing(((Std.int(this.pixelScale * 10.0)) : Int));
             this.stats.push(Assets.makeText(Lang.t._("Hauts faits"), null, true, fCategory));
             for (i in 0...this.stats.length) {
                 var s: Text = this.stats[i];
-                var inter: h2d.Interactive = new h2d.Interactive(cast(fCategory.minWidth, Int) / s.scaleX, s.get_textHeight(), s, null);
+                var inter: h2d.Interactive = new h2d.Interactive(cast(fCategory.minWidth, Int) / s.scaleX, s.textHeight, s, null);
                 inter.onMove = (e) -> this.select(i);
             }
             return;
@@ -120,7 +121,7 @@ class StatsPanel extends Process {
             var fn2: (Void -> Float);
             var fn3: ((Dynamic) -> Void);
             var customStageWidth: ((Float) -> Void);
-            var outerHeight: Int = this.fContent.get_outerHeight();
+            var outerHeight: Int = this.fContent.outerHeight;
             if (this.contentMask.height < outerHeight) {
                 var sprite: HSprite;
                 var box2: UIBox;
@@ -139,40 +140,40 @@ class StatsPanel extends Process {
                 var box3: UIBox;
                 var n6: Int;
                 var value7: Float;
-                if (e.wheelDelta > 0.0 && this.fContent.y > -this.fContent.get_outerHeight() + this.contentMask.height || e.wheelDelta < 1.0 && this.fContent.y < 0.0) {
+                if (e.wheelDelta > 0.0 && this.fContent.y > -this.fContent.outerHeight + this.contentMask.height || e.wheelDelta < 1.0 && this.fContent.y < 0.0) {
                     var slider = this.sliderScroller;
                     var top = this.boxScroller.y;
                     var box = this.boxScroller;
-                    var extent: Float = box.hei + Std.int(box.padV * box.get_pixelScale()) * 2;
-                    var position = top + extent * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height));
+                    var extent: Float = box.hei + Std.int(box.padV * box.pixelScale) * 2;
+                    var position = top + extent * -(this.fContent.y / (this.fContent.outerHeight - this.contentMask.height));
                     slider.y = position;
                     if (e.wheelDelta > 0.0) {
                         var f = this.fContent;
-                        var nextY = f.y - Std.int(this.get_pixelScale() * 20.0);
+                        var nextY = f.y - Std.int(this.pixelScale * 20.0);
                         f.y = nextY;
                     } else if (e.wheelDelta < 1.0) {
                         var f = this.fContent;
-                        var nextY = f.y + Std.int(this.get_pixelScale() * 20.0);
+                        var nextY = f.y + Std.int(this.pixelScale * 20.0);
                         f.y = nextY;
                     }
                     if (this.fContent.y > 0.0) {
                         var f = this.fContent;
                         f.y = 0.0;
                     }
-                    if (this.fContent.y < -this.fContent.get_outerHeight() + this.contentMask.height) {
+                    if (this.fContent.y < -this.fContent.outerHeight + this.contentMask.height) {
                         var f = this.fContent;
-                        var clampY: Float = -this.fContent.get_outerHeight() + this.contentMask.height;
+                        var clampY: Float = -this.fContent.outerHeight + this.contentMask.height;
                         f.y = clampY;
                     }
                     this.gt.alpha = (this.fContent.y < 0.0 ? 1.0 : 0.0);
-                    var fade: Float = this.fContent.y + this.fContent.get_outerHeight() > this.contentMask.height ? 1.0 : 0.0;
+                    var fade: Float = this.fContent.y + this.fContent.outerHeight > this.contentMask.height ? 1.0 : 0.0;
                     this.gb.alpha = fade;
                     var manager = this.tw;
                     var from = this.boxScroller.y;
                     var bounds = this.boxScroller;
                     var base = bounds.hei;
-                    var padding = bounds.padV * bounds.get_pixelScale();
-                    manager.createMs(this.sliderScroller.y, from + (base + Std.int(padding) * 2) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height)), 200.0);
+                    var padding = bounds.padV * bounds.pixelScale;
+                    manager.createMs(this.sliderScroller.y, from + (base + Std.int(padding) * 2) * -(this.fContent.y / (this.fContent.outerHeight - this.contentMask.height)), 200.0);
                 }
             }
         };
@@ -191,28 +192,28 @@ class StatsPanel extends Process {
         gt5.rotation = Math.PI / 2.0;
         this.gt.colorize(1383997);
         this.fContent = new h2d.Flow(this.contentMask);
-        this.fContent.set_isVertical(true);
+        this.fContent.isVertical = true;
         this.fContent.onBeforeReflow = () -> {
             this.contentMask.width = ((Std.int(cast(this.fStats.minWidth, Int) * 0.65)) : Int);
             var customStageHeight2: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
                 customStageHeight2 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
             } else {
-                customStageHeight2 = hxd.Window.getInstance().get_height();
+                customStageHeight2 = hxd.Window.getInstance().height;
             }
             var n3: Float = customStageHeight2 * 0.7;
             var extent = Std.int(n3);
             this.contentMask.height = extent;
             boxContent.onResize(this.contentMask.width, this.contentMask.height);
-            this.fContent.set_minWidth(this.fContent.set_maxWidth(this.contentMask.width - Std.int(this.get_pixelScale() * 30.0)));
-            this.fContent.set_padding(Std.int(this.get_pixelScale() * 3.0));
+            this.fContent.minWidth = this.fContent.maxWidth = this.contentMask.width - Std.int(this.pixelScale * 30.0);
+            this.fContent.padding = Std.int(this.pixelScale * 3.0);
             var fContent: h2d.Flow = this.fContent;
             var rpGuiKey = "st_spacingContent";
             var v02: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + rpGuiKey;
             }
-            fContent.set_verticalSpacing(Std.int(this.get_pixelScale() * cast(v02, Float)));
+            fContent.verticalSpacing = Std.int(this.pixelScale * cast(v02, Float));
             this.fContent.removeChildren();
             switch (((Type.enumIndex(Type.createEnumIndex(StatCat, this.curStatId, null))) : Int)) {
                 case 0:
@@ -283,10 +284,10 @@ class StatsPanel extends Process {
             gb3.rawTile.dy = iPoint.y;
             gb4.scaleY = contentMaskWidth / gb3.rawTile.height;
             var gb5: HSprite = this.gb;
-            var scaleX: Float = this.get_pixelScale() * 0.15;
+            var scaleX: Float = this.pixelScale * 0.15;
             gb5.scaleX = scaleX;
             var gt2: HSprite = this.gt;
-            var scaleX2: Float = this.get_pixelScale() * 0.15;
+            var scaleX2: Float = this.pixelScale * 0.15;
             gt2.scaleX = scaleX2;
             var gt3: HSprite = this.gt;
             var contentMaskWidth2: Int = this.contentMask.width;
@@ -339,13 +340,13 @@ class StatsPanel extends Process {
         this.fStats.onBeforeReflow = () -> {
             var fStats2: h2d.Flow = this.fStats;
             var fStats3: h2d.Flow = this.fStats;
-            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
             var rpGuiKey2 = "co_windowWid";
             var v02: Null<Float> = Data.gui.byId.get(rpGuiKey2).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + rpGuiKey2;
             }
-            fStats2.set_minWidth(fStats3.set_maxWidth(Std.int(customStageWidth * (cast(v02, Float) * 0.01))));
+            fStats2.minWidth = fStats3.maxWidth = Std.int(customStageWidth * (cast(v02, Float) * 0.01));
             fCategory.reflow();
             this.fContent.reflow();
             return;
@@ -355,10 +356,10 @@ class StatsPanel extends Process {
         this.onResize();
         var fb3: FlowBox = this.fb;
         var y2: Float = fb3.y;
-        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         fb3.y = y2 - customStageHeight3;
         this.fControlLabel.alpha = 0.0;
-        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function() {
             this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
         };
     }
@@ -376,18 +377,18 @@ class StatsPanel extends Process {
             var langT2: GetText = Lang.t;
             var get3: String = langT2.get(item.gameplayDesc, null);
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
-            flow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            flow.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+            flow.verticalAlign = h2d.Flow.FlowAlign.Top;
             var bitmap: h2d.Bitmap = new h2d.Bitmap(item3, flow);
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             bitmap.scaleX = pixelScale;
             bitmap.scaleY = pixelScale;
             var flow2: h2d.Flow = new h2d.Flow(flow);
-            maxWidth = Std.int(this.get_pixelScale() * 3.0);
+            maxWidth = Std.int(this.pixelScale * 3.0);
             maxWidth = -maxWidth;
-            flow2.set_paddingTop(maxWidth);
-            flow2.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-            flow2.set_isVertical(true);
+            flow2.paddingTop = maxWidth;
+            flow2.verticalSpacing = Std.int(this.pixelScale * 2.0);
+            flow2.isVertical = true;
             maxWidth = cast(this.fContent.maxWidth, Int);
             maxWidth -= this.fContent.paddingLeft;
             maxWidth -= this.fContent.paddingRight;
@@ -404,7 +405,7 @@ class StatsPanel extends Process {
         }
         var line1: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         line1.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         line1.scaleY = pixelScale2;
         var layoutKey: String = "co_alphaLine";
         var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
@@ -412,7 +413,7 @@ class StatsPanel extends Process {
             throw "Castle - GUI : there is no float value for " + layoutKey;
         }
         line1.alpha = cast(v02, Float);
-        line1.set_visible(b);
+        line1.visible = b;
         b = false;
         maxWidth = pr.Game.ME.user.itemMeta.getHealingsCount();
         if (maxWidth > 0) {
@@ -427,18 +428,18 @@ class StatsPanel extends Process {
             var label: String = Lang.t.get(item.name, null);
             var gameplayDesc2: String = tool.InventItem.fromItem(item.id.toString(), null).getGameplayDesc(null);
             var flow3: h2d.Flow = new h2d.Flow(this.fContent);
-            flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow3.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            flow3.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+            flow3.verticalAlign = h2d.Flow.FlowAlign.Top;
             var bitmap2: h2d.Bitmap = new h2d.Bitmap(item4, flow3);
-            var pixelScale3: Float = this.get_pixelScale();
+            var pixelScale3: Float = this.pixelScale;
             bitmap2.scaleX = pixelScale3;
             bitmap2.scaleY = pixelScale3;
             var flow4: h2d.Flow = new h2d.Flow(flow3);
-            maxWidth = Std.int(this.get_pixelScale() * 3.0);
+            maxWidth = Std.int(this.pixelScale * 3.0);
             maxWidth = -maxWidth;
-            flow4.set_paddingTop(maxWidth);
-            flow4.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-            flow4.set_isVertical(true);
+            flow4.paddingTop = maxWidth;
+            flow4.verticalSpacing = Std.int(this.pixelScale * 2.0);
+            flow4.isVertical = true;
             maxWidth = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap2.tile.width * bitmap2.scaleX - flow3.horizontalSpacing);
             var makeText4: Text = Assets.makeText(label, null, true, flow4);
             makeText4.maxWidthWanted = maxWidth;
@@ -462,18 +463,18 @@ class StatsPanel extends Process {
             var label: String = Lang.t.get(item.name, null);
             var gameplayDesc3: String = tool.InventItem.fromItem(item.id.toString(), null).getGameplayDesc(null);
             var flow5: h2d.Flow = new h2d.Flow(this.fContent);
-            flow5.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow5.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            flow5.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+            flow5.verticalAlign = h2d.Flow.FlowAlign.Top;
             var bitmap3: h2d.Bitmap = new h2d.Bitmap(item5, flow5);
-            var pixelScale4: Float = this.get_pixelScale();
+            var pixelScale4: Float = this.pixelScale;
             bitmap3.scaleX = pixelScale4;
             bitmap3.scaleY = pixelScale4;
             var flow6: h2d.Flow = new h2d.Flow(flow5);
-            maxWidth = Std.int(this.get_pixelScale() * 3.0);
+            maxWidth = Std.int(this.pixelScale * 3.0);
             maxWidth = -maxWidth;
-            flow6.set_paddingTop(maxWidth);
-            flow6.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-            flow6.set_isVertical(true);
+            flow6.paddingTop = maxWidth;
+            flow6.verticalSpacing = Std.int(this.pixelScale * 2.0);
+            flow6.isVertical = true;
             maxWidth = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap3.tile.width * bitmap3.scaleX - flow5.horizontalSpacing);
             var makeText6: Text = Assets.makeText(label, null, true, flow6);
             makeText6.maxWidthWanted = maxWidth;
@@ -494,18 +495,18 @@ class StatsPanel extends Process {
             var label: String = Lang.t.get(item.name, null);
             var gameplayDesc4: String = tool.InventItem.fromItem(item.id.toString(), null).getGameplayDesc(null);
             var flow7: h2d.Flow = new h2d.Flow(this.fContent);
-            flow7.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow7.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            flow7.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+            flow7.verticalAlign = h2d.Flow.FlowAlign.Top;
             var bitmap4: h2d.Bitmap = new h2d.Bitmap(item6, flow7);
-            var pixelScale5: Float = this.get_pixelScale();
+            var pixelScale5: Float = this.pixelScale;
             bitmap4.scaleX = pixelScale5;
             bitmap4.scaleY = pixelScale5;
             var flow8: h2d.Flow = new h2d.Flow(flow7);
-            maxWidth = Std.int(this.get_pixelScale() * 3.0);
+            maxWidth = Std.int(this.pixelScale * 3.0);
             maxWidth = -maxWidth;
-            flow8.set_paddingTop(maxWidth);
-            flow8.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-            flow8.set_isVertical(true);
+            flow8.paddingTop = maxWidth;
+            flow8.verticalSpacing = Std.int(this.pixelScale * 2.0);
+            flow8.isVertical = true;
             maxWidth = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap4.tile.width * bitmap4.scaleX - flow7.horizontalSpacing);
             var makeText8: Text = Assets.makeText(label, null, true, flow8);
             makeText8.maxWidthWanted = maxWidth;
@@ -517,7 +518,7 @@ class StatsPanel extends Process {
         }
         var line2: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         line2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-        var pixelScale6: Float = this.get_pixelScale();
+        var pixelScale6: Float = this.pixelScale;
         line2.scaleY = pixelScale6;
         var layoutKey2: String = "co_alphaLine";
         var v03: Null<Float> = Data.gui.byId.get(layoutKey2).v0;
@@ -525,7 +526,7 @@ class StatsPanel extends Process {
             throw "Castle - GUI : there is no float value for " + layoutKey2;
         }
         line2.alpha = cast(v03, Float);
-        line2.set_visible(b);
+        line2.visible = b;
         b = false;
         var maxWidthWanted: Int;
         if (pr.Game.ME.user.itemMeta.hasUnlockedItem("RandomCC")) {
@@ -534,18 +535,18 @@ class StatsPanel extends Process {
             var label: String = Lang.t.get(item.name, null);
             var gameplayDesc5: String = tool.InventItem.fromItem(item.id.toString(), null).getGameplayDesc(null);
             var flow9: h2d.Flow = new h2d.Flow(this.fContent);
-            flow9.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow9.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            flow9.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+            flow9.verticalAlign = h2d.Flow.FlowAlign.Top;
             var bitmap5: h2d.Bitmap = new h2d.Bitmap(item7, flow9);
-            var pixelScale7: Float = this.get_pixelScale();
+            var pixelScale7: Float = this.pixelScale;
             bitmap5.scaleX = pixelScale7;
             bitmap5.scaleY = pixelScale7;
             var flow10: h2d.Flow = new h2d.Flow(flow9);
-            maxWidthWanted = Std.int(this.get_pixelScale() * 3.0);
+            maxWidthWanted = Std.int(this.pixelScale * 3.0);
             maxWidthWanted = -maxWidthWanted;
-            flow10.set_paddingTop(maxWidthWanted);
-            flow10.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-            flow10.set_isVertical(true);
+            flow10.paddingTop = maxWidthWanted;
+            flow10.verticalSpacing = Std.int(this.pixelScale * 2.0);
+            flow10.isVertical = true;
             maxWidthWanted = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap5.tile.width * bitmap5.scaleX - flow9.horizontalSpacing);
             var makeText10: Text = Assets.makeText(label, null, true, flow10);
             makeText10.maxWidthWanted = maxWidthWanted;
@@ -561,18 +562,18 @@ class StatsPanel extends Process {
             var label: String = Lang.t.get(item.name, null);
             var gameplayDesc6: String = tool.InventItem.fromItem(item.id.toString(), null).getGameplayDesc(null);
             var flow11: h2d.Flow = new h2d.Flow(this.fContent);
-            flow11.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow11.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            flow11.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+            flow11.verticalAlign = h2d.Flow.FlowAlign.Top;
             var bitmap6: h2d.Bitmap = new h2d.Bitmap(item8, flow11);
-            var pixelScale8: Float = this.get_pixelScale();
+            var pixelScale8: Float = this.pixelScale;
             bitmap6.scaleX = pixelScale8;
             bitmap6.scaleY = pixelScale8;
             var flow12: h2d.Flow = new h2d.Flow(flow11);
-            maxWidthWanted = Std.int(this.get_pixelScale() * 3.0);
+            maxWidthWanted = Std.int(this.pixelScale * 3.0);
             maxWidthWanted = -maxWidthWanted;
-            flow12.set_paddingTop(maxWidthWanted);
-            flow12.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-            flow12.set_isVertical(true);
+            flow12.paddingTop = maxWidthWanted;
+            flow12.verticalSpacing = Std.int(this.pixelScale * 2.0);
+            flow12.isVertical = true;
             maxWidthWanted = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap6.tile.width * bitmap6.scaleX - flow11.horizontalSpacing);
             var makeText12: Text = Assets.makeText(label, null, true, flow12);
             makeText12.maxWidthWanted = maxWidthWanted;
@@ -588,18 +589,18 @@ class StatsPanel extends Process {
             var label: String = Lang.t.get(item.name, null);
             var gameplayDesc7: String = tool.InventItem.fromItem(item.id.toString(), null).getGameplayDesc(null);
             var flow13: h2d.Flow = new h2d.Flow(this.fContent);
-            flow13.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow13.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            flow13.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+            flow13.verticalAlign = h2d.Flow.FlowAlign.Top;
             var bitmap7: h2d.Bitmap = new h2d.Bitmap(item9, flow13);
-            var pixelScale9: Float = this.get_pixelScale();
+            var pixelScale9: Float = this.pixelScale;
             bitmap7.scaleX = pixelScale9;
             bitmap7.scaleY = pixelScale9;
             var flow14: h2d.Flow = new h2d.Flow(flow13);
-            maxWidthWanted = Std.int(this.get_pixelScale() * 3.0);
+            maxWidthWanted = Std.int(this.pixelScale * 3.0);
             maxWidthWanted = -maxWidthWanted;
-            flow14.set_paddingTop(maxWidthWanted);
-            flow14.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-            flow14.set_isVertical(true);
+            flow14.paddingTop = maxWidthWanted;
+            flow14.verticalSpacing = Std.int(this.pixelScale * 2.0);
+            flow14.isVertical = true;
             maxWidthWanted = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap7.tile.width * bitmap7.scaleX - flow13.horizontalSpacing);
             var makeText14: Text = Assets.makeText(label, null, true, flow14);
             makeText14.maxWidthWanted = maxWidthWanted;
@@ -611,7 +612,7 @@ class StatsPanel extends Process {
         }
         var line3: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         line3.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-        var pixelScale10: Float = this.get_pixelScale();
+        var pixelScale10: Float = this.pixelScale;
         line3.scaleY = pixelScale10;
         var layoutKey3: String = "co_alphaLine";
         var v04: Null<Float> = Data.gui.byId.get(layoutKey3).v0;
@@ -619,23 +620,23 @@ class StatsPanel extends Process {
             throw "Castle - GUI : there is no float value for " + layoutKey3;
         }
         line3.alpha = cast(v04, Float);
-        line3.set_visible(b);
+        line3.visible = b;
         if (pr.Game.ME.user.itemMeta.hasUnlockedItem("ShopRerolls")) {
             item = Data.item.byId.get("ShopRerolls");
             var item10: h2d.Tile = Assets.getItem(item.id.toString());
             var label: String = Lang.t.get(item.name, null);
             var gameplayDesc8: String = tool.InventItem.fromItem(item.id.toString(), null).getGameplayDesc(null);
             var flow15: h2d.Flow = new h2d.Flow(this.fContent);
-            flow15.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow15.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            flow15.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+            flow15.verticalAlign = h2d.Flow.FlowAlign.Top;
             var bitmap8: h2d.Bitmap = new h2d.Bitmap(item10, flow15);
-            var pixelScale11: Float = this.get_pixelScale();
+            var pixelScale11: Float = this.pixelScale;
             bitmap8.scaleX = pixelScale11;
             bitmap8.scaleY = pixelScale11;
             var flow16: h2d.Flow = new h2d.Flow(flow15);
-            flow16.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-            flow16.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-            flow16.set_isVertical(true);
+            flow16.paddingTop = -Std.int(this.pixelScale * 3.0);
+            flow16.verticalSpacing = Std.int(this.pixelScale * 2.0);
+            flow16.isVertical = true;
             var maxWidthWanted2: Int = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap8.tile.width * bitmap8.scaleX - flow15.horizontalSpacing);
             var makeText16: Text = Assets.makeText(label, null, true, flow16);
             makeText16.maxWidthWanted = maxWidthWanted2;
@@ -650,16 +651,16 @@ class StatsPanel extends Process {
             var label: String = Lang.t.get(item.name, null);
             var gameplayDesc9: String = tool.InventItem.fromItem(item.id.toString(), null).getGameplayDesc(null);
             var flow17: h2d.Flow = new h2d.Flow(this.fContent);
-            flow17.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow17.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            flow17.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+            flow17.verticalAlign = h2d.Flow.FlowAlign.Top;
             var bitmap9: h2d.Bitmap = new h2d.Bitmap(item11, flow17);
-            var pixelScale12: Float = this.get_pixelScale();
+            var pixelScale12: Float = this.pixelScale;
             bitmap9.scaleX = pixelScale12;
             bitmap9.scaleY = pixelScale12;
             var flow18: h2d.Flow = new h2d.Flow(flow17);
-            flow18.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-            flow18.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-            flow18.set_isVertical(true);
+            flow18.paddingTop = -Std.int(this.pixelScale * 3.0);
+            flow18.verticalSpacing = Std.int(this.pixelScale * 2.0);
+            flow18.isVertical = true;
             var maxWidthWanted3: Int = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap9.tile.width * bitmap9.scaleX - flow17.horizontalSpacing);
             var makeText18: Text = Assets.makeText(label, null, true, flow18);
             makeText18.maxWidthWanted = maxWidthWanted3;
@@ -683,7 +684,7 @@ class StatsPanel extends Process {
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + guiKey_1;
             }
-            n = Std.int(this.get_pixelScale() * cast(v02, Float));
+            n = Std.int(this.pixelScale * cast(v02, Float));
             this.fContent.getProperties(flow).paddingTop = -n;
         }
         var makeText2: Text = Assets.makeText(text, null, true, flow);
@@ -694,7 +695,7 @@ class StatsPanel extends Process {
         }
         {
         var label: String = Lang.t._("Armes disponibles");
-        var weaponsUnlocked: Dynamic = pr.Game.ME.user.userStats.get_weaponsUnlocked();
+        var weaponsUnlocked: Dynamic = pr.Game.ME.user.userStats.weaponsUnlocked;
         var flow2: h2d.Flow = new h2d.Flow(this.fContent);
         n = this.fContent.children.length;
         if (n > 1) {
@@ -703,7 +704,7 @@ class StatsPanel extends Process {
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + guiKey_2;
             }
-            n = Std.int(this.get_pixelScale() * cast(v03, Float));
+            n = Std.int(this.pixelScale * cast(v03, Float));
             this.fContent.getProperties(flow2).paddingTop = -n;
         }
         var makeText3: Text = Assets.makeText(label, null, true, flow2);
@@ -714,7 +715,7 @@ class StatsPanel extends Process {
         }
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         hSprite.scaleY = pixelScale;
         var guiKey_3: String = "co_alphaLine";
         var v04: Null<Float> = Data.gui.byId.get(guiKey_3).v0;
@@ -728,19 +729,19 @@ class StatsPanel extends Process {
             var fromItem: tool.InventItem;
             fromItem = tool.InventItem.fromItem(i, null);
             var flow3: h2d.Flow = new h2d.Flow(this.fContent);
-            flow3.set_paddingLeft(Std.int(this.get_pixelScale() * 2.0));
-            flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow3.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            flow3.paddingLeft = Std.int(this.pixelScale * 2.0);
+            flow3.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+            flow3.verticalAlign = h2d.Flow.FlowAlign.Top;
             var skill: Skill = new Skill(null, flow3, false);
             skill.disableAmmo = true;
             skill.useItem(fromItem);
             var flow4: h2d.Flow = new h2d.Flow(flow3);
-            flow4.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-            flow4.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-            flow4.set_isVertical(true);
+            flow4.paddingTop = -Std.int(this.pixelScale * 3.0);
+            flow4.verticalSpacing = Std.int(this.pixelScale * 2.0);
+            flow4.isVertical = true;
             var n2: Int = (cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight;
             var value: Float = Skill.ICONBG_SIZE + (skill.mainBg == null ? 0 : 2);
-            var n3: Int = n2 - Std.int(skill.get_pixelScale() * value);
+            var n3: Int = n2 - Std.int(skill.pixelScale * value);
             var diff: Float = n3 - flow3.horizontalSpacing;
             var diff2: Int = Std.int(diff);
             var makeText4: Text = Assets.makeText(fromItem.getOnlyName(), null, true, flow4);
@@ -770,7 +771,7 @@ class StatsPanel extends Process {
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + guiKey_1;
             }
-            n = Std.int(this.get_pixelScale() * cast(v02, Float));
+            n = Std.int(this.pixelScale * cast(v02, Float));
             this.fContent.getProperties(flow).paddingTop = -n;
         }
         var makeText2: Text = Assets.makeText(text, null, true, flow);
@@ -781,7 +782,7 @@ class StatsPanel extends Process {
         }
         {
         var label: String = Lang.t._("Compétences disponibles");
-        var activesUnlocked: Dynamic = pr.Game.ME.user.userStats.get_activesUnlocked();
+        var activesUnlocked: Dynamic = pr.Game.ME.user.userStats.activesUnlocked;
         var flow2: h2d.Flow = new h2d.Flow(this.fContent);
         n = this.fContent.children.length;
         if (n > 1) {
@@ -790,7 +791,7 @@ class StatsPanel extends Process {
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + guiKey_2;
             }
-            n = Std.int(this.get_pixelScale() * cast(v03, Float));
+            n = Std.int(this.pixelScale * cast(v03, Float));
             this.fContent.getProperties(flow2).paddingTop = -n;
         }
         var makeText3: Text = Assets.makeText(label, null, true, flow2);
@@ -801,7 +802,7 @@ class StatsPanel extends Process {
         }
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         hSprite.scaleY = pixelScale;
         var guiKey_3: String = "co_alphaLine";
         var v04: Null<Float> = Data.gui.byId.get(guiKey_3).v0;
@@ -815,19 +816,19 @@ class StatsPanel extends Process {
             var fromItem: tool.InventItem;
             fromItem = tool.InventItem.fromItem(i, null);
             var flow3: h2d.Flow = new h2d.Flow(this.fContent);
-            flow3.set_paddingLeft(Std.int(this.get_pixelScale() * 2.0));
-            flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow3.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            flow3.paddingLeft = Std.int(this.pixelScale * 2.0);
+            flow3.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+            flow3.verticalAlign = h2d.Flow.FlowAlign.Top;
             var skill: Skill = new Skill(null, flow3, false);
             skill.disableAmmo = true;
             skill.useItem(fromItem);
             var flow4: h2d.Flow = new h2d.Flow(flow3);
-            flow4.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-            flow4.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-            flow4.set_isVertical(true);
+            flow4.paddingTop = -Std.int(this.pixelScale * 3.0);
+            flow4.verticalSpacing = Std.int(this.pixelScale * 2.0);
+            flow4.isVertical = true;
             var n2: Int = (cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight;
             var value: Float = Skill.ICONBG_SIZE + (skill.mainBg == null ? 0 : 2);
-            var n3: Int = n2 - Std.int(skill.get_pixelScale() * value);
+            var n3: Int = n2 - Std.int(skill.pixelScale * value);
             var diff: Float = n3 - flow3.horizontalSpacing;
             var diff2: Int = Std.int(diff);
             var makeText4: Text = Assets.makeText(fromItem.getOnlyName(), null, true, flow4);
@@ -857,7 +858,7 @@ class StatsPanel extends Process {
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + guiKey_1;
             }
-            n = Std.int(this.get_pixelScale() * cast(v02, Float));
+            n = Std.int(this.pixelScale * cast(v02, Float));
             this.fContent.getProperties(flow).paddingTop = -n;
         }
         var makeText2: Text = Assets.makeText(text, null, true, flow);
@@ -868,7 +869,7 @@ class StatsPanel extends Process {
         }
         {
         var label: String = Lang.t._("Mutations disponibles");
-        var perksUnlocked: Dynamic = pr.Game.ME.user.userStats.get_perksUnlocked();
+        var perksUnlocked: Dynamic = pr.Game.ME.user.userStats.perksUnlocked;
         var flow2: h2d.Flow = new h2d.Flow(this.fContent);
         n = this.fContent.children.length;
         if (n > 1) {
@@ -877,7 +878,7 @@ class StatsPanel extends Process {
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + guiKey_2;
             }
-            n = Std.int(this.get_pixelScale() * cast(v03, Float));
+            n = Std.int(this.pixelScale * cast(v03, Float));
             this.fContent.getProperties(flow2).paddingTop = -n;
         }
         var makeText3: Text = Assets.makeText(label, null, true, flow2);
@@ -888,7 +889,7 @@ class StatsPanel extends Process {
         }
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         hSprite.scaleY = pixelScale;
         var guiKey_3: String = "co_alphaLine";
         var v04: Null<Float> = Data.gui.byId.get(guiKey_3).v0;
@@ -903,22 +904,22 @@ class StatsPanel extends Process {
                 var fromItem: tool.InventItem;
                 fromItem = tool.InventItem.fromItem(i, null);
                 var flow3: h2d.Flow = new h2d.Flow(this.fContent);
-                flow3.set_paddingLeft(Std.int(this.get_pixelScale() * 2.0));
-                flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-                flow3.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+                flow3.paddingLeft = Std.int(this.pixelScale * 2.0);
+                flow3.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+                flow3.verticalAlign = h2d.Flow.FlowAlign.Top;
                 var skill: Skill = new Skill(null, flow3, false);
                 skill.disableAmmo = true;
                 skill.useItem(fromItem);
                 var flow4: h2d.Flow = new h2d.Flow(flow3);
-                flow4.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-                flow4.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-                flow4.set_isVertical(true);
+                flow4.paddingTop = -Std.int(this.pixelScale * 3.0);
+                flow4.verticalSpacing = Std.int(this.pixelScale * 2.0);
+                flow4.isVertical = true;
                 var n2: Int = (cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight;
                 var iconbgSize: Int = Skill.ICONBG_SIZE;
                 var n3: Int = (skill.mainBg == null ? 0 : 2);
                 var value: Float;
                 var iconSpace: Float = iconbgSize + n3;
-                value = n2 - Std.int(skill.get_pixelScale() * iconSpace) - flow3.horizontalSpacing;
+                value = n2 - Std.int(skill.pixelScale * iconSpace) - flow3.horizontalSpacing;
                 var maxWidthWanted: Int = Std.int(value);
                 var makeText4: Text = Assets.makeText(fromItem.getOnlyName(), null, true, flow4);
                 makeText4.maxWidthWanted = maxWidthWanted;
@@ -946,7 +947,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -984,7 +985,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -999,7 +1000,7 @@ class StatsPanel extends Process {
         {
             var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             hSprite.scaleY = pixelScale;
             var rpGuiKey7 = "co_alphaLine";
             var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
@@ -1018,7 +1019,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1040,7 +1041,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1062,7 +1063,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1077,7 +1078,7 @@ class StatsPanel extends Process {
         {
             var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             hSprite.scaleY = pixelScale;
             var rpGuiKey7 = "co_alphaLine";
             var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
@@ -1096,7 +1097,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1118,7 +1119,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1140,7 +1141,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1155,7 +1156,7 @@ class StatsPanel extends Process {
         {
             var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             hSprite.scaleY = pixelScale;
             var rpGuiKey7 = "co_alphaLine";
             var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
@@ -1174,7 +1175,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1196,7 +1197,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1218,7 +1219,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1243,7 +1244,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1265,7 +1266,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1280,7 +1281,7 @@ class StatsPanel extends Process {
         {
             var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             hSprite.scaleY = pixelScale;
             var rpGuiKey7 = "co_alphaLine";
             var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
@@ -1299,7 +1300,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1342,7 +1343,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1384,7 +1385,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1399,7 +1400,7 @@ class StatsPanel extends Process {
         {
             var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             hSprite.scaleY = pixelScale;
             var rpGuiKey7 = "co_alphaLine";
             var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
@@ -1459,7 +1460,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1481,7 +1482,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1496,7 +1497,7 @@ class StatsPanel extends Process {
         {
             var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             hSprite.scaleY = pixelScale;
             var rpGuiKey7 = "co_alphaLine";
             var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
@@ -1556,7 +1557,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1578,7 +1579,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1609,7 +1610,7 @@ class StatsPanel extends Process {
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + "st_counterReducing";
                 }
-                var n: Int = Std.int(this.get_pixelScale() * cast(v02, Float));
+                var n: Int = Std.int(this.pixelScale * cast(v02, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
             }
             var makeText: Text = Assets.makeText(name, null, true, flow);
@@ -1640,7 +1641,7 @@ class StatsPanel extends Process {
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            this.fContent.getProperties(flow).paddingTop = -(Std.int(this.get_pixelScale() * cast(v02, Float)));
+            this.fContent.getProperties(flow).paddingTop = -(Std.int(this.pixelScale * cast(v02, Float)));
         }
         var makeText2: Text = Assets.makeText(totalLabel, null, true, flow);
         var maxWidthWanted: Float = flow.getProperties(makeText2).minWidth = Std.int(cast(this.fContent.minWidth, Int) * 0.75);
@@ -1661,7 +1662,7 @@ class StatsPanel extends Process {
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            this.fContent.getProperties(flow3).paddingTop = -(Std.int(this.get_pixelScale() * cast(v03, Float)));
+            this.fContent.getProperties(flow3).paddingTop = -(Std.int(this.pixelScale * cast(v03, Float)));
         }
         var makeText3: Text = Assets.makeText(eliteLabel, null, true, flow3);
         var maxWidthWanted2: Float = flow3.getProperties(makeText3).minWidth = Std.int(cast(this.fContent.minWidth, Int) * 0.75);
@@ -1700,7 +1701,7 @@ class StatsPanel extends Process {
                         }
                         var hSprite2: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
                         hSprite2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-                        var pixelScale: Float = this.get_pixelScale();
+                        var pixelScale: Float = this.pixelScale;
                         hSprite2.scaleY = pixelScale;
                         layoutKey = "co_alphaLine";
                         var v04: Null<Float> = Data.gui.byId.get(layoutKey).v0;
@@ -1709,22 +1710,22 @@ class StatsPanel extends Process {
                         }
                         hSprite2.alpha = cast(v04, Float);
                         var flow4: h2d.Flow = new h2d.Flow(this.fContent);
-                        flow4.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+                        flow4.verticalAlign = h2d.Flow.FlowAlign.Middle;
                         var flow5: h2d.Flow = new h2d.Flow(flow4);
-                        flow5.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-                        flow5.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+                        flow5.horizontalAlign = h2d.Flow.FlowAlign.Middle;
+                        flow5.verticalAlign = h2d.Flow.FlowAlign.Middle;
                         if (hSprite3 != null) {
-                            var scaleX: Float = this.get_pixelScale() * 0.5;
+                            var scaleX: Float = this.pixelScale * 0.5;
                             hSprite3.scaleX = scaleX;
                             hSprite3.scaleY = scaleX;
                             flow5.addChild(hSprite3);
                         }
-                        flow5.set_minWidth(flow5.set_maxWidth(Std.int(cast(this.fContent.minWidth, Int) * 0.25)));
-                        flow5.set_minHeight(Std.int(this.get_pixelScale()));
+                        flow5.minWidth = flow5.maxWidth = Std.int(cast(this.fContent.minWidth, Int) * 0.25);
+                        flow5.minHeight = Std.int(this.pixelScale);
                         flow5.reflow();
                         var flow6: h2d.Flow = new h2d.Flow(flow4);
-                        flow6.set_isVertical(true);
-                        flow6.set_verticalSpacing(Std.int(this.get_pixelScale() * 3.0));
+                        flow6.isVertical = true;
+                        flow6.verticalSpacing = Std.int(this.pixelScale * 3.0);
                         Assets.makeText(Lang.t.get(Data.mob.byId.get(msId).name, null), Text.COLORS.get("MO"), true, flow6);
                         var label: String = Lang.t.get("Que vous avez tué", null);
                         var minWidth2: Int = cast(flow5.minWidth, Int);
@@ -1767,7 +1768,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1805,7 +1806,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1843,7 +1844,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1881,7 +1882,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1919,7 +1920,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1957,7 +1958,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -1995,7 +1996,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -2010,7 +2011,7 @@ class StatsPanel extends Process {
         {
             var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             hSprite.scaleY = pixelScale;
             var rpGuiKey7 = "co_alphaLine";
             var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
@@ -2029,7 +2030,7 @@ class StatsPanel extends Process {
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
-                var n2: Int = Std.int(this.get_pixelScale() * cast(v013, Float));
+                var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
             }
             var makeText: Text = Assets.makeText(text, null, true, flow);
@@ -2048,8 +2049,8 @@ class StatsPanel extends Process {
         var biomeReachedCourtyard: EAchievement = EAchievement.BIOME_REACHED_COURTYARD;
         var hasAchievement2: Bool = Achievements.hasAchievement(biomeReachedCourtyard);
         var flow: h2d.Flow = new h2d.Flow(this.fContent);
-        flow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile: h2d.Tile;
         switch (biomeReachedCourtyard) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2064,13 +2065,13 @@ class StatsPanel extends Process {
                 tile = Assets.achievements.getTile(Std.string(biomeReachedCourtyard) + (hasAchievement2 ? "" : "Off"));
         }
         var bitmap: h2d.Bitmap = new h2d.Bitmap(tile, flow);
-        var scaleX: Float = this.get_pixelScale() * 0.5;
+        var scaleX: Float = this.pixelScale * 0.5;
         bitmap.scaleX = scaleX;
         bitmap.scaleY = scaleX;
         var flow2: h2d.Flow = new h2d.Flow(flow);
-        flow2.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow2.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow2.set_isVertical(true);
+        flow2.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow2.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow2.isVertical = true;
         var maxWidthWanted = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap.tile.width * bitmap.scaleX - flow.horizontalSpacing);
         var str: String = (!hasAchievement2 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedCourtyard));
         var makeText2: Text = Assets.makeText(str, null, true, flow2);
@@ -2088,8 +2089,8 @@ class StatsPanel extends Process {
         var biomeReachedPrisonroof: EAchievement = EAchievement.BIOME_REACHED_PRISONROOF;
         var hasAchievement3: Bool = Achievements.hasAchievement(biomeReachedPrisonroof);
         var flow3: h2d.Flow = new h2d.Flow(this.fContent);
-        flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow3.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow3.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow3.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile2: h2d.Tile;
         switch (biomeReachedPrisonroof) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2104,13 +2105,13 @@ class StatsPanel extends Process {
                 tile2 = Assets.achievements.getTile(Std.string(biomeReachedPrisonroof) + (hasAchievement3 ? "" : "Off"));
         }
         var bitmap2: h2d.Bitmap = new h2d.Bitmap(tile2, flow3);
-        var scaleX2: Float = this.get_pixelScale() * 0.5;
+        var scaleX2: Float = this.pixelScale * 0.5;
         bitmap2.scaleX = scaleX2;
         bitmap2.scaleY = scaleX2;
         var flow4: h2d.Flow = new h2d.Flow(flow3);
-        flow4.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow4.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow4.set_isVertical(true);
+        flow4.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow4.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow4.isVertical = true;
         var maxWidthWanted4 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap2.tile.width * bitmap2.scaleX - flow3.horizontalSpacing);
         var str3: String = (!hasAchievement3 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedPrisonroof));
         var makeText4: Text = Assets.makeText(str3, null, true, flow4);
@@ -2128,8 +2129,8 @@ class StatsPanel extends Process {
         var biomeReachedBridge: EAchievement = EAchievement.BIOME_REACHED_BRIDGE;
         var hasAchievement4: Bool = Achievements.hasAchievement(biomeReachedBridge);
         var flow5: h2d.Flow = new h2d.Flow(this.fContent);
-        flow5.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow5.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow5.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow5.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile3: h2d.Tile;
         switch (biomeReachedBridge) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2144,13 +2145,13 @@ class StatsPanel extends Process {
                 tile3 = Assets.achievements.getTile(Std.string(biomeReachedBridge) + (hasAchievement4 ? "" : "Off"));
         }
         var bitmap3: h2d.Bitmap = new h2d.Bitmap(tile3, flow5);
-        var scaleX3: Float = this.get_pixelScale() * 0.5;
+        var scaleX3: Float = this.pixelScale * 0.5;
         bitmap3.scaleX = scaleX3;
         bitmap3.scaleY = scaleX3;
         var flow6: h2d.Flow = new h2d.Flow(flow5);
-        flow6.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow6.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow6.set_isVertical(true);
+        flow6.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow6.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow6.isVertical = true;
         var maxWidthWanted5 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap3.tile.width * bitmap3.scaleX - flow5.horizontalSpacing);
         var str5: String = (!hasAchievement4 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedBridge));
         var makeText6: Text = Assets.makeText(str5, null, true, flow6);
@@ -2168,8 +2169,8 @@ class StatsPanel extends Process {
         var biomeReachedOssuary: EAchievement = EAchievement.BIOME_REACHED_OSSUARY;
         var hasAchievement5: Bool = Achievements.hasAchievement(biomeReachedOssuary);
         var flow7: h2d.Flow = new h2d.Flow(this.fContent);
-        flow7.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow7.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow7.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow7.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile4: h2d.Tile;
         switch (biomeReachedOssuary) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2184,13 +2185,13 @@ class StatsPanel extends Process {
                 tile4 = Assets.achievements.getTile(Std.string(biomeReachedOssuary) + (hasAchievement5 ? "" : "Off"));
         }
         var bitmap4: h2d.Bitmap = new h2d.Bitmap(tile4, flow7);
-        var scaleX4: Float = this.get_pixelScale() * 0.5;
+        var scaleX4: Float = this.pixelScale * 0.5;
         bitmap4.scaleX = scaleX4;
         bitmap4.scaleY = scaleX4;
         var flow8: h2d.Flow = new h2d.Flow(flow7);
-        flow8.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow8.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow8.set_isVertical(true);
+        flow8.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow8.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow8.isVertical = true;
         var maxWidthWanted7 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap4.tile.width * bitmap4.scaleX - flow7.horizontalSpacing);
         var str7: String = (!hasAchievement5 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedOssuary));
         var makeText8: Text = Assets.makeText(str7, null, true, flow8);
@@ -2208,8 +2209,8 @@ class StatsPanel extends Process {
         var biomeReachedSewers: EAchievement = EAchievement.BIOME_REACHED_SEWERS;
         var hasAchievement6: Bool = Achievements.hasAchievement(biomeReachedSewers);
         var flow9: h2d.Flow = new h2d.Flow(this.fContent);
-        flow9.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow9.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow9.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow9.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile5: h2d.Tile;
         switch (biomeReachedSewers) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2224,13 +2225,13 @@ class StatsPanel extends Process {
                 tile5 = Assets.achievements.getTile(Std.string(biomeReachedSewers) + (hasAchievement6 ? "" : "Off"));
         }
         var bitmap5: h2d.Bitmap = new h2d.Bitmap(tile5, flow9);
-        var scaleX5: Float = this.get_pixelScale() * 0.5;
+        var scaleX5: Float = this.pixelScale * 0.5;
         bitmap5.scaleX = scaleX5;
         bitmap5.scaleY = scaleX5;
         var flow10: h2d.Flow = new h2d.Flow(flow9);
-        flow10.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow10.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow10.set_isVertical(true);
+        flow10.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow10.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow10.isVertical = true;
         var maxWidthWanted9 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap5.tile.width * bitmap5.scaleX - flow9.horizontalSpacing);
         var str9: String = (!hasAchievement6 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedSewers));
         var makeText10: Text = Assets.makeText(str9, null, true, flow10);
@@ -2248,8 +2249,8 @@ class StatsPanel extends Process {
         var biomeReachedSewersdepth: EAchievement = EAchievement.BIOME_REACHED_SEWERSDEPTH;
         var hasAchievement7: Bool = Achievements.hasAchievement(biomeReachedSewersdepth);
         var flow11: h2d.Flow = new h2d.Flow(this.fContent);
-        flow11.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow11.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow11.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow11.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile6: h2d.Tile;
         switch (biomeReachedSewersdepth) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2264,13 +2265,13 @@ class StatsPanel extends Process {
                 tile6 = Assets.achievements.getTile(Std.string(biomeReachedSewersdepth) + (hasAchievement7 ? "" : "Off"));
         }
         var bitmap6: h2d.Bitmap = new h2d.Bitmap(tile6, flow11);
-        var scaleX6: Float = this.get_pixelScale() * 0.5;
+        var scaleX6: Float = this.pixelScale * 0.5;
         bitmap6.scaleX = scaleX6;
         bitmap6.scaleY = scaleX6;
         var flow12: h2d.Flow = new h2d.Flow(flow11);
-        flow12.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow12.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow12.set_isVertical(true);
+        flow12.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow12.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow12.isVertical = true;
         var maxWidthWanted2 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap6.tile.width * bitmap6.scaleX - flow11.horizontalSpacing);
         var str11: String = (!hasAchievement7 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedSewersdepth));
         var makeText12: Text = Assets.makeText(str11, null, true, flow12);
@@ -2288,8 +2289,8 @@ class StatsPanel extends Process {
         var biomeReachedBeholderpit: EAchievement = EAchievement.BIOME_REACHED_BEHOLDERPIT;
         var hasAchievement8: Bool = Achievements.hasAchievement(biomeReachedBeholderpit);
         var flow13: h2d.Flow = new h2d.Flow(this.fContent);
-        flow13.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow13.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow13.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow13.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile7: h2d.Tile;
         switch (biomeReachedBeholderpit) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2304,13 +2305,13 @@ class StatsPanel extends Process {
                 tile7 = Assets.achievements.getTile(Std.string(biomeReachedBeholderpit) + (hasAchievement8 ? "" : "Off"));
         }
         var bitmap7: h2d.Bitmap = new h2d.Bitmap(tile7, flow13);
-        var scaleX7: Float = this.get_pixelScale() * 0.5;
+        var scaleX7: Float = this.pixelScale * 0.5;
         bitmap7.scaleX = scaleX7;
         bitmap7.scaleY = scaleX7;
         var flow14: h2d.Flow = new h2d.Flow(flow13);
-        flow14.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow14.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow14.set_isVertical(true);
+        flow14.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow14.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow14.isVertical = true;
         var maxWidthWanted3 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap7.tile.width * bitmap7.scaleX - flow13.horizontalSpacing);
         var str13: String = (!hasAchievement8 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedBeholderpit));
         var makeText14: Text = Assets.makeText(str13, null, true, flow14);
@@ -2328,8 +2329,8 @@ class StatsPanel extends Process {
         var biomeReachedGreenhouse: EAchievement = EAchievement.BIOME_REACHED_GREENHOUSE;
         var hasAchievement9: Bool = Achievements.hasAchievement(biomeReachedGreenhouse);
         var flow15: h2d.Flow = new h2d.Flow(this.fContent);
-        flow15.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow15.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow15.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow15.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile8: h2d.Tile;
         switch (biomeReachedGreenhouse) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2344,13 +2345,13 @@ class StatsPanel extends Process {
                 tile8 = Assets.achievements.getTile(Std.string(biomeReachedGreenhouse) + (hasAchievement9 ? "" : "Off"));
         }
         var bitmap8: h2d.Bitmap = new h2d.Bitmap(tile8, flow15);
-        var scaleX8: Float = this.get_pixelScale() * 0.5;
+        var scaleX8: Float = this.pixelScale * 0.5;
         bitmap8.scaleX = scaleX8;
         bitmap8.scaleY = scaleX8;
         var flow16: h2d.Flow = new h2d.Flow(flow15);
-        flow16.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow16.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow16.set_isVertical(true);
+        flow16.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow16.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow16.isVertical = true;
         var maxWidthWanted15 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap8.tile.width * bitmap8.scaleX - flow15.horizontalSpacing);
         var str15: String = (!hasAchievement9 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedGreenhouse));
         var makeText16: Text = Assets.makeText(str15, null, true, flow16);
@@ -2368,8 +2369,8 @@ class StatsPanel extends Process {
         var biomeReachedSwamp: EAchievement = EAchievement.BIOME_REACHED_SWAMP;
         var hasAchievement10: Bool = Achievements.hasAchievement(biomeReachedSwamp);
         var flow17: h2d.Flow = new h2d.Flow(this.fContent);
-        flow17.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow17.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow17.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow17.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile9: h2d.Tile;
         switch (biomeReachedSwamp) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2384,13 +2385,13 @@ class StatsPanel extends Process {
                 tile9 = Assets.achievements.getTile(Std.string(biomeReachedSwamp) + (hasAchievement10 ? "" : "Off"));
         }
         var bitmap9: h2d.Bitmap = new h2d.Bitmap(tile9, flow17);
-        var scaleX9: Float = this.get_pixelScale() * 0.5;
+        var scaleX9: Float = this.pixelScale * 0.5;
         bitmap9.scaleX = scaleX9;
         bitmap9.scaleY = scaleX9;
         var flow18: h2d.Flow = new h2d.Flow(flow17);
-        flow18.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow18.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow18.set_isVertical(true);
+        flow18.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow18.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow18.isVertical = true;
         var maxWidthWanted17 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap9.tile.width * bitmap9.scaleX - flow17.horizontalSpacing);
         var str17: String = (!hasAchievement10 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedSwamp));
         var makeText18: Text = Assets.makeText(str17, null, true, flow18);
@@ -2408,8 +2409,8 @@ class StatsPanel extends Process {
         var biomeReachedSwampheart: EAchievement = EAchievement.BIOME_REACHED_SWAMPHEART;
         var hasAchievement11: Bool = Achievements.hasAchievement(biomeReachedSwampheart);
         var flow19: h2d.Flow = new h2d.Flow(this.fContent);
-        flow19.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow19.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow19.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow19.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile10: h2d.Tile;
         switch (biomeReachedSwampheart) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2424,13 +2425,13 @@ class StatsPanel extends Process {
                 tile10 = Assets.achievements.getTile(Std.string(biomeReachedSwampheart) + (hasAchievement11 ? "" : "Off"));
         }
         var bitmap10: h2d.Bitmap = new h2d.Bitmap(tile10, flow19);
-        var scaleX10: Float = this.get_pixelScale() * 0.5;
+        var scaleX10: Float = this.pixelScale * 0.5;
         bitmap10.scaleX = scaleX10;
         bitmap10.scaleY = scaleX10;
         var flow20: h2d.Flow = new h2d.Flow(flow19);
-        flow20.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow20.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow20.set_isVertical(true);
+        flow20.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow20.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow20.isVertical = true;
         var maxWidthWanted20 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap10.tile.width * bitmap10.scaleX - flow19.horizontalSpacing);
         var str19: String = (!hasAchievement11 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedSwampheart));
         var makeText20: Text = Assets.makeText(str19, null, true, flow20);
@@ -2448,8 +2449,8 @@ class StatsPanel extends Process {
         var biomeReachedTumulus: EAchievement = EAchievement.BIOME_REACHED_TUMULUS;
         var hasAchievement12: Bool = Achievements.hasAchievement(biomeReachedTumulus);
         var flow21: h2d.Flow = new h2d.Flow(this.fContent);
-        flow21.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow21.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow21.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow21.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile11: h2d.Tile;
         switch (biomeReachedTumulus) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2464,13 +2465,13 @@ class StatsPanel extends Process {
                 tile11 = Assets.achievements.getTile(Std.string(biomeReachedTumulus) + (hasAchievement12 ? "" : "Off"));
         }
         var bitmap11: h2d.Bitmap = new h2d.Bitmap(tile11, flow21);
-        var scaleX11: Float = this.get_pixelScale() * 0.5;
+        var scaleX11: Float = this.pixelScale * 0.5;
         bitmap11.scaleX = scaleX11;
         bitmap11.scaleY = scaleX11;
         var flow22: h2d.Flow = new h2d.Flow(flow21);
-        flow22.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow22.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow22.set_isVertical(true);
+        flow22.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow22.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow22.isVertical = true;
         var maxWidthWanted21 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap11.tile.width * bitmap11.scaleX - flow21.horizontalSpacing);
         var str21: String = (!hasAchievement12 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedTumulus));
         var makeText22: Text = Assets.makeText(str21, null, true, flow22);
@@ -2488,8 +2489,8 @@ class StatsPanel extends Process {
         var biomeReachedCliff: EAchievement = EAchievement.BIOME_REACHED_CLIFF;
         var hasAchievement13: Bool = Achievements.hasAchievement(biomeReachedCliff);
         var flow23: h2d.Flow = new h2d.Flow(this.fContent);
-        flow23.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow23.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow23.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow23.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile12: h2d.Tile;
         switch (biomeReachedCliff) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2504,13 +2505,13 @@ class StatsPanel extends Process {
                 tile12 = Assets.achievements.getTile(Std.string(biomeReachedCliff) + (hasAchievement13 ? "" : "Off"));
         }
         var bitmap12: h2d.Bitmap = new h2d.Bitmap(tile12, flow23);
-        var scaleX12: Float = this.get_pixelScale() * 0.5;
+        var scaleX12: Float = this.pixelScale * 0.5;
         bitmap12.scaleX = scaleX12;
         bitmap12.scaleY = scaleX12;
         var flow24: h2d.Flow = new h2d.Flow(flow23);
-        flow24.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow24.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow24.set_isVertical(true);
+        flow24.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow24.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow24.isVertical = true;
         var maxWidthWanted23 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap12.tile.width * bitmap12.scaleX - flow23.horizontalSpacing);
         var str23: String = (!hasAchievement13 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedCliff));
         var makeText24: Text = Assets.makeText(str23, null, true, flow24);
@@ -2528,8 +2529,8 @@ class StatsPanel extends Process {
         var biomeReachedGardener: EAchievement = EAchievement.BIOME_REACHED_GARDENER;
         var hasAchievement14: Bool = Achievements.hasAchievement(biomeReachedGardener);
         var flow25: h2d.Flow = new h2d.Flow(this.fContent);
-        flow25.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow25.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow25.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow25.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile13: h2d.Tile;
         switch (biomeReachedGardener) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2544,13 +2545,13 @@ class StatsPanel extends Process {
                 tile13 = Assets.achievements.getTile(Std.string(biomeReachedGardener) + (hasAchievement14 ? "" : "Off"));
         }
         var bitmap13: h2d.Bitmap = new h2d.Bitmap(tile13, flow25);
-        var scaleX13: Float = this.get_pixelScale() * 0.5;
+        var scaleX13: Float = this.pixelScale * 0.5;
         bitmap13.scaleX = scaleX13;
         bitmap13.scaleY = scaleX13;
         var flow26: h2d.Flow = new h2d.Flow(flow25);
-        flow26.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow26.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow26.set_isVertical(true);
+        flow26.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow26.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow26.isVertical = true;
         var maxWidthWanted6 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap13.tile.width * bitmap13.scaleX - flow25.horizontalSpacing);
         var str25: String = (!hasAchievement14 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedGardener));
         var makeText26: Text = Assets.makeText(str25, null, true, flow26);
@@ -2568,8 +2569,8 @@ class StatsPanel extends Process {
         var biomeReachedStiltvillage: EAchievement = EAchievement.BIOME_REACHED_STILTVILLAGE;
         var hasAchievement15: Bool = Achievements.hasAchievement(biomeReachedStiltvillage);
         var flow27: h2d.Flow = new h2d.Flow(this.fContent);
-        flow27.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow27.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow27.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow27.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile14: h2d.Tile;
         switch (biomeReachedStiltvillage) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2584,13 +2585,13 @@ class StatsPanel extends Process {
                 tile14 = Assets.achievements.getTile(Std.string(biomeReachedStiltvillage) + (hasAchievement15 ? "" : "Off"));
         }
         var bitmap14: h2d.Bitmap = new h2d.Bitmap(tile14, flow27);
-        var scaleX14: Float = this.get_pixelScale() * 0.5;
+        var scaleX14: Float = this.pixelScale * 0.5;
         bitmap14.scaleX = scaleX14;
         bitmap14.scaleY = scaleX14;
         var flow28: h2d.Flow = new h2d.Flow(flow27);
-        flow28.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow28.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow28.set_isVertical(true);
+        flow28.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow28.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow28.isVertical = true;
         var maxWidthWanted8 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap14.tile.width * bitmap14.scaleX - flow27.horizontalSpacing);
         var str27: String = (!hasAchievement15 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedStiltvillage));
         var makeText28: Text = Assets.makeText(str27, null, true, flow28);
@@ -2608,8 +2609,8 @@ class StatsPanel extends Process {
         var biomeReachedCemetery: EAchievement = EAchievement.BIOME_REACHED_CEMETERY;
         var hasAchievement16: Bool = Achievements.hasAchievement(biomeReachedCemetery);
         var flow29: h2d.Flow = new h2d.Flow(this.fContent);
-        flow29.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow29.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow29.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow29.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile15: h2d.Tile;
         switch (biomeReachedCemetery) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2624,13 +2625,13 @@ class StatsPanel extends Process {
                 tile15 = Assets.achievements.getTile(Std.string(biomeReachedCemetery) + (hasAchievement16 ? "" : "Off"));
         }
         var bitmap15: h2d.Bitmap = new h2d.Bitmap(tile15, flow29);
-        var scaleX15: Float = this.get_pixelScale() * 0.5;
+        var scaleX15: Float = this.pixelScale * 0.5;
         bitmap15.scaleX = scaleX15;
         bitmap15.scaleY = scaleX15;
         var flow30: h2d.Flow = new h2d.Flow(flow29);
-        flow30.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow30.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow30.set_isVertical(true);
+        flow30.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow30.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow30.isVertical = true;
         var maxWidthWanted29 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap15.tile.width * bitmap15.scaleX - flow29.horizontalSpacing);
         var str29: String = (!hasAchievement16 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedCemetery));
         var makeText30: Text = Assets.makeText(str29, null, true, flow30);
@@ -2648,8 +2649,8 @@ class StatsPanel extends Process {
         var biomeReachedAncienttemple: EAchievement = EAchievement.BIOME_REACHED_ANCIENTTEMPLE;
         var hasAchievement17: Bool = Achievements.hasAchievement(biomeReachedAncienttemple);
         var flow31: h2d.Flow = new h2d.Flow(this.fContent);
-        flow31.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow31.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow31.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow31.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile16: h2d.Tile;
         switch (biomeReachedAncienttemple) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2664,13 +2665,13 @@ class StatsPanel extends Process {
                 tile16 = Assets.achievements.getTile(Std.string(biomeReachedAncienttemple) + (hasAchievement17 ? "" : "Off"));
         }
         var bitmap16: h2d.Bitmap = new h2d.Bitmap(tile16, flow31);
-        var scaleX16: Float = this.get_pixelScale() * 0.5;
+        var scaleX16: Float = this.pixelScale * 0.5;
         bitmap16.scaleX = scaleX16;
         bitmap16.scaleY = scaleX16;
         var flow32: h2d.Flow = new h2d.Flow(flow31);
-        flow32.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow32.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow32.set_isVertical(true);
+        flow32.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow32.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow32.isVertical = true;
         var maxWidthWanted31 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap16.tile.width * bitmap16.scaleX - flow31.horizontalSpacing);
         var str31: String = (!hasAchievement17 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedAncienttemple));
         var makeText32: Text = Assets.makeText(str31, null, true, flow32);
@@ -2688,8 +2689,8 @@ class StatsPanel extends Process {
         var biomeReachedCrypt: EAchievement = EAchievement.BIOME_REACHED_CRYPT;
         var hasAchievement18: Bool = Achievements.hasAchievement(biomeReachedCrypt);
         var flow33: h2d.Flow = new h2d.Flow(this.fContent);
-        flow33.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow33.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow33.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow33.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile17: h2d.Tile;
         switch (biomeReachedCrypt) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2704,13 +2705,13 @@ class StatsPanel extends Process {
                 tile17 = Assets.achievements.getTile(Std.string(biomeReachedCrypt) + (hasAchievement18 ? "" : "Off"));
         }
         var bitmap17: h2d.Bitmap = new h2d.Bitmap(tile17, flow33);
-        var scaleX17: Float = this.get_pixelScale() * 0.5;
+        var scaleX17: Float = this.pixelScale * 0.5;
         bitmap17.scaleX = scaleX17;
         bitmap17.scaleY = scaleX17;
         var flow34: h2d.Flow = new h2d.Flow(flow33);
-        flow34.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow34.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow34.set_isVertical(true);
+        flow34.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow34.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow34.isVertical = true;
         var maxWidthWanted10 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap17.tile.width * bitmap17.scaleX - flow33.horizontalSpacing);
         var str33: String = (!hasAchievement18 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedCrypt));
         var makeText34: Text = Assets.makeText(str33, null, true, flow34);
@@ -2728,8 +2729,8 @@ class StatsPanel extends Process {
         var biomeReachedPrisondepth: EAchievement = EAchievement.BIOME_REACHED_PRISONDEPTH;
         var hasAchievement19: Bool = Achievements.hasAchievement(biomeReachedPrisondepth);
         var flow35: h2d.Flow = new h2d.Flow(this.fContent);
-        flow35.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow35.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow35.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow35.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile18: h2d.Tile;
         switch (biomeReachedPrisondepth) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2744,13 +2745,13 @@ class StatsPanel extends Process {
                 tile18 = Assets.achievements.getTile(Std.string(biomeReachedPrisondepth) + (hasAchievement19 ? "" : "Off"));
         }
         var bitmap18: h2d.Bitmap = new h2d.Bitmap(tile18, flow35);
-        var scaleX18: Float = this.get_pixelScale() * 0.5;
+        var scaleX18: Float = this.pixelScale * 0.5;
         bitmap18.scaleX = scaleX18;
         bitmap18.scaleY = scaleX18;
         var flow36: h2d.Flow = new h2d.Flow(flow35);
-        flow36.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow36.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow36.set_isVertical(true);
+        flow36.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow36.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow36.isVertical = true;
         var maxWidthWanted33 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap18.tile.width * bitmap18.scaleX - flow35.horizontalSpacing);
         var str35: String = (!hasAchievement19 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedPrisondepth));
         var makeText36: Text = Assets.makeText(str35, null, true, flow36);
@@ -2768,8 +2769,8 @@ class StatsPanel extends Process {
         var biomeReachedPrisoncorrupt: EAchievement = EAchievement.BIOME_REACHED_PRISONCORRUPT;
         var hasAchievement20: Bool = Achievements.hasAchievement(biomeReachedPrisoncorrupt);
         var flow37: h2d.Flow = new h2d.Flow(this.fContent);
-        flow37.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow37.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow37.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow37.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile19: h2d.Tile;
         switch (biomeReachedPrisoncorrupt) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2784,13 +2785,13 @@ class StatsPanel extends Process {
                 tile19 = Assets.achievements.getTile(Std.string(biomeReachedPrisoncorrupt) + (hasAchievement20 ? "" : "Off"));
         }
         var bitmap19: h2d.Bitmap = new h2d.Bitmap(tile19, flow37);
-        var scaleX19: Float = this.get_pixelScale() * 0.5;
+        var scaleX19: Float = this.pixelScale * 0.5;
         bitmap19.scaleX = scaleX19;
         bitmap19.scaleY = scaleX19;
         var flow38: h2d.Flow = new h2d.Flow(flow37);
-        flow38.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow38.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow38.set_isVertical(true);
+        flow38.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow38.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow38.isVertical = true;
         var maxWidthWanted11 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap19.tile.width * bitmap19.scaleX - flow37.horizontalSpacing);
         var str37: String = (!hasAchievement20 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedPrisoncorrupt));
         var makeText38: Text = Assets.makeText(str37, null, true, flow38);
@@ -2808,8 +2809,8 @@ class StatsPanel extends Process {
         var biomeReachedClocktower: EAchievement = EAchievement.BIOME_REACHED_CLOCKTOWER;
         var hasAchievement21: Bool = Achievements.hasAchievement(biomeReachedClocktower);
         var flow39: h2d.Flow = new h2d.Flow(this.fContent);
-        flow39.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow39.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow39.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow39.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile20: h2d.Tile;
         switch (biomeReachedClocktower) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2824,13 +2825,13 @@ class StatsPanel extends Process {
                 tile20 = Assets.achievements.getTile(Std.string(biomeReachedClocktower) + (hasAchievement21 ? "" : "Off"));
         }
         var bitmap20: h2d.Bitmap = new h2d.Bitmap(tile20, flow39);
-        var scaleX20: Float = this.get_pixelScale() * 0.5;
+        var scaleX20: Float = this.pixelScale * 0.5;
         bitmap20.scaleX = scaleX20;
         bitmap20.scaleY = scaleX20;
         var flow40: h2d.Flow = new h2d.Flow(flow39);
-        flow40.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow40.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow40.set_isVertical(true);
+        flow40.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow40.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow40.isVertical = true;
         var maxWidthWanted12 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap20.tile.width * bitmap20.scaleX - flow39.horizontalSpacing);
         var str39: String = (!hasAchievement21 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedClocktower));
         var makeText40: Text = Assets.makeText(str39, null, true, flow40);
@@ -2848,8 +2849,8 @@ class StatsPanel extends Process {
         var biomeReachedTopclocktower: EAchievement = EAchievement.BIOME_REACHED_TOPCLOCKTOWER;
         var hasAchievement22: Bool = Achievements.hasAchievement(biomeReachedTopclocktower);
         var flow41: h2d.Flow = new h2d.Flow(this.fContent);
-        flow41.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow41.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow41.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow41.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile21: h2d.Tile;
         switch (biomeReachedTopclocktower) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2864,13 +2865,13 @@ class StatsPanel extends Process {
                 tile21 = Assets.achievements.getTile(Std.string(biomeReachedTopclocktower) + (hasAchievement22 ? "" : "Off"));
         }
         var bitmap21: h2d.Bitmap = new h2d.Bitmap(tile21, flow41);
-        var scaleX21: Float = this.get_pixelScale() * 0.5;
+        var scaleX21: Float = this.pixelScale * 0.5;
         bitmap21.scaleX = scaleX21;
         bitmap21.scaleY = scaleX21;
         var flow42: h2d.Flow = new h2d.Flow(flow41);
-        flow42.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow42.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow42.set_isVertical(true);
+        flow42.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow42.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow42.isVertical = true;
         var maxWidthWanted13 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap21.tile.width * bitmap21.scaleX - flow41.horizontalSpacing);
         var str41: String = (!hasAchievement22 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedTopclocktower));
         var makeText42: Text = Assets.makeText(str41, null, true, flow42);
@@ -2888,8 +2889,8 @@ class StatsPanel extends Process {
         var biomeReachedCavern: EAchievement = EAchievement.BIOME_REACHED_CAVERN;
         var hasAchievement23: Bool = Achievements.hasAchievement(biomeReachedCavern);
         var flow43: h2d.Flow = new h2d.Flow(this.fContent);
-        flow43.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow43.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow43.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow43.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile22: h2d.Tile;
         switch (biomeReachedCavern) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2904,13 +2905,13 @@ class StatsPanel extends Process {
                 tile22 = Assets.achievements.getTile(Std.string(biomeReachedCavern) + (hasAchievement23 ? "" : "Off"));
         }
         var bitmap22: h2d.Bitmap = new h2d.Bitmap(tile22, flow43);
-        var scaleX22: Float = this.get_pixelScale() * 0.5;
+        var scaleX22: Float = this.pixelScale * 0.5;
         bitmap22.scaleX = scaleX22;
         bitmap22.scaleY = scaleX22;
         var flow44: h2d.Flow = new h2d.Flow(flow43);
-        flow44.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow44.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow44.set_isVertical(true);
+        flow44.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow44.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow44.isVertical = true;
         var maxWidthWanted14 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap22.tile.width * bitmap22.scaleX - flow43.horizontalSpacing);
         var str43: String = (!hasAchievement23 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedCavern));
         var makeText44: Text = Assets.makeText(str43, null, true, flow44);
@@ -2928,8 +2929,8 @@ class StatsPanel extends Process {
         var biomeReachedGiant: EAchievement = EAchievement.BIOME_REACHED_GIANT;
         var hasAchievement24: Bool = Achievements.hasAchievement(biomeReachedGiant);
         var flow45: h2d.Flow = new h2d.Flow(this.fContent);
-        flow45.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow45.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow45.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow45.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile23: h2d.Tile;
         switch (biomeReachedGiant) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2944,13 +2945,13 @@ class StatsPanel extends Process {
                 tile23 = Assets.achievements.getTile(Std.string(biomeReachedGiant) + (hasAchievement24 ? "" : "Off"));
         }
         var bitmap23: h2d.Bitmap = new h2d.Bitmap(tile23, flow45);
-        var scaleX23: Float = this.get_pixelScale() * 0.5;
+        var scaleX23: Float = this.pixelScale * 0.5;
         bitmap23.scaleX = scaleX23;
         bitmap23.scaleY = scaleX23;
         var flow46: h2d.Flow = new h2d.Flow(flow45);
-        flow46.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow46.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow46.set_isVertical(true);
+        flow46.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow46.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow46.isVertical = true;
         var maxWidthWanted36 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap23.tile.width * bitmap23.scaleX - flow45.horizontalSpacing);
         var str45: String = (!hasAchievement24 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedGiant));
         var makeText46: Text = Assets.makeText(str45, null, true, flow46);
@@ -2968,8 +2969,8 @@ class StatsPanel extends Process {
         var biomeReachedDistillery: EAchievement = EAchievement.BIOME_REACHED_DISTILLERY;
         var hasAchievement25: Bool = Achievements.hasAchievement(biomeReachedDistillery);
         var flow47: h2d.Flow = new h2d.Flow(this.fContent);
-        flow47.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow47.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow47.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow47.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile24: h2d.Tile;
         switch (biomeReachedDistillery) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2984,13 +2985,13 @@ class StatsPanel extends Process {
                 tile24 = Assets.achievements.getTile(Std.string(biomeReachedDistillery) + (hasAchievement25 ? "" : "Off"));
         }
         var bitmap24: h2d.Bitmap = new h2d.Bitmap(tile24, flow47);
-        var scaleX24: Float = this.get_pixelScale() * 0.5;
+        var scaleX24: Float = this.pixelScale * 0.5;
         bitmap24.scaleX = scaleX24;
         bitmap24.scaleY = scaleX24;
         var flow48: h2d.Flow = new h2d.Flow(flow47);
-        flow48.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow48.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow48.set_isVertical(true);
+        flow48.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow48.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow48.isVertical = true;
         var maxWidthWanted38 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap24.tile.width * bitmap24.scaleX - flow47.horizontalSpacing);
         var str47: String = (!hasAchievement25 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedDistillery));
         var makeText48: Text = Assets.makeText(str47, null, true, flow48);
@@ -3008,8 +3009,8 @@ class StatsPanel extends Process {
         var biomeReachedCastle: EAchievement = EAchievement.BIOME_REACHED_CASTLE;
         var hasAchievement26: Bool = Achievements.hasAchievement(biomeReachedCastle);
         var flow49: h2d.Flow = new h2d.Flow(this.fContent);
-        flow49.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow49.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow49.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow49.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile25: h2d.Tile;
         switch (biomeReachedCastle) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3024,13 +3025,13 @@ class StatsPanel extends Process {
                 tile25 = Assets.achievements.getTile(Std.string(biomeReachedCastle) + (hasAchievement26 ? "" : "Off"));
         }
         var bitmap25: h2d.Bitmap = new h2d.Bitmap(tile25, flow49);
-        var scaleX25: Float = this.get_pixelScale() * 0.5;
+        var scaleX25: Float = this.pixelScale * 0.5;
         bitmap25.scaleX = scaleX25;
         bitmap25.scaleY = scaleX25;
         var flow50: h2d.Flow = new h2d.Flow(flow49);
-        flow50.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow50.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow50.set_isVertical(true);
+        flow50.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow50.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow50.isVertical = true;
         var maxWidthWanted16 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap25.tile.width * bitmap25.scaleX - flow49.horizontalSpacing);
         var str49: String = (!hasAchievement26 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedCastle));
         var makeText50: Text = Assets.makeText(str49, null, true, flow50);
@@ -3048,8 +3049,8 @@ class StatsPanel extends Process {
         var biomeReachedThrone: EAchievement = EAchievement.BIOME_REACHED_THRONE;
         var hasAchievement27: Bool = Achievements.hasAchievement(biomeReachedThrone);
         var flow51: h2d.Flow = new h2d.Flow(this.fContent);
-        flow51.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow51.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow51.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow51.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile26: h2d.Tile;
         switch (biomeReachedThrone) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3064,13 +3065,13 @@ class StatsPanel extends Process {
                 tile26 = Assets.achievements.getTile(Std.string(biomeReachedThrone) + (hasAchievement27 ? "" : "Off"));
         }
         var bitmap26: h2d.Bitmap = new h2d.Bitmap(tile26, flow51);
-        var scaleX26: Float = this.get_pixelScale() * 0.5;
+        var scaleX26: Float = this.pixelScale * 0.5;
         bitmap26.scaleX = scaleX26;
         bitmap26.scaleY = scaleX26;
         var flow52: h2d.Flow = new h2d.Flow(flow51);
-        flow52.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow52.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow52.set_isVertical(true);
+        flow52.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow52.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow52.isVertical = true;
         var maxWidthWanted43 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap26.tile.width * bitmap26.scaleX - flow51.horizontalSpacing);
         var str51: String = (!hasAchievement27 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedThrone));
         var makeText52: Text = Assets.makeText(str51, null, true, flow52);
@@ -3088,8 +3089,8 @@ class StatsPanel extends Process {
         var biomeReachedAstrolab: EAchievement = EAchievement.BIOME_REACHED_ASTROLAB;
         var hasAchievement28: Bool = Achievements.hasAchievement(biomeReachedAstrolab);
         var flow53: h2d.Flow = new h2d.Flow(this.fContent);
-        flow53.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow53.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow53.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow53.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile27: h2d.Tile;
         switch (biomeReachedAstrolab) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3104,13 +3105,13 @@ class StatsPanel extends Process {
                 tile27 = Assets.achievements.getTile(Std.string(biomeReachedAstrolab) + (hasAchievement28 ? "" : "Off"));
         }
         var bitmap27: h2d.Bitmap = new h2d.Bitmap(tile27, flow53);
-        var scaleX27: Float = this.get_pixelScale() * 0.5;
+        var scaleX27: Float = this.pixelScale * 0.5;
         bitmap27.scaleX = scaleX27;
         bitmap27.scaleY = scaleX27;
         var flow54: h2d.Flow = new h2d.Flow(flow53);
-        flow54.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow54.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow54.set_isVertical(true);
+        flow54.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow54.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow54.isVertical = true;
         var maxWidthWanted18 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap27.tile.width * bitmap27.scaleX - flow53.horizontalSpacing);
         var str53: String = (!hasAchievement28 ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedAstrolab));
         var makeText54: Text = Assets.makeText(str53, null, true, flow54);
@@ -3128,8 +3129,8 @@ class StatsPanel extends Process {
         var biomeReachedObservatory: EAchievement = EAchievement.BIOME_REACHED_OBSERVATORY;
         var hasAchievement29: Bool = Achievements.hasAchievement(biomeReachedObservatory);
         var flow55: h2d.Flow = new h2d.Flow(this.fContent);
-        flow55.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow55.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow55.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow55.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile28: h2d.Tile;
         switch (biomeReachedObservatory) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3144,13 +3145,13 @@ class StatsPanel extends Process {
                 tile28 = Assets.achievements.getTile(Std.string(biomeReachedObservatory) + (hasAchievement29 ? "" : "Off"));
         }
         var bitmap28: h2d.Bitmap = new h2d.Bitmap(tile28, flow55);
-        var scaleX28: Float = this.get_pixelScale() * 0.5;
+        var scaleX28: Float = this.pixelScale * 0.5;
         bitmap28.scaleX = scaleX28;
         bitmap28.scaleY = scaleX28;
         var flow56: h2d.Flow = new h2d.Flow(flow55);
-        flow56.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow56.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow56.set_isVertical(true);
+        flow56.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow56.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow56.isVertical = true;
         var maxWidthWanted19 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap28.tile.width * bitmap28.scaleX - flow55.horizontalSpacing);
         var str55: String = (!hasAchievement29 ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedObservatory));
         var makeText56: Text = Assets.makeText(str55, null, true, flow56);
@@ -3168,8 +3169,8 @@ class StatsPanel extends Process {
         var biomeReachedShipwreck: EAchievement = EAchievement.BIOME_REACHED_SHIPWRECK;
         var hasAchievement30: Bool = Achievements.hasAchievement(biomeReachedShipwreck);
         var flow57: h2d.Flow = new h2d.Flow(this.fContent);
-        flow57.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow57.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow57.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow57.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile29: h2d.Tile;
         switch (biomeReachedShipwreck) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3184,13 +3185,13 @@ class StatsPanel extends Process {
                 tile29 = Assets.achievements.getTile(Std.string(biomeReachedShipwreck) + (hasAchievement30 ? "" : "Off"));
         }
         var bitmap29: h2d.Bitmap = new h2d.Bitmap(tile29, flow57);
-        var scaleX29: Float = this.get_pixelScale() * 0.5;
+        var scaleX29: Float = this.pixelScale * 0.5;
         bitmap29.scaleX = scaleX29;
         bitmap29.scaleY = scaleX29;
         var flow58: h2d.Flow = new h2d.Flow(flow57);
-        flow58.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow58.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow58.set_isVertical(true);
+        flow58.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow58.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow58.isVertical = true;
         var maxWidthWanted48 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap29.tile.width * bitmap29.scaleX - flow57.horizontalSpacing);
         var str57: String = (!hasAchievement30 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedShipwreck));
         var makeText58: Text = Assets.makeText(str57, null, true, flow58);
@@ -3208,8 +3209,8 @@ class StatsPanel extends Process {
         var biomeReachedLighthouse: EAchievement = EAchievement.BIOME_REACHED_LIGHTHOUSE;
         var hasAchievement31: Bool = Achievements.hasAchievement(biomeReachedLighthouse);
         var flow59: h2d.Flow = new h2d.Flow(this.fContent);
-        flow59.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow59.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow59.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow59.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile30: h2d.Tile;
         switch (biomeReachedLighthouse) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3224,13 +3225,13 @@ class StatsPanel extends Process {
                 tile30 = Assets.achievements.getTile(Std.string(biomeReachedLighthouse) + (hasAchievement31 ? "" : "Off"));
         }
         var bitmap30: h2d.Bitmap = new h2d.Bitmap(tile30, flow59);
-        var scaleX30: Float = this.get_pixelScale() * 0.5;
+        var scaleX30: Float = this.pixelScale * 0.5;
         bitmap30.scaleX = scaleX30;
         bitmap30.scaleY = scaleX30;
         var flow60: h2d.Flow = new h2d.Flow(flow59);
-        flow60.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow60.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow60.set_isVertical(true);
+        flow60.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow60.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow60.isVertical = true;
         var maxWidthWanted51 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap30.tile.width * bitmap30.scaleX - flow59.horizontalSpacing);
         var str59: String = (!hasAchievement31 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedLighthouse));
         var makeText60: Text = Assets.makeText(str59, null, true, flow60);
@@ -3248,8 +3249,8 @@ class StatsPanel extends Process {
         var biomeReachedQueenarena: EAchievement = EAchievement.BIOME_REACHED_QUEENARENA;
         var hasAchievement32: Bool = Achievements.hasAchievement(biomeReachedQueenarena);
         var flow61: h2d.Flow = new h2d.Flow(this.fContent);
-        flow61.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow61.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow61.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow61.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile31: h2d.Tile;
         switch (biomeReachedQueenarena) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3264,13 +3265,13 @@ class StatsPanel extends Process {
                 tile31 = Assets.achievements.getTile(Std.string(biomeReachedQueenarena) + (hasAchievement32 ? "" : "Off"));
         }
         var bitmap31: h2d.Bitmap = new h2d.Bitmap(tile31, flow61);
-        var scaleX31: Float = this.get_pixelScale() * 0.5;
+        var scaleX31: Float = this.pixelScale * 0.5;
         bitmap31.scaleX = scaleX31;
         bitmap31.scaleY = scaleX31;
         var flow62: h2d.Flow = new h2d.Flow(flow61);
-        flow62.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow62.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow62.set_isVertical(true);
+        flow62.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow62.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow62.isVertical = true;
         var maxWidthWanted53 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap31.tile.width * bitmap31.scaleX - flow61.horizontalSpacing);
         var str61: String = (!hasAchievement32 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedQueenarena));
         var makeText62: Text = Assets.makeText(str61, null, true, flow62);
@@ -3288,8 +3289,8 @@ class StatsPanel extends Process {
         var biomeReachedBank: EAchievement = EAchievement.BIOME_REACHED_BANK;
         var hasAchievement33: Bool = Achievements.hasAchievement(biomeReachedBank);
         var flow63: h2d.Flow = new h2d.Flow(this.fContent);
-        flow63.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow63.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow63.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow63.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile32: h2d.Tile;
         switch (biomeReachedBank) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3304,13 +3305,13 @@ class StatsPanel extends Process {
                 tile32 = Assets.achievements.getTile(Std.string(biomeReachedBank) + (hasAchievement33 ? "" : "Off"));
         }
         var bitmap32: h2d.Bitmap = new h2d.Bitmap(tile32, flow63);
-        var scaleX32: Float = this.get_pixelScale() * 0.5;
+        var scaleX32: Float = this.pixelScale * 0.5;
         bitmap32.scaleX = scaleX32;
         bitmap32.scaleY = scaleX32;
         var flow64: h2d.Flow = new h2d.Flow(flow63);
-        flow64.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow64.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow64.set_isVertical(true);
+        flow64.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow64.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow64.isVertical = true;
         var maxWidthWanted56 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap32.tile.width * bitmap32.scaleX - flow63.horizontalSpacing);
         var str63: String = (!hasAchievement33 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedBank));
         var makeText64: Text = Assets.makeText(str63, null, true, flow64);
@@ -3328,8 +3329,8 @@ class StatsPanel extends Process {
         var featDebt: EAchievement = EAchievement.FEAT_DEBT;
         var hasAchievement34: Bool = Achievements.hasAchievement(featDebt);
         var flow65: h2d.Flow = new h2d.Flow(this.fContent);
-        flow65.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow65.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow65.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow65.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile33: h2d.Tile;
         switch (featDebt) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3344,13 +3345,13 @@ class StatsPanel extends Process {
                 tile33 = Assets.achievements.getTile(Std.string(featDebt) + (hasAchievement34 ? "" : "Off"));
         }
         var bitmap33: h2d.Bitmap = new h2d.Bitmap(tile33, flow65);
-        var scaleX33: Float = this.get_pixelScale() * 0.5;
+        var scaleX33: Float = this.pixelScale * 0.5;
         bitmap33.scaleX = scaleX33;
         bitmap33.scaleY = scaleX33;
         var flow66: h2d.Flow = new h2d.Flow(flow65);
-        flow66.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow66.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow66.set_isVertical(true);
+        flow66.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow66.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow66.isVertical = true;
         var maxWidthWanted58 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap33.tile.width * bitmap33.scaleX - flow65.horizontalSpacing);
         var str65: String = (!hasAchievement34 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featDebt));
         var makeText66: Text = Assets.makeText(str65, null, true, flow66);
@@ -3368,8 +3369,8 @@ class StatsPanel extends Process {
         var fightBeatMimic: EAchievement = EAchievement.FIGHT_BEAT_MIMIC;
         var hasAchievement35: Bool = Achievements.hasAchievement(fightBeatMimic);
         var flow67: h2d.Flow = new h2d.Flow(this.fContent);
-        flow67.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow67.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow67.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow67.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile34: h2d.Tile;
         switch (fightBeatMimic) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3384,13 +3385,13 @@ class StatsPanel extends Process {
                 tile34 = Assets.achievements.getTile(Std.string(fightBeatMimic) + (hasAchievement35 ? "" : "Off"));
         }
         var bitmap34: h2d.Bitmap = new h2d.Bitmap(tile34, flow67);
-        var scaleX34: Float = this.get_pixelScale() * 0.5;
+        var scaleX34: Float = this.pixelScale * 0.5;
         bitmap34.scaleX = scaleX34;
         bitmap34.scaleY = scaleX34;
         var flow68: h2d.Flow = new h2d.Flow(flow67);
-        flow68.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow68.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow68.set_isVertical(true);
+        flow68.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow68.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow68.isVertical = true;
         var maxWidthWanted22 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap34.tile.width * bitmap34.scaleX - flow67.horizontalSpacing);
         var str67: String = (!hasAchievement35 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatMimic));
         var makeText68: Text = Assets.makeText(str67, null, true, flow68);
@@ -3408,8 +3409,8 @@ class StatsPanel extends Process {
         var biomeReachedPgarden: EAchievement = EAchievement.BIOME_REACHED_PGARDEN;
         var hasAchievement36: Bool = Achievements.hasAchievement(biomeReachedPgarden);
         var flow69: h2d.Flow = new h2d.Flow(this.fContent);
-        flow69.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow69.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow69.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow69.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile35: h2d.Tile;
         switch (biomeReachedPgarden) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3424,13 +3425,13 @@ class StatsPanel extends Process {
                 tile35 = Assets.achievements.getTile(Std.string(biomeReachedPgarden) + (hasAchievement36 ? "" : "Off"));
         }
         var bitmap35: h2d.Bitmap = new h2d.Bitmap(tile35, flow69);
-        var scaleX35: Float = this.get_pixelScale() * 0.5;
+        var scaleX35: Float = this.pixelScale * 0.5;
         bitmap35.scaleX = scaleX35;
         bitmap35.scaleY = scaleX35;
         var flow70: h2d.Flow = new h2d.Flow(flow69);
-        flow70.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow70.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow70.set_isVertical(true);
+        flow70.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow70.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow70.isVertical = true;
         var maxWidthWanted24 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap35.tile.width * bitmap35.scaleX - flow69.horizontalSpacing);
         var str69: String = (!hasAchievement36 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedPgarden));
         var makeText70: Text = Assets.makeText(str69, null, true, flow70);
@@ -3448,8 +3449,8 @@ class StatsPanel extends Process {
         var biomeReachedPcastle: EAchievement = EAchievement.BIOME_REACHED_PCASTLE;
         var hasAchievement37: Bool = Achievements.hasAchievement(biomeReachedPcastle);
         var flow71: h2d.Flow = new h2d.Flow(this.fContent);
-        flow71.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow71.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow71.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow71.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile36: h2d.Tile;
         switch (biomeReachedPcastle) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3464,13 +3465,13 @@ class StatsPanel extends Process {
                 tile36 = Assets.achievements.getTile(Std.string(biomeReachedPcastle) + (hasAchievement37 ? "" : "Off"));
         }
         var bitmap36: h2d.Bitmap = new h2d.Bitmap(tile36, flow71);
-        var scaleX36: Float = this.get_pixelScale() * 0.5;
+        var scaleX36: Float = this.pixelScale * 0.5;
         bitmap36.scaleX = scaleX36;
         bitmap36.scaleY = scaleX36;
         var flow72: h2d.Flow = new h2d.Flow(flow71);
-        flow72.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow72.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow72.set_isVertical(true);
+        flow72.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow72.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow72.isVertical = true;
         var maxWidthWanted62 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap36.tile.width * bitmap36.scaleX - flow71.horizontalSpacing);
         var str71: String = (!hasAchievement37 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedPcastle));
         var makeText72: Text = Assets.makeText(str71, null, true, flow72);
@@ -3488,8 +3489,8 @@ class StatsPanel extends Process {
         var biomeReachedDeath: EAchievement = EAchievement.BIOME_REACHED_DEATH;
         var hasAchievement38: Bool = Achievements.hasAchievement(biomeReachedDeath);
         var flow73: h2d.Flow = new h2d.Flow(this.fContent);
-        flow73.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow73.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow73.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow73.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile37: h2d.Tile;
         switch (biomeReachedDeath) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3504,13 +3505,13 @@ class StatsPanel extends Process {
                 tile37 = Assets.achievements.getTile(Std.string(biomeReachedDeath) + (hasAchievement38 ? "" : "Off"));
         }
         var bitmap37: h2d.Bitmap = new h2d.Bitmap(tile37, flow73);
-        var scaleX37: Float = this.get_pixelScale() * 0.5;
+        var scaleX37: Float = this.pixelScale * 0.5;
         bitmap37.scaleX = scaleX37;
         bitmap37.scaleY = scaleX37;
         var flow74: h2d.Flow = new h2d.Flow(flow73);
-        flow74.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow74.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow74.set_isVertical(true);
+        flow74.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow74.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow74.isVertical = true;
         var maxWidthWanted64 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap37.tile.width * bitmap37.scaleX - flow73.horizontalSpacing);
         var str73: String = (!hasAchievement38 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedDeath));
         var makeText74: Text = Assets.makeText(str73, null, true, flow74);
@@ -3528,8 +3529,8 @@ class StatsPanel extends Process {
         var biomeReachedDooku: EAchievement = EAchievement.BIOME_REACHED_DOOKU;
         var hasAchievement39: Bool = Achievements.hasAchievement(biomeReachedDooku);
         var flow75: h2d.Flow = new h2d.Flow(this.fContent);
-        flow75.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow75.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow75.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow75.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile38: h2d.Tile;
         switch (biomeReachedDooku) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3544,13 +3545,13 @@ class StatsPanel extends Process {
                 tile38 = Assets.achievements.getTile(Std.string(biomeReachedDooku) + (hasAchievement39 ? "" : "Off"));
         }
         var bitmap38: h2d.Bitmap = new h2d.Bitmap(tile38, flow75);
-        var scaleX38: Float = this.get_pixelScale() * 0.5;
+        var scaleX38: Float = this.pixelScale * 0.5;
         bitmap38.scaleX = scaleX38;
         bitmap38.scaleY = scaleX38;
         var flow76: h2d.Flow = new h2d.Flow(flow75);
-        flow76.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow76.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow76.set_isVertical(true);
+        flow76.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow76.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow76.isVertical = true;
         var maxWidthWanted25 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap38.tile.width * bitmap38.scaleX - flow75.horizontalSpacing);
         var str75: String = (!hasAchievement39 && false ? Lang.t.get("???", null) : Lang.getAchievementName(biomeReachedDooku));
         var makeText76: Text = Assets.makeText(str75, null, true, flow76);
@@ -3568,8 +3569,8 @@ class StatsPanel extends Process {
         var fightBeatDeath: EAchievement = EAchievement.FIGHT_BEAT_DEATH;
         var hasAchievement40: Bool = Achievements.hasAchievement(fightBeatDeath);
         var flow77: h2d.Flow = new h2d.Flow(this.fContent);
-        flow77.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow77.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow77.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow77.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile39: h2d.Tile;
         switch (fightBeatDeath) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3584,13 +3585,13 @@ class StatsPanel extends Process {
                 tile39 = Assets.achievements.getTile(Std.string(fightBeatDeath) + (hasAchievement40 ? "" : "Off"));
         }
         var bitmap39: h2d.Bitmap = new h2d.Bitmap(tile39, flow77);
-        var scaleX39: Float = this.get_pixelScale() * 0.5;
+        var scaleX39: Float = this.pixelScale * 0.5;
         bitmap39.scaleX = scaleX39;
         bitmap39.scaleY = scaleX39;
         var flow78: h2d.Flow = new h2d.Flow(flow77);
-        flow78.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow78.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow78.set_isVertical(true);
+        flow78.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow78.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow78.isVertical = true;
         var maxWidthWanted67 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap39.tile.width * bitmap39.scaleX - flow77.horizontalSpacing);
         var str77: String = (!hasAchievement40 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatDeath));
         var makeText78: Text = Assets.makeText(str77, null, true, flow78);
@@ -3608,8 +3609,8 @@ class StatsPanel extends Process {
         var fightBeatDeathNodamage: EAchievement = EAchievement.FIGHT_BEAT_DEATH_NODAMAGE;
         var hasAchievement41: Bool = Achievements.hasAchievement(fightBeatDeathNodamage);
         var flow79: h2d.Flow = new h2d.Flow(this.fContent);
-        flow79.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow79.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow79.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow79.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile40: h2d.Tile;
         switch (fightBeatDeathNodamage) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3624,13 +3625,13 @@ class StatsPanel extends Process {
                 tile40 = Assets.achievements.getTile(Std.string(fightBeatDeathNodamage) + (hasAchievement41 ? "" : "Off"));
         }
         var bitmap40: h2d.Bitmap = new h2d.Bitmap(tile40, flow79);
-        var scaleX40: Float = this.get_pixelScale() * 0.5;
+        var scaleX40: Float = this.pixelScale * 0.5;
         bitmap40.scaleX = scaleX40;
         bitmap40.scaleY = scaleX40;
         var flow80: h2d.Flow = new h2d.Flow(flow79);
-        flow80.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow80.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow80.set_isVertical(true);
+        flow80.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow80.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow80.isVertical = true;
         var maxWidthWanted26 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap40.tile.width * bitmap40.scaleX - flow79.horizontalSpacing);
         var str79: String = (!hasAchievement41 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatDeathNodamage));
         var makeText80: Text = Assets.makeText(str79, null, true, flow80);
@@ -3648,8 +3649,8 @@ class StatsPanel extends Process {
         var fightBeatDooku: EAchievement = EAchievement.FIGHT_BEAT_DOOKU;
         var hasAchievement42: Bool = Achievements.hasAchievement(fightBeatDooku);
         var flow81: h2d.Flow = new h2d.Flow(this.fContent);
-        flow81.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow81.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow81.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow81.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile41: h2d.Tile;
         switch (fightBeatDooku) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3664,13 +3665,13 @@ class StatsPanel extends Process {
                 tile41 = Assets.achievements.getTile(Std.string(fightBeatDooku) + (hasAchievement42 ? "" : "Off"));
         }
         var bitmap41: h2d.Bitmap = new h2d.Bitmap(tile41, flow81);
-        var scaleX41: Float = this.get_pixelScale() * 0.5;
+        var scaleX41: Float = this.pixelScale * 0.5;
         bitmap41.scaleX = scaleX41;
         bitmap41.scaleY = scaleX41;
         var flow82: h2d.Flow = new h2d.Flow(flow81);
-        flow82.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow82.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow82.set_isVertical(true);
+        flow82.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow82.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow82.isVertical = true;
         var maxWidthWanted27 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap41.tile.width * bitmap41.scaleX - flow81.horizontalSpacing);
         var str81: String = (!hasAchievement42 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatDooku));
         var makeText82: Text = Assets.makeText(str81, null, true, flow82);
@@ -3688,8 +3689,8 @@ class StatsPanel extends Process {
         var fightBeatDookuBeast: EAchievement = EAchievement.FIGHT_BEAT_DOOKU_BEAST;
         var hasAchievement43: Bool = Achievements.hasAchievement(fightBeatDookuBeast);
         var flow83: h2d.Flow = new h2d.Flow(this.fContent);
-        flow83.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow83.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow83.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow83.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile42: h2d.Tile;
         switch (fightBeatDookuBeast) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3704,13 +3705,13 @@ class StatsPanel extends Process {
                 tile42 = Assets.achievements.getTile(Std.string(fightBeatDookuBeast) + (hasAchievement43 ? "" : "Off"));
         }
         var bitmap42: h2d.Bitmap = new h2d.Bitmap(tile42, flow83);
-        var scaleX42: Float = this.get_pixelScale() * 0.5;
+        var scaleX42: Float = this.pixelScale * 0.5;
         bitmap42.scaleX = scaleX42;
         bitmap42.scaleY = scaleX42;
         var flow84: h2d.Flow = new h2d.Flow(flow83);
-        flow84.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow84.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow84.set_isVertical(true);
+        flow84.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow84.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow84.isVertical = true;
         var maxWidthWanted28 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap42.tile.width * bitmap42.scaleX - flow83.horizontalSpacing);
         var str83: String = (!hasAchievement43 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatDookuBeast));
         var makeText84: Text = Assets.makeText(str83, null, true, flow84);
@@ -3728,8 +3729,8 @@ class StatsPanel extends Process {
         var fightBeatDookuNodamage: EAchievement = EAchievement.FIGHT_BEAT_DOOKU_NODAMAGE;
         var hasAchievement44: Bool = Achievements.hasAchievement(fightBeatDookuNodamage);
         var flow85: h2d.Flow = new h2d.Flow(this.fContent);
-        flow85.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow85.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow85.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow85.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile43: h2d.Tile;
         switch (fightBeatDookuNodamage) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3744,13 +3745,13 @@ class StatsPanel extends Process {
                 tile43 = Assets.achievements.getTile(Std.string(fightBeatDookuNodamage) + (hasAchievement44 ? "" : "Off"));
         }
         var bitmap43: h2d.Bitmap = new h2d.Bitmap(tile43, flow85);
-        var scaleX43: Float = this.get_pixelScale() * 0.5;
+        var scaleX43: Float = this.pixelScale * 0.5;
         bitmap43.scaleX = scaleX43;
         bitmap43.scaleY = scaleX43;
         var flow86: h2d.Flow = new h2d.Flow(flow85);
-        flow86.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow86.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow86.set_isVertical(true);
+        flow86.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow86.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow86.isVertical = true;
         var maxWidthWanted30 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap43.tile.width * bitmap43.scaleX - flow85.horizontalSpacing);
         var str85: String = (!hasAchievement44 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatDookuNodamage));
         var makeText86: Text = Assets.makeText(str85, null, true, flow86);
@@ -3768,8 +3769,8 @@ class StatsPanel extends Process {
         var featCatKillDeath: EAchievement = EAchievement.FEAT_CAT_KILL_DEATH;
         var hasAchievement45: Bool = Achievements.hasAchievement(featCatKillDeath);
         var flow87: h2d.Flow = new h2d.Flow(this.fContent);
-        flow87.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow87.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow87.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow87.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile44: h2d.Tile;
         switch (featCatKillDeath) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3784,13 +3785,13 @@ class StatsPanel extends Process {
                 tile44 = Assets.achievements.getTile(Std.string(featCatKillDeath) + (hasAchievement45 ? "" : "Off"));
         }
         var bitmap44: h2d.Bitmap = new h2d.Bitmap(tile44, flow87);
-        var scaleX44: Float = this.get_pixelScale() * 0.5;
+        var scaleX44: Float = this.pixelScale * 0.5;
         bitmap44.scaleX = scaleX44;
         bitmap44.scaleY = scaleX44;
         var flow88: h2d.Flow = new h2d.Flow(flow87);
-        flow88.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow88.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow88.set_isVertical(true);
+        flow88.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow88.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow88.isVertical = true;
         var maxWidthWanted75 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap44.tile.width * bitmap44.scaleX - flow87.horizontalSpacing);
         var str87: String = (!hasAchievement45 ? Lang.t.get("???", null) : Lang.getAchievementName(featCatKillDeath));
         var makeText88: Text = Assets.makeText(str87, null, true, flow88);
@@ -3808,8 +3809,8 @@ class StatsPanel extends Process {
         var featAxeKillWwolf: EAchievement = EAchievement.FEAT_AXE_KILL_WWOLF;
         var hasAchievement46: Bool = Achievements.hasAchievement(featAxeKillWwolf);
         var flow89: h2d.Flow = new h2d.Flow(this.fContent);
-        flow89.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow89.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow89.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow89.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile45: h2d.Tile;
         switch (featAxeKillWwolf) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3824,13 +3825,13 @@ class StatsPanel extends Process {
                 tile45 = Assets.achievements.getTile(Std.string(featAxeKillWwolf) + (hasAchievement46 ? "" : "Off"));
         }
         var bitmap45: h2d.Bitmap = new h2d.Bitmap(tile45, flow89);
-        var scaleX45: Float = this.get_pixelScale() * 0.5;
+        var scaleX45: Float = this.pixelScale * 0.5;
         bitmap45.scaleX = scaleX45;
         bitmap45.scaleY = scaleX45;
         var flow90: h2d.Flow = new h2d.Flow(flow89);
-        flow90.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow90.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow90.set_isVertical(true);
+        flow90.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow90.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow90.isVertical = true;
         var maxWidthWanted77 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap45.tile.width * bitmap45.scaleX - flow89.horizontalSpacing);
         var str89: String = (!hasAchievement46 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featAxeKillWwolf));
         var makeText90: Text = Assets.makeText(str89, null, true, flow90);
@@ -3848,8 +3849,8 @@ class StatsPanel extends Process {
         var featVkillerKillDooku: EAchievement = EAchievement.FEAT_VKILLER_KILL_DOOKU;
         var hasAchievement47: Bool = Achievements.hasAchievement(featVkillerKillDooku);
         var flow91: h2d.Flow = new h2d.Flow(this.fContent);
-        flow91.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow91.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow91.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow91.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile46: h2d.Tile;
         switch (featVkillerKillDooku) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3864,13 +3865,13 @@ class StatsPanel extends Process {
                 tile46 = Assets.achievements.getTile(Std.string(featVkillerKillDooku) + (hasAchievement47 ? "" : "Off"));
         }
         var bitmap46: h2d.Bitmap = new h2d.Bitmap(tile46, flow91);
-        var scaleX46: Float = this.get_pixelScale() * 0.5;
+        var scaleX46: Float = this.pixelScale * 0.5;
         bitmap46.scaleX = scaleX46;
         bitmap46.scaleY = scaleX46;
         var flow92: h2d.Flow = new h2d.Flow(flow91);
-        flow92.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow92.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow92.set_isVertical(true);
+        flow92.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow92.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow92.isVertical = true;
         var maxWidthWanted32 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap46.tile.width * bitmap46.scaleX - flow91.horizontalSpacing);
         var str91: String = (!hasAchievement47 ? Lang.t.get("???", null) : Lang.getAchievementName(featVkillerKillDooku));
         var makeText92: Text = Assets.makeText(str91, null, true, flow92);
@@ -3888,8 +3889,8 @@ class StatsPanel extends Process {
         var featBibleMultiHit: EAchievement = EAchievement.FEAT_BIBLE_MULTI_HIT;
         var hasAchievement48: Bool = Achievements.hasAchievement(featBibleMultiHit);
         var flow93: h2d.Flow = new h2d.Flow(this.fContent);
-        flow93.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow93.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow93.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow93.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile47: h2d.Tile;
         switch (featBibleMultiHit) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3904,13 +3905,13 @@ class StatsPanel extends Process {
                 tile47 = Assets.achievements.getTile(Std.string(featBibleMultiHit) + (hasAchievement48 ? "" : "Off"));
         }
         var bitmap47: h2d.Bitmap = new h2d.Bitmap(tile47, flow93);
-        var scaleX47: Float = this.get_pixelScale() * 0.5;
+        var scaleX47: Float = this.pixelScale * 0.5;
         bitmap47.scaleX = scaleX47;
         bitmap47.scaleY = scaleX47;
         var flow94: h2d.Flow = new h2d.Flow(flow93);
-        flow94.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow94.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow94.set_isVertical(true);
+        flow94.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow94.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow94.isVertical = true;
         var maxWidthWanted80 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap47.tile.width * bitmap47.scaleX - flow93.horizontalSpacing);
         var str93: String = (!hasAchievement48 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featBibleMultiHit));
         var makeText94: Text = Assets.makeText(str93, null, true, flow94);
@@ -3927,7 +3928,7 @@ class StatsPanel extends Process {
         {
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         hSprite.scaleY = pixelScale;
         var rpGuiKey = "co_alphaLine";
         var v02: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
@@ -3940,8 +3941,8 @@ class StatsPanel extends Process {
         var exploGetruneVine: EAchievement = EAchievement.EXPLO_GETRUNE_VINE;
         var hasAchievement49: Bool = Achievements.hasAchievement(exploGetruneVine);
         var flow95: h2d.Flow = new h2d.Flow(this.fContent);
-        flow95.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow95.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow95.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow95.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile48: h2d.Tile;
         switch (exploGetruneVine) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3956,13 +3957,13 @@ class StatsPanel extends Process {
                 tile48 = Assets.achievements.getTile(Std.string(exploGetruneVine) + (hasAchievement49 ? "" : "Off"));
         }
         var bitmap48: h2d.Bitmap = new h2d.Bitmap(tile48, flow95);
-        var scaleX48: Float = this.get_pixelScale() * 0.5;
+        var scaleX48: Float = this.pixelScale * 0.5;
         bitmap48.scaleX = scaleX48;
         bitmap48.scaleY = scaleX48;
         var flow96: h2d.Flow = new h2d.Flow(flow95);
-        flow96.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow96.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow96.set_isVertical(true);
+        flow96.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow96.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow96.isVertical = true;
         var maxWidthWanted81 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap48.tile.width * bitmap48.scaleX - flow95.horizontalSpacing);
         var str95: String = (!hasAchievement49 && false ? Lang.t.get("???", null) : Lang.getAchievementName(exploGetruneVine));
         var makeText96: Text = Assets.makeText(str95, null, true, flow96);
@@ -3980,8 +3981,8 @@ class StatsPanel extends Process {
         var exploGetruneTeleport: EAchievement = EAchievement.EXPLO_GETRUNE_TELEPORT;
         var hasAchievement50: Bool = Achievements.hasAchievement(exploGetruneTeleport);
         var flow97: h2d.Flow = new h2d.Flow(this.fContent);
-        flow97.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow97.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow97.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow97.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile49: h2d.Tile;
         switch (exploGetruneTeleport) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3996,13 +3997,13 @@ class StatsPanel extends Process {
                 tile49 = Assets.achievements.getTile(Std.string(exploGetruneTeleport) + (hasAchievement50 ? "" : "Off"));
         }
         var bitmap49: h2d.Bitmap = new h2d.Bitmap(tile49, flow97);
-        var scaleX49: Float = this.get_pixelScale() * 0.5;
+        var scaleX49: Float = this.pixelScale * 0.5;
         bitmap49.scaleX = scaleX49;
         bitmap49.scaleY = scaleX49;
         var flow98: h2d.Flow = new h2d.Flow(flow97);
-        flow98.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow98.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow98.set_isVertical(true);
+        flow98.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow98.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow98.isVertical = true;
         var maxWidthWanted82 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap49.tile.width * bitmap49.scaleX - flow97.horizontalSpacing);
         var str97: String = (!hasAchievement50 && false ? Lang.t.get("???", null) : Lang.getAchievementName(exploGetruneTeleport));
         var makeText98: Text = Assets.makeText(str97, null, true, flow98);
@@ -4020,8 +4021,8 @@ class StatsPanel extends Process {
         var exploGetruneScoring: EAchievement = EAchievement.EXPLO_GETRUNE_SCORING;
         var hasAchievement51: Bool = Achievements.hasAchievement(exploGetruneScoring);
         var flow99: h2d.Flow = new h2d.Flow(this.fContent);
-        flow99.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow99.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow99.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow99.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile50: h2d.Tile;
         switch (exploGetruneScoring) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4036,13 +4037,13 @@ class StatsPanel extends Process {
                 tile50 = Assets.achievements.getTile(Std.string(exploGetruneScoring) + (hasAchievement51 ? "" : "Off"));
         }
         var bitmap50: h2d.Bitmap = new h2d.Bitmap(tile50, flow99);
-        var scaleX50: Float = this.get_pixelScale() * 0.5;
+        var scaleX50: Float = this.pixelScale * 0.5;
         bitmap50.scaleX = scaleX50;
         bitmap50.scaleY = scaleX50;
         var flow100: h2d.Flow = new h2d.Flow(flow99);
-        flow100.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow100.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow100.set_isVertical(true);
+        flow100.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow100.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow100.isVertical = true;
         var maxWidthWanted83 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap50.tile.width * bitmap50.scaleX - flow99.horizontalSpacing);
         var str99: String = (!hasAchievement51 && false ? Lang.t.get("???", null) : Lang.getAchievementName(exploGetruneScoring));
         var makeText100: Text = Assets.makeText(str99, null, true, flow100);
@@ -4060,8 +4061,8 @@ class StatsPanel extends Process {
         var exploGetruneWallgrab: EAchievement = EAchievement.EXPLO_GETRUNE_WALLGRAB;
         var hasAchievement52: Bool = Achievements.hasAchievement(exploGetruneWallgrab);
         var flow101: h2d.Flow = new h2d.Flow(this.fContent);
-        flow101.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow101.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow101.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow101.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile51: h2d.Tile;
         switch (exploGetruneWallgrab) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4076,13 +4077,13 @@ class StatsPanel extends Process {
                 tile51 = Assets.achievements.getTile(Std.string(exploGetruneWallgrab) + (hasAchievement52 ? "" : "Off"));
         }
         var bitmap51: h2d.Bitmap = new h2d.Bitmap(tile51, flow101);
-        var scaleX51: Float = this.get_pixelScale() * 0.5;
+        var scaleX51: Float = this.pixelScale * 0.5;
         bitmap51.scaleX = scaleX51;
         bitmap51.scaleY = scaleX51;
         var flow102: h2d.Flow = new h2d.Flow(flow101);
-        flow102.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow102.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow102.set_isVertical(true);
+        flow102.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow102.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow102.isVertical = true;
         var maxWidthWanted84 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap51.tile.width * bitmap51.scaleX - flow101.horizontalSpacing);
         var str101: String = (!hasAchievement52 && false ? Lang.t.get("???", null) : Lang.getAchievementName(exploGetruneWallgrab));
         var makeText102: Text = Assets.makeText(str101, null, true, flow102);
@@ -4100,8 +4101,8 @@ class StatsPanel extends Process {
         var exploGetruneBreakground: EAchievement = EAchievement.EXPLO_GETRUNE_BREAKGROUND;
         var hasAchievement53: Bool = Achievements.hasAchievement(exploGetruneBreakground);
         var flow103: h2d.Flow = new h2d.Flow(this.fContent);
-        flow103.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow103.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow103.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow103.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile52: h2d.Tile;
         switch (exploGetruneBreakground) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4116,13 +4117,13 @@ class StatsPanel extends Process {
                 tile52 = Assets.achievements.getTile(Std.string(exploGetruneBreakground) + (hasAchievement53 ? "" : "Off"));
         }
         var bitmap52: h2d.Bitmap = new h2d.Bitmap(tile52, flow103);
-        var scaleX52: Float = this.get_pixelScale() * 0.5;
+        var scaleX52: Float = this.pixelScale * 0.5;
         bitmap52.scaleX = scaleX52;
         bitmap52.scaleY = scaleX52;
         var flow104: h2d.Flow = new h2d.Flow(flow103);
-        flow104.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow104.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow104.set_isVertical(true);
+        flow104.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow104.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow104.isVertical = true;
         var maxWidthWanted85 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap52.tile.width * bitmap52.scaleX - flow103.horizontalSpacing);
         var str103: String = (!hasAchievement53 && false ? Lang.t.get("???", null) : Lang.getAchievementName(exploGetruneBreakground));
         var makeText104: Text = Assets.makeText(str103, null, true, flow104);
@@ -4139,7 +4140,7 @@ class StatsPanel extends Process {
         {
         var hSprite2: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         hSprite2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         hSprite2.scaleY = pixelScale2;
         var rpGuiKey2 = "co_alphaLine";
         var v03: Null<Float> = Data.gui.byId.get(rpGuiKey2).v0;
@@ -4152,8 +4153,8 @@ class StatsPanel extends Process {
         var fightBeatBehemoth: EAchievement = EAchievement.FIGHT_BEAT_BEHEMOTH;
         var hasAchievement54: Bool = Achievements.hasAchievement(fightBeatBehemoth);
         var flow105: h2d.Flow = new h2d.Flow(this.fContent);
-        flow105.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow105.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow105.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow105.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile53: h2d.Tile;
         switch (fightBeatBehemoth) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4168,13 +4169,13 @@ class StatsPanel extends Process {
                 tile53 = Assets.achievements.getTile(Std.string(fightBeatBehemoth) + (hasAchievement54 ? "" : "Off"));
         }
         var bitmap53: h2d.Bitmap = new h2d.Bitmap(tile53, flow105);
-        var scaleX53: Float = this.get_pixelScale() * 0.5;
+        var scaleX53: Float = this.pixelScale * 0.5;
         bitmap53.scaleX = scaleX53;
         bitmap53.scaleY = scaleX53;
         var flow106: h2d.Flow = new h2d.Flow(flow105);
-        flow106.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow106.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow106.set_isVertical(true);
+        flow106.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow106.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow106.isVertical = true;
         var maxWidthWanted86 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap53.tile.width * bitmap53.scaleX - flow105.horizontalSpacing);
         var str105: String = (!hasAchievement54 && false ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatBehemoth));
         var makeText106: Text = Assets.makeText(str105, null, true, flow106);
@@ -4192,8 +4193,8 @@ class StatsPanel extends Process {
         var fightBeatBehemothNodamage: EAchievement = EAchievement.FIGHT_BEAT_BEHEMOTH_NODAMAGE;
         var hasAchievement55: Bool = Achievements.hasAchievement(fightBeatBehemothNodamage);
         var flow107: h2d.Flow = new h2d.Flow(this.fContent);
-        flow107.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow107.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow107.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow107.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile54: h2d.Tile;
         switch (fightBeatBehemothNodamage) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4208,13 +4209,13 @@ class StatsPanel extends Process {
                 tile54 = Assets.achievements.getTile(Std.string(fightBeatBehemothNodamage) + (hasAchievement55 ? "" : "Off"));
         }
         var bitmap54: h2d.Bitmap = new h2d.Bitmap(tile54, flow107);
-        var scaleX54: Float = this.get_pixelScale() * 0.5;
+        var scaleX54: Float = this.pixelScale * 0.5;
         bitmap54.scaleX = scaleX54;
         bitmap54.scaleY = scaleX54;
         var flow108: h2d.Flow = new h2d.Flow(flow107);
-        flow108.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow108.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow108.set_isVertical(true);
+        flow108.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow108.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow108.isVertical = true;
         var maxWidthWanted87 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap54.tile.width * bitmap54.scaleX - flow107.horizontalSpacing);
         var str107: String = (!hasAchievement55 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatBehemothNodamage));
         var makeText108: Text = Assets.makeText(str107, null, true, flow108);
@@ -4232,8 +4233,8 @@ class StatsPanel extends Process {
         var fightBeatMamatick: EAchievement = EAchievement.FIGHT_BEAT_MAMATICK;
         var hasAchievement56: Bool = Achievements.hasAchievement(fightBeatMamatick);
         var flow109: h2d.Flow = new h2d.Flow(this.fContent);
-        flow109.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow109.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow109.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow109.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile55: h2d.Tile;
         switch (fightBeatMamatick) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4248,13 +4249,13 @@ class StatsPanel extends Process {
                 tile55 = Assets.achievements.getTile(Std.string(fightBeatMamatick) + (hasAchievement56 ? "" : "Off"));
         }
         var bitmap55: h2d.Bitmap = new h2d.Bitmap(tile55, flow109);
-        var scaleX55: Float = this.get_pixelScale() * 0.5;
+        var scaleX55: Float = this.pixelScale * 0.5;
         bitmap55.scaleX = scaleX55;
         bitmap55.scaleY = scaleX55;
         var flow110: h2d.Flow = new h2d.Flow(flow109);
-        flow110.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow110.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow110.set_isVertical(true);
+        flow110.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow110.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow110.isVertical = true;
         var maxWidthWanted88 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap55.tile.width * bitmap55.scaleX - flow109.horizontalSpacing);
         var str109: String = (!hasAchievement56 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatMamatick));
         var makeText110: Text = Assets.makeText(str109, null, true, flow110);
@@ -4272,8 +4273,8 @@ class StatsPanel extends Process {
         var fightBeatMamatickNodamage: EAchievement = EAchievement.FIGHT_BEAT_MAMATICK_NODAMAGE;
         var hasAchievement57: Bool = Achievements.hasAchievement(fightBeatMamatickNodamage);
         var flow111: h2d.Flow = new h2d.Flow(this.fContent);
-        flow111.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow111.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow111.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow111.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile56: h2d.Tile;
         switch (fightBeatMamatickNodamage) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4288,13 +4289,13 @@ class StatsPanel extends Process {
                 tile56 = Assets.achievements.getTile(Std.string(fightBeatMamatickNodamage) + (hasAchievement57 ? "" : "Off"));
         }
         var bitmap56: h2d.Bitmap = new h2d.Bitmap(tile56, flow111);
-        var scaleX56: Float = this.get_pixelScale() * 0.5;
+        var scaleX56: Float = this.pixelScale * 0.5;
         bitmap56.scaleX = scaleX56;
         bitmap56.scaleY = scaleX56;
         var flow112: h2d.Flow = new h2d.Flow(flow111);
-        flow112.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow112.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow112.set_isVertical(true);
+        flow112.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow112.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow112.isVertical = true;
         var maxWidthWanted89 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap56.tile.width * bitmap56.scaleX - flow111.horizontalSpacing);
         var str111: String = (!hasAchievement57 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatMamatickNodamage));
         var makeText112: Text = Assets.makeText(str111, null, true, flow112);
@@ -4312,8 +4313,8 @@ class StatsPanel extends Process {
         var fightBeatGardener: EAchievement = EAchievement.FIGHT_BEAT_GARDENER;
         var hasAchievement58: Bool = Achievements.hasAchievement(fightBeatGardener);
         var flow113: h2d.Flow = new h2d.Flow(this.fContent);
-        flow113.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow113.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow113.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow113.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile57: h2d.Tile;
         switch (fightBeatGardener) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4328,13 +4329,13 @@ class StatsPanel extends Process {
                 tile57 = Assets.achievements.getTile(Std.string(fightBeatGardener) + (hasAchievement58 ? "" : "Off"));
         }
         var bitmap57: h2d.Bitmap = new h2d.Bitmap(tile57, flow113);
-        var scaleX57: Float = this.get_pixelScale() * 0.5;
+        var scaleX57: Float = this.pixelScale * 0.5;
         bitmap57.scaleX = scaleX57;
         bitmap57.scaleY = scaleX57;
         var flow114: h2d.Flow = new h2d.Flow(flow113);
-        flow114.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow114.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow114.set_isVertical(true);
+        flow114.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow114.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow114.isVertical = true;
         var maxWidthWanted90 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap57.tile.width * bitmap57.scaleX - flow113.horizontalSpacing);
         var str113: String = (!hasAchievement58 && false ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatGardener));
         var makeText114: Text = Assets.makeText(str113, null, true, flow114);
@@ -4352,8 +4353,8 @@ class StatsPanel extends Process {
         var fightBeatGardenerNodamage: EAchievement = EAchievement.FIGHT_BEAT_GARDENER_NODAMAGE;
         var hasAchievement59: Bool = Achievements.hasAchievement(fightBeatGardenerNodamage);
         var flow115: h2d.Flow = new h2d.Flow(this.fContent);
-        flow115.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow115.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow115.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow115.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile58: h2d.Tile;
         switch (fightBeatGardenerNodamage) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4368,13 +4369,13 @@ class StatsPanel extends Process {
                 tile58 = Assets.achievements.getTile(Std.string(fightBeatGardenerNodamage) + (hasAchievement59 ? "" : "Off"));
         }
         var bitmap58: h2d.Bitmap = new h2d.Bitmap(tile58, flow115);
-        var scaleX58: Float = this.get_pixelScale() * 0.5;
+        var scaleX58: Float = this.pixelScale * 0.5;
         bitmap58.scaleX = scaleX58;
         bitmap58.scaleY = scaleX58;
         var flow116: h2d.Flow = new h2d.Flow(flow115);
-        flow116.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow116.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow116.set_isVertical(true);
+        flow116.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow116.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow116.isVertical = true;
         var maxWidthWanted34 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap58.tile.width * bitmap58.scaleX - flow115.horizontalSpacing);
         var str115: String = (!hasAchievement59 && false ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatGardenerNodamage));
         var makeText116: Text = Assets.makeText(str115, null, true, flow116);
@@ -4392,8 +4393,8 @@ class StatsPanel extends Process {
         var fightBeatGardenerNobounce: EAchievement = EAchievement.FIGHT_BEAT_GARDENER_NOBOUNCE;
         var hasAchievement60: Bool = Achievements.hasAchievement(fightBeatGardenerNobounce);
         var flow117: h2d.Flow = new h2d.Flow(this.fContent);
-        flow117.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow117.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow117.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow117.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile59: h2d.Tile;
         switch (fightBeatGardenerNobounce) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4408,13 +4409,13 @@ class StatsPanel extends Process {
                 tile59 = Assets.achievements.getTile(Std.string(fightBeatGardenerNobounce) + (hasAchievement60 ? "" : "Off"));
         }
         var bitmap59: h2d.Bitmap = new h2d.Bitmap(tile59, flow117);
-        var scaleX59: Float = this.get_pixelScale() * 0.5;
+        var scaleX59: Float = this.pixelScale * 0.5;
         bitmap59.scaleX = scaleX59;
         bitmap59.scaleY = scaleX59;
         var flow118: h2d.Flow = new h2d.Flow(flow117);
-        flow118.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow118.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow118.set_isVertical(true);
+        flow118.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow118.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow118.isVertical = true;
         var maxWidthWanted35 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap59.tile.width * bitmap59.scaleX - flow117.horizontalSpacing);
         var str117: String = (!hasAchievement60 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatGardenerNobounce));
         var makeText118: Text = Assets.makeText(str117, null, true, flow118);
@@ -4432,8 +4433,8 @@ class StatsPanel extends Process {
         var fightBeatBeholder: EAchievement = EAchievement.FIGHT_BEAT_BEHOLDER;
         var hasAchievement61: Bool = Achievements.hasAchievement(fightBeatBeholder);
         var flow119: h2d.Flow = new h2d.Flow(this.fContent);
-        flow119.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow119.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow119.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow119.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile60: h2d.Tile;
         switch (fightBeatBeholder) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4448,13 +4449,13 @@ class StatsPanel extends Process {
                 tile60 = Assets.achievements.getTile(Std.string(fightBeatBeholder) + (hasAchievement61 ? "" : "Off"));
         }
         var bitmap60: h2d.Bitmap = new h2d.Bitmap(tile60, flow119);
-        var scaleX60: Float = this.get_pixelScale() * 0.5;
+        var scaleX60: Float = this.pixelScale * 0.5;
         bitmap60.scaleX = scaleX60;
         bitmap60.scaleY = scaleX60;
         var flow120: h2d.Flow = new h2d.Flow(flow119);
-        flow120.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow120.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow120.set_isVertical(true);
+        flow120.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow120.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow120.isVertical = true;
         var maxWidthWanted91 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap60.tile.width * bitmap60.scaleX - flow119.horizontalSpacing);
         var str119: String = (!hasAchievement61 && false ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatBeholder));
         var makeText120: Text = Assets.makeText(str119, null, true, flow120);
@@ -4472,8 +4473,8 @@ class StatsPanel extends Process {
         var fightBeatBeholderNodamage: EAchievement = EAchievement.FIGHT_BEAT_BEHOLDER_NODAMAGE;
         var hasAchievement62: Bool = Achievements.hasAchievement(fightBeatBeholderNodamage);
         var flow121: h2d.Flow = new h2d.Flow(this.fContent);
-        flow121.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow121.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow121.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow121.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile61: h2d.Tile;
         switch (fightBeatBeholderNodamage) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4488,13 +4489,13 @@ class StatsPanel extends Process {
                 tile61 = Assets.achievements.getTile(Std.string(fightBeatBeholderNodamage) + (hasAchievement62 ? "" : "Off"));
         }
         var bitmap61: h2d.Bitmap = new h2d.Bitmap(tile61, flow121);
-        var scaleX61: Float = this.get_pixelScale() * 0.5;
+        var scaleX61: Float = this.pixelScale * 0.5;
         bitmap61.scaleX = scaleX61;
         bitmap61.scaleY = scaleX61;
         var flow122: h2d.Flow = new h2d.Flow(flow121);
-        flow122.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow122.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow122.set_isVertical(true);
+        flow122.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow122.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow122.isVertical = true;
         var maxWidthWanted92 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap61.tile.width * bitmap61.scaleX - flow121.horizontalSpacing);
         var str121: String = (!hasAchievement62 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatBeholderNodamage));
         var makeText122: Text = Assets.makeText(str121, null, true, flow122);
@@ -4512,8 +4513,8 @@ class StatsPanel extends Process {
         var fightBeatBerserk: EAchievement = EAchievement.FIGHT_BEAT_BERSERK;
         var hasAchievement63: Bool = Achievements.hasAchievement(fightBeatBerserk);
         var flow123: h2d.Flow = new h2d.Flow(this.fContent);
-        flow123.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow123.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow123.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow123.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile62: h2d.Tile;
         switch (fightBeatBerserk) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4528,13 +4529,13 @@ class StatsPanel extends Process {
                 tile62 = Assets.achievements.getTile(Std.string(fightBeatBerserk) + (hasAchievement63 ? "" : "Off"));
         }
         var bitmap62: h2d.Bitmap = new h2d.Bitmap(tile62, flow123);
-        var scaleX62: Float = this.get_pixelScale() * 0.5;
+        var scaleX62: Float = this.pixelScale * 0.5;
         bitmap62.scaleX = scaleX62;
         bitmap62.scaleY = scaleX62;
         var flow124: h2d.Flow = new h2d.Flow(flow123);
-        flow124.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow124.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow124.set_isVertical(true);
+        flow124.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow124.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow124.isVertical = true;
         var maxWidthWanted37 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap62.tile.width * bitmap62.scaleX - flow123.horizontalSpacing);
         var str123: String = (!hasAchievement63 && false ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatBerserk));
         var makeText124: Text = Assets.makeText(str123, null, true, flow124);
@@ -4552,8 +4553,8 @@ class StatsPanel extends Process {
         var fightBeatBerserkNodamage: EAchievement = EAchievement.FIGHT_BEAT_BERSERK_NODAMAGE;
         var hasAchievement64: Bool = Achievements.hasAchievement(fightBeatBerserkNodamage);
         var flow125: h2d.Flow = new h2d.Flow(this.fContent);
-        flow125.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow125.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow125.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow125.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile63: h2d.Tile;
         switch (fightBeatBerserkNodamage) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4568,13 +4569,13 @@ class StatsPanel extends Process {
                 tile63 = Assets.achievements.getTile(Std.string(fightBeatBerserkNodamage) + (hasAchievement64 ? "" : "Off"));
         }
         var bitmap63: h2d.Bitmap = new h2d.Bitmap(tile63, flow125);
-        var scaleX63: Float = this.get_pixelScale() * 0.5;
+        var scaleX63: Float = this.pixelScale * 0.5;
         bitmap63.scaleX = scaleX63;
         bitmap63.scaleY = scaleX63;
         var flow126: h2d.Flow = new h2d.Flow(flow125);
-        flow126.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow126.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow126.set_isVertical(true);
+        flow126.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow126.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow126.isVertical = true;
         var maxWidthWanted93 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap63.tile.width * bitmap63.scaleX - flow125.horizontalSpacing);
         var str125: String = (!hasAchievement64 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatBerserkNodamage));
         var makeText126: Text = Assets.makeText(str125, null, true, flow126);
@@ -4592,8 +4593,8 @@ class StatsPanel extends Process {
         var fightBeatGiant: EAchievement = EAchievement.FIGHT_BEAT_GIANT;
         var hasAchievement65: Bool = Achievements.hasAchievement(fightBeatGiant);
         var flow127: h2d.Flow = new h2d.Flow(this.fContent);
-        flow127.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow127.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow127.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow127.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile64: h2d.Tile;
         switch (fightBeatGiant) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4608,13 +4609,13 @@ class StatsPanel extends Process {
                 tile64 = Assets.achievements.getTile(Std.string(fightBeatGiant) + (hasAchievement65 ? "" : "Off"));
         }
         var bitmap64: h2d.Bitmap = new h2d.Bitmap(tile64, flow127);
-        var scaleX64: Float = this.get_pixelScale() * 0.5;
+        var scaleX64: Float = this.pixelScale * 0.5;
         bitmap64.scaleX = scaleX64;
         bitmap64.scaleY = scaleX64;
         var flow128: h2d.Flow = new h2d.Flow(flow127);
-        flow128.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow128.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow128.set_isVertical(true);
+        flow128.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow128.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow128.isVertical = true;
         var maxWidthWanted39 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap64.tile.width * bitmap64.scaleX - flow127.horizontalSpacing);
         var str127: String = (!hasAchievement65 && false ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatGiant));
         var makeText128: Text = Assets.makeText(str127, null, true, flow128);
@@ -4632,8 +4633,8 @@ class StatsPanel extends Process {
         var fightBeatGiantNodamage: EAchievement = EAchievement.FIGHT_BEAT_GIANT_NODAMAGE;
         var hasAchievement66: Bool = Achievements.hasAchievement(fightBeatGiantNodamage);
         var flow129: h2d.Flow = new h2d.Flow(this.fContent);
-        flow129.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow129.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow129.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow129.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile65: h2d.Tile;
         switch (fightBeatGiantNodamage) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4648,13 +4649,13 @@ class StatsPanel extends Process {
                 tile65 = Assets.achievements.getTile(Std.string(fightBeatGiantNodamage) + (hasAchievement66 ? "" : "Off"));
         }
         var bitmap65: h2d.Bitmap = new h2d.Bitmap(tile65, flow129);
-        var scaleX65: Float = this.get_pixelScale() * 0.5;
+        var scaleX65: Float = this.pixelScale * 0.5;
         bitmap65.scaleX = scaleX65;
         bitmap65.scaleY = scaleX65;
         var flow130: h2d.Flow = new h2d.Flow(flow129);
-        flow130.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow130.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow130.set_isVertical(true);
+        flow130.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow130.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow130.isVertical = true;
         var maxWidthWanted40 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap65.tile.width * bitmap65.scaleX - flow129.horizontalSpacing);
         var str129: String = (!hasAchievement66 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatGiantNodamage));
         var makeText130: Text = Assets.makeText(str129, null, true, flow130);
@@ -4672,8 +4673,8 @@ class StatsPanel extends Process {
         var fightBeatKingshand: EAchievement = EAchievement.FIGHT_BEAT_KINGSHAND;
         var hasAchievement67: Bool = Achievements.hasAchievement(fightBeatKingshand);
         var flow131: h2d.Flow = new h2d.Flow(this.fContent);
-        flow131.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow131.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow131.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow131.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile66: h2d.Tile;
         switch (fightBeatKingshand) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4688,13 +4689,13 @@ class StatsPanel extends Process {
                 tile66 = Assets.achievements.getTile(Std.string(fightBeatKingshand) + (hasAchievement67 ? "" : "Off"));
         }
         var bitmap66: h2d.Bitmap = new h2d.Bitmap(tile66, flow131);
-        var scaleX66: Float = this.get_pixelScale() * 0.5;
+        var scaleX66: Float = this.pixelScale * 0.5;
         bitmap66.scaleX = scaleX66;
         bitmap66.scaleY = scaleX66;
         var flow132: h2d.Flow = new h2d.Flow(flow131);
-        flow132.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow132.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow132.set_isVertical(true);
+        flow132.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow132.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow132.isVertical = true;
         var maxWidthWanted41 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap66.tile.width * bitmap66.scaleX - flow131.horizontalSpacing);
         var str131: String = (!hasAchievement67 && false ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatKingshand));
         var makeText132: Text = Assets.makeText(str131, null, true, flow132);
@@ -4712,8 +4713,8 @@ class StatsPanel extends Process {
         var fightBeatKingshandNodamage: EAchievement = EAchievement.FIGHT_BEAT_KINGSHAND_NODAMAGE;
         var hasAchievement68: Bool = Achievements.hasAchievement(fightBeatKingshandNodamage);
         var flow133: h2d.Flow = new h2d.Flow(this.fContent);
-        flow133.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow133.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow133.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow133.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile67: h2d.Tile;
         switch (fightBeatKingshandNodamage) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4728,13 +4729,13 @@ class StatsPanel extends Process {
                 tile67 = Assets.achievements.getTile(Std.string(fightBeatKingshandNodamage) + (hasAchievement68 ? "" : "Off"));
         }
         var bitmap67: h2d.Bitmap = new h2d.Bitmap(tile67, flow133);
-        var scaleX67: Float = this.get_pixelScale() * 0.5;
+        var scaleX67: Float = this.pixelScale * 0.5;
         bitmap67.scaleX = scaleX67;
         bitmap67.scaleY = scaleX67;
         var flow134: h2d.Flow = new h2d.Flow(flow133);
-        flow134.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow134.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow134.set_isVertical(true);
+        flow134.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow134.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow134.isVertical = true;
         var maxWidthWanted42 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap67.tile.width * bitmap67.scaleX - flow133.horizontalSpacing);
         var str133: String = (!hasAchievement68 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatKingshandNodamage));
         var makeText134: Text = Assets.makeText(str133, null, true, flow134);
@@ -4752,8 +4753,8 @@ class StatsPanel extends Process {
         var fightBeatCollector: EAchievement = EAchievement.FIGHT_BEAT_COLLECTOR;
         var hasAchievement69: Bool = Achievements.hasAchievement(fightBeatCollector);
         var flow135: h2d.Flow = new h2d.Flow(this.fContent);
-        flow135.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow135.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow135.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow135.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile68: h2d.Tile;
         switch (fightBeatCollector) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4768,13 +4769,13 @@ class StatsPanel extends Process {
                 tile68 = Assets.achievements.getTile(Std.string(fightBeatCollector) + (hasAchievement69 ? "" : "Off"));
         }
         var bitmap68: h2d.Bitmap = new h2d.Bitmap(tile68, flow135);
-        var scaleX68: Float = this.get_pixelScale() * 0.5;
+        var scaleX68: Float = this.pixelScale * 0.5;
         bitmap68.scaleX = scaleX68;
         bitmap68.scaleY = scaleX68;
         var flow136: h2d.Flow = new h2d.Flow(flow135);
-        flow136.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow136.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow136.set_isVertical(true);
+        flow136.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow136.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow136.isVertical = true;
         var maxWidthWanted94 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap68.tile.width * bitmap68.scaleX - flow135.horizontalSpacing);
         var str135: String = (!hasAchievement69 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatCollector));
         var makeText136: Text = Assets.makeText(str135, null, true, flow136);
@@ -4792,8 +4793,8 @@ class StatsPanel extends Process {
         var fightBeatCollectorNodamage: EAchievement = EAchievement.FIGHT_BEAT_COLLECTOR_NODAMAGE;
         var hasAchievement70: Bool = Achievements.hasAchievement(fightBeatCollectorNodamage);
         var flow137: h2d.Flow = new h2d.Flow(this.fContent);
-        flow137.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow137.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow137.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow137.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile69: h2d.Tile;
         switch (fightBeatCollectorNodamage) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4808,13 +4809,13 @@ class StatsPanel extends Process {
                 tile69 = Assets.achievements.getTile(Std.string(fightBeatCollectorNodamage) + (hasAchievement70 ? "" : "Off"));
         }
         var bitmap69: h2d.Bitmap = new h2d.Bitmap(tile69, flow137);
-        var scaleX69: Float = this.get_pixelScale() * 0.5;
+        var scaleX69: Float = this.pixelScale * 0.5;
         bitmap69.scaleX = scaleX69;
         bitmap69.scaleY = scaleX69;
         var flow138: h2d.Flow = new h2d.Flow(flow137);
-        flow138.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow138.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow138.set_isVertical(true);
+        flow138.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow138.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow138.isVertical = true;
         var maxWidthWanted95 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap69.tile.width * bitmap69.scaleX - flow137.horizontalSpacing);
         var str137: String = (!hasAchievement70 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatCollectorNodamage));
         var makeText138: Text = Assets.makeText(str137, null, true, flow138);
@@ -4832,8 +4833,8 @@ class StatsPanel extends Process {
         var fightBeatQueen: EAchievement = EAchievement.FIGHT_BEAT_QUEEN;
         var hasAchievement71: Bool = Achievements.hasAchievement(fightBeatQueen);
         var flow139: h2d.Flow = new h2d.Flow(this.fContent);
-        flow139.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow139.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow139.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow139.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile70: h2d.Tile;
         switch (fightBeatQueen) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4848,13 +4849,13 @@ class StatsPanel extends Process {
                 tile70 = Assets.achievements.getTile(Std.string(fightBeatQueen) + (hasAchievement71 ? "" : "Off"));
         }
         var bitmap70: h2d.Bitmap = new h2d.Bitmap(tile70, flow139);
-        var scaleX70: Float = this.get_pixelScale() * 0.5;
+        var scaleX70: Float = this.pixelScale * 0.5;
         bitmap70.scaleX = scaleX70;
         bitmap70.scaleY = scaleX70;
         var flow140: h2d.Flow = new h2d.Flow(flow139);
-        flow140.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow140.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow140.set_isVertical(true);
+        flow140.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow140.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow140.isVertical = true;
         var maxWidthWanted44 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap70.tile.width * bitmap70.scaleX - flow139.horizontalSpacing);
         var str139: String = (!hasAchievement71 && false ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatQueen));
         var makeText140: Text = Assets.makeText(str139, null, true, flow140);
@@ -4872,8 +4873,8 @@ class StatsPanel extends Process {
         var fightBeatQueenNodamage: EAchievement = EAchievement.FIGHT_BEAT_QUEEN_NODAMAGE;
         var hasAchievement72: Bool = Achievements.hasAchievement(fightBeatQueenNodamage);
         var flow141: h2d.Flow = new h2d.Flow(this.fContent);
-        flow141.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow141.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow141.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow141.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile71: h2d.Tile;
         switch (fightBeatQueenNodamage) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4888,13 +4889,13 @@ class StatsPanel extends Process {
                 tile71 = Assets.achievements.getTile(Std.string(fightBeatQueenNodamage) + (hasAchievement72 ? "" : "Off"));
         }
         var bitmap71: h2d.Bitmap = new h2d.Bitmap(tile71, flow141);
-        var scaleX71: Float = this.get_pixelScale() * 0.5;
+        var scaleX71: Float = this.pixelScale * 0.5;
         bitmap71.scaleX = scaleX71;
         bitmap71.scaleY = scaleX71;
         var flow142: h2d.Flow = new h2d.Flow(flow141);
-        flow142.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow142.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow142.set_isVertical(true);
+        flow142.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow142.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow142.isVertical = true;
         var maxWidthWanted96 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap71.tile.width * bitmap71.scaleX - flow141.horizontalSpacing);
         var str141: String = (!hasAchievement72 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatQueenNodamage));
         var makeText142: Text = Assets.makeText(str141, null, true, flow142);
@@ -4912,8 +4913,8 @@ class StatsPanel extends Process {
         var fightBeatQueenFall: EAchievement = EAchievement.FIGHT_BEAT_QUEEN_FALL;
         var hasAchievement73: Bool = Achievements.hasAchievement(fightBeatQueenFall);
         var flow143: h2d.Flow = new h2d.Flow(this.fContent);
-        flow143.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow143.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow143.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow143.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile72: h2d.Tile;
         switch (fightBeatQueenFall) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4928,13 +4929,13 @@ class StatsPanel extends Process {
                 tile72 = Assets.achievements.getTile(Std.string(fightBeatQueenFall) + (hasAchievement73 ? "" : "Off"));
         }
         var bitmap72: h2d.Bitmap = new h2d.Bitmap(tile72, flow143);
-        var scaleX72: Float = this.get_pixelScale() * 0.5;
+        var scaleX72: Float = this.pixelScale * 0.5;
         bitmap72.scaleX = scaleX72;
         bitmap72.scaleY = scaleX72;
         var flow144: h2d.Flow = new h2d.Flow(flow143);
-        flow144.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow144.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow144.set_isVertical(true);
+        flow144.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow144.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow144.isVertical = true;
         var maxWidthWanted45 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap72.tile.width * bitmap72.scaleX - flow143.horizontalSpacing);
         var str143: String = (!hasAchievement73 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatQueenFall));
         var makeText144: Text = Assets.makeText(str143, null, true, flow144);
@@ -4952,8 +4953,8 @@ class StatsPanel extends Process {
         var fightBeatQueenCards: EAchievement = EAchievement.FIGHT_BEAT_QUEEN_CARDS;
         var hasAchievement74: Bool = Achievements.hasAchievement(fightBeatQueenCards);
         var flow145: h2d.Flow = new h2d.Flow(this.fContent);
-        flow145.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow145.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow145.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow145.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile73: h2d.Tile;
         switch (fightBeatQueenCards) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4968,13 +4969,13 @@ class StatsPanel extends Process {
                 tile73 = Assets.achievements.getTile(Std.string(fightBeatQueenCards) + (hasAchievement74 ? "" : "Off"));
         }
         var bitmap73: h2d.Bitmap = new h2d.Bitmap(tile73, flow145);
-        var scaleX73: Float = this.get_pixelScale() * 0.5;
+        var scaleX73: Float = this.pixelScale * 0.5;
         bitmap73.scaleX = scaleX73;
         bitmap73.scaleY = scaleX73;
         var flow146: h2d.Flow = new h2d.Flow(flow145);
-        flow146.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow146.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow146.set_isVertical(true);
+        flow146.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow146.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow146.isVertical = true;
         var maxWidthWanted46 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap73.tile.width * bitmap73.scaleX - flow145.horizontalSpacing);
         var str145: String = (!hasAchievement74 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatQueenCards));
         var makeText146: Text = Assets.makeText(str145, null, true, flow146);
@@ -4992,8 +4993,8 @@ class StatsPanel extends Process {
         var fightBeatQueenCostume: EAchievement = EAchievement.FIGHT_BEAT_QUEEN_COSTUME;
         var hasAchievement75: Bool = Achievements.hasAchievement(fightBeatQueenCostume);
         var flow147: h2d.Flow = new h2d.Flow(this.fContent);
-        flow147.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow147.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow147.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow147.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile74: h2d.Tile;
         switch (fightBeatQueenCostume) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5008,13 +5009,13 @@ class StatsPanel extends Process {
                 tile74 = Assets.achievements.getTile(Std.string(fightBeatQueenCostume) + (hasAchievement75 ? "" : "Off"));
         }
         var bitmap74: h2d.Bitmap = new h2d.Bitmap(tile74, flow147);
-        var scaleX74: Float = this.get_pixelScale() * 0.5;
+        var scaleX74: Float = this.pixelScale * 0.5;
         bitmap74.scaleX = scaleX74;
         bitmap74.scaleY = scaleX74;
         var flow148: h2d.Flow = new h2d.Flow(flow147);
-        flow148.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow148.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow148.set_isVertical(true);
+        flow148.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow148.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow148.isVertical = true;
         var maxWidthWanted97 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap74.tile.width * bitmap74.scaleX - flow147.horizontalSpacing);
         var str147: String = (!hasAchievement75 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatQueenCostume));
         var makeText148: Text = Assets.makeText(str147, null, true, flow148);
@@ -5032,8 +5033,8 @@ class StatsPanel extends Process {
         var fightBeatAmazons: EAchievement = EAchievement.FIGHT_BEAT_AMAZONS;
         var hasAchievement76: Bool = Achievements.hasAchievement(fightBeatAmazons);
         var flow149: h2d.Flow = new h2d.Flow(this.fContent);
-        flow149.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow149.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow149.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow149.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile75: h2d.Tile;
         switch (fightBeatAmazons) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5048,13 +5049,13 @@ class StatsPanel extends Process {
                 tile75 = Assets.achievements.getTile(Std.string(fightBeatAmazons) + (hasAchievement76 ? "" : "Off"));
         }
         var bitmap75: h2d.Bitmap = new h2d.Bitmap(tile75, flow149);
-        var scaleX75: Float = this.get_pixelScale() * 0.5;
+        var scaleX75: Float = this.pixelScale * 0.5;
         bitmap75.scaleX = scaleX75;
         bitmap75.scaleY = scaleX75;
         var flow150: h2d.Flow = new h2d.Flow(flow149);
-        flow150.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow150.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow150.set_isVertical(true);
+        flow150.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow150.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow150.isVertical = true;
         var maxWidthWanted47 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap75.tile.width * bitmap75.scaleX - flow149.horizontalSpacing);
         var str149: String = (!hasAchievement76 && false ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatAmazons));
         var makeText150: Text = Assets.makeText(str149, null, true, flow150);
@@ -5072,8 +5073,8 @@ class StatsPanel extends Process {
         var fightBeatAmazonsNodamage: EAchievement = EAchievement.FIGHT_BEAT_AMAZONS_NODAMAGE;
         var hasAchievement77: Bool = Achievements.hasAchievement(fightBeatAmazonsNodamage);
         var flow151: h2d.Flow = new h2d.Flow(this.fContent);
-        flow151.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow151.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow151.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow151.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile76: h2d.Tile;
         switch (fightBeatAmazonsNodamage) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5088,13 +5089,13 @@ class StatsPanel extends Process {
                 tile76 = Assets.achievements.getTile(Std.string(fightBeatAmazonsNodamage) + (hasAchievement77 ? "" : "Off"));
         }
         var bitmap76: h2d.Bitmap = new h2d.Bitmap(tile76, flow151);
-        var scaleX76: Float = this.get_pixelScale() * 0.5;
+        var scaleX76: Float = this.pixelScale * 0.5;
         bitmap76.scaleX = scaleX76;
         bitmap76.scaleY = scaleX76;
         var flow152: h2d.Flow = new h2d.Flow(flow151);
-        flow152.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow152.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow152.set_isVertical(true);
+        flow152.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow152.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow152.isVertical = true;
         var maxWidthWanted98 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap76.tile.width * bitmap76.scaleX - flow151.horizontalSpacing);
         var str151: String = (!hasAchievement77 ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeatAmazonsNodamage));
         var makeText152: Text = Assets.makeText(str151, null, true, flow152);
@@ -5112,8 +5113,8 @@ class StatsPanel extends Process {
         var fightBeat100Elites: EAchievement = EAchievement.FIGHT_BEAT_100_ELITES;
         var hasAchievement78: Bool = Achievements.hasAchievement(fightBeat100Elites);
         var flow153: h2d.Flow = new h2d.Flow(this.fContent);
-        flow153.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow153.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow153.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow153.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile77: h2d.Tile;
         switch (fightBeat100Elites) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5128,13 +5129,13 @@ class StatsPanel extends Process {
                 tile77 = Assets.achievements.getTile(Std.string(fightBeat100Elites) + (hasAchievement78 ? "" : "Off"));
         }
         var bitmap77: h2d.Bitmap = new h2d.Bitmap(tile77, flow153);
-        var scaleX77: Float = this.get_pixelScale() * 0.5;
+        var scaleX77: Float = this.pixelScale * 0.5;
         bitmap77.scaleX = scaleX77;
         bitmap77.scaleY = scaleX77;
         var flow154: h2d.Flow = new h2d.Flow(flow153);
-        flow154.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow154.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow154.set_isVertical(true);
+        flow154.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow154.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow154.isVertical = true;
         var maxWidthWanted49 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap77.tile.width * bitmap77.scaleX - flow153.horizontalSpacing);
         var str153: String = (!hasAchievement78 && false ? Lang.t.get("???", null) : Lang.getAchievementName(fightBeat100Elites));
         var makeText154: Text = Assets.makeText(str153, null, true, flow154);
@@ -5151,7 +5152,7 @@ class StatsPanel extends Process {
         {
         var hSprite3: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         hSprite3.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-        var pixelScale3: Float = this.get_pixelScale();
+        var pixelScale3: Float = this.pixelScale;
         hSprite3.scaleY = pixelScale3;
         var rpGuiKey3 = "co_alphaLine";
         var v04: Null<Float> = Data.gui.byId.get(rpGuiKey3).v0;
@@ -5164,8 +5165,8 @@ class StatsPanel extends Process {
         var equipUnlock10Weapons: EAchievement = EAchievement.EQUIP_UNLOCK_10_WEAPONS;
         var hasAchievement79: Bool = Achievements.hasAchievement(equipUnlock10Weapons);
         var flow155: h2d.Flow = new h2d.Flow(this.fContent);
-        flow155.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow155.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow155.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow155.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile78: h2d.Tile;
         switch (equipUnlock10Weapons) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5180,13 +5181,13 @@ class StatsPanel extends Process {
                 tile78 = Assets.achievements.getTile(Std.string(equipUnlock10Weapons) + (hasAchievement79 ? "" : "Off"));
         }
         var bitmap78: h2d.Bitmap = new h2d.Bitmap(tile78, flow155);
-        var scaleX78: Float = this.get_pixelScale() * 0.5;
+        var scaleX78: Float = this.pixelScale * 0.5;
         bitmap78.scaleX = scaleX78;
         bitmap78.scaleY = scaleX78;
         var flow156: h2d.Flow = new h2d.Flow(flow155);
-        flow156.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow156.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow156.set_isVertical(true);
+        flow156.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow156.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow156.isVertical = true;
         var maxWidthWanted50 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap78.tile.width * bitmap78.scaleX - flow155.horizontalSpacing);
         var str155: String = (!hasAchievement79 && false ? Lang.t.get("???", null) : Lang.getAchievementName(equipUnlock10Weapons));
         var makeText156: Text = Assets.makeText(str155, null, true, flow156);
@@ -5204,8 +5205,8 @@ class StatsPanel extends Process {
         var equipUnlock10Actives: EAchievement = EAchievement.EQUIP_UNLOCK_10_ACTIVES;
         var hasAchievement80: Bool = Achievements.hasAchievement(equipUnlock10Actives);
         var flow157: h2d.Flow = new h2d.Flow(this.fContent);
-        flow157.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow157.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow157.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow157.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile79: h2d.Tile;
         switch (equipUnlock10Actives) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5220,13 +5221,13 @@ class StatsPanel extends Process {
                 tile79 = Assets.achievements.getTile(Std.string(equipUnlock10Actives) + (hasAchievement80 ? "" : "Off"));
         }
         var bitmap79: h2d.Bitmap = new h2d.Bitmap(tile79, flow157);
-        var scaleX79: Float = this.get_pixelScale() * 0.5;
+        var scaleX79: Float = this.pixelScale * 0.5;
         bitmap79.scaleX = scaleX79;
         bitmap79.scaleY = scaleX79;
         var flow158: h2d.Flow = new h2d.Flow(flow157);
-        flow158.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow158.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow158.set_isVertical(true);
+        flow158.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow158.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow158.isVertical = true;
         var maxWidthWanted99 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap79.tile.width * bitmap79.scaleX - flow157.horizontalSpacing);
         var str157: String = (!hasAchievement80 && false ? Lang.t.get("???", null) : Lang.getAchievementName(equipUnlock10Actives));
         var makeText158: Text = Assets.makeText(str157, null, true, flow158);
@@ -5244,8 +5245,8 @@ class StatsPanel extends Process {
         var equipEndgameYolo: EAchievement = EAchievement.EQUIP_ENDGAME_YOLO;
         var hasAchievement81: Bool = Achievements.hasAchievement(equipEndgameYolo);
         var flow159: h2d.Flow = new h2d.Flow(this.fContent);
-        flow159.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow159.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow159.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow159.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile80: h2d.Tile;
         switch (equipEndgameYolo) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5260,13 +5261,13 @@ class StatsPanel extends Process {
                 tile80 = Assets.achievements.getTile(Std.string(equipEndgameYolo) + (hasAchievement81 ? "" : "Off"));
         }
         var bitmap80: h2d.Bitmap = new h2d.Bitmap(tile80, flow159);
-        var scaleX80: Float = this.get_pixelScale() * 0.5;
+        var scaleX80: Float = this.pixelScale * 0.5;
         bitmap80.scaleX = scaleX80;
         bitmap80.scaleY = scaleX80;
         var flow160: h2d.Flow = new h2d.Flow(flow159);
-        flow160.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow160.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow160.set_isVertical(true);
+        flow160.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow160.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow160.isVertical = true;
         var maxWidthWanted52 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap80.tile.width * bitmap80.scaleX - flow159.horizontalSpacing);
         var str159: String = (!hasAchievement81 ? Lang.t.get("???", null) : Lang.getAchievementName(equipEndgameYolo));
         var makeText160: Text = Assets.makeText(str159, null, true, flow160);
@@ -5284,8 +5285,8 @@ class StatsPanel extends Process {
         var equipEndgameCursedsword: EAchievement = EAchievement.EQUIP_ENDGAME_CURSEDSWORD;
         var hasAchievement82: Bool = Achievements.hasAchievement(equipEndgameCursedsword);
         var flow161: h2d.Flow = new h2d.Flow(this.fContent);
-        flow161.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow161.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow161.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow161.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile81: h2d.Tile;
         switch (equipEndgameCursedsword) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5300,13 +5301,13 @@ class StatsPanel extends Process {
                 tile81 = Assets.achievements.getTile(Std.string(equipEndgameCursedsword) + (hasAchievement82 ? "" : "Off"));
         }
         var bitmap81: h2d.Bitmap = new h2d.Bitmap(tile81, flow161);
-        var scaleX81: Float = this.get_pixelScale() * 0.5;
+        var scaleX81: Float = this.pixelScale * 0.5;
         bitmap81.scaleX = scaleX81;
         bitmap81.scaleY = scaleX81;
         var flow162: h2d.Flow = new h2d.Flow(flow161);
-        flow162.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow162.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow162.set_isVertical(true);
+        flow162.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow162.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow162.isVertical = true;
         var maxWidthWanted100 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap81.tile.width * bitmap81.scaleX - flow161.horizontalSpacing);
         var str161: String = (!hasAchievement82 ? Lang.t.get("???", null) : Lang.getAchievementName(equipEndgameCursedsword));
         var makeText162: Text = Assets.makeText(str161, null, true, flow162);
@@ -5324,8 +5325,8 @@ class StatsPanel extends Process {
         var exploFirstTimeddoor: EAchievement = EAchievement.EXPLO_FIRST_TIMEDDOOR;
         var hasAchievement83: Bool = Achievements.hasAchievement(exploFirstTimeddoor);
         var flow163: h2d.Flow = new h2d.Flow(this.fContent);
-        flow163.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow163.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow163.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow163.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile82: h2d.Tile;
         switch (exploFirstTimeddoor) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5340,13 +5341,13 @@ class StatsPanel extends Process {
                 tile82 = Assets.achievements.getTile(Std.string(exploFirstTimeddoor) + (hasAchievement83 ? "" : "Off"));
         }
         var bitmap82: h2d.Bitmap = new h2d.Bitmap(tile82, flow163);
-        var scaleX82: Float = this.get_pixelScale() * 0.5;
+        var scaleX82: Float = this.pixelScale * 0.5;
         bitmap82.scaleX = scaleX82;
         bitmap82.scaleY = scaleX82;
         var flow164: h2d.Flow = new h2d.Flow(flow163);
-        flow164.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow164.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow164.set_isVertical(true);
+        flow164.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow164.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow164.isVertical = true;
         var maxWidthWanted54 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap82.tile.width * bitmap82.scaleX - flow163.horizontalSpacing);
         var str163: String = (!hasAchievement83 && false ? Lang.t.get("???", null) : Lang.getAchievementName(exploFirstTimeddoor));
         var makeText164: Text = Assets.makeText(str163, null, true, flow164);
@@ -5364,8 +5365,8 @@ class StatsPanel extends Process {
         var exploFirstRiftchallenge: EAchievement = EAchievement.EXPLO_FIRST_RIFTCHALLENGE;
         var hasAchievement84: Bool = Achievements.hasAchievement(exploFirstRiftchallenge);
         var flow165: h2d.Flow = new h2d.Flow(this.fContent);
-        flow165.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow165.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow165.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow165.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile83: h2d.Tile;
         switch (exploFirstRiftchallenge) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5380,13 +5381,13 @@ class StatsPanel extends Process {
                 tile83 = Assets.achievements.getTile(Std.string(exploFirstRiftchallenge) + (hasAchievement84 ? "" : "Off"));
         }
         var bitmap83: h2d.Bitmap = new h2d.Bitmap(tile83, flow165);
-        var scaleX83: Float = this.get_pixelScale() * 0.5;
+        var scaleX83: Float = this.pixelScale * 0.5;
         bitmap83.scaleX = scaleX83;
         bitmap83.scaleY = scaleX83;
         var flow166: h2d.Flow = new h2d.Flow(flow165);
-        flow166.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow166.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow166.set_isVertical(true);
+        flow166.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow166.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow166.isVertical = true;
         var maxWidthWanted101 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap83.tile.width * bitmap83.scaleX - flow165.horizontalSpacing);
         var str165: String = (!hasAchievement84 && false ? Lang.t.get("???", null) : Lang.getAchievementName(exploFirstRiftchallenge));
         var makeText166: Text = Assets.makeText(str165, null, true, flow166);
@@ -5404,8 +5405,8 @@ class StatsPanel extends Process {
         var exploFirstSecretzone: EAchievement = EAchievement.EXPLO_FIRST_SECRETZONE;
         var hasAchievement85: Bool = Achievements.hasAchievement(exploFirstSecretzone);
         var flow167: h2d.Flow = new h2d.Flow(this.fContent);
-        flow167.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow167.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow167.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow167.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile84: h2d.Tile;
         switch (exploFirstSecretzone) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5420,13 +5421,13 @@ class StatsPanel extends Process {
                 tile84 = Assets.achievements.getTile(Std.string(exploFirstSecretzone) + (hasAchievement85 ? "" : "Off"));
         }
         var bitmap84: h2d.Bitmap = new h2d.Bitmap(tile84, flow167);
-        var scaleX84: Float = this.get_pixelScale() * 0.5;
+        var scaleX84: Float = this.pixelScale * 0.5;
         bitmap84.scaleX = scaleX84;
         bitmap84.scaleY = scaleX84;
         var flow168: h2d.Flow = new h2d.Flow(flow167);
-        flow168.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow168.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow168.set_isVertical(true);
+        flow168.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow168.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow168.isVertical = true;
         var maxWidthWanted55 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap84.tile.width * bitmap84.scaleX - flow167.horizontalSpacing);
         var str167: String = (!hasAchievement85 && false ? Lang.t.get("???", null) : Lang.getAchievementName(exploFirstSecretzone));
         var makeText168: Text = Assets.makeText(str167, null, true, flow168);
@@ -5444,8 +5445,8 @@ class StatsPanel extends Process {
         var exploGetbossruneFirst: EAchievement = EAchievement.EXPLO_GETBOSSRUNE_FIRST;
         var hasAchievement86: Bool = Achievements.hasAchievement(exploGetbossruneFirst);
         var flow169: h2d.Flow = new h2d.Flow(this.fContent);
-        flow169.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow169.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow169.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow169.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile85: h2d.Tile;
         switch (exploGetbossruneFirst) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5460,13 +5461,13 @@ class StatsPanel extends Process {
                 tile85 = Assets.achievements.getTile(Std.string(exploGetbossruneFirst) + (hasAchievement86 ? "" : "Off"));
         }
         var bitmap85: h2d.Bitmap = new h2d.Bitmap(tile85, flow169);
-        var scaleX85: Float = this.get_pixelScale() * 0.5;
+        var scaleX85: Float = this.pixelScale * 0.5;
         bitmap85.scaleX = scaleX85;
         bitmap85.scaleY = scaleX85;
         var flow170: h2d.Flow = new h2d.Flow(flow169);
-        flow170.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow170.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow170.set_isVertical(true);
+        flow170.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow170.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow170.isVertical = true;
         var maxWidthWanted57 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap85.tile.width * bitmap85.scaleX - flow169.horizontalSpacing);
         var str169: String = (!hasAchievement86 ? Lang.t.get("???", null) : Lang.getAchievementName(exploGetbossruneFirst));
         var makeText170: Text = Assets.makeText(str169, null, true, flow170);
@@ -5484,8 +5485,8 @@ class StatsPanel extends Process {
         var exploGetbossruneSecond: EAchievement = EAchievement.EXPLO_GETBOSSRUNE_SECOND;
         var hasAchievement87: Bool = Achievements.hasAchievement(exploGetbossruneSecond);
         var flow171: h2d.Flow = new h2d.Flow(this.fContent);
-        flow171.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow171.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow171.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow171.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile86: h2d.Tile;
         switch (exploGetbossruneSecond) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5500,13 +5501,13 @@ class StatsPanel extends Process {
                 tile86 = Assets.achievements.getTile(Std.string(exploGetbossruneSecond) + (hasAchievement87 ? "" : "Off"));
         }
         var bitmap86: h2d.Bitmap = new h2d.Bitmap(tile86, flow171);
-        var scaleX86: Float = this.get_pixelScale() * 0.5;
+        var scaleX86: Float = this.pixelScale * 0.5;
         bitmap86.scaleX = scaleX86;
         bitmap86.scaleY = scaleX86;
         var flow172: h2d.Flow = new h2d.Flow(flow171);
-        flow172.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow172.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow172.set_isVertical(true);
+        flow172.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow172.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow172.isVertical = true;
         var maxWidthWanted102 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap86.tile.width * bitmap86.scaleX - flow171.horizontalSpacing);
         var str171: String = (!hasAchievement87 ? Lang.t.get("???", null) : Lang.getAchievementName(exploGetbossruneSecond));
         var makeText172: Text = Assets.makeText(str171, null, true, flow172);
@@ -5524,8 +5525,8 @@ class StatsPanel extends Process {
         var exploGetbossruneThird: EAchievement = EAchievement.EXPLO_GETBOSSRUNE_THIRD;
         var hasAchievement88: Bool = Achievements.hasAchievement(exploGetbossruneThird);
         var flow173: h2d.Flow = new h2d.Flow(this.fContent);
-        flow173.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow173.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow173.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow173.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile87: h2d.Tile;
         switch (exploGetbossruneThird) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5540,13 +5541,13 @@ class StatsPanel extends Process {
                 tile87 = Assets.achievements.getTile(Std.string(exploGetbossruneThird) + (hasAchievement88 ? "" : "Off"));
         }
         var bitmap87: h2d.Bitmap = new h2d.Bitmap(tile87, flow173);
-        var scaleX87: Float = this.get_pixelScale() * 0.5;
+        var scaleX87: Float = this.pixelScale * 0.5;
         bitmap87.scaleX = scaleX87;
         bitmap87.scaleY = scaleX87;
         var flow174: h2d.Flow = new h2d.Flow(flow173);
-        flow174.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow174.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow174.set_isVertical(true);
+        flow174.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow174.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow174.isVertical = true;
         var maxWidthWanted103 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap87.tile.width * bitmap87.scaleX - flow173.horizontalSpacing);
         var str173: String = (!hasAchievement88 ? Lang.t.get("???", null) : Lang.getAchievementName(exploGetbossruneThird));
         var makeText174: Text = Assets.makeText(str173, null, true, flow174);
@@ -5564,8 +5565,8 @@ class StatsPanel extends Process {
         var exploGetbossruneFourth: EAchievement = EAchievement.EXPLO_GETBOSSRUNE_FOURTH;
         var hasAchievement89: Bool = Achievements.hasAchievement(exploGetbossruneFourth);
         var flow175: h2d.Flow = new h2d.Flow(this.fContent);
-        flow175.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow175.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow175.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow175.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile88: h2d.Tile;
         switch (exploGetbossruneFourth) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5580,13 +5581,13 @@ class StatsPanel extends Process {
                 tile88 = Assets.achievements.getTile(Std.string(exploGetbossruneFourth) + (hasAchievement89 ? "" : "Off"));
         }
         var bitmap88: h2d.Bitmap = new h2d.Bitmap(tile88, flow175);
-        var scaleX88: Float = this.get_pixelScale() * 0.5;
+        var scaleX88: Float = this.pixelScale * 0.5;
         bitmap88.scaleX = scaleX88;
         bitmap88.scaleY = scaleX88;
         var flow176: h2d.Flow = new h2d.Flow(flow175);
-        flow176.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow176.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow176.set_isVertical(true);
+        flow176.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow176.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow176.isVertical = true;
         var maxWidthWanted59 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap88.tile.width * bitmap88.scaleX - flow175.horizontalSpacing);
         var str175: String = (!hasAchievement89 ? Lang.t.get("???", null) : Lang.getAchievementName(exploGetbossruneFourth));
         var makeText176: Text = Assets.makeText(str175, null, true, flow176);
@@ -5604,8 +5605,8 @@ class StatsPanel extends Process {
         var exploGetbossruneFifth: EAchievement = EAchievement.EXPLO_GETBOSSRUNE_FIFTH;
         var hasAchievement90: Bool = Achievements.hasAchievement(exploGetbossruneFifth);
         var flow177: h2d.Flow = new h2d.Flow(this.fContent);
-        flow177.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow177.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow177.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow177.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile89: h2d.Tile;
         switch (exploGetbossruneFifth) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5620,13 +5621,13 @@ class StatsPanel extends Process {
                 tile89 = Assets.achievements.getTile(Std.string(exploGetbossruneFifth) + (hasAchievement90 ? "" : "Off"));
         }
         var bitmap89: h2d.Bitmap = new h2d.Bitmap(tile89, flow177);
-        var scaleX89: Float = this.get_pixelScale() * 0.5;
+        var scaleX89: Float = this.pixelScale * 0.5;
         bitmap89.scaleX = scaleX89;
         bitmap89.scaleY = scaleX89;
         var flow178: h2d.Flow = new h2d.Flow(flow177);
-        flow178.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow178.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow178.set_isVertical(true);
+        flow178.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow178.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow178.isVertical = true;
         var maxWidthWanted104 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap89.tile.width * bitmap89.scaleX - flow177.horizontalSpacing);
         var str177: String = (!hasAchievement90 ? Lang.t.get("???", null) : Lang.getAchievementName(exploGetbossruneFifth));
         var makeText178: Text = Assets.makeText(str177, null, true, flow178);
@@ -5643,7 +5644,7 @@ class StatsPanel extends Process {
         {
         var hSprite4: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         hSprite4.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-        var pixelScale4: Float = this.get_pixelScale();
+        var pixelScale4: Float = this.pixelScale;
         hSprite4.scaleY = pixelScale4;
         var rpGuiKey4 = "co_alphaLine";
         var v05: Null<Float> = Data.gui.byId.get(rpGuiKey4).v0;
@@ -5656,8 +5657,8 @@ class StatsPanel extends Process {
         var featEndgameBossrune: EAchievement = EAchievement.FEAT_ENDGAME_BOSSRUNE_1;
         var hasAchievement91: Bool = Achievements.hasAchievement(featEndgameBossrune);
         var flow179: h2d.Flow = new h2d.Flow(this.fContent);
-        flow179.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow179.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow179.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow179.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile90: h2d.Tile;
         switch (featEndgameBossrune) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5672,13 +5673,13 @@ class StatsPanel extends Process {
                 tile90 = Assets.achievements.getTile(Std.string(featEndgameBossrune) + (hasAchievement91 ? "" : "Off"));
         }
         var bitmap90: h2d.Bitmap = new h2d.Bitmap(tile90, flow179);
-        var scaleX90: Float = this.get_pixelScale() * 0.5;
+        var scaleX90: Float = this.pixelScale * 0.5;
         bitmap90.scaleX = scaleX90;
         bitmap90.scaleY = scaleX90;
         var flow180: h2d.Flow = new h2d.Flow(flow179);
-        flow180.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow180.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow180.set_isVertical(true);
+        flow180.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow180.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow180.isVertical = true;
         var maxWidthWanted60 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap90.tile.width * bitmap90.scaleX - flow179.horizontalSpacing);
         var str179: String = (!hasAchievement91 ? Lang.t.get("???", null) : Lang.getAchievementName(featEndgameBossrune));
         var makeText180: Text = Assets.makeText(str179, null, true, flow180);
@@ -5696,8 +5697,8 @@ class StatsPanel extends Process {
         var featEndgameBossrune2: EAchievement = EAchievement.FEAT_ENDGAME_BOSSRUNE_2;
         var hasAchievement92: Bool = Achievements.hasAchievement(featEndgameBossrune2);
         var flow181: h2d.Flow = new h2d.Flow(this.fContent);
-        flow181.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow181.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow181.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow181.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile91: h2d.Tile;
         switch (featEndgameBossrune2) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5712,13 +5713,13 @@ class StatsPanel extends Process {
                 tile91 = Assets.achievements.getTile(Std.string(featEndgameBossrune2) + (hasAchievement92 ? "" : "Off"));
         }
         var bitmap91: h2d.Bitmap = new h2d.Bitmap(tile91, flow181);
-        var scaleX91: Float = this.get_pixelScale() * 0.5;
+        var scaleX91: Float = this.pixelScale * 0.5;
         bitmap91.scaleX = scaleX91;
         bitmap91.scaleY = scaleX91;
         var flow182: h2d.Flow = new h2d.Flow(flow181);
-        flow182.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow182.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow182.set_isVertical(true);
+        flow182.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow182.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow182.isVertical = true;
         var maxWidthWanted105 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap91.tile.width * bitmap91.scaleX - flow181.horizontalSpacing);
         var str181: String = (!hasAchievement92 ? Lang.t.get("???", null) : Lang.getAchievementName(featEndgameBossrune2));
         var makeText182: Text = Assets.makeText(str181, null, true, flow182);
@@ -5736,8 +5737,8 @@ class StatsPanel extends Process {
         var featEndgameBossrune3: EAchievement = EAchievement.FEAT_ENDGAME_BOSSRUNE_3;
         var hasAchievement93: Bool = Achievements.hasAchievement(featEndgameBossrune3);
         var flow183: h2d.Flow = new h2d.Flow(this.fContent);
-        flow183.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow183.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow183.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow183.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile92: h2d.Tile;
         switch (featEndgameBossrune3) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5752,13 +5753,13 @@ class StatsPanel extends Process {
                 tile92 = Assets.achievements.getTile(Std.string(featEndgameBossrune3) + (hasAchievement93 ? "" : "Off"));
         }
         var bitmap92: h2d.Bitmap = new h2d.Bitmap(tile92, flow183);
-        var scaleX92: Float = this.get_pixelScale() * 0.5;
+        var scaleX92: Float = this.pixelScale * 0.5;
         bitmap92.scaleX = scaleX92;
         bitmap92.scaleY = scaleX92;
         var flow184: h2d.Flow = new h2d.Flow(flow183);
-        flow184.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow184.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow184.set_isVertical(true);
+        flow184.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow184.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow184.isVertical = true;
         var maxWidthWanted106 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap92.tile.width * bitmap92.scaleX - flow183.horizontalSpacing);
         var str183: String = (!hasAchievement93 ? Lang.t.get("???", null) : Lang.getAchievementName(featEndgameBossrune3));
         var makeText184: Text = Assets.makeText(str183, null, true, flow184);
@@ -5776,8 +5777,8 @@ class StatsPanel extends Process {
         var featEndgameBossrune4: EAchievement = EAchievement.FEAT_ENDGAME_BOSSRUNE_4;
         var hasAchievement94: Bool = Achievements.hasAchievement(featEndgameBossrune4);
         var flow185: h2d.Flow = new h2d.Flow(this.fContent);
-        flow185.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow185.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow185.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow185.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile93: h2d.Tile;
         switch (featEndgameBossrune4) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5792,13 +5793,13 @@ class StatsPanel extends Process {
                 tile93 = Assets.achievements.getTile(Std.string(featEndgameBossrune4) + (hasAchievement94 ? "" : "Off"));
         }
         var bitmap93: h2d.Bitmap = new h2d.Bitmap(tile93, flow185);
-        var scaleX93: Float = this.get_pixelScale() * 0.5;
+        var scaleX93: Float = this.pixelScale * 0.5;
         bitmap93.scaleX = scaleX93;
         bitmap93.scaleY = scaleX93;
         var flow186: h2d.Flow = new h2d.Flow(flow185);
-        flow186.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow186.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow186.set_isVertical(true);
+        flow186.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow186.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow186.isVertical = true;
         var maxWidthWanted107 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap93.tile.width * bitmap93.scaleX - flow185.horizontalSpacing);
         var str185: String = (!hasAchievement94 ? Lang.t.get("???", null) : Lang.getAchievementName(featEndgameBossrune4));
         var makeText186: Text = Assets.makeText(str185, null, true, flow186);
@@ -5815,7 +5816,7 @@ class StatsPanel extends Process {
         {
         var hSprite5: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         hSprite5.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
-        var pixelScale5: Float = this.get_pixelScale();
+        var pixelScale5: Float = this.pixelScale;
         hSprite5.scaleY = pixelScale5;
         var rpGuiKey5 = "co_alphaLine";
         var v06: Null<Float> = Data.gui.byId.get(rpGuiKey5).v0;
@@ -5828,8 +5829,8 @@ class StatsPanel extends Process {
         var featKillwithElevator: EAchievement = EAchievement.FEAT_KILLWITH_ELEVATOR;
         var hasAchievement95: Bool = Achievements.hasAchievement(featKillwithElevator);
         var flow187: h2d.Flow = new h2d.Flow(this.fContent);
-        flow187.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow187.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow187.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow187.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile94: h2d.Tile;
         switch (featKillwithElevator) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5844,13 +5845,13 @@ class StatsPanel extends Process {
                 tile94 = Assets.achievements.getTile(Std.string(featKillwithElevator) + (hasAchievement95 ? "" : "Off"));
         }
         var bitmap94: h2d.Bitmap = new h2d.Bitmap(tile94, flow187);
-        var scaleX94: Float = this.get_pixelScale() * 0.5;
+        var scaleX94: Float = this.pixelScale * 0.5;
         bitmap94.scaleX = scaleX94;
         bitmap94.scaleY = scaleX94;
         var flow188: h2d.Flow = new h2d.Flow(flow187);
-        flow188.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow188.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow188.set_isVertical(true);
+        flow188.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow188.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow188.isVertical = true;
         var maxWidthWanted61 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap94.tile.width * bitmap94.scaleX - flow187.horizontalSpacing);
         var str187: String = (!hasAchievement95 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featKillwithElevator));
         var makeText188: Text = Assets.makeText(str187, null, true, flow188);
@@ -5868,8 +5869,8 @@ class StatsPanel extends Process {
         var featKillyourselfElevator: EAchievement = EAchievement.FEAT_KILLYOURSELF_ELEVATOR;
         var hasAchievement96: Bool = Achievements.hasAchievement(featKillyourselfElevator);
         var flow189: h2d.Flow = new h2d.Flow(this.fContent);
-        flow189.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow189.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow189.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow189.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile95: h2d.Tile;
         switch (featKillyourselfElevator) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5884,13 +5885,13 @@ class StatsPanel extends Process {
                 tile95 = Assets.achievements.getTile(Std.string(featKillyourselfElevator) + (hasAchievement96 ? "" : "Off"));
         }
         var bitmap95: h2d.Bitmap = new h2d.Bitmap(tile95, flow189);
-        var scaleX95: Float = this.get_pixelScale() * 0.5;
+        var scaleX95: Float = this.pixelScale * 0.5;
         bitmap95.scaleX = scaleX95;
         bitmap95.scaleY = scaleX95;
         var flow190: h2d.Flow = new h2d.Flow(flow189);
-        flow190.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow190.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow190.set_isVertical(true);
+        flow190.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow190.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow190.isVertical = true;
         var maxWidthWanted63 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap95.tile.width * bitmap95.scaleX - flow189.horizontalSpacing);
         var str189: String = (!hasAchievement96 ? Lang.t.get("???", null) : Lang.getAchievementName(featKillyourselfElevator));
         var makeText190: Text = Assets.makeText(str189, null, true, flow190);
@@ -5908,8 +5909,8 @@ class StatsPanel extends Process {
         var featKillyourselfNope: EAchievement = EAchievement.FEAT_KILLYOURSELF_NOPE;
         var hasAchievement97: Bool = Achievements.hasAchievement(featKillyourselfNope);
         var flow191: h2d.Flow = new h2d.Flow(this.fContent);
-        flow191.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow191.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow191.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow191.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile96: h2d.Tile;
         switch (featKillyourselfNope) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5924,13 +5925,13 @@ class StatsPanel extends Process {
                 tile96 = Assets.achievements.getTile(Std.string(featKillyourselfNope) + (hasAchievement97 ? "" : "Off"));
         }
         var bitmap96: h2d.Bitmap = new h2d.Bitmap(tile96, flow191);
-        var scaleX96: Float = this.get_pixelScale() * 0.5;
+        var scaleX96: Float = this.pixelScale * 0.5;
         bitmap96.scaleX = scaleX96;
         bitmap96.scaleY = scaleX96;
         var flow192: h2d.Flow = new h2d.Flow(flow191);
-        flow192.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow192.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow192.set_isVertical(true);
+        flow192.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow192.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow192.isVertical = true;
         var maxWidthWanted108 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap96.tile.width * bitmap96.scaleX - flow191.horizontalSpacing);
         var str191: String = (!hasAchievement97 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featKillyourselfNope));
         var makeText192: Text = Assets.makeText(str191, null, true, flow192);
@@ -5948,8 +5949,8 @@ class StatsPanel extends Process {
         var featDeathLost100Cells: EAchievement = EAchievement.FEAT_DEATH_LOST_100_CELLS;
         var hasAchievement98: Bool = Achievements.hasAchievement(featDeathLost100Cells);
         var flow193: h2d.Flow = new h2d.Flow(this.fContent);
-        flow193.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow193.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow193.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow193.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile97: h2d.Tile;
         switch (featDeathLost100Cells) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5964,13 +5965,13 @@ class StatsPanel extends Process {
                 tile97 = Assets.achievements.getTile(Std.string(featDeathLost100Cells) + (hasAchievement98 ? "" : "Off"));
         }
         var bitmap97: h2d.Bitmap = new h2d.Bitmap(tile97, flow193);
-        var scaleX97: Float = this.get_pixelScale() * 0.5;
+        var scaleX97: Float = this.pixelScale * 0.5;
         bitmap97.scaleX = scaleX97;
         bitmap97.scaleY = scaleX97;
         var flow194: h2d.Flow = new h2d.Flow(flow193);
-        flow194.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow194.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow194.set_isVertical(true);
+        flow194.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow194.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow194.isVertical = true;
         var maxWidthWanted109 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap97.tile.width * bitmap97.scaleX - flow193.horizontalSpacing);
         var str193: String = (!hasAchievement98 ? Lang.t.get("???", null) : Lang.getAchievementName(featDeathLost100Cells));
         var makeText194: Text = Assets.makeText(str193, null, true, flow194);
@@ -5988,8 +5989,8 @@ class StatsPanel extends Process {
         var featDiveSpikes: EAchievement = EAchievement.FEAT_DIVE_SPIKES;
         var hasAchievement99: Bool = Achievements.hasAchievement(featDiveSpikes);
         var flow195: h2d.Flow = new h2d.Flow(this.fContent);
-        flow195.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow195.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow195.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow195.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile98: h2d.Tile;
         switch (featDiveSpikes) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6004,13 +6005,13 @@ class StatsPanel extends Process {
                 tile98 = Assets.achievements.getTile(Std.string(featDiveSpikes) + (hasAchievement99 ? "" : "Off"));
         }
         var bitmap98: h2d.Bitmap = new h2d.Bitmap(tile98, flow195);
-        var scaleX98: Float = this.get_pixelScale() * 0.5;
+        var scaleX98: Float = this.pixelScale * 0.5;
         bitmap98.scaleX = scaleX98;
         bitmap98.scaleY = scaleX98;
         var flow196: h2d.Flow = new h2d.Flow(flow195);
-        flow196.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow196.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow196.set_isVertical(true);
+        flow196.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow196.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow196.isVertical = true;
         var maxWidthWanted110 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap98.tile.width * bitmap98.scaleX - flow195.horizontalSpacing);
         var str195: String = (!hasAchievement99 ? Lang.t.get("???", null) : Lang.getAchievementName(featDiveSpikes));
         var makeText196: Text = Assets.makeText(str195, null, true, flow196);
@@ -6028,8 +6029,8 @@ class StatsPanel extends Process {
         var featEndgameStartweapon: EAchievement = EAchievement.FEAT_ENDGAME_STARTWEAPON;
         var hasAchievement100: Bool = Achievements.hasAchievement(featEndgameStartweapon);
         var flow197: h2d.Flow = new h2d.Flow(this.fContent);
-        flow197.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow197.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow197.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow197.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile99: h2d.Tile;
         switch (featEndgameStartweapon) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6044,13 +6045,13 @@ class StatsPanel extends Process {
                 tile99 = Assets.achievements.getTile(Std.string(featEndgameStartweapon) + (hasAchievement100 ? "" : "Off"));
         }
         var bitmap99: h2d.Bitmap = new h2d.Bitmap(tile99, flow197);
-        var scaleX99: Float = this.get_pixelScale() * 0.5;
+        var scaleX99: Float = this.pixelScale * 0.5;
         bitmap99.scaleX = scaleX99;
         bitmap99.scaleY = scaleX99;
         var flow198: h2d.Flow = new h2d.Flow(flow197);
-        flow198.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow198.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow198.set_isVertical(true);
+        flow198.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow198.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow198.isVertical = true;
         var maxWidthWanted111 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap99.tile.width * bitmap99.scaleX - flow197.horizontalSpacing);
         var str197: String = (!hasAchievement100 ? Lang.t.get("???", null) : Lang.getAchievementName(featEndgameStartweapon));
         var makeText198: Text = Assets.makeText(str197, null, true, flow198);
@@ -6068,8 +6069,8 @@ class StatsPanel extends Process {
         var featSurviveCurse: EAchievement = EAchievement.FEAT_SURVIVE_CURSE;
         var hasAchievement101: Bool = Achievements.hasAchievement(featSurviveCurse);
         var flow199: h2d.Flow = new h2d.Flow(this.fContent);
-        flow199.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow199.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow199.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow199.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile100: h2d.Tile;
         switch (featSurviveCurse) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6084,13 +6085,13 @@ class StatsPanel extends Process {
                 tile100 = Assets.achievements.getTile(Std.string(featSurviveCurse) + (hasAchievement101 ? "" : "Off"));
         }
         var bitmap100: h2d.Bitmap = new h2d.Bitmap(tile100, flow199);
-        var scaleX100: Float = this.get_pixelScale() * 0.5;
+        var scaleX100: Float = this.pixelScale * 0.5;
         bitmap100.scaleX = scaleX100;
         bitmap100.scaleY = scaleX100;
         var flow200: h2d.Flow = new h2d.Flow(flow199);
-        flow200.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow200.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow200.set_isVertical(true);
+        flow200.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow200.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow200.isVertical = true;
         var maxWidthWanted65 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap100.tile.width * bitmap100.scaleX - flow199.horizontalSpacing);
         var str199: String = (!hasAchievement101 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featSurviveCurse));
         var makeText200: Text = Assets.makeText(str199, null, true, flow200);
@@ -6108,8 +6109,8 @@ class StatsPanel extends Process {
         var featComplete1Dailyrun: EAchievement = EAchievement.FEAT_COMPLETE_1_DAILYRUN;
         var hasAchievement102: Bool = Achievements.hasAchievement(featComplete1Dailyrun);
         var flow201: h2d.Flow = new h2d.Flow(this.fContent);
-        flow201.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow201.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow201.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow201.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile101: h2d.Tile;
         switch (featComplete1Dailyrun) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6124,13 +6125,13 @@ class StatsPanel extends Process {
                 tile101 = Assets.achievements.getTile(Std.string(featComplete1Dailyrun) + (hasAchievement102 ? "" : "Off"));
         }
         var bitmap101: h2d.Bitmap = new h2d.Bitmap(tile101, flow201);
-        var scaleX101: Float = this.get_pixelScale() * 0.5;
+        var scaleX101: Float = this.pixelScale * 0.5;
         bitmap101.scaleX = scaleX101;
         bitmap101.scaleY = scaleX101;
         var flow202: h2d.Flow = new h2d.Flow(flow201);
-        flow202.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow202.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow202.set_isVertical(true);
+        flow202.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow202.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow202.isVertical = true;
         var maxWidthWanted66 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap101.tile.width * bitmap101.scaleX - flow201.horizontalSpacing);
         var str201: String = (!hasAchievement102 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featComplete1Dailyrun));
         var makeText202: Text = Assets.makeText(str201, null, true, flow202);
@@ -6148,8 +6149,8 @@ class StatsPanel extends Process {
         var featExplodeMushroomBoi: EAchievement = EAchievement.FEAT_EXPLODE_MUSHROOM_BOI;
         var hasAchievement103: Bool = Achievements.hasAchievement(featExplodeMushroomBoi);
         var flow203: h2d.Flow = new h2d.Flow(this.fContent);
-        flow203.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow203.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow203.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow203.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile102: h2d.Tile;
         switch (featExplodeMushroomBoi) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6164,13 +6165,13 @@ class StatsPanel extends Process {
                 tile102 = Assets.achievements.getTile(Std.string(featExplodeMushroomBoi) + (hasAchievement103 ? "" : "Off"));
         }
         var bitmap102: h2d.Bitmap = new h2d.Bitmap(tile102, flow203);
-        var scaleX102: Float = this.get_pixelScale() * 0.5;
+        var scaleX102: Float = this.pixelScale * 0.5;
         bitmap102.scaleX = scaleX102;
         bitmap102.scaleY = scaleX102;
         var flow204: h2d.Flow = new h2d.Flow(flow203);
-        flow204.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow204.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow204.set_isVertical(true);
+        flow204.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow204.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow204.isVertical = true;
         var maxWidthWanted112 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap102.tile.width * bitmap102.scaleX - flow203.horizontalSpacing);
         var str203: String = (!hasAchievement103 ? Lang.t.get("???", null) : Lang.getAchievementName(featExplodeMushroomBoi));
         var makeText204: Text = Assets.makeText(str203, null, true, flow204);
@@ -6188,8 +6189,8 @@ class StatsPanel extends Process {
         var featSacrificeMushroomBoi: EAchievement = EAchievement.FEAT_SACRIFICE_MUSHROOM_BOI;
         var hasAchievement104: Bool = Achievements.hasAchievement(featSacrificeMushroomBoi);
         var flow205: h2d.Flow = new h2d.Flow(this.fContent);
-        flow205.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow205.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow205.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow205.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile103: h2d.Tile;
         switch (featSacrificeMushroomBoi) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6204,13 +6205,13 @@ class StatsPanel extends Process {
                 tile103 = Assets.achievements.getTile(Std.string(featSacrificeMushroomBoi) + (hasAchievement104 ? "" : "Off"));
         }
         var bitmap103: h2d.Bitmap = new h2d.Bitmap(tile103, flow205);
-        var scaleX103: Float = this.get_pixelScale() * 0.5;
+        var scaleX103: Float = this.pixelScale * 0.5;
         bitmap103.scaleX = scaleX103;
         bitmap103.scaleY = scaleX103;
         var flow206: h2d.Flow = new h2d.Flow(flow205);
-        flow206.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow206.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow206.set_isVertical(true);
+        flow206.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow206.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow206.isVertical = true;
         var maxWidthWanted68 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap103.tile.width * bitmap103.scaleX - flow205.horizontalSpacing);
         var str205: String = (!hasAchievement104 ? Lang.t.get("???", null) : Lang.getAchievementName(featSacrificeMushroomBoi));
         var makeText206: Text = Assets.makeText(str205, null, true, flow206);
@@ -6228,8 +6229,8 @@ class StatsPanel extends Process {
         var featEndgameNokillMushroomBoi: EAchievement = EAchievement.FEAT_ENDGAME_NOKILL_MUSHROOM_BOI;
         var hasAchievement105: Bool = Achievements.hasAchievement(featEndgameNokillMushroomBoi);
         var flow207: h2d.Flow = new h2d.Flow(this.fContent);
-        flow207.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow207.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow207.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow207.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile104: h2d.Tile;
         switch (featEndgameNokillMushroomBoi) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6244,13 +6245,13 @@ class StatsPanel extends Process {
                 tile104 = Assets.achievements.getTile(Std.string(featEndgameNokillMushroomBoi) + (hasAchievement105 ? "" : "Off"));
         }
         var bitmap104: h2d.Bitmap = new h2d.Bitmap(tile104, flow207);
-        var scaleX104: Float = this.get_pixelScale() * 0.5;
+        var scaleX104: Float = this.pixelScale * 0.5;
         bitmap104.scaleX = scaleX104;
         bitmap104.scaleY = scaleX104;
         var flow208: h2d.Flow = new h2d.Flow(flow207);
-        flow208.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow208.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow208.set_isVertical(true);
+        flow208.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow208.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow208.isVertical = true;
         var maxWidthWanted113 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap104.tile.width * bitmap104.scaleX - flow207.horizontalSpacing);
         var str207: String = (!hasAchievement105 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featEndgameNokillMushroomBoi));
         var makeText208: Text = Assets.makeText(str207, null, true, flow208);
@@ -6268,8 +6269,8 @@ class StatsPanel extends Process {
         var featPrisonNobreakDoor: EAchievement = EAchievement.FEAT_PRISON_NOBREAK_DOOR;
         var hasAchievement106: Bool = Achievements.hasAchievement(featPrisonNobreakDoor);
         var flow209: h2d.Flow = new h2d.Flow(this.fContent);
-        flow209.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow209.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow209.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow209.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile105: h2d.Tile;
         switch (featPrisonNobreakDoor) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6284,13 +6285,13 @@ class StatsPanel extends Process {
                 tile105 = Assets.achievements.getTile(Std.string(featPrisonNobreakDoor) + (hasAchievement106 ? "" : "Off"));
         }
         var bitmap105: h2d.Bitmap = new h2d.Bitmap(tile105, flow209);
-        var scaleX105: Float = this.get_pixelScale() * 0.5;
+        var scaleX105: Float = this.pixelScale * 0.5;
         bitmap105.scaleX = scaleX105;
         bitmap105.scaleY = scaleX105;
         var flow210: h2d.Flow = new h2d.Flow(flow209);
-        flow210.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow210.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow210.set_isVertical(true);
+        flow210.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow210.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow210.isVertical = true;
         var maxWidthWanted69 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap105.tile.width * bitmap105.scaleX - flow209.horizontalSpacing);
         var str209: String = (!hasAchievement106 ? Lang.t.get("???", null) : Lang.getAchievementName(featPrisonNobreakDoor));
         var makeText210: Text = Assets.makeText(str209, null, true, flow210);
@@ -6308,8 +6309,8 @@ class StatsPanel extends Process {
         var featKillwithBarrel: EAchievement = EAchievement.FEAT_KILLWITH_BARREL;
         var hasAchievement107: Bool = Achievements.hasAchievement(featKillwithBarrel);
         var flow211: h2d.Flow = new h2d.Flow(this.fContent);
-        flow211.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow211.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow211.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow211.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile106: h2d.Tile;
         switch (featKillwithBarrel) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6324,13 +6325,13 @@ class StatsPanel extends Process {
                 tile106 = Assets.achievements.getTile(Std.string(featKillwithBarrel) + (hasAchievement107 ? "" : "Off"));
         }
         var bitmap106: h2d.Bitmap = new h2d.Bitmap(tile106, flow211);
-        var scaleX106: Float = this.get_pixelScale() * 0.5;
+        var scaleX106: Float = this.pixelScale * 0.5;
         bitmap106.scaleX = scaleX106;
         bitmap106.scaleY = scaleX106;
         var flow212: h2d.Flow = new h2d.Flow(flow211);
-        flow212.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow212.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow212.set_isVertical(true);
+        flow212.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow212.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow212.isVertical = true;
         var maxWidthWanted70 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap106.tile.width * bitmap106.scaleX - flow211.horizontalSpacing);
         var str211: String = (!hasAchievement107 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featKillwithBarrel));
         var makeText212: Text = Assets.makeText(str211, null, true, flow212);
@@ -6348,8 +6349,8 @@ class StatsPanel extends Process {
         var featFinishlevelNolauncher: EAchievement = EAchievement.FEAT_FINISHLEVEL_NOLAUNCHER;
         var hasAchievement108: Bool = Achievements.hasAchievement(featFinishlevelNolauncher);
         var flow213: h2d.Flow = new h2d.Flow(this.fContent);
-        flow213.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow213.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow213.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow213.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile107: h2d.Tile;
         switch (featFinishlevelNolauncher) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6364,13 +6365,13 @@ class StatsPanel extends Process {
                 tile107 = Assets.achievements.getTile(Std.string(featFinishlevelNolauncher) + (hasAchievement108 ? "" : "Off"));
         }
         var bitmap107: h2d.Bitmap = new h2d.Bitmap(tile107, flow213);
-        var scaleX107: Float = this.get_pixelScale() * 0.5;
+        var scaleX107: Float = this.pixelScale * 0.5;
         bitmap107.scaleX = scaleX107;
         bitmap107.scaleY = scaleX107;
         var flow214: h2d.Flow = new h2d.Flow(flow213);
-        flow214.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow214.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow214.set_isVertical(true);
+        flow214.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow214.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow214.isVertical = true;
         var maxWidthWanted71 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap107.tile.width * bitmap107.scaleX - flow213.horizontalSpacing);
         var str213: String = (!hasAchievement108 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featFinishlevelNolauncher));
         var makeText214: Text = Assets.makeText(str213, null, true, flow214);
@@ -6388,8 +6389,8 @@ class StatsPanel extends Process {
         var featNecromantRevive3Mobs: EAchievement = EAchievement.FEAT_NECROMANT_REVIVE_3_MOBS;
         var hasAchievement109: Bool = Achievements.hasAchievement(featNecromantRevive3Mobs);
         var flow215: h2d.Flow = new h2d.Flow(this.fContent);
-        flow215.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow215.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow215.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow215.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile108: h2d.Tile;
         switch (featNecromantRevive3Mobs) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6404,13 +6405,13 @@ class StatsPanel extends Process {
                 tile108 = Assets.achievements.getTile(Std.string(featNecromantRevive3Mobs) + (hasAchievement109 ? "" : "Off"));
         }
         var bitmap108: h2d.Bitmap = new h2d.Bitmap(tile108, flow215);
-        var scaleX108: Float = this.get_pixelScale() * 0.5;
+        var scaleX108: Float = this.pixelScale * 0.5;
         bitmap108.scaleX = scaleX108;
         bitmap108.scaleY = scaleX108;
         var flow216: h2d.Flow = new h2d.Flow(flow215);
-        flow216.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow216.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow216.set_isVertical(true);
+        flow216.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow216.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow216.isVertical = true;
         var maxWidthWanted72 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap108.tile.width * bitmap108.scaleX - flow215.horizontalSpacing);
         var str215: String = (!hasAchievement109 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featNecromantRevive3Mobs));
         var makeText216: Text = Assets.makeText(str215, null, true, flow216);
@@ -6428,8 +6429,8 @@ class StatsPanel extends Process {
         var featFlyingswordJealousy: EAchievement = EAchievement.FEAT_FLYINGSWORD_JEALOUSY;
         var hasAchievement110: Bool = Achievements.hasAchievement(featFlyingswordJealousy);
         var flow217: h2d.Flow = new h2d.Flow(this.fContent);
-        flow217.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow217.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow217.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow217.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile109: h2d.Tile;
         switch (featFlyingswordJealousy) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6444,13 +6445,13 @@ class StatsPanel extends Process {
                 tile109 = Assets.achievements.getTile(Std.string(featFlyingswordJealousy) + (hasAchievement110 ? "" : "Off"));
         }
         var bitmap109: h2d.Bitmap = new h2d.Bitmap(tile109, flow217);
-        var scaleX109: Float = this.get_pixelScale() * 0.5;
+        var scaleX109: Float = this.pixelScale * 0.5;
         bitmap109.scaleX = scaleX109;
         bitmap109.scaleY = scaleX109;
         var flow218: h2d.Flow = new h2d.Flow(flow217);
-        flow218.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow218.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow218.set_isVertical(true);
+        flow218.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow218.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow218.isVertical = true;
         var maxWidthWanted114 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap109.tile.width * bitmap109.scaleX - flow217.horizontalSpacing);
         var str217: String = (!hasAchievement110 ? Lang.t.get("???", null) : Lang.getAchievementName(featFlyingswordJealousy));
         var makeText218: Text = Assets.makeText(str217, null, true, flow218);
@@ -6468,8 +6469,8 @@ class StatsPanel extends Process {
         var featLightningWaterKill: EAchievement = EAchievement.FEAT_LIGHTNING_WATER_KILL;
         var hasAchievement111: Bool = Achievements.hasAchievement(featLightningWaterKill);
         var flow219: h2d.Flow = new h2d.Flow(this.fContent);
-        flow219.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow219.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow219.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow219.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile110: h2d.Tile;
         switch (featLightningWaterKill) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6484,13 +6485,13 @@ class StatsPanel extends Process {
                 tile110 = Assets.achievements.getTile(Std.string(featLightningWaterKill) + (hasAchievement111 ? "" : "Off"));
         }
         var bitmap110: h2d.Bitmap = new h2d.Bitmap(tile110, flow219);
-        var scaleX110: Float = this.get_pixelScale() * 0.5;
+        var scaleX110: Float = this.pixelScale * 0.5;
         bitmap110.scaleX = scaleX110;
         bitmap110.scaleY = scaleX110;
         var flow220: h2d.Flow = new h2d.Flow(flow219);
-        flow220.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow220.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow220.set_isVertical(true);
+        flow220.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow220.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow220.isVertical = true;
         var maxWidthWanted115 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap110.tile.width * bitmap110.scaleX - flow219.horizontalSpacing);
         var str219: String = (!hasAchievement111 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featLightningWaterKill));
         var makeText220: Text = Assets.makeText(str219, null, true, flow220);
@@ -6508,8 +6509,8 @@ class StatsPanel extends Process {
         var featComboSickles: EAchievement = EAchievement.FEAT_COMBO_SICKLES;
         var hasAchievement112: Bool = Achievements.hasAchievement(featComboSickles);
         var flow221: h2d.Flow = new h2d.Flow(this.fContent);
-        flow221.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow221.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow221.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow221.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile111: h2d.Tile;
         switch (featComboSickles) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6524,13 +6525,13 @@ class StatsPanel extends Process {
                 tile111 = Assets.achievements.getTile(Std.string(featComboSickles) + (hasAchievement112 ? "" : "Off"));
         }
         var bitmap111: h2d.Bitmap = new h2d.Bitmap(tile111, flow221);
-        var scaleX111: Float = this.get_pixelScale() * 0.5;
+        var scaleX111: Float = this.pixelScale * 0.5;
         bitmap111.scaleX = scaleX111;
         bitmap111.scaleY = scaleX111;
         var flow222: h2d.Flow = new h2d.Flow(flow221);
-        flow222.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow222.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow222.set_isVertical(true);
+        flow222.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow222.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow222.isVertical = true;
         var maxWidthWanted116 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap111.tile.width * bitmap111.scaleX - flow221.horizontalSpacing);
         var str221: String = (!hasAchievement112 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featComboSickles));
         var makeText222: Text = Assets.makeText(str221, null, true, flow222);
@@ -6548,8 +6549,8 @@ class StatsPanel extends Process {
         var featPenduloTrapKill: EAchievement = EAchievement.FEAT_PENDULO_TRAP_KILL;
         var hasAchievement113: Bool = Achievements.hasAchievement(featPenduloTrapKill);
         var flow223: h2d.Flow = new h2d.Flow(this.fContent);
-        flow223.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow223.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow223.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow223.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile112: h2d.Tile;
         switch (featPenduloTrapKill) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6564,13 +6565,13 @@ class StatsPanel extends Process {
                 tile112 = Assets.achievements.getTile(Std.string(featPenduloTrapKill) + (hasAchievement113 ? "" : "Off"));
         }
         var bitmap112: h2d.Bitmap = new h2d.Bitmap(tile112, flow223);
-        var scaleX112: Float = this.get_pixelScale() * 0.5;
+        var scaleX112: Float = this.pixelScale * 0.5;
         bitmap112.scaleX = scaleX112;
         bitmap112.scaleY = scaleX112;
         var flow224: h2d.Flow = new h2d.Flow(flow223);
-        flow224.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow224.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow224.set_isVertical(true);
+        flow224.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow224.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow224.isVertical = true;
         var maxWidthWanted73 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap112.tile.width * bitmap112.scaleX - flow223.horizontalSpacing);
         var str223: String = (!hasAchievement113 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featPenduloTrapKill));
         var makeText224: Text = Assets.makeText(str223, null, true, flow224);
@@ -6588,8 +6589,8 @@ class StatsPanel extends Process {
         var featCostumeRequired: EAchievement = EAchievement.FEAT_COSTUME_REQUIRED;
         var hasAchievement114: Bool = Achievements.hasAchievement(featCostumeRequired);
         var flow225: h2d.Flow = new h2d.Flow(this.fContent);
-        flow225.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow225.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow225.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow225.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile113: h2d.Tile;
         switch (featCostumeRequired) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6604,13 +6605,13 @@ class StatsPanel extends Process {
                 tile113 = Assets.achievements.getTile(Std.string(featCostumeRequired) + (hasAchievement114 ? "" : "Off"));
         }
         var bitmap113: h2d.Bitmap = new h2d.Bitmap(tile113, flow225);
-        var scaleX113: Float = this.get_pixelScale() * 0.5;
+        var scaleX113: Float = this.pixelScale * 0.5;
         bitmap113.scaleX = scaleX113;
         bitmap113.scaleY = scaleX113;
         var flow226: h2d.Flow = new h2d.Flow(flow225);
-        flow226.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow226.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow226.set_isVertical(true);
+        flow226.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow226.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow226.isVertical = true;
         var maxWidthWanted74 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap113.tile.width * bitmap113.scaleX - flow225.horizontalSpacing);
         var str225: String = (!hasAchievement114 ? Lang.t.get("???", null) : Lang.getAchievementName(featCostumeRequired));
         var makeText226: Text = Assets.makeText(str225, null, true, flow226);
@@ -6628,8 +6629,8 @@ class StatsPanel extends Process {
         var featServantCostume: EAchievement = EAchievement.FEAT_SERVANT_COSTUME;
         var hasAchievement115: Bool = Achievements.hasAchievement(featServantCostume);
         var flow227: h2d.Flow = new h2d.Flow(this.fContent);
-        flow227.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow227.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow227.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow227.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile114: h2d.Tile;
         switch (featServantCostume) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6644,13 +6645,13 @@ class StatsPanel extends Process {
                 tile114 = Assets.achievements.getTile(Std.string(featServantCostume) + (hasAchievement115 ? "" : "Off"));
         }
         var bitmap114: h2d.Bitmap = new h2d.Bitmap(tile114, flow227);
-        var scaleX114: Float = this.get_pixelScale() * 0.5;
+        var scaleX114: Float = this.pixelScale * 0.5;
         bitmap114.scaleX = scaleX114;
         bitmap114.scaleY = scaleX114;
         var flow228: h2d.Flow = new h2d.Flow(flow227);
-        flow228.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow228.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow228.set_isVertical(true);
+        flow228.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow228.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow228.isVertical = true;
         var maxWidthWanted117 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap114.tile.width * bitmap114.scaleX - flow227.horizontalSpacing);
         var str227: String = (!hasAchievement115 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featServantCostume));
         var makeText228: Text = Assets.makeText(str227, null, true, flow228);
@@ -6668,8 +6669,8 @@ class StatsPanel extends Process {
         var featTwoPets: EAchievement = EAchievement.FEAT_TWO_PETS;
         var hasAchievement116: Bool = Achievements.hasAchievement(featTwoPets);
         var flow229: h2d.Flow = new h2d.Flow(this.fContent);
-        flow229.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow229.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow229.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow229.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile115: h2d.Tile;
         switch (featTwoPets) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6684,13 +6685,13 @@ class StatsPanel extends Process {
                 tile115 = Assets.achievements.getTile(Std.string(featTwoPets) + (hasAchievement116 ? "" : "Off"));
         }
         var bitmap115: h2d.Bitmap = new h2d.Bitmap(tile115, flow229);
-        var scaleX115: Float = this.get_pixelScale() * 0.5;
+        var scaleX115: Float = this.pixelScale * 0.5;
         bitmap115.scaleX = scaleX115;
         bitmap115.scaleY = scaleX115;
         var flow230: h2d.Flow = new h2d.Flow(flow229);
-        flow230.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow230.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow230.set_isVertical(true);
+        flow230.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow230.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow230.isVertical = true;
         var maxWidthWanted118 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap115.tile.width * bitmap115.scaleX - flow229.horizontalSpacing);
         var str229: String = (!hasAchievement116 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featTwoPets));
         var makeText230: Text = Assets.makeText(str229, null, true, flow230);
@@ -6708,8 +6709,8 @@ class StatsPanel extends Process {
         var featStaphyEvolve: EAchievement = EAchievement.FEAT_STAPHY_EVOLVE;
         var hasAchievement117: Bool = Achievements.hasAchievement(featStaphyEvolve);
         var flow231: h2d.Flow = new h2d.Flow(this.fContent);
-        flow231.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow231.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow231.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow231.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile116: h2d.Tile;
         switch (featStaphyEvolve) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6724,13 +6725,13 @@ class StatsPanel extends Process {
                 tile116 = Assets.achievements.getTile(Std.string(featStaphyEvolve) + (hasAchievement117 ? "" : "Off"));
         }
         var bitmap116: h2d.Bitmap = new h2d.Bitmap(tile116, flow231);
-        var scaleX116: Float = this.get_pixelScale() * 0.5;
+        var scaleX116: Float = this.pixelScale * 0.5;
         bitmap116.scaleX = scaleX116;
         bitmap116.scaleY = scaleX116;
         var flow232: h2d.Flow = new h2d.Flow(flow231);
-        flow232.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow232.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow232.set_isVertical(true);
+        flow232.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow232.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow232.isVertical = true;
         var maxWidthWanted76 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap116.tile.width * bitmap116.scaleX - flow231.horizontalSpacing);
         var str231: String = (!hasAchievement117 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featStaphyEvolve));
         var makeText232: Text = Assets.makeText(str231, null, true, flow232);
@@ -6748,8 +6749,8 @@ class StatsPanel extends Process {
         var featStaphyKillStaphy: EAchievement = EAchievement.FEAT_STAPHY_KILL_STAPHY;
         var hasAchievement118: Bool = Achievements.hasAchievement(featStaphyKillStaphy);
         var flow233: h2d.Flow = new h2d.Flow(this.fContent);
-        flow233.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow233.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow233.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow233.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile117: h2d.Tile;
         switch (featStaphyKillStaphy) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6764,13 +6765,13 @@ class StatsPanel extends Process {
                 tile117 = Assets.achievements.getTile(Std.string(featStaphyKillStaphy) + (hasAchievement118 ? "" : "Off"));
         }
         var bitmap117: h2d.Bitmap = new h2d.Bitmap(tile117, flow233);
-        var scaleX117: Float = this.get_pixelScale() * 0.5;
+        var scaleX117: Float = this.pixelScale * 0.5;
         bitmap117.scaleX = scaleX117;
         bitmap117.scaleY = scaleX117;
         var flow234: h2d.Flow = new h2d.Flow(flow233);
-        flow234.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow234.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow234.set_isVertical(true);
+        flow234.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow234.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow234.isVertical = true;
         var maxWidthWanted119 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap117.tile.width * bitmap117.scaleX - flow233.horizontalSpacing);
         var str233: String = (!hasAchievement118 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featStaphyKillStaphy));
         var makeText234: Text = Assets.makeText(str233, null, true, flow234);
@@ -6788,8 +6789,8 @@ class StatsPanel extends Process {
         var featKillPirateCannon: EAchievement = EAchievement.FEAT_KILL_PIRATE_CANNON;
         var hasAchievement119: Bool = Achievements.hasAchievement(featKillPirateCannon);
         var flow235: h2d.Flow = new h2d.Flow(this.fContent);
-        flow235.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow235.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow235.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow235.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile118: h2d.Tile;
         switch (featKillPirateCannon) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6804,13 +6805,13 @@ class StatsPanel extends Process {
                 tile118 = Assets.achievements.getTile(Std.string(featKillPirateCannon) + (hasAchievement119 ? "" : "Off"));
         }
         var bitmap118: h2d.Bitmap = new h2d.Bitmap(tile118, flow235);
-        var scaleX118: Float = this.get_pixelScale() * 0.5;
+        var scaleX118: Float = this.pixelScale * 0.5;
         bitmap118.scaleX = scaleX118;
         bitmap118.scaleY = scaleX118;
         var flow236: h2d.Flow = new h2d.Flow(flow235);
-        flow236.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow236.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow236.set_isVertical(true);
+        flow236.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow236.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow236.isVertical = true;
         var maxWidthWanted78 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap118.tile.width * bitmap118.scaleX - flow235.horizontalSpacing);
         var str235: String = (!hasAchievement119 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featKillPirateCannon));
         var makeText236: Text = Assets.makeText(str235, null, true, flow236);
@@ -6828,8 +6829,8 @@ class StatsPanel extends Process {
         var featWreckingballStrike: EAchievement = EAchievement.FEAT_WRECKINGBALL_STRIKE;
         var hasAchievement120: Bool = Achievements.hasAchievement(featWreckingballStrike);
         var flow237: h2d.Flow = new h2d.Flow(this.fContent);
-        flow237.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow237.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow237.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow237.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile119: h2d.Tile;
         switch (featWreckingballStrike) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6844,13 +6845,13 @@ class StatsPanel extends Process {
                 tile119 = Assets.achievements.getTile(Std.string(featWreckingballStrike) + (hasAchievement120 ? "" : "Off"));
         }
         var bitmap119: h2d.Bitmap = new h2d.Bitmap(tile119, flow237);
-        var scaleX119: Float = this.get_pixelScale() * 0.5;
+        var scaleX119: Float = this.pixelScale * 0.5;
         bitmap119.scaleX = scaleX119;
         bitmap119.scaleY = scaleX119;
         var flow238: h2d.Flow = new h2d.Flow(flow237);
-        flow238.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow238.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow238.set_isVertical(true);
+        flow238.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow238.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow238.isVertical = true;
         var maxWidthWanted79 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap119.tile.width * bitmap119.scaleX - flow237.horizontalSpacing);
         var str237: String = (!hasAchievement120 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featWreckingballStrike));
         var makeText238: Text = Assets.makeText(str237, null, true, flow238);
@@ -6868,8 +6869,8 @@ class StatsPanel extends Process {
         var featHandhookSpikes: EAchievement = EAchievement.FEAT_HANDHOOK_SPIKES;
         var hasAchievement121: Bool = Achievements.hasAchievement(featHandhookSpikes);
         var flow239: h2d.Flow = new h2d.Flow(this.fContent);
-        flow239.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow239.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow239.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow239.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile120: h2d.Tile;
         switch (featHandhookSpikes) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6884,13 +6885,13 @@ class StatsPanel extends Process {
                 tile120 = Assets.achievements.getTile(Std.string(featHandhookSpikes) + (hasAchievement121 ? "" : "Off"));
         }
         var bitmap120: h2d.Bitmap = new h2d.Bitmap(tile120, flow239);
-        var scaleX120: Float = this.get_pixelScale() * 0.5;
+        var scaleX120: Float = this.pixelScale * 0.5;
         bitmap120.scaleX = scaleX120;
         bitmap120.scaleY = scaleX120;
         var flow240: h2d.Flow = new h2d.Flow(flow239);
-        flow240.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow240.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow240.set_isVertical(true);
+        flow240.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow240.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow240.isVertical = true;
         var maxWidthWanted120 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap120.tile.width * bitmap120.scaleX - flow239.horizontalSpacing);
         var str239: String = (!hasAchievement121 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featHandhookSpikes));
         var makeText240: Text = Assets.makeText(str239, null, true, flow240);
@@ -6908,8 +6909,8 @@ class StatsPanel extends Process {
         var featSharkWater: EAchievement = EAchievement.FEAT_SHARK_WATER;
         var hasAchievement122: Bool = Achievements.hasAchievement(featSharkWater);
         var flow241: h2d.Flow = new h2d.Flow(this.fContent);
-        flow241.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow241.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow241.horizontalSpacing = Std.int(this.pixelScale * 3.0);
+        flow241.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var tile121: h2d.Tile;
         switch (featSharkWater) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6924,13 +6925,13 @@ class StatsPanel extends Process {
                 tile121 = Assets.achievements.getTile(Std.string(featSharkWater) + (hasAchievement122 ? "" : "Off"));
         }
         var bitmap121: h2d.Bitmap = new h2d.Bitmap(tile121, flow241);
-        var scaleX121: Float = this.get_pixelScale() * 0.5;
+        var scaleX121: Float = this.pixelScale * 0.5;
         bitmap121.scaleX = scaleX121;
         bitmap121.scaleY = scaleX121;
         var flow242: h2d.Flow = new h2d.Flow(flow241);
-        flow242.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
-        flow242.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow242.set_isVertical(true);
+        flow242.paddingTop = -Std.int(this.pixelScale * 3.0);
+        flow242.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow242.isVertical = true;
         var maxWidthWanted121: Int = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap121.tile.width * bitmap121.scaleX - flow241.horizontalSpacing);
         var str241: String = (!hasAchievement122 && false ? Lang.t.get("???", null) : Lang.getAchievementName(featSharkWater));
         var makeText242: Text = Assets.makeText(str241, null, true, flow242);
@@ -6962,36 +6963,36 @@ class StatsPanel extends Process {
         this.fStats.reflow();
         this.updateCursor(id);
         this.gt.alpha = 0.0;
-        var value: Float = this.fContent.y + this.fContent.get_outerHeight();
+        var value: Float = this.fContent.y + this.fContent.outerHeight;
         var alpha: Float = (this.contentMask.height < value ? 1.0 : 0.0);
         this.gb.alpha = alpha;
-        this.boxScroller.set_visible(this.sliderScroller.set_visible(this.fContent.get_outerHeight() > this.contentMask.height));
+        this.boxScroller.visible = this.sliderScroller.visible = this.fContent.outerHeight > this.contentMask.height;
         var sliderScroller: HSprite = this.sliderScroller;
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller: UIBox = this.boxScroller;
-        var value2: Float = boxScroller.hei + Std.int(boxScroller.padV * boxScroller.get_pixelScale()) * 2;
-        var value3: Float = this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height);
+        var value2: Float = boxScroller.hei + Std.int(boxScroller.padV * boxScroller.pixelScale) * 2;
+        var value3: Float = this.fContent.y / (this.fContent.outerHeight - this.contentMask.height);
         sliderScroller.y = boxScrollerY + value2 * -value3;
     }
 
     public function updateCursor(id: Int): Void {
-        var xCursor: Float = this.selection.parent.globalToLocal(this.stats[id].localToGlobal(null)).x - Std.int(this.get_pixelScale() * 5.0);
+        var xCursor: Float = this.selection.parent.globalToLocal(this.stats[id].localToGlobal(null)).x - Std.int(this.pixelScale * 5.0);
         var y2: Float = this.selection.parent.globalToLocal(this.stats[id].localToGlobal(null)).y;
         var stat: Text = this.stats[id];
-        var yCursor: Float = y2 + (Std.int(stat.get_textHeight() * stat.scaleY) >> 1);
+        var yCursor: Float = y2 + (Std.int(stat.textHeight * stat.scaleY) >> 1);
         var selection: HSprite = this.selection;
         selection.x = xCursor;
         selection.y = yCursor;
     }
 
     public function moveRightPanel(down: Bool): Void {
-        if (this.fContent.get_outerHeight() < this.contentMask.height) {
+        if (this.fContent.outerHeight < this.contentMask.height) {
             return;
         }
         var slider: HSprite = this.sliderScroller;
         var boxY: Float = this.boxScroller.y;
         var boxScroller2: UIBox = this.boxScroller;
-        var sliderY: Float = boxY + (boxScroller2.hei + Std.int(boxScroller2.padV * boxScroller2.get_pixelScale()) * 2) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height));
+        var sliderY: Float = boxY + (boxScroller2.hei + Std.int(boxScroller2.padV * boxScroller2.pixelScale) * 2) * -(this.fContent.y / (this.fContent.outerHeight - this.contentMask.height));
         slider.y = sliderY;
         if (down) {
             var fContent2: h2d.Flow = this.fContent;
@@ -7016,7 +7017,7 @@ class StatsPanel extends Process {
             } else {
                 value = 5.0;
             }
-            var moved1: Float = (y2 - Std.int(this.get_pixelScale() * value) * this.tmod);
+            var moved1: Float = (y2 - Std.int(this.pixelScale * value) * this.tmod);
             fContent2.y = moved1;
         } else {
             var fContent3: h2d.Flow = this.fContent;
@@ -7041,33 +7042,33 @@ class StatsPanel extends Process {
             } else {
                 value2 = 5.0;
             }
-            var moved2: Float = (y3 + Std.int(this.get_pixelScale() * value2) * this.tmod);
+            var moved2: Float = (y3 + Std.int(this.pixelScale * value2) * this.tmod);
             fContent3.y = moved2;
         }
         if (this.fContent.y > 0.0) {
             var fContent4: h2d.Flow = this.fContent;
             fContent4.y = 0.0;
         }
-        if ((this.fContent.y + this.fContent.get_outerHeight()) < this.contentMask.height) {
+        if ((this.fContent.y + this.fContent.outerHeight) < this.contentMask.height) {
             var fContent5: h2d.Flow = this.fContent;
-            var moved3: Float = this.contentMask.height - this.fContent.get_outerHeight();
+            var moved3: Float = this.contentMask.height - this.fContent.outerHeight;
             fContent5.y = moved3;
         }
         this.gt.alpha = (this.fContent.y < 0.0 ? 1.0 : 0.0);
-        this.gb.alpha = ((this.fContent.y + this.fContent.get_outerHeight()) > this.contentMask.height ? 1.0 : 0.0);
+        this.gb.alpha = ((this.fContent.y + this.fContent.outerHeight) > this.contentMask.height ? 1.0 : 0.0);
 
-        this.tw.createMs(this.sliderScroller.y, this.boxScroller.y + ({ var boxScroller3: UIBox = this.boxScroller; boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2; }) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height)), 200.0);
+        this.tw.createMs(this.sliderScroller.y, this.boxScroller.y + ({ var boxScroller3: UIBox = this.boxScroller; boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.pixelScale) * 2; }) * -(this.fContent.y / (this.fContent.outerHeight - this.contentMask.height)), 200.0);
     }
 
     public override function onResize(): Void {
         super.onResize();
         this.fStats.reflow();
-        var paddingBottom: Int = Std.int(this.get_pixelScale() * 5.0);
+        var paddingBottom: Int = Std.int(this.pixelScale * 5.0);
         this.fb.getProperties(this.title).paddingBottom = paddingBottom;
         this.title.onResize();
         var line2: HSprite = this.line;
         var fStatsMinWidth: Null<Int> = this.fStats.minWidth;
-        var value: Float = this.get_pixelScale() * 12.0;
+        var value: Float = this.pixelScale * 12.0;
         var n: Int = cast(fStatsMinWidth, Int) - Std.int(value);
         var line3: HSprite = this.line;
         var iPoint: h2d.col.IPoint;
@@ -7111,15 +7112,15 @@ class StatsPanel extends Process {
         line3.rawTile.dy = iPoint.y;
         line2.scaleX = n / line3.rawTile.width;
         var line4: HSprite = this.line;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         line4.scaleY = pixelScale;
         this.fb.reflow();
-        this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
+        this.fb.verticalSpacing = Std.int(this.pixelScale * 2.0);
         var fb2: FlowBox = this.fb;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var fbBox: UIBox = this.fb.box;
-        var x: Float = Std.int(customStageWidth - (fbBox.wid + Std.int(fbBox.padH * fbBox.get_pixelScale()) * 2)) >> 1;
-        var y: Int = Std.int(this.get_pixelScale() * 20.0);
+        var x: Float = Std.int(customStageWidth - (fbBox.wid + Std.int(fbBox.padH * fbBox.pixelScale) * 2)) >> 1;
+        var y: Int = Std.int(this.pixelScale * 20.0);
         fb2.x = x;
         fb2.y = y;
         var interactive2: h2d.Interactive = this.interactive;
@@ -7129,26 +7130,26 @@ class StatsPanel extends Process {
         var contentMaskHeight: Int = this.contentMask.height;
         interactive3.height = contentMaskHeight;
         var selection: HSprite = this.selection;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         selection.scaleX = pixelScale2;
         selection.scaleY = pixelScale2;
         this.select(this.curStatId);
-        this.boxScroller.onResize(Std.int(this.get_pixelScale() * 10.0), this.contentMask.height * 0.9);
+        this.boxScroller.onResize(Std.int(this.pixelScale * 10.0), this.contentMask.height * 0.9);
         var boxScroller2: UIBox = this.boxScroller;
         var contentMaskWidth2: Int = this.contentMask.width;
         var boxScroller3: UIBox = this.boxScroller;
-        var value2: Float = (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2) * 1.5;
+        var value2: Float = (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.pixelScale) * 2) * 1.5;
         var x2: Float = contentMaskWidth2 - value2;
         boxScroller2.x = x2;
         boxScroller2.y = this.contentMask.height * 0.05;
         var sliderScroller2: HSprite = this.sliderScroller;
-        var pixelScale3: Float = this.get_pixelScale();
+        var pixelScale3: Float = this.pixelScale;
         sliderScroller2.scaleX = pixelScale3;
         sliderScroller2.scaleY = pixelScale3;
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller4: UIBox = this.boxScroller;
-        var x3: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
+        var x3: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.pixelScale) * 2 >> 1);
         sliderScroller3.x = x3;
         sliderScroller3.y = this.boxScroller.y;
     }
@@ -7171,12 +7172,12 @@ class StatsPanel extends Process {
             if (this.curStatId < this.stats.length - 1) {
                 var controller5: tool.Controller.ControllerAccess = this.controller;
                 var rtInputAction345: Int = 12;
-                var isDownDir: Bool = controller5.isDownDir(12);
+                var isDownDir: Bool = controller5.isDownDir(GameAction.DOWN);
                 isPressedDir = isDownDir && !this.cd.has("moveLock");
             } else {
                 var controller6: tool.Controller.ControllerAccess = this.controller;
                 var rtInputAction2596: Int = 12;
-                isPressedDir = controller6.isPressedDir(12);
+                isPressedDir = controller6.isPressedDir(GameAction.DOWN);
             }
             if (isPressedDir) {
                 this.select(this.curStatId + 1);
@@ -7189,12 +7190,12 @@ class StatsPanel extends Process {
             if (this.curStatId > 0) {
                 var controller7: tool.Controller.ControllerAccess = this.controller;
                 var rtInputAction5237: Int = 10;
-                var isDownDir2: Bool = controller7.isDownDir(10);
+                var isDownDir2: Bool = controller7.isDownDir(GameAction.UP);
                 isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
             } else {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
                 var rtInputAction7493: Int = 10;
-                isPressedDir2 = controller8.isPressedDir(10);
+                isPressedDir2 = controller8.isPressedDir(GameAction.UP);
             }
             if (isPressedDir2) {
                 this.select(this.curStatId - 1);
@@ -7205,12 +7206,12 @@ class StatsPanel extends Process {
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction9984: Int = 12;
-            var isDownDir3: Bool = controller9.isDownDir(12);
+            var isDownDir3: Bool = controller9.isDownDir(GameAction.DOWN);
             var flag: Bool;
             if (!isDownDir3) {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
                 var rtInputAction12106: Int = 10;
-                var isDownDir4: Bool = controller2.isDownDir(10);
+                var isDownDir4: Bool = controller2.isDownDir(GameAction.UP);
                 flag = !isDownDir4;
             } else {
                 flag = false;
@@ -7230,14 +7231,14 @@ class StatsPanel extends Process {
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction15013: Int = 27;
-            var isDown: Bool = controller10.isDown(27);
+            var isDown: Bool = controller10.isDown(GameAction.MAP_DOWN);
             var flag2: Bool;
             if (!isDown) {
                 var controller3: tool.Controller.ControllerAccess = this.controller;
                 var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int> = controller3.getCameraSticks(true);
                 var rightDeadZone2: Null<Float> = controller3.rightDeadZone;
-                var axisValue: Float = controller3.axisValue(31, 29, cameraSticks, rightDeadZone2, scale);
+                var axisValue: Float = controller3.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks, rightDeadZone2, scale);
                 flag2 = axisValue < 0.0;
             } else {
                 flag2 = true;
@@ -7247,14 +7248,14 @@ class StatsPanel extends Process {
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction23790: Int = 26;
-            var isDown2: Bool = controller11.isDown(26);
+            var isDown2: Bool = controller11.isDown(GameAction.MAP_UP);
             var flag3: Bool;
             if (!isDown2) {
                 var controller4: tool.Controller.ControllerAccess = this.controller;
                 var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int> = controller4.getCameraSticks(true);
                 var rightDeadZone3: Null<Float> = controller4.rightDeadZone;
-                var axisValue2: Float = controller4.axisValue(31, 29, cameraSticks2, rightDeadZone3, scale);
+                var axisValue2: Float = controller4.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks2, rightDeadZone3, scale);
                 flag3 = axisValue2 > 0.0;
             } else {
                 flag3 = true;
@@ -7264,13 +7265,13 @@ class StatsPanel extends Process {
             }
             var controller12: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction32633: Int = 16;
-            var isPressed: Bool = controller12.isPressed(16);
+            var isPressed: Bool = controller12.isPressed(GameAction.CANCEL);
             if (isPressed) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, cast 1);
 
                 this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
 
-                this.tw.createMs(this.fb.y, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                this.tw.createMs(this.fb.y, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                 if (pr.Game.ME != null) {
                     pr.Game.ME.resume();
                 }

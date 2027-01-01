@@ -40,8 +40,8 @@ class Mage360 extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/mago360.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.mago360_n));
-        this.spr.get_anim().registerStateAnim("stun", 11, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 11, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -85,7 +85,7 @@ class Mage360 extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -126,7 +126,7 @@ class Mage360 extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap3: LevelMap;
         var arg0Cx: Int;
@@ -171,9 +171,9 @@ class Mage360 extends en.Mob {
         }
         return flag2 >= 0.01;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransitions(["land"], ["idle", "walk"], "rise");
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransitions(["land"], ["idle", "walk"], "rise");
         var assetsFx: SpriteLib = Assets.fx;
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
         var hSpriteBE: HSpriteBE = assetsFx.hbe_getAndPlay(fxMidAddSb, "fxMagicOrb");
@@ -219,7 +219,7 @@ class Mage360 extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(cast Const.value0("ShootRange"));
         atk.dynOnAttackAnim = function() {
-        this.spr.get_anim().play("cast", null, null).loop(null);
+        this.spr.anim.play("cast", null, null).loop(null);
         this.lookAt(this.aTarget);
     };
         atk.dynOnChargeStart = () -> {
@@ -269,7 +269,7 @@ class Mage360 extends en.Mob {
         var dist: Float;
         var distSq: Float;
         var aTarget2: Entity = this.aTarget;
-        var ang2: Float = (aTarget2 == null ? 0.0 : Math.atan2(aTarget2.getCenterY() - this.get_shootY(), aTarget2.getFootX() - this.get_shootX()));
+        var ang2: Float = (aTarget2 == null ? 0.0 : Math.atan2(aTarget2.getCenterY() - this.shootY, aTarget2.getFootX() - this.shootX));
         var aTarget3: Entity = this.aTarget;
         var value4: Float = ((aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget3.getFootX() ? -1 : 1)) == 1 ? 0.0 : 3.14);
         var ang3: Float = ang2;
@@ -296,8 +296,8 @@ class Mage360 extends en.Mob {
         var ang: Null<Float> = ((value7 < 0.0 ? -value7 : value7) < this.distAngMax ? ang2 : null);
         shootAng = ((ang != null ? ang : shootAng) : Null<Float>);
         var fx2: Fx = this._level.fx;
-        var shootX: Float = this.get_shootX();
-        var shootY: Float = this.get_shootY();
+        var shootX: Float = this.shootX;
+        var shootY: Float = this.shootY;
         var shootAng2: Null<Float> = shootAng;
         var aTarget4: Entity = this.aTarget;
         if (aTarget4 == null) {
@@ -326,7 +326,7 @@ class Mage360 extends en.Mob {
             spr.scaleX = 1.0;
             spr.scaleY = 1.0;
             b.ignoreWalls = true;
-            this._level.fx.shoot(this.get_shootX(), this.get_shootY(), cast(shootAng, Float), 7819992);
+            this._level.fx.shoot(this.shootX, this.shootY, cast(shootAng, Float), 7819992);
             var leftHandOrb: HSpriteBE = this.leftHandOrb;
             if (leftHandOrb._animManager == null) {
                 leftHandOrb._animManager = new AnimManager(leftHandOrb);
@@ -352,7 +352,7 @@ class Mage360 extends en.Mob {
         };
         atk.canUseOn = (r) -> {
         var aTarget2: Entity = this.aTarget;
-        var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2(aTarget2.getCenterY() - this.get_shootY(), aTarget2.getFootX() - this.get_shootX()));
+        var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2(aTarget2.getCenterY() - this.shootY, aTarget2.getFootX() - this.shootX));
         var aTarget3: Entity = this.aTarget;
         var value12: Float = ((aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget3.getFootX() ? -1 : 1)) == 1 ? 0.0 : 3.14);
         var ang2: Float = ang;
@@ -382,7 +382,7 @@ class Mage360 extends en.Mob {
         var inf2: Data.Mob_skill = super.getOldSkillInfos("dodge");
         this.dodge = new OldSkill(inf2.id, this, (r) -> {
         this._level.fx.dash(this, cast(this.dodge.data, Int), 7628951);
-        this.get_mvWalk().hJump(cast(this.dodge.data, Int) * cast(inf2.props.distance, Float), 0.5, 2.0, false);
+        this.mvWalk.hJump(cast(this.dodge.data, Int) * cast(inf2.props.distance, Float), 0.5, 2.0, false);
         return;
     });
         this.dodge.setTimers(inf2.charge, inf2.coolDown, null);
@@ -463,14 +463,14 @@ class Mage360 extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         if (!anim.destroyed && anim.stack.length > 0) {
             if (anim.stack[0].group == "cast" && !super.aiLocked()) {
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
             }
         }
         if (!this.cd.hasSetS("orbFx", 0.1, false)) {
-            this._level.fx.shooterOrb(this.get_shootX(), this.get_shootY(), 7819992);
+            this._level.fx.shooterOrb(this.shootX, this.shootY, 7819992);
         }
         var lp: Array<Int> = (this.animationTracks.get(this.spr.groupName) : haxe.ds.StringMap<Dynamic>).get("miniOrbA");
         var rp: Array<Int> = (this.animationTracks.get(this.spr.groupName) : haxe.ds.StringMap<Dynamic>).get("miniOrbB");

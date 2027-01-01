@@ -21,8 +21,8 @@ class HorizontalTurret extends en.active.Turret {
         super(h, cx, cy, i);
         this.hei = 48.0;
         this.radius = 21.6;
-        this.set_leftBow(false);
-        this.set_rightBow(false);
+        this.leftBow = false;
+        this.rightBow = false;
     }
 
     @:generated public static var __eclids: Array<Int> = [39015, 41031, 30318, 38538];
@@ -47,10 +47,10 @@ class HorizontalTurret extends en.active.Turret {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.bow0 != null) {
-            this.bow0.set_visible(!this.isOutOfGame && this.visible);
+            this.bow0.visible = !this.isOutOfGame && this.visible;
         }
         if (this.bow1 != null) {
-            this.bow1.set_visible(!this.isOutOfGame && this.visible);
+            this.bow1.visible = !this.isOutOfGame && this.visible;
         }
     }
 
@@ -86,6 +86,7 @@ class HorizontalTurret extends en.active.Turret {
         }
     }
 
+    public var leftBow(get, set): Bool;
     public function get_leftBow(): Bool {
         return this.cd.has("leftBow");
     }
@@ -96,12 +97,13 @@ class HorizontalTurret extends en.active.Turret {
         } else {
             this.cd.unset("leftBow");
         }
-        if (this.get_leftBow() && this.get_rightBow()) {
-            this.set_rightBow(false);
+        if (this.get_leftBow() && this.rightBow) {
+            this.rightBow = false;
         }
         return this.get_leftBow();
     }
 
+    public var rightBow(get, set): Bool;
     public function get_rightBow(): Bool {
         return this.cd.has("rightBow");
     }
@@ -112,8 +114,8 @@ class HorizontalTurret extends en.active.Turret {
         } else {
             this.cd.unset("rightBow");
         }
-        if (this.get_leftBow() && this.get_rightBow()) {
-            this.set_leftBow(false);
+        if (this.leftBow && this.get_rightBow()) {
+            this.leftBow = false;
         }
         return this.get_rightBow();
     }
@@ -180,12 +182,12 @@ class HorizontalTurret extends en.active.Turret {
         }
         var sdir: Int = (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1));
         if (sdir == -1) {
-            this.set_leftBow(true);
+            this.leftBow = true;
             this.bow0.scaleX = 0.5;
             this.bow0.scaleY += 0.5;
         }
         if (sdir == 1) {
-            this.set_rightBow(true);
+            this.rightBow = true;
             this.bow1.scaleX = 0.5;
             this.bow1.scaleY += 0.5;
         }
@@ -204,13 +206,13 @@ class HorizontalTurret extends en.active.Turret {
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData.props.effectCD, Float));
         atk.breachBonus = -1.0;
-        var b: en.Bullet = en.Bullet.shoot(this, atk, (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX())));
+        var b: en.Bullet = en.Bullet.shoot(this, atk, (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.shootY, e.getFootX() - this.shootX)));
         b.offsetOrigin(0.0, offY);
         b.maxDist = this.rangeCase * 1.3 * 24.0;
         b.tail = en.BulletTail.Line(11952445, 0.5, null);
         b.addAllAffixesFrom(this.item);
-        this._level.fx.playAnimOld("shot", this.get_shootX(), this.get_shootY(), sdir, null, null, null);
-        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX())), b.getTailColor());
+        this._level.fx.playAnimOld("shot", this.shootX, this.shootY, sdir, null, null, null);
+        this._level.fx.shoot(this.shootX, this.shootY, (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.shootY, e.getFootX() - this.shootX)), b.getTailColor());
     }
 
     public override function postUpdate(): Void {
@@ -219,8 +221,8 @@ class HorizontalTurret extends en.active.Turret {
         var spr: HSprite = this.spr;
         spr.y += d;
         var bow02: HSprite = this.bow0;
-        var x: Float = this.get_shootX() - 10.0;
-        var y: Float = this.get_shootY() + d;
+        var x: Float = this.shootX - 10.0;
+        var y: Float = this.shootY + d;
         bow02.x = x;
         bow02.y = y;
         var bow03: HSprite = this.bow0;
@@ -229,22 +231,22 @@ class HorizontalTurret extends en.active.Turret {
         bow04.scaleX += ((1.0 - this.bow0.scaleX) * 0.6);
         var bow05: HSprite = this.bow0;
         var scaleY2: Float = bow05.scaleY;
-        var value: Float = (this.get_leftBow() ? (1.0 - this.bow0.scaleY) * 0.5 : (0.0 - this.bow0.scaleY) * 0.35);
+        var value: Float = (this.leftBow ? (1.0 - this.bow0.scaleY) * 0.5 : (0.0 - this.bow0.scaleY) * 0.35);
         bow05.scaleY = scaleY2 + value;
         var bow12: HSprite = this.bow1;
-        var x2: Float = this.get_shootX() + 10.0;
-        var y2: Float = this.get_shootY() + d;
+        var x2: Float = this.shootX + 10.0;
+        var y2: Float = this.shootY + d;
         bow12.x = x2;
         bow12.y = y2;
         var bow13: HSprite = this.bow1;
         bow13.scaleX += ((1.0 - this.bow1.scaleX) * 0.5);
         var bow14: HSprite = this.bow1;
         var scaleY3: Float = bow14.scaleY;
-        var n: Int = (this.get_rightBow() ? 1 : 0);
+        var n: Int = (this.rightBow ? 1 : 0);
         bow14.scaleY = scaleY3 + (n - this.bow1.scaleY) * 0.5;
         var bow15: HSprite = this.bow1;
         var scaleY4: Float = bow15.scaleY;
-        var value2: Float = (this.get_rightBow() ? (1.0 - this.bow1.scaleY) * 0.5 : (0.0 - this.bow1.scaleY) * 0.35);
+        var value2: Float = (this.rightBow ? (1.0 - this.bow1.scaleY) * 0.5 : (0.0 - this.bow1.scaleY) * 0.35);
         bow15.scaleY = scaleY4 + value2;
     }
 

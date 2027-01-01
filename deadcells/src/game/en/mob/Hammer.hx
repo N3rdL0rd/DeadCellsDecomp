@@ -36,8 +36,8 @@ class Hammer extends en.Mob {
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -89,7 +89,7 @@ class Hammer extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -138,7 +138,7 @@ class Hammer extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -194,17 +194,17 @@ class Hammer extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "atkLoad", "idleAtkLoad", cast 2, null, null);
-        this.spr.get_anim().registerTransition("walk", "atkLoad", "idleAtkLoad", cast 2, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIlde", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("idle", "atkLoad", "idleAtkLoad", cast 2, null, null);
+        this.spr.anim.registerTransition("walk", "atkLoad", "idleAtkLoad", cast 2, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIlde", null, null, null);
         en.mob.S_Fly.preloadGfx();
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function get_shootX(): Float {
@@ -219,11 +219,11 @@ class Hammer extends en.Mob {
         super.initSkills();
         var inf: Data.Mob_skill = super.getOldSkillInfos("jumpBack");
         var s: OldSkill = super.createOldSkill(inf.id, function(value: Float): Void {
-            this.spr.get_anim().stopWithStateAnims();
-            this.get_mvWalk().hJump(-this.dir * cast(inf.props.distance, Float), 0.6, 1.4, false);
+            this.spr.anim.stopWithStateAnims();
+            this.mvWalk.hJump(-this.dir * cast(inf.props.distance, Float), 0.6, 1.4, false);
         });
         s.dynOnChargeStart = function(): Void {
-    this.spr.get_anim().play("idleAtkLoad", null, null).loop(null);
+    this.spr.anim.play("idleAtkLoad", null, null).loop(null);
 };
         s.setTimers(inf.charge, inf.coolDown, null);
         var inf3: Data.Mob_skill = super.getOldSkillInfos("grenade");
@@ -233,13 +233,13 @@ class Hammer extends en.Mob {
         atk.areas.push(a);
         var n: Null<Int> = inf3.props.count;
         atk.dynOnChargeStart = () -> {
-        this._level.fx.chargeStarFree(this.get_shootX(), this.get_shootY(), inf3.charge, 10108609);
-        this.spr.get_anim().play("atkLoad", null, null).loop(null);
+        this._level.fx.chargeStarFree(this.shootX, this.shootY, inf3.charge, 10108609);
+        this.spr.anim.play("atkLoad", null, null).loop(null);
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play("atk", null, null);
+            this.spr.anim.play("atk", null, null);
         };
         atk.dynOnExecute = (inf) -> {
         atk.playReleaseSfx(null, null);
@@ -351,7 +351,7 @@ class Hammer extends en.Mob {
         atk2.canUse = () -> this.countChildren() <= cast(inf2.props.max, Int);
         atk2.dynOnChargeStart = function(): Void { atk2.playChargeSfx(null, null); };
         atk2.dynOnAttackAnim = function() {
-        this.spr.get_anim().play("atk", null, null).setSpeed(1.5);
+        this.spr.anim.play("atk", null, null).setSpeed(1.5);
     };
         atk2.dynOnChargeComplete = () -> {
         this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX() + this.dir * 30, this.getCenterY(), this.dir, cast 1, atk2.getCastSpeed(), null);
@@ -474,7 +474,7 @@ class Hammer extends en.Mob {
             var pf: Platform = super.get_pf();
             move2.goto((fDir == -1 ? pf.left : pf.left + pf.wid - 1), this.cy);
         }
-        if (this.aTarget.get_pf() == super.get_pf()) {
+        if (this.aTarget.pf == super.get_pf()) {
             var aTarget6: Entity = this.aTarget;
             var dist: Float;
             if (aTarget6 == null) {

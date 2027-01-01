@@ -38,7 +38,7 @@ class HotkBossCellNote extends en.Interactive {
             end("walk");
             100;
             by.lookAt(this);
-            by.spr.get_anim().play("remain", null, null).loop(null);
+            by.spr.anim.play("remain", null, null).loop(null);
             by.say(Lang.t._("\"If you read this, it means that I'm dead.\" || 5th BC clue"), null, null, null);
             end;
             by.say(Lang.t._("\"You need to investigate the report about the Giant's corpse having disappeared from the Prison.\""), null, null, null);
@@ -46,7 +46,7 @@ class HotkBossCellNote extends en.Interactive {
             by.say(Lang.t._("\"The King entrusted him with something that mustn't fall in the wrong hands.\""), null, null, null);
             end;
             by.closeSay();
-            by.spr.get_anim().play("what", null, null);
+            by.spr.anim.play("what", null, null);
             600;
             gc.destroyed = true;
         });

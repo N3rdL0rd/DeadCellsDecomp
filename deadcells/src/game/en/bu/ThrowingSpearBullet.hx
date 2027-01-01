@@ -28,7 +28,7 @@ class ThrowingSpearBullet extends en.Bullet {
         this.glowColIn = _glowColIn;
         this.glowColOut = _glowColOut;
         this.touchedEnnemy = false;
-        super.initOrigin(from.get_shootX(), from.get_shootY());
+        super.initOrigin(from.shootX, from.shootY);
     }
 
     public override function init(): Void {

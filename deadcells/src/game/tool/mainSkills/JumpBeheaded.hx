@@ -19,19 +19,19 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var rtInputAction: Int = 0;
             if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
                 var parent: tool.Controller = heroController.parent;
-                if (!parent.padIsDown(parent.get_bindings().padA[rtInputAction]) && !parent.padIsDown(parent.get_bindings().padB[rtInputAction]) && !parent.padIsDown(parent.get_bindings().padC[rtInputAction])) {
-                    var primary: Int = parent.get_bindings().primary[rtInputAction];
+                if (!parent.padIsDown(parent.bindings.padA[rtInputAction]) && !parent.padIsDown(parent.bindings.padB[rtInputAction]) && !parent.padIsDown(parent.bindings.padC[rtInputAction])) {
+                    var primary: Int = parent.bindings.primary[rtInputAction];
                     var isDown2: Bool = (parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary));
                     var isDown: Bool;
                     if (!isDown2) {
-                        var secondary: Int = parent.get_bindings().secondary[rtInputAction];
+                        var secondary: Int = parent.bindings.secondary[rtInputAction];
                         isDown = parent.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary < 0 ? false : hxd.Key.isDown(secondary);
                     } else {
                         isDown = true;
                     }
                     if (!isDown) {
-                        var third: Int = parent.get_bindings().third[rtInputAction];
+                        var third: Int = parent.bindings.third[rtInputAction];
                         jumpKeyDown = (parent.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isDown(third));
                     } else {
                         jumpKeyDown = true;
@@ -119,42 +119,14 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var heroController: tool.Controller.ControllerAccess = this.hero.controller;
             var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             heroController.getMovementSticks(true);
-            var rpButton5: Int = 12;
-            var rpButton6: Int = 10;
-            var leftDeadZone4: Null<Float> = heroController.leftDeadZone;
-            var value: Float;
-            if (heroController.isInputLocked()) {
-                value = 0.0;
-            } else {
-                if (heroController.parent.isHeld(rpButton5)) {
-                    value = -1.0 * n;
-                } else if (heroController.parent.isHeld(rpButton6)) {
-                    value = 1.0 * n;
-                } else {
-                    value = 0.0;
-                }
-            }
+            var value: Float = heroController.digitalAxis(12, 10, n);
             if (value > 0.0) {
                 this.hero.cd.setF("climbLock", 0.25 * this.hero.cd.baseFps, false);
             }
             var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
             var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             heroController2.getMovementSticks(true);
-            var rpButton7: Int = 12;
-            var rpButton8: Int = 10;
-            var leftDeadZone5: Null<Float> = heroController2.leftDeadZone;
-            var value2: Float;
-            if (heroController2.isInputLocked()) {
-                value2 = 0.0;
-            } else {
-                if (heroController2.parent.isHeld(rpButton7)) {
-                    value2 = -1.0 * n2;
-                } else if (heroController2.parent.isHeld(rpButton8)) {
-                    value2 = 1.0 * n2;
-                } else {
-                    value2 = 0.0;
-                }
-            }
+            var value2: Float = heroController2.digitalAxis(12, 10, n2);
             if (value2 < 0.0) {
                 this.hero.dy = 0.5;
                 this.hero.cd.setF("climbLock", 0.35 * this.hero.cd.baseFps, false);
@@ -162,26 +134,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var heroController3: tool.Controller.ControllerAccess = this.hero.controller;
             var n3: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = heroController3.getMovementSticks(null);
-            var rpButton = 11;
-            var rpButton2 = 13;
-            var leftDeadZone2: Null<Float> = heroController3.leftDeadZone;
-            var value3: Float;
-            if (heroController3.isInputLocked()) {
-                value3 = 0.0;
-            } else if (heroController3.parent.isHeld(rpButton)) {
-                value3 = -1.0 * n3;
-            } else if (heroController3.parent.isHeld(rpButton2)) {
-                value3 = 1.0 * n3;
-            } else if (heroController3.parent.gc == null) {
-                value3 = 0.0;
-            } else {
-                var rpSum: Float = 0.0;
-                for (rpStick in movementSticks) {
-                    rpSum += heroController3.parent.gc.stickValue(rpStick, leftDeadZone2);
-                }
-                value3 = rpSum * n3;
-            }
-            if (value3 < 0.0) {
+            var value3: Float = heroController3.axisValue(11, 13, movementSticks, heroController3.leftDeadZone, n3);if (value3 < 0.0) {
                 var hero4: en.Hero = this.hero;
                 hero4.dx -= 0.3;
                 this.hero.cd.setF("climbLock", 0.4 * this.hero.cd.baseFps, false);
@@ -189,26 +142,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var heroController4: tool.Controller.ControllerAccess = this.hero.controller;
             var n4: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks2: Array<Int> = heroController4.getMovementSticks(null);
-            var rpButton3 = 11;
-            var rpButton4 = 13;
-            var leftDeadZone3: Null<Float> = heroController4.leftDeadZone;
-            var value4: Float;
-            if (heroController4.isInputLocked()) {
-                value4 = 0.0;
-            } else if (heroController4.parent.isHeld(rpButton3)) {
-                value4 = -1.0 * n4;
-            } else if (heroController4.parent.isHeld(rpButton4)) {
-                value4 = 1.0 * n4;
-            } else if (heroController4.parent.gc == null) {
-                value4 = 0.0;
-            } else {
-                var rpSum2: Float = 0.0;
-                for (rpStick2 in movementSticks2) {
-                    rpSum2 += heroController4.parent.gc.stickValue(rpStick2, leftDeadZone3);
-                }
-                value4 = rpSum2 * n4;
-            }
-            if (value4 > 0.0) {
+            var value4: Float = heroController4.axisValue(11, 13, movementSticks2, heroController4.leftDeadZone, n4);if (value4 > 0.0) {
                 var hero5: en.Hero = this.hero;
                 hero5.dx += 0.3;
                 this.hero.cd.setF("climbLock", 0.4 * this.hero.cd.baseFps, false);

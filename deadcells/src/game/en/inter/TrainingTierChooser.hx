@@ -26,6 +26,7 @@ class TrainingTierChooser extends en.Interactive {
         this.onScreenPadding = 120;
     }
 
+    public var training(get, never): tool.training.TrainingMode;
     public function get_training(): tool.training.TrainingMode {
         return this._level.game.training;
     }
@@ -100,7 +101,7 @@ class TrainingTierChooser extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        new TierSelectFree(by, this, 45, this.get_training().recommendedScrolls, null, null);
+        new TierSelectFree(by, this, 45, this.training.recommendedScrolls, null, null);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -32,14 +32,14 @@ class BackShield extends en.Mob {
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("defend", 4, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("defend", 4, null, function(): Bool {
             if (this.cd.has("keepDir")) {
                 return !this.hasSkillCharging();
             }
             return false;
         });
-        this.spr.get_anim().registerStateAnim("fall", 3, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 3, null, function(): Bool {
             var levelMap4: LevelMap;
             var levelMap: LevelMap;
             var arg0Yr: Float;
@@ -87,7 +87,7 @@ class BackShield extends en.Mob {
             }
             return !flag2;
         });
-        this.spr.get_anim().registerStateAnim("land", 2, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 2, null, function(): Bool {
             var levelMap4: LevelMap;
             var levelMap: LevelMap;
             var arg0Yr: Float;
@@ -132,7 +132,7 @@ class BackShield extends en.Mob {
             }
             return false;
         });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, null, function(): Bool {
             var levelMap4: LevelMap;
             var levelMap: LevelMap;
             var arg0Yr: Float;
@@ -184,9 +184,9 @@ class BackShield extends en.Mob {
             }
             return false;
         });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransitions(["land"], ["idle", "walk"], "rise");
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransitions(["land"], ["idle", "walk"], "rise");
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 
     public override function initSkills(): Void {
@@ -195,10 +195,10 @@ class BackShield extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(6.0, 2.5, null, null, null);
         atk.dynOnChargeStart = function(): Void {
-    this.spr.get_anim().play("atkLoad", null, null).loop(null);
+    this.spr.anim.play("atkLoad", null, null).loop(null);
 };
         atk.dynOnExecute = function(_arg: Float) {
-        this.spr.get_anim().play("atk", null, null);
+        this.spr.anim.play("atk", null, null);
         var d: Int = this.dir * 3;
         this._level.fx.entityHorizontalTeleport(this, this.getFootX(), this.getCenterY(), this.getFootX() + d * 24, this.getCenterY(), 16742656);
         var dx: Float = this.dir * 0.33;
@@ -206,15 +206,15 @@ class BackShield extends en.Mob {
             var signDx: Int = (dx > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
             var absDiff: Float;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 var left: Int;
                 if (signDx == -1) {
-                    left = this.get_pf().left;
+                    left = this.pf.left;
                 } else {
-                    var pf: Platform = this.get_pf();
+                    var pf: Platform = this.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = cellX - left;
@@ -231,10 +231,10 @@ class BackShield extends en.Mob {
         var inf2: Data.Mob_skill = super.getOldSkillInfos("cc2");
         atk = super.createOldMobSkill(inf2);
         atk.dynOnChargeStart = function(): Void {
-            this.spr.get_anim().play("atkLoad", null, null).loop(null);
+            this.spr.anim.play("atkLoad", null, null).loop(null);
         };
         atk.dynOnExecute = function(_arg: Float) {
-        this.spr.get_anim().play("atk", null, null);
+        this.spr.anim.play("atk", null, null);
         var d: Int = this.dir * 3;
         this._level.fx.entityHorizontalTeleport(this, this.getFootX(), this.getCenterY(), this.getFootX() + d * 24, this.getCenterY(), 16711680);
         this.setPosCase(this.cx + d, this.cy, null, null);
@@ -318,7 +318,7 @@ class BackShield extends en.Mob {
             super.behaviour_platformPatrol();
         } else {
             if (super.lookAtDelayed(this.aTarget)) {
-                if (super.get_pf() != this.aTarget.get_pf()) {
+                if (super.get_pf() != this.aTarget.pf) {
                     var dx: Float = this.cx - this.aTarget.cx;
                     if ((dx < 0.0 ? -dx : dx) <= 1.0) {
                         this.move.stop();

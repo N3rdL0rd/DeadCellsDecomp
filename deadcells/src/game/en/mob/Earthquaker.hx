@@ -37,38 +37,38 @@ class Earthquaker extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/earthquaker.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.earthquaker0_n));
-        this.spr.get_anim().registerStateAnim("land", 12, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 12, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("delayedRocks");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (!this.isOnGround()) {
             return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         anim.registerStateAnim("walk", 1, this.infos.props.walkAnimSpeed, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("*", "atkALoad", "idleAtkALoad", super.getOldSkillInfos("cc1").props.speed, null, null);
-        this.spr.get_anim().registerTransition("atkA", "idle", "atkAIdle", cast 2, null, null);
-        this.spr.get_anim().registerTransition("*", "atkBLoad", "idleAtkBLoad", null, null, null);
-        this.spr.get_anim().registerTransition("atkB", "idle", "atkBIdle", cast 2, null, null);
-        this.spr.get_anim().registerTransition("*", "atkCLoad", "idleAtkCLoad", null, null, null);
-        this.spr.get_anim().registerTransition("atkC", "idle", "atkCIdle", 1.5, null, null);
-        this.spr.get_anim().registerTransition("*", "atkDLoad", "idleAtkDLoad", super.getOldSkillInfos("cc4").props.speed, null, null);
-        this.spr.get_anim().registerTransition("atkD", "idle", "atkDIdle", null, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("*", "atkALoad", "idleAtkALoad", super.getOldSkillInfos("cc1").props.speed, null, null);
+        this.spr.anim.registerTransition("atkA", "idle", "atkAIdle", cast 2, null, null);
+        this.spr.anim.registerTransition("*", "atkBLoad", "idleAtkBLoad", null, null, null);
+        this.spr.anim.registerTransition("atkB", "idle", "atkBIdle", cast 2, null, null);
+        this.spr.anim.registerTransition("*", "atkCLoad", "idleAtkCLoad", null, null, null);
+        this.spr.anim.registerTransition("atkC", "idle", "atkCIdle", 1.5, null, null);
+        this.spr.anim.registerTransition("*", "atkDLoad", "idleAtkDLoad", super.getOldSkillInfos("cc4").props.speed, null, null);
+        this.spr.anim.registerTransition("atkD", "idle", "atkDIdle", null, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
@@ -109,7 +109,7 @@ class Earthquaker extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, 3.0, null, null, null);
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+        this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         return;
     };
@@ -120,20 +120,20 @@ class Earthquaker extends en.Mob {
         var absDiff: Float;
         var left: Int;
         var pf: Platform;
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
         var bump: Float = cast(inf.props.bump, Float) * this.dir;
         if (this.life > 0 && !this.destroyed) {
             var signBump: Int = (bump > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 if (signBump == -1) {
-                    left = this.get_pf().left;
+                    left = this.pf.left;
                 } else {
-                    pf = this.get_pf();
+                    pf = this.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 absDiff = hxd.Math.abs((cellX - left : Float));
@@ -168,7 +168,7 @@ class Earthquaker extends en.Mob {
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontRect(inf1.radius, 3.0, null, null, null);
         atk1.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null).setSpeed(cast(inf1.chargeAnimSpd, Float));
+        this.spr.anim.play(inf1.chargeAnim, null, null).loop(null).setSpeed(cast(inf1.chargeAnimSpd, Float));
         atk1.playChargeSfx(null, null);
         return;
     };
@@ -179,20 +179,20 @@ class Earthquaker extends en.Mob {
         var absDiff: Float;
         var left: Int;
         var pf: Platform;
-        this.spr.get_anim().play(inf1.execAnim, null, null).setSpeed(cast(inf1.execAnimSpd, Float));
+        this.spr.anim.play(inf1.execAnim, null, null).setSpeed(cast(inf1.execAnimSpd, Float));
         atk1.playReleaseSfx(null, null);
         var bump: Float = cast(inf1.props.bump, Float) * this.dir;
         if (this.life > 0 && !this.destroyed) {
             var signBump: Int = (bump > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 if (signBump == -1) {
-                    left = this.get_pf().left;
+                    left = this.pf.left;
                 } else {
-                    pf = this.get_pf();
+                    pf = this.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 absDiff = hxd.Math.abs((cellX - left : Float));
@@ -229,7 +229,7 @@ class Earthquaker extends en.Mob {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(inf2.radius, 3.0, null, null, null);
         atk2.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
+        this.spr.anim.play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
         atk2.playChargeSfx(null, null);
         return;
     };
@@ -240,20 +240,20 @@ class Earthquaker extends en.Mob {
         var absDiff: Float;
         var left: Int;
         var pf: Platform;
-        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
+        this.spr.anim.play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
         atk2.playReleaseSfx(null, null);
         var bump: Float = cast(inf2.props.bump, Float) * this.dir;
         if (this.life > 0 && !this.destroyed) {
             var signBump: Int = (bump > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 if (signBump == -1) {
-                    left = this.get_pf().left;
+                    left = this.pf.left;
                 } else {
-                    pf = this.get_pf();
+                    pf = this.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 absDiff = hxd.Math.abs((cellX - left : Float));
@@ -298,7 +298,7 @@ class Earthquaker extends en.Mob {
         if (!this.moveBlocked()) {
             this.lookAt(this.aTarget);
         }
-        this.spr.get_anim().play(inf3.chargeAnim, null, null).loop(null).setSpeed(cast(inf3.chargeAnimSpd, Float));
+        this.spr.anim.play(inf3.chargeAnim, null, null).loop(null).setSpeed(cast(inf3.chargeAnimSpd, Float));
         atk3.playChargeSfx(null, null);
         var x: Int = this.cx + this.dir * bodyOff;
         if (len > 0.0) {
@@ -330,7 +330,7 @@ class Earthquaker extends en.Mob {
             this._level.fx.playEnmAnim("fxEarthQuakerAtkC/fxEarthQuakerAtkC", this.getFootX(), this.getFootY(), this.dir, cast 1, atk3.getCastSpeed(), null);
         };
         atk3.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
+        this.spr.anim.play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
         atk3.playReleaseSfx(null, null);
         return;
     };
@@ -344,14 +344,14 @@ class Earthquaker extends en.Mob {
         if (this.life > 0 && !this.destroyed) {
             var signBump: Int = (bump > 0.0 ? 1 : -1);
             var n: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 if (signBump == -1) {
-                    left2 = this.get_pf().left;
+                    left2 = this.pf.left;
                 } else {
-                    pf = this.get_pf();
+                    pf = this.pf;
                     left2 = pf.left + pf.wid - 1 + 1;
                 }
                 absDiff = hxd.Math.abs((cellX - left2 : Float));
@@ -409,7 +409,7 @@ class Earthquaker extends en.Mob {
         atk4.areas.push(a);
         atk4.dynOnChargeStart = () -> {
         var n59: Int;
-        this.spr.get_anim().play(inf4.chargeAnim, null, null).loop(null).setSpeed(cast(inf4.chargeAnimSpd, Float));
+        this.spr.anim.play(inf4.chargeAnim, null, null).loop(null).setSpeed(cast(inf4.chargeAnimSpd, Float));
         atk4.playChargeSfx(null, null);
         this.fallCxs = ([] : Array<Int>);
         this.fallCy = this.cy;
@@ -444,7 +444,7 @@ class Earthquaker extends en.Mob {
         return;
     };
         atk4.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float));
+        this.spr.anim.play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float));
         atk4.playReleaseSfx(null, null);
         return;
     };

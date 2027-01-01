@@ -69,7 +69,7 @@ class DeathSickle extends Entity {
         var lib: SpriteLib = Assets.lib.get("atlas/AdeleSytheProjectile.atlas");
         var dpForeground: Int = Const.DP_FOREGROUND;
         this.initSprite(lib, "lanceFaux", 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.AdeleSytheProjectile0_n));
-        var setFrame: AnimManager = this.spr.get_anim().play("lanceFaux", null, null).loop(null).setFrame(Std.random((this.spr.lib.groups.get("lanceFaux") : LibGroup).anim.length - 1));
+        var setFrame: AnimManager = this.spr.anim.play("lanceFaux", null, null).loop(null).setFrame(Std.random((this.spr.lib.groups.get("lanceFaux") : LibGroup).anim.length - 1));
         var speed: Float = 0.8 + Math.random() * 0.3999999999999999;
         if (!setFrame.destroyed && setFrame.stack.length > 0) {
             setFrame.stack[setFrame.stack.length - 1].speed = speed;

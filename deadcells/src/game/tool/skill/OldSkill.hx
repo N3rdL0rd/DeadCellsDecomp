@@ -234,7 +234,7 @@ class OldSkill extends Process {
         this.startCooldown(null);
         if (this.owner != null && this.owner.spr != null) {
             if (this.owner.affects[23].length <= 0) {
-                this.owner.spr.get_anim().stopWithStateAnims();
+                this.owner.spr.anim.stopWithStateAnims();
             }
         }
         this.dynOnInterrupt(r);
@@ -295,7 +295,7 @@ class OldSkill extends Process {
             fadeOutTime = 0.1;
         }
         if (fadeOutTime == 0.0) {
-            var duration: Float = (this.sfxCharge == null ? 0.0 : this.sfxCharge.getData().get_duration());
+            var duration: Float = (this.sfxCharge == null ? 0.0 : this.sfxCharge.getData().duration);
             fadeOutTime = duration;
         }
         this.playSfx(this.sfxCharge, holdCond, loop, fadeOutTime, cast(volume, Float), pitch);
@@ -415,7 +415,7 @@ class OldSkill extends Process {
         var slowFactor: Float;
         if (this.owner.affects[133].length > 0) {
             if (Std.is(this.owner, en.Mob)) {
-                slowFactor = (cast this.owner : en.Mob).get_slowFactor();
+                slowFactor = (cast this.owner : en.Mob).slowFactor;
             } else {
                 slowFactor = 1.0;
             }

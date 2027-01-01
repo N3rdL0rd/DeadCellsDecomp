@@ -56,22 +56,27 @@ class LoreManager implements hxbit.Serializable {
         this.init();
     }
 
+    public var game(get, never): pr.Game;
     public function get_game(): pr.Game {
         return pr.Game.ME;
     }
 
+    public var ftime(get, never): Float;
     public function get_ftime(): Float {
         return pr.Game.ME.ftime;
     }
 
+    public var lMap(get, never): LevelMap;
     public inline function get_lMap(): LevelMap {
         return this.level.map;
     }
 
+    public var viewport(get, never): Viewport;
     public inline function get_viewport(): Viewport {
         return this.level.viewport;
     }
 
+    public var fx(get, never): Fx;
     public inline function get_fx(): Fx {
         return this.level.fx;
     }
@@ -89,13 +94,13 @@ class LoreManager implements hxbit.Serializable {
             }
         }
         var eid: Int = 0;
-        var rpListeInf: Array<Data.LoreRoom_fxEmitters> = this.get_data().fxEmitters;
+        var rpListeInf: Array<Data.LoreRoom_fxEmitters> = this.data.fxEmitters;
         for (eInf in rpListeInf) {
             var rFlags: hxbit.EnumFlagsProxy<level.RoomFlag> = this.r.flags;
             var value: Int = rFlags.toInt();
             var x: Float = if (value & 4 != 0) (this.r.x + this.r.wid - eInf.cx) * 24.0 else (this.r.x + eInf.cx) * 24.0;
             var y: Float = (this.r.y + eInf.cy) * 24.0;
-            var fx2: Fx = this.get_fx();
+            var fx2: Fx = this.fx;
             var e = new Emitter(eInf.id + eid++, 60);
             e.x = x;
             e.y = y;
@@ -116,7 +121,7 @@ class LoreManager implements hxbit.Serializable {
             switch (eInfId) {
                 case "candle":
                     e.onUpdate = (function(): Void {
-                        this.get_fx().candleFire(x, y);
+                        this.fx.candleFire(x, y);
                     });
                 case "cuveBubble":
                     var width2: Int = 65;
@@ -134,16 +139,16 @@ class LoreManager implements hxbit.Serializable {
                             flag = false;
                         }
                         if (!flag) {
-                            this.get_fx().cliffCuveBubble(e.x + cast(offsetX, Float), e.y + cast(offsetY, Float), width2, height2, true, this.get_fx().bgAddSb, this.get_fx().bgDisplaceSb);
+                            this.fx.cliffCuveBubble(e.x + cast(offsetX, Float), e.y + cast(offsetY, Float), width2, height2, true, this.fx.bgAddSb, this.fx.bgDisplaceSb);
                         }
                     });
                 case "fire":
                     e.onUpdate = (function(): Void {
-                        this.get_fx().groundFire(x, y);
+                        this.fx.groundFire(x, y);
                     });
                 case "flies":
                     e.onUpdate = () -> {
-        var fx: Fx = this.get_fx();
+        var fx: Fx = this.fx;
         var value4: Float = (eInf.wid == null ? 20.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
         var activeCond: Float = e.x + Math.random() * value4 * (Std.random(2) * 2 - 1);
                     var rpHeight = eInf.hei == null ? 20.0 : cast(eInf.hei, Float) * 0.5 * 24.0;
@@ -152,7 +157,7 @@ class LoreManager implements hxbit.Serializable {
     };
                 case "hollowKnightFireflies":
                     e.onUpdate = () -> {
-        var fx: Fx = this.get_fx();
+        var fx: Fx = this.fx;
         var value4: Float = (eInf.wid == null ? 20.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
         var activeCond: Float = e.x + Math.random() * value4 * (Std.random(2) * 2 - 1);
                     var rpHeight = eInf.hei == null ? 20.0 : cast(eInf.hei, Float) * 0.5 * 24.0;
@@ -178,16 +183,16 @@ class LoreManager implements hxbit.Serializable {
             var offsetX: Float = Math.random() * eInfWidPx;
             var eInfHeiPx: Float = cast(eInf.hei, Float) * 24.0;
             var offsetY: Float = Math.random() * eInfHeiPx;
-            this.get_fx().hollowKnightSoulBubbles(e.x + offsetX, e.y - offsetY);
+            this.fx.hollowKnightSoulBubbles(e.x + offsetX, e.y - offsetY);
         }
         return;
     };
                 case "riskOfRainTPDots":
                     e.tickS = 0.15;
-                    e.onUpdate = function(): Void { this.get_fx().riskOfRainTPDots(e.x, e.y); };
+                    e.onUpdate = function(): Void { this.fx.riskOfRainTPDots(e.x, e.y); };
                 case "smoke":
                     e.onUpdate = () -> {
-        var fx: Fx = this.get_fx();
+        var fx: Fx = this.fx;
         var value4: Float = (eInf.wid == null ? 40.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
         var x: Float = e.x + Math.random() * value4 * (Std.random(2) * 2 - 1);
                     var rpHeight = eInf.hei == null ? 20.0 : cast(eInf.hei, Float) * 0.5 * 24.0;
@@ -197,7 +202,7 @@ class LoreManager implements hxbit.Serializable {
             }
             this.emitters.push(e);
         }
-        var rpListsInf: Array<Data.LoreRoom_sprites> = this.get_data().sprites;
+        var rpListsInf: Array<Data.LoreRoom_sprites> = this.data.sprites;
         for (sInf in rpListsInf) {
             this.attachSprite(sInf);
         }
@@ -370,7 +375,7 @@ class LoreManager implements hxbit.Serializable {
                 var plays: Null<Int> = 999999;
                 var rpParent: h2d.Object = null;
                 s = atlas.h_getAndPlay("fxCandleLoreA", plays, rpParent);
-                s.get_anim().genSpeed = 0.25;
+                s.anim.genSpeed = 0.25;
                 this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN);
                 s.blendMode = h2d.BlendMode.Add;
                 s.posChanged = true;
@@ -385,7 +390,7 @@ class LoreManager implements hxbit.Serializable {
                 var plays2: Null<Int> = 999999;
                 var rpParent: h2d.Object = null;
                 s = atlas.h_getAndPlay("fxCandleLoreB", plays2, rpParent);
-                s.get_anim().genSpeed = 0.25;
+                s.anim.genSpeed = 0.25;
                 this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN);
                 s.blendMode = h2d.BlendMode.Add;
                 s.posChanged = true;
@@ -396,7 +401,7 @@ class LoreManager implements hxbit.Serializable {
                 @:bypassAccessor s.y = e.y;
                 this.sprites.push(s);
             case "cliffLR5Alcove":
-                var spriteBatch = this.get_fx().bgAddSb;
+                var spriteBatch = this.fx.bgAddSb;
                 try {
                     spriteBatch = cast(this.level.lDisp, Cliff).sbAddWalls;
                 } catch (obj:Dynamic) {
@@ -507,7 +512,7 @@ class LoreManager implements hxbit.Serializable {
                 glowShader = new GlowKey(colorsData);
                 (cast sprite.addShader(glowShader) : GlowKey);
             case "flyingSwordCandles":
-                var spriteBatch = this.get_fx().bgAddSb;
+                var spriteBatch = this.fx.bgAddSb;
                 var assetsFx: SpriteLib = Assets.fx;
                 fx = assetsFx.hbe_getAndPlay(spriteBatch, "fxSwordLoreRoomCandles/fxFlyingSwordCandles");
                 if (this.r.flags.toInt() & 4 != 0) {
@@ -656,6 +661,7 @@ class LoreManager implements hxbit.Serializable {
         this.level = null;
     }
 
+    public var data(get, never): Data.LoreRoom;
     public function get_data(): Data.LoreRoom {
         if (this._dataCache == null) {
             this._dataCache = Cdb.getLoreRoomData(this.r.rTemplate);
@@ -689,10 +695,10 @@ class LoreManager implements hxbit.Serializable {
     }
 
     public function init(): Void {
-        if (this.get_data() != null) {
+        if (this.data != null) {
             var dupEntryIndexes: haxe.ds.StringMap<Int> = new haxe.ds.StringMap<Int>();
             var e: en.inter.Examinable;
-            for (eDat in this.get_data().examinables.castArray()) {
+            for (eDat in this.data.examinables.castArray()) {
                 if (dupEntryIndexes.exists(eDat.id)) {
                     dupEntryIndexes.set(eDat.id, cast(dupEntryIndexes.get(eDat.id), Int) + 1);
                 } else {
@@ -832,12 +838,12 @@ class LoreManager implements hxbit.Serializable {
         pr.Game.ME.user.story.markLoreRoomAsVisited(e.getRoom().rTemplate);
         this.hero = by;
         var xs: Array<Int> = [e.cx];
-        var gy: Int = this.get_lMap().getGroundY(e.cx, e.cy);
-        var lMap3: LevelMap = this.get_lMap();
+        var gy: Int = this.lMap.getGroundY(e.cx, e.cy);
+        var lMap3: LevelMap = this.lMap;
         var leftECx: Int = e.cx - 1;
         var hasColl: Bool;
         if (!(lMap3.hasColl(leftECx, gy))) {
-            var lMap: LevelMap = this.get_lMap();
+            var lMap: LevelMap = this.lMap;
             var leftECx: Int = e.cx - 1;
             hasColl = lMap.hasColl(leftECx, gy + 1);
         } else {
@@ -846,12 +852,12 @@ class LoreManager implements hxbit.Serializable {
         if (hasColl) {
             xs.push(e.cx - 1);
         }
-        var lMap4: LevelMap = this.get_lMap();
+        var lMap4: LevelMap = this.lMap;
         var rightECx: Int = e.cx + 1;
         var hasCollBit: Bool = (rightECx >= 0 && rightECx < lMap4.wid && gy >= 0 && gy < lMap4.hei ? lMap4.collisions[rightECx + gy * lMap4.wid] & 1 != 0 : true);
         var hasColl2: Bool;
         if (!hasCollBit) {
-            var lMap2: LevelMap = this.get_lMap();
+            var lMap2: LevelMap = this.lMap;
             var rightECx: Int = e.cx + 1;
             hasColl2 = lMap2.hasColl(rightECx, gy + 1);
         } else {
@@ -895,7 +901,7 @@ class LoreManager implements hxbit.Serializable {
             }
         }
         var standX: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
-        var groundY: Int = this.get_lMap().getGroundY(cast(standX, Int), e.cy);
+        var groundY: Int = this.lMap.getGroundY(cast(standX, Int), e.cy);
         if (groundY != by.cy) {
             standX = by.cx;
         }
@@ -905,7 +911,7 @@ class LoreManager implements hxbit.Serializable {
         by.interruptHeroSkills();
         this.gc = new GameCinematic();
         this.gc.cm.create({
-            this.get_viewport().track(e, null);
+            this.viewport.track(e, null);
             if (by.cx != standX) {
                 this.gc.heroWalkUntil(by, (cast(standX, Int) + 0.5) * 24.0, null, (null : (Void -> Void)));
                 end;
@@ -915,9 +921,9 @@ class LoreManager implements hxbit.Serializable {
             by.lookAt(e);
             100;
             if (e.cy == gy) {
-                by.spr.get_anim().play("crouchInteract", null, null).stopOnLastFrame();
+                by.spr.anim.play("crouchInteract", null, null).stopOnLastFrame();
             } else {
-                by.spr.get_anim().play("remain", null, null).loop(null);
+                by.spr.anim.play("remain", null, null).loop(null);
             }
         });
         for (event in events) {
@@ -958,7 +964,7 @@ class LoreManager implements hxbit.Serializable {
                 case LE_Text(s, c, speech):
                 this.gc.cm.chain({
                     if (speech) {
-                        this.get_fx().speech(e);
+                        this.fx.speech(e);
                         @:step {
                             var label: String = Lang.t.get(s, null);
                             e.sayAside(label);
@@ -997,21 +1003,21 @@ class LoreManager implements hxbit.Serializable {
                 case LE_Anim(id, spd, loop, stop):
                 this.gc.cm.chain({
                     if (loop) {
-                        by.spr.get_anim().play(id, null, null).loop(null).setSpeed(spd);
+                        by.spr.anim.play(id, null, null).loop(null).setSpeed(spd);
                     } else {
                         if (stop) {
-                            by.spr.get_anim().play(id, null, null).setSpeed(spd).stopOnLastFrame();
+                            by.spr.anim.play(id, null, null).setSpeed(spd).stopOnLastFrame();
                         } else {
-                            by.spr.get_anim().play(id, null, null).setSpeed(spd);
+                            by.spr.anim.play(id, null, null).setSpeed(spd);
                         }
                     }
                     if (id == "knocking") {
                         600 >> this.level.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.8, null, null);
-                        600 >> this.get_viewport().shakeS(0.0, 0.5, 0.25);
-                        600 >> this.get_fx().knockDoor(by.getFootX() + by.dir * 20, by.getFootY() - 60.0, -by.dir);
+                        600 >> this.viewport.shakeS(0.0, 0.5, 0.25);
+                        600 >> this.fx.knockDoor(by.getFootX() + by.dir * 20, by.getFootY() - 60.0, -by.dir);
                         850 >> this.level.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.6, null, null);
-                        850 >> this.get_viewport().shakeS(0.0, 0.5, 0.25);
-                        850 >> this.get_fx().knockDoor(by.getFootX() + by.dir * 20, by.getFootY() - 60.0, -by.dir);
+                        850 >> this.viewport.shakeS(0.0, 0.5, 0.25);
+                        850 >> this.fx.knockDoor(by.getFootX() + by.dir * 20, by.getFootY() - 60.0, -by.dir);
                     }
                 });
                 case LE_DisableCdbLine:
@@ -1040,10 +1046,10 @@ class LoreManager implements hxbit.Serializable {
         }
         this.gc.cm.chain({
             e.closeAllTexts();
-            this.get_viewport().track(by, null);
+            this.viewport.track(by, null);
             this.gc.destroyed = true;
             by.cancelVelocities();
-            by.spr.get_anim().stopWithStateAnims();
+            by.spr.anim.stopWithStateAnims();
             by.cd.setS("jumpLock", 0.15, false);
             by.lookAt(e);
         });
@@ -1059,30 +1065,30 @@ class LoreManager implements hxbit.Serializable {
             case "blasphemousDropEvent":
                 h.delayer.addS(null, () -> {
         var item: en.inter.ItemDrop = tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "FaceFlask", e.cx, e.cy + 2);
-        this.get_fx().impact(item.getFootX(), item.getCenterY() - 12.0, 20, 16777215, 1.0);
-        this.get_fx().impact(item.getFootX(), item.getCenterY() - 12.0, 20, 16777215, 1.0);
+        this.fx.impact(item.getFootX(), item.getCenterY() - 12.0, 20, 16777215, 1.0);
+        this.fx.impact(item.getFootX(), item.getCenterY() - 12.0, 20, 16777215, 1.0);
         this.level.lAudio.playEvent(hxd.Res.sfx.inter.drop_key, 0.8, null, null);
         this.level.lAudio.playEvent(hxd.Res.sfx.inter.pick_spear, 1.0, null, null);
         this.level.lAudio.playEvent(hxd.Res.sfx.env.chain_bottle3, 1.0, null, null);
         return;
     }, 0.5);
             case "blasphemousLightEvent":
-                this.get_fx().attackAnnounce(h);
-                this.get_fx().impact(h.getFootX(), h.getCenterY(), 30, 11723977, 1.0);
-                this.get_fx().crush(e.cx * 24 + 12, e.cy * 24 + 24, 11723977, null);
+                this.fx.attackAnnounce(h);
+                this.fx.impact(h.getFootX(), h.getCenterY(), 30, 11723977, 1.0);
+                this.fx.crush(e.cx * 24 + 12, e.cy * 24 + 24, 11723977, null);
                 this.level.lAudio.playEvent(hxd.Res.sfx.inter.crypt_light, 1.0, null, null);
-                this.get_fx().flashMask(16762496, 0.4, 0.6);
+                this.fx.flashMask(16762496, 0.4, 0.6);
                 FlashLight.create(h._level, e.cx * 24, e.getCenterY() * 24.0, 16762496, 288.0, cast 2, 0.5, null);
                 this.level.lDisp.addDecoLight(e.cx * 24, (e.cy - 1.5) * 24.0, "Candle");
                 this.level.lDisp.addDecoLight(e.cx * 24, (e.cy + 1.5) * 24.0, "Candle");
             case "bloodPull":
-                this.get_viewport().bumpDir(h.dir, null);
-                this.get_viewport().shakeS(0.2, 0.4, 1.0);
+                this.viewport.bumpDir(h.dir, null);
+                this.viewport.shakeS(0.2, 0.4, 1.0);
                 this.level.lAudio.playEvent(hxd.Res.sfx.env.hit_flesh, 0.8, null, null);
-                this.get_fx().bloodHitFree(h.getFootX() + h.dir * 30, h.get_headY() + 5.0, -h.dir);
+                this.fx.bloodHitFree(h.getFootX() + h.dir * 30, h.headY + 5.0, -h.dir);
             case "codgCurseEvent":
                 h._level.lAudio.playEvent(hxd.Res.sfx.cine.curse_end, null, null, null);
-                this.get_fx().attackAnnounce(h);
+                this.fx.attackAnnounce(h);
                 h.bump(-h.dir * 0.15, 0.0, null);
                 var friendAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Friends);
                 var hSprite: HSprite = friendAtlas.h_get("update26_loreroomCurseofTheDeadGodsEyeGlowV2", 0.5, 0.5);
@@ -1097,7 +1103,7 @@ class LoreManager implements hxbit.Serializable {
                     glow.y = y;
                 }
                 h._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_drop_potion, null, null, null);
-                this.get_fx().flashMask(15715583, 0.4, 0.6);
+                this.fx.flashMask(15715583, 0.4, 0.6);
                 FlashLight.create(h._level, e.cx * 24, e.getCenterY() * 24.0, 11403519, 288.0, cast 2, 0.5, null);
 
                 this.gc.tw.createMs(glows[1].alpha, 0.0, 1000);
@@ -1108,10 +1114,10 @@ class LoreManager implements hxbit.Serializable {
             case "codgKickEvent":
                 h.delayer.addS(null, () -> this.onCustomEvent("hitWood", e), 0.55);
             case "codgPrepareCurseEvent":
-                this.get_fx().surprise(h, null);
+                this.fx.surprise(h, null);
                 h.bump(-h.dir * 0.06, 0.0, null);
                 h._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.lore_room_quake, null, null, null);
-                this.get_viewport().shakeS(1.0, 1.0, 3.2);
+                this.viewport.shakeS(1.0, 1.0, 3.2);
             case "dropGardenerOutfit":
                 if (!pr.Game.ME.user.itemMeta.hasRevealedItem("PrisonerGardener")) {
                     bp = new en.loot.Blueprint(this.level, e.cx, e.cy, "PrisonerGardener");
@@ -1125,7 +1131,7 @@ class LoreManager implements hxbit.Serializable {
                 if (!pr.Game.ME.user.itemMeta.hasRevealedItem("PortableDoor")) {
                     bp = new en.loot.Blueprint(this.level, e.cx, e.cy, "PortableDoor");
                     bp.init();
-                    this.get_fx().activeDeployed(bp.getFootX(), bp.getFootY(), 12407783);
+                    this.fx.activeDeployed(bp.getFootX(), bp.getFootY(), 12407783);
                     this.level.lAudio.playEvent(hxd.Res.sfx.active.active_etheral_door_deploy, 0.5, null, null);
                 }
             case "dropSoulKnightBlueprints":
@@ -1143,7 +1149,7 @@ class LoreManager implements hxbit.Serializable {
                 }
             case "dropTrident":
                 pr.Game.ME.user.itemMeta.unlockItem("Trident");
-                var tridentItem: tool.InventItem = tool.InventItem.fromItem("Trident", this.get_lMap().lootLevel);
+                var tridentItem: tool.InventItem = tool.InventItem.fromItem("Trident", this.lMap.lootLevel);
                 var ig: ItemGen = new ItemGen(Std.random(999999), false);
                 ig.generateStats(tridentItem, pr.Game.ME.user, 0, true, true, (null : Array<String>));
                 ig.finalizeLegendary(tridentItem);
@@ -1152,7 +1158,7 @@ class LoreManager implements hxbit.Serializable {
                 e2.dx = 0.12 * pr.Game.ME.hero.dir;
             case "guacameleeChickenEvent":
                 h.bump(-h.dir * 0.2, 0.0, null);
-                this.get_fx().attackAnnounce(h);
+                this.fx.attackAnnounce(h);
                 var t: Float = 0.0;
                 for (i in 0...25) {
                     if (i < 24) {
@@ -1164,23 +1170,23 @@ class LoreManager implements hxbit.Serializable {
                     }
                 }
             case "guacameleePrepareChickenEvent":
-                this.get_fx().knockDoor(e.getFootX(), e.getCenterY(), -h.dir);
-                this.get_fx().surprise(h, null);
+                this.fx.knockDoor(e.getFootX(), e.getCenterY(), -h.dir);
+                this.fx.surprise(h, null);
                 h.bump(-h.dir * 0.05, 0.0, null);
                 h._level.lAudio.playEventAt(hxd.Res.sfx.active.active_pollo, e.getFootX(), e.getCenterY(), 2.0, null, null);
             case "hit":
-                this.get_viewport().bumpDir(h.dir, null);
-                this.get_viewport().shakeS(0.2, 0.4, 1.0);
+                this.viewport.bumpDir(h.dir, null);
+                this.viewport.shakeS(0.2, 0.4, 1.0);
                 this.level.lAudio.playEvent(hxd.Res.sfx.env.hit_flesh, 0.8, null, null);
             case "hitHard":
-                this.get_viewport().bumpDir(h.dir, null);
-                this.get_viewport().shakeS(0.2, 0.4, 1.0);
+                this.viewport.bumpDir(h.dir, null);
+                this.viewport.shakeS(0.2, 0.4, 1.0);
                 this.level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_kick_hit, 0.8, null, null);
             case "hitWood":
-                this.get_viewport().bumpDir(h.dir, null);
-                this.get_viewport().shakeS(0.5, 0.3, 1.0);
+                this.viewport.bumpDir(h.dir, null);
+                this.viewport.shakeS(0.5, 0.3, 1.0);
                 this.level.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, cast 1, null, null);
-                this.get_fx().knockDoor(h.getFootX() + h.dir * 45, h.getFootY() - 28.0, -h.dir);
+                this.fx.knockDoor(h.getFootX() + h.dir * 45, h.getFootY() - 28.0, -h.dir);
             case "hkDropEvent":
                 tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "PureNail", e.cx, e.cy);
             case "hkHealEvent":
@@ -1192,10 +1198,10 @@ class LoreManager implements hxbit.Serializable {
                 var n: Int = cast(c, Int);
                 var hue = Color.hue({ r: n >> 16 & 255, g: n >> 8 & 255, b: n & 255 }, 0.2);
                 h.setHeadMode(tool.HeadMode.Fire(cast(c, Int), hue.r << 16 | hue.g << 8 | hue.b), 0.75, null);
-                this.get_fx().multiFlashBangS(cast(c, Int), 0.15, 0.1, 0.6);
-                this.get_fx().flaskHeal(h, cast(c, Int));
+                this.fx.multiFlashBangS(cast(c, Int), 0.15, 0.1, 0.6);
+                this.fx.flaskHeal(h, cast(c, Int));
             case "hldActivateEvent":
-                this.get_fx().attackAnnounce(h);
+                this.fx.attackAnnounce(h);
                 h.bump(-h.dir * 0.1, 0.0, null);
                 var hldAltars: Array<en.deco.HLDAltar> = this.level.getEntities(en.deco.HLDAltar);
                 for (altar in hldAltars) {
@@ -1203,7 +1209,7 @@ class LoreManager implements hxbit.Serializable {
                     altar.startPulse(1.0, 1.0, 0.0, hxd.Res.sfx.cine.rtc_collector_potion_loop, 15.0, 1.8);
 
                     this.gc.tw.createMs(this.level.scroller.glitchAmount, 0>1.0, TType.TLoop, 1500.0);
-                    this.get_fx().flashMask(16744616, 0.4, 0.6);
+                    this.fx.flashMask(16744616, 0.4, 0.6);
                     altar.setGlitch(true);
                     altar.cd.setS("fadePulse", 10.0, false);
                 }
@@ -1212,7 +1218,7 @@ class LoreManager implements hxbit.Serializable {
                 this.level.lAudio.playEvent(hxd.Res.sfx.cine.active_denialwave, 1.0, null, null);
                 tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "HardLightSword", e.cx, e.cy - 1);
             case "hldPrepareEvent":
-                this.get_fx().surprise(h, null);
+                this.fx.surprise(h, null);
                 var hldAltars2: Array<en.deco.HLDAltar> = this.level.getEntities(en.deco.HLDAltar);
                 for (altar in hldAltars2) {
                     altar.startPulse(0.58325, 0.0, 0.0, hxd.Res.sfx.enm.enm_shielder_loop1, 0.25, 2.5);
@@ -1221,8 +1227,8 @@ class LoreManager implements hxbit.Serializable {
                 tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "BaseballBat", e.cx, e.cy - 1);
             case "hotlineKickEvent":
                 h.delayer.addS(null, () -> {
-        this.get_viewport().bumpDir(h.dir, null);
-        this.get_viewport().shakeS(0.2 * h.dir, 0.4, 1.0);
+        this.viewport.bumpDir(h.dir, null);
+        this.viewport.shakeS(0.2 * h.dir, 0.4, 1.0);
         this.level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_kick_hit, 0.8, null, null);
         this.level.lAudio.playEvent(hxd.Res.sfx.env.hit_broadsword, 1.0, null, null);
         h.bump(-h.dir * 0.04, 0.0, null);
@@ -1238,14 +1244,14 @@ class LoreManager implements hxbit.Serializable {
                 h.dir = 1;
             case "saveGame":
                 Main.ME.writeSave();
-                this.get_fx().flashMask(16007990, 0.4, 0.6);
+                this.fx.flashMask(16007990, 0.4, 0.6);
             case "skulDropEvent":
                 h.delayer.addS(null, () -> {
         tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "SkulBone", e.cx, e.cy);
-        this.get_viewport().bumpDir(h.dir, null);
-        this.get_viewport().shakeS(0.2, 0.4, 1.0);
-        this.get_fx().stoneHit(h.getFootX() + h.dir * 30, h.get_headY() + 5.0, -h.dir, 14606046);
-        this.get_fx().stoneExplosion(h.getFootX() + h.dir * 30, h.get_headY() + 5.0, 24.0, 16777215, null, null);
+        this.viewport.bumpDir(h.dir, null);
+        this.viewport.shakeS(0.2, 0.4, 1.0);
+        this.fx.stoneHit(h.getFootX() + h.dir * 30, h.headY + 5.0, -h.dir, 14606046);
+        this.fx.stoneExplosion(h.getFootX() + h.dir * 30, h.headY + 5.0, 24.0, 16777215, null, null);
         for (bonePile in this.level.getEntities(en.deco.SkulBonePile)) {
             bonePile.crumble();
         }
@@ -1258,19 +1264,19 @@ class LoreManager implements hxbit.Serializable {
     }, 1.0);
             case "skulKickEvent":
                 h.delayer.addS(null, () -> {
-        this.get_viewport().bumpDir(h.dir, null);
-        this.get_viewport().shakeS(0.2, 0.4, 1.0);
+        this.viewport.bumpDir(h.dir, null);
+        this.viewport.shakeS(0.2, 0.4, 1.0);
         this.level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_skull_bone_hit, 1.0, null, null);
         this.level.lAudio.playEvent(hxd.Res.sfx.env.hit_broadsword, 1.0, null, null);
         this.level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_wood_hit_floor, 1.0, null, null);
-        this.get_fx().stoneHit(h.getFootX() + h.dir * 31, h.getFootY() - 20.0, h.dir, 14606046);
-        this.get_fx().stoneHit(h.getFootX() + h.dir * 31, h.getFootY() - 20.0, h.dir, 16777215);
+        this.fx.stoneHit(h.getFootX() + h.dir * 31, h.getFootY() - 20.0, h.dir, 14606046);
+        this.fx.stoneHit(h.getFootX() + h.dir * 31, h.getFootY() - 20.0, h.dir, 16777215);
         h.bump(-h.dir * 0.04, 0.0, null);
         return;
     }, 0.55);
             case "surprise":
                 h.bump(-h.dir * 0.03, -0.18, null);
-                this.get_fx().surprise(h, null);
+                this.fx.surprise(h, null);
             case "talkedToFisherman":
                 pr.Game.ME.user.story.counters.set("talkedToFisherman", 1);
             case "terrariaCorpseSound":
@@ -1378,7 +1384,7 @@ class LoreManager implements hxbit.Serializable {
     }
 
     public function isOnScreen(): Bool {
-        var viewport: Viewport = this.get_viewport();
+        var viewport: Viewport = this.viewport;
         var rX: Float = this.r.x * 24;
         var rY: Float = this.r.y * 24;
         this.set_visible(viewport.isRectOnScreen(rX, rY, this.r.wid * 24, this.r.hei * 24));
@@ -1447,7 +1453,7 @@ class LoreManager implements hxbit.Serializable {
                 if (flag2) {
                     var cd2: tool.Cooldown = this.cd;
                     cd2.setF("blinked", 99999.0 * this.cd.baseFps, false);
-                    this.get_fx().loreHint(pt.x, pt.y, 3117023, 1.0);
+                    this.fx.loreHint(pt.x, pt.y, 3117023, 1.0);
                     this.level.lAudio.playEventAt(hxd.Res.sfx.gpfeedback.lore_room_ping, pt.x, pt.y, null, null, null);
                     break;
                 }
@@ -1466,7 +1472,7 @@ class LoreManager implements hxbit.Serializable {
     public function onVisibleChanged(): Void {
         for (sprite in this.sprites) {
             if (sprite != null) {
-                sprite.set_visible(this.visible);
+                sprite.visible = this.visible;
             }
         }
         for (emitter in this.emitters) {

@@ -118,7 +118,7 @@ class TimedItem extends en.Interactive {
             } else {
                 flag = false;
             }
-            this.icon.set_visible(flag);
+            this.icon.visible = flag;
         }
         var flag3: Bool;
         if (this.frozenTime == null) {
@@ -814,7 +814,7 @@ class TimedItem extends en.Interactive {
         super.onOutOfGameChange();
         if (this.isOutOfGame) {
             if (this.icon != null) {
-                this.icon.set_visible(false);
+                this.icon.visible = false;
             }
         } else {
             this.updateRender();
@@ -943,10 +943,10 @@ class TimedItem extends en.Interactive {
         var remain: Float = (diff < 0.0 ? 0.0 : diff) + 1.0;
         if (this.frozenTime != null) {
             if (this.item != null) {
-                this.pText.set_text(Lang.ftime(cast(this.frozenTime, Float), null, null));
-                this.pText.set_textColor(9226015);
+                this.pText.text = Lang.ftime(cast(this.frozenTime, Float), null, null);
+                this.pText.textColor = 9226015;
             } else {
-                this.pText.set_text(Lang.t.untranslated(""));
+                this.pText.text = Lang.t.untranslated("");
             }
         } else {
             if (this._level.game.data.gameTimeS >= this.limitS) {
@@ -960,10 +960,10 @@ class TimedItem extends en.Interactive {
                     this.icon = null;
                     this.updateRender();
                 }
-                this.pText.set_text(Lang.t.untranslated(""));
+                this.pText.text = Lang.t.untranslated("");
             } else {
-                this.pText.set_text(Lang.ftime(remain, null, null));
-                this.pText.set_textColor((remain > 10.0 ? 16777215 : 16711680));
+                this.pText.text = Lang.ftime(remain, null, null);
+                this.pText.textColor = (remain > 10.0 ? 16777215 : 16711680);
             }
         }
     }

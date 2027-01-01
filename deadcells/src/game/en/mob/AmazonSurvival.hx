@@ -69,13 +69,14 @@ class AmazonSurvival extends en.mob.AmazonBase {
     }
 
     public override function get_shootX(): Float {
-        return this.get_handRightX();
+        return this.handRightX;
     }
 
     public override function get_shootY(): Float {
-        return this.get_handRightY();
+        return this.handRightY;
     }
 
+    public var ballLeftTipTracks(get, never): Array<Int>;
     public function get_ballLeftTipTracks(): Array<Int> {
         if (this.animTracks != null) {
             return (this.animTracks.get(this.spr.groupName) : haxe.ds.StringMap<Dynamic>).get("Bip001 Prop1");
@@ -83,6 +84,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         return null;
     }
 
+    public var ballRightTipTracks(get, never): Array<Int>;
     public function get_ballRightTipTracks(): Array<Int> {
         if (this.animTracks != null) {
             return (this.animTracks.get(this.spr.groupName) : haxe.ds.StringMap<Dynamic>).get("Bip001 Prop2");
@@ -90,6 +92,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         return null;
     }
 
+    public var handLeftTipTracks(get, never): Array<Int>;
     public function get_handLeftTipTracks(): Array<Int> {
         if (this.animTracks != null) {
             return (this.animTracks.get(this.spr.groupName) : haxe.ds.StringMap<Dynamic>).get("Bip001 R Hand");
@@ -97,6 +100,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         return null;
     }
 
+    public var handRightTipTracks(get, never): Array<Int>;
     public function get_handRightTipTracks(): Array<Int> {
         if (this.animTracks != null) {
             return (this.animTracks.get(this.spr.groupName) : haxe.ds.StringMap<Dynamic>).get("Bip001 L Hand");
@@ -104,83 +108,91 @@ class AmazonSurvival extends en.mob.AmazonBase {
         return null;
     }
 
+    public var ballLeftX(get, never): Float;
     public function get_ballLeftX(): Float {
         if (this.spr.frameData == null) {
             return this.spr.x;
         }
         var pivotXToGlobal: Float = this.spr.x - this.spr.frameData.realWid * this.spr.pivot.centerFactorX * this.dir;
-        return pivotXToGlobal + (this.get_ballLeftTipTracks() : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
+        return pivotXToGlobal + (this.ballLeftTipTracks : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
     }
 
+    public var ballLeftY(get, never): Float;
     public function get_ballLeftY(): Float {
         if (this.spr.frameData == null) {
             return this.spr.y;
         }
         var pivotYToGlobal: Float = this.spr.y - this.spr.frameData.realHei * this.spr.pivot.centerFactorY;
-        return pivotYToGlobal + (this.get_ballLeftTipTracks() : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
+        return pivotYToGlobal + (this.ballLeftTipTracks : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
     }
 
+    public var ballRightX(get, never): Float;
     public function get_ballRightX(): Float {
         if (this.spr.frameData == null) {
             return this.spr.x;
         }
         var pivotXToGlobal: Float = this.spr.x - this.spr.frameData.realWid * this.spr.pivot.centerFactorX * this.dir;
-        return pivotXToGlobal + (this.get_ballRightTipTracks() : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
+        return pivotXToGlobal + (this.ballRightTipTracks : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
     }
 
+    public var ballRightY(get, never): Float;
     public function get_ballRightY(): Float {
         if (this.spr.frameData == null) {
             return this.spr.y;
         }
         var pivotYToGlobal: Float = this.spr.y - this.spr.frameData.realHei * this.spr.pivot.centerFactorY;
-        return pivotYToGlobal + (this.get_ballRightTipTracks() : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
+        return pivotYToGlobal + (this.ballRightTipTracks : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
     }
 
+    public var handLeftX(get, never): Float;
     public function get_handLeftX(): Float {
         if (this.spr.frameData == null) {
             return this.spr.x;
         }
         var pivotXToGlobal: Float = this.spr.x - this.spr.frameData.realWid * this.spr.pivot.centerFactorX * this.dir;
-        return pivotXToGlobal + (this.get_handLeftTipTracks() : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
+        return pivotXToGlobal + (this.handLeftTipTracks : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
     }
 
+    public var handLeftY(get, never): Float;
     public function get_handLeftY(): Float {
         if (this.spr.frameData == null) {
             return this.spr.y;
         }
         var pivotYToGlobal: Float = this.spr.y - this.spr.frameData.realHei * this.spr.pivot.centerFactorY;
-        return pivotYToGlobal + (this.get_handLeftTipTracks() : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
+        return pivotYToGlobal + (this.handLeftTipTracks : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
     }
 
+    public var handRightX(get, never): Float;
     public function get_handRightX(): Float {
         if (this.spr.frameData == null) {
             return this.spr.x;
         }
         var pivotXToGlobal: Float = this.spr.x - this.spr.frameData.realWid * this.spr.pivot.centerFactorX * this.dir;
-        return pivotXToGlobal + (this.get_handRightTipTracks() : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
+        return pivotXToGlobal + (this.handRightTipTracks : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
     }
 
+    public var handRightY(get, never): Float;
     public function get_handRightY(): Float {
         if (this.spr.frameData == null) {
             return this.spr.y;
         }
         var pivotYToGlobal: Float = this.spr.y - this.spr.frameData.realHei * this.spr.pivot.centerFactorY;
-        return pivotYToGlobal + (this.get_handRightTipTracks() : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
+        return pivotYToGlobal + (this.handRightTipTracks : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
     }
 
     public override function init(): Void {
         this.chainLeft = new en.mob.AmazonSurvival.AmazonSurvivalChain();
         this.chainLeft.init(this._level, this.infos.props.chainSegmentCount, this, null);
-        this.chainLeft.getEndX = () -> this.get_ballLeftX();
-        this.chainLeft.getEndY = () -> this.get_ballLeftY();
-        this.chainLeft.getStartX = () -> this.get_handLeftX();
-        this.chainLeft.getStartY = () -> this.get_handLeftY();
+        this.chainLeft.getEndX = () -> this.ballLeftX;
+        this.chainLeft.getEndY = () -> this.ballLeftY;
+        this.chainLeft.getStartX = () -> this.handLeftX;
+        this.chainLeft.getStartY = () -> this.handLeftY;
         this.chainRight = new en.mob.AmazonSurvival.AmazonSurvivalChain();
         this.chainRight.init(this._level, this.infos.props.chainSegmentCount, this, null);
-        this.chainRight.getEndX = () -> this.get_ballRightX();
-        this.chainRight.getEndY = () -> this.get_ballRightY();
-        this.chainRight.getStartX = () -> this.get_handRightX();
-        this.chainRight.getStartY = () -> this.get_handRightY();
+        this.chainRight.getEndX = () -> this.ballRightX;
+        this.chainRight.getEndY = () -> this.ballRightY;
+        this.chainRight.getStartX = () -> this.handRightX;
+        this.chainRight.getStartY = () -> this.handRightY;
         this.chainHookRight = new tool.HookChainSurvival(this, "servanteChain", "ServanteBall", 312.0, () -> (cast this._level.getEntities(en.Hero) : Array<Entity>), "right");
         this.chainHookLeft = new tool.HookChainSurvival(this, "servanteChain", "ServanteBall", 312.0, () -> (cast this._level.getEntities(en.Hero) : Array<Entity>), "left");
         super.init();
@@ -205,13 +217,13 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var lib: SpriteLib = Assets.lib.get("atlas/Servante.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Servante0_n));
         super.setColorMap("Servante", "default", null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, function(): Bool {
+        this.spr.anim.registerStateAnim("idle", 0, null, function(): Bool {
         if (!this.hasSkillCharging()) {
             return !this.cd.has("noStateAnim");
         }
         return false;
     });
-        this.spr.get_anim().registerTransition("land", "walk", "rise", null, null, null);
+        this.spr.anim.registerTransition("land", "walk", "rise", null, null, null);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
@@ -226,7 +238,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 }
             case "pullbackEnd":
                 if (!this.isOnGround()) {
-                    this.spr.get_anim().play("jumpDown", null, null).loop(null);
+                    this.spr.anim.play("jumpDown", null, null).loop(null);
                 }
                 this.dx *= 0.05;
                 this.frict = Const.value0("EntityFriction");
@@ -278,7 +290,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         this.baseWeight = 1.0;
         this.frict = Const.value0("EntityFriction");
         this.collisionMode = CollisionMode.Normal;
-        this.spr.get_anim().play(inf.chargeAnim, null, null);
+        this.spr.anim.play(inf.chargeAnim, null, null);
         atk.playChargeSfx(null, null);
         if (!this.cd.has("behindDoor")) {
             if (this.teleportTo == null) {
@@ -327,7 +339,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var dynOnChargeComplete: (Void -> Void);
         atk.dynOnCharging = (r) -> {
         if (r > 0.3) {
-            this.spr.get_anim().play(inf.execAnim, null, null);
+            this.spr.anim.play(inf.execAnim, null, null);
         }
         if (r >= 0.4 && !this.cd.hasSetF("ArrivalOnion", this.cd.baseFps, false)) {
             var o: tool.OnionSkin = tool.OnionSkin.fromEntity(this, null, 16776960, cast 1, inf.charge * 0.8, false);
@@ -376,9 +388,9 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         this.dir = dir2;
         if (this.cd.has("behindDoor")) {
-            this.spr.get_anim().play("weak", null, null).loop(null);
+            this.spr.anim.play("weak", null, null).loop(null);
         } else {
-            this.spr.get_anim().play(inf.execAnim, null, null);
+            this.spr.anim.play(inf.execAnim, null, null);
         }
         this.tpResistance(false);
         this.ccNextIsCc2 = false;
@@ -429,8 +441,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
     };
         var f3: ((Data.Mob_skill, tool.skill.OldMobSkill, Bool) -> Void) = function(inf, atk: tool.skill.OldMobSkill, cc2: Bool) {
         var ccChargeMultiplier: Float;
-        this.spr.get_anim().play(inf.chargeAnim, null, null);
-        this.spr.get_anim().setSpeed(cast(inf.chargeAnimSpd, Float));
+        this.spr.anim.play(inf.chargeAnim, null, null);
+        this.spr.anim.setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         if (this.bossRushModifiers.modifiersEnabled) {
             ccChargeMultiplier = this.survivalBossRushModifiers.ccChargeMultiplier;
@@ -442,7 +454,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         this.move.stop();
     };
         var f4: ((Data.Mob_skill, tool.skill.OldMobSkill, Bool, Float) -> Void) = function(inf2: Data.Mob_skill, inf: tool.skill.OldMobSkill, atk: Bool, cc2: Float):Void {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             var currentFrame: Int;
             if (!anim.destroyed && anim.stack.length > 0 || anim.spr.frame != anim.spr.totalFrames() - 1) {
                 if (!anim.destroyed && anim.stack.length > 0) {
@@ -455,9 +467,9 @@ class AmazonSurvival extends en.mob.AmazonBase {
             }
             if (currentFrame >= Std.int(cast(inf2.props.delay, Float)) && !this.ccTouched) {
                 var targets: Array<FloatPoint> = ([] : Array<FloatPoint>);
-                targets.push({ x: this.get_ballLeftX(), y: this.get_ballLeftY() });
+                targets.push({ x: this.ballLeftX, y: this.ballLeftY });
                 if (atk) {
-                    targets.push({ x: this.get_ballRightX(), y: this.get_ballRightY() });
+                    targets.push({ x: this.ballRightX, y: this.ballRightY });
                 }
                 for (target in targets) {
                     if (this.ccTouched) {
@@ -492,8 +504,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
         };
         var onAttackAnimCC: ((Data.Mob_skill, tool.skill.OldMobSkill, Bool) -> Void) = function(inf, atk: tool.skill.OldMobSkill, cc2: Bool) {
         var value6: Float;
-        this.spr.get_anim().play(inf.execAnim, null, null);
-        var anim: AnimManager = this.spr.get_anim();
+        this.spr.anim.play(inf.execAnim, null, null);
+        var anim: AnimManager = this.spr.anim;
         if (!anim.destroyed && anim.stack.length > 0) {
             var stack: AnimInstance = anim.stack[anim.stack.length - 1];
             stack.speed = cast(inf.execAnimSpd, Float) * (this.bossRushModifiers.modifiersEnabled ? 1.0 / this.survivalBossRushModifiers.ccChargeMultiplier : 1.0);
@@ -659,16 +671,16 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var gameHero: en.Hero = this._level.game.hero;
         var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
         if ((dx < 0.0 ? -dx : dx) > 2.5 && this.cy - this._level.game.hero.cy > 2) {
-                this.spr.get_anim().play("atkDLoad", null, null).stopOnLastFrame();
+                this.spr.anim.play("atkDLoad", null, null).stopOnLastFrame();
                 this.atkType = en.mob.BallAtkType.Diagonal;
         } else {
             hero = this._level.game.hero;
             var dx = this.cx + this.xr - (hero.cx + hero.xr);
             if ((dx < 0.0 ? -dx : dx) < 2.5 && this.cy - this._level.game.hero.cy >= 3) {
-                    this.spr.get_anim().play("atkCLoad", null, null).stopOnLastFrame();
+                    this.spr.anim.play("atkCLoad", null, null).stopOnLastFrame();
                     this.atkType = en.mob.BallAtkType.Top;
             } else {
-                this.spr.get_anim().play("atkBLoad", null, null).stopOnLastFrame();
+                this.spr.anim.play("atkBLoad", null, null).stopOnLastFrame();
             }
         }
         this.move.stop();
@@ -701,11 +713,11 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var enumIndex: Int = Type.enumIndex(this.atkType);
         switch (enumIndex) {
             case 0:
-                this.spr.get_anim().play("atkB", null, null).play("atkBEnd", 99999, true);
+                this.spr.anim.play("atkB", null, null).play("atkBEnd", 99999, true);
             case 1:
-                this.spr.get_anim().play("atkC", null, null).play("atkCEnd", 99999, true);
+                this.spr.anim.play("atkC", null, null).play("atkCEnd", 99999, true);
             case 2:
-                this.spr.get_anim().play("atkD", null, null).play("atkDEnd", 99999, true);
+                this.spr.anim.play("atkD", null, null).play("atkDEnd", 99999, true);
         }
         this.cd.setF("noStateAnim", 1.5 * this.cd.baseFps, false);
         a.playReleaseSfx(null, null);
@@ -733,11 +745,11 @@ class AmazonSurvival extends en.mob.AmazonBase {
             var enumIndex2: Int = Type.enumIndex(this.atkType);
             switch (enumIndex2) {
                 case 0:
-                    this.spr.get_anim().play("atkBtoIdle", null, null).stopOnLastFrame();
+                    this.spr.anim.play("atkBtoIdle", null, null).stopOnLastFrame();
                 case 1:
-                    this.spr.get_anim().play("atkCtoIdle", null, null).stopOnLastFrame();
+                    this.spr.anim.play("atkCtoIdle", null, null).stopOnLastFrame();
                 case 2:
-                    this.spr.get_anim().play("atkDtoIdle", null, null).stopOnLastFrame();
+                    this.spr.anim.play("atkDtoIdle", null, null).stopOnLastFrame();
             }
             this.unlockAi();
             this.cd.setS("waitBeforeDistAttack", 1.2, false);
@@ -813,7 +825,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 var item6: h2d.col.IPoint = untyped dh.all[i5].item;
                 var levelMap6: LevelMap = me.getLevelMap();
                 var all2: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i5];
-                all2.score += (levelMap6.platformGrid[item6.x + (item6.y + 1) * levelMap6.wid] != me.get_pf() ? 3.0 : 0.0);
+                all2.score += (levelMap6.platformGrid[item6.x + (item6.y + 1) * levelMap6.wid] != me.pf ? 3.0 : 0.0);
             }
         }
         for (i6 in 0...(dh.elementsCount)) {
@@ -821,7 +833,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 var item7: h2d.col.IPoint = untyped dh.all[i6].item;
                 var levelMap7: LevelMap = me.getLevelMap();
                 var all3: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i6];
-                all3.score += (levelMap7.platformGrid[item7.x + (item7.y + 1) * levelMap7.wid] == me.aTarget.get_pf() ? 15.0 : 0.0);
+                all3.score += (levelMap7.platformGrid[item7.x + (item7.y + 1) * levelMap7.wid] == me.aTarget.pf ? 15.0 : 0.0);
             }
         }
         for (i7 in 0...(dh.elementsCount)) {
@@ -831,7 +843,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 var item8: h2d.col.IPoint = untyped dh.all[i7].item;
                 var levelMap8: LevelMap = me.getLevelMap();
                 var flag4: Bool;
-                if (levelMap8.platformGrid[item8.x + (item8.y + 1) * levelMap8.wid] == me.aTarget.get_pf()) {
+                if (levelMap8.platformGrid[item8.x + (item8.y + 1) * levelMap8.wid] == me.aTarget.pf) {
                     var spotK: Int = 23;
                     var levelMap9: LevelMap = me.getLevelMap();
                     var cellIdx: Int = item8.x + (item8.y + 1) * levelMap9.wid;
@@ -957,15 +969,15 @@ class AmazonSurvival extends en.mob.AmazonBase {
             this.baseWeight = 0.0;
             switch (Type.enumIndex(this.atkType)) {
                 case 0:
-                    this.spr.get_anim().play("atkBPull", null, null).stopOnLastFrame();
+                    this.spr.anim.play("atkBPull", null, null).stopOnLastFrame();
                     this.bump(this.dir * cast(super.getOldSkillInfos("wreckingBallThrow").props.speed, Float) * 5.0, 0.0, null);
                     this.cd.setS("pullbackEnd", 0.4, false);
                 case 1:
-                    this.spr.get_anim().play("atkCPull", null, null).stopOnLastFrame();
+                    this.spr.anim.play("atkCPull", null, null).stopOnLastFrame();
                     this.bump(0.0, cast(super.getOldSkillInfos("wreckingBallThrow").props.speed, Float) * 2.5 * -1.0, null);
                     this.cd.setS("pullbackEnd", 0.4, false);
                 case 2:
-                    this.spr.get_anim().play("atkDPull", null, null).stopOnLastFrame();
+                    this.spr.anim.play("atkDPull", null, null).stopOnLastFrame();
             }
             this.ballAttackNoPullCount = 0;
             this.collisionMode = CollisionMode.Normal;
@@ -987,7 +999,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             flag = false;
         }
         if (flag) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             var group: String;
             if (!anim.destroyed && anim.stack.length > 0) {
                 group = anim.stack[0].group;
@@ -995,7 +1007,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 group = null;
             }
             if (group != "walk") {
-                this.spr.get_anim().play("walk", null, null).loop(null);
+                this.spr.anim.play("walk", null, null).loop(null);
             }
         }
         var flag2: Bool;
@@ -1021,7 +1033,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             cd4.unset("noChaseTpAway");
         }
         if (this.cd.has("behindDoor") && !this.cd.has("drinkPotion")) {
-            var anim2: AnimManager = this.spr.get_anim();
+            var anim2: AnimManager = this.spr.anim;
             var group2: String;
             if (!anim2.destroyed && anim2.stack.length > 0) {
                 group2 = anim2.stack[0].group;
@@ -1029,7 +1041,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 group2 = null;
             }
             if (group2 != "land") {
-                this.spr.get_anim().play("land", null, null).stopOnLastFrame();
+                this.spr.anim.play("land", null, null).stopOnLastFrame();
             }
         }
         if (!(this.didIntroduce != false && !this._level.game.hasCinematic() && !this.cd.has("behindDoor") && !this.cd.has("outOfBossRoomWait") && !this.cd.has("noChaseTpAway"))) return;
@@ -1039,7 +1051,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         if (this.cd.has("deactivated")) {
             return;
         }
-        if (this.aTarget != null && this.aTarget.get_pf() != null && this.aTarget.get_pf() == super.get_pf()) {
+        if (this.aTarget != null && this.aTarget.pf != null && this.aTarget.pf == super.get_pf()) {
             var aTarget4: Entity = this.aTarget;
             var value = if (aTarget4 == null) {
                 99999.0;
@@ -1063,7 +1075,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 move.goto((aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1)) == -1 ? pf.left : pf.left + pf.wid - 1, super.get_pf().walkY);
             }
         }
-        if (this.aTarget != null && this.aTarget.get_pf() == null && super.inBossRoom()) {
+        if (this.aTarget != null && this.aTarget.pf == null && super.inBossRoom()) {
             var aTarget5: Entity = this.aTarget;
             var dx: Float = aTarget5.cx + aTarget5.xr - (this.cx + this.xr);
             if ((dx < 0.0 ? -dx : dx) > 0.5 && !super.hasSkillCharging()) {
@@ -1072,7 +1084,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             } else {
                 if (!super.hasSkillCharging()) {
                     this.walking = false;
-                    var anim3: AnimManager = this.spr.get_anim();
+                    var anim3: AnimManager = this.spr.anim;
                     var group3: String;
                     if (!anim3.destroyed && anim3.stack.length > 0) {
                         group3 = anim3.stack[0].group;
@@ -1080,7 +1092,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                         group3 = null;
                     }
                     if (group3 != "idle") {
-                        this.spr.get_anim().play("idle", null, null).loop(null);
+                        this.spr.anim.play("idle", null, null).loop(null);
                     }
                 }
             }
@@ -1159,7 +1171,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             return;
         }
         var flag6: Bool;
-        if (!this.tpAwayFromHeroBool && this.aTarget != null && super.get_pf() != null && this.aTarget.get_pf() != null) {
+        if (!this.tpAwayFromHeroBool && this.aTarget != null && super.get_pf() != null && this.aTarget.pf != null) {
             var aTarget10: Entity = this.aTarget;
             var value9 = if (aTarget10 == null) {
                 99999.0;
@@ -1179,7 +1191,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         } else {
             flag6 = false;
         }
-        if (flag6 && super.get_pf() != this.aTarget.get_pf() && this.aTarget.get_pf().wid > 3 && !super.hasSkillCharging() && !this.manager.noChase && !super.inBossRoom() && !this.cd.has("deactivated")) {
+        if (flag6 && super.get_pf() != this.aTarget.pf && this.aTarget.pf.wid > 3 && !super.hasSkillCharging() && !this.manager.noChase && !super.inBossRoom() && !this.cd.has("deactivated")) {
             var oldSkill2: OldSkill = super.getOldSkill("teleport");
             if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + "teleport";
@@ -1195,7 +1207,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             flag7 = false;
         }
         var flag8: Bool;
-        if (flag7 && this.aTarget != null && this.aTarget.get_pf() != null && this.aTarget.get_pf() != super.get_pf() && this.aTarget.canBeDetected() && !this.manager.noChase && !super.moveBlocked() && !super.aiLocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
+        if (flag7 && this.aTarget != null && this.aTarget.pf != null && this.aTarget.pf != super.get_pf() && this.aTarget.canBeDetected() && !this.manager.noChase && !super.moveBlocked() && !super.aiLocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
             flag8 = this.aTarget.isOnGround();
         } else {
             flag8 = false;
@@ -1229,7 +1241,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         if (this.nemesisTarget != null && super.get_pf() != null && !super.aiLocked()) {
             super.setAttackTarget(this.nemesisTarget);
-            if (this.aTarget.get_pf() != null && this.aTarget.get_pf() == super.get_pf()) {
+            if (this.aTarget.pf != null && this.aTarget.pf == super.get_pf()) {
                 var aTarget13: Entity = this.aTarget;
                 var dist: Float;
                 if (aTarget13 == null) {
@@ -1309,8 +1321,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var gameHero: en.Hero = this._level.game.hero;
         var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
         if ((dx < 0.0 ? -dx : dx) > 2.5 && this.cy - this._level.game.hero.cy > 2) {
-            var handLeftX: Float = this.get_handLeftX();
-            var handLeftY: Float = this.get_handLeftY();
+            var handLeftX: Float = this.handLeftX;
+            var handLeftY: Float = this.handLeftY;
             var value2: Float = (this.dir >= 0 ? -Math.PI / 4.0 : Math.PI / 4.0);
             var gameHeroX: Float = this._level.game.hero.getFootX();
             var gameHeroCenterY: Float = this._level.game.hero.getCenterY();
@@ -1359,22 +1371,22 @@ class AmazonSurvival extends en.mob.AmazonBase {
         super.fixedUpdate();
         if (this.chainHookRight.isBack) {
             this.wreckingBallChain = false;
-            this.chainRight.chainSpriteBatch.set_visible(true);
-            this.chainLeft.chainSpriteBatch.set_visible(true);
-            this.chainRight.getEndX = () -> this.get_ballRightX();
-            this.chainRight.getEndY = () -> this.get_ballRightY();
-            this.chainLeft.getEndX = () -> this.get_ballLeftX();
-            this.chainLeft.getEndY = () -> this.get_ballLeftY();
+            this.chainRight.chainSpriteBatch.visible = true;
+            this.chainLeft.chainSpriteBatch.visible = true;
+            this.chainRight.getEndX = () -> this.ballRightX;
+            this.chainRight.getEndY = () -> this.ballRightY;
+            this.chainLeft.getEndX = () -> this.ballLeftX;
+            this.chainLeft.getEndY = () -> this.ballLeftY;
         } else {
-            this.chainRight.chainSpriteBatch.set_visible(false);
-            this.chainLeft.chainSpriteBatch.set_visible(false);
+            this.chainRight.chainSpriteBatch.visible = false;
+            this.chainLeft.chainSpriteBatch.visible = false;
         }
         if (!this.isOnGround() && !this.playingDeathAnim && !this.playingPotionAnim) {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
             if (!this.cd.has("noStateAnim")) {
                 var flag2: Bool;
                 if (this.dy <= -1.0) {
-                    var anim: AnimManager = this.spr.get_anim();
+                    var anim: AnimManager = this.spr.anim;
                     var group: String;
                     if (!anim.destroyed && anim.stack.length > 0) {
                         group = anim.stack[0].group;
@@ -1386,11 +1398,11 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     flag2 = false;
                 }
                 if (flag2) {
-                    this.spr.get_anim().play("jumpUp", null, null).loop(null);
+                    this.spr.anim.play("jumpUp", null, null).loop(null);
                 } else {
                     var flag3: Bool;
                     if (this.dy <= 0.0) {
-                        var anim2: AnimManager = this.spr.get_anim();
+                        var anim2: AnimManager = this.spr.anim;
                         var group2: String;
                         if (!anim2.destroyed && anim2.stack.length > 0) {
                             group2 = anim2.stack[0].group;
@@ -1402,9 +1414,9 @@ class AmazonSurvival extends en.mob.AmazonBase {
                         flag3 = false;
                     }
                     if (flag3) {
-                        this.spr.get_anim().play("jumpTransition", null, null);
+                        this.spr.anim.play("jumpTransition", null, null);
                     } else {
-                        var anim3: AnimManager = this.spr.get_anim();
+                        var anim3: AnimManager = this.spr.anim;
                         var group3: String;
                         if (!anim3.destroyed && anim3.stack.length > 0) {
                             group3 = anim3.stack[0].group;
@@ -1412,13 +1424,13 @@ class AmazonSurvival extends en.mob.AmazonBase {
                             group3 = null;
                         }
                         if (group3 != "jumpDown") {
-                            this.spr.get_anim().play("jumpDown", null, null).loop(null);
+                            this.spr.anim.play("jumpDown", null, null).loop(null);
                         }
                     }
                 }
                 if (this.dy >= 0.0
                     && (this.getLevelMap().hasColl(this.cx, this.cy + 1) || this.getLevelMap().hasColl(this.cx, this.cy + 2) || this.getLevelMap().hasColl(this.cx, this.cy + 3))) {
-                    var anim4: AnimManager = this.spr.get_anim();
+                    var anim4: AnimManager = this.spr.anim;
                     var group4: String;
                     if (!anim4.destroyed && anim4.stack.length > 0) {
                         group4 = anim4.stack[0].group;
@@ -1426,7 +1438,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                         group4 = null;
                     }
                     if (group4 != "jumpTransition") {
-                        this.spr.get_anim().play("jumpTransition", null, null).reverse();
+                        this.spr.anim.play("jumpTransition", null, null).reverse();
                     }
                 }
             }
@@ -1608,7 +1620,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 this.tpAwayFromHeroBool = false;
                 if (this.manager.activeAmazon.length == 1) {
                     if (Std.is(this.manager.activeAmazon[0].amazon, en.mob.AmazonSurvival)) {
-                        this.spr.get_anim().play("death", null, null);
+                        this.spr.anim.play("death", null, null);
                         this.startPotionAnim();
                         800;
                     }
@@ -1693,13 +1705,13 @@ class AmazonSurvival extends en.mob.AmazonBase {
             gc.cm.chain({
                 this.startDeathAnim();
                 if (this.manager.activeAmazon.length == 1) {
-                    this.spr.get_anim().play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
+                    this.spr.anim.play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
                     end("deathAnim");
                     1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
                     1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, this.getFootX(), this.getCenterY(), null, null, null);
                 } else {
                     this.checkForBossRushEnrage();
-                    this.spr.get_anim().play("death", null, null).stopOnLastFrame();
+                    this.spr.anim.play("death", null, null).stopOnLastFrame();
                     1300;
                     1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
                     1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, this.getFootX(), this.getCenterY(), null, null, null);

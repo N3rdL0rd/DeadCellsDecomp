@@ -35,15 +35,15 @@ class Bible extends tool.Weapon {
                 var n: Int = (value > 0.0 ? 1 : -1);
                 var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
-                if (owner2.get_pf() == null) {
+                if (owner2.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
-                        left = owner2.get_pf().left;
+                        left = owner2.pf.left;
                     } else {
-                        var pf: Platform = owner2.get_pf();
+                        var pf: Platform = owner2.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = ownerCellX - left;
@@ -55,18 +55,18 @@ class Bible extends tool.Weapon {
             }
         }
         if (super.get_cycle() == 0) {
-            this.owner._level.fx.bibleFlyingPage(this.owner._level.fx.bgNormalSb, this.get_shootX(), this.get_shootY(), this.owner.dir * 0.5, -0.5 + Math.random() * 0.7);
-            this.owner._level.fx.bibleFlyingPage(this.owner._level.fx.bgNormalSb, this.get_shootX(), this.get_shootY(), this.owner.dir * 0.5, -0.5 + Math.random() * 0.7);
-            this.owner._level.fx.bibleFlyingPage(this.owner._level.fx.bgNormalSb, this.get_shootX(), this.get_shootY(), this.owner.dir * 0.5, -0.5 + Math.random() * 0.7);
-            this.owner._level.fx.bibleFlyingPage(this.owner._level.fx.bgNormalSb, this.get_shootX(), this.get_shootY(), this.owner.dir * 0.5, -0.5 + Math.random() * 0.7);
+            this.owner._level.fx.bibleFlyingPage(this.owner._level.fx.bgNormalSb, this.shootX, this.shootY, this.owner.dir * 0.5, -0.5 + Math.random() * 0.7);
+            this.owner._level.fx.bibleFlyingPage(this.owner._level.fx.bgNormalSb, this.shootX, this.shootY, this.owner.dir * 0.5, -0.5 + Math.random() * 0.7);
+            this.owner._level.fx.bibleFlyingPage(this.owner._level.fx.bgNormalSb, this.shootX, this.shootY, this.owner.dir * 0.5, -0.5 + Math.random() * 0.7);
+            this.owner._level.fx.bibleFlyingPage(this.owner._level.fx.bgNormalSb, this.shootX, this.shootY, this.owner.dir * 0.5, -0.5 + Math.random() * 0.7);
             this.owner._level.viewport.bumpDir(this.owner.dir, 0.9);
         } else {
             if (super.get_cycle() == 1) {
                 this.canThrow = false;
-                this.owner._level.fx.bibleFlyingPage(this.owner._level.fx.bgNormalSb, this.get_shootX(), this.get_shootY(), this.owner.dir * 0.5, -0.5 + Math.random() * 0.6);
-                this.owner._level.fx.bibleFlyingPage(this.owner._level.fx.bgNormalSb, this.get_shootX(), this.get_shootY(), this.owner.dir * 0.5, -0.5 + Math.random() * 0.6);
-                this.owner._level.fx.bibleFlyingPage(this.owner._level.fx.bgNormalSb, this.get_shootX(), this.get_shootY(), this.owner.dir * 0.5, -0.5 + Math.random() * 0.6);
-                this.owner._level.fx.bibleFlyingPage(this.owner._level.fx.bgNormalSb, this.get_shootX(), this.get_shootY(), this.owner.dir * 0.5, -0.5 + Math.random() * 0.6);
+                this.owner._level.fx.bibleFlyingPage(this.owner._level.fx.bgNormalSb, this.shootX, this.shootY, this.owner.dir * 0.5, -0.5 + Math.random() * 0.6);
+                this.owner._level.fx.bibleFlyingPage(this.owner._level.fx.bgNormalSb, this.shootX, this.shootY, this.owner.dir * 0.5, -0.5 + Math.random() * 0.6);
+                this.owner._level.fx.bibleFlyingPage(this.owner._level.fx.bgNormalSb, this.shootX, this.shootY, this.owner.dir * 0.5, -0.5 + Math.random() * 0.6);
+                this.owner._level.fx.bibleFlyingPage(this.owner._level.fx.bgNormalSb, this.shootX, this.shootY, this.owner.dir * 0.5, -0.5 + Math.random() * 0.6);
                 this.owner._level.viewport.shakeS(0.6, 1.3, 0.25);
             } else {
                 if (super.get_cycle() == 2) {
@@ -74,7 +74,7 @@ class Bible extends tool.Weapon {
                     if (this.item.hasAffix("DoubleBullets")) {
                         this.throwBible(1.5 * Math.PI);
                     }
-                    var a: AnimManager = this.owner.spr.get_anim().play(super.get_curSkillInf().props.altAnim, null, null);
+                    var a: AnimManager = this.owner.spr.anim.play(super.get_curSkillInf().props.altAnim, null, null);
                 }
             }
         }
@@ -112,7 +112,7 @@ class Bible extends tool.Weapon {
             super.set_cycle(0);
         } else {
             var weapon = this;
-            weapon.set_cycle(weapon.get_cycle() + 1);
+            weapon.cycle = weapon.cycle + 1;
         }
     }
 
@@ -130,7 +130,7 @@ class Bible extends tool.Weapon {
         atk.setTag(28, true);
         var b: en.bu.BibleBullet = new en.bu.BibleBullet(this.owner, atk, cast(ang, Float), this.owner.dir);
         b.init();
-        b.initOrigin(this.get_shootX(), this.get_shootY());
+        b.initOrigin(this.shootX, this.shootY);
         b.pierceCount += 99999;
         b.maxDist = 2399976.0;
         b.ignoreWalls = true;

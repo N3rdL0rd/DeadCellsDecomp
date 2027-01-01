@@ -93,6 +93,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         tool.EntityHelper.EntityInit.spawn(e);
     }
 
+    public var coreTracks(get, never): Array<Int>;
     public function get_coreTracks(): Array<Int> {
         if (this.animationTracks != null) {
             return (this.animationTracks.get(this.spr.groupName) : haxe.ds.StringMap<Dynamic>).get("Bip001 Spine2");
@@ -110,12 +111,12 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function coreX(): Float {
         var pivotXToGlobal: Float = this.spr.x - this.spr.frameData.realWid * this.spr.pivot.centerFactorX * this.dir;
-        return pivotXToGlobal + (this.get_coreTracks() : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
+        return pivotXToGlobal + (this.coreTracks : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
     }
 
     public function coreY(): Float {
         var pivotYToGlobal: Float = this.spr.y - this.spr.frameData.realHei * this.spr.pivot.centerFactorY;
-        return pivotYToGlobal + (this.get_coreTracks() : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
+        return pivotYToGlobal + (this.coreTracks : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
     }
 
     public override function init(): Void {
@@ -168,10 +169,10 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Adele0_n));
         super.setColorMap("Adele", "default", null);
         super.set_easeSpritePos(true);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> true);
-        this.spr.get_anim().registerStateAnim("walkBack", 1, null, () -> this.isMovingAtWalkSpeed() && this.dx * this.dir < 0.0);
-        this.spr.get_anim().registerStateAnim("walk", 2, null, () -> this.isMovingAtWalkSpeed() && this.dx * this.dir >= 0.0);
-        this.spr.get_anim().registerStateAnim("lanceFauxDash_load", 5, null, function(): Bool {
+        this.spr.anim.registerStateAnim("idle", 0, null, () -> true);
+        this.spr.anim.registerStateAnim("walkBack", 1, null, () -> this.isMovingAtWalkSpeed() && this.dx * this.dir < 0.0);
+        this.spr.anim.registerStateAnim("walk", 2, null, () -> this.isMovingAtWalkSpeed() && this.dx * this.dir >= 0.0);
+        this.spr.anim.registerStateAnim("lanceFauxDash_load", 5, null, function(): Bool {
         var sprLib: SpriteLib;
         var frames: Float;
         if (this.cd.has("goToScythe")) {
@@ -187,12 +188,12 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return frames < (sprLib.groups.get("lanceFauxDash_load") : LibGroup).anim.length - 20;
     });
-        this.spr.get_anim().registerStateAnim("lanceFauxDash_charge", 6, null, () -> this.cd.has("dashingToScythe"));
-        this.spr.get_anim().registerStateAnim("stun", 7, null, () -> this.affects[8].length > 0);
-        this.spr.get_anim().registerTransition("walk", "idle", "walk_toIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "walk", "walk_toIdle", null, true, null);
-        this.spr.get_anim().registerTransition("walkBack", "idle", "walkBack_toIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "walkBack", "walkBack_toIdle", null, true, null);
+        this.spr.anim.registerStateAnim("lanceFauxDash_charge", 6, null, () -> this.cd.has("dashingToScythe"));
+        this.spr.anim.registerStateAnim("stun", 7, null, () -> this.affects[8].length > 0);
+        this.spr.anim.registerTransition("walk", "idle", "walk_toIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "walk", "walk_toIdle", null, true, null);
+        this.spr.anim.registerTransition("walkBack", "idle", "walkBack_toIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "walkBack", "walkBack_toIdle", null, true, null);
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.Adele_tracks);
         if (this.sbFx != null) {
             var sbFx: HSpriteBatch = this.sbFx;
@@ -247,7 +248,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.scytheCombo.dynOnChargeStart = function(): Void {
             this.scytheCombo.playChargeSfx(null, null);
             var atkFx: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "fxSytheSummoning", this.getFootX(), this.getFootY(), this.dir, 90, 1.0, this.scytheCombo.getCastSpeed());
-            var play: AnimManager = this.spr.get_anim().play("invocation_start", null, null);
+            var play: AnimManager = this.spr.anim.play("invocation_start", null, null);
             play.chain(inf.chargeAnim);
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
@@ -279,7 +280,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var sbFx: HSpriteBatch = this.sbFx;
             var fxId: String = inf.fxId;
             this.scytheComboFx = fx2.playDynamicAtlasAnim(sbFx, DynamicLoadAtlas.FxDeath, fxId, (this.cx+this.xr)*24.0, (this.cy+this.yr)*24.0, this.dir, true, 99999, 1.0, cast(inf.execAnimSpd,Float)*this.scytheCombo.getCastSpeed());
-            this.spr.get_anim().play(inf.execAnim, null, null).loop(null).setSpeed(cast(inf.execAnimSpd, Float));
+            this.spr.anim.play(inf.execAnim, null, null).loop(null).setSpeed(cast(inf.execAnimSpd, Float));
             this.cd.setF("scytheCombo", 99999.0 * this.cd.baseFps, false);
             this.lockAiS(99999.0);
             this.resistAllAffects();
@@ -308,7 +309,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var secToFrames: Float = arg0ScytheCombo.secToFrames(this.adaptCDDuration(this.scytheCombo.infos.coolDown));
             arg0ScytheCombo.coolDownF = secToFrames;
             arg0ScytheCombo.onSetCooldown(secToFrames);
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
             if (this.scytheComboFx != null) {
                 this.scytheComboFx.kill();
                 this.scytheComboFx = null;
@@ -325,9 +326,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.bigScytheAtkDown.addFrontRect(inf1.radius, cast(inf1.props.height, Float), null, null, null);
         this.bigScytheAtkDown.dynOnChargeStart = function():Void {
             this.bigScytheAtkDown.playChargeSfx(null, null);
-            var invocationAnim: AnimManager = this.spr.get_anim().play("invocation_start", null, null);
+            var invocationAnim: AnimManager = this.spr.anim.play("invocation_start", null, null);
             invocationAnim.onEnd(function() {
-                var duration: Float = inf1.charge - this.spr.get_anim().getDurationS(60.0);
+                var duration: Float = inf1.charge - this.spr.anim.getDurationS(60.0);
                 this.scythePreshotFx_loop(duration, preshotFxOffsetX, preshotFxOffsetY, this.bigScytheAtkDown);
             });
             var atkFx: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "fxSytheSummoning", this.getFootX(), this.getFootY(), this.dir, 90, 1.0, this.bigScytheAtkDown.getCastSpeed());
@@ -348,9 +349,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
         this.bigScytheAtkDown.dynOnCharging = function(r: Float) {
             var dir3: Int;
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
-            if (group == "invocation_start" && this.spr.get_anim().getPlayRatio() >= 0.95) {
+            if (group == "invocation_start" && this.spr.anim.getPlayRatio() >= 0.95) {
                 var gameHero: en.Hero = this._level.game.hero;
                 if (gameHero == null) {
                     dir3 = this.dir;
@@ -361,10 +362,10 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         };
         this.bigScytheAtkDown.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play(inf1.execAnim, null, null).setSpeed(cast(inf1.execAnimSpd, Float));
+            this.spr.anim.play(inf1.execAnim, null, null).setSpeed(cast(inf1.execAnimSpd, Float));
             if (!this.bigScytheAtkUp.isReady()) {
                 var cd2: tool.Cooldown = this.cd;
-                cd2.setF("bsadDeleteScytheFx", (this.spr.get_anim().getDurationF() - 1.0), false);
+                cd2.setF("bsadDeleteScytheFx", (this.spr.anim.getDurationF() - 1.0), false);
             }
             var xFx: Float = this.getFootX() + this.dir * cast(inf1.props.x, Float);
             var yFx: Float = this.getFootY() + cast(inf1.props.y, Float);
@@ -377,7 +378,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             };
             var cd4: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            cd4.setF("waitMove", (this.spr.get_anim().getDurationS(60.0) + 0.15) * cd3.baseFps, false);
+            cd4.setF("waitMove", (this.spr.anim.getDurationS(60.0) + 0.15) * cd3.baseFps, false);
         };
         this.bigScytheAtkDown.dynOnExecute = function(rtLiftedArg: Float): Void {
             this.bigScytheAtkDown.playReleaseSfx(null, null);
@@ -417,7 +418,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.bigScytheAtkUp.addFrontRect(inf2.radius, cast(inf2.props.height, Float), null, null, null);
         this.bigScytheAtkUp.dynOnChargeStart = () -> {
             this.bigScytheAtkUp.playChargeSfx(null, null);
-            var play: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null);
+            var play: AnimManager = this.spr.anim.play(inf2.chargeAnim, null, null);
             play.setSpeed(cast(inf2.chargeAnimSpd, Float));
             play.play("fauchageUp_charge", 99999, true);
             if (!play.destroyed && play.stack.length > 0) {
@@ -427,13 +428,13 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         this.bigScytheAtkUp.dynOnAttackAnim = () -> {
-            this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
-            this.cd.setF("bsauDeleteScytheFx", (this.spr.get_anim().getDurationF() - 1.0), false);
+            this.spr.anim.play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
+            this.cd.setF("bsauDeleteScytheFx", (this.spr.anim.getDurationF() - 1.0), false);
             var xFx: Float = this.getFootX() + this.dir * cast(inf2.props.x, Float);
             var yFx: Float = this.getFootY() + cast(inf2.props.y, Float);
             this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, inf2.fxId, xFx, yFx, this.dir, false, 0, 1.0, cast(inf2.execAnimSpd, Float) * this.bigScytheAtkUp.getCastSpeed());
             var cd3: tool.Cooldown = this.cd;
-            this.cd.setF("waitMove", (this.spr.get_anim().getDurationS(60.0) + 0.15) * cd3.baseFps, false);
+            this.cd.setF("waitMove", (this.spr.anim.getDurationS(60.0) + 0.15) * cd3.baseFps, false);
             return;
         };
         this.bigScytheAtkUp.dynOnExecute = function(rtLiftedArg: Float): Void {
@@ -473,7 +474,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var play3: AnimManager;
             if(currentAction==en.mob.boss.death.DeathAction.ScytheThrow && !this.bossRushModifiers.enabled) {
                 var atkFx: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "fxSytheSummoning", (this.cx + this.xr)*24.0, (this.cy + this.yr)*24.0, this.dir, 90, cast 1, this.scytheThrow.getCastSpeed());
-                var play: AnimManager = this.spr.get_anim().play("invocation_start", null, null);
+                var play: AnimManager = this.spr.anim.play("invocation_start", null, null);
                 play.chain(inf3.chargeAnim);
                 if (!play.destroyed && play.stack.length > 0) {
                     play.stack[play.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
@@ -489,7 +490,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 };
             } else {
-                play3 = this.spr.get_anim().play(inf3.chargeAnim, null, null);
+                play3 = this.spr.anim.play(inf3.chargeAnim, null, null);
                 if (!play3.destroyed && play3.stack.length > 0) {
                     play3.stack[play3.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
                 }
@@ -501,7 +502,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         };
         this.scytheThrow.dynOnAttackAnim = () -> {
-            this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float)).chain("lanceFaux_endNoSythe");
+            this.spr.anim.play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float)).chain("lanceFaux_endNoSythe");
             this.resistAllAffects();
             return;
         };
@@ -541,7 +542,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.soulShot.setTimers(inf4.charge, this.adaptCDDuration(inf4.coolDown), null);
         this.soulShot.dynOnChargeStart = () -> {
             this.soulShot.playChargeSfx(null, null);
-            var play: AnimManager = this.spr.get_anim().play(inf4.chargeAnim, null, null);
+            var play: AnimManager = this.spr.anim.play(inf4.chargeAnim, null, null);
             play.setSpeed(cast(inf4.chargeAnimSpd, Float));
             play.play("teteChercheuse_charge", 99999, true);
             if (!play.destroyed && play.stack.length > 0) {
@@ -550,7 +551,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         this.soulShot.dynOnAttackAnim = () -> {
-            this.spr.get_anim().play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float));
+            this.spr.anim.play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float));
             return;
         };
         this.soulShot.dynOnExecute = function(_arg: Float) {
@@ -576,13 +577,13 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.soulBlast.dynOnChargeStart = function(): Void {
             this.soulBlast.playChargeSfx(null, null);
             var fxCharge: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkExplosion", this.getFootX(), this.getFootY(), this.dir, false, 0, 1.0, cast(inf5.chargeAnimSpd, Float) * this.soulBlast.getCastSpeed());
-            var play: AnimManager = this.spr.get_anim().play(inf5.chargeAnim, null, null);
+            var play: AnimManager = this.spr.anim.play(inf5.chargeAnim, null, null);
             play.setSpeed(cast(inf5.chargeAnimSpd, Float));
             play.play("explosion_charge", 99999, true);
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = cast(inf5.chargeAnimSpd, Float);
             }
-            fxCharge.set_lifeS(inf5.charge - inf5.hitFrame / 60.0);
+            fxCharge.lifeS = inf5.charge - inf5.hitFrame / 60.0;
             fxCharge.onUpdate = function(inf: HParticle) {
                 var soulBlastChargeF: Float = this.soulBlast.chargeF;
                 if (!(0.0 < soulBlastChargeF)) {
@@ -591,7 +592,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             };
         };
         this.soulBlast.dynOnAttackAnim = () -> {
-            this.spr.get_anim().play(inf5.execAnim, null, null).setSpeed(cast(inf5.execAnimSpd, Float));
+            this.spr.anim.play(inf5.execAnim, null, null).setSpeed(cast(inf5.execAnimSpd, Float));
             return;
         };
         this.soulBlast.dynOnExecute = (inf) -> {
@@ -650,7 +651,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.soulUltimate.dynOnChargeStart = () -> {
             var fn: ((Float) -> Void);
             this.soulUltimate.playChargeSfx(null, null);
-            this.spr.get_anim().play(inf6.chargeAnim, null, null).loop(null).setSpeed(cast(inf6.chargeAnimSpd, Float));
+            this.spr.anim.play(inf6.chargeAnim, null, null).loop(null).setSpeed(cast(inf6.chargeAnimSpd, Float));
             for (orb in this.soulOrbs) {
                 orb.speed = 0.2;
                 orb.startSpiral(inf6.charge-inf6.hitFrame/60.0-0.7);
@@ -689,10 +690,10 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
         this.soulUltimate.dynOnAttackAnim = () -> {
             var fxUlti: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, inf6.fxId, this.getFootX(), this.getFootY(), this.dir, false, 0, 1.0, cast(inf6.execAnimSpd, Float) * this.soulUltimate.getCastSpeed());
-            this.spr.get_anim().play(inf6.execAnim, null, null).setSpeed(cast(inf6.execAnimSpd, Float));
-            fxUlti.set_lifeF(this.spr.get_anim().getDurationF());
+            this.spr.anim.play(inf6.execAnim, null, null).setSpeed(cast(inf6.execAnimSpd, Float));
+            fxUlti.lifeF = this.spr.anim.getDurationF();
             var cd2: tool.Cooldown = this.cd;
-            cd2.setF("waitMove", this.spr.get_anim().getDurationF(), false);
+            cd2.setF("waitMove", this.spr.anim.getDurationF(), false);
             this.resetSoulLevel();
             return;
         };
@@ -882,7 +883,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.cd.setS("waitMove", 0.15, false);
             } else {
                 this.currentAction = en.mob.boss.death.DeathAction.None;
-                this.spr.get_anim().play("hacheMenu_deleteSythe", null, null);
+                this.spr.anim.play("hacheMenu_deleteSythe", null, null);
                 this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "fxAtkhacheMenu_deleteSythe", this.getFootX(), this.getFootY(), this.dir);
                 this.resetMove();
                 this.lockAiAdaptedS(0.8 + Math.random() * 0.5);
@@ -968,7 +969,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.cd.has("scytheCombo")) {
             if (this.affects[8].length > 0) {
                 this.currentAction = en.mob.boss.death.DeathAction.None;
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
                 if (this.scytheComboFx != null) {
                     this.scytheComboFx.kill();
                     this.scytheComboFx = null;
@@ -1006,13 +1007,13 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var flag5: Bool;
         if (this.isChokingHero) {
-            var anim: AnimManager = this._level.game.hero.spr.get_anim();
+            var anim: AnimManager = this._level.game.hero.spr.anim;
             flag5 = !(!anim.destroyed && anim.stack.length > 0 && anim.stack[0].group == "Choke");
         } else {
             flag5 = false;
         }
         if (flag5) {
-            this._level.game.hero.spr.get_anim().play("Choke", null, null).loop(null);
+            this._level.game.hero.spr.anim.play("Choke", null, null).loop(null);
         }
         this.movementUpdate();
     }
@@ -1028,24 +1029,24 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var flag: Bool;
         if (this.dir != this.oldDir) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             var anim2: AnimManager;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group != "walk") {
-                    anim2 = this.spr.get_anim();
+                    anim2 = this.spr.anim;
                     flag = !anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "walkBack";
                 } else {
                     flag = true;
                 }
             } else {
-                anim2 = this.spr.get_anim();
+                anim2 = this.spr.anim;
                 flag = !anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "walkBack";
             }
         } else {
             flag = false;
         }
         if (flag) {
-            this.spr.get_anim().play("walk_flipSide", null, null);
+            this.spr.anim.play("walk_flipSide", null, null);
         }
         this.oldDir = this.dir;
     }
@@ -1088,7 +1089,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.onScream();
         this._level.viewport.shakeS(0.0, 1.0, 3.0);
         this._level.fx.scream(super.get_headX() + 20 * this.dir, super.get_headY() + 35.0, this.dir, 1.2, 8);
-        this.spr.get_anim().play("scream", null, null);
+        this.spr.anim.play("scream", null, null);
         this._level.lAudio.playEvent(hxd.Res.sfx.enm.purpleDLC_Death_interphaseScream, null, null, null);
         this.cd.setF("screaming", 2.0 * this.cd.baseFps, false);
         this.setAffectS(28, 2.0);
@@ -1099,10 +1100,10 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.onCooldownEnd(k, idx);
         switch (k) {
             case "bsadDeleteScytheFx":
-                this.spr.get_anim().play("fauchageDown_deleteSythe", null, null);
+                this.spr.anim.play("fauchageDown_deleteSythe", null, null);
                 this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "fxAtkfauchageDown_deleteSythe", this.getFootX(), this.getFootY(), this.dir);
             case "bsauDeleteScytheFx":
-                this.spr.get_anim().play("fauchageUp_deleteSythe", null, null);
+                this.spr.anim.play("fauchageUp_deleteSythe", null, null);
                 this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "fxAtkfauchageUp_deleteSythe", this.getFootX(), this.getFootY(), this.dir);
             case "goToScythe":
                 this.moveDest = new tool.FPoint(this.scythe.getFootX(), this.scythe.getCenterY());
@@ -1313,7 +1314,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     gc.cm.create({
         this._level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_death_die1, cast 1, null, null);
         @:step {
-            var play: AnimManager = this.spr.get_anim().play("implosion", null, null);
+            var play: AnimManager = this.spr.anim.play("implosion", null, null);
             play.play("implosion_loop", 99999, true);
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = 0.5;
@@ -1325,7 +1326,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.dir = n;
         };
         this.cd.setS("dyingMove", 99999.0, false);
-        this.get_mvFly().onTargetReached = function() {
+        this.mvFly.onTargetReached = function() {
             gc.cm.signal("targetReached");
             this.cd.unset("dyingMove");
         };
@@ -1335,7 +1336,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         500;
         destroyForceFields();
         this.dir = 1;
-        this.spr.get_anim().play("death_start", null, null).play("death_loop", 99999, true);
+        this.spr.anim.play("death_start", null, null).play("death_loop", 99999, true);
         this._level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_death_die2, cast 1, null, null);
         this._level.viewport.tweenZoom(0.85, 4000.0);
         4000;
@@ -1624,8 +1625,8 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function hoverHero(): Void {
         var time: Float = pr.Game.ME.framesToSec(pr.Game.ME.ftime);
-        var destX: Float = this._level.game.hero.get_headX() + Math.cos(2.0 * time) * 5.0 * 24.0;
-        var destY: Float = this._level.game.hero.get_headY() - 48.0;
+        var destX: Float = this._level.game.hero.headX + Math.cos(2.0 * time) * 5.0 * 24.0;
+        var destY: Float = this._level.game.hero.headY - 48.0;
         var diff: tool.FPoint = new tool.FPoint(destX - this.getFootX(), destY - this.getCenterY());
         diff.normalize();
         this.dx += diff.x / 72.0;
@@ -1733,7 +1734,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.game.hero.dy = 0.0;
         this._level.game.hero.bdy = 0.0;
         this._level.game.hero.hasGravity = false;
-        this._level.game.hero.spr.get_anim().play("Choke", null, null).loop(null);
+        this._level.game.hero.spr.anim.play("Choke", null, null).loop(null);
         this.isChokingHero = true;
         this.setAffectS(5, 99999.0);
     }
@@ -1741,7 +1742,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function endHeroChoke(): Void {
         this._level.game.hero.removeAllAffects(5);
         this._level.game.hero.removeAllAffects(16);
-        this._level.game.hero.spr.get_anim().stopWithStateAnims();
+        this._level.game.hero.spr.anim.stopWithStateAnims();
         this._level.game.hero.unlockControls();
         this._level.game.hero.hasGravity = true;
         this.isChokingHero = false;
@@ -1942,6 +1943,7 @@ class SoulOrb extends Entity {
         this.cd.setF("initPos", 99999.0 * this.cd.baseFps, false);
     }
 
+    public var parentDeath(get, never): en.mob.boss.death.Death;
     public function get_parentDeath(): en.mob.boss.death.Death {
         return (cast this.parent : en.mob.boss.death.Death);
     }
@@ -1958,8 +1960,8 @@ class SoulOrb extends Entity {
                 dir = (parent.getFootX() < gameHero.getFootX() ? -1 : 1);
             }
             this.dir = dir;
-            this.startX = this._level.game.hero.get_headX();
-            this.startY = this._level.game.hero.get_headY() + 18.0;
+            this.startX = this._level.game.hero.headX;
+            this.startY = this._level.game.hero.headY + 18.0;
             this.setPosPixel(this.startX, this.startY);
             super.updateLastSprPos();
             var _tween: Tween = this.tw.createMs(this.initPosRatio, 1.0, TType.TEase, 1500.0);
@@ -1967,13 +1969,13 @@ class SoulOrb extends Entity {
             _tween.onEnd = function() {
         this.initPos = false;
         this.dir = 1;
-        this.spr.get_anim().play("soulShard", null, null).loop(null);
+        this.spr.anim.play("soulShard", null, null).loop(null);
     };
         } else {
             var curAng: Float = pr.Game.ME.ftime * this.speed + this.angOffset;
-            var parentDeath: en.mob.boss.death.Death = this.get_parentDeath();
+            var parentDeath: en.mob.boss.death.Death = this.parentDeath;
             var destX: Float = parentDeath.getFootX() + Math.cos(curAng) * this.curDist * 24.0;
-            var parentDeath2: en.mob.boss.death.Death = this.get_parentDeath();
+            var parentDeath2: en.mob.boss.death.Death = this.parentDeath;
             var destY: Float = parentDeath2.getCenterY() + Math.sin(curAng) * this.curDist * 24.0;
             this.setPosPixel(destX, destY);
             super.updateLastSprPos();
@@ -1986,9 +1988,9 @@ class SoulOrb extends Entity {
         this.spr.blendMode = h2d.BlendMode.Add;
         super.set_sprAlpha(0.8);
         if (this.initPos) {
-            this.spr.get_anim().play("FXAtkDrain", null, null).play("FXAtkDrain_loop", 99999, true);
+            this.spr.anim.play("FXAtkDrain", null, null).play("FXAtkDrain_loop", 99999, true);
         } else {
-            this.spr.get_anim().play("soulShard", null, null).loop(null);
+            this.spr.anim.play("soulShard", null, null).loop(null);
         }
         super.set_easeSpritePos(true);
     }
@@ -2001,12 +2003,12 @@ class SoulOrb extends Entity {
         var curAng: Float = pr.Game.ME.ftime * this.speed + this.angOffset;
         var value: Float = 1.0 - this.curDist / 3.0;
         var spiralLerpRatio: Float = (value > 0.0 ? value : 0.0);
-        var parentDeath: en.mob.boss.death.Death = this.get_parentDeath();
+        var parentDeath: en.mob.boss.death.Death = this.parentDeath;
         var parentDeathX: Float = parentDeath.getFootX();
-        var destX: Float = parentDeathX + (this.get_parentDeath().coreX() - parentDeathX) * spiralLerpRatio + Math.cos(curAng) * this.curDist * 24.0;
-        var parentDeath2: en.mob.boss.death.Death = this.get_parentDeath();
+        var destX: Float = parentDeathX + (this.parentDeath.coreX() - parentDeathX) * spiralLerpRatio + Math.cos(curAng) * this.curDist * 24.0;
+        var parentDeath2: en.mob.boss.death.Death = this.parentDeath;
         var parentDeathCenterY: Float = parentDeath2.getCenterY();
-        var destY: Float = parentDeathCenterY + (this.get_parentDeath().coreY() - parentDeathCenterY) * spiralLerpRatio + Math.sin(curAng) * this.curDist * 24.0;
+        var destY: Float = parentDeathCenterY + (this.parentDeath.coreY() - parentDeathCenterY) * spiralLerpRatio + Math.sin(curAng) * this.curDist * 24.0;
         if (this.initPos) {
             this.setPosPixel(this.startX + (destX - this.startX) * this.initPosRatio, this.startY + (destY - this.startY) * this.initPosRatio);
         } else {

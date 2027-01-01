@@ -81,10 +81,10 @@ class ForgeUnderground extends Process {
         cd2.setF("lock", 0.15 * this.cd.baseFps, true, null);
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 10, cast 10);
         this.root.addChildAt(this.fb, 1);
-        this.fb.set_isVertical(true);
-        this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.fb.isVertical = true;
+        this.fb.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.title = Assets.makeMedievalText(Lang.t._("FORGE MINEURE"), null, this.fb, null);
-        this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.title.textAlign = h2d.Text.Align.MultilineCenter;
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fb);
         this.line = hSprite;
         var rpGuiKey = "co_alphaLine";
@@ -112,20 +112,20 @@ class ForgeUnderground extends Process {
     } },
             cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }]);
         this.fCount = new h2d.Flow(null);
-        this.fCount.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
+        this.fCount.horizontalAlign = h2d.Flow.FlowAlign.Right;
         this.root.addChildAt(this.fCount, 1);
         this.count = new Count(Assets.ui.getTile("iconGold"), this.fCount);
         this.choices = ([] : Array<UndergroundForgeChoice>);
         this.fBars = new h2d.Flow(this.fb);
-        this.fBars.set_isVertical(true);
-        this.fBars.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
+        this.fBars.isVertical = true;
+        this.fBars.horizontalAlign = h2d.Flow.FlowAlign.Left;
         this.fb.getProperties(this.fBars).horizontalAlign = h2d.Flow.FlowAlign.Left;
-        this.fBars.onBeforeReflow = function(): Void { this.fBars.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0)); };
+        this.fBars.onBeforeReflow = function(): Void { this.fBars.verticalSpacing = Std.int(this.pixelScale * 5.0); };
         this.count.setValue(pr.Game.ME.data.money, false);
-        this.subText.set_text(Lang.t._("Reforgez un objet équipé pour tenter d'obtenir de meilleurs {modificateurs@AF} ou pour augmenter sa puissance."));
+        this.subText.text = Lang.t._("Reforgez un objet équipé pour tenter d'obtenir de meilleurs {modificateurs@AF} ou pour augmenter sa puissance.");
         var count: Count = this.count;
         var color: Int = cast(Text.COLORS.get("GO"), Int);
-        count.text.set_textColor(color);
+        count.text.textColor = color;
         this.initUndergroundForge();
         if (this.choices[this.currentIdx] != null) {
             if (this.choices[this.currentIdx].onSelect != null) {
@@ -153,11 +153,11 @@ class ForgeUnderground extends Process {
         }
         this.onResize();
         var fb3: FlowBox = this.fb;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         fb3.y -= customStageHeight;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
 
-        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function() {
 
         this.tw.createMs(this.fCount.alpha, 1.0, 100.0);
 
@@ -180,22 +180,22 @@ class ForgeUnderground extends Process {
         var choiceMaskHeight: Int;
         var me: (Void -> Float);
         var fn: ((Float) -> Void);
-        var outerHeight: Int = this.choicesFlow.get_outerHeight();
+        var outerHeight: Int = this.choicesFlow.outerHeight;
         if (this.choiceMask.height < outerHeight) {
             var arg0SliderScroller2: HSprite = this.sliderScroller;
             var boxScrollerY: Float = this.boxScroller.y;
             var arg0BoxScroller: UIBox = this.boxScroller;
-            var value: Float = arg0BoxScroller.hei + Std.int(arg0BoxScroller.padV * arg0BoxScroller.get_pixelScale()) * 2;
-            var value2: Float = this.choicesFlow.y / (this.choicesFlow.get_outerHeight() - this.choiceMask.height);
+            var value: Float = arg0BoxScroller.hei + Std.int(arg0BoxScroller.padV * arg0BoxScroller.pixelScale) * 2;
+            var value2: Float = this.choicesFlow.y / (this.choicesFlow.outerHeight - this.choiceMask.height);
             arg0SliderScroller2.y = boxScrollerY + value * -value2;
             if (e.wheelDelta > 0.0) {
                 arg0ChoicesFlow = this.choicesFlow;
-                y = arg0ChoicesFlow.y - Std.int(this.get_pixelScale() * 20.0);
+                y = arg0ChoicesFlow.y - Std.int(this.pixelScale * 20.0);
                 arg0ChoicesFlow.y = y;
             } else {
                 if (e.wheelDelta < 1.0) {
                     arg0ChoicesFlow2 = this.choicesFlow;
-                    y2 = arg0ChoicesFlow2.y + Std.int(this.get_pixelScale() * 20.0);
+                    y2 = arg0ChoicesFlow2.y + Std.int(this.pixelScale * 20.0);
                     arg0ChoicesFlow2.y = y2;
                 }
             }
@@ -205,9 +205,9 @@ class ForgeUnderground extends Process {
                 arg0ChoicesFlow3.y = 0.0;
             }
             var choicesFlowY2: Float = this.choicesFlow.y;
-            if (choicesFlowY2 < -this.choicesFlow.get_outerHeight() + this.choiceMask.height) {
+            if (choicesFlowY2 < -this.choicesFlow.outerHeight + this.choiceMask.height) {
                 arg0ChoicesFlow4 = this.choicesFlow;
-                outerHeight2 = this.choicesFlow.get_outerHeight();
+                outerHeight2 = this.choicesFlow.outerHeight;
                 choiceMaskHeight = this.choiceMask.height;
                 arg0ChoicesFlow4.y = -outerHeight2 + choiceMaskHeight;
             }
@@ -215,8 +215,8 @@ class ForgeUnderground extends Process {
             var boxScrollerY2: Float = this.boxScroller.y;
             var arg0BoxScroller2: UIBox = this.boxScroller;
             var hei: Int = arg0BoxScroller2.hei;
-            var value3: Float = arg0BoxScroller2.padV * arg0BoxScroller2.get_pixelScale();
-            arg0Tw.createMs(this.sliderScroller.y, boxScrollerY2 + (hei + Std.int(value3) * 2) * -(this.choicesFlow.y / (this.choicesFlow.get_outerHeight() - this.choiceMask.height)), 200.0);
+            var value3: Float = arg0BoxScroller2.padV * arg0BoxScroller2.pixelScale;
+            arg0Tw.createMs(this.sliderScroller.y, boxScrollerY2 + (hei + Std.int(value3) * 2) * -(this.choicesFlow.y / (this.choicesFlow.outerHeight - this.choiceMask.height)), 200.0);
         }
     };
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
@@ -224,7 +224,7 @@ class ForgeUnderground extends Process {
         var hSprite: HSprite = Assets.ui.h_get("sliderButtonOff", 0.5, 0.5, this.choiceMask);
         this.sliderScroller = hSprite;
         this.choicesFlow = new h2d.Flow(this.choiceMask);
-        this.choicesFlow.set_isVertical(true);
+        this.choicesFlow.isVertical = true;
         this.lines = ([] : Array<HSprite>);
         var fs: Array<h2d.Flow> = ([] : Array<h2d.Flow>);
         for (i in 0...pr.Game.ME.hero.inventory.nbWeapons) {
@@ -239,7 +239,7 @@ class ForgeUnderground extends Process {
             fs.push(this.addItem(hero3.inventory.getActiveOn(i), this.choicesFlow));
         }
         this.choicesFlow.addChild(this.cursor);
-        this.choicesFlow.getProperties(this.cursor).set_isAbsolute(true);
+        this.choicesFlow.getProperties(this.cursor).isAbsolute = true;
         this.choicesFlow.onBeforeReflow = () -> {
         var f: h2d.Flow;
         var this2: ForgeUnderground;
@@ -249,7 +249,7 @@ class ForgeUnderground extends Process {
                 f.reflow();
             }
         }
-        this.choicesFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
+        this.choicesFlow.verticalSpacing = Std.int(this.pixelScale * 5.0);
         for (l in this.lines) {
             this2 = this;
             var fb2: FlowBox = this2.fb;
@@ -296,7 +296,7 @@ class ForgeUnderground extends Process {
             l.scaleX = fbMinWidth / l.rawTile.width;
             var this3: ForgeUnderground = this;
             pixelScale = this3.get_pixelScale;
-            var pixelScale2: Float = this3.get_pixelScale();
+            var pixelScale2: Float = this3.pixelScale;
             l.scaleY = pixelScale2;
         }
         return;
@@ -336,7 +336,7 @@ class ForgeUnderground extends Process {
         }
         if (flag2) {
             this.emptyText = Assets.makeText(Lang.t._("Pas d'améliorations possible avec votre équipement actuel"), null, true, null);
-            this.emptyText.set_textAlign(h2d.Text.Align.Center);
+            this.emptyText.textAlign = h2d.Text.Align.Center;
             this.choiceMask.addChild(this.emptyText);
         }
     }
@@ -356,13 +356,13 @@ class ForgeUnderground extends Process {
             this.lines.push(l);
         }
         var itemFlow: h2d.Flow = new h2d.Flow(parent);
-        itemFlow.set_verticalAlign(h2d.Flow.FlowAlign.Left);
+        itemFlow.verticalAlign = h2d.Flow.FlowAlign.Left;
         var icon: Skill = new Skill(null, itemFlow, false);
         icon.useItem(i);
         var choiceFlow: h2d.Flow = new h2d.Flow(itemFlow);
-        choiceFlow.set_isVertical(true);
+        choiceFlow.isVertical = true;
         var rerollFlow: FlowBox = FlowBox.createBoxMain(choiceFlow, 6, 7, 0);
-        rerollFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        rerollFlow.verticalAlign = h2d.Flow.FlowAlign.Middle;
         rerollFlow.box.alpha = 0.2;
         var rerollText: Text = Assets.makeText(Lang.t._("Reforger les {modificateurs@AF}"), null, true, rerollFlow);
         var rerollGold: Text = Assets.makeText(null, null, true, rerollFlow);
@@ -389,8 +389,8 @@ class ForgeUnderground extends Process {
     };
         var pickBuy2: (Void -> Void) = pickBuy;
         var choiceReroll = this.registerChoice(rerollFlow, fn, pickBuy2, () -> this.setItemDesc(i));
-        rerollFlow.set_enableInteractive(true);
-        rerollFlow.interactive.set_cursor(hxd.Cursor.Button);
+        rerollFlow.enableInteractive = true;
+        rerollFlow.interactive.cursor = hxd.Cursor.Button;
         rerollFlow.interactive.propagateEvents = true;
         rerollFlow.interactive.onClick = (e) -> {
         this.currentIdx = this.choices.indexOf(choiceReroll, null);
@@ -412,27 +412,27 @@ class ForgeUnderground extends Process {
         var cost: Int = i.getForgeRerollCost();
         var adjustedItemLevel: Int = i.getAdjustedItemLevel();
         choiceReroll.isDisabled = adjustedItemLevel <= 1;
-        rerollFlow.set_visible(!choiceReroll.isDisabled);
+        rerollFlow.visible = !choiceReroll.isDisabled;
         var notEnoughMoney: Bool = pr.Game.ME.data.money < cost;
         var n2: Int = Std.int(cast(this.fb.minWidth, Int) * 0.45);
-        var maxWidth: Null<Int> = rerollFlow.set_maxWidth(n2);
-        rerollFlow.set_minWidth(maxWidth);
+        var maxWidth: Null<Int> = rerollFlow.maxWidth = n2;
+        rerollFlow.minWidth = maxWidth;
         rerollFlow.alpha = (notEnoughMoney ? 0.5 : 1.0);
         icon.onResize();
         var value: Float = Skill.ICONBG_SIZE + (icon.mainBg == null ? 0 : 12);
-        var n3: Int = Std.int(icon.get_pixelScale() * value);
-        rerollFlow.set_minHeight(n3);
+        var n3: Int = Std.int(icon.pixelScale * value);
+        rerollFlow.minHeight = n3;
         rerollText.onResize();
-        rerollText.set_textColor((notEnoughMoney ? 8355711 : 16777215));
+        rerollText.textColor = (notEnoughMoney ? 8355711 : 16777215);
         untranslated = (cost == 0 ? "" : Lang.t.untranslated(cost + "{iconCoin@img}"));
-        rerollGold.set_text(untranslated);
+        rerollGold.text = untranslated;
         rerollGold.onResize();
         color2 = (notEnoughMoney ? cast(Text.COLORS.get("LO"), Int) : cast(Text.COLORS.get("GO"), Int));
-        rerollGold.set_textColor(color2);
+        rerollGold.textColor = color2;
         return;
     };
         var refineFlow: FlowBox = FlowBox.createBoxMain(choiceFlow, 6, 7, 0);
-        refineFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        refineFlow.verticalAlign = h2d.Flow.FlowAlign.Middle;
         refineFlow.box.alpha = 0.2;
         var refineText: Text = Assets.makeText(null, null, true, refineFlow);
         var refineGold: Text = Assets.makeText(null, null, true, refineFlow);
@@ -492,8 +492,8 @@ class ForgeUnderground extends Process {
     };
         var pickBuy4: (Void -> Void) = pickBuy3;
         var choiceRefine = this.registerChoice(refineFlow, fn2, pickBuy4, () -> this.setItemDesc(i));
-        refineFlow.set_enableInteractive(true);
-        refineFlow.interactive.set_cursor(hxd.Cursor.Button);
+        refineFlow.enableInteractive = true;
+        refineFlow.interactive.cursor = hxd.Cursor.Button;
         refineFlow.interactive.propagateEvents = true;
         refineFlow.interactive.onClick = (e) -> {
         this.currentIdx = this.choices.indexOf(choiceRefine, null);
@@ -549,40 +549,40 @@ class ForgeUnderground extends Process {
             isDisabled2 = true;
         }
         choiceRefine.isDisabled = isDisabled2;
-        refineFlow.set_visible(!choiceRefine.isDisabled);
+        refineFlow.visible = !choiceRefine.isDisabled;
         var notEnoughMoney: Bool = pr.Game.ME.data.money < cost;
         var n6: Int = Std.int(cast(this.fb.minWidth, Int) * 0.45);
-        var maxWidth: Null<Int> = refineFlow.set_maxWidth(n6);
-        refineFlow.set_minWidth(maxWidth);
+        var maxWidth: Null<Int> = refineFlow.maxWidth = n6;
+        refineFlow.minWidth = maxWidth;
         refineFlow.alpha = (notEnoughMoney ? 0.5 : 1.0);
         icon.onResize();
         var value2: Float = Skill.ICONBG_SIZE + (icon.mainBg == null ? 0 : 12);
-        var n7: Int = Std.int(icon.get_pixelScale() * value2);
-        refineFlow.set_minHeight(n7);
-        var n8: Int = Std.int(this.get_pixelScale() * 2.0);
+        var n7: Int = Std.int(icon.pixelScale * value2);
+        refineFlow.minHeight = n7;
+        var n8: Int = Std.int(this.pixelScale * 2.0);
         refineFlow.getProperties(refineText).paddingTop = -n8;
         var text: String = Lang.t._("Augmenter en qualité \"::q::\"",{ q: Lang.getRawItemUpgradeSuffix(i.getUpgradeLevel() + 1, false) });
-        refineText.set_text(text);
+        refineText.text = text;
         refineText.onResize();
-        refineText.set_textColor((notEnoughMoney ? 8355711 : 16777215));
+        refineText.textColor = (notEnoughMoney ? 8355711 : 16777215);
         untranslated2 = (cost == 0 ? "" : Lang.t.untranslated(cost + "{iconCoin@img}"));
-        refineGold.set_text(untranslated2);
+        refineGold.text = untranslated2;
         refineGold.onResize();
         color3 = (notEnoughMoney ? cast(Text.COLORS.get("LO"), Int) : cast(Text.COLORS.get("GO"), Int));
-        refineGold.set_textColor(color3);
+        refineGold.textColor = color3;
         return;
     };
         choiceFlow.onBeforeReflow = () -> {
         rerollFlow.reflow();
         refineFlow.reflow();
-        var n: Int = Std.int(this.get_pixelScale() * 3.0);
-        choiceFlow.set_verticalSpacing(n);
+        var n: Int = Std.int(this.pixelScale * 3.0);
+        choiceFlow.verticalSpacing = n;
         return;
     };
         itemFlow.onBeforeReflow = () -> {
         choiceFlow.reflow();
-        var n: Int = Std.int(this.get_pixelScale() * 3.0);
-        itemFlow.set_horizontalSpacing(n);
+        var n: Int = Std.int(this.pixelScale * 3.0);
+        itemFlow.horizontalSpacing = n;
         icon.onResize();
         return;
     };
@@ -649,7 +649,7 @@ class ForgeUnderground extends Process {
             this.itemDesc = new NewItemDesc(this, i, nWid, null, nSyn, nNeu);
             this.itemDesc.onResize(cast -1, this.choiceMask.height);
             this.fb.addChild(this.itemDesc);
-            this.fb.getProperties(this.itemDesc).set_isAbsolute(true);
+            this.fb.getProperties(this.itemDesc).isAbsolute = true;
         } else {
             this.itemDesc.setItem(i);
             this.itemDesc.onResize(cast -1, this.choiceMask.height);
@@ -676,7 +676,7 @@ class ForgeUnderground extends Process {
         } else {
             flag = true;
         }
-        cursor2.set_visible(!flag);
+        cursor2.visible = !flag;
         var flag2: Bool;
         if (this.choices.length != 0) {
             var fn2: Array<UndergroundForgeChoice> = ([] : Array<UndergroundForgeChoice>);
@@ -704,38 +704,38 @@ class ForgeUnderground extends Process {
             var tile: h2d.Tile = (this.choices[this.currentIdx].canBeUsed() ? Assets.ui.getTile("boxSelect") : Assets.ui.getTile("boxSelectRed"));
             this.cursor.tile = tile;
             var cursor4: h2d.ScaleGrid = this.cursor;
-            var x: Float = pt.x - Std.int(this.get_pixelScale() * 3.0);
-            var y: Float = pt.y - Std.int(this.get_pixelScale() * 3.0);
+            var x: Float = pt.x - Std.int(this.pixelScale * 3.0);
+            var y: Float = pt.y - Std.int(this.pixelScale * 3.0);
             cursor4.x = x;
             cursor4.y = y;
             var cursor5: h2d.ScaleGrid = this.cursor;
             var fBox: UIBox = this.choices[this.currentIdx].f.box;
-            var n: Int = fBox.wid + Std.int(fBox.padH * fBox.get_pixelScale()) * 2;
-            var n2: Int = Std.int(this.get_pixelScale() * 6.0);
-            var pixelScale: Float = (n + n2) / this.get_pixelScale();
-            cursor5.set_width(Std.int(pixelScale));
+            var n: Int = fBox.wid + Std.int(fBox.padH * fBox.pixelScale) * 2;
+            var n2: Int = Std.int(this.pixelScale * 6.0);
+            var pixelScale: Float = (n + n2) / this.pixelScale;
+            cursor5.width = Std.int(pixelScale);
             var cursor3: h2d.ScaleGrid = this.cursor;
             var fBox2: UIBox = this.choices[this.currentIdx].f.box;
-            var n3: Int = fBox2.hei + Std.int(fBox2.padV * fBox2.get_pixelScale()) * 2;
-            var n4: Int = Std.int(this.get_pixelScale() * 6.0);
-            var pixelScale2: Float = (n3 + n4) / this.get_pixelScale();
-            cursor3.set_height(Std.int(pixelScale2));
+            var n3: Int = fBox2.hei + Std.int(fBox2.padV * fBox2.pixelScale) * 2;
+            var n4: Int = Std.int(this.pixelScale * 6.0);
+            var pixelScale2: Float = (n3 + n4) / this.pixelScale;
+            cursor3.height = Std.int(pixelScale2);
             this.choices[this.currentIdx].onSelect();
             var newY: Float = this.choicesFlow.y;
             var ptY: Float = this.choicesFlow.globalToLocal(this.choices[this.currentIdx].f.localToGlobal(null)).y;
             if (scroll) {
                 var fBox3: UIBox = this.choices[this.currentIdx].f.box;
-                var value: Float = newY + ptY + (fBox3.hei + Std.int(fBox3.padV * fBox3.get_pixelScale()) * 2);
-                if (this.choiceMask.height * 0.75 < value && -(this.choicesFlow.get_outerHeight() - this.choiceMask.height) < newY) {
+                var value: Float = newY + ptY + (fBox3.hei + Std.int(fBox3.padV * fBox3.pixelScale) * 2);
+                if (this.choiceMask.height * 0.75 < value && -(this.choicesFlow.outerHeight - this.choiceMask.height) < newY) {
                     var fBox4: UIBox = this.choices[this.currentIdx].f.box;
-                    newY = -(ptY + (fBox4.hei + Std.int(fBox4.padV * fBox4.get_pixelScale()) * 2) - this.choiceMask.height * 0.75);
+                    newY = -(ptY + (fBox4.hei + Std.int(fBox4.padV * fBox4.pixelScale) * 2) - this.choiceMask.height * 0.75);
                 } else {
                     if (newY + ptY < this.choiceMask.height * 0.15 && newY < 0.0) {
                         newY = -(ptY - this.choiceMask.height * 0.15);
                     }
                 }
-                if (newY < -(this.choicesFlow.get_outerHeight() - this.choiceMask.height)) {
-                    newY = -(this.choicesFlow.get_outerHeight() - this.choiceMask.height);
+                if (newY < -(this.choicesFlow.outerHeight - this.choiceMask.height)) {
+                    newY = -(this.choicesFlow.outerHeight - this.choiceMask.height);
                 }
                 if (newY > 0.0) {
                     newY = 0.0;
@@ -754,10 +754,10 @@ class ForgeUnderground extends Process {
                 }
             } else {
                 var fBox5: UIBox = this.choices[this.currentIdx].f.box;
-                var value2: Float = newY + ptY + (fBox5.hei + Std.int(fBox5.padV * fBox5.get_pixelScale()) * 2);
-                if (this.choiceMask.height < value2 && -(this.choicesFlow.get_outerHeight() - this.choiceMask.height) < newY) {
+                var value2: Float = newY + ptY + (fBox5.hei + Std.int(fBox5.padV * fBox5.pixelScale) * 2);
+                if (this.choiceMask.height < value2 && -(this.choicesFlow.outerHeight - this.choiceMask.height) < newY) {
                     var fBox6: UIBox = this.choices[this.currentIdx].f.box;
-                    var targetY: Float = -(ptY + (fBox6.hei + Std.int(fBox6.padV * fBox6.get_pixelScale()) * 2) - this.choiceMask.height);
+                    var targetY: Float = -(ptY + (fBox6.hei + Std.int(fBox6.padV * fBox6.pixelScale) * 2) - this.choiceMask.height);
                     newY = targetY;
                     var tw3: Tweenie = this.tw;
                     var layoutKey2: String = "ts_speedCursor";
@@ -784,8 +784,8 @@ class ForgeUnderground extends Process {
             var boxScrollerY: Float = this.boxScroller.y;
             var boxScroller: UIBox = this.boxScroller;
             var hei: Int = boxScroller.hei;
-            var value3: Float = boxScroller.padV * boxScroller.get_pixelScale();
-            tw5.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value3) * 2) * -(newY / (this.choicesFlow.get_outerHeight() - this.choiceMask.height)), 200.0);
+            var value3: Float = boxScroller.padV * boxScroller.pixelScale;
+            tw5.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value3) * 2) * -(newY / (this.choicesFlow.outerHeight - this.choiceMask.height)), 200.0);
         }
     }
 
@@ -836,8 +836,8 @@ class ForgeUnderground extends Process {
         this.fCount.reflow();
         {
             var fCount: h2d.Flow = this.fCount;
-            var x: Float = this.fControlLabel.x + this.fControlLabel.get_outerWidth() - this.fCount.get_outerWidth();
-            var y: Float = this.fControlLabel.y - this.fCount.get_outerHeight() - Std.int(this.get_pixelScale() * 10.0);
+            var x: Float = this.fControlLabel.x + this.fControlLabel.outerWidth - this.fCount.outerWidth;
+            var y: Float = this.fControlLabel.y - this.fCount.outerHeight - Std.int(this.pixelScale * 10.0);
             fCount.posChanged = true;
             @:bypassAccessor fCount.x = x;
             fCount.posChanged = true;
@@ -845,18 +845,18 @@ class ForgeUnderground extends Process {
         }
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var rtGui737 = "co_windowWid";
         var v02: Null<Float> = Data.gui.byId.get(rtGui737).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + rtGui737;
         }
-        fb2.set_minWidth(fb3.set_maxWidth(Std.int(customStageWidth * (cast(v02, Float) * 0.01))));
+        fb2.minWidth = fb3.maxWidth = Std.int(customStageWidth * (cast(v02, Float) * 0.01));
         for (c in this.choices) {
             c.f.reflow();
         }
         this.choicesFlow.reflow();
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var rtGui1391 = "co_windowWid";
         var v03: Null<Float> = Data.gui.byId.get(rtGui1391).v0;
         if (v03 == null) {
@@ -865,15 +865,15 @@ class ForgeUnderground extends Process {
         var width: Int = Std.int(customStageWidth2 * (cast(v03, Float) * 0.01));
         var interactive2: h2d.Interactive = this.interactive;
         interactive2.width = this.choiceMask.width = width;
-        var height: Int = (this.choicesFlow.get_outerHeight() < Std.int(this.get_pixelScale() * 147.0) ? Std.int(this.get_pixelScale() * 147.0) : Std.int(this.get_pixelScale() * 200.0));
+        var height: Int = (this.choicesFlow.outerHeight < Std.int(this.pixelScale * 147.0) ? Std.int(this.pixelScale * 147.0) : Std.int(this.pixelScale * 200.0));
         var interactive3: h2d.Interactive = this.interactive;
         interactive3.height = this.choiceMask.height = height;
-        this.boxScroller.onResize(Std.int(this.get_pixelScale() * 10.0), this.choiceMask.height * 0.9);
+        this.boxScroller.onResize(Std.int(this.pixelScale * 10.0), this.choiceMask.height * 0.9);
         {
             {
                 var boxScroller2: UIBox = this.boxScroller;
                 var boxScroller3: UIBox = this.boxScroller;
-                var x2: Float = (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2) * 0.5;
+                var x2: Float = (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.pixelScale) * 2) * 0.5;
                 boxScroller2.posChanged = true;
                 @:bypassAccessor boxScroller2.x = x2;
                 boxScroller2.posChanged = true;
@@ -881,7 +881,7 @@ class ForgeUnderground extends Process {
             }
             {
                 var sliderScroller2: HSprite = this.sliderScroller;
-                var pixelScale: Float = this.get_pixelScale();
+                var pixelScale: Float = this.pixelScale;
                 sliderScroller2.posChanged = true;
                 @:bypassAccessor sliderScroller2.scaleX = pixelScale;
                 sliderScroller2.posChanged = true;
@@ -891,20 +891,20 @@ class ForgeUnderground extends Process {
                 var sliderScroller3: HSprite = this.sliderScroller;
                 var boxScrollerX: Float = this.boxScroller.x;
                 var boxScroller4: UIBox = this.boxScroller;
-                var x3: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
+                var x3: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.pixelScale) * 2 >> 1);
                 sliderScroller3.posChanged = true;
                 @:bypassAccessor sliderScroller3.x = x3;
                 sliderScroller3.posChanged = true;
                 var y2: Float = this.boxScroller.y;
                 @:bypassAccessor sliderScroller3.y = y2;
-                this.boxScroller.set_visible(this.sliderScroller.set_visible(this.choicesFlow.get_outerHeight() > this.choiceMask.height));
+                this.boxScroller.visible = this.sliderScroller.visible = this.choicesFlow.outerHeight > this.choiceMask.height;
             }
             var y2:Float;
         var choicesFlow: h2d.Flow = this.choicesFlow;
-            var outerHeight: Int = this.choicesFlow.get_outerHeight();
+            var outerHeight: Int = this.choicesFlow.outerHeight;
             if (this.choiceMask.height < outerHeight) {
                 var boxScroller5: UIBox = this.boxScroller;
-                y2 = boxScroller5.wid + Std.int(boxScroller5.padH * boxScroller5.get_pixelScale()) * 2 + this.boxScroller.x + Std.int(this.get_pixelScale() * 10.0);
+                y2 = boxScroller5.wid + Std.int(boxScroller5.padH * boxScroller5.pixelScale) * 2 + this.boxScroller.x + Std.int(this.pixelScale * 10.0);
             } else {
                 y2 = 0.0;
             }
@@ -920,23 +920,23 @@ class ForgeUnderground extends Process {
             var emptyText4: Text = this.emptyText;
             var choiceMaskHeight: Int = this.choiceMask.height;
             var emptyText2: Text = this.emptyText;
-            var n: Int = Std.int(emptyText2.get_textHeight() * emptyText2.scaleY);
+            var n: Int = Std.int(emptyText2.textHeight * emptyText2.scaleY);
             var ctlY:Float = choiceMaskHeight - n >> 1;
             emptyText4.posChanged = true;
             @:bypassAccessor emptyText4.y = ctlY;
         }
         this.title.onResize();
-        var paddingBottom: Int = Std.int(this.get_pixelScale() * 5.0);
+        var paddingBottom: Int = Std.int(this.pixelScale * 5.0);
         this.fb.getProperties(this.title).paddingBottom = paddingBottom;
         this.subText.onResize();
-        var paddingBottom2: Int = Std.int(this.get_pixelScale() * 10.0);
+        var paddingBottom2: Int = Std.int(this.pixelScale * 10.0);
         var properties: h2d.Flow.FlowProperties = this.fb.getProperties(this.subText);
         properties.paddingTop = this.fb.getProperties(this.subText).paddingBottom = paddingBottom2;
         {
             var line3: HSprite = this.line;
             var fbMinWidth: Null<Int> = this.fb.minWidth;
 
-            var ctlGap = this.get_pixelScale() * 12.0;
+            var ctlGap = this.pixelScale * 12.0;
             var n2: Int = cast(fbMinWidth, Int) - Std.int(ctlGap);
             var line2: HSprite = this.line;
             var iPoint: h2d.col.IPoint;
@@ -983,17 +983,17 @@ class ForgeUnderground extends Process {
             }
         {
             var line4: HSprite = this.line;
-                var pixelScale3: Float = this.get_pixelScale();
+                var pixelScale3: Float = this.pixelScale;
                 line4.posChanged = true;
                 @:bypassAccessor line4.scaleY = pixelScale3;
         }
-        this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
+        this.fb.verticalSpacing = Std.int(this.pixelScale * 2.0);
         this.fb.reflow();
         {
             var fb4: FlowBox = this.fb;
-            var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var y2:Float = customStageWidth3 - this.fb.get_outerWidth() >> 1;
-            var y3: Float = Std.int(this.fCount.y - this.fb.get_outerHeight()) >> 1;
+            var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var y2:Float = customStageWidth3 - this.fb.outerWidth >> 1;
+            var y3: Float = Std.int(this.fCount.y - this.fb.outerHeight) >> 1;
             fb4.posChanged = true;
             @:bypassAccessor fb4.x = y2;
             fb4.posChanged = true;
@@ -1003,7 +1003,7 @@ class ForgeUnderground extends Process {
             this.itemDesc.onResize(cast -1, this.choiceMask.height);
             var itemDesc2: NewItemDesc = this.itemDesc;
             var fbBox: UIBox = this.fb.box;
-            var n3: Int = fbBox.wid + Std.int(fbBox.padH * fbBox.get_pixelScale()) * 2 - this.itemDesc.wid;
+            var n3: Int = fbBox.wid + Std.int(fbBox.padH * fbBox.pixelScale) * 2 - this.itemDesc.wid;
             var fbPaddingRight: Int = this.fb.paddingRight;
             var ctlX:Float = n3 - fbPaddingRight;
             itemDesc2.posChanged = true;
@@ -1013,7 +1013,7 @@ class ForgeUnderground extends Process {
             @:bypassAccessor itemDesc3.y = this.fBars.y;
         }
         var cursor: h2d.ScaleGrid = this.cursor;
-        var pixelScale4: Float = this.get_pixelScale();
+        var pixelScale4: Float = this.pixelScale;
         cursor.posChanged = true;
         @:bypassAccessor cursor.scaleX = pixelScale4;
         cursor.posChanged = true;
@@ -1188,7 +1188,7 @@ class ForgeUnderground extends Process {
                     var itemDesc2: NewItemDesc = this.itemDesc;
                     if (((itemDesc2.scrollableMask == null ? false : itemDesc2.scrollableContentHeight > itemDesc2.scrollableMask.height))) {
                         var scrollableContent2: h2d.Layers = itemDesc2.scrollableContent;
-                        var moveY: Float = (scrollableContent2.y - Std.int(itemDesc2.get_pixelScale() * 5.0));
+                        var moveY: Float = (scrollableContent2.y - Std.int(itemDesc2.pixelScale * 5.0));
                         scrollableContent2.y = moveY;
                         if (itemDesc2.scrollableContent.y > 0.0) {
                             var scrollableContent3: h2d.Layers = itemDesc2.scrollableContent;
@@ -1218,7 +1218,7 @@ class ForgeUnderground extends Process {
                     var itemDesc3: NewItemDesc = this.itemDesc;
                     if (((itemDesc3.scrollableMask == null ? false : itemDesc3.scrollableContentHeight > itemDesc3.scrollableMask.height))) {
                         var scrollableContent5: h2d.Layers = itemDesc3.scrollableContent;
-                        var moveY: Float = (scrollableContent5.y + Std.int(itemDesc3.get_pixelScale() * 5.0));
+                        var moveY: Float = (scrollableContent5.y + Std.int(itemDesc3.pixelScale * 5.0));
                         scrollableContent5.y = moveY;
                         if (itemDesc3.scrollableContent.y > 0.0) {
                             var scrollableContent6: h2d.Layers = itemDesc3.scrollableContent;
@@ -1241,7 +1241,7 @@ class ForgeUnderground extends Process {
 
                 this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
 
-                this.tw.createMs(this.fb.y, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                this.tw.createMs(this.fb.y, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                 if (pr.Game.ME != null) {
                     pr.Game.ME.resume();
                 }

@@ -153,17 +153,17 @@ class HeroWeaponsManager extends tool.HeroManager {
                 var padA: Int;
                 if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
                     parent = heroController.parent;
-                    padA = parent.get_bindings().padA[weaponInput];
+                    padA = parent.bindings.padA[weaponInput];
                 var padIsDown: Bool;
                 padIsDown = parent.padIsDown(padA);
-                if (!padIsDown && !parent.padIsDown(parent.get_bindings().padB[weaponInput]) && !parent.padIsDown(parent.get_bindings().padC[weaponInput])) {
+                if (!padIsDown && !parent.padIsDown(parent.bindings.padB[weaponInput]) && !parent.padIsDown(parent.bindings.padC[weaponInput])) {
                     var primary: Int;
-                    primary = parent.get_bindings().primary[weaponInput];
+                    primary = parent.bindings.primary[weaponInput];
                     var isDown: Bool = (parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary));
                     var isDown2: Bool;
                     if (!isDown) {
                         var secondary: Int;
-                        secondary = parent.get_bindings().secondary[weaponInput];
+                        secondary = parent.bindings.secondary[weaponInput];
                         isDown2 = parent.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary < 0 ? false : hxd.Key.isDown(secondary);
                     } else {
@@ -171,7 +171,7 @@ class HeroWeaponsManager extends tool.HeroManager {
                     }
                     var third: Int;
                     if (!isDown2) {
-                        third = parent.get_bindings().third[weaponInput];
+                        third = parent.bindings.third[weaponInput];
                         if (parent.mode & tool.Controller.ENABLE_KEY == 0 || third < 0) {
                             return false;
                         }
@@ -199,17 +199,17 @@ class HeroWeaponsManager extends tool.HeroManager {
                 var padA: Int;
                 if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
                     parent = heroController.parent;
-                    padA = parent.get_bindings().padA[weaponInput];
+                    padA = parent.bindings.padA[weaponInput];
                 var padIsPressed: Bool;
                 padIsPressed = parent.padIsPressed(padA);
-                if (!padIsPressed && !parent.padIsPressed(parent.get_bindings().padB[weaponInput]) && !parent.padIsPressed(parent.get_bindings().padC[weaponInput])) {
+                if (!padIsPressed && !parent.padIsPressed(parent.bindings.padB[weaponInput]) && !parent.padIsPressed(parent.bindings.padC[weaponInput])) {
                     var primary: Int;
-                    primary = parent.get_bindings().primary[weaponInput];
+                    primary = parent.bindings.primary[weaponInput];
                     var isPressed: Bool = (parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isPressed(primary));
                     var isPressed2: Bool;
                     if (!isPressed) {
                         var secondary: Int;
-                        secondary = parent.get_bindings().secondary[weaponInput];
+                        secondary = parent.bindings.secondary[weaponInput];
                         isPressed2 = parent.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                     } else {
@@ -217,7 +217,7 @@ class HeroWeaponsManager extends tool.HeroManager {
                     }
                     var third: Int;
                     if (!isPressed2) {
-                        third = parent.get_bindings().third[weaponInput];
+                        third = parent.bindings.third[weaponInput];
                         if (parent.mode & tool.Controller.ENABLE_KEY == 0 || third < 0) {
                             return false;
                         }
@@ -448,31 +448,31 @@ class HeroWeaponsManager extends tool.HeroManager {
             if (autoHit) {
                 ctrlOk = true;
             } else {
-                var dynamicCharge2: Int = w.get_curSkillInf().dynamicCharge.toInt();
+                var dynamicCharge2: Int = w.curSkillInf.dynamicCharge.toInt();
                 if (dynamicCharge2 == 0) {
                     var heroController: tool.Controller.ControllerAccess = this.hero.controller;
                     hasCinematic = heroController.manualLock;
                     if (!hasCinematic && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
                         var parent3: tool.Controller = heroController.parent;
-                        hasCinematic = parent3.padIsPressed(parent3.get_bindings().padA[key]);
+                        hasCinematic = parent3.padIsPressed(parent3.bindings.padA[key]);
                         if (!hasCinematic) {
-                            hasCinematic = parent3.padIsPressed(parent3.get_bindings().padB[key]);
+                            hasCinematic = parent3.padIsPressed(parent3.bindings.padB[key]);
                             if (!hasCinematic) {
-                                hasCinematic = parent3.padIsPressed(parent3.get_bindings().padC[key]);
+                                hasCinematic = parent3.padIsPressed(parent3.bindings.padC[key]);
                                 if (!hasCinematic) {
-                                    var primary: Int = parent3.get_bindings().primary[key];
+                                    var primary: Int = parent3.bindings.primary[key];
                                     hasCinematic = parent3.mode & tool.Controller.ENABLE_KEY == 0
                                         || primary < 0 ? false : hxd.Key.isPressed(primary);
                                     var isPressed: Bool;
                                     if (!hasCinematic) {
-                                        var secondary: Int = parent3.get_bindings().secondary[key];
+                                        var secondary: Int = parent3.bindings.secondary[key];
                                         isPressed = parent3.mode & tool.Controller.ENABLE_KEY == 0
                                             || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                                     } else {
                                         isPressed = true;
                                     }
                                     if (!isPressed) {
-                                        var third: Int = parent3.get_bindings().third[key];
+                                        var third: Int = parent3.bindings.third[key];
                                         ctrlOk = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third));
                                     } else {
                                         ctrlOk = true;
@@ -513,25 +513,25 @@ class HeroWeaponsManager extends tool.HeroManager {
                         hasCinematic = heroController5.manualLock;
                         if (!hasCinematic && !heroController5.parent.isLocked && (heroController5.parent.exclusiveId == null || heroController5.parent.exclusiveId == heroController5.id) && !(Sys.time() < heroController5.parent.suspendTimer)) {
                             var parent5: tool.Controller = heroController5.parent;
-                            hasCinematic = parent5.padIsDown(parent5.get_bindings().padA[key]);
+                            hasCinematic = parent5.padIsDown(parent5.bindings.padA[key]);
                             if (!hasCinematic) {
-                                hasCinematic = parent5.padIsDown(parent5.get_bindings().padB[key]);
+                                hasCinematic = parent5.padIsDown(parent5.bindings.padB[key]);
                                 if (!hasCinematic) {
-                                    hasCinematic = parent5.padIsDown(parent5.get_bindings().padC[key]);
+                                    hasCinematic = parent5.padIsDown(parent5.bindings.padC[key]);
                                     if (!hasCinematic) {
-                                        var primary2: Int = parent5.get_bindings().primary[key];
+                                        var primary2: Int = parent5.bindings.primary[key];
                                         hasCinematic = parent5.mode & tool.Controller.ENABLE_KEY == 0
                                             || primary2 < 0 ? false : hxd.Key.isDown(primary2);
                                         var isDown: Bool;
                                         if (!hasCinematic) {
-                                            var secondary2: Int = parent5.get_bindings().secondary[key];
+                                            var secondary2: Int = parent5.bindings.secondary[key];
                                             isDown = parent5.mode & tool.Controller.ENABLE_KEY == 0
                                                 || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                                         } else {
                                             isDown = true;
                                         }
                                         if (!isDown) {
-                                            var third2: Int = parent5.get_bindings().third[key];
+                                            var third2: Int = parent5.bindings.third[key];
                                             ctrlOk = (parent5.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isDown(third2));
                                         } else {
                                             ctrlOk = true;
@@ -569,7 +569,7 @@ class HeroWeaponsManager extends tool.HeroManager {
             }
         } else {
             var length: Int = (cast this.hero._level.getEntities(en.Homunculus) : Array<Entity>).length;
-            if (length == 0 && (w.get_curSkillInf().dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.None || w.get_curSkillInf().dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.OnceThenHolded || w.get_curSkillInf().dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.ShortOrFull) && ctrlOk && (w.isReady() || !w.isLastCycle()) && w.wInfos.itemId != Data.ItemKind.ParryShield) {
+            if (length == 0 && (w.curSkillInf.dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.None || w.curSkillInf.dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.OnceThenHolded || w.curSkillInf.dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.ShortOrFull) && ctrlOk && (w.isReady() || !w.isLastCycle()) && w.wInfos.itemId != Data.ItemKind.ParryShield) {
                 w.anticipateNext = true;
                 w.onAnticipate();
             }
@@ -579,14 +579,14 @@ class HeroWeaponsManager extends tool.HeroManager {
             if (w.wInfos.itemId == Data.ItemKind.ParryShield) {
                 w.interrupt();
             }
-            var dynamicCharge3: Int = w.get_curSkillInf().dynamicCharge.toInt();
+            var dynamicCharge3: Int = w.curSkillInf.dynamicCharge.toInt();
             if (dynamicCharge3 == 1) {
                 w.interrupt();
             }
-            var dynamicCharge4: Int = w.get_curSkillInf().dynamicCharge.toInt();
+            var dynamicCharge4: Int = w.curSkillInf.dynamicCharge.toInt();
             var flag: Bool;
             if (dynamicCharge4 == 2) {
-                var curSkill: tool.Weapon.WeaponSkill = w.get_curSkill();
+                var curSkill: tool.Weapon.WeaponSkill = w.curSkill;
                 var value2: Float;
                 if (curSkill.chargeF <= 0.01) {
                     value2 = 1.0;
@@ -603,10 +603,10 @@ class HeroWeaponsManager extends tool.HeroManager {
             if (flag) {
                 w.interrupt();
             }
-            var dynamicCharge5: Int = w.get_curSkillInf().dynamicCharge.toInt();
+            var dynamicCharge5: Int = w.curSkillInf.dynamicCharge.toInt();
             var flag2: Bool;
             if (dynamicCharge5 == 3) {
-                var curSkill2: tool.Weapon.WeaponSkill = w.get_curSkill();
+                var curSkill2: tool.Weapon.WeaponSkill = w.curSkill;
                 var value4: Float;
                 if (curSkill2.chargeF <= 0.01) {
                     value4 = 1.0;
@@ -635,11 +635,11 @@ class HeroWeaponsManager extends tool.HeroManager {
             if (!heroController6.manualLock && !heroController6.parent.isLocked && (heroController6.parent.exclusiveId == null || heroController6.parent.exclusiveId == heroController6.id) && !(Sys.time() < heroController6.parent.suspendTimer)) {
                 var parent6: tool.Controller = heroController6.parent;
 
-                var primary3: Int = parent6.get_bindings().primary[shared12];
+                var primary3: Int = parent6.bindings.primary[shared12];
                 var isDown2: Bool = (parent6.mode & tool.Controller.ENABLE_KEY == 0 || primary3 < 0 ? false : hxd.Key.isDown(primary3));
                 var isDown3: Bool;
                 if (!isDown2) {
-                    var secondary3: Int = parent6.get_bindings().secondary[shared12];
+                    var secondary3: Int = parent6.bindings.secondary[shared12];
                     isDown3 = parent6.mode & tool.Controller.ENABLE_KEY == 0
                         || secondary3 < 0 ? false : hxd.Key.isDown(secondary3);
                 } else {
@@ -647,21 +647,21 @@ class HeroWeaponsManager extends tool.HeroManager {
                 }
                 var isDown4: Bool;
                 if (!isDown3) {
-                    var third3: Int = parent6.get_bindings().third[shared12];
+                    var third3: Int = parent6.bindings.third[shared12];
                     isDown4 = parent6.mode & tool.Controller.ENABLE_KEY == 0 || third3 < 0 ? false : hxd.Key.isDown(third3);
                 } else {
                     isDown4 = true;
                 }
-                if (!(!isDown4 && !parent6.padIsDown(parent6.get_bindings().padA[shared12]) && !parent6.padIsDown(parent6.get_bindings().padB[shared12])) || parent6.padIsDown(parent6.get_bindings().padC[shared12])) {
+                if (!(!isDown4 && !parent6.padIsDown(parent6.bindings.padA[shared12]) && !parent6.padIsDown(parent6.bindings.padB[shared12])) || parent6.padIsDown(parent6.bindings.padC[shared12])) {
                     value6 = -1.0 * n;
                 } else {
                     var parent2: tool.Controller = heroController6.parent;
 
-                    var primary4: Int = parent2.get_bindings().primary[shared10];
+                    var primary4: Int = parent2.bindings.primary[shared10];
                     var isDown5: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary4 < 0 ? false : hxd.Key.isDown(primary4));
                     var isDown6: Bool;
                     if (!isDown5) {
-                        var secondary4: Int = parent2.get_bindings().secondary[shared10];
+                        var secondary4: Int = parent2.bindings.secondary[shared10];
                         isDown6 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary4 < 0 ? false : hxd.Key.isDown(secondary4);
                     } else {
@@ -669,12 +669,12 @@ class HeroWeaponsManager extends tool.HeroManager {
                     }
                     var isDown7: Bool;
                     if (!isDown6) {
-                        var third4: Int = parent2.get_bindings().third[shared10];
+                        var third4: Int = parent2.bindings.third[shared10];
                         isDown7 = parent2.mode & tool.Controller.ENABLE_KEY == 0 || third4 < 0 ? false : hxd.Key.isDown(third4);
                     } else {
                         isDown7 = true;
                     }
-                    if (!(!isDown7 && !parent2.padIsDown(parent2.get_bindings().padA[shared10]) && !parent2.padIsDown(parent2.get_bindings().padB[shared10])) || parent2.padIsDown(parent2.get_bindings().padC[shared10])) {
+                    if (!(!isDown7 && !parent2.padIsDown(parent2.bindings.padA[shared10]) && !parent2.padIsDown(parent2.bindings.padB[shared10])) || parent2.padIsDown(parent2.bindings.padC[shared10])) {
                         value6 = 1.0 * n;
                     } else {
                         value6 = 0.0;
@@ -731,22 +731,22 @@ class HeroWeaponsManager extends tool.HeroManager {
                 var key2: Int = cast(key, Int);
                 if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
                     var parent: tool.Controller = heroController.parent;
-                    if (!parent.padIsDown(parent.get_bindings().padA[key2]) && !parent.padIsDown(parent.get_bindings().padB[key2]) && !parent.padIsDown(parent.get_bindings().padC[key2])) {
-                        var primary: Int = parent.get_bindings().primary[key2];
+                    if (!parent.padIsDown(parent.bindings.padA[key2]) && !parent.padIsDown(parent.bindings.padB[key2]) && !parent.padIsDown(parent.bindings.padC[key2])) {
+                        var primary: Int = parent.bindings.primary[key2];
                         var isDown: Bool;
                         isDown = parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary);
                         var isDown2: Bool;
                         if (isDown) {
                             isDown2 = true;
                         } else {
-                            var secondary: Int = parent.get_bindings().secondary[key2];
+                            var secondary: Int = parent.bindings.secondary[key2];
                             isDown2 = parent.mode & tool.Controller.ENABLE_KEY == 0
                                 || secondary < 0 ? false : hxd.Key.isDown(secondary);
                         }
                         if (isDown2) {
                             rapidFireOk = true;
                         } else {
-                            var third: Int = parent.get_bindings().third[key2];
+                            var third: Int = parent.bindings.third[key2];
                             var isDown3: Bool = parent.mode & tool.Controller.ENABLE_KEY == 0
                                 || third < 0 ? false : hxd.Key.isDown(third);
                             rapidFireOk = isDown3;

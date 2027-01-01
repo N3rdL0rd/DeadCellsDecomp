@@ -88,7 +88,7 @@ class TierItemFound extends GameCinematic {
                     this.heroWalkUntilEntity(hero, e, 26.400000000000002, 2.0, null);
                     end("walk");
                     hero.hasGravity = false;
-                    hero.spr.get_anim().play("throw", null, null);
+                    hero.spr.anim.play("throw", null, null);
                     @:step {
                         var value2: Float;
                         var heroCellX: Float;
@@ -99,14 +99,14 @@ class TierItemFound extends GameCinematic {
                         if (hero.life > 0 && !hero.destroyed) {
                             var n: Int = (value5 > 0.0 ? 1 : -1);
                             var value6: Float = 0.5 + (hero.dx + hero.bdx + (value5 < 0.0 ? -value5 : value5)) * 5.0;
-                            if (hero.get_pf() == null) {
+                            if (hero.pf == null) {
                                 value2 = 0.0;
                             } else {
                                 heroCellX = hero.cx + hero.xr;
                                 if (n == -1) {
-                                    left = hero.get_pf().left;
+                                    left = hero.pf.left;
                                 } else {
-                                    pf = hero.get_pf();
+                                    pf = hero.pf;
                                     left = pf.left + pf.wid - 1 + 1;
                                 }
                                 diff = heroCellX - left;
@@ -142,7 +142,7 @@ class TierItemFound extends GameCinematic {
                         end("walk");
                     }
                     hero.hasGravity = false;
-                    hero.spr.get_anim().play("rise", null, null).setSpeed(1.5);
+                    hero.spr.anim.play("rise", null, null).setSpeed(1.5);
                     this.tw.createMs(this.icon.x, hero.getFootX() + hero.dir * 25>hero.getFootX() + hero.dir * 20, TType.TEaseOut, 250.0);
                     this.tw.createMs(this.icon.y, hero.getFootY() + 9.0 - ih * 0.5>hero.getFootY() - 20.0 - ih * 0.5, TType.TEaseIn, 250.0);
                     this.tw.createMs(this.icon.rotation, hero.dir * 0.6>hero.dir * 0.3, TType.TEaseIn, 250.0);
@@ -163,14 +163,14 @@ class TierItemFound extends GameCinematic {
                     if (hero.life > 0 && !hero.destroyed) {
                         var n: Int = (value5 > 0.0 ? 1 : -1);
                         var value6: Float = 0.5 + (hero.dx + hero.bdx + (value5 < 0.0 ? -value5 : value5)) * 5.0;
-                        if (hero.get_pf() == null) {
+                        if (hero.pf == null) {
                             value2 = 0.0;
                         } else {
                             heroCellX = hero.cx + hero.xr;
                             if (n == -1) {
-                                left = hero.get_pf().left;
+                                left = hero.pf.left;
                             } else {
-                                pf = hero.get_pf();
+                                pf = hero.pf;
                                 left = pf.left + pf.wid - 1 + 1;
                             }
                             diff = heroCellX - left;
@@ -191,15 +191,15 @@ class TierItemFound extends GameCinematic {
                         var n3: Int = (n > 0.0 ? 1 : -1);
                         var value3: Float = 0.5 + (hero.dx + hero.bdx + (n < 0.0 ? -n : n)) * 5.0;
                         var value7: Float;
-                        if (hero.get_pf() == null) {
+                        if (hero.pf == null) {
                             value7 = 0.0;
                         } else {
                             heroCellX = hero.cx + hero.xr;
                             var left2: Int;
                             if (n3 == -1) {
-                                left2 = hero.get_pf().left;
+                                left2 = hero.pf.left;
                             } else {
-                                pf = hero.get_pf();
+                                pf = hero.pf;
                                 left2 = pf.left + pf.wid - 1 + 1;
                             }
                             diff = heroCellX - left2;
@@ -213,13 +213,13 @@ class TierItemFound extends GameCinematic {
                 this.tw.createMs(this.icon.x, hero.getFootX(), TType.TEaseIn, 200.0);
                 this.tw.createMs(this.icon.y, hero.getFootY() - hero.hei - 16.0 - ih * 0.5, TType.TEaseIn, 200.0);
                 this.tw.createMs(this.icon.rotation, 0.0, TType.TEaseOut, 250.0);
-                hero.spr.get_anim().play("carryItem", null, null).setSpeed(2.0).stopOnLastFrame();
+                hero.spr.anim.play("carryItem", null, null).setSpeed(2.0).stopOnLastFrame();
                 350;
                 pr.Game.ME.curLevel.fx.majorItemShine(this.icon.x, this.icon.y, c);
                 300;
                 pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y, c);
                 hero.setHeadMode(tool.HeadMode.Electric(c, c), 0.7, null);
-                this.icon.set_visible(false);
+                this.icon.visible = false;
                 250;
                 HUD.ME.show(null);
                 this.hideBars(null);
@@ -232,7 +232,7 @@ class TierItemFound extends GameCinematic {
                 @:step {
                     var f = this.cm.signal;
                     var cb = function(): Void { f("anim"); };
-                    hero.spr.get_anim().play("carryItem", null, null).reverse().onEnd(cb);
+                    hero.spr.anim.play("carryItem", null, null).reverse().onEnd(cb);
                 };
                 end("anim");
                 hero.setAffectS(5, 0.3);
@@ -242,7 +242,7 @@ class TierItemFound extends GameCinematic {
             this.destroyItem(fromShrine, e);
             pr.Game.ME.curLevel.scroller.addChildAt(this.icon, Const.DP_FOREGROUND);
             hero.setHeadMode(tool.HeadMode.Electric(c, c), 0.7, null);
-            this.icon.set_visible(false);
+            this.icon.visible = false;
             super.hideBars(null);
             HUD.ME.show(null);
             hero.applyItemPickEffect(e, item);

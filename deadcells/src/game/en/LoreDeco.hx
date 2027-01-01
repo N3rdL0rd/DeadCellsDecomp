@@ -129,7 +129,7 @@ class LoreDeco {
                         this.sprite = hSprite8;
                     }
                     if (m.playSpeed != null && m.playSpeed.length > 0) {
-                        var anim: AnimManager = this.sprite.get_anim();
+                        var anim: AnimManager = this.sprite.anim;
                         var doParse3: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(m.playSpeed)).doParse());
                         var trR1_var2: libs.Rand = null;
                         var trR1_var3: Bool = false;

@@ -244,20 +244,20 @@ class MonsterDoor extends en.inter.ZDoor {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.doorBack != null) {
-            this.doorBack.set_visible(!this.isOutOfGame && this.visible && !this.isBroken);
+            this.doorBack.visible = !this.isOutOfGame && this.visible && !this.isBroken;
         }
         if (this.circle != null) {
-            this.circle.set_visible(!this.isOutOfGame && this.visible && !this.isBroken);
+            this.circle.visible = !this.isOutOfGame && this.visible && !this.isBroken;
         }
         if (this.shadow != null) {
-            this.shadow.set_visible(!this.isOutOfGame && this.visible && !this.isBroken);
+            this.shadow.visible = !this.isOutOfGame && this.visible && !this.isBroken;
         }
     }
 
     public function updateDoorSkin(): Void {
-        this.doorBack.set_visible(!this.isBroken);
-        this.circle.set_visible(!this.isBroken);
-        this.shadow.set_visible(!this.isBroken);
+        this.doorBack.visible = !this.isBroken;
+        this.circle.visible = !this.isBroken;
+        this.shadow.visible = !this.isBroken;
     }
 
     public function shake(pow: Float, t: Float, push: Bool): Void {
@@ -378,7 +378,7 @@ class MonsterDoor extends en.inter.ZDoor {
                 shadow4.y += r;
             }
         }
-        this.arrow.set_visible(false);
+        this.arrow.visible = false;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

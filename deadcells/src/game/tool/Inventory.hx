@@ -19,7 +19,7 @@ class Inventory implements hxbit.Serializable {
         var it: tool.InventItem;
         for (it2 in this.items) {
             it = it2;
-            if (it.get_pairedItem() != null) {
+            if (it.pairedItem != null) {
                 pairedItemIds.push(it.permanentId);
             }
             inv.items.push(it.clone(true, null));
@@ -27,7 +27,7 @@ class Inventory implements hxbit.Serializable {
         while (pairedItemIds.length > 0) {
             var id: Int = pairedItemIds[0];
             it = this.getByPermanentId(id);
-            var pairedId: Int = it.get_pairedItem().permanentId;
+            var pairedId: Int = it.pairedItem.permanentId;
             var clonedIt: tool.InventItem = inv.getByPermanentId(id);
             var clonedPairedIt: tool.InventItem = inv.getByPermanentId(pairedId);
             clonedIt.setPairedItem(clonedPairedIt);

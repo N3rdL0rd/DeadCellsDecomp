@@ -53,17 +53,17 @@ class Pointer extends Process {
         var value4: Float = cast(value, Float) * (col >>> 8 & 255) / 255.0;
         var value5: Float = cast(value, Float) * (col & 255) / 255.0;
         var values: Array<Float> = [cast(value2, Float) + value3, value4, value5, 0.0, value3, cast(value2, Float) + value4, value5, 0.0, value3, value4, cast(value2, Float) + value5, 0.0, 0.0, 0.0, 0.0, 1.0];
-        this.arrow.set_colorMatrix(h3d.Matrix.L(values));
+        this.arrow.colorMatrix = h3d.Matrix.L(values);
         var arrow: HSprite = this.arrow;
         arrow.scaleX = 2.0;
         arrow.scaleY = 2.0;
         this.root.alpha = 0.0;
         var h: Entity = this.getPlayerEntity();
-        this.x = h.get_globalSprX();
-        this.y = h.get_globalSprY();
+        this.x = h.globalSprX;
+        this.y = h.globalSprY;
         if (str != null) {
             this.label = new Text(this.root, null, null);
-            this.label.set_text(str);
+            this.label.text = str;
         }
     }
 
@@ -122,10 +122,10 @@ class Pointer extends Process {
             this.destroyed = true;
             return;
         }
-            var fx = from.get_globalSprX();
-            var fy = from.get_globalSprY() - from.hei * 0.5 * this.e._level.scroller.scaleY;
-            var tx = this.e.get_globalSprX();
-            var ty = this.e.get_globalSprY() - this.e.hei * 0.5 * this.e._level.scroller.scaleY;
+            var fx = from.globalSprX;
+            var fy = from.globalSprY - from.hei * 0.5 * this.e._level.scroller.scaleY;
+            var tx = this.e.globalSprX;
+            var ty = this.e.globalSprY - this.e.hei * 0.5 * this.e._level.scroller.scaleY;
             var a = Math.atan2(ty - fy, tx - fx);
             var flag: Bool;
             if (!this.forceOnIt) {
@@ -176,7 +176,7 @@ class Pointer extends Process {
                 }
                 dist = Math.sqrt(distSq);
             }
-            var d: Float = ({ var v: Float = dist * 0.5; v < 5.0 ? v : 5.0; }) * 24.0 * this.get_pixelScale();
+            var d: Float = ({ var v: Float = dist * 0.5; v < 5.0 ? v : 5.0; }) * 24.0 * this.pixelScale;
             this.x += ((fx + Math.cos(a) * d - this.x) * spd);
             this.y += (fy + Math.sin(a) * d - this.y) * spd;
             var arrow2: HSprite = this.arrow;
@@ -195,8 +195,8 @@ class Pointer extends Process {
         setArrowX(this.arrow, Math.cos(this.arrow.rotation) * ({ var v: Float = 12.0 * Math.cos(this.ftime * 0.2); v < 0.0 ? -v : v; }));
         setArrowY(this.arrow, Math.sin(this.arrow.rotation) * ({ var v: Float = 12.0 * Math.cos(this.ftime * 0.2); v < 0.0 ? -v : v; }));
         if (this.label != null) {
-            var w: Float = this.label.get_textWidth() * this.label.scaleX;
-            var h: Float = this.label.get_textHeight() * this.label.scaleY;
+            var w: Float = this.label.textWidth * this.label.scaleX;
+            var h: Float = this.label.textHeight * this.label.scaleY;
             setX(this.label, -Math.cos(this.arrow.rotation) * (20.0 + w * 0.5) - w * 0.5);
             setY(this.label, -Math.sin(this.arrow.rotation) * (20.0 + h * 0.5) - h * 0.5);
         }

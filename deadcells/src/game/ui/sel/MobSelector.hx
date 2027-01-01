@@ -58,13 +58,13 @@ class MobSelector extends GridSelector {
         var hSprite: HSprite = mobAtlas.h_get("Zombie", 0.5, 0.5, this.root);
         this.lockedSprite = hSprite;
         (cast this.lockedSprite.addShader(new GradientHiLo(0, 0, null)) : GradientHiLo);
-        this.lockedSprite.set_visible(false);
+        this.lockedSprite.visible = false;
         var dataMobs: Array<Data.Mob> = Data.mob.all.toArrayCopy();
         for (mob in dataMobs) {
             if (this.mobIsFiltered(mob)) {
                 spr = null;
                 spr = mobAtlas.h_get(mob.id.toString(), 0.5, 0.5, this.root);
-                spr.set_visible(false);
+                spr.visible = false;
                 this.mobs.push(cast { id: mob.id.toString(), spr: spr });
             }
         }
@@ -89,12 +89,12 @@ class MobSelector extends GridSelector {
 
     public override function initRightFlow(): Void {
         this.rightFlow = FlowBox.createBoxValidation(null, cast 5, cast 5, (null : Null<Bool>), null);
-        this.rightFlow.set_isVertical(true);
-        this.rightFlow.set_verticalAlign(this.rightFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle));
+        this.rightFlow.isVertical = true;
+        this.rightFlow.verticalAlign = this.rightFlow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.mainFlow.addChild(this.rightFlow);
         this.nameText = Assets.makeText(Lang.t.untranslated(""), null, true, null);
-        this.nameText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        this.nameText.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.nameText.textColor = cast(Text.COLORS.get("ST"), Int);
+        this.nameText.textAlign = h2d.Text.Align.MultilineCenter;
         this.root.addChild(this.nameText);
     }
 
@@ -104,13 +104,13 @@ class MobSelector extends GridSelector {
 
     public override function getIconBmp(i: Int, p: h2d.Object): h2d.Object {
         var icon: Icon = Icon.createMobIcon(this.mobs[i].id, p);
-        icon.tile.scaleToSize(this.get_entryWid(), this.get_entryHei());
+        icon.tile.scaleToSize(this.entryWid, this.entryHei);
         return icon;
     }
 
     public override function beforeUpdateSelection(): Void {
         if (((super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]) == null ? this.lockedSprite : (pr.Game.ME.user.userStats.hasSeenMob((super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]).id) ? (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]).spr : this.lockedSprite)) != null) {
-            ((super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]) == null ? this.lockedSprite : (pr.Game.ME.user.userStats.hasSeenMob((super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]).id) ? (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]).spr : this.lockedSprite)).set_visible(false);
+            ((super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]) == null ? this.lockedSprite : (pr.Game.ME.user.userStats.hasSeenMob((super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]).id) ? (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]).spr : this.lockedSprite)).visible = false;
         }
     }
 
@@ -128,7 +128,7 @@ class MobSelector extends GridSelector {
         } else {
             lockedSprite = this.lockedSprite;
         }
-        lockedSprite.set_visible(true);
+        lockedSprite.visible = true;
         var nameText: Text = this.nameText;
         var text: String;
         if (this.isEntryLocked(super.getEntryAt(this.curX, this.curY).i)) {
@@ -139,7 +139,7 @@ class MobSelector extends GridSelector {
             var mob3: MobEntry = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
             text = langT.get((cast dataMob.byId.get(mob3.id) : Data.Mob).name, null);
         }
-        nameText.set_text(text);
+        nameText.text = text;
         this.updateTextsPosition();
     }
 
@@ -154,27 +154,27 @@ class MobSelector extends GridSelector {
     public override function onResize(): Void {
         super.onResize();
         var rightFlowWid: Float = this.rightFlowWid;
-        this.rightFlow.set_minWidth(this.rightFlow.set_maxWidth(Std.int(this.get_pixelScale() * rightFlowWid)));
+        this.rightFlow.minWidth = this.rightFlow.maxWidth = Std.int(this.pixelScale * rightFlowWid);
         var rightFlowHei: Float = this.rightFlowHei;
-        this.rightFlow.set_minHeight(this.rightFlow.set_maxHeight(Std.int(this.get_pixelScale() * rightFlowHei)));
+        this.rightFlow.minHeight = this.rightFlow.maxHeight = Std.int(this.pixelScale * rightFlowHei);
         this.rightFlow.reflow();
         this.mainFlow.reflow();
         var mainFlow: h2d.Flow = this.mainFlow;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var x: Float = customStageWidth / 2.0 - this.mainFlow.get_outerWidth() / 2.0;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var y: Float = customStageHeight / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var x: Float = customStageWidth / 2.0 - this.mainFlow.outerWidth / 2.0;
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var y: Float = customStageHeight / 2.0 - this.mainFlow.outerHeight / 2.0;
         mainFlow.x = x;
         mainFlow.y = y;
         var globalRightFlow: h2d.col.Point = Main.ME.localToGlobal(this.rightFlow);
-        var globalRightFlowCenterX: Float = globalRightFlow.x + this.rightFlow.get_outerWidth() / 2.0;
-        var globalRightFlowCenterY: Float = globalRightFlow.y + this.rightFlow.get_outerHeight() / 2.0;
+        var globalRightFlowCenterX: Float = globalRightFlow.x + this.rightFlow.outerWidth / 2.0;
+        var globalRightFlowCenterY: Float = globalRightFlow.y + this.rightFlow.outerHeight / 2.0;
         for (mob in this.mobs) {
             if (mob.spr == null) {
                 continue;
             }
             var mobSpr: HSprite = mob.spr;
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             mobSpr.scaleX = pixelScale;
             mobSpr.scaleY = pixelScale;
             var mobSpr2: HSprite = mob.spr;
@@ -183,7 +183,7 @@ class MobSelector extends GridSelector {
             mobSpr3.y = globalRightFlowCenterY;
         }
         var lockedSprite2: HSprite = this.lockedSprite;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         lockedSprite2.scaleX = pixelScale2;
         lockedSprite2.scaleY = pixelScale2;
         var lockedSprite3: HSprite = this.lockedSprite;
@@ -195,18 +195,18 @@ class MobSelector extends GridSelector {
 
     public function updateTextsPosition(resize: Bool = false): Void {
         var globalRightFlow: h2d.col.Point = Main.ME.localToGlobal(this.rightFlow);
-        var globalRightFlowCenterX: Float = globalRightFlow.x + this.rightFlow.get_outerWidth() / 2.0;
-        var globalRightFlowCenterY: Float = globalRightFlow.y + this.rightFlow.get_outerHeight() / 2.0;
+        var globalRightFlowCenterX: Float = globalRightFlow.x + this.rightFlow.outerWidth / 2.0;
+        var globalRightFlowCenterY: Float = globalRightFlow.y + this.rightFlow.outerHeight / 2.0;
         if (resize) {
             this.nameText.onResize();
             var nameText3: Text = this.nameText;
-            nameText3.maxWidthWanted = this.rightFlow.get_innerWidth() - Std.int(this.get_pixelScale() * 10.0);
+            nameText3.maxWidthWanted = this.rightFlow.innerWidth - Std.int(this.pixelScale * 10.0);
             nameText3.onResize();
         }
         var nameText4: Text = this.nameText;
         var nameText2: Text = this.nameText;
-        var x: Float = globalRightFlowCenterX - Std.int(nameText2.get_textWidth() * nameText2.scaleX) / 2.0;
-        var y: Float = globalRightFlow.y + Std.int(this.get_pixelScale() * 10.0);
+        var x: Float = globalRightFlowCenterX - Std.int(nameText2.textWidth * nameText2.scaleX) / 2.0;
+        var y: Float = globalRightFlow.y + Std.int(this.pixelScale * 10.0);
         nameText4.x = x;
         nameText4.y = y;
     }

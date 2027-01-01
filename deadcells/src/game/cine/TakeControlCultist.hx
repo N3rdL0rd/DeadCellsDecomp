@@ -19,10 +19,10 @@ class TakeControlCultist extends GameCinematic {
         var level: pr.Level = hero._level;
         this.blackScreen = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, cast 1, null), null);
         var blackScreen2: h2d.Bitmap = this.blackScreen;
-        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         blackScreen2.scaleX = customStageWidth;
         var blackScreen3: h2d.Bitmap = this.blackScreen;
-        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         blackScreen3.scaleY = customStageHeight;
         this.blackScreen.alpha = 0.0;
         Main.ME.root.addChildAt(this.blackScreen, Const.ROOT_DP_CINE_BARS);
@@ -73,7 +73,7 @@ class TakeControlCultist extends GameCinematic {
         return;
     };
         var body: en.UsableBody = hom.detachFromHero();
-        body.set_targetable(false);
+        body.targetable = false;
         this.cm.create({
             this.walkUntil(hom, deadCultist.getFootX() + deadCultist.dir * 25, -deadCultist.dir, 0.21, false, () -> this.cm.signal("move"));
             end("move");
@@ -84,12 +84,12 @@ class TakeControlCultist extends GameCinematic {
             end("fadeToBlack");
             doSwap();
             this.tw.createMs(this.blackScreen.alpha, 1>0.0, TType.TEaseIn, 500.0);
-            hero.spr.get_anim().play("rebirth", null, null).setSpeed(1.2);
+            hero.spr.anim.play("rebirth", null, null).setSpeed(1.2);
             1500;
-            hero.spr.get_anim().play("lookAtHimself", null, null);
+            hero.spr.anim.play("lookAtHimself", null, null);
             2000;
             pr.Game.ME.user.itemMeta.revealItem("Cultist", true);
-            hero.spr.get_anim().play("yes", null, null);
+            hero.spr.anim.play("yes", null, null);
             hero.say(Lang.t.get("\"Jolie robe !\"", null), null, null, null);
             1000;
             this.destroyed = true;

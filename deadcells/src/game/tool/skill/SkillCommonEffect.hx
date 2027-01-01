@@ -72,15 +72,15 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (e.dx + e.bdx + (value < 0.0 ? -value : value)) * 5.0;
             var absDiff: Float;
-            if (!(e.get_pf() == null)) {
+            if (!(e.pf == null)) {
                 var eCellX: Float;
                 eCellX = e.cx + e.xr;
                 var left: Int;
                 if (n == -1) {
-                    left = e.get_pf().left;
+                    left = e.pf.left;
                 } else {
                     var pf: Platform;
-                    pf = e.get_pf();
+                    pf = e.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float;

@@ -39,9 +39,9 @@ class IceArmor extends Power {
             }
             var castTime: Null<Float> = itemData.props.castTime;
             if (castTime != null && !(0.0 >= cast(castTime, Float))) {
-                this.owner.spr.get_anim().play("headPopStart", null, null);
-                var anim: AnimManager = this.owner.spr.get_anim();
-                var speed: Float = this.owner.spr.get_anim().getDurationS(60.0) / cast(castTime, Float);
+                this.owner.spr.anim.play("headPopStart", null, null);
+                var anim: AnimManager = this.owner.spr.anim;
+                var speed: Float = this.owner.spr.anim.getDurationS(60.0) / cast(castTime, Float);
                 if (!anim.destroyed && anim.stack.length > 0) {
                     anim.stack[anim.stack.length - 1].speed = speed;
                 }
@@ -158,7 +158,7 @@ class IceArmor extends Power {
                         var create: en.mob.S_HeroChicken;
                         create = (cast en.Mob.create(mobData.id.toString(), ice._level, ice.cx, ice.cy, Std.int((ice.brutalityTier + ice.survivalTier + ice.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                         hero.addSideKick(create);
-                        create.set_team(hero._team);
+                        create.team = hero._team;
                         create.parent = hero;
                         create.dx = 0.2 * hero.dir;
                         create.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);

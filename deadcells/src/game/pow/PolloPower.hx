@@ -51,7 +51,7 @@ class PolloPower extends Entity {
             this.baseInf = Data.item.byId.get("PolloPower");
         }
         this.jumpSound = hxd.Res.sfx.active.active_mushroom_land;
-        this.hitSound = hxd.Res.load(this.pHero.get_infos().sounds.dmg).toSound();
+        this.hitSound = hxd.Res.load(this.pHero.infos.sounds.dmg).toSound();
         this.newBombSound = hxd.Res.sfx.active.active_pollo_egg_drop;
         if (this.cd == null) {
             this.cd = new tool.Cooldown(60.0, this.onCooldownEnd);
@@ -66,7 +66,7 @@ class PolloPower extends Entity {
         this._level.viewport.shakeS(0.2, 0.2, 1.0);
         this._level.viewport.track(this, null);
         this.pHero.lockControlsS(99999.0);
-        this.pHero.spr.get_anim().stopWithStateAnims();
+        this.pHero.spr.anim.stopWithStateAnims();
         this.pHero.visible = false;
         this.pHero.hasGravity = false;
         this.pHero.heroHead.heroHasHead = false;
@@ -120,10 +120,10 @@ class PolloPower extends Entity {
             var c: SpriteClone;
             for (c2 in this.iceClones) {
                 c = c2;
-                c.e.set_visible(false);
+                c.e.visible = false;
             }
             for (c in this.pHero.iceClones) {
-                c.e.set_visible(true);
+                c.e.visible = true;
             }
         }
     }
@@ -132,7 +132,7 @@ class PolloPower extends Entity {
         super.initGfx();
         super.set_easeSpritePos(true);
         super.initSprite(Assets.gameElements, null, null, null, null, true, null, null);
-        this.spr.get_anim().registerStateAnim("chicken_run", 3, null, function(): Bool {
+        this.spr.anim.registerStateAnim("chicken_run", 3, null, function(): Bool {
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
@@ -140,7 +140,7 @@ class PolloPower extends Entity {
         var flag: Bool = this.isOnGround();
         return flag && this.dir != 0 && this.dx != 0.0;
     });
-        this.spr.get_anim().registerStateAnim("chicken_jump", 3, null, function(): Bool {
+        this.spr.anim.registerStateAnim("chicken_jump", 3, null, function(): Bool {
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
@@ -148,7 +148,7 @@ class PolloPower extends Entity {
         var flag: Bool = this.isOnGround();
         return !flag;
     });
-        this.spr.get_anim().registerStateAnim("chicken_idle", 0, 0.6, null);
+        this.spr.anim.registerStateAnim("chicken_idle", 0, 0.6, null);
         if (this.pHero == null) {
             this.pHero = this._level.game.hero;
         }
@@ -159,10 +159,10 @@ class PolloPower extends Entity {
             var c: SpriteClone;
             for (c2 in this.iceClones) {
                 c = c2;
-                c.e.set_visible(true);
+                c.e.visible = true;
             }
             for (c in this.pHero.iceClones) {
-                c.e.set_visible(false);
+                c.e.visible = false;
             }
         }
     }
@@ -219,18 +219,18 @@ class PolloPower extends Entity {
         var isDown: Bool;
         if (!pHeroController.manualLock && !pHeroController.parent.isLocked && (pHeroController.parent.exclusiveId == null || pHeroController.parent.exclusiveId == pHeroController.id) && !(Sys.time() < pHeroController.parent.suspendTimer)) {
             var parent: tool.Controller = pHeroController.parent;
-            if (!parent.padIsDown(parent.get_bindings().padA[inputBinding]) && !parent.padIsDown(parent.get_bindings().padB[inputBinding]) && !parent.padIsDown(parent.get_bindings().padC[inputBinding])) {
-                var primary: Int = parent.get_bindings().primary[inputBinding];
+            if (!parent.padIsDown(parent.bindings.padA[inputBinding]) && !parent.padIsDown(parent.bindings.padB[inputBinding]) && !parent.padIsDown(parent.bindings.padC[inputBinding])) {
+                var primary: Int = parent.bindings.primary[inputBinding];
                 var isDown2: Bool = parent.mode & tool.Controller.ENABLE_KEY == 0
                     || primary < 0 ? false : hxd.Key.isDown(primary);
                 if (!isDown2) {
-                    var secondary: Int = parent.get_bindings().secondary[inputBinding];
+                    var secondary: Int = parent.bindings.secondary[inputBinding];
                     isDown = parent.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0 ? false : hxd.Key.isDown(secondary);
                 } else {
                     isDown = true;
                 }
                 if (!isDown) {
-                    var third: Int = parent.get_bindings().third[inputBinding];
+                    var third: Int = parent.bindings.third[inputBinding];
                     var isDown3: Bool = parent.mode & tool.Controller.ENABLE_KEY == 0
                         || third < 0 ? false : hxd.Key.isDown(third);
                     isDown = isDown3;
@@ -391,13 +391,13 @@ class PolloPower extends Entity {
             value = 0.0;
         } else {
             var parent3: tool.Controller = pHeroController.parent;
-            var primary: Int = parent3.get_bindings().primary[rtAxis11_290];
+            var primary: Int = parent3.bindings.primary[rtAxis11_290];
             var isDown: Bool;
             isDown = parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary);
             var isDown2: Bool;
             if (!isDown) {
                 var secondary: Int;
-                secondary = parent3.get_bindings().secondary[rtAxis11_290];
+                secondary = parent3.bindings.secondary[rtAxis11_290];
                 isDown2 = parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0 ? false : hxd.Key.isDown(secondary);
             } else {
                 isDown2 = true;
@@ -405,21 +405,21 @@ class PolloPower extends Entity {
             var isDown3: Bool;
             if (!isDown2) {
                 var third: Int;
-                third = parent3.get_bindings().third[rtAxis11_290];
+                third = parent3.bindings.third[rtAxis11_290];
                 isDown3 = parent3.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isDown(third);
             } else {
                 isDown3 = true;
             }
-            if (!(!isDown3 && !parent3.padIsDown(parent3.get_bindings().padA[rtAxis11_290]) && !parent3.padIsDown(parent3.get_bindings().padB[rtAxis11_290])) || parent3.padIsDown(parent3.get_bindings().padC[rtAxis11_290])) {
+            if (!(!isDown3 && !parent3.padIsDown(parent3.bindings.padA[rtAxis11_290]) && !parent3.padIsDown(parent3.bindings.padB[rtAxis11_290])) || parent3.padIsDown(parent3.bindings.padC[rtAxis11_290])) {
                 value = -1.0 * n;
             } else {
                 var parent2: tool.Controller = pHeroController.parent;
-                var primary2: Int = parent2.get_bindings().primary[rtAxis13_290];
+                var primary2: Int = parent2.bindings.primary[rtAxis13_290];
                 var isDown4: Bool = parent2.mode & tool.Controller.ENABLE_KEY == 0
                     || primary2 < 0 ? false : hxd.Key.isDown(primary2);
                 var isDown5: Bool;
                 if (!isDown4) {
-                    var secondary2: Int = parent2.get_bindings().secondary[rtAxis13_290];
+                    var secondary2: Int = parent2.bindings.secondary[rtAxis13_290];
                     isDown5 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                         || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                 } else {
@@ -427,12 +427,12 @@ class PolloPower extends Entity {
                 }
                 var isDown6: Bool;
                 if (!isDown5) {
-                    var third2: Int = parent2.get_bindings().third[rtAxis13_290];
+                    var third2: Int = parent2.bindings.third[rtAxis13_290];
                     isDown6 = parent2.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isDown(third2);
                 } else {
                     isDown6 = true;
                 }
-                if (!(!isDown6 && !parent2.padIsDown(parent2.get_bindings().padA[rtAxis13_290]) && !parent2.padIsDown(parent2.get_bindings().padB[rtAxis13_290])) || parent2.padIsDown(parent2.get_bindings().padC[rtAxis13_290])) {
+                if (!(!isDown6 && !parent2.padIsDown(parent2.bindings.padA[rtAxis13_290]) && !parent2.padIsDown(parent2.bindings.padB[rtAxis13_290])) || parent2.padIsDown(parent2.bindings.padC[rtAxis13_290])) {
                     value = 1.0 * n;
                 } else {
                     if (pHeroController.parent.gc == null) {
@@ -478,32 +478,32 @@ class PolloPower extends Entity {
             value6 = 0.0;
         } else {
             var parent4: tool.Controller = pHeroController2.parent;
-            var primary3: Int = parent4.get_bindings().primary[rtAxis11_5813];
+            var primary3: Int = parent4.bindings.primary[rtAxis11_5813];
             var isDown7: Bool = parent4.mode & tool.Controller.ENABLE_KEY == 0 || primary3 < 0 ? false : hxd.Key.isDown(primary3);
             var isDown8: Bool;
             if (!isDown7) {
-                var secondary3: Int = parent4.get_bindings().secondary[rtAxis11_5813];
+                var secondary3: Int = parent4.bindings.secondary[rtAxis11_5813];
                 isDown8 = parent4.mode & tool.Controller.ENABLE_KEY == 0 || secondary3 < 0 ? false : hxd.Key.isDown(secondary3);
             } else {
                 isDown8 = true;
             }
             var isDown9: Bool;
             if (!isDown8) {
-                var third3: Int = parent4.get_bindings().third[rtAxis11_5813];
+                var third3: Int = parent4.bindings.third[rtAxis11_5813];
                 isDown9 = parent4.mode & tool.Controller.ENABLE_KEY == 0 || third3 < 0 ? false : hxd.Key.isDown(third3);
             } else {
                 isDown9 = true;
             }
-            if (!(!isDown9 && !parent4.padIsDown(parent4.get_bindings().padA[rtAxis11_5813]) && !parent4.padIsDown(parent4.get_bindings().padB[rtAxis11_5813])) || parent4.padIsDown(parent4.get_bindings().padC[rtAxis11_5813])) {
+            if (!(!isDown9 && !parent4.padIsDown(parent4.bindings.padA[rtAxis11_5813]) && !parent4.padIsDown(parent4.bindings.padB[rtAxis11_5813])) || parent4.padIsDown(parent4.bindings.padC[rtAxis11_5813])) {
                 value6 = -1.0 * n2;
             } else {
                 var parent5: tool.Controller = pHeroController2.parent;
-                var primary4: Int = parent5.get_bindings().primary[rtAxis13_5813];
+                var primary4: Int = parent5.bindings.primary[rtAxis13_5813];
                 var isDown10: Bool = parent5.mode & tool.Controller.ENABLE_KEY == 0
                     || primary4 < 0 ? false : hxd.Key.isDown(primary4);
                 var isDown11: Bool;
                 if (!isDown10) {
-                    var secondary4: Int = parent5.get_bindings().secondary[rtAxis13_5813];
+                    var secondary4: Int = parent5.bindings.secondary[rtAxis13_5813];
                     isDown11 = parent5.mode & tool.Controller.ENABLE_KEY == 0
                         || secondary4 < 0 ? false : hxd.Key.isDown(secondary4);
                 } else {
@@ -511,12 +511,12 @@ class PolloPower extends Entity {
                 }
                 var isDown12: Bool;
                 if (!isDown11) {
-                    var third4: Int = parent5.get_bindings().third[rtAxis13_5813];
+                    var third4: Int = parent5.bindings.third[rtAxis13_5813];
                     isDown12 = parent5.mode & tool.Controller.ENABLE_KEY == 0 || third4 < 0 ? false : hxd.Key.isDown(third4);
                 } else {
                     isDown12 = true;
                 }
-                if (!(!isDown12 && !parent5.padIsDown(parent5.get_bindings().padA[rtAxis13_5813]) && !parent5.padIsDown(parent5.get_bindings().padB[rtAxis13_5813])) || parent5.padIsDown(parent5.get_bindings().padC[rtAxis13_5813])) {
+                if (!(!isDown12 && !parent5.padIsDown(parent5.bindings.padA[rtAxis13_5813]) && !parent5.padIsDown(parent5.bindings.padB[rtAxis13_5813])) || parent5.padIsDown(parent5.bindings.padC[rtAxis13_5813])) {
                     value6 = 1.0 * n2;
                 } else {
                     if (pHeroController2.parent.gc == null) {
@@ -563,33 +563,33 @@ class PolloPower extends Entity {
             value11 = 0.0;
         } else {
             var parent6: tool.Controller = pHeroController3.parent;
-            var primary5: Int = parent6.get_bindings().primary[rtAxis11_11467];
+            var primary5: Int = parent6.bindings.primary[rtAxis11_11467];
             var isDown13: Bool = parent6.mode & tool.Controller.ENABLE_KEY == 0
                 || primary5 < 0 ? false : hxd.Key.isDown(primary5);
             var isDown14: Bool;
             if (!isDown13) {
-                var secondary5: Int = parent6.get_bindings().secondary[rtAxis11_11467];
+                var secondary5: Int = parent6.bindings.secondary[rtAxis11_11467];
                 isDown14 = parent6.mode & tool.Controller.ENABLE_KEY == 0 || secondary5 < 0 ? false : hxd.Key.isDown(secondary5);
             } else {
                 isDown14 = true;
             }
             var isDown15: Bool;
             if (!isDown14) {
-                var third5: Int = parent6.get_bindings().third[rtAxis11_11467];
+                var third5: Int = parent6.bindings.third[rtAxis11_11467];
                 isDown15 = parent6.mode & tool.Controller.ENABLE_KEY == 0 || third5 < 0 ? false : hxd.Key.isDown(third5);
             } else {
                 isDown15 = true;
             }
-            if (!(!isDown15 && !parent6.padIsDown(parent6.get_bindings().padA[rtAxis11_11467]) && !parent6.padIsDown(parent6.get_bindings().padB[rtAxis11_11467])) || parent6.padIsDown(parent6.get_bindings().padC[rtAxis11_11467])) {
+            if (!(!isDown15 && !parent6.padIsDown(parent6.bindings.padA[rtAxis11_11467]) && !parent6.padIsDown(parent6.bindings.padB[rtAxis11_11467])) || parent6.padIsDown(parent6.bindings.padC[rtAxis11_11467])) {
                 value11 = -1.0 * n3;
             } else {
                 var parent7: tool.Controller = pHeroController3.parent;
-                var primary6: Int = parent7.get_bindings().primary[rtAxis13_11467];
+                var primary6: Int = parent7.bindings.primary[rtAxis13_11467];
                 var isDown16: Bool = parent7.mode & tool.Controller.ENABLE_KEY == 0
                     || primary6 < 0 ? false : hxd.Key.isDown(primary6);
                 var isDown17: Bool;
                 if (!isDown16) {
-                    var secondary6: Int = parent7.get_bindings().secondary[rtAxis13_11467];
+                    var secondary6: Int = parent7.bindings.secondary[rtAxis13_11467];
                     isDown17 = parent7.mode & tool.Controller.ENABLE_KEY == 0
                         || secondary6 < 0 ? false : hxd.Key.isDown(secondary6);
                 } else {
@@ -597,12 +597,12 @@ class PolloPower extends Entity {
                 }
                 var isDown18: Bool;
                 if (!isDown17) {
-                    var third6: Int = parent7.get_bindings().third[rtAxis13_11467];
+                    var third6: Int = parent7.bindings.third[rtAxis13_11467];
                     isDown18 = parent7.mode & tool.Controller.ENABLE_KEY == 0 || third6 < 0 ? false : hxd.Key.isDown(third6);
                 } else {
                     isDown18 = true;
                 }
-                if (!(!isDown18 && !parent7.padIsDown(parent7.get_bindings().padA[rtAxis13_11467]) && !parent7.padIsDown(parent7.get_bindings().padB[rtAxis13_11467])) || parent7.padIsDown(parent7.get_bindings().padC[rtAxis13_11467])) {
+                if (!(!isDown18 && !parent7.padIsDown(parent7.bindings.padA[rtAxis13_11467]) && !parent7.padIsDown(parent7.bindings.padB[rtAxis13_11467])) || parent7.padIsDown(parent7.bindings.padC[rtAxis13_11467])) {
                     value11 = 1.0 * n3;
                 } else {
                     if (pHeroController3.parent.gc == null) {

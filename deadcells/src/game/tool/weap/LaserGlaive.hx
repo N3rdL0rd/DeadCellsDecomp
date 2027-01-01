@@ -15,7 +15,7 @@ class LaserGlaive extends tool.Weapon {
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.animId != null) {
-            var play: AnimManager = this.owner.spr.get_anim().play(cinf.animId, null, null);
+            var play: AnimManager = this.owner.spr.anim.play(cinf.animId, null, null);
             var cinfAnimSpd3: Float;
             if (cinf.animSpd != null) {
                 var cinfAnimSpd: Float = cast(cinf.animSpd, Float);
@@ -69,15 +69,15 @@ class LaserGlaive extends tool.Weapon {
                 var n: Int = (value2 > 0.0 ? 1 : -1);
                 var value3: Float = 0.5 + (owner2.dx + owner2.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
                 var absDiff: Float;
-                if (owner2.get_pf() == null) {
+                if (owner2.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
-                        left = owner2.get_pf().left;
+                        left = owner2.pf.left;
                     } else {
-                        var pf: Platform = owner2.get_pf();
+                        var pf: Platform = owner2.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = ownerCellX - left;

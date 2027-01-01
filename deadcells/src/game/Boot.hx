@@ -130,7 +130,7 @@ class Boot extends hxd.App {
             pak.loadPak(str6);
             i++;
         }
-        var loader: hxd.res.Loader = hxd.Res.set_loader(new hxd.res.Loader(pak));
+        var loader: hxd.res.Loader = hxd.Res.loader = new hxd.res.Loader(pak);
         var rootPak: hxd.fmt.pak.FileSystem = (cast loader.fs : hxd.fmt.pak.FileSystem);
         new tool.mod.ModManager(rootPak);
         Sys.println("done.");
@@ -148,7 +148,7 @@ class Boot extends hxd.App {
         Boot.initRes();
         Boot.initXboxGdk();
         tool.ErrorHandler.init();
-        hxd.System.set_allowTimeout(true);
+        hxd.System.allowTimeout = true;
         var args: Array<String> = Sys.args();
         var hasCustomArg: Bool = false;
         for (arg in args) {
@@ -167,7 +167,7 @@ class Boot extends hxd.App {
                 hl.UI.closeConsole();
             }
             new Boot();
-            hxd.System.set_allowTimeout(false);
+            hxd.System.allowTimeout = false;
             return;
         }
         new tool.WorkshopManager();
@@ -179,7 +179,7 @@ class Boot extends hxd.App {
         this.initConsoles();
         this.initSound();
         hxd.Window.getInstance().onClose = this.onExit;
-        hxd.Window.getInstance().window.set_title("Dead Cells");
+        hxd.Window.getInstance().window.title = "Dead Cells";
         Boot.ME = this;
         this.controller = new tool.Controller(this.s2d);
         this.controller.onPadDisabled = this.onPadDisabled;
@@ -314,7 +314,7 @@ class Boot extends hxd.App {
             this.controller.unlock();
         }
         if (hxd.Key.isPressed(122)) {
-            this.engine.set_fullScreen(!this.engine.fullScreen);
+            this.engine.fullScreen = !this.engine.fullScreen;
             Main.ME.options.displayMode = (this.engine.fullScreen ? 2 : 0);
         }
         var mult: Int = 1;

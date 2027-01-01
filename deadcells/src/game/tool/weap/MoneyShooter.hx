@@ -16,20 +16,22 @@ class MoneyShooter extends tool.Weapon {
         super(o, i);
     }
 
+    public var minGold(get, never): Null<Int>;
     public function get_minGold(): Null<Int> {
         return this.itemInf.props.count;
     }
 
+    public var heroGold(get, never): Int;
     public function get_heroGold(): Int {
         return this.owner._level.game.data.money;
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this.hasEnoughGold && this.get_heroGold() > cast(this.get_minGold(), Int)) {
+        if (!this.hasEnoughGold && this.heroGold > cast(this.minGold, Int)) {
             this.hasEnoughGold = true;
             super.setCritFeedback(cast 99999);
-        } else if (this.hasEnoughGold && this.get_heroGold() < cast(this.get_minGold(), Int)) {
+        } else if (this.hasEnoughGold && this.heroGold < cast(this.minGold, Int)) {
             this.hasEnoughGold = false;
             super.stopCritFeedback();
         }
@@ -52,13 +54,13 @@ class MoneyShooter extends tool.Weapon {
     }
 
     public override function onExecute(): Bool {
-        if (this.get_heroGold() < cast(this.get_minGold(), Int)) {
+        if (this.heroGold < cast(this.minGold, Int)) {
             return false;
         }
         super.onExecute();
-        this.owner.substractMoney(cast(this.get_minGold(), Int));
+        this.owner.substractMoney(cast(this.minGold, Int));
         var owner2: en.Hero = this.owner;
-        var minGold: Int = cast(this.get_minGold(), Int);
+        var minGold: Int = cast(this.minGold, Int);
         owner2.popText(Lang.t.get("-::n:: {iconCoin@img}", { _n: minGold }), 16744448);
         this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
         var owner3: en.Hero = this.owner;
@@ -67,15 +69,15 @@ class MoneyShooter extends tool.Weapon {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner3.dx + owner3.bdx + (value < 0.0 ? -value : value)) * 5.0;
             var absDiff: Float;
-            if (owner3.get_pf() == null) {
+            if (owner3.pf == null) {
                 absDiff = 0.0;
             } else {
                 var ownerCellX: Float = owner3.cx + owner3.xr;
                 var left: Int;
                 if (n == -1) {
-                    left = owner3.get_pf().left;
+                    left = owner3.pf.left;
                 } else {
-                    var pf: Platform = owner3.get_pf();
+                    var pf: Platform = owner3.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = ownerCellX - left;
@@ -112,8 +114,8 @@ class MoneyShooter extends tool.Weapon {
         }
     };
         }
-        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, b.getTailColor());
-        FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), b.getTailColor(), 48.0, 0.8, null, null);
+        this.owner._level.fx.shoot(super.get_shootX(), this.shootY, ang, b.getTailColor());
+        FlashLight.create(this.owner._level, super.get_shootX(), this.shootY, b.getTailColor(), 48.0, 0.8, null, null);
         return false;
     }
 }

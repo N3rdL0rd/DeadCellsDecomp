@@ -490,7 +490,7 @@ class UpgradeShrine extends en.Interactive {
     public function breakIt(): Void {
         this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_scroll_breakglass, null, null, null);
         this._level.fx.brokenGlass(this.getFootX(), this.getCenterY());
-        this.icon.set_visible(false);
+        this.icon.visible = false;
         if (HUD.ME != null && HUD.ME.minimap != null) {
             HUD.ME.minimap.stopTracking(this);
         }
@@ -562,7 +562,7 @@ class UpgradeShrine extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.icon != null) {
-            this.icon.set_visible(this.item != null && this.isOnScreen && this.visible);
+            this.icon.visible = this.item != null && this.isOnScreen && this.visible;
         }
     }
 

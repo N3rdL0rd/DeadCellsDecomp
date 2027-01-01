@@ -153,7 +153,7 @@ class GreenhouseFountainBig extends en.Deco {
         wCont.y = posY;
         this._level.scroller.addChildAt(w.cont, Const.DP_ROOM_BACK_DECO);
         tileWater.setSize(tileWater.width, Math.ceil(w.hei));
-        w.water.set_tileWrap(true);
+        w.water.tileWrap = true;
         var wWater: h2d.Bitmap = w.water;
         wWater.scaleX = w.wid / tileWater.width;
         var alpha: Float = 0.5 + Math.random() * 0.19999999999999996;
@@ -166,8 +166,8 @@ class GreenhouseFountainBig extends en.Deco {
         waterColor.z = (color2 & 255) / 255.0;
         waterColor.w = (color2 >>> 24) / 255.0;
         this._level.lDisp.applyLayerConf(w.water, "MainBackProps", true);
-        w.spec.get_anim().play("flatWaterSpec").loop(null);
-        w.spec.get_anim().genSpeed = 0.2;
+        w.spec.anim.play("flatWaterSpec").loop(null);
+        w.spec.anim.genSpeed = 0.2;
         var wSpec2: libs.heaps.slib.HSprite = w.spec;
         wSpec2.x = w.cont.x + w.wid / 2.0;
         wSpec2.y = w.cont.y;
@@ -225,13 +225,13 @@ class GreenhouseFountainBig extends en.Deco {
         super.onOutOfGameChange();
         for (w in this.waterfalls) {
             if (w.spec != null) {
-                w.spec.set_visible(!this.isOutOfGame && this.visible);
+                w.spec.visible = !this.isOutOfGame && this.visible;
             }
             if (w.water != null) {
-                w.water.set_visible(!this.isOutOfGame && this.visible);
+                w.water.visible = !this.isOutOfGame && this.visible;
             }
             if (w.cont != null) {
-                w.cont.set_visible(!this.isOutOfGame && this.visible);
+                w.cont.visible = !this.isOutOfGame && this.visible;
             }
         }
     }

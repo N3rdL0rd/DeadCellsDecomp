@@ -54,7 +54,7 @@ class CGWidget extends h2d.Flow {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
         }
         var value: Float = cast(v02, Float) * 0.01;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         super.set_paddingLeft(Std.int(value * customStageWidth * 1.5));
         super.set_verticalAlign(h2d.Flow.FlowAlign.Top);
         super.set_enableInteractive(true);
@@ -74,13 +74,13 @@ class CGWidget extends h2d.Flow {
             var indexOf: Int = cg.widgets.indexOf(this, null);
             cg.select(indexOf, true);
             var curY: Float = cg.mask.globalToLocal(this.localToGlobal(null)).y;
-            var value5: Float = curY + this.get_outerHeight();
+            var value5: Float = curY + this.outerHeight;
             var maskHeight: Float = cg.mask.height;
             if (maskHeight < value5) {
                 mainFlow2 = cg.mainFlow;
-                value2 = cg.mainFlow.globalToLocal(this.localToGlobal(null)).y + this.get_outerHeight() - cg.mask.height;
+                value2 = cg.mainFlow.globalToLocal(this.localToGlobal(null)).y + this.outerHeight - cg.mask.height;
                 value3 = (this.isItem ? 10.0 : 5.0);
-                value4 = value2 + Std.int(cg.get_pixelScale() * value3);
+                value4 = value2 + Std.int(cg.pixelScale * value3);
                 mainFlow2.y = -value4;
             } else {
                 if (curY < 0.0) {
@@ -131,7 +131,7 @@ class CGWidget extends h2d.Flow {
             hSprite.smooth = zzSmooth;
         }
         this.achiev = hSprite;
-        super.getProperties(this.achiev).set_isAbsolute(true);
+        super.getProperties(this.achiev).isAbsolute = true;
         this.reflow();
     }
 
@@ -153,7 +153,7 @@ class CGWidget extends h2d.Flow {
         }
         if (this.interactive != null) {
             var cg2: Pkg_libs_Cooldown_CustomGame = this.cg;
-            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
             this.interactive.width = customStageWidth;
         }
     }
@@ -275,7 +275,7 @@ class CustomGame extends Process {
         this.root.addChildAt(this.mask, 2);
         this.mainFlow = new h2d.Flow(null);
         this.mask.addChildAt(this.mainFlow, 1);
-        this.mainFlow.set_isVertical(true);
+        this.mainFlow.isVertical = true;
         this.inter = new h2d.Interactive(this.mask.width, this.mask.height, this.mask, null);
         this.inter.propagateEvents = true;
         this.inter.onWheel = function(e: hxd.Event) {
@@ -291,28 +291,28 @@ class CustomGame extends Process {
         }
         if (e.wheelDelta < 0.0) {
             var arg0MainFlow: h2d.Flow = this.mainFlow;
-            var value2: Float = this.get_pixelScale() * 30.0;
+            var value2: Float = this.pixelScale * 30.0;
             var y2: Float = arg0MainFlow.y + Std.int(value2);
             arg0MainFlow.y = y2;
         } else {
             if (e.wheelDelta > 0.0) {
                 arg0MainFlow2 = this.mainFlow;
-                value = this.get_pixelScale() * 30.0;
+                value = this.pixelScale * 30.0;
                 y = arg0MainFlow2.y - Std.int(value);
                 arg0MainFlow2.y = y;
             }
         }
         var mainFlowY: Float = this.mainFlow.y;
-        if (Std.int(this.get_pixelScale() * 5.0) < mainFlowY) {
+        if (Std.int(this.pixelScale * 5.0) < mainFlowY) {
             var arg0MainFlow3: h2d.Flow = this.mainFlow;
-            var y3: Int = Std.int(this.get_pixelScale() * 5.0);
+            var y3: Int = Std.int(this.pixelScale * 5.0);
             arg0MainFlow3.y = y3;
         }
         var mainFlowY2: Float = this.mainFlow.y;
-        if (mainFlowY2 < this.mask.height - this.mainFlow.get_outerHeight() - Std.int(this.get_pixelScale() * 5.0)) {
+        if (mainFlowY2 < this.mask.height - this.mainFlow.outerHeight - Std.int(this.pixelScale * 5.0)) {
             var arg0MainFlow4: h2d.Flow = this.mainFlow;
-            var n: Int = this.mask.height - this.mainFlow.get_outerHeight();
-            var n2: Int = Std.int(this.get_pixelScale() * 5.0);
+            var n: Int = this.mask.height - this.mainFlow.outerHeight;
+            var n2: Int = Std.int(this.pixelScale * 5.0);
             arg0MainFlow4.y = n - n2;
         }
         this.select(this.curWidgetId, true);
@@ -340,8 +340,8 @@ class CustomGame extends Process {
     public function setAchievWarning(): Void {
         if (this.achievWarning == null) {
             this.achievWarning = new Text(null, null, null);
-            this.achievWarning.set_textAlign(h2d.Text.Align.Right);
-            this.achievWarning.set_textColor(16711680);
+            this.achievWarning.textAlign = h2d.Text.Align.Right;
+            this.achievWarning.textColor = 16711680;
             this.root.addChildAt(this.achievWarning, 5);
         }
         var t: String = Lang.t._("Les modifications suivantes désactiveront l'obtention de hauts faits :");
@@ -407,12 +407,12 @@ class CustomGame extends Process {
         if (this.cgData.hasGPModsEnabled()) {
             t = (t : LocaleString).add(Lang.t.untranslated("\n" + Lang.t._("Présence de modificateur gameplay") + " - "));
         }
-        this.achievWarning.set_text(t);
-        this.achievWarning.set_visible(!this.cgData.allowAchievements(this.user) && this.curPage == CGPage.CGMain);
+        this.achievWarning.text = t;
+        this.achievWarning.visible = !this.cgData.allowAchievements(this.user) && this.curPage == CGPage.CGMain;
         var achievWarning: Text = this.achievWarning;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var x: Float = customStageWidth - Std.int(this.get_pixelScale() * 10.0);
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var x: Float = customStageWidth - Std.int(this.pixelScale * 10.0);
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var bg2: BG = this.bg;
         var str2: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v02: Null<Float> = Data.gui.byId.get(str2).v0;
@@ -420,9 +420,9 @@ class CustomGame extends Process {
             throw "Castle - GUI : there is no float value for " + str2;
         }
         var process: Process = bg2.process;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var value: Float = this.get_pixelScale() * 10.0;
-        var y: Float = customStageHeight - cast(v02, Float) * 0.01 * customStageHeight2 - Std.int(value) - this.achievWarning.get_textHeight();
+        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var value: Float = this.pixelScale * 10.0;
+        var y: Float = customStageHeight - cast(v02, Float) * 0.01 * customStageHeight2 - Std.int(value) - this.achievWarning.textHeight;
         achievWarning.x = x;
         achievWarning.y = y;
     }
@@ -878,7 +878,7 @@ class CustomGame extends Process {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey;
                             }
                             var value2: Float = cast(v02, Float) * 0.01;
-                            var padding = value2 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                            var padding = value2 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 1.5; cgw.paddingLeft = Std.int(padding); }
                     }
                     {                 var text: String = Lang.t._("Timer par défaut");
                         var text2: String = Lang.t._("Le timer s'arrêtera dans les salles spéciales et quand les interfaces sont ouvertes.");
@@ -970,7 +970,7 @@ class CustomGame extends Process {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey2;
                             }
                             var value3: Float = cast(v03, Float) * 0.01;
-                            var padding = value3 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                            var padding = value3 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 1.5; cgw.paddingLeft = Std.int(padding); }
                     }
                     { var from=1; var last=4; while(from<last) { var i=from++;
                             if (this.user.itemMeta.f_getUnlockedLootRatio(i) > 0.0) {
@@ -1030,7 +1030,7 @@ class CustomGame extends Process {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey3;
                             }
                             var value6: Float = cast(v04, Float) * 0.01;
-                            var padding = value6 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                            var padding = value6 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 1.5; cgw.paddingLeft = Std.int(padding); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(0) }), function(): Void {
                         });
                             var v05: Null<Float>;
@@ -1040,7 +1040,7 @@ class CustomGame extends Process {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey4;
                             }
                             var value7: Float = cast(v05, Float) * 0.01;
-                            var padding = value7 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                            var padding = value7 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 1.5; cgw.paddingLeft = Std.int(padding); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(0) }), function(): Void {
                         });
                             var v06: Null<Float>;
@@ -1050,7 +1050,7 @@ class CustomGame extends Process {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey5;
                             }
                             var value8: Float = cast(v06, Float) * 0.01;
-                            var padding = value8 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                            var padding = value8 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 1.5; cgw.paddingLeft = Std.int(padding); }
                     }
                     if (this.user.br_numGot() >= 2) {
                         var text: String = Lang.t._("Curses left you at 1hp instead of killing you");
@@ -1098,7 +1098,7 @@ class CustomGame extends Process {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey6;
                             }
                             var value9: Float = cast(v07, Float) * 0.01;
-                            var padding = value9 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                            var padding = value9 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 1.5; cgw.paddingLeft = Std.int(padding); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(1) }), function(): Void {
                         });
                             var v08: Null<Float>;
@@ -1108,7 +1108,7 @@ class CustomGame extends Process {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey7;
                             }
                             var value10: Float = cast(v08, Float) * 0.01;
-                            var padding = value10 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                            var padding = value10 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 1.5; cgw.paddingLeft = Std.int(padding); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(1) }), function(): Void {
                         });
                             var v09: Null<Float>;
@@ -1118,7 +1118,7 @@ class CustomGame extends Process {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey8;
                             }
                             var value11: Float = cast(v09, Float) * 0.01;
-                            var padding = value11 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                            var padding = value11 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 1.5; cgw.paddingLeft = Std.int(padding); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(1) }), function(): Void {
                         });
                             var v010: Null<Float>;
@@ -1128,7 +1128,7 @@ class CustomGame extends Process {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey9;
                             }
                             var value12: Float = cast(v010, Float) * 0.01;
-                            var padding = value12 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                            var padding = value12 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 1.5; cgw.paddingLeft = Std.int(padding); }
                     }
                     if (this.user.br_numGot() >= 3) {
                         var text: String = Lang.t._("Désactiver les Modificateurs");
@@ -1165,7 +1165,7 @@ class CustomGame extends Process {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey10;
                             }
                             var value13: Float = cast(v011, Float) * 0.01;
-                            var padding = value13 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                            var padding = value13 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 1.5; cgw.paddingLeft = Std.int(padding); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(2) }), function(): Void {
                         });
                             var v012: Null<Float>;
@@ -1175,7 +1175,7 @@ class CustomGame extends Process {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey11;
                             }
                             var value14: Float = cast(v012, Float) * 0.01;
-                            var padding = value14 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                            var padding = value14 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 1.5; cgw.paddingLeft = Std.int(padding); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(2) }), function(): Void {
                         });
                             var v013: Null<Float>;
@@ -1185,7 +1185,7 @@ class CustomGame extends Process {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                             }
                             var value15: Float = cast(v013, Float) * 0.01;
-                            var padding = value15 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                            var padding = value15 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 1.5; cgw.paddingLeft = Std.int(padding); }
                     }
                     this.createSimpleText(null, Lang.t._("Modificateurs de l'Infection"));
                     var label: String = Lang.t.get("Enable malaise", null);
@@ -1323,23 +1323,23 @@ class CustomGame extends Process {
         this.widgets.push(cgw);
         if (pr != null) {
             var bmp: HSprite = Assets.ui.h_get((this.cgData.getPreset() == pr ? "radioButtonOn" : "radioButtonOff"), cgw);
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             bmp.scaleX = pixelScale;
             bmp.scaleY = pixelScale;
         }
         var subFlow: h2d.Flow = new h2d.Flow(cgw);
-        subFlow.set_isVertical(true);
-        subFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
+        subFlow.isVertical = true;
+        subFlow.verticalSpacing = Std.int(this.pixelScale * 5.0);
         if (pr == null) {
-            subFlow.set_paddingLeft(Std.int(this.get_pixelScale() * 24.0));
+            subFlow.paddingLeft = Std.int(this.pixelScale * 24.0);
         }
         var text: Text = Assets.makeText(str, null, true, subFlow);
-        text.set_textColor(16777215);
+        text.textColor = 16777215;
         var subText: Text = Assets.makeText(subStr, null, false, subFlow);
-        subText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        text.maxWidthWanted = Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.6);
+        subText.textColor = cast(Text.COLORS.get("ST"), Int);
+        text.maxWidthWanted = Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 0.6);
         text.onResize();
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         subText.maxWidthWanted = Std.int(customStageWidth * 0.6);
         subText.onResize();
         cgw.onValidate = () -> {
@@ -1356,19 +1356,19 @@ class CustomGame extends Process {
                     var isPressed: Bool;
                     if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                         var parent2: tool.Controller = controller2.parent;
-                        if (!parent2.padIsPressed(parent2.get_bindings().padA[rtInputAction146]) && !parent2.padIsPressed(parent2.get_bindings().padB[rtInputAction146]) && !parent2.padIsPressed(parent2.get_bindings().padC[rtInputAction146])) {
-                            var primary: Int = parent2.get_bindings().primary[rtInputAction146];
+                        if (!parent2.padIsPressed(parent2.bindings.padA[rtInputAction146]) && !parent2.padIsPressed(parent2.bindings.padB[rtInputAction146]) && !parent2.padIsPressed(parent2.bindings.padC[rtInputAction146])) {
+                            var primary: Int = parent2.bindings.primary[rtInputAction146];
                             var isPressed2: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isPressed(primary));
                             var isPressed3: Bool;
                             if (!isPressed2) {
-                                var customStageWidth: Int = parent2.get_bindings().secondary[rtInputAction146];
+                                var customStageWidth: Int = parent2.bindings.secondary[rtInputAction146];
                                 isPressed3 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                                     || customStageWidth < 0 ? false : hxd.Key.isPressed(customStageWidth);
                             } else {
                                 isPressed3 = true;
                             }
                             if (!isPressed3) {
-                                var third: Int = parent2.get_bindings().third[rtInputAction146];
+                                var third: Int = parent2.bindings.third[rtInputAction146];
                                 isPressed = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third));
                             } else {
                                 isPressed = true;
@@ -1391,19 +1391,19 @@ class CustomGame extends Process {
                         var isPressed4: Bool;
                         if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                             var parent3: tool.Controller = controller3.parent;
-                            if (!parent3.padIsPressed(parent3.get_bindings().padA[rtInputAction2640]) && !parent3.padIsPressed(parent3.get_bindings().padB[rtInputAction2640]) && !parent3.padIsPressed(parent3.get_bindings().padC[rtInputAction2640])) {
-                                var primary2: Int = parent3.get_bindings().primary[rtInputAction2640];
+                            if (!parent3.padIsPressed(parent3.bindings.padA[rtInputAction2640]) && !parent3.padIsPressed(parent3.bindings.padB[rtInputAction2640]) && !parent3.padIsPressed(parent3.bindings.padC[rtInputAction2640])) {
+                                var primary2: Int = parent3.bindings.primary[rtInputAction2640];
                                 var isPressed5: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isPressed(primary2));
                                 var isPressed6: Bool;
                                 if (!isPressed5) {
-                                    var secondary: Int = parent3.get_bindings().secondary[rtInputAction2640];
+                                    var secondary: Int = parent3.bindings.secondary[rtInputAction2640];
                                     isPressed6 = parent3.mode & tool.Controller.ENABLE_KEY == 0
                                         || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                                 } else {
                                     isPressed6 = true;
                                 }
                                 if (!isPressed6) {
-                                    var third2: Int = parent3.get_bindings().third[rtInputAction2640];
+                                    var third2: Int = parent3.bindings.third[rtInputAction2640];
                                     isPressed4 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isPressed(third2));
                                 } else {
                                     isPressed4 = true;
@@ -1434,31 +1434,31 @@ class CustomGame extends Process {
 
     public function createSimpleText(bTile: h2d.Tile, str: String, textColor: Int = -1): Text {
         var flow: h2d.Flow = new h2d.Flow(this.mainFlow);
-        flow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
-        flow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        flow.horizontalSpacing = Std.int(this.pixelScale * 5.0);
+        flow.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var v02: Null<Float> = Data.gui.byId.get("op_paddingLeftMain").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
         }
         var value: Float = cast(v02, Float) * 0.01;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var customStageWidth2: Float = customStageWidth;
         var paddingLeft: Int = Std.int(value * customStageWidth2);
         this.mainFlow.getProperties(flow).paddingLeft = paddingLeft;
         if (bTile != null) {
             var bmp: h2d.Bitmap = new h2d.Bitmap(bTile, flow);
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             bmp.scaleX = pixelScale;
             bmp.scaleY = pixelScale;
         }
         var text: Text = new Text(flow, true, null);
-        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         text.maxWidthWanted = Std.int(customStageWidth3 * 0.75);
         text.onResize();
         if (textColor != -1) {
-            text.set_textColor(textColor);
+            text.textColor = textColor;
         }
-        text.set_text(str);
+        text.text = str;
         return text;
     }
 
@@ -1469,20 +1469,20 @@ class CustomGame extends Process {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
         }
         var value: Float = cast(v02, Float) * 0.01;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        cgw.set_paddingLeft(Std.int(value * customStageWidth));
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        cgw.paddingLeft = Std.int(value * customStageWidth);
         var subFlow: h2d.Flow = new h2d.Flow(cgw);
-        subFlow.set_isVertical(true);
-        subFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
-        subFlow.set_paddingLeft(Std.int(this.get_pixelScale() * 24.0));
+        subFlow.isVertical = true;
+        subFlow.verticalSpacing = Std.int(this.pixelScale * 5.0);
+        subFlow.paddingLeft = Std.int(this.pixelScale * 24.0);
         var text: Text = Assets.makeText(str, null, true, subFlow);
-        text.set_textColor((cgw.isEnable ? 16777215 : 7829367));
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        text.textColor = (cgw.isEnable ? 16777215 : 7829367);
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         text.maxWidthWanted = Std.int(customStageWidth2 * 0.75);
         text.onResize();
         if (subStr != null) {
             var st: Text = Assets.makeText(subStr, Text.COLORS.get("ST"), false, subFlow);
-            var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
             st.maxWidthWanted = Std.int(customStageWidth3 * 0.75);
             st.onResize();
         }
@@ -1496,46 +1496,46 @@ class CustomGame extends Process {
         tiles.unshift(Assets.gameElements.getTile("forbidden"));
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, isEnable, this.mainFlow);
         cgw.isSlider = true;
-        cgw.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        cgw.set_minHeight(Std.int(this.get_pixelScale() * 24.0));
+        cgw.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        cgw.minHeight = Std.int(this.pixelScale * 24.0);
         this.widgets.push(cgw);
         var hSprite: HSprite = Assets.ui.h_get((isEnable ? "checkOn" : "checkOff"), cgw);
         var bmp: HSprite = hSprite;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
         var text: Text = Assets.makeText(str, null, true, cgw);
-        var minWidth: Int = Std.int(this.get_pixelScale() * 200.0);
+        var minWidth: Int = Std.int(this.pixelScale * 200.0);
         cgw.getProperties(text).minWidth = minWidth;
-        cgw.addSpacing(Std.int(this.get_pixelScale() * 20.0));
+        cgw.addSpacing(Std.int(this.pixelScale * 20.0));
         var iconFlow: h2d.Flow = new h2d.Flow(cgw);
-        iconFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
-        iconFlow.set_minWidth(Std.int(this.get_pixelScale() * 24.0) * 6);
-        cgw.addSpacing(Std.int(this.get_pixelScale() * 20.0));
+        iconFlow.verticalAlign = h2d.Flow.FlowAlign.Top;
+        iconFlow.minWidth = Std.int(this.pixelScale * 24.0) * 6;
+        cgw.addSpacing(Std.int(this.pixelScale * 20.0));
         var hSprite2: HSprite = Assets.ui.h_get("arrowLight", 0.5, 0.5);
         var leftArrow: HSprite = hSprite2;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         leftArrow.scaleX = pixelScale2;
         leftArrow.scaleY = pixelScale2;
         iconFlow.addChild(leftArrow);
-        iconFlow.getProperties(leftArrow).set_isAbsolute(true);
-        leftArrow.set_visible(false);
+        iconFlow.getProperties(leftArrow).isAbsolute = true;
+        leftArrow.visible = false;
         var hSprite3: HSprite = Assets.ui.h_get("arrowLight", 0.5, 0.5);
         var rightArrow: HSprite = hSprite3;
         rightArrow.rotation = Math.PI;
-        var pixelScale3: Float = this.get_pixelScale();
+        var pixelScale3: Float = this.pixelScale;
         rightArrow.scaleX = pixelScale3;
         rightArrow.scaleY = pixelScale3;
         iconFlow.addChild(rightArrow);
-        iconFlow.getProperties(rightArrow).set_isAbsolute(true);
-        rightArrow.set_visible(false);
+        iconFlow.getProperties(rightArrow).isAbsolute = true;
+        rightArrow.visible = false;
         var curNum: Int = value;
         var nums: Array<h2d.Bitmap> = ([] : Array<h2d.Bitmap>);
-        iconFlow.set_visible(isEnable);
-        text.set_textColor((cgw.isEnable ? 16777215 : 7829367));
+        iconFlow.visible = isEnable;
+        text.textColor = (cgw.isEnable ? 16777215 : 7829367);
         for (i in 0...tiles.length) {
             var bmp: h2d.Bitmap = new h2d.Bitmap(tiles[i], iconFlow);
-            var pixelScale4: Float = this.get_pixelScale();
+            var pixelScale4: Float = this.pixelScale;
             bmp.scaleX = pixelScale4;
             bmp.scaleY = pixelScale4;
             nums.push(bmp);
@@ -1565,7 +1565,7 @@ class CustomGame extends Process {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
             };
             if (i == 0) {
-                iconFlow.addSpacing(Std.int(this.get_pixelScale() * 10.0));
+                iconFlow.addSpacing(Std.int(this.pixelScale * 10.0));
             }
         }
         iconFlow.reflow();
@@ -1578,10 +1578,10 @@ class CustomGame extends Process {
             }
             if (userMetaValue < i && i > 0) {
                 var statusIcon: HSprite = Assets.ui.h_get("locked", iconFlow);
-                var pixelScale5: Float = this.get_pixelScale();
+                var pixelScale5: Float = this.pixelScale;
                 statusIcon.scaleX = pixelScale5;
                 statusIcon.scaleY = pixelScale5;
-                iconFlow.getProperties(statusIcon).set_isAbsolute(true);
+                iconFlow.getProperties(statusIcon).isAbsolute = true;
                 var x2: Float = nums[i].x;
                 var y2: Float = nums[i].y;
                 statusIcon.x = x2;
@@ -1653,15 +1653,15 @@ class CustomGame extends Process {
                 bmp.setEmptyTexture();
             }
         }
-        iconFlow.set_visible(cgw.isEnable);
-        var visible: Bool = rightArrow.set_visible(cgw.isEnable);
-        leftArrow.set_visible(visible);
+        iconFlow.visible = cgw.isEnable;
+        var visible: Bool = rightArrow.visible = cgw.isEnable;
+        leftArrow.visible = visible;
         if (!cgw.isEnable) {
             onUpdateValue(-1);
         } else {
             onUpdateValue(curNum);
         }
-        text.set_textColor((cgw.isEnable ? 16777215 : 7829367));
+        text.textColor = (cgw.isEnable ? 16777215 : 7829367);
         this.updatePreset();
         return;
     };
@@ -1714,21 +1714,21 @@ class CustomGame extends Process {
                 nums[i].alpha = (curNum >= i ? 1.0 : 0.25);
             }
         }
-        var n: Int = Std.int(this.get_pixelScale() * 18.0);
+        var n: Int = Std.int(this.pixelScale * 18.0);
         var value2: Float = Math.cos(this.ftime / 10.0);
         var x: Float = -n + value2 * 3.0;
-        var y: Int = iconFlow.get_outerHeight() >> 1;
+        var y: Int = iconFlow.outerHeight >> 1;
         leftArrow.x = x;
         leftArrow.y = y;
-        var n2: Int = tiles.length * Std.int(this.get_pixelScale() * 24.0);
-        var pixelScalePx: Int = Std.int(this.get_pixelScale() * 24.0);
+        var n2: Int = tiles.length * Std.int(this.pixelScale * 24.0);
+        var pixelScalePx: Int = Std.int(this.pixelScale * 24.0);
         var value3: Float = Math.cos(this.ftime / 10.0);
         var x3: Float = n2 + pixelScalePx - value3 * 3.0;
-        var y3: Int = iconFlow.get_outerHeight() >> 1;
+        var y3: Int = iconFlow.outerHeight >> 1;
         rightArrow.x = x3;
         rightArrow.y = y3;
-        var visible: Bool = rightArrow.set_visible(cgw.isEnable && this.widgets[this.curWidgetId] == cgw);
-        leftArrow.set_visible(visible);
+        var visible: Bool = rightArrow.visible = cgw.isEnable && this.widgets[this.curWidgetId] == cgw;
+        leftArrow.visible = visible;
         return;
     };
         cgw.onValidate = () -> {
@@ -1747,24 +1747,24 @@ class CustomGame extends Process {
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, isEnable, this.mainFlow);
         var bmp: HSprite = Assets.ui.h_get((isEnable ? "checkOn" : "checkOff"), cgw);
         {
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             bmp.scaleX = pixelScale;
             bmp.scaleY = pixelScale;
         }
         var subFlow: h2d.Flow = new h2d.Flow(cgw);
-        subFlow.set_isVertical(true);
-        subFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
+        subFlow.isVertical = true;
+        subFlow.verticalSpacing = Std.int(this.pixelScale * 5.0);
         var text: Text = Assets.makeText(str, null, true, subFlow);
-        text.set_textColor((cgw.isEnable ? 16777215 : 7829367));
-        text.maxWidthWanted = Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.75);
+        text.textColor = (cgw.isEnable ? 16777215 : 7829367);
+        text.maxWidthWanted = Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 0.75);
         text.onResize();
         if (subStr != null) {
             var st: Text = Assets.makeText(subStr, Text.COLORS.get("ST"), false, subFlow);
-            var maxWidth: Float = Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.75);
+            var maxWidth: Float = Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 0.75);
             st.maxWidthWanted = maxWidth;
             st.onResize();
         }
-        cgw.addSpacing(Std.int(this.get_pixelScale() * 20.0));
+        cgw.addSpacing(Std.int(this.pixelScale * 20.0));
         cgw.onToggleEnable = () -> {
         {
             var l: SpriteLib = null;
@@ -1801,7 +1801,7 @@ class CustomGame extends Process {
             }
             if (!bmp.destroyed && bmp.lib != null && bmp.groupName != null) {
                 if (false && bmp._animManager != null) {
-                    bmp.get_anim().stopWithoutStateAnims(null, null);
+                    bmp.anim.stopWithoutStateAnims(null, null);
                 }
                 var lib3: SpriteLib = bmp.lib;
                 var groupName2: String = bmp.groupName;
@@ -1826,7 +1826,7 @@ class CustomGame extends Process {
                 bmp.setEmptyTexture();
             }
         }
-        text.set_textColor((cgw.isEnable ? 16777215 : 7829367));
+        text.textColor = (cgw.isEnable ? 16777215 : 7829367);
         onUpdateValue(cgw.isEnable);
         this.updatePreset();
         return;
@@ -1840,16 +1840,16 @@ class CustomGame extends Process {
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
         this.widgets.push(cgw);
         var bmp: HSprite = Assets.ui.h_get((isEnable ? "radioButtonOn" : "radioButtonOff"), cgw);
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
         var subFlow: h2d.Flow = new h2d.Flow(cgw);
-        subFlow.set_isVertical(true);
-        subFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
+        subFlow.isVertical = true;
+        subFlow.verticalSpacing = Std.int(this.pixelScale * 5.0);
         var text: Text = Assets.makeText(str, null, true, subFlow);
-        text.set_textColor(16777215);
+        text.textColor = 16777215;
         var subText: Text = Assets.makeText(subStr, null, false, subFlow);
-        subText.set_textColor(cast(Text.COLORS.get("ST"), Int));
+        subText.textColor = cast(Text.COLORS.get("ST"), Int);
         cgw.onValidate = () -> {
         onValidate();
         this.redraw();
@@ -1862,20 +1862,20 @@ class CustomGame extends Process {
         var v: Int = value;
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, isEnable, this.mainFlow);
         var bmp: HSprite = Assets.ui.h_get((isEnable ? "checkOn" : "checkOff"), cgw);
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
         var subFlow: h2d.Flow = new h2d.Flow(cgw);
-        subFlow.set_isVertical(true);
-        subFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
+        subFlow.isVertical = true;
+        subFlow.verticalSpacing = Std.int(this.pixelScale * 5.0);
         var text: Text = Assets.makeText(str, null, true, subFlow);
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var value2: Float = customStageWidth * 0.4;
         var value3: Int = Std.int(value2);
         subFlow.getProperties(text).minWidth = value3;
         if (subStr != null) {
             var st: Text = Assets.makeText(subStr, Text.COLORS.get("ST"), false, subFlow);
-            { var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            { var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
             var value4: Float = customStageWidth2 * 0.4;
             var value5: Int = Std.int(value4);
             subFlow.getProperties(st).minWidth = value5; }
@@ -1883,27 +1883,27 @@ class CustomGame extends Process {
             if (customStageWidth3 > 0) {
                 customStageWidth3 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
             } else {
-                customStageWidth3 = hxd.Window.getInstance().get_width();
+                customStageWidth3 = hxd.Window.getInstance().width;
             }
             var rpMaxSt: Float = Std.int(customStageWidth3 * 0.75);
             st.maxWidthWanted = rpMaxSt;
             st.onResize();
         }
-        cgw.addSpacing(Std.int(this.get_pixelScale() * 20.0));
-        var box: UIBox = UIBox.drawBoxMain(50.0 * this.get_pixelScale(), 10.0 * this.get_pixelScale(), 0, 0, 856613, null);
+        cgw.addSpacing(Std.int(this.pixelScale * 20.0));
+        var box: UIBox = UIBox.drawBoxMain(50.0 * this.pixelScale, 10.0 * this.pixelScale, 0, 0, 856613, null);
         cgw.addChild(box);
         var slider: HSprite = Assets.ui.h_get("sliderButtonOff", 0, 0.5, 0.5, cgw);
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         slider.scaleX = pixelScale2;
         slider.scaleY = pixelScale2;
-        cgw.getProperties(slider).set_isAbsolute(true);
+        cgw.getProperties(slider).isAbsolute = true;
         var inter: h2d.Interactive = new h2d.Interactive(60.0, 10.0, box, null);
         inter.x = -5.0;
-        cgw.addSpacing(Std.int(this.get_pixelScale() * 20.0));
+        cgw.addSpacing(Std.int(this.pixelScale * 20.0));
         var valueText: Text = Assets.makeText(Lang.t.untranslated(value), null, true, cgw);
-        text.set_textColor((cgw.isEnable ? 16777215 : 7829367));
-        box.set_visible(slider.set_visible(valueText.set_visible(cgw.isEnable)));
-        valueText.set_text(Std.string(v));
+        text.textColor = (cgw.isEnable ? 16777215 : 7829367);
+        box.visible = slider.visible = valueText.visible = cgw.isEnable;
+        valueText.text = Std.string(v);
         var updatePos: (Void -> Void) = () -> {
             v = v < min ? min : v > max ? max : v;
         if (cgw.isEnable) {
@@ -1912,10 +1912,10 @@ class CustomGame extends Process {
             onUpdateValue(-1);
         }
         var string: String = Std.string(v);
-        valueText.set_text(string);
-        var x: Float = box.x + (box.wid + Std.int(box.padH * box.get_pixelScale()) * 2) * (v / max);
+        valueText.text = string;
+        var x: Float = box.x + (box.wid + Std.int(box.padH * box.pixelScale) * 2) * (v / max);
         slider.x = x;
-        var value5: Float = box.y + (box.hei + Std.int(box.padV * box.get_pixelScale()) * 2 >> 1);
+        var value5: Float = box.y + (box.hei + Std.int(box.padV * box.pixelScale) * 2 >> 1);
         slider.y = value5;
         return;
     };
@@ -1984,10 +1984,10 @@ class CustomGame extends Process {
                 bmp.setEmptyTexture();
             }
         }
-        text.set_textColor((cgw.isEnable ? 16777215 : 7829367));
-        var visible2: Bool = valueText.set_visible(cgw.isEnable);
-        var visible: Bool = slider.set_visible(visible2);
-        box.set_visible(visible);
+        text.textColor = (cgw.isEnable ? 16777215 : 7829367);
+        var visible2: Bool = valueText.visible = cgw.isEnable;
+        var visible: Bool = slider.visible = visible2;
+        box.visible = visible;
         cgw.reflow();
         updatePos();
         if (cgw.isEnable) {
@@ -2077,10 +2077,10 @@ class CustomGame extends Process {
 
     public function createBaseEquipmentWidget(): Pkg_ui_CustomGame_CGWidget {
         var wrapper: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
-        wrapper.set_multiline(true);
-        wrapper.set_horizontalSpacing(wrapper.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0)));
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        wrapper.set_maxWidth(customStageWidth);
+        wrapper.multiline = true;
+        wrapper.horizontalSpacing = wrapper.verticalSpacing = Std.int(this.pixelScale * 5.0);
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        wrapper.maxWidth = customStageWidth;
         wrapper.isItem = true;
         this.widgets.push(wrapper);
         var ii: tool.InventItem = (this.cgData.forcedLeftWeapon != null ? tool.InventItem.fromItem(this.cgData.forcedLeftWeapon.id, null) : null);
@@ -2134,10 +2134,10 @@ class CustomGame extends Process {
     public function createVariousMetaWidget(): Void {
         var items: Array<Pkg_ui_CustomGame_CGWidget> = ([] : Array<Pkg_ui_CustomGame_CGWidget>);
         var wrapper: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
-        wrapper.set_multiline(true);
-        wrapper.set_horizontalSpacing(wrapper.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0)));
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        wrapper.set_maxWidth(customStageWidth);
+        wrapper.multiline = true;
+        wrapper.horizontalSpacing = wrapper.verticalSpacing = Std.int(this.pixelScale * 5.0);
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        wrapper.maxWidth = customStageWidth;
         wrapper.isItem = true;
         this.widgets.push(wrapper);
         var metas: Array<String> = ["RandomCC", "RandomBow", "RandomShield", "ShopRerolls", "ShopCategories", "PokebombUnlock", "ArmoryUnlock", "ExploKey"];
@@ -2160,10 +2160,10 @@ class CustomGame extends Process {
     public function createItemsGroupWidget(group: Int): Void {
         var items: Array<Pkg_ui_CustomGame_CGWidget> = ([] : Array<Pkg_ui_CustomGame_CGWidget>);
         var wrapper: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
-        wrapper.set_multiline(true);
-        wrapper.set_horizontalSpacing(wrapper.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0)));
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        wrapper.set_maxWidth(customStageWidth);
+        wrapper.multiline = true;
+        wrapper.horizontalSpacing = wrapper.verticalSpacing = Std.int(this.pixelScale * 5.0);
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        wrapper.maxWidth = customStageWidth;
         wrapper.isItem = true;
         this.widgets.push(wrapper);
         var groupItems: Array<Data.Item> = Data.item.all.toArrayCopy();
@@ -2216,10 +2216,10 @@ class CustomGame extends Process {
         var groupName: Text = this.createSimpleText(null, Lang.getGroupName(group, true));
         var items: Array<Pkg_ui_CustomGame_CGWidget> = ([] : Array<Pkg_ui_CustomGame_CGWidget>);
         var wrapper: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
-        wrapper.set_multiline(true);
-        wrapper.set_horizontalSpacing(wrapper.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0)));
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        wrapper.set_maxWidth(customStageWidth);
+        wrapper.multiline = true;
+        wrapper.horizontalSpacing = wrapper.verticalSpacing = Std.int(this.pixelScale * 5.0);
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        wrapper.maxWidth = customStageWidth;
         wrapper.isItem = true;
         this.widgets.push(wrapper);
         var all: Array<Data.Item> = Data.item.all.toArrayCopy();
@@ -2235,7 +2235,7 @@ class CustomGame extends Process {
                     this.cgData.unlockItem(s.id.toString());
                 }
                 var iw: Pkg_ui_CustomGame_CGWidget = this.createItemWidget(s.id.toString(), wrapper);
-                var minWidth: Int = Std.int(this.get_pixelScale() * 24.0);
+                var minWidth: Int = Std.int(this.pixelScale * 24.0);
                 wrapper.getProperties(iw).minWidth = minWidth;
                 items.push(iw);
             }
@@ -2246,7 +2246,7 @@ class CustomGame extends Process {
 
     public function createItemWidget(id: String, parent: h2d.Object): Pkg_ui_CustomGame_CGWidget {
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, parent);
-        cgw.set_paddingLeft(0);
+        cgw.paddingLeft = 0;
         cgw.isItem = true;
         var isLocked: Bool = !this.user.itemMeta.hasUnlockedItem(id);
         var bmp: h2d.Drawable;
@@ -2256,37 +2256,37 @@ class CustomGame extends Process {
         } else {
             bmp = Icon.createItemIcon(id, cgw);
         }
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
         cgw.onBeforeReflow = function(): Void {
-            var scale: Float = this.get_pixelScale();
+            var scale: Float = this.pixelScale;
             bmp.scaleX = scale;
             bmp.scaleY = scale;
             bmp.alpha = (this.cgData.itemIsLocked(id) && !isLocked) ? 0.2 : 1.0;
         };
-        cgw.set_enableInteractive(false);
+        cgw.enableInteractive = false;
         cgw.reflow();
         return cgw;
     }
 
     public function createNumberWidget(str: String, subStr: String, value: Int, numDigit: Int, isEnable: Bool, onUpdateValue: ((Int) -> Void)): Pkg_ui_CustomGame_CGWidget {
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, isEnable, this.mainFlow);
-        cgw.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+        cgw.verticalAlign = h2d.Flow.FlowAlign.Top;
         cgw.hasAlt = true;
         this.widgets.push(cgw);
         var hSprite: HSprite = Assets.ui.h_get((isEnable ? "checkOn" : "checkOff"), cgw);
         var bmp: HSprite = hSprite;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
         var mainFlow: h2d.Flow = new h2d.Flow(cgw);
-        mainFlow.set_isVertical(true);
-        mainFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        mainFlow.set_minWidth(mainFlow.set_maxWidth(Std.int(customStageWidth * 0.33)));
+        mainFlow.isVertical = true;
+        mainFlow.verticalSpacing = Std.int(this.pixelScale * 5.0);
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        mainFlow.minWidth = mainFlow.maxWidth = Std.int(customStageWidth * 0.33);
         var text: Text = Assets.makeText(str, null, true, mainFlow);
-        text.set_textColor((cgw.isEnable ? 16777215 : 7829367));
+        text.textColor = (cgw.isEnable ? 16777215 : 7829367);
         text.maxWidthWanted = cast(mainFlow.minWidth, Int);
         text.onResize();
         if (subStr != null) {
@@ -2295,47 +2295,47 @@ class CustomGame extends Process {
             st.onResize();
         }
         var numFlow: h2d.Flow = new h2d.Flow(cgw);
-        numFlow.set_visible(isEnable);
-        numFlow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 2.0));
+        numFlow.visible = isEnable;
+        numFlow.horizontalSpacing = Std.int(this.pixelScale * 2.0);
         var nums: Array<Text> = ([] : Array<Text>);
         var curNum: Int = 0;
         var sel: h2d.ScaleGrid = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         numFlow.addChild(sel);
-        numFlow.getProperties(sel).set_isAbsolute(true);
-        sel.set_width(Std.int(this.get_pixelScale() * 12.0));
-        sel.set_height(Std.int(this.get_pixelScale() * 19.0));
-        sel.set_visible(false);
+        numFlow.getProperties(sel).isAbsolute = true;
+        sel.width = Std.int(this.pixelScale * 12.0);
+        sel.height = Std.int(this.pixelScale * 19.0);
+        sel.visible = false;
         var hSprite2: HSprite = Assets.ui.h_get("arrowLight", 0.5, 0.5);
         var upArrow: HSprite = hSprite2;
         upArrow.rotation = Math.PI * 0.5;
-        var scaleX2: Float = this.get_pixelScale() * 0.5;
+        var scaleX2: Float = this.pixelScale * 0.5;
         upArrow.scaleX = scaleX2;
         upArrow.scaleY = scaleX2;
         numFlow.addChild(upArrow);
-        numFlow.getProperties(upArrow).set_isAbsolute(true);
-        upArrow.set_visible(false);
+        numFlow.getProperties(upArrow).isAbsolute = true;
+        upArrow.visible = false;
         var hSprite3: HSprite = Assets.ui.h_get("arrowLight", 0.5, 0.5);
         var downArrow: HSprite = hSprite3;
         downArrow.rotation = -Math.PI * 0.5;
-        var scaleX: Float = this.get_pixelScale() * 0.5;
+        var scaleX: Float = this.pixelScale * 0.5;
         downArrow.scaleX = scaleX;
         downArrow.scaleY = scaleX;
         numFlow.addChild(downArrow);
-        numFlow.getProperties(downArrow).set_isAbsolute(true);
-        downArrow.set_visible(false);
-        cgw.addSpacing(Std.int(this.get_pixelScale() * 20.0));
+        numFlow.getProperties(downArrow).isAbsolute = true;
+        downArrow.visible = false;
+        cgw.addSpacing(Std.int(this.pixelScale * 20.0));
         if (value < 0) {
             value = 0;
         }
         var valueText: String = StringTools.lpad(Std.string(value), "0", numDigit);
         for (i in 0...numDigit) {
             var nText: Text = new Text(numFlow, true, null);
-            var minWidth: Int = Std.int(this.get_pixelScale() * 8.0);
+            var minWidth: Int = Std.int(this.pixelScale * 8.0);
             numFlow.getProperties(nText).minWidth = minWidth;
-            nText.set_textAlign(h2d.Text.Align.Center);
-            nText.set_text(valueText.charAt(i));
+            nText.textAlign = h2d.Text.Align.Center;
+            nText.text = valueText.charAt(i);
             nums.push(nText);
-            var inter: h2d.Interactive = new h2d.Interactive(nText.maxWidthWanted, nText.get_textHeight(), nText, null);
+            var inter: h2d.Interactive = new h2d.Interactive(nText.maxWidthWanted, nText.textHeight, nText, null);
             inter.onClick = function(e: hxd.Event): Void {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
                 if (controller2.parent.exclusiveId != controller2.id) {
@@ -2344,9 +2344,9 @@ class CustomGame extends Process {
                 this.waitingForSeed = true;
                 var indexOf2: Int = nums.indexOf(nText, null);
                 curNum = indexOf2;
-                var visible2: Bool = sel.set_visible(true);
-                var visible: Bool = upArrow.set_visible(visible2);
-                downArrow.set_visible(visible);
+                var visible2: Bool = sel.visible = true;
+                var visible: Bool = upArrow.visible = visible2;
+                downArrow.visible = visible;
                 var indexOf3: Int = this.widgets.indexOf(cgw, null);
                 this.select(indexOf3);
             };
@@ -2359,7 +2359,7 @@ class CustomGame extends Process {
         return cast(Std.parseInt(out), Int);
     };
         var str2: String = (isEnable ? (str : LocaleString).add(Lang.t.untranslated(" : ")) : str);
-        text.set_text(str2);
+        text.text = str2;
         cgw.onToggleEnable = () -> {
         var libDefaultCenterY: Float;
         var pivot3: SpritePivot;
@@ -2424,7 +2424,7 @@ class CustomGame extends Process {
                 bmp.setEmptyTexture();
             }
         }
-        numFlow.set_visible(cgw.isEnable);
+        numFlow.visible = cgw.isEnable;
         if (!cgw.isEnable) {
             onUpdateValue(-1);
         } else {
@@ -2438,8 +2438,8 @@ class CustomGame extends Process {
         } else {
             str3 = str;
         }
-        text.set_text(str3);
-        text.set_textColor((cgw.isEnable ? 16777215 : 7829367));
+        text.text = str3;
+        text.textColor = (cgw.isEnable ? 16777215 : 7829367);
         var indexOf2: Int = this.widgets.indexOf(cgw, null);
         this.select(indexOf2);
         this.updatePreset();
@@ -2466,9 +2466,9 @@ class CustomGame extends Process {
                 var isPressedDir3: Bool = this.controller.isPressedDir(11);
                 curNum = isPressedDir3 ? nums.length - 1 : 0;
                 this.waitingForSeed = !this.waitingForSeed;
-                var visible: Bool = sel.set_visible(true);
-                var visible2: Bool = upArrow.set_visible(visible);
-                downArrow.set_visible(visible2);
+                var visible: Bool = sel.visible = true;
+                var visible2: Bool = upArrow.visible = visible;
+                downArrow.visible = visible2;
                 indexOf2 = this.widgets.indexOf(cgw, null);
                 this.select(indexOf2);
             }
@@ -2482,21 +2482,21 @@ class CustomGame extends Process {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                     var curNum2: Int = curNum;
                     var string2: String = Std.string(i);
-                    nums[curNum2].set_text(string2);
+                    nums[curNum2].text = string2;
                     var curNum3: Int = curNum;
                     if (curNum3 < nums.length - 1) {
                         curNum++;
                     } else {
                         this.waitingForSeed = !this.waitingForSeed;
-                        var visible3: Bool = sel.set_visible(false);
-                        var visible4: Bool = upArrow.set_visible(visible3);
-                        downArrow.set_visible(visible4);
+                        var visible3: Bool = sel.visible = false;
+                        var visible4: Bool = upArrow.visible = visible3;
+                        downArrow.visible = visible4;
                         var num2: Int = getNum();
                         onUpdateValue(num2);
                         curNum = 0;
                         indexOf3 = this.widgets.indexOf(cgw, null);
                         this.select(indexOf3);
-                        numFlow.set_visible(true);
+                        numFlow.visible = true;
                     }
                 }
             }
@@ -2527,7 +2527,7 @@ class CustomGame extends Process {
                     if (n > 9) n = 0;
                     var curNum6: Int = curNum;
                 var string3: String = Std.string(n);
-                nums[curNum6].set_text(string3);
+                nums[curNum6].text = string3;
             }
             var isPressedDir7: Bool = this.controller.isPressedDir(12);
             if (isPressedDir7) {
@@ -2537,42 +2537,42 @@ class CustomGame extends Process {
                     if (n < 0) n = 9;
                     var curNum7: Int = curNum;
                 var string4: String = Std.string(n);
-                nums[curNum7].set_text(string4);
+                nums[curNum7].text = string4;
             }
             var isPressed2: Bool = this.controller.isPressed(16);
             if (isPressed2) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, 0.5);
                 this.waitingForSeed = !this.waitingForSeed;
-                var visible5: Bool = sel.set_visible(false);
-                var visible6: Bool = upArrow.set_visible(visible5);
-                downArrow.set_visible(visible6);
+                var visible5: Bool = sel.visible = false;
+                var visible6: Bool = upArrow.visible = visible5;
+                downArrow.visible = visible6;
                 var num3: Int = getNum();
                 onUpdateValue(num3);
                 curNum = 0;
                 var indexOf4: Int = this.widgets.indexOf(cgw, null);
                 this.select(indexOf4);
-                numFlow.set_visible(true);
+                numFlow.visible = true;
             }
         }
-        var x: Float = nums[curNum].x - Std.int(this.get_pixelScale() * 6.0);
-        var y: Float = nums[curNum].y - Std.int(this.get_pixelScale() * 2.0);
+        var x: Float = nums[curNum].x - Std.int(this.pixelScale * 6.0);
+        var y: Float = nums[curNum].y - Std.int(this.pixelScale * 2.0);
         sel.x = x;
         sel.y = y;
         var x2: Float = nums[curNum].x;
         var y2: Float = nums[curNum].y;
         var num4: Text = nums[curNum];
-        var y4: Float = y2 + (Std.int(num4.get_textHeight() * num4.scaleY) >> 1) - Std.int(this.get_pixelScale() * 15.0) + Math.cos(this.ftime / 10.0) * 3.0;
+        var y4: Float = y2 + (Std.int(num4.textHeight * num4.scaleY) >> 1) - Std.int(this.pixelScale * 15.0) + Math.cos(this.ftime / 10.0) * 3.0;
         upArrow.x = x2;
         upArrow.y = y4;
         var x3: Float = nums[curNum].x;
         var y3: Float = nums[curNum].y;
         var num5: Text = nums[curNum];
-        var y5: Float = y3 + (Std.int(num5.get_textHeight() * num5.scaleY) >> 1) + Std.int(this.get_pixelScale() * 15.0) - Math.cos(this.ftime / 10.0) * 3.0;
+        var y5: Float = y3 + (Std.int(num5.textHeight * num5.scaleY) >> 1) + Std.int(this.pixelScale * 15.0) - Math.cos(this.ftime / 10.0) * 3.0;
         downArrow.x = x3;
         downArrow.y = y5;
         return;
     };
-        downArrow.set_visible(upArrow.set_visible(sel.set_visible(this.waitingForSeed)));
+        downArrow.visible = upArrow.visible = sel.visible = this.waitingForSeed;
         var isEnable2: (Void -> Bool) = () -> cgw.set_isEnable(!cgw.isEnable);
         var isEnable3: (Void -> Void) = isEnable2;
         cgw.onValidate = isEnable3;
@@ -2764,9 +2764,9 @@ class CustomGame extends Process {
 
     public function flash(): Void {
         var fl: HSprite = Assets.ui.h_get("walterWhite");
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         fl.scaleX = customStageWidth;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         fl.scaleY = customStageHeight;
         this.root.addChildAt(fl, 999);
         fl.alpha = 0.1;
@@ -2798,36 +2798,36 @@ class CustomGame extends Process {
             this.curWidgetIdMain = id;
         }
         if (this.widgets[this.curWidgetId].isItem) {
-            this.selection.set_visible(false);
-            this.selectionSG.set_visible(true);
+            this.selection.visible = false;
+            this.selectionSG.visible = true;
             var selectionSG3: h2d.ScaleGrid = this.selectionSG;
-            var n: Int = this.widgets[this.curWidgetId].get_outerWidth() - this.widgets[this.curWidgetId].paddingLeft;
-            var n2: Int = Std.int(this.get_pixelScale() * 10.0);
-            var pixelScale: Float = this.get_pixelScale();
-            selectionSG3.set_width(Std.int((n + n2) / pixelScale));
+            var n: Int = this.widgets[this.curWidgetId].outerWidth - this.widgets[this.curWidgetId].paddingLeft;
+            var n2: Int = Std.int(this.pixelScale * 10.0);
+            var pixelScale: Float = this.pixelScale;
+            selectionSG3.width = Std.int((n + n2) / pixelScale);
             var selectionSG2: h2d.ScaleGrid = this.selectionSG;
-            var outerHeight: Int = this.widgets[this.curWidgetId].get_outerHeight();
-            var n3: Int = Std.int(this.get_pixelScale() * 10.0);
-            var pixelScale2: Float = this.get_pixelScale();
-            selectionSG2.set_height(Std.int((outerHeight + n3) / pixelScale2));
+            var outerHeight: Int = this.widgets[this.curWidgetId].outerHeight;
+            var n3: Int = Std.int(this.pixelScale * 10.0);
+            var pixelScale2: Float = this.pixelScale;
+            selectionSG2.height = Std.int((outerHeight + n3) / pixelScale2);
         } else {
-            this.selection.set_visible(true);
-            this.selectionSG.set_visible(false);
+            this.selection.visible = true;
+            this.selectionSG.visible = false;
         }
-        var outerHeight2: Int = this.mainFlow.get_outerHeight();
+        var outerHeight2: Int = this.mainFlow.outerHeight;
         if (this.mask.height < outerHeight2) {
             var curY: Float = this.mask.globalToLocal(this.widgets[this.curWidgetId].localToGlobal(null)).y;
             if (!noScroll) {
-                var value: Float = curY + this.widgets[this.curWidgetId].get_outerHeight();
+                var value: Float = curY + this.widgets[this.curWidgetId].outerHeight;
                 if (this.mask.height * 0.75 < value) {
                     var mainFlow2: h2d.Flow = this.mainFlow;
-                    var value2: Float = this.mask.height - this.mainFlow.get_outerHeight() - Std.int(this.get_pixelScale() * 5.0);
-                    var value3: Float = -(this.mainFlow.globalToLocal(this.widgets[this.curWidgetId].localToGlobal(null)).y + this.widgets[this.curWidgetId].get_outerHeight() - this.mask.height * 0.75);
+                    var value2: Float = this.mask.height - this.mainFlow.outerHeight - Std.int(this.pixelScale * 5.0);
+                    var value3: Float = -(this.mainFlow.globalToLocal(this.widgets[this.curWidgetId].localToGlobal(null)).y + this.widgets[this.curWidgetId].outerHeight - this.mask.height * 0.75);
                     mainFlow2.y = (value3 < value2 ? value2 : value3);
                 } else {
                     if (curY < this.mask.height * 0.25) {
                         var mainFlow3: h2d.Flow = this.mainFlow;
-                        var value4: Float = Std.int(this.get_pixelScale() * 5.0);
+                        var value4: Float = Std.int(this.pixelScale * 5.0);
                         var value5: Float = -(this.mainFlow.globalToLocal(this.widgets[this.curWidgetId].localToGlobal(null)).y - this.mask.height * 0.25);
                         mainFlow3.y = (value4 < value5 ? value4 : value5);
                     }
@@ -2839,10 +2839,10 @@ class CustomGame extends Process {
             }
         } else {
             var mainFlow5: h2d.Flow = this.mainFlow;
-            var n4: Int = this.mask.height - this.mainFlow.get_outerHeight();
+            var n4: Int = this.mask.height - this.mainFlow.outerHeight;
             mainFlow5.y = n4 >> 1;
         }
-        this.boxScroller.set_visible(this.sliderScroller.set_visible(this.mainFlow.get_outerHeight() > this.mask.height));
+        this.boxScroller.visible = this.sliderScroller.visible = this.mainFlow.outerHeight > this.mask.height;
         this.updateSelectionPos();
     }
 
@@ -2854,45 +2854,45 @@ class CustomGame extends Process {
         var globalY: Float = this.widgets[this.curWidgetId].getGlobalY(this.selection.parent);
         selection3.y = globalY;
         var selectionSG2: h2d.ScaleGrid = this.selectionSG;
-        var x: Float = this.widgets[this.curWidgetId].getGlobalX(this.selection.parent) - Std.int(this.get_pixelScale() * 5.0);
+        var x: Float = this.widgets[this.curWidgetId].getGlobalX(this.selection.parent) - Std.int(this.pixelScale * 5.0);
         selectionSG2.x = x;
         var selectionSG3: h2d.ScaleGrid = this.selectionSG;
-        var y: Float = this.widgets[this.curWidgetId].getGlobalY(this.selection.parent) - Std.int(this.get_pixelScale() * 5.0);
+        var y: Float = this.widgets[this.curWidgetId].getGlobalY(this.selection.parent) - Std.int(this.pixelScale * 5.0);
         selectionSG3.y = y;
         var tw2: Tweenie = this.tw;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller2: UIBox = this.boxScroller;
         var wid: Int = boxScroller2.wid;
-        var value: Float = boxScroller2.padH * boxScroller2.get_pixelScale();
+        var value: Float = boxScroller2.padH * boxScroller2.pixelScale;
         tw2.createMs(this.sliderScroller.x, boxScrollerX + (wid + Std.int(value) * 2 >> 1), 200.0);
         var tw3: Tweenie = this.tw;
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller3: UIBox = this.boxScroller;
-        var n: Int = boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2;
-        var value2: Float = -(this.mainFlow.y / (this.mainFlow.get_outerHeight() - this.mask.height));
+        var n: Int = boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.pixelScale) * 2;
+        var value2: Float = -(this.mainFlow.y / (this.mainFlow.outerHeight - this.mask.height));
         tw3.createMs(this.sliderScroller.y, boxScrollerY + n * (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2)), 200.0);
         this.fControlLabel.reflow();
         if (this.waitingForSeed) {
-            this.selection.set_visible(this.selectionSG.set_visible(false));
+            this.selection.visible = this.selectionSG.visible = false;
         }
     }
 
     public override function blur(sigma: Float = 6.0, gain: Float = 1.5): Void {
         super.blur(sigma, gain);
-        this.fControlLabel.set_visible(false);
+        this.fControlLabel.visible = false;
     }
 
     public override function unblur(): Void {
         super.unblur();
-        this.fControlLabel.set_visible(true);
+        this.fControlLabel.visible = true;
         this.redraw();
     }
 
     public override function onResize(): Void {
         super.onResize();
         this.bg.onResize();
-        this.mask.width = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()));
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        this.mask.width = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width));
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var bg4: BG = this.bg;
         var str: String = (bg4.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
         var v02: Null<Float> = Data.gui.byId.get(str).v0;
@@ -2900,7 +2900,7 @@ class CustomGame extends Process {
             throw "Castle - GUI : there is no float value for " + str;
         }
         var process2: Process = bg4.process;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var bg2: BG = this.bg;
         var str2: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v03: Null<Float> = Data.gui.byId.get(str2).v0;
@@ -2908,7 +2908,7 @@ class CustomGame extends Process {
             throw "Castle - GUI : there is no float value for " + str2;
         }
         var process3: Process = bg2.process;
-        this.mask.height = (Std.int(((customStageHeight - cast(v02, Float) * 0.01 * customStageHeight2) - (cast(v03, Float) * 0.01) * ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()))))) - (Std.int(this.get_pixelScale() * 10.0));
+        this.mask.height = (Std.int(((customStageHeight - cast(v02, Float) * 0.01 * customStageHeight2) - (cast(v03, Float) * 0.01) * ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height))))) - (Std.int(this.pixelScale * 10.0));
         {
             var mask: h2d.Mask = this.mask;
             var bg3: BG = this.bg;
@@ -2918,7 +2918,7 @@ class CustomGame extends Process {
                 throw "Castle - GUI : there is no float value for " + str3;
             }
             var process4: Process = bg3.process;
-            var y: Float = cast(v04, Float) * 0.01 * ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())) + Std.int((this.get_pixelScale() * 5.0));
+            var y: Float = cast(v04, Float) * 0.01 * ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)) + Std.int((this.pixelScale * 5.0));
             mask.y = y;
         }
         var inter2: h2d.Interactive = this.inter;
@@ -2926,18 +2926,18 @@ class CustomGame extends Process {
         var inter3: h2d.Interactive = this.inter;
         inter3.height = this.mask.height;
         var selection: HSprite = this.selection;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         selection.scaleX = pixelScale;
         selection.scaleY = pixelScale;
         var selectionSG2: h2d.ScaleGrid = this.selectionSG;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         selectionSG2.scaleX = pixelScale2;
         selectionSG2.scaleY = pixelScale2;
         this.title.onResize();
         var title3: Text = this.title;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var title2: Text = this.title;
-        var titleX2: Int = Std.int(customStageWidth - Std.int(title2.get_textWidth() * title2.scaleX)) >> 1;
+        var titleX2: Int = Std.int(customStageWidth - Std.int(title2.textWidth * title2.scaleX)) >> 1;
         var titleX: Float = titleX2;
         title3.x = titleX;
         {
@@ -2949,16 +2949,16 @@ class CustomGame extends Process {
                 throw "Castle - GUI : there is no float value for " + str4;
             }
             var process5: Process = bg5.process;
-            var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
             var title5: Text = this.title;
-            var value: Float = cast(v05, Float) * 0.01 * customStageHeight3 - Std.int((title5.get_textHeight() * title5.scaleY));
+            var value: Float = cast(v05, Float) * 0.01 * customStageHeight3 - Std.int((title5.textHeight * title5.scaleY));
             var titleY: Float = value * 0.5;
             title4.y = titleY;
         }
         this.redraw();
-        this.mainFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 10.0));
+        this.mainFlow.verticalSpacing = Std.int(this.pixelScale * 10.0);
         this.mainFlow.reflow();
-        this.boxScroller.onResize(Std.int(this.get_pixelScale() * 10.0), this.mask.height * 0.9);
+        this.boxScroller.onResize(Std.int(this.pixelScale * 10.0), this.mask.height * 0.9);
         {
             var boxScroller2: UIBox = this.boxScroller;
             var subKey: String = cast "op_paddingLeftSub";
@@ -2966,22 +2966,22 @@ class CustomGame extends Process {
             if (v06 == null) {
                 throw "Castle - GUI : there is no float value for " + subKey;
             }
-            var n2: Int = Std.int((cast(v06, Float) * 0.01) * ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())));
+            var n2: Int = Std.int((cast(v06, Float) * 0.01) * ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)));
             var boxScroller3: UIBox = this.boxScroller;
-            var n3: Int = n2 - (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2);
-            var n4: Int = Std.int(this.get_pixelScale() * 20.0);
+            var n3: Int = n2 - (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.pixelScale) * 2);
+            var n4: Int = Std.int(this.pixelScale * 20.0);
             var boxX: Float = n3 - n4;
             boxScroller2.x = boxX;
             boxScroller2.y = this.mask.height * 0.05;
         }
         var sliderScroller2: HSprite = this.sliderScroller;
-        var pixelScale3: Float = this.get_pixelScale();
+        var pixelScale3: Float = this.pixelScale;
         sliderScroller2.scaleX = pixelScale3;
         sliderScroller2.scaleY = pixelScale3;
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller4: UIBox = this.boxScroller;
-        var x: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
+        var x: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.pixelScale) * 2 >> 1);
         sliderScroller3.x = x;
         sliderScroller3.y = this.boxScroller.y;
         this.select(this.curWidgetId);

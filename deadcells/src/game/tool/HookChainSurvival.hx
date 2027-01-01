@@ -188,17 +188,17 @@ class HookChainSurvival extends Process {
         this.isBack = false;
         var handLeftX: Float;
         if (this.hand == "left") {
-            handLeftX = this.owner.get_handLeftX();
+            handLeftX = this.owner.handLeftX;
             handLeftX += Math.cos(ang) * this.grapplingWid * 0.5;
             this.wx = handLeftX;
-            handLeftX = this.owner.get_handLeftY();
+            handLeftX = this.owner.handLeftY;
             handLeftX += Math.sin(ang) * this.grapplingWid * 0.5;
             this.wy = handLeftX;
         } else {
-            handLeftX = this.owner.get_handRightX();
+            handLeftX = this.owner.handRightX;
             handLeftX += Math.cos(ang) * this.grapplingWid * 0.5;
             this.wx = handLeftX;
-            handLeftX = this.owner.get_handRightY();
+            handLeftX = this.owner.handRightY;
             handLeftX += Math.sin(ang) * this.grapplingWid * 0.5;
             this.wy = handLeftX;
         }
@@ -219,9 +219,9 @@ class HookChainSurvival extends Process {
         handLeftX += 0.2;
         handLeftX *= cd8.baseFps;
         cd7.setF("maintaining", handLeftX, true, null);
-        this.grappling.set_visible(true);
+        this.grappling.visible = true;
         for (p in this.parts) {
-            p.set_visible(true);
+            p.visible = true;
         }
         if (this.audible) {
             var lAudio: LevelAudio = this.owner._level.lAudio;
@@ -259,11 +259,11 @@ class HookChainSurvival extends Process {
         if (!this.cd.has("maintaining")) {
             if (this.hand == "right") {
                 var grappling4: HSprite = this.grappling;
-                var rotation: Float = Math.atan2(this.wy - this.owner.get_handRightY(), this.wx - this.owner.get_handRightX());
+                var rotation: Float = Math.atan2(this.wy - this.owner.handRightY, this.wx - this.owner.handRightX);
                 grappling4.rotation = rotation;
             } else {
                 var grappling5: HSprite = this.grappling;
-                var rotation2: Float = Math.atan2(this.wy - this.owner.get_handLeftY(), this.wx - this.owner.get_handLeftX());
+                var rotation2: Float = Math.atan2(this.wy - this.owner.handLeftY, this.wx - this.owner.handLeftX);
                 grappling5.rotation = rotation2;
             }
         }
@@ -278,17 +278,17 @@ class HookChainSurvival extends Process {
             var cur: HSprite = this.parts[i];
             var r: Float = i / (this.parts.length - 1);
             if (this.hand == "right") {
-                var value2: Float = r * (this.wx - this.owner.get_handRightX()) + this.owner.get_handRightX() + Math.cos(i * 0.7 + this.ftime) * 4.0 * this.oscil;
+                var value2: Float = r * (this.wx - this.owner.handRightX) + this.owner.handRightX + Math.cos(i * 0.7 + this.ftime) * 4.0 * this.oscil;
                 var value3: Float = Math.cos(i * (1.0 - cast(cr, Float))) * 13.0 * (1.0 - cast(cr, Float));
                 cur.x = value2 + value3 * (1.0 - i / this.parts.length);
-                var value4: Float = r * (this.wy - this.owner.get_handRightY()) + this.owner.get_handRightY() + Math.sin(i * 0.7 + this.ftime) * 4.0 * this.oscil;
+                var value4: Float = r * (this.wy - this.owner.handRightY) + this.owner.handRightY + Math.sin(i * 0.7 + this.ftime) * 4.0 * this.oscil;
                 var value5: Float = Math.sin(i * (1.0 - cast(cr, Float))) * 13.0 * (1.0 - cast(cr, Float));
                 cur.y = value4 + value5 * (1.0 - i / this.parts.length);
             } else {
-                var value6: Float = r * (this.wx - this.owner.get_handLeftX()) + this.owner.get_handLeftX() + Math.cos(i * 0.7 + this.ftime) * 4.0 * this.oscil;
+                var value6: Float = r * (this.wx - this.owner.handLeftX) + this.owner.handLeftX + Math.cos(i * 0.7 + this.ftime) * 4.0 * this.oscil;
                 var value7: Float = Math.cos(i * (1.0 - cast(cr, Float))) * 13.0 * (1.0 - cast(cr, Float));
                 cur.x = value6 + value7 * (1.0 - i / this.parts.length);
-                var value8: Float = r * (this.wy - this.owner.get_handLeftY()) + this.owner.get_handLeftY() + Math.sin(i * 0.7 + this.ftime) * 4.0 * this.oscil;
+                var value8: Float = r * (this.wy - this.owner.handLeftY) + this.owner.handLeftY + Math.sin(i * 0.7 + this.ftime) * 4.0 * this.oscil;
                 var value9: Float = Math.sin(i * (1.0 - cast(cr, Float))) * 13.0 * (1.0 - cast(cr, Float));
                 cur.y = value8 + value9 * (1.0 - i / this.parts.length);
             }
@@ -468,15 +468,15 @@ class HookChainSurvival extends Process {
         super.update();
         if (this.isBack) {
             if (this.hand == "right") {
-                this.wx = this.owner.get_handRightX();
-                this.wy = this.owner.get_handRightY();
+                this.wx = this.owner.handRightX;
+                this.wy = this.owner.handRightY;
             } else {
-                this.wx = this.owner.get_handLeftX();
-                this.wy = this.owner.get_handLeftY();
+                this.wx = this.owner.handLeftX;
+                this.wy = this.owner.handLeftY;
             }
-            this.grappling.set_visible(false);
+            this.grappling.visible = false;
             for (p in this.parts) {
-                p.set_visible(false);
+                p.visible = false;
             }
             return;
         }
@@ -502,8 +502,8 @@ class HookChainSurvival extends Process {
                 }
                 var flag2: Bool;
                 if (!flag) {
-                    var shootX: Float = this.owner.get_shootX();
-                    var shootY: Float = this.owner.get_shootY();
+                    var shootX: Float = this.owner.shootX;
+                    var shootY: Float = this.owner.shootY;
                     var wx3: Float = this.wx;
                     var wy3: Float = this.wy;
                     flag2 = Math.sqrt((shootX - wx3) * (shootX - wx3) + (shootY - wy3) * (shootY - wy3)) >= this.maxChainLength;
@@ -528,8 +528,8 @@ class HookChainSurvival extends Process {
                         }
                     }
                 }
-                var shootX2: Float = this.owner.get_shootX();
-                var shootY2: Float = this.owner.get_shootY();
+                var shootX2: Float = this.owner.shootX;
+                var shootY2: Float = this.owner.shootY;
                 var wx5: Float = this.wx;
                 var flag3: Bool;
                 if (!(Math.sqrt((shootX2 - wx5) * (shootX2 - wx5) + (shootY2 - this.wy) * (shootY2 - this.wy)) >= this.maxChainLength)) {
@@ -604,9 +604,9 @@ class HookChainSurvival extends Process {
                     }
                     var angBack: Float;
                     if (this.hand == "right") {
-                        angBack = Math.atan2(this.owner.get_handRightY() - this.wy, this.owner.get_handRightX() - this.wx);
+                        angBack = Math.atan2(this.owner.handRightY - this.wy, this.owner.handRightX - this.wx);
                     } else {
-                        angBack = Math.atan2(this.owner.get_handLeftY() - this.wy, this.owner.get_handLeftX() - this.wx);
+                        angBack = Math.atan2(this.owner.handLeftY - this.wy, this.owner.handLeftX - this.wx);
                     }
                     this.dx = 50.0 * Math.cos(angBack);
                     this.dy = 50.0 * Math.sin(angBack);
@@ -614,15 +614,15 @@ class HookChainSurvival extends Process {
                     this.wy += this.dy * this.tmod;
                     var handRightX: Float;
                     if (this.hand == "right") {
-                        handRightX = this.owner.get_handRightX();
+                        handRightX = this.owner.handRightX;
                     } else {
-                        handRightX = this.owner.get_handLeftX();
+                        handRightX = this.owner.handLeftX;
                     }
                     var handRightY: Float;
                     if (this.hand == "right") {
-                        handRightY = this.owner.get_handRightY();
+                        handRightY = this.owner.handRightY;
                     } else {
-                        handRightY = this.owner.get_handLeftY();
+                        handRightY = this.owner.handLeftY;
                     }
                     var wx7: Float = this.wx;
                     var wy6: Float = this.wy;
@@ -656,13 +656,13 @@ class HookChainSurvival extends Process {
 
     public function onVisibleChanged(): Void {
         if (this.wrapper != null) {
-            this.wrapper.set_visible(this.visible);
+            this.wrapper.visible = this.visible;
         }
         if (this.grappling != null) {
-            this.grappling.set_visible(this.visible);
+            this.grappling.visible = this.visible;
         }
         for (part in this.parts) {
-            part.set_visible(this.visible);
+            part.visible = this.visible;
         }
     }
 }

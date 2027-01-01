@@ -35,13 +35,13 @@ class TriggerTorch extends en.Deco {
         this.activated = true;
         this._level.lDisp.addDecoLight(this.getFootX(), this.getFootY(), "DookuArenaTorch");
         var torchStartFx: HSprite = Assets.fx.h_get("fxTorchBlueDouble_start", 0, 0.5, 0.5);
-        torchStartFx.get_anim().play("fxTorchBlueDouble_start", 1, null);
-        torchStartFx.get_anim().killAfterPlay();
-        var anim: AnimManager = torchStartFx.get_anim();
+        torchStartFx.anim.play("fxTorchBlueDouble_start", 1, null);
+        torchStartFx.anim.killAfterPlay();
+        var anim: AnimManager = torchStartFx.anim;
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = 0.5;
         }
-        torchStartFx.get_anim().onEnd(function() {
+        torchStartFx.anim.onEnd(function() {
             var light: HSpriteBE = this.bd.addLightFX(this.bd.fxTorch);
             light.setCenterRatio(0.5, 0.5);
             var cellY: Float = this.cy + this.yr;

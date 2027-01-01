@@ -190,7 +190,7 @@ class CollectorSpin extends Power {
                 itemData12 = (item14.getItemData());
             }
             cd4.setF("chargingCollectorSpin", cast(itemData12.props.castTime, Float) * cd5.baseFps, false);
-            (cast this.owner : en.Hero).spr.get_anim().play("atkSpinStart", null, null).onEnd(function() {
+            (cast this.owner : en.Hero).spr.anim.play("atkSpinStart", null, null).onEnd(function() {
         if (this.cd.has("chargingCollectorSpin")) {
             var arg0Cd: tool.Cooldown = this.cd;
             arg0Cd.unset("chargingCollectorSpin");
@@ -274,7 +274,7 @@ class CollectorSpin extends Power {
                 itemData19 = (item21.getItemData());
             }
             FlashLight.create(level2, ownerCellX * 24.0, ownerCenterY, cast(propsColor, Int) * (cast(itemData19.props.uses, Int) : Int), 240.0, cast 2, 0.5, null);
-            var anim: AnimManager = (cast this.owner : en.Hero).spr.get_anim();
+            var anim: AnimManager = (cast this.owner : en.Hero).spr.anim;
             var itemData21: Data.Item;
             if (this.item == null) {
                 itemData21 = null;
@@ -284,8 +284,8 @@ class CollectorSpin extends Power {
             }
             anim.setStateAnimSpeed("atkSpin", 1.0 + tierDamage / cast(itemData21.props.uses, Int));
             var point: tool.CPoint = pow.CollectorSpin.icons[tierDamage];
-            if (this.get_hudSkill() != null) {
-                var hudSkill: Skill = this.get_hudSkill();
+            if (this.hudSkill != null) {
+                var hudSkill: Skill = this.hudSkill;
                 var assetsItemIcons: h2d.Tile = Assets.itemIcons;
                 var pointCx: Int = point.cx;
                 var itemData20: Data.Item;
@@ -332,6 +332,7 @@ class CollectorSpin extends Power {
         heroSignals.cleanSignal.add(this.destroy, true, null, null);
     }
 
+    public var hudSkill(get, never): Skill;
     public function get_hudSkill(): Skill {
         var inventoryNbActives: Int = (cast this.owner : en.Hero).inventory.nbActives;
         for (i in 0...inventoryNbActives) {
@@ -356,7 +357,7 @@ class CollectorSpin extends Power {
             return this.owner.affects[62].length > 0;
         }
         return false;
-    }, true, 0.5, (chan) -> chan.set_volume((pow.CollectorSpin.getTimeLeft() > 1.5 ? 1.0 : 0.5)));
+    }, true, 0.5, (chan) -> chan.volume = (pow.CollectorSpin.getTimeLeft() > 1.5 ? 1.0 : 0.5));
         }
     }
 
@@ -365,12 +366,12 @@ class CollectorSpin extends Power {
         if (!this.firstCast) {
             return;
         }
-        if (this.get_hudSkill() != null) {
-            this.get_hudSkill().setIcon(Assets.getItem("CollectorSpin"));
+        if (this.hudSkill != null) {
+            this.hudSkill.setIcon(Assets.getItem("CollectorSpin"));
         }
         this.item.getCountdown = () -> null;
         this.owner.cd.unset("spinFx");
-        (cast this.owner : en.Hero).spr.get_anim().setStateAnimSpeed("atkSpin", 1.0);
+        (cast this.owner : en.Hero).spr.anim.setStateAnimSpeed("atkSpin", 1.0);
         var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
         cd2.unset("noVolte");
         (cast this.owner : en.Hero).removeAllAffects(62);
@@ -1562,7 +1563,7 @@ class CollectorSpin extends Power {
         tick = tick / tierDamage;
         if (timeLeft <= 2.0) {
             tick = 0.1;
-            var anim: AnimManager = (cast this.owner : en.Hero).spr.get_anim();
+            var anim: AnimManager = (cast this.owner : en.Hero).spr.anim;
             var itemData: Data.Item;
             if (this.item == null) {
                 itemData = null;

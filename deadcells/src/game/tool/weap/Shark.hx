@@ -27,7 +27,7 @@ class Shark extends tool.Weapon {
             }
         } else {
             if (super.get_cycle() >= 2) {
-                this.owner.spr.get_anim().playCustomSequence("AtkSharkC_NOSHARK", 16, 32, null);
+                this.owner.spr.anim.playCustomSequence("AtkSharkC_NOSHARK", 16, 32, null);
                 this.throwShark();
                 return true;
             }
@@ -165,7 +165,7 @@ class Shark extends tool.Weapon {
             var line2: en.BulletTail = en.BulletTail.Line(glowColor5, 0.7, null);
             b.tail = line2;
             var c: Int = super.get_cycle();
-            this.owner._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, 15297046);
+            this.owner._level.fx.shoot(this.shootX, this.shootY, ang, 15297046);
             i++;
         }
     }

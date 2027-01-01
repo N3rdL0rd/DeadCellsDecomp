@@ -8,7 +8,7 @@ class BrArchitectFirstMet extends GameCinematic {
         this.onSkip = () -> {
         hero.setPosPixel(npc.getFootX() + npc.dir * 2 * 24, hero.getFootY() - 1.0);
         hero.lookAt(npc);
-        hero.spr.get_anim().stopWithStateAnims();
+        hero.spr.anim.stopWithStateAnims();
         npc.closeSay();
         pr.Game.ME.curLevel.viewport.track(hero, false);
         npc.onEndCine();
@@ -32,7 +32,7 @@ class BrArchitectFirstMet extends GameCinematic {
             npc.say(Lang.t.get("U31_BOSSRUSH_ARCHITECT_TALK_MET_5 || Dialog boss rush ARCHITECT first encounter", null), null, null, null);
             end;
             hero.dir = npc.dir;
-            hero.spr.get_anim().stopWithStateAnims();
+            hero.spr.anim.stopWithStateAnims();
             npc.closeSay();
             pr.Game.ME.curLevel.viewport.track(hero, false);
             npc.onEndCine();

@@ -58,8 +58,8 @@ class LogoSplashscreen extends Process {
 
     public override function onResize(): Void {
         super.onResize();
-        var processHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var processWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var processHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var processWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var logoMT2: h2d.Bitmap = this.logoMT;
         var scaleX: Float = 1.0 / ((this.logoMT.tile.height + this.heightOffset) / processHeight);
         logoMT2.scaleX = scaleX;
@@ -158,15 +158,15 @@ class LogoSplashscreen extends Process {
             var flag: Bool;
         if (!controller.manualLock && !controller.parent.isLocked && (controller.parent.exclusiveId == null || controller.parent.exclusiveId == controller.id) && !(Sys.time() < controller.parent.suspendTimer)) {
             var parent: tool.Controller = controller.parent;
-            if (!parent.padIsPressed(parent.get_bindings().padA[rtAction]) && !parent.padIsPressed(parent.get_bindings().padB[rtAction]) && !parent.padIsPressed(parent.get_bindings().padC[rtAction])) {
+            if (!parent.padIsPressed(parent.bindings.padA[rtAction]) && !parent.padIsPressed(parent.bindings.padB[rtAction]) && !parent.padIsPressed(parent.bindings.padC[rtAction])) {
                 var primary: Int;
-                primary = parent.get_bindings().primary[rtAction];
+                primary = parent.bindings.primary[rtAction];
                 var isPressed: Bool;
                 isPressed = parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isPressed(primary);
                 var isPressed2: Bool;
                 if (!isPressed) {
                     var secondary: Int;
-                    secondary = parent.get_bindings().secondary[rtAction];
+                    secondary = parent.bindings.secondary[rtAction];
                     isPressed2 = parent.mode & tool.Controller.ENABLE_KEY == 0
                         || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                 } else {
@@ -174,7 +174,7 @@ class LogoSplashscreen extends Process {
                 }
                 if (!isPressed2) {
                     var third: Int;
-                    third = parent.get_bindings().third[rtAction];
+                    third = parent.bindings.third[rtAction];
                     var isPressed3: Bool = parent.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third);
                     flag = isPressed3;
                 } else {

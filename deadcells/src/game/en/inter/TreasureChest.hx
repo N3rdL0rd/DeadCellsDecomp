@@ -117,7 +117,7 @@ class TreasureChest extends en.Interactive {
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
         var hSpriteBE: HSpriteBE = assetsFx.hbe_get(fxMidAddSb, "treasureGodRay", 0, 0.5, 0);
         this.godRays = hSpriteBE;
-        this.godRays.x = this.get_headX();
+        this.godRays.x = this.headX;
         var levelMap: LevelMap = this.getLevelMap();
         var value: Float = levelMap.getCeilY(this.cx, this.cy, null, null) - 1.5;
         this.godRays.y = value * 24.0;
@@ -140,19 +140,19 @@ class TreasureChest extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.rockFront != null) {
-            this.rockFront.set_visible(!this.isOutOfGame && this.visible);
+            this.rockFront.visible = !this.isOutOfGame && this.visible;
         }
         if (this.rockBack != null) {
-            this.rockBack.set_visible(!this.isOutOfGame && this.visible);
+            this.rockBack.visible = !this.isOutOfGame && this.visible;
         }
         if (this.godRays != null) {
             this.godRays.visible = !this.isOutOfGame && this.visible;
         }
         if (this.rune != null) {
-            this.rune.set_visible(!this.isOpen && !this.isOutOfGame && this.visible);
+            this.rune.visible = !this.isOpen && !this.isOutOfGame && this.visible;
         }
         if (this.runeGlow != null) {
-            this.runeGlow.set_visible(!this.isOpen && !this.isOutOfGame && this.visible);
+            this.runeGlow.visible = !this.isOpen && !this.isOutOfGame && this.visible;
         }
     }
 
@@ -470,7 +470,7 @@ class TreasureChest extends en.Interactive {
         var value5: Float = 0.7 + 0.3 * Math.cos(this.glowT);
         this.runeGlow.alpha = (0.3 + 0.7 * int) * value5;
         this.rune.alpha = 0.6 + 0.4 * int;
-        this.rune.set_visible(this.runeGlow.set_visible(!this.isOpen));
+        this.rune.visible = this.runeGlow.visible = !this.isOpen;
         if (!this.isOpen) {
             this._level.fx.bigChestDust(this.getFootX(), this.getFootY(), this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
             var cd: tool.Cooldown = this.cd;

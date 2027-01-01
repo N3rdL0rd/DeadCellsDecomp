@@ -123,7 +123,7 @@ class MultiTileObject_h2d_TileGroup {
         var object: Iterator<h2d.TileGroup> = (cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).iterator();
         while (object.hasNext()) {
             var object: h2d.TileGroup = object.next();
-            object.set_visible(isVisible);
+            object.visible = isVisible;
         }
     }
 

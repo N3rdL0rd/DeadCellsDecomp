@@ -79,8 +79,8 @@ class RichterPause extends Pause {
         this.title = Assets.makeMedievalText(Lang.t._("ÉQUIPEMENT"), null, null, null);
         this.root.addChildAt(this.title, 0);
         this.botMenu = new h2d.Flow(null);
-        this.botMenu.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        this.botMenu.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.botMenu.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        this.botMenu.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.root.addChildAt(this.botMenu, 2);
         if (Std.is(pr.Game.ME.hero, en.hero.Richter)) {
             this.heartCounter = new HeartCounter(this.botMenu);
@@ -98,8 +98,8 @@ class RichterPause extends Pause {
         this.options = ([] : Array<PauseOption>);
         this.curOptionId = 0;
         var makeText5: Text = Assets.makeText(Lang.t._("Retour"), null, true, this.botMenu);
-        makeText5.set_textAlign(h2d.Text.Align.Center);
-        var interactive: h2d.Interactive = new h2d.Interactive(makeText5.get_textWidth(), makeText5.get_textHeight(), makeText5, null);
+        makeText5.textAlign = h2d.Text.Align.Center;
+        var interactive: h2d.Interactive = new h2d.Interactive(makeText5.textWidth, makeText5.textHeight, makeText5, null);
         var op2: PauseOption = { t: makeText5, inter: interactive, cb: function() {
                 var fn: (Void -> Float);
                 var cd2: ((Float) -> Void);
@@ -134,12 +134,12 @@ class RichterPause extends Pause {
             this.curOptionId = index;
             var globalToLocal: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
             var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-            var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.pixelScale * 2.0);
             if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t._("U29_ASSIST_MODE")) {
                 this.selection.colorize(10060031);
-                this.options[this.curOptionId].t.set_textColor(10060031);
+                this.options[this.curOptionId].t.textColor = 10060031;
             } else {
-                this.options[this.curOptionId].t.set_textColor(16777215);
+                this.options[this.curOptionId].t.textColor = 16777215;
                 this.selection.colorize(16777215);
             }
             var selection2: HSprite = this.selection;
@@ -150,10 +150,10 @@ class RichterPause extends Pause {
         };
         this.btnBack = makeText5;
         var makeText2: Text = Assets.makeText(Lang.t._("Infos"), null, true, this.botMenu);
-        makeText2.set_textAlign(h2d.Text.Align.Center);
-        var interactive2: h2d.Interactive = new h2d.Interactive(makeText2.get_textWidth(), makeText2.get_textHeight(), makeText2, null);
+        makeText2.textAlign = h2d.Text.Align.Center;
+        var interactive2: h2d.Interactive = new h2d.Interactive(makeText2.textWidth, makeText2.textHeight, makeText2, null);
         var op3: PauseOption = { t: makeText2, inter: interactive2, cb: function() {
-                this.root.set_visible(false);
+                this.root.visible = false;
                 new GameInfos(this);
             } };
         this.options.push(op3);
@@ -176,12 +176,12 @@ class RichterPause extends Pause {
             this.curOptionId = index;
             var globalToLocal: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
             var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-            var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.pixelScale * 2.0);
             if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
                 this.selection.colorize(10060031);
-                this.options[this.curOptionId].t.set_textColor(10060031);
+                this.options[this.curOptionId].t.textColor = 10060031;
             } else {
-                this.options[this.curOptionId].t.set_textColor(16777215);
+                this.options[this.curOptionId].t.textColor = 16777215;
                 this.selection.colorize(16777215);
             }
             var selection2: HSprite = this.selection;
@@ -192,10 +192,10 @@ class RichterPause extends Pause {
         };
         this.btnInfos = makeText2;
         var makeText3: Text = Assets.makeText(Lang.t._("Options"), null, true, this.botMenu);
-        makeText3.set_textAlign(h2d.Text.Align.Center);
-        var interactive3: h2d.Interactive = new h2d.Interactive(makeText3.get_textWidth(), makeText3.get_textHeight(), makeText3, null);
+        makeText3.textAlign = h2d.Text.Align.Center;
+        var interactive3: h2d.Interactive = new h2d.Interactive(makeText3.textWidth, makeText3.textHeight, makeText3, null);
         var op4: PauseOption = { t: makeText3, inter: interactive3, cb: function() {
-                this.root.set_visible(false);
+                this.root.visible = false;
                 new Options(this, null, null);
             } };
         this.options.push(op4);
@@ -218,12 +218,12 @@ class RichterPause extends Pause {
             this.curOptionId = index;
             var globalToLocal: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
             var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-            var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.pixelScale * 2.0);
             if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
                 this.selection.colorize(10060031);
-                this.options[this.curOptionId].t.set_textColor(10060031);
+                this.options[this.curOptionId].t.textColor = 10060031;
             } else {
-                this.options[this.curOptionId].t.set_textColor(16777215);
+                this.options[this.curOptionId].t.textColor = 16777215;
                 this.selection.colorize(16777215);
             }
             var selection2: HSprite = this.selection;
@@ -235,10 +235,10 @@ class RichterPause extends Pause {
         this.btnOptions = makeText3;
         if (!pr.Game.ME.isScoring() || pr.Game.ME.scoring == null || pr.Game.ME.scoring.startedWithAssistMode != false) {
             var makeText4: Text = Assets.makeText(Lang.t.get("U29_ASSIST_MODE",null), null, true, this.botMenu);
-            makeText4.set_textAlign(h2d.Text.Align.Center);
-            var interactive4: h2d.Interactive = new h2d.Interactive(makeText4.get_textWidth(), makeText4.get_textHeight(), makeText4, null);
+            makeText4.textAlign = h2d.Text.Align.Center;
+            var interactive4: h2d.Interactive = new h2d.Interactive(makeText4.textWidth, makeText4.textHeight, makeText4, null);
             var op2: PauseOption = { t: makeText4, inter: interactive4, cb: function() {
-                    this.root.set_visible(false);
+                    this.root.visible = false;
                     new AssistMode(this);
                 } };
             this.options.push(op2);
@@ -261,12 +261,12 @@ class RichterPause extends Pause {
                 this.curOptionId = index;
                 var globalToLocal: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
                 var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-                var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+                var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.pixelScale * 2.0);
                 if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
                     this.selection.colorize(10060031);
-                    this.options[this.curOptionId].t.set_textColor(10060031);
+                    this.options[this.curOptionId].t.textColor = 10060031;
                 } else {
-                    this.options[this.curOptionId].t.set_textColor(16777215);
+                    this.options[this.curOptionId].t.textColor = 16777215;
                     this.selection.colorize(16777215);
                 }
                 var selection2: HSprite = this.selection;
@@ -277,12 +277,12 @@ class RichterPause extends Pause {
             };
             this.btnAssist = makeText4;
             if (Main.ME.options.assistMode.enabled) {
-                this.btnAssist.set_textColor(10060031);
+                this.btnAssist.textColor = 10060031;
             }
         }
         var makeText6: Text = Assets.makeText(Lang.t._("Recommencer"), null, true, this.botMenu);
-        makeText6.set_textAlign(h2d.Text.Align.Center);
-        var interactive6: h2d.Interactive = new h2d.Interactive(makeText6.get_textWidth(), makeText6.get_textHeight(), makeText6, null);
+        makeText6.textAlign = h2d.Text.Align.Center;
+        var interactive6: h2d.Interactive = new h2d.Interactive(makeText6.textWidth, makeText6.textHeight, makeText6, null);
         var menuStart: PauseOption = { t: makeText6, inter: interactive6, cb: function() {
                 var isScoring: Bool = pr.Game.ME != null && pr.Game.ME.isScoring();
                 var confirmText: String = Lang.t._("Abandonner la partie en cours ?");
@@ -323,12 +323,12 @@ class RichterPause extends Pause {
             this.curOptionId = index;
             var globalToLocal: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
             var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-            var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.pixelScale * 2.0);
             if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
                 this.selection.colorize(10060031);
-                this.options[this.curOptionId].t.set_textColor(10060031);
+                this.options[this.curOptionId].t.textColor = 10060031;
             } else {
-                this.options[this.curOptionId].t.set_textColor(16777215);
+                this.options[this.curOptionId].t.textColor = 16777215;
                 this.selection.colorize(16777215);
             }
             var selection2: HSprite = this.selection;
@@ -339,8 +339,8 @@ class RichterPause extends Pause {
         };
         this.btnRetry = makeText6;
         var makeText7: Text = Assets.makeText(Lang.t._("Quitter"), null, true, this.botMenu);
-        makeText7.set_textAlign(h2d.Text.Align.Center);
-        var interactive5: h2d.Interactive = new h2d.Interactive(makeText7.get_textWidth(), makeText7.get_textHeight(), makeText7, null);
+        makeText7.textAlign = h2d.Text.Align.Center;
+        var interactive5: h2d.Interactive = new h2d.Interactive(makeText7.textWidth, makeText7.textHeight, makeText7, null);
         var info4: PauseOption = { t: makeText7, inter: interactive5, cb: function():Void { new Confirmation(this, Lang.t._("Voulez vous retourner à l'écran titre ?"), function():Void {
                     Main.ME.writeSave();
                     if (pr.Game.ME.isScoring()) {
@@ -372,12 +372,12 @@ class RichterPause extends Pause {
             this.curOptionId = index;
             var globalToLocal: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
             var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-            var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.pixelScale * 2.0);
             if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
                 this.selection.colorize(10060031);
-                this.options[this.curOptionId].t.set_textColor(10060031);
+                this.options[this.curOptionId].t.textColor = 10060031;
             } else {
-                this.options[this.curOptionId].t.set_textColor(16777215);
+                this.options[this.curOptionId].t.textColor = 16777215;
                 this.selection.colorize(16777215);
             }
             var selection2: HSprite = this.selection;
@@ -404,25 +404,25 @@ class RichterPause extends Pause {
 
     public override function onLeavingOptionsMenu(): Void {
         if (this.title != null) {
-            this.title.set_text(Lang.t._("ÉQUIPEMENT"));
+            this.title.text = Lang.t._("ÉQUIPEMENT");
         }
         if (this.btnBack != null) {
-            this.btnBack.set_text(Lang.t._("Retour"));
+            this.btnBack.text = Lang.t._("Retour");
         }
         if (this.btnInfos != null) {
-            this.btnInfos.set_text(Lang.t._("Infos"));
+            this.btnInfos.text = Lang.t._("Infos");
         }
         if (this.btnOptions != null) {
-            this.btnOptions.set_text(Lang.t._("Options"));
+            this.btnOptions.text = Lang.t._("Options");
         }
         if (this.btnAssist != null) {
-            this.btnAssist.set_text(Lang.t._("U29_ASSIST_MODE"));
+            this.btnAssist.text = Lang.t._("U29_ASSIST_MODE");
         }
         if (this.btnRetry != null) {
-            this.btnRetry.set_text(Lang.t._("Recommencer"));
+            this.btnRetry.text = Lang.t._("Recommencer");
         }
         if (this.btnQuit != null) {
-            this.btnQuit.set_text(Lang.t._("Quitter"));
+            this.btnQuit.text = Lang.t._("Quitter");
         }
         this.onResize();
     }
@@ -443,9 +443,9 @@ class RichterPause extends Pause {
         this.title.onResize();
         {
         var title3: Text = this.title;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var title2: Text = this.title;
-        var x: Float = Std.int(customStageWidth - Std.int(title2.get_textWidth() * title2.scaleX)) >> 1;
+        var x: Float = Std.int(customStageWidth - Std.int(title2.textWidth * title2.scaleX)) >> 1;
         title3.x = x;
         var title4: Text = this.title;
         var bg5: BG = this.bg;
@@ -455,9 +455,9 @@ class RichterPause extends Pause {
             throw "Castle - GUI : there is no float value for " + str;
         }
         var process2: Process = bg5.process;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var title5: Text = this.title;
-        var value: Float = title5.get_textHeight() * title5.scaleY;
+        var value: Float = title5.textHeight * title5.scaleY;
         var y: Float = (cast(v02, Float) * 0.01 * customStageHeight - Std.int(value)) * 0.5;
         title4.y = y;
         }
@@ -466,10 +466,10 @@ class RichterPause extends Pause {
         if (v07 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
-        var padH: Float = cast(v07, Float) * this.get_pixelScale();
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var padH: Float = cast(v07, Float) * this.pixelScale;
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var itemDescWid: Float = customStageWidth2 * 0.4;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var bg6: BG = this.bg;
         var str2: String = (bg6.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
         var v03: Null<Float> = Data.gui.byId.get(str2).v0;
@@ -477,7 +477,7 @@ class RichterPause extends Pause {
             throw "Castle - GUI : there is no float value for " + str2;
         }
         var process6: Process = bg6.process;
-        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var bg2: BG = this.bg;
         var str3: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v04: Null<Float> = Data.gui.byId.get(str3).v0;
@@ -485,13 +485,13 @@ class RichterPause extends Pause {
             throw "Castle - GUI : there is no float value for " + str3;
         }
         var process3: Process = bg2.process;
-        var itemDescHei: Float = (customStageHeight2 - cast(v03, Float) * 0.01 * customStageHeight3 - cast(v04, Float) * 0.01 * (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())) * 0.6;
+        var itemDescHei: Float = (customStageHeight2 - cast(v03, Float) * 0.01 * customStageHeight3 - cast(v04, Float) * 0.01 * (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)) * 0.6;
         this.weapon.onResize(itemDescWid, itemDescHei);
         var weapon2: NewItemDesc = this.weapon;
-        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         weapon2.x = (customStageWidth3 - this.weapon.wid * 2 - padH) * 0.5;
         var weapon3: NewItemDesc = this.weapon;
-        var customStageHeight4: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight4: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         weapon3.y = (customStageHeight4 - this.weapon.hei) * 0.5;
         this.skill.onResize(itemDescWid, itemDescHei);
         var skill2: NewItemDesc = this.skill;
@@ -505,22 +505,22 @@ class RichterPause extends Pause {
             this.heartCounter.onResize();
         }
         var botMenu2: h2d.Flow = this.botMenu;
-        var n: Int = Std.int(this.get_pixelScale() * 10.0);
-        botMenu2.set_paddingLeft(n);
-        botMenu2.set_paddingRight(n);
+        var n: Int = Std.int(this.pixelScale * 10.0);
+        botMenu2.paddingLeft = n;
+        botMenu2.paddingRight = n;
         for (option in this.options) {
             option.t.onResize();
             var n2: Int = 0;
             if (this.tierBar != null) {
                 var tierBar: TierBar = this.tierBar;
-                n2 += Std.int(Math.round(tierBar.widAsk * tierBar.get_pixelScale()) * 3 + Std.int(2.0 * tierBar.get_pixelScale()) * 2);
+                n2 += Std.int(Math.round(tierBar.widAsk * tierBar.pixelScale) * 3 + Std.int(2.0 * tierBar.pixelScale) * 2);
             }
             if (this.heartCounter != null) {
                 var width: Float = HeartCounter.WIDTH;
-                n2 += Std.int(this.heartCounter.get_pixelScale() * width);
+                n2 += Std.int(this.heartCounter.pixelScale * width);
             }
             var t2: Text = option.t;
-            var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
             var value2: Float = (customStageWidth4 - n2 - this.botMenu.paddingLeft * 2) / this.options.length;
             var minWidth: Int = Std.int(value2);
             var properties: h2d.Flow.FlowProperties = this.botMenu.getProperties(option.t);
@@ -529,8 +529,8 @@ class RichterPause extends Pause {
             t2.onResize();
             var inter: h2d.Interactive = option.inter;
             inter.width = cast(this.botMenu.getProperties(option.t).minWidth, Int) / option.t.scaleX;
-            option.inter.height = option.t.get_textHeight();
-            var n3: Int = Std.int(this.get_pixelScale() * 2.0);
+            option.inter.height = option.t.textHeight;
+            var n3: Int = Std.int(this.pixelScale * 2.0);
             this.botMenu.getProperties(option.t).paddingTop = -n3;
         }
         var botMenu4: h2d.Flow = this.botMenu;
@@ -543,12 +543,12 @@ class RichterPause extends Pause {
         }
         var process4: Process = bg3.process;
         var value4: Float = cast(v05, Float) * 0.01;
-        var customStageHeight5: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight5: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var rpHeight = value4 * customStageHeight5;
-        botMenu4.set_minHeight(botMenu3.set_maxHeight(Std.int(rpHeight)));
+        botMenu4.minHeight = botMenu3.maxHeight = Std.int(rpHeight);
         this.botMenu.reflow();
         var botMenu5: h2d.Flow = this.botMenu;
-        var customStageHeight6: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight6: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var bg4: BG = this.bg;
         var str5: String = (bg4.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v06: Null<Float> = Data.gui.byId.get(str5).v0;
@@ -556,10 +556,10 @@ class RichterPause extends Pause {
             throw "Castle - GUI : there is no float value for " + str5;
         }
         var process5: Process = bg4.process;
-        var customStageHeight7: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight7: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         botMenu5.y = customStageHeight6 - cast(v06, Float) * 0.01 * customStageHeight7;
         var selection2: HSprite = this.selection;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         selection2.scaleX = pixelScale;
         selection2.scaleY = pixelScale;
         var curOptionId: Int = this.curOptionId;
@@ -575,15 +575,15 @@ class RichterPause extends Pause {
         this.curOptionId = curOptionId;
         var globalToLocal: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
         var x2: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-        var y2: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+        var y2: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.pixelScale * 2.0);
         var color2: h3d.Vector;
         var value5: Null<Float>;
         var color: Int;
         if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
             this.selection.colorize(10060031);
-            this.options[this.curOptionId].t.set_textColor(10060031);
+            this.options[this.curOptionId].t.textColor = 10060031;
         } else {
-            this.options[this.curOptionId].t.set_textColor(16777215);
+            this.options[this.curOptionId].t.textColor = 16777215;
             color2 = this.selection.color;
             value5 = 1.0;
             if (value5 == null) {
@@ -635,12 +635,12 @@ class RichterPause extends Pause {
                 }
                 var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
                 var x: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-                var y: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+                var y: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.pixelScale * 2.0);
                 if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
                     this.selection.colorize(10060031);
-                    this.options[this.curOptionId].t.set_textColor(10060031);
+                    this.options[this.curOptionId].t.textColor = 10060031;
                 } else {
-                    this.options[this.curOptionId].t.set_textColor(16777215);
+                    this.options[this.curOptionId].t.textColor = 16777215;
                     this.selection.colorize(16777215);
                 }
                 var selection2: HSprite = this.selection;
@@ -671,12 +671,12 @@ class RichterPause extends Pause {
                 }
                 var globalToLocal3: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
                 var x2: Float = globalToLocal3.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-                var y2: Float = globalToLocal3.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+                var y2: Float = globalToLocal3.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.pixelScale * 2.0);
                 if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
                     this.selection.colorize(10060031);
-                    this.options[this.curOptionId].t.set_textColor(10060031);
+                    this.options[this.curOptionId].t.textColor = 10060031;
                 } else {
-                    this.options[this.curOptionId].t.set_textColor(16777215);
+                    this.options[this.curOptionId].t.textColor = 16777215;
                     this.selection.colorize(16777215);
                 }
                 var selection4: HSprite = this.selection;
@@ -702,14 +702,7 @@ class RichterPause extends Pause {
                 var controller3: tool.Controller.ControllerAccess = this.controller;
                 var n5: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int> = controller3.getCameraSticks(true);
-                var back = 31;
-                var forward = 29;
-                var rightDeadZone2: Null<Float> = controller3.rightDeadZone;
-                flag2 = (((if (controller3.isInputLocked()) 0.0 else if (controller3.parent.isHeld(back)) -1.0 * n5 else if (controller3.parent.isHeld(forward)) 1.0 * n5 else if (controller3.parent.gc == null) 0.0 else {
-                    var total: Float = 0.0;
-                    for (stick in cameraSticks) total += controller3.parent.gc.stickValue(stick, rightDeadZone2);
-                    total * n5;
-                })) : Float) < 0.0;
+                flag2 = controller3.axisValue(31, 29, cameraSticks, controller3.rightDeadZone, n5) < 0.0;
             } else {
                 flag2 = true;
             }
@@ -717,7 +710,7 @@ class RichterPause extends Pause {
                 var weapon2: NewItemDesc = this.weapon;
                 if ((((weapon2.scrollableMask == null ? false : weapon2.scrollableContentHeight > weapon2.scrollableMask.height)) : Bool)) {
                     var scrollableContent2: h2d.Layers = weapon2.scrollableContent;
-                    var y3: Float = scrollableContent2.y - Std.int(weapon2.get_pixelScale() * 5.0);
+                    var y3: Float = scrollableContent2.y - Std.int(weapon2.pixelScale * 5.0);
                     scrollableContent2.y = y3;
                     var scrollableContentY: Float = weapon2.scrollableContent.y;
                     if (scrollableContentY > 0.0) {
@@ -732,7 +725,7 @@ class RichterPause extends Pause {
                 var skill2: NewItemDesc = this.skill;
                 if ((((skill2.scrollableMask == null ? false : skill2.scrollableContentHeight > skill2.scrollableMask.height)) : Bool)) {
                     var scrollableContent5: h2d.Layers = skill2.scrollableContent;
-                    var y4: Float = scrollableContent5.y - Std.int(skill2.get_pixelScale() * 5.0);
+                    var y4: Float = scrollableContent5.y - Std.int(skill2.pixelScale * 5.0);
                     scrollableContent5.y = y4;
                     var scrollableContentY2: Float = skill2.scrollableContent.y;
                     if (scrollableContentY2 > 0.0) {
@@ -752,14 +745,7 @@ class RichterPause extends Pause {
                 var controller4: tool.Controller.ControllerAccess = this.controller;
                 var n6: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int> = controller4.getCameraSticks(true);
-                var back = 31;
-                var forward = 29;
-                var rightDeadZone3: Null<Float> = controller4.rightDeadZone;
-                flag3 = (((if (controller4.isInputLocked()) 0.0 else if (controller4.parent.isHeld(back)) -1.0 * n6 else if (controller4.parent.isHeld(forward)) 1.0 * n6 else if (controller4.parent.gc == null) 0.0 else {
-                    var total: Float = 0.0;
-                    for (stick in cameraSticks2) total += controller4.parent.gc.stickValue(stick, rightDeadZone3);
-                    total * n6;
-                })) : Float) > 0.0;
+                flag3 = controller4.axisValue(31, 29, cameraSticks2, controller4.rightDeadZone, n6) > 0.0;
             } else {
                 flag3 = true;
             }
@@ -767,7 +753,7 @@ class RichterPause extends Pause {
                 var weapon3: NewItemDesc = this.weapon;
                 if ((((weapon3.scrollableMask == null ? false : weapon3.scrollableContentHeight > weapon3.scrollableMask.height)) : Bool)) {
                     var scrollableContent8: h2d.Layers = weapon3.scrollableContent;
-                    var y5: Float = scrollableContent8.y + Std.int(weapon3.get_pixelScale() * 5.0);
+                    var y5: Float = scrollableContent8.y + Std.int(weapon3.pixelScale * 5.0);
                     scrollableContent8.y = y5;
                     var scrollableContentY3: Float = weapon3.scrollableContent.y;
                     if (scrollableContentY3 > 0.0) {
@@ -782,7 +768,7 @@ class RichterPause extends Pause {
                 var skill3: NewItemDesc = this.skill;
                 if ((((skill3.scrollableMask == null ? false : skill3.scrollableContentHeight > skill3.scrollableMask.height)) : Bool)) {
                     var scrollableContent11: h2d.Layers = skill3.scrollableContent;
-                    var y6: Float = scrollableContent11.y + Std.int(skill3.get_pixelScale() * 5.0);
+                    var y6: Float = scrollableContent11.y + Std.int(skill3.pixelScale * 5.0);
                     scrollableContent11.y = y6;
                     var scrollableContentY4: Float = skill3.scrollableContent.y;
                     if (scrollableContentY4 > 0.0) {
@@ -798,14 +784,7 @@ class RichterPause extends Pause {
             var controller14: tool.Controller.ControllerAccess = this.controller;
             var n7: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks3: Array<Int> = controller14.getCameraSticks(true);
-            var back = 31;
-            var forward = 29;
-            var rightDeadZone4: Null<Float> = controller14.rightDeadZone;
-            this.lastDy = (((if (controller14.isInputLocked()) 0.0 else if (controller14.parent.isHeld(back)) -1.0 * n7 else if (controller14.parent.isHeld(forward)) 1.0 * n7 else if (controller14.parent.gc == null) 0.0 else {
-                var total: Float = 0.0;
-                for (stick in cameraSticks3) total += controller14.parent.gc.stickValue(stick, rightDeadZone4);
-                total * n7;
-            })) : Float);
+            this.lastDy = controller14.axisValue(31, 29, cameraSticks3, controller14.rightDeadZone, n7);
             var controller5: tool.Controller.ControllerAccess = this.controller;
             if (((controller5.isPressed(14)) : Bool)) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);

@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import ui.OptionsBase as Pkg_libs_Cooldown_OptionsBase;
 import libs.Process as Pkg_libs_Process;
 
@@ -60,11 +61,11 @@ class OptionWidget extends h2d.Flow {
             throw "Castle - GUI : there is no float value for " + str;
         }
         var value: Float = cast(v02, Float) * 0.01;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         super.set_paddingLeft(Std.int(value * customStageWidth));
         super.set_verticalAlign(h2d.Flow.FlowAlign.Top);
         super.set_enableInteractive(true);
-        this.interactive.set_cursor(hxd.Cursor.Button);
+        this.interactive.cursor = hxd.Cursor.Button;
         var interactive: h2d.Interactive = this.interactive;
         interactive.x = this.paddingLeft;
     }
@@ -129,14 +130,15 @@ class OptionsBase extends Process {
         this.root.addChildAt(this.selection, 1);
         var pressTxt: String = Lang.t._("Appuyez sur un bouton. || XBox terminology");
         this.pressText = new Text(null, true, null);
-        this.pressText.set_text(pressTxt);
-        this.pressText.set_visible(false);
+        this.pressText.text = pressTxt;
+        this.pressText.visible = false;
         this.root.addChildAt(this.pressText, 5);
         this.widgets = ([] : Array<Pkg_ui_OptionsBase_OptionWidget>);
         this.curMainMenuId = 0;
         this.onResize();
     }
 
+    public var padKeys(get, never): Array<Int>;
     public function get_padKeys(): Array<Int> {
         var keys: Array<Int> = OptionsBase.PAD_KEYS.copy();
         if (Main.ME.options.lstickFunction == 2) {
@@ -188,7 +190,7 @@ class OptionsBase extends Process {
                     ow.interactive.onMove = function(e: hxd.Event): Void {};
                 }
             }
-            this.tw.createMs(oldFlow.x, oldFlow.x + (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0).onEnd = () -> {
+            this.tw.createMs(oldFlow.x, oldFlow.x + (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0).onEnd = () -> {
         var ow: Pkg_ui_OptionsBase_OptionWidget;
         if (oldFlow != null && oldFlow.parent != null) {
             oldFlow.parent.removeChild(oldFlow);
@@ -224,18 +226,18 @@ class OptionsBase extends Process {
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                 customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
             } else {
-                customStageWidth = hxd.Window.getInstance().get_width();
+                customStageWidth = hxd.Window.getInstance().width;
             }
             mainFlow3.x = customStageWidth * (comingFromChild ? -1 : 1);
-            this.tw.createMs(this.mainFlow.x, this.mainFlow.x + (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0);
+            this.tw.createMs(this.mainFlow.x, this.mainFlow.x + (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0);
         }
-        this.mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
-        this.mainFlow.set_isVertical(true);
-        this.mainFlow.set_minWidth(null);
+        this.mainFlow.horizontalAlign = h2d.Flow.FlowAlign.Left;
+        this.mainFlow.isVertical = true;
+        this.mainFlow.minWidth = null;
         var mainFlow4: h2d.Flow = this.mainFlow;
-        mainFlow4.set_maxWidth(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) : Int));
+        mainFlow4.maxWidth = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) : Int);
         var mainFlow5: h2d.Flow = this.mainFlow;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var bg2: BG = this.bg;
         var str: String = (bg2.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
         var v04: Null<Float> = Data.gui.byId.get(str).v0;
@@ -243,7 +245,7 @@ class OptionsBase extends Process {
             throw "Castle - GUI : there is no float value for " + str;
         }
         var process2: Process = bg2.process;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var str2: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v05: Null<Float> = Data.gui.byId.get(str2).v0;
         if (v05 == null) {
@@ -257,10 +259,10 @@ class OptionsBase extends Process {
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             customStageHeight4 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
-            customStageHeight4 = hxd.Window.getInstance().get_height();
+            customStageHeight4 = hxd.Window.getInstance().height;
         }
         var h:Float = customStageHeight3 - (value + value2 * customStageHeight4);
-        mainFlow5.set_maxHeight(Std.int(h));
+        mainFlow5.maxHeight = Std.int(h);
         var mainFlow2: h2d.Flow = this.mainFlow;
         var bg3: BG = this.bg;
         var str3: String = (bg3.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
@@ -273,19 +275,19 @@ class OptionsBase extends Process {
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             customStageHeight5 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
-            customStageHeight5 = hxd.Window.getInstance().get_height();
+            customStageHeight5 = hxd.Window.getInstance().height;
         }
-        var value3: Float = this.get_pixelScale() * 20.0;
+        var value3: Float = this.pixelScale * 20.0;
         var y: Float = cast(v02, Float) * 0.01 * customStageHeight5 + Std.int(value3);
         mainFlow2.y = y;
-        this.mainFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+        this.mainFlow.verticalAlign = h2d.Flow.FlowAlign.Top;
         var mainFlow6: h2d.Flow = this.mainFlow;
         str3 = (this.curSection == this.mainSection ? "op_spacingVertMain" : "op_spacingVertSub");
         var v06: Null<Float> = Data.gui.byId.get(str3).v0;
         if (v06 == null) {
             throw "Castle - GUI : there is no float value for " + str3;
         }
-        mainFlow6.set_verticalSpacing(Std.int(cast(v06, Float) * this.get_pixelScale()));
+        mainFlow6.verticalSpacing = Std.int(cast(v06, Float) * this.pixelScale);
         this.widgets = ([] : Array<Pkg_ui_OptionsBase_OptionWidget>);
         this.widgetsHorizontal = false;
         this.buildCurSection();
@@ -304,16 +306,16 @@ class OptionsBase extends Process {
             if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
                 customStageHeight6 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
             } else {
-                customStageHeight6 = hxd.Window.getInstance().get_height();
+                customStageHeight6 = hxd.Window.getInstance().height;
             }
-            var y2: Float = value4 * customStageHeight6 + ((cast(this.mainFlow.maxHeight, Int) : Int) - this.mainFlow.get_outerHeight() >> 1);
+            var y2: Float = value4 * customStageHeight6 + ((cast(this.mainFlow.maxHeight, Int) : Int) - this.mainFlow.outerHeight >> 1);
             mainFlow7.y = y2;
         }
         this.title.onResize();
         var title3: Text = this.title;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var title2: Text = this.title;
-        var x: Float = Std.int(customStageWidth2 - Std.int(title2.get_textWidth() * title2.scaleX)) >> 1;
+        var x: Float = Std.int(customStageWidth2 - Std.int(title2.textWidth * title2.scaleX)) >> 1;
         title3.x = x;
         var title4: Text = this.title;
         var bg5: BG = this.bg;
@@ -323,14 +325,14 @@ class OptionsBase extends Process {
             throw "Castle - GUI : there is no float value for " + str5;
         }
         var process6: Process = bg5.process;
-        var customStageHeight7: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight7: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var title5: Text = this.title;
-        var value5: Float = title5.get_textHeight() * title5.scaleY;
+        var value5: Float = title5.textHeight * title5.scaleY;
         var y3: Float = (cast(v07, Float) * 0.01 * customStageHeight7 - Std.int(value5)) * 0.5;
         title4.y = y3;
         if (this.bg.exceptionDeMerde) {
             var title6: Text = this.title;
-            var y4: Float = title6.y + Std.int(this.get_pixelScale() * 5.0);
+            var y4: Float = title6.y + Std.int(this.pixelScale * 5.0);
             title6.y = y4;
         }
         var curSection: OptionsSection;
@@ -377,7 +379,7 @@ class OptionsBase extends Process {
                 cbmpScroller.parent.removeChild(cbmpScroller);
             }
             this.cbmpScroller = null;
-            this.pressText.set_visible(false);
+            this.pressText.visible = false;
             this.boxScroller.destroy();
             this.boxScroller = null;
             this.tw.terminate_(function(): Dynamic return this.sliderScroller.y,
@@ -418,12 +420,12 @@ class OptionsBase extends Process {
             var f: h2d.Flow = (cast this.widgets[this.curWidgetId].parent : h2d.Flow);
             var newY: Float = f.y;
             var oldY: Float = f.y;
-            var value: Float = newY + this.widgets[this.curWidgetId].y + this.widgets[this.curWidgetId].get_outerHeight();
-            if (this.cbmpScroller.height * 0.75 < value && -(f.get_outerHeight() - this.cbmpScroller.height) < newY) {
-                var newY2: Float = -(this.widgets[this.curWidgetId].y + this.widgets[this.curWidgetId].get_outerHeight() - this.cbmpScroller.height * 0.75);
+            var value: Float = newY + this.widgets[this.curWidgetId].y + this.widgets[this.curWidgetId].outerHeight;
+            if (this.cbmpScroller.height * 0.75 < value && -(f.outerHeight - this.cbmpScroller.height) < newY) {
+                var newY2: Float = -(this.widgets[this.curWidgetId].y + this.widgets[this.curWidgetId].outerHeight - this.cbmpScroller.height * 0.75);
                 newY = newY2;
-                if (newY2 < -(f.get_outerHeight() - this.cbmpScroller.height)) {
-                    newY2 = -(f.get_outerHeight() - this.cbmpScroller.height);
+                if (newY2 < -(f.outerHeight - this.cbmpScroller.height)) {
+                    newY2 = -(f.outerHeight - this.cbmpScroller.height);
                     newY = newY2;
                 }
 
@@ -448,10 +450,10 @@ class OptionsBase extends Process {
             var boxScrollerY: Float = this.boxScroller.y;
             var boxScroller: UIBox = this.boxScroller;
             var hei: Int = boxScroller.hei;
-            var value4: Float = boxScroller.padV * boxScroller.get_pixelScale();
+            var value4: Float = boxScroller.padV * boxScroller.pixelScale;
 
-            tw4.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value4) * 2) * -(newY / (f.get_outerHeight() - this.cbmpScroller.height)), 200.0);
-            this.sliderScroller.set_visible(this.boxScroller.set_visible(f.get_outerHeight() > this.cbmpScroller.height));
+            tw4.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value4) * 2) * -(newY / (f.outerHeight - this.cbmpScroller.height)), 200.0);
+            this.sliderScroller.visible = this.boxScroller.visible = f.outerHeight > this.cbmpScroller.height;
         } else {
             this.updateSelectionPos(true, prevWid);
         }
@@ -467,7 +469,7 @@ class OptionsBase extends Process {
             var hSprite: HSprite = Assets.ui.h_get("selectLeftRight");
             this.selection = hSprite;
             this.scrollerFlow.addChildAt(this.selection, 0);
-            this.scrollerFlow.getProperties(this.selection).set_isAbsolute(true);
+            this.scrollerFlow.getProperties(this.selection).isAbsolute = true;
         } else {
             if (!this.widgets[this.curWidgetId].isInScroller && this.selection.parent != this.mainFlow) {
                 var selection3: HSprite = this.selection;
@@ -477,11 +479,11 @@ class OptionsBase extends Process {
                 var hSprite2: HSprite = Assets.ui.h_get("selectLeftRight");
                 this.selection = hSprite2;
                 this.mainFlow.addChildAt(this.selection, 0);
-                this.mainFlow.getProperties(this.selection).set_isAbsolute(true);
+                this.mainFlow.getProperties(this.selection).isAbsolute = true;
             }
         }
         var selection4: HSprite = this.selection;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         selection4.scaleX = pixelScale;
         selection4.scaleY = pixelScale;
         var spritePivot: SpritePivot;
@@ -518,8 +520,8 @@ class OptionsBase extends Process {
     }
 
     public function createScroller(numberOfElementOutsideTheScroller: Float): h2d.Graphics {
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var diff: Float = customStageHeight - this.mainFlow.y;
         var bg2: BG = this.bg;
         var str: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
@@ -528,29 +530,29 @@ class OptionsBase extends Process {
             throw "Castle - GUI : there is no float value for " + str;
         }
         var process: Process = bg2.process;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var n: Int = Std.int(this.get_pixelScale() * 20.0);
-        var value2: Float = this.get_pixelScale() * 12.0;
+        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var n: Int = Std.int(this.pixelScale * 20.0);
+        var value2: Float = this.pixelScale * 12.0;
         this.cbmpScroller = new h2d.Mask(customStageWidth, Std.int(diff - cast(v02, Float) * 0.01 * customStageHeight2 - numberOfElementOutsideTheScroller * (n + Std.int(value2))), null);
         this.mainFlow.addChild(this.cbmpScroller);
         var interactive: h2d.Interactive = new h2d.Interactive(this.cbmpScroller.width, this.cbmpScroller.height, this.cbmpScroller, null);
         var localBG: h2d.Graphics = new h2d.Graphics(this.cbmpScroller);
         this.scrollerFlow = new h2d.Flow(this.cbmpScroller);
-        this.scrollerFlow.set_isVertical(true);
+        this.scrollerFlow.isVertical = true;
         var scrollerFlow3: h2d.Flow = this.scrollerFlow;
         var key1: String = "op_spacingVertSub";
         var v03: Null<Float> = Data.gui.byId.get(key1).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + key1;
         }
-        scrollerFlow3.set_verticalSpacing(Std.int(cast(v03, Float) * this.get_pixelScale()));
+        scrollerFlow3.verticalSpacing = Std.int(cast(v03, Float) * this.pixelScale);
         var scrollerFlow2: h2d.Flow = this.scrollerFlow;
         {
-        var n2: Int = Std.int(this.get_pixelScale() * 15.0);
-        scrollerFlow2.set_paddingTop(n2);
-        scrollerFlow2.set_paddingBottom(n2);
+        var n2: Int = Std.int(this.pixelScale * 15.0);
+        scrollerFlow2.paddingTop = n2;
+        scrollerFlow2.paddingBottom = n2;
         }
-        this.boxScroller = UIBox.drawBoxMain(10.0 * this.get_pixelScale(), this.cbmpScroller.height * 0.9, 0, 0, 856613, null);
+        this.boxScroller = UIBox.drawBoxMain(10.0 * this.pixelScale, this.cbmpScroller.height * 0.9, 0, 0, 856613, null);
         {
         var boxScroller3: UIBox = this.boxScroller;
         var key2: String = "op_paddingLeftSub";
@@ -559,10 +561,10 @@ class OptionsBase extends Process {
             throw "Castle - GUI : there is no float value for " + key2;
         }
         var value3: Float = cast(v04, Float) * 0.01;
-        var paddingX: Int = Std.int(value3 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()));
+        var paddingX: Int = Std.int(value3 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width));
         var boxScroller2: UIBox = this.boxScroller;
-        var n3: Int = paddingX - (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2);
-        var n4: Int = Std.int(this.get_pixelScale() * 20.0);
+        var n3: Int = paddingX - (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.pixelScale) * 2);
+        var n4: Int = Std.int(this.pixelScale * 20.0);
         var boxX: Float = n3 - n4;
         boxScroller3.x = boxX;
         boxScroller3.y = this.cbmpScroller.height * 0.05;
@@ -571,16 +573,16 @@ class OptionsBase extends Process {
         var hSprite: HSprite = Assets.ui.h_get("sliderButtonOff", 0.5, 0.5, this.cbmpScroller);
         this.sliderScroller = hSprite;
         var sliderScroller2: HSprite = this.sliderScroller;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         sliderScroller2.scaleX = pixelScale;
         sliderScroller2.scaleY = pixelScale;
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller4: UIBox = this.boxScroller;
-        var x: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
+        var x: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.pixelScale) * 2 >> 1);
         sliderScroller3.x = x;
         sliderScroller3.y = this.boxScroller.y;
-        this.sliderScroller.set_visible(false);
+        this.sliderScroller.visible = false;
         interactive.onWheel = function(e: hxd.Event) {
         var arg0ScrollerFlow: h2d.Flow;
         var y: Float;
@@ -592,16 +594,16 @@ class OptionsBase extends Process {
         var cbmpScrollerHeight: Int;
 
         var fn: ((Float) -> Void);
-        var outerHeight: Int = this.scrollerFlow.get_outerHeight();
+        var outerHeight: Int = this.scrollerFlow.outerHeight;
         if (this.cbmpScroller.height < outerHeight) {
             if (e.wheelDelta > 0.0) {
                 arg0ScrollerFlow = this.scrollerFlow;
-                y = arg0ScrollerFlow.y - Std.int(this.get_pixelScale() * 40.0);
+                y = arg0ScrollerFlow.y - Std.int(this.pixelScale * 40.0);
                 arg0ScrollerFlow.y = y;
             } else {
                 if (e.wheelDelta < 1.0) {
                     arg0ScrollerFlow2 = this.scrollerFlow;
-                    y2 = arg0ScrollerFlow2.y + Std.int(this.get_pixelScale() * 40.0);
+                    y2 = arg0ScrollerFlow2.y + Std.int(this.pixelScale * 40.0);
                     arg0ScrollerFlow2.y = y2;
                 }
             }
@@ -611,9 +613,9 @@ class OptionsBase extends Process {
                 arg0ScrollerFlow3.y = 0.0;
             }
             var scrollerFlowY2: Float = this.scrollerFlow.y;
-            if (scrollerFlowY2 < -this.scrollerFlow.get_outerHeight() + this.cbmpScroller.height) {
+            if (scrollerFlowY2 < -this.scrollerFlow.outerHeight + this.cbmpScroller.height) {
                 arg0ScrollerFlow4 = this.scrollerFlow;
-                outerHeight2 = this.scrollerFlow.get_outerHeight();
+                outerHeight2 = this.scrollerFlow.outerHeight;
                 cbmpScrollerHeight = this.cbmpScroller.height;
                 arg0ScrollerFlow4.y = -outerHeight2 + cbmpScrollerHeight;
             }
@@ -621,12 +623,12 @@ class OptionsBase extends Process {
             var boxScrollerY: Float = this.boxScroller.y;
             var arg0BoxScroller: UIBox = this.boxScroller;
             var hei: Int = arg0BoxScroller.hei;
-            var value4: Float = arg0BoxScroller.padV * arg0BoxScroller.get_pixelScale();
+            var value4: Float = arg0BoxScroller.padV * arg0BoxScroller.pixelScale;
 
-            arg0Tw.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value4) * 2) * -(this.scrollerFlow.y / (this.scrollerFlow.get_outerHeight() - this.cbmpScroller.height)), 200.0);
-            this.sliderScroller.set_visible(this.boxScroller.set_visible(false));
+            arg0Tw.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value4) * 2) * -(this.scrollerFlow.y / (this.scrollerFlow.outerHeight - this.cbmpScroller.height)), 200.0);
+            this.sliderScroller.visible = this.boxScroller.visible = false;
         } else {
-            this.sliderScroller.set_visible(this.boxScroller.set_visible(false));
+            this.sliderScroller.visible = this.boxScroller.visible = false;
         }
         this.select(this.curWidgetId, false);
     };
@@ -640,11 +642,11 @@ class OptionsBase extends Process {
     public function addSeparator(mainStr: String, parentFlow: h2d.Flow): Void {
         if (mainStr != null) {
             var text: Text = Assets.makeText(mainStr, null, true, parentFlow);
-            text.set_textAlign(h2d.Text.Align.Center);
-            var customStageWidth: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width();
+            text.textAlign = h2d.Text.Align.Center;
+            var customStageWidth: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width;
             text.maxWidthWanted = customStageWidth;
             text.onResize();
-            customStageWidth = Std.int(this.get_pixelScale() * 10.0);
+            customStageWidth = Std.int(this.pixelScale * 10.0);
             parentFlow.getProperties(text).paddingTop = customStageWidth;
         }
         var line: HSprite = Assets.ui.h_get("walterWhite", parentFlow);
@@ -654,12 +656,12 @@ class OptionsBase extends Process {
             throw "Castle - GUI : there is no float value for " + id;
         }
         line.alpha = cast(v02, Float);
-        var paddingLeft: Int = Std.int(this.get_pixelScale() * 60.0);
+        var paddingLeft: Int = Std.int(this.pixelScale * 60.0);
         parentFlow.getProperties(line).paddingLeft = paddingLeft;
-        parentFlow.getProperties(line).paddingTop = Std.int(this.get_pixelScale() * (mainStr != null ? -5.0 : 5.0));
-        var scaleX: Float = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) - parentFlow.getProperties(line).paddingLeft * 2;
+        parentFlow.getProperties(line).paddingTop = Std.int(this.pixelScale * (mainStr != null ? -5.0 : 5.0));
+        var scaleX: Float = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) - parentFlow.getProperties(line).paddingLeft * 2;
         line.scaleX = scaleX;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         line.scaleY = pixelScale;
     }
 
@@ -672,16 +674,16 @@ class OptionsBase extends Process {
         Main.ME.options.apply();
     };
         var subFlow: h2d.Flow = new h2d.Flow(ow);
-        subFlow.set_isVertical(true);
-        subFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
+        subFlow.isVertical = true;
+        subFlow.verticalSpacing = Std.int(this.pixelScale * 5.0);
         if (offsetX != 0) {
-            var paddingLeft: Int = Std.int(this.get_pixelScale() * offsetX);
+            var paddingLeft: Int = Std.int(this.pixelScale * offsetX);
             ow.getProperties(subFlow).paddingLeft = paddingLeft;
         }
         Assets.makeText(mainStr, null, true, subFlow);
         if (subStr != null) {
             var st: Text = Assets.makeText(subStr, Text.COLORS.get("ST"), true, subFlow);
-            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
             st.maxWidthWanted = Std.int(customStageWidth * 0.75);
             st.onResize();
         }
@@ -696,8 +698,8 @@ class OptionsBase extends Process {
     };
         ow.interactive.propagateEvents = true;
         ow.onAfterReflow = function() {
-        if (ow.get_outerWidth() < (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1) {
-            ow.interactive.width = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1;
+        if (ow.outerWidth < (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) >> 1) {
+            ow.interactive.width = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) >> 1;
         }
     };
         ow.reflow();
@@ -712,19 +714,19 @@ class OptionsBase extends Process {
         ow.isInScroller = parentFlow != null;
         this.widgets.push(ow);
         var bmp: HSprite = Assets.ui.h_get((defaultValue ? "checkOn" : "checkOff"), ow);
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
         var subFlow: h2d.Flow = new h2d.Flow(ow);
-        subFlow.set_isVertical(true);
-        subFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
+        subFlow.isVertical = true;
+        subFlow.verticalSpacing = Std.int(this.pixelScale * 5.0);
         Assets.makeText(mainStr, null, true, subFlow);
         if (subStr != null) {
             var st: Text = Assets.makeText(subStr, Text.COLORS.get("ST"), true, subFlow);
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                 customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
             } else {
-                customStageWidth = hxd.Window.getInstance().get_width();
+                customStageWidth = hxd.Window.getInstance().width;
             }
             var rtMax: Float = Std.int(customStageWidth * 0.75);
             st.maxWidthWanted = rtMax;
@@ -733,7 +735,7 @@ class OptionsBase extends Process {
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             customStageWidth2 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
-            customStageWidth2 = hxd.Window.getInstance().get_width();
+            customStageWidth2 = hxd.Window.getInstance().width;
         }
         var diff: Int = customStageWidth2 - ow.paddingLeft;
         if (!bmp.destroyed && bmp.lib != null && bmp.groupName != null && bmp.frameData != null) {
@@ -774,8 +776,8 @@ class OptionsBase extends Process {
         }
         bmp.rawTile.dx = iPoint.x;
         bmp.rawTile.dy = iPoint.y;
-        var rtSize = Std.int((diff : Float) - bmp.rawTile.width * this.get_pixelScale() - ow.horizontalSpacing);
-        subFlow.set_maxWidth(rtSize);
+        var rtSize = Std.int((diff : Float) - bmp.rawTile.width * this.pixelScale - ow.horizontalSpacing);
+        subFlow.maxWidth = rtSize;
         subFlow.reflow();
         ow.reflow();
         ow.onValidate = () -> {
@@ -866,10 +868,10 @@ class OptionsBase extends Process {
         return;
     };
         ow.onAfterReflow = function(): Void {
-            var outerWidth: Int = ow.get_outerWidth();
-            var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var outerWidth: Int = ow.outerWidth;
+            var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
             if (outerWidth < customStageWidth3 >> 1) {
-                var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
                 ow.interactive.width = customStageWidth4 >> 1;
             }
         };
@@ -881,13 +883,13 @@ class OptionsBase extends Process {
         ow.isInScroller = scrollerFlow != null;
         this.widgets.push(ow);
         var bmp: h2d.Bitmap = Assets.ui.getBitmap((defaultValue ? "radioButtonOn" : "radioButtonOff"), ow);
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
         if (subStr != null) {
             var subFlow: h2d.Flow = new h2d.Flow(ow);
-            subFlow.set_isVertical(true);
-            subFlow.set_verticalSpacing(Std.int(5.0 * this.get_pixelScale()));
+            subFlow.isVertical = true;
+            subFlow.verticalSpacing = Std.int(5.0 * this.pixelScale);
             Assets.makeText(mainStr, null, true, subFlow);
             Assets.makeText(subStr, Text.COLORS.get("ST"), true, subFlow);
         } else {
@@ -910,8 +912,8 @@ class OptionsBase extends Process {
         return;
     };
         ow.onAfterReflow = function() {
-        if (ow.get_outerWidth() < ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1)) {
-            ow.interactive.width = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1);
+        if (ow.outerWidth < ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) >> 1)) {
+            ow.interactive.width = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) >> 1);
         }
     };
         return ow;
@@ -922,7 +924,7 @@ class OptionsBase extends Process {
         ow.isInScroller = true;
         this.widgets.push(ow);
         var bmp: h2d.Bitmap = Assets.ui.getBitmap((cast(disabled, Bool) ? "radioButtonOff" : "radioButtonOn"), ow);
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
         var tf: Text = Assets.makeText(label, null, true, ow);
@@ -949,13 +951,13 @@ class OptionsBase extends Process {
         ow.interactive.propagateEvents = true;
         ow.onAfterReflow = function() {
         var customStageWidth: Int;
-        var outerWidth: Int = ow.get_outerWidth();
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var outerWidth: Int = ow.outerWidth;
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         if (outerWidth < customStageWidth2 >> 1) {
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                 customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
             } else {
-                customStageWidth = hxd.Window.getInstance().get_width();
+                customStageWidth = hxd.Window.getInstance().width;
             }
             ow.interactive.width = customStageWidth >> 1;
         }
@@ -964,25 +966,25 @@ class OptionsBase extends Process {
 
     public function addGamepadWidget(f: h2d.Flow, str: String, action: Int): Void {
         var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, f);
-        ow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        ow.verticalAlign = h2d.Flow.FlowAlign.Middle;
         ow.selectionIsMiddle = true;
         ow.isInScroller = true;
-        ow.set_paddingLeft(0);
-        ow.set_minHeight(Std.int(this.get_pixelScale() * 18.0));
+        ow.paddingLeft = 0;
+        ow.minHeight = Std.int(this.pixelScale * 18.0);
         var fName: h2d.Flow = new h2d.Flow(ow);
-        fName.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        fName.set_minWidth(fName.set_maxWidth(customStageWidth >> 1));
-        fName.set_paddingRight(Std.int(this.get_pixelScale() * 30.0));
+        fName.horizontalAlign = h2d.Flow.FlowAlign.Right;
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        fName.minWidth = fName.maxWidth = customStageWidth >> 1;
+        fName.paddingRight = Std.int(this.pixelScale * 30.0);
         var text: Text = Assets.makeText(str, null, true, fName);
         var fIcon: h2d.Flow = new h2d.Flow(ow);
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        fIcon.set_minWidth(fIcon.set_maxWidth(customStageWidth2 >> 1));
-        fIcon.set_paddingLeft(Std.int(this.get_pixelScale() * 40.0));
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        fIcon.minWidth = fIcon.maxWidth = customStageWidth2 >> 1;
+        fIcon.paddingLeft = Std.int(this.pixelScale * 40.0);
         var controller: tool.Controller = Boot.ME.controller;
         var bindings: tool.Controller.BindingProfiles;
         var primary: Null<Bool> = null;
-        bindings = (primary == null ? controller.get_bindings() : (primary ? controller.normalBindings : controller.customBindings));
+        bindings = (primary == null ? controller.bindings : (primary ? controller.normalBindings : controller.customBindings));
         var padA: Int = bindings.padA[action];
         var cur: Null<Int> = (padA < 0 ? null : padA);
         var icon: ControlIcon = new ControlIcon(0.5, cast 0, fIcon);
@@ -1000,17 +1002,17 @@ class OptionsBase extends Process {
         if (!this.cd.has("waitingForMapping")) {
             var cd2: Cooldown = this.cd;
             cd2.setF("waitingForMapping", 99999.0, true, null);
-            icon.set_visible(false);
-            this.pressText.set_visible(true);
+            icon.visible = false;
+            this.pressText.visible = true;
             var pressText3: Text = this.pressText;
             var globalX: Float = ow.getGlobalX();
             var pressText2: Text = this.pressText;
-            var x: Float = globalX - (Std.int(pressText2.get_textWidth() * pressText2.scaleX) >> 1);
+            var x: Float = globalX - (Std.int(pressText2.textWidth * pressText2.scaleX) >> 1);
             pressText3.x = x;
             var pressText4: Text = this.pressText;
             var globalY: Float = ow.getGlobalY();
             var pressText5: Text = this.pressText;
-            var y: Float = globalY - (Std.int(pressText5.get_textHeight() * pressText5.scaleY) >> 1);
+            var y: Float = globalY - (Std.int(pressText5.textHeight * pressText5.scaleY) >> 1);
             pressText4.y = y;
             var cd3: Cooldown = this.cd;
             cd3.setF("setPad", 1.0, true, null);
@@ -1028,12 +1030,12 @@ class OptionsBase extends Process {
         var flag3: Bool;
         var cd3: Cooldown;
         if (this.cd.has("waitingForMapping") && !this.cd.has("setPad")) {
-            for (k in this.get_padKeys()) {
+            for (k in this.padKeys) {
                 controller2 = this.controller;
                 if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer) && controller2.parent.gc != null && controller2.parent.gc.isPressed(k)) {
                     icon.setKey(tool.MainKey.MK_Gamepad(k));
-                    icon.set_visible(true);
-                    this.pressText.set_visible(false);
+                    icon.visible = true;
+                    this.pressText.visible = false;
                     cd2 = this.cd;
                     cd2.setF("waitingForMapping", 5.0, true, null);
                     Main.ME.options.setPadMapping(action, k);
@@ -1043,12 +1045,12 @@ class OptionsBase extends Process {
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
             var isPressed: Bool;
-            isPressed = controller3.isPressed(16);
+            isPressed = controller3.isPressed(GameAction.CANCEL);
             if (isPressed) {
                 cd3 = this.cd;
                 cd3.setF("waitingForMapping", 5.0, true, null);
-                icon.set_visible(true);
-                this.pressText.set_visible(false);
+                icon.visible = true;
+                this.pressText.visible = false;
             }
             return;
         }
@@ -1077,28 +1079,28 @@ class OptionsBase extends Process {
 
     public function addKeyboardWidget(f: h2d.Flow, cbmp: h2d.Mask, str: String, action: Int): Void {
         var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, f);
-        ow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        ow.set_enableInteractive(false);
+        ow.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        ow.enableInteractive = false;
         ow.isInScroller = true;
         ow.selectionIsMiddle = true;
-        ow.set_horizontalSpacing(0);
-        ow.set_paddingLeft(0);
+        ow.horizontalSpacing = 0;
+        ow.paddingLeft = 0;
         var wMax: Int = (cast(f.minWidth, Int) : Int) - f.paddingLeft;
         var fName: h2d.Flow = new h2d.Flow(ow);
-        fName.set_minWidth(fName.set_maxWidth(Std.int(wMax * 0.25)));
+        fName.minWidth = fName.maxWidth = Std.int(wMax * 0.25);
         var text: Text = Assets.makeText(str, null, true, fName);
         var subs: Array<KeyboardWidget> = ([] : Array<KeyboardWidget>);
         var createSub = function(num:Null<Int>):Void {
             var sf: h2d.Flow = new h2d.Flow(ow);
-            sf.set_minWidth(sf.set_maxWidth(Std.int(wMax * 0.25)));
-            sf.set_minHeight(ow.get_outerHeight());
-            sf.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+            sf.minWidth = sf.maxWidth = Std.int(wMax * 0.25);
+            sf.minHeight = ow.outerHeight;
+            sf.horizontalAlign = h2d.Flow.FlowAlign.Middle;
             var icon: ControlIcon = new ControlIcon(cast 0, cast 0, sf);
             icon.setKey(tool.MainKey.MK_Keyboard(num));
             var sub: KeyboardWidget = { f: sf, icon: icon };
             subs.push(sub);
-            sf.set_enableInteractive(true);
-            sf.interactive.set_cursor(hxd.Cursor.Button);
+            sf.enableInteractive = true;
+            sf.interactive.cursor = hxd.Cursor.Button;
             sf.interactive.propagateEvents = true;
             sf.interactive.onClick = (e) -> {
                 this.curSubKeyboard = subs.indexOf(sub, null);
@@ -1126,7 +1128,7 @@ class OptionsBase extends Process {
         var controller3: tool.Controller = Boot.ME.controller;
         var bindings: tool.Controller.BindingProfiles;
         var mode:Null<Bool> = null; if(mode == null) {
-            bindings = controller3.get_bindings();
+            bindings = controller3.bindings;
         } else {
             if (cast(mode, Bool)) {
                 bindings = controller3.normalBindings;
@@ -1139,7 +1141,7 @@ class OptionsBase extends Process {
         var controller4: tool.Controller = Boot.ME.controller;
         var bindings2: tool.Controller.BindingProfiles;
         var mode:Null<Bool> = null; if(mode == null) {
-            bindings2 = controller4.get_bindings();
+            bindings2 = controller4.bindings;
         } else {
             if (cast(mode, Bool)) {
                 bindings2 = controller4.normalBindings;
@@ -1152,7 +1154,7 @@ class OptionsBase extends Process {
         var controller5: tool.Controller = Boot.ME.controller;
         var bindings3: tool.Controller.BindingProfiles;
         var mode:Null<Bool> = null; if(mode == null) {
-            bindings3 = controller5.get_bindings();
+            bindings3 = controller5.bindings;
         } else {
             if (cast(mode, Bool)) {
                 bindings3 = controller5.normalBindings;
@@ -1162,8 +1164,8 @@ class OptionsBase extends Process {
         }
         var third: Int = bindings3.third[action];
         createSub((third < 0 ? null : third));
-        ow.getGlobalX = () -> this.selection.parent.globalToLocal(subs[this.curSubKeyboard].f.localToGlobal(null)).x + (subs[this.curSubKeyboard].f.get_outerWidth() >> 1);
-        ow.getGlobalY = () -> this.selection.parent.globalToLocal(subs[this.curSubKeyboard].f.localToGlobal(null)).y + (subs[this.curSubKeyboard].f.get_outerHeight() >> 1);
+        ow.getGlobalX = () -> this.selection.parent.globalToLocal(subs[this.curSubKeyboard].f.localToGlobal(null)).x + (subs[this.curSubKeyboard].f.outerWidth >> 1);
+        ow.getGlobalY = () -> this.selection.parent.globalToLocal(subs[this.curSubKeyboard].f.localToGlobal(null)).y + (subs[this.curSubKeyboard].f.outerHeight >> 1);
         ow.refreshIcon = () -> {
             var k: tool.MainKey;
             var keys = Main.ME.options.getKeysFromKeyMapping(action);
@@ -1212,16 +1214,16 @@ class OptionsBase extends Process {
                     }
                 }
                 subs[this.curSubKeyboard].icon.alpha = 0.0;
-                this.pressText.set_visible(true);
+                this.pressText.visible = true;
                 var pressText3: Text = this.pressText;
                 var globalX: Float = ow.getGlobalX();
                 var pressText2: Text = this.pressText;
-                var x: Float = globalX - (Std.int(pressText2.get_textWidth() * pressText2.scaleX) >> 1);
+                var x: Float = globalX - (Std.int(pressText2.textWidth * pressText2.scaleX) >> 1);
                 pressText3.x = x;
                 var pressText4: Text = this.pressText;
                 var globalY: Float = ow.getGlobalY();
                 var pressText5: Text = this.pressText;
-                var y: Float = globalY - (Std.int(pressText5.get_textHeight() * pressText5.scaleY) >> 1);
+                var y: Float = globalY - (Std.int(pressText5.textHeight * pressText5.scaleY) >> 1);
                 pressText4.y = y;
                 var cd3: Cooldown = this.cd;
                 cd3.setF("setPad", 1.0, true, null);
@@ -1230,7 +1232,7 @@ class OptionsBase extends Process {
         };
         ow.onUpdate = () -> {
             if(!this.cd.has("waitingForMapping") || this.cd.has("setPad")) {
-                if(this.controller.isPressedDir(11)) {
+                if(this.controller.isPressedDir(GameAction.LEFT)) {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                     this.curSubKeyboard--;
                     if (this.curSubKeyboard < 0) {
@@ -1238,7 +1240,7 @@ class OptionsBase extends Process {
                     }
                     this.updateSelectionPos(false, null);
                 }
-                if(this.controller.isPressedDir(13)) {
+                if(this.controller.isPressedDir(GameAction.RIGHT)) {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                     this.curSubKeyboard++;
                     if (this.curSubKeyboard > 2) {
@@ -1260,18 +1262,18 @@ class OptionsBase extends Process {
                             Main.ME.options.apply();
                         }
                         subs[this.curSubKeyboard].icon.alpha = 1.0;
-                        this.pressText.set_visible(false);
+                        this.pressText.visible = false;
                         var cd2 = this.cd;
                         cd2.setF("waitingForMapping", 5.0, true, null);
                         break;
                     }
                 }
                 var controller2: tool.Controller.ControllerAccess = this.controller;
-                if (((controller2.isPressed(16)) : Bool)) {
+                if (((controller2.isPressed(GameAction.CANCEL)) : Bool)) {
                     var cd3 = this.cd;
                     cd3.setF("waitingForMapping", 5.0, true, null);
                     subs[this.curSubKeyboard].icon.alpha = 1.0;
-                    this.pressText.set_visible(false);
+                    this.pressText.visible = false;
                 }
             }
             return;
@@ -1287,31 +1289,31 @@ class OptionsBase extends Process {
         var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, (parentFlow == null ? this.mainFlow : parentFlow));
         ow.isSlider = true;
         ow.isInScroller = parentFlow != null;
-        ow.set_paddingLeft(ow.paddingLeft + paddingLeft);
+        ow.paddingLeft = ow.paddingLeft + paddingLeft;
         this.widgets.push(ow);
         var subFlow: h2d.Flow = new h2d.Flow(ow);
-        subFlow.set_isVertical(true);
-        subFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 10.0));
+        subFlow.isVertical = true;
+        subFlow.verticalSpacing = Std.int(this.pixelScale * 10.0);
         var text: Text = Assets.makeText(str, null, true, subFlow);
         var txtStr: String = text.text;
         var customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (customStageWidth > 0) {
             customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
-            customStageWidth = hxd.Window.getInstance().get_width();
+            customStageWidth = hxd.Window.getInstance().width;
         }
         var value: Float = (customStageWidth : Float) * 0.5;
-        var value2: Float = 10.0 * this.get_pixelScale();
+        var value2: Float = 10.0 * this.pixelScale;
         var padH: Null<Int> = 0;
         var padV: Null<Int> = 0;
         var col: Null<Int> = 2372199;
         var box: UIBox = UIBox.drawBoxMain(value, value2, padH, padV, col, null);
         subFlow.addChild(box);
         var slider: HSprite = Assets.ui.h_get(buttonOff, 0.5, 0.5, subFlow);
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         slider.scaleX = pixelScale;
         slider.scaleY = pixelScale;
-        subFlow.getProperties(slider).set_isAbsolute(true);
+        subFlow.getProperties(slider).isAbsolute = true;
         ow.reflow();
         var updatePos: (Void -> Void) = () -> {
         v = v < minValue ? minValue : (v > maxValue ? maxValue : v);
@@ -1320,15 +1322,15 @@ class OptionsBase extends Process {
             v = minValue;
         }
         {
-            var pixelScale: Float = box.x + (box.wid + Std.int(box.padH * box.get_pixelScale()) * 2) * ((v - minValue) / (maxValue - minValue));
+            var pixelScale: Float = box.x + (box.wid + Std.int(box.padH * box.pixelScale) * 2) * ((v - minValue) / (maxValue - minValue));
             slider.x = pixelScale;
         }
         if (showPercent) {
             var pct: Float = v * 100.0;
-            text.set_text(txtStr + " " + pct + "%");
+            text.text = txtStr + " " + pct + "%";
         } else {
             if (showRawValue) {
-                text.set_text(txtStr + " " + v);
+                text.text = txtStr + " " + v;
             }
         }
         onUpdate(v);
@@ -1380,7 +1382,7 @@ class OptionsBase extends Process {
         var lastPage: Int;
         var frameData: FrameData;
         var controller2: tool.Controller.ControllerAccess = this.controller;
-        var isDownDir: Bool = controller2.isDownDir(11);
+        var isDownDir: Bool = controller2.isDownDir(GameAction.LEFT);
         if (isDownDir && !this.cd.has("sliderMoveLock")) {
             v += -step;
             updatePos();
@@ -1391,7 +1393,7 @@ class OptionsBase extends Process {
             cd4.setF("sliderFast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
         }
         var controller3: tool.Controller.ControllerAccess = this.controller;
-        var isDownDir2: Bool = controller3.isDownDir(13);
+        var isDownDir2: Bool = controller3.isDownDir(GameAction.RIGHT);
         if (isDownDir2 && !this.cd.has("sliderMoveLock")) {
             v += step;
             updatePos();
@@ -1401,7 +1403,7 @@ class OptionsBase extends Process {
             var cd7: Cooldown = this.cd;
             cd7.setF("sliderFast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
         }
-        if (!this.controller.isDownDir(13) && !this.controller.isDownDir(11)) {
+        if (!this.controller.isDownDir(GameAction.RIGHT) && !this.controller.isDownDir(GameAction.LEFT)) {
             this.cd.unset("sliderFast");
         }
         @:privateAccess {
@@ -1470,27 +1472,27 @@ class OptionsBase extends Process {
             }
             var mouseIsDown2: Bool = mouseIsDown;
             if (mouseIsDown2) {
-                var lerpVal: Float = (e.relX - paddingLeft) / (box.wid + Std.int(box.padH * box.get_pixelScale()) * 2);
+                var lerpVal: Float = (e.relX - paddingLeft) / (box.wid + Std.int(box.padH * box.pixelScale) * 2);
                 v = minValue + (maxValue - minValue) * lerpVal;
                 updatePos();
             }
         };
         ow.interactive.onPush = function(e: hxd.Event): Void {
-            var lerpVal: Float = (e.relX - paddingLeft) / (box.wid + Std.int(box.padH * box.get_pixelScale()) * 2);
+            var lerpVal: Float = (e.relX - paddingLeft) / (box.wid + Std.int(box.padH * box.pixelScale) * 2);
             v = minValue + (maxValue - minValue) * lerpVal;
             updatePos();
             mouseIsDown = true;
         };
         ow.interactive.onRelease = ow.interactive.onOut = function(e: hxd.Event): Void { mouseIsDown = false; };
-        var x: Float = box.x + (box.wid + Std.int(box.padH * box.get_pixelScale()) * 2) * ((v - minValue) / (maxValue - minValue));
-        var y: Float = box.y + (box.hei + Std.int(box.padV * box.get_pixelScale()) * 2 >> 1);
+        var x: Float = box.x + (box.wid + Std.int(box.padH * box.pixelScale) * 2) * ((v - minValue) / (maxValue - minValue));
+        var y: Float = box.y + (box.hei + Std.int(box.padV * box.pixelScale) * 2 >> 1);
         slider.x = x;
         slider.y = y;
         if (showPercent) {
-            text.set_text(txtStr + "    " + (v * 100.0) + "%");
+            text.text = txtStr + "    " + (v * 100.0) + "%";
         } else {
             if (showRawValue) {
-                text.set_text(txtStr + "    " + v);
+                text.text = txtStr + "    " + v;
             }
         }
         return ow;
@@ -1595,7 +1597,7 @@ class OptionsBase extends Process {
         text.refresh();
         return;
     };
-        var SLIDERS_OFFSET_X: Int = Std.int(this.get_pixelScale() * 40.0);
+        var SLIDERS_OFFSET_X: Int = Std.int(this.pixelScale * 40.0);
         var hueSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(Lang.t._("U29_COLOR_HUE"), function(v: Float): Void {
             colorHSV.h = v;
             onSliderUpdate();
@@ -1631,12 +1633,12 @@ class OptionsBase extends Process {
         ow.isInScroller = parentFlow != null;
         this.widgets.push(ow);
         var bmp: HSprite = Assets.ui.h_get((enabled ? "checkOn" : "checkOff"), ow);
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
         var subFlow: h2d.Flow = new h2d.Flow(ow);
-        subFlow.set_isVertical(true);
-        subFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
+        subFlow.isVertical = true;
+        subFlow.verticalSpacing = Std.int(this.pixelScale * 5.0);
         var text: Text = Assets.makeText(str, null, true, subFlow);
         if (subStr != null) {
             Assets.makeText(subStr, Text.COLORS.get("ST"), true, subFlow);
@@ -1670,12 +1672,12 @@ class OptionsBase extends Process {
         var i: Int = curEntry;
         var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, (parentFlow == null ? this.mainFlow : parentFlow));
         ow.isList = true;
-        ow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        ow.verticalAlign = h2d.Flow.FlowAlign.Middle;
         ow.isInScroller = parentFlow != null;
         ow.selectionIsMiddle = true;
         var flowName: h2d.Flow = new h2d.Flow(ow);
-        flowName.set_isVertical(true);
-        flowName.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
+        flowName.isVertical = true;
+        flowName.verticalSpacing = Std.int(this.pixelScale * 5.0);
         var mt: Text = Assets.makeText(mainStr, null, true, flowName);
         {
             var rpGuiKey = "op_listCenter";
@@ -1693,7 +1695,7 @@ class OptionsBase extends Process {
         if (v06 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey3;
         }
-        var rpMaxmt: Float = Std.int(this.get_pixelScale() * (cast(v04, Float) - cast(v05, Float) - cast(v06, Float)));
+        var rpMaxmt: Float = Std.int(this.pixelScale * (cast(v04, Float) - cast(v05, Float) - cast(v06, Float)));
         mt.maxWidthWanted = rpMaxmt;
         mt.onResize();
             }
@@ -1714,13 +1716,13 @@ class OptionsBase extends Process {
             if (v010 == null) {
                 throw "Castle - GUI : there is no float value for " + rpGuiKey6;
             }
-            var rpMaxst: Float = Std.int(this.get_pixelScale() * (cast(v08, Float) - cast(v09, Float) - cast(v010, Float)));
+            var rpMaxst: Float = Std.int(this.pixelScale * (cast(v08, Float) - cast(v09, Float) - cast(v010, Float)));
             st.maxWidthWanted = rpMaxst;
             st.onResize();
         }
         var flowState: h2d.Flow = new h2d.Flow(ow);
         var arrowL: HSprite = Assets.ui.h_get("listArrowLOff", 1.0, 0.5, flowState);
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         arrowL.scaleX = pixelScale;
         arrowL.scaleY = pixelScale;
         var stateText: Text = Assets.makeText(texts[i], null, true, flowState);
@@ -1734,15 +1736,15 @@ class OptionsBase extends Process {
         if (v07 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey8;
         }
-        var rpMaxstateText: Float = Std.int(this.get_pixelScale() * (cast(v011, Float) * 2.0 - cast(v07, Float) * 2.0));
+        var rpMaxstateText: Float = Std.int(this.pixelScale * (cast(v011, Float) * 2.0 - cast(v07, Float) * 2.0));
         stateText.maxWidthWanted = rpMaxstateText;
         stateText.onResize();
         var arrowR: HSprite = Assets.ui.h_get("listArrowROff", 0.0, 0.5, flowState);
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         arrowR.scaleX = pixelScale2;
         arrowR.scaleY = pixelScale2;
         if (offsetX != 0) {
-            var paddingLeft: Int = Std.int(this.get_pixelScale() * offsetX);
+            var paddingLeft: Int = Std.int(this.pixelScale * offsetX);
             ow.getProperties(flowName).paddingLeft = paddingLeft;
         }
         var center: (Void -> Void) = () -> {
@@ -1752,26 +1754,26 @@ class OptionsBase extends Process {
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey9;
         }
-        var distBetweenTextCenterAndArrows: Int = Std.int(this.get_pixelScale() * cast(v02, Float));
+        var distBetweenTextCenterAndArrows: Int = Std.int(this.pixelScale * cast(v02, Float));
         var value: Float = flowState.getProperties(stateText).calculatedWidth / 2.0;
         var horizontalSpacing: Int = Std.int(distBetweenTextCenterAndArrows - value);
-        flowState.set_horizontalSpacing(horizontalSpacing);
+        flowState.horizontalSpacing = horizontalSpacing;
         var rpGuiKey10 = "op_listCenter";
         var v03: Null<Float> = Data.gui.byId.get(rpGuiKey10).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey10;
         }
-        var distToTextCenter: Int = Std.int(this.get_pixelScale() * cast(v03, Float));
-        var innerWidth: Int = flowName.get_innerWidth();
-        var value2: Float = flowState.get_innerWidth() / 2.0;
+        var distToTextCenter: Int = Std.int(this.pixelScale * cast(v03, Float));
+        var innerWidth: Int = flowName.innerWidth;
+        var value2: Float = flowState.innerWidth / 2.0;
         var padding: Int = Std.int(distToTextCenter - innerWidth - value2);
-        flowState.set_paddingLeft(padding);
+        flowState.paddingLeft = padding;
         ow.reflow();
         return;
     };
         center();
         var updateEntry: (Void -> Void) = () -> {
-        stateText.set_text(texts[i]);
+        stateText.text = texts[i];
         onUpdate(i);
         center();
         Main.ME.options.apply();
@@ -1831,12 +1833,12 @@ class OptionsBase extends Process {
         var lastPage3: Int;
         var frameData3: FrameData;
         var controller2: tool.Controller.ControllerAccess = this.controller;
-        var isDownDir: Bool = controller2.isDownDir(11);
+        var isDownDir: Bool = controller2.isDownDir(GameAction.LEFT);
         if (isDownDir) {
             nextEntry(true);
         }
         var controller3: tool.Controller.ControllerAccess = this.controller;
-        var isDownDir2: Bool = controller3.isDownDir(13);
+        var isDownDir2: Bool = controller3.isDownDir(GameAction.RIGHT);
         if (isDownDir2) {
             nextEntry(false);
         }
@@ -1972,7 +1974,7 @@ class OptionsBase extends Process {
         return;
     };
         ow.getGlobalX = () -> this.selection.parent.globalToLocal(stateText.localToGlobal(null)).x + flowState.getProperties(stateText).calculatedWidth / 2.0;
-        ow.getGlobalY = () -> this.selection.parent.globalToLocal(flowState.localToGlobal(null)).y + flowState.get_innerHeight() * 0.5 + Std.int(this.get_pixelScale());
+        ow.getGlobalY = () -> this.selection.parent.globalToLocal(flowState.localToGlobal(null)).y + flowState.innerHeight * 0.5 + Std.int(this.pixelScale);
         this.widgets.push(ow);
         return ow;
     }
@@ -1993,12 +1995,12 @@ class OptionsBase extends Process {
 
     public override function blur(sigma: Float = 6.0, gain: Float = 1.5): Void {
         super.blur(sigma, gain);
-        this.fControlLabel.set_visible(false);
+        this.fControlLabel.visible = false;
     }
 
     public override function unblur(): Void {
         super.unblur();
-        this.fControlLabel.set_visible(true);
+        this.fControlLabel.visible = true;
     }
 
     public override function onResize(): Void {
@@ -2006,7 +2008,7 @@ class OptionsBase extends Process {
         super.onResize();
         this.bg.onResize();
         var selection: HSprite = this.selection;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         selection.scaleX = pixelScale;
         selection.scaleY = pixelScale;
         this.setSection(this.curSection);
@@ -2018,14 +2020,14 @@ class OptionsBase extends Process {
             var sliderScroller2: HSprite = this.sliderScroller;
             var boxScrollerX: Float = this.boxScroller.x;
             var boxScroller2: UIBox = this.boxScroller;
-            var x: Float = boxScrollerX + (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2 >> 1);
+            var x: Float = boxScrollerX + (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.pixelScale) * 2 >> 1);
             sliderScroller2.x = x;
             this.tw.terminate_(function(): Dynamic return this.sliderScroller.y, function(value: Dynamic): Void { var arg0SliderScroller: HSprite = this.sliderScroller; arg0SliderScroller.y = cast(value, Float); }, false);
             var sliderScroller3: HSprite = this.sliderScroller;
             var boxScrollerY: Float = this.boxScroller.y;
             var boxScroller3: UIBox = this.boxScroller;
-            var value2: Float = boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2;
-            var value3: Float = this.scrollerFlow.y / (this.scrollerFlow.get_outerHeight() - this.cbmpScroller.height);
+            var value2: Float = boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.pixelScale) * 2;
+            var value3: Float = this.scrollerFlow.y / (this.scrollerFlow.outerHeight - this.cbmpScroller.height);
             sliderScroller3.y = boxScrollerY + value2 * -value3;
         }
     }
@@ -2098,7 +2100,7 @@ class OptionsBase extends Process {
                     this.cd.unset("fast");
                 }
                 var controller8: tool.Controller.ControllerAccess = this.controller;
-                var isPressed: Bool = controller8.isPressed(14);
+                var isPressed: Bool = controller8.isPressed(GameAction.VALIDATE);
                 if (isPressed) {
                     if (this.widgets[this.curWidgetId].onValidate != null) {
                         this.onValidate();
@@ -2110,14 +2112,14 @@ class OptionsBase extends Process {
             switch (curSection) {
                 case S_Mods(_):
                     controller9 = this.controller;
-                    var isPressed2: Bool = controller9.isPressed(20);
+                    var isPressed2: Bool = controller9.isPressed(GameAction.UI_SWAP);
                     if (isPressed2) {
                         Api.openOverlay("http://steamcommunity.com/workshop/browse/?appid=588650&section=readytouseitems");
                     }
                 default:
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
-            var isPressed3: Bool = controller10.isPressed(16);
+            var isPressed3: Bool = controller10.isPressed(GameAction.CANCEL);
             if (isPressed3) {
                 this.onQuit();
             }
@@ -2145,7 +2147,7 @@ class OptionsBase extends Process {
             Pkg_libs_Process.resizeAll();
             var titleScreen: TitleScreen = TitleScreen.ME;
             if (this.pauseUI != null) {
-                this.pauseUI.root.set_visible(true);
+                this.pauseUI.root.visible = true;
                 this.pauseUI.onLeavingOptionsMenu();
             } else {
                 if (titleScreen != null) {

@@ -42,7 +42,7 @@ class Sickle extends en.Bullet {
         var lib: SpriteLib = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Gardener_Sickle_Bullet0_n));
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.load("atlas/Gardener_Sickle_Bullet_tracks.json"));
-        this.spr.get_anim().play("spin", null, null).loop(null);
+        this.spr.anim.play("spin", null, null).loop(null);
         super.set_easeSpritePos(true);
         var from2: en.mob.boss.GardenerBoss = this.from;
         var glowInnerColor: Null<Int> = from2.infos.glowInnerColor;
@@ -555,7 +555,7 @@ class Sickle extends en.Bullet {
 
     public override function fixedUpdate(): Void {
         if (this.life > 0 && !this.destroyed && !this.isOutOfGame && this.life > 0 && this.cd.has("sickleTimeLimit")) {
-            this.sickleHitBox.setAbsolutePos(this.get_headX(), this.get_headY());
+            this.sickleHitBox.setAbsolutePos(this.headX, this.headY);
             this.checkCollisions();
             super.fixedUpdate();
             this.updateTrajectory();

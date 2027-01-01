@@ -42,7 +42,7 @@ class SoreLooser extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/soreLooser.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.soreLooser0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var flag: Bool = this.isOnGround();
         var flag2: Bool;
         if (!flag) {
@@ -52,24 +52,24 @@ class SoreLooser extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("run", 2, null, () -> this.isWalking() && this.aTarget != null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("land", "walk", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("land", "run", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("run", 2, null, () -> this.isWalking() && this.aTarget != null);
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("land", "walk", "rise", null, null, null);
+        this.spr.anim.registerTransition("land", "run", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.sprScaleX = this.sprScaleY = 0.9 + Math.random() * 0.09999999999999998;
         this.runFx = new HSprite(Assets.fxEnemy, "fxSoreLooserRun", this.spr);
         this.runFx.setCenterRatio(0.5, 0.5);
-        this.runFx.set_visible(false);
+        this.runFx.visible = false;
     }
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
@@ -105,14 +105,14 @@ class SoreLooser extends en.Mob {
         if (this.life > 0 && !this.destroyed) {
             var signDx: Int = (dx > 0.0 ? 1 : -1);
             var value3: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 if (signDx == -1) {
-                    left = this.get_pf().left;
+                    left = this.pf.left;
                 } else {
-                    var pf: Platform = this.get_pf();
+                    var pf: Platform = this.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = cellX - left;
@@ -150,9 +150,9 @@ class SoreLooser extends en.Mob {
 
     public function getJumpingSpot(): GridPoint {
         var mob: en.mob.SoreLooser = this;
-        if (this.aTarget.get_pf() != null) {
+        if (this.aTarget.pf != null) {
             var list: Array<GridPoint> = ([] : Array<GridPoint>);
-            for (point in this.aTarget.get_pf().getPoints()) {
+            for (point in this.aTarget.pf.getPoints()) {
                 list.push({ x: point.cx, y: point.cy });
             }
             var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast list : Array<Dynamic>));
@@ -224,7 +224,7 @@ class SoreLooser extends en.Mob {
             flag4 = false;
         }
         var flag5: Bool;
-        if (flag4 && this.aTarget.get_pf() != null) {
+        if (flag4 && this.aTarget.pf != null) {
             var aTarget6: Entity = this.aTarget;
             var dist: Float;
             if (aTarget6 == null) {
@@ -247,7 +247,7 @@ class SoreLooser extends en.Mob {
         }
         var flag6: Bool;
         if (flag5) {
-            if (super.get_pf() == this.aTarget.get_pf()) {
+            if (super.get_pf() == this.aTarget.pf) {
                 var aTarget7: Entity = this.aTarget;
                 var dist: Float;
                 if (aTarget7 == null) {
@@ -328,19 +328,19 @@ class SoreLooser extends en.Mob {
         super.postUpdate();
         this.teleJump.updateJump();
         if (super.isWalking() && this.aTarget != null) {
-            var anim: AnimManager = this.runFx.get_anim();
+            var anim: AnimManager = this.runFx.anim;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group != "fxSoreLooserRun") {
-                    this.runFx.set_visible(true);
-                    this.runFx.get_anim().play("fxSoreLooserRun", null, null).loop(null);
+                    this.runFx.visible = true;
+                    this.runFx.anim.play("fxSoreLooserRun", null, null).loop(null);
                 }
             } else {
-                this.runFx.set_visible(true);
-                this.runFx.get_anim().play("fxSoreLooserRun", null, null).loop(null);
+                this.runFx.visible = true;
+                this.runFx.anim.play("fxSoreLooserRun", null, null).loop(null);
             }
         } else {
-            this.runFx.set_visible(false);
-            this.runFx.get_anim().stopWithoutStateAnims(null, null);
+            this.runFx.visible = false;
+            this.runFx.anim.stopWithoutStateAnims(null, null);
         }
     }
 

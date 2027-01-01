@@ -12,6 +12,7 @@ typedef ConditionalControlLabel = {
 class Process extends Pkg_libs_Process {
     public static var ALL: Array<Process> = [];
 
+    public var pixelScale(get, never): Float;
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
@@ -25,22 +26,22 @@ class Process extends Pkg_libs_Process {
     }
 
     public function pixel(n: Float): Int {
-        return Std.int(this.get_pixelScale() * n);
+        return Std.int(this.pixelScale * n);
     }
 
     public function unblur(): Void {
-        this.root.set_filter(null);
+        this.root.filter = null;
     }
 
     public function blur(radius: Float = 10.0, gain: Float = 1.0): Void {
         if (this.blurFilter == null) {
             this.blurFilter = new h2d.filter.Blur();
         }
-        this.blurFilter.pass.set_quality(1.0);
-        this.blurFilter.pass.set_linear(0.5);
-        this.blurFilter.pass.set_radius(10.0);
-        this.blurFilter.pass.set_gain(gain);
-        this.root.set_filter(this.blurFilter);
+        this.blurFilter.pass.quality = 1.0;
+        this.blurFilter.pass.linear = 0.5;
+        this.blurFilter.pass.radius = 10.0;
+        this.blurFilter.pass.gain = gain;
+        this.root.filter = this.blurFilter;
     }
 
     public function createControlLabel(btns: Array<FullControllerAction>): Void {
@@ -49,7 +50,7 @@ class Process extends Pkg_libs_Process {
         } else {
             this.fControlLabel = new h2d.Flow(null);
         }
-        this.fControlLabel.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        this.fControlLabel.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var cLbl: ControlLabel;
         var cLbls: Array<ConditionalControlLabel> = ([] : Array<ConditionalControlLabel>);
         for (b in btns) {
@@ -69,7 +70,7 @@ class Process extends Pkg_libs_Process {
             }
             var c = cLbls[n];
             n++;
-            c.cLbl.set_visible(c.cond == null || c.cond());
+            c.cLbl.visible = c.cond == null || c.cond();
             c.cLbl.reflow();
         }
         var fControlLabel: h2d.Flow = this.fControlLabel;
@@ -77,22 +78,22 @@ class Process extends Pkg_libs_Process {
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_spacingButtons";
         }
-        fControlLabel.set_horizontalSpacing(Std.int(this.get_pixelScale() * cast(v02, Float)));
+        fControlLabel.horizontalSpacing = Std.int(this.pixelScale * cast(v02, Float));
         return;
     };
         this.fControlLabel.onAfterReflow = function() {
         var customStageHeight: Int;
         var arg0FControlLabel: h2d.Flow = this.fControlLabel;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var x: Float = Std.int(customStageWidth * 0.95) - this.fControlLabel.get_outerWidth() - Std.int(this.get_pixelScale() * 5.0);
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var x: Float = Std.int(customStageWidth * 0.95) - this.fControlLabel.outerWidth - Std.int(this.pixelScale * 5.0);
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             customStageHeight = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
-            customStageHeight = hxd.Window.getInstance().get_height();
+            customStageHeight = hxd.Window.getInstance().height;
         }
         var value: Float = customStageHeight * 0.95;
-        var n2: Int = Std.int(value) - this.fControlLabel.get_outerHeight();
-        var n3: Int = Std.int(this.get_pixelScale() * 5.0);
+        var n2: Int = Std.int(value) - this.fControlLabel.outerHeight;
+        var n3: Int = Std.int(this.pixelScale * 5.0);
         arg0FControlLabel.x = x;
         arg0FControlLabel.y = n2 - n3;
     };

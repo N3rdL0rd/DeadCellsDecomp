@@ -29,7 +29,7 @@ class MajorItemFound extends GameCinematic {
             this.heroWalkUntilEntity(hero, e, cast 48, 2.0, null);
             end("walk");
             Audio.ME.playJingle(hxd.Res.sfx.inter.pick_meta, 4.0, 1.0, 4.0);
-            hero.spr.get_anim().play("what", null, null).setSpeed(0.5).stopOnLastFrame();
+            hero.spr.anim.play("what", null, null).setSpeed(0.5).stopOnLastFrame();
             200;
             this.tw.createMs(this.icon.x, hero.getFootX() + hero.dir * 35, 1200.0).end(this.cm.signal.bind((null : Dynamic)));
             this.tw.createMs(this.icon.y, hero.getCenterY(), 800.0);
@@ -38,24 +38,24 @@ class MajorItemFound extends GameCinematic {
             300;
             this.tw.createMs(this.icon.x, hero.getFootX() + hero.dir * 20, TType.TEaseOut, 200.0).end(this.cm.signal.bind((null : Dynamic)));
             end;
-            hero.spr.get_anim().unsuspend();
+            hero.spr.anim.unsuspend();
             this.cd.unset("shake");
             pr.Game.ME.curLevel.fx.majorItemCharge(hero.getFootX(), hero.getFootY(), 4477883, 0.9);
-            hero.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
+            hero.spr.anim.play("carryItem", null, null).stopOnLastFrame();
             this.tw.createMs(this.icon.x, hero.getFootX() + hero.dir * 20>hero.getFootX(), 300.0);
-            this.tw.createMs(this.icon.y, hero.get_headY() - 20.0, 450.0);
+            this.tw.createMs(this.icon.y, hero.headY - 20.0, 450.0);
             600;
             pr.Game.ME.curLevel.fx.majorItemShine(this.icon.x, this.icon.y - this.icon.tile.height * 0.5, 2596568);
             1000;
-            hero.spr.get_anim().play("secretPortal", null, null);
+            hero.spr.anim.play("secretPortal", null, null);
             this.cd.setF("shake", 99999.0 * this.cd.baseFps, true, null);
             750;
-            hero.spr.get_anim().suspend();
+            hero.spr.anim.suspend();
             pr.Game.ME.curLevel.fx.handClap(hero.getFootX() + hero.dir * 6, hero.getFootY() - 50.0);
             100;
             pr.Game.ME.curLevel.fx.flashMask(4105418, 0.5, 0.3);
             pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y - this.icon.tile.height * 0.5, 4105418);
-            this.icon.set_visible(false);
+            this.icon.visible = false;
             200;
             hero.setHeadMode(tool.HeadMode.Electric(905458, 2981185), 1.2, null);
             1400;
@@ -63,8 +63,8 @@ class MajorItemFound extends GameCinematic {
             if (onComplete != null) {
                 onComplete(true);
             }
-            hero.spr.get_anim().unsuspend();
-            hero.spr.get_anim().stopWithStateAnims();
+            hero.spr.anim.unsuspend();
+            hero.spr.anim.stopWithStateAnims();
             400;
             200;
             e.destroy();

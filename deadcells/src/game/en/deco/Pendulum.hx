@@ -208,7 +208,7 @@ class Pendulum extends en.Deco {
         for (c in this.chains) {
             c.visible = this.isOnScreen;
         }
-        this.cont.set_visible(this.isOnScreen);
+        this.cont.visible = this.isOnScreen;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -20,11 +20,12 @@ class BouncingStone extends Power {
             itemData = item.getItemData();
         }
         super.setDurationS(super.getModifiedDuration(cast(itemData.props.duration, Float)));
-        if (this.get_hudSkill() != null) {
-            this.get_hudSkill().hideIcon();
+        if (this.hudSkill != null) {
+            this.hudSkill.hideIcon();
         }
     }
 
+    public var hudSkill(get, never): Skill;
     public function get_hudSkill(): Skill {
         var inventoryNbActives: Int = (cast this.owner : en.Hero).inventory.nbActives;
         for (i in 0...inventoryNbActives) {
@@ -42,8 +43,8 @@ class BouncingStone extends Power {
     public override function onEnd(): Void {
         super.onEnd();
         (cast this.owner : en.Hero).startCooldownForItem(this.item, null);
-        if (this.get_hudSkill() != null) {
-            this.get_hudSkill().showIcon();
+        if (this.hudSkill != null) {
+            this.hudSkill.showIcon();
         }
     }
 

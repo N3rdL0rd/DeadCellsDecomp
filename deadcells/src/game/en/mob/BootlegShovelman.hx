@@ -28,8 +28,8 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedShovel.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheadedShovel0_n));
-        this.spr.get_anim().registerStateAnim("bootlegRaise", 12, 0.0, () -> this.hidden);
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("bootlegRaise", 12, 0.0, () -> this.hidden);
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -74,8 +74,8 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -120,10 +120,10 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("bootlegWalk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("bootlegIdle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "bootlegIdle", "bootlegRaise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "bootlegIdle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("bootlegWalk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("bootlegIdle", 0, null, null);
+        this.spr.anim.registerTransition("land", "bootlegIdle", "bootlegRaise", null, null, null);
+        this.spr.anim.registerTransition("stun", "bootlegIdle", "stunIdle", null, null, null);
         this.visible = true;
     }
 
@@ -135,12 +135,12 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
         atk.fxStartFrame = Std.int(cast(inf.props.delay, Float));
         atk.addFrontRect(inf.radius, 2.0, null, null, false);
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+        this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).stopOnLastFrame();
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -161,7 +161,7 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
         this.repelArea.setRelativePos(this, 1.0, -1.0);
         this.repelSkill.fxStartFrame = Std.int(cast(this.repelSkillInf.props.delay, Float));
         this.repelSkill.dynOnAttackAnim = function() {
-        this.spr.get_anim().play(this.repelSkillInf.execAnim, null, null).setSpeed(cast(this.repelSkillInf.execAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(this.repelSkillInf.execAnim, null, null).setSpeed(cast(this.repelSkillInf.execAnimSpd, Float)).stopOnLastFrame();
         this.repelSkill.playReleaseSfx(null, null);
     };
         var playWeaponFx: (Void -> HSprite) = () -> this._level.fx.playWeaponFx(this, "fxShovelC", cast(this.repelSkillInf.chargeAnimSpd, Float) * this.repelSkill.getCastSpeed(), null, null, null);
@@ -429,13 +429,13 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
         super.fixedUpdate();
         var flag: Bool;
         if (!super.aiLocked()) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             flag = (anim.destroyed || anim.stack.length <= 0) && anim.spr.frame == anim.spr.totalFrames() - 1;
         } else {
             flag = false;
         }
         if (flag) {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         }
         if (!super.aiLocked() && !(0.0 < this.repelSkill.coolDownF)) {
             for (g in this._level.getEntities(en.Grenade)) {

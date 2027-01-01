@@ -33,7 +33,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationState.Anim
         this.anim = new spine.SpineAnimation(animData, null, mama != null ? mama.spr : null);
         this.anim.state.listeners.push(this);
         this.anim.state.setAnimationByName(0, "idle", false);
-        this.anim.set_visible(false);
+        this.anim.visible = false;
         var colorsData: std.Array<GlowKeyParams> = ([{ inner: 10178815, outer: 7938041 }] : Array<GlowKeyParams>);
         this.glowShader = new GlowKey(colorsData);
         (cast this.anim.addShader(this.glowShader) : GlowKey);
@@ -122,7 +122,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationState.Anim
             case "idleLoadAtk4":
                 this.anim.state.setAnimationByName(0, "loadAtk4", true);
             case "atk1", "disappear", "wallDisappear1", "wallDisappear2":
-                this.anim.set_visible(false);
+                this.anim.visible = false;
         }
     }
 }

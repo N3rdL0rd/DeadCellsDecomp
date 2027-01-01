@@ -60,7 +60,7 @@ class ControlIcon extends h2d.Object {
         this.act = act;
         var controller: tool.Controller = Boot.ME.controller;
         if (controller.mainMode == tool.MainMode.MM_Gamepad) {
-            var bindings: tool.Controller.BindingProfiles = (null == null ? controller.get_bindings() : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
+            var bindings: tool.Controller.BindingProfiles = (null == null ? controller.bindings : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
             var padA: Int = bindings.padA[act];
             var padA3: Null<Int>;
             if (padA < 0) {
@@ -73,14 +73,14 @@ class ControlIcon extends h2d.Object {
             if (padA4 >= 0 && padA4 < 28) {
                 mK_Gamepad = tool.MainKey.MK_Gamepad(padA2);
             } else {
-                var bindings2: tool.Controller.BindingProfiles = (null == null ? controller.get_bindings() : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
+                var bindings2: tool.Controller.BindingProfiles = (null == null ? controller.bindings : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
                 var padB: Int = bindings2.padB[act];
                 var padB2: Null<Int> = (padB < 0 ? null : padB);
                 var padB3: Int = cast(padB2, Int);
                 if (padB3 >= 0 && padB3 < 28) {
                     mK_Gamepad = tool.MainKey.MK_Gamepad(padB2);
                 } else {
-                    var bindings3: tool.Controller.BindingProfiles = (null == null ? controller.get_bindings() : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
+                    var bindings3: tool.Controller.BindingProfiles = (null == null ? controller.bindings : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
                     var padC: Int = bindings3.padC[act];
                     var padC2: Null<Int> = (padC < 0 ? null : padC);
                     var padC3: Int = cast(padC2, Int);
@@ -88,19 +88,19 @@ class ControlIcon extends h2d.Object {
                 }
             }
         } else {
-            var bindings4: tool.Controller.BindingProfiles = (null == null ? controller.get_bindings() : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
+            var bindings4: tool.Controller.BindingProfiles = (null == null ? controller.bindings : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
             var primary: Int = bindings4.primary[act];
             var primary2: Null<Int> = (primary < 0 ? null : primary);
             if (cast(primary2, Int) >= 0) {
                 mK_Gamepad = tool.MainKey.MK_Keyboard(primary2);
             } else {
-                var bindings5: tool.Controller.BindingProfiles = (null == null ? controller.get_bindings() : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
+                var bindings5: tool.Controller.BindingProfiles = (null == null ? controller.bindings : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
                 var secondary: Int = bindings5.secondary[act];
                 var secondary2: Null<Int> = (secondary < 0 ? null : secondary);
                 if (cast(secondary2, Int) >= 0) {
                     mK_Gamepad = tool.MainKey.MK_Keyboard(secondary2);
                 } else {
-                    var bindings6: tool.Controller.BindingProfiles = (null == null ? controller.get_bindings() : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
+                    var bindings6: tool.Controller.BindingProfiles = (null == null ? controller.bindings : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
                     var third: Int = bindings6.third[act];
                     var third2: Null<Int> = (third < 0 ? null : third);
                     mK_Gamepad = (cast(third2, Int) >= 0 ? tool.MainKey.MK_Keyboard(third2) : tool.MainKey.MK_Keyboard(primary2));
@@ -143,7 +143,7 @@ class ControlIcon extends h2d.Object {
             t.dx = -Std.int(this.xr * t.width);
             t.dy = -Std.int(yr * t.height);
             var bmp: h2d.Bitmap = new h2d.Bitmap(t, this);
-            yr = this.get_pixelScale();
+            yr = this.pixelScale;
             bmp.scaleX = yr;
             bmp.scaleY = yr;
             this.width = t.width * bmp.scaleX;
@@ -176,10 +176,10 @@ class ControlIcon extends h2d.Object {
                             default: "?";
                         }
                     }
-                    tf.set_text(str);
-                    setX(tf, w * 0.5 - tf.get_textWidth() * tf.scaleX * 0.5);
-                    setY(tf, this.y + w * 0.5 - tf.get_textHeight() * tf.scaleY * 0.5);
-                    this.width = fmax(w, tf.get_textWidth() * tf.scaleX);
+                    tf.text = str;
+                    setX(tf, w * 0.5 - tf.textWidth * tf.scaleX * 0.5);
+                    setY(tf, this.y + w * 0.5 - tf.textHeight * tf.scaleY * 0.5);
+                    this.width = fmax(w, tf.textWidth * tf.scaleX);
                     this.height = w;
                     icon.x = this.width * -this.xr;
                     icon.y = this.height * -this.yr;
@@ -190,15 +190,15 @@ class ControlIcon extends h2d.Object {
                         return;
                     }
                     var tf2: h2d.Text = new h2d.Text(Assets.buttonFont, null);
-                    tf2.set_textColor(0);
+                    tf2.textColor = 0;
                     var keyName: String = Options.keyName(cast(code, Int));
-                    tf2.set_text(keyName);
+                    tf2.text = keyName;
                     tf2.scaleX = 1.0;
                     tf2.scaleY = 1.0;
-                    var n: Int = Math.ceil(tf2.get_textWidth() * tf2.scaleX) + 4;
+                    var n: Int = Math.ceil(tf2.textWidth * tf2.scaleX) + 4;
                     this.width = ((n > 16 ? n : 16) : Int);
                     this.height = 16.0;
-                    setX(tf2, Std.int((this.width - tf2.get_textWidth() * tf2.scaleX) * 0.5));
+                    setX(tf2, Std.int((this.width - tf2.textWidth * tf2.scaleX) * 0.5));
                     var leftName: String = "keyboardLeft";
                     var rightName: String = "keyboardRight";
                     var middleName: String = "keyboardTile";
@@ -233,15 +233,16 @@ class ControlIcon extends h2d.Object {
                     icon2.y -= this.height * this.yr;
                     tf2.x -= this.width * this.xr;
                     tf2.y -= this.height * this.yr;
-                    this.width *= this.get_pixelScale();
-                    this.height *= this.get_pixelScale();
-                    var pixelScale: Float = this.get_pixelScale();
+                    this.width *= this.pixelScale;
+                    this.height *= this.pixelScale;
+                    var pixelScale: Float = this.pixelScale;
                     this.scaleX = pixelScale;
                     this.scaleY = pixelScale;
             }
         }
     }
 
+    public var pixelScale(get, never): Float;
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }

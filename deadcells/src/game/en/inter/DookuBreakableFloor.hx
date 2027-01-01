@@ -79,7 +79,7 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
         super.clearCol();
         super.setAsNotAStablePos(true);
         this.enabled = false;
-        this.spr.set_visible(false);
+        this.spr.visible = false;
         super.setPosCase(this.cx, this.cy + this.killRespawnOffset, null, null);
         if (this.targetTween != null) {
             this.targetTween.endWithoutCallbacks();
@@ -107,7 +107,7 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
         this.cd.unset("respawn");
         super.setAsNotAStablePos(false);
         this.enabled = true;
-        this.spr.set_visible(true);
+        this.spr.visible = true;
         for (e in this.savedSnappeds) {
             if (e != null) {
                 e.enableAllPhysics();

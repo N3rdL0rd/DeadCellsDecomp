@@ -1062,7 +1062,7 @@ class Distillery extends BiomeDisp {
         for (gr in this.godRays) {
             var roomX: Float = (gr.room.x : Int) * 24;
             var roomY: Float = (gr.room.y : Int) * 24;
-            gr.mask.set_visible(vp.isRectOnScreen(roomX, roomY, (gr.room.wid : Int) * 24, (gr.room.hei : Int) * 24));
+            gr.mask.visible = vp.isRectOnScreen(roomX, roomY, (gr.room.wid : Int) * 24, (gr.room.hei : Int) * 24);
             if (gr.mask.visible) {
                 var grRoom: Room = gr.room;
                 var xmid: Float = (gr.room.x + grRoom.x + grRoom.wid) * 24 * 0.5;

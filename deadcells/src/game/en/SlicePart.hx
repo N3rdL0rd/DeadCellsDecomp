@@ -61,8 +61,8 @@ class SlicePart extends Entity {
         var sprLib3: SpriteLib = this.spr.lib;
         var sprFrameData: FrameData = sprLib3.getFrameData(this.spr.groupName);
         var t: h3d.mat.Texture = this.generateSliceMask();
-        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
-        t.set_filter(h3d.mat.Data.Filter.Nearest);
+        t.wrap = h3d.mat.Data.Wrap.Repeat;
+        t.filter = h3d.mat.Data.Filter.Nearest;
         this.alphaMap = new h3d.shader.AlphaMap(t);
         var alphaMapUvScale__: h3d.Vector = this.alphaMap.uvScale;
         var sprLib: SpriteLib = this.spr.lib;

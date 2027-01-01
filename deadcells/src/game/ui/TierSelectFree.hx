@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import ui.TierSelectFree as Pkg_libs_Cooldown_TierSelectFree;
 import libs.data.GetText;
 import libs.misc.Tweenie;
@@ -28,7 +29,7 @@ class TierInfoFree extends TierInfo {
         this.brutIncrease = this.tactIncrease = this.survIncrease = 0;
         super(parent, hero, wid, hei, ii, mainTier);
         this.statCountText = new Text(this.fName, false, true);
-        this.statCountText.set_text(Lang.t.untranslated("00"));
+        this.statCountText.text = Lang.t.untranslated("00");
         var paddingLeft: Int = Std.int(super.get_pixelScale() * 10.0);
         this.fName.getProperties(this.statCountText).paddingLeft = paddingLeft;
         this.fName.reflow();
@@ -47,6 +48,7 @@ class TierInfoFree extends TierInfo {
         return this.tierSelectFree.chosenSurv;
     }
 
+    public var curTier(get, never): Int;
     public function get_curTier(): Int {
         return this.tierSelectFree.getChosenTier(this.tier);
     }
@@ -60,31 +62,31 @@ class TierInfoFree extends TierInfo {
             var n: Int = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
             totalScale[0] = n;
             var heroInventory: tool.Inventory = this.hero.inventory;
-            var brutTier: Int = this.get_brutTier();
-            var tactTier: Int = this.get_tactTier();
-            var survTier: Int = this.get_survTier();
+            var brutTier: Int = this.brutTier;
+            var tactTier: Int = this.tactTier;
+            var survTier: Int = this.survTier;
             var scaleHeroLifeToTier: Int = Const.scaleHeroLifeToTier(cast 100, heroInventory, brutTier, tactTier, survTier);
             scaledLife[0] = scaleHeroLifeToTier;
         };
         var tier: String = this.tier;
         switch (tier) {
             case "Brutality":
-                calculateScale(this.get_brutTier());
-                this.mainInfo.set_text(Lang.t._("U34_FREE_TIER_SELECT_DMG +::prct::% dmg {BRUTALITY@BR}", { prct: totalScale[0] }));
+                calculateScale(this.brutTier);
+                this.mainInfo.text = Lang.t._("U34_FREE_TIER_SELECT_DMG +::prct::% dmg {BRUTALITY@BR}", { prct: totalScale[0] });
             case "Survival":
-                calculateScale(this.get_survTier());
-                this.mainInfo.set_text(Lang.t._("U34_FREE_TIER_SELECT_DMG +::prct::% dmg {SURVIVAL@SU}", { prct: totalScale[0] }));
+                calculateScale(this.survTier);
+                this.mainInfo.text = Lang.t._("U34_FREE_TIER_SELECT_DMG +::prct::% dmg {SURVIVAL@SU}", { prct: totalScale[0] });
             case "Tactic":
-                calculateScale(this.get_tactTier());
-                this.mainInfo.set_text(Lang.t._("U34_FREE_TIER_SELECT_DMG +::prct::% dmg {TACTIC@TA}", { prct: totalScale[0] }));
+                calculateScale(this.tactTier);
+                this.mainInfo.text = Lang.t._("U34_FREE_TIER_SELECT_DMG +::prct::% dmg {TACTIC@TA}", { prct: totalScale[0] });
         }
         if (this.statCountText != null) {
             var statCountStr: String = "";
-            if (this.get_curTier() < 10) {
+            if (this.curTier < 10) {
                 statCountStr = "0";
             }
-            statCountStr = statCountStr + this.get_curTier();
-            this.statCountText.set_text(Lang.t.untranslated(statCountStr));
+            statCountStr = statCountStr + this.curTier;
+            this.statCountText.text = Lang.t.untranslated(statCountStr);
         }
         this.hero.overrideMaxLife(scaledLife[0]);
     }
@@ -134,7 +136,7 @@ class TierSelectFree extends TierSelect {
         this.chosenTact = hero.tacticTier;
         this.chosenSurv = hero.survivalTier;
         super(hero, sourceEnt, tool.InventItem.fromItem("AnyUp", null));
-        this.title.set_text(Lang.t._("U34_CHOOSE_SCROLLS"));
+        this.title.text = Lang.t._("U34_CHOOSE_SCROLLS");
         var nativeArray = new hl.NativeArray<FullControllerAction>(2);
         nativeArray[0] = cast { acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) };
         nativeArray[1] = cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) };
@@ -147,7 +149,7 @@ class TierSelectFree extends TierSelect {
     }
 
     public function get_infoHei(): Int {
-        return Std.int(this.get_pixelScale() * 24.0);
+        return Std.int(this.pixelScale * 24.0);
     }
 
     public override function firstOnResize(): Void {
@@ -165,18 +167,18 @@ class TierSelectFree extends TierSelect {
     this.arrowDown.y = this.selection.height / 2.0;
     this.arrowDownOn.alpha = 0.0;
     this.fInfo = new h2d.Flow(null);
-    this.fInfo.set_minWidth(this.fInfo.set_maxWidth(this.fTier.maxWidth));
-    this.fInfo.set_minHeight(this.fInfo.set_maxHeight(this.get_infoHei()));
-    this.fInfo.set_horizontalAlign(this.fInfo.set_verticalAlign(h2d.Flow.FlowAlign.Middle));
-    this.fInfo.set_horizontalSpacing(Std.int(this.get_pixelScale() * 20.0));
+    this.fInfo.minWidth = this.fInfo.maxWidth = this.fTier.maxWidth;
+    this.fInfo.minHeight = this.fInfo.maxHeight = this.get_infoHei();
+    this.fInfo.horizontalAlign = this.fInfo.verticalAlign = h2d.Flow.FlowAlign.Middle;
+    this.fInfo.horizontalSpacing = Std.int(this.pixelScale * 20.0);
     this.fb.addChild(this.fInfo);
     this.infoTotalText = Assets.makeText(Lang.t.untranslated(""), null, true, null);
-    this.infoTotalText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-    this.infoTotalText.set_textAlign(h2d.Text.Align.MultilineCenter);
+    this.infoTotalText.textColor = cast(Text.COLORS.get("ST"), Int);
+    this.infoTotalText.textAlign = h2d.Text.Align.MultilineCenter;
     this.fInfo.addChild(this.infoTotalText);
     this.infoRecommendedText = Assets.makeText(Lang.t.untranslated(""), null, true, null);
-    this.infoRecommendedText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-    this.infoRecommendedText.set_textAlign(h2d.Text.Align.MultilineCenter);
+    this.infoRecommendedText.textColor = cast(Text.COLORS.get("ST"), Int);
+    this.infoRecommendedText.textAlign = h2d.Text.Align.MultilineCenter;
     this.fInfo.addChild(this.infoRecommendedText);
     super.firstOnResize();
     this.curTotalScrolls = this.chosenBrut + this.chosenTact + this.chosenSurv;
@@ -189,8 +191,8 @@ class TierSelectFree extends TierSelect {
     }
 
     public function updateTexts(): Void {
-        this.infoTotalText.set_text(Lang.t._("U34_SCROLLS_TOTAL : ::v::",{ v: this.curTotalScrolls }));
-        this.infoRecommendedText.set_text(Lang.t._("U34_SCROLLS_RECOMMENDED : ::v::",{ v: this.recommendedTotalScrolls }));
+        this.infoTotalText.text = Lang.t._("U34_SCROLLS_TOTAL : ::v::",{ v: this.curTotalScrolls });
+        this.infoRecommendedText.text = Lang.t._("U34_SCROLLS_RECOMMENDED : ::v::",{ v: this.recommendedTotalScrolls });
     }
 
     public override function addTier(wid: Int, hei: Int, ii: tool.InventItem, mainTier: String): Void {
@@ -254,7 +256,7 @@ class TierSelectFree extends TierSelect {
     }
 
     public function scrollIncreaseFeedback(delta: Int): Void {
-        var offset: Int = Std.int(this.get_pixelScale() * 8.0) * -delta;
+        var offset: Int = Std.int(this.pixelScale * 8.0) * -delta;
         var v02: Null<Float> = Data.gui.byId.get("ts_speedCursor").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
@@ -279,15 +281,15 @@ class TierSelectFree extends TierSelect {
     }
 
     public function updateArrowsVisuals(): Void {
-        this.arrowUp.set_visible(this.canIncreaseChosenTier(1, this.tiers[this.curTierId].tier));
-        this.arrowDown.set_visible(this.canIncreaseChosenTier(-1, this.tiers[this.curTierId].tier));
+        this.arrowUp.visible = this.canIncreaseChosenTier(1, this.tiers[this.curTierId].tier);
+        this.arrowDown.visible = this.canIncreaseChosenTier(-1, this.tiers[this.curTierId].tier);
     }
 
     public override function update(): Void {
         super.update();
         if (this.controller != null) {
             var controller4: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir: Bool = controller4.isDownDir(10);
+            var isDownDir: Bool = controller4.isDownDir(GameAction.UP);
             if (isDownDir && !this.cd.has("moveLock")) {
                 this.increaseChosenTier(1, this.tiers[this.curTierId].tier);
                 var cdRecv1 = this.cd;
@@ -296,7 +298,7 @@ class TierSelectFree extends TierSelect {
                 this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir2: Bool = controller2.isDownDir(12);
+            var isDownDir2: Bool = controller2.isDownDir(GameAction.DOWN);
             if (isDownDir2 && !this.cd.has("moveLock")) {
                 this.increaseChosenTier(-1, this.tiers[this.curTierId].tier);
                 var cdRecv2 = this.cd;
@@ -305,7 +307,7 @@ class TierSelectFree extends TierSelect {
                 this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
-            var isPressed: Bool = controller3.isPressed(16);
+            var isPressed: Bool = controller3.isPressed(GameAction.CANCEL);
             if (isPressed) {
                 this.cancel();
             }
@@ -322,12 +324,12 @@ class TierSelectFree extends TierSelect {
         var flag7: Bool;
         var flag9: Bool;
         var flag10: Bool;
-        var isDownDir4: Bool = this.controller.isDownDir(13);
+        var isDownDir4: Bool = this.controller.isDownDir(GameAction.RIGHT);
         var flag5: Bool;
         if (!isDownDir4) {
             var rtInputAction2781: Int = 11;
             var isDownDir: Bool;
-            isDownDir = this.controller.isDownDir(11);
+            isDownDir = this.controller.isDownDir(GameAction.LEFT);
             flag5 = !isDownDir;
         } else {
             flag5 = false;
@@ -335,7 +337,7 @@ class TierSelectFree extends TierSelect {
         var notIsDownDir: Bool;
         if (flag5) {
             var rtInputAction5004: Int = 10;
-            var isDownDir2: Bool = this.controller.isDownDir(10);
+            var isDownDir2: Bool = this.controller.isDownDir(GameAction.UP);
             notIsDownDir = !isDownDir2;
         } else {
             notIsDownDir = false;
@@ -343,7 +345,7 @@ class TierSelectFree extends TierSelect {
         var flag11: Bool;
         if (notIsDownDir) {
             var rtInputAction7227: Int = 12;
-            var isDownDir3: Bool = this.controller.isDownDir(12);
+            var isDownDir3: Bool = this.controller.isDownDir(GameAction.DOWN);
             flag11 = !isDownDir3;
         } else {
             flag11 = false;
@@ -409,11 +411,11 @@ class TierSelectFree extends TierSelect {
             return false;
         }
         var tier2: TierInfo = this.tiers[this.curTierId];
-        if (Std.downcast(tier2, Pkg_ui_TierSelectFree_TierInfoFree).get_curTier() == this.maxScrollsForOne && delta > 0) {
+        if (Std.downcast(tier2, Pkg_ui_TierSelectFree_TierInfoFree).curTier == this.maxScrollsForOne && delta > 0) {
             return false;
         }
         var tier3: TierInfo = this.tiers[this.curTierId];
-        if (Std.downcast(tier3, Pkg_ui_TierSelectFree_TierInfoFree).get_curTier() == 1 && delta < 0) {
+        if (Std.downcast(tier3, Pkg_ui_TierSelectFree_TierInfoFree).curTier == 1 && delta < 0) {
             return false;
         }
         return true;
@@ -425,13 +427,13 @@ class TierSelectFree extends TierSelect {
         this.equipTier("SurvivalUp", this.chosenSurv);
         var k: String = "SurvivalUp";
         var i: tool.InventItem = tool.InventItem.fromItem(k, null);
-        HUD.ME.onItemPick(i, this.sourceEnt.get_globalSprX(), this.sourceEnt.get_globalSprY());
+        HUD.ME.onItemPick(i, this.sourceEnt.globalSprX, this.sourceEnt.globalSprY);
         k = "BrutalityUp";
         i = tool.InventItem.fromItem(k, null);
-        HUD.ME.onItemPick(i, this.sourceEnt.get_globalSprX(), this.sourceEnt.get_globalSprY());
+        HUD.ME.onItemPick(i, this.sourceEnt.globalSprX, this.sourceEnt.globalSprY);
         k = "TacticUp";
         i = tool.InventItem.fromItem(k, null);
-        HUD.ME.onItemPick(i, this.sourceEnt.get_globalSprX(), this.sourceEnt.get_globalSprY());
+        HUD.ME.onItemPick(i, this.sourceEnt.globalSprX, this.sourceEnt.globalSprY);
         pr.Game.ME.log.textBmp(Lang.t._("U34_SCROLLS_CHOSEN"), 16762368, Icon.createItemIcon("AnyUp", null), null);
         Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_book, null);
         this.closing = true;
@@ -441,7 +443,7 @@ class TierSelectFree extends TierSelect {
         }
         var ts: ui.TierSelect = this;
         this.tw.createMs(ts.fControlLabel.alpha, 0.0, 100.0);
-        var tween2: libs.misc.Tween = this.tw.createMs(ts.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
+        var tween2: libs.misc.Tween = this.tw.createMs(ts.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0);
         tween2.onEnd = function(): Void { ts.destroyed = true; };
         if (this.controller != null) {
             this.controller.dispose();
@@ -459,7 +461,7 @@ class TierSelectFree extends TierSelect {
         }
         var ts: ui.TierSelect = this;
         this.tw.createMs(ts.fControlLabel.alpha, 0.0, 100.0);
-        var tween2: libs.misc.Tween = this.tw.createMs(ts.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
+        var tween2: libs.misc.Tween = this.tw.createMs(ts.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0);
         tween2.onEnd = function(): Void { ts.destroyed = true; };
         if (this.controller != null) {
             this.controller.dispose();

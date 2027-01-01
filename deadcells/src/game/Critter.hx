@@ -160,8 +160,8 @@ class Critter {
             this.level.scroller.addChildAt(this.label, Const.DP_CTX_UI);
         }
         if (v != null) {
-            this.label.set_text(Std.string(v));
-            this.label.set_textColor(cast(col, Int));
+            this.label.text = Std.string(v);
+            this.label.textColor = cast(col, Int);
         }
     }
 
@@ -176,7 +176,7 @@ class Critter {
         this.spr.scaleY = this.scale;
         if (this.label != null) {
             var label: Text = this.label;
-            var x: Float = (this.cx + this.xr) * 24.0 - this.label.get_textWidth() * this.label.scaleX * 0.5;
+            var x: Float = (this.cx + this.xr) * 24.0 - this.label.textWidth * this.label.scaleX * 0.5;
             label.x = x;
             label.y = (this.cy + this.yr) * 24.0 + 8.0;
         }

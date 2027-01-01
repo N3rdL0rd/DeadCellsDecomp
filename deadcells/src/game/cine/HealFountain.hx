@@ -13,15 +13,15 @@ class HealFountain extends GameCinematic {
             this.heroWalkUntil(hero, fountain.getFootX() + 89.0 - 21.6, 1, (null : (Void -> Void)));
             end("walk");
             fountain._level.lAudio.playEvent(hxd.Res.sfx.inter.use_fountain, 1.0, 1.0, null);
-            hero.spr.get_anim().play("refillStart", null, null).setSpeed(1.75);
-            hero.spr.get_anim().onEnd(() -> this.cm.signal("refillStart"));
-            hero.spr.get_anim().play("refillLoop", 99999, true);
+            hero.spr.anim.play("refillStart", null, null).setSpeed(1.75);
+            hero.spr.anim.onEnd(() -> this.cm.signal("refillStart"));
+            hero.spr.anim.play("refillLoop", 99999, true);
             if (healSkill != null) {
                 healSkill.setFlaskGlow();
             }
             end("refillStart");
             70;
-            fountain.liquidFX.get_anim().play("fxAlambic", null, null).setSpeed(3.0);
+            fountain.liquidFX.anim.play("fxAlambic", null, null).setSpeed(3.0);
             150;
             this.repeat(function(tapX_p: Float): Void {
             pr.Game.ME.curLevel.fx.healFountainSplash(tapX, tapY, 16166819);
@@ -34,8 +34,8 @@ class HealFountain extends GameCinematic {
             200;
             fountain.applyEffect(hero);
             200;
-            hero.spr.get_anim().play("refillEnd", null, null);
-            hero.spr.get_anim().onEnd(() -> this.cm.signal("refillEnd"));
+            hero.spr.anim.play("refillEnd", null, null);
+            hero.spr.anim.onEnd(() -> this.cm.signal("refillEnd"));
             end("refillEnd");
             this.destroyed = true;
         });

@@ -47,8 +47,8 @@ class ControlLabel extends h2d.Flow {
             this.icons.push(ControlIcon.action(a, cast 0, cast 0, null));
         }
         this.tfLabel = Assets.makeText(null, null, big, null);
-        this.tfLabel.set_text(((cast(longPress, Bool) && !longActivateBind ? Lang.t._("(maintenu)") + " " : "") + label));
-        this.tfLabel.set_textColor(cast(c, Int));
+        this.tfLabel.text = ((cast(longPress, Bool) && !longActivateBind ? Lang.t._("(maintenu)") + " " : "") + label);
+        this.tfLabel.textColor = cast(c, Int);
         if (cast(flip, Bool)) {
             super.addChild(this.tfLabel);
             for (icon in this.icons) {

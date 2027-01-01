@@ -76,7 +76,7 @@ class AxeStatue extends en.Mob {
         super.initSprite(lib, "inactive", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Statue40_n));
         this.sprScaleX = 1.0;
         this.sprScaleY = 1.0;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, function(): Bool {
         if (this.isAwake) {
             if (this.cd != null && this.cd.has("tempDeath")) {
                 return true;
@@ -85,7 +85,7 @@ class AxeStatue extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var flag2: Bool;
         if (this.isAwake) {
             var flag: Bool = this.isOnGround();
@@ -101,7 +101,7 @@ class AxeStatue extends en.Mob {
         }
         return !flag3;
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var flag: Bool;
         if (this.isAwake) {
             flag = this.isOnGround();
@@ -113,7 +113,7 @@ class AxeStatue extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 2, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 2, null, function(): Bool {
         var flag: Bool;
         if (this.isAwake) {
             flag = this.isOnGround();
@@ -132,15 +132,15 @@ class AxeStatue extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 1, null, () -> this.isAwake);
-        this.spr.get_anim().registerStateAnim("inactive", 0, null, () -> !this.isAwake);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 1, null, () -> this.isAwake);
+        this.spr.anim.registerStateAnim("inactive", 0, null, () -> !this.isAwake);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
         if (this.hidden) {
             this.hideSpr = Assets.getSprMob("AxeStatue", false);
-            this.hideSpr.get_anim().play("inactive", null, null);
+            this.hideSpr.anim.play("inactive", null, null);
             this.hideSpr.setFrame(0);
-            this.hideSpr.get_anim().stopWithoutStateAnims(null, null);
+            this.hideSpr.anim.stopWithoutStateAnims(null, null);
             (cast this.hideSpr.addShader(new Stone(3.0, 1.25)) : Stone);
             var colorsData: Array<GlowKeyParams> = [{ inner: cast(this.infos.props.color, Int) }];
             this.glowShader = new GlowKey(colorsData);
@@ -175,8 +175,8 @@ class AxeStatue extends en.Mob {
         this.hidden = false;
         this.visible = true;
         this.isAwake = true;
-        this.hideSpr.set_visible(false);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.hideSpr.visible = false;
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function canReceiveAttack(a: tool.atk.AttackData): Bool {
@@ -197,12 +197,12 @@ class AxeStatue extends en.Mob {
         var stomp: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         stomp.addFrontRect(inf.radius, cast(inf.props.height, Float), stompOffset, inf.props.distance, false);
         stomp.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).play("loadAtkA", 99999, true);
+        this.spr.anim.play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).play("loadAtkA", 99999, true);
         stomp.playChargeSfx(null, null);
         return;
     };
         stomp.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
+        var play: AnimManager = this.spr.anim.play(inf.execAnim, null, null);
         play.setSpeed(cast(inf.execAnimSpd, Float));
         play.chain("atkALoadIdle");
         if (!play.destroyed && play.stack.length > 0) {
@@ -243,13 +243,13 @@ class AxeStatue extends en.Mob {
         var slash: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         slash.addFrontRect(inf2.radius, cast(inf2.props.height, Float), (slashOffset : Float), inf2.props.distance, false);
         slash.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf2.chargeAnim, null, null).setSpeed(cast(inf2.chargeAnimSpd, Float)).play("loadAtkB", 99999, true);
+        this.spr.anim.play(inf2.chargeAnim, null, null).setSpeed(cast(inf2.chargeAnimSpd, Float)).play("loadAtkB", 99999, true);
         slash.playChargeSfx(null, null);
         this._level.fx.chargeStarFree(this.getFootX() - this.dir * 24 * 2.8, this.getFootY() - 72.0, inf2.charge, 10862801);
         return;
     };
         slash.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
+        var play: AnimManager = this.spr.anim.play(inf2.execAnim, null, null);
         play.setSpeed(cast(inf2.execAnimSpd, Float));
         play.playCustomSequence("atkBLoadIdle", 0, 31, true);
         if (!play.destroyed && play.stack.length > 0) {
@@ -333,7 +333,7 @@ class AxeStatue extends en.Mob {
                 flag = false;
             }
             var inRange: Bool;
-            if (flag && super.get_pf() == this.aTarget.get_pf()) {
+            if (flag && super.get_pf() == this.aTarget.pf) {
                 var aTarget3: Entity = this.aTarget;
                 var dist: Float;
                 if (aTarget3 == null) {
@@ -437,7 +437,7 @@ class AxeStatue extends en.Mob {
             this._level.fx.riseFromGround(this.getFootX(), this.getFootY(), this.cd.getRatio("rising"), null);
         }
         if (!super.aiLocked() && !super.hasSkillCharging() && (this.spr.groupName == "atk" || this.spr.groupName == "hit" || this.spr.groupName == "atkLoad")) {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         }
     }
 

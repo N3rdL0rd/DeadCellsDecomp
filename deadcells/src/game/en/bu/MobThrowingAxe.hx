@@ -33,7 +33,7 @@ class MobThrowingAxe extends en.Bullet {
         this.dir = throwDir;
         this.rotDir = throwDir;
         this.switchToMagicOnPierce = false;
-        super.initOrigin(from.get_shootX(), from.get_shootY());
+        super.initOrigin(from.shootX, from.shootY);
     }
 
     public override function init(): Void {
@@ -69,7 +69,7 @@ class MobThrowingAxe extends en.Bullet {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         for (s in this.retinas) {
-            s.set_visible(!this.isOutOfGame && this.visible);
+            s.visible = !this.isOutOfGame && this.visible;
         }
     }
 

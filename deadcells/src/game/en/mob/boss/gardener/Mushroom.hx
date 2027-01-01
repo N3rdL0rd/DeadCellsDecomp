@@ -52,12 +52,12 @@ class Mushroom extends en.Interactive {
 
     public function createMushroom(): Void {
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_mushroom_popUp, this.getFootX(), this.getCenterY(), null, null, null);
-        this.spr.get_anim().resumeCurrentAnim();
-        this.spr.get_anim().unsuspend();
+        this.spr.anim.resumeCurrentAnim();
+        this.spr.anim.unsuspend();
         this.cd.setF("noBounce", 0.9 / this.coll.currentSpeed * this.cd.baseFps, false);
         this.cd.setF("noCollide", 0.9 / this.coll.currentSpeed * this.cd.baseFps, false);
-        this.spr.get_anim().play("appear", null, null);
-        this.spr.get_anim().setSpeed(this.coll.currentSpeed);
+        this.spr.anim.play("appear", null, null);
+        this.spr.anim.setSpeed(this.coll.currentSpeed);
         this.updateColorTeam();
         if (this.sideOfTheRoom != 0) {
             this.dir = this.sideOfTheRoom;
@@ -115,17 +115,17 @@ class Mushroom extends en.Interactive {
         if (this.sideOfTheRoom == 0) {
             var lib: SpriteLib = Assets.lib.get("atlas/GardenerMushroom.atlas");
             super.initSprite(lib, null, 0.5, 0.38, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.GardenerMushroom0_n));
-            this.spr.get_anim().play("appear", null, null);
+            this.spr.anim.play("appear", null, null);
         } else {
             var assetsGameElements: SpriteLib = Assets.gameElements;
             var dpRoomFrontHero: Int = Const.DP_ROOM_FRONT_HERO;
             super.initSprite(assetsGameElements, "mushroomSide_bounce", 0.5, cast 1, dpRoomFrontHero, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
-            this.spr.get_anim().play("mushroomSide_bounce", null, null);
+            this.spr.anim.play("mushroomSide_bounce", null, null);
         }
         if (this.coll != null && this.sideOfTheRoom == 0) {
             this.cd.setF("createMushroom", 0.3 * this.cd.baseFps, false);
-            this.spr.get_anim().suspend();
-            this.spr.get_anim().pauseCurrentAnim();
+            this.spr.anim.suspend();
+            this.spr.anim.pauseCurrentAnim();
         }
         super.setGlowColor(Const.color("MushroomFx"), Const.color("MushroomFx"), null, null);
         super.set_easeSpritePos(true);
@@ -158,22 +158,22 @@ class Mushroom extends en.Interactive {
     }
 
     public function updateColorTeam(): Void {
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
         var indexOf2: Int = group.indexOf("bounce", null);
         if (indexOf2 != -1) {
-            this.spr.get_anim().play("bounce", null, null);
+            this.spr.anim.play("bounce", null, null);
         } else {
-            var anim2: AnimManager = this.spr.get_anim();
+            var anim2: AnimManager = this.spr.anim;
             var group2: String = (!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[0].group : null);
             var indexOf3: Int = group2.indexOf("throw", null);
             if (indexOf3 != -1) {
-                this.spr.get_anim().play("throw", null, null).loop(null);
+                this.spr.anim.play("throw", null, null).loop(null);
             } else {
-                var anim3: AnimManager = this.spr.get_anim();
+                var anim3: AnimManager = this.spr.anim;
                 var group3: String = (!anim3.destroyed && anim3.stack.length > 0 ? anim3.stack[0].group : null);
                 if (group3.indexOf("appear", null) != -1) {
-                    this.spr.get_anim().play("appear", null, null);
+                    this.spr.anim.play("appear", null, null);
                 }
             }
         }
@@ -197,11 +197,11 @@ class Mushroom extends en.Interactive {
                 factorBump = 1.15;
             }
             if (this.sideOfTheRoom == 0) {
-                this.spr.get_anim().play("bounce", null, null);
+                this.spr.anim.play("bounce", null, null);
                 this._level.game.hero.bump(0.0, this.bumpForce * factorBump, null);
             } else {
                 var play: AnimManager;
-                play = this.spr.get_anim().play("mushroomSide_bounce", null, null);
+                play = this.spr.anim.play("mushroomSide_bounce", null, null);
                 if (!play.destroyed && play.stack.length > 0) {
                     play.stack[play.stack.length - 1].speed = 1.0;
                 }
@@ -238,8 +238,8 @@ class Mushroom extends en.Interactive {
             return;
         }
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_mushroom_popUp, this.getFootX(), this.getCenterY(), null, null, null);
-        if (this.spr != null && this.spr.get_anim() != null) {
-            this.spr.get_anim().play("throw", null, null).loop(null);
+        if (this.spr != null && this.spr.anim != null) {
+            this.spr.anim.play("throw", null, null).loop(null);
         }
         this.collisionMode = CollisionMode.Normal;
         var diffX: Float = posX - (this.cx + this.xr);
@@ -304,7 +304,7 @@ class Mushroom extends en.Interactive {
         if (!(!this.cd.has("noCollide") && !this.cd.has("noBounce")) || this.sideOfTheRoom != 0) {
             return;
         }
-        this.spr.get_anim().play("bounce", null, null);
+        this.spr.anim.play("bounce", null, null);
         if (!this.cd.has("noBounce")) {
             this.willExplode();
         }
@@ -528,15 +528,15 @@ class Mushroom extends en.Interactive {
             this.kill();
         }
         var flag5: Bool;
-        if (this.spr != null && this.spr.get_anim() != null && (this.dx != 0.0 || this.dy != 0.0)) {
-            var anim: AnimManager = this.spr.get_anim();
+        if (this.spr != null && this.spr.anim != null && (this.dx != 0.0 || this.dy != 0.0)) {
+            var anim: AnimManager = this.spr.anim;
             var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             flag5 = group != "throw";
         } else {
             flag5 = false;
         }
         if (flag5) {
-            this.spr.get_anim().play("throw", null, null);
+            this.spr.anim.play("throw", null, null);
         }
         if (this.coll != null) {
             this.killCounter--;

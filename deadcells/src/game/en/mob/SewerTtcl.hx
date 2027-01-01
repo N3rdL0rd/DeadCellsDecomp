@@ -178,7 +178,7 @@ class SewerTtcl extends en.Mob {
         e.holdWhile(this.isAlive, true, 0.25, function(chan: hxd.snd.Channel) {
         var sqSpeed: Float = this.dx * this.dx + this.dy * this.dy;
         var target: Float = (sqSpeed > 0.0 ? 0.33 : 0.0);
-        chan.set_volume(chan.volume + (target - chan.volume) * 0.1);
+        chan.volume = chan.volume + (target - chan.volume) * 0.1;
         });
     }, Math.random() * 0.33);
     }
@@ -209,7 +209,7 @@ class SewerTtcl extends en.Mob {
         }
         this.lockAiS(lockAiAfter2 * n + 0.5);
         this._level.fx.tentacleOut(this.getFootX(), this.getFootY(), 20.0);
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         anim.play("groundTentacleAtk" + this.idLevel, null, null).loop(null);
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].playDuration = 30.0;
@@ -282,7 +282,7 @@ class SewerTtcl extends en.Mob {
         this.move.goto(this.sweepBeginX, this.cy);
     };
         this.sweepAtk.canUse = function(): Bool {
-        if (this.get_pf() == null) {
+        if (this.pf == null) {
             return false;
         }
         if (this.isStrokeAttk) {
@@ -317,8 +317,8 @@ class SewerTtcl extends en.Mob {
         }
         this.idLevel = idLevel;
         super.initSprite(Assets.lib.get("atlas/beholder.atlas"), ("groundTentacleIdle" + this.idLevel), 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
-        this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
-        this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
+        this.spr.anim.registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
+        this.spr.anim.registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
         var spr: HSprite = this.spr;
         spr.scaleX = 0.75;
         spr.scaleY = 0.75;
@@ -327,8 +327,8 @@ class SewerTtcl extends en.Mob {
             var hSprite: HSprite = Assets.fxEnemy.h_get("fxDashBeholderA");
             this.fxSweep = hSprite;
             this.fxSweep.setCenterRatio(1.0, 1.0);
-            this.fxSweep.get_anim().play("fxDashBeholderA", null, null).loop(null);
-            this.fxSweep.get_anim().genSpeed = 0.5;
+            this.fxSweep.anim.play("fxDashBeholderA", null, null).loop(null);
+            this.fxSweep.anim.genSpeed = 0.5;
             this.fxSweep.alpha = 0.0;
             this._level.scroller.addChildAt(this.fxSweep, Const.DP_ROOM_MAIN);
         }
@@ -376,7 +376,7 @@ class SewerTtcl extends en.Mob {
     public override function onAffectChange(x: Int, isActive: Bool): Void {
         super.onAffectChange(x, isActive);
         if (x == 133 && this.fxSweep != null) {
-            var anim: AnimManager = this.fxSweep.get_anim();
+            var anim: AnimManager = this.fxSweep.anim;
             this.setGenSpeed(anim, isActive ? super.get_slowFactor() : 0.5);
         }
         if ((x == 23 || x == 8 || x == 15) && this.isStrokeAttk) {
@@ -385,17 +385,17 @@ class SewerTtcl extends en.Mob {
                 this.timeLeftOffGround = frames / this.cd.baseFps;
                 this.cd.unset("endStroke");
                 if (this.fxSweep != null) {
-                    this.setGenSpeed(this.fxSweep.get_anim(), 0.0);
+                    this.setGenSpeed(this.fxSweep.anim, 0.0);
                 }
             } else {
                 if (this.fxSweep != null) {
-                    this.setGenSpeed(this.fxSweep.get_anim(), 0.5);
+                    this.setGenSpeed(this.fxSweep.anim, 0.5);
                 }
                 this.cd.setS("endStroke", this.timeLeftOffGround, false);
             }
         }
         if (x == 24 && this.fxSweep != null) {
-            this.setGenSpeed(this.fxSweep.get_anim(), isActive ? Const.value0("TimeDistorsionMul") : 0.5);
+            this.setGenSpeed(this.fxSweep.anim, isActive ? Const.value0("TimeDistorsionMul") : 0.5);
         }
     }
 
@@ -429,7 +429,7 @@ class SewerTtcl extends en.Mob {
         } else {
             flag = false;
         }
-        if (flag && this.aTarget.get_pf() == super.get_pf() && !super.hasSkillCharging() && !this.isStrokeAttk && !this.isSweepingAttk) {
+        if (flag && this.aTarget.pf == super.get_pf() && !super.hasSkillCharging() && !this.isStrokeAttk && !this.isSweepingAttk) {
             if (this.sweepAtk != null && this.sweepAtk.isReady() && this.sweepAtk.canUse()) {
                 this.sweepAtk.prepare(null);
             } else {
@@ -491,7 +491,7 @@ class SewerTtcl extends en.Mob {
                 this.sweepEndX = this.getPfEnd(this.dir);
                 this.move.goto(this.sweepEndX, this.cy);
                 this.set_isInGround(false);
-                this.spr.get_anim().play("groundTentacleDash" + this.idLevel, null, null).loop(null);
+                this.spr.anim.play("groundTentacleDash" + this.idLevel, null, null).loop(null);
             } else {
                 if (this.cx == this.sweepEndX && !this.isInGround) {
                     if (this.isSweepingAttk) {
@@ -629,8 +629,8 @@ class SewerTtcl extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
         var group: String = "groundTentacleIdle" + this.idLevel;
         super.initSprite(lib, group, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
-        this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
-        this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
+        this.spr.anim.registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
+        this.spr.anim.registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
         var spr: HSprite = this.spr;
         spr.scaleX = 0.75;
         spr.scaleY = 0.75;
@@ -654,11 +654,11 @@ class SewerTtcl extends en.Mob {
     public function getPfEnd(dir: Int): Int {
         var end: Int = this.cx;
         var tooFar: ((Int) -> Bool) = (x) -> {
-            if (dir == -1 && this.get_pf().left + 1 >= x) {
+            if (dir == -1 && this.pf.left + 1 >= x) {
                 return true;
             }
             if (dir == 1) {
-                var pf: Platform = this.get_pf();
+                var pf: Platform = this.pf;
                 return x >= pf.left + pf.wid - 1 - 1;
             }
             return false;

@@ -234,7 +234,7 @@ class ExplosiveBarrel extends en.Interactive {
                 atk = tool.atk.AttackUtils.createFromMob(this, 1, 1);
                 atk.addTag(10);
                 tool.atk.AttackUtils.hit(atk, e);
-                if (atk.isBlocked() || hero.get_isRollParry()) {
+                if (atk.isBlocked() || hero.isRollParry) {
                     var dir: Int;
                     dir = (e.dir >= 0 ? 1 : -1);
                     if (this.onDirChange != null && this.dir != dir) {

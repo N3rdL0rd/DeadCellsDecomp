@@ -38,7 +38,7 @@ class PressurePlate extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.cogs != null) {
-            this.cogs.set_visible(!this.isOutOfGame && this.visible);
+            this.cogs.visible = !this.isOutOfGame && this.visible;
         }
     }
 
@@ -62,10 +62,10 @@ class PressurePlate extends en.Interactive {
         cogs.y = this.getFootY() - 1.0;
         var spr: HSprite = this.spr;
         spr.y += (this.active ? -1 : 4);
-        if (this.active && this.spr.get_colorMatrix() != null) {
-            this.spr.set_colorMatrix(null);
+        if (this.active && this.spr.colorMatrix != null) {
+            this.spr.colorMatrix = null;
         }
-        if (!this.active && this.spr.get_colorMatrix() == null) {
+        if (!this.active && this.spr.colorMatrix == null) {
             var value: Null<Float> = 0.6;
             var value2: Null<Float> = null;
             if (value == null) {
@@ -78,7 +78,7 @@ class PressurePlate extends en.Interactive {
             var value4: Float = cast(value, Float) * (cast 0) / 255.0;
             var value5: Float = cast(value, Float) * (cast 0) / 255.0;
             var values: Array<Float> = [cast(value2, Float) + value3, value4, value5, 0.0, value3, cast(value2, Float) + value4, value5, 0.0, value3, value4, cast(value2, Float) + value5, 0.0, 0.0, 0.0, 0.0, 1.0];
-            this.spr.set_colorMatrix(h3d.Matrix.L(values));
+            this.spr.colorMatrix = h3d.Matrix.L(values);
         }
         if (this.active && !this.cd.hasSetS("fx", 0.06, false) && !this.multiUse) {
             this._level.fx.pressurePlate(this.getFootX(), this.getFootY(), 16762368);

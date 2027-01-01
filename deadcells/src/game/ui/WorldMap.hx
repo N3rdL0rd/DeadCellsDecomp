@@ -105,6 +105,7 @@ class WorldMap {
         return !hasFlag;
     }
 
+    public var levelLinks(get, never): Array<BiomeTransition>;
     public function get_levelLinks(): Array<BiomeTransition> {
         return this.curLevel.game.user.userStats.biomesTransitions;
     }
@@ -130,34 +131,42 @@ class WorldMap {
         return completePath;
     }
 
+    public var bannerWidth(get, never): Int;
     public function get_bannerWidth(): Int {
         return Std.int(LevelCard.CARD_MAX_WIDTH * this.scale);
     }
 
+    public var bannerHeight(get, never): Int;
     public function get_bannerHeight(): Int {
         return Std.int(LevelCard.CARD_MAX_HEIGHT * this.scale);
     }
 
+    public var columnGap(get, never): Int;
     public function get_columnGap(): Int {
         return Std.int(WorldMap._columnGap * this.scale);
     }
 
+    public var baseX(get, never): Int;
     public function get_baseX(): Int {
         return Std.int(WorldMap._baseX * this.scale);
     }
 
+    public var rowGap(get, never): Int;
     public function get_rowGap(): Int {
         return Std.int(WorldMap._rowGap * this.scale);
     }
 
+    public var colOffsetY(get, never): Int;
     public function get_colOffsetY(): Int {
         return Std.int(WorldMap._colOffsetY * this.scale);
     }
 
+    public var bezierOffset(get, never): Int;
     public function get_bezierOffset(): Int {
         return Std.int(WorldMap._bezierOffset * this.scale);
     }
 
+    public var bezierSteps(get, never): Int;
     public function get_bezierSteps(): Int {
         return Std.int(WorldMap._bezierSteps * this.scale);
     }
@@ -262,14 +271,14 @@ class WorldMap {
         if (dlcId != null) {
             var dlcObject: h2d.Object = this.getSelectedLevelObject();
             var dlcLock2: h2d.Object = this.dlcLock;
-            var x: Float = dlcObject.x + this.get_bannerWidth() * 0.5;
+            var x: Float = dlcObject.x + this.bannerWidth * 0.5;
             dlcLock2.x = x;
             var dlcLock3: h2d.Object = this.dlcLock;
-            var y: Float = dlcObject.y + this.get_bannerHeight() * 0.5;
+            var y: Float = dlcObject.y + this.bannerHeight * 0.5;
             dlcLock3.y = y;
-            this.dlcLock.set_visible(true);
+            this.dlcLock.visible = true;
         } else {
-            this.dlcLock.set_visible(false);
+            this.dlcLock.visible = false;
         }
     }
 
@@ -280,11 +289,11 @@ class WorldMap {
         if (object == null) {
             return Std.int(curVpX);
         }
-        if (object.x < curVpX + this.get_columnGap() + this.get_baseX()) {
-            return Std.int(object.x - this.get_columnGap() - this.get_baseX());
+        if (object.x < curVpX + this.columnGap + this.baseX) {
+            return Std.int(object.x - this.columnGap - this.baseX);
         }
-        if (object.x > curVpX + containerWidth - this.get_columnGap() - this.get_baseX()) {
-            return Std.int(object.x + this.get_bannerWidth() + this.get_columnGap() + this.get_baseX() - containerWidth);
+        if (object.x > curVpX + containerWidth - this.columnGap - this.baseX) {
+            return Std.int(object.x + this.bannerWidth + this.columnGap + this.baseX - containerWidth);
         }
         return Std.int(curVpX);
     }
@@ -293,12 +302,12 @@ class WorldMap {
         if (object == null) {
             return Std.int(curVpY);
         }
-        if (object.y - this.get_rowGap() / 2.0 < curVpY - containerHeight / 2.0) {
-            return Std.int(object.y + containerHeight / 2.0 - this.get_rowGap() / 2.0);
+        if (object.y - this.rowGap / 2.0 < curVpY - containerHeight / 2.0) {
+            return Std.int(object.y + containerHeight / 2.0 - this.rowGap / 2.0);
         }
-        var value: Float = object.y + this.get_bannerHeight() + this.get_rowGap() / 2.0;
+        var value: Float = object.y + this.bannerHeight + this.rowGap / 2.0;
         if (curVpY + containerHeight / 2.0 < value) {
-            return Std.int(object.y + this.get_bannerHeight() - containerHeight / 2.0 + this.get_rowGap() / 2.0);
+            return Std.int(object.y + this.bannerHeight - containerHeight / 2.0 + this.rowGap / 2.0);
         }
         return Std.int(curVpY);
     }
@@ -319,12 +328,12 @@ class WorldMap {
     }
 
     public function drawLevel(level: LevelCard, x: Int, y: Int, visible: Bool): h2d.Object {
-        var levelCard: h2d.Object = level.getLevelCardObject(this.get_bannerWidth(), this.get_bannerHeight(), this.scale, !visible, true);
+        var levelCard: h2d.Object = level.getLevelCardObject(this.bannerWidth, this.bannerHeight, this.scale, !visible, true);
         if (levelCard == null) {
             return new h2d.Object(null);
         }
         levelCard.x = x;
-        var y2: Float = y - this.get_bannerHeight() * 0.5;
+        var y2: Float = y - this.bannerHeight * 0.5;
         levelCard.y = y2;
         levelCard.name = level.id;
         this.container.addChildAt(levelCard, 2);
@@ -343,7 +352,7 @@ class WorldMap {
         }
         if (showFlame) {
             var beheadedFlame: HSprite = Assets.ui.h_get("worldMapBeheaded", 0, 0.5, 0.5);
-            var loop: AnimManager = beheadedFlame.get_anim().play("worldMapBeheaded", null, null).loop(null);
+            var loop: AnimManager = beheadedFlame.anim.play("worldMapBeheaded", null, null).loop(null);
             if (!loop.destroyed && loop.stack.length > 0) {
                 loop.stack[loop.stack.length - 1].speed = 0.16;
             }
@@ -351,9 +360,9 @@ class WorldMap {
             beheadedFlame.scaleX = scaleX;
             beheadedFlame.scaleY = scaleX;
             beheadedFlame.name = "BeheadedFlame";
-            var bannerWidth: Int = this.get_bannerWidth();
+            var bannerWidth: Int = this.bannerWidth;
             beheadedFlame.x = bannerWidth * (showBossIcon ? 0.35 : 0.5);
-            var y3: Float = this.get_bannerHeight() * 0.33;
+            var y3: Float = this.bannerHeight * 0.33;
             beheadedFlame.y = y3;
             levelCard.addChild(beheadedFlame);
         }
@@ -362,9 +371,9 @@ class WorldMap {
             var scaleX2: Float = 3.0 * this.scale;
             bossIcon.scaleX = scaleX2;
             bossIcon.scaleY = scaleX2;
-            var bannerWidth2: Int = this.get_bannerWidth();
+            var bannerWidth2: Int = this.bannerWidth;
             bossIcon.x = bannerWidth2 * (showFlame ? 0.6 : 0.5);
-            var y4: Float = this.get_bannerHeight() * 0.33;
+            var y4: Float = this.bannerHeight * 0.33;
             bossIcon.y = y4;
             levelCard.addChild(bossIcon);
         }
@@ -390,9 +399,9 @@ class WorldMap {
         var scaleX: Float = 4.0 * this.scale;
         bmp.scaleX = scaleX;
         bmp.scaleY = scaleX;
-        var x: Float = this.get_bannerWidth() * 0.5;
+        var x: Float = this.bannerWidth * 0.5;
         bmp.x = x;
-        var y: Float = this.get_bannerHeight() * 0.3;
+        var y: Float = this.bannerHeight * 0.3;
         bmp.y = y;
         levelCard.addChild(bmp);
     }
@@ -412,22 +421,22 @@ class WorldMap {
     }
 
     public function drawConnection(from: h2d.Object, to: h2d.Object, container: h2d.Object, color: Int, alpha: Float): Void {
-        var x1: Float = from.x + this.get_bannerWidth();
-        var y1: Float = from.y + this.get_bannerHeight() * 0.5;
+        var x1: Float = from.x + this.bannerWidth;
+        var y1: Float = from.y + this.bannerHeight * 0.5;
         var x6: Float = to.x;
-        var y6: Float = to.y + this.get_bannerHeight() * 0.5;
-        if (Math.abs(y1 - y6) < this.get_rowGap() * 0.1) {
+        var y6: Float = to.y + this.bannerHeight * 0.5;
+        if (Math.abs(y1 - y6) < this.rowGap * 0.1) {
             this.drawLine(x1, y1, x6, y6, container, color, alpha);
         } else {
-            var verticalSectionX: Float = x6 - (this.get_columnGap() - this.get_bannerWidth()) * 0.5;
+            var verticalSectionX: Float = x6 - (this.columnGap - this.bannerWidth) * 0.5;
             var x3: Float = verticalSectionX;
             var x4: Float = verticalSectionX;
             x4 = verticalSectionX;
-            var x2: Float = verticalSectionX - this.get_bezierOffset();
-            var y3: Float = y1 + this.get_bezierOffset() * (y1 < y6 ? 1 : -1);
-            var y4: Float = y6 + this.get_bezierOffset() * (y1 < y6 ? -1 : 1);
+            var x2: Float = verticalSectionX - this.bezierOffset;
+            var y3: Float = y1 + this.bezierOffset * (y1 < y6 ? 1 : -1);
+            var y4: Float = y6 + this.bezierOffset * (y1 < y6 ? -1 : 1);
             var y5: Float = y4;
-            var x5: Float = verticalSectionX + this.get_bezierOffset();
+            var x5: Float = verticalSectionX + this.bezierOffset;
             this.drawLine(x1, y1, x2, y1, container, color, alpha);
             this.drawBezier(x2, y1, verticalSectionX, y1, verticalSectionX, y3, container, color, alpha);
             this.drawLine(verticalSectionX, y3, verticalSectionX, y4, container, color, alpha);
@@ -443,10 +452,10 @@ class WorldMap {
     public function drawBezier(x1: Float, y1: Float, x2: Float, y2: Float, x3: Float, y3: Float, container: h2d.Object, color: Int, alpha: Float): Void {
         var xp: Float = x1;
         var yp: Float = y1;
-        var bezierSteps: Int = this.get_bezierSteps();
+        var bezierSteps: Int = this.bezierSteps;
         for (t in 0...bezierSteps) {
-            var xn: Float = this.bezier(t / this.get_bezierSteps(), x1, x2, x3);
-            var yn: Float = this.bezier(t / this.get_bezierSteps(), y1, y2, y3);
+            var xn: Float = this.bezier(t / this.bezierSteps, x1, x2, x3);
+            var yn: Float = this.bezier(t / this.bezierSteps, y1, y2, y3);
             this.drawLine(xp, yp, xn, yn, container, color, alpha);
             xp = xn;
             yp = yn;
@@ -458,7 +467,7 @@ class WorldMap {
         var bankId: String = "Bank";
         var bankCard: h2d.Object = this.container.getObjectByName(bankId);
         if (tool.BankTool.hasGeneratedBank() && bankCard != null) {
-            bankCard.set_visible(true);
+            bankCard.visible = true;
             var bankDepth: Int = tool.BankTool.getBankDepth();
             if (bankDepth >= this.levelObjects.length) {
                 tool.log.LogUtils.logWarning("Should not generate bank at depth " + bankDepth + " : no other level discovered at that depth", cast { fileName: "src/ui/WorldMap.hx", lineNumber: 439, className: "ui.WorldMap", methodName: "drawBankCard" });
@@ -470,19 +479,19 @@ class WorldMap {
                     lastBankColumnY = levelObject.y;
                 }
             }
-            var x: Int = this.get_baseX() + this.get_columnGap() * bankDepth;
+            var x: Int = this.baseX + this.columnGap * bankDepth;
             bankCard.x = x;
-            var y: Float = lastBankColumnY + this.get_rowGap();
+            var y: Float = lastBankColumnY + this.rowGap;
             bankCard.y = y;
             var bankCardY: Float = bankCard.y;
-            var value: Float = (size.height - this.get_rowGap()) / 2.0;
+            var value: Float = (size.height - this.rowGap) / 2.0;
             if (value < bankCardY) {
-                size.height += this.get_rowGap();
+                size.height += this.rowGap;
             }
             return size;
         }
         if (bankCard != null) {
-            bankCard.set_visible(false);
+            bankCard.visible = false;
         }
         return size;
     }
@@ -501,18 +510,18 @@ class WorldMap {
                 var frame: HSprite = Assets.ui.h_get("worldMapFrameHighlight", 0, 0.5, 0.5);
                 if (bankIsCurrent) {
                     var x: Float;
-                    x = to.x + this.get_bannerWidth() * 0.5;
+                    x = to.x + this.bannerWidth * 0.5;
                     frame.x = x;
                     var y: Float;
-                    y = to.y + this.get_bannerHeight() * 0.5;
+                    y = to.y + this.bannerHeight * 0.5;
                     frame.y = y;
                 } else {
-                    var x2: Float = bank.x + this.get_bannerWidth() * 0.5;
+                    var x2: Float = bank.x + this.bannerWidth * 0.5;
                     frame.x = x2;
-                    var y2: Float = bank.y + this.get_bannerHeight() * 0.5;
+                    var y2: Float = bank.y + this.bannerHeight * 0.5;
                     frame.y = y2;
                 }
-                LevelCard.scaleFrame(frame, this.get_bannerWidth(), this.get_bannerHeight());
+                LevelCard.scaleFrame(frame, this.bannerWidth, this.bannerHeight);
                 this.specialFrameContainer.addChild(frame);
             }
         }
@@ -551,7 +560,7 @@ class WorldMap {
             return;
         }
         var curLevelName: String = curLevelObj.name;
-        for (link in this.get_levelLinks()) {
+        for (link in this.levelLinks) {
             var from: h2d.Object;
             var to: h2d.Object;
             if (!this.linkExists(link) || link.from != curLevelName && link.to != curLevelName || !this.isLevelVisible(link.from) || !this.isLevelVisible(link.to)) {
@@ -563,33 +572,33 @@ class WorldMap {
             var frame: HSprite = Assets.ui.h_get("worldMapFrameHighlight", 0, 0.5, 0.5);
             if (link.from == curLevelName) {
                 var x: Float;
-                x = to.x + this.get_bannerWidth() * 0.5;
+                x = to.x + this.bannerWidth * 0.5;
                 frame.x = x;
                 var y: Float;
-                y = to.y + this.get_bannerHeight() * 0.5;
+                y = to.y + this.bannerHeight * 0.5;
                 frame.y = y;
             } else {
-                var x2: Float = from.x + this.get_bannerWidth() * 0.5;
+                var x2: Float = from.x + this.bannerWidth * 0.5;
                 frame.x = x2;
-                var y2: Float = from.y + this.get_bannerHeight() * 0.5;
+                var y2: Float = from.y + this.bannerHeight * 0.5;
                 frame.y = y2;
             }
-            LevelCard.scaleFrame(frame, this.get_bannerWidth(), this.get_bannerHeight());
+            LevelCard.scaleFrame(frame, this.bannerWidth, this.bannerHeight);
             this.specialFrameContainer.addChild(frame);
         }
         this.drawSpecialConnections(curLevelName);
         var frame1: HSprite = Assets.ui.h_get("worldMapFrameSelect", 0, 0.5, 0.5);
-        var loop: AnimManager = frame1.get_anim().play("worldMapFrameSelect", null, null).loop(null);
+        var loop: AnimManager = frame1.anim.play("worldMapFrameSelect", null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
             loop.stack[loop.stack.length - 1].speed = 0.05;
         }
         frame1.name = "SelectionFrame";
         var level: h2d.Object = this.container.getObjectByName(curLevelName);
-        var x3: Float = level.x + this.get_bannerWidth() * 0.5;
+        var x3: Float = level.x + this.bannerWidth * 0.5;
         frame1.x = x3;
-        var y3: Float = level.y + this.get_bannerHeight() * 0.5;
+        var y3: Float = level.y + this.bannerHeight * 0.5;
         frame1.y = y3;
-        LevelCard.scaleFrame(frame1, this.get_bannerWidth(), this.get_bannerHeight());
+        LevelCard.scaleFrame(frame1, this.bannerWidth, this.bannerHeight);
         this.specialFrameContainer.addChild(frame1);
     }
 
@@ -619,7 +628,7 @@ class WorldMap {
     }
 
     public function drawLevelCards(): MapSize {
-        var colX: Int = this.get_baseX();
+        var colX: Int = this.baseX;
         var maxY: Int = 0;
         var specialLevelObjects: Array<h2d.Object> = cast this.specialLevelObjects;
         specialLevelObjects.splice(0, specialLevelObjects.length);
@@ -704,7 +713,7 @@ class WorldMap {
                 if (hasFlag) {
                     this.specialLevelObjects.push(levelCard);
                 } else {
-                    rowY += this.get_rowGap();
+                    rowY += this.rowGap;
                     nonSpecialLevelCount++;
                     objects.push(levelCard);
                 }
@@ -731,31 +740,31 @@ class WorldMap {
             }
             if (objects.length > 0) {
                 for (object in objects) {
-                    var offsetY: Int = Std.int(this.get_rowGap() * (nonSpecialLevelCount - 1) * 0.5);
+                    var offsetY: Int = Std.int(this.rowGap * (nonSpecialLevelCount - 1) * 0.5);
                     if (object.name == "PrisonDepths") {
-                        var y: Float = -this.get_bannerHeight() * 0.5;
+                        var y: Float = -this.bannerHeight * 0.5;
                         object.y = y;
-                        offsetY = this.get_colOffsetY() * 2;
+                        offsetY = this.colOffsetY * 2;
                     } else {
                         if (object.name == "PrisonCorrupt") {
-                            var y2: Float = 2 * this.get_rowGap() - this.get_bannerHeight() * 0.5;
+                            var y2: Float = 2 * this.rowGap - this.bannerHeight * 0.5;
                             object.y = y2;
-                            offsetY = this.get_colOffsetY() * 2;
+                            offsetY = this.colOffsetY * 2;
                         } else {
                             if (object.name == "Astrolab") {
-                                var y3: Float = -this.get_bannerHeight() * 0.5;
+                                var y3: Float = -this.bannerHeight * 0.5;
                                 object.y = y3;
-                                offsetY = this.get_colOffsetY();
+                                offsetY = this.colOffsetY;
                             }
                         }
                     }
                     object.y -= offsetY;
                 }
                 this.levelObjects.push(objects);
-                colX += this.get_columnGap();
+                colX += this.columnGap;
             }
         }
-        var size: MapSize = { width: colX + this.get_bannerWidth() + this.get_baseX() - this.get_columnGap(), height: maxY + this.get_rowGap() };
+        var size: MapSize = { width: colX + this.bannerWidth + this.baseX - this.columnGap, height: maxY + this.rowGap };
         size = this.drawSpecialCards(size);
         return size;
     }
@@ -787,7 +796,7 @@ class WorldMap {
             dlcLockIcon.scaleX = scaleX;
             dlcLockIcon.scaleY = scaleX;
             container.addChildAt(this.dlcLock, 2);
-            this.dlcLock.set_visible(false);
+            this.dlcLock.visible = false;
         }
         return this.totalSize;
     }

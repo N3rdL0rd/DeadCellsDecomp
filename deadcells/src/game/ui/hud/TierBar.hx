@@ -9,6 +9,7 @@ import ui.Text;
 import ui.icon.TierIcon;
 
 class TierBar extends h2d.Object {
+    public var pixelScale(get, never): Float;
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
@@ -39,36 +40,36 @@ class TierBar extends h2d.Object {
 
     public function onResize(): Void {
         var bg2: h2d.ScaleGrid = this.bg;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         bg2.scaleX = pixelScale;
         bg2.scaleY = pixelScale;
         var bg4: h2d.ScaleGrid = this.bg;
-        var n: Int = Std.int(Math.round(this.widAsk * this.get_pixelScale()) * 3 + Std.int(2.0 * this.get_pixelScale()) * 2);
-        var pixelScale2: Float = this.get_pixelScale();
-        bg4.set_width(Std.int(n / pixelScale2));
+        var n: Int = Std.int(Math.round(this.widAsk * this.pixelScale) * 3 + Std.int(2.0 * this.pixelScale) * 2);
+        var pixelScale2: Float = this.pixelScale;
+        bg4.width = Std.int(n / pixelScale2);
         var bg3: h2d.ScaleGrid = this.bg;
-        var n2: Int = Std.int(Std.int(this.heiAsk * this.get_pixelScale()) + Std.int(0.0 * this.get_pixelScale()) * 2);
-        var pixelScale3: Float = this.get_pixelScale();
-        bg3.set_height(Std.int(n2 / pixelScale3));
+        var n2: Int = Std.int(Std.int(this.heiAsk * this.pixelScale) + Std.int(0.0 * this.pixelScale) * 2);
+        var pixelScale3: Float = this.pixelScale;
+        bg3.height = Std.int(n2 / pixelScale3);
         this.brutalityTier.get_pixelScale = this.get_pixelScale;
         this.tacticTier.get_pixelScale = this.get_pixelScale;
         this.survivalTier.get_pixelScale = this.get_pixelScale;
-        this.brutalityTier.setSize(Math.round(this.widAsk * this.get_pixelScale()), Std.int(this.heiAsk * this.get_pixelScale()));
-        this.tacticTier.setSize(Math.round(this.widAsk * this.get_pixelScale()), Std.int(this.heiAsk * this.get_pixelScale()));
-        this.survivalTier.setSize(Math.round(this.widAsk * this.get_pixelScale()), Std.int(this.heiAsk * this.get_pixelScale()));
+        this.brutalityTier.setSize(Math.round(this.widAsk * this.pixelScale), Std.int(this.heiAsk * this.pixelScale));
+        this.tacticTier.setSize(Math.round(this.widAsk * this.pixelScale), Std.int(this.heiAsk * this.pixelScale));
+        this.survivalTier.setSize(Math.round(this.widAsk * this.pixelScale), Std.int(this.heiAsk * this.pixelScale));
         var brutalityTier: Tier = this.brutalityTier;
-        var x: Float = Std.int(2.0 * this.get_pixelScale()) + 0 * Math.round(this.widAsk * this.get_pixelScale());
-        var y: Int = Std.int(0.0 * this.get_pixelScale());
+        var x: Float = Std.int(2.0 * this.pixelScale) + 0 * Math.round(this.widAsk * this.pixelScale);
+        var y: Int = Std.int(0.0 * this.pixelScale);
         brutalityTier.x = x;
         brutalityTier.y = y;
         var tacticTier: Tier = this.tacticTier;
-        var x2: Float = Std.int(2.0 * this.get_pixelScale()) + Math.round(this.widAsk * this.get_pixelScale());
-        var y2: Int = Std.int(0.0 * this.get_pixelScale());
+        var x2: Float = Std.int(2.0 * this.pixelScale) + Math.round(this.widAsk * this.pixelScale);
+        var y2: Int = Std.int(0.0 * this.pixelScale);
         tacticTier.x = x2;
         tacticTier.y = y2;
         var survivalTier: Tier = this.survivalTier;
-        var x3: Float = Std.int(2.0 * this.get_pixelScale()) + 2 * Math.round(this.widAsk * this.get_pixelScale());
-        var y3: Int = Std.int(0.0 * this.get_pixelScale());
+        var x3: Float = Std.int(2.0 * this.pixelScale) + 2 * Math.round(this.widAsk * this.pixelScale);
+        var y3: Int = Std.int(0.0 * this.pixelScale);
         survivalTier.x = x3;
         survivalTier.y = y3;
         this.brutalityTier.updateColor();
@@ -79,7 +80,7 @@ class TierBar extends h2d.Object {
     public override function getBoundsRec(relativeTo: h2d.Object, out: h2d.col.Bounds, forSize: Bool): Void {
         super.syncPos();
 
-        super.addBounds(relativeTo, out, 0.0, 0.0, (Std.int(Math.round(this.widAsk * this.get_pixelScale()) * 3 + Std.int(2.0 * this.get_pixelScale()) * 2)), Std.int((Std.int(this.heiAsk * this.get_pixelScale())) + (Std.int(0.0 * this.get_pixelScale()) * 2)));
+        super.addBounds(relativeTo, out, 0.0, 0.0, (Std.int(Math.round(this.widAsk * this.pixelScale) * 3 + Std.int(2.0 * this.pixelScale) * 2)), Std.int((Std.int(this.heiAsk * this.pixelScale)) + (Std.int(0.0 * this.pixelScale) * 2)));
     }
 }
 
@@ -117,7 +118,7 @@ class Tier extends h2d.Object {
 
     public function setValue(v: Int, animated: Null<Bool> = true): Void {
         this.value = v;
-        this.text.set_text("" + v);
+        this.text.text = "" + v;
         this.updateText();
         if (cast(animated, Bool)) {
             var scaleTo: Float = this.scaleFrom * 3.0;
@@ -137,7 +138,7 @@ class Tier extends h2d.Object {
 
     public function updateColor(): Void {
         this.color = -16777216 | Text.getTierColor(this.tierKind);
-        this.text.set_textColor(this.color);
+        this.text.textColor = this.color;
         this.text.refresh();
         this.updateIcon();
     }
@@ -145,10 +146,10 @@ class Tier extends h2d.Object {
     public function updateText(): Void {
         var text2: Text = this.text;
         var text3: Text = this.text;
-        var n: Int = this.wid - Std.int(text3.get_textWidth() * text3.scaleX);
+        var n: Int = this.wid - Std.int(text3.textWidth * text3.scaleX);
         var value: Float = (Main.ME.options.tierIcons ? 0.3 : 0.5);
         var text4: Text = this.text;
-        var y: Float = (this.hei - Std.int(text4.get_textHeight() * text4.scaleY)) * 0.5;
+        var y: Float = (this.hei - Std.int(text4.textHeight * text4.scaleY)) * 0.5;
         text2.x = n * value;
         text2.y = y;
         this.updateIcon();
@@ -166,19 +167,20 @@ class Tier extends h2d.Object {
         if (Main.ME.options.tierIcons) {
             this.tierIcon = new TierIcon(this.tierKind, this);
             var tierIcon3: h2d.Bitmap = this.tierIcon;
-            var scaleX: Float = this.get_pixelScale() * 0.5;
+            var scaleX: Float = this.pixelScale * 0.5;
             tierIcon3.scaleX = scaleX;
             tierIcon3.scaleY = scaleX;
             var tierIcon4: h2d.Bitmap = this.tierIcon;
             var textX: Float = this.text.x;
             var text: Text = this.text;
-            var x: Float = textX + Std.int(text.get_textWidth() * text.scaleX);
+            var x: Float = textX + Std.int(text.textWidth * text.scaleX);
             var diff: Float = this.hei - this.tierIcon.getSize(null).yMax;
             tierIcon4.x = x;
             tierIcon4.y = diff * 0.5;
         }
     }
 
+    public var pixelScale(get, never): Float;
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }

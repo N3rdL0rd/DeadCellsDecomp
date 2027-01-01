@@ -36,8 +36,8 @@ class Arbiter extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/arbiter.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.arbiter0_n));
-        this.spr.get_anim().registerStateAnim("stun", 11, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 11, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
@@ -48,7 +48,7 @@ class Arbiter extends en.Mob {
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
@@ -58,10 +58,10 @@ class Arbiter extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, 1.2, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransitions(["land"], ["idle", "walk"], "rise");
+        this.spr.anim.registerStateAnim("walk", 1, 1.2, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransitions(["land"], ["idle", "walk"], "rise");
     }
 
     public override function dispose(): Void {
@@ -118,12 +118,12 @@ class Arbiter extends en.Mob {
         var distSq: Float;
         var dx: Float;
         var centerY: Float;
-        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+        this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         var aTarget2: Entity = this.aTarget;
         if (!(aTarget2 != null && aTarget2.life > 0 && !aTarget2.destroyed)) {
             distAngMax = null;
         } else {
-            var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2(aTarget2.getCenterY() - this.get_shootY(), aTarget2.getFootX() - this.get_shootX()));
+            var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2(aTarget2.getCenterY() - this.shootY, aTarget2.getFootX() - this.shootX));
             var dir: Int = (aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1));
             var value8: Float = (dir == 1 ? 0.0 : 3.14);
             var ang2: Float = ang;
@@ -260,7 +260,7 @@ class Arbiter extends en.Mob {
         } else {
             execAnim2 = (this.vShootDir == -1 ? "atkUpA" : "atkDownA");
         }
-        this.spr.get_anim().play(execAnim2, null, null).setSpeed(cast(inf.execAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(execAnim2, null, null).setSpeed(cast(inf.execAnimSpd, Float)).stopOnLastFrame();
         return;
     };
         atk.dynOnAnnounce = () -> {
@@ -284,7 +284,7 @@ class Arbiter extends en.Mob {
         if (!(aTarget2 != null && aTarget2.life > 0 && !aTarget2.destroyed)) {
             newAng = null;
         } else {
-            var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2(aTarget2.getCenterY() - this.get_shootY(), aTarget2.getFootX() - this.get_shootX()));
+            var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2(aTarget2.getCenterY() - this.shootY, aTarget2.getFootX() - this.shootX));
             var dir4: Int = (aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1));
             var value19: Float = (dir4 == 1 ? 0.0 : 3.14);
             var ang2: Float = ang;
@@ -338,7 +338,7 @@ class Arbiter extends en.Mob {
             flag = false;
         }
         baseAng = (flag ? newAng : baseAng);
-        this._level.fx.linePreviewFaded(this.get_shootX() + Math.cos(cast(baseAng, Float)) * 20.0, this.get_shootY() + Math.sin(cast(baseAng, Float)) * 20.0, cast(baseAng, Float), 240.0, 0.5, 15745551, null);
+        this._level.fx.linePreviewFaded(this.shootX + Math.cos(cast(baseAng, Float)) * 20.0, this.shootY + Math.sin(cast(baseAng, Float)) * 20.0, cast(baseAng, Float), 240.0, 0.5, 15745551, null);
         var rtCounter = 1;
         var propsCount: Null<Int> = inf.props.count;
         while (rtCounter < cast(propsCount, Int)) {
@@ -347,9 +347,9 @@ class Arbiter extends en.Mob {
             inf4 = inf;
             ad = value3 / ((cast(inf4.props.count, Int) : Int) - 1);
             this2 = this;
-            this2._level.fx.linePreviewFaded(this.get_shootX() + Math.cos(cast(baseAng, Float) - ad) * 20.0, this.get_shootY() + Math.sin(cast(baseAng, Float) - ad) * 20.0, cast(baseAng, Float) - ad, 240.0, 0.5, 15745551, i * 0.35);
+            this2._level.fx.linePreviewFaded(this.shootX + Math.cos(cast(baseAng, Float) - ad) * 20.0, this.shootY + Math.sin(cast(baseAng, Float) - ad) * 20.0, cast(baseAng, Float) - ad, 240.0, 0.5, 15745551, i * 0.35);
             this3 = this;
-            this3._level.fx.linePreviewFaded(this.get_shootX() + Math.cos(cast(baseAng, Float) + ad) * 20.0, this.get_shootY() + Math.sin(cast(baseAng, Float) + ad) * 20.0, cast(baseAng, Float) + ad, 240.0, 0.5, 15745551, i * 0.35);
+            this3._level.fx.linePreviewFaded(this.shootX + Math.cos(cast(baseAng, Float) + ad) * 20.0, this.shootY + Math.sin(cast(baseAng, Float) + ad) * 20.0, cast(baseAng, Float) + ad, 240.0, 0.5, 15745551, i * 0.35);
         }
         return;
     };
@@ -368,7 +368,7 @@ class Arbiter extends en.Mob {
             }
         };
         atk.canUseOn = function(e: Entity): Bool {
-        var ang: Float = (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX()));
+        var ang: Float = (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.shootY, e.getFootX() - this.shootX));
         var dir6: Int = (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1));
         var value23: Float = (dir6 == 1 ? 0.0 : 3.14);
         var ang2: Float = ang;
@@ -406,7 +406,7 @@ class Arbiter extends en.Mob {
         atk3.dynOnAttackAnim = () -> {
         var vShootDir: Int = this.vShootDir;
         var execAnim: String = (vShootDir == 0 ? inf4.execAnim : (this.vShootDir == -1 ? "atkUpB" : "atkDownB"));
-        this.spr.get_anim().play(execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float)).stopOnLastFrame();
         return;
     };
         atk3.dynOnExecute = function(value22: Float) {
@@ -436,7 +436,7 @@ class Arbiter extends en.Mob {
         atk2.dynOnAttackAnim = () -> {
         var vShootDir: Int = this.vShootDir;
         var execAnim: String = (vShootDir == 0 ? inf2.execAnim : (this.vShootDir == -1 ? "atkUpC" : "atkDownC"));
-        this.spr.get_anim().play(execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float)).stopOnLastFrame();
         return;
     };
         atk2.dynOnExecute = function(value22: Float) {
@@ -460,7 +460,7 @@ class Arbiter extends en.Mob {
         this.dodge.setTimers(inf3.charge, inf3.coolDown, null);
         this.dodge.dynOnExecute = (this_) -> {
         this._level.fx.dash(this, cast(this.dodge.data, Int), 7628951);
-        var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
+        var mvWalk: tool.mv.MobWalk = this.mvWalk;
         mvWalk.hJump(cast(this.dodge.data, Int) * cast(inf3.props.distance, Float), 0.5, 2.0, false);
         this.dodge.playReleaseSfx(null, null);
         return;
@@ -487,9 +487,9 @@ class Arbiter extends en.Mob {
         var b: en.bu.MagicBall = new en.bu.MagicBall(this, atk, ang, cast(inf.props.speed, Float), c);
         b.init();
         if (!this.cd.hasSetF("shootStart", 0.03 * this.cd.baseFps, false)) {
-            this._level.fx.sonicShootStart(this.get_shootX(), this.get_shootY(), baseAng, c);
+            this._level.fx.sonicShootStart(this.shootX, this.shootY, baseAng, c);
         }
-        this._level.fx.sonicShoot(this.get_shootX(), this.get_shootY(), ang, c);
+        this._level.fx.sonicShoot(this.shootX, this.shootY, ang, c);
         b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
         b.tail = en.BulletTail.Line(c, 1.0, null);
         var bSpr: HSprite = b.spr;
@@ -690,14 +690,14 @@ class Arbiter extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         if (!anim.destroyed && anim.stack.length > 0) {
             if (anim.stack[0].group == "cast" && !super.aiLocked()) {
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
             }
         }
         if (!this.cd.hasSetF("orbFx", 0.1 * this.cd.baseFps, false)) {
-            this._level.fx.shooterOrb(this.get_shootX(), this.get_shootY(), 7819992);
+            this._level.fx.shooterOrb(this.shootX, this.shootY, 7819992);
         }
     }
 
@@ -851,7 +851,7 @@ class Arbiter extends en.Mob {
         super.fixedUpdate();
         if (!super.aiLocked()) {
             if (this.affects[23].length <= 0 && !super.hasSkillCharging() && (this.spr.groupName == "atkC" || this.spr.groupName == "atkUpC" || this.spr.groupName == "atkDownC")) {
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
             }
         }
     }

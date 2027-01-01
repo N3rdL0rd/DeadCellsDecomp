@@ -80,7 +80,7 @@ class StructInterpreter extends tool.mod.script.ScriptInterpreter {
         if (this.active) {
             this.entryPoint = "buildTriggeredDoors";
             combatRooms = new Array();
-            var dummy: Array<tool.mod.script.RoomNode> = cast tool.mod.script.Struct.get_allRooms();
+            var dummy: Array<tool.mod.script.RoomNode> = cast tool.mod.script.Struct.allRooms;
             if (dummy.length >= 2) {
                 var temp: tool.mod.script.RoomNode = dummy[0];
                 dummy[0] = dummy[1];

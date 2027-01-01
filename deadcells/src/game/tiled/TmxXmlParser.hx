@@ -8,7 +8,7 @@ class TmxXmlParser {
     public static var tileLayerFormatHelp: String = ("Please make sure that your .tmx file's Tile Layer Format is set to \"Base64 (zlib compressed)\".\n" + "To check this, open \"Map -> Map Properties...\" in Tiled.");
 
     public static function parseRes(tmxRes: hxd.res.Resource, objectTypes: haxe.ds.StringMap<haxe.ds.StringMap<String>>): tiled.Tmx {
-        return tiled.TmxXmlParser.parseTmx(tmxRes.entry.getBytes(), "res" + "/" + tmxRes.entry.get_path(), objectTypes);
+        return tiled.TmxXmlParser.parseTmx(tmxRes.entry.getBytes(), "res" + "/" + tmxRes.entry.path, objectTypes);
     }
 
     public static function parseTmx(tmxBytes: haxe.io.Bytes, tmxPath: String, objectTypes: haxe.ds.StringMap<haxe.ds.StringMap<String>>): tiled.Tmx {

@@ -15,18 +15,18 @@ class DarkCamp extends LoreManager {
     public override function onCustomEvent(id: String, e: en.inter.Examinable): Void {
         super.onCustomEvent(id, e);
         if (id == "fx") {
-            this.get_fx().flashMask(7099060, 0.35, 1.5);
-            this.get_viewport().shakeS(0.4, 0.6, 5.0);
+            this.fx.flashMask(7099060, 0.35, 1.5);
+            this.viewport.shakeS(0.4, 0.6, 5.0);
             this.level.lAudio.playEventAt(hxd.Res.sfx.gpfeedback.lore_room_quake, pr.Game.ME.hero.getFootX() + 120.0, pr.Game.ME.hero.getCenterY(), null, null, null);
         }
         if (id == "repop") {
-            var rseed: Rand = new Rand(this.get_lMap().seed);
+            var rseed: Rand = new Rand(this.lMap.seed);
             var rlist: RandList<String> = new RandList(rseed.random, cast null);
             rlist.add("Archer", 3);
             rlist.add("WormZombie", 4);
             rlist.add("Zombie", 10);
             var mobs: Array<en.Mob> = ([] : Array<en.Mob>);
-            for (pf in this.get_lMap().platforms) {
+            for (pf in this.lMap.platforms) {
                 if (pf.wid < 6) {
                     continue;
                 }
@@ -35,7 +35,7 @@ class DarkCamp extends LoreManager {
                 var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = seed;
                 var cx: Int = nextLeft + ((Std.int(seed) & 1073741823) : Int) % ((n2 - nextLeft + 1) : Int);
-                var viewport: Viewport = this.get_viewport();
+                var viewport: Viewport = this.viewport;
                 var margin: Int = 100;
                 var value3: Float = (cx + 0.5) * 24.0;
                 var diff: Float = value3 - viewport.x;
@@ -50,7 +50,7 @@ class DarkCamp extends LoreManager {
                 if (flag) {
                     continue;
                 }
-                mobs.push(en.Mob.create(rlist.draw(null), this.level, cx, pf.walkY, this.get_lMap().mobDmgTier));
+                mobs.push(en.Mob.create(rlist.draw(null), this.level, cx, pf.walkY, this.lMap.mobDmgTier));
             }
             if (mobs.length > 0) {
                 var i: Int = 0;

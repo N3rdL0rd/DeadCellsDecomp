@@ -27,8 +27,8 @@ class Hooker extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/hooker.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.hooker_n));
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var flag: Bool;
         if (this._level != null && this.getLevelMap() != null) {
             var levelMap: LevelMap = this.getLevelMap();
@@ -54,7 +54,7 @@ class Hooker extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var flag: Bool;
         if (this._level != null && this.getLevelMap() != null) {
             var levelMap: LevelMap = this.getLevelMap();
@@ -80,16 +80,16 @@ class Hooker extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
         {
-            this.spr.get_anim().registerTransitions(["land"], ["idle", "run"], "rise");
+            this.spr.anim.registerTransitions(["land"], ["idle", "run"], "rise");
         }
         {
-            this.spr.get_anim().registerTransitions(["hookBack"], ["idle", "walk"], "hookBackIdle");
+            this.spr.anim.registerTransitions(["hookBack"], ["idle", "walk"], "hookBackIdle");
         }
-        this.spr.get_anim().registerTransition("idle", "atkLoad", "idleAtkLoad", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "kickLoad", "idleKickLoad", null, null, null);
+        this.spr.anim.registerTransition("idle", "atkLoad", "idleAtkLoad", null, null, null);
+        this.spr.anim.registerTransition("idle", "kickLoad", "idleKickLoad", null, null, null);
         this.chain = new tool.HookChain(this, "smallChain", "hookArrow", (cast(super.getOldSkillInfos("hook").props.distance, Float) + 1.0) * 24.0, () -> (cast this._level.getEntities(en.Hero)));
         this.chain.colorize(12160165);
         this.chain.hookRadius = (this.diffLayer >= 1 ? 20.0 : 5.0);
@@ -118,12 +118,12 @@ class Hooker extends en.Mob {
         atk.addFrontCircle(inf.radius, null, null);
         atk.dynOnChargeStart = () -> {
         this._level.fx.chargeStarFree(this.getFootX() - this.dir * 38, this.getCenterY() - 24.0, inf.charge, 14557492);
-        this.spr.get_anim().play("atkLoad", null, null).loop(null);
+        this.spr.anim.play("atkLoad", null, null).loop(null);
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play("atk", null, null);
+            this.spr.anim.play("atk", null, null);
         };
         atk.dynOnExecute = (power: Float) -> {
         this._level.fx.playEnmAnim("fxHookerExport/fxHookAtk", this.getFootX() + this.dir * 18, this.getCenterY() + 22.0, this.dir, 0.75, atk.getCastSpeed(), null);
@@ -142,12 +142,12 @@ class Hooker extends en.Mob {
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.addFrontCircle(inf3.radius, null, null);
         atk3.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("kickLoad", null, null).loop(null);
+        this.spr.anim.play("kickLoad", null, null).loop(null);
         atk3.playChargeSfx(null, null);
         return;
     };
         atk3.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play("kick", null, null);
+            this.spr.anim.play("kick", null, null);
         };
         atk3.dynOnExecute = function(_arg): Void { atk3.playReleaseSfx(null, null); };
         atk3.dynOnTouchEntity = (inf) -> {
@@ -170,13 +170,13 @@ class Hooker extends en.Mob {
         atk2.addFrontRect(cast(inf2.props.distance, Float) - 3.0, 3.0, cast 3, null, null);
         atk2.canUseOn = (e) -> Std.is(e, en.Hero);
         atk2.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("hookLoad", null, null).loop(null);
+        this.spr.anim.play("hookLoad", null, null).loop(null);
         this._level.fx.chargeStarFree(this.getFootX() - this.dir * 38, this.getCenterY() - 10.0, inf2.charge, 7811024);
         atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play("hook", null, null).stopOnLastFrame();
+            this.spr.anim.play("hook", null, null).stopOnLastFrame();
         };
         atk2.dynOnExecute = (inf) -> {
         var power2: Dynamic = inf2.power;
@@ -216,16 +216,16 @@ class Hooker extends en.Mob {
             if (Std.is(e1, en.PerfectDodgeCollision) && this.chain.isExtending() && e1.canBeHitBy(this)) {
                 if (e1.affects[3].length <= 0) {
                     arg0Chain2 = this.chain;
-                    xmin = Math.min(this.getFootX(), arg0Chain2.owner.get_shootX() + arg0Chain2.dir * arg0Chain2.maxChainLength * arg0Chain2.ratio);
+                    xmin = Math.min(this.getFootX(), arg0Chain2.owner.shootX + arg0Chain2.dir * arg0Chain2.maxChainLength * arg0Chain2.ratio);
                     arg0Chain = this.chain;
-                    xmax = Math.max(this.getFootX(), arg0Chain.owner.get_shootX() + arg0Chain.dir * arg0Chain.maxChainLength * arg0Chain.ratio);
-                    ymin = Math.min(this.getCenterY(), this.chain.owner.get_shootY());
-                    ymax = Math.min(this.getCenterY(), this.chain.owner.get_shootY());
+                    xmax = Math.max(this.getFootX(), arg0Chain.owner.shootX + arg0Chain.dir * arg0Chain.maxChainLength * arg0Chain.ratio);
+                    ymin = Math.min(this.getCenterY(), this.chain.owner.shootY);
+                    ymax = Math.min(this.getCenterY(), this.chain.owner.shootY);
                     ratio = (e1.getFootX() - xmin) / (xmax - xmin);
                     yneeded = (ymax - ymin) * ratio;
                     arg0Chain3 = this.chain;
-                    value = arg0Chain3.owner.get_shootX() + arg0Chain3.dir * arg0Chain3.maxChainLength * arg0Chain3.ratio;
-                    shootY = this.chain.owner.get_shootY();
+                    value = arg0Chain3.owner.shootX + arg0Chain3.dir * arg0Chain3.maxChainLength * arg0Chain3.ratio;
+                    shootY = this.chain.owner.shootY;
                     eX = e1.getFootX();
                     eCenterY = e1.getCenterY();
                     dist = Math.sqrt((eX - value) * (eX - value) + (eCenterY - shootY) * (eCenterY - shootY));
@@ -240,11 +240,11 @@ class Hooker extends en.Mob {
         this.chain.onRetractStart = function() {
         this.unlockAi();
         this.lockAiS(0.5);
-        this.spr.get_anim().play("hookBack", null, null).setSpeed(1.5);
+        this.spr.anim.play("hookBack", null, null).setSpeed(1.5);
     };
         this.chain.onRetractComplete = function(hooked: Bool) {
         this.unlockAi();
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         if (hooked && this.aTarget != null) {
             var oldSkill: OldSkill = this.getOldSkill("heavy");
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -282,7 +282,7 @@ class Hooker extends en.Mob {
                 if (dist <= 1.0) {
                     if (e.affects[3].length > 0) {
                         var inf: Data.Mob_skill = super.getOldSkillInfos("rollKick");
-                        this.spr.get_anim().playOverlap("kick", null);
+                        this.spr.anim.playOverlap("kick", null);
                         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                         tool.atk.AttackUtils.hit(a, e);
                         var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));

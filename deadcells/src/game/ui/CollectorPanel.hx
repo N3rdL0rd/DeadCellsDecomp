@@ -73,8 +73,8 @@ class CollectorPanel extends Process {
         this.controller = Boot.ME.controller.createAccess("genericCollector", true);
         this.cm = new Cinematic(60);
         this.mainFlow = FlowBox.createBoxValidationWithBiomeParam(null, cast 8, cast 10);
-        this.mainFlow.set_isVertical(true);
-        this.mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.mainFlow.isVertical = true;
+        this.mainFlow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.root.addChild(this.mainFlow);
         var titleText: String;
         if (Std.is(collectorNpc, en.inter.npc.Collector)) {
@@ -96,14 +96,14 @@ class CollectorPanel extends Process {
         }
         this.separator.alpha = cast(v02, Float);
         this.subFlow = new h2d.Flow(this.mainFlow);
-        this.subFlow.set_isVertical(false);
-        this.subFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+        this.subFlow.isVertical = false;
+        this.subFlow.verticalAlign = h2d.Flow.FlowAlign.Top;
         this.leftFlow = new h2d.Flow(this.subFlow);
-        this.leftFlow.set_isVertical(true);
-        this.leftFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+        this.leftFlow.isVertical = true;
+        this.leftFlow.verticalAlign = h2d.Flow.FlowAlign.Top;
         this.rightFlow = new h2d.Flow(this.subFlow);
-        this.rightFlow.set_isVertical(true);
-        this.rightFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+        this.rightFlow.isVertical = true;
+        this.rightFlow.verticalAlign = h2d.Flow.FlowAlign.Top;
         this.metaList = new MetaList(this.leftFlow, this.baseFilter, this.userFilter, this.getEmptyStr(), collectorNpc);
         this.cellCount = new CellCount(this.rightFlow);
         this.itemDesc = new ItemDesc(this.rightFlow);
@@ -117,7 +117,7 @@ class CollectorPanel extends Process {
             throw "Cannot access tile when there is multiple pages";
         }
         this.fxSb = new h2d.SpriteBatch(assetsFx2.pages[0], this.leftFlow);
-        this.leftFlow.getProperties(this.fxSb).set_isAbsolute(true);
+        this.leftFlow.getProperties(this.fxSb).isAbsolute = true;
         this.fxSb.blendMode = h2d.BlendMode.Add;
         this.fxSb.hasRotationScale = true;
         this.fxSb.smooth = false;
@@ -131,11 +131,11 @@ class CollectorPanel extends Process {
         var label2: String = Lang.t.get("Retour", null);
         super.createControlLabel(cast ([cast info, { acts: [21], label: label, cond: (null : (Void -> Bool)) }, { acts: [16], label: label2, cond: (null : (Void -> Bool)) }] : Array<ExtendedControllerAction>));
         var mainFlow3: FlowBox = this.mainFlow;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         mainFlow3.y -= customStageHeight;
         this.fControlLabel.alpha = 0.0;
 
-        this.tw.createMs(this.mainFlow.y, this.mainFlow.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(this.mainFlow.y, this.mainFlow.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function() {
 
         this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
     };
@@ -145,7 +145,7 @@ class CollectorPanel extends Process {
             if (i >= 0 && this.toHighlight.indexOf(i, null) < 0) {
                 if (this.metaList.entries[i].visible) {
                     this.toHighlight.push(i);
-                    this.metaList.entries[i].content.set_visible(false);
+                    this.metaList.entries[i].content.visible = false;
                 }
             }
         }
@@ -158,6 +158,7 @@ class CollectorPanel extends Process {
         this.onResize();
     }
 
+    public var itemPops(get, set): Int;
     public function get_itemPops(): Int {
         return this.collectorNpc.itemPops;
     }
@@ -180,7 +181,7 @@ class CollectorPanel extends Process {
         var i: Null<Int> = this.toHighlight.shift();
         this.metaList.select(cast(i, Int), true, true, function() {
         var e: ListEntry = this.metaList.entries[cast(i, Int)];
-        e.content.set_visible(true);
+        e.content.visible = true;
         var t: Float = this.unlockedFx(e);
         this.delayer.addS("highlight" + (i == null ? null : Std.string(i)), function() {
         if (this.toHighlight.length > 0) {
@@ -237,7 +238,7 @@ class CollectorPanel extends Process {
                 e.stateBar.showLock();
             }
         }
-        e.newTag.set_visible(data.isNew);
+        e.newTag.visible = data.isNew;
     }
 
     public function makeDesc(data: tool.ItemMetaManager.ItemProgress, flow: h2d.Flow): (Void -> Void) {
@@ -372,7 +373,7 @@ class CollectorPanel extends Process {
             var item = Data.item.byId.get(data.itemId);
             var user: User = pr.Game.ME.user;
             if (item.commonProps.reqItemId != null && !user.itemMeta.hasUnlockedItem(item.commonProps.reqItemId.toString())) {
-                status.set_text(Lang.t._("{Verrouillé@LO} : débloquer \"::name::\"",{ name: Lang.t.get(item.commonProps.reqItem.name, null) }));
+                status.text = Lang.t._("{Verrouillé@LO} : débloquer \"::name::\"",{ name: Lang.t.get(item.commonProps.reqItem.name, null) });
             } else {
                 var flag15: Bool;
                 if (item.dlc != null) {
@@ -415,14 +416,14 @@ class CollectorPanel extends Process {
                 }
                 if (flag15) {
                     var dlcEnum: tool.DLCId = tool.DLC.getEnumFromCdbId(item.dlcId.toString());
-                    status.set_text(Lang.t._("{Locked@LO}: requires DLC ::dlcName:: || DLC possession warning",{ dlcName: tool.DLC.getDLCName(dlcEnum) }));
+                    status.text = Lang.t._("{Locked@LO}: requires DLC ::dlcName:: || DLC possession warning",{ dlcName: tool.DLC.getDLCName(dlcEnum) });
                 } else {
                     if (user.itemMeta.countUnlockedItems() < cast(item.commonProps.reqUnlocks, Int)) {
                         var n: Int = (cast(item.commonProps.reqUnlocks, Int) : Int) - user.itemMeta.countUnlockedItems();
                         if (n > 1) {
-                            status.set_text(Lang.t._("{Verrouillé@LO} : débloquer ::n:: objets supplémentaires",{ n: n }));
+                            status.text = Lang.t._("{Verrouillé@LO} : débloquer ::n:: objets supplémentaires",{ n: n });
                         } else {
-                            status.set_text(Lang.t._("{Verrouillé@LO} : débloquer 1 objet supplémentaire"));
+                            status.text = Lang.t._("{Verrouillé@LO} : débloquer 1 objet supplémentaire");
                         }
                     }
                 }
@@ -430,15 +431,15 @@ class CollectorPanel extends Process {
         } else {
             var group3: Int = Data.item.byId.get(data.itemId).group.toInt();
             if (group3 != 9) {
-                status.set_text(Lang.t._("Vous pouvez re-verrouiller les objets indésirables avec le {Mode Personnalisé@LE}."));
+                status.text = Lang.t._("Vous pouvez re-verrouiller les objets indésirables avec le {Mode Personnalisé@LE}.");
             }
         }
         return () -> {
-        var n4: Int = Std.int(this.get_pixelScale() * 5.0);
-        fTitle.set_paddingLeft(n4);
+        var n4: Int = Std.int(this.pixelScale * 5.0);
+        fTitle.paddingLeft = n4;
         var n2: Int = Std.int(cast(flow.minHeight, Int) * 0.15);
-        fTitle.set_minHeight(n2);
-        fTitle.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        fTitle.minHeight = n2;
+        fTitle.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var maxWidth2: Int = cast(flow.maxWidth, Int);
         var n5: Int = fTitle.paddingLeft * 2;
             var width:Float = maxWidth2 - n5;
@@ -447,17 +448,17 @@ class CollectorPanel extends Process {
         title.onResize();
         fTitle.reflow();
         var maxWidth5: Null<Int> = flow.maxWidth;
-        var value: Float = this.get_pixelScale() * 6.0;
+        var value: Float = this.pixelScale * 6.0;
         var maxWidth: Int = cast(maxWidth5, Int);
         var value2: Int = Std.int(value);
         var rpPos: Float = maxWidth - value2;
         line1.scaleX = rpPos;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         var rpPos2: Float = pixelScale;
         line1.scaleY = rpPos2;
-        var paddingLeft2: Int = Std.int(this.get_pixelScale() * 3.0);
+        var paddingLeft2: Int = Std.int(this.pixelScale * 3.0);
         flow.getProperties(line1).paddingLeft = paddingLeft2;
-        var paddingLeft: Int = Std.int(this.get_pixelScale() * 5.0);
+        var paddingLeft: Int = Std.int(this.pixelScale * 5.0);
         flow.getProperties(desc).paddingLeft = paddingLeft;
         var minHeight: Int = Std.int(cast(flow.minHeight, Int) * 0.4);
         flow.getProperties(desc).minHeight = minHeight;
@@ -467,11 +468,11 @@ class CollectorPanel extends Process {
         desc.maxWidthWanted = width;
         desc.onResize();
         desc.onResize();
-        var n7: Int = Std.int(this.get_pixelScale() * 5.0);
-        fLore.set_paddingLeft(n7);
+        var n7: Int = Std.int(this.pixelScale * 5.0);
+        fLore.paddingLeft = n7;
         var n8: Int = Std.int(cast(flow.minHeight, Int) * 0.25);
-        fLore.set_minHeight(n8);
-        fLore.set_verticalAlign(h2d.Flow.FlowAlign.Bottom);
+        fLore.minHeight = n8;
+        fLore.verticalAlign = h2d.Flow.FlowAlign.Bottom;
         var maxWidth6: Int = cast(flow.maxWidth, Int);
         var n9: Int = fLore.paddingLeft * 2;
             var width:Float = maxWidth6 - n9;
@@ -480,17 +481,17 @@ class CollectorPanel extends Process {
         lore.onResize();
         fLore.reflow();
         var maxWidth7: Null<Int> = flow.maxWidth;
-        var value3: Float = this.get_pixelScale() * 6.0;
+        var value3: Float = this.pixelScale * 6.0;
         var maxWidth8: Int = cast(maxWidth7, Int);
         var value4: Int = Std.int(value3);
         var rpPos3: Float = maxWidth8 - value4;
         line2.scaleX = rpPos3;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         var rpPos4: Float = pixelScale2;
         line2.scaleY = rpPos4;
-        var paddingLeft3: Int = Std.int(this.get_pixelScale() * 3.0);
+        var paddingLeft3: Int = Std.int(this.pixelScale * 3.0);
         flow.getProperties(line2).paddingLeft = paddingLeft3;
-        var paddingLeft4: Int = Std.int(this.get_pixelScale() * 5.0);
+        var paddingLeft4: Int = Std.int(this.pixelScale * 5.0);
         flow.getProperties(status).paddingLeft = paddingLeft4;
         var minHeight2: Int = Std.int(cast(flow.minHeight, Int) * 0.2);
         flow.getProperties(status).minHeight = minHeight2;
@@ -505,7 +506,7 @@ class CollectorPanel extends Process {
     }
 
     public function makeItem(k: String): tool.InventItem {
-        var itemGen: ItemGen = new ItemGen(pr.Game.ME.curLevel.map.seed + this.get_itemPops(), pr.Game.ME.isScoring());
+        var itemGen: ItemGen = new ItemGen(pr.Game.ME.curLevel.map.seed + this.itemPops, pr.Game.ME.isScoring());
         var i: tool.InventItem = tool.InventItem.fromItem(k, null);
         if (this.collectorNpc._level.map.id == "T_Bank" && pr.Game.ME.data.bankReplacedLevel != null) {
             i.setItemLevel(Data.level.byId.get(pr.Game.ME.data.bankReplacedLevel).baseLootLevel + 1);
@@ -517,7 +518,7 @@ class CollectorPanel extends Process {
         if (canReceiveAffixes) {
             tries = 50;
             var upFinal: Int = 0;
-            var rng: Rand = new Rand(pr.Game.ME.curLevel.map.seed + this.get_itemPops());
+            var rng: Rand = new Rand(pr.Game.ME.curLevel.map.seed + this.itemPops);
             var n: Int = pr.Game.ME.user.itemMeta.f_getMaxUpgradeLevel() + 1;
             for (up in 1...n) {
                 var r: Float = (pr.Game.ME != null
@@ -575,9 +576,9 @@ class CollectorPanel extends Process {
                     var i: tool.InventItem = this.makeItem(k);
                     var ei: en.inter.ItemDrop = new en.inter.ItemDrop(pr.Game.ME.curLevel, this.collectorNpc.cx, this.collectorNpc.cy, i, true, false);
                     ei.init();
-                    ei.dx = (0.15 + 0.1 * this.get_itemPops()) * ((this.get_itemPops() : Int) % 2 == 0 ? 1 : -1);
+                    ei.dx = (0.15 + 0.1 * this.itemPops) * ((this.itemPops : Int) % 2 == 0 ? 1 : -1);
                     ei.dy = -0.45;
-                    (this : ui.CollectorPanel).set_itemPops((this : ui.CollectorPanel).get_itemPops() + 1);
+                    (this : ui.CollectorPanel).itemPops = (this : ui.CollectorPanel).itemPops + 1;
                 }
             case 8, 9, 10, 11, 12, 13, 14, 15, 16:
         }
@@ -597,17 +598,17 @@ class CollectorPanel extends Process {
         var d: Float = 0.25;
         var c0: Int = 5663480;
         var c1: Int = 7490464;
-        var pad: Int = Std.int(this.get_pixelScale() * 10.0);
+        var pad: Int = Std.int(this.pixelScale * 10.0);
         var n: Int = 150;
         var finalizeBorder: ((HParticle) -> Void) = function(p: HParticle): Void {
             p.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.2 + Math.random() * 0.09999999999999998);
             p.colorAnimS(c0, c1, (0.3 + Math.random() * 0.5 : Float));
             p.alphaFlicker = 0.5;
             p.frictX = p.frictY = 0.96 + (Math.random() * 0.020000000000000018 : Float);
-            p.scaleX = this.get_pixelScale() * ((1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
-            p.scaleY = this.get_pixelScale() * ((1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
+            p.scaleX = this.pixelScale * ((1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
+            p.scaleY = this.pixelScale * ((1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
             p.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
         };
         var p: HParticle;
         for (i in 0...n) {
@@ -615,12 +616,12 @@ class CollectorPanel extends Process {
             p = this.fxPool.alloc(this.fxSb, fxTile, this.metaList.listFlow.x + r.x + pad + (r.wid - pad * 2) * i / (n - 1), r.y, (null : AllocPos), null);
             finalizeBorder(p);
             var value: Float = d * i / n;
-            p.set_delayS(value);
+            p.delayS = value;
             var fxTile2: tool.FxTileCache.FxTile = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", (null : ((Int) -> Int)), null));
             p = this.fxPool.alloc(this.fxSb, fxTile2, this.metaList.listFlow.x + r.x + pad + (r.wid - pad * 2) * i / (n - 1), r.y + r.hei, (null : AllocPos), null);
             finalizeBorder(p);
             var value2: Float = d * i / n;
-            p.set_delayS(value2);
+            p.delayS = value2;
         }
         n = 5;
         for (i in 0...n) {
@@ -628,7 +629,7 @@ class CollectorPanel extends Process {
             p = this.fxPool.alloc(this.fxSb, fxTile3, this.metaList.listFlow.x + r.x + r.wid, r.y + pad + (r.hei - pad * 2) * i / (n - 1), (null : AllocPos), null);
             p.rotation = 1.57;
             finalizeBorder(p);
-            p.set_delayS(d);
+            p.delayS = d;
         }
         this.tw.createS(e.content.alpha, 0>1.0, d);
         return d + 0.75;
@@ -638,7 +639,7 @@ class CollectorPanel extends Process {
         if (this.itemDesc == null) {
             return;
         }
-        this.itemDesc.set_visible(true);
+        this.itemDesc.visible = true;
         this.itemDesc.content.removeChildren();
         var metaList2: MetaList = this.metaList;
         var listEntry: ListEntry;
@@ -677,7 +678,7 @@ class CollectorPanel extends Process {
     }
 
     public function getEntryRect(e: ListEntry): EntryRect {
-        return { x: this.metaList.borderWidth + e.x, y: this.metaList.listFlow.y + this.metaList.borderHeight + e.y, wid: e.get_wid(), hei: e.get_hei() };
+        return { x: this.metaList.borderWidth + e.x, y: this.metaList.listFlow.y + this.metaList.borderHeight + e.y, wid: e.wid, hei: e.hei };
     }
 
     public function tryInvest(): Int {
@@ -720,7 +721,7 @@ class CollectorPanel extends Process {
             var to: h2d.col.Point = this.root.globalToLocal(sb.localToGlobal(null));
             var tx: Float = to.x + sb.padX + sb.innerWid * sb.primaryPos.to;
             var icon: h2d.Bitmap = Assets.gameElements.getBitmap("cell");
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             icon.scaleX = pixelScale;
             icon.scaleY = pixelScale;
             icon.blendMode = h2d.BlendMode.Add;
@@ -777,8 +778,8 @@ class CollectorPanel extends Process {
                 p.dy = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
                 var this2: CollectorPanel = this;
                 var pixelScale: (Void -> Float);
-                p.scaleX = p.scaleY = this2.get_pixelScale();
-                p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+                p.scaleX = p.scaleY = this2.pixelScale;
+                p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
             }
             if (icon != null && icon.parent != null) {
                 icon.parent.removeChild(icon);
@@ -813,7 +814,7 @@ class CollectorPanel extends Process {
         var d: Float = 0.38;
         var c0: Int = 7395836;
         var c1: Int = 13391904;
-        var pad: Float = 3.0 * this.get_pixelScale();
+        var pad: Float = 3.0 * this.pixelScale;
         var n: Int = 150;
         var j: Int = 0;
         var p: HParticle;
@@ -829,18 +830,18 @@ class CollectorPanel extends Process {
                 p = this.fxPool.alloc(this.fxSb, fxTile, x, rY + (pad + rand), (null : AllocPos), null);
                 p.setFadeS(0.3 + Math.random() * 0.10000000000000003, 0.0, 0.2 + Math.random() * 0.09999999999999998);
                 p.colorAnimS(c0, c1, 0.3 + Math.random() * 0.5);
-                var pixelScale: Float = this.get_pixelScale();
+                var pixelScale: Float = this.pixelScale;
                 var rand2: Float = 1.0 + Math.random();
                 p.scaleX = p.scaleY = pixelScale * rand2;
                 p.scaleMul = 0.97 + Math.random() * 0.020000000000000018;
-                p.set_lifeS(0.4);
+                p.lifeS = 0.4;
                 p.dx = Math.random() * 3.0;
                 p.frictX = p.frictY = 0.97 + Math.random() * 0.010000000000000009;
                 var value5: Float = d * i / n;
-                p.set_delayS(value5);
+                p.delayS = value5;
             }
         }
-        pad = 10.0 * this.get_pixelScale();
+        pad = 10.0 * this.pixelScale;
         n = 150;
         var finalizeBorder: ((HParticle) -> Void) = function(p: HParticle): Void {
             p.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.2 + Math.random() * 0.09999999999999998);
@@ -848,22 +849,22 @@ class CollectorPanel extends Process {
             p.colorAnimS(c0, c1, rand);
             p.alphaFlicker = 0.5;
             p.frictX = p.frictY = 0.96 + Math.random() * 0.020000000000000018;
-            p.scaleX = this.get_pixelScale() * ((1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
-            p.scaleY = this.get_pixelScale() * ((1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
+            p.scaleX = this.pixelScale * ((1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
+            p.scaleY = this.pixelScale * ((1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
             p.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
         };
         for (i in 0...n) {
             var fxTile3: tool.FxTileCache.FxTile = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", (null : ((Int) -> Int)), null));
             p = this.fxPool.alloc(this.fxSb, fxTile3, r.x + r.wid - pad - (r.wid - pad * 2.0) * i / (n - 1), r.y, (null : AllocPos), null);
             finalizeBorder(p);
             var value7: Float = d * i / n;
-            p.set_delayS(value7);
+            p.delayS = value7;
             var fxTile2: tool.FxTileCache.FxTile = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", (null : ((Int) -> Int)), null));
             p = this.fxPool.alloc(this.fxSb, fxTile2, r.x + r.wid - pad - (r.wid - pad * 2.0) * i / (n - 1), r.y + r.hei, (null : AllocPos), null);
             finalizeBorder(p);
             var value8: Float = d * i / n;
-            p.set_delayS(value8);
+            p.delayS = value8;
         }
         n = 5;
         for (i in 0...n) {
@@ -871,7 +872,7 @@ class CollectorPanel extends Process {
             p = this.fxPool.alloc(this.fxSb, fxTile4, r.x, r.y + pad + (r.hei - pad * 2.0) * i / (n - 1), (null : AllocPos), null);
             p.rotation = 1.57;
             finalizeBorder(p);
-            p.set_delayS(d);
+            p.delayS = d;
         }
         return 1.1;
     }
@@ -880,11 +881,11 @@ class CollectorPanel extends Process {
         this.controller.manualLock = true;
         var t: Float = this.completeFx(data);
         this.delayer.addS(null, function() {
-        this.fControlLabel.set_visible(false);
+        this.fControlLabel.visible = false;
         this.blur(cast 6, 1.15);
         new RewardPopup(Data.item.byId.get(data.itemId), function() {
         this.controller.manualLock = false;
-        this.fControlLabel.set_visible(true);
+        this.fControlLabel.visible = true;
         this.metaList.filterEntries(this.filterEntries, null);
         this.updateEntries();
         this.updateItemDesc();
@@ -941,7 +942,7 @@ class CollectorPanel extends Process {
     }
     this.controller = null;
     this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
-    this.mainFlowTween = this.tw.createMs(this.mainFlow.y, this.mainFlow.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
+    this.mainFlowTween = this.tw.createMs(this.mainFlow.y, this.mainFlow.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0);
     this.mainFlowTween.onEnd = function() {
         this.mainFlowTween = null;
         this.destroyed = true;
@@ -1056,7 +1057,7 @@ class CollectorPanel extends Process {
     public override function onResize(): Void {
         super.onResize();
         var leftRightRatio: Float = 0.6;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var value: Float = customStageWidth * 0.85;
         var totalWidth: Int = Std.int(value);
         var leftWidth: Int = Math.ceil(totalWidth * leftRightRatio);
@@ -1066,18 +1067,18 @@ class CollectorPanel extends Process {
         var separator2: HSprite = this.separator;
         separator2.scaleX = totalWidth;
         var separator3: HSprite = this.separator;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         separator3.scaleY = pixelScale;
-        this.mainFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        var paddingBottom: Int = Std.int(this.get_pixelScale() * 5.0);
+        this.mainFlow.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        var paddingBottom: Int = Std.int(this.pixelScale * 5.0);
         this.mainFlow.getProperties(this.title).paddingBottom = paddingBottom;
         var title: Text = this.title;
-        var subHeight: Int = Std.int(height - Std.int(title.get_textHeight() * title.scaleY) - Std.int(this.get_pixelScale() * 7.0));
-        this.subFlow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 4.0));
-        this.leftFlow.set_minWidth(this.leftFlow.set_maxWidth(leftWidth - (this.subFlow.horizontalSpacing >> 1)));
-        this.leftFlow.set_minHeight(this.leftFlow.set_maxHeight(subHeight));
-        this.rightFlow.set_minWidth(this.rightFlow.set_maxWidth(rightWidth - (this.subFlow.horizontalSpacing >> 1)));
-        this.rightFlow.set_minHeight(this.rightFlow.set_maxHeight(subHeight));
+        var subHeight: Int = Std.int(height - Std.int(title.textHeight * title.scaleY) - Std.int(this.pixelScale * 7.0));
+        this.subFlow.horizontalSpacing = Std.int(this.pixelScale * 4.0);
+        this.leftFlow.minWidth = this.leftFlow.maxWidth = leftWidth - (this.subFlow.horizontalSpacing >> 1);
+        this.leftFlow.minHeight = this.leftFlow.maxHeight = subHeight;
+        this.rightFlow.minWidth = this.rightFlow.maxWidth = rightWidth - (this.subFlow.horizontalSpacing >> 1);
+        this.rightFlow.minHeight = this.rightFlow.maxHeight = subHeight;
         this.metaList.onResize();
         this.cellCount.onResize();
         this.itemDesc.onResize();
@@ -1085,15 +1086,15 @@ class CollectorPanel extends Process {
         this.mainFlow.reflow();
         if (this.mainFlowTween != null) {
             var mainFlow2: FlowBox = this.mainFlow;
-            var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var x: Float = Std.int(customStageWidth2 - this.mainFlow.get_outerWidth()) >> 1;
-            var y: Int = Std.int(this.fControlLabel.y - this.mainFlow.get_outerHeight()) >> 1;
+            var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var x: Float = Std.int(customStageWidth2 - this.mainFlow.outerWidth) >> 1;
+            var y: Int = Std.int(this.fControlLabel.y - this.mainFlow.outerHeight) >> 1;
             mainFlow2.x = x;
             mainFlow2.y = y;
         } else {
             var mainFlow3: FlowBox = this.mainFlow;
-            var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var value2: Float = customStageWidth3 - this.mainFlow.get_outerWidth();
+            var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var value2: Float = customStageWidth3 - this.mainFlow.outerWidth;
             var x2: Int = Std.int(value2) >> 1;
             mainFlow3.x = x2;
             mainFlow3.y = this.mainFlow.y;
@@ -1360,9 +1361,9 @@ class MetaList extends h2d.Flow {
         super.set_overflow(true);
         this.listMask = new h2d.Mask(2, 2, this);
         this.listFlow = new h2d.Flow(this.listMask);
-        this.listFlow.set_isVertical(true);
-        this.listFlow.set_verticalAlign(this.listFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle));
-        this.listFlow.set_overflow(true);
+        this.listFlow.isVertical = true;
+        this.listFlow.verticalAlign = this.listFlow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
+        this.listFlow.overflow = true;
         this.isBatchProcessingDone = false;
         this.metaItems = null;
         this.batchIndex = 0;
@@ -1414,9 +1415,9 @@ class MetaList extends h2d.Flow {
         if (flag) {
             return;
         }
-        if (this.listFlow.get_outerHeight() > this.listMask.height) {
+        if (this.listFlow.outerHeight > this.listMask.height) {
             var arg0SliderScroller2: HSprite = this.sliderScroller;
-            var scrollY: Float = this.boxScroller.y + ({ var bs: UIBox = this.boxScroller; bs.hei + Std.int(bs.padV * bs.get_pixelScale()) * 2; }) * -(this.listFlow.y / (this.listFlow.get_outerHeight() - this.listMask.height));
+            var scrollY: Float = this.boxScroller.y + ({ var bs: UIBox = this.boxScroller; bs.hei + Std.int(bs.padV * bs.pixelScale) * 2; }) * -(this.listFlow.y / (this.listFlow.outerHeight - this.listMask.height));
             arg0SliderScroller2.y = scrollY;
             if (e.wheelDelta > 0.0) {
                 var arg0ListFlow: h2d.Flow = this.listFlow;
@@ -1433,13 +1434,13 @@ class MetaList extends h2d.Flow {
                 var arg0ListFlow3: h2d.Flow = this.listFlow;
                 arg0ListFlow3.y = 0.0;
             }
-            if (this.listFlow.y < -this.listFlow.get_outerHeight() + this.listMask.height) {
+            if (this.listFlow.y < -this.listFlow.outerHeight + this.listMask.height) {
                 var arg0ListFlow4: h2d.Flow = this.listFlow;
-                var minY: Float = -this.listFlow.get_outerHeight() + this.listMask.height;
+                var minY: Float = -this.listFlow.outerHeight + this.listMask.height;
                 arg0ListFlow4.y = minY;
             }
 
-            CollectorPanel.ME.tw.createMs(this.sliderScroller.y, this.boxScroller.y + ({ var bs: UIBox = this.boxScroller; bs.hei + Std.int(bs.padV * bs.get_pixelScale()) * 2; }) * -(this.listFlow.y / (this.listFlow.get_outerHeight() - this.listMask.height)), 200.0);
+            CollectorPanel.ME.tw.createMs(this.sliderScroller.y, this.boxScroller.y + ({ var bs: UIBox = this.boxScroller; bs.hei + Std.int(bs.padV * bs.pixelScale) * 2; }) * -(this.listFlow.y / (this.listFlow.outerHeight - this.listMask.height)), 200.0);
         }
     };
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
@@ -1489,10 +1490,10 @@ class MetaList extends h2d.Flow {
     public function filterEntries(activated: Bool, keep: String): Void {
         if (!activated) {
             for (e1001 in this.headers) {
-                e1001.set_visible(true);
+                e1001.visible = true;
             }
             for (e1 in this.entries) {
-                e1.set_visible(true);
+                e1.visible = true;
             }
             this.nVisibleEntries = this.entries.length;
         } else {
@@ -1502,7 +1503,7 @@ class MetaList extends h2d.Flow {
                 headerRefs.set(e1001, 0);
             }
             for (e1 in this.entries) {
-                e1.set_visible(this.userFilter(e1.data) || keep != null && e1.data.itemId == keep);
+                e1.visible = this.userFilter(e1.data) || keep != null && e1.data.itemId == keep;
                 if (e1.visible) {
                     headerRefs.set(e1.header, cast(headerRefs.get(e1.header), Int) + 1);
                     this.nVisibleEntries++;
@@ -1511,19 +1512,19 @@ class MetaList extends h2d.Flow {
             var e: Iterator<ListHeader> = headerRefs.keys();
             while (e.hasNext()) {
                 var e2: ListHeader = e.next();
-                e2.set_visible(cast(headerRefs.get(e2), Int) > 0);
+                e2.visible = cast(headerRefs.get(e2), Int) > 0;
             }
         }
         if (this.nVisibleEntries == 0) {
-            this.emptyMessage.set_visible(true);
-            this.ownerSprite.set_visible(true);
-            this.selCursor.set_visible(false);
+            this.emptyMessage.visible = true;
+            this.ownerSprite.visible = true;
+            this.selCursor.visible = false;
             this.onResize();
             return;
         }
-        this.emptyMessage.set_visible(false);
-        this.ownerSprite.set_visible(false);
-        this.selCursor.set_visible(true);
+        this.emptyMessage.visible = false;
+        this.ownerSprite.visible = false;
+        this.selCursor.visible = true;
         var lastHeader: ListHeader = null;
         var alt: Bool = false;
         for (e1 in this.entries) {
@@ -1592,7 +1593,7 @@ class MetaList extends h2d.Flow {
             entry3 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             entry14 = entry3;
         }
-        entry14.newTag.set_visible(false);
+        entry14.newTag.visible = false;
         var newY: Float = this.listFlow.y;
         var entry15: ListEntry;
         if (this.entries.length == 0) {
@@ -1620,7 +1621,7 @@ class MetaList extends h2d.Flow {
             entry6 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             entry17 = entry6;
         }
-        selCursor3.set_width(Std.int((entry17.get_wid() + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale));
+        selCursor3.width = Std.int((entry17.wid + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale);
         var selCursor2: h2d.ScaleGrid = this.selCursor;
         var entry18: ListEntry;
         if (this.entries.length == 0) {
@@ -1629,7 +1630,7 @@ class MetaList extends h2d.Flow {
             entry7 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             entry18 = entry7;
         }
-        selCursor2.set_height(Std.int((entry18.get_hei() + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale));
+        selCursor2.height = Std.int((entry18.hei + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale);
         if (scroll) {
             var entry19: ListEntry;
             if (this.entries.length == 0) {
@@ -1638,8 +1639,8 @@ class MetaList extends h2d.Flow {
                 entry8 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
                 entry19 = entry8;
             }
-            var value: Float = newY + ptY + entry19.get_hei();
-            if (this.listMask.height * 0.75 < value && -(this.listFlow.get_outerHeight() - this.listMask.height) < newY) {
+            var value: Float = newY + ptY + entry19.hei;
+            if (this.listMask.height * 0.75 < value && -(this.listFlow.outerHeight - this.listMask.height) < newY) {
                 var entry20: ListEntry;
                 if (this.entries.length == 0) {
                     entry20 = null;
@@ -1647,14 +1648,14 @@ class MetaList extends h2d.Flow {
                     entry9 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
                     entry20 = entry9;
                 }
-                newY = -(ptY + entry20.get_hei() - this.listMask.height * 0.75);
+                newY = -(ptY + entry20.hei - this.listMask.height * 0.75);
             } else {
                 if (newY + ptY < this.listMask.height * 0.15 && newY < 0.0) {
                     newY = -(ptY - this.listMask.height * 0.15);
                 }
             }
-            if (newY < -(this.listFlow.get_outerHeight() - this.listMask.height)) {
-                newY = -(this.listFlow.get_outerHeight() - this.listMask.height);
+            if (newY < -(this.listFlow.outerHeight - this.listMask.height)) {
+                newY = -(this.listFlow.outerHeight - this.listMask.height);
             }
             if (newY > 0.0) {
                 newY = 0.0;
@@ -1682,8 +1683,8 @@ class MetaList extends h2d.Flow {
                 entry10 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
                 entry21 = entry10;
             }
-            var value2: Float = newY + ptY + entry21.get_hei();
-            if (this.listMask.height < value2 && -(this.listFlow.get_outerHeight() - this.listMask.height) < newY) {
+            var value2: Float = newY + ptY + entry21.hei;
+            if (this.listMask.height < value2 && -(this.listFlow.outerHeight - this.listMask.height) < newY) {
                 var entry22: ListEntry;
                 if (this.entries.length == 0) {
                     entry22 = null;
@@ -1691,7 +1692,7 @@ class MetaList extends h2d.Flow {
                     entry11 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
                     entry22 = entry11;
                 }
-                newY = -(ptY + entry22.get_hei() - this.listMask.height);
+                newY = -(ptY + entry22.hei - this.listMask.height);
                 var tw3: Tweenie = CollectorPanel.ME.tw;
                 var v03: Null<Float>;
                 var rtGui6114 = "ts_speedCursor";
@@ -1720,9 +1721,9 @@ class MetaList extends h2d.Flow {
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller: UIBox = this.boxScroller;
         var hei: Int = boxScroller.hei;
-        var value3: Float = boxScroller.padV * boxScroller.get_pixelScale();
+        var value3: Float = boxScroller.padV * boxScroller.pixelScale;
 
-        tw5.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value3) * 2) * -(newY / (this.listFlow.get_outerHeight() - this.listMask.height)), 200.0);
+        tw5.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value3) * 2) * -(newY / (this.listFlow.outerHeight - this.listMask.height)), 200.0);
         if (callback != null) {
             callback();
         }
@@ -1740,16 +1741,16 @@ class MetaList extends h2d.Flow {
         inline function setY(o: Text, v: Float): Void {
             o.y = v;
         }
-        super.set_minWidth(super.set_maxWidth(this.parentFlow.get_innerWidth()));
-        super.set_minHeight(super.set_maxHeight(this.parentFlow.get_innerHeight()));
+        super.set_minWidth(super.set_maxWidth(this.parentFlow.innerWidth));
+        super.set_minHeight(super.set_maxHeight(this.parentFlow.innerHeight));
         this.listMask.width = super.get_innerWidth();
         this.listMask.height = super.get_innerHeight();
-        this.listFlow.set_verticalSpacing(Std.int(3.0 * Main.ME.pixelScale));
+        this.listFlow.verticalSpacing = Std.int(3.0 * Main.ME.pixelScale);
         this.listFlow.reflow();
         this.boxScroller.onResize(Std.int(Main.ME.pixelScale * 10.0), this.listMask.height * 0.9);
         var boxScroller3: UIBox = this.boxScroller;
         var boxScroller2: UIBox = this.boxScroller;
-        setPos(boxScroller3, (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2) * 0.5, this.listMask.height * 0.05);
+        setPos(boxScroller3, (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.pixelScale) * 2) * 0.5, this.listMask.height * 0.05);
         var sliderScroller2: HSprite = this.sliderScroller;
         var pixelScale2: Float = Main.ME.pixelScale;
         sliderScroller2.scaleX = pixelScale2;
@@ -1757,23 +1758,23 @@ class MetaList extends h2d.Flow {
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller4: UIBox = this.boxScroller;
-        var x: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
+        var x: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.pixelScale) * 2 >> 1);
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller5: UIBox = this.boxScroller;
-        var value2: Float = boxScroller5.hei + Std.int(boxScroller5.padV * boxScroller5.get_pixelScale()) * 2;
-                setSliderPos(sliderScroller3, x, boxScrollerY + value2 * -(this.listFlow.y / (this.listFlow.get_outerHeight() - this.listMask.height)));
-        this.boxScroller.set_visible(this.sliderScroller.set_visible(this.listFlow.get_outerHeight() > this.listMask.height));
+        var value2: Float = boxScroller5.hei + Std.int(boxScroller5.padV * boxScroller5.pixelScale) * 2;
+                setSliderPos(sliderScroller3, x, boxScrollerY + value2 * -(this.listFlow.y / (this.listFlow.outerHeight - this.listMask.height)));
+        this.boxScroller.visible = this.sliderScroller.visible = this.listFlow.outerHeight > this.listMask.height;
         var listFlow: h2d.Flow = this.listFlow;
-        var outerHeight: Int = this.listFlow.get_outerHeight();
+        var outerHeight: Int = this.listFlow.outerHeight;
         var x2: Float;
         if (this.listMask.height < outerHeight) {
             var boxScroller6: UIBox = this.boxScroller;
-            x2 = boxScroller6.wid + Std.int(boxScroller6.padH * boxScroller6.get_pixelScale()) * 2 + this.boxScroller.x + Std.int(Main.ME.pixelScale * 10.0);
+            x2 = boxScroller6.wid + Std.int(boxScroller6.padH * boxScroller6.pixelScale) * 2 + this.boxScroller.x + Std.int(Main.ME.pixelScale * 10.0);
         } else {
             x2 = 0.0;
         }
         listFlow.x = x2;
-        this.listFlow.set_minWidth(this.listFlow.set_maxWidth(Std.int(super.get_innerWidth() - this.listFlow.x)));
+        this.listFlow.minWidth = this.listFlow.maxWidth = Std.int(super.get_innerWidth() - this.listFlow.x);
         for (e in this.headers) {
             e.onResize();
         }
@@ -1880,15 +1881,15 @@ class MetaList extends h2d.Flow {
         var emptyWidth: Float = this.listMask.width - this.emptyMessage.x;
         emptyMessage3.maxWidthWanted = emptyWidth;
         emptyMessage3.onResize();
-        setY(this.emptyMessage, this.listMask.height - ({ var emptyMessage: Text = this.emptyMessage; Std.int(emptyMessage.get_textHeight() * emptyMessage.scaleY); }) >> 1);
+        setY(this.emptyMessage, this.listMask.height - ({ var emptyMessage: Text = this.emptyMessage; Std.int(emptyMessage.textHeight * emptyMessage.scaleY); }) >> 1);
         if (this.nVisibleEntries != 0) {
             var itemTpl: ListEntry = this.entries[0];
             var selCursor: h2d.ScaleGrid = this.selCursor;
             var pixelScale3: Float = Main.ME.pixelScale;
             selCursor.scaleX = pixelScale3;
             selCursor.scaleY = pixelScale3;
-            this.selCursor.set_width(Std.int((itemTpl.get_wid() + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale));
-            this.selCursor.set_height(Std.int((itemTpl.get_hei() + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale));
+            this.selCursor.width = Std.int((itemTpl.wid + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale);
+            this.selCursor.height = Std.int((itemTpl.hei + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale);
         }
         this.inter.width = super.get_innerWidth();
         this.inter.height = super.get_innerHeight();
@@ -2029,12 +2030,14 @@ class ListItem extends h2d.Object {
         this.flow = flow;
     }
 
+    public var hei(get, never): Int;
     public function get_hei(): Int {
         return Math.ceil(28 * Std.int(Main.ME.pixelScale));
     }
 
+    public var wid(get, never): Int;
     public function get_wid(): Int {
-        return Math.ceil(this.flow.get_innerWidth());
+        return Math.ceil(this.flow.innerWidth);
     }
 
     public function onResize(): Void {
@@ -2077,7 +2080,7 @@ class ListEntry extends ListItem {
         this.time = 0.0;
         this.right = new h2d.Object(this.content);
         this.stateBar = new Bar(null, this.right);
-        this.inter = new h2d.Interactive(this.get_wid(), this.get_hei(), this, null);
+        this.inter = new h2d.Interactive(this.wid, this.hei, this, null);
         this.inter.onMove = function(e: hxd.Event) {
         var listEntry: ListEntry;
         var entry: ListEntry;
@@ -2130,14 +2133,14 @@ class ListEntry extends ListItem {
     }
 
     public override function get_wid(): Int {
-        return Math.ceil(this.flow.get_innerWidth() - Std.int(Std.int(Main.ME.pixelScale) * 10.0));
+        return Math.ceil(this.flow.innerWidth - Std.int(Std.int(Main.ME.pixelScale) * 10.0));
     }
 
     public override function get_hei(): Int {
         var icon: Skill = this.icon;
         var iconbgSize: Int = Skill.ICONBG_SIZE;
         var n: Int = (icon.mainBg == null ? 0 : 12);
-        return Std.int(icon.get_pixelScale() * (iconbgSize + n)) + Std.int(Std.int(Main.ME.pixelScale) * 6.0);
+        return Std.int(icon.pixelScale * (iconbgSize + n)) + Std.int(Std.int(Main.ME.pixelScale) * 6.0);
     }
 
     public override function onResize(): Void {
@@ -2148,19 +2151,19 @@ class ListEntry extends ListItem {
         var y: Int = Std.int(Std.int(Main.ME.pixelScale) * 3.0);
         icon2.x = x;
         icon2.y = y;
-        var rightWid: Int = Math.ceil(this.get_wid() * 0.22);
+        var rightWid: Int = Math.ceil(this.wid * 0.22);
         if (this.stateBar != null) {
-            var nhei: Int = Math.ceil(this.get_hei() * 0.5);
+            var nhei: Int = Math.ceil(this.hei * 0.5);
             var stateBar2: Bar = this.stateBar;
             var rightWid2: Int = untyped $int(rightWid);
             var nhei2: Int = untyped $int(nhei);
-            stateBar2.padX = Std.int(stateBar2.get_pixelScale() * 3.0);
-            stateBar2.padY = Std.int(stateBar2.get_pixelScale() * 3.0);
+            stateBar2.padX = Std.int(stateBar2.pixelScale * 3.0);
+            stateBar2.padY = Std.int(stateBar2.pixelScale * 3.0);
             stateBar2.setInnerSize(rightWid2 - stateBar2.padX * 2, nhei2 - stateBar2.padY * 2);
             var stateBar3: Bar = this.stateBar;
-            var n: Int = this.get_wid() - rightWid;
+            var n: Int = this.wid - rightWid;
             var n2: Int = Std.int(Std.int(Main.ME.pixelScale) * 10.0);
-            var y2: Int = this.get_hei() - nhei >> 1;
+            var y2: Int = this.hei - nhei >> 1;
             stateBar3.x = n - n2;
             stateBar3.y = y2;
         }
@@ -2168,17 +2171,17 @@ class ListEntry extends ListItem {
         var icon3: Skill = this.icon;
         var iconbgSize: Int = Skill.ICONBG_SIZE;
         var n3: Int = (icon3.mainBg == null ? 0 : 2);
-        var textPosX: Float = iconX + Std.int(icon3.get_pixelScale() * (iconbgSize + n3)) + Std.int(Std.int(Main.ME.pixelScale) * 8.0);
+        var textPosX: Float = iconX + Std.int(icon3.pixelScale * (iconbgSize + n3)) + Std.int(Std.int(Main.ME.pixelScale) * 8.0);
         var title2: Text = this.title;
-        title2.maxWidthWanted = this.get_wid() - rightWid - Std.int(Std.int(Main.ME.pixelScale) * 20.0) - textPosX;
+        title2.maxWidthWanted = this.wid - rightWid - Std.int(Std.int(Main.ME.pixelScale) * 20.0) - textPosX;
         title2.onResize();
         this.title.onResize();
         var title3: Text = this.title;
-        var n4: Int = this.get_hei() - Math.ceil(this.title.get_textHeight() * this.title.scaleY);
+        var n4: Int = this.hei - Math.ceil(this.title.textHeight * this.title.scaleY);
         title3.x = textPosX;
         title3.y = n4 >> 1;
-        this.inter.width = this.get_wid();
-        this.inter.height = this.get_hei();
+        this.inter.width = this.wid;
+        this.inter.height = this.hei;
         var newTag2: h2d.Bitmap = this.newTag;
         var pixelScale2: Float = Std.int(Main.ME.pixelScale);
         newTag2.scaleX = pixelScale2;
@@ -2188,7 +2191,7 @@ class ListEntry extends ListItem {
         var pixelScale4: Int = Std.int(Main.ME.pixelScale);
         newTag3.x = pixelScale3;
         newTag3.y = pixelScale4;
-        this.bg.onResize(this.get_wid(), this.get_hei());
+        this.bg.onResize(this.wid, this.hei);
     }
 
     public override function sync(ctx: h2d.RenderContext): Void {
@@ -2228,7 +2231,7 @@ class ListHeader extends ListItem {
         var text: Text = this.text;
         var x: Float = Math.ceil(2 * Std.int(Main.ME.pixelScale));
         var hei: Int = super.get_hei();
-        hei -= Math.ceil(this.text.get_textHeight() * this.text.scaleY);
+        hei -= Math.ceil(this.text.textHeight * this.text.scaleY);
         hei = hei >> 1;
         text.x = x;
         text.y = hei;
@@ -2255,16 +2258,16 @@ class CellCount extends h2d.Flow {
         super.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         this.icon = Assets.gameElements.getBitmap("cell", this);
         this.text = Assets.makeText(null, null, true, this);
-        this.text.set_textColor(cast(Text.COLORS.get("CE"), Int));
+        this.text.textColor = cast(Text.COLORS.get("CE"), Int);
         super.set_borderWidth(12);
         super.set_borderHeight(12);
         this.update();
     }
 
     public function update(): Void {
-        this.text.set_text(pr.Game.ME.hero.cells > 1
+        this.text.text = pr.Game.ME.hero.cells > 1
             ? Lang.t._("::n:: cellules restantes", { n: pr.Game.ME.hero.cells })
-            : Lang.t._("::n:: cellule restante", { n: pr.Game.ME.hero.cells }));
+            : Lang.t._("::n:: cellule restante", { n: pr.Game.ME.hero.cells });
     }
 
     public function onResize(): Void {
@@ -2295,18 +2298,18 @@ class ItemDesc extends h2d.Object {
         this.bg.alpha = 0.2;
         super.addChild(this.bg);
         this.content = new h2d.Flow(this);
-        this.content.set_isVertical(true);
+        this.content.isVertical = true;
         super.set_visible(false);
     }
 
     public function onResize(): Void {
-        this.content.set_minWidth(this.content.set_maxWidth(this.parentFlow.maxWidth));
-        this.content.set_minHeight(Std.int(cast(this.parentFlow.maxHeight, Int) * 0.7));
-        this.content.set_verticalSpacing(Std.int(5 * Std.int(Main.ME.pixelScale)));
+        this.content.minWidth = this.content.maxWidth = this.parentFlow.maxWidth;
+        this.content.minHeight = Std.int(cast(this.parentFlow.maxHeight, Int) * 0.7);
+        this.content.verticalSpacing = Std.int(5 * Std.int(Main.ME.pixelScale));
         if (this.resizeContent != null) {
             this.resizeContent();
         }
         this.content.reflow();
-        this.bg.onResize(this.content.get_outerWidth(), this.content.get_outerHeight());
+        this.bg.onResize(this.content.outerWidth, this.content.outerHeight);
     }
 }

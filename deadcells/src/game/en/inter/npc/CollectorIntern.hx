@@ -41,8 +41,8 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/collectorIntern.atlas"), "Idle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("IdleFlip", 1, 0.2, () -> this.headFlip);
-        this.spr.get_anim().registerStateAnim("Idle", 0, 0.2, null);
+        this.spr.anim.registerStateAnim("IdleFlip", 1, 0.2, () -> this.headFlip);
+        this.spr.anim.registerStateAnim("Idle", 0, 0.2, null);
         super.createConfLight("CollectorIntern");
         var userStory: tool.StoryManager = this._level.game.user.story;
         var counter: Null<Int> = (userStory.counters.exists("kickedBackByBerserk") ? userStory.counters.get("kickedBackByBerserk") : 0);

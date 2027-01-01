@@ -33,7 +33,7 @@ class AfterZDoor extends GameCinematic {
             hero.dir = hero.dir * -1;
         }
         this.cm.create({
-            hero.set_sprAlpha(0.0);
+            hero.sprAlpha = 0.0;
             hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
             200;
             this.tw.createMs(hero.sprAlpha, 0>1.0, 150);

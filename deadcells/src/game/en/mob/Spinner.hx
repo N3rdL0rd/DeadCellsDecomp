@@ -37,13 +37,13 @@ class Spinner extends en.Mob {
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, function(): Bool {
         if (this.cd != null && this.cd.has("tempDeath")) {
             return true;
         }
         return this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15;
     });
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -91,7 +91,7 @@ class Spinner extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var loader: LevelMap;
         var levelMap4: LevelMap;
         var arg0Yr: Float;
@@ -127,7 +127,7 @@ class Spinner extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -179,9 +179,9 @@ class Spinner extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
@@ -196,7 +196,7 @@ class Spinner extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(9.0, 2.0, null, null, null);
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoad", null, null).stopOnLastFrame();
+        this.spr.anim.play("atkLoad", null, null).stopOnLastFrame();
         atk.playChargeSfx(null, null);
         this.lookAt(this.aTarget);
         return;
@@ -204,7 +204,7 @@ class Spinner extends en.Mob {
         atk.dynOnExecute = function(value: Float): Void {
             this.cd.setF("attacking", (cast(inf.props.duration, Float) + 0.01) * this.cd.baseFps, false);
             this.setAffectS(6, this.cd.getF("attacking") / this.cd.baseFps);
-            this.spr.get_anim().play("atk", null, null).loop(null);
+            this.spr.anim.play("atk", null, null).loop(null);
             this.lockAiS(this.cd.getF("attacking") / this.cd.baseFps + 0.2);
             this.spinning = true;
             atk.playReleaseSfx(1.0, this.isSpinning, false, 0.5, null);
@@ -536,7 +536,7 @@ class Spinner extends en.Mob {
             }
         }
         if (!super.aiLocked() && !super.hasSkillCharging() && this.spr.groupName == "atkLoad") {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         }
         if (this.cd.has("attacking")) {
             if (super.isUnconscious() || this.affects[23].length > 0) {

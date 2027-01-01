@@ -42,7 +42,7 @@ class MobBecomesElite extends pr.InfectionRule {
         var cdInst: tool.Cooldown.ToolCdInst;
         var getCdObject2: CdInst;
         var flag: Bool;
-        if (!this.infection.isLessThanTenPrctMobsLeft && !this.infection.get_isInGracePeriod()) {
+        if (!this.infection.isLessThanTenPrctMobsLeft && !this.infection.isInGracePeriod) {
             var n: Null<Int> = 0;
             var infosFlagsProps: Data.Level_flagsProps = super.get_game().curLevel.map.infos.flagsProps;
             flag = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : null == null

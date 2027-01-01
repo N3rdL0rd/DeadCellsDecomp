@@ -201,7 +201,7 @@ class Chain {
     }
 
     public function setVisible(visible: Bool): Void {
-        this.chainSpriteBatch.set_visible(visible);
+        this.chainSpriteBatch.visible = visible;
         var lastSegmentIndex: Int = this.lastSegmentIndex;
         for (i in 0...lastSegmentIndex) {
             this.chainSegments[i].set_visible(visible);

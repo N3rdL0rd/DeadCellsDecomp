@@ -39,11 +39,11 @@ class TailorDaughter extends en.inter.Npc {
         var animIndex: Int = (this.progress == 0 ? 0 : Std.random(3));
         switch (animIndex) {
             case 0:
-                this.spr.get_anim().play("barber_standing", null, null).loop(null).setSpeed(0.4);
+                this.spr.anim.play("barber_standing", null, null).loop(null).setSpeed(0.4);
             case 1:
-                this.spr.get_anim().play("TailorDaughter_Headphones", null, null).loop(null).setSpeed(0.4);
+                this.spr.anim.play("TailorDaughter_Headphones", null, null).loop(null).setSpeed(0.4);
             default:
-                this.spr.get_anim().play("TailorDaughter_Sitting", null, null).loop(null).setSpeed(0.4);
+                this.spr.anim.play("TailorDaughter_Sitting", null, null).loop(null).setSpeed(0.4);
         }
     }
 

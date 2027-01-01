@@ -46,7 +46,7 @@ class Spiker extends en.Mob {
         this.spikes = ([] : Array<DecorSprite>);
         var lib: SpriteLib = Assets.lib.get("atlas/mushroom.atlas");
         super.initSprite(lib, "idle", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.mushroom_n));
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
         var glowInnerColor: Null<Int> = this.infos.glowInnerColor;
         super.setGlowColor(cast(glowInnerColor, Int), this.infos.glowOuterColor, null, null);
         super.createLight(cast(this.infos.glowInnerColor, Int), cast 2, cast 8, null);
@@ -306,7 +306,7 @@ class Spiker extends en.Mob {
         super.postUpdate();
         this.dir = 1;
         for (e in this.spikes) {
-            e.e.set_visible(e.t >= 0.0);
+            e.e.visible = e.t >= 0.0;
             e.t += 0.01 * super.get_tmod();
             if (e.t < 0.4) {
                 var eE: HSprite = e.e;

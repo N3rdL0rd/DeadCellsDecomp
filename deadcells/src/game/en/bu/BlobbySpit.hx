@@ -84,7 +84,7 @@ class BlobbySpit extends en.Bullet {
         super.onOutOfGameChange();
         for (sub in this.subSpr) {
             if (sub != null) {
-                sub.set_visible(!this.isOutOfGame && this.visible);
+                sub.visible = !this.isOutOfGame && this.visible;
             }
         }
     }

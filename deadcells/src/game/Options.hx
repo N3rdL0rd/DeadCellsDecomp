@@ -899,7 +899,7 @@ class Options {
             o.foodKind = (Reflect.field(haxe.rtti.Meta.getFields(FoodKind), Std.string(carnivorous)) : Dynamic).opt[0];
         }
         if (o.musicFolder == null) {
-            o.set_musicKind("Default");
+            o.musicKind = "Default";
         }
         if (o.curSlot == null) {
             o.curSlot = 0;
@@ -1148,14 +1148,14 @@ class Options {
 #if !deadcells_debug_options
         o.debug = null;
 #end
-        if ((o.version == null || o.version < "2017-07-25") && o.get_keyboard() != null) {
-            var a: Array<Null<Int>> = Reflect.field(o.get_keyboard(), "ui_prev");
+        if ((o.version == null || o.version < "2017-07-25") && o.keyboard != null) {
+            var a: Array<Null<Int>> = Reflect.field(o.keyboard, "ui_prev");
             if (a != null && a[0] == 33 && a[1] == null) {
-                o.get_keyboard().ui_prev = null;
+                o.keyboard.ui_prev = null;
             }
-            var a: Array<Null<Int>> = Reflect.field(o.get_keyboard(), "ui_next");
+            var a: Array<Null<Int>> = Reflect.field(o.keyboard, "ui_next");
             if (a != null && a[0] == 34 && a[1] == null) {
-                o.get_keyboard().ui_next = null;
+                o.keyboard.ui_next = null;
             }
         }
         if (!o.ignoreModAutoInstall) {
@@ -1164,6 +1164,7 @@ class Options {
         return o;
     }
 
+    public var gamepad(get, set): Dynamic;
     public function get_gamepad(): Dynamic {
         if (this.isEditingCustomBindings) {
             return this.gamepad_custom;
@@ -1180,6 +1181,7 @@ class Options {
         return v;
     }
 
+    public var keyboard(get, set): Dynamic;
     public function get_keyboard(): Dynamic {
         if (this.isEditingCustomBindings) {
             return this.keyboard_custom;
@@ -1196,6 +1198,7 @@ class Options {
         return v;
     }
 
+    public var foodKindEnum(get, never): FoodKind;
     public function get_foodKindEnum(): FoodKind {
         var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
         for (k in Reflect.fields(meta)) {
@@ -1210,6 +1213,7 @@ class Options {
         return FoodKind.Carnivorous;
     }
 
+    public var musicKind(get, set): String;
     public function get_musicKind(): String {
         var varArr2_1210 = Data.musicPack.all;
         var varI2_1210: Int = 0;
@@ -1313,7 +1317,7 @@ class Options {
         if (pr.Game.ME != null) {
             pr.Game.ME.onApplyOptions();
         }
-        hxd.Window.getInstance().set_vsync(this.vsync == true);
+        hxd.Window.getInstance().vsync = this.vsync == true;
         var mode: sdl.Window.DisplayMode = cast this.displayMode;
         switch (this.displayMode) {
             case 0, 2:
@@ -1328,7 +1332,7 @@ class Options {
                 mode = sdl.Window.DisplayMode.FullscreenResize;
         }
         hxd.Window.getInstance().fullScreenMode = mode;
-        h3d.Engine.CURRENT.set_fullScreen(this.displayMode != 0);
+        h3d.Engine.CURRENT.fullScreen = this.displayMode != 0;
         ControlIcon.syncAll();
         if (TitleScreen.ME != null) {
             TitleScreen.ME.setTitleScreen(this.titleScreen);
@@ -1338,18 +1342,18 @@ class Options {
     public function applyVolumes(): Void {
         hxd.snd.Manager.get().masterVolume = (this.mute ? 0.0 : this.masterVolume);
         if (Audio.ME != null) {
-            Audio.ME.musicChanGroup.set_volume(this.mute ? 0.0 : this.musicVolume);
-            Audio.ME.jingleChanGroup.set_volume(this.mute ? 0.0 : this.sfxVolume);
-            Audio.ME.sfxChanGroup.set_volume(this.mute ? 0.0 : this.sfxVolume);
-            Audio.ME.uiChanGroup.set_volume(this.mute ? 0.0 : this.sfxVolume);
-            Audio.ME.ambientChanGroup.set_volume(this.mute ? 0.0 : this.ambientVolume);
-            Audio.ME.sfxActiveChanGroup.set_volume(this.sfxActVolume * (this.mute ? 0.0 : this.sfxVolume));
-            Audio.ME.sfxEnmChanGroup.set_volume(this.sfxEnmVolume * (this.mute ? 0.0 : this.sfxVolume));
-            Audio.ME.sfxEnvChanGroup.set_volume(this.sfxEnvVolume * (this.mute ? 0.0 : this.sfxVolume));
-            Audio.ME.sfxHeroChanGroup.set_volume(this.sfxHeroVolume * (this.mute ? 0.0 : this.sfxVolume));
-            Audio.ME.sfxInterChanGroup.set_volume(this.sfxInterVolume * (this.mute ? 0.0 : this.sfxVolume));
-            Audio.ME.sfxNpcChanGroup.set_volume(this.sfxNpcVolume * (this.mute ? 0.0 : this.sfxVolume));
-            Audio.ME.sfxWeaponChanGroup.set_volume(this.sfxWeapVolume * (this.mute ? 0.0 : this.sfxVolume));
+            Audio.ME.musicChanGroup.volume = this.mute ? 0.0 : this.musicVolume;
+            Audio.ME.jingleChanGroup.volume = this.mute ? 0.0 : this.sfxVolume;
+            Audio.ME.sfxChanGroup.volume = this.mute ? 0.0 : this.sfxVolume;
+            Audio.ME.uiChanGroup.volume = this.mute ? 0.0 : this.sfxVolume;
+            Audio.ME.ambientChanGroup.volume = this.mute ? 0.0 : this.ambientVolume;
+            Audio.ME.sfxActiveChanGroup.volume = this.sfxActVolume * (this.mute ? 0.0 : this.sfxVolume);
+            Audio.ME.sfxEnmChanGroup.volume = this.sfxEnmVolume * (this.mute ? 0.0 : this.sfxVolume);
+            Audio.ME.sfxEnvChanGroup.volume = this.sfxEnvVolume * (this.mute ? 0.0 : this.sfxVolume);
+            Audio.ME.sfxHeroChanGroup.volume = this.sfxHeroVolume * (this.mute ? 0.0 : this.sfxVolume);
+            Audio.ME.sfxInterChanGroup.volume = this.sfxInterVolume * (this.mute ? 0.0 : this.sfxVolume);
+            Audio.ME.sfxNpcChanGroup.volume = this.sfxNpcVolume * (this.mute ? 0.0 : this.sfxVolume);
+            Audio.ME.sfxWeaponChanGroup.volume = this.sfxWeapVolume * (this.mute ? 0.0 : this.sfxVolume);
         }
     }
 
@@ -1361,8 +1365,8 @@ class Options {
     }
 
     public function setPadMapping(act: Int, key: Int): Void {
-        if (this.get_gamepad() == null) {
-            this.set_gamepad({});
+        if (this.gamepad == null) {
+            this.gamepad = {};
         }
         var toLowerCase: String = switch (act) {
             case 0: "JUMP";
@@ -1407,7 +1411,7 @@ class Options {
             default: null;
         }
         var field: String = toLowerCase.toLowerCase();
-        var previousKey: Dynamic = Reflect.getProperty(this.get_gamepad(), field);
+        var previousKey: Dynamic = Reflect.getProperty(this.gamepad, field);
         var flag: Bool;
         if (!this.isEditingCustomBindings) {
             var n: Int = -1;
@@ -1426,16 +1430,16 @@ class Options {
         if (flag) {
             var previousAct: String = this.getPadMapping(key);
             if (previousAct != null) {
-                Reflect.setField(this.get_gamepad(), previousAct, previousKey);
+                Reflect.setField(this.gamepad, previousAct, previousKey);
                 OptionsBase.shouldUpdateEveryWidget = true;
             }
         }
-        Reflect.setField(this.get_gamepad(), field, [key]);
+        Reflect.setField(this.gamepad, field, [key]);
     }
 
     public function getPadMapping(key: Int): String {
-        if (this.get_gamepad() == null) {
-            this.set_gamepad({});
+        if (this.gamepad == null) {
+            this.gamepad = {};
         }
         for (action in Options.inGameAction) {
             var field: String = (switch (action) {
@@ -1480,7 +1484,7 @@ class Options {
                 case 38: "LENGTH";
                 default: null;
             }).toLowerCase();
-            var keyArray: Array<Null<Int>> = Reflect.getProperty(this.get_gamepad(), field);
+            var keyArray: Array<Null<Int>> = Reflect.getProperty(this.gamepad, field);
             if (keyArray == null) {
                 return null;
             }
@@ -1494,8 +1498,8 @@ class Options {
     }
 
     public function getKeyFromPadMapping(act: Int): Array<Null<Int>> {
-        if (this.get_gamepad() == null) {
-            this.set_gamepad({});
+        if (this.gamepad == null) {
+            this.gamepad = {};
         }
         var toLowerCase: String = switch (act) {
             case 0: "JUMP";
@@ -1540,12 +1544,12 @@ class Options {
             default: null;
         }
         var field: String = toLowerCase.toLowerCase();
-        return Reflect.getProperty(this.get_gamepad(), field);
+        return Reflect.getProperty(this.gamepad, field);
     }
 
     public function getKeysFromKeyMapping(act: Int): Array<Null<Int>> {
-        if (this.get_keyboard() == null) {
-            this.set_keyboard({});
+        if (this.keyboard == null) {
+            this.keyboard = {};
         }
         var toLowerCase: String = switch (act) {
             case 0: "JUMP";
@@ -1590,12 +1594,12 @@ class Options {
             default: null;
         }
         var field: String = toLowerCase.toLowerCase();
-        return Reflect.getProperty(this.get_keyboard(), field);
+        return Reflect.getProperty(this.keyboard, field);
     }
 
     public function setKeyMapping(act: Int, idx: Int, key: Null<Int>): Void {
-        if (this.get_keyboard() == null) {
-            this.set_keyboard({});
+        if (this.keyboard == null) {
+            this.keyboard = {};
         }
         var toLowerCase: String = switch (act) {
             case 0: "JUMP";
@@ -1640,7 +1644,7 @@ class Options {
             default: null;
         }
         var field: String = toLowerCase.toLowerCase();
-        var input: Array<Null<Int>> = Reflect.field(this.get_keyboard(), field);
+        var input: Array<Null<Int>> = Reflect.field(this.keyboard, field);
         var previousKey: Null<Int>;
         if (input == null) {
             input = ([] : Array<Null<Int>>);
@@ -1665,7 +1669,7 @@ class Options {
         if (flag) {
             var previousAction: String = this.getKeyMapping(key);
             if (previousAction != null) {
-                var otherInput: Array<Null<Int>> = Reflect.field(this.get_keyboard(), previousAction);
+                var otherInput: Array<Null<Int>> = Reflect.field(this.keyboard, previousAction);
                 if (otherInput != null) {
                     var tempKey: Int = cast(key, Int);
                     var otherInputLength: Int = otherInput.length;
@@ -1675,13 +1679,13 @@ class Options {
                             break;
                         }
                     }
-                    Reflect.setField(this.get_keyboard(), previousAction, otherInput);
+                    Reflect.setField(this.keyboard, previousAction, otherInput);
                     OptionsBase.shouldUpdateEveryWidget = true;
                 }
             }
         }
         input[idx] = key;
-        Reflect.setField(this.get_keyboard(), field, input);
+        Reflect.setField(this.keyboard, field, input);
     }
 
     public function setTriggerDeadZone(value: Float): Void {
@@ -1723,8 +1727,8 @@ class Options {
     }
 
     public function getKeyMapping(key: Null<Int>): String {
-        if (this.get_keyboard() == null) {
-            this.set_keyboard({});
+        if (this.keyboard == null) {
+            this.keyboard = {};
         }
         for (action in Options.keyboardRestrainedMultibindActions) {
             var str: String = switch (action) {
@@ -1771,7 +1775,7 @@ class Options {
             }
             var field: String;
             field = str.toLowerCase();
-            var keyArray: Array<Null<Int>> = Reflect.getProperty(this.get_keyboard(), field);
+            var keyArray: Array<Null<Int>> = Reflect.getProperty(this.keyboard, field);
             for (value in keyArray) {
                 if (value == key) {
                     return field;
@@ -1782,11 +1786,11 @@ class Options {
     }
 
     public function resetKeyMapping(): Void {
-        this.set_keyboard(null);
+        this.keyboard = null;
     }
 
     public function resetPadMapping(): Void {
-        this.set_gamepad(null);
+        this.gamepad = null;
         this.setDeadZoneLeftJoystick(Options.defaultLeftStickDeadzone);
         this.setDeadZoneRightJoystick(Options.defaultRightStickDeadzone);
         this.setTriggerDeadZone(Options.defaultTriggerDeadzone);
@@ -1803,7 +1807,7 @@ class Options {
             for (key in padKeys) {
                 var action: String = this.getPadMapping(key);
                 if (action != null) {
-                    Reflect.setField(this.get_gamepad(), action, [28, null, null]);
+                    Reflect.setField(this.gamepad, action, [28, null, null]);
                 }
             }
         }

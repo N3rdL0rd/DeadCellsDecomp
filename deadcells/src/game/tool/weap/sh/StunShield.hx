@@ -24,7 +24,7 @@ class StunShield extends tool.weap.BaseShield {
         var counterBullet: en.Bullet = super.counterBullet(sourceAtk, cBullet, fullParry);
         if (counterBullet != null) {
             counterBullet.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
-        var t: Null<Float> = this.get_curSkillInf().props.duration2;
+        var t: Null<Float> = this.curSkillInf.props.duration2;
         if (this.item.hasAffix("LongStun")) {
             var value: Float = cast(t, Float) * (1.0 + cast(Data.affix.byId.get("LongStun").props.prct, Float));
             t = value;

@@ -23,8 +23,8 @@ class HeavyTurret extends en.active.Turret {
         super(h, cx, cy, i);
         this.hei = 48.0;
         this.radius = 21.6;
-        this.set_leftBow(false);
-        this.set_rightBow(false);
+        this.leftBow = false;
+        this.rightBow = false;
         this.cd.setF("shoot", 0.3 * this.cd.baseFps, false);
     }
 
@@ -50,10 +50,10 @@ class HeavyTurret extends en.active.Turret {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.bow0 != null) {
-            this.bow0.set_visible(!this.isOutOfGame && this.visible);
+            this.bow0.visible = !this.isOutOfGame && this.visible;
         }
         if (this.bow1 != null) {
-            this.bow1.set_visible(!this.isOutOfGame && this.visible);
+            this.bow1.visible = !this.isOutOfGame && this.visible;
         }
     }
 
@@ -86,6 +86,7 @@ class HeavyTurret extends en.active.Turret {
         }
     }
 
+    public var leftBow(get, set): Bool;
     public function get_leftBow(): Bool {
         return this.cd.has("leftBow");
     }
@@ -96,12 +97,13 @@ class HeavyTurret extends en.active.Turret {
         } else {
             this.cd.unset("leftBow");
         }
-        if (this.get_leftBow() && this.get_rightBow()) {
-            this.set_rightBow(false);
+        if (this.get_leftBow() && this.rightBow) {
+            this.rightBow = false;
         }
         return this.get_leftBow();
     }
 
+    public var rightBow(get, set): Bool;
     public function get_rightBow(): Bool {
         return this.cd.has("rightBow");
     }
@@ -112,8 +114,8 @@ class HeavyTurret extends en.active.Turret {
         } else {
             this.cd.unset("rightBow");
         }
-        if (this.get_leftBow() && this.get_rightBow()) {
-            this.set_leftBow(false);
+        if (this.leftBow && this.get_rightBow()) {
+            this.leftBow = false;
         }
         return this.get_rightBow();
     }
@@ -143,14 +145,14 @@ class HeavyTurret extends en.active.Turret {
         super.shoot(e);
         var sdir: Int = (e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1));
         if (sdir == -1) {
-            this.set_leftBow(true);
+            this.leftBow = true;
             var bow02: HSprite = this.bow0;
             bow02.scaleX = 0.5;
             var bow03: HSprite = this.bow0;
             bow03.scaleY += 0.5;
         }
         if (sdir == 1) {
-            this.set_rightBow(true);
+            this.rightBow = true;
             var bow12: HSprite = this.bow1;
             bow12.scaleX = 0.5;
             var bow13: HSprite = this.bow1;
@@ -174,7 +176,7 @@ class HeavyTurret extends en.active.Turret {
             itemData = (item5.getItemData());
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData.props.effectCD, Float));
-        var b: en.Bullet = en.Bullet.shoot(this, atk, (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX())), { var speed: Null<Float> = 0.72; if (speed == null) speed = 1.0; speed; });
+        var b: en.Bullet = en.Bullet.shoot(this, atk, (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.shootY, e.getFootX() - this.shootX)), { var speed: Null<Float> = 0.72; if (speed == null) speed = 1.0; speed; });
         b.addAllAffixesFrom(this.item);
         var bSpr: HSprite = b.spr;
                 bSpr.set(null, "bumperArrow");
@@ -198,8 +200,8 @@ class HeavyTurret extends en.active.Turret {
         e2.bump(b.dir * 0.3 * e2.getDiminishingFactor(63, 10, 30, null), 0.0, null);
         return;
     };
-        this._level.fx.playAnimOld("shot", this.get_shootX(), this.get_shootY(), sdir, null, null, null);
-        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX())), b.getTailColor());
+        this._level.fx.playAnimOld("shot", this.shootX, this.shootY, sdir, null, null, null);
+        this._level.fx.shoot(this.shootX, this.shootY, (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.shootY, e.getFootX() - this.shootX)), b.getTailColor());
         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_turret_heavy, super.get_headX(), super.get_headY(), 0.5, null, null);
     }
 
@@ -209,8 +211,8 @@ class HeavyTurret extends en.active.Turret {
         var spr: HSprite = this.spr;
         spr.y += d;
         var bow02: HSprite = this.bow0;
-        var x: Float = this.get_shootX() - 10.0;
-        var y: Float = this.get_shootY() + d;
+        var x: Float = this.shootX - 10.0;
+        var y: Float = this.shootY + d;
         bow02.x = x;
         bow02.y = y;
         var bow03: HSprite = this.bow0;
@@ -219,22 +221,22 @@ class HeavyTurret extends en.active.Turret {
         bow04.scaleX += ((1.0 - this.bow0.scaleX) * 0.6);
         var bow05: HSprite = this.bow0;
         var scaleY2: Float = bow05.scaleY;
-        var value: Float = (this.get_leftBow() ? (1.0 - this.bow0.scaleY) * 0.5 : (0.0 - this.bow0.scaleY) * 0.35);
+        var value: Float = (this.leftBow ? (1.0 - this.bow0.scaleY) * 0.5 : (0.0 - this.bow0.scaleY) * 0.35);
         bow05.scaleY = scaleY2 + value;
         var bow12: HSprite = this.bow1;
-        var x2: Float = this.get_shootX() + 10.0;
-        var y2: Float = this.get_shootY() + d;
+        var x2: Float = this.shootX + 10.0;
+        var y2: Float = this.shootY + d;
         bow12.x = x2;
         bow12.y = y2;
         var bow13: HSprite = this.bow1;
         bow13.scaleX += ((1.0 - this.bow1.scaleX) * 0.5);
         var bow14: HSprite = this.bow1;
         var scaleY3: Float = bow14.scaleY;
-        var n: Int = (this.get_rightBow() ? 1 : 0);
+        var n: Int = (this.rightBow ? 1 : 0);
         bow14.scaleY = scaleY3 + (n - this.bow1.scaleY) * 0.5;
         var bow15: HSprite = this.bow1;
         var scaleY4: Float = bow15.scaleY;
-        var value2: Float = (this.get_rightBow() ? (1.0 - this.bow1.scaleY) * 0.5 : (0.0 - this.bow1.scaleY) * 0.35);
+        var value2: Float = (this.rightBow ? (1.0 - this.bow1.scaleY) * 0.5 : (0.0 - this.bow1.scaleY) * 0.35);
         bow15.scaleY = scaleY4 + value2;
     }
 

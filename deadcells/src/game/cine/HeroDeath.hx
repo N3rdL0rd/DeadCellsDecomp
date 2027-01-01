@@ -151,7 +151,7 @@ class HeroDeath extends HeroDeathBase {
             p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             p.frictX = p.frictY = 0.95;
             p.scaleMul = 0.985;
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
             p.groundY = groundY;
             var rand2: Float = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
             var pFps: Int = p.fps;
@@ -174,7 +174,7 @@ class HeroDeath extends HeroDeathBase {
         p.frictX = p.frictY = 0.92;
         p.rotation = Math.random() * 6.28;
         p.dr = 0.03 + Math.random() * 0.03;
-        p.set_lifeS(0.3 + Math.random() * 0.2);
+        p.lifeS = 0.3 + Math.random() * 0.2;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.pool.alloc(this.fxSb, assetsFxTile3._fxSmokeWhite[Std.random(assetsFxTile3._fxSmokeWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : AllocPos), null);
         p.colorize(c);
@@ -189,7 +189,7 @@ class HeroDeath extends HeroDeathBase {
         p.frictX = p.frictY = 0.92;
         p.rotation = Math.random() * 6.28;
         p.dr = 0.03 + Math.random() * 0.03;
-        p.set_lifeS(0.3 + Math.random() * 0.2);
+        p.lifeS = 0.3 + Math.random() * 0.2;
     }
 
     public override function onDispose(): Void {

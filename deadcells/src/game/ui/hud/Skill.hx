@@ -26,6 +26,7 @@ class Skill extends h2d.Layers {
     public static var ICON_SIZE: Int = 24;
     public static var ICONBG_SIZE: Int = 30;
 
+    public var pixelScale(get, never): Float;
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
@@ -310,7 +311,7 @@ class Skill extends h2d.Layers {
         this.setIconBgColors(null, null);
         var hSprite2: HSprite = Assets.ui.h_get("skillSlotLegendary");
         this.iconFg = hSprite2;
-        this.iconFg.set_visible(false);
+        this.iconFg.visible = false;
         if (ctrlBg) {
             super.addChildAt(this.mainBg, Skill.DP_BG);
         }
@@ -320,10 +321,10 @@ class Skill extends h2d.Layers {
         if (act != null) {
             this.setButton(act);
         }
-        this.buffFlow.set_visible(false);
-        this.buffFlow.set_isVertical(false);
-        this.buffFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.buffFlow.set_verticalAlign(h2d.Flow.FlowAlign.Bottom);
+        this.buffFlow.visible = false;
+        this.buffFlow.isVertical = false;
+        this.buffFlow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
+        this.buffFlow.verticalAlign = h2d.Flow.FlowAlign.Bottom;
         this.onResize();
     }
 
@@ -347,7 +348,7 @@ class Skill extends h2d.Layers {
         }
         this.customIcon = new h2d.Bitmap(tile, this);
         var customIcon3: h2d.Bitmap = this.customIcon;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         customIcon3.scaleX = pixelScale;
         customIcon3.scaleY = pixelScale;
         super.addChildAt(this.customIcon, Skill.DP_BTN);
@@ -532,7 +533,7 @@ class Skill extends h2d.Layers {
             this.maxAmmoText = new Text(null, null, null);
             super.addChildAt(this.maxAmmoText, Skill.DP_AMMO);
         }
-        this.maxAmmoText.set_text(Std.string(i.getMaxAmmo()));
+        this.maxAmmoText.text = Std.string(i.getMaxAmmo());
     }
 
     public function getItem(): tool.InventItem {
@@ -642,9 +643,9 @@ class Skill extends h2d.Layers {
                 newActiveTiers.push(t);
             }
         }
-        this.iconFg.set_visible(false);
+        this.iconFg.visible = false;
         if (i.hasAffix("Legendary")) {
-            this.iconFg.set_visible(this.mainBg != null);
+            this.iconFg.visible = this.mainBg != null;
                         this.iconFg.set(null, "skillSlotLegendary");
                         var kindId: String;
             this.iconBg.set(null, "skillSlotFull");
@@ -687,7 +688,7 @@ class Skill extends h2d.Layers {
             }
         } else {
             if (i.hasAffix("Colorless")) {
-                this.iconFg.set_visible(this.mainBg != null);
+                this.iconFg.visible = this.mainBg != null;
                                 this.iconFg.set(null, "skillSlotColorless");
                                 var kindId: String;
                 this.iconBg.set(null, "skillSlotFull");
@@ -746,19 +747,19 @@ class Skill extends h2d.Layers {
                             }
                         } else {
                             if (this.activeTiers.length == 2) {
-                                this.iconBg.get_anim().play(((newActiveTiers[0] == this.availableTiers[0] ? "skillSlotAnimeBot" : "skillSlotAnimeTop")), null, null);
+                                this.iconBg.anim.play(((newActiveTiers[0] == this.availableTiers[0] ? "skillSlotAnimeBot" : "skillSlotAnimeTop")), null, null);
                             } else {
                                 if (this.activeTiers[0] == this.availableTiers[0]) {
                                     if (newActiveTiers.length == 2) {
-                                        this.iconBg.get_anim().play("skillSlotAnimeBot", null, null).reverse();
+                                        this.iconBg.anim.play("skillSlotAnimeBot", null, null).reverse();
                                     } else {
-                                        this.iconBg.get_anim().play("skillSlotAnimeBot", null, null).reverse().chain("skillSlotAnimeTop");
+                                        this.iconBg.anim.play("skillSlotAnimeBot", null, null).reverse().chain("skillSlotAnimeTop");
                                     }
                                 } else {
                                     if (newActiveTiers.length == 2) {
-                                        this.iconBg.get_anim().play("skillSlotAnimeTop", null, null).reverse();
+                                        this.iconBg.anim.play("skillSlotAnimeTop", null, null).reverse();
                                     } else {
-                                        this.iconBg.get_anim().play("skillSlotAnimeTop", null, null).reverse().chain("skillSlotAnimeBot");
+                                        this.iconBg.anim.play("skillSlotAnimeTop", null, null).reverse().chain("skillSlotAnimeBot");
                                     }
                                 }
                             }
@@ -915,7 +916,7 @@ class Skill extends h2d.Layers {
                 }
                 this.updateAmmo();
             }
-            this.iconFg.set_visible(false);
+            this.iconFg.visible = false;
             if (this.upIcon != null) {
                 var upIcon2: h2d.Bitmap = this.upIcon;
                 if (upIcon2 != null && upIcon2.parent != null) {
@@ -1035,7 +1036,7 @@ class Skill extends h2d.Layers {
                 }
                 this.updateAmmo();
             }
-            this.iconFg.set_visible(false);
+            this.iconFg.visible = false;
             if (this.upIcon != null) {
                 var upIcon3: h2d.Bitmap = this.upIcon;
                 if (upIcon3 != null && upIcon3.parent != null) {
@@ -1327,63 +1328,63 @@ class Skill extends h2d.Layers {
     public function setCount(i: Int, max: Null<Int>): Void {
         if (this.cptFlow == null || this.cptTxt == null) {
             this.cptFlow = new h2d.Flow(null);
-            this.cptFlow.set_borderWidth(10);
-            this.cptFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
-            this.cptFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            this.cptFlow.borderWidth = 10;
+            this.cptFlow.horizontalAlign = h2d.Flow.FlowAlign.Left;
+            this.cptFlow.verticalAlign = h2d.Flow.FlowAlign.Top;
             this.cptTxt = new Text(this.cptFlow, true, null);
             super.addChildAt(this.cptFlow, Skill.DP_BTN);
             this.onResize();
         }
-        this.cptTxt.set_visible(true);
+        this.cptTxt.visible = true;
         if (i != this.cptVal || max != this.cptMax) {
             this.cptVal = i;
             this.cptMax = max;
-            this.cptTxt.set_text("" + i);
+            this.cptTxt.text = "" + i;
             if (max != null) {
                 var cptTxt: Text;
                 cptTxt = this.cptTxt;
                 var text: String;
                 text = cptTxt.text;
                 var max: String = (max == null ? null : Std.string(max));
-                cptTxt.set_text(text + "/" + max);
+                cptTxt.text = text + "/" + max;
             }
         }
     }
 
     public function disableCount(): Void {
         if (this.cptTxt != null) {
-            this.cptTxt.set_visible(false);
+            this.cptTxt.visible = false;
         }
     }
 
     public function setHeartsCost(cost: Int): Void {
         if (this.heartsFlow == null) {
             this.heartsFlow = new h2d.Flow(null);
-            this.heartsFlow.set_borderWidth(10);
-            this.heartsFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
-            this.heartsFlow.set_verticalAlign(h2d.Flow.FlowAlign.Bottom);
-            this.heartsFlow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 2.0));
+            this.heartsFlow.borderWidth = 10;
+            this.heartsFlow.horizontalAlign = h2d.Flow.FlowAlign.Left;
+            this.heartsFlow.verticalAlign = h2d.Flow.FlowAlign.Bottom;
+            this.heartsFlow.horizontalSpacing = Std.int(this.pixelScale * 2.0);
             this.heartsTxt = Assets.makeText(null, null, true, this.heartsFlow);
             this.heartsIconFlow = new h2d.Flow(this.heartsFlow);
             var hSprite: HSprite = Assets.gameElements.h_get("RichterHeart", this.heartsIconFlow);
             this.heartsIcon = hSprite;
             var heartsIconFlow3: h2d.Flow = this.heartsIconFlow;
-            var scaleX: Float = this.get_pixelScale() * 0.4;
+            var scaleX: Float = this.pixelScale * 0.4;
             heartsIconFlow3.scaleX = scaleX;
             heartsIconFlow3.scaleY = scaleX;
             var heartsFlow: h2d.Flow = this.heartsFlow;
-            var scaleX2: Float = this.get_pixelScale() * 0.3;
+            var scaleX2: Float = this.pixelScale * 0.3;
             heartsFlow.scaleX = scaleX2;
             heartsFlow.scaleY = scaleX2;
             super.addChildAt(this.heartsFlow, Skill.DP_BTN);
         }
-        this.heartsTxt.set_text("" + cost);
-        this.heartsFlow.set_visible(cost > 0);
+        this.heartsTxt.text = "" + cost;
+        this.heartsFlow.visible = cost > 0;
     }
 
     public function disableHearts(): Void {
         if (this.heartsFlow != null) {
-            this.heartsFlow.set_visible(false);
+            this.heartsFlow.visible = false;
         }
     }
 
@@ -1393,23 +1394,23 @@ class Skill extends h2d.Layers {
         var t: h2d.Tile = Assets.fx.getTile("squareGlow", 0, 0.5, 0.5, null);
         var tmpPoint: h2d.col.Point = this.tmpPoint;
         var value: Float = Skill.ICONBG_SIZE * 0.5;
-        var x: Float = Std.int(this.iconBg.x + Std.int(this.get_pixelScale() * value));
+        var x: Float = Std.int(this.iconBg.x + Std.int(this.pixelScale * value));
         var value2: Float = Skill.ICONBG_SIZE * 0.5;
-        var y: Int = Std.int(this.iconBg.y + Std.int(this.get_pixelScale() * value2));
+        var y: Int = Std.int(this.iconBg.y + Std.int(this.pixelScale * value2));
         tmpPoint.x = x;
         tmpPoint.y = y;
         var pt: h2d.col.Point = Main.ME.localToGlobal(this, this.tmpPoint.x, this.tmpPoint.y);
         var value3: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
-        var pscale: Float = (Std.int(this.get_pixelScale() * value3) + 12) / t.width;
+        var pscale: Float = (Std.int(this.pixelScale * value3) + 12) / t.width;
         for (i in 0...nparts) {
             var p: HParticle = HUD.ME.createPart(t, pt.x, pt.y, false);
             var value4: Float = i / (nparts - 1);
-            p.set_delayS(value4 * time);
+            p.delayS = value4 * time;
             p.colorize(color);
             p.setScale(pscale);
             p.ds = pscale * 0.025;
             p.setFadeS(1.0, 0.0, 0.3);
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
         }
     }
 
@@ -1418,24 +1419,24 @@ class Skill extends h2d.Layers {
         var t: h2d.Tile = Assets.fx.getTile("squareGlow", 0, 0.5, 0.5, null);
         var tmpPoint: h2d.col.Point = this.tmpPoint;
         var value: Float = Skill.ICONBG_SIZE * 0.5;
-        var x: Float = Std.int(this.iconBg.x + Std.int(this.get_pixelScale() * value));
+        var x: Float = Std.int(this.iconBg.x + Std.int(this.pixelScale * value));
         var value2: Float = Skill.ICONBG_SIZE * 0.5;
-        var y: Int = Std.int(this.iconBg.y + Std.int(this.get_pixelScale() * value2));
+        var y: Int = Std.int(this.iconBg.y + Std.int(this.pixelScale * value2));
         tmpPoint.x = x;
         tmpPoint.y = y;
         var pt: h2d.col.Point = Main.ME.localToGlobal(this, this.tmpPoint.x, this.tmpPoint.y);
         var value3: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
-        var pscale: Float = (Std.int(this.get_pixelScale() * value3) + 12) / t.width;
+        var pscale: Float = (Std.int(this.pixelScale * value3) + 12) / t.width;
         var p: HParticle = HUD.ME.createPart(t, pt.x, pt.y, false);
         p.colorize(c);
         p.scaleX = p.scaleY = pscale + 0.35;
         p.ds = -pscale * 0.01;
         p.setFadeS(1.0, 0.0, 0.3);
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
     }
 
     public function showBuff(icons: Array<h2d.Tile>): Void {
-        this.buffFlow.set_visible(true);
+        this.buffFlow.visible = true;
         this.buffFlow.removeChildren();
         for (e in icons) {
             new h2d.Bitmap(e, this.buffFlow);
@@ -1443,7 +1444,7 @@ class Skill extends h2d.Layers {
     }
 
     public function hideBuff(): Void {
-        this.buffFlow.set_visible(false);
+        this.buffFlow.visible = false;
     }
 
     public function setCooldown(t: Float, r: Float): Void {
@@ -1452,21 +1453,21 @@ class Skill extends h2d.Layers {
             this.cdOvl.color.set(0.0, 0.0);
             this.cdOvl.alpha = 0.66;
             this.cdTxt = Assets.makeText(null, null, true, null);
-            this.cdTxt.set_textAlign(h2d.Text.Align.Center);
+            this.cdTxt.textAlign = h2d.Text.Align.Center;
             super.addChildAt(this.cdOvl, Skill.DP_CD);
             super.addChildAt(this.cdTxt, Skill.DP_CD);
-            this.cdOvl.set_visible(false);
-            this.cdTxt.set_visible(false);
+            this.cdOvl.visible = false;
+            this.cdTxt.visible = false;
             this.onResize();
         }
         if (t != 0.0 && r != 0.0) {
-            this.cdOvl.set_visible(true);
-            this.cdTxt.set_visible(true);
-            this.cdTxt.set_text("" + Math.ceil(t));
+            this.cdOvl.visible = true;
+            this.cdTxt.visible = true;
+            this.cdTxt.text = "" + Math.ceil(t);
         } else {
             var wasUnderCd: Bool = this.cdOvl.visible;
-            this.cdOvl.set_visible(false);
-            this.cdTxt.set_visible(false);
+            this.cdOvl.visible = false;
+            this.cdTxt.visible = false;
             if (wasUnderCd) {
                 this.onCooldownReady();
             }
@@ -1476,8 +1477,8 @@ class Skill extends h2d.Layers {
     public function cancelCooldown(): Void {
         if (this.cdOvl != null) {
             var wasUnderCd: Bool = this.cdOvl.visible;
-            this.cdOvl.set_visible(false);
-            this.cdTxt.set_visible(false);
+            this.cdOvl.visible = false;
+            this.cdTxt.visible = false;
         }
     }
 
@@ -1486,16 +1487,16 @@ class Skill extends h2d.Layers {
         var p2: HParticle = HUD.ME.createPart(Assets.fx.getTile(fxName), null, null, null);
         var tmpPoint: h2d.col.Point = this.tmpPoint;
         var iconbgSize: Int = Skill.ICONBG_SIZE;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         pixelScale *= iconbgSize;
         var x: Float = Std.int(pixelScale) >> 1;
         var iconbgSize2: Float = Skill.ICONBG_SIZE;
-        var y: Int = Std.int(this.get_pixelScale() * iconbgSize2) >> 1;
+        var y: Int = Std.int(this.pixelScale * iconbgSize2) >> 1;
         tmpPoint.x = x;
         tmpPoint.y = y;
         var pt: h2d.col.Point = Main.ME.localToGlobal(this, this.tmpPoint.x, this.tmpPoint.y);
         var iconbgSize3: Float = Skill.ICONBG_SIZE;
-        var ps: Float = Std.int(this.get_pixelScale() * iconbgSize3) / 32.0;
+        var ps: Float = Std.int(this.pixelScale * iconbgSize3) / 32.0;
         p1.playAnimAndKill(Assets.fx, fxName, 0.33);
         p2.playAnimAndKill(Assets.fx, fxName, 0.33);
         var p1T: h2d.Tile = p1.t;
@@ -1553,11 +1554,11 @@ class Skill extends h2d.Layers {
         if (this.mainBg != null) {
             var mainBg: UIBox = this.mainBg;
             var value: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
-            var n: Int = Std.int(this.get_pixelScale() * value);
+            var n: Int = Std.int(this.pixelScale * value);
             var iconbgSize: Int = Skill.ICONBG_SIZE;
             var n2: Int = (this.mainBg == null ? 0 : 12);
             var dim7:Float = (iconbgSize + n2);
-            var value2: Float = this.get_pixelScale() * dim7;
+            var value2: Float = this.pixelScale * dim7;
             mainBg.onResize(n, Std.int(value2));
             var alphaKey = "hud_bgOpacity";
             var v02: Null<Float> = Data.gui.byId.get(alphaKey).v0;
@@ -1566,23 +1567,23 @@ class Skill extends h2d.Layers {
             }
             this.mainBg.alpha = cast(v02, Float);
             var iconBg2: HSprite = this.iconBg;
-            var pixelScale2: Float = Std.int(this.get_pixelScale());
-            var pixelScale3: Float = Std.int(this.get_pixelScale());
+            var pixelScale2: Float = Std.int(this.pixelScale);
+            var pixelScale3: Float = Std.int(this.pixelScale);
             iconBg2.x = pixelScale2;
             iconBg2.y = pixelScale3;
         }
         var iconBg3: HSprite = this.iconBg;
-        var pixelScale4: Float = this.get_pixelScale();
+        var pixelScale4: Float = this.pixelScale;
         iconBg3.scaleX = pixelScale4;
         iconBg3.scaleY = pixelScale4;
         var iconFg: HSprite = this.iconFg;
-        var pixelScale5: Float = this.get_pixelScale();
+        var pixelScale5: Float = this.pixelScale;
         iconFg.scaleX = pixelScale5;
         iconFg.scaleY = pixelScale5;
         if (this.customBg != null) {
             var customBg2: h2d.Bitmap = this.customBg;
-            var pixelScale6: Float = Std.int(this.get_pixelScale());
-            var pixelScale7: Float = Std.int(this.get_pixelScale());
+            var pixelScale6: Float = Std.int(this.pixelScale);
+            var pixelScale7: Float = Std.int(this.pixelScale);
             customBg2.x = pixelScale6;
             customBg2.y = pixelScale7;
             var customBg3: h2d.Bitmap = this.customBg;
@@ -1593,18 +1594,18 @@ class Skill extends h2d.Layers {
         if (this.boxHL != null) {
             var boxHL2: UIBox = this.boxHL;
             var value3: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
-            var n3: Int = Std.int(this.get_pixelScale() * value3);
+            var n3: Int = Std.int(this.pixelScale * value3);
             var iconbgSize2: Int = Skill.ICONBG_SIZE;
             var n4: Int = (this.mainBg == null ? 0 : 12);
             var dim55:Float = (iconbgSize2 + n4);
-            var value4: Float = this.get_pixelScale() * dim55;
+            var value4: Float = this.pixelScale * dim55;
             boxHL2.onResize(n3, Std.int(value4));
             var gbHL3: HSprite = this.gbHL;
-            var scaleX: Float = this.get_pixelScale() * 0.05;
+            var scaleX: Float = this.pixelScale * 0.05;
             gbHL3.scaleX = scaleX;
             var gbHL4: HSprite = this.gbHL;
             var value5: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
-            var n5: Int = Std.int(this.get_pixelScale() * value5);
+            var n5: Int = Std.int(this.pixelScale * value5);
             var gbHL2: HSprite = this.gbHL;
             var iPoint: h2d.col.IPoint;
             if (!gbHL2.destroyed && gbHL2.lib != null && gbHL2.groupName != null && gbHL2.frameData != null) {
@@ -1647,7 +1648,7 @@ class Skill extends h2d.Layers {
             gbHL2.rawTile.dy = iPoint.y;
             gbHL4.scaleY = n5 / gbHL2.rawTile.height;
             var gbHL5: HSprite = this.gbHL;
-            var y: Float = Std.int(this.get_pixelScale() * 2.0);
+            var y: Float = Std.int(this.pixelScale * 2.0);
             gbHL5.y = y;
         }
         if (this.btn != null) {
@@ -1657,53 +1658,53 @@ class Skill extends h2d.Layers {
             var iconbgSize3: Int = Skill.ICONBG_SIZE;
             var n6: Int = (this.mainBg == null ? 0 : 2);
             var dim117:Float = (iconbgSize3 + n6);
-            var x: Float = Std.int(this.get_pixelScale() * dim117) >> 1;
+            var x: Float = Std.int(this.pixelScale * dim117) >> 1;
             var value6: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 12);
-            var n7: Int = Std.int(this.get_pixelScale() * value6);
+            var n7: Int = Std.int(this.pixelScale * value6);
             var value7: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 12);
-            var n8: Int = Std.int(this.get_pixelScale() * value7);
+            var n8: Int = Std.int(this.pixelScale * value7);
             var iconbgSize4: Int = Skill.ICONBG_SIZE;
             var n9: Int = (this.mainBg == null ? 0 : 2);
             var dim124:Float = (iconbgSize4 + n9);
-            var n10: Int = Std.int(this.get_pixelScale() * dim124);
+            var n10: Int = Std.int(this.pixelScale * dim124);
             var py128:Float = n7 - (n8 - n10 >> 1);
             btn.x = x;
             btn.y = py128;
         }
         if (this.customIcon != null) {
             var customIcon2: h2d.Bitmap = this.customIcon;
-            var pixelScale9: Float = this.get_pixelScale();
+            var pixelScale9: Float = this.pixelScale;
             customIcon2.scaleX = pixelScale9;
             customIcon2.scaleY = pixelScale9;
             var customIcon3: h2d.Bitmap = this.customIcon;
             var iconbgSize5: Int = Skill.ICONBG_SIZE;
             var n11: Int = (this.mainBg == null ? 0 : 2);
             var dim140:Float = (iconbgSize5 + n11);
-            var x2: Float = Std.int(this.get_pixelScale() * dim140) >> 1;
+            var x2: Float = Std.int(this.pixelScale * dim140) >> 1;
             var value8: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 12);
-            var n12: Int = Std.int(this.get_pixelScale() * value8);
+            var n12: Int = Std.int(this.pixelScale * value8);
             var value9: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 12);
-            var n13: Int = Std.int(this.get_pixelScale() * value9);
+            var n13: Int = Std.int(this.pixelScale * value9);
             var iconbgSize6: Int = Skill.ICONBG_SIZE;
             var n14: Int = (this.mainBg == null ? 0 : 2);
             var dim147:Float = (iconbgSize6 + n14);
-            var n15: Int = Std.int(this.get_pixelScale() * dim147);
+            var n15: Int = Std.int(this.pixelScale * dim147);
             var py151:Float = n12 - (n13 - n15 >> 1);
             customIcon3.x = x2;
             customIcon3.y = py151;
         }
         if (this.icon != null) {
             var icon2: h2d.Bitmap = this.icon;
-            var pixelScale10: Float = this.get_pixelScale();
+            var pixelScale10: Float = this.pixelScale;
             icon2.scaleX = pixelScale10;
             icon2.scaleY = pixelScale10;
             var icon3: h2d.Bitmap = this.icon;
             var iconBgX: Float = this.iconBg.x;
             var value10: Float = Skill.ICONBG_SIZE * 0.5;
-            var x3: Float = Std.int(iconBgX + Std.int(this.get_pixelScale() * value10));
+            var x3: Float = Std.int(iconBgX + Std.int(this.pixelScale * value10));
             var iconBgY: Float = this.iconBg.y;
             var value11: Float = Skill.ICONBG_SIZE * 0.5;
-            var y2: Float = Std.int(iconBgY + Std.int(this.get_pixelScale() * value11));
+            var y2: Float = Std.int(iconBgY + Std.int(this.pixelScale * value11));
             icon3.x = x3;
             icon3.y = y2;
         }
@@ -1711,40 +1712,40 @@ class Skill extends h2d.Layers {
             var upIcon2: h2d.Bitmap = this.upIcon;
             var iconBgX2: Float = this.iconBg.x;
             var value12: Float = Skill.ICONBG_SIZE * 0.5;
-            var x4: Float = Std.int(iconBgX2 + Std.int(this.get_pixelScale() * value12));
-            var pixelScale11: Float = this.get_pixelScale();
+            var x4: Float = Std.int(iconBgX2 + Std.int(this.pixelScale * value12));
+            var pixelScale11: Float = this.pixelScale;
             upIcon2.x = x4;
             upIcon2.y = pixelScale11;
             var upIcon3: h2d.Bitmap = this.upIcon;
-            var pixelScale12: Float = this.get_pixelScale();
+            var pixelScale12: Float = this.pixelScale;
             upIcon3.scaleX = pixelScale12;
             upIcon3.scaleY = pixelScale12;
         }
         if (this.tierIcon1 != null) {
             var tierIcon12: h2d.Bitmap = this.tierIcon1;
-            var scaleX2: Float = this.get_pixelScale() * 0.5;
+            var scaleX2: Float = this.pixelScale * 0.5;
             tierIcon12.scaleX = scaleX2;
             tierIcon12.scaleY = scaleX2;
             var tierIcon13: h2d.Bitmap = this.tierIcon1;
             var iconbgSize7: Float = Skill.ICONBG_SIZE;
-            var n16: Int = Std.int(this.get_pixelScale() * iconbgSize7);
-            var y3: Float = n16 + 2.0 * this.get_pixelScale();
+            var n16: Int = Std.int(this.pixelScale * iconbgSize7);
+            var y3: Float = n16 + 2.0 * this.pixelScale;
             tierIcon13.x = 0.0;
             tierIcon13.y = y3;
         }
         if (this.tierIcon2 != null) {
             var tierIcon22: h2d.Bitmap = this.tierIcon2;
-            var scaleX3: Float = this.get_pixelScale() * 0.5;
+            var scaleX3: Float = this.pixelScale * 0.5;
             tierIcon22.scaleX = scaleX3;
             tierIcon22.scaleY = scaleX3;
             var tierIcon23: h2d.Bitmap = this.tierIcon2;
             var value13: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
-            var value14: Float = Std.int(this.get_pixelScale() * value13);
+            var value14: Float = Std.int(this.pixelScale * value13);
             var size: h2d.col.Bounds = this.tierIcon2.getSize(null);
             var x5: Float = value14 - size.xMax;
             var iconbgSize8: Float = Skill.ICONBG_SIZE;
-            var n17: Int = Std.int(this.get_pixelScale() * iconbgSize8);
-            var y4: Float = n17 + 2.0 * this.get_pixelScale();
+            var n17: Int = Std.int(this.pixelScale * iconbgSize8);
+            var y4: Float = n17 + 2.0 * this.pixelScale;
             tierIcon23.x = x5;
             tierIcon23.y = y4;
         }
@@ -1754,45 +1755,45 @@ class Skill extends h2d.Layers {
             cdOvl.y = this.iconBg.y;
             var cdOvlTile: h2d.Tile = this.cdOvl.tile;
             var iconbgSize9: Float = Skill.ICONBG_SIZE;
-            var n18: Int = Std.int(this.get_pixelScale() * iconbgSize9);
+            var n18: Int = Std.int(this.pixelScale * iconbgSize9);
             var iconbgSize10: Float = Skill.ICONBG_SIZE;
-            cdOvlTile.scaleToSize(n18, Std.int(this.get_pixelScale() * iconbgSize10));
+            cdOvlTile.scaleToSize(n18, Std.int(this.pixelScale * iconbgSize10));
             var cdTxt2: Text = this.cdTxt;
             var iconbgSize11: Int = Skill.ICONBG_SIZE;
             var n19: Int = (this.mainBg == null ? 0 : 2);
             var dim241:Float = (iconbgSize11 + n19);
-            var assigned:Float = Std.int(this.get_pixelScale() * dim241);
+            var assigned:Float = Std.int(this.pixelScale * dim241);
             cdTxt2.maxWidthWanted = assigned;
             cdTxt2.onResize();
             var cdTxt3: Text = this.cdTxt;
             var iconBgY2: Float = this.iconBg.y;
             var value15: Float = Skill.ICONBG_SIZE * 0.5;
-            var y5: Float = Std.int(iconBgY2 + Std.int(this.get_pixelScale() * value15)) >> 1;
+            var y5: Float = Std.int(iconBgY2 + Std.int(this.pixelScale * value15)) >> 1;
             cdTxt3.y = y5;
         }
         if (this.cptFlow != null && this.cptTxt != null) {
-            this.cptFlow.set_borderWidth(10);
-            this.cptFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
-            this.cptFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            this.cptFlow.borderWidth = 10;
+            this.cptFlow.horizontalAlign = h2d.Flow.FlowAlign.Left;
+            this.cptFlow.verticalAlign = h2d.Flow.FlowAlign.Top;
             this.cptTxt.onResize();
         }
         if (this.heartsFlow != null && this.heartsTxt != null) {
-            this.heartsFlow.set_borderWidth(10);
-            this.heartsFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
-            this.heartsFlow.set_verticalAlign(h2d.Flow.FlowAlign.Bottom);
-            this.heartsFlow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 2.0));
+            this.heartsFlow.borderWidth = 10;
+            this.heartsFlow.horizontalAlign = h2d.Flow.FlowAlign.Left;
+            this.heartsFlow.verticalAlign = h2d.Flow.FlowAlign.Bottom;
+            this.heartsFlow.horizontalSpacing = Std.int(this.pixelScale * 2.0);
             var heartsFlow2: h2d.Flow = this.heartsFlow;
-            var scaleX4: Float = this.get_pixelScale() * 0.3;
+            var scaleX4: Float = this.pixelScale * 0.3;
             heartsFlow2.scaleX = scaleX4;
             heartsFlow2.scaleY = scaleX4;
             var heartsFlow3: h2d.Flow = this.heartsFlow;
             var iconbgSize12: Float = Skill.ICONBG_SIZE;
-            var x6: Float = Std.int(this.get_pixelScale() * iconbgSize12) * 0.5 - this.heartsFlow.get_outerWidth() * this.heartsFlow.scaleX * 0.5 + this.get_pixelScale();
-            var y6: Float = -this.heartsFlow.get_outerHeight() * this.heartsFlow.scaleY - 2.0 * this.get_pixelScale();
+            var x6: Float = Std.int(this.pixelScale * iconbgSize12) * 0.5 - this.heartsFlow.outerWidth * this.heartsFlow.scaleX * 0.5 + this.pixelScale;
+            var y6: Float = -this.heartsFlow.outerHeight * this.heartsFlow.scaleY - 2.0 * this.pixelScale;
             heartsFlow3.x = x6;
             heartsFlow3.y = y6;
             var heartsIconFlow: h2d.Flow = this.heartsIconFlow;
-            var scaleX5: Float = this.get_pixelScale() * 0.5;
+            var scaleX5: Float = this.pixelScale * 0.5;
             heartsIconFlow.scaleX = scaleX5;
             heartsIconFlow.scaleY = scaleX5;
             this.heartsTxt.onResize();
@@ -1801,17 +1802,17 @@ class Skill extends h2d.Layers {
             this.lvlTxt.onResize();
             var lvlTxt3: Text = this.lvlTxt;
             var value16: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
-            lvlTxt3.set_maxWidth(Std.int(this.get_pixelScale() * value16) / this.lvlTxt.scaleX);
+            lvlTxt3.maxWidth = Std.int(this.pixelScale * value16) / this.lvlTxt.scaleX;
             var lvlTxt2: Text = this.lvlTxt;
-            var y7: Float = this.lvlTxt.font.size * this.lvlTxt.scaleY * 0.5 * -1.0 + this.get_pixelScale();
+            var y7: Float = this.lvlTxt.font.size * this.lvlTxt.scaleY * 0.5 * -1.0 + this.pixelScale;
             lvlTxt2.y = y7;
             var lvlBg2: HSprite = this.lvlBg;
-            var pixelScale15: Float = this.get_pixelScale();
+            var pixelScale15: Float = this.pixelScale;
             lvlBg2.scaleX = pixelScale15;
             lvlBg2.scaleY = pixelScale15;
             var lvlBg3: HSprite = this.lvlBg;
             var value17: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
-            var newSize2: Int = Std.int(this.get_pixelScale() * value17);
+            var newSize2: Int = Std.int(this.pixelScale * value17);
             var lvlBg4: HSprite = this.lvlBg;
             var iPoint2: h2d.col.IPoint;
             if (!lvlBg4.destroyed && lvlBg4.lib != null && lvlBg4.groupName != null && lvlBg4.frameData != null) {
@@ -1854,9 +1855,9 @@ class Skill extends h2d.Layers {
             lvlBg4.rawTile.dy = iPoint2.y;
             var newSize:Float = newSize2;
             var rawTileWidth3: Float = lvlBg4.rawTile.width;
-            var value18: Float = newSize - rawTileWidth3 * this.get_pixelScale();
+            var value18: Float = newSize - rawTileWidth3 * this.pixelScale;
             var x7: Float = Std.int(value18) >> 1;
-            var y8: Float = -5.0 * this.get_pixelScale();
+            var y8: Float = -5.0 * this.pixelScale;
             lvlBg3.x = x7;
             lvlBg3.y = y8;
         }
@@ -1865,50 +1866,50 @@ class Skill extends h2d.Layers {
             var value19: Float = this.ammoIcons[1].scaleY / this.ammoIcons[0].scaleY;
             var r: Float = (value19 < 0.0 ? -value19 : value19);
             var iconbgSize13: Float = Skill.ICONBG_SIZE;
-            var n21: Int = Std.int(this.get_pixelScale() * iconbgSize13);
-            var h = n21 - 4.0 * this.get_pixelScale();
+            var n21: Int = Std.int(this.pixelScale * iconbgSize13);
+            var h = n21 - 4.0 * this.pixelScale;
             var ammoIcon: h2d.Bitmap = this.ammoIcons[0];
             var value20: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
-            var n22: Int = Std.int(this.get_pixelScale() * value20);
-            var x8: Float = n22 - (w + 3) * this.get_pixelScale();
+            var n22: Int = Std.int(this.pixelScale * value20);
+            var x8: Float = n22 - (w + 3) * this.pixelScale;
             ammoIcon.x = x8;
             var ammoIcon2: h2d.Bitmap = this.ammoIcons[0];
             var iconbgSize14: Float = Skill.ICONBG_SIZE;
-            var value21: Float = Std.int(this.get_pixelScale() * iconbgSize14);
-            var y9: Float = value21 - this.get_pixelScale();
+            var value21: Float = Std.int(this.pixelScale * iconbgSize14);
+            var y9: Float = value21 - this.pixelScale;
             ammoIcon2.y = y9;
             var ammoIcon3: h2d.Bitmap = this.ammoIcons[0];
-            var scaleX6: Float = w * this.get_pixelScale();
+            var scaleX6: Float = w * this.pixelScale;
             ammoIcon3.scaleX = scaleX6;
             var ammoIcon4: h2d.Bitmap = this.ammoIcons[0];
             ammoIcon4.scaleY = -h;
             var ammoIcon5: h2d.Bitmap = this.ammoIcons[1];
             var value22: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
-            var n23: Int = Std.int(this.get_pixelScale() * value22);
-            var x9: Float = n23 - (w + 3) * this.get_pixelScale();
+            var n23: Int = Std.int(this.pixelScale * value22);
+            var x9: Float = n23 - (w + 3) * this.pixelScale;
             ammoIcon5.x = x9;
             var ammoIcon6: h2d.Bitmap = this.ammoIcons[1];
             var iconbgSize15: Float = Skill.ICONBG_SIZE;
-            var value23: Float = Std.int(this.get_pixelScale() * iconbgSize15);
-            var y10: Float = value23 - this.get_pixelScale();
+            var value23: Float = Std.int(this.pixelScale * iconbgSize15);
+            var y10: Float = value23 - this.pixelScale;
             ammoIcon6.y = y10;
             var ammoIcon7: h2d.Bitmap = this.ammoIcons[1];
-            var scaleX7: Float = w * this.get_pixelScale();
+            var scaleX7: Float = w * this.pixelScale;
             ammoIcon7.scaleX = scaleX7;
             var ammoIcon8: h2d.Bitmap = this.ammoIcons[1];
             ammoIcon8.scaleY = -h * r;
         } else {
             var i = 0;
             var bg:Float = Skill.ICONBG_SIZE;
-            var totalHei = Std.int(this.get_pixelScale()*bg) - this.get_pixelScale();
-            var h = totalHei / this.ammoIcons.length - this.get_pixelScale();
+            var totalHei = Std.int(this.pixelScale*bg) - this.pixelScale;
+            var h = totalHei / this.ammoIcons.length - this.pixelScale;
             for (e in this.ammoIcons) {
                 var width:Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
-                var px = Std.int(this.get_pixelScale()*width) - (w+3)*this.get_pixelScale();
+                var px = Std.int(this.pixelScale*width) - (w+3)*this.pixelScale;
                 e.x = px;
-                var oy = 2.0 * this.get_pixelScale();
+                var oy = 2.0 * this.pixelScale;
                 e.y = oy + totalHei * i / this.ammoIcons.length;
-                var sx = w*this.get_pixelScale();
+                var sx = w*this.pixelScale;
                 e.scaleX = sx;
                 e.scaleY = h;
                 i++;
@@ -1917,34 +1918,34 @@ class Skill extends h2d.Layers {
         if (this.maxAmmoText != null) {
             this.maxAmmoText.onResize();
             var maxAmmoBox2: HSprite = this.maxAmmoBox;
-            var scaleX8: Float = 11.0 * this.get_pixelScale();
+            var scaleX8: Float = 11.0 * this.pixelScale;
             maxAmmoBox2.scaleX = scaleX8;
             var maxAmmoBox3: HSprite = this.maxAmmoBox;
-            var scaleY: Float = 9.0 * this.get_pixelScale();
+            var scaleY: Float = 9.0 * this.pixelScale;
             maxAmmoBox3.scaleY = scaleY;
             var maxAmmoBox4: HSprite = this.maxAmmoBox;
-            var pixelScale24: Float = this.get_pixelScale();
+            var pixelScale24: Float = this.pixelScale;
             var iconbgSize16: Float = Skill.ICONBG_SIZE;
-            var y11: Float = Std.int(this.get_pixelScale() * iconbgSize16) - this.maxAmmoBox.scaleY - this.get_pixelScale();
+            var y11: Float = Std.int(this.pixelScale * iconbgSize16) - this.maxAmmoBox.scaleY - this.pixelScale;
             maxAmmoBox4.x = pixelScale24;
             maxAmmoBox4.y = y11;
             var maxAmmoText2: Text = this.maxAmmoText;
             var maxAmmoBoxX: Float = this.maxAmmoBox.x;
             var maxAmmoBoxScaleX: Float = this.maxAmmoBox.scaleX;
             var maxAmmoText3: Text = this.maxAmmoText;
-            var x10: Float = maxAmmoBoxX + (maxAmmoBoxScaleX - Std.int(maxAmmoText3.get_textWidth() * maxAmmoText3.scaleX)) * 0.5;
+            var x10: Float = maxAmmoBoxX + (maxAmmoBoxScaleX - Std.int(maxAmmoText3.textWidth * maxAmmoText3.scaleX)) * 0.5;
             var maxAmmoBoxY: Float = this.maxAmmoBox.y;
             var maxAmmoBoxScaleY: Float = this.maxAmmoBox.scaleY;
             var maxAmmoText4: Text = this.maxAmmoText;
-            var y12: Float = maxAmmoBoxY + (maxAmmoBoxScaleY - Std.int(maxAmmoText4.get_textHeight() * maxAmmoText4.scaleY) - this.get_pixelScale()) * 0.5;
+            var y12: Float = maxAmmoBoxY + (maxAmmoBoxScaleY - Std.int(maxAmmoText4.textHeight * maxAmmoText4.scaleY) - this.pixelScale) * 0.5;
             maxAmmoText2.x = x10;
             maxAmmoText2.y = y12;
         }
         if (this.btn != null) {
-            this.btn.set_visible(!Main.ME.options.hideControls);
+            this.btn.visible = !Main.ME.options.hideControls;
         }
         var buffFlow: h2d.Flow = this.buffFlow;
-        var pixelScale25: Float = this.get_pixelScale();
+        var pixelScale25: Float = this.pixelScale;
         buffFlow.scaleX = pixelScale25;
         buffFlow.scaleY = pixelScale25;
         this.buffFlow.reflow();
@@ -1953,10 +1954,10 @@ class Skill extends h2d.Layers {
     public override function getBoundsRec(relativeTo: h2d.Object, out: h2d.col.Bounds, forSize: Bool): Void {
         super.syncPos();
         var value: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
-        var n: Int = Std.int(this.get_pixelScale() * value);
+        var n: Int = Std.int(this.pixelScale * value);
         var iconbgSize: Int = Skill.ICONBG_SIZE;
         var n2: Int = (this.mainBg == null ? 0 : 12);
-        var value2: Float = this.get_pixelScale() * (iconbgSize + n2);
+        var value2: Float = this.pixelScale * (iconbgSize + n2);
         super.addBounds(relativeTo, out, 0.0, 0.0, n, Std.int(value2));
     }
 
@@ -1972,8 +1973,8 @@ class Skill extends h2d.Layers {
             var buffFlow: h2d.Flow = this.buffFlow;
             var iconbgSize: Int = Skill.ICONBG_SIZE;
             var n: Int = (this.mainBg == null ? 0 : 2);
-            var value3: Float = Std.int(this.get_pixelScale() * (iconbgSize + n)) - this.buffFlow.get_outerWidth() * this.buffFlow.scaleX;
-            var y: Float = this.buffFlow.get_outerHeight() * this.buffFlow.scaleY * -0.5 + 1.5 * this.get_pixelScale() * Math.cos(ctx.time * 8.0);
+            var value3: Float = Std.int(this.pixelScale * (iconbgSize + n)) - this.buffFlow.outerWidth * this.buffFlow.scaleX;
+            var y: Float = this.buffFlow.outerHeight * this.buffFlow.scaleY * -0.5 + 1.5 * this.pixelScale * Math.cos(ctx.time * 8.0);
             buffFlow.x = value3 * 0.5;
             buffFlow.y = y;
         }

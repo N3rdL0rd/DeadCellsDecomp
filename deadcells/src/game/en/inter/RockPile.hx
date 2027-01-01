@@ -117,7 +117,7 @@ class RockPile extends en.Interactive {
         eE.x = e.x;
         var eE2: HSprite = e.e;
         eE2.y = e.y;
-        e.e.set_visible(this.visible);
+        e.e.visible = this.visible;
         if (this.cd.has("pileShake")) {
             var eE3: HSprite = e.e;
             var offsetX: Float = eE3.x + Math.cos(pr.Game.ME.ftime * 1.5 + i * (2.0 + Math.random() * 0.5)) * this.cd.getRatio("pileShake");

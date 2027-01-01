@@ -25,6 +25,7 @@ class DiverseDeckLightningBall extends Entity {
         this.colLayer = 64;
     }
 
+    public var parentHero(get, never): en.Hero;
     public function get_parentHero(): en.Hero {
         return (cast this.power.owner : en.Hero);
     }
@@ -42,7 +43,7 @@ class DiverseDeckLightningBall extends Entity {
         super.initGfx();
         super.initSprite(Assets.fxWeapon, "fxOrbeSTS", 0.5, 0.5, Const.DP_FOREGROUND, false, null, null);
         super.set_easeSpritePos(true);
-        this.spr.get_anim().registerStateAnim("fxOrbeSTS", 0, cast 1, () -> true, true, null);
+        this.spr.anim.registerStateAnim("fxOrbeSTS", 0, cast 1, () -> true, true, null);
     }
 
     public override function get_targetSprPosY(): Float {
@@ -51,7 +52,7 @@ class DiverseDeckLightningBall extends Entity {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        this.dir = this.get_parentHero().dir;
+        this.dir = this.parentHero.dir;
     }
 
     public override function postUpdate(): Void {
@@ -74,7 +75,7 @@ class DiverseDeckLightningBall extends Entity {
             itemData4 = (item3.getItemData());
         }
         rtBatchAngle.lastAng = lastAng + angStep * cast(itemData4.props.speed, Float) * super.get_tmod();
-        var parentHero: en.Hero = this.get_parentHero();
+        var parentHero: en.Hero = this.parentHero;
         if (parentHero.spr != null) {
             value = parentHero.spr.x;
         } else {
@@ -88,7 +89,7 @@ class DiverseDeckLightningBall extends Entity {
             itemData = (item4.getItemData());
         }
         var newPosX: Float = value + cast(itemData.props.distance, Float) * 24.0 * Math.cos(Math.PI * this.lastAng);
-        var parentHero2: en.Hero = this.get_parentHero();
+        var parentHero2: en.Hero = this.parentHero;
         if (parentHero2.spr != null) {
             value2 = parentHero2.spr.y;
         } else {
@@ -150,7 +151,7 @@ class DiverseDeckLightningBall extends Entity {
         var is2: Bool = Std.is(e, en.Mob);
         if (is2 && super.isOpponent(e) && this.doDamage(e)) {
             var targets: Array<Entity> = ([] : Array<Entity>);
-            var parentHero: en.Hero = this.get_parentHero();
+            var parentHero: en.Hero = this.parentHero;
             var powerItem: tool.InventItem = this.power.item;
             var power6: pow.DiverseDeck.DiverseDeckBase = this.power;
             if (power6.item == null) {
@@ -214,7 +215,7 @@ class DiverseDeckLightningBall extends Entity {
     }
 
     public function doDamage(e: Entity): Bool {
-        var parentHero: en.Hero = this.get_parentHero();
+        var parentHero: en.Hero = this.parentHero;
         var powerItem: tool.InventItem = this.power.item;
         var power: pow.DiverseDeck.DiverseDeckBase = this.power;
         var itemData: Data.Item;
@@ -235,7 +236,7 @@ class DiverseDeckLightningBall extends Entity {
 
     public function getNextTarget(prevTargets: Array<Entity>, rangeCase: Float): Entity {
         var lastTarget: Entity = prevTargets[prevTargets.length - 1];
-        var parentHero: en.Hero = this.get_parentHero();
+        var parentHero: en.Hero = this.parentHero;
         var th: tool.TargetHelper = parentHero._team.get_targetHelper().init(parentHero);
         th.filterOutIf((e) -> prevTargets.indexOf(e, null) != -1);
         th.filterUntargetables();

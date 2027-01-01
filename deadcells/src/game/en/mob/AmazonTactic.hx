@@ -101,6 +101,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         tool.EntityHelper.EntityInit.spawn(e);
     }
 
+    public var avoidLookTowardHero(get, never): Bool;
     public function get_avoidLookTowardHero(): Bool {
         if (!this.isChargingTargetedShoot && !this.cd.has("bumpDown")) {
             return this.cd.has("avoidLookTowardHero");
@@ -128,12 +129,14 @@ class AmazonTactic extends en.mob.AmazonBase {
         return this.getCenterY() - 38.0;
     }
 
+    public var shootStartX(get, never): Int;
     public function get_shootStartX(): Int {
-        return Std.int(this.get_shootX());
+        return Std.int(this.shootX);
     }
 
+    public var shootStartY(get, never): Int;
     public function get_shootStartY(): Int {
-        return Std.int(this.get_shootY());
+        return Std.int(this.shootY);
     }
 
     public override function registerToManager(): Void {
@@ -157,31 +160,31 @@ class AmazonTactic extends en.mob.AmazonBase {
         super.initSprite(lib, null, 0.5, 0.5, dpRoomMain, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.ServanteB0_n));
         super.setColorMap("ServanteB", "default", null);
         super.setGlowColor(16744448, 16711680, null, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, function(): Bool {
         if (this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15) {
             return !this.startHolding;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("jumpUp", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("jumpUp", 9, null, function(): Bool {
         if (!this.isOnGround() && this.dy < 0.0 && !this.hasSkillCharging() && !this.startHolding) {
             return !this.cd.has("bumpDown");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("jumpDown", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("jumpDown", 9, null, function(): Bool {
         if (!this.isOnGround() && this.dy >= 0.0 && !this.hasSkillCharging() && !this.startHolding) {
             return !this.cd.has("bumpDown");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("stun", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 9, null, function(): Bool {
         if (this.isOnGround() && this.cd.has("land")) {
             return !this.startHolding;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("stun", 1, 1.75, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 1, 1.75, function(): Bool {
         var flag: Bool = this.isOnGround();
         var loader: Bool;
         if (flag) {
@@ -195,15 +198,15 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, function(): Bool {
+        this.spr.anim.registerStateAnim("idle", 0, null, function(): Bool {
         if (this.isOnGround()) {
             return !this.startHolding;
         }
         return false;
     });
-        this.spr.get_anim().registerTransition("stun", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("jumpUp", "jumpDown", "jumpTransition", null, null, null);
-        this.spr.get_anim().play("wait", null, null).loop(null);
+        this.spr.anim.registerTransition("stun", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("jumpUp", "jumpDown", "jumpTransition", null, null, null);
+        this.spr.anim.play("wait", null, null).loop(null);
     }
 
     public override function getSkillSpeedMul(): Float {
@@ -518,7 +521,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                                 var minDistFromCeil: Int = 3;
                                 var maxDistFromCeil: Int = 7;
                                 this.teleportTo.cx = checkX;
-                                var n23: Int = Std.int(this._level.game.hero.get_headY() * 0.041666666666666664) - 1 - ceilY;
+                                var n23: Int = Std.int(this._level.game.hero.headY * 0.041666666666666664) - 1 - ceilY;
                                 this.teleportTo.cy=ceilY+(n23<minDistFromCeil?minDistFromCeil:maxDistFromCeil<n23?maxDistFromCeil:n23);
                                 var levelMap15: LevelMap = this.getLevelMap();
                                 var n24: Int = levelMap15.getGroundY(this.teleportTo.cx, this.teleportTo.cy) - this.teleportTo.cy;
@@ -578,7 +581,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 flag14 = false;
             }
             if (flag14) {
-                this.spr.get_anim().play(inf.chargeAnim, null, null);
+                this.spr.anim.play(inf.chargeAnim, null, null);
             }
             atk.playChargeSfx(null, null);
             this.targetedShootRowCounter = 0;
@@ -604,7 +607,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         };
         atk.dynOnCharging = (r) -> {
             if (r > 0.3) {
-                this.spr.get_anim().play(inf.execAnim, null, null);
+                this.spr.anim.play(inf.execAnim, null, null);
             }
             if (r >= 0.4 && !this.cd.hasSetF("ArrivalOnion", this.cd.baseFps, false)) {
                 var this10: en.mob.AmazonTactic = this;
@@ -647,9 +650,9 @@ class AmazonTactic extends en.mob.AmazonBase {
             var dir5 = aTarget == null ? this.dir : (this.getFootX() > aTarget.getFootX() ? -1 : 1);
             this.dir = dir5;
             if (this.cd.has("behindDoor")) {
-                this.spr.get_anim().play("weak", null, null).loop(null);
+                this.spr.anim.play("weak", null, null).loop(null);
             } else {
-                this.spr.get_anim().play(inf.execAnim, null, null).onEnd(() -> this.spr.get_anim().stopWithStateAnims());
+                this.spr.anim.play(inf.execAnim, null, null).onEnd(() -> this.spr.anim.stopWithStateAnims());
             }
             this.bossRoomJumpAway = false;
             if (!this.acrossBossRoomAirShootForcedFromTp) {
@@ -697,13 +700,13 @@ class AmazonTactic extends en.mob.AmazonBase {
             this.dirOnShootChargeStart = this.dir;
             atk1.playChargeSfx(null, null);
             this.airShoot = false;
-            this.spr.get_anim().play(inf4.chargeAnim, null, null).onEnd(this.holdBeforeShot);
-            this.spr.get_anim().setSpeed(cast(inf4.chargeAnimSpd, Float));
+            this.spr.anim.play(inf4.chargeAnim, null, null).onEnd(this.holdBeforeShot);
+            this.spr.anim.setSpeed(cast(inf4.chargeAnimSpd, Float));
             this.lookAt(this.aTarget);
-            this.curTargetedShootX = this.get_shootStartX();
-            this.curTargetedShootY = this.get_shootStartY();
-            var y: Int = this.get_shootStartY() - this.curTarget.cy;
-            var x: Int = this.get_shootStartX() - this.curTarget.cx;
+            this.curTargetedShootX = this.shootStartX;
+            this.curTargetedShootY = this.shootStartY;
+            var y: Int = this.shootStartY - this.curTarget.cy;
+            var x: Int = this.shootStartX - this.curTarget.cx;
             this.angle = Math.atan2(y, x);
             this.curTargetedShootAngle = this.angle;
             var fx2: Fx = this._level.fx;
@@ -738,8 +741,8 @@ class AmazonTactic extends en.mob.AmazonBase {
             var this5: en.mob.AmazonTactic = this;
             amazonTargetFxLittle2.scaleX = amazonTargetFxLittle3.scaleY = this5.amazonTargetLittleScale;
             var fx5: Fx = this._level.fx;
-            var shootX: Float = this.get_shootX();
-            var shootY: Float = this.get_shootY();
+            var shootX: Float = this.shootX;
+            var shootY: Float = this.shootY;
             this.shootStarsFx = fx5.chargeStarFree(shootX, shootY, inf4.charge, 11836390);
             this.isChargingTargetedShoot = true;
             var this6: en.mob.AmazonTactic = this;
@@ -761,9 +764,9 @@ class AmazonTactic extends en.mob.AmazonBase {
                 var curTargetedShootY2: Float = this2.curTargetedShootY;
                 var dy: Float = targetY - this.curTargetedShootY;
                 this2.curTargetedShootY = curTargetedShootY2 + dy / 15.0;
-                var shootStartY: Float = this.get_shootStartY();
+                var shootStartY: Float = this.shootStartY;
                 var dy2: Float = shootStartY - this.curTargetedShootY;
-                var shootStartX: Float = this.get_shootStartX();
+                var shootStartX: Float = this.shootStartX;
                 var dx2: Float = shootStartX - this.curTargetedShootX;
                 this.angle = Math.atan2(dy2, dx2);
                 this.curTargetedShootAngle = this.angle;
@@ -814,8 +817,8 @@ class AmazonTactic extends en.mob.AmazonBase {
             var value13: Float;
             var levelMap4: Float;
             var hero: en.Hero = this._level.game.hero;
-            this.spr.get_anim().play(inf4.execAnim, null, null);
-            this.spr.get_anim().setSpeed(cast(inf4.execAnimSpd, Float));
+            this.spr.anim.play(inf4.execAnim, null, null);
+            this.spr.anim.setSpeed(cast(inf4.execAnimSpd, Float));
             atk1.playReleaseSfx(null, null);
             this.startHolding = false;
             if (inf4.fxId != null) {
@@ -823,9 +826,9 @@ class AmazonTactic extends en.mob.AmazonBase {
                 this._level.fx.attachToEntity(p, this, null, null);
             }
             var ang: Float = this.curTargetedShootAngle;
-            this._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, 16711680);
-            var shootStartX: Float = this.get_shootStartX();
-            var shootStartY: Float = this.get_shootStartY();
+            this._level.fx.shoot(this.shootX, this.shootY, ang, 16711680);
+            var shootStartX: Float = this.shootStartX;
+            var shootStartY: Float = this.shootStartY;
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf4.power, null);
             a.addTag(14);
             a.addTag(19);
@@ -871,11 +874,11 @@ class AmazonTactic extends en.mob.AmazonBase {
                 }
             }
             var dist: Int = 1440;
-            var x: Int = this.get_shootStartX() - Std.int(Math.cos(ang) * dist);
-            var shootStartY2: Int = this.get_shootStartY();
+            var x: Int = this.shootStartX - Std.int(Math.cos(ang) * dist);
+            var shootStartY2: Int = this.shootStartY;
             var dy: Int = Std.int(Math.sin(ang) * dist);
             var farTarget: tool.FPoint = new tool.FPoint(x, shootStartY2 - dy);
-            var ptUnderLine: Array<GridPoint> = cast Bresenham.getFatLine(Math.floor(this.get_shootStartX() / 24.0), Math.floor(this.get_shootStartY() / 24.0), Math.floor(farTarget.x / 24.0), Math.floor(farTarget.y / 24.0), null);
+            var ptUnderLine: Array<GridPoint> = cast Bresenham.getFatLine(Math.floor(this.shootStartX / 24.0), Math.floor(this.shootStartY / 24.0), Math.floor(farTarget.x / 24.0), Math.floor(farTarget.y / 24.0), null);
             a.removeTag(19);
             var heroX: Float = hero.getFootX();
             var heroCenterY: Float = hero.getCenterY();
@@ -895,10 +898,10 @@ class AmazonTactic extends en.mob.AmazonBase {
                     }
                 }
             }
-            this._level.fx.railgunLine(this.get_shootX(), this.get_shootY(), farTarget.x, farTarget.y + 2.0, 16711680, 1.0, 2.0, 0.3);
-            this._level.fx.railgunLine(this.get_shootX(), this.get_shootY(), farTarget.x, farTarget.y - 2.0, 16711680, 1.0, 2.0, 0.3);
-            this._level.fx.railgunLine(this.get_shootX(), this.get_shootY(), farTarget.x, farTarget.y, 16711680, 1.0, 2.0, 0.3);
-            this._level.fx.railgunLine(this.get_shootX(), this.get_shootY(), farTarget.x, farTarget.y, 16772710, 1.0, 2.0, 0.5);
+            this._level.fx.railgunLine(this.shootX, this.shootY, farTarget.x, farTarget.y + 2.0, 16711680, 1.0, 2.0, 0.3);
+            this._level.fx.railgunLine(this.shootX, this.shootY, farTarget.x, farTarget.y - 2.0, 16711680, 1.0, 2.0, 0.3);
+            this._level.fx.railgunLine(this.shootX, this.shootY, farTarget.x, farTarget.y, 16711680, 1.0, 2.0, 0.3);
+            this._level.fx.railgunLine(this.shootX, this.shootY, farTarget.x, farTarget.y, 16772710, 1.0, 2.0, 0.5);
             killTargetedShootFx();
             this.isChargingTargetedShoot = false;
             this.cd.setF("avoidLookTowardHero", 0.3 * this.cd.baseFps, false);
@@ -924,8 +927,8 @@ class AmazonTactic extends en.mob.AmazonBase {
             this.gravity = 0.0;
             this.baseWeight = 0.0;
             this.lockAiS(1.5);
-            this.spr.get_anim().play(inf2.chargeAnim, null, null);
-            this.spr.get_anim().setSpeed(cast(inf2.chargeAnimSpd, Float));
+            this.spr.anim.play(inf2.chargeAnim, null, null);
+            this.spr.anim.setSpeed(cast(inf2.chargeAnimSpd, Float));
             this.lookAt(this.aTarget);
             this._level.fx.attackAnnounceFree(this.getFootX(), this.getFootY() + 100.0, null);
             var levelMap: LevelMap = this.getLevelMap();
@@ -947,8 +950,8 @@ class AmazonTactic extends en.mob.AmazonBase {
         };
         atk2.dynOnExecute = (inf) -> {
             var hero: en.Hero = this._level.game.hero;
-            this.spr.get_anim().play(inf2.execAnim, null, null);
-            this.spr.get_anim().setSpeed(cast(inf2.execAnimSpd, Float));
+            this.spr.anim.play(inf2.execAnim, null, null);
+            this.spr.anim.setSpeed(cast(inf2.execAnimSpd, Float));
             atk2.playReleaseSfx(null, null);
             this.teleJump.interrupt();
             this.cd.setF("stompAttack", (1.25) * this.cd.baseFps, false);
@@ -987,8 +990,8 @@ class AmazonTactic extends en.mob.AmazonBase {
                 this.airShootIsDownAnim = downDist > sideDist;
             }
             var chargeAnimId: String = '${inf3.chargeAnim}${(this.airShootIsDownAnim ? "_down" : "_side")}';
-            this.spr.get_anim().play(chargeAnimId, null, null).onEnd(this.holdBeforeShot);
-            this.spr.get_anim().setSpeed(cast(inf3.chargeAnimSpd, Float));
+            this.spr.anim.play(chargeAnimId, null, null).onEnd(this.holdBeforeShot);
+            this.spr.anim.setSpeed(cast(inf3.chargeAnimSpd, Float));
             var chargeFxId: String = (this.airShootIsDownAnim ? "fxServanteBAtkBLoad_down" : "fxServanteBAtkBLoad_side");
             var fx2: Fx = this._level.fx;
             var sbFx2: HSpriteBatch = this.sbFx;
@@ -1008,8 +1011,8 @@ class AmazonTactic extends en.mob.AmazonBase {
         };
         atk3.dynOnExecute = function(inf: Float): Void {
             var execAnimId: String = '${inf3.execAnim}${(this.airShootIsDownAnim ? "_down" : "_side")}';
-            this.spr.get_anim().play(execAnimId, null, null);
-            this.spr.get_anim().setSpeed(cast(inf3.execAnimSpd, Float));
+            this.spr.anim.play(execAnimId, null, null);
+            this.spr.anim.setSpeed(cast(inf3.execAnimSpd, Float));
             atk3.playReleaseSfx(null, null);
             this.startHolding = false;
             this.amazonAirShootArrowFx.kill();
@@ -1045,8 +1048,8 @@ class AmazonTactic extends en.mob.AmazonBase {
                 this.delayer.addS(null, function(): Void {
                     if (this.telejumping && !this.playingDeathAnim && !this.playingPotionAnim) {
                         var gameHero: en.Hero = this._level.game.hero;
-                        var value34: Float = this.get_shootStartX() / 24.0;
-                        var x2: Float = this.get_shootStartY() / 24.0;
+                        var value34: Float = this.shootStartX / 24.0;
+                        var x2: Float = this.shootStartY / 24.0;
                         var gameHeroCellX: Float = gameHero.cx + gameHero.xr;
                         var gameHeroCenterY: Float = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
                         var value37: Float = value34 + 0.5;
@@ -1061,10 +1064,10 @@ class AmazonTactic extends en.mob.AmazonBase {
                         if (shootDown) {
                             this.angle = -1.5707963267948966;
                         } else {
-                            var shootStartY: Int = this.get_shootStartY();
+                            var shootStartY: Int = this.shootStartY;
                             var this9: en.mob.AmazonTactic = this;
                             var dy: Float = shootStartY - this9.airShootTargetY;
-                            var shootStartX: Int = this.get_shootStartX();
+                            var shootStartX: Int = this.shootStartX;
                             var this3: en.mob.AmazonTactic = this;
                             var levelMap3: Float = shootStartX - this3.airShootTargetX;
                             this.angle = Math.atan2(dy, levelMap3);
@@ -1081,7 +1084,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                         b.sprScaleX = b.sprScaleY = 1.0;
                         b.radius = 24.0 * cast(inf3.props.width, Float);
                         b.canHit = (inf) -> !inf.cd.has("arrowHit" + this.__uid);
-                        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16772710);
+                        this._level.fx.shoot(this.shootX, this.shootY, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16772710);
                         return;
                     }
                 }, charge);
@@ -1166,8 +1169,8 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         if (this.shootStarsFx != null) {
             for (p in this.shootStarsFx) {
-                var shootX: Float = this.get_shootX();
-                var shootY: Float = this.get_shootY();
+                var shootX: Float = this.shootX;
+                var shootY: Float = this.shootY;
                 p.x = shootX;
                 p.y = shootY;
             }
@@ -1217,7 +1220,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         super.onTouchGround();
         var flag: Bool;
         if (this.cd.has("bumpDown")) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             flag = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null) != "atkCLand";
         } else {
             flag = false;
@@ -1251,8 +1254,8 @@ class AmazonTactic extends en.mob.AmazonBase {
                 }
                 Std.downcast(oldSkill2, tool.skill.OldMobSkill).delayer.addS(null, this.shockWaveHit.bind((cx + 0.5) * 24.0, (this._level.map.getGroundY(cx, this.cy) + 1) * 24), d * 0.05);
             }
-            this.spr.get_anim().play("atkCLand", null, null).stopOnLastFrame();
-            this.spr.get_anim().setSpeed(0.5);
+            this.spr.anim.play("atkCLand", null, null).stopOnLastFrame();
+            this.spr.anim.setSpeed(0.5);
             super.lockAiS(0.5);
             this.hasGravity = true;
             this.gravity = Const.value0("Gravity");
@@ -1319,18 +1322,18 @@ class AmazonTactic extends en.mob.AmazonBase {
         var group: String;
         var holdFxId: String;
         var group2: String;
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         this.startHolding = true;
         if (this.airShoot) {
             var holdAnimId: String = (this.airShootIsDownAnim ? "atkBHold_down" : "atkBHold_side");
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             if (!anim.destroyed && anim.stack.length > 0) {
                 group = anim.stack[0].group;
             } else {
                 group = null;
             }
             if (group != holdAnimId) {
-                this.spr.get_anim().play(holdAnimId, null, null).loop(null);
+                this.spr.anim.play(holdAnimId, null, null).loop(null);
             }
             if (this.amazonAirShootArrowFx != null) {
                 this.amazonAirShootArrowFx.kill();
@@ -1340,14 +1343,14 @@ class AmazonTactic extends en.mob.AmazonBase {
                 this._level.fx.attachToEntity(this.amazonAirShootArrowFx, this, null, null);
             }
         } else {
-            var anim2: AnimManager = this.spr.get_anim();
+            var anim2: AnimManager = this.spr.anim;
             if (!anim2.destroyed && anim2.stack.length > 0) {
                 group2 = anim2.stack[0].group;
             } else {
                 group2 = null;
             }
             if (group2 != "atkAHold") {
-                this.spr.get_anim().play("atkAHold", null, null).loop(null);
+                this.spr.anim.play("atkAHold", null, null).loop(null);
             }
             this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, "fxServanteBAtkAHold", this.getFootX(), this.getFootY(), this.dir, 1.0, 1.0);
         }
@@ -1355,17 +1358,17 @@ class AmazonTactic extends en.mob.AmazonBase {
             return;
         }
         var dist: Int = 20;
-        var n: Int = this.get_shootStartX() - Std.int(Math.cos(this.angle) * dist);
-        var n2: Int = this.get_shootStartY() - Std.int(Math.sin(this.angle) * dist);
+        var n: Int = this.shootStartX - Std.int(Math.cos(this.angle) * dist);
+        var n2: Int = this.shootStartY - Std.int(Math.sin(this.angle) * dist);
         hxbit.Serializer.SEQ << 24;
         hxbit.Serializer.UID++;
-        this._level.fx.tailLineSlash(this.get_shootX(), this.get_shootY(), n, n2, 3355647, 1.0, 2.0, 1.0, this.holdBeforeShootParticleUpdate);
+        this._level.fx.tailLineSlash(this.shootX, this.shootY, n, n2, 3355647, 1.0, 2.0, 1.0, this.holdBeforeShootParticleUpdate);
     }
 
     public function holdBeforeShootParticleUpdate(lineParticle: HParticle): Void {
         lineParticle.rotation = this.angle + 3.141592653589793;
-        lineParticle.x = this.get_shootStartX();
-        lineParticle.y = this.get_shootStartY();
+        lineParticle.x = this.shootStartX;
+        lineParticle.y = this.shootStartY;
     }
 
     public override function inDetectArea(e: Entity): Bool {
@@ -1424,7 +1427,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 }
             }
         }
-        if (!this.get_avoidLookTowardHero()) {
+        if (!this.avoidLookTowardHero) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero == null ? this.dir : (gameHero.getFootX() < this.getFootX() ? -1 : 1));
             this.dir = dir;
@@ -1737,7 +1740,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                             selectedHighPulley = pulley;
                         }
             case 0:
-                        var value13: Float = this._level.game.hero.getFootX() - pulley.get_ballCenterX();
+                        var value13: Float = this._level.game.hero.getFootX() - pulley.ballCenterX;
                         var lateralDistHeroToPulley: Float = (value13 < 0.0 ? -value13 : value13);
                         if (lateralDistHeroToPulley < maxHeroDistanceFromClosePulley && (lateralDistHeroToPulley < selectedClosePulleyMinDist || selectedClosePulley == null)) {
                             selectedClosePulley = pulley;
@@ -1898,10 +1901,10 @@ class AmazonTactic extends en.mob.AmazonBase {
             return;
         }
         if (this.cd.has("behindDoor") && !this.cd.has("drinkPotion")) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             if (group != "stun") {
-                this.spr.get_anim().play("stun", null, null).stopOnLastFrame();
+                this.spr.anim.play("stun", null, null).stopOnLastFrame();
             }
         }
         this.defaultBehaviour(true);
@@ -2011,8 +2014,8 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         if (flag4) {
             var gameHero: en.Hero = this._level.game.hero;
-            var value7: Float = this.get_shootStartX() / 24.0;
-            var cy2: Float = this.get_shootStartY() / 24.0;
+            var value7: Float = this.shootStartX / 24.0;
+            var cy2: Float = this.shootStartY / 24.0;
             var gameHeroCellX: Float = gameHero.cx + gameHero.xr;
             var gameHeroCenterY: Float = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
             var value9: Float = value7 + 0.5;
@@ -2210,7 +2213,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 this._level.viewport.track(this._level.game.hero, null);
                 this.inSecondBossFight = false;
                 this.tryToPreventDeathBool = false;
-                this.spr.get_anim().play("weak", null, null).loop(null);
+                this.spr.anim.play("weak", null, null).loop(null);
                 return false;
             }
         }
@@ -2227,7 +2230,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 this.tpAwayFromHeroBool = false;
                 if (this.manager.activeAmazon.length == 1) {
                     if (Std.is(this.manager.activeAmazon[0].amazon, en.mob.AmazonTactic)) {
-                        this.spr.get_anim().play("death", null, null);
+                        this.spr.anim.play("death", null, null);
                         this.startPotionAnim();
                         this.gravity = Const.value0("Gravity");
                         800;
@@ -2315,13 +2318,13 @@ class AmazonTactic extends en.mob.AmazonBase {
                     arg0Cd.unset("bumpDown");
                 };
                 if (this.manager.activeAmazon.length == 1) {
-                    this.spr.get_anim().play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
+                    this.spr.anim.play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
                     end("deathAnim");
                     1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
                     1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, this.getFootX(), this.getCenterY(), null, null, null);
                 } else {
                     this.checkForBossRushEnrage();
-                    this.spr.get_anim().play("death", null, null).stopOnLastFrame();
+                    this.spr.anim.play("death", null, null).stopOnLastFrame();
                     1300;
                     1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
                     1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, this.getFootX(), this.getCenterY(), null, null, null);

@@ -10,13 +10,13 @@ class BloodFountainTrigger extends GameCinematic {
             end("walk");
             hero.lookAt(fountain);
             500;
-            hero.spr.get_anim().play("remain", null, null).loop(null);
+            hero.spr.anim.play("remain", null, null).loop(null);
             500;
             hero.say(Lang.t.get("DLCP_LORE_PG_FOUNTAIN_1", null), null, null, null);
             end;
             hero.closeSay();
             500;
-            hero.spr.get_anim().stopWithoutStateAnims(null, null);
+            hero.spr.anim.stopWithoutStateAnims(null, null);
             this.heroWalkUntil(hero, fountain.getFootX() + fountain.radius, 1, (null : (Void -> Void)));
             end("walk");
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
@@ -26,7 +26,7 @@ class BloodFountainTrigger extends GameCinematic {
             1000;
             hero.lookAt(fountain);
             500;
-            hero.spr.get_anim().play("remain", null, null).loop(null);
+            hero.spr.anim.play("remain", null, null).loop(null);
             1000;
             hero.say(Lang.t.get("...", null), null, null, null);
             end;
@@ -54,7 +54,7 @@ class BloodFountainTrigger extends GameCinematic {
         });
         this.onSkip = () -> {
         fountain.beginFlow();
-        hero.spr.get_anim().stopWithStateAnims();
+        hero.spr.anim.stopWithStateAnims();
         pr.Game.ME.curLevel.viewport.track(hero, null);
         this.destroyed = true;
         return;

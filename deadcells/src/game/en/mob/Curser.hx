@@ -34,7 +34,7 @@ class Curser extends en.Mob {
     var lib: SpriteLib = Assets.lib.get("atlas/Curser.atlas");
     super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Curser0_n));
     this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.Curser_tracks);
-    this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+    this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Yr: Float;
@@ -82,8 +82,8 @@ class Curser extends en.Mob {
         }
         return !flag2;
     });
-    this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-    this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+    this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+    this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Yr: Float;
@@ -128,10 +128,10 @@ class Curser extends en.Mob {
         }
         return false;
     });
-    this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-    this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-    this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-    this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+    this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+    this.spr.anim.registerStateAnim("idle", 0, null, null);
+    this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+    this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
 }
 
     public override function initSkills(): Void {
@@ -147,7 +147,7 @@ class Curser extends en.Mob {
                 bullet.init();
                 var bmp: Null<Float> = projectileAtk.infos.props.bump;
                 bullet.bump(cast(bmp, Float) * Math.cos(ang), cast(bmp, Float) * Math.sin(ang), null);
-                bullet.spr.get_anim().play(projectileSkill.sprite, null, null).loop(null).setSpeed(0.5);
+                bullet.spr.anim.play(projectileSkill.sprite, null, null).loop(null).setSpeed(0.5);
                 bullet.beforeHit = function(skillData: Entity, ang: tool.atk.AttackData) {
                 if (ang != null && Std.is(skillData, en.Hero)) {
                     tool.atk.AttackUtils.hit(ang, skillData);

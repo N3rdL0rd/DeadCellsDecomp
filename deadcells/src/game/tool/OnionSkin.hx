@@ -189,14 +189,14 @@ class OnionSkin extends h2d.Bitmap {
                 }
                 var info: AlphaColor = { color: cast(c, Int), alpha: colorAdjustAlpha };
                 var colorAdjust: ColorAdjustment = cast { gain: info };
-                if (o.get_colorMatrix() == null) {
+                if (o.colorMatrix == null) {
                     var colorMatrixShader: h3d.shader.ColorMatrix = new h3d.shader.ColorMatrix(null);
                     colorMatrixShader.setPriority(10);
                     (cast o.superAddShader(colorMatrixShader) : h3d.shader.ColorMatrix);
                 }
                 o.adjustColor(colorAdjust);
             } else {
-                o.set_colorMatrix(null);
+                o.colorMatrix = null;
                 o.blendMode = h2d.BlendMode.Add;
                 o.maxAlpha = 1.0;
                 o.color.setColor(libs.misc.Color.addAlphaF(cast(c, Int), alpha));

@@ -29,20 +29,24 @@ class FisherBarqueExit extends en.inter.Exit {
         this.onScreenPadding = 480;
     }
 
+    public var frontX(get, never): Float;
     public function get_frontX(): Float {
         return this.getFootX() + this.dir * 103;
     }
 
+    public var frontY(get, never): Float;
     public function get_frontY(): Float {
         return this.getFootY() + this.yBounce + 50.0;
     }
 
+    public var backX(get, never): Float;
     public function get_backX(): Float {
         return this.getFootX() - this.dir * 206;
     }
 
+    public var backY(get, never): Float;
     public function get_backY(): Float {
-        return this.get_frontY();
+        return this.frontY;
     }
 
     public override function initSpeechDeck(): Void {
@@ -61,8 +65,8 @@ class FisherBarqueExit extends en.inter.Exit {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/fisherman.atlas"), "fishermanBoat/fishermanBoatIdle", 0.5, 0.8074, Const.DP_FOREGROUND, null, null, null);
-        this.spr.get_anim().registerStateAnim("fishermanBoat/fishermanBoatIdle", 0, 0.2, null);
-        this.spr.get_anim().registerStateAnim("fishermanBoat/fishermanBoatTalk", 1, 0.2, () -> this.cd.has("keepSaying"));
+        this.spr.anim.registerStateAnim("fishermanBoat/fishermanBoatIdle", 0, 0.2, null);
+        this.spr.anim.registerStateAnim("fishermanBoat/fishermanBoatTalk", 1, 0.2, () -> this.cd.has("keepSaying"));
         this.baseY = this.getFootY();
         super.set_easeSpritePos(true);
         this.isAlwaysUpdated = true;
@@ -135,7 +139,7 @@ class FisherBarqueExit extends en.inter.Exit {
     }
 
     public function trulyStartExitCinematic(hero: en.Hero): Void {
-        var play: AnimManager = this.spr.get_anim().play("fishermanBoat/fishermanBoatprep", null, null);
+        var play: AnimManager = this.spr.anim.play("fishermanBoat/fishermanBoatprep", null, null);
         play.setSpeed(0.2);
         play.play("fishermanBoat/fishermanBoatGoIdle", 99999, true);
         if (!play.destroyed && play.stack.length > 0) {
@@ -163,7 +167,7 @@ class FisherBarqueExit extends en.inter.Exit {
                 end;
                 this.say(Lang.t._("But I'm sure you didn't come that far to get cold feet, did you?"), null, null, null);
                 end;
-                h.spr.get_anim().stopWithStateAnims();
+                h.spr.anim.stopWithStateAnims();
                 this.closeSay();
                 this._level.viewport.track(h, null);
                 this.cd.unset("keepTalking");
@@ -212,22 +216,22 @@ class FisherBarqueExit extends en.inter.Exit {
         super.fixedUpdate();
         var fx2: Fx = this._level.fx;
         var sbWaterFx: HSpriteBatch = this.sbWaterFx;
-        var backX: Float = this.get_backX();
-        var frontX: Float = this.get_frontX();
-        fx2.waterWaveSurface(sbWaterFx, backX + Math.random() * (frontX - backX), this.get_frontY(), 0.0, 16777215);
-        this._level.fx.waterPoolSurface(this.getFootX(), this.get_frontY());
+        var backX: Float = this.backX;
+        var frontX: Float = this.frontX;
+        fx2.waterWaveSurface(sbWaterFx, backX + Math.random() * (frontX - backX), this.frontY, 0.0, 16777215);
+        this._level.fx.waterPoolSurface(this.getFootX(), this.frontY);
         if (!this.isMoving) {
             this.yBounce = 3.0 * Math.cos(pr.Game.ME.ftime * 0.04);
             super.setPosPixel(this.spr.x, this.baseY - this.yBounce);
         } else {
             var fx4: Fx = this._level.fx;
-            var frontX2: Float = this.get_frontX();
-            var frontY: Float = this.get_frontY();
+            var frontX2: Float = this.frontX;
+            var frontY: Float = this.frontY;
             var dx2: Float = this.dx;
             fx4.fisherboatWaves(frontX2, frontY, (dx2 < 0.0 ? -dx2 : dx2) * 4.0, this.dir);
             var fx3: Fx = this._level.fx;
-            var backX2: Float = this.get_backX();
-            var backY: Float = this.get_backY();
+            var backX2: Float = this.backX;
+            var backY: Float = this.backY;
             var dx3: Float = this.dx;
             fx3.fisherboatWaves(backX2, backY, (dx3 < 0.0 ? -dx3 : dx3) * 1.5, this.dir);
         }

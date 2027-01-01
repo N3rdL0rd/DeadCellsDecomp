@@ -34,9 +34,9 @@ class Imp extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/Imp.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Imp0_n));
-        this.spr.get_anim().registerStateAnim("Jump", 11, null, () -> this.isFalling());
-        this.spr.get_anim().registerStateAnim("Run", 4, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("Idle", 0, null, () -> true);
+        this.spr.anim.registerStateAnim("Jump", 11, null, () -> this.isFalling());
+        this.spr.anim.registerStateAnim("Run", 4, null, this.isWalking);
+        this.spr.anim.registerStateAnim("Idle", 0, null, () -> true);
         this.sprScaleX = this.sprScaleY = 0.9 + Math.random() * 0.09999999999999998;
         this._level.fx.dust(this.getCenterY(), this.getCenterY(), 48.0, 60, 16777215);
         this._level.fx.playAnimOld("coupDeFoutre", this.getFootX(), this.getCenterY() - 96.0, 1, 1.5, null, null);
@@ -73,7 +73,7 @@ class Imp extends en.Mob {
         this.teleJump.interruptOnNoTarget = false;
         this.teleJump.chooseDestination = this.getFleePosition;
         this.teleJump.dynOnChargeStart = function(): Void { this.teleJump.defaultOnChargeStart(); };
-        this.teleJump.onJumpEndCallback = () -> this.spr.get_anim().stopWithStateAnims();
+        this.teleJump.onJumpEndCallback = () -> this.spr.anim.stopWithStateAnims();
     }
 
     public function getFleePosition(): GridPoint {

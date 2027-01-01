@@ -87,7 +87,7 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
             }
         }
         new pow.Heal(this.hero, v, d, null);
-        (cast this : tool.mainSkills.Heal).set_healings((cast this : tool.mainSkills.Heal).get_healings() - 1);
+        (cast this : tool.mainSkills.Heal).healings = (cast this : tool.mainSkills.Heal).healings - 1;
         this.healCalls = 0;
         HUD.ME.setHealings(super.get_healings(), super.get_maxHealings());
         this.hero._level.game.data.corruptedHealingKillCount = 0;

@@ -40,7 +40,7 @@ class HealFlask extends tool.mainSkills.Heal {
         super.onStart();
         this.setFlaskGlow();
         var aspd: Float = 0.8;
-        var play: AnimManager = this.hero.spr.get_anim().play("drink", null, null);
+        var play: AnimManager = this.hero.spr.anim.play("drink", null, null);
         var speed: Float = aspd * super.getHealingSpeedMul();
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = speed;
@@ -82,7 +82,7 @@ class HealFlask extends tool.mainSkills.Heal {
         if (this.hero.inventory.hasItem("P_CursedFlask")) {
             this.hero.curse(cast(Data.item.byId.get("P_CursedFlask").props.count, Int), null, true);
         } else {
-            (cast this : tool.mainSkills.Heal).set_healings((cast this : tool.mainSkills.Heal).get_healings() - 1);
+            (cast this : tool.mainSkills.Heal).healings = (cast this : tool.mainSkills.Heal).healings - 1;
         }
         HUD.ME.setHealings(super.get_healings(), super.get_maxHealings());
         this.hero._level.game.data.corruptedHealingKillCount = 0;
@@ -116,7 +116,7 @@ class HealFlask extends tool.mainSkills.Heal {
         var f: Int = (this.hero.spr.groupName == "drink" ? this.hero.spr.frame : 13);
         this.hero._level.fx.chargeCancel(this.hero.getFootX(), this.hero.getCenterY());
         this.hero.lockControlsS(0.5);
-        this.hero.spr.get_anim().playCustomSequence("drink", f, 14, null).setSpeed(2.0).playCustomSequence("drink", 14, 0, true);
+        this.hero.spr.anim.playCustomSequence("drink", f, 14, null).setSpeed(2.0).playCustomSequence("drink", 14, 0, true);
         if (!this.cd.hasSetS("healTip", 3.0, false)) {
             this.hero.popText(Lang.t._("Maintenir pour se soigner"), 16757504);
         }
@@ -139,7 +139,7 @@ class HealFlask extends tool.mainSkills.Heal {
             this.hero.lockControlsS(1.0);
             this.hero.cancelMainSkills(null);
             this.setFlaskGlow();
-            this.hero.spr.get_anim().playCustomSequence("drink", 0, 14, null).playCustomSequence("drink", 14, 0, true);
+            this.hero.spr.anim.playCustomSequence("drink", 0, 14, null).playCustomSequence("drink", 14, 0, true);
             this.hero._level.fx.flaskDepleted(this.hero, 16711680);
             this.hero.popError(Lang.t._("Pas besoin de soin"), null);
             this.hero.heroSignals.healFailedSignal.dispatch();

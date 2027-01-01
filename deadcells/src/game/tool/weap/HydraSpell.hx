@@ -16,6 +16,7 @@ class HydraSpell extends tool.Weapon {
         super(o, i);
     }
 
+    public var maxCycle(get, never): Int;
     public function get_maxCycle(): Int {
         var max: Int = 0;
         for (i in 1...this.skills.length) {
@@ -28,7 +29,7 @@ class HydraSpell extends tool.Weapon {
     }
 
     public override function isLastCycle(): Bool {
-        return this.skills != null && super.get_cycle() >= this.get_maxCycle();
+        return this.skills != null && super.get_cycle() >= this.maxCycle;
     }
 
     public override function cancelChain(): Void {
@@ -40,7 +41,7 @@ class HydraSpell extends tool.Weapon {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.get_maxCycle() >= this.skills.length - 1) {
+        if (this.maxCycle >= this.skills.length - 1) {
             super.setCritFeedback(cast 99999);
         } else {
             super.stopCritFeedback();
@@ -56,14 +57,14 @@ class HydraSpell extends tool.Weapon {
         var owner: en.Hero = this.owner;
         var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, 0.8 + Math.random() * 0.09999999999999998);
         if (super.get_cycle() == 6) {
-            b.spr.get_anim().play("shamanicIncenseProjectileEnd", null, null).loop(null);
+            b.spr.anim.play("shamanicIncenseProjectileEnd", null, null).loop(null);
             b.doExtraTail = this.doTail.bind(b, 2.0, 13369344);
         } else {
             if (super.get_curSkillInf().canCrit) {
-                b.spr.get_anim().play("shamanicIncenseProjectileCrit", null, null).loop(null);
+                b.spr.anim.play("shamanicIncenseProjectileCrit", null, null).loop(null);
                 b.doExtraTail = this.doTail.bind(b, 1.3);
             } else {
-                b.spr.get_anim().play("shamanicIncenseProjectile", null, null).loop(null);
+                b.spr.anim.play("shamanicIncenseProjectile", null, null).loop(null);
                 b.doExtraTail = this.doTail.bind(b, 1.0);
             }
         }
@@ -100,20 +101,20 @@ class HydraSpell extends tool.Weapon {
             plays = 99999;
         }
         var hSprite: HSprite = assetsFxWeapon.h_get(propsHitFx, rtSmooth, ownerSpr);
-        hSprite.get_anim().play(propsHitFx, plays, null);
+        hSprite.anim.play(propsHitFx, plays, null);
         if (cast(isLastCycle, Bool)) {
-            hSprite.get_anim().killAfterPlay();
+            hSprite.anim.killAfterPlay();
         }
         this.fxCircle = hSprite;
-        var anim: AnimManager = this.fxCircle.get_anim();
+        var anim: AnimManager = this.fxCircle.anim;
         var speed: Float = super.get_curSkill().getCastSpeed() * 0.5;
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = speed;
         }
         this.fxCircle.setCenterRatio(0.5, 0.5);
-        this.fxCircle.get_anim().stopOnLastFrame();
+        this.fxCircle.anim.stopOnLastFrame();
         if (this.isLastCycle()) {
-            this.fxCircle.get_anim().onEnd(() -> this.deleteFxCircle());
+            this.fxCircle.anim.onEnd(() -> this.deleteFxCircle());
         }
         return false;
     }

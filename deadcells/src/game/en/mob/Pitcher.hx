@@ -40,6 +40,7 @@ class Pitcher extends en.Mob {
         tool.EntityHelper.EntityInit.spawn(e);
     }
 
+    public var handTracks(get, never): Array<Int>;
     public function get_handTracks(): Array<Int> {
         if (this.animationTracks != null) {
             return (this.animationTracks.get(this.spr.groupName) : haxe.ds.StringMap<Dynamic>).get("Bip001 R Finger2");
@@ -52,32 +53,32 @@ class Pitcher extends en.Mob {
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.Laurel_tracks);
         var lib: SpriteLib = Assets.lib.get("atlas/Laurel.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Laurel0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walkToSon", 2, 1.25, function(): Bool {
+        this.spr.anim.registerStateAnim("walkToSon", 2, 1.25, function(): Bool {
         if (this.isWalking()) {
-            if (this.life > 0 && this.aTarget != null && this.aTarget.life > 0 && this.aTarget.get_pf() == this.get_pf() && this.oldSkills != null && this.getOldSkill("throw") != null && !(0.0 < this.getOldSkill("throw").coolDownF)) {
+            if (this.life > 0 && this.aTarget != null && this.aTarget.life > 0 && this.aTarget.pf == this.pf && this.oldSkills != null && this.getOldSkill("throw") != null && !(0.0 < this.getOldSkill("throw").coolDownF)) {
                 return true;
             }
             return this.grabHardyAtk != null && this.grabHardyAtk.chargeF > 0.0;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 
     public function getSpikedSatyrNearby(pt: tool.CPoint): en.mob.SpikedSatyr {
@@ -334,7 +335,7 @@ class Pitcher extends en.Mob {
         if (satyr != null) {
             satyr.turnBackAt(this);
         }
-        this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).play("loadAtk", 99999, true);
+        this.spr.anim.play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).play("loadAtk", 99999, true);
         var x: Float = (throwingSpot.cx + 0.5) * 24.0 - this.getFootX();
         var y: Float = (throwingSpot.cy + 1) * 24 - this.getCenterY();
         this.ang = Math.atan2(y, x);
@@ -349,7 +350,7 @@ class Pitcher extends en.Mob {
     };
         atk.dynOnAttackAnim = () -> {
         this._level.fx.playEnmAnim("fxLaurelAtk/fxLaurelAtk", this.getFootX(), this.getFootY(), this.dir, 1.0, cast(inf.execAnimSpd, Float) * atk.getCastSpeed(), null);
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).chain("atkIdle");
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).chain("atkIdle");
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -388,7 +389,7 @@ class Pitcher extends en.Mob {
         var dx: Float;
         var rpY2: Float;
         var value9: Bool;
-        if (this.aTarget != null && this.aTarget.get_pf() == this.get_pf() && !(0.0 < this.getOldSkill("throw").coolDownF)) {
+        if (this.aTarget != null && this.aTarget.pf == this.pf && !(0.0 < this.getOldSkill("throw").coolDownF)) {
             var arg0ATarget: Entity = this.aTarget;
             var value10: Float;
             if (arg0ATarget == null) {
@@ -411,7 +412,7 @@ class Pitcher extends en.Mob {
             return false;
         }
         for (hardy in this._level.getEntities(en.mob.ThrowableMushroom)) {
-            if (hardy.get_pf() == this.get_pf()) {
+            if (hardy.pf == this.pf) {
                 return true;
             }
         }
@@ -433,7 +434,7 @@ class Pitcher extends en.Mob {
             }
         }
         for (i2 in 0...dHardy.elementsCount) {
-            if (!dHardy.all[i2].out && (dHardy.all[i2].item : en.mob.ThrowableMushroom).get_pf() != this.get_pf()) {
+            if (!dHardy.all[i2].out && (dHardy.all[i2].item : en.mob.ThrowableMushroom).pf != this.pf) {
                 dHardy.all[i2].out = true;
             }
         }
@@ -504,7 +505,7 @@ class Pitcher extends en.Mob {
         } else {
             value15 = true;
         }
-        if (!value15 && this.tHardy.get_pf() == this.get_pf() && this.tHardy.laurelCalling == this) {
+        if (!value15 && this.tHardy.pf == this.pf && this.tHardy.laurelCalling == this) {
             if (this.tHardy.affects[8].length <= 0) {
                 if (this.tHardy.affects[23].length <= 0) {
                     if (this.tHardy.affects[15].length > 0) {
@@ -546,7 +547,7 @@ class Pitcher extends en.Mob {
         return false;
     };
         this.throwHardyAtk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf4.chargeAnim, null, null).setSpeed(cast(inf4.chargeAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(inf4.chargeAnim, null, null).setSpeed(cast(inf4.chargeAnimSpd, Float)).stopOnLastFrame();
         tLocked = false;
         var aTargetCy: Int = this.aTarget.cy;
         var rpX3: Array<Int> = tPoint_cx;
@@ -572,7 +573,7 @@ class Pitcher extends en.Mob {
         return;
     };
         this.throwHardyAtk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float)).chain("throwIdle");
+        this.spr.anim.play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float)).chain("throwIdle");
         this.throwHardyAtk.playReleaseSfx(null, null);
         return;
     };
@@ -612,7 +613,7 @@ class Pitcher extends en.Mob {
         return list2 && this.aTarget != null;
     };
         this.throwRockAtk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf2.chargeAnim, null, null).setSpeed(cast(inf2.chargeAnimSpd, Float)).play("loadAtkC", 99999, true);
+        this.spr.anim.play(inf2.chargeAnim, null, null).setSpeed(cast(inf2.chargeAnimSpd, Float)).play("loadAtkC", 99999, true);
         this.throwRockAtk.playChargeSfx(null, null);
         return;
     };
@@ -622,7 +623,7 @@ class Pitcher extends en.Mob {
         return;
     };
         this.throwRockAtk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float)).chain("atkCLoadIdle");
+        this.spr.anim.play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float)).chain("atkCLoadIdle");
         this.throwRockAtk.playReleaseSfx(null, null);
         this._level.fx.playEnmAnim("fxLaurelAtkC/fxLaurelAtkC", this.getFootX(), this.getFootY(), this.dir, 1.0, cast(inf2.execAnimSpd, Float) * this.throwRockAtk.getCastSpeed(), null);
         this._level.fx.groundStones(this.getFootX() - this.dir * 24, this.getFootY(), null, 0.5);
@@ -660,7 +661,7 @@ class Pitcher extends en.Mob {
                 super.interruptSkills();
                 this.tHardy = null;
             } else {
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
             }
         }
     }
@@ -687,10 +688,10 @@ class Pitcher extends en.Mob {
         if (this.hardyShield == null) {
             var hSprite: HSprite = Assets.gameElements.h_get("hardyShield", 0.5, 0.5);
             this.hardyShield = hSprite;
-            this.hardyShield.set_visible(false);
+            this.hardyShield.visible = false;
             this._level.scroller.addChildAt(this.hardyShield, this.curLayer);
         }
-        this.hardyShield.set_visible(this.tHardy != null && this.tHardy.inHand);
+        this.hardyShield.visible = this.tHardy != null && this.tHardy.inHand;
         if (this.hardyShield.visible) {
             this.updateHandSprite(this.hardyShield);
         }
@@ -700,41 +701,41 @@ class Pitcher extends en.Mob {
         if (this.rockSprite == null) {
             var hSprite: HSprite = Assets.gameElements.h_get("groundPart0", 0.5, 0.5);
             this.rockSprite = hSprite;
-            this.rockSprite.set_visible(false);
+            this.rockSprite.visible = false;
             this._level.scroller.addChildAt(this.rockSprite, this.curLayer);
         }
         if (!(0.0 < this.throwRockAtk.chargeF) && !forced) {
-            this.rockSprite.set_visible(false);
+            this.rockSprite.visible = false;
             return;
         }
         this.updateHandSprite(this.rockSprite);
     }
 
     public function updateHandSprite(handSprite: HSprite): Void {
-        if (this.get_handTracks() != null) {
+        if (this.handTracks != null) {
             this.px = this.spr.x - this.spr.frameData.realWid * this.spr.pivot.centerFactorX * this.dir;
             this.py = this.spr.y - this.spr.frameData.realHei * this.spr.pivot.centerFactorY;
-            var x: Float = this.px + (this.get_handTracks() : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
-            var y: Float = this.py + (this.get_handTracks() : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
+            var x: Float = this.px + (this.handTracks : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
+            var y: Float = this.py + (this.handTracks : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
             handSprite.x = x;
             handSprite.y = y;
         }
     }
 
     public override function get_shootX(): Float {
-        if (this.get_handTracks() == null) {
+        if (this.handTracks == null) {
             return super.get_shootX();
         }
         var px: Float = this.spr.x - this.spr.frameData.realWid * this.spr.pivot.centerFactorX * this.dir;
-        return px + (this.get_handTracks() : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
+        return px + (this.handTracks : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
     }
 
     public override function get_shootY(): Float {
-        if (this.get_handTracks() == null) {
+        if (this.handTracks == null) {
             return super.get_shootY();
         }
         var py: Float = this.spr.y - this.spr.frameData.realHei * this.spr.pivot.centerFactorY;
-        return py + (this.get_handTracks() : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
+        return py + (this.handTracks : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
     }
 
     public override function inDetectArea(e: Entity): Bool {
@@ -768,7 +769,7 @@ class Pitcher extends en.Mob {
 
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
-        var speed: Null<Float> = ((this.life > 0 && this.aTarget != null && this.aTarget.life > 0 && this.aTarget.get_pf() == super.get_pf() && this.oldSkills != null && super.getOldSkill("throw") != null && !(0.0 < super.getOldSkill("throw").coolDownF) || this.grabHardyAtk != null && this.grabHardyAtk.chargeF > 0.0) && this.oldSkills != null ? super.getOldSkillInfos("throw").props.speed : 1.0);
+        var speed: Null<Float> = ((this.life > 0 && this.aTarget != null && this.aTarget.life > 0 && this.aTarget.pf == super.get_pf() && this.oldSkills != null && super.getOldSkill("throw") != null && !(0.0 < super.getOldSkill("throw").coolDownF) || this.grabHardyAtk != null && this.grabHardyAtk.chargeF > 0.0) && this.oldSkills != null ? super.getOldSkillInfos("throw").props.speed : 1.0);
         return moveSpeedMul * cast(speed, Float);
     }
 
@@ -826,7 +827,7 @@ class NunchuckPitcher extends en.mob.Pitcher {
 
     public override function initGfx(): Void {
         super.initGfx();
-        this.spr.get_anim().play("land", null, null).stopOnLastFrame();
+        this.spr.anim.play("land", null, null).stopOnLastFrame();
         var spr: HSprite = this.spr;
         spr.y += 30.0;
         this.visible = true;
@@ -856,7 +857,7 @@ class NunchuckPitcher extends en.mob.Pitcher {
         }
         super.lockAiS(this.revealDurationS);
         this.cd.setF("risingImmunity", this.revealDurationS * 0.75 * this.cd.baseFps, false);
-        var play: AnimManager = this.spr.get_anim().play("rise", null, null);
+        var play: AnimManager = this.spr.anim.play("rise", null, null);
         var speed: Float = 0.6 + Math.random() * 0.09999999999999998;
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = speed;

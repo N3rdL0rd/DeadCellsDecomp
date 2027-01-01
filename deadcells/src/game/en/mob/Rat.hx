@@ -34,25 +34,25 @@ class Rat extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/Rat.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Rat0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         anim.registerStateAnim("run", 1, this.infos.props.walkAnimSpeed, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        var anim2: AnimManager = this.spr.get_anim();
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        var anim2: AnimManager = this.spr.anim;
         var list: Array<String> = ["idle", "run"];
         var list2: Array<String> = ["loadAtk"];
         for (item in list) {
@@ -60,7 +60,7 @@ class Rat extends en.Mob {
                 anim2.registerTransition(item, item2, "idleLoadAtk", 1.0, false, null);
             }
         }
-        anim2 = this.spr.get_anim();
+        anim2 = this.spr.anim;
         anim2.registerTransition("atk", "idle", "atkLoadIdle", null, null, null);
     }
 
@@ -106,7 +106,7 @@ class Rat extends en.Mob {
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "nibble";
         }
-        return !(Std.downcast(oldSkill, tool.skill.OldMobSkill).coolDownF > 0.0) && this.get_pf() != null && e.get_pf() == this.get_pf();
+        return !(Std.downcast(oldSkill, tool.skill.OldMobSkill).coolDownF > 0.0) && this.pf != null && e.pf == this.pf;
     };
         atk.dynOnBeforePrepare = () -> {
         var count: Int = 0;
@@ -141,7 +141,7 @@ class Rat extends en.Mob {
         return;
     };
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+        this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         this.setGlowColor(16735022, null, null, null);
         return;
@@ -149,16 +149,16 @@ class Rat extends en.Mob {
         atk.dynOnExecute = function(value4: Float): Void {
         var p: HParticle = this._level.fx.playEnmAnim("ratAtk/fxRatAtk", this.getFootX() + this.dir * cast(inf.props.x, Float), this.getFootY() + cast(inf.props.y, Float), this.dir, 1.0, atk.getCastSpeed(), null);
         p.rotation = Math.PI / 4.0 * -(this.dir);
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         if (!this.moveBlocked()) {
-            this.get_mvWalk().hJump(this.dir * inf.radius, 0.75, 1.0, false);
+            this.mvWalk.hJump(this.dir * inf.radius, 0.75, 1.0, false);
         }
         this.cd.setF("jumping", this.cd.baseFps, false);
         atk.playReleaseSfx(null, null);
     };
         atk.dynOnInterrupt = function(r: Float) {
         this.setGlowColor(cast(this.infos.glowInnerColor, Int), this.infos.glowOuterColor, null, null);
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         var oldSkill: OldSkill = this.getOldSkill("nibble");
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "nibble";

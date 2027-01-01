@@ -204,13 +204,13 @@ class CemeteryGraveCave extends en.Interactive {
                 by.lookAt(this);
                 100;
                 this._level.scroller.addChildAt(keySpr, Const.DP_FOREGROUND);
-                by.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
+                by.spr.anim.play("carryItem", null, null).stopOnLastFrame();
                 this.tw.createMs(keySpr.x, by.getFootX() + by.dir * 20>by.getFootX(), 300.0);
-                this.tw.createMs(keySpr.y, by.getCenterY()>by.get_headY() - 30.0, 450.0);
+                this.tw.createMs(keySpr.y, by.getCenterY()>by.headY - 30.0, 450.0);
                 450;
                 this._level.fx.majorItemShine(keySpr.x, keySpr.y, 2596568);
                 800;
-                by.spr.get_anim().stopWithStateAnims();
+                by.spr.anim.stopWithStateAnims();
                 this.tw.createMs(keySpr.x, this.getFootX() + 7.0, TType.TEase, 800.0);
                 this.tw.createMs(keySpr.y, this.getFootY() - 60.0, TType.TEase, 800.0);
                 800;
@@ -231,7 +231,7 @@ class CemeteryGraveCave extends en.Interactive {
                 this._level.viewport.track(by, null);
                 gc.destroyed = true;
                 by.cancelVelocities();
-                by.spr.get_anim().stopWithStateAnims();
+                by.spr.anim.stopWithStateAnims();
                 by.cd.setF("jumpLock", 0.15 * by.cd.baseFps, false);
                 by.lookAt(this);
             });
@@ -246,17 +246,17 @@ class CemeteryGraveCave extends en.Interactive {
                 }
                 by.lookAt(this);
                 100;
-                by.spr.get_anim().play("remain", null, null).loop(null);
+                by.spr.anim.play("remain", null, null).loop(null);
                 this.narrate(by, Lang.t._("Drôle d'idée d'avoir placé une tombe sous terre..."), null);
                 end;
-                by.spr.get_anim().play("what", null, null).stopOnLastFrame();
+                by.spr.anim.play("what", null, null).stopOnLastFrame();
                 this.narrate(by, Lang.t._("Et puis le trou qui sert à placer un artefact pour ouvrir la porte...Pas très discret !"), null);
                 end;
                 this.closeSay();
                 this._level.viewport.track(by, null);
                 gc.destroyed = true;
                 by.cancelVelocities();
-                by.spr.get_anim().stopWithStateAnims();
+                by.spr.anim.stopWithStateAnims();
                 @:step {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     var cdInst: tool.Cooldown.ToolCdInst;

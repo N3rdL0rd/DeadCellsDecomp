@@ -40,7 +40,7 @@ class SharkAmmo extends en.loot.Ammo {
         var lib: SpriteLib = Assets.lib.get("atlas/Shark_Weapon_Gnaw.atlas");
         var dpRoomMain: Int = Const.DP_ROOM_MAIN;
         super.initSprite(lib, "gnaw", 0.5, 0.5, dpRoomMain, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Shark_Weapon_Gnaw0_n));
-        this.spr.get_anim().registerStateAnim("gnaw", 0, null, null);
+        this.spr.anim.registerStateAnim("gnaw", 0, null, null);
     }
 
     public override function stickToEntity(b: en.Bullet, e: Entity): Void {

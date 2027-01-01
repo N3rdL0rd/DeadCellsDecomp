@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;
@@ -44,10 +45,10 @@ class SaveChoice extends Process {
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_MENU);
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 5, cast 7);
         this.root.addChildAt(this.fb, 0);
-        this.fb.set_isVertical(true);
-        this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.fb.isVertical = true;
+        this.fb.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.title = Assets.makeMedievalText(Lang.t._("SAUVEGARDES"), null, this.fb, null);
-        this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.title.textAlign = h2d.Text.Align.MultilineCenter;
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fb);
         this.line = hSprite;
         this.line.alpha = 0.2;
@@ -78,13 +79,13 @@ class SaveChoice extends Process {
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
-            customStageWidth = hxd.Window.getInstance().get_width();
+            customStageWidth = hxd.Window.getInstance().width;
         }
         var widF: Float = customStageWidth;
         this.saveMask.width = Std.int(widF);
-        this.fSave.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
-        var wid: Int = Std.int(this.get_pixelScale() * 200.0);
-        var hei: Int = Std.int(this.get_pixelScale() * 250.0);
+        this.fSave.horizontalSpacing = Std.int(this.pixelScale * 5.0);
+        var wid: Int = Std.int(this.pixelScale * 200.0);
+        var hei: Int = Std.int(this.pixelScale * 250.0);
         this.saves = ([] : Array<SaveWindow>);
         for (i in tool.Save.listSlots(true)) {
             var sw: SaveWindow = new SaveWindow(this, wid, hei, i);
@@ -92,9 +93,9 @@ class SaveChoice extends Process {
             this.saves.push(sw);
         }
         this.fSave.addChild(this.selection);
-        this.fSave.getProperties(this.selection).set_isAbsolute(true);
+        this.fSave.getProperties(this.selection).isAbsolute = true;
     };
-        this.boxScroller = UIBox.drawBoxMain(this.saveMask.width * 0.9, 10.0 * this.get_pixelScale(), 0, 0, 856613, null);
+        this.boxScroller = UIBox.drawBoxMain(this.saveMask.width * 0.9, 10.0 * this.pixelScale, 0, 0, 856613, null);
         this.saveMask.addChild(this.boxScroller);
         var hSprite2: HSprite = Assets.ui.h_get("sliderButtonOff", 0.5, 0.5, this.saveMask);
         this.sliderScroller = hSprite2;
@@ -111,44 +112,44 @@ class SaveChoice extends Process {
         if (flag) {
             return;
         }
-        if (e.wheelDelta > 0.0 && this.fSave.x > -this.fSave.get_outerWidth() + this.saveMask.width - Std.int(this.get_pixelScale() * 10.0)
-            || e.wheelDelta < 1.0 && this.fSave.x < Std.int(this.get_pixelScale() * 10.0)) {
+        if (e.wheelDelta > 0.0 && this.fSave.x > -this.fSave.outerWidth + this.saveMask.width - Std.int(this.pixelScale * 10.0)
+            || e.wheelDelta < 1.0 && this.fSave.x < Std.int(this.pixelScale * 10.0)) {
             var arg0SliderScroller2: HSprite = this.sliderScroller;
             var boxScrollerX: Float = this.boxScroller.x;
             var arg0BoxScroller: UIBox = this.boxScroller;
-            var n: Int = arg0BoxScroller.wid + Std.int(arg0BoxScroller.padH * arg0BoxScroller.get_pixelScale()) * 2;
-            var value: Float = -(this.fSave.x / (this.fSave.get_outerWidth() - this.saveMask.width));
+            var n: Int = arg0BoxScroller.wid + Std.int(arg0BoxScroller.padH * arg0BoxScroller.pixelScale) * 2;
+            var value: Float = -(this.fSave.x / (this.fSave.outerWidth - this.saveMask.width));
             arg0SliderScroller2.x = boxScrollerX + n * (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
             if (e.wheelDelta > 0.0) {
                 var arg0FSave: h2d.Flow = this.fSave;
-                var x: Float = arg0FSave.x - Std.int(this.get_pixelScale() * 50.0);
+                var x: Float = arg0FSave.x - Std.int(this.pixelScale * 50.0);
                 arg0FSave.x = x;
             } else {
                 if (e.wheelDelta < 1.0) {
                     var arg0FSave2: h2d.Flow = this.fSave;
-                    var x2: Float = arg0FSave2.x + Std.int(this.get_pixelScale() * 50.0);
+                    var x2: Float = arg0FSave2.x + Std.int(this.pixelScale * 50.0);
                     arg0FSave2.x = x2;
                 }
             }
             var fSaveX: Float = this.fSave.x;
-            if (Std.int(this.get_pixelScale() * 10.0) < fSaveX) {
+            if (Std.int(this.pixelScale * 10.0) < fSaveX) {
                 var arg0FSave3: h2d.Flow = this.fSave;
-                var x3: Int = Std.int(this.get_pixelScale() * 10.0);
+                var x3: Int = Std.int(this.pixelScale * 10.0);
                 arg0FSave3.x = x3;
             }
             var fSaveX2: Float = this.fSave.x;
-            if (fSaveX2 < -this.fSave.get_outerWidth() + this.saveMask.width - Std.int(this.get_pixelScale() * 10.0)) {
+            if (fSaveX2 < -this.fSave.outerWidth + this.saveMask.width - Std.int(this.pixelScale * 10.0)) {
                 var arg0FSave4: h2d.Flow = this.fSave;
-                var outerWidth: Int = this.fSave.get_outerWidth();
+                var outerWidth: Int = this.fSave.outerWidth;
                 var saveMaskWidth: Int = this.saveMask.width;
-                var n2: Int = Std.int(this.get_pixelScale() * 10.0);
+                var n2: Int = Std.int(this.pixelScale * 10.0);
                 arg0FSave4.x = -outerWidth + saveMaskWidth - n2;
             }
             var arg0Tw: Tweenie = this.tw;
             var boxScrollerX2: Float = this.boxScroller.x;
             var arg0BoxScroller2: UIBox = this.boxScroller;
-            var n3: Int = arg0BoxScroller2.wid + Std.int(arg0BoxScroller2.padH * arg0BoxScroller2.get_pixelScale()) * 2;
-            var value2: Float = -(this.fSave.x / (this.fSave.get_outerWidth() - this.saveMask.width));
+            var n3: Int = arg0BoxScroller2.wid + Std.int(arg0BoxScroller2.padH * arg0BoxScroller2.pixelScale) * 2;
+            var value2: Float = -(this.fSave.x / (this.fSave.outerWidth - this.saveMask.width));
             var v02: Null<Float> = Data.gui.byId.get("ts_speedCursor").v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
@@ -161,11 +162,11 @@ class SaveChoice extends Process {
         this.onResize();
         var fb3: FlowBox = this.fb;
         var y2: Float = fb3.y;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         fb3.y = y2 - customStageHeight;
         this.fControlLabel.alpha = 0.0;
 
-        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void {
+        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function(): Void {
 
         this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
     };
@@ -187,18 +188,18 @@ class SaveChoice extends Process {
         var newX: Float = this.fSave.x;
         if (this.hasScroll()) {
             var value: Float = this.saves[this.curSaveId].x + this.saves[this.curSaveId].wid + newX;
-            if (this.saveMask.width - Std.int(this.get_pixelScale() * 10.0) < value) {
-                newX = -(this.saves[this.curSaveId].x + this.saves[this.curSaveId].wid - this.saveMask.width + Std.int(this.get_pixelScale() * 10.0));
+            if (this.saveMask.width - Std.int(this.pixelScale * 10.0) < value) {
+                newX = -(this.saves[this.curSaveId].x + this.saves[this.curSaveId].wid - this.saveMask.width + Std.int(this.pixelScale * 10.0));
             }
             var value2: Float = this.saves[this.curSaveId].x + newX;
-            if (value2 < Std.int(this.get_pixelScale() * 10.0)) {
-                newX = -(this.saves[this.curSaveId].x - Std.int(this.get_pixelScale() * 10.0));
+            if (value2 < Std.int(this.pixelScale * 10.0)) {
+                newX = -(this.saves[this.curSaveId].x - Std.int(this.pixelScale * 10.0));
             }
-            if (Std.int(this.get_pixelScale() * 10.0) < newX) {
-                newX = Std.int(this.get_pixelScale() * 10.0);
+            if (Std.int(this.pixelScale * 10.0) < newX) {
+                newX = Std.int(this.pixelScale * 10.0);
             }
-            if (newX < -this.fSave.get_outerWidth() + this.saveMask.width - Std.int(this.get_pixelScale() * 10.0)) {
-                newX = -this.fSave.get_outerWidth() + this.saveMask.width - Std.int(this.get_pixelScale() * 10.0);
+            if (newX < -this.fSave.outerWidth + this.saveMask.width - Std.int(this.pixelScale * 10.0)) {
+                newX = -this.fSave.outerWidth + this.saveMask.width - Std.int(this.pixelScale * 10.0);
             }
             if (instant) {
                 var fSave2: h2d.Flow = this.fSave;
@@ -207,15 +208,15 @@ class SaveChoice extends Process {
                 sliderScroller = this.sliderScroller;
                 var boxScrollerX: Float = this.boxScroller.x;
                 var boxScroller2: UIBox = this.boxScroller;
-                var n: Int = boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2;
-                var value3: Float = -(newX / (this.fSave.get_outerWidth() - this.saveMask.width));
+                var n: Int = boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.pixelScale) * 2;
+                var value3: Float = -(newX / (this.fSave.outerWidth - this.saveMask.width));
                 sliderScroller.x = boxScrollerX + n * (value3 < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3));
             } else {
                 var tw2: Tweenie = this.tw;
                 var boxScrollerX2: Float = this.boxScroller.x;
                 var boxScroller3: UIBox = this.boxScroller;
-                var n2: Int = boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2;
-                var value4: Float = -(newX / (this.fSave.get_outerWidth() - this.saveMask.width));
+                var n2: Int = boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.pixelScale) * 2;
+                var value4: Float = -(newX / (this.fSave.outerWidth - this.saveMask.width));
                 var v02: Null<Float>;
                 layoutKey = "ts_speedCursor";
                 v02 = Data.gui.byId.get(layoutKey).v0;
@@ -236,16 +237,16 @@ class SaveChoice extends Process {
             }
         } else {
             var fSave3: h2d.Flow = this.fSave;
-            var x: Int = Std.int(this.saveMask.width - this.fSave.get_innerWidth()) >> 1;
+            var x: Int = Std.int(this.saveMask.width - this.fSave.innerWidth) >> 1;
             fSave3.x = x;
         }
-        this.boxScroller.set_visible(this.sliderScroller.set_visible(this.hasScroll()));
+        this.boxScroller.visible = this.sliderScroller.visible = this.hasScroll();
         this.moveSelection();
         this.fControlLabel.reflow();
     }
 
     public function hasScroll(): Bool {
-        return this.fSave.get_innerWidth() > this.saveMask.width;
+        return this.fSave.innerWidth > this.saveMask.width;
     }
 
     public function moveSelection(): Void {
@@ -253,40 +254,40 @@ class SaveChoice extends Process {
             return;
         }
         var selection2: h2d.ScaleGrid = this.selection;
-        var x: Float = this.saves[this.curSaveId].x - Std.int(this.get_pixelScale() * 4.0);
-        var y: Float = this.saves[this.curSaveId].y - Std.int(this.get_pixelScale() * 4.0);
+        var x: Float = this.saves[this.curSaveId].x - Std.int(this.pixelScale * 4.0);
+        var y: Float = this.saves[this.curSaveId].y - Std.int(this.pixelScale * 4.0);
         selection2.x = x;
         selection2.y = y;
         var selection4: h2d.ScaleGrid = this.selection;
         var wid: Int = this.saves[this.curSaveId].wid;
-        var n: Int = Std.int(this.get_pixelScale() * 7.0);
-        var pixelScale: Float = this.get_pixelScale();
-        selection4.set_width(Std.int((wid + n) / pixelScale));
+        var n: Int = Std.int(this.pixelScale * 7.0);
+        var pixelScale: Float = this.pixelScale;
+        selection4.width = Std.int((wid + n) / pixelScale);
         var selection3: h2d.ScaleGrid = this.selection;
         var hei: Int = this.saves[this.curSaveId].hei;
-        var n2: Int = Std.int(this.get_pixelScale() * 8.0);
-        var pixelScale2: Float = this.get_pixelScale();
-        selection3.set_height(Std.int((hei + n2) / pixelScale2));
+        var n2: Int = Std.int(this.pixelScale * 8.0);
+        var pixelScale2: Float = this.pixelScale;
+        selection3.height = Std.int((hei + n2) / pixelScale2);
     }
 
     public function onValidate(): Void {
         if (this.isCopying) {
             if (this.copyFromSlot != this.saves[this.curSaveId].si.index) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
-                this.fControlLabel.set_visible(false);
+                this.fControlLabel.visible = false;
                 new Confirmation(this, ((Lang.t._("Êtes vous sûr de vouloir copier la sauvegarde de l'emplacement 0::from:: à l'emplacement 0::to:: ?",{ from: this.copyFromSlot + 1, to: this.saves[this.curSaveId].si.index + 1 }) : LocaleString).add(Lang.t.untranslated("\n\n")) : LocaleString).add(Lang.t._("(L'actuelle sauvegarde sur l'emplacement 0::to:: sera écrasé !)",{ to: this.saves[this.curSaveId].si.index + 1 })), function() {
-        this.fControlLabel.set_visible(true);
+        this.fControlLabel.visible = true;
         tool.Save.copy(this.copyFromSlot, this.saves[this.curSaveId].si.index);
         this.isCopying = false;
         if (this.isCopying) {
             this.copyFromSlot = this.saves[this.curSaveId].si.index;
-            this.title.set_text(Lang.t.get("SUR QUEL EMPLACEMENT COPIER LA SAUVEGARDE N°0::numslot:: ?", { _numslot: this.copyFromSlot + 1 }));
+            this.title.text = Lang.t.get("SUR QUEL EMPLACEMENT COPIER LA SAUVEGARDE N°0::numslot:: ?", { _numslot: this.copyFromSlot + 1 });
         } else {
-            this.title.set_text(Lang.t.get("SAUVEGARDES", null));
+            this.title.text = Lang.t.get("SAUVEGARDES", null);
         }
         this.fControlLabel.reflow();
         this.fSave.reflow();
-    }, function(): Bool return this.fControlLabel.set_visible(true), null, null, null);
+    }, function(): Bool return this.fControlLabel.visible = true, null, null, null);
             }
         } else {
             if (this.saves[this.curSaveId].si.usable) {
@@ -307,12 +308,12 @@ class SaveChoice extends Process {
         if (!this.saves[this.curSaveId].si.exists) {
             return;
         }
-        this.fControlLabel.set_visible(false);
+        this.fControlLabel.visible = false;
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         var text: String = Lang.t._("Êtes vous sûr de vouloir supprimer cette sauvegarde ?");
         var onValidate: (Void -> Void) = function() {
         var index: Null<Int>;
-        this.fControlLabel.set_visible(true);
+        this.fControlLabel.visible = true;
         if (this.saves[this.curSaveId].si.index < 0) {
             index = null;
         } else {
@@ -321,7 +322,7 @@ class SaveChoice extends Process {
         tool.Save.delete(index);
         this.fSave.reflow();
     };
-        var visible: (Void -> Bool) = () -> this.fControlLabel.set_visible(true);
+        var visible: (Void -> Bool) = () -> this.fControlLabel.visible = true;
         var visible2: (Void -> Void) = visible;
         new Confirmation(this, text, onValidate, visible2, null, null, null);
     }
@@ -331,9 +332,9 @@ class SaveChoice extends Process {
             this.isCopying = true;
             if (this.isCopying) {
                 this.copyFromSlot = this.saves[this.curSaveId].si.index;
-                this.title.set_text(Lang.t.get("SUR QUEL EMPLACEMENT COPIER LA SAUVEGARDE N°0::numslot:: ?", { _numslot: this.copyFromSlot + 1 }));
+                this.title.text = Lang.t.get("SUR QUEL EMPLACEMENT COPIER LA SAUVEGARDE N°0::numslot:: ?", { _numslot: this.copyFromSlot + 1 });
             } else {
-                this.title.set_text(Lang.t.get("SAUVEGARDES", null));
+                this.title.text = Lang.t.get("SAUVEGARDES", null);
             }
             this.fControlLabel.reflow();
         }
@@ -345,14 +346,14 @@ class SaveChoice extends Process {
             this.isCopying = false;
             if (this.isCopying) {
                 this.copyFromSlot = this.saves[this.curSaveId].si.index;
-                this.title.set_text(Lang.t.get("SUR QUEL EMPLACEMENT COPIER LA SAUVEGARDE N°0::numslot:: ?", { _numslot: this.copyFromSlot + 1 }));
+                this.title.text = Lang.t.get("SUR QUEL EMPLACEMENT COPIER LA SAUVEGARDE N°0::numslot:: ?", { _numslot: this.copyFromSlot + 1 });
             } else {
-                this.title.set_text(Lang.t.get("SAUVEGARDES", null));
+                this.title.text = Lang.t.get("SAUVEGARDES", null);
             }
             this.fControlLabel.reflow();
         } else {
             this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
-            this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+            this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
             if (this.controller != null) {
                 this.controller.dispose();
             }
@@ -363,12 +364,12 @@ class SaveChoice extends Process {
 
     public override function blur(sigma: Float = 6.0, gain: Float = 1.0): Void {
         super.blur(sigma, gain);
-        this.fControlLabel.set_visible(false);
+        this.fControlLabel.visible = false;
     }
 
     public override function unblur(): Void {
         super.unblur();
-        this.fControlLabel.set_visible(true);
+        this.fControlLabel.visible = true;
     }
 
     public override function onDispose(): Void {
@@ -383,10 +384,10 @@ class SaveChoice extends Process {
         super.onResize();
         this.fSave.reflow();
         var fSave: h2d.Flow = this.fSave;
-        var y: Float = Std.int(this.get_pixelScale() * 3.0);
+        var y: Float = Std.int(this.pixelScale * 3.0);
         fSave.y = y;
-        var outerHeight: Int = this.fSave.get_outerHeight();
-        var n: Int = Std.int(this.get_pixelScale() * 30.0);
+        var outerHeight: Int = this.fSave.outerHeight;
+        var n: Int = Std.int(this.pixelScale * 30.0);
         this.saveMask.height = outerHeight + n;
         var inter2: h2d.Interactive = this.inter;
         var saveMaskWidth: Int = this.saveMask.width;
@@ -394,29 +395,29 @@ class SaveChoice extends Process {
         var inter3: h2d.Interactive = this.inter;
         var saveMaskHeight: Int = this.saveMask.height;
         inter3.height = saveMaskHeight;
-        this.boxScroller.onResize(this.saveMask.width * 0.9, 10.0 * this.get_pixelScale());
+        this.boxScroller.onResize(this.saveMask.width * 0.9, 10.0 * this.pixelScale);
         var boxScroller3: UIBox = this.boxScroller;
         var saveMaskWidth2: Int = this.saveMask.width;
         var boxScroller2: UIBox = this.boxScroller;
-        var x: Float = saveMaskWidth2 - (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2) >> 1;
-        var y2: Float = this.fSave.y + this.fSave.get_outerHeight() + Std.int(this.get_pixelScale() * 8.0);
+        var x: Float = saveMaskWidth2 - (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.pixelScale) * 2) >> 1;
+        var y2: Float = this.fSave.y + this.fSave.outerHeight + Std.int(this.pixelScale * 8.0);
         boxScroller3.x = x;
         boxScroller3.y = y2;
         var sliderScroller2: HSprite = this.sliderScroller;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         sliderScroller2.scaleX = pixelScale;
         sliderScroller2.scaleY = pixelScale;
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller4: UIBox = this.boxScroller;
-        var y3: Float = boxScrollerY + (boxScroller4.hei + Std.int(boxScroller4.padV * boxScroller4.get_pixelScale()) * 2 >> 1);
+        var y3: Float = boxScrollerY + (boxScroller4.hei + Std.int(boxScroller4.padV * boxScroller4.pixelScale) * 2 >> 1);
         sliderScroller3.y = y3;
-        this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        var paddingBottom: Int = Std.int(this.get_pixelScale() * 5.0);
+        this.fb.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        var paddingBottom: Int = Std.int(this.pixelScale * 5.0);
         this.fb.getProperties(this.title).paddingBottom = paddingBottom;
         this.title.onResize();
         var line3: HSprite = this.line;
-        var n2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) - Std.int(this.get_pixelScale() * 12.0);
+        var n2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) - Std.int(this.pixelScale * 12.0);
         var line2: HSprite = this.line;
         var iPoint: h2d.col.IPoint;
         if (!line2.destroyed && line2.lib != null && line2.groupName != null && line2.frameData != null) {
@@ -455,20 +456,20 @@ class SaveChoice extends Process {
         line2.rawTile.dy = iPoint.y;
         line3.scaleX = n2 / line2.rawTile.width;
         var line4: HSprite = this.line;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         line4.scaleY = pixelScale2;
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var fbBox: UIBox = this.fb.box;
-        var x2: Float = Std.int(customStageWidth - (fbBox.wid + Std.int(fbBox.padH * fbBox.get_pixelScale()) * 2)) >> 1;
+        var x2: Float = Std.int(customStageWidth - (fbBox.wid + Std.int(fbBox.padH * fbBox.pixelScale) * 2)) >> 1;
         var fControlLabelY: Float = this.fControlLabel.y;
         var fbBox2: UIBox = this.fb.box;
-        var y4: Int = Std.int(fControlLabelY - (fbBox2.hei + Std.int(fbBox2.padV * fbBox2.get_pixelScale()) * 2)) >> 1;
+        var y4: Int = Std.int(fControlLabelY - (fbBox2.hei + Std.int(fbBox2.padV * fbBox2.pixelScale) * 2)) >> 1;
         fb2.x = x2;
         fb2.y = y4;
         var selection: h2d.ScaleGrid = this.selection;
-        var pixelScale3: Float = this.get_pixelScale();
+        var pixelScale3: Float = this.pixelScale;
         selection.scaleX = pixelScale3;
         selection.scaleY = pixelScale3;
         this.select(this.curSaveId, true);
@@ -482,10 +483,10 @@ class SaveChoice extends Process {
         var isPressedDir: Bool;
         if (this.curSaveId < this.saves.length - 1) {
             var controller6: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir: Bool = controller6.isDownDir(13);
+            var isDownDir: Bool = controller6.isDownDir(GameAction.RIGHT);
             isPressedDir = isDownDir && !this.cd.has("moveLock");
         } else {
-            isPressedDir = this.controller.isPressedDir(13);
+            isPressedDir = this.controller.isPressedDir(GameAction.RIGHT);
         }
         if (isPressedDir) {
             this.select(this.curSaveId + 1);
@@ -497,10 +498,10 @@ class SaveChoice extends Process {
         var isPressedDir2: Bool;
         if (this.curSaveId > 0) {
             var controller8: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir2: Bool = controller8.isDownDir(11);
+            var isDownDir2: Bool = controller8.isDownDir(GameAction.LEFT);
             isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
         } else {
-            isPressedDir2 = this.controller.isPressedDir(11);
+            isPressedDir2 = this.controller.isPressedDir(GameAction.LEFT);
         }
         if (isPressedDir2) {
             this.select(this.curSaveId - 1);
@@ -510,11 +511,11 @@ class SaveChoice extends Process {
             this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
         }
         var controller10: tool.Controller.ControllerAccess = this.controller;
-        var isDownDir3: Bool = controller10.isDownDir(13);
+        var isDownDir3: Bool = controller10.isDownDir(GameAction.RIGHT);
         var flag: Bool;
         if (!isDownDir3) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir4: Bool = controller2.isDownDir(11);
+            var isDownDir4: Bool = controller2.isDownDir(GameAction.LEFT);
             flag = !isDownDir4;
         } else {
             flag = false;
@@ -523,22 +524,22 @@ class SaveChoice extends Process {
             this.cd.unset("fast");
         }
         var controller11: tool.Controller.ControllerAccess = this.controller;
-        var isPressed: Bool = controller11.isPressed(14);
+        var isPressed: Bool = controller11.isPressed(GameAction.VALIDATE);
         if (isPressed) {
             this.onValidate();
         } else {
             var controller3: tool.Controller.ControllerAccess = this.controller;
-            var isPressed2: Bool = controller3.isPressed(21);
+            var isPressed2: Bool = controller3.isPressed(GameAction.UI_SWAP_ALT);
             if (isPressed2) {
                 this.onDelete();
             } else {
                 var controller4: tool.Controller.ControllerAccess = this.controller;
-                var isPressed3: Bool = controller4.isPressed(20);
+                var isPressed3: Bool = controller4.isPressed(GameAction.UI_SWAP);
                 if (isPressed3) {
                     this.onCopy();
                 } else {
                     var controller5: tool.Controller.ControllerAccess = this.controller;
-                    var isPressed4: Bool = controller5.isPressed(16);
+                    var isPressed4: Bool = controller5.isPressed(GameAction.CANCEL);
                     if (isPressed4) {
                         this.onCancel();
                     }
@@ -630,7 +631,7 @@ class SaveWindow extends h2d.Layers {
             }
         }
         var isCurSlot: Bool = Main.ME.options.curSlot == si.index;
-        var pixelScale: Float = save.get_pixelScale();
+        var pixelScale: Float = save.pixelScale;
         var pixel: ((Float) -> Int) = save.pixel;
         var box: UIBox = UIBox.drawBoxMain(wid, hei, 0, 0, 0, null);
         box.alpha = (isCurSlot ? 0.05 : 0.2);
@@ -742,17 +743,17 @@ class SaveWindow extends h2d.Layers {
             var tSlotText: String = tSlot.text;
             var untranslated2: String = Lang.t.untranslated(" - ");
             var langT: GetText = Lang.t;
-            tSlot.set_text(tSlotText + (untranslated2 : LocaleString).add(langT.untranslated("\n{Saved with debug build v." + si.versionNumber + " (" + si.header.version.substr(0, 8) + ")@TE}")));
+            tSlot.text = tSlotText + (untranslated2 : LocaleString).add(langT.untranslated("\n{Saved with debug build v." + si.versionNumber + " (" + si.header.version.substr(0, 8) + ")@TE}"));
         }
         if (si.versionNumber != null && si.versionNumber != (Main.GAME_VERSION : Float)) {
             var tSlotText2: String = tSlot.text;
             var untranslated3: String = Lang.t.untranslated(" - ");
             var langT2: GetText = Lang.t;
-            tSlot.set_text(tSlotText2 + (untranslated3 : LocaleString).add(langT2.untranslated("{Update " + si.versionNumber + "@CC}")));
+            tSlot.text = tSlotText2 + (untranslated3 : LocaleString).add(langT2.untranslated("{Update " + si.versionNumber + "@CC}"));
         }
         tSlot.maxWidthWanted = wid;
         tSlot.onResize();
-        tSlot.set_textAlign(h2d.Text.Align.Center);
+        tSlot.textAlign = h2d.Text.Align.Center;
         var pixel3: Float = pixel(3.0);
         tSlot.y = pixel3;
         var zzSmooth3: Null<Bool> = null;
@@ -808,7 +809,7 @@ class SaveWindow extends h2d.Layers {
         line.scaleY = pixelScale;
         line.alpha = 0.2;
         var pixel4: Float = pixel(3.0);
-        var y: Float = tSlot.y + Std.int(tSlot.get_textHeight() * tSlot.scaleY) + pixel(3.0);
+        var y: Float = tSlot.y + Std.int(tSlot.textHeight * tSlot.scaleY) + pixel(3.0);
         line.x = pixel4;
         line.y = y;
         var tEmpty: Text;
@@ -816,8 +817,8 @@ class SaveWindow extends h2d.Layers {
             tEmpty = Assets.makeText(Lang.t._("Vide"), null, true, this);
             tEmpty.maxWidthWanted = wid;
             tEmpty.onResize();
-            tEmpty.set_textAlign(h2d.Text.Align.Center);
-            var y2: Float = (hei - Std.int(tEmpty.get_textHeight() * tEmpty.scaleY)) * 0.5;
+            tEmpty.textAlign = h2d.Text.Align.Center;
+            var y2: Float = (hei - Std.int(tEmpty.textHeight * tEmpty.scaleY)) * 0.5;
             tEmpty.x = 0.0;
             tEmpty.y = y2;
             return;
@@ -832,8 +833,8 @@ class SaveWindow extends h2d.Layers {
             tEmpty = Assets.makeText(text, color, true, this);
             tEmpty.maxWidthWanted = wid;
             tEmpty.onResize();
-            tEmpty.set_textAlign(h2d.Text.Align.Center);
-            var y3: Float = (hei - Std.int(tEmpty.get_textHeight() * tEmpty.scaleY)) * 0.5;
+            tEmpty.textAlign = h2d.Text.Align.Center;
+            var y3: Float = (hei - Std.int(tEmpty.textHeight * tEmpty.scaleY)) * 0.5;
             tEmpty.x = 0.0;
             tEmpty.y = y3;
             return;
@@ -842,8 +843,8 @@ class SaveWindow extends h2d.Layers {
             tEmpty = Assets.makeText(Lang.t._("Sauvegarde incompatible avec la version actuelle du jeu"), null, true, this);
             tEmpty.maxWidthWanted = wid;
             tEmpty.onResize();
-            tEmpty.set_textAlign(h2d.Text.Align.Center);
-            var y4: Float = (hei - Std.int(tEmpty.get_textHeight() * tEmpty.scaleY)) * 0.5;
+            tEmpty.textAlign = h2d.Text.Align.Center;
+            var y4: Float = (hei - Std.int(tEmpty.textHeight * tEmpty.scaleY)) * 0.5;
             tEmpty.x = 0.0;
             tEmpty.y = y4;
             return;
@@ -852,20 +853,20 @@ class SaveWindow extends h2d.Layers {
         var tTime: Text = Assets.makeText((Lang.t._("Dernière partie :") : LocaleString).add(Lang.t.untranslated("\n" + strDate)), null, true, this);
         tTime.maxWidthWanted = wid;
         tTime.onResize();
-        tTime.set_textAlign(h2d.Text.Align.Center);
+        tTime.textAlign = h2d.Text.Align.Center;
         var y5: Float = line.y + pixel(3.0);
         tTime.x = 0.0;
         tTime.y = y5;
         var tRun: Text = Assets.makeText((Lang.t._("Nombre de runs :") : LocaleString).add(Lang.t.untranslated("\n" + si.user.userStats.runs)), null, true, this);
         tRun.maxWidthWanted = wid;
         tRun.onResize();
-        tRun.set_textAlign(h2d.Text.Align.Center);
-        var y6: Float = tTime.y + Std.int(tTime.get_textHeight() * tTime.scaleY) + pixel(10.0);
+        tRun.textAlign = h2d.Text.Align.Center;
+        var y6: Float = tTime.y + Std.int(tTime.textHeight * tTime.scaleY) + pixel(10.0);
         tRun.x = 0.0;
         tRun.y = y6;
         var fBossCell: h2d.Flow = new h2d.Flow(this);
-        fBossCell.set_horizontalSpacing(pixel(5.0));
-        fBossCell.set_minHeight(pixel(24.0));
+        fBossCell.horizontalSpacing = pixel(5.0);
+        fBossCell.minHeight = pixel(24.0);
         {
             var i: Int = 0;
             var br_numGot: Int = si.user.br_numGot();
@@ -880,8 +881,8 @@ class SaveWindow extends h2d.Layers {
             }
         }
         fBossCell.reflow();
-        var x2: Float = wid - fBossCell.get_outerWidth() >> 1;
-        var bossY:Float = hei - fBossCell.get_outerHeight() - pixel(3.0);
+        var x2: Float = wid - fBossCell.outerWidth >> 1;
+        var bossY:Float = hei - fBossCell.outerHeight - pixel(3.0);
         fBossCell.x = x2;
         fBossCell.y = bossY;
         var zzSmooth4: Null<Bool> = null;
@@ -942,18 +943,18 @@ class SaveWindow extends h2d.Layers {
         line.x = pixel5;
         line.y = y7;
         var fMetaKey: h2d.Flow = new h2d.Flow(this);
-        fMetaKey.set_maxWidth(wid - pixel(5.0) * 2);
-        fMetaKey.set_multiline(true);
-        fMetaKey.set_horizontalSpacing(pixel(5.0));
-        fMetaKey.set_minHeight(pixel(24.0));
+        fMetaKey.maxWidth = wid - pixel(5.0) * 2;
+        fMetaKey.multiline = true;
+        fMetaKey.horizontalSpacing = pixel(5.0);
+        fMetaKey.minHeight = pixel(24.0);
         for (i in si.user.itemMeta.getAllMetaKeys()) {
             var bmp: Icon = Icon.createItemIcon(i, fMetaKey);
             bmp.scaleX = pixelScale;
             bmp.scaleY = pixelScale;
         }
         fMetaKey.reflow();
-        var x3: Float = wid - fMetaKey.get_outerWidth() >> 1;
-        var y8: Float = line.y - fMetaKey.get_outerHeight() - pixel(3.0);
+        var x3: Float = wid - fMetaKey.outerWidth >> 1;
+        var y8: Float = line.y - fMetaKey.outerHeight - pixel(3.0);
         fMetaKey.x = x3;
         fMetaKey.y = y8;
         var zzSmooth5: Null<Bool> = null;
@@ -1011,9 +1012,9 @@ class SaveWindow extends h2d.Layers {
         line.x = pixel6;
         line.y = y9;
         var fMeta: h2d.Flow = new h2d.Flow(this);
-        fMeta.set_maxWidth(wid - pixel(5.0) * 2);
-        fMeta.set_multiline(true);
-        fMeta.set_horizontalSpacing(fMeta.set_verticalSpacing(pixel(5.0)));
+        fMeta.maxWidth = wid - pixel(5.0) * 2;
+        fMeta.multiline = true;
+        fMeta.horizontalSpacing = fMeta.verticalSpacing = pixel(5.0);
         if (si.user.itemMeta.getHealingsCount() > 0) {
             var healingsCount: Int = si.user.itemMeta.getHealingsCount();
             var itemIcon: String = switch (healingsCount) {
@@ -1075,8 +1076,8 @@ class SaveWindow extends h2d.Layers {
             createItemIcon10.scaleY = pixelScale;
         }
         fMeta.reflow();
-        var x4: Float = wid - fMeta.get_outerWidth() >> 1;
-        var y10: Float = line.y - pixel(3.0) - fMeta.get_outerHeight();
+        var x4: Float = wid - fMeta.outerWidth >> 1;
+        var y10: Float = line.y - pixel(3.0) - fMeta.outerHeight;
         fMeta.x = x4;
         fMeta.y = y10;
     }

@@ -124,7 +124,7 @@ class KingsHandBomb extends en.Interactive {
         super.postUpdate();
         if (this.lastTimer != Std.int(({  this.cd.getF("alive"); }) / this.cd.baseFps + 1.0)) {
             this.lastTimer = Std.int((this.cd.getF("alive")) / this.cd.baseFps + 1.0);
-            this.pText.set_text(Lang.t.untranslated(this.lastTimer + "s"));
+            this.pText.text = Lang.t.untranslated(this.lastTimer + "s");
         }
         var flag: Bool;
         if ((this._level != null) && ((this.getLevelMap()) != null)) {

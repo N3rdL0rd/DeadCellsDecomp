@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import level.LevelMap;
 import level.Room;
 import libs.GitVersion;
@@ -99,7 +100,7 @@ class HUD extends Process {
         HUD.ME = this;
         this.tmpPoint = new h2d.col.Point();
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_HUD);
-        this.alpha = this.get_maxAlpha();
+        this.alpha = this.maxAlpha;
         var alpha: Float = (ui.Console.ME.flags.exists(ui.Console.HIDE_UI) ? 0.0 : this.alpha);
         this.root.alpha = alpha;
         var assetsFx2: SpriteLib = Assets.fx;
@@ -110,7 +111,7 @@ class HUD extends Process {
         this.pbatchBack.hasRotationScale = true;
         this.pbatchBack.blendMode = h2d.BlendMode.Add;
         this.bossLifebar = new LifeBar(LifeBarColorMode.Boss, this.root);
-        this.bossLifebar.set_visible(false);
+        this.bossLifebar.visible = false;
         var bossLifebar: LifeBar = this.bossLifebar;
         var curStateRecover: Float = bossLifebar.curState.recover;
         if (curStateRecover != 0.0) {
@@ -118,18 +119,18 @@ class HUD extends Process {
             bossLifebar.updateContent();
         }
         this.leftFlow = new h2d.Flow(this.root);
-        this.leftFlow.set_isVertical(true);
+        this.leftFlow.isVertical = true;
         this.aspectStock = new h2d.Flow(this.leftFlow);
-        this.aspectStock.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        this.aspectStock.set_minWidth(this.aspectStock.set_minHeight(24));
+        this.aspectStock.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        this.aspectStock.minWidth = this.aspectStock.minHeight = 24;
         this.perkStock = new h2d.Flow(this.leftFlow);
-        this.perkStock.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        this.perkStock.set_minWidth(this.perkStock.set_minHeight(((game.hero.inventory.hasPerk() ? 24 : 0))));
+        this.perkStock.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        this.perkStock.minWidth = this.perkStock.minHeight = ((game.hero.inventory.hasPerk() ? 24 : 0));
         this.initLeftFlowT();
         this.topRightFlow = new h2d.Flow(this.root);
-        this.topRightFlow.set_isVertical(true);
-        this.topRightFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
-        this.topRightFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
+        this.topRightFlow.isVertical = true;
+        this.topRightFlow.verticalAlign = h2d.Flow.FlowAlign.Top;
+        this.topRightFlow.horizontalAlign = h2d.Flow.FlowAlign.Right;
         {
         var topRightFlow2: h2d.Flow = this.topRightFlow;
         var key0: String = "hud_ccPaddingTop";
@@ -137,51 +138,51 @@ class HUD extends Process {
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + key0;
         }
-        topRightFlow2.set_paddingTop(Std.int(this.get_pixelScale() * cast(v02, Float)));
+        topRightFlow2.paddingTop = Std.int(this.pixelScale * cast(v02, Float));
         var topRightFlow3: h2d.Flow = this.topRightFlow;
         var key1: String = "hud_ccPaddingRight";
         var v03: Null<Float> = Data.gui.byId.get(key1).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + key1;
         }
-        topRightFlow3.set_paddingRight(Std.int(this.get_pixelScale() * cast(v03, Float)));
+        topRightFlow3.paddingRight = Std.int(this.pixelScale * cast(v03, Float));
         this.topRightFlowT = new h2d.Flow(this.topRightFlow);
-        this.topRightFlowT.set_isVertical(false);
-        this.topRightFlowT.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        this.topRightFlowT.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.topRightFlowT.isVertical = false;
+        this.topRightFlowT.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        this.topRightFlowT.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.comboCount = new ComboCount(this.topRightFlowT);
-        this.comboCount.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        this.comboCount.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.comboCount.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        this.comboCount.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         var comboCount: ComboCount = this.comboCount;
         var key2: String = "hud_ccTextsOverlap";
         var v04: Null<Float> = Data.gui.byId.get(key2).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + key2;
         }
-        comboCount.set_verticalSpacing(-Std.int(this.get_pixelScale() * cast(v04, Float)));
+        comboCount.verticalSpacing = -Std.int(this.pixelScale * cast(v04, Float));
         }
-        this.comboCount.set_visible(false);
+        this.comboCount.visible = false;
         this.rightFlow = new h2d.Flow(this.root);
-        this.rightFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
-        this.rightFlow.set_verticalAlign(h2d.Flow.FlowAlign.Bottom);
+        this.rightFlow.horizontalAlign = h2d.Flow.FlowAlign.Right;
+        this.rightFlow.verticalAlign = h2d.Flow.FlowAlign.Bottom;
         this.rightFlowR = new h2d.Flow(this.rightFlow);
-        this.rightFlowR.set_isVertical(true);
-        this.rightFlowR.set_verticalAlign(h2d.Flow.FlowAlign.Bottom);
+        this.rightFlowR.isVertical = true;
+        this.rightFlowR.verticalAlign = h2d.Flow.FlowAlign.Bottom;
         this.minimapCont = new h2d.Layers(this.rightFlowR);
         this.aboveMapFlow = new h2d.Flow(this.rightFlowR);
-        this.aboveMapFlow.set_verticalAlign(h2d.Flow.FlowAlign.Bottom);
+        this.aboveMapFlow.verticalAlign = h2d.Flow.FlowAlign.Bottom;
         this.gameTime = new Text(this.aboveMapFlow, true, null);
-        this.gameTime.set_textAlign(h2d.Text.Align.Right);
+        this.gameTime.textAlign = h2d.Text.Align.Right;
         this.bossCellCount = new Count(Assets.fx.getTile("bossCellHud"), null);
-        this.bossCellCount.text.set_textColor(16412813);
+        this.bossCellCount.text.textColor = 16412813;
         var bossCellCount3: Count = this.bossCellCount;
         var value: Float = bossCellCount3.widTile * bossCellCount3.icon.scaleX;
         var text3: Text = bossCellCount3.text;
-        var n: Int = Std.int(value + Std.int(text3.get_textWidth() * text3.scaleX) + Std.int(3.0 * bossCellCount3.get_pixelScale()));
+        var n: Int = Std.int(value + Std.int(text3.textWidth * text3.scaleX) + Std.int(3.0 * bossCellCount3.pixelScale));
         var bossCellCount2: Count = this.bossCellCount;
         var value2: Float = bossCellCount2.icon.tile.height * bossCellCount2.icon.scaleY;
         var text2: Text = bossCellCount2.text;
-        var value3: Float = Std.int(text2.get_textHeight() * text2.scaleY);
+        var value3: Float = Std.int(text2.textHeight * text2.scaleY);
         var value4: Float = (value3 < value2 ? value2 : value3);
         this.bossCellBG = UIBox.drawBoxHud(n, Std.int(value4), 2, 2, null);
         {
@@ -193,10 +194,10 @@ class HUD extends Process {
         this.bossCellBG.alpha = cast(v05, Float);
         }
         this.aboveMapFlow.addChild(this.bossCellBG);
-        this.aboveMapFlow.getProperties(this.bossCellBG).set_isAbsolute(true);
+        this.aboveMapFlow.getProperties(this.bossCellBG).isAbsolute = true;
         this.aboveMapFlow.addChild(this.bossCellCount);
         var flowBmp: h2d.Flow = new h2d.Flow(this.rightFlowR);
-        flowBmp.set_isVertical(false);
+        flowBmp.isVertical = false;
         this.rightFlowR.getProperties(flowBmp).horizontalAlign = h2d.Flow.FlowAlign.Right;
         var truelleData = Data.truelle.byId.get("UseMod");
         this.bmpMod = new h2d.Bitmap(Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size), flowBmp);
@@ -205,40 +206,40 @@ class HUD extends Process {
         var truelleData3 = Data.truelle.byId.get("SpeedrunMode");
         this.bmpSM = new h2d.Bitmap(Assets.truelleIcons.sub(truelleData3.tile.x * truelleData3.tile.size, truelleData3.tile.y * truelleData3.tile.size, truelleData3.tile.size, truelleData3.tile.size), flowBmp);
         this.curSeed = new Text(this.rightFlowR, null, null);
-        this.curSeed.set_textAlign(h2d.Text.Align.Right);
+        this.curSeed.textAlign = h2d.Text.Align.Right;
         this.rightFlowL = new h2d.Flow(this.rightFlow);
-        this.rightFlowL.set_isVertical(true);
-        this.rightFlowL.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
-        this.rightFlowL.set_verticalAlign(h2d.Flow.FlowAlign.Bottom);
+        this.rightFlowL.isVertical = true;
+        this.rightFlowL.horizontalAlign = h2d.Flow.FlowAlign.Right;
+        this.rightFlowL.verticalAlign = h2d.Flow.FlowAlign.Bottom;
         this.moneyFlowL = new h2d.Flow(this.rightFlowL);
-        this.moneyFlowL.set_isVertical(false);
-        this.moneyFlowL.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
-        this.moneyFlowL.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        this.moneyFlowL.set_horizontalSpacing(20);
+        this.moneyFlowL.isVertical = false;
+        this.moneyFlowL.horizontalAlign = h2d.Flow.FlowAlign.Right;
+        this.moneyFlowL.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        this.moneyFlowL.horizontalSpacing = 20;
         this.moneyCount = new Count(Assets.fx.getTile("iconGold"), this.moneyFlowL);
         var moneyCount: Count = this.moneyCount;
         var color: Int = cast(Text.COLORS.get("GO"), Int);
-        moneyCount.text.set_textColor(color);
+        moneyCount.text.textColor = color;
         this.goldCombo = new Count(Assets.fx.getTile("goldSpeedTime"), this.moneyFlowL);
         var goldCombo2: Count = this.goldCombo;
         goldCombo2.scaleX *= 0.75;
         goldCombo2.scaleY *= 0.75;
         var goldCombo3: Count = this.goldCombo;
         var color2: Int = cast(Text.COLORS.get("LE"), Int);
-        goldCombo3.text.set_textColor(color2);
+        goldCombo3.text.textColor = color2;
         this.debtCount = new Count(Assets.fx.getTile("deficit"), this.rightFlowL);
         var debtCount: Count = this.debtCount;
         var color3: Int = cast(Text.COLORS.get("LO"), Int);
-        debtCount.text.set_textColor(color3);
+        debtCount.text.textColor = color3;
         this.cellsCount = new Count(Assets.fx.getTile("iconCell"), this.rightFlowL);
         var cellsCount: Count = this.cellsCount;
         var color4: Int = cast(Text.COLORS.get("CE"), Int);
-        cellsCount.text.set_textColor(color4);
+        cellsCount.text.textColor = color4;
         this.killCount = new Count(Assets.fx.getTile("iconPerfect0"), this.rightFlowL);
         this.keyStock = new h2d.Flow(this.rightFlowL);
-        this.keyStock.set_horizontalSpacing(1);
-        this.keyStock.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        this.keyStock.set_minWidth(this.keyStock.set_minHeight(24));
+        this.keyStock.horizontalSpacing = 1;
+        this.keyStock.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        this.keyStock.minWidth = this.keyStock.minHeight = 24;
         var assetsFx3: SpriteLib = Assets.fx;
         if (assetsFx3.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -246,22 +247,24 @@ class HUD extends Process {
         this.pbatchFront = new HSpriteBatch(assetsFx3.pages[0], this.root);
         this.pbatchFront.hasRotationScale = true;
         this.pbatchFront.blendMode = h2d.BlendMode.Add;
-        this.goldCombo.set_visible(false);
-        this.debtCount.set_visible(false);
+        this.goldCombo.visible = false;
+        this.debtCount.visible = false;
         if (game.isScoring()) {
             this.scoringInfo = new ScoringInfo(this);
-            this.cellsCount.set_visible(this.moneyCount.set_visible(this.killCount.set_visible(false)));
+            this.cellsCount.visible = this.moneyCount.visible = this.killCount.visible = false;
         }
         if (game.isTraining()) {
-            this.cellsCount.set_visible(this.moneyCount.set_visible(this.killCount.set_visible(false)));
+            this.cellsCount.visible = this.moneyCount.visible = this.killCount.visible = false;
         }
         this.onResize();
     }
 
+    public var hudSize(get, never): Float;
     public function get_hudSize(): Float {
         return Main.ME.options.hudSize;
     }
 
+    public var maxAlpha(get, never): Float;
     public function get_maxAlpha(): Float {
         return Main.ME.options.hudAlpha;
     }
@@ -286,8 +289,8 @@ class HUD extends Process {
             }
         }
         this.leftFlowT = new h2d.Flow(this.leftFlow);
-        this.leftFlowT.set_verticalAlign(h2d.Flow.FlowAlign.Bottom);
-        this.skillPotion = new Skill(7, this.leftFlowT);
+        this.leftFlowT.verticalAlign = h2d.Flow.FlowAlign.Bottom;
+        this.skillPotion = new Skill(GameAction.HEAL, this.leftFlowT);
         this.skillPotion.get_pixelScale = this.get_pixelScale;
         this.skillWeapons = ([] : Array<Skill>);
         if (this.game.hero != null && this.game.hero.weaponsManager.weaponInputs != null) {
@@ -321,7 +324,7 @@ class HUD extends Process {
         this.skillBackpack.setCustomIcon(backpackTile);
         this.skillBackpack.alpha = Main.ME.options.backpackAlpha;
         this.leftFlowB = new h2d.Flow(this.leftFlow);
-        this.leftFlowB.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        this.leftFlowB.verticalAlign = h2d.Flow.FlowAlign.Middle;
         this.tierBar = new TierBar(this.leftFlowB, 18, 14, true);
         this.tierBar.get_pixelScale = this.get_pixelScale;
         if (this.game.hero != null) {
@@ -343,7 +346,7 @@ class HUD extends Process {
     public function initSpeedrunPanel(): Void {
         if (this.speedrunTimer != null) {
             this.speedrunTimer.removeChildren();
-            this.speedrunTimer.set_backgroundTile(null);
+            this.speedrunTimer.backgroundTile = null;
             var speedrunTimer: FlowBox = this.speedrunTimer;
             if (speedrunTimer != null && speedrunTimer.parent != null) {
                 speedrunTimer.parent.removeChild(speedrunTimer);
@@ -352,7 +355,7 @@ class HUD extends Process {
         }
         if (Main.ME.options.speedrunPanel) {
             this.speedrunTimer = FlowBox.createBoxInfo(this.root, 2, 2, 0, 0.85);
-            this.speedrunTimer.set_isVertical(true);
+            this.speedrunTimer.isVertical = true;
         }
         if (!Main.ME.options.speedrunPanel || this.speedrunTimer == null) {
             return;
@@ -366,10 +369,10 @@ class HUD extends Process {
                     var anchoredDeltaT: Null<Float> = this.game.user.userStats.speedrunData.getAnchoredLevelDelta(time.id);
                     var levelTDelta: Null<Float> = this.game.user.userStats.speedrunData.getLevelDelta(time.id);
                     var parentFlow: h2d.Flow = new h2d.Flow(this.speedrunTimer);
-                    parentFlow.set_isVertical(false);
-                    parentFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
-                    parentFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-                    var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                    parentFlow.isVertical = false;
+                    parentFlow.horizontalAlign = h2d.Flow.FlowAlign.Left;
+                    parentFlow.verticalAlign = h2d.Flow.FlowAlign.Middle;
+                    var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
                     var ctlKey4736 = "shp_levelParentFlowWidth";
                     var dataGui: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
                     var get2: Dynamic = dataGui.byId.get(ctlKey4736);
@@ -377,8 +380,8 @@ class HUD extends Process {
                     if (v02 == null) {
                         throw "Castle - GUI : there is no float value for " + ctlKey4736;
                     }
-                    var maxWidth: Null<Int> = parentFlow.set_maxWidth(Std.int(customStageWidth * cast(v02, Float)));
-                    parentFlow.set_minWidth(maxWidth);
+                    var maxWidth: Null<Int> = parentFlow.maxWidth = Std.int(customStageWidth * cast(v02, Float));
+                    parentFlow.minWidth = maxWidth;
                     {
                         var ctlKey5606 = "shp_levelParentFlowVPad";
                         var dataGui2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
@@ -388,16 +391,16 @@ class HUD extends Process {
                             throw "Castle - GUI : there is no float value for " + ctlKey5606;
                         }
                         {
-                            var value = Std.int(this.get_pixelScale() * cast(v03, Float));
-                            parentFlow.set_paddingTop(value);
-                            parentFlow.set_paddingBottom(value);
+                            var value = Std.int(this.pixelScale * cast(v03, Float));
+                            parentFlow.paddingTop = value;
+                            parentFlow.paddingBottom = value;
                         }
                     }
                     var textF1: h2d.Flow = new h2d.Flow(parentFlow);
-                    textF1.set_isVertical(false);
-                    textF1.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
-                    textF1.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-                    var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                    textF1.isVertical = false;
+                    textF1.horizontalAlign = h2d.Flow.FlowAlign.Left;
+                    textF1.verticalAlign = h2d.Flow.FlowAlign.Middle;
+                    var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
                     {
                         var ctlKey7074 = "shp_levelNameWidth";
                         var dataGui3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
@@ -406,8 +409,8 @@ class HUD extends Process {
                         if (v05 == null) {
                             throw "Castle - GUI : there is no float value for " + ctlKey7074;
                         }
-                        var maxWidth2: Null<Int> = textF1.set_maxWidth(Std.int(customStageWidth2 * cast(v05, Float)));
-                        textF1.set_minWidth(maxWidth2);
+                        var maxWidth2: Null<Int> = textF1.maxWidth = Std.int(customStageWidth2 * cast(v05, Float));
+                        textF1.minWidth = maxWidth2;
                         var ctlKey7962 = "shp_levelNameTextSize";
                         var dataGui4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
                         var get5: Dynamic = dataGui4.byId.get(ctlKey7962);
@@ -416,16 +419,16 @@ class HUD extends Process {
                             throw "Castle - GUI : there is no float value for " + ctlKey7962;
                         }
                         var t: Text = new Text(textF1, null, null, cast(v04, Float), null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
-                        t.set_text(Lang.t.get(lvl.name, null) + "\t\t");
+                        t.text = Lang.t.get(lvl.name, null) + "\t\t";
                         var guiColor: Int = (i % 2 == 0 ? Cdb.getGUIColor("shp_levelColorEven") : Cdb.getGUIColor("shp_levelColorOdd"));
-                        t.set_textColor(guiColor);
+                        t.textColor = guiColor;
                     }
                     {
                         var textDelta: h2d.Flow = new h2d.Flow(parentFlow);
-                        textDelta.set_isVertical(false);
-                        textDelta.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
-                        textDelta.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-                        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                        textDelta.isVertical = false;
+                        textDelta.horizontalAlign = h2d.Flow.FlowAlign.Left;
+                        textDelta.verticalAlign = h2d.Flow.FlowAlign.Middle;
+                        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
                         var ctlKey9506 = "shp_levelDeltaTWidth";
                         var dataGui5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
                         var get6: Dynamic = dataGui5.byId.get(ctlKey9506);
@@ -434,8 +437,8 @@ class HUD extends Process {
                             throw "Castle - GUI : there is no float value for " + ctlKey9506;
                         }
                         var value2: Float;
-                        var maxWidth3: Null<Int> = textDelta.set_maxWidth(Std.int(customStageWidth3 * cast(v06, Float)));
-                        textDelta.set_minWidth(maxWidth3);
+                        var maxWidth3: Null<Int> = textDelta.maxWidth = Std.int(customStageWidth3 * cast(v06, Float));
+                        textDelta.minWidth = maxWidth3;
                         var ctlKey10438 = "shp_levelDeltaTTextSize";
                         var dataGui6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
                         var get7: Dynamic = dataGui6.byId.get(ctlKey10438);
@@ -450,22 +453,22 @@ class HUD extends Process {
 
                             var sprTime: String;
                             sprTime = Lang.sprTime(Math.abs(cast(anchoredDeltaT, Float)), true, false);
-                            tTimeDelta.set_text(str + sprTime);
+                            tTimeDelta.text = str + sprTime;
 
                             if (cast(anchoredDeltaT, Float) < 0.0) {
-                                tTimeDelta.set_textColor(Cdb.getGUIColor("shp_goodTimeTextColor"));
+                                tTimeDelta.textColor = Cdb.getGUIColor("shp_goodTimeTextColor");
                             } else {
-                                tTimeDelta.set_textColor(Cdb.getGUIColor("shp_badTimeTextColor"));
+                                tTimeDelta.textColor = Cdb.getGUIColor("shp_badTimeTextColor");
                             }
                         } else {
-                            tTimeDelta.set_text("---");
+                            tTimeDelta.text = "---";
                         }
                     }
                     var textF2: h2d.Flow = new h2d.Flow(parentFlow);
-                    textF2.set_isVertical(false);
-                    textF2.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
-                    textF2.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-                    var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                    textF2.isVertical = false;
+                    textF2.horizontalAlign = h2d.Flow.FlowAlign.Right;
+                    textF2.verticalAlign = h2d.Flow.FlowAlign.Middle;
+                    var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
                     var ctlKey12681 = "shp_levelTimeWidth";
                     var dataGui7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
                     var get8: Dynamic = dataGui7.byId.get(ctlKey12681);
@@ -473,8 +476,8 @@ class HUD extends Process {
                     if (v08 == null) {
                         throw "Castle - GUI : there is no float value for " + ctlKey12681;
                     }
-                    var maxWidth4: Null<Int> = textF2.set_maxWidth(Std.int(customStageWidth4 * cast(v08, Float)));
-                    textF2.set_minWidth(maxWidth4);
+                    var maxWidth4: Null<Int> = textF2.maxWidth = Std.int(customStageWidth4 * cast(v08, Float));
+                    textF2.minWidth = maxWidth4;
                     var ctlKey13569 = "shp_levelTimeTextSize";
                     var dataGui8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.gui;
                     var get9: Dynamic = dataGui8.byId.get(ctlKey13569);
@@ -483,14 +486,14 @@ class HUD extends Process {
                         throw "Castle - GUI : there is no float value for " + ctlKey13569;
                     }
                     var tTime: Text = new Text(textF2, null, null, cast(v09, Float), null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
-                    tTime.set_text(Lang.sprTime(time.t, true, false));
+                    tTime.text = Lang.sprTime(time.t, true, false);
                     if (cast(levelTDelta, Float) < 0.0) {
-                        tTime.set_textColor(Cdb.getGUIColor("shp_bestTimeTextColor"));
+                        tTime.textColor = Cdb.getGUIColor("shp_bestTimeTextColor");
                     } else {
                         if (cast(anchoredDeltaT, Float) < 0.0) {
-                            tTime.set_textColor(Cdb.getGUIColor("shp_goodTimeTextColor"));
+                            tTime.textColor = Cdb.getGUIColor("shp_goodTimeTextColor");
                         } else {
-                            tTime.set_textColor(Cdb.getGUIColor("shp_badTimeTextColor"));
+                            tTime.textColor = Cdb.getGUIColor("shp_badTimeTextColor");
                         }
                     }
                     this.speedrunTimer.reflow();
@@ -501,20 +504,20 @@ class HUD extends Process {
                 }
             }
             var timeFlowP: h2d.Flow = new h2d.Flow(this.speedrunTimer);
-            timeFlowP.set_isVertical(false);
-            timeFlowP.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-            timeFlowP.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
+            timeFlowP.isVertical = false;
+            timeFlowP.verticalAlign = h2d.Flow.FlowAlign.Middle;
+            timeFlowP.horizontalAlign = h2d.Flow.FlowAlign.Right;
             if (i > 0) {
-                var customStageWidth5: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                timeFlowP.set_minWidth(timeFlowP.set_maxWidth(Std.int(customStageWidth5 * 0.17)));
-                timeFlowP.set_paddingTop(Std.int(this.get_pixelScale() * 2.0));
+                var customStageWidth5: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                timeFlowP.minWidth = timeFlowP.maxWidth = Std.int(customStageWidth5 * 0.17);
+                timeFlowP.paddingTop = Std.int(this.pixelScale * 2.0);
             } else {
-                var customStageWidth6: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                timeFlowP.set_minWidth(Std.int(customStageWidth6 * 0.09));
+                var customStageWidth6: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+                timeFlowP.minWidth = Std.int(customStageWidth6 * 0.09);
             }
             this.speedrunLastTime = new Text(timeFlowP, true, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
-            this.speedrunLastTime.set_textAlign(h2d.Text.Align.Right);
-            this.speedrunLastTime.set_textColor(Cdb.getGUIColor("shp_timeTextColor"));
+            this.speedrunLastTime.textAlign = h2d.Text.Align.Right;
+            this.speedrunLastTime.textColor = Cdb.getGUIColor("shp_timeTextColor");
         }
     }
 
@@ -639,33 +642,33 @@ class HUD extends Process {
         this.tw.completeAll();
         this.isHidden = false;
         if (cast(instant, Bool)) {
-            this.alpha = this.get_maxAlpha();
+            this.alpha = this.maxAlpha;
         } else {
-            this.tw.createMs(this.alpha, this.get_maxAlpha(), TType.TEaseIn, 250.0);
+            this.tw.createMs(this.alpha, this.maxAlpha, TType.TEaseIn, 250.0);
         }
     }
 
     public function showRight(instant: Null<Bool> = false): Void {
         this.tw.completeAll();
-        this.tw.createS(this.rightFlow.alpha, this.get_maxAlpha(), TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25));
+        this.tw.createS(this.rightFlow.alpha, this.maxAlpha, TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25));
 
-        this.tw.createS(this.topRightFlow.alpha, this.get_maxAlpha(), TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25));
+        this.tw.createS(this.topRightFlow.alpha, this.maxAlpha, TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25));
     }
 
     public function showRightAndPerks(instant: Null<Bool> = false): Void {
         this.tw.completeAll();
         if (cast(instant, Bool)) {
-            this.rightFlow.alpha = this.get_maxAlpha();
-            this.topRightFlow.alpha = this.get_maxAlpha();
-            this.perkStock.alpha = this.get_maxAlpha();
+            this.rightFlow.alpha = this.maxAlpha;
+            this.topRightFlow.alpha = this.maxAlpha;
+            this.perkStock.alpha = this.maxAlpha;
         } else {
-            this.tw.createMs(this.perkStock.alpha, this.get_maxAlpha(), TType.TEaseIn, 250.0);
+            this.tw.createMs(this.perkStock.alpha, this.maxAlpha, TType.TEaseIn, 250.0);
 
-            this.tw.createMs(this.rightFlow.alpha, this.get_maxAlpha(), TType.TEaseIn, 250.0);
+            this.tw.createMs(this.rightFlow.alpha, this.maxAlpha, TType.TEaseIn, 250.0);
 
-            this.tw.createMs(this.topRightFlow.alpha, this.get_maxAlpha(), TType.TEaseIn, 250.0);
+            this.tw.createMs(this.topRightFlow.alpha, this.maxAlpha, TType.TEaseIn, 250.0);
 
-            this.tw.createMs(this.aspectStock.alpha, this.get_maxAlpha(), TType.TEaseIn, 250.0);
+            this.tw.createMs(this.aspectStock.alpha, this.maxAlpha, TType.TEaseIn, 250.0);
         }
     }
 
@@ -674,11 +677,11 @@ class HUD extends Process {
     }
 
     public function showBossBar(): Void {
-        this.bossLifebar.set_visible(true);
+        this.bossLifebar.visible = true;
         if (!this.game.hero.inventory.hasItem("P_U28_PerkGoldShield")) {
-            this.rightFlowL.set_visible(false);
+            this.rightFlowL.visible = false;
         }
-        this.minimapCont.set_visible(false);
+        this.minimapCont.visible = false;
     }
 
     public function initBossBar(e: en.Mob, _additionnalBoss: Array<en.Mob>): Void {
@@ -720,9 +723,9 @@ class HUD extends Process {
         }
         this.currentBoss = null;
         this.additionnalBoss = null;
-        this.bossLifebar.set_visible(false);
+        this.bossLifebar.visible = false;
         this.onResize();
-        this.rightFlowL.set_visible(this.minimapCont.set_visible(true));
+        this.rightFlowL.visible = this.minimapCont.visible = true;
         this.game.voteWinMan.onResize();
     }
 
@@ -819,26 +822,26 @@ class HUD extends Process {
     }
 
     public function setGoldComboVisibility(value: Bool = true): Void {
-        this.goldCombo.set_visible(value);
+        this.goldCombo.visible = value;
     }
 
     public function setDebtCountVisibility(value: Bool = true): Void {
-        this.debtCount.set_visible(value);
+        this.debtCount.visible = value;
     }
 
     public function updateLifeSize(overrideMaxLife: Null<Float>): Void {
-        var b: Int = this.leftFlowT.get_outerWidth();
+        var b: Int = this.leftFlowT.outerWidth;
         var tierBar: TierBar = this.tierBar;
-        var startX: Int = Std.int(Math.round(tierBar.widAsk * tierBar.get_pixelScale()) * 3 + Std.int(2.0 * tierBar.get_pixelScale()) * 2) + this.leftFlowB.getProperties(this.heroLifeBar).offsetX;
+        var startX: Int = Std.int(Math.round(tierBar.widAsk * tierBar.pixelScale) * 3 + Std.int(2.0 * tierBar.pixelScale) * 2) + this.leftFlowB.getProperties(this.heroLifeBar).offsetX;
         var widDiv: Float = 1.0;
         if (Main.ME.options.hudSize > 1.0) {
             widDiv = 1.0 + (Main.ME.options.hudSize - 1.0) * 2.0;
         }
-        var minWid: Int = Math.round(Std.int(this.get_pixelScale() * 217.0) - startX);
-        var maxWid: Int = Math.round(Std.int(this.get_pixelScale() * 350.0) / widDiv);
+        var minWid: Int = Math.round(Std.int(this.pixelScale * 217.0) - startX);
+        var maxWid: Int = Math.round(Std.int(this.pixelScale * 350.0) / widDiv);
         var maxLife = overrideMaxLife == null ? Const.scaleHeroLifeToTier(100.0, this.game.hero.inventory, this.tierBar.brutalityTier.value, this.tierBar.tacticTier.value, this.tierBar.survivalTier.value) / 100.0 : overrideMaxLife;
         var lq: Float = Math.log(cast(maxLife, Float)) / Math.log(10.0 + cast(maxLife, Float));
-        this.heroLifeBar.setSize(Math.round(((maxWid : Float) - (minWid : Float)) * lq + (minWid : Float)), Std.int(this.get_pixelScale() * 14.0));
+        this.heroLifeBar.setSize(Math.round(((maxWid : Float) - (minWid : Float)) * lq + (minWid : Float)), Std.int(this.pixelScale * 14.0));
     }
 
     public function updateSkillBgs(): Void {
@@ -984,7 +987,7 @@ class HUD extends Process {
             }
         }
         var healBB: tool.mainSkills.blackboards.HealBlackBoard = (cast hero.mainSkillsManager.getBlackBoard(tool.mainSkills.blackboards.HealBlackBoard) : tool.mainSkills.blackboards.HealBlackBoard);
-        this.setHealings(healBB.healings, healBB.get_maxHealings());
+        this.setHealings(healBB.healings, healBB.maxHealings);
         this.moneyCount.setValue(this.game.data.money, false);
         var heroGoldCombo: Int = hero.goldCombo;
         if (heroGoldCombo > 0) {
@@ -1224,10 +1227,10 @@ class HUD extends Process {
                 } else {
                     hasPerkCooldownFor = false;
                 }
-                createItemIcon.alpha = hasPerkCooldownFor ? 0.25 : this.get_maxAlpha();
+                createItemIcon.alpha = hasPerkCooldownFor ? 0.25 : this.maxAlpha;
             }
         }
-        this.perkStock.set_minWidth(this.perkStock.set_minHeight(this.game.hero.inventory.hasPerk() ? 24 : 0));
+        this.perkStock.minWidth = this.perkStock.minHeight = this.game.hero.inventory.hasPerk() ? 24 : 0;
         this.updateLifeSize(null);
         this.onResize();
         this.aspectStock.removeChildren();
@@ -1306,7 +1309,7 @@ class HUD extends Process {
 
     public function setBossCells(): Void {
         this.bossCellCount.setValue(this.game.user.br_numActivated());
-        this.bossCellBG.set_visible(this.bossCellCount.set_visible(this.game.user.br_hasAnyActivated()));
+        this.bossCellBG.visible = this.bossCellCount.visible = this.game.user.br_hasAnyActivated();
     }
 
     public function updateInfection(v: Float, max: Float, tierCount: Int): Void {
@@ -1470,7 +1473,7 @@ class HUD extends Process {
         if (targetSkill != null) {
             targetBounds = target.getBounds(null, null);
             var iconSize: Int = Skill.ICON_SIZE;
-            var pixelScale: Float = targetSkill.get_pixelScale();
+            var pixelScale: Float = targetSkill.pixelScale;
             pixelScale *= iconSize;
             size = Std.int(pixelScale);
             ptTo = Main.ME.localToGlobal(target, (targetBounds.xMax - targetBounds.xMin) * 0.5, (targetBounds.yMax - targetBounds.yMin) * 0.5);
@@ -1751,10 +1754,10 @@ class HUD extends Process {
                                     && this.game.hero != null
                                     && !this.game.hero.destroyed
                                     && this.game.hero.hasPerkCooldownFor(null, inventoryItem2.getKindId());
-                                createItemIcon.alpha = hasPerkCooldownFor ? 0.25 : this.get_maxAlpha();
+                                createItemIcon.alpha = hasPerkCooldownFor ? 0.25 : this.maxAlpha;
                             }
                         }
-                        this.perkStock.set_minWidth(this.perkStock.set_minHeight(this.game.hero.inventory.hasPerk() ? 24 : 0));
+                        this.perkStock.minWidth = this.perkStock.minHeight = this.game.hero.inventory.hasPerk() ? 24 : 0;
                         this.updateLifeSize(null);
                         this.onResize();
                     case Aspect(_):
@@ -1785,11 +1788,11 @@ class HUD extends Process {
     public function toggleVisibilityLeftUI(b: Bool): Void {
         if (b && !this.leftUIIsSemiHidden) {
             this.leftUIIsSemiHidden = b;
-            this.tw.createMs(this.leftFlow.alpha, this.get_maxAlpha() / 3.0, 200.0);
+            this.tw.createMs(this.leftFlow.alpha, this.maxAlpha / 3.0, 200.0);
         } else {
             if (!b && this.leftUIIsSemiHidden) {
                 this.leftUIIsSemiHidden = b;
-                this.tw.createMs(this.leftFlow.alpha, this.get_maxAlpha(), 200.0);
+                this.tw.createMs(this.leftFlow.alpha, this.maxAlpha, 200.0);
             }
         }
     }
@@ -1797,13 +1800,13 @@ class HUD extends Process {
     public function toggleVisibilityRightUI(b: Bool): Void {
         if (b && !this.rightUIIsSemiHidden) {
             this.rightUIIsSemiHidden = b;
-            this.tw.createMs(this.rightFlow.alpha, this.get_maxAlpha() / 3.0, 200.0);
-            this.tw.createMs(this.topRightFlow.alpha, this.get_maxAlpha() / 3.0, 200.0);
+            this.tw.createMs(this.rightFlow.alpha, this.maxAlpha / 3.0, 200.0);
+            this.tw.createMs(this.topRightFlow.alpha, this.maxAlpha / 3.0, 200.0);
         } else {
             if (!b && this.rightUIIsSemiHidden) {
                 this.rightUIIsSemiHidden = b;
-                this.tw.createMs(this.rightFlow.alpha, this.get_maxAlpha(), 200.0);
-                this.tw.createMs(this.topRightFlow.alpha, this.get_maxAlpha(), 200.0);
+                this.tw.createMs(this.rightFlow.alpha, this.maxAlpha, 200.0);
+                this.tw.createMs(this.topRightFlow.alpha, this.maxAlpha, 200.0);
             }
         }
     }
@@ -1824,28 +1827,28 @@ class HUD extends Process {
             o.y = y;
         }
         super.onResize();
-        var wid: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var hei: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var wid: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var hei: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var hmargin: Int = Math.ceil(wid * 0.025);
         var vmargin: Int = Math.ceil(hei * 0.025);
-        this.leftFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 8.0));
+        this.leftFlow.verticalSpacing = Std.int(this.pixelScale * 8.0);
         this.skillPotion.onResize();
         var skill: Skill;
         for (skill2 in this.skills) {
             skill = skill2;
             skill.onResize();
         }
-        this.leftFlowT.set_horizontalSpacing(Std.int(this.get_pixelScale() * 2.0));
+        this.leftFlowT.horizontalSpacing = Std.int(this.pixelScale * 2.0);
         if (this.skillWeapons.length > 0) {
-            setPaddingLeft(this.leftFlowT, this.skillWeapons[0], Std.int(this.get_pixelScale() * 5.0));
+            setPaddingLeft(this.leftFlowT, this.skillWeapons[0], Std.int(this.pixelScale * 5.0));
         }
         if (this.skillPowers.length > 0) {
             var skillPowers: Array<Skill> = cast this.skillPowers;
             var skillPower: Skill = skillPowers[skillPowers.length - 1];
-            var paddingLeft: Int = Std.int(this.get_pixelScale() * 5.0);
+            var paddingLeft: Int = Std.int(this.pixelScale * 5.0);
             this.leftFlowT.getProperties(skillPower).paddingLeft = paddingLeft;
         }
-        var paddingLeft2: Int = Std.int(this.get_pixelScale() * 5.0);
+        var paddingLeft2: Int = Std.int(this.pixelScale * 5.0);
         this.leftFlowT.getProperties(this.skillBackpack).paddingLeft = paddingLeft2;
         this.skillPotion.onResize();
         for (s in this.skills) {
@@ -1854,10 +1857,10 @@ class HUD extends Process {
         this.leftFlowT.reflow();
         this.tierBar.onResize();
         this.updateLifeSize(null);
-        this.skillPotion.set_visible(this.game.hero != null && (cast this.game.hero.mainSkillsManager.getEnabledMainSkill(tool.mainSkills.Heal) : tool.mainSkills.Heal) != null);
-        this.tierBar.set_visible(this.game.hero != null && !Std.is(this.game.hero, en.hero.Richter));
+        this.skillPotion.visible = this.game.hero != null && (cast this.game.hero.mainSkillsManager.getEnabledMainSkill(tool.mainSkills.Heal) : tool.mainSkills.Heal) != null;
+        this.tierBar.visible = this.game.hero != null && !Std.is(this.game.hero, en.hero.Richter);
         this.heartCounter.onResize();
-        this.heartCounter.set_visible(this.game.hero != null && Std.is(this.game.hero, en.hero.Richter));
+        this.heartCounter.visible = this.game.hero != null && Std.is(this.game.hero, en.hero.Richter);
         if (!this.heartCounter.visible) {
             for (skill in this.skills) {
                 skill.disableHearts();
@@ -1869,25 +1872,25 @@ class HUD extends Process {
         }
         this.bossCellCount.get_pixelScale = this.get_pixelScale;
         this.bossCellCount.onResize();
-        this.aboveMapFlow.set_minWidth(this.aboveMapFlow.set_maxWidth(this.minimap != null ? this.minimap.get_outerWid() : 0));
+        this.aboveMapFlow.minWidth = this.aboveMapFlow.maxWidth = this.minimap != null ? this.minimap.outerWid : 0;
         this.bossCellBG.get_pixelScale = this.get_pixelScale;
         var bossCellBG4: UIBox = this.bossCellBG;
         var bossCellCount3: Count = this.bossCellCount;
         var value: Float = bossCellCount3.widTile * bossCellCount3.icon.scaleX;
         var text2: Text = bossCellCount3.text;
-        var n: Int = Std.int(value + Std.int(text2.get_textWidth() * text2.scaleX) + Std.int(3.0 * bossCellCount3.get_pixelScale()));
+        var n: Int = Std.int(value + Std.int(text2.textWidth * text2.scaleX) + Std.int(3.0 * bossCellCount3.pixelScale));
         var bossCellCount2: Count = this.bossCellCount;
         var value2: Float = bossCellCount2.icon.tile.height * bossCellCount2.icon.scaleY;
         var text3: Text = bossCellCount2.text;
-        var value3: Float = Std.int(text3.get_textHeight() * text3.scaleY);
+        var value3: Float = Std.int(text3.textHeight * text3.scaleY);
         var value4: Float = (value3 < value2 ? value2 : value3);
         bossCellBG4.onResize(n, Std.int(value4));
         var bossCellBG2: UIBox = this.bossCellBG;
-        var paddingRight: Int = Std.int(bossCellBG2.padH * bossCellBG2.get_pixelScale());
+        var paddingRight: Int = Std.int(bossCellBG2.padH * bossCellBG2.pixelScale);
         this.aboveMapFlow.getProperties(this.bossCellCount).paddingRight = paddingRight;
-        this.aboveMapFlow.set_minHeight({ var bossCellBG3: UIBox = this.bossCellBG; bossCellBG3.hei + Std.int(bossCellBG3.padV * bossCellBG3.get_pixelScale()) * 2; });
+        this.aboveMapFlow.minHeight = { var bossCellBG3: UIBox = this.bossCellBG; bossCellBG3.hei + Std.int(bossCellBG3.padV * bossCellBG3.pixelScale) * 2; };
         this.gameTime.get_pixelScale = this.get_pixelScale;
-        this.gameTime.set_textAlign(this.bossCellCount.visible ? h2d.Text.Align.Center : h2d.Text.Align.Right);
+        this.gameTime.textAlign = this.bossCellCount.visible ? h2d.Text.Align.Center : h2d.Text.Align.Right;
         var gameTime: Text = this.gameTime;
         var aboveMapFlowMinWidth: Null<Int> = this.aboveMapFlow.minWidth;
         var n2: Int;
@@ -1895,92 +1898,92 @@ class HUD extends Process {
             var bossCellCount4: Count = this.bossCellCount;
             var value5: Float = bossCellCount4.widTile * bossCellCount4.icon.scaleX;
             var text4: Text = bossCellCount4.text;
-            n2 = Std.int(value5 + Std.int(text4.get_textWidth() * text4.scaleX) + Std.int(3.0 * bossCellCount4.get_pixelScale()));
+            n2 = Std.int(value5 + Std.int(text4.textWidth * text4.scaleX) + Std.int(3.0 * bossCellCount4.pixelScale));
         } else {
             n2 = 0;
         }
         var timeWidth: Float = cast(aboveMapFlowMinWidth, Int) - n2;
         gameTime.maxWidthWanted = timeWidth;
         gameTime.onResize();
-        this.gameTime.set_visible(this.minimap != null);
+        this.gameTime.visible = this.minimap != null;
         this.aboveMapFlow.getProperties(this.bossCellCount).horizontalAlign = null;
         this.aboveMapFlow.getProperties(this.gameTime).horizontalAlign = null;
         this.aboveMapFlow.getProperties((this.bossCellCount.visible ? this.bossCellCount : this.gameTime : h2d.Object)).horizontalAlign = h2d.Flow.FlowAlign.Right;
         this.aboveMapFlow.reflow();
         this.curSeed.get_pixelScale = this.get_pixelScale;
-        this.curSeed.set_visible(this.shouldDisplaySeed());
+        this.curSeed.visible = this.shouldDisplaySeed();
         if (this.minimap != null) {
             var curSeed: Text = this.curSeed;
-            var seedWidth: Float = this.minimap.get_outerWid();
+            var seedWidth: Float = this.minimap.outerWid;
             curSeed.maxWidthWanted = seedWidth;
             curSeed.onResize();
         }
         if (this.bossCellCount.visible) {
-            var pixelScale: Int = Std.int(this.get_pixelScale());
+            var pixelScale: Int = Std.int(this.pixelScale);
             this.rightFlowR.getProperties(this.curSeed).paddingBottom = pixelScale;
         }
         this.moneyCount.get_pixelScale = this.get_pixelScale;
         this.moneyCount.onResize();
-        this.moneyCount.set_visible(this.game.hero != null && !Std.is(this.game.hero, en.hero.Richter));
+        this.moneyCount.visible = this.game.hero != null && !Std.is(this.game.hero, en.hero.Richter);
         this.debtCount.get_pixelScale = this.get_pixelScale;
         this.debtCount.onResize();
         this.cellsCount.get_pixelScale = this.get_pixelScale;
         this.cellsCount.onResize();
         this.killCount.get_pixelScale = this.get_pixelScale;
         this.killCount.onResize();
-        this.killCount.set_visible(!this.game.isScoring() && Main.ME.options.showKillCount);
+        this.killCount.visible = !this.game.isScoring() && Main.ME.options.showKillCount;
         var keyStock: h2d.Flow = this.keyStock;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         keyStock.scaleX = pixelScale2;
         keyStock.scaleY = pixelScale2;
         var perkStock: h2d.Flow = this.perkStock;
-        var pixelScale3: Float = this.get_pixelScale();
+        var pixelScale3: Float = this.pixelScale;
         perkStock.scaleX = pixelScale3;
         perkStock.scaleY = pixelScale3;
         var aspectStock: h2d.Flow = this.aspectStock;
-        var pixelScale4: Float = this.get_pixelScale();
+        var pixelScale4: Float = this.pixelScale;
         aspectStock.scaleX = pixelScale4;
         aspectStock.scaleY = pixelScale4;
         var bmpMod: h2d.Bitmap = this.bmpMod;
-        var pixelScale5: Float = this.get_pixelScale();
+        var pixelScale5: Float = this.pixelScale;
         bmpMod.scaleX = pixelScale5;
         bmpMod.scaleY = pixelScale5;
         var bmpCG2: h2d.Bitmap = this.bmpCG;
-        var pixelScale6: Float = this.get_pixelScale();
+        var pixelScale6: Float = this.pixelScale;
         bmpCG2.scaleX = pixelScale6;
         bmpCG2.scaleY = pixelScale6;
         var bmpSM2: h2d.Bitmap = this.bmpSM;
-        var pixelScale7: Float = this.get_pixelScale();
+        var pixelScale7: Float = this.pixelScale;
         bmpSM2.scaleX = pixelScale7;
         bmpSM2.scaleY = pixelScale7;
-        this.rightFlowR.set_verticalSpacing(Std.int(this.get_pixelScale() * 4.0));
-        this.rightFlowL.set_verticalSpacing(Std.int(this.get_pixelScale() * 4.0));
+        this.rightFlowR.verticalSpacing = Std.int(this.pixelScale * 4.0);
+        this.rightFlowL.verticalSpacing = Std.int(this.pixelScale * 4.0);
         this.rightFlowL.reflow();
         this.rightFlowR.reflow();
-        this.topRightFlowT.set_minWidth(this.topRightFlowT.set_maxWidth(Std.int(wid / 3)));
-        this.topRightFlowT.set_minHeight(this.topRightFlowT.set_maxHeight(Std.int(hei / 3)));
+        this.topRightFlowT.minWidth = this.topRightFlowT.maxWidth = Std.int(wid / 3);
+        this.topRightFlowT.minHeight = this.topRightFlowT.maxHeight = Std.int(hei / 3);
         this.topRightFlowT.reflow();
         if (this.comboCount != null) {
             this.comboCount.onResize();
         }
         this.leftFlow.reflow();
-        setPos(this.leftFlow, hmargin, hei - vmargin - this.leftFlow.get_outerHeight());
+        setPos(this.leftFlow, hmargin, hei - vmargin - this.leftFlow.outerHeight);
         if (this.speedrunTimer != null) {
             this.initSpeedrunPanel();
             var speedrunTimer: FlowBox = this.speedrunTimer;
             speedrunTimer.x = hmargin;
             speedrunTimer.y = vmargin;
         }
-        this.rightFlow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 4.0));
-        this.rightFlow.set_minWidth(this.rightFlow.set_maxWidth(wid - hmargin * 2));
-        this.rightFlow.set_minHeight(this.rightFlow.set_maxHeight(hei - vmargin * 2));
+        this.rightFlow.horizontalSpacing = Std.int(this.pixelScale * 4.0);
+        this.rightFlow.minWidth = this.rightFlow.maxWidth = wid - hmargin * 2;
+        this.rightFlow.minHeight = this.rightFlow.maxHeight = hei - vmargin * 2;
         this.rightFlow.reflow();
         var rightFlow: h2d.Flow = this.rightFlow;
         rightFlow.x = hmargin;
         rightFlow.y = vmargin;
-        this.topRightFlow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 4.0));
-        this.topRightFlow.set_minWidth(this.topRightFlow.set_maxWidth(wid - hmargin * 2));
-        this.topRightFlow.set_minHeight(this.topRightFlow.set_maxHeight(hei - vmargin * 2));
+        this.topRightFlow.horizontalSpacing = Std.int(this.pixelScale * 4.0);
+        this.topRightFlow.minWidth = this.topRightFlow.maxWidth = wid - hmargin * 2;
+        this.topRightFlow.minHeight = this.topRightFlow.maxHeight = hei - vmargin * 2;
         this.topRightFlow.reflow();
         var topRightFlow: h2d.Flow = this.topRightFlow;
         topRightFlow.x = hmargin;
@@ -1995,7 +1998,7 @@ class HUD extends Process {
         if (this.scoringInfo != null) {
             var bossLifebar4: LifeBar = this.bossLifebar;
             var oldStateOuterWid: Float = bossLifebar4.oldState.outerWid;
-            x2 = wid - Std.int((bossLifebar4.curState.outerWid - oldStateOuterWid) * bossLifebar4.stateFade + oldStateOuterWid) - Std.int(this.get_pixelScale() * 25.0);
+            x2 = wid - Std.int((bossLifebar4.curState.outerWid - oldStateOuterWid) * bossLifebar4.stateFade + oldStateOuterWid) - Std.int(this.pixelScale * 25.0);
         } else {
             var bossLifebar5: LifeBar = this.bossLifebar;
             var oldStateOuterWid2: Float = bossLifebar5.oldState.outerWid;
@@ -2006,13 +2009,13 @@ class HUD extends Process {
         this.updateSkillBgs();
         if (this.skillWeapons.length > 1 && this.customWeaponsFg != null) {
             var weaponPos: h2d.col.Point = Main.ME.localToGlobal(this.skillWeapons[0]);
-            var posX: Float = weaponPos.x - Std.int(this.get_pixelScale() * 8.75);
-            var posY: Float = weaponPos.y - Std.int(this.get_pixelScale() * 11.25);
+            var posX: Float = weaponPos.x - Std.int(this.pixelScale * 8.75);
+            var posY: Float = weaponPos.y - Std.int(this.pixelScale * 11.25);
             var customWeaponsFg2: h2d.Bitmap = this.customWeaponsFg;
             customWeaponsFg2.x = posX;
             customWeaponsFg2.y = posY;
             var customWeaponsFg3: h2d.Bitmap = this.customWeaponsFg;
-            var pixelScale8: Float = this.get_pixelScale();
+            var pixelScale8: Float = this.pixelScale;
             customWeaponsFg3.scaleX = pixelScale8;
             customWeaponsFg3.scaleY = pixelScale8;
         }
@@ -2073,7 +2076,7 @@ class HUD extends Process {
         }
         this.heroLifeBar.lowLife = (this.game != null && this.game.hero != null && this.game.hero.getLifeRatio() <= 0.33);
         this.heroLifeBar.postUpdate();
-        this.curSeed.set_visible(this.shouldDisplaySeed());
+        this.curSeed.visible = this.shouldDisplaySeed();
         if (this.gameTime.visible) {
             var cd2: Cooldown = this.cd;
             var value2: Float = 0.33 * this.cd.baseFps;
@@ -2085,27 +2088,27 @@ class HUD extends Process {
                 flag = false;
             }
             if (!flag) {
-                this.gameTime.set_textColor((this.game.isGameTimeRunning() ? 5460819 : 8228778));
+                this.gameTime.textColor = (this.game.isGameTimeRunning() ? 5460819 : 8228778);
                 var gameTime: Text;
                 gameTime = this.gameTime;
-                gameTime.set_text(((!this.game.isGameTimeRunning() ? "[" + Lang.t._("Pause") + "]\n" : "")) + Lang.ftime(this.game.data.gameTimeS, false, false));
+                gameTime.text = ((!this.game.isGameTimeRunning() ? "[" + Lang.t._("Pause") + "]\n" : "")) + Lang.ftime(this.game.data.gameTimeS, false, false);
                 if (this.bossCellBG != null) {
                     var bossCellBG4: UIBox = this.bossCellBG;
-                    var outerWidth: Int = this.aboveMapFlow.get_outerWidth();
+                    var outerWidth: Int = this.aboveMapFlow.outerWidth;
                     var bossCellBG2: UIBox = this.bossCellBG;
-                    var x: Float = outerWidth - (bossCellBG2.wid + Std.int(bossCellBG2.padH * bossCellBG2.get_pixelScale()) * 2);
+                    var x: Float = outerWidth - (bossCellBG2.wid + Std.int(bossCellBG2.padH * bossCellBG2.pixelScale) * 2);
                     var bossCellCountY: Float = this.bossCellCount.y;
                     var bossCellBG3: UIBox = this.bossCellBG;
-                    var y: Float = bossCellCountY - Std.int(bossCellBG3.padV * bossCellBG3.get_pixelScale());
+                    var y: Float = bossCellCountY - Std.int(bossCellBG3.padV * bossCellBG3.pixelScale);
                     bossCellBG4.x = x;
                     bossCellBG4.y = y;
                 }
             }
         }
-        this.skillBackpack.set_visible(this.game != null && this.game.hero != null && this.game.hero.inventory != null && this.game.hero.inventory.hasBackpackSlot());
-        this.bmpMod.set_visible(Main.ME.user != null && Main.ME.user.activeMods != null && Main.ME.user.activeMods.length > 0);
-        this.bmpCG.set_visible(this.game != null && this.game.data.cgData != null);
-        this.bmpSM.set_visible(this.game != null && Main.ME.options.speedrunMode);
+        this.skillBackpack.visible = this.game != null && this.game.hero != null && this.game.hero.inventory != null && this.game.hero.inventory.hasBackpackSlot();
+        this.bmpMod.visible = Main.ME.user != null && Main.ME.user.activeMods != null && Main.ME.user.activeMods.length > 0;
+        this.bmpCG.visible = this.game != null && this.game.data.cgData != null;
+        this.bmpSM.visible = this.game != null && Main.ME.options.speedrunMode;
         var flag2: Bool;
         if (this.curSeed.visible) {
             var cd3: Cooldown = this.cd;
@@ -2118,8 +2121,8 @@ class HUD extends Process {
                 flag3 = false;
             }
             if (!flag3 && this.game.curLevel != null) {
-                this.curSeed.set_textColor(4540523);
-                this.curSeed.set_text(Lang.t._("Seed : ::seed::",{ seed: StringTools.lpad(Std.string(this.game.data.gameSeed), "0", 6) }));
+                this.curSeed.textColor = 4540523;
+                this.curSeed.text = Lang.t._("Seed : ::seed::",{ seed: StringTools.lpad(Std.string(this.game.data.gameSeed), "0", 6) });
                 var curSeed: Text;
                 curSeed = this.curSeed;
                 var text: String;
@@ -2155,7 +2158,7 @@ class HUD extends Process {
                 } else {
                     str2 = "";
                 }
-                curSeed.set_text(text + ("\n" + GitVersion.SHORT_HASH + " - " + (str + str2)));
+                curSeed.text = text + ("\n" + GitVersion.SHORT_HASH + " - " + (str + str2));
             }
         }
         if (this.game != null && this.game.hero != null && this.game.hero._level != null) {
@@ -2163,17 +2166,17 @@ class HUD extends Process {
             tmpPoint2.x = 0.0;
             tmpPoint2.y = 0.0;
             var pmin: h2d.col.Point = this.leftFlowT.localToGlobal(this.tmpPoint);
-            this.toggleVisibilityLeftUI(this.game.hero.get_globalSprX() < pmin.x + this.leftFlowT.get_outerWidth() && this.game.hero.get_globalSprY() > pmin.y);
+            this.toggleVisibilityLeftUI(this.game.hero.globalSprX < pmin.x + this.leftFlowT.outerWidth && this.game.hero.globalSprY > pmin.y);
             if (this.minimap != null && !this.minimap.destroyed && !this.minimap.isFullscreen) {
                 var tmpPoint3: h2d.col.Point = this.tmpPoint;
                 tmpPoint3.x = 0.0;
                 tmpPoint3.y = 0.0;
                 pmin = this.minimapCont.localToGlobal(this.tmpPoint);
-                this.toggleVisibilityRightUI(this.game.hero.get_globalSprX() > pmin.x && this.game.hero.get_globalSprY() > pmin.y);
+                this.toggleVisibilityRightUI(this.game.hero.globalSprX > pmin.x && this.game.hero.globalSprY > pmin.y);
             }
             if (this.speedrunLastTime != null) {
                 var timeT: String = Lang.sprTime(this.game.data.gameTimeS, true);
-                this.speedrunLastTime.set_text(timeT);
+                this.speedrunLastTime.text = timeT;
             }
         }
         var processes: Array<Pkg_libs_Process> = ([] : Array<Pkg_libs_Process>);
@@ -2206,6 +2209,6 @@ class HUD extends Process {
     }
 
     public override dynamic function get_pixelScale(): Float {
-        return Main.ME.pixelScale * this.get_hudSize();
+        return Main.ME.pixelScale * this.hudSize;
     }
 }

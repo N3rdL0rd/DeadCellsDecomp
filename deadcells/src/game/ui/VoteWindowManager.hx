@@ -58,16 +58,16 @@ class VoteWindowManager extends Process {
                 var n: Int;
                 if (Main.ME.options.twitchUIIsOnRight) {
                     var tw2: Tweenie = this.tw;
-                    var customStageWidth: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width();
-                    var customStageWidth2: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width();
+                    var customStageWidth: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width;
+                    var customStageWidth2: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width;
                     var windowBox: UIBox = v.window.box;
-                    n = customStageWidth2 - (windowBox.wid + Std.int(windowBox.padH * windowBox.get_pixelScale()) * 2) - Std.int(this.get_pixelScale());
+                    n = customStageWidth2 - (windowBox.wid + Std.int(windowBox.padH * windowBox.pixelScale) * 2) - Std.int(this.pixelScale);
                     tw2.createS(v.window.x, (customStageWidth : Float)>n, TType.TElasticEnd, v.cd.getF("isArriving") / v.cd.baseFps);
                 } else {
                     var tw3: Tweenie = this.tw;
                     var windowBox2: UIBox = v.window.box;
-                    var n2: Int = windowBox2.wid + Std.int(windowBox2.padH * windowBox2.get_pixelScale()) * 2;
-                    var pixelScale: Int = Std.int(this.get_pixelScale());
+                    var n2: Int = windowBox2.wid + Std.int(windowBox2.padH * windowBox2.pixelScale) * 2;
+                    var pixelScale: Int = Std.int(this.pixelScale);
                     tw3.createS(v.window.x, (-n2 : Float)>pixelScale, TType.TElasticEnd, v.cd.getF("isArriving") / v.cd.baseFps);
                 }
                 var vWindow2: FlowBox = v.window;
@@ -77,11 +77,11 @@ class VoteWindowManager extends Process {
                     var vWindow3: FlowBox = v.window;
                     var pixelScale2: Float;
                     if (Main.ME.options.twitchUIIsOnRight) {
-                        var customStageWidth3: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width();
+                        var customStageWidth3: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width;
                         var windowBox3: UIBox = v.window.box;
-                        pixelScale2 = customStageWidth3 - (windowBox3.wid + Std.int(windowBox3.padH * windowBox3.get_pixelScale()) * 2) - Std.int(this.get_pixelScale());
+                        pixelScale2 = customStageWidth3 - (windowBox3.wid + Std.int(windowBox3.padH * windowBox3.pixelScale) * 2) - Std.int(this.pixelScale);
                     } else {
-                        pixelScale2 = Std.int(this.get_pixelScale());
+                        pixelScale2 = Std.int(this.pixelScale);
                     }
                     vWindow3.x = pixelScale2;
                     this.tw.createMs(v.window.y, Std.int(y), TType.TEaseIn, 200.0);
@@ -90,7 +90,7 @@ class VoteWindowManager extends Process {
                     vWindow4.y = Std.int(y);
                 }
             }
-            y += v.window.get_outerHeight() + Std.int(this.get_pixelScale());
+            y += v.window.outerHeight + Std.int(this.pixelScale);
         }
     }
 }
@@ -107,9 +107,9 @@ class VoteWindowManager extends Process {
         if (alreadyInBossCombat) {
             var hudBossLifebar: Pkg_libs_Cooldown_LifeBar = game.hud.bossLifebar;
             var oldStateOuterHei: Float = hudBossLifebar.oldState.outerHei;
-            pixelScale = game.hud.bossLifebar.y + Std.int((hudBossLifebar.curState.outerHei - oldStateOuterHei) * hudBossLifebar.stateFade + oldStateOuterHei) + Std.int(this.get_pixelScale() * 5.0);
+            pixelScale = game.hud.bossLifebar.y + Std.int((hudBossLifebar.curState.outerHei - oldStateOuterHei) * hudBossLifebar.stateFade + oldStateOuterHei) + Std.int(this.pixelScale * 5.0);
         } else {
-            pixelScale = Std.int(this.get_pixelScale());
+            pixelScale = Std.int(this.pixelScale);
         }
 
         tw2.createMs(this.root.y, pixelScale, TType.TEaseIn, 300.0);

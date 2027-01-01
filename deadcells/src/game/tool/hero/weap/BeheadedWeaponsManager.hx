@@ -203,10 +203,10 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         super.onMobDeath(mob);
         var hero: en.Hero = this.hero;
         var spdComboKills: Float = hero.spdComboKills;
-        var props: Data.Hero_props = hero.get_infos().props;
-        var value: Float = (spdComboKills >= props.speedComboMaxMobs ? 1.0 : (hero.spdComboKills >= hero.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
+        var props: Data.Hero_props = hero.infos.props;
+        var value: Float = (spdComboKills >= props.speedComboMaxMobs ? 1.0 : (hero.spdComboKills >= hero.infos.props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
         if (value >= 0.5) {
-            var propsSpeedComboDecayTime: Float = this.hero.get_infos().props.speedComboDecayTime;
+            var propsSpeedComboDecayTime: Float = this.hero.infos.props.speedComboDecayTime;
             var count: Null<Int> = (this.hero.inventory.hasItem("P_SpeedBuff") ? Data.item.byId.get("P_SpeedBuff").props.count : 1);
             var value2: Float = propsSpeedComboDecayTime * cast(count, Int);
             var count2: Null<Int> = (this.hero.inventory.hasItem("ASP_GottaGoFast") ? Data.item.byId.get("ASP_GottaGoFast").props.count : 1);
@@ -302,16 +302,16 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                 b.removeAmmoDrop();
                 for (weapon in this.mainWeapons) {
                     if (weapon != null && weapon.isCharging()) {
-                        b.setPosPixel(weapon.get_shootX(), weapon.get_shootY());
+                        b.setPosPixel(weapon.shootX, weapon.shootY);
                         break;
                     }
                 }
             }
         } else {
-            var dynamicCharge: Int = backpackWeapon.get_curSkillInf().dynamicCharge.toInt();
+            var dynamicCharge: Int = backpackWeapon.curSkillInf.dynamicCharge.toInt();
             if (dynamicCharge == 1) {
                 this.hero.cd.setF("backpackHoldedRangedExecute", cast(inf.props.duration2, Float) * this.hero.cd.baseFps, false);
-                backpackWeapon.get_curSkill().canMoveDuringCharge = true;
+                backpackWeapon.curSkill.canMoveDuringCharge = true;
                 this.heldChargeBackpackWeapon = backpackWeapon;
                 this.heldChargeBackpackWeapon.prepare(1.0);
             } else {
@@ -894,7 +894,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         var backpackWeapon: tool.Weapon = this.backpackWeapons[0];
         if (backpackWeapon != null && !backpackWeapon.destroyed) {
             backpackWeapon.cancelChain();
-            backpackWeapon.set_attackSpeed(1.0);
+            backpackWeapon.attackSpeed = 1.0;
             backpackWeapon.hitFromWeapon(e);
             this.hero.heroSignals.backpackWeaponHitSignal.dispatch(backpackWeapon, e);
             return;

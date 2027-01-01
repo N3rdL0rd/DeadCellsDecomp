@@ -60,33 +60,33 @@ class JavelinSnake extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/Serpent.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Serpent0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, 0.5, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, 0.5, function(): Bool {
         if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, 0.5, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, 0.5, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, 0.5, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, 0.5, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("run", 2, 0.5, () -> this.isRunning);
-        this.spr.get_anim().registerStateAnim("walk", 1, 0.5, function(): Bool {
+        this.spr.anim.registerStateAnim("run", 2, 0.5, () -> this.isRunning);
+        this.spr.anim.registerStateAnim("walk", 1, 0.5, function(): Bool {
         if (this.isWalking()) {
             return !this.isRunning;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, 0.5, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", 0.5, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, 0.5, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", 0.5, null, null);
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function dispose(): Void {
@@ -174,7 +174,7 @@ class JavelinSnake extends en.Mob {
         }
         if (this.nemesisTarget != null && super.get_pf() != null) {
             super.setAttackTarget(this.nemesisTarget);
-            if (this.aTarget.get_pf() == super.get_pf()) {
+            if (this.aTarget.pf == super.get_pf()) {
                 var flag: Bool;
                 if (!this.isRunning) {
                     var aTarget3: Entity = this.aTarget;
@@ -237,8 +237,8 @@ class JavelinSnake extends en.Mob {
                 }
                 this.move.goto(this.nemesisTarget.cx, this.cy);
             } else {
-                if (this.aTarget.get_pf() != null) {
-                    var walkY2: Int = this.aTarget.get_pf().walkY;
+                if (this.aTarget.pf != null) {
+                    var walkY2: Int = this.aTarget.pf.walkY;
                     if (walkY2 >= super.get_pf().walkY) {
                         var left: Int = super.get_pf().left;
                         var flag4: Bool;
@@ -297,7 +297,7 @@ class JavelinSnake extends en.Mob {
                             super.clearNemesisTarget();
                         }
                     } else {
-                        var walkY3: Int = this.aTarget.get_pf().walkY;
+                        var walkY3: Int = this.aTarget.pf.walkY;
                         if (walkY3 < super.get_pf().walkY) {
                             var aTarget9: Entity = this.aTarget;
                             var dir7: Int = (aTarget9 == null ? this.dir : (this.getFootX() > aTarget9.getFootX() ? -1 : 1));
@@ -372,7 +372,7 @@ class JavelinSnake extends en.Mob {
         atk.canUse = () -> this.stuckInGroundJavelin != null;
         atk.dynOnChargeStart = () -> {
         this.setAffectS(5, e.charge + e.lockAiAfter);
-        this.spr.get_anim().play(e.chargeAnim, null, null);
+        this.spr.anim.play(e.chargeAnim, null, null);
         atk.playChargeSfx(null, null);
         this._level.fx.attackAnnounce(this.stuckInGroundJavelin);
         return;
@@ -398,7 +398,7 @@ class JavelinSnake extends en.Mob {
         }
         this.dir = dir;
         this.javelinAndTeleportPhase = false;
-        this.spr.get_anim().play(e.execAnim, null, null);
+        this.spr.anim.play(e.execAnim, null, null);
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -427,10 +427,10 @@ class JavelinSnake extends en.Mob {
         javelinThrow.addFrontRect(inf.radius, cast(inf.props.height, Float), inf.props.triggerDistance, null, null);
         javelinThrow.canUse = function(): Bool {
         var flag: Bool = this.isOnGround();
-        return flag && this.aTarget != null && this.stuckInGroundJavelin == null && this.get_pf() != null && this.aTarget.get_pf() != null && this.aTarget.get_pf() != this.get_pf();
+        return flag && this.aTarget != null && this.stuckInGroundJavelin == null && this.pf != null && this.aTarget.pf != null && this.aTarget.pf != this.pf;
     };
         javelinThrow.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).stopOnLastFrame();
         javelinThrow.playChargeSfx(null, null);
         return;
     };
@@ -447,7 +447,7 @@ class JavelinSnake extends en.Mob {
         var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
     };
         javelinThrow.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         javelinThrow.playReleaseSfx(null, null);
         return;
     };
@@ -500,12 +500,12 @@ class JavelinSnake extends en.Mob {
         atk4.canUse = () -> !this.lastAttackUsed;
         atk4.dynOnChargeStart = () -> {
         this.lastAttackUsed = true;
-        this.spr.get_anim().play(inf2.chargeAnim, null, null).setSpeed(cast(inf2.chargeAnimSpd, Float));
+        this.spr.anim.play(inf2.chargeAnim, null, null).setSpeed(cast(inf2.chargeAnimSpd, Float));
         atk4.playChargeSfx(null, null);
         return;
     };
         atk4.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
+        this.spr.anim.play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
         atk4.playReleaseSfx(null, null);
         return;
     };
@@ -520,14 +520,14 @@ class JavelinSnake extends en.Mob {
         if (life > 0 && !this.destroyed) {
             var signDx: Int = (dx > 0.0 ? 1 : -1);
             var value7: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 if (signDx == -1) {
-                    left = this.get_pf().left;
+                    left = this.pf.left;
                 } else {
-                    var pf: Platform = this.get_pf();
+                    var pf: Platform = this.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = cellX - left;
@@ -561,12 +561,12 @@ class JavelinSnake extends en.Mob {
         if (this.aTarget != null) {
             this.lookAt(this.aTarget);
         }
-        this.spr.get_anim().play(inf3.chargeAnim, null, null).setSpeed(cast(inf3.chargeAnimSpd, Float));
+        this.spr.anim.play(inf3.chargeAnim, null, null).setSpeed(cast(inf3.chargeAnimSpd, Float));
         atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
+        this.spr.anim.play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
         atk2.playReleaseSfx(null, null);
         return;
     };
@@ -578,14 +578,14 @@ class JavelinSnake extends en.Mob {
         if (life > 0 && !this.destroyed) {
             var signDx: Int = (dx > 0.0 ? 1 : -1);
             var value7: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 if (signDx == -1) {
-                    left = this.get_pf().left;
+                    left = this.pf.left;
                 } else {
-                    var pf: Platform = this.get_pf();
+                    var pf: Platform = this.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = cellX - left;
@@ -627,12 +627,12 @@ class JavelinSnake extends en.Mob {
         } else {
             this.lastAttackUsed = false;
         }
-        this.spr.get_anim().play(inf4.chargeAnim, null, null).setSpeed(cast(inf4.chargeAnimSpd, Float));
+        this.spr.anim.play(inf4.chargeAnim, null, null).setSpeed(cast(inf4.chargeAnimSpd, Float));
         atk3.playChargeSfx(null, null);
         return;
     };
         atk3.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float));
+        this.spr.anim.play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float));
         return;
     };
         atk3.dynOnExecute = function(_arg): Void { atk3.playReleaseSfx(null, null); };
@@ -664,7 +664,7 @@ class JavelinSnake extends en.Mob {
         super.postUpdate();
         if (this.isRunning && this.baseMoveSpeedMul != this.runningMoveSpeedMul) {
             this.baseMoveSpeedMul = this.runningMoveSpeedMul;
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         } else {
             if (!this.isRunning && this.baseMoveSpeedMul != this.baseMoveSpeedMulCache) {
                 this.baseMoveSpeedMul = this.baseMoveSpeedMulCache;

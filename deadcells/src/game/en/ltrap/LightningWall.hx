@@ -192,7 +192,7 @@ class LightningWall extends en.LevelTrap {
             var heroY: Float = this._level.game.hero.getCenterY();
             var dist: Float = Math.sqrt((soundX - heroX) * (soundX - heroX) + (soundY - heroY) * (soundY - heroY));
             var k: Float = dist / (24 * (10 + this.len));
-            chan.set_volume(1.0 - (k < 0.0 ? 0.0 : (k > 1.0 ? 1.0 : k)));
+            chan.volume = 1.0 - (k < 0.0 ? 0.0 : (k > 1.0 ? 1.0 : k));
         });
     }
 
@@ -655,7 +655,7 @@ class LightningWall extends en.LevelTrap {
 
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
-        this.endBall.set_visible(!this.isOutOfGame && this.visible);
+        this.endBall.visible = !this.isOutOfGame && this.visible;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

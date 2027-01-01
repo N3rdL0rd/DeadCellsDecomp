@@ -53,15 +53,15 @@ class HardLightSword extends tool.Weapon {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
             var absDiff: Float;
-            if (owner2.get_pf() == null) {
+            if (owner2.pf == null) {
                 absDiff = 0.0;
             } else {
                 var ownerCellX: Float = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
-                    left = owner2.get_pf().left;
+                    left = owner2.pf.left;
                 } else {
-                    var pf: Platform = owner2.get_pf();
+                    var pf: Platform = owner2.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = ownerCellX - left;
@@ -181,7 +181,7 @@ class HardLightGun extends tool.Weapon {
         b.shootFromWeapon(this);
         b.maxDist = rcase * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().props.color, Int), 0.8, null);
-        b.spr.get_anim().play("SolidLightGunBullet", null, null).loop(null);
+        b.spr.anim.play("SolidLightGunBullet", null, null).loop(null);
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
         b.createBulletLight(glowColor, 2);
         b.blockSound = hxd.Res.sfx.weapon.weapon_hyperlight_sword_hit;
@@ -194,9 +194,9 @@ class HardLightGun extends tool.Weapon {
         }
     };
         this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
-        this.owner._level.fx.sonicShoot(this.owner.get_headX() + Math.cos(ang) * 15.0, this.owner.get_headY() + Math.sin(ang) * 15.0, ang, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
-        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
-        FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(super.get_curSkillInf().fxProps.fxOuterColor, Int), 48.0, 0.8, null, null);
+        this.owner._level.fx.sonicShoot(this.owner.headX + Math.cos(ang) * 15.0, this.owner.headY + Math.sin(ang) * 15.0, ang, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
+        this.owner._level.fx.shoot(super.get_shootX(), this.shootY, ang, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
+        FlashLight.create(this.owner._level, super.get_shootX(), this.shootY, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int), 48.0, 0.8, null, null);
         return false;
     }
 }

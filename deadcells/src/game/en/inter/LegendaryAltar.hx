@@ -24,7 +24,7 @@ class LegendaryAltar extends en.Interactive {
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem) {
         super(lvl, x, y);
         for (z in lvl.getEntities(en.inter.ZDoor)) {
-            if (z.get_pf() == super.get_pf() && z.cx + 1 >= this.cx && this.cx >= z.cx - 1) {
+            if (z.pf == super.get_pf() && z.cx + 1 >= this.cx && this.cx >= z.cx - 1) {
                 var wantedDir: Int = (z.cx < this.cx ? 1 : -1);
                 var pf: Platform = super.get_pf();
                 var cx2: Int = this.cx;
@@ -206,7 +206,7 @@ class LegendaryAltar extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.icon != null) {
-            this.icon.set_visible(!this.isOutOfGame && this.visible);
+            this.icon.visible = !this.isOutOfGame && this.visible;
         }
     }
 

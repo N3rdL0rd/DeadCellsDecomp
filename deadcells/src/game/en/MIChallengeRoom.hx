@@ -180,17 +180,17 @@ class MIChallengeRoom extends Entity {
             this.hero.setPosCase(this.respawnSpot.cx, this.respawnSpot.cy, null, null);
             this.tpFeedback(from);
             this.retryCount++;
-            this.hero.spr.get_anim().stopWithStateAnims();
+            this.hero.spr.anim.stopWithStateAnims();
             if (this.retryCount < 3) {
                 var gc: GameCinematic = new GameCinematic();
                 gc.cm.create({
                     800;
-                    this.hero.spr.get_anim().play("what", null, null).stopOnLastFrame();
+                    this.hero.spr.anim.play("what", null, null).stopOnLastFrame();
                     1100;
                     this.hero.dir = 1;
                     this.openDoor();
                     200;
-                    this.hero.spr.get_anim().play("determined", null, null).stopOnLastFrame();
+                    this.hero.spr.anim.play("determined", null, null).stopOnLastFrame();
                     1000;
                     gc.destroyed = true;
                 });
@@ -203,12 +203,12 @@ class MIChallengeRoom extends Entity {
                 return;
             }
             if (this.retryCount > 2) {
-                this.hero.spr.get_anim().stopWithStateAnims();
+                this.hero.spr.anim.stopWithStateAnims();
                 var gc: GameCinematic = new GameCinematic();
                 gc.cm.create({
                     1000;
                     this.hero.dir = 1;
-                    this.hero.spr.get_anim().play("fuckOff", null, null).stopOnLastFrame();
+                    this.hero.spr.anim.play("fuckOff", null, null).stopOnLastFrame();
                     1500;
                     gc.destroyed = true;
                 });

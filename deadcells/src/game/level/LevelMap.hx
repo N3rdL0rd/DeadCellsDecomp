@@ -80,7 +80,7 @@ class LevelMap implements hxbit.Serializable {
             this.mobLifeTier += Cdb.getMobTier("Bank", user.br_numActivated(), true);
         }
         var allowInfamousMobScaling: Bool = true;
-        allowInfamousMobScaling = tool.mod.script.ScriptManager.get_instance().doesAllowInfamousMobScaling();
+        allowInfamousMobScaling = tool.mod.script.ScriptManager.instance.doesAllowInfamousMobScaling();
         if (pr.Game.ME != null && this.mobDmgTier != 0 && allowInfamousMobScaling) {
             var h: en.Hero = pr.Game.ME.hero;
             var mobDmgTier: Int = this.mobDmgTier;
@@ -112,7 +112,7 @@ class LevelMap implements hxbit.Serializable {
 
     public function set_infos(ldat: Data.Level): Data.Level {
         this.id = ldat.id.toString();
-        var customLevelInfo: Data.Level = tool.mod.script.ScriptManager.get_instance().getCustomLevelInfo(ldat);
+        var customLevelInfo: Data.Level = tool.mod.script.ScriptManager.instance.getCustomLevelInfo(ldat);
         untyped this.infos = customLevelInfo;
         return customLevelInfo;
     }

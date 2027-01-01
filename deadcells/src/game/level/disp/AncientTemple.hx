@@ -454,7 +454,7 @@ class AncientTemple extends BiomeDisp {
             var roomY: Float = (gr.room.y : Int) * 24;
             var wid: Int;
             wid = levelViewport.wid;
-            gr.mask.set_visible(levelViewport.isRectOnScreen(roomX, roomY, (gr.room.wid : Int) * 24, (gr.room.hei : Int) * 24));
+            gr.mask.visible = levelViewport.isRectOnScreen(roomX, roomY, (gr.room.wid : Int) * 24, (gr.room.hei : Int) * 24);
             if (gr.mask.visible) {
                 var grRoom: Room = gr.room;
                 var xmid: Float = (gr.room.x + grRoom.x + grRoom.wid) * 24 * 0.5;
@@ -510,7 +510,7 @@ class AncientTemple extends BiomeDisp {
             var levelFx5: Fx = this.level.fx;
             p.gy = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
             var levelFx6: Fx = this.level.fx;
-            p.set_lifeS(2.0 + Math.random() * 0.5);
+            p.lifeS = 2.0 + Math.random() * 0.5;
             p.data0 = 0.0;
             p.onUpdate = this.level.fx._ash;
             var levelFx11: Fx = this.level.fx;
@@ -547,7 +547,7 @@ class AncientTemple extends BiomeDisp {
             var levelFx19: Fx = this.level.fx;
             p.gy = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
             var levelFx20: Fx = this.level.fx;
-            p.set_lifeS(2.0 + Math.random() * 0.5);
+            p.lifeS = 2.0 + Math.random() * 0.5;
             p.data0 = 0.0;
             p.onUpdate = this.level.fx._ash;
         }

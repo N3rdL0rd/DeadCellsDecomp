@@ -14,6 +14,7 @@ class BankSubTeleporter extends en.inter.SubTeleporter {
         super(lvl, x, y, toRid, id);
     }
 
+    public var heroHasCard(get, never): Bool;
     public function get_heroHasCard(): Bool {
         if (!this._level.game.hero.inventory.hasItem("BankFloor2Keycard")) {
             return this._level.game.hero.inventory.hasItem("BankFloor3Keycard");
@@ -43,7 +44,7 @@ class BankSubTeleporter extends en.inter.SubTeleporter {
         }
         switch (this.tpId) {
             case "BankFloorTP1", "BankFloorTP2":
-                if (!this.get_heroHasCard() && !this.activated) {
+                if (!this.heroHasCard && !this.activated) {
                     if (!this.cd.has("textPop")) {
                         super.popText(Lang.t._("U28_END_TP_NEED_KEY"), cast(Text.COLORS.get("LO"), Int));
                     }

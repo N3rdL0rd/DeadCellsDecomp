@@ -31,6 +31,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
         this.baseMoneyValue = Std.int(cast Const.value0("BankMoneyBaseLendAmount"));
     }
 
+    public var allATMs(get, never): Array<en.inter.BankATMButton>;
     public function get_allATMs(): Array<en.inter.BankATMButton> {
         return this._level.getEntities(en.inter.BankATMButton);
     }
@@ -121,7 +122,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
     }
 
     public function onResolve(): Void {
-        for (atm in this.get_allATMs()) {
+        for (atm in this.allATMs) {
             atm.inactivate();
         }
     }

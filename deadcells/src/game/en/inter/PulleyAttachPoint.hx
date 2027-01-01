@@ -62,7 +62,7 @@ class PulleyAttachPoint extends en.inter.PressurePlate {
                 this._level.game.hero.cd.setF("dirLocked", 0.5 * this._level.game.hero.cd.baseFps, false);
             }
             this.linkedTrap.trigger_execute(Std.is(by, en.Hero), this.cx, this.cy);
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         }
     }
 

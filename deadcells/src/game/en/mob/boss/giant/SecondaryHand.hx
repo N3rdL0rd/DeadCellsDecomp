@@ -118,7 +118,7 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
         super.tryToPreventDeath(a, prevLife);
-        super.moveTo(this.get_idleX(), this.get_idleY(), 0.5, null);
+        super.moveTo(this.idleX, this.idleY, 0.5, null);
         this.delayer.addS(null, () -> this.setAction(en.mob.boss.giant.GHAction.GH_Grounded), 0.5);
         return false;
     }

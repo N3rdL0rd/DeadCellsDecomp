@@ -99,10 +99,10 @@ class DarknessRemover extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.specular != null) {
-            this.specular.set_visible(!this.depleted && !this.isOutOfGame && this.visible);
+            this.specular.visible = !this.depleted && !this.isOutOfGame && this.visible;
         }
         for (h in this.holes) {
-            h.s.set_visible(this.active && !this.depleted && !this.isOutOfGame && this.visible);
+            h.s.visible = this.active && !this.depleted && !this.isOutOfGame && this.visible;
         }
     }
 
@@ -229,7 +229,7 @@ class DarknessRemover extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var r: Float = this.getLightRadius();
-        this.specular.set_visible(!this.depleted);
+        this.specular.visible = !this.depleted;
         var specular: HSprite = this.specular;
         specular.posChanged = true;
         var x: Float;
@@ -247,7 +247,7 @@ class DarknessRemover extends en.Interactive {
             y = this.getFootY();
         }
         @:bypassAccessor specular.y = y;
-        this.deferred.set_visible(this.active && !this.depleted);
+        this.deferred.visible = this.active && !this.depleted;
         if (this.active && !this.depleted) {
             var deferred2: Pkg_light_DarknessRemover = this.deferred;
             var moved862: Float = (super.get_headX() + Math.cos(pr.Game.ME.ftime * 0.02) * 3.0);
@@ -263,7 +263,7 @@ class DarknessRemover extends en.Interactive {
             }
             var i: Int = 0;
             for (c in this.holes) {
-                c.s.set_visible(true);
+                c.s.visible = true;
                 var cS2: HSprite = c.s;
                 var moved2175: Float = Math.cos(pr.Game.ME.ftime * 0.02 + i * 1.5) * 3.0;
                 cS2.posChanged = true;
@@ -338,7 +338,7 @@ class DarknessRemover extends en.Interactive {
             }
         } else {
             for (c in this.holes) {
-                c.s.set_visible(false);
+                c.s.visible = false;
             }
         }
         if (!this.depleted && !this.active) {

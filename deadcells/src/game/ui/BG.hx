@@ -87,6 +87,7 @@ class BG extends h2d.Layers {
         this.onResize();
     }
 
+    public var pixelScale(get, never): Float;
     public function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
@@ -94,12 +95,12 @@ class BG extends h2d.Layers {
     public function onResize(): Void {
         var bgBlack2: HSprite = this.bgBlack;
         var process2: Process = this.process;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var rpvar68: Float = customStageWidth;
         bgBlack2.scaleX = rpvar68;
         var bgBlack3: HSprite = this.bgBlack;
         var process12: Process = this.process;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var rpvar75: Float = customStageHeight;
         bgBlack3.scaleY = rpvar75;
         var gUIColor: Int = Cdb.getGUIColor("co_colorBGDark");
@@ -123,35 +124,35 @@ class BG extends h2d.Layers {
         this.bgColor.addVertex(0.0, 0.0, value4, value5, value6, 1.0);
         var process13: Process = this.process;
         var bgColor5: h2d.Graphics = this.bgColor;
-        bgColor5.addVertex((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.1, 0.0, value, value2, value3, 1.0);
+        bgColor5.addVertex((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 0.1, 0.0, value, value2, value3, 1.0);
         var process3: Process = this.process;
         var bgColor6: h2d.Graphics = this.bgColor;
-        bgColor6.addVertex(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) : Int), 0.0, value, value2, value3, 1.0);
+        bgColor6.addVertex(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) : Int), 0.0, value, value2, value3, 1.0);
         var bgColor7: h2d.Graphics = this.bgColor;
         var process4: Process = this.process;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var process5: Process = this.process;
-        bgColor7.addVertex(customStageWidth2, (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.9, value, value2, value3, 1.0);
+        bgColor7.addVertex(customStageWidth2, (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) * 0.9, value, value2, value3, 1.0);
         var bgColor2: h2d.Graphics = this.bgColor;
         var process6: Process = this.process;
-        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var process7: Process = this.process;
-        bgColor2.addVertex(customStageWidth3, ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) : Int), value4, value5, value6, 1.0);
+        bgColor2.addVertex(customStageWidth3, ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) : Int), value4, value5, value6, 1.0);
         var bgColor3: h2d.Graphics = this.bgColor;
         var process8: Process = this.process;
-        var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var process9: Process = this.process;
-        bgColor3.addVertex(customStageWidth4 * 0.9, ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) : Int), value, value2, value3, 1.0);
+        bgColor3.addVertex(customStageWidth4 * 0.9, ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) : Int), value, value2, value3, 1.0);
         var process10: Process = this.process;
         var bgColor4: h2d.Graphics = this.bgColor;
-        bgColor4.addVertex(0.0, ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) : Int), value, value2, value3, 1.0);
+        bgColor4.addVertex(0.0, ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) : Int), value, value2, value3, 1.0);
         var process11: Process = this.process;
         var bgColor8: h2d.Graphics = this.bgColor;
-        bgColor8.addVertex(0.0, (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.1, value, value2, value3, 1.0);
+        bgColor8.addVertex(0.0, (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) * 0.1, value, value2, value3, 1.0);
         this.bgColor.endFill();
         var botGradient3: HSprite = this.botGradient;
         var process14: Process = this.process;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         {
             var str: String = (this.topBotSame ? "op_paddingTop" : "op_paddingBot");
             var v02: Null<Float> = Data.gui.byId.get(str).v0;
@@ -159,12 +160,12 @@ class BG extends h2d.Layers {
                 throw "Castle - GUI : there is no float value for " + str;
             }
             var process15: Process = this.process;
-            var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
             botGradient3.y = customStageHeight2 - cast(v02, Float) * 0.01 * customStageHeight3;
         }
         var botGradient4: HSprite = this.botGradient;
         var process16: Process = this.process;
-        var customStageWidth5: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth5: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var botGradient2: HSprite = this.botGradient;
         var iPoint: h2d.col.IPoint;
         if (!botGradient2.destroyed && botGradient2.lib != null && botGradient2.groupName != null && botGradient2.frameData != null) {
@@ -207,11 +208,11 @@ class BG extends h2d.Layers {
         botGradient2.rawTile.dy = iPoint.y;
         botGradient4.scaleY = customStageWidth5 / botGradient2.rawTile.height;
         var botGradient5: HSprite = this.botGradient;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         botGradient5.scaleX = pixelScale;
         if (this.topLine != null) {
             var topLine2: HSprite = this.topLine;
-            var x: Float = 15.0 * this.get_pixelScale();
+            var x: Float = 15.0 * this.pixelScale;
             topLine2.x = x;
             var topLine3: HSprite = this.topLine;
             var str2: String = (this.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
@@ -220,42 +221,42 @@ class BG extends h2d.Layers {
                 throw "Castle - GUI : there is no float value for " + str2;
             }
             var process17: Process = this.process;
-            var customStageHeight4: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var customStageHeight4: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
             topLine3.y = cast(v03, Float) * 0.01 * customStageHeight4;
             var topLine4: HSprite = this.topLine;
             var process18: Process = this.process;
-            var customStageWidth6: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var customStageWidth6: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
             topLine4.scaleX = customStageWidth6 - this.topLine.x * 2.0;
             var topLine5: HSprite = this.topLine;
-            var pixelScale2: Float = this.get_pixelScale();
+            var pixelScale2: Float = this.pixelScale;
             topLine5.scaleY = pixelScale2;
         }
         if (this.botLine != null) {
             var botLine2: HSprite = this.botLine;
-            var x2: Float = 15.0 * this.get_pixelScale();
+            var x2: Float = 15.0 * this.pixelScale;
             botLine2.x = x2;
             var botLine3: HSprite = this.botLine;
             botLine3.y = this.botGradient.y;
             var botLine4: HSprite = this.botLine;
             var process19: Process = this.process;
-            var customStageWidth7: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var customStageWidth7: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
             botLine4.scaleX = customStageWidth7 - this.topLine.x * 2.0;
             var botLine5: HSprite = this.botLine;
-            var pixelScale3: Float = this.get_pixelScale();
+            var pixelScale3: Float = this.pixelScale;
             botLine5.scaleY = pixelScale3;
         }
         var logo2: HSprite = this.logo;
-        var pixelScale4: Float = this.get_pixelScale();
+        var pixelScale4: Float = this.pixelScale;
         logo2.scaleX = pixelScale4;
         logo2.scaleY = pixelScale4;
         var logo3: HSprite = this.logo;
         var process20: Process = this.process;
-        var customStageWidth8: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth8: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var rpvar420: Float = customStageWidth8;
         logo3.x = rpvar420;
         var logo4: HSprite = this.logo;
         var process21: Process = this.process;
-        var customStageHeight5: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight5: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var rpvar430: Float = customStageHeight5;
         logo4.y = rpvar430;
     }

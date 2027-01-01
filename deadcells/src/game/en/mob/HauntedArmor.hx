@@ -77,8 +77,8 @@ class HauntedArmor extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/HauntedArmor.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.HauntedArmor0_n));
-        this.spr.get_anim().registerStateAnim("statuePose", 6, null, () -> !this.awaken);
-        this.spr.get_anim().registerStateAnim("fall", 4, null, function(): Bool {
+        this.spr.anim.registerStateAnim("statuePose", 6, null, () -> !this.awaken);
+        this.spr.anim.registerStateAnim("fall", 4, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -120,8 +120,8 @@ class HauntedArmor extends en.Mob {
         }
         return !flag;
     });
-        this.spr.get_anim().registerStateAnim("stun", 3, null, () -> this.affects[8].length > 0);
-        this.spr.get_anim().registerStateAnim("land", 2, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 3, null, () -> this.affects[8].length > 0);
+        this.spr.anim.registerStateAnim("land", 2, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap4: LevelMap;
         var arg0Yr: Float;
@@ -166,18 +166,18 @@ class HauntedArmor extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("run", 1, null, function(): Bool {
+        this.spr.anim.registerStateAnim("run", 1, null, function(): Bool {
         if (this.shouldRun()) {
             return this.isWalking();
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("statuePose", "idle", "statueToIdle", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunToIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "walk", "idleToWalk", null, null, null);
-        this.spr.get_anim().registerTransition("atk", "idle", "atkToIdle", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("statuePose", "idle", "statueToIdle", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunToIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "walk", "idleToWalk", null, null, null);
+        this.spr.anim.registerTransition("atk", "idle", "atkToIdle", null, null, null);
         this.spr.color.w = 0.0;
         var hSprite: HSprite = Assets.gameElements.h_get("hauntedArmorStatue", 0, 0.5, 1.0);
         this.fakeStatue = hSprite;
@@ -204,12 +204,12 @@ class HauntedArmor extends en.Mob {
         var ccAtk: tool.skill.OldMobSkill = super.createOldMobSkill(ccInf);
         ccAtk.addFrontRect(ccInf.radius, cast(ccInf.props.height, Float), null, null, null);
         ccAtk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("idleToAtk", null, null).play(ccInf.chargeAnim, 99999, true);
+        this.spr.anim.play("idleToAtk", null, null).play(ccInf.chargeAnim, 99999, true);
         ccAtk.playChargeSfx(null, null);
         return;
     };
         ccAtk.dynOnExecute = function(ratio: Float): Void {
-            this.spr.get_anim().play(ccInf.execAnim, null, null);
+            this.spr.anim.play(ccInf.execAnim, null, null);
             ccAtk.playReleaseSfx(null, null);
         };
         ccAtk.dynOnTouchEntity = function(e): Void {
@@ -219,7 +219,7 @@ class HauntedArmor extends en.Mob {
         this.throwAtk = super.createOldMobSkill(this.throwInf);
         this.throwAtk.dynOnChargeStart = function() {
         this.throwAtk.playChargeSfx(null, null);
-        this.spr.get_anim().play(this.throwInf.chargeAnim, null, null);
+        this.spr.anim.play(this.throwInf.chargeAnim, null, null);
     };
         this.throwAtk.dynOnExecute = function(ratio: Float) {
         this.throwAxe();
@@ -229,7 +229,7 @@ class HauntedArmor extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this.awaken && this._level.game.hero.get_pf() != null && this._level.game.hero.get_pf() == super.get_pf()) {
+        if (!this.awaken && this._level.game.hero.pf != null && this._level.game.hero.pf == super.get_pf()) {
             var gameHero: en.Hero = this._level.game.hero;
             var dist: Float;
             if (gameHero == null) {
@@ -415,7 +415,7 @@ class HauntedArmor extends en.Mob {
 
     public override function onBreach(a: tool.atk.AttackData): Void {
         super.onBreach(a);
-        this.spr.get_anim().play("hit", null, null);
+        this.spr.anim.play("hit", null, null);
     }
 
     public override function createBodyPart(): Array<en.BodyPart> {
@@ -451,7 +451,7 @@ class HauntedArmorAxe extends Entity {
         this.parent = from;
         this.radius = 12.0;
         this.hei = 24.0;
-        super.setPosPixel(from.get_shootX(), from.get_shootY());
+        super.setPosPixel(from.shootX, from.shootY);
         this.dir = from.dir;
         this.dx = Math.cos(angle) * speed * this.dir;
         this.dy = -Math.sin(angle) * speed;

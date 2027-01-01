@@ -28,6 +28,7 @@ class Hurler extends en.Mob {
         tool.EntityHelper.EntityInit.spawn(e);
     }
 
+    public var handTracks(get, never): Array<Int>;
     public function get_handTracks(): Array<Int> {
         if (this.animationTracks != null) {
             return (this.animationTracks.get(this.spr.groupName) : haxe.ds.StringMap<Dynamic>).get("Bip001 R Finger2");
@@ -39,7 +40,7 @@ class Hurler extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/Hurler.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Hurler0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -83,8 +84,8 @@ class Hurler extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -125,12 +126,12 @@ class Hurler extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransitions(["walk", "idle"], ["loadAtkA"], "idleLoadAtkA");
-        this.spr.get_anim().registerTransitions(["walk", "idle"], ["loadAtkB"], "idleLoadAtkB");
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransitions(["walk", "idle"], ["loadAtkA"], "idleLoadAtkA");
+        this.spr.anim.registerTransitions(["walk", "idle"], ["loadAtkB"], "idleLoadAtkB");
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.Hurler_tracks);
         var hSprite: HSprite = Assets.gameElements.h_get("explosiveBarrel", 0, 0.5, 0.5);
         this.barrelSpr = hSprite;
@@ -139,7 +140,7 @@ class Hurler extends en.Mob {
         var scaleX: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
         barrelSpr.scaleX = scaleX;
         barrelSpr.scaleY = scaleX;
-        this.barrelSpr.set_visible(false);
+        this.barrelSpr.visible = false;
         var mInf = Data.mob.byId.get("ExplosiveBarrel");
         var colorsData: Array<GlowKeyParams> = [{ inner: cast(mInf.glowInnerColor, Int), outer: mInf.glowOuterColor }];
         var glowShader: GlowKey = new GlowKey(colorsData);
@@ -154,10 +155,10 @@ class Hurler extends en.Mob {
         var meleeAtkAnim: (Void -> Void) = melee.dynOnAttackAnim;
         melee.dynOnAttackAnim = function() {
             meleeAtkAnim();
-            return this.barrelSpr.set_visible(true);
+            return this.barrelSpr.visible = true;
         };
         melee.dynOnExecute = function(_arg: Float) {
-            this.barrelSpr.set_visible(false);
+            this.barrelSpr.visible = false;
             var x: Int = this.cx + this.dir * 2;
             var levelMap: LevelMap = this.getLevelMap();
             if (levelMap.hasColl(x, this.cy)) {
@@ -174,18 +175,18 @@ class Hurler extends en.Mob {
             barrel.cd.setF("hurlerBarrel" + this.__uid, 99999.0 * barrel.cd.baseFps, false);
         };
         melee.dynOnInterrupt = function(_arg: Float) {
-            return this.barrelSpr.set_visible(false);
+            return this.barrelSpr.visible = false;
         };
         var inf = super.getOldSkillInfos("hurl");
         this.hurl = super.createOldMobSkill(inf);
         this.hurl.addFrontRect(inf.radius, cast(inf.props.height, Float), inf.props.distance, null, null);
         this.hurl.canUse = () -> this.aTarget != null && this.aTarget.cy >= this.cy;
         this.hurl.dynOnChargeStart = function() {
-            this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+            this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
             this.hurl.playChargeSfx(null, null);
         };
         this.hurl.dynOnExecute = function(_arg: Float): Void {
-            this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+            this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
             var x: Int = this.cx + this.dir * Math.round(cast(inf.props.x, Float));
             var barrel: en.inter.ExplosiveBarrel = new en.inter.ExplosiveBarrel(this._level, x, this.cy - Math.round(cast(inf.props.y, Float)), false, false);
             barrel.init();
@@ -217,34 +218,34 @@ class Hurler extends en.Mob {
     }
 
     public override function get_shootX(): Float {
-        if (this.get_handTracks() == null) {
+        if (this.handTracks == null) {
             return super.get_shootX();
         }
         var px: Float = this.spr.x - this.spr.frameData.realWid * this.spr.pivot.centerFactorX * this.dir;
-        return px + (this.get_handTracks() : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
+        return px + (this.handTracks : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
     }
 
     public override function get_shootY(): Float {
-        if (this.get_handTracks() == null) {
+        if (this.handTracks == null) {
             return super.get_shootY();
         }
         var py: Float = this.spr.y - this.spr.frameData.realHei * this.spr.pivot.centerFactorY;
-        return py + (this.get_handTracks() : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
+        return py + (this.handTracks : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
         var barrelSpr2: HSprite = this.barrelSpr;
-        var shootX: Float = this.get_shootX();
+        var shootX: Float = this.shootX;
         barrelSpr2.x = shootX;
         var barrelSpr3: HSprite = this.barrelSpr;
-        var shootY: Float = this.get_shootY();
+        var shootY: Float = this.shootY;
         barrelSpr3.y = shootY;
     }
 
     public override function destroy(): Void {
         super.destroy();
-        this.barrelSpr.set_visible(false);
+        this.barrelSpr.visible = false;
         this.barrelSpr = null;
     }
 

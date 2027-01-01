@@ -78,8 +78,8 @@ class Cdb {
     public static var META_KEY: String = "MetaKey";
 
     public static function getMobTier(lid: String, diff: Int, useLifeTier: Bool = false): Int {
-        if (tool.mod.script.ScriptManager.get_instance().doesOverrideStructure()) {
-            return tool.mod.script.ScriptManager.get_instance().getMobTier(diff);
+        if (tool.mod.script.ScriptManager.instance.doesOverrideStructure()) {
+            return tool.mod.script.ScriptManager.instance.getMobTier(diff);
         }
         var dinf: Data.Difficulty = Data.difficulty.all[diff];
         var varArr4_64 = dinf.levelSettings;

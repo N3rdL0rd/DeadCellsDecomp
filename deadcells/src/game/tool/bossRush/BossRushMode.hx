@@ -69,10 +69,12 @@ class BossRushMode {
         return 1.0;
     }
 
+    public var isCustomRoute(get, never): Bool;
     public function get_isCustomRoute(): Bool {
         return this.customRoute != null;
     }
 
+    public var isActualBossModified(get, never): Bool;
     public function get_isActualBossModified(): Bool {
         if (this.difficulty != tool.bossRush.BossRushModeDifficulty.Hard) {
             return this.currentBossRushData != null && this.currentBossRushData.state == 2;
@@ -84,7 +86,7 @@ class BossRushMode {
         this.length = length;
         this.difficulty = difficulty;
         this.customRoute = customRoute;
-        if (this.get_isActualBossModified()) {
+        if (this.isActualBossModified) {
             HUD.ME.bossLifebar.setColorMode(LifeBarColorMode.ModifiedBoss);
         } else {
             HUD.ME.bossLifebar.setColorMode(LifeBarColorMode.Boss);
@@ -130,7 +132,7 @@ class BossRushMode {
 
     public function registerBoss(mob: en.interfaces.BossRushEntity): Void {
         this.currentBossArray.push(mob);
-        if (this.get_isActualBossModified()) {
+        if (this.isActualBossModified) {
             mob.applyBossRushModifier(this.currentBossRushData.bossData.props);
             HUD.ME.bossLifebar.setColorMode(LifeBarColorMode.ModifiedBoss);
         } else {
@@ -247,7 +249,7 @@ class BossRushMode {
 
     public function isOver(): Bool {
         if (this.currentStage >= 0 && tool.bossRush.BossRushMode.LAST_STAGE >= this.currentStage) {
-            return this.get_isCustomRoute() && this.customRoute.length <= 0 && (this.currentStageBosses == null || this.currentStageBosses.length == 0) && this.currentStage > 0;
+            return this.isCustomRoute && this.customRoute.length <= 0 && (this.currentStageBosses == null || this.currentStageBosses.length == 0) && this.currentStage > 0;
         }
         return true;
     }
@@ -274,7 +276,7 @@ class BossRushMode {
         var array: Array<BossRushStageBoss> = ([] : Array<BossRushStageBoss>);
         var data: Data.BossRush = this.getCdbStageData(null);
         var i: Int;
-        if (this.get_isCustomRoute()) {
+        if (this.isCustomRoute) {
             if (this.customRoute.length > 0) {
                 var currentTierBosses: Array<BossRushRouteStep> = ([] : Array<BossRushRouteStep>);
                 for (i in this.skippedStage + this.currentStage...Data.bossRush.all.length) {
@@ -400,7 +402,7 @@ class BossRushMode {
             return ([] : Array<BossRushStageBoss>);
         }
         result = ([] : Array<BossRushStageBoss>);
-        if (this.get_isCustomRoute()) {
+        if (this.isCustomRoute) {
             result = list2;
         } else {
             if (this.length == tool.bossRush.BossRushModeLength.Short) {
@@ -424,7 +426,7 @@ class BossRushMode {
         if (this.currentStageBosses.length == 0) {
             return "BossRushHUB";
         }
-        if (!this.get_isCustomRoute()) {
+        if (!this.isCustomRoute) {
             this.nextBossRushData = this.rseed.arraySplice(cast this.currentStageBosses);
         } else {
             this.nextBossRushData = this.currentStageBosses.shift();
@@ -462,7 +464,7 @@ class BossRushMode {
         currentRepartition.set("Survival", countSurvival);
         var currentStage: Int = this.currentStage;
         var skippedStage: Int;
-        skippedStage = (this.get_isCustomRoute() ? this.skippedStage : 0);
+        skippedStage = (this.isCustomRoute ? this.skippedStage : 0);
         var targetTotalScrolls: Int = this.getEstimatedScrollUpsAtStage(currentStage + skippedStage);
         var mainTierRatio: Float = 0.75;
         if (this.mainTier == null) {
@@ -586,7 +588,7 @@ class BossRushMode {
     }
 
     public function shouldHaveZDoorAfterBoss(): Bool {
-        return (this.length == tool.bossRush.BossRushModeLength.Long || this.get_isCustomRoute()) && this.currentStageBosses.length > 0;
+        return (this.length == tool.bossRush.BossRushModeLength.Long || this.isCustomRoute) && this.currentStageBosses.length > 0;
     }
 
     public function getRewardLoots(): Array<tool.InventItem> {

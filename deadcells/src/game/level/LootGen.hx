@@ -173,7 +173,7 @@ class LootGen {
         if (Main.ME == null) {
             return "LargeVeggie";
         }
-        var kind: FoodKind = Main.ME.options.get_foodKindEnum() == FoodKind.Random ? level.LootGen.trueFoodKinds[Std.random(level.LootGen.trueFoodKinds.length)] : Main.ME.options.get_foodKindEnum();
+        var kind: FoodKind = Main.ME.options.foodKindEnum == FoodKind.Random ? level.LootGen.trueFoodKinds[Std.random(level.LootGen.trueFoodKinds.length)] : Main.ME.options.foodKindEnum;
         switch (kind) {
             case Random:
                 throw "Random is not a true kind of food.";
@@ -213,7 +213,7 @@ class LootGen {
         if (Main.ME == null) {
             return "SmallVeggie";
         }
-        var kind: FoodKind = Main.ME.options.get_foodKindEnum() == FoodKind.Random ? level.LootGen.trueFoodKinds[Std.random(level.LootGen.trueFoodKinds.length)] : Main.ME.options.get_foodKindEnum();
+        var kind: FoodKind = Main.ME.options.foodKindEnum == FoodKind.Random ? level.LootGen.trueFoodKinds[Std.random(level.LootGen.trueFoodKinds.length)] : Main.ME.options.foodKindEnum;
         switch (kind) {
             case Random:
                 throw "Random is not a true kind of food.";
@@ -1968,7 +1968,7 @@ class LootGen {
             level.LootGen.LAST_LOG.push({icon:null,str:"====== "+"SHOPS"+" ============================================================",c:16777215});
             level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
             var shopMimicPickedShop: Room = null;
-            if (this.user != null && this.user.userStats.hasSeenMob("ShopMimic") && this.user.game.spawnMimicInNextLevel && !this.user.game.get_isInSubMode() && !Main.ME.options.assistMode.lockMimicSpawn && !this.isBank) {
+            if (this.user != null && this.user.userStats.hasSeenMob("ShopMimic") && this.user.game.spawnMimicInNextLevel && !this.user.game.isInSubMode && !Main.ME.options.assistMode.lockMimicSpawn && !this.isBank) {
                 var shopCount: Array<Room> = ([] : Array<Room>);
                 for (room3 in this.rooms) {
                     if((room3.rType=="Shop"||room3.rType=="ShopMimic")&&!room3.isInZBranch())shopCount.push(room3);
@@ -3129,8 +3129,8 @@ class LootGen {
                 i.addAffix(a);
             }
         }
-        if (upgradePaired && i.get_pairedItem() != null) {
-            this.upgradeAndRerollItem(i.get_pairedItem(), upLevel, false);
+        if (upgradePaired && i.pairedItem != null) {
+            this.upgradeAndRerollItem(i.pairedItem, upLevel, false);
         }
         for (s in this.shops) {
             for (mi in (cast s.m.items : Array<ShopItem>)) {

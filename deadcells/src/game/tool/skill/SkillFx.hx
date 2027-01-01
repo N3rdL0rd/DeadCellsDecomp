@@ -32,10 +32,12 @@ class SkillFx extends tool.skill.SkillEvent {
         this.allocMode = Data.fxAllocMode.byId.get("Add");
     }
 
+    public var x(get, never): Float;
     public function get_x(): Float {
         return this.skill.owner.getFootX() + this.offsetX * this.dir;
     }
 
+    public var y(get, never): Float;
     public function get_y(): Float {
         return this.skill.owner.getFootY() + this.offsetY;
     }
@@ -95,8 +97,8 @@ class SkillFx extends tool.skill.SkillEvent {
     public override function update(): Void {
         if (this.particle != null) {
             var particle: HParticle = this.particle;
-            var x2: Float = this.get_x();
-            var y2: Float = this.get_y();
+            var x2: Float = this.x;
+            var y2: Float = this.y;
             particle.x = x2;
             particle.y = y2;
             if (this.loopWhileTrigger && !this.loopCond()) {
@@ -114,7 +116,7 @@ class SkillFx extends tool.skill.SkillEvent {
 
     public dynamic function playFx(): Void {
         if (this.id != "") {
-            this.particle = pr.Game.ME.curLevel.fx.playAnim(this.id, this.get_x(), this.get_y(), this.dir, this.scaleX, this.scaleY, this.speed * this.skill.getCastSpeed(), this.allocMode, this.alpha, this.loopWhileTrigger, this.loopDur);
+            this.particle = pr.Game.ME.curLevel.fx.playAnim(this.id, this.x, this.y, this.dir, this.scaleX, this.scaleY, this.speed * this.skill.getCastSpeed(), this.allocMode, this.alpha, this.loopWhileTrigger, this.loopDur);
         }
     }
 }

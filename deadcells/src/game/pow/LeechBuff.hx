@@ -19,8 +19,8 @@ class LeechBuff extends PassivePower {
 
     public override function doActive(): Void {
         var spd: Float = 3.0;
-        this.owner.spr.get_anim().play("headPopStart", null, null).setSpeed(spd).stopOnLastFrame();
-        var d: Float = this.owner.spr.get_anim().getDurationS(30.0) / spd - 0.05;
+        this.owner.spr.anim.play("headPopStart", null, null).setSpeed(spd).stopOnLastFrame();
+        var d: Float = this.owner.spr.anim.getDurationS(30.0) / spd - 0.05;
         (cast this.owner : en.Hero).lockControlsS(d + 0.1);
         this.cd.setF("casting", d * this.cd.baseFps, false);
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_dmgup, null, null, null);
@@ -142,7 +142,7 @@ class LeechBuff extends PassivePower {
                 cd4.setF("checkEternalHunger", cast(itemData8.props.duration2, Float) * cd5.baseFps, false);
             }
             Boot.ME.slowMo(1.0, 0.5, null, null);
-            var anim: AnimManager = this.owner.spr.get_anim();
+            var anim: AnimManager = this.owner.spr.anim;
             var secToFrames: Float = super.secToFrames(0.2);
             if (secToFrames > 0.0) {
                 anim.play("headPopLoop", null, null).loop(null);

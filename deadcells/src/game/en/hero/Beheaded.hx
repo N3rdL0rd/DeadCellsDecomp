@@ -67,8 +67,8 @@ class Beheaded extends en.Hero {
         var normalTexture: h3d.mat.Texture = spriteLib.getNormalMapFromGroup(defaultAnimGroup);
         super.initSprite(spriteLib, defaultAnimGroup, 0.5, 0.5, Const.DP_ROOM_MAIN_HERO, true, null, normalTexture);
         this.spr.blendMode = h2d.BlendMode.None;
-        this.spr.get_anim().registerStateAnim("atkSpin", 16, null, () -> this.affects[62].length > 0);
-        this.spr.get_anim().registerStateAnim("rollEnd", 15, 0.6, function(): Bool {
+        this.spr.anim.registerStateAnim("atkSpin", 16, null, () -> this.affects[62].length > 0);
+        this.spr.anim.registerStateAnim("rollEnd", 15, 0.6, function(): Bool {
             var arg0Cx: Int;
             var n: Int;
             var arg0Yr: Float;
@@ -79,11 +79,11 @@ class Beheaded extends en.Hero {
                 && this.getHighestAffectDurationS(3) <= (this.spr.lib.groups.get("rollEnd") : LibGroup).anim.length / 60.0 * 0.5 : false;
             if(flag2){var value2=this._level==null?null:this._level.map;    var arg0Cx2: Int = this.cx;    var arg0Cy: Int = this.cy;    return !(arg0Cx2 >= 0 && arg0Cx2 < value2.wid && arg0Cy >= 0 && arg0Cy < value2.hei && value2.collisions[arg0Cx2 + arg0Cy * value2.wid] & 64 != 0);}return false;
         });
-        this.spr.get_anim().registerStateAnim("dash", 13, null, function(): Bool {
+        this.spr.anim.registerStateAnim("dash", 13, null, function(): Bool {
             if(this.affects[3].length>0)return this.affects[61].length>0;return false;
         });
-        this.spr.get_anim().registerStateAnim("rolling", 12, null, () -> this.affects[3].length > 0);
-        this.spr.get_anim().registerStateAnim("jumpDown", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("rolling", 12, null, () -> this.affects[3].length > 0);
+        this.spr.anim.registerStateAnim("jumpDown", 11, null, function(): Bool {
             var arg0Cx: Int;
             var n3: Int;
             var arg0Yr: Float;
@@ -101,7 +101,7 @@ class Beheaded extends en.Hero {
             }
             return false;
         });
-        this.spr.get_anim().registerStateAnim("jumpUp", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("jumpUp", 10, null, function(): Bool {
             var arg0Cx: Int;
             var value: Int;
             var arg0Yr: Float;
@@ -114,11 +114,11 @@ class Beheaded extends en.Hero {
             var n2: Int;
             if (!this.cd.has("forceRunAnim") && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {var ground=this.isOnGround();return !ground;}return false;
         });
-        this.spr.get_anim().registerStateAnim("climbIdleB", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("climbIdleB", 9, null, function(): Bool {
             if(this.collisionMode==CollisionMode.Pully){var c=this.collisionMode==CollisionMode.Ladder||this.collisionMode==CollisionMode.WallGrab;return !c;}return false;
         });
-        this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.has("land"));
-        this.spr.get_anim().registerStateAnim("stun", 6, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 7, null, () -> this.cd.has("land"));
+        this.spr.anim.registerStateAnim("stun", 6, null, function(): Bool {
             var arg0Cx: Int;
             var n6: Int;
             var arg0Yr: Float;
@@ -131,10 +131,10 @@ class Beheaded extends en.Hero {
             }
             return false;
         });
-        this.spr.get_anim().registerStateAnim("crouch", 5, null, function(): Bool {
+        this.spr.anim.registerStateAnim("crouch", 5, null, function(): Bool {
             if(this.affects[3].length<=0)return this.affects[0].length>0;return true;
         });
-        this.spr.get_anim().registerStateAnim("walk", 4, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 4, null, function(): Bool {
             var arg0Cx: Int;
             var n8: Int;
             var arg0Yr: Float;
@@ -150,7 +150,7 @@ class Beheaded extends en.Hero {
             return false;
         });
         for(id in this.runAnims){
-            this.spr.get_anim().registerStateAnim(id, 2, null, () -> {
+            this.spr.anim.registerStateAnim(id, 2, null, () -> {
                 var runAnimId=this.getRunAnimId();
                 if(id==runAnimId){
                     var dx=this.dx;
@@ -163,50 +163,12 @@ class Beheaded extends en.Hero {
                         var controller2=this.controller;
                         var value3=Main.ME.options.invertPlayerMovements?-1:1;
                         var movementSticks: Array<Int> = controller2.getMovementSticks(null);
-                        var rpButton = 11;
-                        var rpButton2 = 13;
-                        var leftDeadZone2: Null<Float> = controller2.leftDeadZone;
-                        var value4: Float;
-                        if (controller2.isInputLocked()) {
-                            value4 = 0.0;
-                        } else if (controller2.parent.isHeld(rpButton)) {
-                            value4 = -1.0 * value3;
-                        } else if (controller2.parent.isHeld(rpButton2)) {
-                            value4 = 1.0 * value3;
-                        } else if (controller2.parent.gc == null) {
-                            value4 = 0.0;
-                        } else {
-                            var rpSum: Float = 0.0;
-                            for (rpStick in movementSticks) {
-                                rpSum += controller2.parent.gc.stickValue(rpStick, leftDeadZone2);
-                            }
-                            value4 = rpSum * value3;
-                        }
-                        var flag6: Bool;
+                        var value4: Float = controller2.axisValue(11, 13, movementSticks, controller2.leftDeadZone, value3);var flag6: Bool;
                         if (!(value4 < 0.0)) {
                             var controller3: tool.Controller.ControllerAccess = this.controller;
                             var n11: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                             var movementSticks2: Array<Int> = controller3.getMovementSticks(null);
-                            var rpButton3 = 11;
-                            var rpButton4 = 13;
-                            var leftDeadZone3: Null<Float> = controller3.leftDeadZone;
-                            var value5: Float;
-                            if (controller3.isInputLocked()) {
-                                value5 = 0.0;
-                            } else if (controller3.parent.isHeld(rpButton3)) {
-                                value5 = -1.0 * n11;
-                            } else if (controller3.parent.isHeld(rpButton4)) {
-                                value5 = 1.0 * n11;
-                            } else if (controller3.parent.gc == null) {
-                                value5 = 0.0;
-                            } else {
-                                var rpSum2: Float = 0.0;
-                                for (rpStick2 in movementSticks2) {
-                                    rpSum2 += controller3.parent.gc.stickValue(rpStick2, leftDeadZone3);
-                                }
-                                value5 = rpSum2 * n11;
-                            }
-                            flag6 = value5 > 0.0;
+                            var value5: Float = controller3.axisValue(11, 13, movementSticks2, controller3.leftDeadZone, n11);flag6 = value5 > 0.0;
                         } else {
                             flag6 = true;
                         }
@@ -216,13 +178,13 @@ class Beheaded extends en.Hero {
                         return true;
                     }return false;}return false;});
         }
-        this.spr.get_anim().registerStateAnim("wallRun", 3, 1.5, function(): Bool {
+        this.spr.anim.registerStateAnim("wallRun", 3, 1.5, function(): Bool {
             if(this.collisionMode==CollisionMode.WallGrab){var dy=this.dy+this.bdy;return (dy<0.?-dy:dy)>=0.1;}return false;
         });
-        this.spr.get_anim().registerStateAnim("wallIdle", 2, null, () -> this.collisionMode == CollisionMode.WallGrab);
-        this.spr.get_anim().registerStateAnim("climbIdleA", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && this.climbPhase);
-        this.spr.get_anim().registerStateAnim("climbIdleB", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && !this.climbPhase);
-        this.spr.get_anim().registerStateAnim("headPopLoop", 1, null, function(): Bool {
+        this.spr.anim.registerStateAnim("wallIdle", 2, null, () -> this.collisionMode == CollisionMode.WallGrab);
+        this.spr.anim.registerStateAnim("climbIdleA", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && this.climbPhase);
+        this.spr.anim.registerStateAnim("climbIdleB", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && !this.climbPhase);
+        this.spr.anim.registerStateAnim("headPopLoop", 1, null, function(): Bool {
             var levelMap8: LevelMap;
             var levelMap8: LevelMap;
             var arg0Cx: Int;
@@ -237,43 +199,43 @@ class Beheaded extends en.Hero {
             var flag: Bool = this.isOnGround();
             return flag && this._level.getEntities(en.Homunculus).length > 0;
         });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("dash", "crouch", "endDashCrouch", null, null, null);
-        this.spr.get_anim().registerTransition("dash", "idle", "endDashCrouch", null, null, null);
-        this.spr.get_anim().registerTransition("jumpUp", "jumpDown", "jumpTransition", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "jumpDown", "jumpTransition", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("rollEnd", "idle", "rollIdle", 0.6, null, null);
-        this.spr.get_anim().registerTransition("idle", "interact", "idleInteract", 2.5, null, null);
-        this.spr.get_anim().registerTransition("interact", "idle", "interactIdle", cast 2, null, null);
-        this.spr.get_anim().registerTransition("idle", "crouchInteract", "idleCrouchInteract", 2.5, null, null);
-        this.spr.get_anim().registerTransition("crouchInteract", "idle", "crouchInteractIdle", cast 1, null, null);
-        this.spr.get_anim().registerTransition("idle", "knocking", "idleKnocking", 1.5, null, null);
-        this.spr.get_anim().registerTransition("knocking", "idle", "knockingIdle", 1.25, null, null);
-        this.spr.get_anim().registerTransition("idle", "remain", "idleRemain", null, null, null);
-        this.spr.get_anim().registerTransition("remain", "idle", "remainIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "stairs", "idleStairs", 1.5, null, null);
-        this.spr.get_anim().registerTransition("idle", "castA", "idleCastA", 1.5, null, null);
-        this.spr.get_anim().registerTransition("castA", "idle", "castAIdle", 1.5, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("dash", "crouch", "endDashCrouch", null, null, null);
+        this.spr.anim.registerTransition("dash", "idle", "endDashCrouch", null, null, null);
+        this.spr.anim.registerTransition("jumpUp", "jumpDown", "jumpTransition", null, null, null);
+        this.spr.anim.registerTransition("idle", "jumpDown", "jumpTransition", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("rollEnd", "idle", "rollIdle", 0.6, null, null);
+        this.spr.anim.registerTransition("idle", "interact", "idleInteract", 2.5, null, null);
+        this.spr.anim.registerTransition("interact", "idle", "interactIdle", cast 2, null, null);
+        this.spr.anim.registerTransition("idle", "crouchInteract", "idleCrouchInteract", 2.5, null, null);
+        this.spr.anim.registerTransition("crouchInteract", "idle", "crouchInteractIdle", cast 1, null, null);
+        this.spr.anim.registerTransition("idle", "knocking", "idleKnocking", 1.5, null, null);
+        this.spr.anim.registerTransition("knocking", "idle", "knockingIdle", 1.25, null, null);
+        this.spr.anim.registerTransition("idle", "remain", "idleRemain", null, null, null);
+        this.spr.anim.registerTransition("remain", "idle", "remainIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "stairs", "idleStairs", 1.5, null, null);
+        this.spr.anim.registerTransition("idle", "castA", "idleCastA", 1.5, null, null);
+        this.spr.anim.registerTransition("castA", "idle", "castAIdle", 1.5, null, null);
         for (id in this.runAnims) {
-            this.spr.get_anim().registerTransitions(["castA"], ["idle", id], "castAIdle", 1.5);
-            this.spr.get_anim().registerTransitions(["land"], ["idle", id], "rise", 1.5);
-            this.spr.get_anim().registerTransitions(["crouch"], ["idle", id], "rise", 1.5);
-            this.spr.get_anim().registerTransitions(["endClimb"], ["idle", id], "rise", 1.25);
-            this.spr.get_anim().registerTransition("dash", id, "endDashRun", null, null, null);
-            this.spr.get_anim().registerTransition(id, "jumpDown", "jumpTransition", null, null, null);
-            this.spr.get_anim().registerTransition(id, "idle", "runIdle", 1.25, null, () -> this.runFrames >= 15.0);
-            this.spr.get_anim().registerTransition("idle", id, "idleRun", null, null, null);
-            this.spr.get_anim().registerTransition("runIdle", id, "idleRun", null, null, null);
-            this.spr.get_anim().registerTransition("rollEnd", id, "rollRun", 0.75, null, null);
-            var anim6=this.spr.get_anim();
+            this.spr.anim.registerTransitions(["castA"], ["idle", id], "castAIdle", 1.5);
+            this.spr.anim.registerTransitions(["land"], ["idle", id], "rise", 1.5);
+            this.spr.anim.registerTransitions(["crouch"], ["idle", id], "rise", 1.5);
+            this.spr.anim.registerTransitions(["endClimb"], ["idle", id], "rise", 1.25);
+            this.spr.anim.registerTransition("dash", id, "endDashRun", null, null, null);
+            this.spr.anim.registerTransition(id, "jumpDown", "jumpTransition", null, null, null);
+            this.spr.anim.registerTransition(id, "idle", "runIdle", 1.25, null, () -> this.runFrames >= 15.0);
+            this.spr.anim.registerTransition("idle", id, "idleRun", null, null, null);
+            this.spr.anim.registerTransition("runIdle", id, "idleRun", null, null, null);
+            this.spr.anim.registerTransition("rollEnd", id, "rollRun", 0.75, null, null);
+            var anim6=this.spr.anim;
             anim6.registerTransitions(["blockDashShield"], ["idle", id], "blockEndDashShield", 2);
-            this.spr.get_anim().registerTransitions(["atkPunchA"], ["idle", id], "fightIdle", 2);
-            this.spr.get_anim().registerTransitions(["atkPunchB"], ["idle", id], "fightIdle", 2);
-            this.spr.get_anim().registerTransitions(["atkPunchC"], ["idle", id], "fightIdle", 2);
-            this.spr.get_anim().registerTransitions(["comboKickA"], ["idle", id], "fightIdle", 2);
-            this.spr.get_anim().registerTransitions(["comboKickB"], ["idle", id], "fightIdle", 2);
-            this.spr.get_anim().registerTransitions(["comboKickC"], ["idle", id], "fightIdle", 2);
+            this.spr.anim.registerTransitions(["atkPunchA"], ["idle", id], "fightIdle", 2);
+            this.spr.anim.registerTransitions(["atkPunchB"], ["idle", id], "fightIdle", 2);
+            this.spr.anim.registerTransitions(["atkPunchC"], ["idle", id], "fightIdle", 2);
+            this.spr.anim.registerTransitions(["comboKickA"], ["idle", id], "fightIdle", 2);
+            this.spr.anim.registerTransitions(["comboKickB"], ["idle", id], "fightIdle", 2);
+            this.spr.anim.registerTransitions(["comboKickC"], ["idle", id], "fightIdle", 2);
         }
     }
 

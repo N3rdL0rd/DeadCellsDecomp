@@ -66,18 +66,18 @@ class Merchant extends en.Interactive {
             switch (Type.enumIndex(this.type)) {
                 case 2:
                     this.initSprite(Assets.lib.get("atlas/librarianMerchantHeal.atlas"), "npcMerchantLibrarianHeal", null, null, Const.DP_ROOM_MAIN_BACK, null, null, null);
-                    this.spr.get_anim().registerStateAnim("npcMerchantLibrarianHealFlip", 2, 0.2, () -> this.headFlip);
-                    this.spr.get_anim().registerStateAnim("npcMerchantLibrarianHeal", 1, 0.2, null);
+                    this.spr.anim.registerStateAnim("npcMerchantLibrarianHealFlip", 2, 0.2, () -> this.headFlip);
+                    this.spr.anim.registerStateAnim("npcMerchantLibrarianHeal", 1, 0.2, null);
                     desk = Assets.common.h_get("secretShopDeskHealBack");
                 case 3:
                     this.initSprite(Assets.lib.get("atlas/librarianMerchantWeapon.atlas"), "npcMerchantLibrarianWeapon", null, null, Const.DP_ROOM_MAIN_BACK, null, null, null);
-                    this.spr.get_anim().registerStateAnim("npcMerchantLibrarianWeaponFlip", 2, 0.2, () -> this.headFlip);
-                    this.spr.get_anim().registerStateAnim("npcMerchantLibrarianWeapon", 1, 0.2, null);
+                    this.spr.anim.registerStateAnim("npcMerchantLibrarianWeaponFlip", 2, 0.2, () -> this.headFlip);
+                    this.spr.anim.registerStateAnim("npcMerchantLibrarianWeapon", 1, 0.2, null);
                     desk = Assets.common.h_get("secretShopDeskWeapon");
                 default:
                     this.initSprite(Assets.lib.get("atlas/librarianMerchant.atlas"), "npcMerchantLibrarian", null, null, Const.DP_ROOM_MAIN_BACK, null, null, null);
-                    this.spr.get_anim().registerStateAnim("npcMerchantLibrarianFlip", 2, 0.2, () -> this.headFlip);
-                    this.spr.get_anim().registerStateAnim("npcMerchantLibrarian", 1, 0.2, null);
+                    this.spr.anim.registerStateAnim("npcMerchantLibrarianFlip", 2, 0.2, () -> this.headFlip);
+                    this.spr.anim.registerStateAnim("npcMerchantLibrarian", 1, 0.2, null);
                     desk = Assets.common.h_get("secretShopDesk");
             }
             super.setPosCase(this.cx - this.dir * 2, this.cy, null, null);
@@ -90,34 +90,34 @@ class Merchant extends en.Interactive {
             switch (Type.enumIndex(this.type)) {
                 case 2:
                     this.initSprite(Assets.lib.get("atlas/merchantHeal.atlas"), "npcMerchantHealIdle", null, null, Const.DP_ROOM_MAIN_BACK, null, null, null);
-                    this.spr.get_anim().registerStateAnim("npcMerchantHealIdleFlip", 2, 0.2, function(): Bool {
+                    this.spr.anim.registerStateAnim("npcMerchantHealIdleFlip", 2, 0.2, function(): Bool {
         if (this.headFlip) {
             return !this.cd.has("merchantMimicTransformation");
         }
         return false;
     });
-                    this.spr.get_anim().registerStateAnim("npcMerchantHealIdle", 1, 0.2, () -> !this.cd.has("merchantMimicTransformation"));
-                    this.spr.get_anim().registerStateAnimWithDuration("npcMerchantHealMimic", 0, mimicTransTime, null, false, null);
+                    this.spr.anim.registerStateAnim("npcMerchantHealIdle", 1, 0.2, () -> !this.cd.has("merchantMimicTransformation"));
+                    this.spr.anim.registerStateAnimWithDuration("npcMerchantHealMimic", 0, mimicTransTime, null, false, null);
                 case 3:
                     this.initSprite(Assets.lib.get("atlas/merchantWeapon.atlas"), "npcMerchantWeaponIdle", null, null, Const.DP_ROOM_MAIN_BACK, null, null, null);
-                    this.spr.get_anim().registerStateAnim("npcMerchantWeaponIdleFlip", 2, 0.2, function(): Bool {
+                    this.spr.anim.registerStateAnim("npcMerchantWeaponIdleFlip", 2, 0.2, function(): Bool {
         if (this.headFlip) {
             return !this.cd.has("merchantMimicTransformation");
         }
         return false;
     });
-                    this.spr.get_anim().registerStateAnim("npcMerchantWeaponIdle", 1, 0.2, () -> !this.cd.has("merchantMimicTransformation"));
-                    this.spr.get_anim().registerStateAnimWithDuration("npcMerchantWeaponMimic", 0, mimicTransTime, null, false, null);
+                    this.spr.anim.registerStateAnim("npcMerchantWeaponIdle", 1, 0.2, () -> !this.cd.has("merchantMimicTransformation"));
+                    this.spr.anim.registerStateAnimWithDuration("npcMerchantWeaponMimic", 0, mimicTransTime, null, false, null);
                 default:
                     this.initSprite(Assets.lib.get("atlas/merchantDefault.atlas"), "npcMerchantIdle", null, null, Const.DP_ROOM_MAIN_BACK, null, null, null);
-                    this.spr.get_anim().registerStateAnim("npcMerchantIdleFlip", 2, 0.2, function(): Bool {
+                    this.spr.anim.registerStateAnim("npcMerchantIdleFlip", 2, 0.2, function(): Bool {
         if (this.headFlip) {
             return !this.cd.has("merchantMimicTransformation");
         }
         return false;
     });
-                    this.spr.get_anim().registerStateAnim("npcMerchantIdle", 1, 0.2, () -> !this.cd.has("merchantMimicTransformation"));
-                    this.spr.get_anim().registerStateAnimWithDuration("npcMerchantMimic", 0, mimicTransTime, null, false, null);
+                    this.spr.anim.registerStateAnim("npcMerchantIdle", 1, 0.2, () -> !this.cd.has("merchantMimicTransformation"));
+                    this.spr.anim.registerStateAnimWithDuration("npcMerchantMimic", 0, mimicTransTime, null, false, null);
             }
         }
     }

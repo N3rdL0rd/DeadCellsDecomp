@@ -73,7 +73,7 @@ class ServerApi {
             if (b) {
                 var toHex2: String = ticket.toHex();
                 tool.ServerApi.pfId = toHex2;
-                var name: String = Api.getUser().get_name();
+                var name: String = Api.getUser().name;
                 tool.ServerApi.pfName = name;
                 onResult(toHex2, name);
             } else {

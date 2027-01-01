@@ -48,8 +48,8 @@ class BossRushNPC extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/mentor.atlas"), "mentorIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("mentorIdleFlip", 1, 0.15, () -> this.headFlip);
-        this.spr.get_anim().registerStateAnim("mentorIdle", 0, 0.15, null);
+        this.spr.anim.registerStateAnim("mentorIdleFlip", 1, 0.15, () -> this.headFlip);
+        this.spr.anim.registerStateAnim("mentorIdle", 0, 0.15, null);
         if (pr.Game.ME.isBossRush() && pr.Game.ME.bossRush != null && pr.Game.ME.bossRush.isOver()) {
             this.dir = -1;
         }
@@ -95,7 +95,7 @@ class BossRushNPC extends en.inter.Npc {
             new BrNpcFirstRun(this, hero);
         }
         if (pr.Game.ME.isBossRush() && pr.Game.ME.bossRush != null && pr.Game.ME.bossRush.isOver()) {
-            this.spr.get_anim().play("mentorVictory", null, null).setSpeed(0.35);
+            this.spr.anim.play("mentorVictory", null, null).setSpeed(0.35);
             this._level.lAudio.playEventAt(hxd.Res.sfx.inter.mentor_sword_anim, this.getFootX(), this.getFootY(), null, null, null);
             this.talkBossRushFinish();
             var cd2: tool.Cooldown = this.cd;

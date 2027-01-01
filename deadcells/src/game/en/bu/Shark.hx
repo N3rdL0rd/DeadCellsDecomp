@@ -27,7 +27,7 @@ class Shark extends en.Bullet {
         var lib: SpriteLib = Assets.lib.get("atlas/Shark_Weapon_Thrown.atlas");
         var dpRoomMain: Int = Const.DP_ROOM_MAIN;
         super.initSprite(lib, "thrown", 0.5, 0.5, dpRoomMain, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Shark_Weapon_Thrown0_n));
-        this.spr.get_anim().registerStateAnim("thrown", 0, 2.0, null);
+        this.spr.anim.registerStateAnim("thrown", 0, 2.0, null);
     }
 
     public override function stickAmmoOnVictims(): Bool {

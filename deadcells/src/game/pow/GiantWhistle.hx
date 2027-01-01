@@ -19,7 +19,7 @@ class GiantWhistle extends Power {
             itemData = (item3.getItemData());
         }
         super.setDurationS(cast(itemData.props.duration, Float) + 0.1);
-        this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_giant_whistle_call, this.owner.get_headX(), this.owner.get_headY(), null, null, null);
+        this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_giant_whistle_call, this.owner.headX, this.owner.headY, null, null, null);
         this.owner._level.fx.wakeUp(this.owner, 16777215);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
@@ -273,7 +273,7 @@ class GiantWhistle extends Power {
                 this.owner._level.fx.groundStones(e.getFootX(), e.getFootY(), null, 1.5);
             }
             var p: HParticle = this.owner._level.fx.playAnimOld("fxGiantFist", e.getFootX(), e.getCenterY(), 1, cast 1, 1.5, true);
-            this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_giant_whistle_hit, e.get_headX(), e.get_headY(), null, null, null);
+            this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_giant_whistle_hit, e.headX, e.headY, null, null, null);
             this.owner._level.viewport.shakeS(0.0, 4.0, 0.5);
             var me: Boot = Boot.ME;
             var itemData2: Data.Item;

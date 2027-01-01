@@ -55,13 +55,13 @@ class Gardener extends en.Interactive {
         gc.cm.create({
             this._level.viewport.track(this, null);
             if (!reachedGH) {
-                by.spr.get_anim().play("remain", null, null).stopOnLastFrame();
+                by.spr.anim.play("remain", null, null).stopOnLastFrame();
                 500;
                 by.sayAside(Lang.t._("Tiens, un nouveau venu."));
                 end;
                 this.closeAllSays();
                 500;
-                by.spr.get_anim().stopWithStateAnims();
+                by.spr.anim.stopWithStateAnims();
                 200;
                 by.sayAside(Lang.t._("Les rats n'y ont pas encore touché..."));
                 end;
@@ -70,7 +70,7 @@ class Gardener extends en.Interactive {
                 end;
                 this.closeAllSays();
                 200;
-                by.spr.get_anim().play("crouchInteract", null, null).loop(null);
+                by.spr.anim.play("crouchInteract", null, null).loop(null);
                 400;
                 by.sayAside(Lang.t._("Juste une vieille clef..."));
                 this.dropKey();
@@ -101,21 +101,21 @@ class Gardener extends en.Interactive {
             }
             this.closeAllSays();
             500;
-            by.spr.get_anim().play("idle", null, null).stopOnLastFrame();
+            by.spr.anim.play("idle", null, null).stopOnLastFrame();
             200;
             by.sayAside(Lang.t._("Non rien, définitivement rien d'intéressant..."));
             end;
             if (!hasBP) {
                 this.closeAllSays();
                 200;
-                by.spr.get_anim().play("idle", null, null).stopOnLastFrame();
+                by.spr.anim.play("idle", null, null).stopOnLastFrame();
                 200;
                 by.sayAside(Lang.t._("A part le manteau."));
                 this.dropSkin();
                 end;
             }
             this.closeAllSays();
-            by.spr.get_anim().stopWithStateAnims();
+            by.spr.anim.stopWithStateAnims();
             this._level.viewport.track(by, null);
             gc.destroyed = true;
         });

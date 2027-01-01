@@ -79,7 +79,7 @@ class CarmillaEye {
     public function new(level: pr.Level) {
         var hSprite: HSprite = Assets.common.h_get("chestHeadEye", 0, 0.5, 0.5);
         this.spr = hSprite;
-        this.spr.set_colorAdd(new h3d.Vector(153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 255.0 * 0.00392156862745098));
+        this.spr.colorAdd = new h3d.Vector(153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 255.0 * 0.00392156862745098);
         level.scroller.addChildAt(this.spr, Const.DP_ROOM_WALLS);
         level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         this.lastSprPosX = this.posX;

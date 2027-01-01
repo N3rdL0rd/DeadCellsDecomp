@@ -122,21 +122,21 @@ class BossRushTierHotel extends Entity {
         var frame: FrameData;
         if (tier != "Brutality") {
             this.brutalityButton.setActivated();
-            this.brutalitySprite.set_visible(false);
+            this.brutalitySprite.visible = false;
             if (!onInit) {
                 this.destroyFx(-60.0);
             }
         }
         if (tier != "Tactic") {
             this.tacticButton.setActivated();
-            this.tacticSprite.set_visible(false);
+            this.tacticSprite.visible = false;
             if (!onInit) {
                 this.destroyFx(0.0);
             }
         }
         if (tier != "Survival") {
             this.survivalButton.setActivated();
-            this.survivalSprite.set_visible(false);
+            this.survivalSprite.visible = false;
             if (!onInit) {
                 this.destroyFx(60.0);
             }
@@ -235,7 +235,7 @@ class BossRushTierHotel extends Entity {
                 glow = this.brutalityGlow;
         }
         var tween: Tween = this.tw.createMs(spr.alpha, 0.0, TType.TEaseIn, 1000);
-        tween.onEnd = function(): Void { spr.set_visible(false); };
+        tween.onEnd = function(): Void { spr.visible = false; };
         this.tw.createMs(glow.loColor.x, 1.0, TType.TBurnIn, 500.0);
         this.tw.createMs(glow.loColor.y, 1.0, TType.TBurnIn, 500.0);
         this.tw.createMs(glow.loColor.z, 1.0, TType.TBurnIn, 500.0);

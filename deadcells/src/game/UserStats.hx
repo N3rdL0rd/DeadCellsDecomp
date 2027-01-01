@@ -73,8 +73,8 @@ class UserStats implements hxbit.Serializable {
     @:s public var statsDataVersion: Int;
 
     public function new() {
-        this.set_runs(0);
-        this.set_runsCompleted(0);
+        this.runs = 0;
+        this.runsCompleted = 0;
         this.greaterQuantityGold = 0;
         this.greaterQuantityCell = 0;
         this.teleportation = 0;
@@ -83,7 +83,7 @@ class UserStats implements hxbit.Serializable {
         this.cellsEarned = 0;
         this.cellsSpent = 0;
         this.healUsed = 0;
-        this.set_curseSurvived(0);
+        this.curseSurvived = 0;
         this.dailyRunWon = 0;
         this.lastDailyRunWon = null;
         this.weaponBlueprintBring = 0;
@@ -179,6 +179,7 @@ class UserStats implements hxbit.Serializable {
         }
     }
 
+    public var weaponsUnlocked(get, never): Int;
     public function get_weaponsUnlocked(): Int {
         var out: Int = 0;
         for (m in pr.Game.ME.user.itemMeta.itemProgress) {
@@ -212,6 +213,7 @@ class UserStats implements hxbit.Serializable {
         }
     }
 
+    public var activesUnlocked(get, never): Int;
     public function get_activesUnlocked(): Int {
         var out: Int = 0;
         for (m in pr.Game.ME.user.itemMeta.itemProgress) {
@@ -224,6 +226,7 @@ class UserStats implements hxbit.Serializable {
         return out;
     }
 
+    public var perksUnlocked(get, never): Int;
     public function get_perksUnlocked(): Int {
         var out: Int = 0;
         for (m in pr.Game.ME.user.itemMeta.itemProgress) {

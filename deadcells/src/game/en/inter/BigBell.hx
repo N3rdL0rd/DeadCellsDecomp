@@ -147,7 +147,7 @@ class BigBell extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.ball != null) {
-            this.ball.set_visible(!this.isOutOfGame && this.visible);
+            this.ball.visible = !this.isOutOfGame && this.visible;
         }
     }
 

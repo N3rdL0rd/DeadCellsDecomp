@@ -135,8 +135,8 @@ class BreakableTile extends en.Interactive {
             tileRight.y = 0.0;
             this.tileRight.setCenterRatio(-0.75, 0.0);
             this.tileLeft.setCenterRatio(1.0, 0.0);
-            this.tileLeft.set_visible(false);
-            this.tileRight.set_visible(false);
+            this.tileLeft.visible = false;
+            this.tileRight.visible = false;
             this.tileRight.blendMode = h2d.BlendMode.None;
             this.tileLeft.blendMode = h2d.BlendMode.None;
             this._level.lDisp.applyLayerConf(this.tileLeft, "MainFrontWalls");
@@ -168,8 +168,8 @@ class BreakableTile extends en.Interactive {
             tileDown.y = -0.5;
             this.tileUp.setCenterRatio(0.0, 1.0);
             this.tileDown.setCenterRatio(0.0, -0.75);
-            this.tileUp.set_visible(false);
-            this.tileDown.set_visible(false);
+            this.tileUp.visible = false;
+            this.tileDown.visible = false;
             this.tileDown.blendMode = h2d.BlendMode.None;
             this.tileUp.blendMode = h2d.BlendMode.None;
             this._level.lDisp.applyLayerConf(this.tileUp, "MainFrontWalls");
@@ -188,18 +188,18 @@ class BreakableTile extends en.Interactive {
     public function updateEdgeVisual(side: String): Void {
         if (this.horizontal) {
             if (side == "left") {
-                this.tileLeft.set_visible(true);
+                this.tileLeft.visible = true;
             } else {
                 if (side == "right") {
-                    this.tileRight.set_visible(true);
+                    this.tileRight.visible = true;
                 }
             }
         } else {
             if (side == "up") {
-                this.tileUp.set_visible(true);
+                this.tileUp.visible = true;
             } else {
                 if (side == "down") {
-                    this.tileDown.set_visible(true);
+                    this.tileDown.visible = true;
                 }
             }
         }
@@ -514,7 +514,7 @@ class BreakableTile extends en.Interactive {
 
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
-        this.root.set_visible(!this.isOutOfGame && this.visible);
+        this.root.visible = !this.isOutOfGame && this.visible;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

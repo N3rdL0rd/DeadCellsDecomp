@@ -31,7 +31,7 @@ class Zombie extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/zombie.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.zombie0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var arg0Cx: Int;
         var arg0Yr: Float;
         var groundYr: Float;
@@ -41,8 +41,8 @@ class Zombie extends en.Mob {
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var arg0Cx: Int;
         var arg0Yr: Float;
         var groundYr: Float;
@@ -51,16 +51,16 @@ class Zombie extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.sprScaleX = this.sprScaleY = 0.9 + Math.random() * 0.09999999999999998;
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function initSkills(): Void {
@@ -69,12 +69,12 @@ class Zombie extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, false, null);
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoadA", null, null).loop(null);
+        this.spr.anim.play("atkLoadA", null, null).loop(null);
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play("atkA", null, null);
+        this.spr.anim.play("atkA", null, null);
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -87,9 +87,9 @@ class Zombie extends en.Mob {
         var inf2: Data.Mob_skill = super.getOldSkillInfos("jump");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(cast(inf2.props.distance, Float), 3.0, cast 3, null, null);
-        atk2.canUseOn = (e) -> this.get_pf() != null && e.get_pf() == this.get_pf();
+        atk2.canUseOn = (e) -> this.pf != null && e.pf == this.pf;
         atk2.dynOnExecute = (inf) -> {
-        this.spr.get_anim().play("atkB", null, null).setSpeed(0.5);
+        this.spr.anim.play("atkB", null, null).setSpeed(0.5);
         this._level.fx.jumpFrom(this.getFootX(), this.getFootY(), this.dir, 16711680);
         var fx: HParticle = this._level.fx.playAnimOld("fxAirDash", this.getFootX(), this.getFootY(), 1, 0.5, cast 1, false);
         fx.a = 0.4;
@@ -99,7 +99,7 @@ class Zombie extends en.Mob {
         fx.animXr = 0.5;
         fx.animYr = 0.7;
         if (!this.moveBlocked()) {
-            this.get_mvWalk().hJump(this.dir * (cast(inf2.props.distance, Float) + 3.0), 1.2, 2.5, false);
+            this.mvWalk.hJump(this.dir * (cast(inf2.props.distance, Float) + 3.0), 1.2, 2.5, false);
         }
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("jumping", this.cd.baseFps, false);
@@ -108,7 +108,7 @@ class Zombie extends en.Mob {
     };
         atk2.dynOnChargeStart = () -> {
         atk2.playChargeSfx(null, null);
-        this.spr.get_anim().play("atkLoadB", null, null).loop(null);
+        this.spr.anim.play("atkLoadB", null, null).loop(null);
         return;
     };
         this.jumpHit = new tool.Area(24.0, null);

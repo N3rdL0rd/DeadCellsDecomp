@@ -33,12 +33,12 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
     public override function passivePostUpdate(): Void {
         super.passivePostUpdate();
         if (this.cd.has("jumping") && super.get_airJumps() > 0) {
-            var anim: AnimManager = this.hero.spr.get_anim();
+            var anim: AnimManager = this.hero.spr.anim;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group == "richterMode_upercut_loop") {
                     var heroDy: Float = this.hero.dy;
                     if (heroDy >= 0.0) {
-                        this.hero.spr.get_anim().play("richterMode_upercut_end", null, null);
+                        this.hero.spr.anim.play("richterMode_upercut_end", null, null);
                     } else {
                         var flag: Bool;
                         if (this.hero.dy < -0.3) {
@@ -111,7 +111,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         heroCd.setF("dirLocked", 0.6 * this.hero.cd.baseFps, false);
         var heroCd2: tool.Cooldown = this.hero.cd;
         heroCd2.setF("moveLock", 0.6 * this.hero.cd.baseFps, false);
-        this.hero.spr.get_anim().play("richterMode_upercut_start", null, null).play("richterMode_upercut_loop", 99999, true);
+        this.hero.spr.anim.play("richterMode_upercut_start", null, null).play("richterMode_upercut_loop", 99999, true);
         this.hero.heroSignals.jumpSignal.dispatch(true);
         var hero6: en.Hero = this.hero;
         var user2: User = hero6.getUser();
@@ -119,7 +119,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
             hero6.tutoTip.hide();
         }
         var jumper: tool.mainSkills.AirJump = this;
-        jumper.set_airJumps(jumper.get_airJumps() + 1);
+        jumper.airJumps = jumper.airJumps + 1;
         if (Main.ME.options.holdToJump && super.get_airJumps() != 0) {
             this.blackboard.isHoldJumpLock = true;
             var cd3: tool.Cooldown = this.cd;
@@ -177,10 +177,10 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         this.hero.cd.unset("dirLocked");
         this.hero.cd.unset("moveLock");
         if (this.hero.spr != null) {
-            var anim: AnimManager = this.hero.spr.get_anim();
+            var anim: AnimManager = this.hero.spr.anim;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group == "richterMode_upercut_loop") {
-                    this.hero.spr.get_anim().stopWithStateAnims();
+                    this.hero.spr.anim.stopWithStateAnims();
                 }
             }
         }

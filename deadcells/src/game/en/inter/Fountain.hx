@@ -25,7 +25,7 @@ class Fountain extends en.Interactive {
 
     public function new(lvl: pr.Level, x: Int, y: Int, broken: Bool) {
         super(lvl, x, y);
-        var xr: Null<Float> = (this.get_isADlcPLevel() ? 0.6 : null);
+        var xr: Null<Float> = (this.isADlcPLevel ? 0.6 : null);
         super.setPosCase(x, y, xr, cast 1);
         this.broken = broken;
         this.radius = 24.0;
@@ -52,6 +52,7 @@ class Fountain extends en.Interactive {
         }
     }
 
+    public var isADlcPLevel(get, never): Bool;
     public function get_isADlcPLevel(): Bool {
         return this._level.map.infos.dlcId == Data.DlcKind.Purple && this._level.map.infos.group == Data.Level_group.Transition;
     }
@@ -81,7 +82,7 @@ class Fountain extends en.Interactive {
         var y: Float = Std.int(this.getFootY());
         liquidFX3.y = y;
         this.liquidFX.blendMode = h2d.BlendMode.Add;
-        this.liquidFX.get_anim().genSpeed = 0.25;
+        this.liquidFX.anim.genSpeed = 0.25;
         var l: tool.EntityLight = super.createConfLight((this.used ? "FountainEmpty" : "FountainFull"));
         var scrollerFogColor: h3d.Vector = this._level.lDisp.level.scroller.fogColor;
         var w2: Float = scrollerFogColor.w;
@@ -244,7 +245,7 @@ class Fountain extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.liquidFX != null) {
-            this.liquidFX.set_visible(!this.isOutOfGame && this.visible);
+            this.liquidFX.visible = !this.isOutOfGame && this.visible;
         }
     }
 

@@ -45,7 +45,7 @@ class Rampager extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(this.getLib(), null, 0.5, 0.5, null, true, null, this.getNormalMap());
-        this.spr.get_anim().registerStateAnim("jumpLoop", 20, null, function(): Bool {
+        this.spr.anim.registerStateAnim("jumpLoop", 20, null, function(): Bool {
         var frames: Float;
         if (this.cd.has("teleJumping")) {
             frames = this.cd.getF("teleJumping");
@@ -54,32 +54,32 @@ class Rampager extends en.Mob {
         }
         return frames / this.cd.baseFps >= 0.1;
     });
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("run", 5, 1.5, function(): Bool {
+        this.spr.anim.registerStateAnim("run", 5, 1.5, function(): Bool {
         if (this.isWalking()) {
             return this.cd.has("rampage");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, 1.1, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "jumpLoad", "idleJumpLoad", cast 1, null, null);
-        this.spr.get_anim().onEnterFrame = function(f: Int) {
-        var anim: AnimManager = this.spr.get_anim();
+        this.spr.anim.registerStateAnim("walk", 1, 1.1, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "jumpLoad", "idleJumpLoad", cast 1, null, null);
+        this.spr.anim.onEnterFrame = function(f: Int) {
+        var anim: AnimManager = this.spr.anim;
         if (!anim.destroyed && anim.stack.length > 0) {
             if (anim.stack[0].group == "run" && (f == 3 || f == 9)) {
                 this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_rampager_step, this.getFootX(), this.getFootY(), this.getOldSkillInfos("rampage").props.height, null, null);
@@ -94,8 +94,8 @@ class Rampager extends en.Mob {
         this.jumpBackSkl = super.createOldMobSkill(inf);
         this.jumpBackSkl.addSurroundingCircle(inf.radius);
         this.jumpBackSkl.dynOnChargeStart = () -> {
-        this.spr.get_anim().stopWithStateAnims();
-        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+        this.spr.anim.stopWithStateAnims();
+        this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         return;
     };
         this.jumpBackSkl.dynOnExecute = (this_) -> {
@@ -111,24 +111,24 @@ class Rampager extends en.Mob {
             dir = (aTarget.getFootX() < cellX * 24.0 ? -1 : 1);
         }
         this.dir = dir;
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         this.jumpBackSkl.playReleaseSfx(null, null);
         var negDir: Int = -this.dir;
-        if (this.get_pf() == null) {
+        if (this.pf == null) {
             absDiff = 0.0;
         } else {
             var cellX: Float = this.cx + this.xr;
             if (negDir == -1) {
-                left = this.get_pf().left;
+                left = this.pf.left;
             } else {
-                pf = this.get_pf();
+                pf = this.pf;
                 left = pf.left + pf.wid - 1 + 1;
             }
             var diff: Float = cellX - left;
             absDiff = (diff < 0.0 ? -diff : diff);
         }
         if (absDiff >= cast(inf.props.distance, Float) / 2.0) {
-            this.get_mvWalk().hJump(-1 * this.dir * cast(inf.props.distance, Float), 0.8, cast(inf.props.speed, Float), false);
+            this.mvWalk.hJump(-1 * this.dir * cast(inf.props.distance, Float), 0.8, cast(inf.props.speed, Float), false);
         }
         return;
     };
@@ -138,16 +138,16 @@ class Rampager extends en.Mob {
         this.rampageSkl = super.createOldMobSkill(inf2);
         this.rampageSkl.dynOnChargeStart = function() {
         this.rampageSkl.playChargeSfx(null, null);
-        this.spr.get_anim().play("rage", null, null).loop(null);
+        this.spr.anim.play("rage", null, null).loop(null);
         this._level.fx.wakeUp(this);
     };
         this.rampageSkl.dynOnExecute = (inf) -> {
         this.cd.setF("rampage", inf2.coolDown * this.cd.baseFps, false);
         this.cd.unset("unlockAnim");
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         this.rampageSkl.playReleaseSfx(null, null);
         this.atkCount = 4;
-        this._level.fx.dispShockWave(this.get_headX(), this.get_headY(), 120.0, null, null);
+        this._level.fx.dispShockWave(this.headX, this.headY, 120.0, null, null);
         return;
     };
         this.jumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
@@ -189,12 +189,12 @@ class Rampager extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, 3.0, null, null, null);
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float));
+        this.spr.anim.play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).stopOnLastFrame();
         atk.playReleaseSfx(null, null);
         var p: HParticle = this._level.fx.playMobAttackAnim(this, fxId, 16777215, null, null);
         p.animSpd = atk.getCastSpeed();
@@ -207,15 +207,15 @@ class Rampager extends en.Mob {
                 var signBump: Int = (bump > 0.0 ? 1 : -1);
                 var value3: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
                 var absDiff: Float;
-                if (this.get_pf() == null) {
+                if (this.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var cellX: Float = this.cx + this.xr;
                     var left: Int;
                     if (signBump == -1) {
-                        left = this.get_pf().left;
+                        left = this.pf.left;
                     } else {
-                        var pf: Platform = this.get_pf();
+                        var pf: Platform = this.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = cellX - left;
@@ -333,7 +333,7 @@ class Rampager extends en.Mob {
         } else {
             flag2 = false;
         }
-        if (flag2 && this.aTarget.get_pf() != super.get_pf()) {
+        if (flag2 && this.aTarget.pf != super.get_pf()) {
             this.teleJump.prepare(null);
         }
         var flag3: Bool;
@@ -405,7 +405,7 @@ class Rampager extends en.Mob {
             this.move.stop();
         } else {
             if (k == "unlockAnim") {
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
                 if (this.affects[15].length <= 0 && this.atkCount == 0) {
                     this.jumpBackSkl.prepareOnOwnerTarget(null, null);
                 }
@@ -452,7 +452,7 @@ class Rampager extends en.Mob {
             flag = false;
         }
         var flag2: Bool;
-        if (flag && this.aTarget.get_pf() == super.get_pf()) {
+        if (flag && this.aTarget.pf == super.get_pf()) {
             flag2 = this.sightCheck(this.aTarget);
         } else {
             flag2 = false;

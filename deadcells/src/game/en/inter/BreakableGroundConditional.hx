@@ -17,12 +17,13 @@ class BreakableGroundConditional extends en.inter.BreakableGround {
         this.trackingIcon = trackingIcon;
     }
 
+    public var isUnlocked(get, never): Bool;
     public function get_isUnlocked(): Bool {
         return this._level.game.hero.inventory.hasItem(this.unlockItem);
     }
 
     public override function minimapTracking(): Void {
-        if (this.get_isUnlocked()) {
+        if (this.isUnlocked) {
             HUD.ME.minimap.track(this, 16711680, this.trackingIcon, null, true, null, null, null);
             HUD.ME.minimap.focusOnFullscreen(this);
         } else {
@@ -31,7 +32,7 @@ class BreakableGroundConditional extends en.inter.BreakableGround {
     }
 
     public override function postUpdate(): Void {
-        if (this.get_isUnlocked()) {
+        if (this.isUnlocked) {
             super.postUpdate();
         }
         this.checkJustUnlocked();
@@ -43,8 +44,8 @@ class BreakableGroundConditional extends en.inter.BreakableGround {
     }
 
     public function checkJustUnlocked(): Void {
-        if (this.oldUnlocked != this.get_isUnlocked()) {
-            this.oldUnlocked = this.get_isUnlocked();
+        if (this.oldUnlocked != this.isUnlocked) {
+            this.oldUnlocked = this.isUnlocked;
             this.minimapTracking();
         }
     }

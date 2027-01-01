@@ -18,9 +18,9 @@ class HeavyBow extends tool.weap.BaseBow {
         this.bulletSprite = new HSprite(Assets.gameElements, "heavyArrow");
         this.bulletSprite.setCenterRatio(0.5, 0.5);
         this.owner._level.scroller.addChildAt(this.bulletSprite, Const.DP_ROOM_FRONT_HERO);
-        this.bulletSprite.set_visible(false);
+        this.bulletSprite.visible = false;
         for (s in this.skills) {
-            var visible: ((Float) -> Bool) = (r) -> this.bulletSprite.set_visible(false);
+            var visible: ((Float) -> Bool) = (r) -> this.bulletSprite.visible = false;
             var visible2: ((Float) -> Void) = visible;
             s.dynOnInterrupt = visible2;
         }
@@ -28,11 +28,11 @@ class HeavyBow extends tool.weap.BaseBow {
 
     public override function onBowCharging(r: Float): Void {
         if (r > 0.57) {
-            this.bulletSprite.set_visible(true);
+            this.bulletSprite.visible = true;
             var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
             var bulletSprite2: HSprite = this.bulletSprite;
-            var x: Float = this.get_shootX() + Math.cos(ang) * 15.0;
-            var y: Float = this.get_shootY() + Math.sin(ang) * 15.0;
+            var x: Float = this.shootX + Math.cos(ang) * 15.0;
+            var y: Float = this.shootY + Math.sin(ang) * 15.0;
             bulletSprite2.x = x;
             bulletSprite2.y = y;
             var bulletSprite3: HSprite = this.bulletSprite;
@@ -42,7 +42,7 @@ class HeavyBow extends tool.weap.BaseBow {
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         super.shoot(bulletsOut);
-        this.bulletSprite.set_visible(false);
+        this.bulletSprite.visible = false;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
         var owner: en.Hero = this.owner;
@@ -107,7 +107,7 @@ class HeavyBow extends tool.weap.BaseBow {
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
             atk.addTag(2);
             if (shareDamage) {
-                atk.dmgMultiplier = cast(this.get_curSkillInf().props.pct, Float);
+                atk.dmgMultiplier = cast(this.curSkillInf.props.pct, Float);
             }
             atk.addTag(14);
             for (e in this.owner._level.getEntities(en.Mob)) {
@@ -126,13 +126,13 @@ class HeavyBow extends tool.weap.BaseBow {
                     }
                     dist = Math.sqrt(distSq);
                 }
-                var range = this.get_curSkillInf().props.range;
+                var range = this.curSkillInf.props.range;
                 if (dist < cast(range,Float) && e.life > 0 && !e.cd.has("noYumiGrab")) {
-                    var bump:Null<Float> = cast(this.get_curSkillInf().props.bump,Float) * (cast(range,Float)-dist) / cast(range,Float) + 0.5;
+                    var bump:Null<Float> = cast(this.curSkillInf.props.bump,Float) * (cast(range,Float)-dist) / cast(range,Float) + 0.5;
                     var bumpDir = b.dir;
                     e.bump(cast(bump,Float)*bumpDir*(0.9+Math.random()*0.29999999999999993),-cast(bump,Float)/4.0*(0.95+Math.random()*0.15000000000000013),null);
                     e.setAffectS(65, 5.0);
-                    e.setAffectS(104, 0.5, Const.scaleHeroValueToTier(this.get_curSkillInf().props.power2,this.owner.getRelevantTierFor(this.item)), null);
+                    e.setAffectS(104, 0.5, Const.scaleHeroValueToTier(this.curSkillInf.props.power2,this.owner.getRelevantTierFor(this.item)), null);
                 }
             }
             var attachedEntity4: en.Mob = attachedEntity;
@@ -192,7 +192,7 @@ class HeavyBow extends tool.weap.BaseBow {
                         resistant = false;
                     }
                     if (resistant) {
-                        var baseTime: Float = cast(this.itemInf.props.range, Float) / (cast(this.get_curSkillInf().props.speed, Float) * 0.9) * 2.0;
+                        var baseTime: Float = cast(this.itemInf.props.range, Float) / (cast(this.curSkillInf.props.speed, Float) * 0.9) * 2.0;
                         var attachedEntity9: en.Mob = attachedEntity;
                         if (attachedEntity9._infos == null) {
                             attachedEntity9._infos = Data.mob.byId.get(attachedEntity9.type);
@@ -298,8 +298,8 @@ class HeavyBow extends tool.weap.BaseBow {
         if (bulletsOut != null) {
             bulletsOut.push(b);
         }
-        this.owner._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, b.getTailColor());
-        FlashLight.create(this.owner._level, this.get_shootX(), this.get_shootY(), b.getTailColor(), 48.0, 0.8, null, null);
+        this.owner._level.fx.shoot(this.shootX, this.shootY, ang, b.getTailColor());
+        FlashLight.create(this.owner._level, this.shootX, this.shootY, b.getTailColor(), 48.0, 0.8, null, null);
     }
 
     public function doWallShake(target: Entity, bullet: en.Bullet): Void {

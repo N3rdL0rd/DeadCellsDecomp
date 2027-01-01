@@ -51,7 +51,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/Hardypet.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Hardypet0_n));
-        this.spr.get_anim().registerStateAnim("jump", 20, null, function(): Bool {
+        this.spr.anim.registerStateAnim("jump", 20, null, function(): Bool {
         var frames: Float;
         if (this.cd.has("teleJumping")) {
             frames = this.cd.getF("teleJumping");
@@ -59,13 +59,13 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (!this.isOnGround()) {
             return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, function(): Bool {
         var frames2: Float;
         var frames: Bool;
         if (this.cd.has("drifting")) {
@@ -80,18 +80,18 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         }
         return true;
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("charge", 5, 1.5, () -> this.cd.has("charging"));
-        this.spr.get_anim().registerStateAnim("run", 1, 1.1, () -> this.isWalking());
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "jumpLoad", "idleJumpLoad", cast 1, null, null);
+        this.spr.anim.registerStateAnim("charge", 5, 1.5, () -> this.cd.has("charging"));
+        this.spr.anim.registerStateAnim("run", 1, 1.1, () -> this.isWalking());
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "jumpLoad", "idleJumpLoad", cast 1, null, null);
     }
 
     public override function getJumpingSpot(): GridPoint {
@@ -110,7 +110,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             pts = ([] : Array<GridPoint>);
             for (e in this._level.getEntities(en.Mob)) {
                 var inRange: Bool;
-                if (e._team != this.parent._team && e.get_pf() != null) {
+                if (e._team != this.parent._team && e.pf != null) {
                     if (e == null) {
                         dist = 99999.0;
                     } else {
@@ -130,7 +130,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 }
                 if (inRange) {
                     list = ([] : Array<GridPoint>);
-                    for (point in e.get_pf().getPoints()) {
+                    for (point in e.pf.getPoints()) {
                         list.push({ x: point.cx, y: point.cy });
                     }
                     pts = cast pts.concat(list);
@@ -160,7 +160,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 } else {
                     var mobs: Array<en.Mob> = ([] : Array<en.Mob>);
                     for (item in this._level.getEntities(en.Mob)) {
-                        if (item.get_pf() == platformGrid) {
+                        if (item.pf == platformGrid) {
                             mobs.push(item);
                         }
                     }
@@ -225,7 +225,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     }
                     e = reset.next();
                     var flag: Bool;
-                    if (e.get_pf() == super.get_pf() && e.life > 0 && !e.destroyed) {
+                    if (e.pf == super.get_pf() && e.life > 0 && !e.destroyed) {
                         if (e.affects[5].length <= 0) {
                             if (e.affects[76].length <= 0 && this.parent.isOpponent(e)) {
                                 var dist: Float;
@@ -278,7 +278,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     }
                     e = reset2.next();
                     var flag2: Bool;
-                    if (e.get_pf() == super.get_pf() && e.life > 0 && !e.destroyed) {
+                    if (e.pf == super.get_pf() && e.life > 0 && !e.destroyed) {
                         if (e.affects[5].length <= 0) {
                             if (e.affects[76].length <= 0 && this.parent.isOpponent(e)) {
                                 var parent4: Entity = this.parent;
@@ -397,7 +397,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 return;
             }
             this.aTarget = this.chargingTarget;
-            this.spr.get_anim().play(this.chargingSkillInf.chargeAnim, null, null).setSpeed(cast(this.chargingSkillInf.chargeAnimSpd, Float)).stopOnLastFrame();
+            this.spr.anim.play(this.chargingSkillInf.chargeAnim, null, null).setSpeed(cast(this.chargingSkillInf.chargeAnimSpd, Float)).stopOnLastFrame();
             this.dir = this.chargingDir;
             this.chargingSkill.playChargeSfx(null, null);
             this._level.fx.wakeUp(this);
@@ -418,7 +418,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 this.move.goto(this.chargingTarget.cx + this.dir, this.chargingTarget.cy);
                 this.cd.setS("charging", 99999.0, false);
                 this._level.fx.landDirt(this.getFootX(), this.getFootY());
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
                 this.chargingSkill.playReleaseSfx(null, null);
                 this.chargingSkill.startCooldown(null);
             }
@@ -429,7 +429,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             }
         };
         this.teleJump.chargeAnimSequence = function() {
-            var play: AnimManager = this.spr.get_anim().play("idleJumpLoad", null, null);
+            var play: AnimManager = this.spr.anim.play("idleJumpLoad", null, null);
             play.play(this.teleJumpInf.chargeAnim, 99999, true);
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = cast(this.teleJumpInf.chargeAnimSpd, Float);
@@ -458,7 +458,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             }
             this.sacrifice = false;
             var pt = this.getJumpingSpot();
-            if (pt != null && (this.parent.get_pf() != this.get_pf() || this.cd.has("explode"))) {
+            if (pt != null && (this.parent.pf != this.pf || this.cd.has("explode"))) {
                 this.teleJump.defaultOnExecute(ratio);
                 var col: Int = cast(this.infos.flesh1, Int);
                 this.cd.setS("tail", 99999.0, true);
@@ -817,14 +817,14 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             } else {
                 flag2 = true;
             }
-            flag = flag2 || this.chargingTarget.get_pf() != super.get_pf() || !this.move.goto(this.chargingTarget.cx, this.chargingTarget.cy);
+            flag = flag2 || this.chargingTarget.pf != super.get_pf() || !this.move.goto(this.chargingTarget.cx, this.chargingTarget.cy);
         } else {
             flag = false;
         }
         if (flag) {
             this.stopCharging();
         } else {
-            if (this.parent.get_pf() != null && this.parent.get_pf() != super.get_pf() && !this.cd.has("explode")) {
+            if (this.parent.pf != null && this.parent.pf != super.get_pf() && !this.cd.has("explode")) {
                 this.teleJump.prepare(null);
             } else {
                 if (super.get_pf() != null) {
@@ -918,7 +918,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public override function postUpdate(): Void {
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
         if (group == "charge" && !this.cd.hasSetS("chargeFx", 0.1, false)) {
             this._level.fx.driftDirtAndSmoke(this.getFootX(), this.getFootY(), -this.dir);

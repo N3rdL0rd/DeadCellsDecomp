@@ -37,7 +37,7 @@ class SuspendedLight extends en.deco.SuspendedCage {
             glowSpriteColor.z = m_LightColor.z;
             glowSpriteColor.w = m_LightColor.w;
             this.dc.addChild(this.glowSprite);
-            var loop: AnimManager = this.glowSprite.get_anim().play(this.glowName, null, null).loop(null);
+            var loop: AnimManager = this.glowSprite.anim.play(this.glowName, null, null).loop(null);
             if (!loop.destroyed && loop.stack.length > 0) {
                 loop.stack[loop.stack.length - 1].speed = 0.1;
             }

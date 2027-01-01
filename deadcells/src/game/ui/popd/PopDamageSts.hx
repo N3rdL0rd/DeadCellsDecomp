@@ -36,11 +36,11 @@ class PopDamageSts extends PopDamage {
         var tw2: Tweenie = this.tw;
         var dirSourceToTarget: Int = ad.dirSourceToTarget();
         var rand: Float = 35 + Std.random(16);
-        var n: Int = dirSourceToTarget * Std.int(this.get_pixelScale() * rand);
+        var n: Int = dirSourceToTarget * Std.int(this.pixelScale * rand);
         var random: Int = Std.random(5);
         var randSign: Int = Std.random(2) * 2 - 1;
         var drift: Float = random * randSign;
-        var scaledDrift = this.get_pixelScale() * drift;
+        var scaledDrift = this.pixelScale * drift;
         tw2.createMs(this.flow.x, n + Std.int(scaledDrift), TType.TEaseOut, 120);
     }
 
@@ -48,10 +48,10 @@ class PopDamageSts extends PopDamage {
         super.postUpdate();
         this.dy -= this.dyFallOffSpeed * this.tmod;
         var flow2: h2d.Flow = this.flow;
-        var x: Float = flow2.x + Std.int(this.dx * this.get_pixelScale()) * this.tmod;
+        var x: Float = flow2.x + Std.int(this.dx * this.pixelScale) * this.tmod;
         flow2.x = x;
         var flow3: h2d.Flow = this.flow;
-        var y: Float = flow3.y - Std.int(this.dy * this.get_pixelScale()) * this.tmod;
+        var y: Float = flow3.y - Std.int(this.dy * this.pixelScale) * this.tmod;
         flow3.y = y;
     }
 }

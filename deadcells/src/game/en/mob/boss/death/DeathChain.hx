@@ -91,6 +91,7 @@ class DeathChain extends Entity {
         this.isAlwaysUpdated = true;
     }
 
+    public var parentDeath(get, never): en.mob.boss.death.Death;
     public function get_parentDeath(): en.mob.boss.death.Death {
         return (cast this.parent : en.mob.boss.death.Death);
     }
@@ -173,7 +174,7 @@ class DeathChain extends Entity {
                 var target2: Entity = this.target;
                 a = Math.atan2(this.getCenterY() - target2.getCenterY(), this.getFootX() - target2.getFootX());
                 this.setPosPixel(this.target.spr.x + Math.cos(a) * 12.0, this.target.spr.y - this.target.hei * 0.5 + Math.sin(a) * 12.0);
-                var firstTimeCaught: Bool = this.parent == null || this.get_parentDeath().onHeroCaughtByChain();
+                var firstTimeCaught: Bool = this.parent == null || this.parentDeath.onHeroCaughtByChain();
                 if (this.gameCine != null) {
                     this.gameCine.cm.signal("heroCaught");
                 }
@@ -188,7 +189,7 @@ class DeathChain extends Entity {
                     if (this.gameCine != null && Std.is(this.gameCine, EnterDeathArena)) {
                         this.chainGrabSprite.setFrame(this.chainGrabSprite.group.frames.length - 1);
                     } else {
-                        var play: AnimManager = this.chainGrabSprite.get_anim().play("fx_AdelechainGrab", null, null);
+                        var play: AnimManager = this.chainGrabSprite.anim.play("fx_AdelechainGrab", null, null);
                         if (!play.destroyed && play.stack.length > 0) {
                             play.stack[play.stack.length - 1].speed = 0.5;
                         }

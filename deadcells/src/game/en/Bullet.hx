@@ -82,7 +82,7 @@ class Bullet extends Entity {
         this.radius = 24.0 * (Std.is(from, en.Hero) ? 0.66 : 0.4);
         this.ammoDropped = false;
         this.destroyOnCinematic = true;
-        this.initOrigin(from.get_shootX() + Math.cos(ang) * 15.0, from.get_shootY() + Math.sin(ang) * 15.0);
+        this.initOrigin(from.shootX + Math.cos(ang) * 15.0, from.shootY + Math.sin(ang) * 15.0);
         this.dx = Math.cos(ang) * 0.9 * cast(spd, Float);
         this.dy = Math.sin(ang) * 0.9 * cast(spd, Float);
         if (this.parent.affects[24].length > 0) {
@@ -193,8 +193,8 @@ class Bullet extends Entity {
 
     public function shootFromWeapon(w: tool.Weapon, useAmmo: Bool = true, xOff: Float = 0.0, yOff: Float = 0.0): Void {
         var ang: Float = Math.atan2(this.dy, this.dx);
-        var x: Float = w.get_shootX() + Math.cos(ang) * 15.0 + xOff;
-        var y: Float = w.get_shootY() + Math.sin(ang) * 15.0 + yOff;
+        var x: Float = w.shootX + Math.cos(ang) * 15.0 + xOff;
+        var y: Float = w.shootY + Math.sin(ang) * 15.0 + yOff;
         this.initOrigin(x, y);
         if (w.item.hasAffix("FireBullet")) {
             super.addReceivedAffix("FireBullet");
@@ -709,8 +709,8 @@ class Bullet extends Entity {
             }
             var rot: Float = baseAng + Math.cos(t[0] * 0.3 + oscOffset) * 0.6 * oscPow[0];
             s.rotation = rot;
-            t[0] -= this.get_tmod();
-            oscPow[0] *= Math.pow(0.92, this.get_tmod());
+            t[0] -= this.tmod;
+            oscPow[0] *= Math.pow(0.92, this.tmod);
             if (t[0] <= 0.0) {
                 s.alpha -= 0.03;
                 if (s.alpha <= 0.0) {
@@ -803,19 +803,19 @@ class Bullet extends Entity {
     p.destroyed = true;
 }
 var sprite: HSprite = s;
-var rotation: Float = sprite.rotation + sdr * this.get_tmod();
+var rotation: Float = sprite.rotation + sdr * this.tmod;
 sprite.rotation = rotation;
 var sprite2: HSprite = s;
-var x: Float = sprite2.x + sdx * this.get_tmod();
+var x: Float = sprite2.x + sdx * this.tmod;
 sprite2.x = x;
 var sprite3: HSprite = s;
-var y: Float = sprite3.y + sdy * this.get_tmod();
+var y: Float = sprite3.y + sdy * this.tmod;
 sprite3.y = y;
-sdy += 0.4 * this.get_tmod();
-sdx *= Math.pow(0.99, (this.get_tmod() : Float));
-sdy *= Math.pow(0.98, (this.get_tmod() : Float));
-sdr *= Math.pow(0.95, (this.get_tmod() : Float));
-t -= this.get_tmod();
+sdy += 0.4 * this.tmod;
+sdx *= Math.pow(0.99, (this.tmod : Float));
+sdy *= Math.pow(0.98, (this.tmod : Float));
+sdr *= Math.pow(0.95, (this.tmod : Float));
+t -= this.tmod;
 if (t <= 0.0) {
     s.alpha -= 0.03;
     if (s.alpha <= 0.0) {

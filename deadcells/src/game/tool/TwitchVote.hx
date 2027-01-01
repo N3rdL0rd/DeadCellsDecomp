@@ -68,7 +68,7 @@ class TwitchVote implements hxbit.Serializable {
         this.visible = true;
         pr.Game.ME.twitchVotes.push(this);
         this.cd = new tool.Cooldown(60.0, null);
-        this.set_oneVotePerUser(true);
+        this.oneVotePerUser = true;
         this.userVotes = new haxe.ds.StringMap<Bool>();
         this.wasSuspended = false;
         this.isClosing = false;
@@ -78,6 +78,7 @@ class TwitchVote implements hxbit.Serializable {
         this.init();
     }
 
+    public var pixelScale(get, never): Float;
     public function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
@@ -89,6 +90,7 @@ class TwitchVote implements hxbit.Serializable {
         return v;
     }
 
+    public var keepDisplayNames(never, set): Bool;
     public function set_keepDisplayNames(v: Bool): Bool {
         if (v && this.userDisplayNames == null) {
             this.userDisplayNames = new haxe.ds.StringMap<String>();
@@ -182,30 +184,30 @@ class TwitchVote implements hxbit.Serializable {
             this.disposeGfx();
         }
         this.tw = new Tweenie(60.0);
-        var spacing: Int = Std.int(this.get_pixelScale() * 15.0);
+        var spacing: Int = Std.int(this.pixelScale * 15.0);
         this.window = FlowBox.createBoxValidationWithBiomeParam(pr.Game.ME.voteWinMan.root, cast 8, cast 6);
-        this.window.set_isVertical(false);
-        this.window.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.window.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        this.window.isVertical = false;
+        this.window.horizontalAlign = h2d.Flow.FlowAlign.Middle;
+        this.window.verticalAlign = h2d.Flow.FlowAlign.Middle;
         var left: h2d.Flow = new h2d.Flow(this.window);
-        left.set_isVertical(true);
-        left.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        left.isVertical = true;
+        left.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.descFlow = new h2d.Flow(left);
-        this.descFlow.set_isVertical(true);
+        this.descFlow.isVertical = true;
         this.window.addSpacing(spacing * 2);
         this.voteFlow = new h2d.Flow(this.window);
         this.window.addSpacing(spacing * 2);
         this.timeFlow = new h2d.Flow(this.window);
-        this.window.set_visible(!this.isSuspended());
+        this.window.visible = !this.isSuspended();
         this.blinkFx = new h2d.Bitmap(h2d.Tile.fromColor(16773802, 1, 1, 0.33, null), this.window);
         this.blinkFx.blendMode = h2d.BlendMode.Add;
         this.blinkFx.alpha = 0.0;
-        this.blinkFx.set_visible(this.blinkOnVote);
-        this.window.getProperties(this.blinkFx).set_isAbsolute(true);
+        this.blinkFx.visible = this.blinkOnVote;
+        this.window.getProperties(this.blinkFx).isAbsolute = true;
         this.window.onBeforeReflow = () -> {
-        var n: Int = Std.int(this.get_pixelScale() * 2.0);
-        left.set_verticalSpacing(n);
-        this.timeFlow.set_minWidth(Std.int(this.get_pixelScale() * 30.0));
+        var n: Int = Std.int(this.pixelScale * 2.0);
+        left.verticalSpacing = n;
+        this.timeFlow.minWidth = Std.int(this.pixelScale * 30.0);
         this.descFlow.reflow();
         this.timeFlow.reflow();
         left.reflow();
@@ -216,14 +218,14 @@ class TwitchVote implements hxbit.Serializable {
         var arg0BlinkFx: h2d.Bitmap = this.blinkFx;
         var windowBox: UIBox = this.window.box;
         var wid: Int = windowBox.wid;
-        var n2: Int = Std.int(windowBox.padH * windowBox.get_pixelScale()) * 2;
-        var scaleX: Int = Std.int(windowBox.get_pixelScale() * (wid + n2));
+        var n2: Int = Std.int(windowBox.padH * windowBox.pixelScale) * 2;
+        var scaleX: Int = Std.int(windowBox.pixelScale * (wid + n2));
         arg0BlinkFx.scaleX = scaleX;
         var arg0BlinkFx2: h2d.Bitmap = this.blinkFx;
         var windowBox2: UIBox = this.window.box;
         var hei: Int = windowBox2.hei;
-        var n3: Int = Std.int(windowBox2.padV * windowBox2.get_pixelScale()) * 2;
-        var scaleY: Int = Std.int(windowBox2.get_pixelScale() * (hei + n3));
+        var n3: Int = Std.int(windowBox2.padV * windowBox2.pixelScale) * 2;
+        var scaleY: Int = Std.int(windowBox2.pixelScale * (hei + n3));
         arg0BlinkFx2.scaleY = scaleY;
     };
         this.onResize();
@@ -253,8 +255,8 @@ class TwitchVote implements hxbit.Serializable {
         this.descFlow.removeChildren();
         if (this.desc != null) {
             this.descText = new Text(this.descFlow);
-            this.descText.set_text(this.desc);
-            this.descText.set_textColor(16763904);
+            this.descText.text = this.desc;
+            this.descText.textColor = 16763904;
         }
     }
 
@@ -263,7 +265,7 @@ class TwitchVote implements hxbit.Serializable {
             return;
         }
         this.voteFlow.removeChildren();
-        this.voteFlow.set_isVertical(this.longVoteLabels);
+        this.voteFlow.isVertical = this.longVoteLabels;
         this.voteTexts = ([] : Array<Text>);
         var best: Int = 0;
         var visibleVotes: Int = 0;
@@ -279,16 +281,16 @@ class TwitchVote implements hxbit.Serializable {
         if (this.longVoteLabels) {
             for (v in this.votes) {
                 tf = new Text(null, null, null, (null : Null<Float>), null, null);
-                tf.set_text(v.cmdId);
-                if (longestWidth < tf.get_textWidth()) {
-                    longestWidth = tf.get_textWidth();
+                tf.text = v.cmdId;
+                if (longestWidth < tf.textWidth) {
+                    longestWidth = tf.textWidth;
                 }
                 if (tf != null && tf.parent != null) {
                     tf.parent.removeChild(tf);
                 }
             }
         }
-        this.voteFlow.set_horizontalSpacing(Std.int(this.get_pixelScale() * (visibleVotes >= 4 ? 8.0 : 15.0)));
+        this.voteFlow.horizontalSpacing = Std.int(this.pixelScale * (visibleVotes >= 4 ? 8.0 : 15.0));
         var vws: Array<h2d.Flow> = ([] : Array<h2d.Flow>);
         var total: Int = this.getVoteCount(null);
         var vw: h2d.Flow;
@@ -298,24 +300,24 @@ class TwitchVote implements hxbit.Serializable {
             }
             vw = new h2d.Flow(this.voteFlow);
             vws.push(vw);
-            vw.set_isVertical(true);
+            vw.isVertical = true;
             var c: Int = (this.showPct && v.count >= best && v.count != 0 ? 16777073 : 16777215);
             var tf2: Text;
             if (v.label != null) {
                 if (this.longVoteLabels) {
-                    vw.set_isVertical(false);
-                    vw.set_horizontalSpacing(Std.int(this.get_pixelScale() * 4.0));
+                    vw.isVertical = false;
+                    vw.horizontalSpacing = Std.int(this.pixelScale * 4.0);
                     tf2 = new Text(vw, null, null, (null : Null<Float>), null, null);
                     this.voteTexts.push(tf2);
-                    tf2.set_textColor(16777215);
-                    tf2.set_text(v.cmdId);
+                    tf2.textColor = 16777215;
+                    tf2.text = v.cmdId;
                     vw.getProperties(tf2).minWidth = longestWidth;
                     tf = new Text(vw, null, null, (null : Null<Float>), null, null);
                     this.voteTexts.push(tf);
-                    tf.set_text("{=>@MI}");
+                    tf.text = "{=>@MI}";
                     tf = new Text(vw, null, null, (null : Null<Float>), null, null);
                     this.voteTexts.push(tf);
-                    tf.set_textColor((this.showPct && v.count >= best && v.count != 0 ? 16777073 : cast(Text.COLORS.get("MI"), Int)));
+                    tf.textColor = (this.showPct && v.count >= best && v.count != 0 ? 16777073 : cast(Text.COLORS.get("MI"), Int));
                     var vLabel: String = v.label;
                     var pctStr: String;
                     if (this.showPct) {
@@ -324,11 +326,11 @@ class TwitchVote implements hxbit.Serializable {
                     } else {
                         pctStr = "";
                     }
-                    tf.set_text(vLabel + pctStr);
+                    tf.text = vLabel + pctStr;
                 } else {
                     tf2 = new Text(vw, null, null, (null : Null<Float>), null, null);
                     this.voteTexts.push(tf2);
-                    tf2.set_textColor((this.showPct && v.count >= best && v.count != 0 ? 16777073 : cast(Text.COLORS.get("MI"), Int)));
+                    tf2.textColor = (this.showPct && v.count >= best && v.count != 0 ? 16777073 : cast(Text.COLORS.get("MI"), Int));
                     var vLabel2: String = v.label;
                     var pctStr2: String;
                     if (this.showPct) {
@@ -337,11 +339,11 @@ class TwitchVote implements hxbit.Serializable {
                     } else {
                         pctStr2 = "";
                     }
-                    tf2.set_text(vLabel2 + pctStr2);
+                    tf2.text = vLabel2 + pctStr2;
                     tf = new Text(vw, null, null, (null : Null<Float>), null, null);
                     this.voteTexts.push(tf);
-                    tf.set_text(v.cmdId);
-                    tf.set_textColor(16777215);
+                    tf.text = v.cmdId;
+                    tf.textColor = 16777215;
                 }
             } else {
                 tf2 = new Text(vw, null, null, (null : Null<Float>), null, null);
@@ -354,8 +356,8 @@ class TwitchVote implements hxbit.Serializable {
                 } else {
                     pctStr3 = "";
                 }
-                tf2.set_text(vCmdId + pctStr3);
-                tf2.set_textColor(c);
+                tf2.text = vCmdId + pctStr3;
+                tf2.textColor = c;
             }
         }
         this.voteFlow.onBeforeReflow = () -> {
@@ -383,13 +385,13 @@ class TwitchVote implements hxbit.Serializable {
             return;
         }
         this.timeFlow.removeChildren();
-        this.timeFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
+        this.timeFlow.horizontalAlign = h2d.Flow.FlowAlign.Right;
         this.timeText = new Text(this.timeFlow, null, null, (null : Null<Float>), null, null);
         var cdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("voteRunning"));
         var frames: Float = (cdInst == null ? 0.0 : cdInst.frames);
         if (frames / this.cd.baseFps > 600.0) {
-            this.timeText.set_text(Lang.t._("Attente..."));
-            this.timeText.set_textColor(11765868);
+            this.timeText.text = Lang.t._("Attente...");
+            this.timeText.textColor = 11765868;
         } else {
             var timeText: Text = this.timeText;
             var cdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("voteRunning"));
@@ -407,8 +409,8 @@ class TwitchVote implements hxbit.Serializable {
                     n = 0;
                 }
             }
-            timeText.set_text(Lang.ftime(n, null, null));
-            this.timeText.set_textColor(1436309);
+            timeText.text = Lang.ftime(n, null, null);
+            this.timeText.textColor = 1436309;
         }
     }
 
@@ -512,7 +514,7 @@ class TwitchVote implements hxbit.Serializable {
 
     public function onSuspend(): Void {
         if (this.window != null) {
-            this.window.set_visible(false);
+            this.window.visible = false;
         }
         pr.Game.ME.voteWinMan.onVoteChange();
     }
@@ -540,11 +542,11 @@ class TwitchVote implements hxbit.Serializable {
             if (Main.ME.options.twitchUIIsOnRight) {
                 var voteWinMan: ui.VoteWindowManager;
                 voteWinMan = pr.Game.ME.voteWinMan;
-                var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
                 var windowBox: UIBox = this.window.box;
-                pixelScale = customStageWidth - (windowBox.wid + Std.int(windowBox.padH * windowBox.get_pixelScale()) * 2) - Std.int(this.get_pixelScale());
+                pixelScale = customStageWidth - (windowBox.wid + Std.int(windowBox.padH * windowBox.pixelScale) * 2) - Std.int(this.pixelScale);
             } else {
-                pixelScale = Std.int(this.get_pixelScale());
+                pixelScale = Std.int(this.pixelScale);
             }
             window.x = pixelScale;
         }
@@ -607,11 +609,11 @@ class TwitchVote implements hxbit.Serializable {
         var x: Float;
         if (Main.ME.options.twitchUIIsOnRight) {
             var voteWinMan: ui.VoteWindowManager = pr.Game.ME.voteWinMan;
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
             x = customStageWidth;
         } else {
             var windowBox: UIBox = this.window.box;
-            x = -(windowBox.wid + Std.int(windowBox.padH * windowBox.get_pixelScale()) * 2);
+            x = -(windowBox.wid + Std.int(windowBox.padH * windowBox.pixelScale) * 2);
         }
         window.x = x;
     }
@@ -663,7 +665,7 @@ class TwitchVote implements hxbit.Serializable {
             }
         }
         if (this.window != null) {
-            this.window.set_visible(!this.isSuspended() && this.visible);
+            this.window.visible = !this.isSuspended() && this.visible;
         }
     }
 
@@ -706,7 +708,7 @@ class TwitchVote implements hxbit.Serializable {
         }
         this.wasSuspended = false;
         if (this.blinkFx != null) {
-            this.blinkFx.set_visible(this.blinkOnVote);
+            this.blinkFx.visible = this.blinkOnVote;
             var blinkFx: h2d.Bitmap = this.blinkFx;
             blinkFx.alpha -= 0.06;
             var blinkFxAlpha: Float = this.blinkFx.alpha;

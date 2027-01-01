@@ -2037,8 +2037,8 @@ class Cliff extends DynamicBiomeDisp {
         super.updateAmbianceBlends();
         var nearBorderBlend: Float = this.getCurrentNearBorderRatio();
         if (this.lmap.id != "T_Castle") {
-            this.insideAmbiantChannel.set_volume(1.0 - nearBorderBlend);
-            this.outsideAmbiantChannel.set_volume(nearBorderBlend);
+            this.insideAmbiantChannel.volume = 1.0 - nearBorderBlend;
+            this.outsideAmbiantChannel.volume = nearBorderBlend;
         }
         var lightningFlashPower: Float = this.getLightningFlashPower();
         for (p in this.frontLightningParallaxes) {
@@ -2150,7 +2150,7 @@ class Cliff extends DynamicBiomeDisp {
         var _capturedThis: level.disp.Cliff = this;
         var w: light.Water = new light.Water(null);
         var t: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        t.wrap = h3d.mat.Data.Wrap.Repeat;
         w.shader.normal = t;
         var tileBackStretch: h2d.Tile = this.level.slib.getTile("backWater").clone();
         var gStretch: h2d.Bitmap = new h2d.Bitmap(tileBackStretch, w);
@@ -2161,7 +2161,7 @@ class Cliff extends DynamicBiomeDisp {
         var scaleX: Int = Math.ceil(lmapBounds.xMax - lmapBounds.xMin);
         gStretch.scaleX = scaleX;
         gStretch.x = 0.0;
-        gStretch.set_tileWrap(true);
+        gStretch.tileWrap = true;
         gStretch.blendMode = h2d.BlendMode.None;
         var tile: h2d.Tile = this.level.slib.getTile("bridgeWaterGradient").clone();
         var g: h2d.Bitmap = new h2d.Bitmap(tile, w);
@@ -2172,7 +2172,7 @@ class Cliff extends DynamicBiomeDisp {
         var scaleX2: Int = Math.ceil(lmapBounds2.xMax - lmapBounds2.xMin);
         g.scaleX = scaleX2;
         g.x = 0.0;
-        g.set_tileWrap(true);
+        g.tileWrap = true;
         g.blendMode = h2d.BlendMode.None;
         (cast ((g : h2d.Drawable).addShader(w.shader)) : shader.SSReflection);
         this.level.scroller.hasReflectBg = true;

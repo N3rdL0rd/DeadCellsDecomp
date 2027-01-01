@@ -1267,7 +1267,7 @@ class Shipwreck extends DynamicBiomeDisp {
                 }
             }
             bTile2.setSize(n2, n5);
-            b.set_tileWrap(true);
+            b.tileWrap = true;
             var bColor: h3d.Vector = b.color;
             var rpAlpha = 255.0;
             var n8: Int = Std.int(rpAlpha) << 24 | waterColor;
@@ -1321,7 +1321,7 @@ class Shipwreck extends DynamicBiomeDisp {
         }
         e.tickS = 0.03;
         e.onActivate = () -> {
-        b2.set_visible(true);
+        b2.visible = true;
         var n9: Int = 0;
         while (true) {
             var length: Int = bArray.length;
@@ -1330,12 +1330,12 @@ class Shipwreck extends DynamicBiomeDisp {
             }
             var e = bArray[n9];
             n9++;
-            e.b.set_visible(true);
+            e.b.visible = true;
         }
         return;
     };
         e.onDeactivate = () -> {
-        b2.set_visible(false);
+        b2.visible = false;
         var n9: Int = 0;
         while (true) {
             var length: Int = bArray.length;
@@ -1344,7 +1344,7 @@ class Shipwreck extends DynamicBiomeDisp {
             }
             var e = bArray[n9];
             n9++;
-            e.b.set_visible(false);
+            e.b.visible = false;
         }
         return;
     };
@@ -1593,7 +1593,7 @@ class Shipwreck extends DynamicBiomeDisp {
                 this.dioramaFog.endFill();
                 this.level.scroller.addChildAt(this.dioramaFog, Const.DP_ROOM_SMOKE);
                 var tex: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-                tex.set_wrap(h3d.mat.Data.Wrap.Repeat);
+                tex.wrap = h3d.mat.Data.Wrap.Repeat;
                 var fogShader: Foggy = new Foggy(tex);
                 fogShader.speed = 0.015;
                 fogShader.contrib = 1.0;
@@ -2230,8 +2230,8 @@ class Shipwreck extends DynamicBiomeDisp {
         for (gr in this.godRays) {
             var maskX: Float = gr.mask.x;
             var maskY: Float = gr.mask.y;
-            gr.mask.set_visible(vp.isRectOnScreen(maskX, maskY, gr.mask.width, gr.mask.height));
-            gr.sb.set_visible(gr.mask.visible);
+            gr.mask.visible = vp.isRectOnScreen(maskX, maskY, gr.mask.width, gr.mask.height);
+            gr.sb.visible = gr.mask.visible;
             if (gr.mask.visible && gr.room != null) {
                 var ymin: Int = (gr.room.y < this.horizonCY ? this.horizonCY : gr.room.y);
                 var grRoom: Room = gr.room;
@@ -2264,7 +2264,7 @@ class Shipwreck extends DynamicBiomeDisp {
                 yMin = bounds.yMin;
                 flag = levelViewport.isRectOnScreen(xMin, yMin, (bounds.xMax - bounds.xMin), (bounds.yMax - bounds.yMin));
             }
-            blorgSprite.set_visible(flag);
+            blorgSprite.visible = flag;
         }
     }
 
@@ -2282,7 +2282,7 @@ class Shipwreck extends DynamicBiomeDisp {
                 var yMin2: Float = bounds.yMin;
                 flag = levelViewport.isRectOnScreen(xMin2, yMin2, (bounds.xMax - bounds.xMin), (bounds.yMax - bounds.yMin));
             }
-            bmp.set_visible(flag);
+            bmp.visible = flag;
         }
         for (bmp in this.frontOfWaterfallScrollers) {
             var levelViewport2: Viewport = this.level.viewport;
@@ -2295,7 +2295,7 @@ class Shipwreck extends DynamicBiomeDisp {
                 var yMin3: Float = bounds2.yMin;
                 flag2 = levelViewport2.isRectOnScreen(xMin3, yMin3, (bounds2.xMax - bounds2.xMin), (bounds2.yMax - bounds2.yMin));
             }
-            bmp.set_visible(flag2);
+            bmp.visible = flag2;
         }
     }
 
@@ -2312,7 +2312,7 @@ class Shipwreck extends DynamicBiomeDisp {
                 var yMin2: Float = bounds.yMin;
                 flag = levelViewport.isRectOnScreen(xMin2, yMin2, (bounds.xMax - bounds.xMin), (bounds.yMax - bounds.yMin));
             }
-            dioramaFog.set_visible(flag);
+            dioramaFog.visible = flag;
         }
         if (this.dioramaDarkness != null) {
             var dioramaDarkness: h2d.Graphics = this.dioramaDarkness;
@@ -2326,7 +2326,7 @@ class Shipwreck extends DynamicBiomeDisp {
                 var yMin3: Float = bounds2.yMin;
                 flag2 = levelViewport2.isRectOnScreen(xMin3, yMin3, (bounds2.xMax - bounds2.xMin), (bounds2.yMax - bounds2.yMin));
             }
-            dioramaDarkness.set_visible(flag2);
+            dioramaDarkness.visible = flag2;
         }
     }
 }

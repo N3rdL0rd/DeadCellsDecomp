@@ -38,9 +38,9 @@ class BehemothHammer extends tool.Weapon {
             skill.dynOnChargeStart = function() {
         this.playChargeSfx(null, null, (null : Null<Bool>), null, null);
         if (this.animIndex == 1) {
-            this.owner.spr.get_anim().play("atkALoadAtkBMinimothHammerB", null, null).chain(this.animations[this.animIndex].loadAnim);
+            this.owner.spr.anim.play("atkALoadAtkBMinimothHammerB", null, null).chain(this.animations[this.animIndex].loadAnim);
         } else {
-            this.owner.spr.get_anim().play(this.animations[this.animIndex].loadAnim, null, null).loop(null);
+            this.owner.spr.anim.play(this.animations[this.animIndex].loadAnim, null, null).loop(null);
         }
         this.preloadFx = this.owner._level.fx.playWeaponFx(this.owner, this.animations[this.animIndex].preloadFx, 0.0, null, null, null);
         this.preloadFxF = 0;
@@ -49,9 +49,9 @@ class BehemothHammer extends tool.Weapon {
                 var sprGroupName: String = this.owner.spr.groupName;
                 var animation = this.animations[this.animIndex];
                 if (sprGroupName != animation.loadAnim) {
-                    this.owner.spr.get_anim().play(this.animations[this.animIndex].loadAnim, null, null).loop(null);
+                    this.owner.spr.anim.play(this.animations[this.animIndex].loadAnim, null, null).loop(null);
                 }
-                var frame: Int = Math.floor(this.preloadFxF / 30.0 / (cast(this.get_curSkillInf().props.threshold, Float) - this.get_curSkillInf().charge) * cast(this.get_curSkillInf().props.fullCharge, Float) * this.animations[this.animIndex].preloadTing);
+                var frame: Int = Math.floor(this.preloadFxF / 30.0 / (cast(this.curSkillInf.props.threshold, Float) - this.curSkillInf.charge) * cast(this.curSkillInf.props.fullCharge, Float) * this.animations[this.animIndex].preloadTing);
                 if (frame >= 0 && frame < this.animations[this.animIndex].preloadFrames) {
                     this.preloadFx.setFrame(frame);
                 } else {
@@ -62,7 +62,7 @@ class BehemothHammer extends tool.Weapon {
                         }
                     }
                 }
-                var value2: Float = this.hammerChargeF / 30.0 / cast(this.get_curSkillInf().props.threshold, Float);
+                var value2: Float = this.hammerChargeF / 30.0 / cast(this.curSkillInf.props.threshold, Float);
                 var playWeaponFx: HSprite;
                 if ((value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2)) >= 1.0 || this.item.hasAffix("InstantCharge")) {
                     var wasDeclaredReady2: Bool = wasDeclaredReady;
@@ -74,17 +74,17 @@ class BehemothHammer extends tool.Weapon {
                         wasDeclaredReady = true;
                         playWeaponFx = this.owner._level.fx.playWeaponFx(this.owner, this.animations[this.animIndex].loadFx, (null : Array<Int>), null, null);
                         loadFX = playWeaponFx;
-                        loadFX.get_anim().loop(null);
+                        loadFX.anim.loop(null);
                         this.setCritFeedback(null);
                     }
                 }
             };
             skill.dynOnInterrupt = function(value: Float): Void {
                 wasDeclaredReady = false;
-                this.owner.spr.get_anim().play(this.animations[this.animIndex].atkAnim, null, null);
+                this.owner.spr.anim.play(this.animations[this.animIndex].atkAnim, null, null);
                 var fx: HSprite = loadFX;
                 if (fx != null) {
-                    loadFX.get_anim().stopWithStateAnims();
+                    loadFX.anim.stopWithStateAnims();
                     if (loadFX != null && loadFX.parent != null) {
                         loadFX.parent.removeChild(loadFX);
                     }
@@ -175,14 +175,14 @@ class BehemothHammer extends tool.Weapon {
             var value3 = (value2 > 0.0 ? 1 : -1);
             var value4: Float = 0.5 + (owner3.dx + owner3.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
             var absDiff: Float;
-            if (owner3.get_pf() == null) {
+            if (owner3.pf == null) {
                 absDiff = 0.0;
             } else {
                 var ownerCellX: Float = owner3.cx + owner3.xr;
                 if (value3 == -1) {
-                    left = owner3.get_pf().left;
+                    left = owner3.pf.left;
                 } else {
-                    var pf: Platform = owner3.get_pf();
+                    var pf: Platform = owner3.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = ownerCellX - left;

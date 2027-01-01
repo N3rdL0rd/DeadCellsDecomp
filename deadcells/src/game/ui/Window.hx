@@ -64,11 +64,11 @@ class Window extends Process {
         this.set_uMaxWid(130.0);
         this.elements = ([] : Array<WindowElement>);
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_MENU);
-        this.root.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
+        this.root.visible = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
         this.win = new Pkg_ui_Window_Wrapper(this.root);
         this.flow = new h2d.Flow(this.win);
-        this.flow.set_isVertical(true);
-        this.flow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.flow.isVertical = true;
+        this.flow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         Window.ALL.push(this);
     }
 
@@ -90,7 +90,7 @@ class Window extends Process {
 
     public function control(id: Int, label: String, color: Null<Int> = 16777215, longPress: Null<Bool> = false): Pkg_ui_we_Wrapper {
         var e: ControlLabel = new ControlLabel([id], label, longPress, null, false, null);
-        e.tfLabel.set_textColor(cast(color, Int));
+        e.tfLabel.textColor = cast(color, Int);
         return new Pkg_ui_we_Wrapper(this, e, true);
     }
 
@@ -105,9 +105,9 @@ class Window extends Process {
         var clTake: ControlLabel = new ControlLabel([6], lblTake, false, null, false, null);
         var clSell: ControlLabel = new ControlLabel([6], lblSell, true, null, false, null);
         var flow: h2d.Flow = new h2d.Flow(null);
-        flow.set_isVertical(true);
-        flow.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        flow.isVertical = true;
+        flow.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        flow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         flow.onBeforeReflow = () -> {
         clTake.reflow();
         clSell.reflow();
@@ -115,8 +115,8 @@ class Window extends Process {
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_spacingButtons";
         }
-        var n: Int = Std.int(this.get_pixelScale() * cast(v02, Float));
-        flow.set_horizontalSpacing(n);
+        var n: Int = Std.int(this.pixelScale * cast(v02, Float));
+        flow.horizontalSpacing = n;
         return;
     };
         flow.addChild(clTake);
@@ -154,7 +154,7 @@ class Window extends Process {
             flag = false;
         }
         if (!flag) {
-            var i = new h2d.Interactive(cast(Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int), cast(Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int), this.win, null);
+            var i = new h2d.Interactive(cast(Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width, Int), cast(Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height, Int), this.win, null);
             this.tw.createMs(this.root.alpha, 0.0, 300).end(this.destroy);
         }
     }
@@ -171,9 +171,9 @@ class Window extends Process {
     }
 
     public function render(): Void {
-        this.flow.set_maxWidth(Std.int(Std.int(this.uMaxWid * this.get_pixelScale())));
-        this.flow.set_verticalSpacing(Std.int(this.uSpacing * this.get_pixelScale()));
-        this.flow.set_padding(Std.int(this.uSpacing * this.get_pixelScale()));
+        this.flow.maxWidth = Std.int(Std.int(this.uMaxWid * this.pixelScale));
+        this.flow.verticalSpacing = Std.int(this.uSpacing * this.pixelScale);
+        this.flow.padding = Std.int(this.uSpacing * this.pixelScale);
         for (e in this.elements) {
             e.beforeReflow();
             e.reflow();

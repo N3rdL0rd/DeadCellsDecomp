@@ -103,7 +103,7 @@ class Skill extends Process {
         var castSpeed: Float = 1.0;
         if (Std.is(this.owner, en.Mob)) {
             if (this.owner.affects[133].length > 0) {
-                castSpeed *= (cast this.owner : en.Mob).get_slowFactor();
+                castSpeed *= (cast this.owner : en.Mob).slowFactor;
             }
             if (this.owner.affects[85].length > 0) {
                 castSpeed *= pow.Taunt.CASTSPEEDMULT;
@@ -193,7 +193,7 @@ class Skill extends Process {
         this.startCooldown(null);
         if (this.owner != null && this.owner.spr != null) {
             if (this.owner.affects[23].length <= 0) {
-                this.owner.spr.get_anim().stopWithStateAnims();
+                this.owner.spr.anim.stopWithStateAnims();
             }
         }
         this.onInterrupt(r);

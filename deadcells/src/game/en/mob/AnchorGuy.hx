@@ -40,6 +40,7 @@ class AnchorGuy extends en.Mob {
         tool.EntityHelper.EntityInit.spawn(e);
     }
 
+    public var anchorPointX(get, never): Float;
     public function get_anchorPointX(): Float {
         if (this.anchorBullet != null) {
             return this.anchorBullet.getFootX();
@@ -50,6 +51,7 @@ class AnchorGuy extends en.Mob {
         return super.get_headX();
     }
 
+    public var anchorPointY(get, never): Float;
     public function get_anchorPointY(): Float {
         if (this.anchorBullet != null) {
             return this.anchorBullet.getCenterY();
@@ -67,10 +69,10 @@ class AnchorGuy extends en.Mob {
         this.chain.canCollide = true;
         var chain: tool.Chain = this.chain;
         chain.init(this._level, this.infos.props.chainSegmentCount, this, null);
-        this.chain.getEndX = () -> this.get_anchorPointX();
-        this.chain.getEndY = () -> this.get_anchorPointY();
-        this.chain.getStartX = () -> this.get_headX();
-        this.chain.getStartY = () -> this.get_headY() + 10.0;
+        this.chain.getEndX = () -> this.anchorPointX;
+        this.chain.getEndY = () -> this.anchorPointY;
+        this.chain.getStartX = () -> this.headX;
+        this.chain.getStartY = () -> this.headY + 10.0;
         this.chain.offsetY = -this.hei * 0.5;
         this.tenseChainLength = this.chain.getNbSegments() * this.chain.segmentLength * 0.9;
         this.runFactor = cast(this.infos.props.runFactor, Float);
@@ -88,41 +90,41 @@ class AnchorGuy extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/AnchorBoy.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.AnchorBoy0_n));
-        this.spr.get_anim().registerStateAnim("jump", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("jump", 11, null, function(): Bool {
         if (this.isFalling()) {
             return !this.isAnchorMode();
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (this.isFalling()) {
             return this.isAnchorMode();
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("stunAnchor", 8, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stunAnchor", 8, null, function(): Bool {
         if (this.isStun()) {
             return this.isAnchorMode();
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("stunNoAnchor", 8, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stunNoAnchor", 8, null, function(): Bool {
         if (this.isStun()) {
             return !this.isAnchorMode();
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("run", 5, null, function(): Bool {
+        this.spr.anim.registerStateAnim("run", 5, null, function(): Bool {
         if (!this.isAnchorMode()) {
             return this.isWalking();
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 4, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> this.isAnchorMode());
-        this.spr.get_anim().registerStateAnim("idleNoAnchor", 0, null, () -> !this.isAnchorMode());
-        this.spr.get_anim().registerTransitions(["land"], ["idle"], "rise");
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 4, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, () -> this.isAnchorMode());
+        this.spr.anim.registerStateAnim("idleNoAnchor", 0, null, () -> !this.isAnchorMode());
+        this.spr.anim.registerTransitions(["land"], ["idle"], "rise");
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.sprScaleX = this.sprScaleY = 0.9 + Math.random() * 0.09999999999999998;
     }
 
@@ -153,7 +155,7 @@ class AnchorGuy extends en.Mob {
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function initSkills(): Void {
@@ -164,7 +166,7 @@ class AnchorGuy extends en.Mob {
         a.addAboveRect(2.0 * inf.radius + cast(inf.props.triggerDistance, Float) / 2.0, cast(inf.props.height, Float) / 2.0, -cast(inf.props.triggerDistance, Float) / 2.0, null);
         a.canUse = this.isAnchorMode;
         a.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
+        this.spr.anim.play(inf.chargeAnim, null, null).loop(null);
         a.playChargeSfx(null, null);
         this.anchorTargetCX = this.aTarget.cx;
         this.anchorTargetCY = this.aTarget.cy;
@@ -234,7 +236,7 @@ class AnchorGuy extends en.Mob {
                 this.lockAiS(cast(inf.props.duration2, Float));
         };
         a.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf.execAnim, null, null);
+        this.spr.anim.play(inf.execAnim, null, null);
         a.playReleaseSfx(null, null);
         return;
     };
@@ -262,7 +264,7 @@ class AnchorGuy extends en.Mob {
         atk.addFrontRect(inf2.radius, cast(inf2.props.height, Float), null, null, null);
         atk.canUse = this.isAnchorMode;
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
+        this.spr.anim.play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         var oneWayToDestroyCandidates: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
         oneWayToDestroyCandidates.splice(0, oneWayToDestroyCandidates.length);
@@ -274,7 +276,7 @@ class AnchorGuy extends en.Mob {
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
+        this.spr.anim.play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -415,7 +417,7 @@ class AnchorGuy extends en.Mob {
 	}
 
     public function canRunToAnchorAmmo(): Bool {
-        if (this.isOnGround() && this.anchorAmmo != null && this.anchorAmmo.get_pf() != null && this.anchorAmmo.get_pf() == super.get_pf() && this.anchorBullet == null) {
+        if (this.isOnGround() && this.anchorAmmo != null && this.anchorAmmo.pf != null && this.anchorAmmo.pf == super.get_pf() && this.anchorBullet == null) {
             return !super.moveBlocked();
         }
         return false;

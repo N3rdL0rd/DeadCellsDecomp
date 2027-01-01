@@ -135,7 +135,7 @@ class HomunculusFlush extends en.Deco {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.front != null) {
-            this.front.set_visible(!this.isOutOfGame && this.visible);
+            this.front.visible = !this.isOutOfGame && this.visible;
         }
     }
 

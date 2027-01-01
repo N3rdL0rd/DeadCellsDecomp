@@ -59,7 +59,7 @@ class Section extends h2d.Flow {
         var t: Text = new Text(null, true, true, (null : Null<Float>), null, null);
         this.texts.push(t);
         t.charset = "latin";
-        t.set_text(str);
+        t.text = str;
         if (this.children.length > 0) {
             new h2d.Bitmap(Section.BIG_SPACER_TILE, this);
         }
@@ -72,27 +72,27 @@ class Section extends h2d.Flow {
         this.removeRole();
         var title: Text = new Text(null, true, false, (null : Null<Float>), null, null);
         this.texts.push(title);
-        title.set_text(str);
+        title.text = str;
         if (big || this.lastWasBig) {
             new h2d.Bitmap(Section.BIG_SPACER_TILE, this);
         }
         if (big) {
             var leftFlow: h2d.Flow = new h2d.Flow(null);
-            leftFlow.set_isVertical(true);
-            leftFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
-            leftFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            leftFlow.isVertical = true;
+            leftFlow.horizontalAlign = h2d.Flow.FlowAlign.Right;
+            leftFlow.verticalAlign = h2d.Flow.FlowAlign.Top;
             this.nameFlows.push(leftFlow);
-            leftFlow.set_minWidth(leftFlow.set_maxWidth(512));
+            leftFlow.minWidth = leftFlow.maxWidth = 512;
             var rightFlow: h2d.Flow = new h2d.Flow(null);
-            rightFlow.set_isVertical(true);
-            rightFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
-            rightFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            rightFlow.isVertical = true;
+            rightFlow.horizontalAlign = h2d.Flow.FlowAlign.Left;
+            rightFlow.verticalAlign = h2d.Flow.FlowAlign.Top;
             this.nameFlows.push(rightFlow);
-            rightFlow.set_minWidth(rightFlow.set_maxWidth(512));
+            rightFlow.minWidth = rightFlow.maxWidth = 512;
             var mainFlow: h2d.Flow = new h2d.Flow(null);
-            mainFlow.set_isVertical(false);
-            mainFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
-            mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+            mainFlow.isVertical = false;
+            mainFlow.verticalAlign = h2d.Flow.FlowAlign.Top;
+            mainFlow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
             this.splitFlows.push(mainFlow);
             mainFlow.addChild(leftFlow);
             mainFlow.addChild(rightFlow);
@@ -103,21 +103,21 @@ class Section extends h2d.Flow {
             this.lastNameFlowAlt = rightFlow;
         } else {
             var titleFlow: h2d.Flow = new h2d.Flow(null);
-            titleFlow.set_isVertical(true);
-            titleFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
-            titleFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            titleFlow.isVertical = true;
+            titleFlow.horizontalAlign = h2d.Flow.FlowAlign.Right;
+            titleFlow.verticalAlign = h2d.Flow.FlowAlign.Top;
             this.nameFlows.push(titleFlow);
-            titleFlow.set_minWidth(titleFlow.set_maxWidth(512));
+            titleFlow.minWidth = titleFlow.maxWidth = 512;
             var nameFlow: h2d.Flow = new h2d.Flow(null);
-            nameFlow.set_isVertical(true);
-            nameFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
-            nameFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            nameFlow.isVertical = true;
+            nameFlow.horizontalAlign = h2d.Flow.FlowAlign.Left;
+            nameFlow.verticalAlign = h2d.Flow.FlowAlign.Top;
             this.nameFlows.push(nameFlow);
-            nameFlow.set_minWidth(nameFlow.set_maxWidth(512));
+            nameFlow.minWidth = nameFlow.maxWidth = 512;
             var mainFlow: h2d.Flow = new h2d.Flow(null);
-            mainFlow.set_isVertical(false);
-            mainFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
-            mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+            mainFlow.isVertical = false;
+            mainFlow.verticalAlign = h2d.Flow.FlowAlign.Top;
+            mainFlow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
             this.splitFlows.push(mainFlow);
             titleFlow.addChild(title);
             mainFlow.addChild(titleFlow);
@@ -136,13 +136,13 @@ class Section extends h2d.Flow {
     public function addName(str: String, validateStr: String): Void {
         var t: Text = new Text(null, true, false, (null : Null<Float>), null, null);
         this.texts.push(t);
-        t.set_text(str == null ? validateStr : str);
+        t.text = str == null ? validateStr : str;
         t.color.set(0.7333333333333333, 0.7333333333333333, 0.7333333333333333);
         if (this.lastNameFlow == null) {
             var flow: h2d.Flow = new h2d.Flow(null);
-            flow.set_isVertical(true);
-            flow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-            flow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            flow.isVertical = true;
+            flow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
+            flow.verticalAlign = h2d.Flow.FlowAlign.Top;
             this.nameFlows.push(flow);
             this.lastNameFlow = flow;
             super.addChild(this.lastNameFlow);
@@ -168,12 +168,12 @@ class Section extends h2d.Flow {
             f = f_it;
             var me: Main = Main.ME;
             var pixelScale2: Float = me.pixelScale;
-            f.set_verticalSpacing(Std.int(me.pixelScale));
+            f.verticalSpacing = Std.int(me.pixelScale);
         }
         for (f in this.splitFlows) {
             var me2: Main = Main.ME;
             var pixelScale3: Float = me2.pixelScale;
-            f.set_horizontalSpacing(Std.int(8.0 * me2.pixelScale));
+            f.horizontalSpacing = Std.int(8.0 * me2.pixelScale);
         }
         Section.BIG_SPACER_TILE.scaleToSize(Std.int(Section.BIG_SPACER_SIZE * Main.ME.pixelScale), Std.int(Section.BIG_SPACER_SIZE * Main.ME.pixelScale));
         Section.SMALL_SPACER_TILE.scaleToSize(Std.int(Section.SMALL_SPACER_SIZE * Main.ME.pixelScale), Std.int(Section.SMALL_SPACER_SIZE * Main.ME.pixelScale));
@@ -286,7 +286,7 @@ class Credits extends GameCinematic {
         pr.Game.ME.endGameLoots = ([] : Array<LootType>);
         this.delayer.addS(null, this.giveAchievements, t);
         var userUserStats: UserStats = pr.Game.ME.user.userStats;
-        userUserStats.set_runsCompleted(userUserStats.runsCompleted + 1);
+        userUserStats.runsCompleted = userUserStats.runsCompleted + 1;
         pr.Game.ME.user.consecutiveCompletedRuns++;
         pr.Game.ME.user.deathCells = pr.Game.ME.hero.cells;
         var customHeadItem3: String = "VortexAndSea";
@@ -308,13 +308,13 @@ class Credits extends GameCinematic {
         this.cont = new h2d.Object(null);
         this.root.addChildAt(this.cont, Credits.DP_CONTENT);
         this.fg = new h2d.Graphics(null);
-        this.fg.set_visible(false);
+        this.fg.visible = false;
         Main.ME.root.addChildAt(this.fg, Const.ROOT_DP_MAX);
         this.createSections();
         this.delayer.addS(null, this.nextFadeSection, Credits.FADE_TIME);
         this.onSkip = this.stop;
         this.onResize();
-        var isBaseAvrilVersion: Bool = kind == EndRunKind.DookuKilled && Main.ME.options.get_musicKind() != "Avril";
+        var isBaseAvrilVersion: Bool = kind == EndRunKind.DookuKilled && Main.ME.options.musicKind != "Avril";
         var musicName: String = (isBaseAvrilVersion ? "Purple_Credits" : "credits");
         var music: hxd.snd.Channel = Audio.ME.playMusic(tool.MusicManager.get(musicName, null), null);
         music.loop = isBaseAvrilVersion;
@@ -564,7 +564,7 @@ class Credits extends GameCinematic {
     }
 
     public function stop(): Void {
-        this.fg.set_visible(true);
+        this.fg.visible = true;
         Main.ME.tw.createS(this.fg.alpha, 1>0.0, Credits.FADE_TIME).end(this.fg.remove);
         Audio.ME.stopMusic(Credits.FADE_TIME);
         this.giveAchievements();
@@ -619,7 +619,7 @@ class Credits extends GameCinematic {
     public function startBullshitSections(): Void {
         this.bullshitCredits = true;
         var s: Pkg_cine_Credits_Section = this.createRandomSection(true, false);
-        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         s.y = customStageHeight;
         this.activeSections.push(s);
         this.cont.addChild(s);
@@ -642,7 +642,7 @@ class Credits extends GameCinematic {
                 s = s2;
                 s.y = s.y - step;
                 lastY = s.y;
-                lastY += s.get_outerHeight();
+                lastY += s.outerHeight;
                 if (lastY < 0.0) {
                     gc.push(s);
                 }
@@ -657,7 +657,7 @@ class Credits extends GameCinematic {
             }
             if (!this.waitAndStop) {
                 while (true) {
-                    var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+                    var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
                     if (!(lastY < customStageHeight)) {
                         break;
                     }
@@ -668,7 +668,7 @@ class Credits extends GameCinematic {
                     s = this.createRandomSection(false, lastWasBig);
                     s.y = lastY;
                     lastY = s.y;
-                    lastY += s.get_outerHeight();
+                    lastY += s.outerHeight;
                     this.cont.addChild(s);
                     this.activeSections.push(s);
                     this.onResize();
@@ -681,22 +681,22 @@ class Credits extends GameCinematic {
         if (this.bg != null) {
             this.bg.clear();
             this.bg.beginFill(0);
-            this.bg.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int));
+            this.bg.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width, Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height, Int));
             this.bg.endFill();
         }
         if (this.fg != null) {
             this.fg.clear();
             this.fg.beginFill(0);
-            this.fg.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int));
+            this.fg.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width, Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height, Int));
             this.fg.endFill();
         }
         if (this.activeSections != null) {
             for (s in this.activeSections) {
                 s.onResize();
-                var x: Float = ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) - s.get_outerWidth()) >> 1;
+                var x: Float = ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) - s.outerWidth) >> 1;
                 s.x = x;
                 if (!s.scrolling) {
-                    var y: Float = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) - s.get_outerHeight()) >> 1;
+                    var y: Float = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) - s.outerHeight) >> 1;
                     s.y = y;
                 }
             }

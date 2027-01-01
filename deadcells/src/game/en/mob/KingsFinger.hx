@@ -34,14 +34,14 @@ class KingsFinger extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/fingerOfTheKing.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.fingerOfTheKing0_n));
-        this.spr.get_anim().registerStateAnim("runShield", 12, null, function(): Bool {
+        this.spr.anim.registerStateAnim("runShield", 12, null, function(): Bool {
         if (this.cd.has("charging")) {
             return !this.cd.has("chargePause");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 8, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Yr: Float;
@@ -86,26 +86,26 @@ class KingsFinger extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("runShieldLoad", 2, null, () -> this.cd.has("chargePause"));
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerStateAnim("runShieldLoad", 2, null, () -> this.cd.has("chargePause"));
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
         {
-            this.spr.get_anim().registerTransitions(["stomp"], ["idle", "walk"], "stompIdle");
+            this.spr.anim.registerTransitions(["stomp"], ["idle", "walk"], "stompIdle");
         }
         {
-            this.spr.get_anim().registerTransitions(["runShield"], ["idle", "walk"], "runShieldIdle");
+            this.spr.anim.registerTransitions(["runShield"], ["idle", "walk"], "runShieldIdle");
         }
         {
-            this.spr.get_anim().registerTransitions(["jump"], ["idle", "walk"], "jumpIdle");
+            this.spr.anim.registerTransitions(["jump"], ["idle", "walk"], "jumpIdle");
         }
         {
-            this.spr.get_anim().registerTransitions(["stun"], ["idle", "walk"], "stunIdle");
+            this.spr.anim.registerTransitions(["stun"], ["idle", "walk"], "stunIdle");
         }
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function initSkills(): Void {
@@ -115,14 +115,14 @@ class KingsFinger extends en.Mob {
         var a: tool.Area = new tool.Area(24 * (cast(inf.props.range, Int) : Int), cast 72);
         a.setRelativePos(this, a.widPx * 0.5 + cast(inf.props.distance, Float) * 24.0, 12.0);
         atk.areas.push(a);
-        atk.canUse = () -> this.aTarget.get_pf() == this.get_pf();
+        atk.canUse = () -> this.aTarget.pf == this.pf;
         atk.dynOnChargeStart = () -> {
         if (this.delayedVolte != null) {
             this.onDelayedVolteCancel();
             this.delayedVolte = null;
         }
         this.lookAt(this.aTarget);
-        this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).stopOnLastFrame();
         atk.playChargeSfx(null, null);
         this.setAffectS(96, 0.2, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), null);
         return;
@@ -144,7 +144,7 @@ class KingsFinger extends en.Mob {
         }
     };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -162,13 +162,13 @@ class KingsFinger extends en.Mob {
         var propsRange2: Null<Int> = inf3.props.range;
         atk3.addFrontRect(propsRange, 3.0, ((propsRange2 != null ? (cast(propsRange2, Int) : Float) : null) : Null<Float>), null, null);
         atk3.canUse = function(): Bool {
-        if (this.aTarget.get_pf() == this.get_pf()) {
+        if (this.aTarget.pf == this.pf) {
             return !this.cd.has("jumpBack");
         }
         return false;
     };
         atk3.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf3.chargeAnim, null, null).setSpeed(cast(inf3.chargeAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(inf3.chargeAnim, null, null).setSpeed(cast(inf3.chargeAnimSpd, Float)).stopOnLastFrame();
         atk3.playChargeSfx(null, null);
         this.lookAt(this.aTarget);
         return;
@@ -182,14 +182,14 @@ class KingsFinger extends en.Mob {
         if (this.life > 0 && !this.destroyed) {
             var signDx: Int = (dx > 0.0 ? 1 : -1);
             var value4: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 if (signDx == -1) {
-                    left = this.get_pf().left;
+                    left = this.pf.left;
                 } else {
-                    var pf: Platform = this.get_pf();
+                    var pf: Platform = this.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = cellX - left;
@@ -202,7 +202,7 @@ class KingsFinger extends en.Mob {
         this.setAffectS(5, inf3.charge * 0.9);
         en.loot.Ammo.dropFromEntity(this, null, null);
         this.disableRepellingForS(inf3.charge * 0.9, true);
-        this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float)).stopOnLastFrame();
         this.cd.setF("toIdle", cast(inf3.props.duration, Float) * this.cd.baseFps, false);
         atk3.playReleaseSfx(null, null);
         return;
@@ -228,7 +228,7 @@ class KingsFinger extends en.Mob {
         var inf2: Data.Mob_skill = super.getOldSkillInfos("jumpBack");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(cast(inf2.props.range, Int), 3.0, null, null, null);
-        atk2.canUse = () -> this.aTarget.get_pf() == this.get_pf();
+        atk2.canUse = () -> this.aTarget.pf == this.pf;
         atk2.dynOnChargeStart = () -> {
         var dir3: Int;
         var aTarget2: Entity = this.aTarget;
@@ -239,8 +239,8 @@ class KingsFinger extends en.Mob {
         }
         this.dir = dir3;
         var flag2: Bool;
-        if (this.get_pf() != null) {
-            var pf: Platform = this.get_pf();
+        if (this.pf != null) {
+            var pf: Platform = this.pf;
             var cx2: Int = this.cx;
             var aTarget3: Entity = this.aTarget;
             flag2 = (-(aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget3.getFootX() ? -1 : 1)) == -1 ? cx2 - pf.left : pf.left + pf.wid - 1 - cx2) >= 5;
@@ -250,7 +250,7 @@ class KingsFinger extends en.Mob {
         if (flag2) {
             this.cd.setF("jumpBack", cast(inf2.props.duration, Float) * this.cd.baseFps, false);
             this.lookAt(this.aTarget);
-            this.spr.get_anim().play(inf2.chargeAnim, null, null).setSpeed(cast(inf2.chargeAnimSpd, Float));
+            this.spr.anim.play(inf2.chargeAnim, null, null).setSpeed(cast(inf2.chargeAnimSpd, Float));
         } else {
             atk2.interrupt();
             var oldSkill: OldSkill = this.getOldSkill("shieldCharge");
@@ -278,14 +278,14 @@ class KingsFinger extends en.Mob {
         if (this.life > 0 && !this.destroyed) {
             var signDx: Int = (dx > 0.0 ? 1 : -1);
             var value12: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 if (signDx == -1) {
-                    left2 = this.get_pf().left;
+                    left2 = this.pf.left;
                 } else {
-                    var pf: Platform = this.get_pf();
+                    var pf: Platform = this.pf;
                     left2 = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = cellX - left2;
@@ -295,7 +295,7 @@ class KingsFinger extends en.Mob {
                 this.bump(dx, negHeight, true);
             }
         }
-        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
+        this.spr.anim.play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
         return;
     };
     }
@@ -476,7 +476,7 @@ class KingsFinger extends en.Mob {
             }
         }
         if (!super.aiLocked() && this.spr.groupName == "stomp") {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         }
         var inf = super.getOldSkillInfos("stomp");
         var flag7: Bool;
@@ -553,7 +553,7 @@ class KingsFinger extends en.Mob {
             case "dodgedCharge":
                 this.cd.unset("charging");
             case "toIdle":
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
         }
     }
 

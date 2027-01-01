@@ -42,7 +42,7 @@ class KingSkin extends Entity {
         var spriteLib: SpriteLib = Assets.getHeroLib(skin);
         var normalTexture: h3d.mat.Texture = spriteLib.getNormalMapFromGroup(defaultAnimGroup);
         super.initSprite(spriteLib, defaultAnimGroup, 0.5, 0.5, Const.DP_ROOM_MAIN_HERO, true, null, normalTexture);
-        this.spr.get_anim().registerStateAnim("rollEnd", 14, 0.6, function(): Bool {
+        this.spr.anim.registerStateAnim("rollEnd", 14, 0.6, function(): Bool {
         var arg0Dx2: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -59,8 +59,8 @@ class KingSkin extends Entity {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("rolling", 12, null, () -> this.affects[3].length > 0);
-        this.spr.get_anim().registerStateAnim("jumpDown", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("rolling", 12, null, () -> this.affects[3].length > 0);
+        this.spr.anim.registerStateAnim("jumpDown", 11, null, function(): Bool {
         var arg0Cx: Int;
         var n4: Int;
         var arg0Yr: Float;
@@ -79,7 +79,7 @@ class KingSkin extends Entity {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("jumpUp", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("jumpUp", 10, null, function(): Bool {
         var arg0Cx: Int;
         var n6: Int;
         var arg0Yr: Float;
@@ -91,8 +91,8 @@ class KingSkin extends Entity {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.has("land"));
-        this.spr.get_anim().registerStateAnim("stun", 6, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 7, null, () -> this.cd.has("land"));
+        this.spr.anim.registerStateAnim("stun", 6, null, function(): Bool {
         var arg0Dx2: LevelMap;
         var arg0Cx: Int;
         var n8: Int;
@@ -107,14 +107,14 @@ class KingSkin extends Entity {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("crouch", 5, null, function(): Bool {
+        this.spr.anim.registerStateAnim("crouch", 5, null, function(): Bool {
         if (this.affects[3].length <= 0) {
             var affect = this.affects[0];
             return affect.length > 0;
         }
         return true;
     });
-        this.spr.get_anim().registerStateAnim("walk", 4, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 4, null, function(): Bool {
         var arg0Dx2: LevelMap;
         var arg0Cx: Int;
         var arg0Yr: Float;
@@ -127,7 +127,7 @@ class KingSkin extends Entity {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("run", 2, null, function(): Bool {
+        this.spr.anim.registerStateAnim("run", 2, null, function(): Bool {
         var arg0Cx: Int;
         var arg0Yr: Float;
         var flag6: Bool;
@@ -147,7 +147,7 @@ class KingSkin extends Entity {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("wallRun", 3, 1.5, function(): Bool {
+        this.spr.anim.registerStateAnim("wallRun", 3, 1.5, function(): Bool {
         var levelMap: Float;
         if (this.collisionMode == CollisionMode.WallGrab) {
             var value2: Float = this.dy + this.bdy;
@@ -156,55 +156,55 @@ class KingSkin extends Entity {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("wallIdle", 2, null, () -> this.collisionMode == CollisionMode.WallGrab);
-        this.spr.get_anim().registerStateAnim("wineIdle", 1, null, () -> this.hasWineGlass);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> !this.hasWineGlass);
-        this.spr.get_anim().registerTransition("dash", "crouch", "endDashCrouch", null, null, null);
-        this.spr.get_anim().registerTransition("dash", "idle", "endDashCrouch", null, null, null);
-        this.spr.get_anim().registerTransition("jumpUp", "jumpDown", "jumpTransition", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "jumpDown", "jumpTransition", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("rollEnd", "idle", "rollIdle", 0.6, null, null);
-        this.spr.get_anim().registerTransition("idle", "interact", "idleInteract", 2.5, null, null);
-        this.spr.get_anim().registerTransition("interact", "idle", "interactIdle", cast 2, null, null);
-        this.spr.get_anim().registerTransition("idle", "crouchInteract", "idleCrouchInteract", 2.5, null, null);
-        this.spr.get_anim().registerTransition("crouchInteract", "idle", "crouchInteractIdle", cast 1, null, null);
-        this.spr.get_anim().registerTransition("idle", "knocking", "idleKnocking", 1.5, null, null);
-        this.spr.get_anim().registerTransition("knocking", "idle", "knockingIdle", 1.25, null, null);
-        this.spr.get_anim().registerTransition("idle", "remain", "idleRemain", null, null, null);
-        this.spr.get_anim().registerTransition("remain", "idle", "remainIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "stairs", "idleStairs", 1.5, null, null);
-        this.spr.get_anim().registerTransition("idle", "castA", "idleCastA", 1.5, null, null);
-        this.spr.get_anim().registerTransition("castA", "idle", "castAIdle", 1.5, null, null);
+        this.spr.anim.registerStateAnim("wallIdle", 2, null, () -> this.collisionMode == CollisionMode.WallGrab);
+        this.spr.anim.registerStateAnim("wineIdle", 1, null, () -> this.hasWineGlass);
+        this.spr.anim.registerStateAnim("idle", 0, null, () -> !this.hasWineGlass);
+        this.spr.anim.registerTransition("dash", "crouch", "endDashCrouch", null, null, null);
+        this.spr.anim.registerTransition("dash", "idle", "endDashCrouch", null, null, null);
+        this.spr.anim.registerTransition("jumpUp", "jumpDown", "jumpTransition", null, null, null);
+        this.spr.anim.registerTransition("idle", "jumpDown", "jumpTransition", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("rollEnd", "idle", "rollIdle", 0.6, null, null);
+        this.spr.anim.registerTransition("idle", "interact", "idleInteract", 2.5, null, null);
+        this.spr.anim.registerTransition("interact", "idle", "interactIdle", cast 2, null, null);
+        this.spr.anim.registerTransition("idle", "crouchInteract", "idleCrouchInteract", 2.5, null, null);
+        this.spr.anim.registerTransition("crouchInteract", "idle", "crouchInteractIdle", cast 1, null, null);
+        this.spr.anim.registerTransition("idle", "knocking", "idleKnocking", 1.5, null, null);
+        this.spr.anim.registerTransition("knocking", "idle", "knockingIdle", 1.25, null, null);
+        this.spr.anim.registerTransition("idle", "remain", "idleRemain", null, null, null);
+        this.spr.anim.registerTransition("remain", "idle", "remainIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "stairs", "idleStairs", 1.5, null, null);
+        this.spr.anim.registerTransition("idle", "castA", "idleCastA", 1.5, null, null);
+        this.spr.anim.registerTransition("castA", "idle", "castAIdle", 1.5, null, null);
         for (id in this.runAnims) {
             {
-                this.spr.get_anim().registerTransitions(["castA"], ["idle", id], "castAIdle", 1.5);
+                this.spr.anim.registerTransitions(["castA"], ["idle", id], "castAIdle", 1.5);
             }
             {
-                this.spr.get_anim().registerTransitions(["land"], ["idle", id], "rise", 1.5);
+                this.spr.anim.registerTransitions(["land"], ["idle", id], "rise", 1.5);
             }
             {
-                this.spr.get_anim().registerTransitions(["crouch"], ["idle", id], "rise", 1.5);
+                this.spr.anim.registerTransitions(["crouch"], ["idle", id], "rise", 1.5);
             }
             {
-                this.spr.get_anim().registerTransitions(["endClimb"], ["idle", id], "rise", 1.25);
+                this.spr.anim.registerTransitions(["endClimb"], ["idle", id], "rise", 1.25);
             }
-            this.spr.get_anim().registerTransition("dash", id, "endDashRun", null, null, null);
-            this.spr.get_anim().registerTransition(id, "jumpDown", "jumpTransition", null, null, null);
-            this.spr.get_anim().registerTransition(id, "idle", "runIdle", 1.25, null, () -> this.runFrames >= 15.0);
-            this.spr.get_anim().registerTransition("idle", id, "idleRun", null, null, null);
-            this.spr.get_anim().registerTransition("runIdle", id, "idleRun", null, null, null);
-            this.spr.get_anim().registerTransition("rollEnd", id, "rollRun", 0.75, null, null);
+            this.spr.anim.registerTransition("dash", id, "endDashRun", null, null, null);
+            this.spr.anim.registerTransition(id, "jumpDown", "jumpTransition", null, null, null);
+            this.spr.anim.registerTransition(id, "idle", "runIdle", 1.25, null, () -> this.runFrames >= 15.0);
+            this.spr.anim.registerTransition("idle", id, "idleRun", null, null, null);
+            this.spr.anim.registerTransition("runIdle", id, "idleRun", null, null, null);
+            this.spr.anim.registerTransition("rollEnd", id, "rollRun", 0.75, null, null);
             {
-                this.spr.get_anim().registerTransitions(["blockDashShield"], ["idle", id], "blockEndDashShield", 2);
+                this.spr.anim.registerTransitions(["blockDashShield"], ["idle", id], "blockEndDashShield", 2);
             }
         }
-        this.spr.get_anim().registerTransition("atkPunchA", "*", "fightIdle", cast 2, null, null);
-        this.spr.get_anim().registerTransition("atkPunchB", "*", "fightIdle", cast 2, null, null);
-        this.spr.get_anim().registerTransition("atkPunchC", "*", "fightIdle", cast 2, null, null);
-        this.spr.get_anim().registerTransition("comboKickA", "*", "fightIdle", cast 2, null, null);
-        this.spr.get_anim().registerTransition("comboKickB", "*", "fightIdle", cast 2, null, null);
-        this.spr.get_anim().registerTransition("comboKickC", "*", "fightIdle", cast 2, null, null);
+        this.spr.anim.registerTransition("atkPunchA", "*", "fightIdle", cast 2, null, null);
+        this.spr.anim.registerTransition("atkPunchB", "*", "fightIdle", cast 2, null, null);
+        this.spr.anim.registerTransition("atkPunchC", "*", "fightIdle", cast 2, null, null);
+        this.spr.anim.registerTransition("comboKickA", "*", "fightIdle", cast 2, null, null);
+        this.spr.anim.registerTransition("comboKickB", "*", "fightIdle", cast 2, null, null);
+        this.spr.anim.registerTransition("comboKickC", "*", "fightIdle", cast 2, null, null);
         super.set_easeSpritePos(true);
         this.initColorMap(skin);
     }
@@ -235,7 +235,7 @@ class KingSkin extends Entity {
 
     public function isPlayingRunAnim(): Bool {
         for (id in this.runAnims) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group == id) {
                     return true;

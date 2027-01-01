@@ -87,7 +87,7 @@ class LevelLogos {
 
     public function getLevelBannerPixels(levelId: String): hxd.Pixels {
         var texturePath: String = "textures/loadingScreens/" + levelId + ".png";
-        if (hxd.Res.get_loader().exists(texturePath)) {
+        if (hxd.Res.loader.exists(texturePath)) {
             var loadedImage: hxd.res.Image = (cast Type.createInstance(hxd.res.Image, [hxd.Res.load(texturePath).entry]) : hxd.res.Image);
             return loadedImage.getPixels(hxd.PixelFormat.RGBA, null);
         }

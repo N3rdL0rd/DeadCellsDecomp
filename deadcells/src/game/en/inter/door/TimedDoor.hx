@@ -75,10 +75,10 @@ class TimedDoor extends en.inter.Door {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.dLight != null) {
-            this.dLight.set_visible(!this.isOutOfGame && this.visible);
+            this.dLight.visible = !this.isOutOfGame && this.visible;
         }
         if (this.dGlow != null) {
-            this.dGlow.set_visible(!this.isOutOfGame && this.visible);
+            this.dGlow.visible = !this.isOutOfGame && this.visible;
         }
     }
 
@@ -153,8 +153,8 @@ class TimedDoor extends en.inter.Door {
         var diff: Float = this.limitS - this._level.game.data.gameTimeS;
         var remain: Float = (diff < 0.0 ? 0.0 : diff) + 1.0;
         if (this.frozenTime != null) {
-            this.pText.set_text(Lang.ftime(cast(this.frozenTime, Float), null, null));
-            this.pText.set_textColor(9226015);
+            this.pText.text = Lang.ftime(cast(this.frozenTime, Float), null, null);
+            this.pText.textColor = 9226015;
         } else {
             if (this._level.game.data.gameTimeS >= this.limitS) {
                 if (!this.cd.hasSetS("close", 99999.0, false)) {
@@ -166,10 +166,10 @@ class TimedDoor extends en.inter.Door {
                 if (!this.cd.hasSetS("lockedFx", 0.03, false)) {
                     this._level.fx.timedDoorCondemnedState(this);
                 }
-                this.pText.set_text(Lang.t.untranslated(""));
+                this.pText.text = Lang.t.untranslated("");
             } else {
-                this.pText.set_text(Lang.ftime(remain, null, null));
-                this.pText.set_textColor((remain > 10.0 ? 16777215 : 16711680));
+                this.pText.text = Lang.ftime(remain, null, null);
+                this.pText.textColor = (remain > 10.0 ? 16777215 : 16711680);
             }
         }
         var flag: Bool;

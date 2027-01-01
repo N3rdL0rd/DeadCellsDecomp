@@ -169,7 +169,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
         this.hero.disableRepellingForS(this.duration, true);
         this.hero.hasGravity = false;
         this.dodgeLock = true;
-        this.hero.spr.get_anim().play("richterMode_tackle_start", null, null);
+        this.hero.spr.anim.play("richterMode_tackle_start", null, null);
     }
 
     public override function onEnd(): Void {
@@ -265,12 +265,12 @@ class RichterDodge extends tool.mainSkills.Dodge {
 
     public function applyDodgeMovement(): Void {
         var heroDir: Int = this.hero.dir;
-        var propsSpeedComboRoll: Float = this.hero.get_infos().props.speedComboRoll;
+        var propsSpeedComboRoll: Float = this.hero.infos.props.speedComboRoll;
         var hero: en.Hero = this.hero;
         var heroDir2: Float = heroDir;
         var spdComboKills: Float = hero.spdComboKills;
-        var props: Data.Hero_props = hero.get_infos().props;
-        var value: Float = (spdComboKills >= props.speedComboMaxMobs ? 1.0 : (hero.spdComboKills >= hero.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
+        var props: Data.Hero_props = hero.infos.props;
+        var value: Float = (spdComboKills >= props.speedComboMaxMobs ? 1.0 : (hero.spdComboKills >= hero.infos.props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
         var value2: Float = 1.0 + propsSpeedComboRoll * value;
         var highestAffectValue: Float = (this.hero.affects[116].length > 0 ? this.hero.getHighestAffectValue(116) : 0.0);
         var prct: Null<Float> = (this.hero.affects[72].length > 0 ? Data.item.byId.get("P_Traps").props.prct2 : 0.0);

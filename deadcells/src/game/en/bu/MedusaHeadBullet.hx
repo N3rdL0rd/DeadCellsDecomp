@@ -43,7 +43,7 @@ class MedusaHeadBullet extends en.Bullet {
         super(this.owner, atkRoll, cast(this.itemInf.props.ang, Float), this.itemInf.props.speed, null);
         this.radius = cast(this.itemInf.props.size, Float) * 24.0;
         this.baseDx = this.dx;
-        this.hitFrequency = cast(weapon.get_curSkillInf().props.tick, Float);
+        this.hitFrequency = cast(weapon.curSkillInf.props.tick, Float);
         this.hei = 12.0;
         this.dir = this.owner.dir;
         this.dx *= this.dir;
@@ -137,7 +137,7 @@ class MedusaHeadBullet extends en.Bullet {
     }, true, 0.1, function(chan: hxd.snd.Channel) {
         var flag: Bool = this.isOnGround();
         var target: Float = (flag ? 1.0 : 0.0);
-        chan.set_volume(chan.volume + (target - chan.volume) * 0.1);
+        chan.volume = chan.volume + (target - chan.volume) * 0.1;
     });
     }
 
@@ -148,7 +148,7 @@ class MedusaHeadBullet extends en.Bullet {
         this.spr.setCenterRatio(0.5, 0.5);
         var spr: HSprite = this.spr;
         spr.rotation = 0.0;
-        this.spr.get_anim().play("AtkMedusaSpinning", null, null).loop(null);
+        this.spr.anim.play("AtkMedusaSpinning", null, null).loop(null);
     }
 
     public override function setSpriteTransform(): Void {
@@ -161,7 +161,7 @@ class MedusaHeadBullet extends en.Bullet {
         super.fixedUpdate();
         if (this.frict < 1.0 && this.isMoving) {
             var lerpVal: Float = Math.abs(this.dx) / this.baseDx;
-            this.spr.get_anim().setSpeed(lerpVal);
+            this.spr.anim.setSpeed(lerpVal);
         }
     }
 
@@ -233,7 +233,7 @@ class MedusaHeadBullet extends en.Bullet {
         this.delayer.addS(null, this.startVanish, cast(this.itemInf.props.duration2, Float));
         this.frict = 0.0;
         this.isMoving = false;
-        this.spr.get_anim().play("AtkMedusaPetrification", null, null).setSpeed(1.5).stopOnLastFrame();
+        this.spr.anim.play("AtkMedusaPetrification", null, null).setSpeed(1.5).stopOnLastFrame();
         var areaRadius: Float = 0.5 * this.aoeSkillInf.area.width * 24.0;
         var aoeArea: tool.Area = new tool.Area(areaRadius, null);
         aoeArea.setRelativePos(this, 0.0, 0.0);
@@ -487,7 +487,7 @@ class MedusaHeadBullet extends en.Bullet {
         this.delayer.addS(null, this.vanish, this.DEATH_FX_DURATION);
         this.delayer.addS(null, this.tweenDisappear, this.DEATH_FX_DURATION_BEFORE_INVISIBLE);
         var deathFx: HSprite = this._level.fx.playWeaponFx(this, "fxMedusaHeadFlamme", 1.0, null, this.DEATH_FX_COLOR_1, this.DEATH_FX_COLOR_2);
-        var anim: AnimManager = deathFx.get_anim();
+        var anim: AnimManager = deathFx.anim;
         var deathFxDuration: Float = this.DEATH_FX_DURATION;
         if (!anim.destroyed && anim.stack.length > 0) {
             var sprLib: SpriteLib = anim.spr.lib;

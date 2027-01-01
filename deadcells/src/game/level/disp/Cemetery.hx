@@ -387,8 +387,8 @@ class Cemetery extends BiomeDisp {
                     var scaleX: Float = scrollX * scrollX * scrollX;
                     e.scaleX = scaleX;
                     e.scaleY = scaleX;
-                    e.get_anim().unsync();
-                    var anim: AnimManager = e.get_anim();
+                    e.anim.unsync();
+                    var anim: AnimManager = e.anim;
                     if (!anim.destroyed && anim.stack.length > 0) {
                         anim.stack[anim.stack.length - 1].speed = 0.5;
                     }
@@ -402,7 +402,7 @@ class Cemetery extends BiomeDisp {
         }
         var t: h2d.Tile = atlas.pages[0];
         var tfog: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        tfog.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        tfog.wrap = h3d.mat.Data.Wrap.Repeat;
         var cloudShader: Foggy = new Foggy(tfog);
         cloudShader.speed = 0.033;
         cloudShader.contrib = 0.75;

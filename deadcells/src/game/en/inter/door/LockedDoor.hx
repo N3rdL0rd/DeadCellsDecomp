@@ -314,7 +314,7 @@ class LockedDoorButton extends en.Interactive {
             return;
         }
         if (this.door._closed && this.hasKey()) {
-            this.door.set_closed(false);
+            this.door.closed = false;
             this.door.locked = false;
             this.door.openWithAKick(by);
             i = tool.InventItem.fromItem(this.door.keyKind, null);

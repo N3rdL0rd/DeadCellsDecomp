@@ -52,20 +52,7 @@ class DiveAttack extends tool.HeroMainSkill {
                     var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
                     var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     heroController2.getMovementSticks(true);
-                    var ctlBackvar137 = 12;
-                    var ctlForwardvar137 = 10;
-                    var leftDeadZone2: Null<Float> = heroController2.leftDeadZone;
-                    var value: Float;
-                    if (heroController2.isInputLocked()) {
-                        value = 0.0;
-                    } else if (heroController2.parent.isHeld(ctlBackvar137)) {
-                        value = -1.0 * n;
-                    } else if (heroController2.parent.isHeld(ctlForwardvar137)) {
-                        value = 1.0 * n;
-                    } else {
-                        value = 0.0;
-                    }
-                    flag = value < 0.0;
+                    var value: Float = heroController2.digitalAxis(12, 10, n);flag = value < 0.0;
                 } else {
                     flag = false;
                 }
@@ -77,20 +64,7 @@ class DiveAttack extends tool.HeroMainSkill {
                     var heroController3: tool.Controller.ControllerAccess = this.hero.controller;
                     var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     heroController3.getMovementSticks(true);
-                    var ctlBackvar296 = 12;
-                    var ctlForwardvar296 = 10;
-                    var leftDeadZone3: Null<Float> = heroController3.leftDeadZone;
-                    var value2: Float;
-                    if (heroController3.isInputLocked()) {
-                        value2 = 0.0;
-                    } else if (heroController3.parent.isHeld(ctlBackvar296)) {
-                        value2 = -1.0 * n2;
-                    } else if (heroController3.parent.isHeld(ctlForwardvar296)) {
-                        value2 = 1.0 * n2;
-                    } else {
-                        value2 = 0.0;
-                    }
-                    if (value2 < 0.0) {
+                    var value2: Float = heroController3.digitalAxis(12, 10, n2);if (value2 < 0.0) {
                         if (!this.hero.cd.has("diveAttackOrJumpDownHeld")) {
                             this.hero.cd.setF("diveAttackOrJumpDownHeld", (0.1 + 0.1) * this.hero.cd.baseFps, false);
                         } else {
@@ -453,7 +427,7 @@ class DiveAttack extends tool.HeroMainSkill {
             }
         }
         var d: Float = 0.35;
-        var anim: AnimManager = this.hero.spr.get_anim();
+        var anim: AnimManager = this.hero.spr.anim;
         var playDuration: Float = super.secToFrames(d) - (this.hero.spr.lib.groups.get("rise") : LibGroup).anim.length;
         if (playDuration > 0.0) {
             anim.play("land", null, null).loop(null);

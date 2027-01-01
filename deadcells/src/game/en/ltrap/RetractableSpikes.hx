@@ -32,7 +32,7 @@ class RetractableSpikes extends en.ltrap.Spikes {
             return hero2.cx == this.cx && hero2.cy == this.cy && pr.Game.ME.hero.yr >= 0.6;
         }
         if (this.ang == -Math.PI) {
-            return Std.int(pr.Game.ME.hero.get_headX() * 0.041666666666666664) == this.cx && Std.int(pr.Game.ME.hero.get_headY() * 0.041666666666666664) == this.cy && pr.Game.ME.hero.yr <= 0.4;
+            return Std.int(pr.Game.ME.hero.headX * 0.041666666666666664) == this.cx && Std.int(pr.Game.ME.hero.headY * 0.041666666666666664) == this.cy && pr.Game.ME.hero.yr <= 0.4;
         }
         if (this.ang == Math.PI * 0.5) {
             var flag:Bool;

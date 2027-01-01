@@ -28,13 +28,13 @@ class GameOver extends Process {
         var str2: String = StringTools.replace(StringTools.replace(StringTools.replace(StringTools.replace(StringTools.replace(Std.string(str), " !", Lang.NBSP + "!"), " ?", Lang.NBSP + "?"), " :", Lang.NBSP + ":"), " ;", Lang.NBSP + ";"), " / ", Lang.NBSP + "/" + Lang.NBSP);
         this.tw.createMs(this.root.alpha, 0>1.0, 1500);
         this.f = new h2d.Flow(this.root);
-        this.f.set_isVertical(true);
-        this.f.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.f.isVertical = true;
+        this.f.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         var hSprite: HSprite = Assets.gameElements.h_get("levelNameLine", this.f);
         this.topLine = hSprite;
         this.topLine.colorize(8593714);
         this.mainText = Assets.makeMedievalText(str2, true, this.f, customFont);
-        this.mainText.set_textColor(12070470);
+        this.mainText.textColor = 12070470;
         var n: Int = pr.Game.ME.hero.cells;
         if (isReal) {
             pr.Game.ME.user.userStats.cellsLost += n;
@@ -45,7 +45,7 @@ class GameOver extends Process {
         if (n > 0) {
             var msg: String = (n > 1 ? Lang.t._("Vous avez perdu ::n:: cellules !",{ n: n }) : Lang.t._("Vous n'avez perdu qu'une cellule."));
             this.cellText = Assets.makeMedievalText(msg, null, this.f, customFont);
-            this.cellText.set_textColor(11620660);
+            this.cellText.textColor = 11620660;
         }
         var hSprite2: HSprite = Assets.gameElements.h_get("levelNameLine", 0, 0, 1, this.f);
         this.botLine = hSprite2;
@@ -55,27 +55,27 @@ class GameOver extends Process {
 
     public override function onResize(): Void {
         super.onResize();
-        this.f.set_verticalSpacing(Std.int(this.get_pixelScale() * 10.0));
+        this.f.verticalSpacing = Std.int(this.pixelScale * 10.0);
         var s: HSprite = this.topLine;
-        var p: Float = this.get_pixelScale();
+        var p: Float = this.pixelScale;
         s.scaleX = p;
         s.scaleY = p;
         this.mainText.onResize();
-        var n: Int = Std.int(this.get_pixelScale() * 10.0);
+        var n: Int = Std.int(this.pixelScale * 10.0);
         this.f.getProperties(this.mainText).paddingTop = -n;
         if (this.cellText != null) {
             this.cellText.onResize();
         }
         s = this.botLine;
-        p = this.get_pixelScale();
+        p = this.pixelScale;
         s.scaleX = p;
         s.scaleY = p;
         s = this.botLine;
         s.scaleY *= -1.0;
-        this.f.set_minWidth(this.f.set_maxWidth((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width() : Int)));
+        this.f.minWidth = this.f.maxWidth = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width : Int);
         this.f.reflow();
         var flow: h2d.Flow = this.f;
-        var y: Float = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.25 - this.f.get_outerHeight() * 0.5;
+        var y: Float = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) * 0.25 - this.f.outerHeight * 0.5;
         flow.y = y;
     }
 

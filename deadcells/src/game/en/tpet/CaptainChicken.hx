@@ -62,7 +62,7 @@ class CaptainChicken extends en.TwitchPet {
             var cd3: tool.Cooldown = this.cd;
             var frames: Float = this.cd.getF("keepSaying");
             cd2.setF("keepSaying", (frames / this.cd.baseFps + 2.0) * cd3.baseFps, false);
-            this.lastSay.tf.set_textColor(9883358);
+            this.lastSay.tf.textColor = 9883358;
         }
     }
 
@@ -77,22 +77,22 @@ class CaptainChicken extends en.TwitchPet {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, null, 0.5, cast 1, null, null, null, null);
-        this.spr.get_anim().registerStateAnim("chickenFlyFront", 4, null, function(): Bool {
+        this.spr.anim.registerStateAnim("chickenFlyFront", 4, null, function(): Bool {
             var grounded: Bool = this.isOnGround();
             return !grounded && this.delayedDirVal != 0;
         });
-        this.spr.get_anim().registerStateAnim("chickenFlySide", 3, null, function(): Bool {
+        this.spr.anim.registerStateAnim("chickenFlySide", 3, null, function(): Bool {
             var grounded: Bool = this.isOnGround();
             return !grounded;
         });
-        this.spr.get_anim().registerStateAnim("chickenPick", 2, null, function(): Bool {
+        this.spr.anim.registerStateAnim("chickenPick", 2, null, function(): Bool {
             if (this.isOnGround()) {
                 return this.cd.has("chickPicking");
             }
             return false;
         });
-        this.spr.get_anim().registerStateAnim("chickenIdleFront", 1, null, () -> this.delayedDirVal != 0);
-        this.spr.get_anim().registerStateAnim("chickenIdleSide", 0, null, null);
+        this.spr.anim.registerStateAnim("chickenIdleFront", 1, null, () -> this.delayedDirVal != 0);
+        this.spr.anim.registerStateAnim("chickenIdleSide", 0, null, null);
         super.set_easeSpritePos(true);
         super.setPermanentLightTip(Lang.t.untranslated(this.displayName), null, null);
         if (this.pText != null) {
@@ -235,7 +235,7 @@ class CaptainChicken extends en.TwitchPet {
                 }
                 var noColl: Bool = value <= 7.0
                     && bpf != null
-                    && bpf == this.parent.get_pf()
+                    && bpf == this.parent.pf
                     && !(this.getLevelMap().hasColl(this.cx, this.cy));
                 if (noColl) {
                     this.stopFlight();
@@ -269,7 +269,7 @@ class CaptainChicken extends en.TwitchPet {
                 }
             } else {
                 this.tx = this.parent.getFootX();
-                if (this.getBeneathPf() != this.parent.get_pf()) {
+                if (this.getBeneathPf() != this.parent.pf) {
                     this.startFlight();
                 }
                 if (this.isOnGround()) {
@@ -423,7 +423,7 @@ class CaptainChicken extends en.TwitchPet {
                     a.addTag(7);
                     a.dmgType = DamageType.Electricity;
                     tool.atk.AttackUtils.hit(a, target);
-                    this._level.fx.lightningBoltWhip(this.getFootX(), this.getCenterY(), target.get_headX(), target.get_headY(), 4.0 + Math.random() * 6.0, 15571756, 2944464, a.isSuccess());
+                    this._level.fx.lightningBoltWhip(this.getFootX(), this.getCenterY(), target.headX, target.headY, 4.0 + Math.random() * 6.0, 15571756, 2944464, a.isSuccess());
                     this.cd.setF("atkLock", Const.value1("TwitchModChickenDmg")*this.cd.baseFps, false);
                     super.cancelVelocities();
                     super.lockAiS(0.2);

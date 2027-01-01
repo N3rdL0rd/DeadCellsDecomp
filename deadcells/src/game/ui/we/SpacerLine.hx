@@ -14,7 +14,7 @@ class SpacerLine extends WindowElement {
     public function new(win: Window, lineColor: Int, uHei: Null<Float> = 3.0) {
         super(win);
         this.uHei = cast(uHei, Float);
-        this.contentWrapper.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.contentWrapper.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", 0, 0, 0, this.contentWrapper);
         this.line = hSprite;
         var id: String = "co_alphaLine";
@@ -28,10 +28,10 @@ class SpacerLine extends WindowElement {
 
     public override function beforeReflow(): Void {
         super.beforeReflow();
-        this.contentWrapper.set_minHeight(Std.int(this.uHei * super.get_pixelScale()));
+        this.contentWrapper.minHeight = Std.int(this.uHei * super.get_pixelScale());
         var line2: HSprite = this.line;
         var win: Window = this.win;
-        var n: Int = Std.int(win.uMaxWid * win.get_pixelScale());
+        var n: Int = Std.int(win.uMaxWid * win.pixelScale);
         var line3: HSprite = this.line;
         var iPoint: h2d.col.IPoint;
         if (!line3.destroyed && line3.lib != null && line3.groupName != null && line3.frameData != null) {

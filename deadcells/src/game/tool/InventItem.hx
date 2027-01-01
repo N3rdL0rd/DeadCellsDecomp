@@ -1118,8 +1118,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
             }
             @:bypassAccessor this.ammo = maxAmmo3;
         }
-        if (this.get_pairedItem() != null && cast(Data.affix.byId.get(k).commonProps.syncBetweenPairedItems, Bool)) {
-            var pairedItem: tool.InventItem = this.get_pairedItem();
+        if (this.pairedItem != null && cast(Data.affix.byId.get(k).commonProps.syncBetweenPairedItems, Bool)) {
+            var pairedItem: tool.InventItem = this.pairedItem;
             var n: Int = 0;
             var affixesLength: Int = pairedItem.affixes.length;
             for (i in 0...affixesLength) {
@@ -1139,7 +1139,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
             flag3 = false;
         }
         if (flag3) {
-            this.get_pairedItem().addAffix(k, ignoreChecks);
+            this.pairedItem.addAffix(k, ignoreChecks);
         }
         return this;
     }
@@ -1214,7 +1214,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
     public function isWrongHealingKind(): Bool {
         if (this.isHealing()) {
             var options: Options = (Main.ME == null ? null : Main.ME.options);
-            if (options != null && Main.ME.options.get_foodKindEnum() != FoodKind.Random) {
+            if (options != null && Main.ME.options.foodKindEnum != FoodKind.Random) {
                 var kindId: String;
                 var flag: Bool;
                 if (this.isSmallHealing()) {

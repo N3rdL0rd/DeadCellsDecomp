@@ -190,7 +190,7 @@ class Crow extends Critter {
             this.sndSpace.referenceDistance = 16.0;
             this.sndSpace.rollOffFactor = 4.0;
             var c: hxd.snd.Channel = Crow.flySounds[Std.random(Crow.flySounds.length)].play(null, null, Audio.ME.ambientChanGroup, Audio.ME.ambientSoundGroup);
-            c.set_volume(0.0);
+            c.volume = 0.0;
             c.fadeTo(0.5, 0.25, null);
             (cast c.addEffect(this.sndSpace) : hxd.snd.effect.Spatialization);
             this.level.cd.setF("fleeSoundCrow", 0.66 * this.level.cd.baseFps, true, null);

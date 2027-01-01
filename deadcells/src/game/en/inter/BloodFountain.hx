@@ -49,14 +49,14 @@ class BloodFountain extends en.Interactive {
             this.bloodFlow = hSprite2;
         }
         if (this.bloodFlowActive) {
-            this.bloodFlow.get_anim().play(this.bloodFlow.groupName, null, null).loop(null);
-            var anim: AnimManager = this.bloodFlow.get_anim();
+            this.bloodFlow.anim.play(this.bloodFlow.groupName, null, null).loop(null);
+            var anim: AnimManager = this.bloodFlow.anim;
             if (!anim.destroyed && anim.stack.length > 0) {
                 anim.stack[anim.stack.length - 1].speed = 0.1;
             }
             this._level.lAudio.addAmbientPoint(hxd.Res.sfx.env.blood_fountain_loop, this.getFootX(), this.getCenterY(), null);
         }
-        this.bloodFlow.set_visible(this.visible && this.bloodFlowActive);
+        this.bloodFlow.visible = this.visible && this.bloodFlowActive;
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
@@ -95,7 +95,7 @@ class BloodFountain extends en.Interactive {
     public function beginFlow(): Void {
         var shouldUseNoBlood: Bool = !(Main.ME != null && Main.ME.options.noBlood == false);
         this.bloodFlowActive = true;
-        this.bloodFlow.set_visible(this.visible);
+        this.bloodFlow.visible = this.visible;
         var flag: Bool;
         if (shouldUseNoBlood) {
             var slib2: SpriteLib = this._level.slib;
@@ -109,11 +109,11 @@ class BloodFountain extends en.Interactive {
             flag = false;
         }
         if (flag) {
-            this.bloodFlow.get_anim().play("BloodFountainStart_noblood", null, null);
+            this.bloodFlow.anim.play("BloodFountainStart_noblood", null, null);
         } else {
-            this.bloodFlow.get_anim().play("BloodFountainStart", null, null);
+            this.bloodFlow.anim.play("BloodFountainStart", null, null);
         }
-        var anim: AnimManager = this.bloodFlow.get_anim();
+        var anim: AnimManager = this.bloodFlow.anim;
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = 0.25;
         }
@@ -130,11 +130,11 @@ class BloodFountain extends en.Interactive {
             flag2 = false;
         }
         if (flag2) {
-            this.bloodFlow.get_anim().play("bloodFountainFlow_noblood", 99999, true);
+            this.bloodFlow.anim.play("bloodFountainFlow_noblood", 99999, true);
         } else {
-            this.bloodFlow.get_anim().play("bloodFountainFlow", 99999, true);
+            this.bloodFlow.anim.play("bloodFountainFlow", 99999, true);
         }
-        var anim2: AnimManager = this.bloodFlow.get_anim();
+        var anim2: AnimManager = this.bloodFlow.anim;
         if (!anim2.destroyed && anim2.stack.length > 0) {
             anim2.stack[anim2.stack.length - 1].speed = 0.1;
         }

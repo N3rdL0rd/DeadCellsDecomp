@@ -23,6 +23,7 @@ class TrainingDifficultyChooser extends en.Interactive {
         this.hei = 31.200000000000003;
     }
 
+    public var training(get, never): tool.training.TrainingMode;
     public function get_training(): tool.training.TrainingMode {
         return this._level.game.training;
     }
@@ -54,13 +55,13 @@ class TrainingDifficultyChooser extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        new BiomeDifficultySelector([0], this.setTrainingParameters, this.get_training().globalBiome);
+        new BiomeDifficultySelector([0], this.setTrainingParameters, this.training.globalBiome);
     }
 
     public function setTrainingParameters(biomePreset: BiomePreset): Void {
-        this.get_training().globalBiome = biomePreset.id;
-        this.get_training().recommendedScrolls = biomePreset.scrollUps;
-        this.get_training().weaponLevel = biomePreset.gearLevel - 1;
+        this.training.globalBiome = biomePreset.id;
+        this.training.recommendedScrolls = biomePreset.scrollUps;
+        this.training.weaponLevel = biomePreset.gearLevel - 1;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

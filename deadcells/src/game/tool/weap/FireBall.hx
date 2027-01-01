@@ -68,14 +68,14 @@ class FireBall extends tool.Weapon {
         };
         var propsScale: Null<Float> = super.get_curSkillInf().props.scale;
         b.sprScaleX = b.sprScaleY = cast(propsScale, Float);
-        this.owner._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, 15297046);
+        this.owner._level.fx.shoot(this.shootX, this.shootY, ang, 15297046);
         if (super.get_cycle() >= 3) {
             if (this.item.hasAffix("FireVacuum")) {
                 b.useAreaFire = true;
             }
             this.owner._level.fx.flashMask(15974156, 0.1, 0.1);
         }
-        FlashLight.create(this.owner._level, this.get_shootX(), this.get_shootY(), 15297046, 48.0, 0.8, null, null);
+        FlashLight.create(this.owner._level, this.shootX, this.shootY, 15297046, 48.0, 0.8, null, null);
         return false;
     }
 

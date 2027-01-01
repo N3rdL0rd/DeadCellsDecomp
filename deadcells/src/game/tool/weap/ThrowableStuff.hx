@@ -86,7 +86,7 @@ class ThrowableStuff extends tool.Weapon {
             ang = this.owner.dir == 1 ? 0.0 : Math.PI;
         } else {
             var owner3: Entity = this.owner;
-            ang = t == null ? 0.0 : Math.atan2(t.getCenterY() - owner3.get_shootY(), t.getFootX() - owner3.get_shootX());
+            ang = t == null ? 0.0 : Math.atan2(t.getCenterY() - owner3.shootY, t.getFootX() - owner3.shootX);
         }
         var b: en.bu.Stuff = new en.bu.Stuff(this.owner, tool.atk.AttackUtils.createFromHeroWeapon(this, null), ang, cast(super.get_curSkillInf().props.speed, Float), cast(c, Int), cast(super.get_curSkillInf().props.duration, Float));
         b.init();

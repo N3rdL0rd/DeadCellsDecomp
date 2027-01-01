@@ -34,18 +34,18 @@ class StartCollectorFight extends GameCinematic {
             var name: String = langT.get(this.boss.infos.name, null);
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             pr.Game.ME.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var x: Float = Std.int(customStageWidth - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var x: Float = Std.int(customStageWidth - Std.int(nameBossTxt.textWidth * nameBossTxt.scaleX)) >> 1;
             nameBossTxt.x = x;
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
             nameBossTxt.y = customStageHeight * 0.18;
             nameBossTxt.alpha = 0.0;
-            nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
+            nameBossTxt.visible = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
             if (!pr.Game.ME.isTraining()) {
                 this.cm.create({
                     this.cd.setS("collectorElectric", 5.0, true, null);
                     1000;
-                    this.boss.spr.get_anim().play("laugh", null, null);
+                    this.boss.spr.anim.play("laugh", null, null);
                     this.boss.say(Lang.t._("Cette sensation... Incroyable."), null, null, null);
                     end;
                     this.boss.say(Lang.t._("Je ne me suis pas senti aussi bien depuis une éternité !"), null, null, null);
@@ -55,10 +55,10 @@ class StartCollectorFight extends GameCinematic {
                     this.closeAllSays();
                     Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
                     this.cd.setS("fxSwitchPhase", 2.0);
-                    this.boss.spr.get_anim().stopWithStateAnims();
-                    this.boss.spr.get_anim().play("teleport", null, null).loop(null);
+                    this.boss.spr.anim.stopWithStateAnims();
+                    this.boss.spr.anim.play("teleport", null, null).loop(null);
                     200 >> pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-                    300 >> hero.spr.get_anim().play("travolta", null, null);
+                    300 >> hero.spr.anim.play("travolta", null, null);
                     600 >> this.boss.cd.setF("flyTeleport", 99999.0 * this.boss.cd.baseFps, false);
                     pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
                     2000;
@@ -104,8 +104,8 @@ class StartCollectorFight extends GameCinematic {
                         }
                         arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
                         arg0Boss._level.delayer.addS(null, function(): Void {
-                        (arg0Boss).set_sprAlpha(1.0);
-                        (arg0Boss)._level.game.hero.set_sprAlpha(1.0);
+                        (arg0Boss).sprAlpha = 1.0;
+                        (arg0Boss)._level.game.hero.sprAlpha = 1.0;
                         }, 0.1);
                         arg0Boss._level.delayer.addS(null, function(): Void {
                         var arg0Phase: Int = (arg0Boss).phase;
@@ -123,7 +123,7 @@ class StartCollectorFight extends GameCinematic {
                         }
                         }, 0.25);
                     };
-                    400 >> this.boss.spr.get_anim().stopWithStateAnims();
+                    400 >> this.boss.spr.anim.stopWithStateAnims();
                     @:step {
                         var arg0Boss: en.mob.boss.Collector = this.boss;
                         var arg0Boss2: en.mob.boss.Collector = this.boss;
@@ -152,10 +152,10 @@ class StartCollectorFight extends GameCinematic {
                     1000;
                     Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
                     this.cd.setS("fxSwitchPhase", 2.0);
-                    this.boss.spr.get_anim().stopWithStateAnims();
-                    this.boss.spr.get_anim().play("teleport", null, null).loop(null);
+                    this.boss.spr.anim.stopWithStateAnims();
+                    this.boss.spr.anim.play("teleport", null, null).loop(null);
                     200 >> pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-                    300 >> hero.spr.get_anim().play("travolta", null, null);
+                    300 >> hero.spr.anim.play("travolta", null, null);
                     600 >> this.boss.cd.setF("flyTeleport", 99999.0 * this.boss.cd.baseFps, false);
                     pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
                     2000;
@@ -201,8 +201,8 @@ class StartCollectorFight extends GameCinematic {
                         }
                         arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
                         arg0Boss._level.delayer.addS(null, function(): Void {
-                        (arg0Boss).set_sprAlpha(1.0);
-                        (arg0Boss)._level.game.hero.set_sprAlpha(1.0);
+                        (arg0Boss).sprAlpha = 1.0;
+                        (arg0Boss)._level.game.hero.sprAlpha = 1.0;
                         }, 0.1);
                         arg0Boss._level.delayer.addS(null, function(): Void {
                         var arg0Phase: Int = (arg0Boss).phase;
@@ -220,7 +220,7 @@ class StartCollectorFight extends GameCinematic {
                         }
                         }, 0.25);
                     };
-                    400 >> this.boss.spr.get_anim().stopWithStateAnims();
+                    400 >> this.boss.spr.anim.stopWithStateAnims();
                     @:step {
                         var arg0Boss: en.mob.boss.Collector = this.boss;
                         var arg0Boss2: en.mob.boss.Collector = this.boss;

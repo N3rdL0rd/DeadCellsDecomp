@@ -162,7 +162,7 @@ class LightningRod extends Power {
             p.scaleMul = 0.95;
             p.dy = -rnd(2.0, 4.0);
             p.frictX = p.frictY = 0.8;
-            p.set_lifeS(rnd(0.05, 0.1));
+            p.lifeS = rnd(0.05, 0.1);
         }
         n = 10;
         for (i in 0...n) {
@@ -180,7 +180,7 @@ class LightningRod extends Power {
             p.scaleMul = rnd(0.85, 0.9);
             p.scaleX = rnd(1.0, 3.0);
             p.frictX = p.frictY = rnd(0.7, 0.9);
-            p.set_lifeS(rnd(0.2, 0.6));
+            p.lifeS = rnd(0.2, 0.6);
             p.alphaFlicker = 0.4;
         }
         if (!this.first) {

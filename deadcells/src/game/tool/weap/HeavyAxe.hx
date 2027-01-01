@@ -29,7 +29,7 @@ class HeavyAxe extends tool.Weapon {
     public override function incrementCycle(): Void {
         var self = this;
         if (!super.isLastCycle()) {
-            self.set_cycle(self.get_cycle() + 1);
+            self.cycle = self.cycle + 1;
         }
         if (super.isLastCycle() && !this.shouldCrit) {
             this.shouldCrit = true;
@@ -92,23 +92,23 @@ class HeavyAxe extends tool.Weapon {
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         super.dynOnAttackAnim(s, cinf);
-        var totalAnimTime: Float = this.owner.spr.get_anim().getDurationS(60.0) / s.getCastSpeed();
+        var totalAnimTime: Float = this.owner.spr.anim.getDurationS(60.0) / s.getCastSpeed();
         var totalFrames: Int = this.owner.spr.group.frames.length;
         var ratioOfImpact: Float = cinf.hitFrame / totalFrames;
         var timeBeforeAnimImpact: Float = ratioOfImpact * totalAnimTime;
         var timeBeforeSkillImpact: Float = (s.chargeF > 0.0 ? s.framesToSec(s.chargeF) : 0.0);
         if (timeBeforeAnimImpact >= timeBeforeSkillImpact) {
             var diffTime: Float = timeBeforeAnimImpact - timeBeforeSkillImpact;
-            this.owner.spr.get_anim().setPlayRatio(diffTime / totalAnimTime);
+            this.owner.spr.anim.setPlayRatio(diffTime / totalAnimTime);
         }
-        this.owner.spr.get_anim().onEnterFrame = (indexFrame) -> {
+        this.owner.spr.anim.onEnterFrame = (indexFrame) -> {
         var frameShake: Int = Std.int(cast(cinf.props.threshold, Float));
         var frameBump: Int = Std.int(cast(cinf.props.fullCharge, Float));
         if (this.owner.spr.groupName == cinf.animId && indexFrame == frameShake) {
             this.doGroundShake(cinf);
         }
         if (this.owner.spr.groupName == cinf.animId && indexFrame == frameBump) {
-            this.owner.bump(cast(this.get_curSkillInf().props.speed, Float) * this.owner.dir, 0.0, null);
+            this.owner.bump(cast(this.curSkillInf.props.speed, Float) * this.owner.dir, 0.0, null);
         }
         return;
     };

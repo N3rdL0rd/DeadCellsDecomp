@@ -74,18 +74,18 @@ class BossRushStatue extends Entity {
     this.skullFire = new HSprite(fxLevelFire, "fxLittleFire");
     this.top = new HSprite(lib, "statueBRTopStone");
     this.weapon = new HSprite(lib, "statueBRWeapon");
-    var anim: AnimManager = this.basementFireLeft.get_anim().play("fxQueenArenaFlame", null, null).loop(null);
+    var anim: AnimManager = this.basementFireLeft.anim.play("fxQueenArenaFlame", null, null).loop(null);
     if (!anim.destroyed && anim.stack.length > 0) {
         anim.stack[anim.stack.length - 1].speed = 0.67;
     }
-    var anim2: AnimManager = this.basementFireRight.get_anim().play("fxQueenArenaFlame", null, null).loop(null);
+    var anim2: AnimManager = this.basementFireRight.anim.play("fxQueenArenaFlame", null, null).loop(null);
     if (!anim2.destroyed && anim2.stack.length > 0) {
         anim2.stack[anim2.stack.length - 1].speed = 0.67;
     }
     var fireColorGradientShader: GradientHiLo = new GradientHiLo(60047, 16777164, null);
     (cast this.basementFireLeft.addShader(fireColorGradientShader) : GradientHiLo);
     (cast this.basementFireRight.addShader(fireColorGradientShader) : GradientHiLo);
-    var anim3: AnimManager = this.skullFire.get_anim().play("fxLittleFire", null, null).loop(null);
+    var anim3: AnimManager = this.skullFire.anim.play("fxLittleFire", null, null).loop(null);
     if (!anim3.destroyed && anim3.stack.length > 0) {
         anim3.stack[anim3.stack.length - 1].speed = 0.67;
     }
@@ -126,15 +126,15 @@ class BossRushStatue extends Entity {
         var user: User = this.getUser();
         var statueState: tool.bossRush.BossRushData = user.userStats.bossRushData;
         this.basement.setFrame(statueState.basement);
-        this.basementFireLeft.set_visible(statueState.basement == 3);
-        this.basementFireRight.set_visible(statueState.basement == 3);
-        var loop2: AnimManager = this.cap.get_anim().play("statueBRCap" + statueState.cap, null, null).loop(null);
+        this.basementFireLeft.visible = statueState.basement == 3;
+        this.basementFireRight.visible = statueState.basement == 3;
+        var loop2: AnimManager = this.cap.anim.play("statueBRCap" + statueState.cap, null, null).loop(null);
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = Const.value0("BossRushStatue");
         }
         this.capTop.setFrame(statueState.cap);
         this.pant.set(null, statueState.getPantSpriteName());
-        var loop3: AnimManager = this.skirt.get_anim().play("statueBRSkirt" + statueState.skirt, null, null).loop(null);
+        var loop3: AnimManager = this.skirt.anim.play("statueBRSkirt" + statueState.skirt, null, null).loop(null);
         if (!loop3.destroyed && loop3.stack.length > 0) {
             loop3.stack[loop3.stack.length - 1].speed = Const.value0("BossRushStatue");
         }
@@ -142,11 +142,11 @@ class BossRushStatue extends Entity {
             var skullFrame: Int = statueState.skull - 1;
             if (skullFrame < 0) {
                 skullFrame = 0;
-                this.skull.set_visible(false);
-                this.skullBack.set_visible(false);
+                this.skull.visible = false;
+                this.skullBack.visible = false;
             } else {
-                this.skull.set_visible(true);
-                this.skullBack.set_visible(true);
+                this.skull.visible = true;
+                this.skullBack.visible = true;
             }
             this.skull.setFrame(skullFrame);
             this.skullBack.setFrame(skullFrame);

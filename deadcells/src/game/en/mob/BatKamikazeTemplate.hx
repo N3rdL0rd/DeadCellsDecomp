@@ -112,6 +112,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
 
     @:generated public static var __eclids: Array<Int> = [12619, 7586, 32068, 38538];
 
+    public var tx(get, never): Float;
     public function get_tx(): Float {
         var aTargetX: Float;
         var dir: Int;
@@ -128,6 +129,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
         return aTargetX - dir * 45;
     }
 
+    public var ty(get, never): Float;
     public function get_ty(): Float {
         if (this.aTarget != null) {
             return this.aTarget.getCenterY() - 15.0;
@@ -186,7 +188,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
             this.offAngDir = Std.random(2) * 2 - 1;
         }
         if (this.aTarget != null && this.awake) {
-            this.move.gotoPixel(this.get_tx(), this.get_ty());
+            this.move.gotoPixel(this.tx, this.ty);
             this.dx += Math.cos(this.offAng) * 0.008;
             this.dy += Math.sin(this.offAng) * 0.008;
         }

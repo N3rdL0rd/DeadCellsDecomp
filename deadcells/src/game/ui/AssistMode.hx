@@ -62,17 +62,17 @@ class AssistMode extends OptionsBase {
 
     public function showMain(): Void {
         Audio.ME.fadeModalEffect(1.0);
-        this.title.set_text(Lang.t._("U29_ASSIST_MODE"));
+        this.title.text = Lang.t._("U29_ASSIST_MODE");
         var localBG: h2d.Graphics = super.createScroller(0.0);
         var scrollerFlow: h2d.Flow = this.scrollerFlow;
         var customStageWidth: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         if (customStageWidth > 0) {
             customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
-            customStageWidth = hxd.Window.getInstance().get_width();
+            customStageWidth = hxd.Window.getInstance().width;
         }
         var rpPad = customStageWidth * 0.03;
-        scrollerFlow.set_paddingLeft(Std.int(rpPad));
+        scrollerFlow.paddingLeft = Std.int(rpPad);
         super.addToggleWidget(Lang.t._("U29_REVEAL_MAP"), Lang.t._("U29_REVEAL_MAP_DESC"), function(): Bool {
             var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
             var revealMap: Bool = !Main.ME.options.assistMode.revealMap;
@@ -157,16 +157,16 @@ class AssistMode extends OptionsBase {
             o.scaleY = v;
         }
         Audio.ME.fadeModalEffect(1.0);
-        this.title.set_text(Lang.t._("U29_ASSIST_MODE"));
+        this.title.text = Lang.t._("U29_ASSIST_MODE");
         this.tutoBox = FlowBox.createBoxBlueAssist(this.mainFlow, 12, 12, 16777215);
-        this.tutoBox.set_isVertical(true);
-        this.tutoBox.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.tutoBox.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        this.tutoBox.set_minWidth(Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.6));
-        this.tutoBox.set_maxWidth(Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.6));
-        this.tutoBox.set_minHeight(Std.int((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.5));
+        this.tutoBox.isVertical = true;
+        this.tutoBox.horizontalAlign = h2d.Flow.FlowAlign.Middle;
+        this.tutoBox.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        this.tutoBox.minWidth = Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 0.6);
+        this.tutoBox.maxWidth = Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 0.6);
+        this.tutoBox.minHeight = Std.int((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) * 0.5);
         this.tutoBox.padBot = cast 35;
-        this.mainFlow.set_minWidth(this.mainFlow.maxWidth);
+        this.mainFlow.minWidth = this.mainFlow.maxWidth;
         var mf: h2d.Flow = this.mainFlow;
         var maxH: Null<Int> = this.mainFlow.maxHeight;
         var bg: BG = this.bg;
@@ -176,24 +176,24 @@ class AssistMode extends OptionsBase {
             throw "Castle - GUI : there is no float value for " + str;
         }
         var process: Process = bg.process;
-        mf.set_minHeight(Std.int((cast(maxH, Int) - (cast(v02, Float) * 0.01) * ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())))));
+        mf.minHeight = Std.int((cast(maxH, Int) - (cast(v02, Float) * 0.01) * ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height))));
         var properties: h2d.Flow.FlowProperties = this.mainFlow.getProperties(this.tutoBox);
         properties.verticalAlign = h2d.Flow.FlowAlign.Middle;
         properties.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.tutoText = Assets.makeText(null, null, true, this.tutoBox);
         this.botFlow = new h2d.Flow(this.tutoBox);
-        this.tutoBox.getProperties(this.botFlow).set_isAbsolute(true);
-        this.botFlow.set_isVertical(true);
-        this.botFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.tutoBox.getProperties(this.botFlow).isAbsolute = true;
+        this.botFlow.isVertical = true;
+        this.botFlow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.botFlow.onAfterReflow = function() {
         var box: UIBox;
-        setPos(this.botFlow, (this.tutoBox.get_outerWidth() - this.botFlow.get_outerWidth() >> 1), ({ box = this.tutoBox.box; box.hei; }) + Std.int(box.padV * box.get_pixelScale()) * 2 - this.botFlow.get_outerHeight() - Std.int(this.get_pixelScale() * 12.0));
+        setPos(this.botFlow, (this.tutoBox.outerWidth - this.botFlow.outerWidth >> 1), ({ box = this.tutoBox.box; box.hei; }) + Std.int(box.padV * box.pixelScale) * 2 - this.botFlow.outerHeight - Std.int(this.pixelScale * 12.0));
     };
         var line: HSprite = Assets.ui.h_get("walterWhite", this.botFlow);
-        setScaleX(line, this.tutoBox.get_innerWidth());
-        setScaleY(line, this.get_pixelScale());
+        setScaleX(line, this.tutoBox.innerWidth);
+        setScaleY(line, this.pixelScale);
         line.alpha = 0.2;
-        this.botFlow.addSpacing(Std.int(this.get_pixelScale() * 8.0));
+        this.botFlow.addSpacing(Std.int(this.pixelScale * 8.0));
         this.setTutoPage();
         this.mainFlow.reflow();
         this.tutoBox.reflow();
@@ -202,14 +202,14 @@ class AssistMode extends OptionsBase {
     public function setTutoPage(): Void {
         switch (this.curTutoPage) {
             case 0:
-                this.tutoText.set_text(Lang.t._("U29_ASSIST_MODE_ENABLE_TEXT_1"));
+                this.tutoText.text = Lang.t._("U29_ASSIST_MODE_ENABLE_TEXT_1");
                 var ctrlLabel: ControlLabel = new ControlLabel([14], Lang.t._("Suivant"), null, null, null, null);
                 this.botFlow.addChild(ctrlLabel);
             case 1:
-                this.tutoText.set_text(Lang.t._("U29_ASSIST_MODE_ENABLE_TEXT_2"));
+                this.tutoText.text = Lang.t._("U29_ASSIST_MODE_ENABLE_TEXT_2");
                 var ctrlLabelFlow: h2d.Flow = new h2d.Flow(this.botFlow);
-                ctrlLabelFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-                ctrlLabelFlow.set_horizontalSpacing(60);
+                ctrlLabelFlow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
+                ctrlLabelFlow.horizontalSpacing = 60;
                 var ctrlLabelValidate: ControlLabel = new ControlLabel([14], Lang.t._("U29_ASSIST_MODE_ACTIVATE"), null, null, null, null);
                 ctrlLabelFlow.addChild(ctrlLabelValidate);
                 var ctrlLabelCancel: ControlLabel = new ControlLabel([16], Lang.t._("Retour"), null, null, null, null);
@@ -254,9 +254,9 @@ class AssistMode extends OptionsBase {
         var flag: Bool;
         if (!controller.manualLock && !controller.parent.isLocked && (controller.parent.exclusiveId == null || controller.parent.exclusiveId == controller.id) && !(Sys.time() < controller.parent.suspendTimer)) {
             var parent: tool.Controller = controller.parent;
-            if (!parent.padIsPressed(parent.get_bindings().padA[act]) && !parent.padIsPressed(parent.get_bindings().padB[act]) && !parent.padIsPressed(parent.get_bindings().padC[act])) {
+            if (!parent.padIsPressed(parent.bindings.padA[act]) && !parent.padIsPressed(parent.bindings.padB[act]) && !parent.padIsPressed(parent.bindings.padC[act])) {
                 var primary: Int;
-                primary = parent.get_bindings().primary[act];
+                primary = parent.bindings.primary[act];
                 var isPressed: Bool;
                 if (parent.mode & tool.Controller.ENABLE_KEY != 0 && primary >= 0) {
                     isPressed = hxd.Key.isPressed(primary);
@@ -268,7 +268,7 @@ class AssistMode extends OptionsBase {
                     isPressed2 = true;
                 } else {
                     var secondary: Int;
-                    secondary = parent.get_bindings().secondary[act];
+                    secondary = parent.bindings.secondary[act];
                     if (parent.mode & tool.Controller.ENABLE_KEY != 0 && secondary >= 0) {
                         isPressed2 = hxd.Key.isPressed(secondary);
                     } else {
@@ -279,7 +279,7 @@ class AssistMode extends OptionsBase {
                     flag = true;
                 } else {
                     var third: Int;
-                    third = parent.get_bindings().third[act];
+                    third = parent.bindings.third[act];
                     var isPressed3: Bool;
                     if (parent.mode & tool.Controller.ENABLE_KEY != 0 && third >= 0) {
                         isPressed3 = hxd.Key.isPressed(third);
@@ -312,7 +312,7 @@ class AssistMode extends OptionsBase {
         var titleScreen: TitleScreen = TitleScreen.ME;
         if (this.pauseUI != null) {
             if (!this.fromOption) {
-                this.pauseUI.root.set_visible(true);
+                this.pauseUI.root.visible = true;
                 this.pauseUI.onLeavingOptionsMenu();
             }
         } else {

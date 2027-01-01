@@ -1767,7 +1767,7 @@ class BiomeDisp extends LevelDisp {
                         }
                     }
                     bTile2.setSize(n2, n5);
-                    b.set_tileWrap(true);
+                    b.tileWrap = true;
                     var bColor: h3d.Vector = b.color;
                     var lmapBiome: Data.Biome = (this.lmap.biome);
                     var water2: Int = lmapBiome.water;
@@ -1849,7 +1849,7 @@ class BiomeDisp extends LevelDisp {
                 }
                 e.tickS = 0.03;
                 e.onActivate = () -> {
-        b.set_visible(true);
+        b.visible = true;
         var n11: Int = 0;
         while (true) {
             var length: Int = bArray.length;
@@ -1858,12 +1858,12 @@ class BiomeDisp extends LevelDisp {
             }
             var e = bArray[n11];
             n11++;
-            e.b.set_visible(true);
+            e.b.visible = true;
         }
         return;
     };
                 e.onDeactivate = () -> {
-        b.set_visible(false);
+        b.visible = false;
         var n11: Int = 0;
         while (true) {
             var length: Int = bArray.length;
@@ -1872,7 +1872,7 @@ class BiomeDisp extends LevelDisp {
             }
             var e = bArray[n11];
             n11++;
-            e.b.set_visible(false);
+            e.b.visible = false;
         }
         return;
     };
@@ -3282,8 +3282,8 @@ class BiomeDisp extends LevelDisp {
         var wid: Int = t.width;
         var hei: Int = t.height;
         if (repeat) {
-            bmp.set_tileWrap(true);
-            t.innerTex.set_wrap(h3d.mat.Data.Wrap.Repeat);
+            bmp.tileWrap = true;
+            t.innerTex.wrap = h3d.mat.Data.Wrap.Repeat;
         }
         bmp.x = xmin * 24;
         bmp.y = ymin * 24;
@@ -3406,7 +3406,7 @@ class BiomeDisp extends LevelDisp {
             if (currentGroup.frames.length > 1) {
                 var hSprite: HSprite = Assets.common.h_get(tileName);
                 var hspr: HSprite = hSprite;
-                var anim: AnimManager = hspr.get_anim();
+                var anim: AnimManager = hspr.anim;
                 var play: AnimManager = anim.play(tileName, null, null);
                 var loop: AnimManager = play.loop(null);
                 if (!loop.destroyed && loop.stack.length > 0) {

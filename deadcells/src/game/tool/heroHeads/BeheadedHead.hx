@@ -48,7 +48,7 @@ class BeheadedHead extends tool.HeroHead {
         super.updateHeadFx(ftime);
         var homuncSkill: tool.mainSkills.Homunculus = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.Homunculus) : tool.mainSkills.Homunculus);
         if (this.customHeadSpr != null) {
-            this.customHeadSpr.set_visible(this.hero.visible && this.heroHasHead && (super.get_headMode() != tool.HeadMode.None || this.alwaysShowHead) && (this.customBackSpr == null || !this.lastLookingBackward));
+            this.customHeadSpr.visible = this.hero.visible && this.heroHasHead && (super.get_headMode() != tool.HeadMode.None || this.alwaysShowHead) && (this.customBackSpr == null || !this.lastLookingBackward);
         }
         if (this.deal != null) {
             this.deal.x = this.eye.x;
@@ -118,7 +118,7 @@ class BeheadedHead extends tool.HeroHead {
             flag2 = false;
         }
         if (!flag2) {
-            FlashLight.create(this.level, this.hero.get_headX(), this.hero.get_headY(), c1, 72.0, 0.3, 0.2 + Math.random() * 0.14999999999999997, null);
+            FlashLight.create(this.level, this.hero.headX, this.hero.headY, c1, 72.0, 0.3, 0.2 + Math.random() * 0.14999999999999997, null);
         }
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
         var sqrt: ((Float) -> Float) = Math.sqrt;
@@ -172,7 +172,7 @@ class BeheadedHead extends tool.HeroHead {
         p.frictX = p.frictY = 0.9;
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
-        p.set_lifeS(rnd(0.5, 1.0));
+        p.lifeS = rnd(0.5, 1.0);
         p = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, (heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1)) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : AllocPos), null);
         p.colorize(c0);
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
@@ -184,7 +184,7 @@ class BeheadedHead extends tool.HeroHead {
         p.frictX = p.frictY = 0.9;
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
-        p.set_lifeS(rnd(0.5, 1.0));
+        p.lifeS = rnd(0.5, 1.0);
         p = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, (heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1)) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : AllocPos), null);
         p.colorize(c0);
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
@@ -196,7 +196,7 @@ class BeheadedHead extends tool.HeroHead {
         p.frictX = p.frictY = 0.9;
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
-        p.set_lifeS(rnd(0.5, 1.0));
+        p.lifeS = rnd(0.5, 1.0);
         p = heroHead.pool.alloc(heroHead.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : AllocPos), null);
         p.colorize(c1);
         p.setFadeS(rnd(0.5, 0.7), 0.1, 0.5);
@@ -212,7 +212,7 @@ class BeheadedHead extends tool.HeroHead {
         p.rotation = -1.57 + rnd(0.0, 0.05, true);
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.92;
-        p.set_lifeS(rnd(0.4, 0.6));
+        p.lifeS = rnd(0.4, 0.6);
         p.onUpdate = heroHead._headPartUpdate;
         p = heroHead.pool.alloc(heroHead.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : AllocPos), null);
         p.colorize(c1);
@@ -229,7 +229,7 @@ class BeheadedHead extends tool.HeroHead {
         p.rotation = -1.57 + rnd(0.0, 0.05, true);
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.92;
-        p.set_lifeS(rnd(0.4, 0.6));
+        p.lifeS = rnd(0.4, 0.6);
         p.onUpdate = heroHead._headPartUpdate;
         if (this.eye != null && this.eye.visible && homuncSkill != null && (!homuncSkill.isEnabled() || homuncSkill.canUse())) {
             wrap = MLib.fwrap;
@@ -290,7 +290,7 @@ class BeheadedHead extends tool.HeroHead {
                 p.frictX = p.frictY = 0.9;
                 p.rotation = rnd(0.0, 6.28);
                 p.scaleMul = 0.97;
-                p.set_lifeS(rnd(0.2, 0.5));
+                p.lifeS = rnd(0.2, 0.5);
                 if (this.isMoving) {
                     var a: Float = p.maxAlpha * 0.75;
                     p.maxAlpha = a;

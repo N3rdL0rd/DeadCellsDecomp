@@ -34,8 +34,8 @@ class Bull extends en.Mob {
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -79,7 +79,7 @@ class Bull extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -120,7 +120,7 @@ class Bull extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -168,9 +168,9 @@ class Bull extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 
     public override function initSkills(): Void {
@@ -178,9 +178,9 @@ class Bull extends en.Mob {
         this.infCharge = super.getOldSkillInfos("charge");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(this.infCharge);
         atk.addFrontRect(50.0, 3.0, null, null, null);
-        atk.canUseOn = (e) -> this.get_pf() != null && e.get_pf() == this.get_pf();
+        atk.canUseOn = (e) -> this.pf != null && e.pf == this.pf;
         atk.dynOnExecute = function(this_) {
-        this.spr.get_anim().play("atkB", null, null).setSpeed(0.5);
+        this.spr.anim.play("atkB", null, null).setSpeed(0.5);
         this._level.fx.jumpFrom(this.getFootX(), this.getFootY(), this.dir, 16711680);
         var fx: HParticle = this._level.fx.playAnimOld("fxAirDash", this.getFootX(), this.getFootY(), 1, 0.5, atk.getCastSpeed(), false);
         fx.a = 0.4;
@@ -189,13 +189,13 @@ class Bull extends en.Mob {
         fxT.dy = -Std.int(0.7 * fxT.height);
         fx.animXr = 0.5;
         fx.animYr = 0.7;
-        this.get_mvWalk().hJump(this.dir * (cast(this.infCharge.props.distance, Float) + 50.0), 0.0, 2.5, false);
+        this.mvWalk.hJump(this.dir * (cast(this.infCharge.props.distance, Float) + 50.0), 0.0, 2.5, false);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("charging", 2.0 * this.cd.baseFps, false);
         return;
     };
         atk.dynOnChargeStart = function(): Void {
-            this.spr.get_anim().play("atkLoadB", null, null).loop(null);
+            this.spr.anim.play("atkLoadB", null, null).loop(null);
         };
     }
 

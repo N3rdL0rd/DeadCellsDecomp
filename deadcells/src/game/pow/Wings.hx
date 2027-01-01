@@ -31,7 +31,7 @@ class Wings extends Power {
         (cast this.owner : en.Hero).resetCooldownForItem(i);
         Boot.ME.slowMo(0.4, 0.3, null, null);
         this.owner._level.fx.flashMask(5417449);
-        FlashLight.create(owner._level, owner.get_shootX(), owner.get_shootY(), 826611, 48.0, 0.8, null, null);
+        FlashLight.create(owner._level, owner.shootX, owner.shootY, 826611, 48.0, 0.8, null, null);
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_feather_release, null, null, null);
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_feather_loop, 0.75, null, null).holdWhile(() -> !this.destroyed, true, (null : Null<(hxd.snd.Channel) -> Void>));
         var heroSignals: tool.signals.HeroSignals = (cast this.owner : en.Hero).heroSignals;
@@ -458,10 +458,10 @@ class Wings extends Power {
                 followUpAtk.addTag(14);
                 tool.atk.AttackUtils.hit(followUpAtk, e);
             }
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            var loader: hxd.res.Loader = hxd.Res.loader;
             var loadCache: hxd.res.Resource = loader.loadCache("sfx/weapon/weapon_electricwhip_release1.wav", hxd.res.Sound);
             var loadCache3: hxd.res.Sound = (cast loadCache : hxd.res.Sound);
-            var loader2: hxd.res.Loader = hxd.Res.get_loader();
+            var loader2: hxd.res.Loader = hxd.Res.loader;
             var nativeArray: hl.NativeArray<hxd.res.Sound> = new hl.NativeArray<hxd.res.Sound>(2);
             nativeArray[0] = loadCache3;
             nativeArray[1] = (cast (loader2.loadCache("sfx/weapon/weapon_electricwhip_release2.wav", hxd.res.Sound)) : hxd.res.Sound);
@@ -874,14 +874,14 @@ class Wings extends Power {
         controller2.getMovementSticks(true);
         var value:Float;{var up=12;var down=10;    var leftDeadZone2: Null<Float> = controller2.leftDeadZone;
             if(controller2.manualLock||controller2.parent.isLocked||controller2.parent.exclusiveId!=null&&controller2.parent.exclusiveId!=controller2.id||Sys.time()<controller2.parent.suspendTimer)value=0.;else{
-                var controller=controller2.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value=-1.*n;else{
-                    var controller=controller2.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                    if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value=1.*n;else value=0.;}}}
+                var controller=controller2.parent;var one:Bool;var binding=controller.bindings.primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                var two:Bool;if(!one){var binding=controller.bindings.secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                var three:Bool;if(!two){var binding=controller.bindings.third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                if(three||controller.padIsDown(controller.bindings.padA[up])||controller.padIsDown(controller.bindings.padB[up])||controller.padIsDown(controller.bindings.padC[up]))value=-1.*n;else{
+                    var controller=controller2.parent;var one:Bool;var binding=controller.bindings.primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.bindings.secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.bindings.third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                    if(three||controller.padIsDown(controller.bindings.padA[down])||controller.padIsDown(controller.bindings.padB[down])||controller.padIsDown(controller.bindings.padC[down]))value=1.*n;else value=0.;}}}
         var lastFrameDy: Int;
         if (value < 0.0) {
             lastFrameDy = 1;
@@ -891,14 +891,14 @@ class Wings extends Power {
             controller3.getMovementSticks(true);
             var value2:Float;{var up=12;var down=10;        var leftDeadZone3: Null<Float> = controller3.leftDeadZone;
                 if(controller3.manualLock||controller3.parent.isLocked||controller3.parent.exclusiveId!=null&&controller3.parent.exclusiveId!=controller3.id||Sys.time()<controller3.parent.suspendTimer)value2=0.;else{
-                    var controller=controller3.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                    if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value2=-1.*n2;else{
-                        var controller=controller3.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                        if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value2=1.*n2;else value2=0.;}}}
+                    var controller=controller3.parent;var one:Bool;var binding=controller.bindings.primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.bindings.secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.bindings.third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                    if(three||controller.padIsDown(controller.bindings.padA[up])||controller.padIsDown(controller.bindings.padB[up])||controller.padIsDown(controller.bindings.padC[up]))value2=-1.*n2;else{
+                        var controller=controller3.parent;var one:Bool;var binding=controller.bindings.primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.bindings.secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.bindings.third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                        if(three||controller.padIsDown(controller.bindings.padA[down])||controller.padIsDown(controller.bindings.padB[down])||controller.padIsDown(controller.bindings.padC[down]))value2=1.*n2;else value2=0.;}}}
             lastFrameDy = (value2 > 0.0 ? -1 : 0);
         }
         this.lastFrameDy = lastFrameDy;
@@ -912,14 +912,14 @@ class Wings extends Power {
             controller4.getMovementSticks(true);
             var value3:Float;{var up=12;var down=10;        var leftDeadZone4: Null<Float> = controller4.leftDeadZone;
                 if(controller4.manualLock||controller4.parent.isLocked||controller4.parent.exclusiveId!=null&&controller4.parent.exclusiveId!=controller4.id||Sys.time()<controller4.parent.suspendTimer)value3=0.;else{
-                    var controller=controller4.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                    if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value3=-1.*n3;else{
-                        var controller=controller4.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                        if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value3=1.*n3;else value3=0.;}}}
+                    var controller=controller4.parent;var one:Bool;var binding=controller.bindings.primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.bindings.secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.bindings.third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                    if(three||controller.padIsDown(controller.bindings.padA[up])||controller.padIsDown(controller.bindings.padB[up])||controller.padIsDown(controller.bindings.padC[up]))value3=-1.*n3;else{
+                        var controller=controller4.parent;var one:Bool;var binding=controller.bindings.primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.bindings.secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.bindings.third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                        if(three||controller.padIsDown(controller.bindings.padA[down])||controller.padIsDown(controller.bindings.padB[down])||controller.padIsDown(controller.bindings.padC[down]))value3=1.*n3;else value3=0.;}}}
             flag = value3 < 0.0;
         } else {
             flag = false;
@@ -945,14 +945,14 @@ class Wings extends Power {
             controller5.getMovementSticks(true);
             var value4:Float;{var up=12;var down=10;        var leftDeadZone5: Null<Float> = controller5.leftDeadZone;
                 if(controller5.manualLock||controller5.parent.isLocked||controller5.parent.exclusiveId!=null&&controller5.parent.exclusiveId!=controller5.id||Sys.time()<controller5.parent.suspendTimer)value4=0.;else{
-                    var controller=controller5.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                    if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value4=-1.*n4;else{
-                        var controller=controller5.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                        if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value4=1.*n4;else value4=0.;}}}
+                    var controller=controller5.parent;var one:Bool;var binding=controller.bindings.primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.bindings.secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.bindings.third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                    if(three||controller.padIsDown(controller.bindings.padA[up])||controller.padIsDown(controller.bindings.padB[up])||controller.padIsDown(controller.bindings.padC[up]))value4=-1.*n4;else{
+                        var controller=controller5.parent;var one:Bool;var binding=controller.bindings.primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.bindings.secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.bindings.third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                        if(three||controller.padIsDown(controller.bindings.padA[down])||controller.padIsDown(controller.bindings.padB[down])||controller.padIsDown(controller.bindings.padC[down]))value4=1.*n4;else value4=0.;}}}
             flag2 = !(value4 < 0.0);
         } else {
             flag2 = false;
@@ -964,14 +964,14 @@ class Wings extends Power {
             controller6.getMovementSticks(true);
             var value5:Float;{var up=12;var down=10;        var leftDeadZone6: Null<Float> = controller6.leftDeadZone;
                 if(controller6.manualLock||controller6.parent.isLocked||controller6.parent.exclusiveId!=null&&controller6.parent.exclusiveId!=controller6.id||Sys.time()<controller6.parent.suspendTimer)value5=0.;else{
-                    var controller=controller6.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                    if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value5=-1.*n5;else{
-                        var controller=controller6.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                        if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value5=1.*n5;else value5=0.;}}}
+                    var controller=controller6.parent;var one:Bool;var binding=controller.bindings.primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.bindings.secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.bindings.third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                    if(three||controller.padIsDown(controller.bindings.padA[up])||controller.padIsDown(controller.bindings.padB[up])||controller.padIsDown(controller.bindings.padC[up]))value5=-1.*n5;else{
+                        var controller=controller6.parent;var one:Bool;var binding=controller.bindings.primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.bindings.secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.bindings.third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                        if(three||controller.padIsDown(controller.bindings.padA[down])||controller.padIsDown(controller.bindings.padB[down])||controller.padIsDown(controller.bindings.padC[down]))value5=1.*n5;else value5=0.;}}}
             flag3 = value5 > 0.0;
         } else {
             flag3 = true;
@@ -984,14 +984,14 @@ class Wings extends Power {
             controller7.getMovementSticks(true);
             var value6:Float;{var up=12;var down=10;        var leftDeadZone7: Null<Float> = controller7.leftDeadZone;
                 if(controller7.manualLock||controller7.parent.isLocked||controller7.parent.exclusiveId!=null&&controller7.parent.exclusiveId!=controller7.id||Sys.time()<controller7.parent.suspendTimer)value6=0.;else{
-                    var controller=controller7.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                    if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value6=-1.*n6;else{
-                        var controller=controller7.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                        if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value6=1.*n6;else value6=0.;}}}
+                    var controller=controller7.parent;var one:Bool;var binding=controller.bindings.primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.bindings.secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.bindings.third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                    if(three||controller.padIsDown(controller.bindings.padA[up])||controller.padIsDown(controller.bindings.padB[up])||controller.padIsDown(controller.bindings.padC[up]))value6=-1.*n6;else{
+                        var controller=controller7.parent;var one:Bool;var binding=controller.bindings.primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.bindings.secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.bindings.third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                        if(three||controller.padIsDown(controller.bindings.padA[down])||controller.padIsDown(controller.bindings.padB[down])||controller.padIsDown(controller.bindings.padC[down]))value6=1.*n6;else value6=0.;}}}
             flag4 = value6 < 0.0;
         } else {
             flag4 = false;
@@ -1016,14 +1016,14 @@ class Wings extends Power {
             controller8.getMovementSticks(true);
             var value7:Float;{var up=12;var down=10;        var leftDeadZone8: Null<Float> = controller8.leftDeadZone;
                 if(controller8.manualLock||controller8.parent.isLocked||controller8.parent.exclusiveId!=null&&controller8.parent.exclusiveId!=controller8.id||Sys.time()<controller8.parent.suspendTimer)value7=0.;else{
-                    var controller=controller8.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                    if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value7=-1.*n8;else{
-                        var controller=controller8.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                        if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value7=1.*n8;else value7=0.;}}}
+                    var controller=controller8.parent;var one:Bool;var binding=controller.bindings.primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.bindings.secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.bindings.third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                    if(three||controller.padIsDown(controller.bindings.padA[up])||controller.padIsDown(controller.bindings.padB[up])||controller.padIsDown(controller.bindings.padC[up]))value7=-1.*n8;else{
+                        var controller=controller8.parent;var one:Bool;var binding=controller.bindings.primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.bindings.secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.bindings.third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                        if(three||controller.padIsDown(controller.bindings.padA[down])||controller.padIsDown(controller.bindings.padB[down])||controller.padIsDown(controller.bindings.padC[down]))value7=1.*n8;else value7=0.;}}}
             flag6 = value7 > 0.0;
         } else {
             flag6 = false;
@@ -1047,14 +1047,14 @@ class Wings extends Power {
             controller9.getMovementSticks(true);
             var value8:Float;{var up=12;var down=10;        var leftDeadZone9: Null<Float> = controller9.leftDeadZone;
                 if(controller9.manualLock||controller9.parent.isLocked||controller9.parent.exclusiveId!=null&&controller9.parent.exclusiveId!=controller9.id||Sys.time()<controller9.parent.suspendTimer)value8=0.;else{
-                    var controller=controller9.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                    if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value8=-1.*n10;else{
-                        var controller=controller9.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                        if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value8=1.*n10;else value8=0.;}}}
+                    var controller=controller9.parent;var one:Bool;var binding=controller.bindings.primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.bindings.secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.bindings.third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                    if(three||controller.padIsDown(controller.bindings.padA[up])||controller.padIsDown(controller.bindings.padB[up])||controller.padIsDown(controller.bindings.padC[up]))value8=-1.*n10;else{
+                        var controller=controller9.parent;var one:Bool;var binding=controller.bindings.primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.bindings.secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.bindings.third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                        if(three||controller.padIsDown(controller.bindings.padA[down])||controller.padIsDown(controller.bindings.padB[down])||controller.padIsDown(controller.bindings.padC[down]))value8=1.*n10;else value8=0.;}}}
             flag8 = value8 > 0.0;
         } else {
             flag8 = false;
@@ -1078,14 +1078,14 @@ class Wings extends Power {
             controller10.getMovementSticks(true);
             var value9:Float;{var up=12;var down=10;        var leftDeadZone10: Null<Float> = controller10.leftDeadZone;
                 if(controller10.manualLock||controller10.parent.isLocked||controller10.parent.exclusiveId!=null&&controller10.parent.exclusiveId!=controller10.id||Sys.time()<controller10.parent.suspendTimer)value9=0.;else{
-                    var controller=controller10.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                    if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value9=-1.*n12;else{
-                        var controller=controller10.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                        if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value9=1.*n12;else value9=0.;}}}
+                    var controller=controller10.parent;var one:Bool;var binding=controller.bindings.primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.bindings.secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.bindings.third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                    if(three||controller.padIsDown(controller.bindings.padA[up])||controller.padIsDown(controller.bindings.padB[up])||controller.padIsDown(controller.bindings.padC[up]))value9=-1.*n12;else{
+                        var controller=controller10.parent;var one:Bool;var binding=controller.bindings.primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.bindings.secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.bindings.third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                        if(three||controller.padIsDown(controller.bindings.padA[down])||controller.padIsDown(controller.bindings.padB[down])||controller.padIsDown(controller.bindings.padC[down]))value9=1.*n12;else value9=0.;}}}
             flag10 = !(value9 < 0.0);
         } else {
             flag10 = false;
@@ -1097,14 +1097,14 @@ class Wings extends Power {
             controller11.getMovementSticks(true);
             var value10:Float;{var up=12;var down=10;        var leftDeadZone11: Null<Float> = controller11.leftDeadZone;
                 if(controller11.manualLock||controller11.parent.isLocked||controller11.parent.exclusiveId!=null&&controller11.parent.exclusiveId!=controller11.id||Sys.time()<controller11.parent.suspendTimer)value10=0.;else{
-                    var controller=controller11.parent;var one:Bool;var binding=controller.get_bindings().primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                    var two:Bool;if(!one){var binding=controller.get_bindings().secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                    var three:Bool;if(!two){var binding=controller.get_bindings().third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                    if(three||controller.padIsDown(controller.get_bindings().padA[up])||controller.padIsDown(controller.get_bindings().padB[up])||controller.padIsDown(controller.get_bindings().padC[up]))value10=-1.*n13;else{
-                        var controller=controller11.parent;var one:Bool;var binding=controller.get_bindings().primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
-                        var two:Bool;if(!one){var binding=controller.get_bindings().secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
-                        var three:Bool;if(!two){var binding=controller.get_bindings().third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
-                        if(three||controller.padIsDown(controller.get_bindings().padA[down])||controller.padIsDown(controller.get_bindings().padB[down])||controller.padIsDown(controller.get_bindings().padC[down]))value10=1.*n13;else value10=0.;}}}
+                    var controller=controller11.parent;var one:Bool;var binding=controller.bindings.primary[up]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                    var two:Bool;if(!one){var binding=controller.bindings.secondary[up]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                    var three:Bool;if(!two){var binding=controller.bindings.third[up]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                    if(three||controller.padIsDown(controller.bindings.padA[up])||controller.padIsDown(controller.bindings.padB[up])||controller.padIsDown(controller.bindings.padC[up]))value10=-1.*n13;else{
+                        var controller=controller11.parent;var one:Bool;var binding=controller.bindings.primary[down]; one = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);
+                        var two:Bool;if(!one){var binding=controller.bindings.secondary[down]; two = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else two=true;
+                        var three:Bool;if(!two){var binding=controller.bindings.third[down]; three = controller.mode&tool.Controller.ENABLE_KEY==0||binding<0 ? false : hxd.Key.isDown(binding);}else three=true;
+                        if(three||controller.padIsDown(controller.bindings.padA[down])||controller.padIsDown(controller.bindings.padB[down])||controller.padIsDown(controller.bindings.padC[down]))value10=1.*n13;else value10=0.;}}}
             if (value10 > 0.0) {
                 while (true) {
                     var owner2: Entity = this.owner;

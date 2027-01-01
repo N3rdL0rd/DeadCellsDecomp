@@ -9,6 +9,7 @@ import libs.misc.Tweenie.Tween;
 import ui.Text;
 
 class Count extends h2d.Flow {
+    public var pixelScale(get, never): Float;
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
@@ -64,12 +65,12 @@ class Count extends h2d.Flow {
             this.lerpTime = this.lerpFrom = 0.88;
             this.fromValue = this.value;
         } else {
-            this.text.set_text("" + v);
+            this.text.text = "" + v;
         }
         if (this.hideWhen0) {
             if (animated) {
                 if (this.value > 0 && v == 0) {
-                    HUD.ME.tw.createMs(this.alpha, 1>0.0, TType.TEaseIn, 250.0).end(function(): Void { this.set_visible(false); });
+                    HUD.ME.tw.createMs(this.alpha, 1>0.0, TType.TEaseIn, 250.0).end(function(): Void { this.visible = false; });
                 }
                 if (this.value == 0 && v > 0) {
                     super.set_visible(true);
@@ -91,7 +92,7 @@ class Count extends h2d.Flow {
             p.scaleX = p.scaleY = this.icon.scaleX;
             p.ds = this.icon.scaleX * 0.1;
             p.setFadeS(1.0, 0.0, 0.3);
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
             return;
         }
     }
@@ -100,7 +101,7 @@ class Count extends h2d.Flow {
         var oldTime: Float = this.lerpTime;
         this.lerpTime -= ctx.elapsedTime;
         if (oldTime > 0.0 && this.lerpTime <= 0.0) {
-            this.text.set_text("" + this.value);
+            this.text.text = "" + this.value;
             super.sync(ctx);
             return;
         }
@@ -113,7 +114,7 @@ class Count extends h2d.Flow {
         var value3: Float = 1.0 - this.lerpTime / this.lerpFrom;
         var value4: Float = (value3 <= 0.0001 ? 0.0 : Math.sqrt(value3));
         var newValue: Int = Math.ceil((value - fromValue) * value4 + fromValue);
-        this.text.set_text("" + newValue);
+        this.text.text = "" + newValue;
         if (newValue != this.lastValue && ctx.time - this.lastTick > 0.2) {
             this.tick(newValue > this.lastValue);
             this.lastTick = ctx.time;
@@ -129,14 +130,14 @@ class Count extends h2d.Flow {
         this.text.get_pixelScale = this.get_pixelScale;
         this.text.onResize();
         var icon: h2d.Bitmap = this.icon;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         icon.scaleX = pixelScale;
         icon.scaleY = pixelScale;
-        var minWidth: Int = Std.int(this.widTile * this.get_pixelScale());
+        var minWidth: Int = Std.int(this.widTile * this.pixelScale);
         super.getProperties(this.icon).minWidth = minWidth;
-        var n: Int = Std.int(2.0 * this.get_pixelScale());
+        var n: Int = Std.int(2.0 * this.pixelScale);
         super.getProperties(this.text).paddingTop = -n;
-        super.set_horizontalSpacing(Std.int(4.0 * this.get_pixelScale()));
+        super.set_horizontalSpacing(Std.int(4.0 * this.pixelScale));
         super.reflow();
     }
 }

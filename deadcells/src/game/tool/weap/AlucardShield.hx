@@ -46,7 +46,7 @@ class AlucardShield extends tool.weap.BaseShield {
         var playedAnim: Bool = false;
         s.dynOnChargeStart = () -> {
         playedAnim = false;
-        if (this.get_cycle() != 2 && this.get_cycle() != 5) {
+        if (this.cycle != 2 && this.cycle != 5) {
             this.parryForS(cast(totalParryDurationS, Float));
         }
         return;
@@ -55,8 +55,8 @@ class AlucardShield extends tool.weap.BaseShield {
             var playedAnim2: Bool = playedAnim;
             if (!playedAnim2) {
                 var hasAlucardSword: Bool = this.owner.weaponsManager.hasInMain(tool.weap.TPSword);
-                var animId: String = (this.get_cycle() < 3 && hasAlucardSword ? chainInf.props.altAnim : chainInf.animId);
-                var play: AnimManager = this.owner.spr.get_anim().play(animId, null, null);
+                var animId: String = (this.cycle < 3 && hasAlucardSword ? chainInf.props.altAnim : chainInf.animId);
+                var play: AnimManager = this.owner.spr.anim.play(animId, null, null);
                 var sprLib: SpriteLib = this.owner.spr.lib;
                 var currentGroup: LibGroup = (animId == null ? sprLib.currentGroup : sprLib.groups.get(animId));
                 if (!play.destroyed && play.stack.length > 0) {
@@ -112,15 +112,15 @@ class AlucardShield extends tool.weap.BaseShield {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
             var absDiff: Float;
-            if (owner2.get_pf() == null) {
+            if (owner2.pf == null) {
                 absDiff = 0.0;
             } else {
                 var ownerCellX: Float = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
-                    left = owner2.get_pf().left;
+                    left = owner2.pf.left;
                 } else {
-                    var pf: Platform = owner2.get_pf();
+                    var pf: Platform = owner2.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = ownerCellX - left;
@@ -140,15 +140,15 @@ class AlucardShield extends tool.weap.BaseShield {
                     var n2: Int = (value6 > 0.0 ? 1 : -1);
                     var value7: Float = 0.5 + (owner3.dx + owner3.bdx + (value6 < 0.0 ? -value6 : value6)) * 5.0;
                     var absDiff: Float;
-                    if (owner3.get_pf() == null) {
+                    if (owner3.pf == null) {
                         absDiff = 0.0;
                     } else {
                         var ownerCellX: Float = owner3.cx + owner3.xr;
                         var left2: Int;
                         if (n2 == -1) {
-                            left2 = owner3.get_pf().left;
+                            left2 = owner3.pf.left;
                         } else {
-                            var pf2: Platform = owner3.get_pf();
+                            var pf2: Platform = owner3.pf;
                             left2 = pf2.left + pf2.wid - 1 + 1;
                         }
                         var diff: Float = ownerCellX - left2;
@@ -167,15 +167,15 @@ class AlucardShield extends tool.weap.BaseShield {
                     var n3: Int = (value11 > 0.0 ? 1 : -1);
                     var value12: Float = 0.5 + (owner4.dx + owner4.bdx + (value11 < 0.0 ? -value11 : value11)) * 5.0;
                     var absDiff: Float;
-                    if (owner4.get_pf() == null) {
+                    if (owner4.pf == null) {
                         absDiff = 0.0;
                     } else {
                         var ownerCellX: Float = owner4.cx + owner4.xr;
                         var left3: Int;
                         if (n3 == -1) {
-                            left3 = owner4.get_pf().left;
+                            left3 = owner4.pf.left;
                         } else {
-                            var pf3: Platform = owner4.get_pf();
+                            var pf3: Platform = owner4.pf;
                             left3 = pf3.left + pf3.wid - 1 + 1;
                         }
                         var diff: Float = ownerCellX - left3;
@@ -272,7 +272,7 @@ class AlucardShield extends tool.weap.BaseShield {
             this.parryForS(curSkill3.chargeF > 0.0 ? curSkill3.framesToSec(curSkill3.chargeF) : 0.0);
             var hasAlucardSword: Bool = this.owner.weaponsManager.hasInMain(tool.weap.TPSword);
             var animId: String = (super.get_cycle() < 3 && hasAlucardSword ? super.get_curSkillInf().props.altAnim : super.get_curSkillInf().animId);
-            var play: AnimManager = this.owner.spr.get_anim().play(animId, null, null);
+            var play: AnimManager = this.owner.spr.anim.play(animId, null, null);
             var sprLib: SpriteLib = this.owner.spr.lib;
             var currentGroup: LibGroup = (animId == null ? sprLib.currentGroup : sprLib.groups.get(animId));
             var animLength: Int = currentGroup.anim.length;

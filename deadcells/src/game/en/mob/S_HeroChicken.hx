@@ -45,7 +45,7 @@ class S_HeroChicken extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, null, 0.5, 0.9, null, null, null, null);
-        this.spr.get_anim().registerStateAnim("chickenBlue_fly", 0, null, null);
+        this.spr.anim.registerStateAnim("chickenBlue_fly", 0, null, null);
         this.sprScaleX = this.sprScaleY = 0.48 + Math.random() * 0.09999999999999998;
         super.disableBar();
     }
@@ -68,12 +68,12 @@ class S_HeroChicken extends en.Mob {
                     var dir = bumpX > 0.0 ? 1 : -1;
                     var distance = 0.5 + (this.dx + this.bdx + (bumpX < 0.0 ? -bumpX : bumpX)) * 5.0;
                     var available: Float;
-                    if (this.get_pf() == null) {
+                    if (this.pf == null) {
                         available = 0.0;
                     } else {
                         var cx = this.cx + this.xr;
-                        var edge = if (dir == -1) this.get_pf().left else {
-                            var pf = this.get_pf();
+                        var edge = if (dir == -1) this.pf.left else {
+                            var pf = this.pf;
                             pf.left + pf.wid - 1 + 1;
                         };
                         var diff = cx - edge;
@@ -188,8 +188,8 @@ class S_HeroChicken extends en.Mob {
         } else {
             var d: Int = cast 4;
             if (t == this.parent) {
-                if (t.get_pf() != null && t.get_pf() != super.get_pf() && super.canTeleportNow() && this.teleport.isReady() && !super.moveBlocked()) {
-                    var h: tool.DecisionHelper<tool.CPoint> = new tool.DecisionHelper<tool.CPoint>((cast t.get_pf().getPoints() : Array<tool.CPoint>));
+                if (t.pf != null && t.pf != super.get_pf() && super.canTeleportNow() && this.teleport.isReady() && !super.moveBlocked()) {
+                    var h: tool.DecisionHelper<tool.CPoint> = new tool.DecisionHelper<tool.CPoint>((cast t.pf.getPoints() : Array<tool.CPoint>));
                     h.score(function(element1) {
                         var tCellX: Float = t.cx + t.xr;
                         var tCenterY: Float = t.cy + t.yr - 0.020833333333333332 * t.hei;
@@ -206,7 +206,7 @@ class S_HeroChicken extends en.Mob {
                         this.teleportTo(best.cx, best.cy);
                     }
                 } else {
-                    if (t.get_pf() != null && t.get_pf() == super.get_pf()) {
+                    if (t.pf != null && t.pf == super.get_pf()) {
                         if (!this.cd.hasSetF("wanderPt", ({ var cdFps: tool.Cooldown = this.cd; (1.0 + Math.random()) * cdFps.baseFps; }), false)) {
                             var move2: tool.AutoMove = this.move;
                             var n: Int = t.cx + Std.random(d + 1) * (Std.random(2) * 2 - 1);

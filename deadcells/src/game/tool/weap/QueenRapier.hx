@@ -36,6 +36,7 @@ class QueenRapier extends tool.Weapon {
         }
     }
 
+    public var sliceLength(get, never): Float;
     public function get_sliceLength(): Float {
         var propsDistance: Float = cast(this.itemInf.props.distance, Float);
         var multiplier: Null<Float> = (this.item.hasAffix("SuperSlice") ? Data.affix.byId.get("SuperSlice").props.multiplier : cast 1);
@@ -67,15 +68,15 @@ class QueenRapier extends tool.Weapon {
                 var n: Int = (value > 0.0 ? 1 : -1);
                 var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
-                if (owner2.get_pf() == null) {
+                if (owner2.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
-                        left = owner2.get_pf().left;
+                        left = owner2.pf.left;
                     } else {
-                        var pf: Platform = owner2.get_pf();
+                        var pf: Platform = owner2.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = ownerCellX - left;
@@ -185,7 +186,7 @@ class QueenRapier extends tool.Weapon {
             var fxWeapon: SpriteLib = Assets.fxWeapon;
             var sb: SpriteBatchGroup = this.sbGroupQueenRapierFx;
             var thickness: Float = 1.0;
-            var length: Float = this.get_sliceLength();
+            var length: Float = this.sliceLength;
             var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
             var ceil: ((Float) -> Int) = MLib.ceil;
             var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
@@ -211,7 +212,7 @@ class QueenRapier extends tool.Weapon {
             p.scaleY = 0.5;
             p.setFadeS(alpha, 0.05, duration - 0.15);
             p.playAnimAndKill(fxWeapon, "fxQueenRapierCut", 1.5);
-            p.set_lifeS(duration);
+            p.lifeS = duration;
             var redValue: Float = cos(angle) * 0.5 + 0.5;
             var greenValue: Float = sin(angle) * 0.5 + 0.5;
             p = fx.allocExternal(fx.topDisplaceSb, fx.getDisplaceTile("whitePixel"), x, y, true, null);
@@ -227,7 +228,7 @@ class QueenRapier extends tool.Weapon {
             p.r = redValue;
             p.g = greenValue;
             p.b = 0.5;
-            p.set_lifeS(duration);
+            p.lifeS = duration;
             p = fx.allocExternal(fx.topDisplaceSb, fx.getDisplaceTile("whitePixel"), x, y, true, null);
             var pT3: h2d.Tile = p.t;
             pT3.dx = -Std.int(0.0 * pT3.width);
@@ -241,7 +242,7 @@ class QueenRapier extends tool.Weapon {
             p.r = 1.0 - redValue;
             p.g = 1.0 - greenValue;
             p.b = 0.5;
-            p.set_lifeS(duration);
+            p.lifeS = duration;
         }
     }
 
@@ -249,10 +250,10 @@ class QueenRapier extends tool.Weapon {
         var value: Float = this.owner.getFootX() + cast(super.get_curSkillInf().props.offsetX, Float) * this.owner.dir * 24.0;
         var value2: Float = this.owner.getCenterY() + cast(super.get_curSkillInf().props.offsetY, Float) * 24.0;
         var angle: Float = this.getStrikeAngle(super.get_cycle());
-        var x1: Float = value + Math.cos(angle) * this.get_sliceLength();
-        var y1: Float = value2 + Math.sin(angle) * this.get_sliceLength();
-        var x2: Float = value - Math.cos(angle) * this.get_sliceLength();
-        var y2: Float = value2 - Math.sin(angle) * this.get_sliceLength();
+        var x1: Float = value + Math.cos(angle) * this.sliceLength;
+        var y1: Float = value2 + Math.sin(angle) * this.sliceLength;
+        var x2: Float = value - Math.cos(angle) * this.sliceLength;
+        var y2: Float = value2 - Math.sin(angle) * this.sliceLength;
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
         var sqrt: ((Float) -> Float) = Math.sqrt;
         var sin: ((Float) -> Float) = Math.sin;
@@ -320,7 +321,7 @@ class QueenRapier extends tool.Weapon {
         }
         p.scaleX = centerDist / p.t.width;
         p.scaleY = thickness;
-        p.set_lifeS(cast(duration, Float));
+        p.lifeS = cast(duration, Float);
         p = fx.allocExternal(spriteBatch, fxTile._fxLineWhite[Std.random(fxTile._fxLineWhite.length)], x1, y1, true, null);
         var pT2: h2d.Tile = p.t;
         pT2.dx = -Std.int(1.0 * pT2.width);
@@ -336,7 +337,7 @@ class QueenRapier extends tool.Weapon {
         }
         p.scaleX = buff / p.t.width;
         p.scaleY = thickness;
-        p.set_lifeS(cast(duration, Float));
+        p.lifeS = cast(duration, Float);
         p = fx.allocExternal(spriteBatch, fxTile._fxLineWhite[Std.random(fxTile._fxLineWhite.length)], x2, y2, true, null);
         var pT3: h2d.Tile = p.t;
         pT3.dx = -Std.int(0.0 * pT3.width);
@@ -352,7 +353,7 @@ class QueenRapier extends tool.Weapon {
         }
         p.scaleX = buff / p.t.width;
         p.scaleY = thickness;
-        p.set_lifeS(cast(duration, Float));
+        p.lifeS = cast(duration, Float);
         var currentCycle: Int = super.get_cycle();
         this.owner.delayer.addS(null, () -> {
         var pt: FloatPoint;

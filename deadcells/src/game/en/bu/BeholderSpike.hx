@@ -22,9 +22,9 @@ class BeholderSpike extends en.Bullet {
         super.initGfx();
         var fxBeholder: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxBeholder);
         super.initSprite(fxBeholder, "fxBeholderBullet", 0.5, 0.5, null, null, null, null);
-        this.spr.get_anim().play("fxBeholderBullet", null, null).loop(null);
+        this.spr.anim.play("fxBeholderBullet", null, null).loop(null);
         this.spr.blendMode = h2d.BlendMode.Add;
-        this.spr.get_anim().genSpeed = 2.0;
+        this.spr.anim.genSpeed = 2.0;
         this.spr.colorize(1826069);
         this.createBulletLight(1826069, 1);
         super.disableOutline();

@@ -20,7 +20,7 @@ class NunchuckPanIntro extends GameCinematic {
             end("walk");
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
             800;
-            hero.spr.get_anim().play("headPopStart", null, null).play("headPopLoop", 99999, true);
+            hero.spr.anim.play("headPopStart", null, null).play("headPopLoop", 99999, true);
             1000;
             @:step {
                 var dir: Int;
@@ -43,7 +43,7 @@ class NunchuckPanIntro extends GameCinematic {
             };
             end("walk");
             300;
-            hero.spr.get_anim().play("headPopEnd", null, null);
+            hero.spr.anim.play("headPopEnd", null, null);
             800;
             this.bigShroom.unlockAi();
             this.smallShroom.unlockAi();

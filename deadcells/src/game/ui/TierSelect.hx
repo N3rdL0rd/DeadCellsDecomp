@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;
 import libs.heaps.slib.HSprite;
@@ -66,15 +67,15 @@ class TierInfo {
         var outlineBox: UIBox = UIBox.drawBoxOutline(wid, hei, 0, 0, outlineColor, null);
         this.wrapper.addChild(outlineBox);
         this.fName = new h2d.Flow(this.wrapper);
-        this.fName.set_minWidth(this.fName.set_maxWidth(wid));
-        this.fName.set_horizontalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        this.fName.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.fName.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        this.fName.minWidth = this.fName.maxWidth = wid;
+        this.fName.horizontalSpacing = Std.int(this.pixelScale * 2.0);
+        this.fName.horizontalAlign = h2d.Flow.FlowAlign.Middle;
+        this.fName.verticalAlign = h2d.Flow.FlowAlign.Middle;
         {
             var fName: h2d.Flow = this.fName;
-            var n: Int = Std.int(this.get_pixelScale() * 5.0);
-            fName.set_paddingTop(n);
-            fName.set_paddingBottom(n);
+            var n: Int = Std.int(this.pixelScale * 5.0);
+            fName.paddingTop = n;
+            fName.paddingBottom = n;
         }
         var iiKind: tool.InventItemKind = ii.kind;
         var kindId: String;
@@ -107,7 +108,7 @@ class TierInfo {
                 kindId = id;
         }
         var iconWeapon: Icon = Icon.createItemIcon(kindId, this.fName);
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         iconWeapon.scaleX = pixelScale;
         iconWeapon.scaleY = pixelScale;
         var nameText: Text = new Text(this.fName, true, null);
@@ -1729,11 +1730,11 @@ class TierInfo {
                 }
             }
         }
-        nameText.set_text(untranslated2);
+        nameText.text = untranslated2;
         this.fName.reflow();
         var line: HSprite = Assets.ui.h_get("walterWhite", this.wrapper);
         {
-            var n2: Int = wid - Std.int(this.get_pixelScale() * 6.0);
+            var n2: Int = wid - Std.int(this.pixelScale * 6.0);
             var iPoint: h2d.col.IPoint;
             if (!line.destroyed && line.lib != null && line.groupName != null && line.frameData != null) {
                 var lineFrameData: FrameData = line.frameData;
@@ -1775,16 +1776,16 @@ class TierInfo {
             line.rawTile.dy = iPoint.y;
             line.scaleX = n2 / line.rawTile.width;
         }
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         line.scaleY = pixelScale2;
         line.alpha = 0.2;
-        var x: Float = Std.int(this.get_pixelScale() * 3.0);
-        var y: Float = this.fName.y + this.fName.get_outerHeight() + Std.int(this.get_pixelScale() * 2.0);
+        var x: Float = Std.int(this.pixelScale * 3.0);
+        var y: Float = this.fName.y + this.fName.outerHeight + Std.int(this.pixelScale * 2.0);
         line.x = x;
         line.y = y;
         var mainInfoBg: HSprite = Assets.ui.h_get("walterWhite", this.wrapper);
         {
-            var x2: Int = wid - Std.int(this.get_pixelScale() * 2.0);
+            var x2: Int = wid - Std.int(this.pixelScale * 2.0);
             var iPoint2: h2d.col.IPoint;
             if (!mainInfoBg.destroyed && mainInfoBg.lib != null && mainInfoBg.groupName != null && mainInfoBg.frameData != null) {
                 var mainInfoBgFrameData: FrameData = mainInfoBg.frameData;
@@ -1827,7 +1828,7 @@ class TierInfo {
             mainInfoBg.scaleX = x2 / mainInfoBg.rawTile.width;
         }
         {
-            var x2 = Std.int(this.get_pixelScale() * 40.0);
+            var x2 = Std.int(this.pixelScale * 40.0);
             var iPoint3: h2d.col.IPoint;
             if (!mainInfoBg.destroyed && mainInfoBg.lib != null && mainInfoBg.groupName != null && mainInfoBg.frameData != null) {
                 var mainInfoBgFrameData2: FrameData = mainInfoBg.frameData;
@@ -1870,7 +1871,7 @@ class TierInfo {
             mainInfoBg.scaleY = x2 / mainInfoBg.rawTile.height;
         }
         mainInfoBg.alpha = 0.15;
-        var x2: Float = Std.int(this.get_pixelScale());
+        var x2: Float = Std.int(this.pixelScale);
         mainInfoBg.x = x2;
         mainInfoBg.y = line.y;
         var view = this;
@@ -1940,7 +1941,7 @@ class TierInfo {
         affixBg.rawTile.dy = iPoint4.y;
         affixBg.scaleX = wid / affixBg.rawTile.width;
         {
-            var value3 = Std.int(this.get_pixelScale() * 56.0);
+            var value3 = Std.int(this.pixelScale * 56.0);
             var iPoint5: h2d.col.IPoint;
             if (!affixBg.destroyed && affixBg.lib != null && affixBg.groupName != null && affixBg.frameData != null) {
                 var affixBgFrameData2: FrameData = affixBg.frameData;
@@ -1983,8 +1984,8 @@ class TierInfo {
             affixBg.scaleY = value3 / affixBg.rawTile.height;
         }
         affixBg.alpha = 0.15;
-        var x3: Float = wid - Std.int(this.get_pixelScale());
-        var targetY:Float = hei - Std.int(this.get_pixelScale());
+        var x3: Float = wid - Std.int(this.pixelScale);
+        var targetY:Float = hei - Std.int(this.pixelScale);
         affixBg.x = x3;
         affixBg.y = targetY;
         if (view.tier == null) {
@@ -2017,21 +2018,21 @@ class TierInfo {
         scroll2.x = wid;
         scroll2.y = hei;
         var scroll3: HSprite = this.scroll;
-        var pixelScale3: Float = this.get_pixelScale();
+        var pixelScale3: Float = this.pixelScale;
         scroll3.scaleX = pixelScale3;
         scroll3.scaleY = pixelScale3;
         this.mainInfo = new Text(this.wrapper, true, null);
         var mainInfo3: Text = this.mainInfo;
-        var requestedWidth: Float = wid - Std.int(this.get_pixelScale() * 6.0);
+        var requestedWidth: Float = wid - Std.int(this.pixelScale * 6.0);
         mainInfo3.maxWidthWanted = requestedWidth;
         mainInfo3.onResize();
-        this.mainInfo.set_textColor(16777215);
+        this.mainInfo.textColor = 16777215;
         this.descInfo = new Text(this.wrapper, true, null);
         var descInfo2: Text = this.descInfo;
-        var requestedWidth: Float = wid - Std.int(this.get_pixelScale() * 6.0);
+        var requestedWidth: Float = wid - Std.int(this.pixelScale * 6.0);
         descInfo2.maxWidthWanted = requestedWidth;
         descInfo2.onResize();
-        this.descInfo.set_textColor(16777215);
+        this.descInfo.textColor = 16777215;
         this.updateTexts();
         var scroll4: HSprite = this.scroll;
         {
@@ -2040,22 +2041,22 @@ class TierInfo {
         }
         {
             var mainInfo4: Text = this.mainInfo;
-            var x4: Float = Std.int(this.get_pixelScale() * 3.0);
-            var value6 = Std.int(this.get_pixelScale() * 40.0);
+            var x4: Float = Std.int(this.pixelScale * 3.0);
+            var value6 = Std.int(this.pixelScale * 40.0);
             var mainInfo2: Text = this.mainInfo;
-            var value8: Float = mainInfo2.get_textHeight() * mainInfo2.scaleY;
+            var value8: Float = mainInfo2.textHeight * mainInfo2.scaleY;
             var y2: Float = mainInfoBg.y + (value6 - Std.int(value8)) * 0.5;
             mainInfo4.x = x4;
             mainInfo4.y = y2;
         }
         var descInfo3: Text = this.descInfo;
-        var x5: Float = Std.int(this.get_pixelScale() * 3.0);
-        var value9: Float = this.get_pixelScale() * 40.0;
-        var y3: Float = mainInfoBg.y + Std.int(value9) + Std.int(this.get_pixelScale() * 2.0);
+        var x5: Float = Std.int(this.pixelScale * 3.0);
+        var value9: Float = this.pixelScale * 40.0;
+        var y3: Float = mainInfoBg.y + Std.int(value9) + Std.int(this.pixelScale * 2.0);
         descInfo3.x = x5;
         descInfo3.y = y3;
         line = Assets.ui.h_get("walterWhite", this.wrapper);
-        var n6: Int = wid - Std.int(this.get_pixelScale() * 6.0);
+        var n6: Int = wid - Std.int(this.pixelScale * 6.0);
         var iPoint6: h2d.col.IPoint;
         if (!line.destroyed && line.lib != null && line.groupName != null && line.frameData != null) {
             var lineFrameData2: FrameData = line.frameData;
@@ -2096,18 +2097,18 @@ class TierInfo {
         line.rawTile.dx = iPoint6.x;
         line.rawTile.dy = iPoint6.y;
         line.scaleX = n6 / line.rawTile.width;
-        var pixelScale4: Float = this.get_pixelScale();
+        var pixelScale4: Float = this.pixelScale;
         line.scaleY = pixelScale4;
         line.alpha = 0.2;
-        var x6: Float = Std.int(this.get_pixelScale() * 3.0);
+        var x6: Float = Std.int(this.pixelScale * 3.0);
         var descInfoY: Float = this.descInfo.y;
         var descInfo4: Text = this.descInfo;
-        var y4: Float = descInfoY + Std.int(descInfo4.get_textHeight() * descInfo4.scaleY) + Std.int(this.get_pixelScale() * 2.0);
+        var y4: Float = descInfoY + Std.int(descInfo4.textHeight * descInfo4.scaleY) + Std.int(this.pixelScale * 2.0);
         line.x = x6;
         line.y = y4;
         var fPerk: h2d.Flow = new h2d.Flow(this.wrapper);
-        fPerk.set_isVertical(true);
-        var value10: Float = this.get_pixelScale() * 2.0;
+        fPerk.isVertical = true;
+        var value10: Float = this.pixelScale * 2.0;
         var y5: Float = line.y + Std.int(value10);
         fPerk.y = y5;
         for (p in hero.inventory.getAllPerks()) {
@@ -2190,16 +2191,16 @@ class TierInfo {
                 continue;
             }
             var f: h2d.Flow = new h2d.Flow(fPerk);
-            f.set_minHeight(Std.int((hei - fPerk.y) / 3.0));
+            f.minHeight = Std.int((hei - fPerk.y) / 3.0);
             var middle: h2d.Flow.FlowAlign = h2d.Flow.FlowAlign.Middle;
-            f.set_verticalAlign(middle);
-            var pixelScale5: Float = this.get_pixelScale();
-            f.set_horizontalSpacing(Std.int(pixelScale5 * 3.0));
-            var pixelScale6: Float = this.get_pixelScale();
+            f.verticalAlign = middle;
+            var pixelScale5: Float = this.pixelScale;
+            f.horizontalSpacing = Std.int(pixelScale5 * 3.0);
+            var pixelScale6: Float = this.pixelScale;
             var n7: Int = Std.int(pixelScale6 * 5.0);
-            f.set_paddingLeft(n7);
-            f.set_paddingRight(n7);
-            f.set_maxWidth(wid);
+            f.paddingLeft = n7;
+            f.paddingRight = n7;
+            f.maxWidth = wid;
             var pKind: tool.InventItemKind = p.kind;
             switch (pKind) {
                 case Weapon(id):
@@ -2230,14 +2231,14 @@ class TierInfo {
                     untranslated = id;
             }
             icon = Icon.createItemIcon(untranslated, f);
-            var pixelScale7: Float = this.get_pixelScale();
+            var pixelScale7: Float = this.pixelScale;
             icon.scaleX = pixelScale7;
             icon.scaleY = pixelScale7;
             var gameplayDesc: String = p.getGameplayDesc(1);
             t = Assets.makeText(gameplayDesc, null, null, f);
             var iconTile: h2d.Tile = icon.tile;
             var tileWidth: Float = iconTile.width;
-            var pixelScale8: Float = this.get_pixelScale();
+            var pixelScale8: Float = this.pixelScale;
             var n8: Int = wid - Std.int(pixelScale8 * tileWidth);
             var fHorizontalSpacing: Int = f.horizontalSpacing;
             var diff: Int = n8 - fHorizontalSpacing;
@@ -2249,27 +2250,31 @@ class TierInfo {
         this.inter = new h2d.Interactive(wid, hei, this.wrapper, null);
     }
 
+    public var brutTier(get, never): Int;
     public function get_brutTier(): Int {
         return this.hero.brutalityTier;
     }
 
+    public var tactTier(get, never): Int;
     public function get_tactTier(): Int {
         return this.hero.tacticTier;
     }
 
+    public var survTier(get, never): Int;
     public function get_survTier(): Int {
         return this.hero.survivalTier;
     }
 
+    public var pixelScale(get, never): Float;
     public function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
 
     public function getBaseLife(): Int {
         var heroInventory: tool.Inventory = this.hero.inventory;
-        var brutTier: Int = this.get_brutTier();
-        var tactTier: Int = this.get_tactTier();
-        var survTier: Int = this.get_survTier();
+        var brutTier: Int = this.brutTier;
+        var tactTier: Int = this.tactTier;
+        var survTier: Int = this.survTier;
         return Const.scaleHeroLifeToTier(cast 100, heroInventory, brutTier, tactTier, survTier);
     }
 
@@ -2287,9 +2292,9 @@ class TierInfo {
             var n: Int = Std.int(value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0));
             totalScale[0] = n;
             var heroInventory: tool.Inventory = this.hero.inventory;
-            var brutalityTier: Int = this.get_brutTier() + brutIncr;
-            var tacticTier: Int = this.get_tactTier() + tactIncr;
-            var survTier: Int = this.get_survTier();
+            var brutalityTier: Int = this.brutTier + brutIncr;
+            var tacticTier: Int = this.tactTier + tactIncr;
+            var survTier: Int = this.survTier;
             var scaleHeroLifeToTier: Int = Const.scaleHeroLifeToTier(cast 100, heroInventory, brutalityTier, tacticTier, survTier + survIncr);
             scaledLife[0] = scaleHeroLifeToTier;
             lifeDelta[0] = scaledLife[0] - baseLife;
@@ -2300,17 +2305,17 @@ class TierInfo {
         var tier2: String = this.tier;
         switch (tier2) {
             case "Brutality":
-                calculateScale(this.get_brutTier(), this.brutIncrease, 0, 0);
-                this.mainInfo.set_text(Lang.t._("+::prct::% damage on {BRUTALITY@BR} objects (Total: +::total::%). || Stat damage desc",{ prct: roundedScaleFactor, total: totalScale[0] }));
+                calculateScale(this.brutTier, this.brutIncrease, 0, 0);
+                this.mainInfo.text = Lang.t._("+::prct::% damage on {BRUTALITY@BR} objects (Total: +::total::%). || Stat damage desc",{ prct: roundedScaleFactor, total: totalScale[0] });
             case "Survival":
-                calculateScale(this.get_survTier(), 0, 0, this.survIncrease);
-                this.mainInfo.set_text(Lang.t._("+::prct::% damage on {SURVIVAL@SU} objects (Total: +::total::%).",{ prct: roundedScaleFactor, total: totalScale[0] }));
+                calculateScale(this.survTier, 0, 0, this.survIncrease);
+                this.mainInfo.text = Lang.t._("+::prct::% damage on {SURVIVAL@SU} objects (Total: +::total::%).",{ prct: roundedScaleFactor, total: totalScale[0] });
             case "Tactic":
-                calculateScale(this.get_tactTier(), 0, this.tactIncrease, 0);
-                this.mainInfo.set_text(Lang.t._("+::prct::% damage on {TACTIC@TA} objects (Total: +::total::%).",{ prct: roundedScaleFactor, total: totalScale[0] }));
+                calculateScale(this.tactTier, 0, this.tactIncrease, 0);
+                this.mainInfo.text = Lang.t._("+::prct::% damage on {TACTIC@TA} objects (Total: +::total::%).",{ prct: roundedScaleFactor, total: totalScale[0] });
         }
         if (lifeDeltaPct[0] > 0.0) {
-            this.descInfo.set_text(Lang.t._("+::prct::% PV.",{ prct: lifeDeltaPct[0] }));
+            this.descInfo.text = Lang.t._("+::prct::% PV.",{ prct: lifeDeltaPct[0] });
         }
     }
 
@@ -2365,10 +2370,10 @@ class TierSelect extends Process {
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_MENU);
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 5, cast 7);
         this.root.addChildAt(this.fb, 0);
-        this.fb.set_isVertical(true);
-        this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.fb.isVertical = true;
+        this.fb.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.title = Assets.makeMedievalText(Lang.t._("CHOISISSEZ 1 AMÉLIORATION"), null, this.fb, null);
-        this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.title.textAlign = h2d.Text.Align.MultilineCenter;
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fb);
         this.line = hSprite;
         this.line.alpha = 0.2;
@@ -2781,7 +2786,7 @@ class TierSelect extends Process {
             this.fTier.removeChildren();
             var fTier3: h2d.Flow = this.fTier;
             var fTier2: h2d.Flow = this.fTier;
-            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
             var v02: Null<Float> = Data.gui.byId.get("co_windowWid").v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "co_windowWid";
@@ -2851,8 +2856,8 @@ class TierSelect extends Process {
                 flag7 = true;
             }
             var tierWid: Float = nativeArray * (flag7 ? 1.0 : 0.6666666666666666);
-            fTier3.set_minWidth(fTier2.set_maxWidth(Std.int(tierWid)));
-            this.fTier.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
+            fTier3.minWidth = fTier2.maxWidth = Std.int(tierWid);
+            this.fTier.horizontalSpacing = Std.int(this.pixelScale * 5.0);
             this.tiers = ([] : Array<Pkg_ui_TierSelect_TierInfo>);
             if (hasBr) {
                 this.addTier(this.get_tiersWid(), this.get_tiersHei(), tool.InventItem.fromItem("BrutalityUp", null), "Brutality");
@@ -2864,7 +2869,7 @@ class TierSelect extends Process {
                 this.addTier(this.get_tiersWid(), this.get_tiersHei(), tool.InventItem.fromItem("SurvivalUp", null), "Survival");
             }
             this.fTier.addChild(this.selection);
-            this.fTier.getProperties(this.selection).set_isAbsolute(true);
+            this.fTier.getProperties(this.selection).isAbsolute = true;
         };
         this.curTierId = 0;
         this.firstOnResize();
@@ -2872,12 +2877,12 @@ class TierSelect extends Process {
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             customStageHeight = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
-            customStageHeight = hxd.Window.getInstance().get_height();
+            customStageHeight = hxd.Window.getInstance().height;
         }
         fb3.y -= customStageHeight;
         this.fControlLabel.alpha = 0.0;
 
-        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function() {
         this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
     };
     }
@@ -2890,8 +2895,8 @@ class TierSelect extends Process {
     }
 
     public function get_tiersHei(): Int {
-        var value: Float = pr.Game.ME.hud.leftFlowT.localToGlobal(null).y - Std.int(this.get_pixelScale() * 30.0) * 2;
-        var n: Int = (this.hasPerkAffected ? 0 : Std.int(this.get_pixelScale() * 40.0));
+        var value: Float = pr.Game.ME.hud.leftFlowT.localToGlobal(null).y - Std.int(this.pixelScale * 30.0) * 2;
+        var n: Int = (this.hasPerkAffected ? 0 : Std.int(this.pixelScale * 40.0));
         return Std.int(value - n);
     }
 
@@ -2937,23 +2942,23 @@ class TierSelect extends Process {
         this.tw.completeAll();
         if (instant) {
             var selection2: h2d.ScaleGrid = this.selection;
-            var x: Float = this.tiers[this.curTierId].wrapper.x - Std.int(this.get_pixelScale() * 4.0);
-            var y: Float = this.tiers[this.curTierId].wrapper.y - Std.int(this.get_pixelScale() * 4.0);
+            var x: Float = this.tiers[this.curTierId].wrapper.x - Std.int(this.pixelScale * 4.0);
+            var y: Float = this.tiers[this.curTierId].wrapper.y - Std.int(this.pixelScale * 4.0);
             selection2.x = x;
             selection2.y = y;
             var selection4: h2d.ScaleGrid = this.selection;
             var wid2: Int = this.tiers[this.curTierId].wid;
-            var n: Int = Std.int(this.get_pixelScale() * 7.0);
-            var pixelScale: Float = this.get_pixelScale();
-            selection4.set_width(Std.int((wid2 + n) / pixelScale));
+            var n: Int = Std.int(this.pixelScale * 7.0);
+            var pixelScale: Float = this.pixelScale;
+            selection4.width = Std.int((wid2 + n) / pixelScale);
             var selection3: h2d.ScaleGrid = this.selection;
             var hei2: Int = this.tiers[this.curTierId].hei;
-            var n2: Int = Std.int(this.get_pixelScale() * 8.0);
-            var pixelScale2: Float = this.get_pixelScale();
-            selection3.set_height(Std.int((hei2 + n2) / pixelScale2));
+            var n2: Int = Std.int(this.pixelScale * 8.0);
+            var pixelScale2: Float = this.pixelScale;
+            selection3.height = Std.int((hei2 + n2) / pixelScale2);
         } else {
             var tw2: Tweenie = this.tw;
-            var value: Float = this.tiers[this.curTierId].wrapper.x - Std.int(this.get_pixelScale() * 4.0);
+            var value: Float = this.tiers[this.curTierId].wrapper.x - Std.int(this.pixelScale * 4.0);
             layoutKey = "ts_speedCursor";
             var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v02 == null) {
@@ -2962,7 +2967,7 @@ class TierSelect extends Process {
 
             tw2.createS(this.selection.x, value, TType.TEaseOut, cast(v02, Float));
             var tw3: Tweenie = this.tw;
-            var value2: Float = this.tiers[this.curTierId].wrapper.y - Std.int(this.get_pixelScale() * 4.0);
+            var value2: Float = this.tiers[this.curTierId].wrapper.y - Std.int(this.pixelScale * 4.0);
             layoutKey = "ts_speedCursor";
             var v03: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v03 == null) {
@@ -2972,8 +2977,8 @@ class TierSelect extends Process {
             tw3.createS(this.selection.y, value2, TType.TEaseOut, cast(v03, Float));
             var tw4: Tweenie = this.tw;
             var wid3: Int = this.tiers[this.curTierId].wid;
-            var n3: Int = Std.int(this.get_pixelScale() * 7.0);
-            var pixelScale3: Float = this.get_pixelScale();
+            var n3: Int = Std.int(this.pixelScale * 7.0);
+            var pixelScale3: Float = this.pixelScale;
             var value3: Float = (wid3 + n3) / pixelScale3;
             layoutKey = "ts_speedCursor";
             var v04: Null<Float> = Data.gui.byId.get(layoutKey).v0;
@@ -2984,8 +2989,8 @@ class TierSelect extends Process {
             tw4.createS(this.selection.width, value3, TType.TEaseOut, cast(v04, Float));
             var tw5: Tweenie = this.tw;
             var hei3: Int = this.tiers[this.curTierId].hei;
-            var n4: Int = Std.int(this.get_pixelScale() * 8.0);
-            var pixelScale4: Float = this.get_pixelScale();
+            var n4: Int = Std.int(this.pixelScale * 8.0);
+            var pixelScale4: Float = this.pixelScale;
             var value4: Float = (hei3 + n4) / pixelScale4;
             layoutKey = "ts_speedCursor";
             var v05: Null<Float> = Data.gui.byId.get(layoutKey).v0;
@@ -3051,7 +3056,7 @@ class TierSelect extends Process {
             pr.Game.ME.resume();
         }
         this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
-        var tween2: Tween = this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
+        var tween2: Tween = this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0);
         tween2.onEnd = function(): Void { this.destroyed = true; };
         if (this.controller != null) {
             this.controller.dispose();
@@ -3073,13 +3078,13 @@ class TierSelect extends Process {
     public override function onResize(): Void {
         super.onResize();
         this.fTier.reflow();
-        this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        var paddingBottom: Int = Std.int(this.get_pixelScale() * 5.0);
+        this.fb.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        var paddingBottom: Int = Std.int(this.pixelScale * 5.0);
         this.fb.getProperties(this.title).paddingBottom = paddingBottom;
         this.title.onResize();
         var line2: HSprite = this.line;
         var fTierMinWidth: Null<Int> = this.fTier.minWidth;
-        var value: Float = this.get_pixelScale() * 12.0;
+        var value: Float = this.pixelScale * 12.0;
         var n: Int = cast(fTierMinWidth, Int) - Std.int(value);
         var line3: HSprite = this.line;
         var offset: h2d.col.IPoint;
@@ -3123,20 +3128,20 @@ class TierSelect extends Process {
         line3.rawTile.dy = offset.y;
         line2.scaleX = n / line3.rawTile.width;
         var line4: HSprite = this.line;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         line4.scaleY = pixelScale;
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var fbBox: UIBox = this.fb.box;
-        var x: Float = Std.int(customStageWidth - (fbBox.wid + Std.int(fbBox.padH * fbBox.get_pixelScale()) * 2)) >> 1;
+        var x: Float = Std.int(customStageWidth - (fbBox.wid + Std.int(fbBox.padH * fbBox.pixelScale) * 2)) >> 1;
         var y2: Float = pr.Game.ME.hud.leftFlowT.localToGlobal(null).y;
         var fbBox2: UIBox = this.fb.box;
-        var y: Int = Std.int(y2 - (fbBox2.hei + Std.int(fbBox2.padV * fbBox2.get_pixelScale()) * 2)) >> 1;
+        var y: Int = Std.int(y2 - (fbBox2.hei + Std.int(fbBox2.padV * fbBox2.pixelScale) * 2)) >> 1;
         fb2.x = x;
         fb2.y = y;
         var selection: h2d.ScaleGrid = this.selection;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         selection.scaleX = pixelScale2;
         selection.scaleY = pixelScale2;
         this.select(this.curTierId, true);
@@ -3152,18 +3157,18 @@ class TierSelect extends Process {
                 if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                     var parent2: tool.Controller = controller2.parent;
                     var isDown: Bool;
-                    if (!parent2.padIsDown(parent2.get_bindings().padA[rtInputAction311]) && !parent2.padIsDown(parent2.get_bindings().padB[rtInputAction311]) && !parent2.padIsDown(parent2.get_bindings().padC[rtInputAction311])) {
-                        var primary: Int = parent2.get_bindings().primary[rtInputAction311];
+                    if (!parent2.padIsDown(parent2.bindings.padA[rtInputAction311]) && !parent2.padIsDown(parent2.bindings.padB[rtInputAction311]) && !parent2.padIsDown(parent2.bindings.padC[rtInputAction311])) {
+                        var primary: Int = parent2.bindings.primary[rtInputAction311];
                         var isDown2: Bool;
                         if (!((parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary)))) {
-                            var secondary: Int = parent2.get_bindings().secondary[rtInputAction311];
+                            var secondary: Int = parent2.bindings.secondary[rtInputAction311];
                             isDown2 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                                 || secondary < 0 ? false : hxd.Key.isDown(secondary);
                         } else {
                             isDown2 = true;
                         }
                         if (!isDown2) {
-                            var third: Int = parent2.get_bindings().third[rtInputAction311];
+                            var third: Int = parent2.bindings.third[rtInputAction311];
                             isDown = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isDown(third));
                         } else {
                             isDown = true;
@@ -3192,18 +3197,18 @@ class TierSelect extends Process {
                 if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                     var parent3: tool.Controller = controller3.parent;
                     var isDown3: Bool;
-                    if (!parent3.padIsDown(parent3.get_bindings().padA[rtInputAction3146]) && !parent3.padIsDown(parent3.get_bindings().padB[rtInputAction3146]) && !parent3.padIsDown(parent3.get_bindings().padC[rtInputAction3146])) {
-                        var primary2: Int = parent3.get_bindings().primary[rtInputAction3146];
+                    if (!parent3.padIsDown(parent3.bindings.padA[rtInputAction3146]) && !parent3.padIsDown(parent3.bindings.padB[rtInputAction3146]) && !parent3.padIsDown(parent3.bindings.padC[rtInputAction3146])) {
+                        var primary2: Int = parent3.bindings.primary[rtInputAction3146];
                         var isDown4: Bool;
                         if (!((parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isDown(primary2)))) {
-                            var secondary2: Int = parent3.get_bindings().secondary[rtInputAction3146];
+                            var secondary2: Int = parent3.bindings.secondary[rtInputAction3146];
                             isDown4 = parent3.mode & tool.Controller.ENABLE_KEY == 0
                                 || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                         } else {
                             isDown4 = true;
                         }
                         if (!isDown4) {
-                            var third2: Int = parent3.get_bindings().third[rtInputAction3146];
+                            var third2: Int = parent3.bindings.third[rtInputAction3146];
                             isDown3 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isDown(third2));
                         } else {
                             isDown3 = true;
@@ -3231,18 +3236,18 @@ class TierSelect extends Process {
             var isPressed: Bool;
             if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
                 var parent4: tool.Controller = controller4.parent;
-                if (!parent4.padIsPressed(parent4.get_bindings().padA[rtInputAction5968]) && !parent4.padIsPressed(parent4.get_bindings().padB[rtInputAction5968]) && !parent4.padIsPressed(parent4.get_bindings().padC[rtInputAction5968])) {
-                    var primary3: Int = parent4.get_bindings().primary[rtInputAction5968];
+                if (!parent4.padIsPressed(parent4.bindings.padA[rtInputAction5968]) && !parent4.padIsPressed(parent4.bindings.padB[rtInputAction5968]) && !parent4.padIsPressed(parent4.bindings.padC[rtInputAction5968])) {
+                    var primary3: Int = parent4.bindings.primary[rtInputAction5968];
                     var isPressed2: Bool;
                     if (!((parent4.mode & tool.Controller.ENABLE_KEY == 0 || primary3 < 0 ? false : hxd.Key.isPressed(primary3)))) {
-                        var secondary3: Int = parent4.get_bindings().secondary[rtInputAction5968];
+                        var secondary3: Int = parent4.bindings.secondary[rtInputAction5968];
                         isPressed2 = parent4.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary3 < 0 ? false : hxd.Key.isPressed(secondary3);
                     } else {
                         isPressed2 = true;
                     }
                     if (!isPressed2) {
-                        var third3: Int = parent4.get_bindings().third[rtInputAction5968];
+                        var third3: Int = parent4.bindings.third[rtInputAction5968];
                         isPressed = (parent4.mode & tool.Controller.ENABLE_KEY == 0 || third3 < 0 ? false : hxd.Key.isPressed(third3));
                     } else {
                         isPressed = true;
@@ -3265,11 +3270,11 @@ class TierSelect extends Process {
         var flag2: Bool;
         var flag3: Bool;
         var flag4: Bool;
-        var isDownDir2: Bool = this.controller.isDownDir(13);
+        var isDownDir2: Bool = this.controller.isDownDir(GameAction.RIGHT);
         var isDownDir: Bool;
         if (!isDownDir2) {
             var rtInputAction: Int = 11;
-            isDownDir = this.controller.isDownDir(11);
+            isDownDir = this.controller.isDownDir(GameAction.LEFT);
             var notIsDownDir: Bool = !isDownDir;
             isDownDir = notIsDownDir;
         } else {

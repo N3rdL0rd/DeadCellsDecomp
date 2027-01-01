@@ -75,10 +75,10 @@ class EliteShrine extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.glowAdd != null) {
-            this.glowAdd.set_visible(!this.isOutOfGame && this.visible);
+            this.glowAdd.visible = !this.isOutOfGame && this.visible;
         }
         if (this.sprAdd != null) {
-            this.sprAdd.set_visible(!this.isOutOfGame && this.visible);
+            this.sprAdd.visible = !this.isOutOfGame && this.visible;
         }
     }
 

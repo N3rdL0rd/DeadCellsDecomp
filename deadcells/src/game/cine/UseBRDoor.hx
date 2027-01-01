@@ -15,7 +15,7 @@ class UseBRDoor extends GameCinematic {
             end;
             HUD.ME.hide(null);
             hero.hasGravity = false;
-            hero.spr.get_anim().play("stairs", null, null).loop(null).setSpeed(1.0);
+            hero.spr.anim.play("stairs", null, null).loop(null).setSpeed(1.0);
             150;
             this.tw.create_(function(): Dynamic { return (hero.sprScaleX + hero.sprScaleY) * 0.5; }, function(this_: Dynamic): Void { hero.sprScaleX = hero.sprScaleY = cast(this_, Float); }, null, 0.8, TType.TLinear, 1300.0);
             this.tw.createMs(hero.yr, 0.0, TType.TLinear, 1300.0);

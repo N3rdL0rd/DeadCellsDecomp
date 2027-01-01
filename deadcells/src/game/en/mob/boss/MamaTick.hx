@@ -214,7 +214,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/mamaTick.atlas"), null, 0.5, 1.0, Const.DP_ROOM_BACK, null, null, null);
         this.rightArm = new en.mob.boss.mamaTick.TickArm(this, 0.0, 0.0, true);
-        this.rightArm.anim.set_visible(false);
+        this.rightArm.anim.visible = false;
         this.backSpr = new HSprite(Assets.lib.get("atlas/mamaTick.atlas"), "mamaTick_Body", 0, this.spr);
         this.backSpr.setCenterRatio(0.5, 1.0);
         var backSpr2: HSprite = this.backSpr;
@@ -264,20 +264,20 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         eyeSocketSpr3.rawTile.dx = iPoint.x;
         eyeSocketSpr3.rawTile.dy = iPoint.y;
-        eyeSocketSpr3.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Linear);
+        eyeSocketSpr3.rawTile.innerTex.filter = h3d.mat.Data.Filter.Linear;
         this.eyeSocketSpr.smooth = true;
         this.blinkSocketSpr = new HSprite(Assets.lib.get("atlas/mamaTick.atlas"), "mamaTick_EyeSocket_Closed", 0, this.spr);
         this.blinkSocketSpr.setCenterRatio(0.5, 1.0);
         var blinkSocketSpr: HSprite = this.blinkSocketSpr;
         blinkSocketSpr.x = 0.0;
         blinkSocketSpr.y = socketOffset;
-        this.blinkSocketSpr.set_visible(false);
+        this.blinkSocketSpr.visible = false;
         this.hitSocketSpr = new HSprite(Assets.lib.get("atlas/mamaTick.atlas"), "mamaTick_EyeSocket_Hit", 0, this.spr);
         this.hitSocketSpr.setCenterRatio(0.5, 1.0);
         var hitSocketSpr: HSprite = this.hitSocketSpr;
         hitSocketSpr.x = 0.0;
         hitSocketSpr.y = socketOffset;
-        this.hitSocketSpr.set_visible(false);
+        this.hitSocketSpr.visible = false;
         var backSpr3: HSprite = this.backSpr;
         var iPoint2: h2d.col.IPoint;
         if (!backSpr3.destroyed && backSpr3.lib != null && backSpr3.groupName != null && backSpr3.frameData != null) {
@@ -315,7 +315,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         backSpr3.rawTile.dx = iPoint2.x;
         backSpr3.rawTile.dy = iPoint2.y;
         this.eyeSB = new h2d.SpriteBatch(backSpr3.rawTile, this.spr);
-        this.eyeSB.tile.innerTex.set_filter(h3d.mat.Data.Filter.Linear);
+        this.eyeSB.tile.innerTex.filter = h3d.mat.Data.Filter.Linear;
         this.eyeSB.smooth = true;
         this.eyeSB.hasRotationScale = true;
         this.shineSpr = new HSprite(Assets.lib.get("atlas/mamaTick.atlas"), "mamaTick_EyeShine", 0, this.spr);
@@ -330,7 +330,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         frontSpr2.y = 0.0;
         this.initEyes();
         this.leftArm = new en.mob.boss.mamaTick.TickArm(this, 0.0, 0.0);
-        this.leftArm.anim.set_visible(false);
+        this.leftArm.anim.visible = false;
         var frontSpr3: HSprite = this.frontSpr;
         var iPoint3: h2d.col.IPoint;
         if (!frontSpr3.destroyed && frontSpr3.lib != null && frontSpr3.groupName != null && frontSpr3.frameData != null) {
@@ -367,18 +367,18 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         frontSpr3.rawTile.dx = iPoint3.x;
         frontSpr3.rawTile.dy = iPoint3.y;
-        frontSpr3.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Linear);
+        frontSpr3.rawTile.innerTex.filter = h3d.mat.Data.Filter.Linear;
         this.frontSpr.smooth = true;
         var nextBattlegroundCount: Int = this.battleground.length + 1;
         for (i in -1...nextBattlegroundCount) {
             var arm: en.mob.boss.mamaTick.TickArm = new en.mob.boss.mamaTick.TickArm(this, (this.leftSide + i + 0.5) * 24.0, 0.0);
             var armAnim: spine.SpineAnimation = arm.anim;
-            arm.anim.set_visible(false);
+            arm.anim.visible = false;
             this.furyArms.push(arm);
         }
         this.mouthSpr = new HSprite(Assets.lib.get("atlas/mamaTick.atlas"), "mamaTick_Mouth", 0, this.spr);
         this.mouthSpr.setCenterRatio(0.5, 1.0);
-        this.mouthSpr.set_visible(false);
+        this.mouthSpr.visible = false;
         var mouthSpr: HSprite = this.mouthSpr;
         var iPoint4: h2d.col.IPoint;
         if (!mouthSpr.destroyed && mouthSpr.lib != null && mouthSpr.groupName != null && mouthSpr.frameData != null) {
@@ -415,7 +415,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         mouthSpr.rawTile.dx = iPoint4.x;
         mouthSpr.rawTile.dy = iPoint4.y;
-        mouthSpr.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Linear);
+        mouthSpr.rawTile.innerTex.filter = h3d.mat.Data.Filter.Linear;
         this.mouthSpr.smooth = true;
         this.breathRatio = 1.0;
         this.breathIn();
@@ -571,11 +571,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.leftArm.anim.state.setAnimationByName(0, "idle", true);
                 this.rightArm.anim.state.setAnimationByName(0, "idle", true);
             case "blinkSocket", "hitSocket":
-                this.hitSocketSpr.set_visible(false);
-                this.blinkSocketSpr.set_visible(false);
+                this.hitSocketSpr.visible = false;
+                this.blinkSocketSpr.visible = false;
                 var socketEye: en.mob.boss.mamaTick.TickEye = this.socketEye;
                 socketEye.sprBack.visible = socketEye.sprIris.visible = true;
-                this.eyeSocketSpr.set_visible(true);
+                this.eyeSocketSpr.visible = true;
         }
     }
 
@@ -598,15 +598,15 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.delayer.addS(null, function(): Bool {
             var arg0SocketEye: en.mob.boss.mamaTick.TickEye = this.socketEye;
             arg0SocketEye.sprBack.visible = arg0SocketEye.sprIris.visible = false;
-            this.eyeSocketSpr.set_visible(false);
-            return this.blinkSocketSpr.set_visible(true);
+            this.eyeSocketSpr.visible = false;
+            return this.blinkSocketSpr.visible = true;
         }, blinkT);
         this.delayer.addS(null, function(): Bool {
-            this.hitSocketSpr.set_visible(false);
-            this.blinkSocketSpr.set_visible(false);
+            this.hitSocketSpr.visible = false;
+            this.blinkSocketSpr.visible = false;
             var arg0SocketEye: en.mob.boss.mamaTick.TickEye = this.socketEye;
             arg0SocketEye.sprBack.visible = arg0SocketEye.sprIris.visible = true;
-            return this.eyeSocketSpr.set_visible(true);
+            return this.eyeSocketSpr.visible = true;
         }, blinkT + 0.1);
         this.delayer.addS(null, function() {
             this.tw.createMs(this.sprOffsetY, 610.0, TType.TElasticStart, 500.0);
@@ -1155,8 +1155,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (super.hasOldSkill("change position") && super.getOldSkill("change position").coolDownF > 0.0 && !this.cd.has("hitSocket") && !this.cd.has("dontBlink") && !this.cd.hasSetS("blinkSocket", 0.1, false)) {
             var socketEye: en.mob.boss.mamaTick.TickEye = this.socketEye;
             socketEye.sprBack.visible = socketEye.sprIris.visible = false;
-            this.eyeSocketSpr.set_visible(false);
-            this.blinkSocketSpr.set_visible(true);
+            this.eyeSocketSpr.visible = false;
+            this.blinkSocketSpr.visible = true;
             var cdA: tool.Cooldown = this.cd;
             var cdB: tool.Cooldown = this.cd;
             cdA.setF("dontBlink", (3.0 + Math.random() * 3.0) * cdB.baseFps, false);
@@ -1200,9 +1200,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             cd3.unset("blinkSocket");
             var socketEye: en.mob.boss.mamaTick.TickEye = this.socketEye;
             socketEye.sprBack.visible = socketEye.sprIris.visible = false;
-            this.eyeSocketSpr.set_visible(false);
-            this.blinkSocketSpr.set_visible(false);
-            this.hitSocketSpr.set_visible(true);
+            this.eyeSocketSpr.visible = false;
+            this.blinkSocketSpr.visible = false;
+            this.hitSocketSpr.visible = true;
         } else {
             if (a.dmgType == DamageType.Physical && this.isOnSide) {
                 if (!this.cd.hasSetF("craycrayEyes", 0.2 * this.cd.baseFps, false)) {
@@ -1225,7 +1225,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.leftArm.stopAnnounce();
             this.rightArm.stopAnnounce();
             this.onInterrupt();
-            this.mouthSpr.set_visible(false);
+            this.mouthSpr.visible = false;
             if (this.cd.has("harvest")) {
                 this.cd.unset("harvest");
                 this.cancelDelayers();
@@ -1253,8 +1253,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (spr == null) {
                 continue;
             }
-            if (spr.get_colorMatrix() == null) {
-                spr.set_colorMatrix(h3d.Matrix.I());
+            if (spr.colorMatrix == null) {
+                spr.colorMatrix = h3d.Matrix.I();
             }
             var powers: hl.NativeArray<Null<Float>> = new hl.NativeArray<Null<Float>>(1);
             powers[0] = pow;
@@ -1266,7 +1266,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             _tween.endWithoutCallbacks();
             return;
         }
-        var colorMatrix: h3d.Matrix = spr.get_colorMatrix();
+        var colorMatrix: h3d.Matrix = spr.colorMatrix;
         this.colorBlend(colorMatrix, c, cast(blinkPow[0], Float));
         return;
     };
@@ -1274,7 +1274,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.destroyed) {
             return;
         }
-        spr.set_colorMatrix(this.colorMatrix);
+        spr.colorMatrix = this.colorMatrix;
         return;
     };
         }
@@ -1434,9 +1434,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.dynOnChargeComplete = function(): Void {
             this.hei = 48.0;
             this.radius = 24.0;
-            this.eyeSocketSpr.set_visible(true);
-            this.blinkSocketSpr.set_visible(false);
-            this.hitSocketSpr.set_visible(false);
+            this.eyeSocketSpr.visible = true;
+            this.blinkSocketSpr.visible = false;
+            this.hitSocketSpr.visible = false;
             var socketEye: en.mob.boss.mamaTick.TickEye = this.socketEye;
             socketEye.sprBack.visible = socketEye.sprIris.visible = true;
             var cd2: tool.Cooldown = this.cd;
@@ -1493,10 +1493,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (best != null) {
                 this.setPosCase(cast(best, Int), this.cy, null, null);
                 this.delayer.addS(null, () -> this._level.fx.waterHeavyHit(this.getFootX(), this.lastWaterY), 0.4);
-                this.leftArm.anim.set_visible(false);
-                this.rightArm.anim.set_visible(false);
+                this.leftArm.anim.visible = false;
+                this.rightArm.anim.visible = false;
                 for (arm in this.furyArms) {
-                    arm.anim.set_visible(false);
+                    arm.anim.visible = false;
                 }
                 this.emerge(this.changePosInf.charge, 410.0);
                 atk.playReleaseSfx(null, null);
@@ -1508,9 +1508,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var side: Int = this.dir;
         this.hei = 144.0;
         this.radius = 48.0;
-        this.eyeSocketSpr.set_visible(false);
-        this.blinkSocketSpr.set_visible(false);
-        this.hitSocketSpr.set_visible(false);
+        this.eyeSocketSpr.visible = false;
+        this.blinkSocketSpr.visible = false;
+        this.hitSocketSpr.visible = false;
         var socketEye: en.mob.boss.mamaTick.TickEye = this.socketEye;
         socketEye.sprBack.visible = socketEye.sprIris.visible = false;
         var cd3: tool.Cooldown = this.cd;
@@ -1522,14 +1522,14 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.setPosCase(rightSide, this.cy, null, null);
         this.sprOffsetX = -this.dir * 96.0;
         this.sprOffsetY = 610.0;
-        this.leftArm.anim.set_visible(true);
+        this.leftArm.anim.visible = true;
         this.leftArm.anim.state.setAnimationByName(0, "appear", false);
         this.leftArm.rx = this.spr.x + this.dir * 2 * 24;
         this.leftArm.ry = 0.0;
         this.rightArm.rx = this.spr.x + this.dir * 4 * 24;
         this.rightArm.ry = 24.0;
         this.delayer.addS(null, function() {
-        this.rightArm.anim.set_visible(true);
+        this.rightArm.anim.visible = true;
         this.rightArm.anim.state.setAnimationByName(0, "appear", false);
     }, 0.1);
         if (side == 1) {
@@ -1605,7 +1605,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var y: Float = this.getFootY() - cast(this.impaleInf.props.height, Float) * 0.5 * 24.0;
         area.setAbsolutePos(x, y);
         arm.rx = x;
-        arm.anim.set_visible(true);
+        arm.anim.visible = true;
         arm.anim.state.setAnimationByName(0, "atk1", false);
         this._level.fx.waterHeavyHit(x, this.lastWaterY);
         this._level.fx.landDirt(x, this.lastWaterY);
@@ -1690,10 +1690,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
         };
         atk.dynOnInterrupt = function(_arg: Float) {
-        this.leftArm.anim.set_visible(false);
-        this.rightArm.anim.set_visible(false);
+        this.leftArm.anim.visible = false;
+        this.rightArm.anim.visible = false;
         for (arm in this.furyArms) {
-            arm.anim.set_visible(false);
+            arm.anim.visible = false;
         }
     };
     }
@@ -2054,7 +2054,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var wid: Float = (this.battleground.length + 1) * 0.5;
         atk.addFrontRect(wid, 20.0, wid, null, null);
         atk.dynOnChargeStart = function(): Void {
-                this.mouthSpr.set_visible(true);
+                this.mouthSpr.visible = true;
                 this.mouthSpr.x = 100.80000000000001;
                 this.mouthSpr.y = 200.0;
 
@@ -2074,7 +2074,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.delayer.addS(null, function() {
                 this.mouthSpr.setFrame(0);
 
-                this.tw.createS(this.mouthSpr.y, 200.0, TType.TElasticStart, this.spitInf.charge).end(function(): Void { this.mouthSpr.set_visible(false); });
+                this.tw.createS(this.mouthSpr.y, 200.0, TType.TElasticStart, this.spitInf.charge).end(function(): Void { this.mouthSpr.visible = false; });
             }, cast(this.spitInf.props.delay, Float) * (cast(count, Int) + 1));
         };
     }

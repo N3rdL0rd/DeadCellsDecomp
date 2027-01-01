@@ -28,7 +28,7 @@ class BatVolleyBullet extends en.Bullet {
         this.radius = 24.0;
         this.frict = 1.0;
         this.dir = dir;
-        super.initOrigin(from.get_shootX(), from.get_shootY());
+        super.initOrigin(from.shootX, from.shootY);
         this.cd.setF("kill", cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
         this.isAlwaysUpdated = true;
         this.bigBrains = bigBrains;
@@ -52,7 +52,7 @@ class BatVolleyBullet extends en.Bullet {
         var spr: HSprite = this.spr;
         var assetsGameElements: SpriteLib = Assets.gameElements;
                 spr.set(assetsGameElements, "batVolley");
-        this.spr.get_anim().registerStateAnim("batVolley", 0, 0.7, function(): Bool {
+        this.spr.anim.registerStateAnim("batVolley", 0, 0.7, function(): Bool {
         if (this.life > 0) {
             return !this.destroyed;
         }

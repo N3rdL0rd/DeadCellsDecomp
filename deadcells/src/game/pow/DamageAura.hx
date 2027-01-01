@@ -35,11 +35,12 @@ class DamageAura extends Power {
         }
         this.range = cast(itemData2.props.distance, Float) * 24.0;
         this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_laceration, owner.getFootX(), owner.getCenterY(), 0.5, null, null);
-        if (this.get_hudSkill() != null) {
-            this.get_hudSkill().hideIcon();
+        if (this.hudSkill != null) {
+            this.hudSkill.hideIcon();
         }
     }
 
+    public var hudSkill(get, never): Skill;
     public function get_hudSkill(): Skill {
         var inventoryNbActives: Int = (cast this.owner : en.Hero).inventory.nbActives;
         for (i in 0...inventoryNbActives) {
@@ -74,8 +75,8 @@ class DamageAura extends Power {
         var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_laceration_end;
         lAudio.playEventAt(loadCache, this.owner.getFootX(), this.owner.getCenterY(), 0.5, null, null);
         (cast this.owner : en.Hero).startCooldownForItem(this.item, null);
-        if (this.get_hudSkill() != null) {
-            this.get_hudSkill().showIcon();
+        if (this.hudSkill != null) {
+            this.hudSkill.showIcon();
         }
     }
 

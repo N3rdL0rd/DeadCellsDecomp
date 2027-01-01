@@ -14,11 +14,11 @@ class Blowgun extends tool.Weapon {
     }
 
     public override function get_shootX(): Float {
-        return this.owner.get_headX();
+        return this.owner.headX;
     }
 
     public override function get_shootY(): Float {
-        return this.owner.get_headY();
+        return this.owner.headY;
     }
 
     public function getAnimRatioFromAng(ang: Float): Float {
@@ -50,7 +50,7 @@ class Blowgun extends tool.Weapon {
 
     public override function dynOnAttackAnim(cinf2: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.animId != null) {
-            var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId + (this.owner.affects[0].length > 0 ? "Crouch" : ""), null, null);
+            var a: AnimManager = this.owner.spr.anim.play(cinf.animId + (this.owner.affects[0].length > 0 ? "Crouch" : ""), null, null);
             var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
                 var cinfAnimSpd: Float = cast(cinf.animSpd, Float);
@@ -99,7 +99,7 @@ class Blowgun extends tool.Weapon {
             ang = (this.owner.dir == 1 ? 0.0 : 3.14);
         } else {
             var owner3: en.Hero = this.owner;
-            ang = (t == null ? 0.0 : Math.atan2(t.getCenterY() - owner3.get_shootY(), t.getFootX() - owner3.get_shootX()));
+            ang = (t == null ? 0.0 : Math.atan2(t.getCenterY() - owner3.shootY, t.getFootX() - owner3.shootX));
         }
         var owner4: en.Hero = this.owner;
         var createFromHeroWeapon: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -118,13 +118,13 @@ class Blowgun extends tool.Weapon {
         };
         b.beforeHit = (e, a) -> a.setTag(2, Std.is(e, en.Mob) && this.owner.isBehind(e) && (cast e : en.Mob).canBeBackStabbed());
         this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
-        this.owner._level.fx.sonicShoot(this.owner.get_headX() + Math.cos(ang) * 15.0, this.owner.get_headY() + Math.sin(ang) * 15.0, ang, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
-        this.owner._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
-        FlashLight.create(this.owner._level, this.get_shootX(), this.get_shootY(), cast(super.get_curSkillInf().fxProps.fxOuterColor, Int), 48.0, 0.8, null, null);
+        this.owner._level.fx.sonicShoot(this.owner.headX + Math.cos(ang) * 15.0, this.owner.headY + Math.sin(ang) * 15.0, ang, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
+        this.owner._level.fx.shoot(this.shootX, this.shootY, ang, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
+        FlashLight.create(this.owner._level, this.shootX, this.shootY, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int), 48.0, 0.8, null, null);
         super.playReleaseSfx(null, null, (null : Null<Bool>), null, null);
         if (!this.cd.has("executeFromBackpack")) {
             var ratio: Float = this.getAnimRatioFromAng(ang);
-            this.owner.spr.get_anim().play("blowgunAtkShoot", null, null).setPlayRatio(ratio).setSpeed(0.0);
+            this.owner.spr.anim.play("blowgunAtkShoot", null, null).setPlayRatio(ratio).setSpeed(0.0);
         }
         return false;
     }
@@ -132,7 +132,7 @@ class Blowgun extends tool.Weapon {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.owner.spr.groupName == "blowgunAtkShoot" && !this.owner.controlsLocked()) {
-            this.owner.spr.get_anim().stopWithStateAnims();
+            this.owner.spr.anim.stopWithStateAnims();
         }
     }
 }

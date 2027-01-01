@@ -134,20 +134,20 @@ class ThrowingSpearWeapon extends tool.Weapon {
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData): Void {
             if (a.isSuccess() && Std.is(e, en.Mob)) {
                 b.touchedEnnemy = true;
-                e.bump(b.dir * cast(this.get_curSkillInf().props.bump, Float), 0.0, null);
+                e.bump(b.dir * cast(this.curSkillInf.props.bump, Float), 0.0, null);
                 e.setAffectS(17, 3.0);
                 var propsDuration: Float = cast(inf.props.duration2, Float);
                 var scaleHeroValueToTier: Float = Const.scaleHeroValueToTier(inf.props.power2, this.owner.getRelevantTierFor(this.item));
                 scaleHeroValueToTier *= 1.0 + this.item.getDamageBonus();
                 e.setAffectS(104, propsDuration, scaleHeroValueToTier, null);
-                e.setAffectS(8, cast(this.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(53, 1, 3, null));
+                e.setAffectS(8, cast(this.curSkillInf.props.duration, Float) * e.getDiminishingFactor(53, 1, 3, null));
             }
         };
         if (this.cd.has("executeFromBackpack")) {
             b.cd.setF("instantReturn", 99999.0 * b.cd.baseFps, false);
         }
-        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, b.getTailColor());
-        FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(c, Int), 48.0, 0.8, null, null);
+        this.owner._level.fx.shoot(super.get_shootX(), this.shootY, ang, b.getTailColor());
+        FlashLight.create(this.owner._level, super.get_shootX(), this.shootY, cast(c, Int), 48.0, 0.8, null, null);
         return false;
     }
 

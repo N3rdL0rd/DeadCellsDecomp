@@ -35,8 +35,8 @@ class ThrowingTorch extends tool.Weapon {
         }
         return;
     };
-        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), b.getTailColor());
-        FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(c, Int), 48.0, 0.8, null, null);
+        this.owner._level.fx.shoot(super.get_shootX(), this.shootY, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), b.getTailColor());
+        FlashLight.create(this.owner._level, super.get_shootX(), this.shootY, cast(c, Int), 48.0, 0.8, null, null);
         return false;
     }
 }

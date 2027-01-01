@@ -128,7 +128,7 @@ class Boss extends en.Mob {
 
     public override function canApplyColorSwap(): Bool {
         if (this._level.game != null && this._level.game.isBossRush()) {
-            return this._level.game.bossRush.get_isActualBossModified();
+            return this._level.game.bossRush.isActualBossModified;
         }
         return false;
     }
@@ -349,7 +349,7 @@ class Boss extends en.Mob {
     }
 
     public function giveHeads(): Void {
-        if (this._level.game.get_isInSubMode()) {
+        if (this._level.game.isInSubMode) {
             return;
         }
         var checkBoss: Bool = tool.HeadCheckHelper.checkBoss(this.infos.id.toString(), null);

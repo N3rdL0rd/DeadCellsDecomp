@@ -61,11 +61,11 @@ class AspectSelect extends Process {
         this.controller = Boot.ME.controller.createAccess("aspectSelect", true);
         this.fbMain = FlowBox.createBoxValidationWithBiomeParam(null, cast 8, cast 10);
         this.root.addChildAt(this.fbMain, 0);
-        this.fbMain.set_isVertical(true);
-        this.fbMain.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.fbMain.isVertical = true;
+        this.fbMain.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.title = Assets.makeMedievalText(Lang.t._("Title"), null, this.fbMain, null);
-        this.title.set_text(Lang.t.get("PICK AN ASPECT || Aspect selection prompt", null));
-        this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.title.text = Lang.t.get("PICK AN ASPECT || Aspect selection prompt", null);
+        this.title.textAlign = h2d.Text.Align.MultilineCenter;
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fbMain);
         this.line = hSprite;
         this.line.alpha = 0.2;
@@ -117,21 +117,21 @@ class AspectSelect extends Process {
             var n3: Int;
             var tweenie: Tweenie;
             var value10: Float;
-            if (e.wheelDelta > 0.0 && this.aspectFlow.y > -this.aspectFlow.get_outerHeight() + this.aspectMask.height || e.wheelDelta < 1.0 && this.aspectFlow.y < 0.0) {
+            if (e.wheelDelta > 0.0 && this.aspectFlow.y > -this.aspectFlow.outerHeight + this.aspectMask.height || e.wheelDelta < 1.0 && this.aspectFlow.y < 0.0) {
                 var slider = this.sliderScroller;
                 var top = this.boxScroller.y;
                 var box = this.boxScroller;
-                var extent: Float = box.hei + Std.int(box.padV * box.get_pixelScale()) * 2;
-                var position = top + extent * -(this.aspectFlow.y / (this.aspectFlow.get_outerHeight() - this.aspectMask.height));
+                var extent: Float = box.hei + Std.int(box.padV * box.pixelScale) * 2;
+                var position = top + extent * -(this.aspectFlow.y / (this.aspectFlow.outerHeight - this.aspectMask.height));
                 slider.y = position;
                 if (e.wheelDelta > 0.0) {
                     var f = this.aspectFlow;
-                    var step = this.get_pixelScale() * 20.0;
+                    var step = this.pixelScale * 20.0;
                     var nextY = f.y - Std.int(step);
                     f.y = nextY;
                 } else if (e.wheelDelta < 1.0) {
                     var f = this.aspectFlow;
-                    var step = this.get_pixelScale() * 20.0;
+                    var step = this.pixelScale * 20.0;
                     var nextY = f.y + Std.int(step);
                     f.y = nextY;
                 }
@@ -139,23 +139,23 @@ class AspectSelect extends Process {
                     var f = this.aspectFlow;
                     f.y = 0.0;
                 }
-                if (this.aspectFlow.y < -this.aspectFlow.get_outerHeight() + this.aspectMask.height) {
+                if (this.aspectFlow.y < -this.aspectFlow.outerHeight + this.aspectMask.height) {
                     var f = this.aspectFlow;
-                    var clampY: Float = -this.aspectFlow.get_outerHeight() + this.aspectMask.height;
+                    var clampY: Float = -this.aspectFlow.outerHeight + this.aspectMask.height;
                     f.y = clampY;
                 }
                 var manager = this.tw;
                 var from = this.boxScroller.y;
                 var bounds = this.boxScroller;
                 var base = bounds.hei;
-                var padding = bounds.padV * bounds.get_pixelScale();
-                manager.createMs(this.sliderScroller.y, from + (base + Std.int(padding) * 2) * -(this.aspectFlow.y / (this.aspectFlow.get_outerHeight() - this.aspectMask.height)), 200.0);
+                var padding = bounds.padV * bounds.pixelScale;
+                manager.createMs(this.sliderScroller.y, from + (base + Std.int(padding) * 2) * -(this.aspectFlow.y / (this.aspectFlow.outerHeight - this.aspectMask.height)), 200.0);
             }
         };
         this.aspectFlow = new h2d.Flow(this.aspectMask);
-        this.aspectFlow.set_isVertical(true);
+        this.aspectFlow.isVertical = true;
         this.selection = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, this.aspectFlow);
-        this.aspectFlow.getProperties(this.selection).set_isAbsolute(true);
+        this.aspectFlow.getProperties(this.selection).isAbsolute = true;
         var items: Array<Data.Item> = ([] : Array<Data.Item>);
         for (item in Data.item.all.castArray()) {
             if (item.group == Data.Item_group.Aspect && pr.Game.ME.user.itemMeta.hasUnlockedItem(item.id.toString())) {
@@ -170,7 +170,7 @@ class AspectSelect extends Process {
             this.addaspect(tool.InventItem.fromItem(p.id.toString(), null));
         }
         this.aspectFlow.onBeforeReflow = function() {
-            this.aspectFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
+            this.aspectFlow.verticalSpacing = Std.int(this.pixelScale * 2.0);
             for (p in this.aspects) {
                 p.fb.reflow();
             }
@@ -190,10 +190,10 @@ class AspectSelect extends Process {
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         this.onResize();
         var fbMain3: FlowBox = this.fbMain;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         fbMain3.y -= customStageHeight;
         this.fControlLabel.alpha = 0.0;
-        this.tw.createMs(this.fbMain.y, this.fbMain.y + (((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())) : Int), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(this.fbMain.y, this.fbMain.y + (((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)) : Int), TType.TBurnIn, 150.0).onEnd = function() {
             this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
         };
     }
@@ -523,10 +523,10 @@ class AspectSelect extends Process {
         var onlyName144: String;
         var rtSuffix145: String;
         var fbAspect: FlowBox = FlowBox.createBoxMain(this.aspectFlow, (ii != null ? 5 : 10), 5, 0);
-        fbAspect.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        fbAspect.verticalAlign = h2d.Flow.FlowAlign.Middle;
         fbAspect.box.alpha = 0.2;
-        fbAspect.set_enableInteractive(true);
-        fbAspect.interactive.set_cursor(hxd.Cursor.Button);
+        fbAspect.enableInteractive = true;
+        fbAspect.interactive.cursor = hxd.Cursor.Button;
         fbAspect.interactive.propagateEvents = true;
         var aspect: AspectEntry = { fb: fbAspect, ii: ii };
         this.aspects.push(aspect);
@@ -2409,11 +2409,11 @@ class AspectSelect extends Process {
                     }
                 }
             }
-            tName.set_text(untranslated);
+            tName.text = untranslated;
             var tDesc: Text = Assets.makeText(ii.getGameplayDesc(null), null, true, fbAspect);
             var subIcon: HSprite = Assets.ui.h_get("unlocked");
             fbAspect.addChild(subIcon);
-            fbAspect.getProperties(subIcon).set_isAbsolute(true);
+            fbAspect.getProperties(subIcon).isAbsolute = true;
             fbAspect.onBeforeReflow = () -> {
         var pivot2: SpritePivot;
         var lib3: SpriteLib;
@@ -2422,18 +2422,18 @@ class AspectSelect extends Process {
         var groupName3: String;
         var libGroup: LibGroup;
         var sprite: HSprite;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         subIcon.scaleX = pixelScale;
         subIcon.scaleY = pixelScale;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         icon.scaleX = pixelScale2;
         icon.scaleY = pixelScale2;
         tName.onResize();
-        var n: Int = Std.int(this.get_pixelScale() * 3.0);
-        fbAspect.set_horizontalSpacing(n);
+        var n: Int = Std.int(this.pixelScale * 3.0);
+        fbAspect.horizontalSpacing = n;
         var diff: Int = Std.int(this.aspectMask.width - this.aspectFlow.x);
-        var maxWidth: Null<Int> = fbAspect.set_maxWidth(diff);
-        fbAspect.set_minWidth(maxWidth);
+        var maxWidth: Null<Int> = fbAspect.maxWidth = diff;
+        fbAspect.minWidth = maxWidth;
         var minWidth: Int = Std.int(0.3 * cast(fbAspect.minWidth, Int));
         fbAspect.getProperties(tName).minWidth = minWidth;
         var maxWidthWanted: Int = Std.int(0.62 * cast(fbAspect.minWidth, Int));
@@ -2486,11 +2486,11 @@ class AspectSelect extends Process {
                                     subIcon.setEmptyTexture();
                                 }
                             }
-            subIcon.set_visible(true);
+            subIcon.visible = true;
             icon.alpha = tName.alpha = tDesc.alpha = 0.5;
         } else {
             icon.alpha = tName.alpha = tDesc.alpha = 1.0;
-            subIcon.set_visible(false);
+            subIcon.visible = false;
         }
         return;
     };
@@ -2512,41 +2512,41 @@ class AspectSelect extends Process {
         this.tw.completeAll();
         this.selection.tile = Assets.ui.getTile("boxSelect");
         var selection3: h2d.ScaleGrid = this.selection;
-        var x: Float = this.aspects[this.curAspectId].fb.x - Std.int(this.get_pixelScale() * 2.0);
-        var y: Float = this.aspects[this.curAspectId].fb.y - Std.int(this.get_pixelScale() * 2.0);
+        var x: Float = this.aspects[this.curAspectId].fb.x - Std.int(this.pixelScale * 2.0);
+        var y: Float = this.aspects[this.curAspectId].fb.y - Std.int(this.pixelScale * 2.0);
         selection3.x = x;
         selection3.y = y;
         var selection4: h2d.ScaleGrid = this.selection;
         var fbBox: UIBox = this.aspects[this.curAspectId].fb.box;
-        var n: Int = fbBox.wid + Std.int(fbBox.padH * fbBox.get_pixelScale()) * 2;
-        var n2: Int = Std.int(this.get_pixelScale() * 4.0);
+        var n: Int = fbBox.wid + Std.int(fbBox.padH * fbBox.pixelScale) * 2;
+        var n2: Int = Std.int(this.pixelScale * 4.0);
         var rtSpanpixelScale:Float = (n + n2);
-        var pixelScale:Float = this.get_pixelScale();
-        selection4.set_width(Std.int(rtSpanpixelScale / pixelScale));
+        var pixelScale:Float = this.pixelScale;
+        selection4.width = Std.int(rtSpanpixelScale / pixelScale);
         var selection2: h2d.ScaleGrid = this.selection;
         var fbBox2: UIBox = this.aspects[this.curAspectId].fb.box;
-        var n3: Int = fbBox2.hei + Std.int(fbBox2.padV * fbBox2.get_pixelScale()) * 2;
-        var n4: Int = Std.int(this.get_pixelScale() * 5.0);
+        var n3: Int = fbBox2.hei + Std.int(fbBox2.padV * fbBox2.pixelScale) * 2;
+        var n4: Int = Std.int(this.pixelScale * 5.0);
         var rtSpanpixelScale2:Float = (n3 + n4);
-        var pixelScale2:Float = this.get_pixelScale();
-        selection2.set_height(Std.int(rtSpanpixelScale2 / pixelScale2));
+        var pixelScale2:Float = this.pixelScale;
+        selection2.height = Std.int(rtSpanpixelScale2 / pixelScale2);
         var newY: Float = this.aspectFlow.y;
         if (scroll) {
             var value: Float = newY + this.aspects[this.curAspectId].fb.y;
             var fbBox3: UIBox = this.aspects[this.curAspectId].fb.box;
-            var value2: Float = value + (fbBox3.hei + Std.int(fbBox3.padV * fbBox3.get_pixelScale()) * 2);
-            if (this.aspectMask.height * 0.75 < value2 && -(this.aspectFlow.get_outerHeight() - this.aspectMask.height) < newY) {
+            var value2: Float = value + (fbBox3.hei + Std.int(fbBox3.padV * fbBox3.pixelScale) * 2);
+            if (this.aspectMask.height * 0.75 < value2 && -(this.aspectFlow.outerHeight - this.aspectMask.height) < newY) {
                 var fbY: Float = this.aspects[this.curAspectId].fb.y;
                 var fbBox4: UIBox = this.aspects[this.curAspectId].fb.box;
-                newY = -(fbY + (fbBox4.hei + Std.int(fbBox4.padV * fbBox4.get_pixelScale()) * 2) - this.aspectMask.height * 0.75);
+                newY = -(fbY + (fbBox4.hei + Std.int(fbBox4.padV * fbBox4.pixelScale) * 2) - this.aspectMask.height * 0.75);
             } else {
                 var value3: Float = newY + this.aspects[this.curAspectId].fb.y;
                 if (value3 < this.aspectMask.height * 0.15 && newY < 0.0) {
                     newY = -(this.aspects[this.curAspectId].fb.y - this.aspectMask.height * 0.15);
                 }
             }
-            if (newY < -(this.aspectFlow.get_outerHeight() - this.aspectMask.height)) {
-                newY = -(this.aspectFlow.get_outerHeight() - this.aspectMask.height);
+            if (newY < -(this.aspectFlow.outerHeight - this.aspectMask.height)) {
+                newY = -(this.aspectFlow.outerHeight - this.aspectMask.height);
             }
             if (newY > 0.0) {
                 newY = 0.0;
@@ -2582,7 +2582,7 @@ class AspectSelect extends Process {
 
             tw3.createS(this.gt.alpha, (newY < 0.0 ? 1.0 : 0.0), cast(v03_2, Float));
             var tw4: Tweenie = this.tw;
-            var value4: Float = newY + this.aspectFlow.get_outerHeight();
+            var value4: Float = newY + this.aspectFlow.outerHeight;
             var value5: Float = (this.aspectMask.height < value4 ? 1.0 : 0.0);
             var v04_2: Null<Float>;
             if (instant) {
@@ -2601,11 +2601,11 @@ class AspectSelect extends Process {
         } else {
             var value6: Float = newY + this.aspects[this.curAspectId].fb.y;
             var fbBox5: UIBox = this.aspects[this.curAspectId].fb.box;
-            var value7: Float = value6 + (fbBox5.hei + Std.int(fbBox5.padV * fbBox5.get_pixelScale()) * 2);
-            if (this.aspectMask.height < value7 && -(this.aspectFlow.get_outerHeight() - this.aspectMask.height) < newY) {
+            var value7: Float = value6 + (fbBox5.hei + Std.int(fbBox5.padV * fbBox5.pixelScale) * 2);
+            if (this.aspectMask.height < value7 && -(this.aspectFlow.outerHeight - this.aspectMask.height) < newY) {
                 var fbY2: Float = this.aspects[this.curAspectId].fb.y;
                 var fbBox6: UIBox = this.aspects[this.curAspectId].fb.box;
-                newY = -(fbY2 + (fbBox6.hei + Std.int(fbBox6.padV * fbBox6.get_pixelScale()) * 2) - this.aspectMask.height);
+                newY = -(fbY2 + (fbBox6.hei + Std.int(fbBox6.padV * fbBox6.pixelScale) * 2) - this.aspectMask.height);
                 var tw5: Tweenie = this.tw;
                 var v05: Null<Float>;
                 var rtGuits_speedCursor = "ts_speedCursor";
@@ -2635,9 +2635,9 @@ class AspectSelect extends Process {
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller: UIBox = this.boxScroller;
         var hei: Int = boxScroller.hei;
-        var value9: Float = boxScroller.padV * boxScroller.get_pixelScale();
+        var value9: Float = boxScroller.padV * boxScroller.pixelScale;
 
-        tw7.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value9) * 2) * -(newY / (this.aspectFlow.get_outerHeight() - this.aspectMask.height)), 200.0);
+        tw7.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value9) * 2) * -(newY / (this.aspectFlow.outerHeight - this.aspectMask.height)), 200.0);
     }
 
     public function onValidate(): Void {
@@ -2665,7 +2665,7 @@ class AspectSelect extends Process {
             }
         }
         me.updateLifeSize(null);
-        this.title.set_text(Lang.t.get("PICK AN ASPECT || Aspect selection prompt", null));
+        this.title.text = Lang.t.get("PICK AN ASPECT || Aspect selection prompt", null);
     }
 
     public function onChoose(): Void {
@@ -2674,22 +2674,22 @@ class AspectSelect extends Process {
         this.hero.applyItemPickEffect(this.source, this.aspects[this.curAspectId].ii);
         this.selectedAspectId = this.curAspectId;
         var pt: h2d.col.Point = this.aspects[this.curAspectId].fb.localToGlobal(null);
-        HUD.ME.onItemPick(this.aspects[this.curAspectId].ii, pt.x + Std.int(this.get_pixelScale() * 12.0), pt.y + Std.int(this.get_pixelScale() * 12.0));
+        HUD.ME.onItemPick(this.aspects[this.curAspectId].ii, pt.x + Std.int(this.pixelScale * 12.0), pt.y + Std.int(this.pixelScale * 12.0));
         this.hero.updateLifeBar();
         this.aspectFlow.reflow();
         this.select(this.curAspectId);
-        this.title.set_text(Lang.t.get("PICK AN ASPECT || Aspect selection prompt", null));
+        this.title.text = Lang.t.get("PICK AN ASPECT || Aspect selection prompt", null);
     }
 
     public override function blur(sigma: Float = 6.0, gain: Float = 1.25): Void {
         super.blur(sigma, gain);
-        this.fControlLabel.set_visible(false);
+        this.fControlLabel.visible = false;
         pr.Game.ME.hud.blur();
     }
 
     public override function unblur(): Void {
         super.unblur();
-        this.fControlLabel.set_visible(true);
+        this.fControlLabel.visible = true;
         pr.Game.ME.hud.unblur();
     }
 
@@ -2714,29 +2714,29 @@ class AspectSelect extends Process {
         if (libs.Process.CUSTOM_STAGE_WIDTH > 0) {
             customStageWidth = libs.Process.CUSTOM_STAGE_WIDTH;
         } else {
-            customStageWidth = hxd.Window.getInstance().get_width();
+            customStageWidth = hxd.Window.getInstance().width;
         }
         var v02: Null<Float> = Data.gui.byId.get("co_windowWid").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_windowWid";
         }
         this.aspectMask.width = Std.int(customStageWidth * (cast(v02, Float) * 0.01));
-        var height: Int = Std.int(this.get_pixelScale() * 180.0);
+        var height: Int = Std.int(this.pixelScale * 180.0);
         this.aspectMask.height = height;
-        this.boxScroller.onResize(Std.int(this.get_pixelScale() * 10.0), this.aspectMask.height * 0.9);
+        this.boxScroller.onResize(Std.int(this.pixelScale * 10.0), this.aspectMask.height * 0.9);
         var boxScroller2: ui.UIBox = this.boxScroller;
         var boxScroller3: ui.UIBox = this.boxScroller;
-        var x: Float = (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2) * 0.5;
+        var x: Float = (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.pixelScale) * 2) * 0.5;
         boxScroller2.x = x;
         boxScroller2.y = this.aspectMask.height * 0.05;
         var sliderScroller2: libs.heaps.slib.HSprite = this.sliderScroller;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         sliderScroller2.scaleX = pixelScale;
         sliderScroller2.scaleY = pixelScale;
         var sliderScroller3: libs.heaps.slib.HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller4: ui.UIBox = this.boxScroller;
-        var x2: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
+        var x2: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.pixelScale) * 2 >> 1);
         sliderScroller3.x = x2;
         sliderScroller3.y = this.boxScroller.y;
         var aspectMaskWidth: Int = this.aspectMask.width;
@@ -2745,16 +2745,16 @@ class AspectSelect extends Process {
         this.aspectInter.height = aspectMaskHeight;
         var aspectFlow: h2d.Flow = this.aspectFlow;
         var boxScroller5: ui.UIBox = this.boxScroller;
-        var x3: Float = boxScroller5.wid + Std.int(boxScroller5.padH * boxScroller5.get_pixelScale()) * 2 + this.boxScroller.x + Std.int(this.get_pixelScale() * 10.0);
+        var x3: Float = boxScroller5.wid + Std.int(boxScroller5.padH * boxScroller5.pixelScale) * 2 + this.boxScroller.x + Std.int(this.pixelScale * 10.0);
         aspectFlow.x = x3;
         this.aspectFlow.reflow();
-        this.fbMain.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        var paddingBottom: Int = Std.int(this.get_pixelScale() * 5.0);
+        this.fbMain.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        var paddingBottom: Int = Std.int(this.pixelScale * 5.0);
         this.fbMain.getProperties(this.title).paddingBottom = paddingBottom;
         this.title.onResize();
         this.warning.onResize();
         var line3: libs.heaps.slib.HSprite = this.line;
-        var n: Int = this.aspectMask.width - Std.int(this.get_pixelScale() * 12.0);
+        var n: Int = this.aspectMask.width - Std.int(this.pixelScale * 12.0);
         var line2: libs.heaps.slib.HSprite = this.line;
         var iPoint: h2d.col.IPoint;
         if (!line2.destroyed && line2.lib != null && line2.groupName != null && line2.frameData != null) {
@@ -2797,7 +2797,7 @@ class AspectSelect extends Process {
         line2.rawTile.dy = iPoint.y;
         line3.scaleX = n / line2.rawTile.width;
         var line4: libs.heaps.slib.HSprite = this.line;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         line4.scaleY = pixelScale2;
         this.fbMain.reflow();
         var fbMain: ui.FlowBox = this.fbMain;
@@ -2805,15 +2805,15 @@ class AspectSelect extends Process {
         if (libs.Process.CUSTOM_STAGE_WIDTH > 0) {
             customStageWidth2 = libs.Process.CUSTOM_STAGE_WIDTH;
         } else {
-            customStageWidth2 = hxd.Window.getInstance().get_width();
+            customStageWidth2 = hxd.Window.getInstance().width;
         }
         var fbMainBox: ui.UIBox = this.fbMain.box;
-        var x4: Float = Std.int(customStageWidth2 - (fbMainBox.wid + Std.int(fbMainBox.padH * fbMainBox.get_pixelScale()) * 2)) >> 1;
-        var y: Float = Std.int(pr.Game.ME.hud.perkStock.localToGlobal(null).y - this.fbMain.get_outerHeight()) * 0.5;
+        var x4: Float = Std.int(customStageWidth2 - (fbMainBox.wid + Std.int(fbMainBox.padH * fbMainBox.pixelScale) * 2)) >> 1;
+        var y: Float = Std.int(pr.Game.ME.hud.perkStock.localToGlobal(null).y - this.fbMain.outerHeight) * 0.5;
         fbMain.x = x4;
         fbMain.y = y;
         var gb2: libs.heaps.slib.HSprite = this.gb;
-        var pixelScale3: Int = Std.int(this.get_pixelScale());
+        var pixelScale3: Int = Std.int(this.pixelScale);
         gb2.x = pixelScale3;
         var gb3: libs.heaps.slib.HSprite = this.gb;
         gb3.y = this.aspectMask.height;
@@ -2861,10 +2861,10 @@ class AspectSelect extends Process {
         gb5.rawTile.dy = iPoint2.y;
         gb4.scaleY = aspectMaskWidth2 / gb5.rawTile.height;
         var gb6: libs.heaps.slib.HSprite = this.gb;
-        var scaleX: Float = this.get_pixelScale() * 0.15;
+        var scaleX: Float = this.pixelScale * 0.15;
         gb6.scaleX = scaleX;
         var gt2: libs.heaps.slib.HSprite = this.gt;
-        var scaleX2: Float = this.get_pixelScale() * 0.15;
+        var scaleX2: Float = this.pixelScale * 0.15;
         gt2.scaleX = scaleX2;
         var gt3: libs.heaps.slib.HSprite = this.gt;
         var aspectMaskWidth3: Int = this.aspectMask.width;
@@ -2912,10 +2912,10 @@ class AspectSelect extends Process {
         var gt5: libs.heaps.slib.HSprite = this.gt;
         gt5.x = this.aspectMask.width;
         var gt6: libs.heaps.slib.HSprite = this.gt;
-        var pixelScale4: Int = Std.int(this.get_pixelScale());
+        var pixelScale4: Int = Std.int(this.pixelScale);
         gt6.y = -pixelScale4;
         var selection: h2d.ScaleGrid = this.selection;
-        var pixelScale5: Float = this.get_pixelScale();
+        var pixelScale5: Float = this.pixelScale;
         selection.scaleX = pixelScale5;
         selection.scaleY = pixelScale5;
         this.select(this.curAspectId, true);
@@ -2991,7 +2991,7 @@ class AspectSelect extends Process {
 
                     this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
 
-                    this.tw.createMs(this.fbMain.y, this.fbMain.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                    this.tw.createMs(this.fbMain.y, this.fbMain.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                     if (pr.Game.ME != null) {
                         pr.Game.ME.resume();
                     }

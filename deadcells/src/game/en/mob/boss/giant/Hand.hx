@@ -299,14 +299,14 @@ class Hand extends en.mob.boss.giant.HandBase {
         if ((this.giant.combatZoneCXMax - 2) * 24 < this.getFootX() || this.getFootX() < (this.giant.combatZoneCXMin + 2) * 24) {
             minDist = 96;
         }
-        var idleX: Float = this.get_idleX();
+        var idleX: Float = this.idleX;
         var leftHand: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
         var dist: Float = (idleX - leftHand.getFootX()) * (this.right ? 1 : -1);
         if (dist < minDist) {
             var leftHand2: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
-            super.moveTo(leftHand2.getFootX() + minDist * (this.right ? 1 : -1), this.get_idleY(), 0.25, null);
+            super.moveTo(leftHand2.getFootX() + minDist * (this.right ? 1 : -1), this.idleY, 0.25, null);
         } else {
-            super.moveTo(this.get_idleX(), this.get_idleY(), 0.25, null);
+            super.moveTo(this.idleX, this.idleY, 0.25, null);
         }
     }
 

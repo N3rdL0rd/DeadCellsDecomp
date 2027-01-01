@@ -30,7 +30,7 @@ class SecretRooms extends BiomeDisp {
     public function new(p: pr.Level, m: LevelMap) {
         super(p, m, null);
         var tex: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        tex.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        tex.wrap = h3d.mat.Data.Wrap.Repeat;
         this.gears = ([] : Array<DelayedGear>);
         var nativeArray = new hl.NativeArray<SpacedTile>(1);
         nativeArray[0] = cast { tile: "smallDoor", space: 3 };

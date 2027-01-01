@@ -47,37 +47,37 @@ class Bomber extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/Bomber.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Bomber0_n));
-        this.spr.get_anim().registerStateAnim("fly", 12, null, () -> this.isFlying);
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fly", 12, null, () -> this.isFlying);
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (!this.isOnGround() && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
             return !this.isFlying;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         anim.registerStateAnim("walk", 1, this.infos.props.walkAnimSpeed, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("*", "atkALoad", "idleAtkALoad", null, null, null);
-        this.spr.get_anim().registerTransition("atkA", "*", "atkAIdle", null, null, null);
-        this.spr.get_anim().registerTransition("*", "atkBLoad", "idleAtkBLoad", 1.8, null, null);
-        this.spr.get_anim().registerTransition("atkB", "*", "atkBIdle", null, null, null);
-        this.spr.get_anim().registerTransition("*", "atkCLoad", "idleAtkCLoad", 1.8, null, null);
-        this.spr.get_anim().registerTransition("atkC", "*", "atkCIdle", null, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", 1.75, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("*", "atkALoad", "idleAtkALoad", null, null, null);
+        this.spr.anim.registerTransition("atkA", "*", "atkAIdle", null, null, null);
+        this.spr.anim.registerTransition("*", "atkBLoad", "idleAtkBLoad", 1.8, null, null);
+        this.spr.anim.registerTransition("atkB", "*", "atkBIdle", null, null, null);
+        this.spr.anim.registerTransition("*", "atkCLoad", "idleAtkCLoad", 1.8, null, null);
+        this.spr.anim.registerTransition("atkC", "*", "atkCIdle", null, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", 1.75, null, null);
         this.onFront = false;
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function get_shootX(): Float {
@@ -104,12 +104,12 @@ class Bomber extends en.Mob {
         };
         atk.addFrontRect(inf.radius, 1.5, 0.75, null, null);
         atk.dynOnChargeStart = () -> {
-            this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+            this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
             atk.playChargeSfx(null, null);
             return;
         };
         atk.dynOnAttackAnim = () -> {
-            this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+            this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
             atk.playReleaseSfx(null, null);
             return;
         };
@@ -127,10 +127,10 @@ class Bomber extends en.Mob {
         var id = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
         pt_cx[0] = 0;
         pt_cy[0] = 0;
-        atk3.dynOnChargeStart=function():Void {    this.spr.get_anim().play(inf3.chargeAnim, null, null).loop(null).setSpeed(cast(inf3.chargeAnimSpd, Float));
+        atk3.dynOnChargeStart=function():Void {    this.spr.anim.play(inf3.chargeAnim, null, null).loop(null).setSpeed(cast(inf3.chargeAnimSpd, Float));
             atk3.playChargeSfx(null, null);var y=this.aTarget.cy; pt_cx[0]=this.aTarget.cx;pt_cy[0]=y;};
         atk3.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
+            this.spr.anim.play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
             atk3.playReleaseSfx(null, null);
         };
         atk3.dynOnExecute = function(inf: Float): Void {
@@ -248,7 +248,7 @@ class Bomber extends en.Mob {
         this.diveSkillArea = new tool.Area((cast(this.diveSkillInfos.props.range, Int):Int)*2*24,cast(this.diveSkillInfos.props.height,Float)*24.0);
         this.diveSkillArea.setRelativePos(this, 0.0, 0.0);
         atk2.dynOnChargeStart = () -> {
-            this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
+            this.spr.anim.play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
             this.bdx *= 0.2;
             this.bdy *= 0.3;
             this.dx *= 0.05;
@@ -265,7 +265,7 @@ class Bomber extends en.Mob {
         };
         atk2.dynOnAttackAnim = () -> {
             atk2.playChargeSfx(null, null);
-            this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float)).stopOnLastFrame();
+            this.spr.anim.play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float)).stopOnLastFrame();
             return;
         };
         atk2.dynOnExecute = (inf) -> {
@@ -411,7 +411,7 @@ class Bomber extends en.Mob {
         this.collisionMode = CollisionMode.Normal;
         this.frict = Const.value0("EntityFriction");
         this.fallStartY = this.getFootY();
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         if (safely) {
             super.setAffectS(63, 3.0);
         }
@@ -486,8 +486,8 @@ class Bomber extends en.Mob {
             this._level.fx.landHeavy(this.getFootX(), this.getFootY(), 1119270, 11406091);
             super.lockAiS(inf.lockAiAfter);
             super.getOldSkill("skyDive").playHitSfx(null, null);
-            this.spr.get_anim().stopWithStateAnims();
-            this.spr.get_anim().play("atkCIdle", null, null);
+            this.spr.anim.stopWithStateAnims();
+            this.spr.anim.play("atkCIdle", null, null);
             this.cd.setF("landSquash", 0.22 * this.cd.baseFps, false);
             var nextRange: Int = cast(inf.props.range, Int) + 1;
             for (ox in -cast(inf.props.range, Int)...nextRange) {
@@ -620,7 +620,7 @@ class Bomber extends en.Mob {
                     && !(this.getLevelMap().hasColl(this.cx, this.cy));
                 var flag7: Bool;
                 if (noColl) {
-                    var pf: Platform = this.aTarget.get_pf();
+                    var pf: Platform = this.aTarget.pf;
                     var levelMap6: LevelMap = this.getLevelMap();
                     var cx4: Int = this.cx;
                     var levelMap7: LevelMap = this.getLevelMap();
@@ -671,7 +671,7 @@ class Bomber extends en.Mob {
                         } else {
                             flag10 = false;
                         }
-                        if (flag10 && this.aTarget.get_pf() != super.get_pf()) {
+                        if (flag10 && this.aTarget.pf != super.get_pf()) {
                             this.flySkill.prepare(100);
                         }
                         var flag12: Bool;

@@ -39,11 +39,11 @@ class SlayTheSpireNeow extends en.inter.Npc {
     }
 
     public override function get_globalUiX(): Float {
-        return this.get_interactX() * this._level.scroller.scaleX + this._level.scroller.x;
+        return this.interactX * this._level.scroller.scaleX + this._level.scroller.x;
     }
 
     public override function get_globalUiY(): Float {
-        return this.get_interactY() * this._level.scroller.scaleY + this._level.scroller.y;
+        return this.interactY * this._level.scroller.scaleY + this._level.scroller.y;
     }
 
     public override function initGfx(): Void {
@@ -60,7 +60,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         var back: HSprite = this.back;
         back.x = this.getFootX();
         back.y = this.getFootY() + (cast -264);
-        this.back.get_anim().registerStateAnim("whaleBack", 0, 0.05, () -> true);
+        this.back.anim.registerStateAnim("whaleBack", 0, 0.05, () -> true);
         this.back.setCenterRatio(0.0, 1.0);
         (cast this.back.addShader(new DirLighted()) : DirLighted);
         this._level.scroller.addChildAt(this.back, Const.DP_ROOM_MAIN);
@@ -109,24 +109,24 @@ class SlayTheSpireNeow extends en.inter.Npc {
 
     public function blinkEye(): Void {
         var i: Int = Std.random(3);
-        var play: AnimManager = this.eyes[i].get_anim().play(this.eyes[i].groupName, null, null);
+        var play: AnimManager = this.eyes[i].anim.play(this.eyes[i].groupName, null, null);
         var speed: Float = 0.18 + Math.random() * 0.07;
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = speed;
         }
-        play.onEnd(function() { this.eyes[i].get_anim().setFrame(0); });
+        play.onEnd(function() { this.eyes[i].anim.setFrame(0); });
         this.delayer.addS("blinkEye", this.blinkEye, 0.3 + Math.random() * 0.7);
     }
 
     public function breath(): Void {
         for (n in this.noses) {
             var play: AnimManager;
-            play = n.get_anim().play(n.groupName, null, null);
+            play = n.anim.play(n.groupName, null, null);
             var speed: Float = 0.04 + Math.random() * 0.010000000000000002;
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = speed;
             }
-            play.onEnd(function() { n.get_anim().setFrame(0); });
+            play.onEnd(function() { n.anim.setFrame(0); });
         }
         this.delayer.addS("breath", this.breath, 1.5 + Math.random() * 1.5);
     }
@@ -136,8 +136,8 @@ class SlayTheSpireNeow extends en.inter.Npc {
         if (!this._level.game.hasCinematic()) {
             var gameHeroX: Float = this._level.game.hero.getFootX();
             var gameHeroCenterY: Float = this._level.game.hero.getCenterY();
-            var interactX: Float = this.get_interactX();
-            var interactY: Float = this.get_interactY();
+            var interactX: Float = this.interactX;
+            var interactY: Float = this.interactY;
             flag = Math.sqrt((gameHeroX - interactX) * (gameHeroX - interactX) + (gameHeroCenterY - interactY) * (gameHeroCenterY - interactY)) <= this.greetDistance * 24;
         } else {
             flag = false;
@@ -165,7 +165,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         this.activated = true;
         var onComplete: (Void -> Void) = () -> {
         this.closeAllSays();
-        hero.spr.get_anim().stopWithStateAnims();
+        hero.spr.anim.stopWithStateAnims();
         this._level.viewport.track(hero, null);
         this.dropItem();
         return;
@@ -189,7 +189,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
             end;
             this.closeAllSays();
             hero.dir = hero.dir * -1;
-            hero.spr.get_anim().play("what", null, null).onEnd(function() { gc.cm.signal("anim"); });
+            hero.spr.anim.play("what", null, null).onEnd(function() { gc.cm.signal("anim"); });
             end("anim");
             hero.dir = hero.dir * -1;
             1000;
@@ -199,9 +199,9 @@ class SlayTheSpireNeow extends en.inter.Npc {
             200;
             end;
             this.closeAllSays();
-            hero.spr.get_anim().play("ohYes", null, null).onEnd(function() { gc.cm.signal("anim"); });
+            hero.spr.anim.play("ohYes", null, null).onEnd(function() { gc.cm.signal("anim"); });
             end("anim");
-            hero.spr.get_anim().stopWithStateAnims();
+            hero.spr.anim.stopWithStateAnims();
             this._level.viewport.track(hero, null);
             gc.destroyed = true;
         });
@@ -212,7 +212,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
     }
 
     public function talk(): Void {
-        var anim: AnimManager = this.mouth.get_anim();
+        var anim: AnimManager = this.mouth.anim;
         anim.play("whaleMouth", null, null).loop(null);
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].playDuration = 30.0;
@@ -221,7 +221,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = speed;
         }
-        anim.onEnd(function() { this.mouth.get_anim().setFrame(0); });
+        anim.onEnd(function() { this.mouth.anim.setFrame(0); });
         if (this.speechSfx == null) {
             return;
         }
@@ -241,7 +241,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         var lootGen: level.LootGen = new level.LootGen(this._level.game.user, [this._level.map], this._level.map.seed, this._level.game.data.tierDistribution, this._level.game.hero, false, true);
         var nb: Null<Bool> = null;
         lootGen.finalizeItem(i, null, nb, null, null);
-        var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, Std.int(this.get_interactX() / 24.0), Std.int(this.get_interactY() / 24.0) - 1, i, true);
+        var e: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, Std.int(this.interactX / 24.0), Std.int(this.interactY / 24.0) - 1, i, true);
         e.onDropAsLoot();
         e.dx = 0.8 * this.dir;
     }

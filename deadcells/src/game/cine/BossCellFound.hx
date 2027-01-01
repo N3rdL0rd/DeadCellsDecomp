@@ -14,7 +14,7 @@ class BossCellFound extends GameCinematic {
             this.heroWalkUntilEntity(hero, c, cast 48, 2.0, null);
             end("walk");
             Audio.ME.playJingle(hxd.Res.sfx.inter.pick_bosscells, 4.0, 1.0, 4.0);
-            hero.spr.get_anim().play("what", null, null).setSpeed(0.5).stopOnLastFrame();
+            hero.spr.anim.play("what", null, null).setSpeed(0.5).stopOnLastFrame();
             200;
             c.hasGravity = false;
             this.tw.create_(function(): Dynamic { return (c.sprScaleX + c.sprScaleY) * 0.5; }, function(this_: Dynamic): Void { c.sprScaleX = c.sprScaleY = cast(this_, Float); }, null, 0.75, null, cast 3000);
@@ -48,10 +48,10 @@ class BossCellFound extends GameCinematic {
                 _tween.end(function(): Void { f(cast null); });
             };
             end;
-            hero.spr.get_anim().unsuspend();
+            hero.spr.anim.unsuspend();
             c.cd.unset("shake");
             pr.Game.ME.curLevel.fx.majorItemCharge(hero.getFootX(), hero.getFootY(), 13708850, 0.9);
-            hero.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
+            hero.spr.anim.play("carryItem", null, null).stopOnLastFrame();
             @:step {
                 var _tween: Tween = this.tw.create_(function(): Dynamic { return c.getFootX(); }, function(x: Dynamic): Void {
                     var v: Float = cast(x, Float);
@@ -64,15 +64,15 @@ class BossCellFound extends GameCinematic {
                     var v: Float = cast(x, Float);
                     c.cy = Std.int(v / 24);
                     c.yr = (v - c.cy * 24) / 24;
-                }, null, hero.get_headY() - 20.0, null, 450.0);
+                }, null, hero.headY - 20.0, null, 450.0);
             };
             600;
             pr.Game.ME.curLevel.fx.majorItemShine(c.getFootX(), c.getCenterY(), 16397829);
             1000;
-            hero.spr.get_anim().play("secretPortal", null, null);
+            hero.spr.anim.play("secretPortal", null, null);
             c.cd.setS("shake", 99999.0, false);
             750;
-            hero.spr.get_anim().suspend();
+            hero.spr.anim.suspend();
             pr.Game.ME.curLevel.fx.handClap(hero.getFootX() + hero.dir * 6, hero.getFootY() - 50.0);
             100;
             pr.Game.ME.curLevel.fx.flashMask(16024595, 0.35, 0.8);
@@ -85,8 +85,8 @@ class BossCellFound extends GameCinematic {
             if (onComplete != null) {
                 onComplete(true);
             }
-            hero.spr.get_anim().unsuspend();
-            hero.spr.get_anim().stopWithStateAnims();
+            hero.spr.anim.unsuspend();
+            hero.spr.anim.stopWithStateAnims();
             400;
             200;
             this.destroyed = true;

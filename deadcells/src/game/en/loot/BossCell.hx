@@ -95,7 +95,7 @@ class BossCell extends en.Loot {
         var cRoot2: h2d.Layers = this.c.root;
         var y: Float = this.getFootY() - 16.0 + 3.0 * Math.cos(pr.Game.ME.ftime * 0.03);
         cRoot2.y = y;
-        this.c.root.set_visible(this.visible);
+        this.c.root.visible = this.visible;
         var cRoot3: h2d.Layers = this.c.root;
         var scaleX: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
         cRoot3.scaleX = scaleX;

@@ -737,7 +737,7 @@ class DookuArena extends DynamicBiomeDisp {
                     if (m.kind == "CustomDeco" && m.customId == "chandelier") {
                         var hSprite: HSprite = this.level.slib.h_getAndPlay("hotelFx");
                         this.dookuCandle = hSprite;
-                        var anim: AnimManager = this.dookuCandle.get_anim();
+                        var anim: AnimManager = this.dookuCandle.anim;
                         var speed2: Float = 0.13 + Math.random() * 0.04999999999999999;
                         if (!anim.destroyed && anim.stack.length > 0) {
                             anim.stack[anim.stack.length - 1].speed = speed2;
@@ -764,8 +764,8 @@ class DookuArena extends DynamicBiomeDisp {
         }
         getCdObject.cb = this.initFallingObject.bind(true);
         var noiseTex: h3d.mat.Texture = hxd.Res.perlinNoise.toTexture();
-        noiseTex.set_wrap(h3d.mat.Data.Wrap.Repeat);
-        noiseTex.set_filter(h3d.mat.Data.Filter.Nearest);
+        noiseTex.wrap = h3d.mat.Data.Wrap.Repeat;
+        noiseTex.filter = h3d.mat.Data.Filter.Nearest;
         for (p in this.fallingObject) {
             if (p.data.dissolve == true) {
                 var bmp: h2d.Bitmap = (cast p.p.children[0] : h2d.Bitmap);

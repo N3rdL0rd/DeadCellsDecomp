@@ -68,8 +68,8 @@ class StartAmazonTacticBossFight extends GameCinematic {
         servante.didIntroduce = true;
         servante.dir = servante.dirTo(hero);
         this.manager.inFightAmazon = 0;
-        servante.spr.get_anim().play("idle", null, null).loop(null);
-        servante.spr.get_anim().stopWithStateAnims();
+        servante.spr.anim.play("idle", null, null).loop(null);
+        servante.spr.anim.stopWithStateAnims();
         servante.hasGravity = false;
         servante.dir = 1;
         if (servante != null && servante.life > 0 && !servante.destroyed) {
@@ -155,7 +155,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
             750;
             if (this.servanteSurvival != null) {
-                this.servanteSurvival.spr.get_anim().play("atkA", null, null);
+                this.servanteSurvival.spr.anim.play("atkA", null, null);
             }
             pr.Game.ME.curLevel.viewport.track(servante, false);
             500;
@@ -194,7 +194,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 @:step {
                     var cdRecv: tool.Cooldown = servante.cd;
                     var cdFps: tool.Cooldown = servante.cd;
-                    cdRecv.setF("tickAmazonSwitch", (this.manager.get_currentTimeInBossRoom() + 0.3) * cdFps.baseFps, false);
+                    cdRecv.setF("tickAmazonSwitch", (this.manager.currentTimeInBossRoom + 0.3) * cdFps.baseFps, false);
                 };
                 servante.tpAwayFromHeroBool = false;
                 servante.cd.unset("deactivated");

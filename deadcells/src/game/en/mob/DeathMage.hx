@@ -42,9 +42,9 @@ class DeathMage extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/deathMage.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.deathMage0_n));
-        this.spr.get_anim().registerStateAnim("dodge", 12, null, () -> this.cd.has("blinking"));
-        this.spr.get_anim().registerStateAnim("stun", 11, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("dodge", 12, null, () -> this.cd.has("blinking"));
+        this.spr.anim.registerStateAnim("stun", 11, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -85,7 +85,7 @@ class DeathMage extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -123,7 +123,7 @@ class DeathMage extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap4: LevelMap;
         var arg0Cx: Int;
@@ -165,13 +165,13 @@ class DeathMage extends en.Mob {
         }
         return flag2 >= 0.01;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("*", "dodgeLoad", "idleDodgeLoad", null, null, null);
-        this.spr.get_anim().registerTransition("dodge", "*", "dodgeIdle", null, null, null);
-        this.spr.get_anim().registerTransition("*", "atkLoad", "idleAtkLoad", null, null, null);
-        this.spr.get_anim().registerTransition("atk", "*", "atkIdle", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransitions(["land"], ["idle", "walk"], "rise");
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("*", "dodgeLoad", "idleDodgeLoad", null, null, null);
+        this.spr.anim.registerTransition("dodge", "*", "dodgeIdle", null, null, null);
+        this.spr.anim.registerTransition("*", "atkLoad", "idleAtkLoad", null, null, null);
+        this.spr.anim.registerTransition("atk", "*", "atkIdle", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransitions(["land"], ["idle", "walk"], "rise");
         var lib2: SpriteLib = Assets.lib.get("atlas/deathMageBook.atlas");
         var hSprite: HSprite = lib2.h_get("idle", 0, 0.5, 0.5);
         this.book = hSprite;
@@ -219,7 +219,7 @@ class DeathMage extends en.Mob {
         atk.dynOnChargeStart = () -> {
         this.lookAt(this.aTarget);
         atk.playChargeSfx(null, null);
-        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+        this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         this.cd.setF("bookShaking", inf.charge * this.cd.baseFps, false);
         return;
     };
@@ -238,7 +238,7 @@ class DeathMage extends en.Mob {
         }
     };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         return;
     };
         atk.dynOnExecute = (e) -> {
@@ -268,7 +268,7 @@ class DeathMage extends en.Mob {
         var left3: Int;
         var pf3: Platform;
         var propsDistance2: Float;
-        this.spr.get_anim().play(inf3.chargeAnim, null, null).loop(null).setSpeed(cast(inf3.chargeAnimSpd, Float));
+        this.spr.anim.play(inf3.chargeAnim, null, null).loop(null).setSpeed(cast(inf3.chargeAnimSpd, Float));
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
             dir2 = this.dir;
@@ -277,14 +277,14 @@ class DeathMage extends en.Mob {
             dir2 = (aTarget2.getFootX() < xPx ? -1 : 1);
         }
         var bdir: Int = -dir2;
-        if (this.get_pf() == null) {
+        if (this.pf == null) {
             absDiff = 0.0;
         } else {
             var cellX: Float = this.cx + this.xr;
             if (bdir == -1) {
-                left = this.get_pf().left;
+                left = this.pf.left;
             } else {
-                pf = this.get_pf();
+                pf = this.pf;
                 left = pf.left + pf.wid - 1 + 1;
             }
             var diff: Float = cellX - left;
@@ -293,14 +293,14 @@ class DeathMage extends en.Mob {
         var propsRange: Float = cast(inf3.props.range, Int);
         var flag2: Bool;
         if (propsRange >= absDiff) {
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff2 = 0.0;
             } else {
                 cellX = this.cx + this.xr;
                 if (-bdir == -1) {
-                    left2 = this.get_pf().left;
+                    left2 = this.pf.left;
                 } else {
-                    pf2 = this.get_pf();
+                    pf2 = this.pf;
                     left2 = pf2.left + pf2.wid - 1 + 1;
                 }
                 var diff = cellX - left2;
@@ -314,14 +314,14 @@ class DeathMage extends en.Mob {
             bdir *= -1;
         }
         var cx2: Int = this.cx;
-        if (this.get_pf() == null) {
+        if (this.pf == null) {
             absDiff3 = 0.0;
         } else {
             var cellX: Float = this.cx + this.xr;
             if (bdir == -1) {
-                left3 = this.get_pf().left;
+                left3 = this.pf.left;
             } else {
-                pf3 = this.get_pf();
+                pf3 = this.pf;
                 left3 = pf3.left + pf3.wid - 1 + 1;
             }
             var diff: Float = cellX - left3;
@@ -343,7 +343,7 @@ class DeathMage extends en.Mob {
         return;
     };
         s.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf3.execAnim, null, null).loop(null).setSpeed(cast(inf3.execAnimSpd, Float));
+        this.spr.anim.play(inf3.execAnim, null, null).loop(null).setSpeed(cast(inf3.execAnimSpd, Float));
         s.playReleaseSfx(null, null);
         return;
     };
@@ -360,12 +360,12 @@ class DeathMage extends en.Mob {
         s2.setTimers(inf2.charge, inf2.coolDown, inf2.lockAiAfter);
         s2.useSoundsFromMob(inf2);
         s2.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
+        this.spr.anim.play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
         s2.playChargeSfx(null, null);
         return;
     };
         s2.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
+        this.spr.anim.play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
         s2.playReleaseSfx(null, null);
         return;
     };
@@ -392,14 +392,14 @@ class DeathMage extends en.Mob {
                     var signDx = (dx > 0.0 ? 1 : -1);
                     var absDiff: Float;
                     var value10 = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
-                    if (this.get_pf() == null) {
+                    if (this.pf == null) {
                         absDiff = 0.0;
                     } else {
                         var cellX = this.cx + this.xr;
                         if (signDx == -1) {
-                            left4 = this.get_pf().left;
+                            left4 = this.pf.left;
                         } else {
-                            pf = this.get_pf();
+                            pf = this.pf;
                             left4 = pf.left + pf.wid - 1 + 1;
                         }
                         var diff = cellX - left4;
@@ -455,14 +455,14 @@ class DeathMage extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         if (!anim.destroyed && anim.stack.length > 0) {
             if (anim.stack[0].group == "cast" && !super.aiLocked()) {
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
             }
         }
         if (!this.cd.hasSetS("orbFx", 0.1, false)) {
-            this._level.fx.shooterOrb(this.get_shootX(), this.get_shootY(), 7819992);
+            this._level.fx.shooterOrb(this.shootX, this.shootY, 7819992);
         }
         if (this.cd.has("blinking")) {
             this.spr.alpha = 0.5;
@@ -648,7 +648,7 @@ class DeathMage extends en.Mob {
                 super.cancelVelocities();
                 super.lockAiS(this.blinkInfos.lockAiAfter);
                 this.cd.unset("blinking");
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
             }
         }
     }

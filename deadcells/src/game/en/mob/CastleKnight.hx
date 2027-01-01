@@ -31,7 +31,7 @@ class CastleKnight extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/basher.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.basher_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -79,8 +79,8 @@ class CastleKnight extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("atkTornado", 9, null, () -> this.isSpinning());
-        this.spr.get_anim().registerStateAnim("land", 3, null, function(): Bool {
+        this.spr.anim.registerStateAnim("atkTornado", 9, null, () -> this.isSpinning());
+        this.spr.anim.registerStateAnim("land", 3, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -125,16 +125,16 @@ class CastleKnight extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "walk", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "atkLoad", "idleAtkLoad ", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "walk", "rise", null, null, null);
+        this.spr.anim.registerTransition("idle", "atkLoad", "idleAtkLoad ", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public function isSpinning(): Bool {
@@ -202,7 +202,7 @@ class CastleKnight extends en.Mob {
             }
             this.hitArea.heiPx = cast(max, Float) * 24.0;
             this.hitArea.setRelativePos(this, 0.0, -(this.hitArea.heiPx - this.hei) * 0.5);
-            this.spr.get_anim().play("atkTornadoLoad", null, null).loop(null);
+            this.spr.anim.play("atkTornadoLoad", null, null).loop(null);
             atk.playChargeSfx(null, null);
             this.lookAt(this.aTarget);
             this._level.fx.chargeCkSpin(this, inf.charge);
@@ -210,7 +210,7 @@ class CastleKnight extends en.Mob {
         };
             atk.dynOnCharging = function(r): Void { this._level.fx.chargePunchGolem(this.__uid, this.getFootX(), this.getCenterY(), 200.0, r, 16777215); };
             atk.dynOnExecute = function(r: Float): Void {
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
                 this.cd.setF("spinning", (cast(inf.props.duration, Float) + 0.01) * this.cd.baseFps, false);
                 this.setAffectS(6, this.cd.getF("spinning") / this.cd.baseFps);
                 this.lockAiS(this.cd.getF("spinning") / this.cd.baseFps + 0.2);
@@ -224,12 +224,12 @@ class CastleKnight extends en.Mob {
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
             atk.addFrontCircle(inf2.radius, false, null);
             atk.dynOnChargeStart = () -> {
-            this.spr.get_anim().play("atkLoad", null, null).loop(null);
+            this.spr.anim.play("atkLoad", null, null).loop(null);
             atk.playChargeSfx(null, null);
             return;
         };
             atk.dynOnAttackAnim = () -> {
-            this.spr.get_anim().play("atk", null, null);
+            this.spr.anim.play("atk", null, null);
             atk.playReleaseSfx(null, null);
             this._level.fx.playEnmAnim("basherFxAtk/basherFxAtk", this.getFootX(), this.getFootY(), this.dir, 1.0, atk.getCastSpeed(), null);
             return;

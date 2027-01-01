@@ -40,16 +40,16 @@ class BleedAxeWeapon extends tool.Weapon {
                 var eCellX: Float = e.cx + e.xr;
                 var scaleHeroValueToTier: Float = b.getCenterY();
                 fx2.bloodHitFree(eCellX * 24.0, scaleHeroValueToTier, b.dir);
-                e.bump(b.dir * cast(this.get_curSkillInf().props.bump, Float), 0.0, null);
-                e.setAffectS(8, cast(this.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(23, 1, 5, null));
+                e.bump(b.dir * cast(this.curSkillInf.props.bump, Float), 0.0, null);
+                e.setAffectS(8, cast(this.curSkillInf.props.duration, Float) * e.getDiminishingFactor(23, 1, 5, null));
                 var propsDuration: Float = cast(inf.props.duration, Float);
                 scaleHeroValueToTier = Const.scaleHeroValueToTier(inf.props.dps, this.owner.getRelevantTierFor(this.item));
                 scaleHeroValueToTier *= 1.0 + this.item.getDamageBonus();
                 e.setAffectS(89, propsDuration, scaleHeroValueToTier, null);
             }
         };
-        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, b.getTailColor());
-        FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(c, Int), 48.0, 0.8, null, null);
+        this.owner._level.fx.shoot(super.get_shootX(), this.shootY, ang, b.getTailColor());
+        FlashLight.create(this.owner._level, super.get_shootX(), this.shootY, cast(c, Int), 48.0, 0.8, null, null);
         return false;
     }
 }

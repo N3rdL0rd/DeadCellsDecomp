@@ -27,7 +27,7 @@ class FlyingSwordJealousCat extends GameCinematic {
             end("targetReached");
             sword.lockAiS(99999.0);
             500;
-            this.hero.spr.get_anim().play("what", null, null).stopOnLastFrame();
+            this.hero.spr.anim.play("what", null, null).stopOnLastFrame();
             this.hero.lookAt(cat);
             1000;
             this.catCharge();
@@ -48,14 +48,14 @@ class FlyingSwordJealousCat extends GameCinematic {
                 if (arg0Hero.life > 0 && !arg0Hero.destroyed) {
                     var n: Int = (value3 > 0.0 ? 1 : -1);
                     var value4: Float = 0.5 + (arg0Hero.dx + arg0Hero.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
-                    if (arg0Hero.get_pf() == null) {
+                    if (arg0Hero.pf == null) {
                         absDiff = 0.0;
                     } else {
                         arg0HeroCellX = arg0Hero.cx + arg0Hero.xr;
                         if (n == -1) {
-                            left = arg0Hero.get_pf().left;
+                            left = arg0Hero.pf.left;
                         } else {
-                            pf = arg0Hero.get_pf();
+                            pf = arg0Hero.pf;
                             left = pf.left + pf.wid - 1 + 1;
                         }
                         var diff: Float = arg0HeroCellX - left;
@@ -67,16 +67,16 @@ class FlyingSwordJealousCat extends GameCinematic {
                 }
             };
             1500;
-            this.hero.spr.get_anim().stopWithStateAnims();
+            this.hero.spr.anim.stopWithStateAnims();
             this.heroWalkUntil(this.hero, cat.getFootX() - this.hero.dir * 0.8 * 24.0, this.hero.dir, (null : (Void -> Void)));
             end("walk");
             300;
-            this.hero.spr.get_anim().play("Petting", null, null).loop(null);
-            cat.spr.get_anim().play("Petting", null, null).loop(null);
+            this.hero.spr.anim.play("Petting", null, null).loop(null);
+            cat.spr.anim.play("Petting", null, null).loop(null);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_cat_pet, null, null, null);
             3000;
-            this.hero.spr.get_anim().stopWithStateAnims();
-            cat.spr.get_anim().stopWithStateAnims();
+            this.hero.spr.anim.stopWithStateAnims();
+            cat.spr.anim.stopWithStateAnims();
             this.closeAllSays();
             Achievements.setAchievement(EAchievement.FEAT_FLYINGSWORD_JEALOUSY);
             this.destroyed = true;
@@ -84,18 +84,18 @@ class FlyingSwordJealousCat extends GameCinematic {
     }
 
     public function catTp(): Void {
-        if (this.hero.get_pf() != this.cat.get_pf()) {
+        if (this.hero.pf != this.cat.pf) {
             this.cat.tpTo(this.hero);
         }
     }
 
     public function catCharge(): Void {
-        this.cat.spr.get_anim().play("LoadAtkA", null, null).loop(null);
+        this.cat.spr.anim.play("LoadAtkA", null, null).loop(null);
         this.cat.randomClawSkill.playChargeSfx(null, null);
     }
 
     public function catAttack(): Void {
-        this.cat.spr.get_anim().play("AtkA", null, null);
+        this.cat.spr.anim.play("AtkA", null, null);
         var speed: Null<Float> = null;
         pr.Game.ME.curLevel.fx.playWeaponFx(this.cat, "fxCatAtkA", speed, null, null, null);
         this.cat.randomClawSkill.playReleaseSfx(null, null);

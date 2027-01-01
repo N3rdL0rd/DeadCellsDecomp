@@ -28,7 +28,7 @@ class DookuBFireBall extends en.Bullet {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku), "dookuMiniFireBall", 0.5, 0.5, null, true, null, null);
-        this.spr.get_anim().play("dookuMiniFireBall", null, null).loop(null);
+        this.spr.anim.play("dookuMiniFireBall", null, null).loop(null);
         this.btween = this.tw.createMs(this.tweenVal, 0.6>1.0, 70.0);
         super.disableOutline();
     }

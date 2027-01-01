@@ -23,7 +23,7 @@ class MeetScribe extends GameCinematic {
             end;
             this.closeAllSays();
             150;
-            hero.spr.get_anim().play("me", null, null);
+            hero.spr.anim.play("me", null, null);
             1000;
             scr.say(Lang.t.get("Oui. Je connais TOUS vos petits secrets.", null), null, null, null);
             end;
@@ -34,7 +34,7 @@ class MeetScribe extends GameCinematic {
             scr.say(Lang.t.get("Vous tuez des trucs, je note.", null), null, null, null);
             end;
             this.closeAllSays();
-            hero.spr.get_anim().play("yes", null, null);
+            hero.spr.anim.play("yes", null, null);
             1200;
             this.onComplete();
             this.destroyed = true;
@@ -45,7 +45,7 @@ class MeetScribe extends GameCinematic {
     public function onComplete(): Void {
         this.bars = 0.0;
         pr.Game.ME.user.story.incNpcProgress(this.scr.npcId);
-        pr.Game.ME.hero.spr.get_anim().stopWithStateAnims();
+        pr.Game.ME.hero.spr.anim.stopWithStateAnims();
         super.closeAllSays();
         pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
         new StatsPanel();

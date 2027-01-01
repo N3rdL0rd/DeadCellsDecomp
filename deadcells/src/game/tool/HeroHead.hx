@@ -61,6 +61,7 @@ class HeroHead implements hxbit.Serializable {
         this.eyeDir = 0.0;
     }
 
+    public var headMode(get, never): tool.HeadMode;
     public function get_headMode(): tool.HeadMode {
         if (this.cineHeadMode != null) {
             return this.cineHeadMode;
@@ -352,7 +353,7 @@ class HeroHead implements hxbit.Serializable {
         return true;
         };
             case 2: function(): Bool {
-        var headMode: tool.HeadMode = this.get_headMode();
+        var headMode: tool.HeadMode = this.headMode;
         switch (headMode) {
             case Fire(_, _):
                 return true;
@@ -361,7 +362,7 @@ class HeroHead implements hxbit.Serializable {
         return false;
         };
             case 3: function(): Bool {
-        var headMode: tool.HeadMode = this.get_headMode();
+        var headMode: tool.HeadMode = this.headMode;
         switch (headMode) {
             case Electric(_, _):
                 return true;
@@ -493,7 +494,7 @@ class HeroHead implements hxbit.Serializable {
                     this.customBackSpr = hSprite3;
                     spr = this.customBackSpr;
                     this.customBackInf = props;
-                    this.customBackSpr.set_visible(false);
+                    this.customBackSpr.visible = false;
                     this.alwaysShowBack = props.alwaysShow;
             }
             if (colorDark != null || colorLight != null) {
@@ -524,9 +525,9 @@ class HeroHead implements hxbit.Serializable {
                 var rtIterator18692Index: Int = 0;
                 while (rtIterator18692Index < rtIterator18692Rows.length) {
                     var state = rtIterator18692Rows[rtIterator18692Index++];
-                    spr.get_anim().registerStateAnim(state.animId, getStateAnimPrio(anim.mode.toInt(), state.state.toInt()), state.animSpd, getStateAnimCond(anim.mode.toInt(), state.state.toInt()));
+                    spr.anim.registerStateAnim(state.animId, getStateAnimPrio(anim.mode.toInt(), state.state.toInt()), state.animSpd, getStateAnimCond(anim.mode.toInt(), state.state.toInt()));
                     if (state.state == Data.CustomHead_properties_anims_states_state.Idle) {
-                        spr.get_anim().play(state.animId, null, null).loop(null).onEnd(spr.get_anim().stopWithStateAnims);
+                        spr.anim.play(state.animId, null, null).loop(null).onEnd(spr.anim.stopWithStateAnims);
                         this.isPlayingInitialAnim = true;
                     }
                 }
@@ -534,7 +535,7 @@ class HeroHead implements hxbit.Serializable {
                 var rtIterator19245Index: Int = 0;
                 while (rtIterator19245Index < rtIterator19245Rows.length) {
                     var trans = rtIterator19245Rows[rtIterator19245Index++];
-                    spr.get_anim().registerTransition(trans.from, trans.to, trans.animId, trans.animSpd, null, null);
+                    spr.anim.registerTransition(trans.from, trans.to, trans.animId, trans.animSpd, null, null);
                 }
             }
             this.headParts.push(spr);
@@ -674,10 +675,10 @@ class HeroHead implements hxbit.Serializable {
 
     public function updateHeadFx(ftime: Float): Void {
         var headNormalSb2: HSpriteBatch = this.headNormalSb;
-        var posX: Float = ((this.forcedPos != null ? this.forcedPos.x : this.hero.get_headX()));
+        var posX: Float = ((this.forcedPos != null ? this.forcedPos.x : this.hero.headX));
         headNormalSb2.x = posX;
         var headNormalSb3: HSpriteBatch = this.headNormalSb;
-        var moved: Float = ((this.forcedPos != null ? this.forcedPos.y : this.hero.get_headY() - 3.0));
+        var moved: Float = ((this.forcedPos != null ? this.forcedPos.y : this.hero.headY - 3.0));
         var posY: Float = moved;
         headNormalSb3.y = posY;
         var headAddSb: HSpriteBatch = this.headAddSb;
@@ -729,7 +730,7 @@ class HeroHead implements hxbit.Serializable {
             customHeadSpr4.scaleX = headSign * this.customHeadInf.scale;
             var customHeadSpr5: HSprite = this.customHeadSpr;
             customHeadSpr5.scaleY = this.customHeadInf.scale;
-            this.customHeadSpr.set_visible(this.hero.visible && this.heroHasHead && (this.get_headMode() != tool.HeadMode.None || this.alwaysShowHead));
+            this.customHeadSpr.visible = this.hero.visible && this.heroHasHead && (this.headMode != tool.HeadMode.None || this.alwaysShowHead);
             this.customHeadSpr.alpha = this.hero.sprAlpha;
             if (this.forcedPos == null) {
                 this.customHeadSpr.blendMode = ((this.hero.spr.blendMode == h2d.BlendMode.Add ? h2d.BlendMode.Add : h2d.BlendMode.Alpha));
@@ -750,14 +751,14 @@ class HeroHead implements hxbit.Serializable {
                 }
                 eye5.rotation = 1.57 + value3;
             }
-            this.eye.set_visible(this.hero.visible && this.heroHasHead && (this.get_headMode() != tool.HeadMode.None && this.get_headMode() != tool.HeadMode.NormalNoEye || this.alwaysShowEye));
+            this.eye.visible = this.hero.visible && this.heroHasHead && (this.headMode != tool.HeadMode.None && this.headMode != tool.HeadMode.NormalNoEye || this.alwaysShowEye);
             var eye6: HSprite = this.eye;
             var scaleX: Float = (this.customHead ? ((this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1))) * this.customEyeInf.scale : 1.0);
             eye6.scaleX = scaleX;
             var eye7: HSprite = this.eye;
             eye7.scaleY = ((this.customHead ? this.customEyeInf.scale : 1.0));
             if (!this.customHead) {
-                var anim: AnimManager = this.hero.spr.get_anim();
+                var anim: AnimManager = this.hero.spr.anim;
                 if (!anim.destroyed && anim.stack.length > 0) {
                     if (anim.stack[0].group == "no") {
                         var eye8: HSprite = this.eye;
@@ -765,9 +766,9 @@ class HeroHead implements hxbit.Serializable {
                         eye8.x = eyeX;
                     }
                 }
-                var anim2: AnimManager = this.hero.spr.get_anim();
+                var anim2: AnimManager = this.hero.spr.anim;
                 if ((!anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "yes") || {
-                    var anim4: AnimManager = this.hero.spr.get_anim();
+                    var anim4: AnimManager = this.hero.spr.anim;
                     !anim4.destroyed && anim4.stack.length > 0 && anim4.stack[0].group == "ohYes";
                 }) {
                     var eye9: HSprite = this.eye;
@@ -777,7 +778,7 @@ class HeroHead implements hxbit.Serializable {
                     var y10: Float = eye10.y + Math.sin(ftime * 0.35) * 2.0;
                     eye10.y = y10;
                 }
-                var anim3: AnimManager = this.hero.spr.get_anim();
+                var anim3: AnimManager = this.hero.spr.anim;
                 if (!anim3.destroyed && anim3.stack.length > 0) {
                     if (anim3.stack[0].group == "carryItem") {
                         var eye11: HSprite = this.eye;
@@ -811,13 +812,13 @@ class HeroHead implements hxbit.Serializable {
                 customBackSpr5.scaleY = this.customBackInf.scale;
                 this.customBackSpr.alpha = this.customHeadSpr.alpha;
                 this.customBackSpr.blendMode = this.customHeadSpr.blendMode;
-                this.customBackSpr.set_visible(this.hero.visible && this.heroHasHead && (this.get_headMode() != tool.HeadMode.None || this.alwaysShowBack));
-                this.customHeadSpr.set_visible(this.customHeadInf.showBack);
+                this.customBackSpr.visible = this.hero.visible && this.heroHasHead && (this.headMode != tool.HeadMode.None || this.alwaysShowBack);
+                this.customHeadSpr.visible = this.customHeadInf.showBack;
                 if (this.eye != null) {
-                    this.eye.set_visible(this.customEyeInf.showBack);
+                    this.eye.visible = this.customEyeInf.showBack;
                 }
             } else {
-                this.customBackSpr.set_visible(this.customBackInf.showBack);
+                this.customBackSpr.visible = this.customBackInf.showBack;
             }
         }
         if (this.lastHeadBehind != Assets.checkBackFrames(this.hero.spr, 3)) {
@@ -830,13 +831,13 @@ class HeroHead implements hxbit.Serializable {
                 }
             }
         }
-        if (this.get_headMode() == tool.HeadMode.None || !this.heroHasHead) {
+        if (this.headMode == tool.HeadMode.None || !this.heroHasHead) {
             return;
         }
         var c1: Int;
         var c0: Int;
         if (!this.cd.hasSetS("headFxTick", 0.04, false)) {
-            switch (this.get_headMode()) {
+            switch (this.headMode) {
                 case None:
                 case Normal, NormalNoEye:
                 this.mainNormalFx();
@@ -854,7 +855,7 @@ class HeroHead implements hxbit.Serializable {
         if (!this.cd.hasSetS("headTailFx", 0.02, false)) {
             var heroLastHeadPos: tool.FPoint = this.hero.lastHeadPos;
             if (heroLastHeadPos.x != 0.0 || heroLastHeadPos.y != 0.0) {
-                switch (this.get_headMode()) {
+                switch (this.headMode) {
                     case None:
                     case Normal, EyeOnly:
                         this.tailEyeFx(0);
@@ -902,8 +903,8 @@ class HeroHead implements hxbit.Serializable {
 
     public function setHeadBackward(ftime: Float): Void {
         if (this.customBackSpr != null) {
-            this.customBackSpr.set_visible(true);
-            this.customHeadSpr.set_visible(false);
+            this.customBackSpr.visible = true;
+            this.customHeadSpr.visible = false;
             this.level.scroller.under(this.customBackSpr);
         } else {
             this.level.scroller.under(this.customHeadSpr);
@@ -947,8 +948,8 @@ class HeroHead implements hxbit.Serializable {
             if (flag && this.isPlayingInitialAnim == true) {
                 this.isPlayingInitialAnim = false;
                 for (headPart in this.headParts) {
-                    if (headPart != null && headPart.get_anim() != null) {
-                        headPart.get_anim().stopWithStateAnims();
+                    if (headPart != null && headPart.anim != null) {
+                        headPart.anim.stopWithStateAnims();
                     }
                 }
             }
@@ -956,7 +957,7 @@ class HeroHead implements hxbit.Serializable {
     }
 
     public function eyeShine(c: Int): Void {
-        if (this.get_headMode() == tool.HeadMode.None) {
+        if (this.headMode == tool.HeadMode.None) {
             return;
         }
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
@@ -1006,7 +1007,7 @@ class HeroHead implements hxbit.Serializable {
         p.ds = 0.5;
         p.dsFrict = 0.8;
         p.scaleMul = 0.9;
-        p.set_lifeS(1.0);
+        p.lifeS = 1.0;
         p = heroHead.pool.alloc(heroHead.headAddSb, fxSmallStar, heroHead.eye.x - heroHead.headAddSb.x, heroHead.eye.y - heroHead.headAddSb.y, (null:AllocPos), null);
         p.colorize(color);
         p.scaleX = p.scaleY = 0.3;
@@ -1014,7 +1015,7 @@ class HeroHead implements hxbit.Serializable {
         p.ds = 0.4;
         p.dsFrict = 0.8;
         p.scaleMul = 0.9;
-        p.set_lifeS(1.0);
+        p.lifeS = 1.0;
     }
 
     public function _headPartUpdate(p: HParticle): Void {
@@ -1154,7 +1155,7 @@ class HeroHead implements hxbit.Serializable {
             return;
         }
         if (!this.cd.hasSetS("headFlash", 0.2, false)) {
-            FlashLight.create(this.level, this.hero.get_headX(), this.hero.get_headY(), c1, 72.0, 0.3, 0.2 + Math.random() * 0.14999999999999997, null);
+            FlashLight.create(this.level, this.hero.headX, this.hero.headY, c1, 72.0, 0.3, 0.2 + Math.random() * 0.14999999999999997, null);
         }
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
         var sqrt: ((Float) -> Float) = Math.sqrt;
@@ -1207,7 +1208,7 @@ class HeroHead implements hxbit.Serializable {
         p.frictX = p.frictY = 0.9;
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
-        p.set_lifeS(rnd(0.5, 1.0));
+        p.lifeS = rnd(0.5, 1.0);
         p = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, ((heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1))) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : AllocPos), null);
         p.colorize(c0);
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
@@ -1219,7 +1220,7 @@ class HeroHead implements hxbit.Serializable {
         p.frictX = p.frictY = 0.9;
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
-        p.set_lifeS(rnd(0.5, 1.0));
+        p.lifeS = rnd(0.5, 1.0);
         p = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, ((heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1))) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : AllocPos), null);
         p.colorize(c0);
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
@@ -1231,7 +1232,7 @@ class HeroHead implements hxbit.Serializable {
         p.frictX = p.frictY = 0.9;
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
-        p.set_lifeS(rnd(0.5, 1.0));
+        p.lifeS = rnd(0.5, 1.0);
         p = heroHead.pool.alloc(heroHead.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : AllocPos), null);
         p.colorize(c1);
         p.setFadeS(rnd(0.5, 0.7), 0.1, 0.5);
@@ -1246,7 +1247,7 @@ class HeroHead implements hxbit.Serializable {
         p.rotation = -1.57 + rnd(0.0, 0.05, true);
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.92;
-        p.set_lifeS(rnd(0.4, 0.6));
+        p.lifeS = rnd(0.4, 0.6);
         p.onUpdate = heroHead._headPartUpdate;
         p = heroHead.pool.alloc(heroHead.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : AllocPos), null);
         p.colorize(c1);
@@ -1262,7 +1263,7 @@ class HeroHead implements hxbit.Serializable {
         p.rotation = -1.57 + rnd(0.0, 0.05, true);
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.92;
-        p.set_lifeS(rnd(0.4, 0.6));
+        p.lifeS = rnd(0.4, 0.6);
         p.onUpdate = heroHead._headPartUpdate;
     }
 
@@ -1304,7 +1305,7 @@ class HeroHead implements hxbit.Serializable {
             return;
         }
         if (!this.cd.hasSetS("headFlash", 0.2, false)) {
-            FlashLight.create(this.level, this.hero.get_headX(), this.hero.get_headY(), c1, 72.0, 0.3, 0.2 + Math.random() * 0.14999999999999997, null);
+            FlashLight.create(this.level, this.hero.headX, this.hero.headY, c1, 72.0, 0.3, 0.2 + Math.random() * 0.14999999999999997, null);
         }
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
         var sqrt: ((Float) -> Float) = Math.sqrt;
@@ -1357,7 +1358,7 @@ class HeroHead implements hxbit.Serializable {
         p.frictX = p.frictY = 0.9;
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
-        p.set_lifeS(rnd(0.5, 1.0));
+        p.lifeS = rnd(0.5, 1.0);
         p = heroHead.pool.alloc(heroHead.headAddSb, fxLightning, rnd(0.0, 1.0, true), -rnd(0.0, 2.0), (null : AllocPos), null);
         p.colorize(c1);
         p.setFadeS(rnd(0.3, 0.5), 0.1, 0.5);
@@ -1372,7 +1373,7 @@ class HeroHead implements hxbit.Serializable {
         p.rotation = -1.57 + rnd(0.0, 0.1, true);
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.92;
-        p.set_lifeS(rnd(0.4, 0.6));
+        p.lifeS = rnd(0.4, 0.6);
         p.onUpdate = this._headPartUpdate;
         p = heroHead.pool.alloc(heroHead.headAddSb, fxLightning, rnd(0.0, 1.0, true), -rnd(0.0, 2.0), (null : AllocPos), null);
         p.colorize(c1);
@@ -1388,7 +1389,7 @@ class HeroHead implements hxbit.Serializable {
         p.rotation = -1.57 + rnd(0.0, 0.1, true);
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.92;
-        p.set_lifeS(rnd(0.4, 0.6));
+        p.lifeS = rnd(0.4, 0.6);
         p.onUpdate = this._headPartUpdate;
     }
 
@@ -1540,7 +1541,7 @@ class HeroHead implements hxbit.Serializable {
                 p.scaleX = 1.8 * d / p.t.width;
                 p.scaleY = 1.0;
                 p.scaleYMul = 0.75;
-                p.set_lifeS(0.0);
+                p.lifeS = 0.0;
             }
         }
         wrap = MLib.fwrap;
@@ -1609,7 +1610,7 @@ class HeroHead implements hxbit.Serializable {
             p.scaleX = 1.5 * d / p.t.width;
             p.scaleY = 1.5;
             p.scaleYMul = 0.95;
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
         }
         var n: Int = 1 + ceil(d * 0.1);
         for (i in 0...n) {
@@ -1628,7 +1629,7 @@ class HeroHead implements hxbit.Serializable {
             p.frictX = p.frictY = 0.97;
             p.rotation = rnd(0.0, 6.28);
             p.scaleMul = 0.98;
-            p.set_lifeS(rnd(0.01, 0.05));
+            p.lifeS = rnd(0.01, 0.05);
         }
     }
 
@@ -1735,7 +1736,7 @@ class HeroHead implements hxbit.Serializable {
             p.scaleX = 1.5 * d / p.t.width;
             p.scaleY = 1.5;
             p.scaleYMul = 0.95;
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
         }
         var n: Int = 1 + ceil(d * 0.1);
         for (i in 0...n) {
@@ -1755,7 +1756,7 @@ class HeroHead implements hxbit.Serializable {
             p.frictX = p.frictY = 0.97;
             p.rotation = rnd(0.0, 6.28);
             p.scaleMul = 0.98;
-            p.set_lifeS(rnd(0.01, 0.05));
+            p.lifeS = rnd(0.01, 0.05);
         }
     }
 }

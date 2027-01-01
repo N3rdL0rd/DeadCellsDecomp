@@ -61,9 +61,9 @@ class GiantDeath4 extends GameCinematic {
             Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
             pr.Game.ME.curLevel.fx.flashMask(16777215, 0.5, 0.2);
             this.boss.spr.set(null, "sadBroken", 0, false);
-            this.boss.moveTo(this.boss.get_idleX(), groundY - 144.0, 0.5, null);
-            this.boss.leftHand.moveTo(this.boss.leftHand.get_idleX() - 48.0, groundY, 0.25, null);
-            this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, groundY, 0.25, null);
+            this.boss.moveTo(this.boss.idleX, groundY - 144.0, 0.5, null);
+            this.boss.leftHand.moveTo(this.boss.leftHand.idleX - 48.0, groundY, 0.25, null);
+            this.boss.rightHand.moveTo(this.boss.rightHand.idleX + 48.0, groundY, 0.25, null);
             this.boss.leftHand.forceClosed = true;
             this.boss.rightHand.forceClosed = true;
             this.boss.leftHand.collisionMode = CollisionMode.None;
@@ -80,7 +80,7 @@ class GiantDeath4 extends GameCinematic {
             this.trackHeroLanding();
             end("heroLanded");
             500;
-            pr.Game.ME.curLevel.viewport.goTo(heroTarget + (this.boss.getFootX() - heroTarget) * 0.5, this.boss.get_headY() + (hero.get_headY() - this.boss.get_headY()) * 0.66, null);
+            pr.Game.ME.curLevel.viewport.goTo(heroTarget + (this.boss.getFootX() - heroTarget) * 0.5, this.boss.headY + (hero.headY - this.boss.headY) * 0.66, null);
             this.heroWalkUntil(hero, heroTarget, 1, () -> this.cm.signal(null));
             end;
             200;
@@ -113,13 +113,13 @@ class GiantDeath4 extends GameCinematic {
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_kof, null, null, null);
             300;
             this.boss.spr.set(null, "sadBroken", 0, false);
-            hero.spr.get_anim().play("what", null, null);
+            hero.spr.anim.play("what", null, null);
             800;
             this.boss.say(Lang.t._("Tenez, ceci pourrait vous servir plus qu'à moi finalement..."), null, null, null);
             end;
             this.boss.closeSay();
             100;
-            this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, groundY + 144.0, 0.5, null);
+            this.boss.rightHand.moveTo(this.boss.rightHand.idleX + 48.0, groundY + 144.0, 0.5, null);
             1000;
             @:step {
                 var bossCell: en.loot.BossCell = new en.loot.BossCell(pr.Game.ME.curLevel, this.boss.rightHand.cx, Std.int(groundY / 24.0) + 2, "BossRune5");
@@ -127,17 +127,17 @@ class GiantDeath4 extends GameCinematic {
                 this.bossCell = bossCell;
             };
             this.bossCell.disableAllPhysics();
-            this.boss.rightHand.spr.get_anim().play("handReward", null, null).loop(null);
+            this.boss.rightHand.spr.anim.play("handReward", null, null).loop(null);
             this.boss.rightHand.spr.setCenterRatio(0.85, 0.5);
-            this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, groundY, 0.5, null);
+            this.boss.rightHand.moveTo(this.boss.rightHand.idleX + 48.0, groundY, 0.5, null);
             1000;
-            this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() - 48.0, groundY, 0.5, null);
+            this.boss.rightHand.moveTo(this.boss.rightHand.idleX - 48.0, groundY, 0.5, null);
             1000;
             this.boss.say(Lang.t._("Faites un voeux..."), null, null, null);
             end;
             this.boss.closeSay();
             100;
-            hero.spr.get_anim().play("think", null, null);
+            hero.spr.anim.play("think", null, null);
             1900;
             @:step {
                 var bossSpr: HSprite = this.boss.spr;
@@ -148,9 +148,9 @@ class GiantDeath4 extends GameCinematic {
             this.boss.say(Lang.t._("Je plaisante... Décidemment vous êtes vraiment..."), null, null, null);
             100;
             this.releaseBossCell();
-            this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, groundY, 0.5, null);
+            this.boss.rightHand.moveTo(this.boss.rightHand.idleX + 48.0, groundY, 0.5, null);
             300;
-            this.boss.rightHand.spr.get_anim().play("rightHandClosed", null, null).loop(null);
+            this.boss.rightHand.spr.anim.play("rightHandClosed", null, null).loop(null);
             this.boss.rightHand.spr.setCenterRatio(0.5, 0.5);
             end;
             this.boss.closeSay();

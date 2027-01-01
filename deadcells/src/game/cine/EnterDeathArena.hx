@@ -22,13 +22,13 @@ class EnterDeathArena extends GameCinematic {
             deathChain.setPosPixel(hero.getFootX(), hero.getCenterY() + 12.0);
             deathChain.chain.tense();
             deathChain.chain.straighten();
-            hero.spr.get_anim().play("Choke", null, null).loop(null);
+            hero.spr.anim.play("Choke", null, null).loop(null);
             200;
             diveSkill.prepare();
             1100;
             deathChain.active = false;
             deathChain.chainGrabSprite.remove();
-            hero.spr.get_anim().stopWithStateAnims();
+            hero.spr.anim.stopWithStateAnims();
             this.tw.createMs(deathChain.dy, 0.5>0.5, 500.0);
             300;
             deathChain.destroy();

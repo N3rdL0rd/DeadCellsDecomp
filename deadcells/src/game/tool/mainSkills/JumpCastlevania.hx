@@ -133,13 +133,13 @@ class JumpCastlevania extends tool.mainSkills.Jump {
             var flag: Bool = this.hero.isOnGround();
             var flag2: Bool;
             if (flag) {
-                var anim: AnimManager = this.hero.spr.get_anim();
+                var anim: AnimManager = this.hero.spr.anim;
                 flag2 = !anim.destroyed && anim.stack.length > 0 && anim.stack[0].group == "richterMode_backflip";
             } else {
                 flag2 = false;
             }
             if (flag2) {
-                this.hero.spr.get_anim().play("richterMode_backflip_end", null, null);
+                this.hero.spr.anim.play("richterMode_backflip_end", null, null);
                 this.hero.cd.setF("moveLock", 0.2 * this.hero.cd.baseFps, false);
             }
         }

@@ -30,30 +30,30 @@ class SpikedSatyr extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/satyrSpike.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.satyrSpike_n));
-        this.spr.get_anim().registerStateAnim("roll", 12, null, () -> this.cd.has("rolling"));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("roll", 12, null, () -> this.cd.has("rolling"));
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (!this.isOnGround()) {
             return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.has("crouching"));
-        this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("stun", 9, null, () -> this.cd.has("crouching"));
+        this.spr.anim.registerStateAnim("land", 8, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 4, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("defend", 2, null, () -> this.cd.has("defending") && this.delayedVolte == null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerStateAnim("walk", 4, null, this.isWalking);
+        this.spr.anim.registerStateAnim("defend", 2, null, () -> this.cd.has("defending") && this.delayedVolte == null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
         {
-            this.spr.get_anim().registerTransitions(["land"], ["idle"], "rise");
+            this.spr.anim.registerTransitions(["land"], ["idle"], "rise");
         }
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "chill", "idleChill", null, null, null);
-        this.spr.get_anim().registerTransition("defend", "idle", "defendIdle", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "chill", "idleChill", null, null, null);
+        this.spr.anim.registerTransition("defend", "idle", "defendIdle", null, null, null);
         var hSprite: HSprite = Assets.fx.h_get("fxSpin", 0, 0.5, 0.5);
         this.spin = hSprite;
         this._level.scroller.addChildAt(this.spin, Const.DP_ROOM_MAIN_FX);
@@ -66,7 +66,7 @@ class SpikedSatyr extends en.Mob {
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public function turnBackAt(e: Entity): Void {
@@ -137,18 +137,18 @@ class SpikedSatyr extends en.Mob {
         atk.canUse = function(): Bool {
         var pf: Platform;
         var tooFar: Bool;
-        if (!this.cd.has("defending") && this.get_pf() != null) {
+        if (!this.cd.has("defending") && this.pf != null) {
             var arg0Dir: Int = this.dir;
             var absDiff: Float;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 var left: Int;
                 if (arg0Dir == -1) {
-                    left = this.get_pf().left;
+                    left = this.pf.left;
                 } else {
-                    pf = this.get_pf();
+                    pf = this.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = cellX - left;
@@ -158,18 +158,18 @@ class SpikedSatyr extends en.Mob {
         } else {
             tooFar = false;
         }
-        return tooFar && this.get_mvWalk().curJump == null;
+        return tooFar && this.mvWalk.curJump == null;
     };
         atk.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16711680); };
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoad", null, null).loop(null);
+        this.spr.anim.play("atkLoad", null, null).loop(null);
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnChargeComplete = function(): Void {
                 atk.playReleaseSfx(null, null);
                 this.bump(this.dir * 0.2, -0.1, null);
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
                 var cd2: tool.Cooldown = this.cd;
                 cd2.setF("rolling", cast(inf4.props.duration, Float) * this.cd.baseFps, false);
                 this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_satyr_roll_loop, this, 0.5, null, null).holdWhile(function(): Bool {
@@ -186,7 +186,7 @@ class SpikedSatyr extends en.Mob {
             if (!this.moveBlocked()) {
                 var this2: en.mob.SpikedSatyr = this;
                 this2.dir = this2.dir * -1;
-                this.spr.get_anim().play("chillDefend", null, null);
+                this.spr.anim.play("chillDefend", null, null);
                 var cd2: tool.Cooldown = this.cd;
                 cd2.setF("defending", cast(inf4.props.duration, Float) * this.cd.baseFps, false);
                 s.playReleaseSfx(null, null);
@@ -207,20 +207,20 @@ class SpikedSatyr extends en.Mob {
         s.dynOnChargeStart = function(): Void {
             var cd2: tool.Cooldown = this.cd;
             cd2.unset("turnAnnounce");
-            this.spr.get_anim().play("chill", null, null).loop(null);
+            this.spr.anim.play("chill", null, null).loop(null);
             s.playChargeSfx(null, null);
         };
         var inf2: Data.Mob_skill = super.getOldSkillInfos("jumpBack");
         var s = super.createOldSkill(inf2.id, null);
         s.useSoundsFromMob(inf2);
         s.dynOnExecute = (this_) -> {
-        this.spr.get_anim().stopWithStateAnims();
-        this.get_mvWalk().hJump(-this.dir * cast(inf2.props.distance, Float), 0.6, 1.4, false);
+        this.spr.anim.stopWithStateAnims();
+        this.mvWalk.hJump(-this.dir * cast(inf2.props.distance, Float), 0.6, 1.4, false);
         s.playReleaseSfx(null, null);
         return;
     };
         s.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("stun", null, null).loop(null);
+        this.spr.anim.play("stun", null, null).loop(null);
         s.playChargeSfx(null, null);
         return;
     };
@@ -229,8 +229,8 @@ class SpikedSatyr extends en.Mob {
         var s2: OldSkill = super.createOldSkill(inf3.id, null);
         s2.useSoundsFromMob(inf3);
         s2.dynOnExecute = (inf) -> {
-        this.spr.get_anim().stopWithStateAnims();
-        this.get_mvWalk().hJump(this.dir * cast(inf3.props.distance, Float), 2.4, 1.6, false);
+        this.spr.anim.stopWithStateAnims();
+        this.mvWalk.hJump(this.dir * cast(inf3.props.distance, Float), 2.4, 1.6, false);
         this.disableRepellingForS(1.0, null);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("defending", 1.7 * this.cd.baseFps, false);
@@ -239,7 +239,7 @@ class SpikedSatyr extends en.Mob {
         return;
     };
         s2.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("stun", null, null).loop(null);
+        this.spr.anim.play("stun", null, null).loop(null);
         s2.playChargeSfx(null, null);
         return;
     };
@@ -373,7 +373,7 @@ class SpikedSatyr extends en.Mob {
         if (this.aTarget == null) {
             super.behaviour_platformPatrol();
         } else {
-            if (this.aTarget.get_pf() == super.get_pf()) {
+            if (this.aTarget.pf == super.get_pf()) {
                 var aTarget3: Entity = this.aTarget;
                 var dist: Float;
                 if (aTarget3 == null) {
@@ -535,17 +535,17 @@ class SpikedSatyr extends en.Mob {
         super.postUpdate();
         var flag: Bool;
         if (this.spr != null && this.nrmShader != null) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             var anim2: AnimManager;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group != "idleChill") {
-                    anim2 = this.spr.get_anim();
+                    anim2 = this.spr.anim;
                     flag = !anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "chill";
                 } else {
                     flag = true;
                 }
             } else {
-                anim2 = this.spr.get_anim();
+                anim2 = this.spr.anim;
                 flag = !anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "chill";
             }
         } else {
@@ -557,7 +557,7 @@ class SpikedSatyr extends en.Mob {
             var nrmShaderScale__: h3d.Vector = this.nrmShader.scale;
             nrmShaderScale__.set((this.dir < 0 ? 1.0 : -1.0), 1.0, 1.0);
         }
-        this.spin.set_visible(this.cd.has("rolling"));
+        this.spin.visible = this.cd.has("rolling");
         if (this.spin.visible) {
             var spin2: HSprite = this.spin;
             spin2.scaleX = 1.85;

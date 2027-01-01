@@ -146,10 +146,10 @@ class AdeleScytheGhost extends en.Mob {
         }
         super.initSprite(this.sprData.lib, null, 0.5, this.sprData.pivotY, Const.DP_ROOM_MAIN, true, null, null);
         if (this.chargeAnim != null) {
-            this.spr.get_anim().registerStateAnim(this.chargeAnim, 10, this.chargeAnimSpd, () -> this.cd.has("charging"));
+            this.spr.anim.registerStateAnim(this.chargeAnim, 10, this.chargeAnimSpd, () -> this.cd.has("charging"));
         }
         if (this.walkAnim != null && !this.isFlying) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             var walkAnim: String = this.walkAnim;
             var walkAnimSpd: Null<Float> = this.walkAnimSpd;
             var isWalking: (Void -> (Void -> Bool)) = () -> this.isWalking;
@@ -157,7 +157,7 @@ class AdeleScytheGhost extends en.Mob {
             anim.registerStateAnim(walkAnim, 1, walkAnimSpd, null, isWalking2);
         }
         if (this.baseAnim != null) {
-            this.spr.get_anim().registerStateAnim(this.baseAnim, 0, this.baseAnimSpd, null);
+            this.spr.anim.registerStateAnim(this.baseAnim, 0, this.baseAnimSpd, null);
         }
         var spr4: HSprite = this.spr;
         var spr2: HSprite = this.spr;
@@ -427,7 +427,7 @@ class AdeleScytheGhost extends en.Mob {
         } else {
             super.lookAt(this.parent);
         }
-        if (this.parent.get_pf() != null && (!this.isFlying && this.parent.get_pf() != super.get_pf() && this.parent.get_pf().wid > 3 || !this.isOnScreen)) {
+        if (this.parent.pf != null && (!this.isFlying && this.parent.pf != super.get_pf() && this.parent.pf.wid > 3 || !this.isOnScreen)) {
             this.teleport.prepare(null);
         } else {
             if (!this._level.game.hasCinematic() && (this.cd == null || !this.cd.has("tempDeath")) && this.life > 0 && !this.destroyed && !super.aiLocked() && this.getDangerousMobs().length > 0) {
@@ -1465,11 +1465,11 @@ class AdeleScytheGhost extends en.Mob {
     }
 
     public function getTeleportSpot(): GridPoint {
-        if (this.parent.get_pf() == null) {
+        if (this.parent.pf == null) {
             return null;
         }
         var list: Array<GridPoint> = ([] : Array<GridPoint>);
-        for (point in this.parent.get_pf().getPoints()) {
+        for (point in this.parent.pf.getPoints()) {
             list.push({ x: point.cx, y: point.cy });
         }
         var dh = new tool.DecisionHelper(list);

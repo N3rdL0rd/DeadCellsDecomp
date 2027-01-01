@@ -24,7 +24,7 @@ class MedusaHead extends tool.Weapon {
         var curX: Float = this.owner.getFootX() + cast(this.itemInf.props.offsetX, Float) * this.owner.dir;
         var levelMap: LevelMap = this.owner.getLevelMap();
         var cx: Int = Std.int(curX * 0.041666666666666664);
-        var cy: Int = Std.int(this.get_shootY() * 0.041666666666666664);
+        var cy: Int = Std.int(this.shootY * 0.041666666666666664);
         if (levelMap.hasColl(cx, cy)) {
             curX = this.owner.getFootX();
         }
@@ -47,8 +47,8 @@ class MedusaHead extends tool.Weapon {
         if (!atkRoll.isSuccess()) {
             return;
         }
-        e.bump(b2.dir * cast(this.get_curSkillInf().props.bump, Float), 0.0, null);
-        e.setAffectS(46, cast(this.get_curSkillInf().props.duration, Float));
+        e.bump(b2.dir * cast(this.curSkillInf.props.bump, Float), 0.0, null);
+        e.setAffectS(46, cast(this.curSkillInf.props.duration, Float));
         this.owner._level.lAudio.playEventAt(hxd.Res.sfx.weapon.purpleDLC_MedusaHead_Petrification, e.getFootX(), e.getCenterY(), null, null, null);
         return;
     };
@@ -60,8 +60,8 @@ class MedusaHead extends tool.Weapon {
         var medusaHeadBullet: MedusaHeadBullet = new MedusaHeadBullet(this, atkRoll, atkAoe);
         medusaHeadBullet.init();
         this.spawnedBullet = medusaHeadBullet;
-        this.spawnedBullet.initOrigin(this.get_shootX(), this.get_shootY());
-        var setFrame: AnimManager = this.owner.spr.get_anim().play("AtkBowlingEnd", null, null).setFrame(super.get_curSkillInf().hitFrame);
+        this.spawnedBullet.initOrigin(this.shootX, this.shootY);
+        var setFrame: AnimManager = this.owner.spr.anim.play("AtkBowlingEnd", null, null).setFrame(super.get_curSkillInf().hitFrame);
         var animSpd: Float = cast(super.get_curSkillInf().animSpd, Float);
         if (!setFrame.destroyed && setFrame.stack.length > 0) {
             setFrame.stack[setFrame.stack.length - 1].speed = animSpd;

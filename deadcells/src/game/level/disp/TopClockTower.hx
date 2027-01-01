@@ -401,7 +401,7 @@ class TopClockTower extends BiomeDisp {
         var tileCloud: h2d.Tile = hxd.Res.clockCloud.toTile().clone();
         tileCloud.setSize(Std.int(this.level.map.wid * 24 / 1.0), tileCloud.height);
         var cloudBmp: h2d.Bitmap = new h2d.Bitmap(tileCloud, null);
-        cloudBmp.set_tileWrap(true);
+        cloudBmp.tileWrap = true;
         this.level.scroller.addChildAt(cloudBmp, Const.DP_BACKGROUND);
         var cloudX: Float = 0.0;
         super.createChildProcess((function(cp: Process): Void {

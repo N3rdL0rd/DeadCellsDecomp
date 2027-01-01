@@ -92,6 +92,7 @@ class Text extends h2d.HtmlText {
     public var imageVerticalAlign: ImageVerticalAlign;
     public var customFont: CustomFont;
 
+    public var pixelScale(get, never): Float;
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
@@ -167,7 +168,7 @@ class Text extends h2d.HtmlText {
         var hSprite: HSprite = Assets.ui.h_get("walterWhite");
         this.background = hSprite;
         this.background.colorize(0);
-        this.background.set_visible(false);
+        this.background.visible = false;
         super.addChildAt(this.background, 0);
     }
 
@@ -280,7 +281,7 @@ class Text extends h2d.HtmlText {
         }
         var f: hxd.res.BitmapFont = conf.font12;
         var s: Float = 2.0;
-        var realPixelScale: Float = (Main.ME != null ? this.get_pixelScale() : 1.0);
+        var realPixelScale: Float = (Main.ME != null ? this.pixelScale : 1.0);
         if (this.highResFont && this.big && this.isMedieval && conf.medievalFont100 != null) {
             f = conf.medievalFont100;
             s = (realPixelScale < 4.0 ? 1.0 : 2.0);
@@ -394,7 +395,7 @@ class Text extends h2d.HtmlText {
     }
 
     public function refresh(): Void {
-        this.set_text(this.rawText);
+        this.text = this.rawText;
     }
 
     public override function draw(ctx: h2d.RenderContext): Void {
@@ -416,9 +417,9 @@ class Text extends h2d.HtmlText {
             background5.y = 0.0;
             var parentContainer: h2d.Object = this.background.parentContainer;
             this.background.parentContainer = null;
-            this.background.set_visible(true);
+            this.background.visible = true;
             this.background.drawRec(ctx);
-            this.background.set_visible(false);
+            this.background.visible = false;
             this.background.parentContainer = this.background.parentContainer;
         }
         super.draw(ctx);

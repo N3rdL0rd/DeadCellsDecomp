@@ -37,19 +37,19 @@ class TrainingKnight extends en.inter.Npc {
         super.initGfx();
         if (!this.isInMobsRoom) {
             super.initSprite(Assets.lib.get("atlas/knight.atlas"), "npcKnightTrainingRoom", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-            this.spr.get_anim().registerStateAnim("npcKnightTrainingRoomFlipTalk", 3, 0.4, function(): Bool {
+            this.spr.anim.registerStateAnim("npcKnightTrainingRoomFlipTalk", 3, 0.4, function(): Bool {
         if (this.cd.has("talking")) {
             return this.headFlip;
         }
         return false;
     });
-            this.spr.get_anim().registerStateAnim("npcKnightTrainingRoomTalk", 2, 0.4, () -> this.cd.has("talking"));
-            this.spr.get_anim().registerStateAnim("npcKnightTrainingRoomFlip", 1, 0.2, () -> this.headFlip);
-            this.spr.get_anim().registerStateAnim("npcKnightTrainingRoom", 0, 0.2, null);
+            this.spr.anim.registerStateAnim("npcKnightTrainingRoomTalk", 2, 0.4, () -> this.cd.has("talking"));
+            this.spr.anim.registerStateAnim("npcKnightTrainingRoomFlip", 1, 0.2, () -> this.headFlip);
+            this.spr.anim.registerStateAnim("npcKnightTrainingRoom", 0, 0.2, null);
         } else {
             super.initSprite(Assets.lib.get("atlas/ghost.atlas"), "npcGhostIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-            this.spr.get_anim().registerStateAnim("npcGhostTalk", 1, 0.2, () -> this.cd.has("talking"));
-            this.spr.get_anim().registerStateAnim("npcGhostIdle", 0, 0.2, null);
+            this.spr.anim.registerStateAnim("npcGhostTalk", 1, 0.2, () -> this.cd.has("talking"));
+            this.spr.anim.registerStateAnim("npcGhostIdle", 0, 0.2, null);
         }
     }
 
@@ -82,7 +82,7 @@ class TrainingKnight extends en.inter.Npc {
     }
 
     public function onComplete(): Void {
-        this.h.spr.get_anim().stopWithStateAnims();
+        this.h.spr.anim.stopWithStateAnims();
         super.closeAllSays();
         super.stopTalking();
         this._level.viewport.track(this.h, null);
@@ -201,7 +201,7 @@ class TrainingKnight extends en.inter.Npc {
                         end;
                         this.closeSay();
                         150;
-                        h.spr.get_anim().play("yes", null, null);
+                        h.spr.anim.play("yes", null, null);
                         1150;
                         this.onCompleteProgress();
                         gc.destroyed = true;

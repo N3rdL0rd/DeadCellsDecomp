@@ -52,7 +52,7 @@ class BossRushChest extends en.Interactive {
         this.baseWeight = 1000.0;
         this.hei = 64.80000000000001;
         this.activationPriority = 3.0;
-        if (pr.Game.ME.isBossRush() && !pr.Game.ME.bossRush.get_isCustomRoute()) {
+        if (pr.Game.ME.isBossRush() && !pr.Game.ME.bossRush.isCustomRoute) {
             this.generateContent();
         }
         if (!this.hasContent()) {
@@ -387,7 +387,7 @@ class BossRushChest extends en.Interactive {
         var value7: Float = 0.7 + 0.3 * Math.cos(this.glowT);
         this.runeGlow.alpha = (0.3 + 0.7 * int) * value7;
         this.rune.alpha = 0.6 + 0.4 * int;
-        this.ramSkullGlow.set_visible(this.rune.set_visible(this.runeGlow.set_visible(!this.isOpen)));
+        this.ramSkullGlow.visible = this.rune.visible = this.runeGlow.visible = !this.isOpen;
         if (!this.isOpen) {
             this._level.fx.bigChestDust(this.getFootX(), this.getFootY(), this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
             var rtClock = this.cd;

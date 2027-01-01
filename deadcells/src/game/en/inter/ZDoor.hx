@@ -254,10 +254,10 @@ class ZDoor extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.clueIcon != null) {
-            this.clueIcon.set_visible(!this.isOutOfGame && this.visible);
+            this.clueIcon.visible = !this.isOutOfGame && this.visible;
         }
         if (this.arrow != null) {
-            this.arrow.set_visible(!this.isOutOfGame && this.visible);
+            this.arrow.visible = !this.isOutOfGame && this.visible;
         }
     }
 

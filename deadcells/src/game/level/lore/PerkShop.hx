@@ -24,6 +24,7 @@ class PerkShop extends LoreManager {
         new Rat(this.level, (this._pile == null ? (this._pile = this.getMarkerPoint("pile")) : this._pile).cx + Std.random(3) * (Std.random(2) * 2 - 1), (this._pile == null ? (this._pile = this.getMarkerPoint("pile")) : this._pile).cy);
     }
 
+    public var pile(get, never): tool.CPoint;
     public function get_pile(): tool.CPoint {
         if (this._pile == null) {
             var markerPoint: tool.CPoint = super.getMarkerPoint("pile");
@@ -81,21 +82,21 @@ class PerkShop extends LoreManager {
         if (!this.cd.hasSetF("smoke", 0.06 * this.cd.baseFps, false)) {
             switch (this.size) {
                 case 0:
-                    this.get_fx().smellSmokeXY(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (0.5 + Math.random() * 1.5), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
+                    this.fx.smellSmokeXY(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (0.5 + Math.random() * 1.5), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
                 case 1:
-                    this.get_fx().smellSmokeXY(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (2.0 + Math.random() * 2.0), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
+                    this.fx.smellSmokeXY(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (2.0 + Math.random() * 2.0), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
                 case 2:
-                    this.get_fx().smellSmokeXY(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 65.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (2.0 + Math.random() * 2.0), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
+                    this.fx.smellSmokeXY(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 65.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (2.0 + Math.random() * 2.0), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
             }
         }
         if (!this.cd.hasSetF("flies", 0.03 * this.cd.baseFps, false)) {
             switch (this.size) {
                 case 0:
-                    this.get_fx().flies(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 45.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (0.5 + Math.random()), null, null);
+                    this.fx.flies(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 45.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (0.5 + Math.random()), null, null);
                 case 1:
-                    this.get_fx().flies(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 45.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (1.0 + Math.random() * 3.0), null, null);
+                    this.fx.flies(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 45.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (1.0 + Math.random() * 3.0), null, null);
                 case 2:
-                    this.get_fx().flies(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 60.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (1.0 + Math.random() * 3.0), null, null);
+                    this.fx.flies(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 60.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (1.0 + Math.random() * 3.0), null, null);
             }
         }
     }

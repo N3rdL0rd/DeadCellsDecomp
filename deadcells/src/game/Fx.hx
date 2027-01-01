@@ -373,12 +373,12 @@ class Fx extends Process {
         var p: HParticle = this.allocRadius(x, y, 24.0, (Main.ME != null && Main.ME.options.noBlood == false ? 16711680 : 16221445), false);
         p.ds = 0.2;
         p.dsFrict = 0.7;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile._forbidden[Std.random(assetsFxTile._forbidden.length)], x, y);
         p.scaleX = p.scaleY = 4.0;
         p.fadeIn(1.0, 0.15);
-        p.set_lifeS(0.7);
+        p.lifeS = 0.7;
         p.fadeOutSpeed = 0.08;
         p.onUpdate = function(p: HParticle): Void {
             var pScaleX: Float = p.scaleX;
@@ -415,7 +415,7 @@ class Fx extends Process {
             p.rotation = a + 1.57 + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
             p.scaleX = (0.4 + Math.random() * 1.1) * (Std.random(2) * 2 - 1);
             p.scaleY = (0.4 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -426,7 +426,7 @@ class Fx extends Process {
         var value15: Float = Math.random() * 0.2;
         p.scaleX = p.scaleY = 0.25 + value15;
         p.scaleMul = 0.97;
-        p.set_lifeS(0.3 + Math.random() * 0.3);
+        p.lifeS = 0.3 + Math.random() * 0.3;
         var rand: Float = Math.random() * 0.1 * p.fps;
         p.delayF = rand;
         p.userData = e;
@@ -438,7 +438,7 @@ class Fx extends Process {
         var value18: Float = Math.random() * 0.2;
         p.scaleX = p.scaleY = 0.25 + value18;
         p.scaleMul = 0.97;
-        p.set_lifeS(0.3 + Math.random() * 0.3);
+        p.lifeS = 0.3 + Math.random() * 0.3;
         var rand2: Float = Math.random() * 0.1 * p.fps;
         p.delayF = rand2;
         p.userData = e;
@@ -450,7 +450,7 @@ class Fx extends Process {
         var value21: Float = Math.random() * 0.2;
         p.scaleX = p.scaleY = 0.25 + value21;
         p.scaleMul = 0.97;
-        p.set_lifeS(0.3 + Math.random() * 0.3);
+        p.lifeS = 0.3 + Math.random() * 0.3;
         var rand3: Float = Math.random() * 0.1 * p.fps;
         p.delayF = rand3;
         p.userData = e;
@@ -471,7 +471,7 @@ class Fx extends Process {
             var rand: Float = 5.0 + Math.random() * 5.0;
             p.moveAng(a, rand);
             p.frictX = p.frictY = 0.95 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.25 + Math.random() * 0.75);
+            p.lifeS = 0.25 + Math.random() * 0.75;
         }
     }
 
@@ -481,15 +481,15 @@ class Fx extends Process {
             var r: Int = i - (n >> 1);
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var fxDotWhite: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxDotWhite;
-            var p: HParticle = this.allocMid(assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], e.get_headX(), e.get_headY());
+            var p: HParticle = this.allocMid(assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], e.headX, e.headY);
             p.colorize(c);
             p.scaleX = p.scaleY = 1.5;
             p.dsX = 1.2;
             p.dx = 0.5 * r;
-            p.set_lifeS(0.3);
+            p.lifeS = 0.3;
             p.fadeOutSpeed = 0.05;
             p.onUpdate = function(hp: HParticle): Void {
-                if (hp.get_remainingLifeS() <= 0.0) {
+                if (hp.remainingLifeS <= 0.0) {
                     hp.scaleYMul = 0.8;
                 }
             };
@@ -509,7 +509,7 @@ class Fx extends Process {
             p.setFadeS(0.7, 0.0, 0.0);
             p.rotation = a + 1.57;
             p.scaleY = 2.0;
-            p.set_lifeS(0.03);
+            p.lifeS = 0.03;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -537,7 +537,7 @@ class Fx extends Process {
             p.dx = -Math.cos(ang) * 4.0;
             p.dy = -Math.sin(ang) * 4.0;
             p.frictX = p.frictY = 0.97;
-            p.set_lifeS(0.09);
+            p.lifeS = 0.09;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -567,7 +567,7 @@ class Fx extends Process {
             p.setFadeS(0.7, 0.0, 0.1 + Math.random() * 0.19999999999999998);
             p.rotation = a + 1.57;
             p.scaleY = 2.0;
-            p.set_lifeS(0.2);
+            p.lifeS = 0.2;
         }
         for (i in 0...n) {
             a = base - range * 0.5 + range * i / (n - 1);
@@ -587,7 +587,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.88;
             p.rotation = a + 1.57;
             p.scaleY = 1.0;
-            p.set_lifeS(0.3);
+            p.lifeS = 0.3;
         }
     }
 
@@ -615,7 +615,7 @@ class Fx extends Process {
             p.setFadeS(0.7, 0.0, 0.1 + Math.random() * 0.19999999999999998);
             p.rotation = a + (i % 2 == 0 ? 3.14 : 0.0);
             p.scaleY = 2.0;
-            p.set_lifeS(0.2);
+            p.lifeS = 0.2;
         }
         n = 32;
         for (i in 0...n) {
@@ -636,7 +636,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.88;
             p.rotation = a + (i % 2 == 0 ? 3.14 : 0.0);
             p.scaleY = 1.0;
-            p.set_lifeS(0.3);
+            p.lifeS = 0.3;
         }
     }
 
@@ -667,7 +667,7 @@ class Fx extends Process {
         p.gy = -0.07 + Math.random() * 0.11000000000000001;
         var value7: Float = Math.random() * 0.050000000000000044;
         p.frictX = p.frictY = 0.87 + value7;
-        p.set_lifeS(0.5 + Math.random() * 0.7);
+        p.lifeS = 0.5 + Math.random() * 0.7;
         p.onUpdate = this._fly;
     }
 
@@ -700,7 +700,7 @@ class Fx extends Process {
             p.scaleMul = 0.8 + Math.random() * 0.1499999999999999;
             var value16: Float = Math.random() * 0.20000000000000007;
             p.frictX = p.frictY = 0.7 + value16;
-            p.set_lifeS(0.3 + Math.random() * 0.6000000000000001);
+            p.lifeS = 0.3 + Math.random() * 0.6000000000000001;
         }
         i = 0;
         while (i < deflectLineCount) {
@@ -727,7 +727,7 @@ class Fx extends Process {
             p.dy = -sinVal2 * rand;
             p.rotation = a + 1.57;
             p.scaleMul = 0.8 + Math.random() * 0.1499999999999999;
-            p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
             var value33: Float = Math.random() * 0.20000000000000007;
             p.frictX = p.frictY = 0.7 + value33;
         }
@@ -763,7 +763,7 @@ class Fx extends Process {
             p.scaleMul = 0.8 + Math.random() * 0.1499999999999999;
             var value16: Float = Math.random() * 0.20000000000000007;
             p.frictX = p.frictY = 0.7 + value16;
-            p.set_lifeS(0.3 + Math.random() * 0.6000000000000001);
+            p.lifeS = 0.3 + Math.random() * 0.6000000000000001;
         }
         n = 25;
         i = 0;
@@ -792,7 +792,7 @@ class Fx extends Process {
             p.dy = -sinVal2 * rand;
             p.rotation = a + 1.57;
             p.scaleMul = 0.8 + Math.random() * 0.1499999999999999;
-            p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
             var value34: Float = Math.random() * 0.20000000000000007;
             p.frictX = p.frictY = 0.7 + value34;
         }
@@ -818,7 +818,7 @@ class Fx extends Process {
             p.dsX = 0.12;
             p.dsFrict = 0.7;
             p.scaleYMul = 0.99;
-            p.set_lifeS(2.0 + Math.random());
+            p.lifeS = 2.0 + Math.random();
         }
     }
 
@@ -922,7 +922,7 @@ class Fx extends Process {
             p.rotation = Math.random() * 6.28;
             var value11: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.96 + value11;
-            p.set_lifeS(0.4 + Math.random() * 1.6);
+            p.lifeS = 0.4 + Math.random() * 1.6;
             p.onUpdate = this._bloodPhysics;
         }
     }
@@ -938,7 +938,7 @@ class Fx extends Process {
             p.a = 0.4;
             p.ds = 0.1;
             p.dsFrict = 0.8;
-            p.set_lifeS(0.06);
+            p.lifeS = 0.06;
             n = 50;
             for (i in 0...n) {
             var big: Bool = i <= n * 0.6;
@@ -973,7 +973,7 @@ class Fx extends Process {
                 p.gy = (big ? 0.4 : 0.35) * rand;
                 p.rotation = Math.random() * 6.28;
                 p.frictX = p.frictY = 0.96 + Math.random() * 0.030000000000000027;
-                p.set_lifeS(0.4 + Math.random() * 1.6);
+                p.lifeS = 0.4 + Math.random() * 1.6;
                 p.onUpdate = this._bloodPhysics;
             }
         }
@@ -999,7 +999,7 @@ class Fx extends Process {
             p.rotation = a;
             p.scaleMul = 0.97 + Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.96 + (Math.random() * 0.030000000000000027);
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
         }
     }
 
@@ -1044,7 +1044,7 @@ class Fx extends Process {
             p.rotation = Math.random() * 6.28;
             var value10: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.96 + value10;
-            p.set_lifeS(0.4 + Math.random() * 1.6);
+            p.lifeS = 0.4 + Math.random() * 1.6;
             p.onUpdate = this._bloodPhysics;
         }
     }
@@ -1103,7 +1103,7 @@ class Fx extends Process {
             p.rotation = Math.random() * 6.28;
             var value11: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.96 + value11;
-            p.set_lifeS(0.4 + Math.random() * 1.6);
+            p.lifeS = 0.4 + Math.random() * 1.6;
             p.onUpdate = this._bloodPhysics;
         }
     }
@@ -1117,7 +1117,7 @@ class Fx extends Process {
         p.ds = 0.5;
         p.dsFrict = 0.75;
         p.setFadeS(0.4, 0.0, 0.3);
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 90;
         var i: Int = 0;
         while (i < n) {
@@ -1143,7 +1143,7 @@ class Fx extends Process {
             var pDx: Float = p.dx;
             var rotation: Float = Math.atan2(p.dy, p.dx);
             p.rotation = rotation;
-            p.set_lifeS(0.4 + Math.random() * 0.29999999999999993);
+            p.lifeS = 0.4 + Math.random() * 0.29999999999999993;
             var value16: Float = Math.random() * 0.09999999999999998;
             p.frictX = p.frictY = 0.85 + value16;
             p.data0 = Math.random();
@@ -1159,7 +1159,7 @@ class Fx extends Process {
         p.ds = -0.5;
         p.dsFrict = 0.75;
         p.setFadeS(0.4, 0.0, 0.3);
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 15;
         var i: Int = 0;
         while (i < n) {
@@ -1191,7 +1191,7 @@ class Fx extends Process {
             var pFps: Int = p.fps;
             var delayF: Float = value16 * p.fps;
             p.delayF = delayF;
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
             var value19: Float = Math.random() * 0.09999999999999998;
             p.frictX = p.frictY = 0.85 + value19;
             p.data0 = Math.random();
@@ -1205,7 +1205,7 @@ class Fx extends Process {
         p.ds = 0.5;
         p.dsFrict = 0.75;
         p.setFadeS(0.4, 0.0, 0.3);
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 90;
         var i: Int = 0;
         while (i < n) {
@@ -1222,7 +1222,7 @@ class Fx extends Process {
             p.dx = -Math.cos(ang) * rand;
             p.dy = -Math.sin(ang) * rand;
             p.rotation = Math.atan2(p.dy, p.dx);
-            p.set_lifeS(0.4 + Math.random() * 0.29999999999999993);
+            p.lifeS = 0.4 + Math.random() * 0.29999999999999993;
             p.frictX = p.frictY = 0.85 + Math.random() * 0.09999999999999998;
             p.data0 = Math.random();
             p.onUpdate = this._parallax;
@@ -1236,13 +1236,13 @@ class Fx extends Process {
         p.ds = -0.6;
         p.dsFrict = 0.87;
         p.setFadeS(0.4, 0.0, 0.3);
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p = this.allocRadius(x, y, r * 1.5, c, null);
         p.a = 0.5;
         p.ds = -0.5;
         p.dsFrict = 0.82;
         p.setFadeS(0.4, 0.0, 0.3);
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var delayF: Float = 0.06 * p.fps;
         p.delayF = delayF;
         var n: Int = 90;
@@ -1259,7 +1259,7 @@ class Fx extends Process {
             p.dx = Math.cos(ang) * rand;
             p.dy = Math.sin(ang) * rand;
             p.rotation = Math.atan2(p.dy, p.dx);
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
             p.frictX = p.frictY = 0.94 + Math.random() * 0.030000000000000027;
             p.data0 = Math.random();
             p.onUpdate = this._parallax;
@@ -1291,7 +1291,7 @@ class Fx extends Process {
             p.setFadeS(0.2 + Math.random() * 0.09999999999999998, 0.2 + Math.random() * 0.2, 0.6 + Math.random() * 0.9);
             p.dr = Math.random() * 0.002 * (Std.random(2) * 2 - 1);
             p.scaleMul = 1.0 + Math.random() * 0.0020000000000000018;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
             p.data0 = 0.2 + Math.random() * 0.8;
             p.onUpdate = this._parallax;
         }
@@ -1308,7 +1308,7 @@ class Fx extends Process {
             p.setFadeS(0.2 + Math.random() * 0.09999999999999998, 0.2 + Math.random() * 0.2, 0.6 + Math.random() * 0.9);
             p.dr = Math.random() * 0.002 * (Std.random(2) * 2 - 1);
             p.scaleMul = 1.0 + Math.random() * 0.0020000000000000018;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
             p.data0 = 0.7 + Math.random() * 0.30000000000000004;
             p.onUpdate = this._parallax;
         }
@@ -1335,7 +1335,7 @@ class Fx extends Process {
             p.moveAng(a + 1.57 + 0.3, 2.2 * rs);
             p.dr = 0.015 * rs;
             p.frictX = p.frictY = 0.99;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -1346,7 +1346,7 @@ class Fx extends Process {
         for (i in 0...n) {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var fxLinePhong: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxLinePhong;
-            var p: HParticle = this.allocTop(assetsFxTile._fxLinePhong[Std.random(assetsFxTile._fxLinePhong.length)], c.owner.get_shootX() + c.dir * (c.maxChainLength * c.ratio) * i / n, c.owner.get_shootY() + Math.random() * 5.0 * (Std.random(2) * 2 - 1));
+            var p: HParticle = this.allocTop(assetsFxTile._fxLinePhong[Std.random(assetsFxTile._fxLinePhong.length)], c.owner.shootX + c.dir * (c.maxChainLength * c.ratio) * i / n, c.owner.shootY + Math.random() * 5.0 * (Std.random(2) * 2 - 1));
             p.a = 0.1 + Math.random() * 0.19999999999999998;
             p.scaleX = 1.0 + Math.random() * 0.5;
             p.scaleYMul = 0.93 + Math.random() * 0.039999999999999925;
@@ -1356,7 +1356,7 @@ class Fx extends Process {
             p.dx = Math.random() * 0.7 * (Std.random(2) * 2 - 1);
             var value2: Float = Math.random() * 0.10000000000000009;
             p.frictX = p.frictY = 0.7 + value2;
-            p.set_lifeS(0.06 + Math.random() * 0.03);
+            p.lifeS = 0.06 + Math.random() * 0.03;
         }
     }
 
@@ -1365,7 +1365,7 @@ class Fx extends Process {
         for (i in 0...n) {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var fxLinePhong: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxLinePhong;
-            var p: HParticle = this.allocTop(assetsFxTile._fxLinePhong[Std.random(assetsFxTile._fxLinePhong.length)], c.owner.get_shootX() + c.dir * (c.maxChainLength * c.ratio) * i / n, c.owner.get_shootY() + Math.random() * 5.0 * (Std.random(2) * 2 - 1));
+            var p: HParticle = this.allocTop(assetsFxTile._fxLinePhong[Std.random(assetsFxTile._fxLinePhong.length)], c.owner.shootX + c.dir * (c.maxChainLength * c.ratio) * i / n, c.owner.shootY + Math.random() * 5.0 * (Std.random(2) * 2 - 1));
             p.a = 0.1 + Math.random() * 0.19999999999999998;
             p.scaleX = 1.0 + Math.random() * 0.5;
             p.scaleYMul = 0.93 + Math.random() * 0.039999999999999925;
@@ -1375,13 +1375,13 @@ class Fx extends Process {
             p.dx = Math.random() * 0.7 * (Std.random(2) * 2 - 1);
             var value2: Float = Math.random() * 0.10000000000000009;
             p.frictX = p.frictY = 0.7 + value2;
-            p.set_lifeS(0.06 + Math.random() * 0.03);
+            p.lifeS = 0.06 + Math.random() * 0.03;
         }
     }
 
     public function hooked(c: tool.HookChain, hasBlood: Bool): Void {
-        var x: Float = c.owner.get_shootX() + c.dir * c.maxChainLength * c.ratio;
-        var y: Float = c.owner.get_shootY();
+        var x: Float = c.owner.shootX + c.dir * c.maxChainLength * c.ratio;
+        var y: Float = c.owner.shootY;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var p: HParticle = this.allocTop(assetsFxTile._fxHalo[Std.random(assetsFxTile._fxHalo.length)], x, y);
         p.colorize(8155864);
@@ -1389,12 +1389,12 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 0.0390625;
         p.ds = 0.1;
         p.dsFrict = 0.7;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var n: Int = Std.int(2.0 * (c.maxChainLength * c.ratio / 24.0));
         for (i in 0...n) {
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             var fxLinePhong: Array<tool.FxTileCache.FxTile> = cast assetsFxTile2._fxLinePhong;
-            p = this.allocTop(assetsFxTile2._fxLinePhong[Std.random(assetsFxTile2._fxLinePhong.length)], c.owner.get_shootX() + c.dir * (c.maxChainLength * c.ratio) * i / n, c.owner.get_shootY() + Math.random() * 5.0 * (Std.random(2) * 2 - 1));
+            p = this.allocTop(assetsFxTile2._fxLinePhong[Std.random(assetsFxTile2._fxLinePhong.length)], c.owner.shootX + c.dir * (c.maxChainLength * c.ratio) * i / n, c.owner.shootY + Math.random() * 5.0 * (Std.random(2) * 2 - 1));
             p.a = 0.2 + Math.random() * 0.49999999999999994;
             p.scaleX = 1.0 + Math.random() * 0.5;
             p.scaleYMul = 0.93 + Math.random() * 0.039999999999999925;
@@ -1404,7 +1404,7 @@ class Fx extends Process {
             p.dx = Math.random() * 0.7 * (Std.random(2) * 2 - 1);
             var value8: Float = Math.random() * 0.10000000000000009;
             p.frictX = p.frictY = 0.7 + value8;
-            p.set_lifeS(0.06 + Math.random() * 0.04000000000000001);
+            p.lifeS = 0.06 + Math.random() * 0.04000000000000001;
         }
         n = 2;
         for (i in 0...n) {
@@ -1416,7 +1416,7 @@ class Fx extends Process {
             p.rotation = 3.14 * i / n;
             p.dr = 0.3;
             p.scaleMul = 0.92;
-            p.set_lifeS(0.15);
+            p.lifeS = 0.15;
         }
         if (Main.ME != null && Main.ME.options.noBlood == false && hasBlood) {
             var i: Int = 0;
@@ -1443,7 +1443,7 @@ class Fx extends Process {
                 p.rotation = Math.random() * 6.28;
                 var value26: Float = Math.random() * 0.030000000000000027;
                 p.frictX = p.frictY = 0.96 + value26;
-                p.set_lifeS(0.4 + Math.random() * 1.6);
+                p.lifeS = 0.4 + Math.random() * 1.6;
                 p.onUpdate = this._bloodPhysics;
             }
         }
@@ -1459,9 +1459,9 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 0.0390625;
         p.ds = 0.1;
         p.dsFrict = 0.7;
-        p.set_lifeS(0.0);
-        var shootX: Float = c.owner.get_shootX();
-        var shootY: Float = c.owner.get_shootY();
+        p.lifeS = 0.0;
+        var shootX: Float = c.owner.shootX;
+        var shootY: Float = c.owner.shootY;
         var cWx3: Float = c.wx;
         var cWy3: Float = c.wy;
         var n: Int = Std.int(2.0 * (Math.sqrt((shootX - cWx3) * (shootX - cWx3) + (shootY - cWy3) * (shootY - cWy3)) / 24.0));
@@ -1469,17 +1469,17 @@ class Fx extends Process {
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             var fxLinePhong: Array<tool.FxTileCache.FxTile> = cast assetsFxTile2._fxLinePhong;
             var fxLinePhong2: tool.FxTileCache.FxTile = assetsFxTile2._fxLinePhong[Std.random(assetsFxTile2._fxLinePhong.length)];
-            var shootX2: Float = c.owner.get_shootX();
+            var shootX2: Float = c.owner.shootX;
             var cosVal: Float = Math.cos(c.ang);
-            var shootX3: Float = c.owner.get_shootX();
-            var shootY2: Float = c.owner.get_shootY();
+            var shootX3: Float = c.owner.shootX;
+            var shootY2: Float = c.owner.shootY;
             var cWx: Float = c.wx;
             var cWy: Float = c.wy;
             var x: Float = shootX2 + cosVal * (Math.sqrt((shootX3 - cWx) * (shootX3 - cWx) + (shootY2 - cWy) * (shootY2 - cWy)) * i / n + Math.random() * 5.0 * (Std.random(2) * 2 - 1)) * c.owner.dir;
-            var shootY3: Float = c.owner.get_shootY();
+            var shootY3: Float = c.owner.shootY;
             var sinVal: Float = Math.sin(c.ang);
-            var shootX4: Float = c.owner.get_shootX();
-            var shootY4: Float = c.owner.get_shootY();
+            var shootX4: Float = c.owner.shootX;
+            var shootY4: Float = c.owner.shootY;
             var cWx2: Float = c.wx;
             var cWy2: Float = c.wy;
             p = this.allocTop(fxLinePhong2, x, shootY3 + sinVal * (Math.sqrt((shootX4 - cWx2) * (shootX4 - cWx2) + (shootY4 - cWy2) * (shootY4 - cWy2)) * i / n + Math.random() * 5.0 * (Std.random(2) * 2 - 1)));
@@ -1492,7 +1492,7 @@ class Fx extends Process {
             p.dx = Math.random() * 0.7 * (Std.random(2) * 2 - 1);
             var value11: Float = Math.random() * 0.10000000000000009;
             p.frictX = p.frictY = 0.7 + value11;
-            p.set_lifeS(0.06 + Math.random() * 0.04000000000000001);
+            p.lifeS = 0.06 + Math.random() * 0.04000000000000001;
         }
         n = 2;
         for (i in 0...n) {
@@ -1504,7 +1504,7 @@ class Fx extends Process {
             p.rotation = 3.14 * i / n;
             p.dr = 0.3;
             p.scaleMul = 0.92;
-            p.set_lifeS(0.15);
+            p.lifeS = 0.15;
         }
         if (hasBlood) {
             var i: Int = 0;
@@ -1531,7 +1531,7 @@ class Fx extends Process {
                 p.rotation = Math.random() * 6.28;
                 var value29: Float = Math.random() * 0.030000000000000027;
                 p.frictX = p.frictY = 0.96 + value29;
-                p.set_lifeS(0.4 + Math.random() * 1.6);
+                p.lifeS = 0.4 + Math.random() * 1.6;
                 p.onUpdate = this._bloodPhysics;
             }
         }
@@ -1547,7 +1547,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 0.0390625;
         p.ds = 0.1;
         p.dsFrict = 0.7;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var ownerShootXHook: Float = c.owner.shootXHook();
         var ownerShootYHook: Float = c.owner.shootYHook();
         var cWx3: Float = c.wx;
@@ -1580,7 +1580,7 @@ class Fx extends Process {
             p.dx = Math.random() * 0.7 * (Std.random(2) * 2 - 1);
             var value11: Float = Math.random() * 0.10000000000000009;
             p.frictX = p.frictY = 0.7 + value11;
-            p.set_lifeS(0.06 + Math.random() * 0.04000000000000001);
+            p.lifeS = 0.06 + Math.random() * 0.04000000000000001;
         }
         n = 2;
         for (i in 0...n) {
@@ -1592,7 +1592,7 @@ class Fx extends Process {
             p.rotation = 3.14 * i / n;
             p.dr = 0.3;
             p.scaleMul = 0.92;
-            p.set_lifeS(0.15);
+            p.lifeS = 0.15;
         }
         if (Main.ME != null && Main.ME.options.noBlood == false && hasBlood) {
             var i: Int = 0;
@@ -1619,7 +1619,7 @@ class Fx extends Process {
                 p.rotation = Math.random() * 6.28;
                 var value29: Float = Math.random() * 0.030000000000000027;
                 p.frictX = p.frictY = 0.96 + value29;
-                p.set_lifeS(0.4 + Math.random() * 1.6);
+                p.lifeS = 0.4 + Math.random() * 1.6;
                 p.onUpdate = this._bloodPhysics;
             }
         }
@@ -1652,7 +1652,7 @@ class Fx extends Process {
             p.dx = Math.random() * 0.7 * (Std.random(2) * 2 - 1);
             var value5: Float = Math.random() * 0.10000000000000009;
             p.frictX = p.frictY = 0.7 + value5;
-            p.set_lifeS(0.06 + Math.random() * 0.03);
+            p.lifeS = 0.06 + Math.random() * 0.03;
         }
     }
 
@@ -1697,7 +1697,7 @@ class Fx extends Process {
             p.rotation = Math.random() * 6.28;
             var value10: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.96 + value10;
-            p.set_lifeS(0.4 + Math.random() * 1.6);
+            p.lifeS = 0.4 + Math.random() * 1.6;
             p.onUpdate = this._bloodPhysics;
         }
     }
@@ -1716,7 +1716,7 @@ class Fx extends Process {
         p.frictX = p.frictY = 0.8 + value10;
         p.a = 0.2 + Math.random() * 0.49999999999999994;
         p.alphaFlicker = 0.3;
-        p.set_lifeS(0.09 + Math.random() * 0.06);
+        p.lifeS = 0.09 + Math.random() * 0.06;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], x + Math.random() * (Std.random(2) * 2 - 1) - Math.cos(ang) * 30.0, y + Math.random() * (Std.random(2) * 2 - 1) - Math.sin(ang) * 30.0);
         p.colorize(c);
@@ -1730,7 +1730,7 @@ class Fx extends Process {
         p.frictX = p.frictY = 0.8 + value20;
         p.a = 0.2 + Math.random() * 0.49999999999999994;
         p.alphaFlicker = 0.3;
-        p.set_lifeS(0.09 + Math.random() * 0.06);
+        p.lifeS = 0.09 + Math.random() * 0.06;
         var i: Int = 0;
         while (i < 7) {
             i++;
@@ -1750,7 +1750,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.92 + value33;
             p.a = 0.2 + Math.random() * 0.49999999999999994;
             p.alphaFlicker = 0.3;
-            p.set_lifeS(0.09 + Math.random() * 0.06);
+            p.lifeS = 0.09 + Math.random() * 0.06;
         }
     }
 
@@ -1760,12 +1760,12 @@ class Fx extends Process {
         p.a = 0.3;
         p.ds = 0.1;
         p.dsFrict = 0.8;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         p = this.allocRadius(x, y, 24.0, c, null);
         p.a = 0.3;
         p.ds = 0.2;
         p.dsFrict = 0.8;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var i: Int = 0;
         while (i < 4) {
             i++;
@@ -1785,7 +1785,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.92 + value13;
             p.a = 0.2 + Math.random() * 0.49999999999999994;
             p.alphaFlicker = 0.3;
-            p.set_lifeS(0.3 + Math.random() * 0.3);
+            p.lifeS = 0.3 + Math.random() * 0.3;
         }
         i = 0;
         while (i < 10) {
@@ -1804,7 +1804,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.92 + value26;
             p.a = 0.2 + Math.random() * 0.49999999999999994;
             p.alphaFlicker = 0.3;
-            p.set_lifeS(0.3 + Math.random() * 0.3);
+            p.lifeS = 0.3 + Math.random() * 0.3;
         }
     }
 
@@ -1818,7 +1818,7 @@ class Fx extends Process {
         p.scaleMul = 0.9;
         p.dr = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
         p.alphaFlicker = 0.3;
-        p.set_lifeS(0.3 + Math.random() * 0.3);
+        p.lifeS = 0.3 + Math.random() * 0.3;
     }
 
     public function spearShine(x: Float, y: Float, ang: Float, dist: Float, c: Int, blink: Bool): Void {
@@ -1835,7 +1835,7 @@ class Fx extends Process {
 		p.gy = -(0.02 + Math.random() * 0.12000000000000001);
 		p.frictX = p.frictY = 0.9 + Math.random() * 0.030000000000000027;
 		p.alphaFlicker = 0.4;
-		p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+		p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
 	}
 	if (blink) {
 		var n: Int = 2;
@@ -1849,7 +1849,7 @@ class Fx extends Process {
 			p.scaleMul = 0.92 + Math.random() * 0.019999999999999907;
 			p.dr = 0.2 + Math.random() * 0.09999999999999998;
 			p.rotation = 3.14 * i / n + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
-			p.set_lifeS(0.2);
+			p.lifeS = 0.2;
 		}
 	}
 }
@@ -1881,7 +1881,7 @@ class Fx extends Process {
         var value9: Float = Math.random() * 0.030000000000000027;
         p.frictX = p.frictY = 0.9 + value9;
         p.alphaFlicker = 0.4;
-        p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+        p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
         d = Math.random();
         assetsFxTile = Assets.fxTile;
         p = this.allocTop(assetsFxTile._fxDotLarge[Std.random(assetsFxTile._fxDotLarge.length)], x + Math.cos(ang) * dist * d + Math.random() * (Std.random(2) * 2 - 1), y + Math.sin(ang) * dist * d + Math.random() * (Std.random(2) * 2 - 1));
@@ -1891,7 +1891,7 @@ class Fx extends Process {
         var value16: Float = Math.random() * 0.030000000000000027;
         p.frictX = p.frictY = 0.9 + value16;
         p.alphaFlicker = 0.4;
-        p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+        p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
         d = Math.random();
         assetsFxTile = Assets.fxTile;
         p = this.allocTop(assetsFxTile._fxDotLarge[Std.random(assetsFxTile._fxDotLarge.length)], x + Math.cos(ang) * dist * d + Math.random() * (Std.random(2) * 2 - 1), y + Math.sin(ang) * dist * d + Math.random() * (Std.random(2) * 2 - 1));
@@ -1901,7 +1901,7 @@ class Fx extends Process {
         var value23: Float = Math.random() * 0.030000000000000027;
         p.frictX = p.frictY = 0.9 + value23;
         p.alphaFlicker = 0.4;
-        p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+        p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
         dist = 28;
         var value24: Float;
         if (e.spr != null) {
@@ -1930,7 +1930,7 @@ class Fx extends Process {
             var value34: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.9 + value34;
             p.alphaFlicker = 0.4;
-            p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
         }
         if (blink) {
             var n: Int = 2;
@@ -1944,7 +1944,7 @@ class Fx extends Process {
                 p.scaleMul = 0.92 + Math.random() * 0.019999999999999907;
                 p.dr = 0.2 + Math.random() * 0.09999999999999998;
                 p.rotation = 3.14 * i / n + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
-                p.set_lifeS(0.2);
+                p.lifeS = 0.2;
             }
         }
     }
@@ -1954,7 +1954,7 @@ class Fx extends Process {
         var p: HParticle = this.allocBg(assetsFxTile._fxHalo[Std.random(assetsFxTile._fxHalo.length)], x + Math.random() * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
         p.colorize(c);
         p.setFadeS(0.1 + Math.random() * 0.1, 0.1, 0.1);
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         var value7: Float = Math.random() * 0.009999999999999981;
         p.scaleX = p.scaleY = 0.2 + value7;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -1967,7 +1967,7 @@ class Fx extends Process {
         p.scaleMul = 0.9;
         p.dr = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
         p.alphaFlicker = 0.3;
-        p.set_lifeS(0.3 + Math.random() * 0.3);
+        p.lifeS = 0.3 + Math.random() * 0.3;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocBg(assetsFxTile3._fxStar[Std.random(assetsFxTile3._fxStar.length)], x + Math.random() * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
         p.colorize(c);
@@ -1978,7 +1978,7 @@ class Fx extends Process {
         p.scaleMul = 0.9;
         p.dr = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
         p.alphaFlicker = 0.3;
-        p.set_lifeS(0.3 + Math.random() * 0.3);
+        p.lifeS = 0.3 + Math.random() * 0.3;
     }
 
     public function longHitLine(x: Float, y: Float, dir: Int, range: Float, inCol: Int, outCol: Int): Void {
@@ -1995,7 +1995,7 @@ class Fx extends Process {
             p.dx = (3.0 + Math.random() * 4.0) * dir;
             var value9: Float = Math.random() * 0.039999999999999925;
             p.frictX = p.frictY = 0.92 + value9;
-            p.set_lifeS(0.4 + Math.random() * 0.19999999999999996);
+            p.lifeS = 0.4 + Math.random() * 0.19999999999999996;
         }
         n = 20;
         for (i in 0...n) {
@@ -2008,7 +2008,7 @@ class Fx extends Process {
             p.dx = (1.0 + Math.random() * 2.0) * dir;
             var value18: Float = Math.random() * 0.039999999999999925;
             p.frictX = p.frictY = 0.92 + value18;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
     }
 
@@ -2023,7 +2023,7 @@ class Fx extends Process {
         p.gy = -(0.06 + Math.random() * 0.06);
         var value: Float = Math.random() * 0.039999999999999925;
         p.frictX = p.frictY = 0.93 + value;
-        p.set_lifeS(0.4 + Math.random() * 0.04999999999999999);
+        p.lifeS = 0.4 + Math.random() * 0.04999999999999999;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile2._fxFireRise[Std.random(assetsFxTile2._fxFireRise.length)], x + Math.random() * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
         p.colorAnimS(c, 9249571, 0.2 + Math.random() * 0.3);
@@ -2034,7 +2034,7 @@ class Fx extends Process {
         p.gy = -(0.06 + Math.random() * 0.06);
         var value2: Float = Math.random() * 0.039999999999999925;
         p.frictX = p.frictY = 0.93 + value2;
-        p.set_lifeS(0.4 + Math.random() * 0.04999999999999999);
+        p.lifeS = 0.4 + Math.random() * 0.04999999999999999;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile3._fxDotLarge[Std.random(assetsFxTile3._fxDotLarge.length)], x + Math.random() * 2.0 * (Std.random(2) * 2 - 1), y + Math.random() * 4.0 * (Std.random(2) * 2 - 1));
         p.colorAnimS(c, 10168421, 0.2 + Math.random() * 0.39999999999999997);
@@ -2044,7 +2044,7 @@ class Fx extends Process {
         p.gy = -(0.03 + Math.random() * 0.17);
         var value3: Float = Math.random() * 0.039999999999999925;
         p.frictX = p.frictY = 0.93 + value3;
-        p.set_lifeS(0.2 + Math.random() * 0.3);
+        p.lifeS = 0.2 + Math.random() * 0.3;
         var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile4._fxDotLarge[Std.random(assetsFxTile4._fxDotLarge.length)], x + Math.random() * 2.0 * (Std.random(2) * 2 - 1), y + Math.random() * 4.0 * (Std.random(2) * 2 - 1));
         p.colorAnimS(c, 10168421, 0.2 + Math.random() * 0.39999999999999997);
@@ -2054,7 +2054,7 @@ class Fx extends Process {
         p.gy = -(0.03 + Math.random() * 0.17);
         var value4: Float = Math.random() * 0.039999999999999925;
         p.frictX = p.frictY = 0.93 + value4;
-        p.set_lifeS(0.2 + Math.random() * 0.3);
+        p.lifeS = 0.2 + Math.random() * 0.3;
         p = this.allocDisplaceBg(this.getDisplaceTile("dispFire"), x + Math.random() * 4.0 * (Std.random(2) * 2 - 1), y - (3.0 + Math.random() * 7.0));
         p.setFadeS(0.07 + Math.random() * 0.01999999999999999, 0.5, 0.5);
         p.rotation = Math.random() * 6.28;
@@ -2064,7 +2064,7 @@ class Fx extends Process {
         p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
         p.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
         p.dy = -(0.4 + Math.random() * 0.7000000000000001);
-        p.set_lifeS(0.7 + Math.random() * 0.10000000000000009);
+        p.lifeS = 0.7 + Math.random() * 0.10000000000000009;
         p = this.allocDisplaceBg(this.getDisplaceTile("dispFire"), x + Math.random() * 4.0 * (Std.random(2) * 2 - 1), y - (3.0 + Math.random() * 7.0));
         p.setFadeS(0.07 + Math.random() * 0.01999999999999999, 0.5, 0.5);
         p.rotation = Math.random() * 6.28;
@@ -2074,7 +2074,7 @@ class Fx extends Process {
         p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
         p.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
         p.dy = -(0.4 + Math.random() * 0.7000000000000001);
-        p.set_lifeS(0.7 + Math.random() * 0.10000000000000009);
+        p.lifeS = 0.7 + Math.random() * 0.10000000000000009;
         var i: Int = 0;
         while (i < 3) {
             i++;
@@ -2090,7 +2090,7 @@ class Fx extends Process {
             p.dy = -(0.4 + Math.random() * 0.19999999999999996);
             p.ds = -0.003;
             p.dsFrict = 0.98;
-            p.set_lifeS(1.5 + Math.random());
+            p.lifeS = 1.5 + Math.random();
         }
     }
 
@@ -2102,7 +2102,7 @@ class Fx extends Process {
         if (Std.random(100) < 10) {
             p.gy = 0.02 + Math.random() * 0.039999999999999994;
         }
-        p.set_lifeS(0.2 + Math.random() * 0.3);
+        p.lifeS = 0.2 + Math.random() * 0.3;
         p = this.allocDisplaceBg(this.getDisplaceTile("dispFire"), x + Math.random() * 2.0 * (Std.random(2) * 2 - 1), y - (5.0 + Math.random() * 7.0));
         p.setFadeS(0.07 + Math.random() * 0.01999999999999999, 0.5, 0.5);
         p.rotation = Math.random() * 6.28;
@@ -2110,7 +2110,7 @@ class Fx extends Process {
         var value: Float = Math.random() * 0.04000000000000001;
         p.scaleX = p.scaleY = 0.06 + value;
         p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
-        p.set_lifeS(0.7 + Math.random() * 0.10000000000000009);
+        p.lifeS = 0.7 + Math.random() * 0.10000000000000009;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocBgNormal(assetsFxTile2._fxSmokeWhite[Std.random(assetsFxTile2._fxSmokeWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y - Math.random() * 10.0);
         p.colorize(0);
@@ -2123,7 +2123,7 @@ class Fx extends Process {
         p.dy = -(0.11 + Math.random() * 0.14);
         p.ds = -0.003;
         p.dsFrict = 0.98;
-        p.set_lifeS(1.5 + Math.random());
+        p.lifeS = 1.5 + Math.random();
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocBgNormal(assetsFxTile3._fxSmokeWhite[Std.random(assetsFxTile3._fxSmokeWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y - Math.random() * 10.0);
         p.colorize(0);
@@ -2136,7 +2136,7 @@ class Fx extends Process {
         p.dy = -(0.11 + Math.random() * 0.14);
         p.ds = -0.003;
         p.dsFrict = 0.98;
-        p.set_lifeS(1.5 + Math.random());
+        p.lifeS = 1.5 + Math.random();
     }
 
     public function challengeDoorBraseroChange(x: Float, y: Float, c: Int): Void {
@@ -2144,7 +2144,7 @@ class Fx extends Process {
         p.setFadeS(0.7, 0.0, 0.1);
         p.ds = 0.2;
         p.dsFrict = 0.7;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 20;
         for (i in 0...n) {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -2159,7 +2159,7 @@ class Fx extends Process {
             p.dy = -(0.4 + Math.random() * 2.6);
             var value9: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.95 + value9;
-            p.set_lifeS(0.4 + Math.random() * 0.6);
+            p.lifeS = 0.4 + Math.random() * 0.6;
             var value10: Float = Math.random() * 0.1 + 0.3 * i / n;
             var pFps: Int = p.fps;
             var delayF: Float = value10 * p.fps;
@@ -2174,14 +2174,14 @@ class Fx extends Process {
         p.scaleX = lenPx / p.t.width;
         p.setFadeS((0.7 + Math.random() * 0.10000000000000009) * cast(alpha, Float), 0.1, 0.06 + Math.random() * 0.04000000000000001);
         p.rotation = ang;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocBg(assetsFxTile2._fxChain[Std.random(assetsFxTile2._fxChain.length)], x + Math.random() * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
         p.colorize(c);
         p.scaleX = lenPx / p.t.width;
         p.setFadeS((0.2 + Math.random() * 0.09999999999999998) * cast(alpha, Float), 0.1, 0.06 + Math.random() * 0.04000000000000001);
         p.rotation = ang;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
     }
 
     public function hookGrab(e: Entity, c: Int): Void {
@@ -2200,7 +2200,7 @@ class Fx extends Process {
             p.scaleY = value10 / p.t.height * ((0.9 + Math.random() * 0.20000000000000007) * (Std.random(2) * 2 - 1));
             p.scaleMul = 0.98 + Math.random() * 0.010000000000000009;
             p.rotation = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -2243,7 +2243,7 @@ class Fx extends Process {
             var pScaleX: Float = p.scaleX;
             p.scaleY = 0.8 + 0.2 * (pScaleX < 0.0 ? -pScaleX : pScaleX);
             p.setFadeS(0.8 + Math.random() * 0.19999999999999996, 0.1, 0.06 + Math.random() * 0.04000000000000001);
-            p.set_lifeS(sec * (0.8 + Math.random() * 0.19999999999999996));
+            p.lifeS = sec * (0.8 + Math.random() * 0.19999999999999996);
         }
         n = 15;
         for (i in 0...n) {
@@ -2283,7 +2283,7 @@ class Fx extends Process {
             var rand: Float = Math.random() * 0.8 * sec;
             var delayF: Float = rand * p.fps;
             p.delayF = delayF;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
     }
 
@@ -2292,7 +2292,7 @@ class Fx extends Process {
         var p: HParticle = this.allocBg(assetsFxTile._fxHalo[Std.random(assetsFxTile._fxHalo.length)], x + Math.random() * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
         p.colorize(c);
         p.setFadeS(0.1 + Math.random() * 0.1, 0.1, 0.1);
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         var value7: Float = Math.random() * 0.009999999999999981;
         p.scaleX = p.scaleY = 0.2 + value7;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -2305,7 +2305,7 @@ class Fx extends Process {
         p.scaleMul = 0.9;
         p.dr = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
         p.alphaFlicker = 0.3;
-        p.set_lifeS(0.3 + Math.random() * 0.3);
+        p.lifeS = 0.3 + Math.random() * 0.3;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocBg(assetsFxTile3._fxStar[Std.random(assetsFxTile3._fxStar.length)], x + Math.random() * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
         p.colorize(c);
@@ -2316,7 +2316,7 @@ class Fx extends Process {
         p.scaleMul = 0.9;
         p.dr = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
         p.alphaFlicker = 0.3;
-        p.set_lifeS(0.3 + Math.random() * 0.3);
+        p.lifeS = 0.3 + Math.random() * 0.3;
     }
 
     public function groundLightBeam(x: Float, y: Float, c: Int): Void {
@@ -2335,7 +2335,7 @@ class Fx extends Process {
         p.dsY = 0.3 + Math.random() * 0.2;
         p.dsFrict = 0.85 + Math.random() * 0.050000000000000044;
         p.scaleMul = 0.96 + Math.random() * 0.010000000000000009;
-        p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+        p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocBg(assetsFxTile2._fxLightning[Std.random(assetsFxTile2._fxLightning.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y);
         p.colorize(c);
@@ -2343,7 +2343,7 @@ class Fx extends Process {
         p.scaleX = (0.4 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1);
         p.scaleY = (0.4 + Math.random() * 0.29999999999999993) * (Std.random(2) * 2 - 1);
         p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
-        p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+        p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
     }
 
     public function buffedOwl(e: Entity, c: Int): Void {
@@ -2365,7 +2365,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 1.0;
             p.rotation = a + 2.0;
             p.scaleXMul = 0.95;
-            p.set_lifeS(0.06);
+            p.lifeS = 0.06;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -2375,12 +2375,12 @@ class Fx extends Process {
         var p: HParticle = this.allocRadius(x, y, radius, 3502538, null);
         var a: Float;
         p.a = 0.5;
-        p.set_lifeS(0.15);
+        p.lifeS = 0.15;
         p = this.allocRadius(x, y, radius - 10.0, 2082016, null);
         p.a = 0.5;
         p.ds = 0.5;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 60;
         var base: Float = Math.random() * 6.28;
         var r: Float;
@@ -2407,7 +2407,7 @@ class Fx extends Process {
             p.moveAng(value9, rand);
             var value11: Float = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.9 + value11;
-            p.set_lifeS(0.5 + Math.random());
+            p.lifeS = 0.5 + Math.random();
             r = radius + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             var fxLineWhite: Array<tool.FxTileCache.FxTile> = cast assetsFxTile3._fxLineWhite;
@@ -2422,7 +2422,7 @@ class Fx extends Process {
             p.moveAng(value20, rand2);
             var value22: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.9 + value22;
-            p.set_lifeS(0.3 + Math.random() * 0.3);
+            p.lifeS = 0.3 + Math.random() * 0.3;
         }
         n = 60;
         for (i in 0...n) {
@@ -2438,7 +2438,7 @@ class Fx extends Process {
             p.scaleMul = 0.94 + Math.random() * 0.020000000000000018;
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.3 + Math.random() * 0.3);
+            p.lifeS = 0.3 + Math.random() * 0.3;
             var value32: Float = 0.5 * i / n;
             var pFps: Int = p.fps;
             var delayF: Float = value32 * p.fps;
@@ -2451,7 +2451,7 @@ class Fx extends Process {
         var p: HParticle = this.allocBg(assetsFxTile._fxHalo[Std.random(assetsFxTile._fxHalo.length)], x, y);
         p.colorize(c);
         p.setFadeS(0.12 + Math.random() * 0.05000000000000002, 0.1 + Math.random() * 0.1, 0.5 + Math.random() * 0.5);
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         var rand: Float = 0.06 + Math.random() * 0.020000000000000004;
         p.scaleX = p.scaleY = rand * pow;
         p.ds = 0.001 + Math.random() * 0.001;
@@ -2465,7 +2465,7 @@ class Fx extends Process {
         p.rotation = Math.random() * 6.28;
         p.scaleMul = 0.9;
         p.dr = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-        p.set_lifeS(0.3 + Math.random() * 0.3);
+        p.lifeS = 0.3 + Math.random() * 0.3;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocBg(assetsFxTile3._fxStar[Std.random(assetsFxTile3._fxStar.length)], x, y);
         p.colorize(c);
@@ -2475,7 +2475,7 @@ class Fx extends Process {
         p.rotation = Math.random() * 6.28;
         p.scaleMul = 0.9;
         p.dr = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-        p.set_lifeS(0.3 + Math.random() * 0.3);
+        p.lifeS = 0.3 + Math.random() * 0.3;
     }
 
     public function darknessRemoverOff(x: Float, y: Float, r: Float, c: Int): Void {
@@ -2487,7 +2487,7 @@ class Fx extends Process {
         p.a = 0.6 + Math.random() * 0.20000000000000007;
         p.colorize(c);
         p.alphaFlicker = 0.5;
-        p.set_lifeS(0.2 + Math.random() * 0.2);
+        p.lifeS = 0.2 + Math.random() * 0.2;
         a = Math.random() * 6.28;
         r2 = r * (0.1 + Math.random() * 0.6);
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -2496,7 +2496,7 @@ class Fx extends Process {
         p.a = 0.6 + Math.random() * 0.20000000000000007;
         p.colorize(c);
         p.alphaFlicker = 0.5;
-        p.set_lifeS(0.2 + Math.random() * 0.2);
+        p.lifeS = 0.2 + Math.random() * 0.2;
     }
 
     public function darknessRemoverOffHelper(x: Float, y: Float, r: Float, c: Int): Void {
@@ -2517,7 +2517,7 @@ class Fx extends Process {
             p.colorize(c);
             p.scaleX = 1 + Std.random(2);
             p.scaleY = 1.5;
-            p.set_lifeS(0.2 + Math.random() * 0.3);
+            p.lifeS = 0.2 + Math.random() * 0.3;
         }
     }
 
@@ -2552,9 +2552,9 @@ class Fx extends Process {
             var rand: Float = 0.1 + Math.random() * 0.30000000000000004;
             p.moveAng(value2, rand);
             p.rotation = a + 1.57 + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
             var value4: Float = Math.random() * 0.1;
-            p.set_delayS(value4);
+            p.delayS = value4;
         }
     }
 
@@ -2568,7 +2568,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = value7 * rand;
         p.ds = 0.009 + Math.random() * 0.006;
         p.dsFrict = 0.993 + Math.random() * 0.0030000000000000027;
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         var a: Float = Math.random() * 6.28;
         var d: Float = r * (0.3 + Math.random() * 0.39999999999999997);
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -2584,7 +2584,7 @@ class Fx extends Process {
         p.moveAng(value15, rand2);
         var value17: Float = Math.random() * 0.020000000000000018;
         p.frictX = p.frictY = 0.95 + value17;
-        p.set_lifeS(0.3 + Math.random() * 0.3);
+        p.lifeS = 0.3 + Math.random() * 0.3;
         a = Math.random() * 6.28;
         d = r * (0.3 + Math.random() * 0.39999999999999997);
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
@@ -2600,7 +2600,7 @@ class Fx extends Process {
         p.moveAng(value24, rand3);
         var value26: Float = Math.random() * 0.020000000000000018;
         p.frictX = p.frictY = 0.95 + value26;
-        p.set_lifeS(0.3 + Math.random() * 0.3);
+        p.lifeS = 0.3 + Math.random() * 0.3;
     }
 
     public function darknessRemoverVanish(x: Float, y: Float, r: Float, c: Int, dir: Null<Int>): Void {
@@ -2630,7 +2630,7 @@ class Fx extends Process {
             var value14: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.8 + value14;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
         }
         n = 30;
         for (i in 0...n) {
@@ -2656,7 +2656,7 @@ class Fx extends Process {
             p.dr = Math.random() * 0.003;
             p.ds = 0.3 + Math.random() * 0.10000000000000003;
             p.dsFrict = 0.6;
-            p.set_lifeS(4.0 + Math.random() * 3.5);
+            p.lifeS = 4.0 + Math.random() * 3.5;
         }
     }
 
@@ -2673,7 +2673,7 @@ class Fx extends Process {
         p.gx = Math.cos(a + 3.14) * d * 0.0003;
         p.gy = -(Math.random() * 0.038);
         p.frictX = p.frictY = 0.95;
-        p.set_lifeS(0.5 + Math.random() * 0.5);
+        p.lifeS = 0.5 + Math.random() * 0.5;
         p.data0 = y + cast(surfaceY, Float);
         p.onUpdate = this._waterBubbles;
     }
@@ -2692,7 +2692,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = value9 / tWidth;
             p.scaleMul = 0.98 + Math.random() * 0.010000000000000009;
             p.rotation = Math.random() * 6.28;
-            p.set_lifeS(0.2 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.2 + Math.random() * 0.39999999999999997;
             p.dr = Math.random() * 0.02 * (Std.random(2) * 2 - 1);
         }
     }
@@ -2721,7 +2721,7 @@ class Fx extends Process {
             p2.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.1, 0.4 + Math.random() * 0.6);
             p2.dr = 0.3 + Math.random() * 0.2;
             p2.scaleMul = 0.9 + Math.random() * 0.030000000000000027;
-            p2.set_lifeS(0.5 + Math.random() * 0.7);
+            p2.lifeS = 0.5 + Math.random() * 0.7;
         }
     }
 
@@ -2740,7 +2740,7 @@ class Fx extends Process {
             p.gy = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
             var value9: Float = Math.random() * 0.05999999999999994;
             p.frictX = p.frictY = 0.9 + value9;
-            p.set_lifeS(0.5 + Math.random() * 0.7);
+            p.lifeS = 0.5 + Math.random() * 0.7;
             var rand: Float = (i > 10 ? 0.1 + Math.random() * 0.19999999999999998 : 0.0);
             var pFps: Int = p.fps;
             var delayF: Float = rand * p.fps;
@@ -2767,7 +2767,7 @@ class Fx extends Process {
         p.dx = -Math.cos(ang) * rand2;
         p.dy = -Math.sin(ang) * rand2;
         p.dy = 0.4 + Math.random() * 0.19999999999999996;
-        p.set_lifeS(1.0 + Math.random() * 3.0);
+        p.lifeS = 1.0 + Math.random() * 3.0;
         p.groundY = y;
         p.onBounce = p.kill;
     }
@@ -2790,7 +2790,7 @@ class Fx extends Process {
         p.dx = -Math.cos(ang) * rand2;
         p.dy = -Math.sin(ang) * rand2;
         p.dy = 0.4 + Math.random() * 0.19999999999999996;
-        p.set_lifeS((1.0 + Math.random() * 3.0) * 2.0);
+        p.lifeS = (1.0 + Math.random() * 3.0) * 2.0;
         p.groundY = y;
         p.onBounce = p.kill;
     }
@@ -2812,7 +2812,7 @@ class Fx extends Process {
         var ang: Float = Math.atan2(y - p.y, x - p.x);
         p.dx = -Math.cos(ang) * rand2;
         p.dy = -Math.sin(ang) * rand2;
-        p.set_lifeS(1.0 + Math.random() * 3.0);
+        p.lifeS = 1.0 + Math.random() * 3.0;
         p.onBounce = p.kill;
     }
 
@@ -2832,7 +2832,7 @@ class Fx extends Process {
         p.dx = (0.3 + Math.random() * 0.3) * (Std.random(2) * 2 - 1);
         p.frictX = 0.98 + Math.random() * -0.030000000000000027;
         p.dy = 0.3 + Math.random() * 0.3;
-        p.set_lifeS(2.0 + Math.random() * 4.0);
+        p.lifeS = 2.0 + Math.random() * 4.0;
         p.groundY = y + h;
         p.onBounce = p.kill;
     }
@@ -2855,7 +2855,7 @@ class Fx extends Process {
         p.dx = -Math.cos(ang) * rand;
         p.dy = -Math.sin(ang) * rand;
         p.dy = 0.4 + Math.random() * 0.19999999999999996;
-        p.set_lifeS(1.0 + Math.random() * 3.0);
+        p.lifeS = 1.0 + Math.random() * 3.0;
         p.groundY = y;
         p.onBounce = p.kill;
     }
@@ -2870,7 +2870,7 @@ class Fx extends Process {
         p.scaleMul = 0.9;
         p.dr = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
         p.alphaFlicker = 0.3;
-        p.set_lifeS(0.3 + Math.random() * 0.3);
+        p.lifeS = 0.3 + Math.random() * 0.3;
     }
 
     public function cursedChestTongue(x: Float, y: Float, d: Float): Void {
@@ -2891,7 +2891,7 @@ class Fx extends Process {
             var value9: Float = Math.random() * 0.5;
             p.scaleX = p.scaleY = 1.5 + value9;
             p.scaleMul = 0.97 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             var value10: Float = d * 0.3 * i / n;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -2913,7 +2913,7 @@ class Fx extends Process {
             p.scaleX = 0.7 + Math.random() * 0.8;
             p.scaleY = 0.5 + Math.random() * 0.5;
             p.scaleMul = 0.94;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             p.frictX = p.frictY = 0.93;
             p.onUpdate = this._waterSpout;
             var value21: Float = d * i / n;
@@ -2946,7 +2946,7 @@ class Fx extends Process {
             var random2: Float = Math.random();
             p.scaleX = p.scaleY = 2.0 + random2;
             p.scaleMul = 0.93 + Math.random() * 0.029999999999999916;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             p.frictX = p.frictY = 0.93;
             var value9: Float = Math.random() * 0.1 + 0.7 * i / n;
             var pFps: Int = p.fps;
@@ -2969,7 +2969,7 @@ class Fx extends Process {
             p.scaleX = 2.0 + Math.random();
             p.scaleY = 1.0 + Math.random();
             p.scaleMul = 0.94;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             p.frictX = p.frictY = 0.93;
             p.onUpdate = this._waterSpout;
             var value20: Float = Math.random() * 0.1 + 0.7 * i / n;
@@ -2993,7 +2993,7 @@ class Fx extends Process {
             var random3: Float = Math.random();
             p.scaleX = p.scaleY = 1.0 + random3;
             p.scaleMul = 0.94;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             p.frictX = p.frictY = 0.93;
             p.onUpdate = this._waterSpout;
             var value31: Float = Math.random() * 0.1 + 0.5 * i / n;
@@ -3022,7 +3022,7 @@ class Fx extends Process {
             p.dy = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
             var value: Float = Math.random() * 0.040000000000000036;
             p.frictX = p.frictY = 0.95 + value;
-            p.set_lifeS(0.25 + Math.random() * 0.75);
+            p.lifeS = 0.25 + Math.random() * 0.75;
         }
         var n: Int = 30;
         i = 0;
@@ -3045,7 +3045,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.9 + value15;
             p.scaleXMul = 0.9 + Math.random() * 0.020000000000000018;
             p.scaleYMul = 0.98;
-            p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
             p.onUpdate = this._shinyPart;
         }
     }
@@ -3059,7 +3059,7 @@ class Fx extends Process {
         p.ds = 0.2;
         p.dsFrict = 0.6;
         p.fadeOutSpeed = p.a * 0.3;
-        p.set_lifeS(0.05);
+        p.lifeS = 0.05;
     }
 
     public function itemTimeOut(x: Float, y: Float, c: Int): Void {
@@ -3084,7 +3084,7 @@ class Fx extends Process {
             p.gx = Math.random() * 0.3 * (Std.random(2) * 2 - 1);
             p.gy = Math.random() * 0.3 * (Std.random(2) * 2 - 1);
             p.frictX = p.frictY = 0.85;
-            p.set_lifeS(0.8 + Math.random() * 0.7);
+            p.lifeS = 0.8 + Math.random() * 0.7;
         }
     }
 
@@ -3099,7 +3099,7 @@ class Fx extends Process {
         p.colorize(11927551);
         p.rotation = Math.PI / 2.0;
         p.gy = -(0.1 + Math.random() * 0.4);
-        p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+        p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
         p.userData = e;
         p.onUpdate = this._trackEntity;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -3112,7 +3112,7 @@ class Fx extends Process {
         p.colorize(11927551);
         p.rotation = Math.PI / 2.0;
         p.gy = -(0.1 + Math.random() * 0.4);
-        p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+        p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
         p.userData = e;
         p.onUpdate = this._trackEntity;
     }
@@ -3126,7 +3126,7 @@ class Fx extends Process {
         p.rotation = Math.random() * 6.28;
         var value7: Float = Math.random() * 0.6000000000000001;
         p.scaleX = p.scaleY = 1.2 + value7;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocBgNormal(assetsFxTile2._fxDirt[Std.random(assetsFxTile2._fxDirt.length)], x + Math.random() * 6.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1));
         p.colorize(c);
@@ -3135,7 +3135,7 @@ class Fx extends Process {
         p.rotation = Math.random() * 6.28;
         var value14: Float = Math.random() * 0.6000000000000001;
         p.scaleX = p.scaleY = 1.2 + value14;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocBgNormal(assetsFxTile3._fxDirt[Std.random(assetsFxTile3._fxDirt.length)], x + Math.random() * 6.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1));
         p.colorize(c);
@@ -3144,7 +3144,7 @@ class Fx extends Process {
         p.rotation = Math.random() * 6.28;
         var value21: Float = Math.random() * 0.6000000000000001;
         p.scaleX = p.scaleY = 1.2 + value21;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
     }
 
     public function tailLine(e: Entity, c: Int, alpha: Float, thickness: Float, durationFactor: Null<Float> = 1.0, offX: Float = 0.0, offY: Float = 0.0): Void {
@@ -3176,7 +3176,7 @@ class Fx extends Process {
             p.setFadeS(alpha, 0.1, 0.5);
             p.scaleX = 1.5 * d / p.t.width;
             p.scaleY = thickness;
-            p.set_lifeS(0.12 * cast(durationFactor, Float));
+            p.lifeS = 0.12 * cast(durationFactor, Float);
         }
         e.lastTail.tailX = tx;
         e.lastTail.tailY = ty;
@@ -3197,7 +3197,7 @@ class Fx extends Process {
         p.setFadeS(alpha, 0.1, 0.5);
         p.scaleX = 1.5 * d / p.t.width;
         p.scaleY = thickness;
-        p.set_lifeS(0.12 * cast(durationFactor, Float));
+        p.lifeS = 0.12 * cast(durationFactor, Float);
     }
 
     @:inject
@@ -3219,7 +3219,7 @@ class Fx extends Process {
         p.dy = sin(ang) * (d / 6000.0);
         p.scaleX = 35.0;
         p.scaleY = thickness;
-        p.set_lifeS(0.12 * cast(durationFactor, Float));
+        p.lifeS = 0.12 * cast(durationFactor, Float);
         p.onUpdate = updateFn;
     }
 
@@ -3248,7 +3248,7 @@ class Fx extends Process {
             p.rotation = ang;
             p.setFadeS(alpha, 0.1, 0.5);
             p.scaleX = 1.5 * d / p.t.width;
-            p.set_lifeS(0.12 * cast(durationFactor, Float));
+            p.lifeS = 0.12 * cast(durationFactor, Float);
         }
         e.lastTail.tailX = tx;
         e.lastTail.tailY = ty;
@@ -3280,7 +3280,7 @@ class Fx extends Process {
             p.rotation = ang;
             p.setFadeS(1.0, 0.03, 0.5);
             p.scaleX = 2.5 * d / p.t.width;
-            p.set_lifeS(0.12);
+            p.lifeS = 0.12;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile2._fxLightning[Std.random(assetsFxTile2._fxLightning.length)], lx, ly - h);
             var pT2: h2d.Tile = p.t;
@@ -3295,7 +3295,7 @@ class Fx extends Process {
             p.scaleX = 2.5 * d / p.t.width;
             p.scaleY = (0.9 + Math.random() * 0.7000000000000001) * (Std.random(2) * 2 - 1);
             p.scaleYMul = 0.94 + Math.random() * 0.040000000000000036;
-            p.set_lifeS(0.12);
+            p.lifeS = 0.12;
         }
         e.lastTail.tailX = tx;
         e.lastTail.tailY = ty;
@@ -3328,7 +3328,7 @@ class Fx extends Process {
             p.setFadeS(1.0, 0.03, 0.1);
             p.scaleX = 1.5 * d / p.t.width;
             p.scaleY = (1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.12);
+            p.lifeS = 0.12;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile2._fxLightning[Std.random(assetsFxTile2._fxLightning.length)], lx, ly - h);
             var pT2: h2d.Tile = p.t;
@@ -3342,7 +3342,7 @@ class Fx extends Process {
             p.scaleX = (1.8 + Math.random() * 0.7) * d / p.t.width;
             p.scaleY = (0.5 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1);
             p.scaleYMul = 0.96 + Math.random() * 0.010000000000000009;
-            p.set_lifeS(0.12);
+            p.lifeS = 0.12;
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile3._fxLightning[Std.random(assetsFxTile3._fxLightning.length)], lx, ly - h);
             var pT3: h2d.Tile = p.t;
@@ -3356,7 +3356,7 @@ class Fx extends Process {
             p.scaleX = (1.8 + Math.random() * 0.7) * d / p.t.width;
             p.scaleY = (0.5 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1);
             p.scaleYMul = 0.96 + Math.random() * 0.010000000000000009;
-            p.set_lifeS(0.12);
+            p.lifeS = 0.12;
         }
         e.lastTail.tailX = tx;
         e.lastTail.tailY = ty;
@@ -3388,7 +3388,7 @@ class Fx extends Process {
             p.rotation = ang;
             p.setFadeS(1.0, 0.03, 0.1);
             p.scaleX = 2.5 * d / p.t.width;
-            p.set_lifeS(0.12);
+            p.lifeS = 0.12;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile2._fxLightning[Std.random(assetsFxTile2._fxLightning.length)], lx, ly - h);
             var pT2: h2d.Tile = p.t;
@@ -3403,7 +3403,7 @@ class Fx extends Process {
             p.scaleX = 2.5 * d / p.t.width;
             p.scaleY = (0.7 + Math.random() * 0.20000000000000007) * (Std.random(2) * 2 - 1);
             p.scaleYMul = 0.94 + Math.random() * 0.040000000000000036;
-            p.set_lifeS(0.12);
+            p.lifeS = 0.12;
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile3._fxSideRing[Std.random(assetsFxTile3._fxSideRing.length)], lx, ly - h);
             p.colorize(c0);
@@ -3416,7 +3416,7 @@ class Fx extends Process {
             p.dx = e.dx * 24.0 * s;
             p.dy = e.dy * 24.0 * s;
             p.frictX = p.frictY = 0.9;
-            p.set_lifeS(0.12);
+            p.lifeS = 0.12;
         }
         e.lastTail.tailX = tx;
         e.lastTail.tailY = ty;
@@ -3451,7 +3451,7 @@ class Fx extends Process {
             p.setFadeS(alpha, 0.1, 0.5);
             p.scaleX = 1.5 * d / p.t.width;
             p.scaleY = thickness;
-            p.set_lifeS(0.12 * cast(durationFactor, Float));
+            p.lifeS = 0.12 * cast(durationFactor, Float);
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.allocMid(assetsFxTile2._fxDotWhite[Std.random(assetsFxTile2._fxDotWhite.length)], lx + Math.random() * 3.0 * (Std.random(2) * 2 - 1), ly - h + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
             p.colorize(c);
@@ -3461,7 +3461,7 @@ class Fx extends Process {
             p.gy = Math.random() * 0.1;
             var value17: Float = Math.random() * 0.07000000000000006;
             p.frictX = p.frictY = 0.85 + value17;
-            p.set_lifeS((0.1 + Math.random() * 0.19999999999999998) * cast(durationFactor, Float));
+            p.lifeS = (0.1 + Math.random() * 0.19999999999999998) * cast(durationFactor, Float);
             var rand2: Float = Math.random() * 0.1 * p.fps;
             p.delayF = rand2;
         }
@@ -3487,7 +3487,7 @@ class Fx extends Process {
         p.dy = e.dy * 24.0 * (0.1 + Math.random() * 0.19999999999999998);
         p.gy = 0.1 + Math.random() * 0.4;
         p.onUpdate = this._physicsFlatten;
-        p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+        p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocBgNormal(assetsFxTile2._fxFlesh[Std.random(assetsFxTile2._fxFlesh.length)], e.getFootX() - e.dx * 24.0 + Math.random() * 6.0 * (Std.random(2) * 2 - 1) + cast(offX, Float), e.getCenterY() + 3.0 - e.dy * 24.0 + Math.random() * 3.0 * (Std.random(2) * 2 - 1) + cast(offY, Float));
         var pT2: h2d.Tile = p.t;
@@ -3505,7 +3505,7 @@ class Fx extends Process {
         p.dy = e.dy * 24.0 * (0.1 + Math.random() * 0.19999999999999998);
         p.gy = 0.1 + Math.random() * 0.4;
         p.onUpdate = this._physicsFlatten;
-        p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+        p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
     }
 
     public function tailBloodBodyPart(e: en.BodyPart): Void {
@@ -3525,7 +3525,7 @@ class Fx extends Process {
         p.gy = 0.2;
         p.frictX = p.frictY = 0.92;
         p.dr = 0.2 + Math.random() * 0.2;
-        p.set_lifeS(Math.random() * 0.3);
+        p.lifeS = Math.random() * 0.3;
         p.onUpdate = this._bloodPhysics;
         d = Math.random() * 12.0;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -3539,7 +3539,7 @@ class Fx extends Process {
         p.gy = 0.2;
         p.frictX = p.frictY = 0.92;
         p.dr = 0.2 + Math.random() * 0.2;
-        p.set_lifeS(Math.random() * 0.3);
+        p.lifeS = Math.random() * 0.3;
         p.onUpdate = this._bloodPhysics;
     }
 
@@ -3550,7 +3550,7 @@ class Fx extends Process {
         p.gy = 0.2;
         p.groundY = floor;
         p.onBounce = p.kill;
-        p.set_lifeS(3.0);
+        p.lifeS = 3.0;
     }
 
     public function tailFrost(e: Entity, c: Int): Void {
@@ -3574,7 +3574,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.92;
             p.dr = (0.06 + Math.random() * 0.04000000000000001) * e.dir;
             p.scaleMul = 1.01 + Math.random() * 0.010000000000000009;
-            p.set_lifeS(Math.random() * 0.3);
+            p.lifeS = Math.random() * 0.3;
             p.onUpdate = this._bloodPhysics;
         }
     }
@@ -3604,7 +3604,7 @@ class Fx extends Process {
         p.scaleX = d * 1.5 / p.t.width;
         p.scaleMul = 0.98 + Math.random() * 0.010000000000000009;
         p.rotation = ang;
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         if (powerful) {
             var i: Int = 0;
             while (i < 8) {
@@ -3628,7 +3628,7 @@ class Fx extends Process {
                 var pFps: Int = p.fps;
                 var delayF: Float = value19 * p.fps;
                 p.delayF = delayF;
-                p.set_lifeS(0.1 + Math.random() * 0.1);
+                p.lifeS = 0.1 + Math.random() * 0.1;
             }
         }
         e.lastTail.tailX = x;
@@ -3653,7 +3653,7 @@ class Fx extends Process {
                 p.setFadeS(0.5, 0.0, 3.0 + Math.random());
                 p.scaleX = 1.0 + Math.random() * 0.5;
                 p.rotation = 1.57 + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-                p.set_lifeS(3.0 + Math.random());
+                p.lifeS = 3.0 + Math.random();
                 noWall = false;
                 break;
             }
@@ -3675,7 +3675,7 @@ class Fx extends Process {
             p.scaleX = 0.4 + Math.random() * 0.6;
             p.scaleMul = 0.97 + Math.random() * 0.010000000000000009;
             p.rotation = Math.atan2(p.dy, p.dx);
-            p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+            p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
         }
         i = 0;
         while (i < 40) {
@@ -3689,7 +3689,7 @@ class Fx extends Process {
             p.gy = Math.random() * 0.1;
             p.frictX = p.frictY = 0.9 + Math.random() * 0.05999999999999994;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(0.6 + Math.random() * 0.9);
+            p.lifeS = 0.6 + Math.random() * 0.9;
             p.onUpdate = this._physicsHard;
         }
     }
@@ -3718,7 +3718,7 @@ class Fx extends Process {
             p.setFadeS(tAlpha, 0.15, 0.5);
             p.scaleX = 1.5 * d / p.t.width;
             p.scaleY = 1.0;
-            p.set_lifeS(0.12);
+            p.lifeS = 0.12;
             if (Main.ME != null && Main.ME.options.noBlood == false && blood) {
                 var i: Int = 0;
                 while (i < 3) {
@@ -3740,7 +3740,7 @@ class Fx extends Process {
                     p.gy = 0.2;
                     p.frictX = p.frictY = 0.92;
                     p.dr = 0.2 + Math.random() * 0.2;
-                    p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+                    p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
                     p.onUpdate = this._bloodPhysics;
                 }
             }
@@ -3773,7 +3773,7 @@ class Fx extends Process {
         p.setFadeS(alpha, 0.1, 0.5);
         p.scaleX = centerDist / p.t.width;
         p.scaleY = thickness;
-        p.set_lifeS(0.12 * cast(durationFactor, Float));
+        p.lifeS = 0.12 * cast(durationFactor, Float);
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], x1, y1);
         var pT2: h2d.Tile = p.t;
@@ -3786,7 +3786,7 @@ class Fx extends Process {
         p.setFadeS(alpha, 0.1, 0.5);
         p.scaleX = buff / p.t.width;
         p.scaleY = thickness;
-        p.set_lifeS(0.12 * cast(durationFactor, Float));
+        p.lifeS = 0.12 * cast(durationFactor, Float);
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile3._fxLineWhite[Std.random(assetsFxTile3._fxLineWhite.length)], x2, y2);
         var pT3: h2d.Tile = p.t;
@@ -3799,7 +3799,7 @@ class Fx extends Process {
         p.setFadeS(alpha, 0.1, 0.5);
         p.scaleX = buff / p.t.width;
         p.scaleY = thickness;
-        p.set_lifeS(0.12 * cast(durationFactor, Float));
+        p.lifeS = 0.12 * cast(durationFactor, Float);
     }
 
     public function tailDots(e: Entity, ang: Float, c: Int, n: Null<Int> = 3): Void {
@@ -3813,7 +3813,7 @@ class Fx extends Process {
             p.fadeIn(0.8, 0.3);
             p.gy = 0.2;
             p.frictX = p.frictY = 0.92;
-            p.set_lifeS(0.01 + Math.random() * 0.09000000000000001);
+            p.lifeS = 0.01 + Math.random() * 0.09000000000000001;
             p.delayF = 0.05 * i * p.fps;
         }
     }
@@ -3849,7 +3849,7 @@ class Fx extends Process {
         p.rotation = a + 1.57;
         p.ds = 0.4;
         p.dsFrict = 0.9;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var n: Int = 40;
         for (i in 0...n) {
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -3872,7 +3872,7 @@ class Fx extends Process {
             p.dy = Math.sin(value16) * rand;
             var value18: Float = Math.random() * 0.019999999999999907;
             p.frictX = p.frictY = 0.8 + value18;
-            p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
             var value19: Float = 0.1 * i / (n - 1);
             var pFps: Float = p.fps;
             var delayF: Float = value19 * pFps;
@@ -3895,7 +3895,7 @@ class Fx extends Process {
             var value32: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.92 + value32;
             p.scaleMul = 1.0 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.3 + Math.random() * 0.3);
+            p.lifeS = 0.3 + Math.random() * 0.3;
         }
         n = 15;
         var i: Int = 0;
@@ -3930,7 +3930,7 @@ class Fx extends Process {
             var value53: Float = Math.random() * 0.019999999999999907;
             p.frictX = p.frictY = 0.8 + value53;
             p.scaleXMul = 0.94 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+            p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
         }
         n = 20;
         for (i in 0...n) {
@@ -3948,7 +3948,7 @@ class Fx extends Process {
             var value63: Float = Math.random() * 0.019999999999999907;
             p.frictX = p.frictY = 0.8 + value63;
             p.scaleXMul = 0.94 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
     }
 
@@ -3978,7 +3978,7 @@ class Fx extends Process {
             p.dy = -(0.5 + Math.random() * 1.5);
             var value13: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.95 + value13;
-            p.set_lifeS(0.25 + Math.random() * 0.25);
+            p.lifeS = 0.25 + Math.random() * 0.25;
         }
     }
 
@@ -4036,7 +4036,7 @@ class Fx extends Process {
         var eColor: h2d.col.IPoint;
         var customStageHeight: Int;
         var iPoint: h2d.col.IPoint;
-        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
             var eFrameData: FrameData = e.frameData;
             e.rawTile.setPosition(eFrameData.x, eFrameData.y);
@@ -4076,7 +4076,7 @@ class Fx extends Process {
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             customStageHeight = Process.CUSTOM_STAGE_HEIGHT;
         } else {
-            customStageHeight = hxd.Window.getInstance().get_height();
+            customStageHeight = hxd.Window.getInstance().height;
         }
         if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
             var eFrameData2: FrameData = e.frameData;
@@ -4127,7 +4127,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 0.1 + value7;
         p.ds = 0.3;
         p.dsFrict = 0.5;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile2._fxCircleWhite[Std.random(assetsFxTile2._fxCircleWhite.length)], x + Math.cos(a) * 14.0, y + Math.sin(a) * 14.0);
         p.colorize(c);
@@ -4136,7 +4136,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 4.0 + value14;
         p.scaleMul = 0.9;
         p.fadeOutSpeed = 0.02;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         for (i in 0...10) {
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             var fxLineWhite: Array<tool.FxTileCache.FxTile> = cast assetsFxTile3._fxLineWhite;
@@ -4148,7 +4148,7 @@ class Fx extends Process {
             p.scaleMul = 0.8 + Math.random() * 0.09999999999999998;
             var value24: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.8 + value24;
-            p.set_lifeS(0.05 + Math.random() * 0.5499999999999999);
+            p.lifeS = 0.05 + Math.random() * 0.5499999999999999;
         }
     }
 
@@ -4168,7 +4168,7 @@ class Fx extends Process {
             p.dsFrict = 0.7;
             p.rotation = Math.random() * 6.28;
             p.dr = (0.05 + Math.random() * 0.05) * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile2._fxSmallStar[Std.random(assetsFxTile2._fxSmallStar.length)], x, y);
             p.colorize(c);
@@ -4180,7 +4180,7 @@ class Fx extends Process {
             p.dr = (0.2 + Math.random() * 0.09999999999999998) * (Std.random(2) * 2 - 1);
             p.scaleX = p.scaleY = 1.5;
             p.scaleMul = 0.96 + Math.random() * 0.010000000000000009;
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
         }
     }
 
@@ -4195,7 +4195,7 @@ class Fx extends Process {
         p.scaleX *= 0.6;
         p.ds = 0.5;
         p.dsFrict = 0.5;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile2._fxSideRing[Std.random(assetsFxTile2._fxSideRing.length)], x + Math.cos(a) * 10.0, y + Math.sin(a) * 10.0);
         p.colorize(c);
@@ -4209,7 +4209,7 @@ class Fx extends Process {
         p.scaleMul = 0.92;
         p.ds = 0.3 + Math.random() * 0.2;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile3._fxSideRing[Std.random(assetsFxTile3._fxSideRing.length)], x + Math.cos(a) * 10.0, y + Math.sin(a) * 10.0);
         p.colorize(c);
@@ -4223,7 +4223,7 @@ class Fx extends Process {
         p.scaleMul = 0.92;
         p.ds = 0.3 + Math.random() * 0.2;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile4._fxSideRing[Std.random(assetsFxTile4._fxSideRing.length)], x + Math.cos(a) * 10.0, y + Math.sin(a) * 10.0);
         p.colorize(c);
@@ -4237,7 +4237,7 @@ class Fx extends Process {
         p.scaleMul = 0.92;
         p.ds = 0.3 + Math.random() * 0.2;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         for (i in 0...10) {
             var assetsFxTile5: tool.FxTileCache = Assets.fxTile;
             var fxLineWhite: Array<tool.FxTileCache.FxTile> = cast assetsFxTile5._fxLineWhite;
@@ -4250,7 +4250,7 @@ class Fx extends Process {
             p.scaleMul = 0.93 + Math.random() * 0.029999999999999916;
             var value40: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.8 + value40;
-            p.set_lifeS(0.05 + Math.random() * 0.5499999999999999);
+            p.lifeS = 0.05 + Math.random() * 0.5499999999999999;
         }
     }
 
@@ -4274,7 +4274,7 @@ class Fx extends Process {
             var value12: Float = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.88 + value12;
             p.gy = 0.55 + Math.random() * 0.09999999999999998;
-            p.set_lifeS(0.3 + Math.random() * 1.7);
+            p.lifeS = 0.3 + Math.random() * 1.7;
             p.onUpdate = this._physics;
         }
     }
@@ -4324,7 +4324,7 @@ class Fx extends Process {
             p.scaleX = rnd(1.2, 1.3);
             p.scaleY = rnd(0.4, 0.5);
             p.scaleMul = rnd(0.97, 0.98);
-            p.set_lifeS(rnd(0.3, 0.4));
+            p.lifeS = rnd(0.3, 0.4);
         }
         n = 40;
         for (i in 0...n) {
@@ -4340,7 +4340,7 @@ class Fx extends Process {
             p.dr = rnd(0.0, 0.1, true);
             p.frictX = p.frictY = rnd(0.88, 0.95);
             p.gy = rnd(0.45, 0.55);
-            p.set_lifeS(rnd(0.3, 2.0));
+            p.lifeS = rnd(0.3, 2.0);
             p.data0 = irnd(0, 2);
             p.data2 = 1.0;
             p.onUpdate = fxDirt3._physicsHard;
@@ -4369,7 +4369,7 @@ class Fx extends Process {
             p.gy = rnd(0.03, 0.05);
             p.dr = rnd(0.03, 0.08, true);
             p.frictX = p.frictY = rnd(0.9, 0.93);
-            p.set_lifeS(rnd(0.2, 0.6));
+            p.lifeS = rnd(0.2, 0.6);
         }
     }
 
@@ -4405,7 +4405,7 @@ class Fx extends Process {
             value10 = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.88 + value10;
             p.gy = 0.45 + Math.random() * 0.10000000000000003;
-            p.set_lifeS(0.3 + Math.random() * 1.7);
+            p.lifeS = 0.3 + Math.random() * 1.7;
             p.data0 = Std.random(3);
             p.data2 = 1.0;
             p.onUpdate = this._physicsHard;
@@ -4431,7 +4431,7 @@ class Fx extends Process {
             p.gy = 0.06 + Math.random() * 0.06;
             var value16: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.9 + value16;
-            p.set_lifeS(0.2 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.2 + Math.random() * 0.39999999999999997;
             p.data0 = Std.random(3);
             p.data2 = 1.0;
             p.onUpdate = this._physicsHard;
@@ -4472,7 +4472,7 @@ class Fx extends Process {
             p.dr = (0.03 + Math.random() * 0.05) * (Std.random(2) * 2 - 1);
             var value39: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.9 + value39;
-            p.set_lifeS(0.2 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.2 + Math.random() * 0.39999999999999997;
         }
     }
 
@@ -4504,7 +4504,7 @@ class Fx extends Process {
                 p.scaleX = 1.2 + Math.random() * 0.10000000000000009;
                 p.scaleY = 0.4 + Math.random() * 0.09999999999999998;
                 p.scaleMul = 0.97 + Math.random() * 0.010000000000000009;
-                p.set_lifeS(0.3 + Math.random() * 0.10000000000000003);
+                p.lifeS = 0.3 + Math.random() * 0.10000000000000003;
             }
         }
         var n2: Int = (isHeavy ? 35 : 20);
@@ -4527,7 +4527,7 @@ class Fx extends Process {
             p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             p.frictX = p.frictY = 0.88 + (Math.random() * 0.06999999999999995);
             p.gy = 0.45 + Math.random() * 0.10000000000000003;
-            p.set_lifeS(0.3 + Math.random() * 1.7);
+            p.lifeS = 0.3 + Math.random() * 1.7;
             p.data0 = Std.random(3);
             p.data2 = 1.0;
             p.onUpdate = this._physicsHard;
@@ -4549,7 +4549,7 @@ class Fx extends Process {
                 p.dy = -sinVal * value16;
                 p.gy = 0.06 + Math.random() * 0.06;
                 p.frictX = p.frictY = 0.9 + Math.random() * 0.030000000000000027;
-                p.set_lifeS(0.2 + Math.random() * 0.39999999999999997);
+                p.lifeS = 0.2 + Math.random() * 0.39999999999999997;
                 p.data0 = Std.random(3);
                 p.data2 = 1.0;
                 p.onUpdate = this._physicsHard;
@@ -4582,7 +4582,7 @@ class Fx extends Process {
             p.gy = 0.03 + Math.random() * 0.020000000000000004;
             p.dr = (0.03 + Math.random() * 0.05) * (Std.random(2) * 2 - 1);
             p.frictX = p.frictY = 0.9 + (Math.random() * 0.030000000000000027);
-            p.set_lifeS(0.2 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.2 + Math.random() * 0.39999999999999997;
         }
     }
 
@@ -4604,7 +4604,7 @@ class Fx extends Process {
             var value11: Float = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.88 + value11;
             p.gy = 0.45 + Math.random() * 0.10000000000000003;
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
             p.data0 = 1 + Std.random(3);
             p.onUpdate = this._physics;
         }
@@ -4624,7 +4624,7 @@ class Fx extends Process {
             var value22: Float = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.88 + value22;
             p.gy = 0.1 + Math.random() * 0.04999999999999999;
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
             p.data0 = 1 + Std.random(3);
             p.onUpdate = this._physics;
         }
@@ -4643,7 +4643,7 @@ class Fx extends Process {
             var value33: Float = Math.random() * 0.039999999999999925;
             p.frictX = p.frictY = 0.92 + value33;
             p.gy = 0.1 + Math.random() * 0.19999999999999998;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             p.data0 = 1 + Std.random(3);
             p.onUpdate = this._physics;
         }
@@ -4687,7 +4687,7 @@ class Fx extends Process {
             p.dy = sinVal2 * value18;
             var value23: Float = Math.random() * 0.050000000000000044;
             p.frictX = p.frictY = 0.6 + value23;
-            p.set_lifeS(0.05 + Math.random() * 0.05);
+            p.lifeS = 0.05 + Math.random() * 0.05;
             p.scaleMul = 1.04;
             p.userData = e;
             p.onUpdate = this._trackEntity;
@@ -4706,14 +4706,14 @@ class Fx extends Process {
             p.ds = 0.2;
             p.dsFrict = 0.85;
             p.scaleMul = 1.001;
-            p.set_lifeS(1.5 + Math.random() * 0.10000000000000009);
+            p.lifeS = 1.5 + Math.random() * 0.10000000000000009;
             p.colorize(c);
         }
     }
 
     public function _icePhysics(p: HParticle): Void {
         var isNaN: Bool = Math.isNaN(p.data0);
-        if (isNaN && p.get_curLifeRatio() >= 0.4) {
+        if (isNaN && p.curLifeRatio >= 0.4) {
             p.data0 = 1.0;
             p.gy = 0.1 + Math.random() * 0.19999999999999998;
             p.frictX = p.frictY = 0.9;
@@ -4798,7 +4798,7 @@ class Fx extends Process {
             p.dr = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
             var value22: Float = Math.random() * 0.20000000000000007;
             p.frictX = p.frictY = 0.6 + value22;
-            p.set_lifeS(0.3 + Math.random() * 1.0999999999999999);
+            p.lifeS = 0.3 + Math.random() * 1.0999999999999999;
             p.onUpdate = this._icePhysics;
         }
     }
@@ -4831,7 +4831,7 @@ class Fx extends Process {
             p.dr = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
             var value19: Float = Math.random() * 0.09999999999999998;
             p.frictX = p.frictY = 0.6 + value19;
-            p.set_lifeS(0.3 + Math.random() * 1.0999999999999999);
+            p.lifeS = 0.3 + Math.random() * 1.0999999999999999;
             p.onUpdate = this._icePhysics;
         }
     }
@@ -4858,11 +4858,11 @@ class Fx extends Process {
             p.colorize(c);
             var value9: Float = i / cast(n, Int);
             p.scaleX = p.scaleY = (1.0 + value9) * 24.0 * 2.0 / 128.0;
-            p.set_lifeS(0.03);
+            p.lifeS = 0.03;
             p.a = 0.35 + 0.45 * (1.0 - i / cast(n, Int));
             p.ds = 0.25;
             p.dsFrict = 0.85;
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
             var value10: Float = baseDelayS + 0.1 * i;
             var delayF: Float = value10 * p.fps;
             p.delayF = delayF;
@@ -4886,7 +4886,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 0.25 + value9;
             p.setFadeS(0.1 + Math.random() * 0.6, 0.1, 0.3);
             p.scaleMul = 0.9;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             p.frictX = p.frictY = 0.93;
             p.onUpdate = this._waterSpout;
             var value10: Float = baseDelayS + Math.random() * 0.3 * (Std.random(2) * 2 - 1) + 0.4 * i / n;
@@ -4900,11 +4900,11 @@ class Fx extends Process {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var p: HParticle = this.allocTop(assetsFxTile._fxHalo[Std.random(assetsFxTile._fxHalo.length)], x, y);
         p.scaleX = p.scaleY = 0.75;
-        p.set_lifeS(0.03);
+        p.lifeS = 0.03;
         p.a = 0.75;
         p.ds = 0.25;
         p.dsFrict = 0.85;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
     }
 
     @:inject
@@ -4921,7 +4921,7 @@ class Fx extends Process {
         p.dx = rnd(0.0, 1.0, true);
         p.dy = rnd(-2.5, -0.5);
         p.frictY = 0.99;
-        p.set_lifeS(rnd(0.05, 0.15));
+        p.lifeS = rnd(0.05, 0.15);
         p = this.allocTopNormal(fxDirt, x2 + rnd(0.0, radius, true), y);
         p.groundY = y;
         p.scaleX = p.scaleY = rnd(0.5, 1.0);
@@ -4931,7 +4931,7 @@ class Fx extends Process {
         p.dx = rnd(0.0, 1.0, true);
         p.dy = rnd(-2.5, -0.5);
         p.frictY = 0.99;
-        p.set_lifeS(rnd(0.05, 0.15));
+        p.lifeS = rnd(0.05, 0.15);
     }
 
     public function ceilTurretSnap(x: Float, y: Float): Void {
@@ -4947,7 +4947,7 @@ class Fx extends Process {
             p.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
             p.dy = Math.random() * 3.0;
             p.frictY = 0.97;
-            p.set_lifeS(2.0 + Math.random());
+            p.lifeS = 2.0 + Math.random();
             p.onUpdate = this._physicsFlatten;
         }
     }
@@ -4962,7 +4962,7 @@ class Fx extends Process {
         var value: Float = Math.random() * 0.5;
         p.scaleX = p.scaleY = 1.0 + value;
         p.gy = 0.5;
-        p.set_lifeS(0.5 + Math.random());
+        p.lifeS = 0.5 + Math.random();
     }
 
     public function tentacleOut(x: Float, y: Float, radius: Float): Void {
@@ -4981,7 +4981,7 @@ class Fx extends Process {
             p.dy = -15.0 + Math.random() * 10.0 - (Std.random(10) == 0 ? 10 : 0);
             p.gy = 1.0;
             p.frictX = p.frictY = 0.95;
-            p.set_lifeS(0.4 + Math.random() * 0.5);
+            p.lifeS = 0.4 + Math.random() * 0.5;
         }
         p = this.allocMobNormal(this.getEnemyTile("fxGround"), x, y);
         p.playAnimAndKill(Assets.fxEnemy, "fxGround");
@@ -4996,7 +4996,7 @@ class Fx extends Process {
     public function _timeKeeperDash(p: HParticle): Void {
         if (p.data0 < p.x && p.data1 == 1.0 || p.x < p.data0 && p.data1 == -1.0) {
             p.fadeOutSpeed = 0.2;
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
         }
     }
 
@@ -5021,7 +5021,7 @@ class Fx extends Process {
             p.colorize(c);
             p.dx = (6.0 + Math.random() * 2.0) * dir;
             p.scaleX = p.scaleY = 1.0 + Math.random();
-            p.set_lifeF(2.0 + Math.random() * 8.0);
+            p.lifeF = 2.0 + Math.random() * 8.0;
             p.data0 = x + dir * len;
             p.data1 = dir;
             p.onUpdate = this._timeKeeperDash;
@@ -5037,7 +5037,7 @@ class Fx extends Process {
                 return;
             }
         }
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var e: Entity = p.userData;
         if (!e.destroyed && e.life > 0) {
             var pX: Float = p.x;
@@ -5093,7 +5093,7 @@ class Fx extends Process {
             p.fadeOutSpeed = 0.05;
             p.scaleX = (3.0 + Math.random() * 2.0) * e.dir;
             p.scaleY = 1.0 + Math.random();
-            p.set_lifeS(0.3 + Math.random() * 0.10000000000000003);
+            p.lifeS = 0.3 + Math.random() * 0.10000000000000003;
             p.userData = e;
             p.onUpdate = this._timeKeeperDashSpark;
         }
@@ -5119,7 +5119,7 @@ class Fx extends Process {
             p.scaleX = 0.6 + Math.random() * 1.4;
             p.scaleXMul = 0.9 + Math.random() * 0.020000000000000018;
             p.scaleYMul = 0.98;
-            p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
         }
         var i: Int = 0;
         var n4: Int = 10 + Std.random(6);
@@ -5139,7 +5139,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 1.0 + Math.random() * 0.5;
             p.scaleXMul = 0.9 + Math.random() * 0.020000000000000018;
             p.scaleYMul = 0.98;
-            p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
             p.onUpdate = this._shinyPart;
         }
     }
@@ -5180,7 +5180,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.95;
             p.scaleX = 3.0 + Math.random() * 2.0;
             p.scaleY = 1.0 + Math.random();
-            p.set_lifeS(0.3 + Math.random() * 0.10000000000000003);
+            p.lifeS = 0.3 + Math.random() * 0.10000000000000003;
         }
         var n2: Int = 1 + Std.random(4);
         for (i in 0...n2) {
@@ -5229,7 +5229,7 @@ class Fx extends Process {
             p.scaleX = 0.6 + Math.random() * 1.4;
             p.scaleXMul = 0.9 + Math.random() * 0.020000000000000018;
             p.scaleYMul = 0.98;
-            p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
         }
     }
 
@@ -5238,7 +5238,7 @@ class Fx extends Process {
         var p: HParticle = this.allocMid(assetsFxTile._fxDoor[Std.random(assetsFxTile._fxDoor.length)], e.spr.x + e.dir * 6, e.spr.y - e.hei * 0.5);
         p.colorize(c);
         p.setFadeS(alpha, dur * 0.5, dur * 0.5);
-        p.set_lifeS(dur * 0.5);
+        p.lifeS = dur * 0.5;
     }
 
     public function slimeBeholder(b: en.mob.boss.Beholder, speedUp: Bool = false): Void {
@@ -5253,7 +5253,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 0.25 + Math.random() * 0.75;
             p.setFadeS(0.6 + Math.random() * 0.30000000000000004, 0.1, 0.3);
             p.scaleMul = 0.9;
-            p.set_lifeS(0.2 + Math.random() * 0.6000000000000001);
+            p.lifeS = 0.2 + Math.random() * 0.6000000000000001;
             p.frictX = p.frictY = 0.93;
             p.onUpdate = this._waterSpout;
             var delayF: Float = (Math.random() * 0.1 + 0.4 * i / n) * p.fps;
@@ -5287,7 +5287,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.94;
             p.fadeIn(0.1 + Math.random() * 0.1, 0.02);
             p.fadeOutSpeed = 0.01;
-            p.set_lifeS(0.5 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.5 + Math.random() * 0.30000000000000004;
         }
         for (i in 0...16) {
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -5300,7 +5300,7 @@ class Fx extends Process {
             p.dy = -1.0 + Math.random() * 3.0;
             p.gy = 0.06 + Math.random() * 0.14;
             p.frictX = p.frictY = 0.96;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
         }
     }
 
@@ -5317,7 +5317,7 @@ class Fx extends Process {
             p.dy = -1.0 + Math.random() * 3.0;
             p.gy = 0.02 + Math.random() * 0.27999999999999997;
             p.frictX = p.frictY = 0.96;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
         }
     }
 
@@ -5338,7 +5338,7 @@ class Fx extends Process {
             p.dr = (0.06 + Math.random() * 0.04000000000000001) * (i % 2 == 0 ? -1 : 1);
             var value10: Float = Math.random() * 0.009999999999999898;
             p.frictX = p.frictY = 0.93 + value10;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
         }
         for (i in 0...4) {
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -5355,7 +5355,7 @@ class Fx extends Process {
             p.dr = (0.06 + Math.random() * 0.04000000000000001) * (i % 2 == 0 ? -1 : 1);
             var value20: Float = Math.random() * 0.009999999999999898;
             p.frictX = p.frictY = 0.93 + value20;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
         }
     }
 
@@ -5374,7 +5374,7 @@ class Fx extends Process {
             p.dr = (0.06 + Math.random() * 0.04000000000000001) * (i % 2 == 0 ? -1 : 1);
             p.frictX = p.frictY = 0.94;
             p.fadeIn(0.2 + Math.random() * 0.09999999999999998, 0.02);
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
         }
     }
 
@@ -5401,7 +5401,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.94;
             p.groundY = y;
             p.bounceMul = 0.5;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
         }
     }
 
@@ -5424,7 +5424,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.94;
             p.groundY = y;
             p.bounceMul = 0.5;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
         }
         var nSmoke: Int = 12;
         for (i in 0...nSmoke) {
@@ -5439,7 +5439,7 @@ class Fx extends Process {
             p.dr = (0.06 + Math.random() * 0.04000000000000001) * (i % 2 == 0 ? -1 : 1);
             p.frictX = p.frictY = 0.94;
             p.fadeIn(0.2 + Math.random() * 0.09999999999999998, 0.02);
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
         }
     }
 
@@ -5457,7 +5457,7 @@ class Fx extends Process {
         p.frictX = p.frictY = 0.92;
         p.dr = cast(windX, Float) * (Math.random() * 0.03);
         p.rotation = Math.random() * 6.28;
-        p.set_lifeS(0.6 + Math.random() * 1.4);
+        p.lifeS = 0.6 + Math.random() * 1.4;
     }
 
     public function smellSmokeXY(x: Float, y: Float, radius: Float, c: Int, windX: Null<Float> = 1.0): Void {
@@ -5474,7 +5474,7 @@ class Fx extends Process {
         p.frictX = p.frictY = 0.92;
         p.dr = Math.random() * 0.01 * (Std.random(2) * 2 - 1);
         p.rotation = Math.random() * 6.28;
-        p.set_lifeS(1.2 + Math.random() * 0.8);
+        p.lifeS = 1.2 + Math.random() * 0.8;
     }
 
     public function dustSmoke(x: Float, y: Float, radius: Float, c: Int, windX: Null<Float> = 1.0): Void {
@@ -5491,7 +5491,7 @@ class Fx extends Process {
         p.frictX = p.frictY = 0.92;
         p.dr = Math.random() * 0.01 * (Std.random(2) * 2 - 1);
         p.rotation = Math.random() * 6.28;
-        p.set_lifeS(1.2 + Math.random() * 0.8);
+        p.lifeS = 1.2 + Math.random() * 0.8;
     }
 
     public function cell(x: Float, y: Float, curSpd: Float, c: Int, limit: Bool): Void {
@@ -5510,7 +5510,7 @@ class Fx extends Process {
             p.gy = -(Math.random() * 0.03);
             p.frictX = p.frictY = 0.93;
             p.rotation = Math.random() * 6.28;
-            p.set_lifeS((0.6 + Math.random() * 1.4) * (limit ? 0.33 : 1.0));
+            p.lifeS = (0.6 + Math.random() * 1.4) * (limit ? 0.33 : 1.0);
         }
     }
 
@@ -5532,7 +5532,7 @@ class Fx extends Process {
             p.rotation = Math.atan2(p.dy, p.dx);
             p.scaleX = p.scaleY = 1.0 + Math.random() * 2.0;
             p.scaleMul = 0.8 + Math.random() * 0.1499999999999999;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
             p.frictX = p.frictY = 0.7 + Math.random() * 0.20000000000000007;
         }
         var n: Int = 50;
@@ -5558,7 +5558,7 @@ class Fx extends Process {
             p.dy = (i <= n * 0.3 ? (3.0 + Math.random() * 7.0) * (Std.random(2) * 2 - 1) : Math.random() * 3.0 * (Std.random(2) * 2 - 1));
             p.frictX = p.frictY = 0.88 + Math.random() * 0.09999999999999998;
             p.setFadeS(0.75, 0.0, 0.5);
-            p.set_lifeS(0.25 + Math.random() * 0.25);
+            p.lifeS = 0.25 + Math.random() * 0.25;
         }
     }
 
@@ -5581,7 +5581,7 @@ class Fx extends Process {
         p.ds = 0.3 + Math.random() * 0.10000000000000003;
         p.dsFrict = 0.6;
         p.scaleMul = 0.99 + Math.random() * 0.010000000000000009;
-        p.set_lifeS(1.3 + Math.random() * 0.9999999999999998);
+        p.lifeS = 1.3 + Math.random() * 0.9999999999999998;
         p.fadeOutSpeed = p.a * 0.005;
         p.frictX = p.frictY = 0.85 + Math.random() * 0.07000000000000006;
         var value9: Float = i * 0.033 + Math.random() * 0.03;
@@ -5608,7 +5608,7 @@ class Fx extends Process {
         p.rotation = rotation;
         p.scaleX = p.scaleY = 1.0 + Math.random() * 2.0;
         p.scaleMul = 0.8 + Math.random() * 0.1499999999999999;
-        p.set_lifeS(0.5 + Math.random() * 0.5);
+        p.lifeS = 0.5 + Math.random() * 0.5;
         p.frictX = p.frictY = 0.7 + Math.random() * 0.20000000000000007;
     }
 }
@@ -5618,7 +5618,7 @@ class Fx extends Process {
             p.dy = 0.0;
             p.gy = 0.0;
             p.scaleMul = 0.85;
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
         }
         if (p.data2 >= p.x) {
             p.dx = 0.0;
@@ -5650,7 +5650,7 @@ class Fx extends Process {
             p.dx = 0.0;
             p.gy = -rnd(0.03, 0.1) - rnd(0.05, 0.1) * intensityFactor;
             p.frictX = p.frictY = rnd(0.93, 0.96);
-            p.set_lifeS(rnd(0.5, 1.0));
+            p.lifeS = rnd(0.5, 1.0);
             p.pixel = true;
             p.data0 = rnd(0.1, 0.2, true) * intensityFactor;
             p.data1 = 0.05 * intensityFactor;
@@ -5668,7 +5668,7 @@ class Fx extends Process {
                 p.dy = -rnd(0.1, 0.3);
                 p.scaleMul = rnd(0.97, 1.0);
                 p.frictX = p.frictY = rnd(0.97, 0.99);
-                p.set_lifeS(rnd(0.6, 1.0));
+                p.lifeS = rnd(0.6, 1.0);
                 p.data0 = rnd(0.1, 0.2, true) * intensityFactor;
                 p.data1 = 0.05 * intensityFactor;
                 p.data2 = x;
@@ -5689,7 +5689,7 @@ class Fx extends Process {
             var ang: Float = Math.atan2(value2 - p.y, value - p.x);
             p.moveAng(ang, rnd2);
             p.frictX = p.frictY = rnd(0.97, 0.99);
-            p.set_lifeS(rnd(0.5, 1.0));
+            p.lifeS = rnd(0.5, 1.0);
         }
     }
 
@@ -5704,7 +5704,7 @@ class Fx extends Process {
         p.dx = 0.0;
         p.gy = -rnd(0.01, 0.025);
         p.frictX = p.frictY = rnd(0.93, 0.96);
-        p.set_lifeS(2.5);
+        p.lifeS = 2.5;
         p.pixel = true;
     }
 
@@ -5714,7 +5714,7 @@ class Fx extends Process {
         var p: HParticle = this.pool.alloc(this.bgDisplaceSb, this.getDisplaceTile("dispBlorg"), fx, _x, (null : Null<Bool>), null, null);
         p.setFadeS(rnd(0.1, 0.2), rnd(0.4, 0.6), rnd(0.4, 0.7));
         p.setScale(_y);
-        p.set_lifeS(rnd(0.5, 1.0));
+        p.lifeS = rnd(0.5, 1.0);
         return;
     };
         switch (frame) {
@@ -5780,7 +5780,7 @@ class Fx extends Process {
             p.gy = -(0.03 + Math.random() * 0.07) - (0.05 + Math.random() * 0.05) * int;
             var value2: Float = Math.random() * 0.029999999999999916;
             p.frictX = p.frictY = 0.93 + value2;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
             p.pixel = true;
             p.data0 = (0.1 + Math.random() * 0.1) * (Std.random(2) * 2 - 1) * int;
             p.data1 = 0.05 * int;
@@ -5804,7 +5804,7 @@ class Fx extends Process {
         p.moveAng(ang, spd);
         var value14: Float = Math.random() * 0.020000000000000018;
         p.frictX = p.frictY = 0.97 + value14;
-        p.set_lifeS(0.5 + Math.random() * 0.5);
+        p.lifeS = 0.5 + Math.random() * 0.5;
         p = this.allocDisplaceBg(this.getDisplaceTile("dispFire"), x + Math.random() * wid, y + (5.0 + Math.random() * (hei - 5.0 - 5.0)));
         p.setFadeS(0.1 + Math.random() * 0.15, 0.4 + Math.random() * 0.19999999999999996, 0.4 + Math.random() * 0.29999999999999993);
         p.colorize(3936016);
@@ -5820,7 +5820,7 @@ class Fx extends Process {
         p.moveAng(ang2, spd2);
         var value26: Float = Math.random() * 0.020000000000000018;
         p.frictX = p.frictY = 0.97 + value26;
-        p.set_lifeS(0.5 + Math.random() * 0.5);
+        p.lifeS = 0.5 + Math.random() * 0.5;
     }
 
     public function runeTubeCureMachine(x: Float, y: Float, wid: Float, hei: Float, int: Float): Void {
@@ -5838,7 +5838,7 @@ class Fx extends Process {
             p.gy = -(0.03 + Math.random() * 0.07) - (0.05 + Math.random() * 0.05) * int;
             var value2: Float = Math.random() * 0.029999999999999916;
             p.frictX = p.frictY = 0.93 + value2;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
             p.pixel = true;
             p.data0 = (0.1 + Math.random() * 0.1) * (Std.random(2) * 2 - 1) * int;
             p.data1 = 0.05 * int;
@@ -5871,7 +5871,7 @@ class Fx extends Process {
             p.dy = sinVal * value13;
             var value18: Float = Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.97 + value18;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
     }
 
@@ -5896,7 +5896,7 @@ class Fx extends Process {
             p.ds = 0.3 + Math.random() * 0.10000000000000003;
             p.dsFrict = 0.6;
             p.scaleMul = 0.99 + Math.random() * 0.010000000000000009;
-            p.set_lifeS(1.3 + Math.random() * 0.9999999999999998);
+            p.lifeS = 1.3 + Math.random() * 0.9999999999999998;
             var value10: Float = Math.random() * 0.07000000000000006;
             p.frictX = p.frictY = 0.85 + value10;
         }
@@ -5916,7 +5916,7 @@ class Fx extends Process {
             var value23: Float = Math.random() * 2.0;
             p.scaleX = p.scaleY = 1.0 + value23;
             p.scaleMul = 0.8 + Math.random() * 0.1499999999999999;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
             var value24: Float = Math.random() * 0.20000000000000007;
             p.frictX = p.frictY = 0.7 + value24;
         }
@@ -5940,7 +5940,7 @@ class Fx extends Process {
             var value34: Float = Math.random() * 0.09999999999999998;
             p.frictX = p.frictY = 0.88 + value34;
             p.gy = 0.7 + Math.random() * 0.15000000000000002;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
             p.onUpdate = this._physics;
         }
     }
@@ -5960,7 +5960,7 @@ class Fx extends Process {
         p.frictX = p.frictY = 0.95 + value9;
         p.ds = 0.05 + Math.random() * 0.05;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.25 + Math.random() * 0.25);
+        p.lifeS = 0.25 + Math.random() * 0.25;
     }
 
     public function frostExplosion(x: Float, y: Float, dir: Int, range: Float, c: Int): Void {
@@ -5986,7 +5986,7 @@ class Fx extends Process {
             p.ds = 0.3 + Math.random() * 0.10000000000000003;
             p.dsFrict = 0.6;
             p.scaleMul = 0.999;
-            p.set_lifeS(1.3 + Math.random() * 0.9999999999999998);
+            p.lifeS = 1.3 + Math.random() * 0.9999999999999998;
             var value11: Float = 0.12 * i / n;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -6014,7 +6014,7 @@ class Fx extends Process {
             var value27: Float = Math.random() * 2.0;
             p.scaleX = p.scaleY = 1.0 + value27;
             p.scaleMul = 0.8 + Math.random() * 0.1499999999999999;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
             var value28: Float = Math.random() * 0.20000000000000007;
             p.frictX = p.frictY = 0.7 + value28;
         }
@@ -6040,7 +6040,7 @@ class Fx extends Process {
             var pFps3: Int = p.fps;
             var delayF: Float = value37 * p.fps;
             p.delayF = delayF;
-            p.set_lifeS(0.5 + Math.random() * 1.5);
+            p.lifeS = 0.5 + Math.random() * 1.5;
             p.data0 = 9999.0;
             p.onUpdate = this._physics;
         }
@@ -6070,7 +6070,7 @@ class Fx extends Process {
             p.ds = 0.3 + Math.random() * 0.10000000000000003;
             p.dsFrict = 0.6;
             p.scaleMul = 0.999;
-            p.set_lifeS(1.3 + Math.random() * 0.9999999999999998);
+            p.lifeS = 1.3 + Math.random() * 0.9999999999999998;
             var value11: Float = 0.12 * i / n;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -6098,7 +6098,7 @@ class Fx extends Process {
             var value27: Float = Math.random() * 2.0;
             p.scaleX = p.scaleY = 1.0 + value27;
             p.scaleMul = 0.8 + Math.random() * 0.1499999999999999;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
             var value28: Float = Math.random() * 0.20000000000000007;
             p.frictX = p.frictY = 0.7 + value28;
         }
@@ -6124,7 +6124,7 @@ class Fx extends Process {
             var pFps3: Int = p.fps;
             var delayF: Float = value37 * p.fps;
             p.delayF = delayF;
-            p.set_lifeS(0.5 + Math.random() * 1.5);
+            p.lifeS = 0.5 + Math.random() * 1.5;
             p.data0 = 9999.0;
             p.onUpdate = this._physics;
         }
@@ -6149,7 +6149,7 @@ class Fx extends Process {
             p.ds = 0.2 + Math.random() * 0.09999999999999998;
             p.dsFrict = 0.65;
             p.scaleMul = 0.98 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(2.0 + Math.random() * 1.5);
+            p.lifeS = 2.0 + Math.random() * 1.5;
         }
     }
 
@@ -6176,7 +6176,7 @@ class Fx extends Process {
             p.ds = 0.2 + Math.random() * 0.09999999999999998;
             p.dsFrict = 0.65;
             p.scaleMul = 0.98 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.5 + Math.random() * 0.4);
+            p.lifeS = 0.5 + Math.random() * 0.4;
         }
     }
 
@@ -6215,7 +6215,7 @@ class Fx extends Process {
             var value25: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.8 + value25;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
         }
         n = 15;
         for (i in 0...n) {
@@ -6248,7 +6248,7 @@ class Fx extends Process {
             p.dr = Math.random() * 0.003;
             p.ds = 0.3 + Math.random() * 0.10000000000000003;
             p.dsFrict = 0.6;
-            p.set_lifeS(2.0 + Math.random() * 1.5);
+            p.lifeS = 2.0 + Math.random() * 1.5;
             pA = p.a;
             p.fadeOutSpeed = p.a * 0.005;
         }
@@ -6287,7 +6287,7 @@ class Fx extends Process {
             p.dr = Math.random() * 0.003;
             p.ds = 0.3 + Math.random() * 0.10000000000000003;
             p.dsFrict = 0.6;
-            p.set_lifeS(4.0 + Math.random() * 4.0);
+            p.lifeS = 4.0 + Math.random() * 4.0;
             var pA: Float = p.a;
             p.fadeOutSpeed = p.a * 0.005;
         }
@@ -6327,7 +6327,7 @@ class Fx extends Process {
             var value25: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.8 + value25;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
         }
         n = 15;
         for (i in 0...n) {
@@ -6360,7 +6360,7 @@ class Fx extends Process {
             p.dr = Math.random() * 0.003;
             p.ds = 0.3 + Math.random() * 0.10000000000000003;
             p.dsFrict = 0.6;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
         p = this.allocRadius(x, y, r, c, null);
         p.a = cast(alpha, Float);
@@ -6395,7 +6395,7 @@ class Fx extends Process {
             var value14: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.8 + value14;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+            p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
         }
         n = 10;
         for (i in 0...n) {
@@ -6421,7 +6421,7 @@ class Fx extends Process {
             p.dr = Math.random() * 0.003;
             p.ds = 0.3 + Math.random() * 0.10000000000000003;
             p.dsFrict = 0.6;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
         n = 20;
         for (i in 0...n) {
@@ -6438,7 +6438,7 @@ class Fx extends Process {
             p.scaleX = 0.4 + Math.random() * 0.6;
             p.scaleY = (0.2 + Math.random() * 0.2) * (Std.random(2) * 2 - 1);
             p.scaleYMul = 0.92 + Math.random() * 0.019999999999999907;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
         }
         p = this.allocRadius(x, y, r, c, null);
         p.a = cast(alpha, Float);
@@ -6479,7 +6479,7 @@ class Fx extends Process {
             var value27: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.8 + value27;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
         n = 25;
         for (i in 0...n) {
@@ -6513,7 +6513,7 @@ class Fx extends Process {
             p.dr = Math.random() * 0.003;
             p.ds = 0.3 + Math.random() * 0.10000000000000003;
             p.dsFrict = 0.6;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
             pA = p.a;
             p.fadeOutSpeed = p.a * 0.1;
         }
@@ -6546,7 +6546,7 @@ class Fx extends Process {
             var value14: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.8 + value14;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
         n = 15;
         for (i in 0...n) {
@@ -6572,7 +6572,7 @@ class Fx extends Process {
             p.dr = Math.random() * 0.003;
             p.ds = 0.3 + Math.random() * 0.10000000000000003;
             p.dsFrict = 0.6;
-            p.set_lifeS(0.25 + Math.random() * 0.5);
+            p.lifeS = 0.25 + Math.random() * 0.5;
             var pA: Float = p.a;
             p.fadeOutSpeed = p.a * 0.1;
         }
@@ -6607,7 +6607,7 @@ class Fx extends Process {
             var value14: Float = Math.random() * 0.050000000000000044;
             p.frictX = p.frictY = 0.7 + value14;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
         n = 15;
         for (i in 0...n) {
@@ -6634,7 +6634,7 @@ class Fx extends Process {
             p.dr = Math.random() * 0.003 * (Std.random(2) * 2 - 1);
             p.ds = 0.3 + Math.random() * 0.10000000000000003;
             p.dsFrict = 0.6;
-            p.set_lifeS(0.25 + Math.random() * 0.5);
+            p.lifeS = 0.25 + Math.random() * 0.5;
         }
         n = 120;
         c = 14279910;
@@ -6645,7 +6645,7 @@ class Fx extends Process {
         var tWidth: Int = p.t.width;
         p.scaleX = p.scaleY = r2 * 2.0 / tWidth;
         p.colorize(c);
-        p.set_lifeS(0.3);
+        p.lifeS = 0.3;
         for (i in 0...n) {
             var a: Float = 6.28 * i / n;
             d = r2 * (0.5 + Math.random() * 0.44999999999999996);
@@ -6671,7 +6671,7 @@ class Fx extends Process {
             p.rotation = Math.random() * 6.28;
             var value38: Float = Math.random() * 0.3;
             p.scaleX = p.scaleY = 0.2 + value38;
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
             p.data0 = this.secToFrames(0.6);
             p.data1 = x;
             p.data2 = y;
@@ -6724,7 +6724,7 @@ class Fx extends Process {
             var value14: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.8 + value14;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
         }
     }
 
@@ -6750,7 +6750,7 @@ class Fx extends Process {
             p.scaleX = 0.5 + 6.5 * i / n;
             p.scaleY = 1.5;
             p.scaleXMul = 0.9;
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
             var value9: Float = (durationS - 0.1) * i / n;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -6769,7 +6769,7 @@ class Fx extends Process {
             p.scaleX = (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
             p.scaleY = 0.3 + (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1) * i / n;
             p.scaleMul = 0.95 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.4 + Math.random() * 0.29999999999999993);
+            p.lifeS = 0.4 + Math.random() * 0.29999999999999993;
             p.onUpdate = this._lightningFlicker;
             var value21: Float = (durationS - 0.1) * i / n;
             var pFps3: Int = p.fps;
@@ -6791,7 +6791,7 @@ class Fx extends Process {
             p.scaleMul = 0.95;
             p.dr = 0.25;
             p.rotation = 3.14 * i / n;
-            p.set_lifeS(1.0);
+            p.lifeS = 1.0;
         }
     }
 
@@ -6799,12 +6799,12 @@ class Fx extends Process {
         var r: Float = 16.799999999999997;
         var p: HParticle = this.allocDisk(x, y, r, c, null);
         p.a = 0.5;
-        p.set_lifeS(0.15);
+        p.lifeS = 0.15;
         p = this.allocRadius(x, y, r - 10.0, c, null);
         p.a = 0.5;
         p.ds = 0.5;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 150;
         for (i in 0...n) {
             var a: Float = 6.28 * i / n + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
@@ -6820,7 +6820,7 @@ class Fx extends Process {
             p.dx = -Math.cos(ang) * rand;
             p.dy = -Math.sin(ang) * rand;
             p.frictX = p.frictY = 0.96 + Math.random() * 0.030000000000000027;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
         n = 15;
         var nr: Int = 5;
@@ -6845,7 +6845,7 @@ class Fx extends Process {
                 p.scaleY = (0.7 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
                 p.scaleMul = 0.96 + Math.random() * 0.030000000000000027;
                 p.rotation = a + 1.57 + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
-                p.set_lifeS(0.7 + Math.random() * 0.30000000000000004);
+                p.lifeS = 0.7 + Math.random() * 0.30000000000000004;
             }
         }
     }
@@ -6952,7 +6952,7 @@ class Fx extends Process {
         p.a = 0.5 + Math.random() * 0.19999999999999996;
         p.ds = 0.09 + Math.random() * 0.020000000000000004;
         p.dsFrict = 0.8;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var n: Int = 200 + Std.random(21);
         var i: Int;
         var r: Float;
@@ -6980,7 +6980,7 @@ class Fx extends Process {
             var value14: Float = Math.random() * 0.050000000000000044;
             p.frictX = p.frictY = 0.75 + value14;
             p.gy = 0.02 + Math.random() * 0.13;
-            p.set_lifeS(3.0 + Math.random() * 3.0);
+            p.lifeS = 3.0 + Math.random() * 3.0;
             var pScaleX: Float = p.scaleX;
             p.data0 = p.scaleX;
             p.data1 = 0.07 + Math.random() * 0.13;
@@ -7030,7 +7030,7 @@ class Fx extends Process {
             }
             var value38: Float = Math.random() * 0.039999999999999925;
             p.frictX = p.frictY = 0.93 + value38;
-            p.set_lifeS(0.6 + Math.random() * 1.1);
+            p.lifeS = 0.6 + Math.random() * 1.1;
             p.onUpdate = this._physics;
         }
         if (dir != 0) {
@@ -7069,7 +7069,7 @@ class Fx extends Process {
                 }
                 var value57: Float = Math.random() * 0.05999999999999994;
                 p.frictX = p.frictY = 0.92 + value57;
-                p.set_lifeS(0.6 + Math.random() * 1.1);
+                p.lifeS = 0.6 + Math.random() * 1.1;
                 p.onUpdate = this._physics;
             }
         }
@@ -7094,7 +7094,7 @@ class Fx extends Process {
             p.dy = -(0.01 + Math.random() * 0.19);
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(2.0 + Math.random());
+            p.lifeS = 2.0 + Math.random();
         }
     }
 
@@ -7103,7 +7103,7 @@ class Fx extends Process {
         p.a = 0.5 + Math.random() * 0.19999999999999996;
         p.ds = 0.09 + Math.random() * 0.020000000000000004;
         p.dsFrict = 0.8;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var n: Int = 25 + Std.random(11);
         var i: Int = 0;
         while (i < n) {
@@ -7169,7 +7169,7 @@ class Fx extends Process {
         p.a = 0.4;
         p.ds = 0.4;
         p.dsFrict = 0.7;
-        p.set_lifeS(0.02);
+        p.lifeS = 0.02;
         var n: Int = 50;
         for (i in 0...n) {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -7195,7 +7195,7 @@ class Fx extends Process {
             p.dsFrict = 0.8;
             var value9: Float = Math.random() * 0.040000000000000036;
             p.frictX = p.frictY = 0.86 + value9;
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
             var value10: Float = 0.2 * i / (n - 1) + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -7220,7 +7220,7 @@ class Fx extends Process {
             p.dsFrict = 0.8;
             p.rotation = Math.random() * 6.28;
             p.dr = (0.002 + Math.random() * 0.006999999999999999) * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
         }
     }
 
@@ -7230,7 +7230,7 @@ class Fx extends Process {
         p.a = 0.4;
         p.ds = 0.1;
         p.dsFrict = 0.9;
-        p.set_lifeS(0.02);
+        p.lifeS = 0.02;
         var delayF: Float = spawnS * p.fps;
         p.delayF = delayF;
         p.data0 = 1.0;
@@ -7263,7 +7263,7 @@ class Fx extends Process {
             p.dsFrict = 0.8;
             var value12: Float = Math.random() * 0.019999999999999907;
             p.frictX = p.frictY = 0.93 + value12;
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
             var value13: Float = (spawnS - 0.1) * i / n;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -7306,7 +7306,7 @@ class Fx extends Process {
             p.dsFrict = 0.8;
             var value27: Float = Math.random() * 0.019999999999999907;
             p.frictX = p.frictY = 0.93 + value27;
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
             var pFps3: Int = p.fps;
             var pFps4: Float = p.fps;
             var delayF: Float = spawnS * pFps4;
@@ -7344,7 +7344,7 @@ class Fx extends Process {
             p.dr = Math.random() * 0.003;
             p.ds = 0.3 + Math.random() * 0.10000000000000003;
             p.dsFrict = 0.7;
-            p.set_lifeS(2.0 + Math.random());
+            p.lifeS = 2.0 + Math.random();
             var pFps5: Int = p.fps;
             var pFps6: Float = p.fps;
             var delayF: Float = spawnS * pFps6;
@@ -7375,7 +7375,7 @@ class Fx extends Process {
             var value52: Float = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.88 + value52;
             p.gy = 0.45 + Math.random() * 0.10000000000000003;
-            p.set_lifeS(0.3 + Math.random() * 1.7);
+            p.lifeS = 0.3 + Math.random() * 1.7;
             var value53: Float = spawnS + Math.random() * 0.1;
             var pFps7: Int = p.fps;
             var delayF: Float = value53 * p.fps;
@@ -7396,7 +7396,7 @@ class Fx extends Process {
         p.a = 0.4;
         p.ds = 0.1;
         p.dsFrict = 0.9;
-        p.set_lifeS(0.02);
+        p.lifeS = 0.02;
         var delayF: Float = spawnS * p.fps;
         p.delayF = delayF;
         var n: Int = 250;
@@ -7422,7 +7422,7 @@ class Fx extends Process {
             p.dsFrict = 0.8;
             var value12: Float = Math.random() * 0.019999999999999907;
             p.frictX = p.frictY = 0.93 + value12;
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
             var value13: Float = (spawnS - 0.1) * i / n;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -7458,7 +7458,7 @@ class Fx extends Process {
             p.dsFrict = 0.8;
             var value27: Float = Math.random() * 0.019999999999999907;
             p.frictX = p.frictY = 0.93 + value27;
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
             var pFps3: Int = p.fps;
             var pFps4: Float = p.fps;
             var delayF: Float = spawnS * pFps4;
@@ -7489,7 +7489,7 @@ class Fx extends Process {
             p.dr = Math.random() * 0.003;
             p.ds = 0.3 + Math.random() * 0.10000000000000003;
             p.dsFrict = 0.7;
-            p.set_lifeS(2.0 + Math.random());
+            p.lifeS = 2.0 + Math.random();
             var pFps5: Int = p.fps;
             var pFps6: Float = p.fps;
             var delayF: Float = spawnS * pFps6;
@@ -7513,7 +7513,7 @@ class Fx extends Process {
             var value52: Float = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.88 + value52;
             p.gy = 0.45 + Math.random() * 0.10000000000000003;
-            p.set_lifeS(0.3 + Math.random() * 1.7);
+            p.lifeS = 0.3 + Math.random() * 1.7;
             p.onUpdate = this._physics;
             var value53: Float = spawnS + Math.random() * 0.1;
             var pFps7: Int = p.fps;
@@ -7529,7 +7529,7 @@ class Fx extends Process {
         p.dr = (0.05 + Math.random() * 0.039999999999999994) * (Std.random(2) * 2 - 1);
         p.scaleX = p.scaleY = 0.25 + Math.random() * 0.2;
         p.scaleMul = 0.97;
-        p.set_lifeS(0.3 + Math.random() * 0.3);
+        p.lifeS = 0.3 + Math.random() * 0.3;
         var rand: Float = Math.random() * 0.1 * p.fps;
         p.delayF = rand;
         p.userData = e;
@@ -7540,7 +7540,7 @@ class Fx extends Process {
         p.dr = (0.05 + Math.random() * 0.039999999999999994) * (Std.random(2) * 2 - 1);
         p.scaleX = p.scaleY = 0.25 + Math.random() * 0.2;
         p.scaleMul = 0.97;
-        p.set_lifeS(0.3 + Math.random() * 0.3);
+        p.lifeS = 0.3 + Math.random() * 0.3;
         var rand2: Float = Math.random() * 0.1 * p.fps;
         p.delayF = rand2;
         p.userData = e;
@@ -7551,7 +7551,7 @@ class Fx extends Process {
         p.dr = (0.05 + Math.random() * 0.039999999999999994) * (Std.random(2) * 2 - 1);
         p.scaleX = p.scaleY = 0.25 + Math.random() * 0.2;
         p.scaleMul = 0.97;
-        p.set_lifeS(0.3 + Math.random() * 0.3);
+        p.lifeS = 0.3 + Math.random() * 0.3;
         var rand3: Float = Math.random() * 0.1 * p.fps;
         p.delayF = rand3;
         p.userData = e;
@@ -7587,7 +7587,7 @@ class Fx extends Process {
             var gy: Float = (n * 0.5 >= i ? -0.01 + Math.random() * 0.02 : -0.01 + Math.random() * 0.05);
             p.gy = gy;
             p.frictX = p.frictY = 0.9;
-            p.set_lifeS(0.5 + Math.random() * 0.7);
+            p.lifeS = 0.5 + Math.random() * 0.7;
         }
     }
 
@@ -7616,7 +7616,7 @@ class Fx extends Process {
             var gy: Float = (n * 0.5 >= i ? -0.01 + Math.random() * 0.02 : -0.01 + Math.random() * 0.05);
             p.gy = gy;
             p.frictX = p.frictY = 0.9;
-            p.set_lifeS(0.5 + Math.random() * 0.7);
+            p.lifeS = 0.5 + Math.random() * 0.7;
         }
     }
 
@@ -7638,7 +7638,7 @@ class Fx extends Process {
         p.scaleY = cast(scale, Float);
         var assetsFxEnemy: SpriteLib = Assets.fxEnemy;
         p.playAnimAndKill(assetsFxEnemy, id, speed);
-        p.set_lifeS(3.0);
+        p.lifeS = 3.0;
         p.a = alpha;
         return p;
     }
@@ -7656,7 +7656,7 @@ class Fx extends Process {
                 p.playAnimAndKill(Assets.fxEnemy, id, speed);
             }
         }
-        p.set_lifeS(3.0);
+        p.lifeS = 3.0;
         return p;
     }
 
@@ -7666,9 +7666,9 @@ class Fx extends Process {
         } else {
             p.playAnimLoop(lib, id, speed);
             if (loopDur > 0.0) {
-                p.set_lifeS(loopDur);
+                p.lifeS = loopDur;
             } else {
-                p.set_lifeS(99999.0);
+                p.lifeS = 99999.0;
             }
         }
         p.scaleX = scaleX * dir;
@@ -7705,7 +7705,7 @@ class Fx extends Process {
             p.scaleX = cast(scale, Float) * dir;
             p.scaleY = cast(scale, Float);
             p.playAnimAndKill(fxMamaTick, id, speed);
-            p.set_lifeS(3.0);
+            p.lifeS = 3.0;
         }
         return p;
     }
@@ -7720,7 +7720,7 @@ class Fx extends Process {
             p.scaleY = scale;
             if (loop) {
                 allocExternal.playAnimLoop(sprLib, id, speed);
-                allocExternal.set_lifeF(timeF);
+                allocExternal.lifeF = timeF;
             } else {
                 if (stop) {
                     allocExternal.playAnimAndStop(sprLib, id, speed);
@@ -7763,7 +7763,7 @@ class Fx extends Process {
             x2 = p.y + cast(cinf.fxProps.fxOffset[1], Float);
             p.y = x2;
         }
-        var anim: AnimManager = p.get_anim();
+        var anim: AnimManager = p.anim;
         var cinfAnimSpd2: Float;
         if (cinf.animSpd == null) {
             cinfAnimSpd2 = 1.0;
@@ -7801,9 +7801,9 @@ class Fx extends Process {
             p.y = y;
         }
         if (speed < 0.0) {
-            p.get_anim().reverse();
+            p.anim.reverse();
         }
-        var anim: AnimManager = p.get_anim();
+        var anim: AnimManager = p.anim;
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = 0.5 * (speed < 0.0 ? -speed : speed);
         }
@@ -7825,7 +7825,7 @@ class Fx extends Process {
             var hSprite: HSprite = fxTimeKeeper.h_getAndPlay(id, play2, flag, eSpr);
             sprite = hSprite;
             sprite.setCenterRatio(0.5, 0.5);
-            var anim: AnimManager = sprite.get_anim();
+            var anim: AnimManager = sprite.anim;
             if (!anim.destroyed && anim.stack.length > 0) {
                 anim.stack[anim.stack.length - 1].speed = 0.5;
             }
@@ -7870,7 +7870,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.87 + value17;
             p.gx = 0.02 + Math.random() * 0.039999999999999994;
             p.gy = 0.08 + Math.random() * 0.06999999999999999;
-            p.set_lifeS(0.3 + Math.random() * (durationMax - 0.3));
+            p.lifeS = 0.3 + Math.random() * (durationMax - 0.3);
         }
     }
 
@@ -7881,7 +7881,7 @@ class Fx extends Process {
         p.setFadeS(0.3 + Math.random() * 0.10000000000000003, 0.1, 0.1);
         p.scaleX = rx * 2.0 / p.t.width + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
         p.scaleY = ry * 2.0 / p.t.height + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 15 + Std.random(6);
         var time: Float = this.ftime * 0.06;
         for (i in 0...n) {
@@ -7898,7 +7898,7 @@ class Fx extends Process {
             var rand: Float = 0.6 + Math.random() * 0.20000000000000007;
             var value16: Float = 0.7 + 0.3 * Math.sin(time);
             p.scaleX = p.scaleY = rand * value16;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
     }
 
@@ -7907,12 +7907,12 @@ class Fx extends Process {
         var p: HParticle = this.allocDisk(x, y, r, 16539907, null);
         var a: Float;
         p.a = 0.5;
-        p.set_lifeS(0.15);
+        p.lifeS = 0.15;
         p = this.allocRadius(x, y, r - 10, 16452356, null);
         p.a = 0.5;
         p.ds = 0.5;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 150;
         var c0: Int = 16641137;
         var c1: Int = 16593922;
@@ -7926,7 +7926,7 @@ class Fx extends Process {
             var c0_2: Int = (Std.random(2) == 0 ? c0 : c1);
             p.colorize(c0_2);
             p.alphaFlicker = 0.5;
-            p.set_lifeS(1.5 + Math.random() * 1.5);
+            p.lifeS = 1.5 + Math.random() * 1.5;
         }
         n = 40;
         var nr: Int = 8;
@@ -7963,7 +7963,7 @@ class Fx extends Process {
                 p.dy = -Math.sin(ang) * rand;
                 var value21: Float = Math.random() * 0.1399999999999999;
                 p.frictX = p.frictY = 0.8 + value21;
-                p.set_lifeS(2.0 + Math.random() * 2.0);
+                p.lifeS = 2.0 + Math.random() * 2.0;
                 p.data0 = this.secToFrames(0.5 + Math.random() * 2.0);
                 p.onUpdate = this._delayedFall;
                 if (n * 0.5 < i) {
@@ -7981,13 +7981,13 @@ class Fx extends Process {
         p.a = 0.5;
         p.ds = 0.3;
         p.dsFrict = 0.8;
-        p.set_lifeS(0.15);
+        p.lifeS = 0.15;
         var delayF: Float = startDelayS * p.fps;
         p.delayF = delayF;
         p = this.allocRadius(fx, fy, 96.0, c, null);
         p.a = 0.5;
         p.scaleMul = 0.85;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var ns: Int = 10;
         var n: Int = 50;
         var d: Float = Math.sqrt((fx - tx) * (fx - tx) + (fy - ty) * (fy - ty)) / n;
@@ -8024,7 +8024,7 @@ class Fx extends Process {
                 var delayF: Float = value13 * pFps2;
                 p.delayF = delayF;
                 p.alphaFlicker = 0.1 + Math.random() * 0.5;
-                p.set_lifeS(0.15 + Math.random() * 0.05000000000000002);
+                p.lifeS = 0.15 + Math.random() * 0.05000000000000002;
                 var ang: Float = Math.atan2(ty - sy, tx - sx);
                 while (ang < -3.141592653589793) {
                     ang += 6.283185307179586;
@@ -8076,7 +8076,7 @@ class Fx extends Process {
             var value12: Float = Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.7 + value12;
             p.rotation = a - 1.57;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
     }
 
@@ -8097,7 +8097,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.92;
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
             p.rotation = Math.random() * 6.28;
-            p.set_lifeS(3.0 + Math.random());
+            p.lifeS = 3.0 + Math.random();
             var value10: Float = Math.random() * 0.5;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -8116,7 +8116,7 @@ class Fx extends Process {
         p.frictX = p.frictY = 0.92;
         p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
         p.rotation = Math.random() * 6.28;
-        p.set_lifeS(1.0 + Math.random());
+        p.lifeS = 1.0 + Math.random();
         var rand: Float = Math.random() * 0.5 * p.fps;
         p.delayF = rand;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
@@ -8131,7 +8131,7 @@ class Fx extends Process {
         p.frictX = p.frictY = 0.92;
         p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
         p.rotation = Math.random() * 6.28;
-        p.set_lifeS(1.0 + Math.random());
+        p.lifeS = 1.0 + Math.random();
         var rand2: Float = Math.random() * 0.5 * p.fps;
         p.delayF = rand2;
         var c1: Int = 16772096;
@@ -8147,7 +8147,7 @@ class Fx extends Process {
         p.gy = -(0.03 + Math.random() * 0.04000000000000001);
         var value38: Float = Math.random() * 0.020000000000000018;
         p.frictX = p.frictY = 0.9 + value38;
-        p.set_lifeS(0.5 + Math.random() * 1.5);
+        p.lifeS = 0.5 + Math.random() * 1.5;
         p.alphaFlicker = 0.5;
         var rand3: Float = Math.random() * 0.5 * p.fps;
         p.delayF = rand3;
@@ -8189,7 +8189,7 @@ class Fx extends Process {
             p.gy = 0.3 + Math.random() * 0.10000000000000003;
             var value10: Float = Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.94 + value10;
-            p.set_lifeS(2.0 + Math.random() * 3.0);
+            p.lifeS = 2.0 + Math.random() * 3.0;
             var pY: Float = p.y;
             p.data0 = p.y + (1.0 + Math.random() * 29.0);
             p.data1 = (p.x < x ? -1.0 : 1.0);
@@ -8216,7 +8216,7 @@ class Fx extends Process {
             p.gy = 0.3 + Math.random() * 0.10000000000000003;
             var value23: Float = Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.94 + value23;
-            p.set_lifeS(2.0 + Math.random() * 3.0);
+            p.lifeS = 2.0 + Math.random() * 3.0;
             var pY2: Float = p.y;
             p.data0 = p.y + (1.0 + Math.random() * 19.0);
             p.data1 = (p.x < x ? -1.0 : 1.0);
@@ -8251,7 +8251,7 @@ class Fx extends Process {
             var value11: Float = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.88 + value11;
             p.gy = 0.45 + Math.random() * 0.10000000000000003;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
             p.onUpdate = this._physicsStops;
         }
         n = 20;
@@ -8287,7 +8287,7 @@ class Fx extends Process {
             p.gy = Math.random() * 0.005;
             var value30: Float = Math.random() * 0.13;
             p.frictX = p.frictY = 0.82 + value30;
-            p.set_lifeS(8.0 + Math.random() * 4.0);
+            p.lifeS = 8.0 + Math.random() * 4.0;
             p.onUpdate = this._physicsStops;
         }
     }
@@ -8305,7 +8305,7 @@ class Fx extends Process {
         p.frictX = p.frictY = 0.92;
         p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
         p.rotation = Math.random() * 6.28;
-        p.set_lifeS(1.0 + Math.random());
+        p.lifeS = 1.0 + Math.random();
         var rand: Float = Math.random() * 0.4 * p.fps;
         p.delayF = rand;
     }
@@ -8316,7 +8316,7 @@ class Fx extends Process {
         p.dy = -10.0;
         p.gy = 1.0;
         p.dr = dir;
-        p.set_lifeS(99.0);
+        p.lifeS = 99.0;
         p.groundY = groundY;
         p.onBounce = () -> {
         this.level.lAudio.playEventAt(hxd.Res.sfx.inter.glass_break, p.x, p.y, null, null, null);
@@ -8343,10 +8343,10 @@ class Fx extends Process {
             p.dx = (Math.cos(ang) : Float) * rand;
             p.dy = (Math.sin(ang) : Float) * rand;
             p.frictX = p.frictY = 0.92;
-            p.set_lifeS(t);
+            p.lifeS = t;
             p.fadeOutSpeed = 1.0;
             var rand2: Float = t * (Math.random() * 0.1);
-            p.set_delayS(rand2);
+            p.delayS = rand2;
         }
         this.delayer.addS(null, function(): Void {
         FlashLight.create(this.level, x, y, col, 120.0, 1.5, null, null);
@@ -8363,7 +8363,7 @@ class Fx extends Process {
             p.rotation = a + 1.57 + Math.random() * 0.05 * (Std.random(2) * 2 - 1);
             p.alphaFlicker = 0.3;
             p.scaleMul = 0.97;
-            p.set_lifeS(1.5 + Math.random() * 1.5);
+            p.lifeS = 1.5 + Math.random() * 1.5;
             var delayF: Float = (0.1 + 0.25 * i / n : Float) * (p.fps : Float);
             p.delayF = delayF;
         }
@@ -8386,9 +8386,9 @@ class Fx extends Process {
             p.dy = -Math.sin(ang) * rand;
             p.frictX = p.frictY = 0.8 + Math.random() * 0.019999999999999907;
             p.scaleMul = 0.94 + Math.random() * 0.040000000000000036;
-            p.set_lifeS(1.5 * (i / n2) + Math.random() * 0.3);
+            p.lifeS = 1.5 * (i / n2) + Math.random() * 0.3;
             p.alphaFlicker = 0.5;
-            p.set_delayS(0.4);
+            p.delayS = 0.4;
         }
     }, t - 0.2);
         this.delayer.addS(null, () -> {
@@ -8398,7 +8398,7 @@ class Fx extends Process {
         p.a = 0.2;
         p.ds = 0.6;
         p.dsFrict = 0.4;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         e.pentagram.visible = true;
         return;
     }, t + 0.2);
@@ -8430,7 +8430,7 @@ class Fx extends Process {
             p.dx = -Math.cos(ang) * rand;
             p.dy = -Math.sin(ang) * rand;
             p.frictX = p.frictY = 0.96;
-            p.set_lifeS(2.0);
+            p.lifeS = 2.0;
             var value14: Float = 0.35 + 0.7 * (i / n);
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -8460,7 +8460,7 @@ class Fx extends Process {
             var value30: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.77 + value30;
             p.scaleMul = 0.94 + Math.random() * 0.040000000000000036;
-            p.set_lifeS(1.5 * (i / n) + Math.random() * 0.3);
+            p.lifeS = 1.5 * (i / n) + Math.random() * 0.3;
             p.alphaFlicker = 0.5;
             var rand2: Float = 0.5 + Math.random() * 0.30000000000000004;
             var pFps3: Int = p.fps;
@@ -8497,7 +8497,7 @@ class Fx extends Process {
             p.dy = -Math.sin(ang) * rand;
             p.frictX = p.frictY = 0.8 + Math.random() * 0.019999999999999907;
             p.scaleMul = 0.94 + Math.random() * 0.040000000000000036;
-            p.set_lifeS(1.5 * (i / n) + Math.random() * 0.3);
+            p.lifeS = 1.5 * (i / n) + Math.random() * 0.3;
             p.alphaFlicker = 0.5;
             var pFps: Int = p.fps;
             var delayF: Float = 0.4 * p.fps;
@@ -8518,7 +8518,7 @@ class Fx extends Process {
         p.scaleMul = 0.94;
         p.alphaFlicker = 0.4;
         p.fadeOutSpeed = p.a * 0.33;
-        p.set_lifeS(Math.random() * 0.2);
+        p.lifeS = Math.random() * 0.2;
         var rand: Float = Math.random() * 0.1 * p.fps;
         p.delayF = rand;
     }
@@ -8542,7 +8542,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.95;
             p.scaleMul = 0.97;
             p.alphaFlicker = 0.4;
-            p.set_lifeS(0.25 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.25 + Math.random() * 0.09999999999999998;
             p.onUpdate = this._lightningFlicker;
         }
         assetsFxTile = Assets.fxTile;
@@ -8550,25 +8550,25 @@ class Fx extends Process {
         p.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.15);
         p.colorize(core);
         p.alphaFlicker = 0.5;
-        p.set_lifeS(0.25 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.25 + Math.random() * 0.09999999999999998;
         assetsFxTile = Assets.fxTile;
         p = this.allocBg(assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
         p.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.15);
         p.colorize(core);
         p.alphaFlicker = 0.5;
-        p.set_lifeS(0.25 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.25 + Math.random() * 0.09999999999999998;
         assetsFxTile = Assets.fxTile;
         p = this.allocBg(assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
         p.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.15);
         p.colorize(core);
         p.alphaFlicker = 0.5;
-        p.set_lifeS(0.25 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.25 + Math.random() * 0.09999999999999998;
         assetsFxTile = Assets.fxTile;
         p = this.allocBg(assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
         p.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.15);
         p.colorize(core);
         p.alphaFlicker = 0.5;
-        p.set_lifeS(0.25 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.25 + Math.random() * 0.09999999999999998;
     }
 
     public function electricPillar(x: Float, y: Float, wid: Float, hei: Float, col: Int): Void {
@@ -8587,7 +8587,7 @@ class Fx extends Process {
             var value9: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.95 + value9;
             p.rotation = Math.random() * 6.28;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             var value10: Float = 0.6 * i / n + Math.random() * 0.06 * (Std.random(2) * 2 - 1);
             var pFps: Int = p.fps;
             var delayF: Float = value10 * p.fps;
@@ -8656,7 +8656,7 @@ class Fx extends Process {
             p.dy = Math.random() * 2.0 * (Std.random(2) * 2 - 1);
             var value2: Float = Math.random() * 0.050000000000000044;
             p.frictX = p.frictY = 0.85 + value2;
-            p.set_lifeS(0.2 + Math.random() * 0.8);
+            p.lifeS = 0.2 + Math.random() * 0.8;
         }
     }
 
@@ -8696,7 +8696,7 @@ class Fx extends Process {
         var rand: Float = 1.1 + Math.random() * 0.09999999999999987;
         var scale2: Float = cast(scale, Float);
         p.scaleX = p.scaleY = rand * scale2;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p.userData = e;
         p.onUpdate = this._trackEntity;
         var n: Int = 3;
@@ -8712,7 +8712,7 @@ class Fx extends Process {
             p.moveAng(a, rand);
             var value9: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.8 + value9;
-            p.set_lifeS(0.1 + Math.random() * 0.15);
+            p.lifeS = 0.1 + Math.random() * 0.15;
         }
         var i: Int = 0;
         while (i < 4) {
@@ -8731,7 +8731,7 @@ class Fx extends Process {
             p.moveAng(a, rand);
             var value11: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.8 + value11;
-            p.set_lifeS(0.3 + Math.random() * 0.5);
+            p.lifeS = 0.3 + Math.random() * 0.5;
         }
         i = 0;
         while (i < 4) {
@@ -8752,7 +8752,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.85 + value13;
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.3 + Math.random() * 0.5);
+            p.lifeS = 0.3 + Math.random() * 0.5;
         }
         i = 0;
         while (i < 5) {
@@ -8767,7 +8767,7 @@ class Fx extends Process {
             var rand: Float = spd * (0.2 + Math.random() * 0.2);
             p.moveAng(a, rand);
             p.frictX = p.frictY = 0.82;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
         }
     }
 
@@ -8791,7 +8791,7 @@ class Fx extends Process {
             p.moveAng(a, rand);
             var value2: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.8 + value2;
-            p.set_lifeS(0.2 + Math.random() * 0.14999999999999997);
+            p.lifeS = 0.2 + Math.random() * 0.14999999999999997;
         }
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocBgNormal(assetsFxTile2._fxBlurrySmoke[Std.random(assetsFxTile2._fxBlurrySmoke.length)], e.getFootX() + Math.random() * 10.0 * (Std.random(2) * 2 - 1), e.getCenterY() + Math.random() * 6.0 * (Std.random(2) * 2 - 1));
@@ -8805,7 +8805,7 @@ class Fx extends Process {
         p.moveAng(a, rand);
         var value4: Float = Math.random() * 0.04999999999999993;
         p.frictX = p.frictY = 0.8 + value4;
-        p.set_lifeS(0.3 + Math.random() * 0.5);
+        p.lifeS = 0.3 + Math.random() * 0.5;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocBgNormal(assetsFxTile3._fxBlurrySmoke[Std.random(assetsFxTile3._fxBlurrySmoke.length)], e.getFootX() + Math.random() * 10.0 * (Std.random(2) * 2 - 1), e.getCenterY() + Math.random() * 6.0 * (Std.random(2) * 2 - 1));
         p.colorAnimS(8917259, 394771, 0.2 + Math.random() * 0.7);
@@ -8820,7 +8820,7 @@ class Fx extends Process {
         p.frictX = p.frictY = 0.85 + value6;
         p.rotation = Math.random() * 6.28;
         p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
-        p.set_lifeS(0.3 + Math.random() * 0.5);
+        p.lifeS = 0.3 + Math.random() * 0.5;
         var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
         p = this.allocBgNormal(assetsFxTile4._fxBlurrySmoke[Std.random(assetsFxTile4._fxBlurrySmoke.length)], e.getFootX() + Math.random() * 10.0 * (Std.random(2) * 2 - 1), e.getCenterY() + Math.random() * 6.0 * (Std.random(2) * 2 - 1));
         p.colorAnimS(8917259, 394771, 0.2 + Math.random() * 0.7);
@@ -8835,7 +8835,7 @@ class Fx extends Process {
         p.frictX = p.frictY = 0.85 + value8;
         p.rotation = Math.random() * 6.28;
         p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
-        p.set_lifeS(0.3 + Math.random() * 0.5);
+        p.lifeS = 0.3 + Math.random() * 0.5;
         var assetsFxTile5: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile5._fxLineWhite[Std.random(assetsFxTile5._fxLineWhite.length)], e.getFootX() + Math.random() * 5.0 * (Std.random(2) * 2 - 1), e.getCenterY() + Math.random() * (Std.random(2) * 2 - 1));
         p.colorAnimS(16225835, 3432837, 0.4 + Math.random() * 0.5);
@@ -8846,7 +8846,7 @@ class Fx extends Process {
         var rand4: Float = spd * (0.2 + Math.random() * 0.2);
         p.moveAng(a, rand4);
         p.frictX = p.frictY = 0.82;
-        p.set_lifeS(0.2 + Math.random() * 0.2);
+        p.lifeS = 0.2 + Math.random() * 0.2;
         var assetsFxTile6: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile6._fxLineWhite[Std.random(assetsFxTile6._fxLineWhite.length)], e.getFootX() + Math.random() * 5.0 * (Std.random(2) * 2 - 1), e.getCenterY() + Math.random() * (Std.random(2) * 2 - 1));
         p.colorAnimS(16225835, 3432837, 0.4 + Math.random() * 0.5);
@@ -8857,7 +8857,7 @@ class Fx extends Process {
         var rand5: Float = spd * (0.2 + Math.random() * 0.2);
         p.moveAng(a, rand5);
         p.frictX = p.frictY = 0.82;
-        p.set_lifeS(0.2 + Math.random() * 0.2);
+        p.lifeS = 0.2 + Math.random() * 0.2;
         var assetsFxTile7: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile7._fxLineWhite[Std.random(assetsFxTile7._fxLineWhite.length)], e.getFootX() + Math.random() * 5.0 * (Std.random(2) * 2 - 1), e.getCenterY() + Math.random() * (Std.random(2) * 2 - 1));
         p.colorAnimS(16225835, 3432837, 0.4 + Math.random() * 0.5);
@@ -8868,19 +8868,19 @@ class Fx extends Process {
         var rand6: Float = spd * (0.2 + Math.random() * 0.2);
         p.moveAng(a, rand6);
         p.frictX = p.frictY = 0.82;
-        p.set_lifeS(0.2 + Math.random() * 0.2);
+        p.lifeS = 0.2 + Math.random() * 0.2;
     }
 
     public function frostNova(x: Float, y: Float, r: Float, alpha: Null<Float> = 0.5): Void {
         var p: HParticle = this.allocDisk(x, y, r, 3502538, null);
         var a: Float;
         p.a = cast(alpha, Float);
-        p.set_lifeS(0.15);
+        p.lifeS = 0.15;
         p = this.allocRadius(x, y, r - 10.0, 2082016, null);
         p.a = cast(alpha, Float);
         p.ds = 0.5;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 150;
         var c0: Int = 12119527;
         var c1: Int = 2339804;
@@ -8893,7 +8893,7 @@ class Fx extends Process {
             var c0_2: Int = (Std.random(2) == 0 ? c0 : c1);
             p.colorize(c0_2);
             p.alphaFlicker = cast(alpha, Float);
-            p.set_lifeS(1.5 + Math.random() * 1.5);
+            p.lifeS = 1.5 + Math.random() * 1.5;
         }
         n = 40;
         var nr: Int = 5;
@@ -8921,7 +8921,7 @@ class Fx extends Process {
                 p.scaleY = (0.7 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
                 p.scaleMul = 0.96 + Math.random() * 0.030000000000000027;
                 p.rotation = a + 1.57 + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
-                p.set_lifeS(2.0 + Math.random() * 2.0);
+                p.lifeS = 2.0 + Math.random() * 2.0;
                 p.data0 = this.secToFrames(0.3 + Math.random() * 1.2);
                 p.onUpdate = this._delayedFall;
             }
@@ -8931,12 +8931,12 @@ class Fx extends Process {
     public function fireNova(x: Float, y: Float, r: Float): Void {
         var p: HParticle = this.allocDisk(x, y, r, 16291847, null);
         p.a = 0.5;
-        p.set_lifeS(0.15);
+        p.lifeS = 0.15;
         p = this.allocRadius(x, y, r - 10.0, 16291847, null);
         p.a = 0.5;
         p.ds = 0.5;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 100;
         var c0: Int = 16754176;
         var c1: Int = 15354389;
@@ -8953,7 +8953,7 @@ class Fx extends Process {
             p.gy = -(Math.random() * 0.1);
             var value9: Float = Math.random() * 0.05999999999999994;
             p.frictX = p.frictY = 0.9 + value9;
-            p.set_lifeS(1.5 + Math.random() * 1.5);
+            p.lifeS = 1.5 + Math.random() * 1.5;
             var rand: Float = 0.1 + Math.random() * 0.19999999999999998;
             var delayF: Float = rand * p.fps;
             p.delayF = delayF;
@@ -8974,7 +8974,7 @@ class Fx extends Process {
             p.alphaFlicker = 0.5;
             p.scaleMul = 0.93 + Math.random() * 0.029999999999999916;
             p.rotation = a + 1.57 + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.8 + Math.random() * 0.3999999999999999);
+            p.lifeS = 0.8 + Math.random() * 0.3999999999999999;
         }
     }
 
@@ -8993,12 +8993,12 @@ class Fx extends Process {
         var p: HParticle = fx.allocDisk(x, y, r, 8255999, null);
         var a: Float;
         p.a = 0.5;
-        p.set_lifeS(0.15);
+        p.lifeS = 0.15;
         p = fx.allocRadius(x, y, r - 10.0, 8255999, null);
         p.a = 0.5;
         p.ds = 0.5;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 100;
         var c0: Int = 5404926;
         var c1: Int = 5329407;
@@ -9012,7 +9012,7 @@ class Fx extends Process {
             p.gx = rnd(0.0, 0.05, true);
             p.gy = -rnd(0.0, 0.1);
             p.frictX = p.frictY = rnd(0.9, 0.96);
-            p.set_lifeS(rnd(1.5, 3.0));
+            p.lifeS = rnd(1.5, 3.0);
             var rnd2: Float = rnd(0.1, 0.3);
             var delayF: Float = rnd2 * p.fps;
             p.delayF = delayF;
@@ -9030,7 +9030,7 @@ class Fx extends Process {
             p.alphaFlicker = 0.5;
             p.scaleMul = rnd(0.93, 0.96);
             p.rotation = a + 1.57 + rnd(0.0, 0.1, true);
-            p.set_lifeS(rnd(0.8, 1.2));
+            p.lifeS = rnd(0.8, 1.2);
         }
     }
 
@@ -9038,7 +9038,7 @@ class Fx extends Process {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var p: HParticle = this.allocTop(assetsFxTile._beholderWarnShock[Std.random(assetsFxTile._beholderWarnShock.length)], x, y);
         p.a = 0.5;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         p.fadeOutSpeed = 0.03;
     }
 
@@ -9047,11 +9047,11 @@ class Fx extends Process {
         var a: Float;
         p.maxAlpha = 0.3;
         p.alphaFlicker = 0.3;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         p = this.allocDisk(x, y, r - 8.0, c1, null);
         p.maxAlpha = 0.3;
         p.alphaFlicker = 0.3;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         var n: Int = 40;
         var base: Float = Math.random() * 6.28;
         for (i in 0...n) {
@@ -9067,7 +9067,7 @@ class Fx extends Process {
             p.alphaFlicker = 0.5;
             p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
             p.rotation = a + 1.57 + Math.random() * 0.25 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             p.onUpdate = this._lightningFlicker;
         }
     }
@@ -9077,11 +9077,11 @@ class Fx extends Process {
         var a: Float;
         p.maxAlpha = 0.3;
         p.alphaFlicker = 0.3;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         p = this.allocDisk(x, y, r - 8.0, c1, null);
         p.maxAlpha = 0.3;
         p.alphaFlicker = 0.3;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         var n: Int = 40;
         var base: Float = Math.random() * 6.28;
         for (i in 0...n) {
@@ -9097,7 +9097,7 @@ class Fx extends Process {
             p.alphaFlicker = 0.5;
             p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
             p.rotation = a + 1.57 + Math.random() * 0.25 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             p.onUpdate = this._lightningFlicker;
         }
         n = 5;
@@ -9113,7 +9113,7 @@ class Fx extends Process {
             p.alphaFlicker = 0.5;
             p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
             p.rotation = 1.57 + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             p.onUpdate = this._lightningFlicker;
         }
     }
@@ -9125,13 +9125,13 @@ class Fx extends Process {
         var a: Float;
         p.maxAlpha = 0.3;
         p.alphaFlicker = 0.3;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         p.userData = e;
         p.onUpdate = this._trackEntity;
         p = this.allocDisk(x, y, r - 8.0, c1, null);
         p.maxAlpha = 0.3;
         p.alphaFlicker = 0.3;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         p.userData = e;
         p.onUpdate = this._trackEntity;
         var n: Int = 60;
@@ -9156,20 +9156,20 @@ class Fx extends Process {
             p.scaleY = 2.0 + Math.random() * 2.0;
             p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
             p.rotation = a + 1.57;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
     }
 
     public function teslaCoilElectricArea(e: Entity, r: Float, c: Int): Void {
-        var x: Float = e.get_headX();
-        var y: Float = e.get_headY();
+        var x: Float = e.headX;
+        var y: Float = e.headY;
         var p: HParticle = this.allocDisk(x, y, r, c, null);
         var a: Float;
         p.maxAlpha = 0.1;
         p.alphaFlicker = 0.1;
-        p.set_lifeS(0.5);
+        p.lifeS = 0.5;
         p.userData = e;
         p.onUpdate = this._trackEntity;
         var n: Int = 20;
@@ -9193,7 +9193,7 @@ class Fx extends Process {
             p.scaleY = 2.0 + Math.random() * 2.0;
             p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
             p.rotation = a + 1.57;
-            p.set_lifeS(0.1 + Math.random() * 0.4);
+            p.lifeS = 0.1 + Math.random() * 0.4;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -9207,12 +9207,12 @@ class Fx extends Process {
         p.setFadeS(0.8, 0.0, 1.5);
         var a: Float;
         p.a = 0.5;
-        p.set_lifeS(0.3);
+        p.lifeS = 0.3;
         p = this.allocRadius(x, y, r - 10.0, colorRadius, null);
         p.a = 0.5;
         p.ds = 0.5;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 120;
         for (i in 0...n) {
             a = 6.28 * i / n + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
@@ -9231,7 +9231,7 @@ class Fx extends Process {
             p.scaleYMul = 1.005 + Math.random() * 0.010000000000000009;
             p.gy = Math.random() * 0.1;
             p.frictX = p.frictY = 0.93;
-            p.set_lifeS(0.8 + Math.random() * 0.3999999999999999);
+            p.lifeS = 0.8 + Math.random() * 0.3999999999999999;
         }
         n = 80;
         for (i in 0...n) {
@@ -9244,7 +9244,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 0.75 + Math.random() * 0.5;
             p.scaleMul = 0.93 + Math.random() * 0.029999999999999916;
             p.rotation = a + 1.57 + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.8 + Math.random() * 0.3999999999999999);
+            p.lifeS = 0.8 + Math.random() * 0.3999999999999999;
         }
     }
 
@@ -9263,7 +9263,7 @@ class Fx extends Process {
             p.scaleMul = 0.94 + Math.random() * 0.020000000000000018;
             p.gy = Math.random() * 0.06;
             p.frictX = p.frictY = 0.93;
-            p.set_lifeS(0.4 + Math.random() * 0.4);
+            p.lifeS = 0.4 + Math.random() * 0.4;
         }
     }
 
@@ -9290,7 +9290,7 @@ class Fx extends Process {
             p.gy = -0.05 + Math.random() * 0.15000000000000002;
             var value2: Float = Math.random() * 0.050000000000000044;
             p.frictX = p.frictY = 0.87 + value2;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             var value3: Float = Math.random() * 0.15;
             var pFps: Int = p.fps;
             var delayF: Float = value3 * p.fps;
@@ -9308,7 +9308,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 1.0 + random2;
         p.dsFrict = 0.95 + Math.random() * 0.050000000000000044;
         p.dy = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
-        p.set_lifeS(0.25 + Math.random() * 0.5);
+        p.lifeS = 0.25 + Math.random() * 0.5;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocBg(assetsFxTile2._fxDotWhite[Std.random(assetsFxTile2._fxDotWhite.length)], x, y);
         p.colorize(col);
@@ -9318,7 +9318,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 1.0 + random3;
         p.dsFrict = 0.95 + Math.random() * 0.050000000000000044;
         p.dy = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
-        p.set_lifeS(0.25 + Math.random() * 0.5);
+        p.lifeS = 0.25 + Math.random() * 0.5;
     }
 
     public function fireSparks(x: Float, y: Float, top: Bool = false): Void {
@@ -9353,7 +9353,7 @@ class Fx extends Process {
             var pFps2: Float = p.fps;
             var delayF: Float = value5 * pFps2;
             p.delayF = delayF;
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
         }
         n = 50;
         for (i in 0...n) {
@@ -9381,7 +9381,7 @@ class Fx extends Process {
             var pFps4: Float = p.fps;
             var delayF: Float = value10 * pFps4;
             p.delayF = delayF;
-            p.set_lifeS(0.2 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.2 + Math.random() * 0.39999999999999997;
         }
         var i: Int = 0;
         while (i < 3) {
@@ -9407,7 +9407,7 @@ class Fx extends Process {
             p.dy = -(Math.random() * 0.6);
             p.ds = -0.003;
             p.dsFrict = 0.98;
-            p.set_lifeS(0.3 + Math.random() * 0.10000000000000003);
+            p.lifeS = 0.3 + Math.random() * 0.10000000000000003;
         }
     }
 
@@ -9434,7 +9434,7 @@ class Fx extends Process {
             var pFps2: Float = p.fps;
             var delayF: Float = value * pFps2;
             p.delayF = delayF;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
         n = 3;
         for (i in 0...n) {
@@ -9467,7 +9467,7 @@ class Fx extends Process {
             var pFps4: Float = p.fps;
             var delayF: Float = value6 * pFps4;
             p.delayF = delayF;
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
         }
         n = 5;
         for (i in 0...n) {
@@ -9490,7 +9490,7 @@ class Fx extends Process {
             var pFps6: Float = p.fps;
             var delayF: Float = value9 * pFps6;
             p.delayF = delayF;
-            p.set_lifeS(0.2 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.2 + Math.random() * 0.39999999999999997;
         }
         var assetsFxTile6: tool.FxTileCache = Assets.fxTile;
         p = this.allocBgNormal(assetsFxTile6._fxSmokeWhite[Std.random(assetsFxTile6._fxSmokeWhite.length)], x + Math.random() * 15.0 * (Std.random(2) * 2 - 1), y - (5.0 + Math.random() * 5.0));
@@ -9504,7 +9504,7 @@ class Fx extends Process {
         p.dy = -(Math.random() * 0.6);
         p.ds = -0.003;
         p.dsFrict = 0.98;
-        p.set_lifeS(0.3 + Math.random() * 0.10000000000000003);
+        p.lifeS = 0.3 + Math.random() * 0.10000000000000003;
     }
 
     public function candleFire(x: Float, y: Float): Void {
@@ -9524,7 +9524,7 @@ class Fx extends Process {
             var pFps2: Float = p.fps;
             var delayF: Float = value * pFps2;
             p.delayF = delayF;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
         n = 1;
         for (i in 0...n) {
@@ -9547,7 +9547,7 @@ class Fx extends Process {
             var pFps4: Float = p.fps;
             var delayF: Float = value6 * pFps4;
             p.delayF = delayF;
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
         }
         n = 1;
         for (i in 0...n) {
@@ -9566,7 +9566,7 @@ class Fx extends Process {
             var pFps6: Float = p.fps;
             var delayF: Float = value9 * pFps6;
             p.delayF = delayF;
-            p.set_lifeS(0.2 + Math.random() * 1.8);
+            p.lifeS = 0.2 + Math.random() * 1.8;
         }
         var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
         p = this.allocBgNormal(assetsFxTile4._fxSmokeWhite[Std.random(assetsFxTile4._fxSmokeWhite.length)], x, y - (5.0 + Math.random() * 5.0));
@@ -9580,7 +9580,7 @@ class Fx extends Process {
         p.dy = -(Math.random() * 0.6);
         p.ds = -0.003;
         p.dsFrict = 0.98;
-        p.set_lifeS(0.3 + Math.random() * 0.10000000000000003);
+        p.lifeS = 0.3 + Math.random() * 0.10000000000000003;
     }
 
     public function groundFire(x: Float, y: Float): Void {
@@ -9600,7 +9600,7 @@ class Fx extends Process {
             var pFps2: Float = p.fps;
             var delayF: Float = value * pFps2;
             p.delayF = delayF;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
         n = 3;
         for (i in 0...n) {
@@ -9623,7 +9623,7 @@ class Fx extends Process {
             var pFps4: Float = p.fps;
             var delayF: Float = value6 * pFps4;
             p.delayF = delayF;
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
         }
         n = 2;
         for (i in 0...n) {
@@ -9642,7 +9642,7 @@ class Fx extends Process {
             var pFps6: Float = p.fps;
             var delayF: Float = value9 * pFps6;
             p.delayF = delayF;
-            p.set_lifeS(0.2 + Math.random() * 1.8);
+            p.lifeS = 0.2 + Math.random() * 1.8;
         }
         var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
         p = this.allocBgNormal(assetsFxTile4._fxSmokeWhite[Std.random(assetsFxTile4._fxSmokeWhite.length)], x + Math.random() * 15.0 * (Std.random(2) * 2 - 1), y - (5.0 + Math.random() * 5.0));
@@ -9656,7 +9656,7 @@ class Fx extends Process {
         p.dy = -(Math.random() * 0.6);
         p.ds = -0.003;
         p.dsFrict = 0.98;
-        p.set_lifeS(0.3 + Math.random() * 0.10000000000000003);
+        p.lifeS = 0.3 + Math.random() * 0.10000000000000003;
     }
 
     public function aoeElectricity(x: Float, y: Float): Void {
@@ -9672,7 +9672,7 @@ class Fx extends Process {
             p.scaleX = (0.3 + Math.random() * 0.3) * (Std.random(2) * 2 - 1);
             p.scaleY = (0.3 + Math.random() * 0.39999999999999997) * (Std.random(2) * 2 - 1);
             p.scaleMul = 0.92 + Math.random() * 0.16000000000000003;
-            p.set_lifeS(0.06 + Math.random() * 0.14);
+            p.lifeS = 0.06 + Math.random() * 0.14;
             p.onUpdate = this._lightningBallFlicker;
             var value: Float = Math.random() * 0.15;
             var pFps: Int = p.fps;
@@ -9689,7 +9689,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = rand * randSign;
         p.scaleMul = 0.98 + Math.random() * 0.040000000000000036;
         p.colorize(639479);
-        p.set_lifeS(0.5 + Math.random() * 1.3);
+        p.lifeS = 0.5 + Math.random() * 1.3;
         p.alphaFlicker = 0.5;
         var rand2: Float = Math.random() * 0.15 * p.fps;
         p.delayF = rand2;
@@ -9711,7 +9711,7 @@ class Fx extends Process {
         p.gy = -(Math.random() * 0.06);
         p.dy = -(0.2 + Math.random() * 0.2);
         p.frictX = p.frictY = 0.9;
-        p.set_lifeS((0.8 + Math.random() * 0.19999999999999996) * t * 0.7 * (neighbours >= 3 ? 0.5 : 1.0));
+        p.lifeS = (0.8 + Math.random() * 0.19999999999999996) * t * 0.7 * (neighbours >= 3 ? 0.5 : 1.0);
         var rand5: Float = Math.random() * 0.09 * p.fps;
         p.delayF = rand5;
     }
@@ -9732,7 +9732,7 @@ class Fx extends Process {
         p.gy = -(Math.random() * 0.06);
         p.dy = -(0.2 + Math.random() * 0.2);
         p.frictX = p.frictY = 0.9;
-        p.set_lifeS((0.8 + Math.random() * 0.19999999999999996) * t * 0.7 * (neighbours >= 3 ? 0.5 : 1.0));
+        p.lifeS = (0.8 + Math.random() * 0.19999999999999996) * t * 0.7 * (neighbours >= 3 ? 0.5 : 1.0);
         var rand5: Float = Math.random() * 0.09 * p.fps;
         p.delayF = rand5;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -9765,7 +9765,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = rand * randSign;
         p.scaleMul = 1.03 + Math.random() * 0.050000000000000044;
         p.frictX = p.frictY = 0.9;
-        p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+        p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
         var rand2: Float = Math.random() * 0.15 * p.fps;
         p.delayF = rand2;
         var fxHollowFace2: tool.FxTileCache.FxTile;
@@ -9785,7 +9785,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = rand3 * randSign2;
         p.scaleMul = 1.03 + Math.random() * 0.050000000000000044;
         p.frictX = p.frictY = 0.9;
-        p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+        p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
         var rand4: Float = Math.random() * 0.15 * p.fps;
         p.delayF = rand4;
         var assetsFxTile5: tool.FxTileCache = Assets.fxTile;
@@ -9797,7 +9797,7 @@ class Fx extends Process {
         var randSign3: Int = Std.random(2) * 2 - 1;
         p.scaleX = p.scaleY = rand5 * randSign3;
         p.frictX = p.frictY = 0.9;
-        p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+        p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
         var rand6: Float = Math.random() * 0.15 * p.fps;
         p.delayF = rand6;
         var assetsFxTile6: tool.FxTileCache = Assets.fxTile;
@@ -9812,7 +9812,7 @@ class Fx extends Process {
         p.gy = -(Math.random() * 0.06);
         p.dy = -(0.2 + Math.random() * 0.2);
         p.frictX = p.frictY = 0.9;
-        p.set_lifeS(0.06 + Math.random() * 0.14);
+        p.lifeS = 0.06 + Math.random() * 0.14;
         var rand8: Float = Math.random() * 0.15 * p.fps;
         p.delayF = rand8;
     }
@@ -9833,7 +9833,7 @@ class Fx extends Process {
         p.dsX = 0.4 + Math.random() * 0.09999999999999998;
         p.dsY = -(0.05 + Math.random() * 0.05);
         p.dsFrict = 0.9;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocTopNormal(assetsFxTile2._fxDirt[Std.random(assetsFxTile2._fxDirt.length)], x + Math.random() * 12.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1));
         var pT2: h2d.Tile = p.t;
@@ -9847,7 +9847,7 @@ class Fx extends Process {
         p.scaleX = 0.3 + Math.random() * 0.7;
         p.scaleY = 0.2 + Math.random() * 0.39999999999999997;
         p.dsY = 0.08 + Math.random() * 0.06999999999999999;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
     }
 
     public function lancerGoThroughWall(fx: Float, tx: Float, y: Float, deltaY: Float, dir: Int): Void {
@@ -9860,7 +9860,7 @@ class Fx extends Process {
             var dist: Float = Math.random() * deltaY;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             p = this.allocTopNormal(assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], fx + Math.random() * (tx - fx), y + dist * (Std.random(2) * 2 - 1));
-            p.set_lifeS(2.5 + dist / deltaY);
+            p.lifeS = 2.5 + dist / deltaY;
             p.rotation = Math.random() * 6.28;
             var value2: Float = Math.random() * 2.0;
             p.scaleX = p.scaleY = 1.0 + value2;
@@ -9915,7 +9915,7 @@ class Fx extends Process {
         }
     };
                 p.onBounce = onBounce;
-                p.set_lifeS(1.0 + Math.random());
+                p.lifeS = 1.0 + Math.random();
                 p.onUpdate = this._lancerRocksBounceX;
                 var pX2: Float = p.x;
                 var n: Int = Std.int(p.x / 24.0);
@@ -9972,7 +9972,7 @@ class Fx extends Process {
             var value10: Float = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.88 + value10;
             p.gy = 0.45 + Math.random() * 0.10000000000000003;
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
             p.data0 = 1 + Std.random(3);
             p.onUpdate = this._physics;
         }
@@ -9989,7 +9989,7 @@ class Fx extends Process {
             p.dy = -1.0 - (1.0 + Math.random() * 2.0) * intensity;
             var value20: Float = Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.85 + value20;
-            p.set_lifeS(0.06 + Math.random() * 0.04000000000000001);
+            p.lifeS = 0.06 + Math.random() * 0.04000000000000001;
         }
     }
 
@@ -10010,7 +10010,7 @@ class Fx extends Process {
             var value10: Float = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.88 + value10;
             p.gy = 0.45 + Math.random() * 0.10000000000000003;
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
             p.data0 = 1 + Std.random(3);
             p.onUpdate = this._physics;
         }
@@ -10027,7 +10027,7 @@ class Fx extends Process {
             p.dy = -1.0 - (1.0 + Math.random() * 2.0) * intensity;
             var value20: Float = Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.85 + value20;
-            p.set_lifeS(0.06 + Math.random() * 0.04000000000000001);
+            p.lifeS = 0.06 + Math.random() * 0.04000000000000001;
         }
     }
 
@@ -10055,7 +10055,7 @@ class Fx extends Process {
             p.colorize(color);
             var value14: Float = Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.82 + value14;
-            p.set_lifeS(0.3 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.3 + Math.random() * 0.39999999999999997;
         }
         var n: Int = 50;
         for (i in 0...n) {
@@ -10073,7 +10073,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 0.5 + random;
             p.dr = (0.06 + Math.random() * 0.09) * dir;
             p.frictX = p.frictY = 0.94;
-            p.set_lifeS(0.7 + Math.random() * 0.8);
+            p.lifeS = 0.7 + Math.random() * 0.8;
             p.data0 = 1 + Std.random(3);
             p.onUpdate = this._physics;
         }
@@ -10085,7 +10085,7 @@ class Fx extends Process {
         this.level.scroller.addChildAt(e, Const.DP_FOREGROUND);
         e.x = px;
         e.y = 0.0;
-        e.scaleY = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * e.tile.height / this.level.scroller.scaleX;
+        e.scaleY = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) * e.tile.height / this.level.scroller.scaleX;
         var scaleX: Float = wid / e.tile.width;
         e.scaleX = scaleX;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -10109,9 +10109,9 @@ class Fx extends Process {
                 var ny: Float = -this.level.scroller.y / scrollerScale - padding;
                 e2.x = nx;
                 e2.y = ny;
-                var nsx: Float = ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) / scrollerScale + padding * 2) / e2.tile.width;
+                var nsx: Float = ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) / scrollerScale + padding * 2) / e2.tile.width;
                 e2.scaleX = nsx;
-                var nsy: Float = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) / scrollerScale + padding * 2) / e2.tile.height;
+                var nsy: Float = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) / scrollerScale + padding * 2) / e2.tile.height;
                 e2.scaleY = nsy;
                 e2.alpha -= 0.1;
                 if (e2.alpha <= 0) {
@@ -10153,7 +10153,7 @@ class Fx extends Process {
             p.a = (opaque ? 1.0 : 0.3);
             p.ds = -0.3;
             p.dsFrict = 0.4;
-            p.set_lifeS(0.05);
+            p.lifeS = 0.05;
         }
         var allc: ((tool.FxTileCache.FxTile, Float, Float, ?Bool, ?{ var __alloc: Int; }, ?Bool) -> HParticle);
         for (i in 0...20) {
@@ -10164,14 +10164,14 @@ class Fx extends Process {
             p.rotation = a;
             p.moveAng(a, rnd(5.0, 10.0));
             p.frictX = p.frictY = rnd(0.95, 0.97);
-            p.set_lifeS(rnd(0.25, 1.0));
+            p.lifeS = rnd(0.25, 1.0);
         }
         if (circleFx2) {
             var p: HParticle = fxTile2.allocRadius(toX2, toY2, 24.0, color2, false);
             p.a = (opaque2 ? 1.0 : 0.3);
             p.ds = 0.3;
             p.dsFrict = 0.4;
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
         }
         var d: Float = sqrt(dist(fromX - toX2, fromY2 - toY2));
         for (i in 0...20) {
@@ -10182,7 +10182,7 @@ class Fx extends Process {
             var rnd2: Float = (opaque2 && i % 2 != 0 ? 1.0 : rnd(0.1, 0.4));
             p.a = rnd2;
             p.rotation = a;
-            p.set_lifeS(rnd(0.1, 0.4));
+            p.lifeS = rnd(0.1, 0.4);
         }
     }
 
@@ -10211,7 +10211,7 @@ class Fx extends Process {
             p.dy = rnd(rnd(-5.0, 0.0), rnd(1.0, 3.0), false);
             p.frictX = p.frictY = 1.0;
             p.gy = rnd(0.45, 0.55);
-            p.set_lifeS(rnd(0.15, 0.5));
+            p.lifeS = rnd(0.15, 0.5);
             p.data0 = z;
             p.onUpdate = posX2._delayedFall;
         }
@@ -10272,7 +10272,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = rnd(1.5, 3.0);
             p.scaleMul = rnd(0.8, 0.95);
             p.frictX = p.frictY = rnd(0.7, 0.9);
-            p.set_lifeS(rnd(0.3, 0.9));
+            p.lifeS = rnd(0.3, 0.9);
         }
     }
 
@@ -10326,7 +10326,7 @@ class Fx extends Process {
             p.dy = 30.0;
             p.scaleX = rnd(4.0, 6.0);
             p.scaleY = 0.1;
-            p.set_lifeS(0.4);
+            p.lifeS = 0.4;
             p.data0 = z;
             p.onUpdate = fx._updateHolyRain();
         }
@@ -10370,7 +10370,7 @@ class Fx extends Process {
             p.dy = 40.0;
             p.scaleX = rnd(4.0, 6.0);
             p.scaleY = 0.1;
-            p.set_lifeS(0.4);
+            p.lifeS = 0.4;
             p.data0 = z;
             p.data1 = 1.0;
             p.onUpdate = fx._updateCliffRain(waterColor);
@@ -10416,7 +10416,7 @@ class Fx extends Process {
             p.dy = 30.0;
             p.scaleX = rnd(4.0, 6.0);
             p.scaleY = 0.1;
-            p.set_lifeS(0.4);
+            p.lifeS = 0.4;
             p.data0 = z;
             p.onUpdate = fx._parallax;
         }
@@ -10454,7 +10454,7 @@ class Fx extends Process {
             p.setFadeS(1.0, rnd(0.2, 0.5), rnd(0.4, 0.7));
             p.dx = rnd(1.0, rnd(-3.0, 3.0), false);
             p.dy = rnd(0.3, 0.5, false);
-            p.set_lifeS(rnd(0.3, 0.7));
+            p.lifeS = rnd(0.3, 0.7);
             p.data0 = z;
             p.onUpdate = posX2._ash;
         }
@@ -10509,7 +10509,7 @@ class Fx extends Process {
             p.scaleY = 1.5;
             p.rotation = ang;
             p.moveAng(ang, 40.0);
-            p.set_lifeS(0.12);
+            p.lifeS = 0.12;
             p.a = 0.0;
             p.fade(1.0, 2.5);
             p.fadeOutSpeed = 0.23;
@@ -10553,7 +10553,7 @@ class Fx extends Process {
                 p.scaleY = thickness;
                 p.rotation = ang;
                 p.moveAng(ang, -1.0);
-                p.set_lifeS(0.1);
+                p.lifeS = 0.1;
                 p.data2 = p.a;
                 p.onUpdate = fx._lightningFlicker;
                 lx = x;
@@ -10573,12 +10573,12 @@ class Fx extends Process {
         var y: Float = e.getCenterY();
         var p: HParticle = fx.allocDisk(x, y, r, 16291847, null);
         p.a = 0.5;
-        p.set_lifeS(0.15);
+        p.lifeS = 0.15;
         p = this.allocRadius(x, y, r - 10.0, 16291847, null);
         p.a = 0.5;
         p.ds = 0.5;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 150;
         var c0: Int = 16754176;
         var c1: Int = 15354389;
@@ -10594,7 +10594,7 @@ class Fx extends Process {
             p.scaleY = 0.5;
             p.scaleXMul = 1.065;
             p.rotation = a;
-            p.set_lifeS(1.0);
+            p.lifeS = 1.0;
             p.userData = e2;
             p.onUpdate = fx._trackEntity;
         }
@@ -10621,7 +10621,7 @@ class Fx extends Process {
             p.setScale(scale);
             p.dy = rnd(12.0, 16.0, false);
             p.frictY = rnd(1.01, 1.02);
-            p.set_lifeS(10.0);
+            p.lifeS = 10.0;
             p.gy = 0.32;
             p.rotation = rnd(0.0, 6.28);
             p.data0 = ySpread;
@@ -10640,7 +10640,7 @@ class Fx extends Process {
             p.setScale(scale);
             p.dy = rnd(12.0, 16.0, false);
             p.frictY = rnd(1.01, 1.02);
-            p.set_lifeS(10.0);
+            p.lifeS = 10.0;
             p.gy = 0.32;
             p.rotation = rnd(0.0, 6.28);
             p.colorize(2631720);
@@ -10674,8 +10674,8 @@ class Fx extends Process {
         var n: Int = Std.int((p.x + p.dx * this.tmod) / 24.0);
         var n2: Int = Std.int((p.y + p.dy * this.tmod) / 24.0);
         var hasCollBit: Bool = (n >= 0 && n < levelMap.wid && n2 >= 0 && n2 < levelMap.hei ? levelMap.collisions[n + n2 * levelMap.wid] & 1 != 0 : true);
-        if (hasCollBit && p.get_remainingLifeS() < 10.0 - collideTime) {
-            p.set_lifeS(0.0);
+        if (hasCollBit && p.remainingLifeS < 10.0 - collideTime) {
+            p.lifeS = 0.0;
             p.a = 0.0;
             var cx: Int = Std.int(x / 24.0);
             var cy: Int = Std.int(y / 24.0);
@@ -10742,7 +10742,7 @@ class Fx extends Process {
         var p: HParticle = fx.allocMid(fxTile._shieldBubble[Std.random(fxTile._shieldBubble.length)], x + rnd(0.0, 1.0, true), y + rnd(0.0, 1.0, true));
         p.colorize(c);
         p.a = 0.05;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         p.scaleX = rnd(0.0, 0.05, true) + rx * 2 / p.t.width;
         p.scaleY = rnd(0.0, 0.05, true) + ry * 2 / p.t.height;
         p.userData = e;
@@ -10756,7 +10756,7 @@ class Fx extends Process {
                 p = fx.allocMid(fxTile._fxParryLine[Std.random(fxTile._fxParryLine.length)], x + cos(a) * (rx - 2 + 4 * dist / (maxDist - 1)), y + sin(a) * (ry - 2 + 4 * dist / (maxDist - 1)));
                 p.colorize(c);
                 p.scaleX = rnd(0.4, 0.6);
-                p.set_lifeS(rnd(0.02, 0.06));
+                p.lifeS = rnd(0.02, 0.06);
                 p.setFadeS(rnd(0.1, 0.2) * (0.2 + 0.8 * dist / (maxDist - 1)), 0.03, 0.1);
                 p.ds = 0.1;
                 p.rotation = a + 1.57;
@@ -10789,7 +10789,7 @@ class Fx extends Process {
             p.a = 2.0;
             p.dx = rnd(-2.2, 2.2, false);
             p.dy = rnd(-1.5, 1.5, false);
-            p.set_lifeS(rnd(0.15, 0.3));
+            p.lifeS = rnd(0.15, 0.3);
             p.rotation = rnd(0.0, 6.28);
             p.data0 = z;
             p.onUpdate = posX2._ash;
@@ -10854,7 +10854,7 @@ class Fx extends Process {
             p.dx = rnd(0.1, 1.0, true);
             p.dy = rnd(-6.0, -2.0);
             p.frictX = p.frictY = 0.9;
-            p.set_lifeS(rnd(0.4, 0.7));
+            p.lifeS = rnd(0.4, 0.7);
         }
     }
 
@@ -10886,7 +10886,7 @@ class Fx extends Process {
             p.dr = rnd(0.0, 0.003);
             p.ds = rnd(0.3, 0.4);
             p.dsFrict = 0.6;
-            p.set_lifeS(rnd(4.0, 8.0));
+            p.lifeS = rnd(4.0, 8.0);
             p.fadeOutSpeed = p.a * 0.005;
         }
     }
@@ -10909,7 +10909,7 @@ class Fx extends Process {
             p.gy = rnd(0.5, 1.2);
             p.gx = rnd(0.1, 0.25, true);
             p.alphaFlicker = 0.4;
-            p.set_lifeS(rnd(0.7, 6.0));
+            p.lifeS = rnd(0.7, 6.0);
         }
         var z: Float;
         if (rnd(0.0, 1.0) < 0.5) {
@@ -10931,7 +10931,7 @@ class Fx extends Process {
             p.setFadeS(rnd(0.7, 1.0), rnd(0.2, 0.3), rnd(0.4, 0.7));
             p.gy = rnd(0.5, 1.2);
             p.gx = rnd(0.1, 0.25, true);
-            p.set_lifeS(rnd(2.0, 2.5));
+            p.lifeS = rnd(2.0, 2.5);
             p.data0 = z;
             p.onUpdate = arenaMaxY2._ash;
         }
@@ -10961,7 +10961,7 @@ class Fx extends Process {
                 p.setFadeS(rnd(0.7, 1.0), rnd(0.2, 0.3), rnd(0.4, 0.7));
                 p.gy = rnd(2.5, 3.5);
                 p.gx = rnd(0.05, 0.1, true);
-                p.set_lifeS(1.0);
+                p.lifeS = 1.0;
                 p.data0 = z;
             }
         }
@@ -10977,7 +10977,7 @@ class Fx extends Process {
             p.scaleY = cast(scale, Float);
             if (loop) {
                 allocExternal.playAnimLoop(fxDooku, id, speed);
-                allocExternal.set_lifeF(timeF);
+                allocExternal.lifeF = timeF;
             } else {
                 allocExternal.playAnimAndKill(fxDooku, id, speed);
             }
@@ -10985,7 +10985,7 @@ class Fx extends Process {
         return p;
     }
 
-    public function dookuLaser(fromX: Float, fromY: Float, toX: Float, toY: Float, dir: Int, widthMul: Float): Void { var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap; var sqrt: ((Float) -> Float) = Math.sqrt; var sin: ((Float) -> Float) = Math.sin; var signMod: ((Float, Float) -> Float) = MLib.hMod; var sign: ((Float) -> Int) = MLib.sign; var round: ((Float) -> Int) = MLib.round; var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd; var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange; var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand; var rad: ((Float) -> Float) = MLib.toRad; var pow: ((Float, Float) -> Float) = Math.pow; var mod: ((Float, Float) -> Float) = MLib.sMod; var min: ((Float, Float) -> Float) = MLib.fmin; var max: ((Float, Float) -> Float) = MLib.fmax; var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt; var lerp: ((Float, Float, Float) -> Float) = MLib.lerp; var isNaN: ((Float) -> Bool) = Math.isNaN; var isEven: ((Int) -> Bool) = MLib.isEven; var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd; var int: ((Int) -> Int) = (v) -> v; var imin: ((Int, Int) -> Int) = MLib.min; var floor: ((Float) -> Int) = MLib.floor; var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist; var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance; var dist: ((Float, Float) -> Float) = MLib.dist2Sq; var deg: ((Float) -> Float) = MLib.toDeg; var cos: ((Float) -> Float) = Math.cos; var assetsFxTile: tool.FxTileCache = Assets.fxTile; var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp; var ceil: ((Float) -> Int) = MLib.ceil; var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt; var atan2: ((Float, Float) -> Float) = Math.atan2; var abs: ((Float) -> Float) = MLib.fabs; var PIHALF: Float = 1.5707963267948966; var PI2: Float = 6.283185307179586; var PI: Float = 3.141592653589793; var GRID: Int = 24; var fx: Fx = this; var fxTile: tool.FxTileCache = assetsFxTile; var fromX2: Float = fromX; var fromY2: Float = fromY; var toX2: Float = toX; var toY2: Float = toY; var widthMul2: Float = widthMul; var color: Int = 16561583; var fadeColor: Int = 106954752; var dist2: Float = distGx(fromX, fromY, toX, toY); var angle: Float = atan2(toY - fromY, toX - fromX); var i: Int = 0; var p: HParticle; while (i < 30) { i++; var d: Float = rnd(0.0, dist2); var offsetX: Float; var offsetY: Float; var a: Float = angle + PI * 0.5; var d2: Float = rnd(6.0, 8.0, true); offsetX = cos(a) * d2 * 1.5; offsetY = sin(a) * d2; p = fx.allocTop(fxTile._fxDotWhite[Std.random(fxTile._fxDotWhite.length)], fromX2 + cos(angle) * d + offsetX, fromY2 + sin(angle) * d + offsetY); var speed: Float = rnd(4.0, 9.0); p.dx = cos(angle) * speed; p.dy = sin(angle) * speed; p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.scaleX = p.scaleY = rnd(0.3, 1.0); p.set_lifeS(rnd(0.05, 0.1)); p.groundY = toY2; p.onBounce = p.kill; p.fadeOutSpeed = 0.3; p.rotation = angle; } p = fx.allocTop(fxTile._laserBeam[Std.random(fxTile._laserBeam.length)], fromX2, fromY2); var pT: h2d.Tile = p.t; pT.dx = -Std.int(0.5 * pT.width); pT.dy = -Std.int(0.0 * pT.height); p.animXr = 0.5; p.animYr = 0.0; p.scaleX = rnd(0.3, 0.4) * widthMul2; p.scaleY = dist2 / p.t.height; p.rotation = angle - PI * 0.5; p.colorize(color); p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.set_lifeS(0.02); p.fadeOutSpeed = 0.5; var n: Int = irnd(10, 20); for (i in 0...n) { p = fx.allocTop(fxTile._fxLineWhite[Std.random(fxTile._fxLineWhite.length)], toX2, toY2); p.setFadeS(rnd(0.4, 0.7), 0.0, rnd(0.1, 0.3)); var n2: Int = (i % 2 == 0 ? 6770343 : 106954752); p.colorize(n2); var pT2: h2d.Tile = p.t; pT2.dx = -Std.int(0.1 * pT2.width); pT2.dy = -Std.int(0.5 * pT2.height); p.animXr = 0.1; p.animYr = 0.5; p.dx = rnd(3.0, 11.0) * rnd(-1.0, 1.0); p.dy = -rnd(2.0, 4.0); p.gy = rnd(0.2, 0.6); p.rotation = Math.atan2(p.dy, p.dx); p.scaleX = rnd(0.6, 2.0); p.scaleXMul = rnd(0.92, 0.95) * widthMul2 / 1.1; p.set_lifeS(rnd(0.1, 0.15)); p.onUpdate = fx._spark; } var n2: Int = irnd(10, 20); for (i in 0...n2) { p = fx.allocTop(fxTile._fxDotWhite[Std.random(fxTile._fxDotWhite.length)], toX2, toY2); p.setFadeS(rnd(0.6, 0.9), 0.0, rnd(0.01, 0.02)); var n3: Int = (i % 2 == 0 ? 6770343 : 106954752); p.colorize(n3); var pT3: h2d.Tile = p.t; pT3.dx = -Std.int(0.5 * pT3.width); pT3.dy = -Std.int(0.5 * pT3.height); p.animXr = 0.5; p.animYr = 0.5; var a: Float = rnd(-PI * 0.9, 0.1); var s: Float = rnd(4.0, 6.0); p.dx = cos(a) * s; p.dy = sin(a) * s; p.scaleX = p.scaleY = rnd(1.0, 2.0) * widthMul2; p.set_lifeS(rnd(0.1, 0.2)); } p = fx.allocTop(fxTile._fxSpikedCircle[Std.random(fxTile._fxSpikedCircle.length)], toX2, toY2); p.set_lifeS(0.01); var rnd2: Float = rnd(1.5, 1.8); p.scaleX = p.scaleY = rnd2 * widthMul2; p.colorize(color); p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.rotation = rnd(0.0, 2.0) * PI; p.fadeOutSpeed = 0.8; p = fx.allocTop(fxTile._fxCircleWhite[Std.random(fxTile._fxCircleWhite.length)], toX2, toY2); p.set_lifeS(0.01); var rnd3: Float = rnd(1.5, 2.0); p.scaleX = p.scaleY = rnd3 * widthMul2; p.colorize(color); p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.fadeOutSpeed = 0.8; p = fx.allocTop(fxTile._fxCircleWhite[Std.random(fxTile._fxCircleWhite.length)], fromX2, fromY2); p.set_lifeS(0.01); var rnd4: Float = rnd(1.2, 1.5); p.scaleX = p.scaleY = rnd4 * widthMul2; p.colorize(color); p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.fadeOutSpeed = 0.8; }
+    public function dookuLaser(fromX: Float, fromY: Float, toX: Float, toY: Float, dir: Int, widthMul: Float): Void { var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap; var sqrt: ((Float) -> Float) = Math.sqrt; var sin: ((Float) -> Float) = Math.sin; var signMod: ((Float, Float) -> Float) = MLib.hMod; var sign: ((Float) -> Int) = MLib.sign; var round: ((Float) -> Int) = MLib.round; var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd; var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange; var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand; var rad: ((Float) -> Float) = MLib.toRad; var pow: ((Float, Float) -> Float) = Math.pow; var mod: ((Float, Float) -> Float) = MLib.sMod; var min: ((Float, Float) -> Float) = MLib.fmin; var max: ((Float, Float) -> Float) = MLib.fmax; var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt; var lerp: ((Float, Float, Float) -> Float) = MLib.lerp; var isNaN: ((Float) -> Bool) = Math.isNaN; var isEven: ((Int) -> Bool) = MLib.isEven; var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd; var int: ((Int) -> Int) = (v) -> v; var imin: ((Int, Int) -> Int) = MLib.min; var floor: ((Float) -> Int) = MLib.floor; var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist; var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance; var dist: ((Float, Float) -> Float) = MLib.dist2Sq; var deg: ((Float) -> Float) = MLib.toDeg; var cos: ((Float) -> Float) = Math.cos; var assetsFxTile: tool.FxTileCache = Assets.fxTile; var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp; var ceil: ((Float) -> Int) = MLib.ceil; var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt; var atan2: ((Float, Float) -> Float) = Math.atan2; var abs: ((Float) -> Float) = MLib.fabs; var PIHALF: Float = 1.5707963267948966; var PI2: Float = 6.283185307179586; var PI: Float = 3.141592653589793; var GRID: Int = 24; var fx: Fx = this; var fxTile: tool.FxTileCache = assetsFxTile; var fromX2: Float = fromX; var fromY2: Float = fromY; var toX2: Float = toX; var toY2: Float = toY; var widthMul2: Float = widthMul; var color: Int = 16561583; var fadeColor: Int = 106954752; var dist2: Float = distGx(fromX, fromY, toX, toY); var angle: Float = atan2(toY - fromY, toX - fromX); var i: Int = 0; var p: HParticle; while (i < 30) { i++; var d: Float = rnd(0.0, dist2); var offsetX: Float; var offsetY: Float; var a: Float = angle + PI * 0.5; var d2: Float = rnd(6.0, 8.0, true); offsetX = cos(a) * d2 * 1.5; offsetY = sin(a) * d2; p = fx.allocTop(fxTile._fxDotWhite[Std.random(fxTile._fxDotWhite.length)], fromX2 + cos(angle) * d + offsetX, fromY2 + sin(angle) * d + offsetY); var speed: Float = rnd(4.0, 9.0); p.dx = cos(angle) * speed; p.dy = sin(angle) * speed; p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.scaleX = p.scaleY = rnd(0.3, 1.0); p.lifeS = rnd(0.05, 0.1); p.groundY = toY2; p.onBounce = p.kill; p.fadeOutSpeed = 0.3; p.rotation = angle; } p = fx.allocTop(fxTile._laserBeam[Std.random(fxTile._laserBeam.length)], fromX2, fromY2); var pT: h2d.Tile = p.t; pT.dx = -Std.int(0.5 * pT.width); pT.dy = -Std.int(0.0 * pT.height); p.animXr = 0.5; p.animYr = 0.0; p.scaleX = rnd(0.3, 0.4) * widthMul2; p.scaleY = dist2 / p.t.height; p.rotation = angle - PI * 0.5; p.colorize(color); p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.lifeS = 0.02; p.fadeOutSpeed = 0.5; var n: Int = irnd(10, 20); for (i in 0...n) { p = fx.allocTop(fxTile._fxLineWhite[Std.random(fxTile._fxLineWhite.length)], toX2, toY2); p.setFadeS(rnd(0.4, 0.7), 0.0, rnd(0.1, 0.3)); var n2: Int = (i % 2 == 0 ? 6770343 : 106954752); p.colorize(n2); var pT2: h2d.Tile = p.t; pT2.dx = -Std.int(0.1 * pT2.width); pT2.dy = -Std.int(0.5 * pT2.height); p.animXr = 0.1; p.animYr = 0.5; p.dx = rnd(3.0, 11.0) * rnd(-1.0, 1.0); p.dy = -rnd(2.0, 4.0); p.gy = rnd(0.2, 0.6); p.rotation = Math.atan2(p.dy, p.dx); p.scaleX = rnd(0.6, 2.0); p.scaleXMul = rnd(0.92, 0.95) * widthMul2 / 1.1; p.lifeS = rnd(0.1, 0.15); p.onUpdate = fx._spark; } var n2: Int = irnd(10, 20); for (i in 0...n2) { p = fx.allocTop(fxTile._fxDotWhite[Std.random(fxTile._fxDotWhite.length)], toX2, toY2); p.setFadeS(rnd(0.6, 0.9), 0.0, rnd(0.01, 0.02)); var n3: Int = (i % 2 == 0 ? 6770343 : 106954752); p.colorize(n3); var pT3: h2d.Tile = p.t; pT3.dx = -Std.int(0.5 * pT3.width); pT3.dy = -Std.int(0.5 * pT3.height); p.animXr = 0.5; p.animYr = 0.5; var a: Float = rnd(-PI * 0.9, 0.1); var s: Float = rnd(4.0, 6.0); p.dx = cos(a) * s; p.dy = sin(a) * s; p.scaleX = p.scaleY = rnd(1.0, 2.0) * widthMul2; p.lifeS = rnd(0.1, 0.2); } p = fx.allocTop(fxTile._fxSpikedCircle[Std.random(fxTile._fxSpikedCircle.length)], toX2, toY2); p.lifeS = 0.01; var rnd2: Float = rnd(1.5, 1.8); p.scaleX = p.scaleY = rnd2 * widthMul2; p.colorize(color); p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.rotation = rnd(0.0, 2.0) * PI; p.fadeOutSpeed = 0.8; p = fx.allocTop(fxTile._fxCircleWhite[Std.random(fxTile._fxCircleWhite.length)], toX2, toY2); p.lifeS = 0.01; var rnd3: Float = rnd(1.5, 2.0); p.scaleX = p.scaleY = rnd3 * widthMul2; p.colorize(color); p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.fadeOutSpeed = 0.8; p = fx.allocTop(fxTile._fxCircleWhite[Std.random(fxTile._fxCircleWhite.length)], fromX2, fromY2); p.lifeS = 0.01; var rnd4: Float = rnd(1.2, 1.5); p.scaleX = p.scaleY = rnd4 * widthMul2; p.colorize(color); p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.fadeOutSpeed = 0.8; }
 
     @:inject
     public function dookuLaserCharge(ratio: Float, x: Float, y: Float, c: Int): Void {
@@ -11014,7 +11014,7 @@ class Fx extends Process {
             var sinVal: Float = Math.sin(ang);
             p.dy = sinVal * value9;
             p.rotation = a;
-            p.set_lifeS(0.06);
+            p.lifeS = 0.06;
             p.fadeOutSpeed = 0.2;
         }
     }
@@ -11034,7 +11034,7 @@ class Fx extends Process {
         p.scaleX = len / p.t.width;
         p.scaleY = 1.0;
         p.rotation = ang2;
-        p.set_lifeS(durationS);
+        p.lifeS = durationS;
     }
 
     @:inject
@@ -11048,7 +11048,7 @@ class Fx extends Process {
         var p: HParticle = (this:Fx).allocRadius(grabX, grabY, 3.0, 7966387, null);
         p.ds = 0.1;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         p.setFadeS(0.4, 0.0, 0.12);
         var pow2: Int = 4;
         var c: Int = 2831690;
@@ -11063,7 +11063,7 @@ class Fx extends Process {
             p.dy = rnd(-3.0, 2.0) * pow2;
             p.gy = rnd(0.55, 0.95);
             p.frictX = p.frictY = rnd(0.98, 1.0);
-            p.set_lifeS(rnd(0.8, 2.0));
+            p.lifeS = rnd(0.8, 2.0);
             var value10: Float = rnd(0.0, 0.5) * i / n;
             var delayF: Float = value10 * p.fps;
             p.delayF = delayF;
@@ -11081,7 +11081,7 @@ class Fx extends Process {
             p.rotation = Math.atan2(p.dy, p.dx);
             p.gy = rnd(-0.2, 4.0);
             p.frictX = p.frictY = rnd(0.93, 0.97);
-            p.set_lifeS(rnd(0.05, 0.2));
+            p.lifeS = rnd(0.05, 0.2);
             p.onUpdate = fx._followMoveAng;
         }
     }
@@ -11107,7 +11107,7 @@ class Fx extends Process {
                 p.scaleMul = 0.985;
                 p.dx = rnd(0.1, 0.3);
                 p.dy = -rnd(0.4, 1.1);
-                p.set_lifeS(rnd(1.0, 1.1));
+                p.lifeS = rnd(1.0, 1.1);
             }
         }
         i = 0;
@@ -11123,7 +11123,7 @@ class Fx extends Process {
             p.dy = -rnd(1.4, 1.6);
             p.ds = -0.003;
             p.dsFrict = 0.98;
-            p.set_lifeS(rnd(1.5, 5.5));
+            p.lifeS = rnd(1.5, 5.5);
         }
         var n: Int = (isLowSpec ? 5 : 16);
         i = 0;
@@ -11136,7 +11136,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.92;
             p.gy = rnd(0.2, 0.6);
             p.alphaFlicker = 0.4;
-            p.set_lifeS(rnd(0.7, 3.0));
+            p.lifeS = rnd(0.7, 3.0);
         }
     }
 
@@ -11161,7 +11161,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = value7 * 0.7;
         p.scaleMul = rnd(0.97, 0.99);
         p.rotation = rnd(0.0, 6.28);
-        p.set_lifeS(rnd(0.06, 0.1));
+        p.lifeS = rnd(0.06, 0.1);
         var value8: Float = ang + 3.14;
         var rnd2: Float = rnd(0.0, 1.0);
         p.moveAng(value8, rnd2);
@@ -11177,7 +11177,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = value15 * 0.7;
         p.scaleMul = rnd(0.97, 0.99);
         p.rotation = rnd(0.0, 6.28);
-        p.set_lifeS(rnd(0.06, 0.1));
+        p.lifeS = rnd(0.06, 0.1);
         var value16: Float = ang + 3.14;
         var rnd3: Float = rnd(0.0, 1.0);
         p.moveAng(value16, rnd3);
@@ -11198,7 +11198,7 @@ class Fx extends Process {
             var rnd4: Float = rnd(0.2, 0.5);
             p.moveAng(ang2, rnd4);
             p.frictX = p.frictY = rnd(0.8, 0.85);
-            p.set_lifeS(rnd(0.13, 0.25));
+            p.lifeS = rnd(0.13, 0.25);
         }
         var n: Int = 2;
         for (i in 0...n) {
@@ -11210,7 +11210,7 @@ class Fx extends Process {
             var rnd5: Float = rnd(0.2, 0.4);
             p.moveAng(ang2, rnd5);
             p.frictX = p.frictY = rnd(0.8, 0.85);
-            p.set_lifeS(rnd(0.1, 0.25));
+            p.lifeS = rnd(0.1, 0.25);
         }
         p = fx.pool.alloc(fx.bgDisplaceSb, fx.getDisplaceTile("dispFire"), e2.getFootX() + rnd(0.0, 5.0), e2.getCenterY() + rnd(5.0, -5.0), (null : Null<Bool>), null, null);
         p.setFadeS(rnd(0.1, 0.25), rnd(0.1, 0.2), rnd(0.2, 0.4));
@@ -11225,7 +11225,7 @@ class Fx extends Process {
         var ang3: Float = Math.atan2(value24 - p.y, value23 - p.x);
         p.moveAng(ang3, rnd6);
         p.frictX = p.frictY = rnd(0.97, 0.99);
-        p.set_lifeS(rnd(0.2, 0.4));
+        p.lifeS = rnd(0.2, 0.4);
         p = fx.pool.alloc(fx.bgDisplaceSb, fx.getDisplaceTile("dispFire"), e2.getFootX() + rnd(0.0, 5.0), e2.getCenterY() + rnd(5.0, -5.0), (null : Null<Bool>), null, null);
         p.setFadeS(rnd(0.1, 0.25), rnd(0.1, 0.2), rnd(0.2, 0.4));
         p.colorize(3936016);
@@ -11239,7 +11239,7 @@ class Fx extends Process {
         var ang4: Float = Math.atan2(value33 - p.y, value32 - p.x);
         p.moveAng(ang4, rnd7);
         p.frictX = p.frictY = rnd(0.97, 0.99);
-        p.set_lifeS(rnd(0.2, 0.4));
+        p.lifeS = rnd(0.2, 0.4);
     }
 
     @:inject
@@ -11265,7 +11265,7 @@ class Fx extends Process {
             p.scaleX *= rnd(1.0, 1.05, false) * 2.0 - 1.0;
             p.scaleY *= rnd(0.95, 1.14, false);
             p.playAnimAndKill(fxDooku, randomPick, cast 1);
-            p.set_lifeF(90.0);
+            p.lifeF = 90.0;
             var i: Int = 0;
             while (i < 20) {
                 i++;
@@ -11279,7 +11279,7 @@ class Fx extends Process {
                 p.dy = -rnd(1.4, 1.6);
                 p.ds = -0.003;
                 p.dsFrict = 0.98;
-                p.set_lifeS(rnd(2.5, 5.5));
+                p.lifeS = rnd(2.5, 5.5);
             }
             i = 0;
             while (i < 10) {
@@ -11292,7 +11292,7 @@ class Fx extends Process {
                 p.scaleMul = 0.985;
                 p.dx = rnd(0.1, 0.3);
                 p.dy = -rnd(0.4, 1.1);
-                p.set_lifeS(rnd(1.0, 3.0));
+                p.lifeS = rnd(1.0, 3.0);
             }
         }
     }
@@ -11343,14 +11343,14 @@ class Fx extends Process {
         p.rotation = ang;
         p.moveAng(ang, 110.0);
         p.alphaFlicker = 1.0;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p = fx.allocTop(fxTile._fxThrownItem[Std.random(fxTile._fxThrownItem.length)], posX2, posY2);
         p.colorize(16131071);
         p.scaleX = 20.0;
         p.scaleY = 6.0;
         p.rotation = ang;
         p.moveAng(ang, 110.0);
-        p.set_lifeS(2.0);
+        p.lifeS = 2.0;
     }
 
     @:inject
@@ -11383,7 +11383,7 @@ class Fx extends Process {
             p.dsFrict = 0.93;
             p.scaleXMul = 0.93;
             p.rotation = a;
-            p.set_lifeS(rnd(0.1, 0.2));
+            p.lifeS = rnd(0.1, 0.2);
             var pA: Float = p.a;
             p.fadeOutSpeed = p.a * 0.05;
         }
@@ -11413,7 +11413,7 @@ class Fx extends Process {
             p.setFadeS(1.0, rnd(0.2, 0.5), rnd(0.4, 0.7));
             p.dx = rnd(0.7, 1.3, false);
             p.dy = rnd(0.3, 0.5, false);
-            p.set_lifeS(rnd(0.3, 0.7));
+            p.lifeS = rnd(0.3, 0.7);
             p.data0 = z;
             p.onUpdate = posY2._ash;
         }
@@ -11486,7 +11486,7 @@ class Fx extends Process {
             p.gy = -rnd(0.03, 0.06);
             p.frictX = p.frictY = 0.98;
             p.scaleMul = rnd(1.01, 1.02);
-            p.set_lifeS(rnd(0.0, 0.3));
+            p.lifeS = rnd(0.0, 0.3);
             p.onUpdate = fxTile2._bloodPhysics;
         }
     }
@@ -11512,7 +11512,7 @@ class Fx extends Process {
             p.scaleMul = rnd(0.95, 1.02);
             p.rotation = 2.74 + 0.8 * i / (n - 1) + rnd(0.0, 0.05, true);
             p.dr = rnd(0.0, 0.03, true);
-            p.set_lifeS(rnd(0.15, 0.2));
+            p.lifeS = rnd(0.15, 0.2);
         }
         n = 15;
         var gap: Int = 4;
@@ -11534,7 +11534,7 @@ class Fx extends Process {
             p.rotation = 3.14;
             p.dx = (e2.getFootX() - p.x) * 0.07;
             p.frictX = p.frictY = rnd(0.92, 0.95);
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
         }
     }
 
@@ -11554,7 +11554,7 @@ class Fx extends Process {
         p.a = 0.3;
         p.ds = -0.3;
         p.dsFrict = 0.4;
-        p.set_lifeS(0.05);
+        p.lifeS = 0.05;
         var i: Int = 0;
         while (i < 20) {
             i++;
@@ -11565,7 +11565,7 @@ class Fx extends Process {
             var rnd2: Float = rnd(5.0, 10.0);
             p.moveAng(a, rnd2);
             p.frictX = p.frictY = rnd(0.95, 0.97);
-            p.set_lifeS(rnd(0.25, 1.0));
+            p.lifeS = rnd(0.25, 1.0);
         }
         fromX2 -= cos(a) * d * 0.5;
         fromY2 -= sin(a) * d * 0.5;
@@ -11574,7 +11574,7 @@ class Fx extends Process {
         p.a = 0.3;
         p.ds = 0.3;
         p.dsFrict = 0.4;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         i = 0;
         while (i < 20) {
             i++;
@@ -11584,7 +11584,7 @@ class Fx extends Process {
             p.scaleX = d / p.t.width;
             p.a = rnd(0.1, 0.4);
             p.rotation = a;
-            p.set_lifeS(rnd(0.1, 0.4));
+            p.lifeS = rnd(0.1, 0.4);
         }
     }
 
@@ -11604,13 +11604,13 @@ class Fx extends Process {
         } else {
             p.rotation = cast(angle, Float);
         }
-        p.set_lifeS(0.4 + Math.random() * 0.19999999999999996);
+        p.lifeS = 0.4 + Math.random() * 0.19999999999999996;
     }
 
     public function teleportArrival(x: Float, y: Float, durationS: Float, c: Int): Void {
         var p: HParticle = this.allocRadius(x, y, 24.0, c, true);
         p.setFadeS(0.8, durationS * 0.7, durationS * 0.3);
-        p.set_lifeS(durationS);
+        p.lifeS = durationS;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile._fxSpin[Std.random(assetsFxTile._fxSpin.length)], x, y);
         p.colorize(c);
@@ -11619,7 +11619,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 3.0;
         p.dr = 0.5;
         p.rotation = Math.random() * 6.28;
-        p.set_lifeS(durationS);
+        p.lifeS = durationS;
     }
 
     public function aggressiveTeleport(fx: Float, fy: Float, tx: Float, ty: Float, c: Int, delayS: Float, durationS: Float): Void {
@@ -11655,7 +11655,7 @@ class Fx extends Process {
             var randSign: Float = Std.random(2) * 2 - 1;
             p.scaleX = p.scaleY = rand * randSign;
             p.scaleMul = 0.99 + Math.random() * 0.010000000000000009;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
             var value12: Float = delayS + 1.1 * durationS * i / n;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -11679,7 +11679,7 @@ class Fx extends Process {
             p.moveAng(a, rand);
             var value24: Float = Math.random() * 0.019999999999999907;
             p.frictX = p.frictY = 0.92 + value24;
-            p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
             var value25: Float = delayS + durationS * i / n;
             var pFps3: Int = p.fps;
             var pFps4: Float = p.fps;
@@ -11713,7 +11713,7 @@ class Fx extends Process {
             p.gy = Math.sin(a) * g;
             var value44: Float = Math.random() * 0.019999999999999907;
             p.frictX = p.frictY = 0.92 + value44;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             var pFps5: Int = p.fps;
             var delayF: Float = (delayS + durationS) * p.fps;
             p.delayF = delayF;
@@ -11726,7 +11726,7 @@ class Fx extends Process {
         p.a = 0.5;
         p.ds = -0.3;
         p.dsFrict = 0.4;
-        p.set_lifeS(0.05);
+        p.lifeS = 0.05;
         var i: Int = 0;
         while (i < 20) {
             i++;
@@ -11739,13 +11739,13 @@ class Fx extends Process {
             p.moveAng(a, rand);
             var value10: Float = Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.95 + value10;
-            p.set_lifeS(0.25 + Math.random() * 0.75);
+            p.lifeS = 0.25 + Math.random() * 0.75;
         }
         p = this.allocRadius(tx, ty, 24.0, c, false);
         p.a = 0.5;
         p.ds = 0.3;
         p.dsFrict = 0.4;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var d: Float = Math.sqrt((fx - tx) * (fx - tx) + (fy - ty) * (fy - ty));
         var step: Int = 10;
         var value11: Float = d / step;
@@ -11765,7 +11765,7 @@ class Fx extends Process {
                 p.dy = sinVal * rand;
                 p.colorize(c);
                 p.scaleMul = 0.92 + Math.random() * 0.029999999999999916;
-                p.set_lifeS(0.1 + Math.random() * 0.4);
+                p.lifeS = 0.1 + Math.random() * 0.4;
                 var value24: Float = Math.random() * 0.020000000000000018;
                 p.frictX = p.frictY = 0.94 + value24;
                 p.gy = (0.2 + Math.random() * 0.2) * (1.0 - j / (steps - 1));
@@ -11779,7 +11779,7 @@ class Fx extends Process {
         p.a = 0.5;
         p.ds = -0.3;
         p.dsFrict = 0.4;
-        p.set_lifeS(0.05);
+        p.lifeS = 0.05;
         var i: Int = 0;
         while (i < 20) {
             i++;
@@ -11792,13 +11792,13 @@ class Fx extends Process {
             p.moveAng(a, rand);
             var value10: Float = Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.95 + value10;
-            p.set_lifeS(0.25 + Math.random() * 0.75);
+            p.lifeS = 0.25 + Math.random() * 0.75;
         }
         p = this.allocRadius(tx, ty, 24.0, c, false);
         p.a = 0.5;
         p.ds = 0.3;
         p.dsFrict = 0.4;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var d: Float = Math.sqrt((fx - tx) * (fx - tx) + (fy - ty) * (fy - ty));
         i = 0;
         while (i < 20) {
@@ -11811,7 +11811,7 @@ class Fx extends Process {
             p.scaleX = d / p.t.width;
             p.a = 0.1 + Math.random() * 0.5;
             p.rotation = a;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
     }
 
@@ -11827,13 +11827,13 @@ class Fx extends Process {
             p.rotation = a;
             p.moveAng(a, (5.0 + Math.random() * 5.0));
             p.frictX = p.frictY = 0.9 + (Math.random() * 0.030000000000000027);
-            p.set_lifeS(0.25 + Math.random() * 0.75);
+            p.lifeS = 0.25 + Math.random() * 0.75;
         }
         var p: HParticle = this.allocRadius(tx, ty, 24.0, c, false);
         p.a = 0.5;
         p.ds = 0.3;
         p.dsFrict = 0.4;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var d: Float = Math.sqrt((fx - tx) * (fx - tx) + (fy - ty) * (fy - ty));
         var n: Int = 30;
         for (i in 0...n) {
@@ -11847,9 +11847,9 @@ class Fx extends Process {
             p.ds = 0.1 + Math.random() * 0.1;
             p.dsFrict = 0.8;
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.3 * i / n);
+            p.lifeS = 0.3 * i / n;
             var value13: Float = 0.2 * i / n;
-            p.set_delayS(value13);
+            p.delayS = value13;
         }
         var d2: Float = Math.sqrt((fx - tx) * (fx - tx) + (fy - ty) * (fy - ty));
         var n2: Int = 10;
@@ -11866,9 +11866,9 @@ class Fx extends Process {
             p.dsY = 0.15 + Math.random() * 0.05000000000000002;
             p.dsFrict = 0.4;
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.2 * i / n2);
+            p.lifeS = 0.2 * i / n2;
             var value20: Float = 0.13 * i / n2;
-            p.set_delayS(value20);
+            p.delayS = value20;
         }
     }
 
@@ -11899,7 +11899,7 @@ class Fx extends Process {
                     p.scaleX = p.scaleY = 1.0 + 0.8 * z;
                     p.userData = e;
                     p.onUpdate = this._trackEntity;
-                    p.set_lifeS(0.1);
+                    p.lifeS = 0.1;
                     p.colorAnimS(c0, c1, 0.2 + Math.random() * 0.2);
                 }
             }
@@ -11927,7 +11927,7 @@ class Fx extends Process {
                         p.scaleX = p.scaleY = 1.0 + 0.8 * z;
                         p.userData = e;
                         p.onUpdate = this._trackEntity;
-                        p.set_lifeS(0.3);
+                        p.lifeS = 0.3;
                         p.colorAnimS(c0, c1, 0.3 + Math.random() * 0.2);
                     }
                 case 2:
@@ -11950,7 +11950,7 @@ class Fx extends Process {
                         p.scaleX = p.scaleY = 1.0 + 0.8 * z;
                         p.userData = e;
                         p.onUpdate = this._trackEntity;
-                        p.set_lifeS(0.2);
+                        p.lifeS = 0.2;
                         p.colorAnimS(c0, c1, 0.2 + Math.random() * 0.2);
                     }
                     for (i in 0...5) {
@@ -11968,7 +11968,7 @@ class Fx extends Process {
                         p.scaleX = p.scaleY = 1.0 + 0.8 * z;
                         p.userData = e;
                         p.onUpdate = this._trackEntity;
-                        p.set_lifeS(0.2);
+                        p.lifeS = 0.2;
                         p.colorAnimS(c0, c1, 0.2 + Math.random() * 0.2);
                     }
                 default:
@@ -11990,7 +11990,7 @@ class Fx extends Process {
                             p.scaleX = p.scaleY = 1.0 + 0.8 * z;
                             p.userData = e;
                             p.onUpdate = this._trackEntity;
-                            p.set_lifeS(0.1);
+                            p.lifeS = 0.1;
                             p.colorAnimS(c0, c1, 0.2 + Math.random() * 0.2);
                         }
                     }
@@ -12038,7 +12038,7 @@ class Fx extends Process {
                 p.scaleXMul = 0.93;
                 p.dr = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
                 p.rotation = a;
-                p.set_lifeS(0.3 + Math.random() * 0.5);
+                p.lifeS = 0.3 + Math.random() * 0.5;
             }
             n = 8 + Std.random(3);
             for (i in 0...n) {
@@ -12057,7 +12057,7 @@ class Fx extends Process {
                 p.scaleY = 1.0;
                 p.scaleMul = 0.97 + Math.random() * 0.010000000000000009;
                 p.rotation = a;
-                p.set_lifeS(0.3 + Math.random() * 0.8999999999999999);
+                p.lifeS = 0.3 + Math.random() * 0.8999999999999999;
             }
         } else {
             if (i.hasAffix("Colorless")) {
@@ -12089,7 +12089,7 @@ class Fx extends Process {
                     p.dx = cosVal2 * value26;
                     var sinVal2: Float = Math.sin(value25);
                     p.dy = sinVal2 * value26;
-                    p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+                    p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
                 }
                 var baseAng: Float = this.ftime * 0.01;
                 n = 16;
@@ -12132,7 +12132,7 @@ class Fx extends Process {
                     p.dx = cosVal2 * value40;
                     var sinVal2: Float = Math.sin(value39);
                     p.dy = sinVal2 * value40;
-                    p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+                    p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
                     a = a1 + 3.14 / n;
                     var cosVal3: Float = Math.cos(a);
                     var x: Float = x + cosVal3 * d * 0.8;
@@ -12147,7 +12147,7 @@ class Fx extends Process {
                     p2.dx = cosVal4 * value53;
                     var sinVal4: Float = Math.sin(value52);
                     p2.dy = sinVal4 * value53;
-                    p2.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+                    p2.lifeS = 0.1 + Math.random() * 0.19999999999999998;
                 }
                 c = (i.hasAffix("Legendary") ? 16749312 : 11263215);
                 for (i in 0...n) {
@@ -12179,7 +12179,7 @@ class Fx extends Process {
                     p.dx = cosVal2 * value66;
                     var sinVal2: Float = Math.sin(value65);
                     p.dy = sinVal2 * value66;
-                    p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+                    p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
                 }
             } else {
                 a = 0.0;
@@ -12271,7 +12271,7 @@ class Fx extends Process {
                     p.dx = cosVal2 * value80;
                     var sinVal2: Float = Math.sin(value79);
                     p.dy = sinVal2 * value80;
-                    p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+                    p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
                     a = a1 + 3.14 / n;
                     var cosVal3: Float = Math.cos(a);
                     var x: Float = x + cosVal3 * d * 0.8;
@@ -12295,7 +12295,7 @@ class Fx extends Process {
                     p2.dx = cosVal4 * value93;
                     var sinVal4: Float = Math.sin(value92);
                     p2.dy = sinVal4 * value93;
-                    p2.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+                    p2.lifeS = 0.1 + Math.random() * 0.19999999999999998;
                 }
                 var baseAng: Float = Math.random() * 6.28;
                 n = 3;
@@ -12332,7 +12332,7 @@ class Fx extends Process {
                     p.dx = cosVal2 * value106;
                     var sinVal2: Float = Math.sin(value105);
                     p.dy = sinVal2 * value106;
-                    p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+                    p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
                 }
             }
         }
@@ -12366,7 +12366,7 @@ class Fx extends Process {
             p.dsFrict = 0.93;
             p.scaleXMul = 0.93;
             p.rotation = a;
-            p.set_lifeS(0.5 + Math.random() * 0.7);
+            p.lifeS = 0.5 + Math.random() * 0.7;
             var pA: Float = p.a;
             p.fadeOutSpeed = p.a * 0.05;
         }
@@ -12393,7 +12393,7 @@ class Fx extends Process {
             var value21: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.8 + value21;
             p.alphaFlicker = 0.3;
-            p.set_lifeS(1.5 + Math.random() * 1.5);
+            p.lifeS = 1.5 + Math.random() * 1.5;
             p.data0 = Math.random();
         }
     }
@@ -12418,13 +12418,13 @@ class Fx extends Process {
             p.scaleMul = 0.99;
             p.dr = 0.4 + Math.random() * 0.29999999999999993;
             p.rotation = 1.57 * i / n;
-            p.set_lifeS(0.9);
+            p.lifeS = 0.9;
         }
         p = this.allocRadius(x, y, 1152.0, c, false);
         p.a = 0.18;
         p.ds = 0.2;
         p.dsFrict = 0.45;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var i: Int = 0;
         while (i < 140) {
             i++;
@@ -12448,7 +12448,7 @@ class Fx extends Process {
             p.gx = 0.01 + Math.random() * 0.03;
             p.gy = -0.02 + Math.random() * 0.07;
             p.alphaFlicker = 0.3;
-            p.set_lifeS(1.5 + Math.random() * 1.5);
+            p.lifeS = 1.5 + Math.random() * 1.5;
             p.data0 = Math.random() * 0.5;
             p.onUpdate = this._parallax;
         }
@@ -12484,7 +12484,7 @@ class Fx extends Process {
             p.dsFrict = 0.93;
             p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
             p.rotation = a;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
         i = 0;
         while (i < 5) {
@@ -12505,20 +12505,20 @@ class Fx extends Process {
             p.rotation = -1.57;
             p.scaleX = 2.0 + Math.random();
             p.scaleXMul = 0.93;
-            p.set_lifeS(0.3 + Math.random() * 0.3);
+            p.lifeS = 0.3 + Math.random() * 0.3;
         }
     }
 
     public function pickUpUpgrade(e: Entity, c: Int, n: Null<Int> = 70): Void {
-        var x: Float = e.get_headX();
-        var y: Float = e.get_headY();
+        var x: Float = e.headX;
+        var y: Float = e.headY;
         var p: HParticle = this.allocRadius(x, y, 20.0, c, null);
         p.ds = 0.2;
         p.dsFrict = 0.7;
         p.dx = (e.dx + e.bdx) * 24.0;
         p.dy = (e.dy + e.bdy) * 24.0;
         p.frictX = p.frictY = 0.95;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var radius: Int = 72;
         var i: Int = 0;
         while (i < cast(n, Int)) {
@@ -12546,22 +12546,22 @@ class Fx extends Process {
             p.gx = 0.01 + Math.random() * 0.03;
             p.gy = -0.02 + Math.random() * 0.07;
             p.alphaFlicker = 0.3;
-            p.set_lifeS(1.5 + Math.random() * 1.5);
+            p.lifeS = 1.5 + Math.random() * 1.5;
             p.data0 = Math.random();
             p.onUpdate = this._parallax;
         }
     }
 
     public function flaskUnlocked(e: Entity, c: Int): Void {
-        var x: Float = e.get_headX();
-        var y: Float = e.get_headY();
+        var x: Float = e.headX;
+        var y: Float = e.headY;
         var p: HParticle = this.allocRadius(x, y, 20.0, c, null);
         p.ds = 0.2;
         p.dsFrict = 0.7;
         p.dx = (e.dx + e.bdx) * 24.0;
         p.dy = (e.dy + e.bdy) * 24.0;
         p.frictX = p.frictY = 0.95;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var n: Int = 40;
         var radius: Int = 72;
         var i: Int = 0;
@@ -12590,7 +12590,7 @@ class Fx extends Process {
             p.gx = 0.01 + Math.random() * 0.03;
             p.gy = -0.02 + Math.random() * 0.07;
             p.alphaFlicker = 0.3;
-            p.set_lifeS(0.75 + Math.random() * 0.75);
+            p.lifeS = 0.75 + Math.random() * 0.75;
             p.data0 = Math.random();
             p.onUpdate = this._parallax;
         }
@@ -12610,7 +12610,7 @@ class Fx extends Process {
             p.moveAng(a, 2.3);
             p.frictX = p.frictY = 0.8;
             p.rotation = a + 1.57;
-            p.set_lifeS(0.3);
+            p.lifeS = 0.3;
         }
     }
 
@@ -12641,7 +12641,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.8;
             p.rotation = ang;
             p.dr = (0.02 + Math.random() * 0.02) * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         }
         n = 14;
         var baseAng: Float = Math.random() * 6.28;
@@ -12657,7 +12657,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.8;
             p.rotation = a + 0.8;
             p.dr = 0.04;
-            p.set_lifeS(0.3);
+            p.lifeS = 0.3;
         }
     }
 
@@ -12676,7 +12676,7 @@ class Fx extends Process {
             p.moveAng(a, rand);
             p.frictX = p.frictY = 0.8;
             p.rotation = a;
-            p.set_lifeS(0.3);
+            p.lifeS = 0.3;
         }
     }
 
@@ -12696,7 +12696,7 @@ class Fx extends Process {
             p.dy = Math.sin(a + 1.0) * 4.0;
             p.frictX = p.frictY = 0.8;
             p.rotation = a + 0.5;
-            p.set_lifeS(1.1);
+            p.lifeS = 1.1;
         }
     }
 
@@ -12713,7 +12713,7 @@ class Fx extends Process {
             p.scaleMul = 0.95;
             p.dr = 0.5;
             p.rotation = 3.14 * i / n;
-            p.set_lifeS(0.5);
+            p.lifeS = 0.5;
         }
     }
 
@@ -12731,7 +12731,7 @@ class Fx extends Process {
             p.gy = -(0.02 + Math.random() * 0.08);
             var value9: Float = Math.random() * 0.050000000000000044;
             p.frictX = p.frictY = 0.85 + value9;
-            p.set_lifeS(0.5 + Math.random());
+            p.lifeS = 0.5 + Math.random();
             var value10: Float = 0.2 * i / (n - 1) + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -12750,7 +12750,7 @@ class Fx extends Process {
             p.scaleMul = 0.95;
             p.dr = 0.2;
             p.rotation = 3.14 * i / n;
-            p.set_lifeS(1.2);
+            p.lifeS = 1.2;
         }
     }
 
@@ -12764,7 +12764,7 @@ class Fx extends Process {
         p.rotation = 1.57 + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
         p.ds = 0.05 + Math.random() * 0.15000000000000002;
         p.dsFrict = 0.93;
-        p.set_lifeS(0.3 + Math.random() * 0.3);
+        p.lifeS = 0.3 + Math.random() * 0.3;
     }
 
     public function _showGrenadeTarget(p: HParticle): Void {
@@ -12777,14 +12777,14 @@ class Fx extends Process {
     public function showGrenadeTarget(bomb: en.mob.boss.collector.CollectorBomb, x: Float, y: Float, radius: Float): Void {
         var p: HParticle = this.allocDisk(x, y, radius, 16733440, null);
         p.scaleMul = 0.9;
-        p.set_lifeS(0.3);
+        p.lifeS = 0.3;
         p.a = 0.15;
         p.da = 0.05;
         p.userData = bomb;
         p.onUpdate = this._showGrenadeTarget;
         p = this.allocRadius(x, y, radius, 16733440, null);
         p.a = 0.5;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p.userData = bomb;
         p.onUpdate = this._showGrenadeTarget;
     }
@@ -12804,7 +12804,7 @@ class Fx extends Process {
         p.rotation = -1.57;
         p.ds = 0.05 + Math.random() * 0.15000000000000002;
         p.dsFrict = 0.93;
-        p.set_lifeS(0.3 + Math.random() * 0.2);
+        p.lifeS = 0.3 + Math.random() * 0.2;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], x + Math.random() * 14.399999999999999 * (Std.random(2) * 2 - 1), y);
         var pT2: h2d.Tile = p.t;
@@ -12819,7 +12819,7 @@ class Fx extends Process {
         p.rotation = -1.57;
         p.ds = 0.05 + Math.random() * 0.15000000000000002;
         p.dsFrict = 0.93;
-        p.set_lifeS(0.3 + Math.random() * 0.2);
+        p.lifeS = 0.3 + Math.random() * 0.2;
         if (!this.cd.hasSetF("touch" + (Std.int(x + y)), 0.3 * this.cd.baseFps)) {
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile3._fxSideRing[Std.random(assetsFxTile3._fxSideRing.length)], x, y);
@@ -12830,7 +12830,7 @@ class Fx extends Process {
             p.scaleX = 0.0;
             p.dsX = 0.007;
             p.scaleY = 1.1;
-            p.set_lifeS(1.0);
+            p.lifeS = 1.0;
         }
     }
 
@@ -12850,26 +12850,26 @@ class Fx extends Process {
             p.moveAng(a, (i % 2 == 0 ? 5.0 : 4.0));
             p.rotation = a;
             p.frictX = p.frictY = 0.91;
-            p.set_lifeS(0.5);
+            p.lifeS = 0.5;
         }
         p = this.allocRadius(e.getFootX(), e.getFootY(), 24.0, c, false);
         p.a = 0.3;
         p.ds = 0.1;
         p.dsFrict = 0.9;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
     }
 
     public function unstablePfTriggered(e: Entity, beforeOpenS: Float): Void {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var p: HParticle = this.allocTop(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], e.get_headX(), e.get_headY() - 2.0);
+        var p: HParticle = this.allocTop(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], e.headX, e.headY - 2.0);
         p.colorize(16667393);
         p.scaleX = 1.5;
         p.scaleYMul = 1.1;
         p.dy = 1.0;
         p.frictX = p.frictY = 0.85;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
-        p = this.allocTop(assetsFxTile2._fxEliteGradient[Std.random(assetsFxTile2._fxEliteGradient.length)], e.get_headX(), e.get_headY() - 2.0);
+        p = this.allocTop(assetsFxTile2._fxEliteGradient[Std.random(assetsFxTile2._fxEliteGradient.length)], e.headX, e.headY - 2.0);
         var pT: h2d.Tile = p.t;
         pT.dx = -Std.int(0.5 * pT.width);
         pT.dy = -Std.int(pT.height);
@@ -12881,14 +12881,14 @@ class Fx extends Process {
         p.scaleY = 1.0;
         p.scaleXMul = 1.05;
         p.scaleYMul = 0.9;
-        p.set_lifeS(beforeOpenS);
+        p.lifeS = beforeOpenS;
         p.rotation = 3.14;
-        p = this.allocRadius(e.get_headX(), e.get_headY(), 4.800000000000001, 16718336, false);
+        p = this.allocRadius(e.headX, e.headY, 4.800000000000001, 16718336, false);
         p.a = 0.4;
         p.ds = 0.1;
         p.dsFrict = 0.65;
         p.scaleMul = 0.97;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
     }
 
     public function timedDoorReached(e: en.inter.Door): Void {
@@ -12903,7 +12903,7 @@ class Fx extends Process {
             p.scaleY = 0.7 + Math.random() * 0.5;
             p.rotation = Math.random() * 6.28;
             p.scaleMul = 0.9 + Math.random() * 0.039999999999999925;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             var value9: Float = 0.9 * i / n;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -12933,7 +12933,7 @@ class Fx extends Process {
             p.scaleX = 0.3 + (1.0 - i / n) * 0.7;
             p.scaleY = 1.0;
             p.rotation = 1.57;
-            p.set_lifeS(0.4 + Math.random() * 0.19999999999999996);
+            p.lifeS = 0.4 + Math.random() * 0.19999999999999996;
             var value7: Float = 0.6 * i / n;
             var delayF: Float = value7 * p.fps;
             p.delayF = delayF;
@@ -12963,7 +12963,7 @@ class Fx extends Process {
         p.dy = -0.3;
         p.frictX = p.frictY = 0.94;
         p.rotation = 1.57;
-        p.set_lifeS(0.3);
+        p.lifeS = 0.3;
     }
 
     public function popScore(e: Entity, v: Int, stepExtra: Int): Void {
@@ -12984,7 +12984,7 @@ class Fx extends Process {
             p.scaleMul = 0.96;
             p.dy = -(-1.0 + Math.random() * 9.0);
             p.frictX = p.frictY = 0.93;
-            p.set_lifeS(0.5 + Math.random() * 1.5);
+            p.lifeS = 0.5 + Math.random() * 1.5;
         }
         n = 40;
         for (i in 0...n) {
@@ -12998,7 +12998,7 @@ class Fx extends Process {
             p.a = 0.3 + Math.random() * 0.39999999999999997;
             p.dy = -(-1.0 + Math.random() * 7.0);
             p.frictX = p.frictY = 0.93;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
             p.data0 = Math.random() * 0.06;
             p.onUpdate = this._parallax;
         }
@@ -13047,7 +13047,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 0.35;
         p.ds = 0.003;
         p.dsFrict = 1.15;
-        p.set_lifeS(0.15);
+        p.lifeS = 0.15;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile2._fxHalo[Std.random(assetsFxTile2._fxHalo.length)], x, y);
         p.a = 0.6;
@@ -13055,12 +13055,12 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 0.35;
         p.ds = 0.03;
         p.dsFrict = 0.9;
-        p.set_lifeS(0.05);
+        p.lifeS = 0.05;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile3._fxHalo[Std.random(assetsFxTile3._fxHalo.length)], x, y - 75.0);
         p.colorize(c);
         p.scaleX = p.scaleY = 0.3;
-        p.set_lifeS(0.03);
+        p.lifeS = 0.03;
         var delayF2: Float = 0.33 * p.fps;
         p.delayF = delayF2;
         p.ds = 0.05;
@@ -13074,7 +13074,7 @@ class Fx extends Process {
             p.scaleX = 0.5 + Math.random() * 1.5;
             p.scaleMul = 0.98;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(0.5 + Math.random() * 0.19999999999999996);
+            p.lifeS = 0.5 + Math.random() * 0.19999999999999996;
             p.rotation = 1.57;
             value9 = 0.2 * i / n;
             pFps = p.fps;
@@ -13098,14 +13098,14 @@ class Fx extends Process {
             p.alphaFlicker = 0.5;
             value20 = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.9 + value20;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
     }
 
     public function meleeAtkBlow(x: Float, y: Float, radius: Float, core: Int, outer: Int): Void {
         var p: HParticle = this.allocRadius(x, y, radius, outer, null);
         p.a = 0.5;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p.ds = 0.1;
         p.dsFrict = 0.7;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -13138,7 +13138,7 @@ class Fx extends Process {
             p.gx = 0.01 + Math.random() * 0.03;
             p.gy = -0.02 + Math.random() * 0.07;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
             p.data0 = Math.random();
         }
     }
@@ -13147,15 +13147,15 @@ class Fx extends Process {
         var p: HParticle = this.allocDisk(x, y, radius, outer, null);
         var a: Float;
         p.a = 0.3 * intensity;
-        p.set_lifeS(0.15);
+        p.lifeS = 0.15;
         p.scaleMul = 0.99;
         p = this.allocDisk(x, y, radius, core, null);
         p.a = 0.3 * intensity;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p.scaleMul = 0.99;
         p = this.allocRadius(x, y, radius, outer, null);
         p.a = 0.5 * intensity;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p.ds = 0.1;
         p.dsFrict = 0.7;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -13191,7 +13191,7 @@ class Fx extends Process {
                 p.gx = 0.01 + Math.random() * 0.03;
                 p.gy = -0.02 + Math.random() * 0.07;
                 p.alphaFlicker = 0.5;
-                p.set_lifeS(1.0 + Math.random());
+                p.lifeS = 1.0 + Math.random();
                 p.data0 = Math.random();
                 p.onUpdate = this._parallax;
             }
@@ -13220,7 +13220,7 @@ class Fx extends Process {
             var value34: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.8 + value34;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
             p.data0 = Math.random();
             p.onUpdate = this._parallax;
         }
@@ -13232,15 +13232,15 @@ class Fx extends Process {
         var p: HParticle = this.allocDisk(x, y, radius, outer, null);
         var a: Float;
         p.a = 0.3;
-        p.set_lifeS(0.15);
+        p.lifeS = 0.15;
         p.scaleMul = 0.99;
         p = this.allocDisk(x, y, radius, core, null);
         p.a = 0.3;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p.scaleMul = 0.99;
         p = this.allocRadius(x, y, radius, outer, null);
         p.a = 0.5;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p.ds = 0.1;
         p.dsFrict = 0.7;
         var n: Int = 2;
@@ -13304,7 +13304,7 @@ class Fx extends Process {
             p.gx = 0.01 + Math.random() * 0.03;
             p.gy = -0.02 + Math.random() * 0.07;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
             p.data0 = Math.random();
             p.onUpdate = this._parallax;
         }
@@ -13332,7 +13332,7 @@ class Fx extends Process {
             var value36: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.8 + value36;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
             p.data0 = Math.random();
             p.onUpdate = this._parallax;
         }
@@ -13345,11 +13345,11 @@ class Fx extends Process {
         p.scaleX = p.scaleY = radius * 2.0 / tWidth;
         p.colorize(16468736);
         p.a = 0.4;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p.scaleMul = 0.99;
         p = this.allocRadius(x, y, radius, 15936556, null);
         p.a = 0.3;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p.ds = 0.1;
         p.dsFrict = 0.7;
         var i: Int = 0;
@@ -13377,7 +13377,7 @@ class Fx extends Process {
             var value20: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.8 + value20;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             p.data0 = Math.random();
             p.onUpdate = this._parallax;
         }
@@ -13400,11 +13400,11 @@ class Fx extends Process {
         var p: HParticle = fx.allocDisk(x, y, radius, c, null);
         var a: Float;
         p.a = 0.6 * cast(alpha, Float);
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p.scaleMul = 0.99;
         p = this.allocRadius(x, y, radius, c, null);
         p.a = 0.3 * cast(alpha, Float);
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p.ds = 0.1;
         p.dsFrict = 0.7;
         var n: Int = imin(50, Std.int(radius * 0.5));
@@ -13425,7 +13425,7 @@ class Fx extends Process {
             p.gx = rnd(0.01, 0.04);
             p.gy = rnd(-0.02, 0.05);
             p.alphaFlicker = 0.5;
-            p.set_lifeS(rnd(1.0, 2.0));
+            p.lifeS = rnd(1.0, 2.0);
             p.data0 = rnd(0.0, 1.0);
             p.onUpdate = fx._parallax;
         }
@@ -13447,7 +13447,7 @@ class Fx extends Process {
             p.scaleMul = 0.95;
             p.frictX = p.frictY = rnd(0.8, 0.85);
             p.alphaFlicker = 0.5;
-            p.set_lifeS(rnd(1.0, 2.0));
+            p.lifeS = rnd(1.0, 2.0);
             p.data0 = rnd(0.0, 1.0);
             p.onUpdate = fx._parallax;
         }
@@ -13456,7 +13456,7 @@ class Fx extends Process {
     public function cadaverExplosion(x: Float, y: Float, radius: Float, c: Int): Void {
         var p: HParticle = this.allocRadius(x, y, radius * 0.3, c, null);
         p.a = 0.4;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p.ds = 0.25;
         p.dsFrict = 0.7;
         if (Main.ME != null && Main.ME.options.noBlood == false) {
@@ -13470,7 +13470,7 @@ class Fx extends Process {
             p.dsFrict = 0.7;
             p.dr = Math.random() * 0.06 * (Std.random(2) * 2 - 1);
             p.rotation = Math.random() * 6.28;
-            p.set_lifeS(0.5 + Math.random() * 0.19999999999999996);
+            p.lifeS = 0.5 + Math.random() * 0.19999999999999996;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.allocBgNormal(assetsFxTile2._fxSmokeWhite[Std.random(assetsFxTile2._fxSmokeWhite.length)], x + Math.random() * 10.0 * (Std.random(2) * 2 - 1), y + Math.random() * 10.0 * (Std.random(2) * 2 - 1));
             p.setFadeS(0.1 + Math.random() * 0.1, 0.0, 1.0 + Math.random());
@@ -13481,7 +13481,7 @@ class Fx extends Process {
             p.dsFrict = 0.7;
             p.dr = Math.random() * 0.06 * (Std.random(2) * 2 - 1);
             p.rotation = Math.random() * 6.28;
-            p.set_lifeS(0.5 + Math.random() * 0.19999999999999996);
+            p.lifeS = 0.5 + Math.random() * 0.19999999999999996;
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             p = this.allocBgNormal(assetsFxTile3._fxSmokeWhite[Std.random(assetsFxTile3._fxSmokeWhite.length)], x + Math.random() * 10.0 * (Std.random(2) * 2 - 1), y + Math.random() * 10.0 * (Std.random(2) * 2 - 1));
             p.setFadeS(0.1 + Math.random() * 0.1, 0.0, 1.0 + Math.random());
@@ -13492,7 +13492,7 @@ class Fx extends Process {
             p.dsFrict = 0.7;
             p.dr = Math.random() * 0.06 * (Std.random(2) * 2 - 1);
             p.rotation = Math.random() * 6.28;
-            p.set_lifeS(0.5 + Math.random() * 0.19999999999999996);
+            p.lifeS = 0.5 + Math.random() * 0.19999999999999996;
             var i: Int = 0;
             while (i < 8) {
                 i++;
@@ -13535,7 +13535,7 @@ class Fx extends Process {
                 p.rotation = Math.random() * 6.28;
                 var value41: Float = Math.random() * 0.030000000000000027;
                 p.frictX = p.frictY = 0.96 + value41;
-                p.set_lifeS(0.4 + Math.random() * 1.6);
+                p.lifeS = 0.4 + Math.random() * 1.6;
                 p.onUpdate = this._bloodPhysics;
             }
         }
@@ -13546,7 +13546,7 @@ class Fx extends Process {
         p.a = 0.18;
         p.ds = 0.2;
         p.dsFrict = 0.45;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var i: Int = 0;
         var radius2: Int = Std.int(radius);
         var radius3: Int = (radius2 > 80 ? 80 : radius2);
@@ -13572,7 +13572,7 @@ class Fx extends Process {
             p.gx = 0.01 + Math.random() * 0.03;
             p.gy = -0.02 + Math.random() * 0.07;
             p.alphaFlicker = 0.3;
-            p.set_lifeS(1.5 + Math.random() * 1.5);
+            p.lifeS = 1.5 + Math.random() * 1.5;
             p.data0 = Math.random();
             p.onUpdate = this._parallax;
         }
@@ -13617,7 +13617,7 @@ class Fx extends Process {
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
             p.gx = Math.random() * 0.2;
             p.gy = -(Math.random() * 0.1);
-            p.set_lifeS(1.5 + Math.random() * 1.5);
+            p.lifeS = 1.5 + Math.random() * 1.5;
         }
         var value10: Float = 20.0 * pow;
         if (20.0 * pow > 0.0) {
@@ -13656,7 +13656,7 @@ class Fx extends Process {
             p.scaleMul = 0.97 + Math.random() * 0.020000000000000018;
             p.rotation = Math.random() * 6.28;
             p.alphaFlicker = 0.3;
-            p.set_lifeS(1.5 + Math.random() * 1.5);
+            p.lifeS = 1.5 + Math.random() * 1.5;
         }
         var value28: Float = 30.0 * pow;
         if (30.0 * pow > 0.0) {
@@ -13695,7 +13695,7 @@ class Fx extends Process {
             p.gx = Math.random() * 0.2;
             p.gy = -(Math.random() * 0.1);
             p.alphaFlicker = 0.6;
-            p.set_lifeS(1.5 + Math.random() * 1.5);
+            p.lifeS = 1.5 + Math.random() * 1.5;
         }
     }
 
@@ -13715,7 +13715,7 @@ class Fx extends Process {
             p.scaleMul = 0.95 + Math.random() * 0.020000000000000018;
             p.rotation = 2.74 + 0.8 * i / (n - 1) + Math.random() * 0.05 * (Std.random(2) * 2 - 1);
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.15 + Math.random() * 0.05000000000000002);
+            p.lifeS = 0.15 + Math.random() * 0.05000000000000002;
         }
         n = 20;
         for (i in 0...n) {
@@ -13739,7 +13739,7 @@ class Fx extends Process {
             var value18: Float = Math.random() * 0.1 + 0.1 * i / (n - 1);
             var delayF: Float = value18 * p.fps;
             p.delayF = delayF;
-            p.set_lifeS(0.1 + Math.random() * 0.04999999999999999);
+            p.lifeS = 0.1 + Math.random() * 0.04999999999999999;
         }
     }
 
@@ -13759,7 +13759,7 @@ class Fx extends Process {
             p.scaleMul = 0.95 + Math.random() * 0.020000000000000018;
             p.rotation = 2.74 + 0.8 * i / (n - 1) + Math.random() * 0.05 * (Std.random(2) * 2 - 1);
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.15 + Math.random() * 0.05000000000000002);
+            p.lifeS = 0.15 + Math.random() * 0.05000000000000002;
         }
         var n2: Int = 20;
         for (i in 0...n2) {
@@ -13784,7 +13784,7 @@ class Fx extends Process {
             var pFps: Float = p.fps;
             var delayF: Float = value18 * pFps;
             p.delayF = delayF;
-            p.set_lifeS(0.1 + Math.random() * 0.04999999999999999);
+            p.lifeS = 0.1 + Math.random() * 0.04999999999999999;
         }
     }
 
@@ -13803,7 +13803,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.97 + (Math.random() * 0.010000000000000009);
             p.colorize(c);
             p.alphaFlicker = 0.5;
-            p.set_lifeS(0.6 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.6 + Math.random() * 0.30000000000000004;
         }
         if (!owner.cd.has("fxBookRune")) {
             owner.cd.setS("fxBookRune", (0.1 + Math.random() * 0.1), false);
@@ -13819,7 +13819,7 @@ class Fx extends Process {
                 p.frictX = p.frictY = 0.99 + (Math.random() * 0.010000000000000009);
                 p.colorize(c);
                 p.alphaFlicker = 0.5;
-                p.set_lifeS(0.6 + Math.random() * 0.30000000000000004);
+                p.lifeS = 0.6 + Math.random() * 0.30000000000000004;
             }
         }
     }
@@ -13840,7 +13840,7 @@ class Fx extends Process {
             p.scaleMul = 0.95 + Math.random() * 0.020000000000000018;
             p.rotation = 2.74 + 0.8 * i / (n - 1) + Math.random() * 0.05 * (Std.random(2) * 2 - 1);
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.15 + Math.random() * 0.05000000000000002);
+            p.lifeS = 0.15 + Math.random() * 0.05000000000000002;
         }
         var n2: Int = 10;
         for (i in 0...n2) {
@@ -13864,7 +13864,7 @@ class Fx extends Process {
             var delayF: Float = Math.random() * 0.1 + 0.1 * i / (n2 - 1);
             var delayFF: Float = delayF * p.fps;
             p.delayF = delayFF;
-            p.set_lifeS(0.1 + Math.random() * 0.04999999999999999);
+            p.lifeS = 0.1 + Math.random() * 0.04999999999999999;
         }
         var n3: Int = 15;
         var i: Int = 0;
@@ -13881,7 +13881,7 @@ class Fx extends Process {
             p.alphaFlicker = 0.5;
             var value28: Float = Math.random() * 0.029999999999999916;
             p.frictX = p.frictY = 0.92 + value28;
-            p.set_lifeS(0.6 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.6 + Math.random() * 0.30000000000000004;
         }
     }
 
@@ -13893,7 +13893,7 @@ class Fx extends Process {
         p.setFadeS(0.8, 0.0, 0.1);
         p.ds = 0.1;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile2._fxHalo[Std.random(assetsFxTile2._fxHalo.length)], x, y);
         p.colorize(c);
@@ -13901,7 +13901,7 @@ class Fx extends Process {
         p.setFadeS(0.7, 0.0, 0.1);
         p.ds = 0.25;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocTopNormal(assetsFxTile3._fxBlurrySmoke[Std.random(assetsFxTile3._fxBlurrySmoke.length)], x, y);
         p.colorize(0);
@@ -13910,7 +13910,7 @@ class Fx extends Process {
         var randSign: Int = Std.random(2) * 2 - 1;
         p.scaleX = p.scaleY = rand * randSign;
         p.rotation = Math.random() * 6.28;
-        p.set_lifeS(0.5 + Math.random() * 0.19999999999999996);
+        p.lifeS = 0.5 + Math.random() * 0.19999999999999996;
         var i: Int = 0;
         while (i < 4) {
             i++;
@@ -13927,7 +13927,7 @@ class Fx extends Process {
             var value30: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.92 + value30;
             p.gy = 0.12 + Math.random() * 0.13;
-            p.set_lifeS(1.5 + Math.random() * 1.5);
+            p.lifeS = 1.5 + Math.random() * 1.5;
             p.onUpdate = this._physicsHard;
         }
         var assetsFxTile5: tool.FxTileCache = Assets.fxTile;
@@ -13940,7 +13940,7 @@ class Fx extends Process {
         p.gx = 0.01 + Math.random() * 0.03;
         p.gy = 0.02 + Math.random() * 0.08;
         p.alphaFlicker = 0.3;
-        p.set_lifeS(1.5 + Math.random() * 1.5);
+        p.lifeS = 1.5 + Math.random() * 1.5;
         p.onUpdate = this._physicsHard;
         var assetsFxTile6: tool.FxTileCache = Assets.fxTile;
         p = this.allocBg(assetsFxTile6._fxDotWhite[Std.random(assetsFxTile6._fxDotWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
@@ -13952,7 +13952,7 @@ class Fx extends Process {
         p.gx = 0.01 + Math.random() * 0.03;
         p.gy = 0.02 + Math.random() * 0.08;
         p.alphaFlicker = 0.3;
-        p.set_lifeS(1.5 + Math.random() * 1.5);
+        p.lifeS = 1.5 + Math.random() * 1.5;
         p.onUpdate = this._physicsHard;
         var assetsFxTile7: tool.FxTileCache = Assets.fxTile;
         p = this.allocBg(assetsFxTile7._fxDotWhite[Std.random(assetsFxTile7._fxDotWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
@@ -13964,7 +13964,7 @@ class Fx extends Process {
         p.gx = 0.01 + Math.random() * 0.03;
         p.gy = 0.02 + Math.random() * 0.08;
         p.alphaFlicker = 0.3;
-        p.set_lifeS(1.5 + Math.random() * 1.5);
+        p.lifeS = 1.5 + Math.random() * 1.5;
         p.onUpdate = this._physicsHard;
     }
 
@@ -13973,7 +13973,7 @@ class Fx extends Process {
         p.a = 0.18;
         p.ds = 0.2;
         p.dsFrict = 0.45;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var i: Int = 0;
         while (i < 50) {
             i++;
@@ -13996,7 +13996,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.7 + value14;
             p.gy = -0.02 + Math.random() * 0.07;
             p.alphaFlicker = 0.3;
-            p.set_lifeS(1.5 + Math.random() * 1.5);
+            p.lifeS = 1.5 + Math.random() * 1.5;
         }
     }
 
@@ -14015,7 +14015,7 @@ class Fx extends Process {
         p.a = 0.18;
         p.ds = 0.2;
         p.dsFrict = 0.45;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 10;
         for (i in 0...n) {
             assetsFxTile = Assets.fxTile;
@@ -14039,7 +14039,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.85 + value5;
             p.setFadeS(0.5 + Math.random() * 0.19999999999999996, 0.0, 3.0 + Math.random() * 2.0);
             p.dr = Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
         }
         var i: Int = 0;
         while (i < 50) {
@@ -14067,7 +14067,7 @@ class Fx extends Process {
             p.gx = 0.01 + Math.random() * 0.03;
             p.gy = -0.02 + Math.random() * 0.07;
             p.alphaFlicker = 0.3;
-            p.set_lifeS(1.5 + Math.random() * 1.5);
+            p.lifeS = 1.5 + Math.random() * 1.5;
         }
     }
 
@@ -14097,7 +14097,7 @@ class Fx extends Process {
             p.gx = 0.01 + Math.random() * 0.03;
             p.gy = -0.02 + Math.random() * 0.07;
             p.alphaFlicker = 0.3;
-            p.set_lifeS(1.5 + Math.random() * 1.5);
+            p.lifeS = 1.5 + Math.random() * 1.5;
             p.data0 = Math.random();
             p.onUpdate = this._parallax;
         }
@@ -14118,7 +14118,7 @@ class Fx extends Process {
             var value26: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.8 + value26;
             p.alphaFlicker = 0.3;
-            p.set_lifeS(1.5 + Math.random() * 0.5);
+            p.lifeS = 1.5 + Math.random() * 0.5;
         }
     }
 
@@ -14128,7 +14128,7 @@ class Fx extends Process {
         p.colorize(c);
         p.scaleY *= 1.0 + Math.random() * 2.0;
         p.a = 0.3 + Math.random() * 0.5;
-        p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+        p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
         p.fadeOutSpeed = 0.3;
         p.dx = Math.random() * 0.4 * (Std.random(2) * 2 - 1);
         p.dy = -(1.5 + Math.random() * 2.5);
@@ -14139,7 +14139,7 @@ class Fx extends Process {
         p.colorize(c);
         p.scaleY *= 1.0 + Math.random() * 2.0;
         p.a = 0.3 + Math.random() * 0.5;
-        p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+        p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
         p.fadeOutSpeed = 0.3;
         p.dx = Math.random() * 0.4 * (Std.random(2) * 2 - 1);
         p.dy = -(1.5 + Math.random() * 2.5);
@@ -14150,7 +14150,7 @@ class Fx extends Process {
         p.colorize(c);
         p.scaleY *= 1.0 + Math.random() * 2.0;
         p.a = 0.3 + Math.random() * 0.5;
-        p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+        p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
         p.fadeOutSpeed = 0.3;
         p.dx = Math.random() * 0.4 * (Std.random(2) * 2 - 1);
         p.dy = -(1.5 + Math.random() * 2.5);
@@ -14190,7 +14190,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.89 + Math.random() * 0.040000000000000036;
             p.gy = 0.05 + Math.random() * 0.25;
             p.alphaFlicker = 0.3;
-            p.set_lifeS(3.0 + Math.random() * 5.0);
+            p.lifeS = 3.0 + Math.random() * 5.0;
             p.onUpdate = this._physicsFlatten;
         }
     }
@@ -14218,7 +14218,7 @@ class Fx extends Process {
             var value9: Float = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.88 + value9;
             p.gy = 0.45 + Math.random() * 0.10000000000000003;
-            p.set_lifeS(0.3 + Math.random() * 1.7);
+            p.lifeS = 0.3 + Math.random() * 1.7;
             p.onUpdate = this._physics;
         }
     }
@@ -14244,7 +14244,7 @@ class Fx extends Process {
             var value9: Float = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.88 + value9;
             p.gy = 0.45 + Math.random() * 0.10000000000000003;
-            p.set_lifeS(0.33 + Math.random() * 1.67);
+            p.lifeS = 0.33 + Math.random() * 1.67;
             p.onUpdate = this._physics;
         }
     }
@@ -14271,7 +14271,7 @@ class Fx extends Process {
             p.rotation = a + 1.57;
             p.scaleY = rnd(0.5, 1.5);
             p.dx = e1.dir * rnd(3.0, 5.0);
-            p.set_lifeS(0.3);
+            p.lifeS = 0.3;
             p.userData = e1;
             p.onUpdate = _trackEntity;
         }
@@ -14283,7 +14283,7 @@ class Fx extends Process {
             p.rotation = a + 1.57;
             p.scaleY = rnd(0.5, 1.5);
             p.dx = e1.dir * rnd(3.0, 5.0);
-            p.set_lifeS(0.3);
+            p.lifeS = 0.3;
             p.userData = e1;
             p.onUpdate = _trackEntity;
         }
@@ -14297,7 +14297,7 @@ class Fx extends Process {
             p.scaleXMul = rnd(0.92, 0.94);
             p.dx = e1.dir * rnd(1.0, 3.0);
             p.frictX = p.frictY = rnd(0.94, 0.96);
-            p.set_lifeS(rnd(0.06, 0.15));
+            p.lifeS = rnd(0.06, 0.15);
         }
     }
 
@@ -14386,9 +14386,9 @@ class Fx extends Process {
         var deg: ((Float) -> Float) = MLib.toDeg;
         var cos: ((Float) -> Float) = Math.cos;
         var eX: Float = e.x;
-        var right: Float = e.get_right();
+        var right: Float = e.right;
         var eY: Float = e.y;
-        var bottom: Float = e.get_bottom();
+        var bottom: Float = e.bottom;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var brumeSprite: tool.FxTileCache.FxTile = assetsFxTile._brume[Std.random(assetsFxTile._brume.length)];
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -14512,9 +14512,9 @@ class Fx extends Process {
     @:inject
     public function smogMoving(e: Emitter, front: Bool): Void {
         var left: Float = e.x;
-        var right: Float = e.get_right();
+        var right: Float = e.right;
         var top: Float = e.y;
-        var bottom: Float = e.get_bottom();
+        var bottom: Float = e.bottom;
         var width: Float = e.wid;
         var alpha: Float = 0.5;
         var color: Int = 2171689;
@@ -14529,7 +14529,7 @@ class Fx extends Process {
         p.gy = rnd(-0.05, 0.05);
         var targetAlpha: Float = alpha * rnd(0.8, 1.0);
         p.setFadeS(targetAlpha, rnd(1.0, 2.0), rnd(2.0, 4.0));
-        p.set_lifeS(rnd(0.5, 1.5));
+        p.lifeS = rnd(0.5, 1.5);
         p.frictX = p.frictY = 0.95;
         var delayF: Float = rnd(0.0, 0.1) * p.fps;
         p.delayF = delayF;
@@ -14541,7 +14541,7 @@ class Fx extends Process {
         var p: HParticle = this.allocRadius(x, y, 3.0, 7966387, null);
         p.ds = 0.1;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         p.setFadeS(0.4, 0.0, 0.12);
         var c: Int = 4940167;
         var value: Float = 6.0 * cast(pow, Float);
@@ -14569,7 +14569,7 @@ class Fx extends Process {
             p.gy = 0.55 + Math.random() * 0.3999999999999999;
             var value11: Float = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.88 + value11;
-            p.set_lifeS(0.8 + Math.random() * 1.2);
+            p.lifeS = 0.8 + Math.random() * 1.2;
             var value12: Float = Math.random() * 0.1 * i / n;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -14606,7 +14606,7 @@ class Fx extends Process {
             p.gy = 0.2 + Math.random() * 0.2;
             var value16: Float = Math.random() * 0.039999999999999925;
             p.frictX = p.frictY = 0.93 + value16;
-            p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+            p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
             p.onUpdate = this._followMoveAng;
         }
     }
@@ -14632,7 +14632,7 @@ class Fx extends Process {
             var value12: Float = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.88 + value12;
             p.gy = 0.15 + Math.random() * 0.19999999999999998;
-            p.set_lifeS(0.33 + Math.random() * 1.67);
+            p.lifeS = 0.33 + Math.random() * 1.67;
             p.onUpdate = this._physics;
         }
     }
@@ -14663,7 +14663,7 @@ class Fx extends Process {
             value9 = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.88 + value9;
             p.gy = 0.45 + Math.random() * 0.10000000000000003;
-            p.set_lifeS(0.3 + Math.random() * 1.7);
+            p.lifeS = 0.3 + Math.random() * 1.7;
             p.onUpdate = this._physics;
         }
         var i: Int = 0;
@@ -14674,7 +14674,7 @@ class Fx extends Process {
             p.colorize(789780);
             var value18: Float = Math.random() * 0.7;
             p.scaleX = p.scaleY = 0.8 + value18;
-            p.set_lifeS(0.3 + Math.random() * 1.7);
+            p.lifeS = 0.3 + Math.random() * 1.7;
             var rand: Float = 2.0 + Math.random() * 5.0;
             var pY: Float = p.y;
             var dy: Float = y - p.y;
@@ -14707,7 +14707,7 @@ class Fx extends Process {
             p.gy = -(Math.random() * 0.02);
             p.frictX = p.frictY = 0.94;
             p.scaleMul = 0.995 + Math.random() * 0.0050000000000000044;
-            p.set_lifeS(3.0 + Math.random());
+            p.lifeS = 3.0 + Math.random();
         }
     }
 
@@ -14721,7 +14721,7 @@ class Fx extends Process {
         p.rotation = a;
         p.dr = 0.6;
         p.scaleMul = 0.96;
-        p.set_lifeS(0.5);
+        p.lifeS = 0.5;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile2._fxStar[Std.random(assetsFxTile2._fxStar.length)], x, y);
         p.colorize(2154440);
@@ -14729,7 +14729,7 @@ class Fx extends Process {
         p.rotation = a + 1.57;
         p.dr = 0.6;
         p.scaleMul = 0.96;
-        p.set_lifeS(0.5);
+        p.lifeS = 0.5;
         var n: Int = 50;
         for (i in 0...n) {
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
@@ -14748,7 +14748,7 @@ class Fx extends Process {
             var value21: Float = Math.random() * 0.039999999999999925;
             p.frictX = p.frictY = 0.92 + value21;
             p.gy = 0.45 + Math.random() * 0.10000000000000003;
-            p.set_lifeS(0.3 + Math.random() * 1.7);
+            p.lifeS = 0.3 + Math.random() * 1.7;
             p.data2 = 1.0;
             p.onUpdate = this._physicsHard;
         }
@@ -14760,7 +14760,7 @@ class Fx extends Process {
             p.colorize(789780);
             var value30: Float = Math.random() * 0.7;
             p.scaleX = p.scaleY = 0.8 + value30;
-            p.set_lifeS(0.3 + Math.random() * 1.7);
+            p.lifeS = 0.3 + Math.random() * 1.7;
             var rand: Float = 2.0 + Math.random() * 5.0;
             var pY: Float = p.y;
             var dy: Float = y - p.y;
@@ -14796,7 +14796,7 @@ class Fx extends Process {
             var value46: Float = Math.random() * 0.010000000000000009;
             p.frictX = p.frictY = 0.94 + value46;
             p.scaleMul = 0.995 + Math.random() * 0.0050000000000000044;
-            p.set_lifeS(3.0 + Math.random());
+            p.lifeS = 3.0 + Math.random();
         }
     }
 
@@ -14810,7 +14810,7 @@ class Fx extends Process {
         p.a = 0.8;
         p.ds = 0.3;
         p.dsFrict = 0.5;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         if (a.source == null) {
             return;
         }
@@ -14849,7 +14849,7 @@ class Fx extends Process {
             var pDx: Float = p.dx;
             var rotation: Float = Math.atan2(p.dy, p.dx);
             p.rotation = rotation;
-            p.set_lifeS(0.4 + Math.random() * 0.29999999999999993);
+            p.lifeS = 0.4 + Math.random() * 0.29999999999999993;
         }
     }
 
@@ -14900,7 +14900,7 @@ class Fx extends Process {
             var pDx: Float = p.dx;
             var rotation: Float = Math.atan2(p.dy, p.dx);
             p.rotation = rotation;
-            p.set_lifeS(0.4 + Math.random() * 0.29999999999999993);
+            p.lifeS = 0.4 + Math.random() * 0.29999999999999993;
         }
         i = 0;
         while (i < 15) {
@@ -14932,7 +14932,7 @@ class Fx extends Process {
             var sinVal: Float = Math.sin(ang);
             p.dy = -sinVal * rand;
             p.frictX = p.frictY = 0.9;
-            p.set_lifeS(0.9 + Math.random() * 0.6);
+            p.lifeS = 0.9 + Math.random() * 0.6;
         }
         if (Main.ME != null && Main.ME.options.noBlood == false) {
             i = 0;
@@ -14968,7 +14968,7 @@ class Fx extends Process {
                 p.dy = -sinVal * rand;
                 p.frictX = p.frictY = 0.8;
                 p.rotation = Math.random() * 6.28;
-                p.set_lifeS(0.8 + Math.random() * 0.5);
+                p.lifeS = 0.8 + Math.random() * 0.5;
                 p.onUpdate = this._bloodPhysics;
             }
         }
@@ -14979,7 +14979,7 @@ class Fx extends Process {
         p.a = 0.7;
         p.ds = 0.2;
         p.dsFrict = 0.8;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var n: Int = 35;
         var i: Int = 0;
         while (i < n) {
@@ -15010,7 +15010,7 @@ class Fx extends Process {
             var value17: Float = Math.random() * 0.16999999999999993;
             p.frictX = p.frictY = 0.8 + value17;
             p.dy = -(2.0 + Math.random() * 2.0);
-            p.set_lifeS(0.3 + Math.random() * 0.3);
+            p.lifeS = 0.3 + Math.random() * 0.3;
         }
         n = 35;
         i = 0;
@@ -15027,7 +15027,7 @@ class Fx extends Process {
             p.dy = -(1.0 + Math.random() * 7.0);
             var value19: Float = Math.random() * 0.029999999999999916;
             p.frictX = p.frictY = 0.92 + value19;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
     }
 
@@ -15072,7 +15072,7 @@ class Fx extends Process {
         p.setFadeS(0.7, 0.0, 0.5);
         p.ds = 0.2 * radiusScale;
         p.dsFrict = 0.45;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         var n: Int = Std.int((0.5 + 0.5 * radiusScale) * 30.0);
         for (i in 0...n) {
             p = fx.allocBgNormal(fxDirt, x2 + rnd(0.0, 10.0, true), y2 + rnd(-10.0, 3.0));
@@ -15086,7 +15086,7 @@ class Fx extends Process {
             p.dy = -Math.sin(ang) * value9;
             p.dr = rnd(0.1, 0.3, true);
             p.frictX = p.frictY = rnd(0.5, 0.6);
-            p.set_lifeS(rnd(1.0, 2.0));
+            p.lifeS = rnd(1.0, 2.0);
             p.onUpdate = fx._delayedFall;
             var lp: HParticle = fx.allocBg(fxLineWhite, p.x, p.y);
             lp.setFadeS(rnd(0.4, 0.6), 0.0, 0.3);
@@ -15099,7 +15099,7 @@ class Fx extends Process {
             var rnd2: Float = rnd(0.75, 0.85);
             lp.frictX = lp.frictY = value19 * 0.5 * rnd2;
             lp.scaleX = rnd(0.5, 1.5);
-            lp.set_lifeS(rnd(0.2, 0.5));
+            lp.lifeS = rnd(0.2, 0.5);
         }
     }
 
@@ -15108,7 +15108,7 @@ class Fx extends Process {
         p.a = 0.4;
         p.ds = 0.2 + Math.random() * 0.09999999999999998;
         p.dsFrict = 0.4 + Math.random() * 0.09999999999999998;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         var n: Int = 25;
         var i: Int = 0;
         while (i < n) {
@@ -15132,7 +15132,7 @@ class Fx extends Process {
             p.dr = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
             var value17: Float = Math.random() * 0.05999999999999994;
             p.frictX = p.frictY = 0.9 + value17;
-            p.set_lifeS(0.3 + Math.random() * 0.5);
+            p.lifeS = 0.3 + Math.random() * 0.5;
             p.onUpdate = this._physics;
         }
         n = 25;
@@ -15158,7 +15158,7 @@ class Fx extends Process {
             p.dr = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
             var value34: Float = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.88 + value34;
-            p.set_lifeS(0.3 + Math.random() * 0.5);
+            p.lifeS = 0.3 + Math.random() * 0.5;
             p.onUpdate = this._physics;
         }
     }
@@ -15169,7 +15169,7 @@ class Fx extends Process {
         p.a = 0.1;
         p.ds = 0.3;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 30;
         for (i in 0...n) {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -15194,7 +15194,7 @@ class Fx extends Process {
             var value11: Float = Math.random() * 0.06000000000000005;
             p.frictX = p.frictY = 0.85 + value11;
             p.gy = 0.65 + Math.random() * 0.19999999999999996;
-            p.set_lifeS(0.8 + Math.random() * 1.2);
+            p.lifeS = 0.8 + Math.random() * 1.2;
             p.onUpdate = this._physicsFlatten;
         }
     }
@@ -15263,7 +15263,7 @@ class Fx extends Process {
         p.a = 0.1;
         p.ds = 0.3;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 70;
         for (i in 0...n) {
             assetsFxTile = Assets.fxTile;
@@ -15290,7 +15290,7 @@ class Fx extends Process {
             value17 = Math.random() * 0.06000000000000005;
             p.frictX = p.frictY = 0.85 + value17;
             p.gy = 0.65 + Math.random() * 0.19999999999999996;
-            p.set_lifeS(2.0 + Math.random());
+            p.lifeS = 2.0 + Math.random();
             p.onUpdate = this._slimeExplosion;
         }
     }
@@ -15336,7 +15336,7 @@ class Fx extends Process {
             value17 = Math.random() * 0.06000000000000005;
             p.frictX = p.frictY = 0.85 + value17;
             p.gy = 0.65 + Math.random() * 0.19999999999999996;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
             value18 = Math.random() * 0.2;
             pFps = p.fps;
             pFps2 = p.fps;
@@ -15352,7 +15352,7 @@ class Fx extends Process {
         p.a = 0.1;
         p.ds = 0.3;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         for (i in 0...n) {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             p = this.allocTopNormal(assetsFxTile._fxDirt[Std.random(assetsFxTile._fxDirt.length)], x + Math.random() * (wid * 0.5) * (Std.random(2) * 2 - 1), y + Math.random() * (hei * 0.5) * (Std.random(2) * 2 - 1));
@@ -15370,7 +15370,7 @@ class Fx extends Process {
             var value10: Float = Math.random() * 0.06000000000000005;
             p.frictX = p.frictY = 0.85 + value10;
             p.gy = 0.65 + Math.random() * 0.19999999999999996;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
             p.groundY = groundY;
             p.bounceMul = 0.5;
         }
@@ -15391,7 +15391,7 @@ class Fx extends Process {
             p.dx = cosVal * rand2;
             var sinVal: Float = Math.sin(rand);
             p.dy = sinVal * rand2;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
         }
     }
 
@@ -15410,7 +15410,7 @@ class Fx extends Process {
         p.moveAng(rand2, rand3);
         p.frictX = 0.98;
         p.dy = -0.4;
-        p.set_lifeS(1.0 + Math.random());
+        p.lifeS = 1.0 + Math.random();
         var rand4: Float = Math.random() * 0.5 * p.fps;
         p.delayF = rand4;
     }
@@ -15434,7 +15434,7 @@ class Fx extends Process {
             var value10: Float = Math.random() * 0.06000000000000005;
             p.frictX = p.frictY = 0.85 + value10;
             p.gy = 0.65 + Math.random() * 0.19999999999999996;
-            p.set_lifeS(0.8 + Math.random() * 1.2);
+            p.lifeS = 0.8 + Math.random() * 1.2;
             p.onUpdate = this._physicsFlatten;
         }
     }
@@ -15447,7 +15447,7 @@ class Fx extends Process {
         p.dy = Math.random() * 0.25 * (Std.random(2) * 2 - 1);
         p.a = 0.0;
         p.da = 0.1 + Math.random() * 0.1;
-        p.set_lifeS(0.5 + Math.random());
+        p.lifeS = 0.5 + Math.random();
     }
 
     public function rootTrapClosed(x: Float, y: Float, c: Int): Void {
@@ -15455,7 +15455,7 @@ class Fx extends Process {
         var p: HParticle = this.allocRadius(x, y, 24.0, c, null);
         p.ds = 0.1;
         p.dsFrict = 0.8;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var i: Int = 0;
         while (i < 20) {
             i++;
@@ -15466,7 +15466,7 @@ class Fx extends Process {
             p.dy = -(2.0 + Math.random() * 6.0);
             p.frictX = p.frictY = 0.93;
             p.rotation = 1.57;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
     }
 
@@ -15485,7 +15485,7 @@ class Fx extends Process {
             var rotation: Float = Math.atan2(p.dy, p.dx);
             p.rotation = rotation;
             p.frictX = p.frictY = 0.7;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
         var n: Int = 15;
         for (i in 0...n) {
@@ -15504,7 +15504,7 @@ class Fx extends Process {
             var value18: Float = Math.random() * 0.039999999999999925;
             p.frictX = p.frictY = 0.92 + value18;
             p.gy = 0.45 + Math.random() * 0.10000000000000003;
-            p.set_lifeS(0.6 + Math.random() * 0.4);
+            p.lifeS = 0.6 + Math.random() * 0.4;
             p.onUpdate = this._physics;
         }
     }
@@ -15514,7 +15514,7 @@ class Fx extends Process {
         p.a = 0.5;
         p.ds = 0.15;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var i: Int = 0;
         while (i < 10) {
             i++;
@@ -15530,7 +15530,7 @@ class Fx extends Process {
             p.rotation = rotation;
             p.scaleMul = 0.95 + Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.7;
-            p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+            p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
             var delayF: Float = 0.08 * pFps2;
@@ -15554,7 +15554,7 @@ class Fx extends Process {
             var value20: Float = Math.random() * 0.039999999999999925;
             p.frictX = p.frictY = 0.92 + value20;
             p.gy = 0.45 + Math.random() * 0.10000000000000003;
-            p.set_lifeS(0.6 + Math.random() * 0.4);
+            p.lifeS = 0.6 + Math.random() * 0.4;
             p.onUpdate = this._physics;
         }
     }
@@ -15566,7 +15566,7 @@ class Fx extends Process {
         p.a = 0.5;
         p.ds = 0.3;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var a: Float = (e.dir == 1 ? 0.0 : 3.14) + 3.14;
         var n: Int = 7;
         for (i in 0...n) {
@@ -15581,7 +15581,7 @@ class Fx extends Process {
             p.scaleX = (i % 2 == 0 ? 0.5 : 0.75);
             p.moveAng(a, 5.0);
             p.frictX = p.frictY = 0.8;
-            p.set_lifeS(0.3);
+            p.lifeS = 0.3;
             p.rotation = a;
         }
     }
@@ -15593,7 +15593,7 @@ class Fx extends Process {
         p.a = 0.5;
         p.ds = 0.3;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var a: Float = (e.dir == 1 ? 0.0 : 3.14) + 3.14;
         var n: Int = 7;
         for (i in 0...n) {
@@ -15609,7 +15609,7 @@ class Fx extends Process {
             p.scaleX = (i % 2 == 0 ? 0.5 : 0.75);
             p.moveAng(a, 5.0);
             p.frictX = p.frictY = 0.8;
-            p.set_lifeS(0.3);
+            p.lifeS = 0.3;
             p.rotation = a;
         }
     }
@@ -15625,7 +15625,7 @@ class Fx extends Process {
         p.scaleX = 0.15 + (value7 < 50.0 ? 50.0 : value7) / p.t.width;
         var value8: Float = e.hei * 1.2;
         p.scaleY = 0.15 + (value8 < 25.0 ? 25.0 : value8) / p.t.height;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p.ds = 0.12;
         p.dsFrict = 0.8;
         p.userData = e;
@@ -15643,7 +15643,7 @@ class Fx extends Process {
         p.a = 0.8 + 0.2 * intensity;
         p.ds = 0.06 + 0.07 * intensity;
         p.dsFrict = 0.9;
-        p.set_lifeS(0.04);
+        p.lifeS = 0.04;
         p.scaleX = Math.random() * 0.05 * (Std.random(2) * 2 - 1) + rx * 2.0 / p.t.width;
         p.scaleY = Math.random() * 0.05 * (Std.random(2) * 2 - 1) + ry * 2.0 / p.t.height;
         p.userData = e;
@@ -15662,7 +15662,7 @@ class Fx extends Process {
         var rand: Float = (cast(isEnding, Bool) ? 0.1 + Math.random() * 0.35 : 0.45);
         var a: Float;
         p.a = rand * alpha;
-        p.set_lifeS(0.04);
+        p.lifeS = 0.04;
         p.scaleX = Math.random() * 0.05 * (Std.random(2) * 2 - 1) + rx * 2.0 / p.t.width;
         p.scaleY = Math.random() * 0.05 * (Std.random(2) * 2 - 1) + ry * 2.0 / p.t.height;
         p.userData = e;
@@ -15683,7 +15683,7 @@ class Fx extends Process {
                     p.colorize(c);
                 }
                 p.scaleX = 0.4 + Math.random() * 0.19999999999999996;
-                p.set_lifeS(0.06 + Math.random() * 0.03);
+                p.lifeS = 0.06 + Math.random() * 0.03;
                 p.setFadeS((0.3 + Math.random() * 0.6000000000000001) * alpha * (0.2 + 0.8 * dist / (maxDist - 1)), 0.03, 0.1);
                 p.ds = -0.02;
                 p.rotation = a + 1.57;
@@ -15702,7 +15702,7 @@ class Fx extends Process {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var p: HParticle = this.allocMid(assetsFxTile._shieldBubble[Std.random(assetsFxTile._shieldBubble.length)], x + Math.random() * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
         p.a = 0.25;
-        p.set_lifeS(0.04);
+        p.lifeS = 0.04;
         p.scaleX = Math.random() * 0.05 * (Std.random(2) * 2 - 1) + b.radius * 3.0 / p.t.width;
         p.scaleY = Math.random() * 0.05 * (Std.random(2) * 2 - 1) + b.radius * 3.0 / p.t.height;
         p.userData = b;
@@ -15716,7 +15716,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 0.5 + Math.random() * 0.5;
             p.moveAng(a + 3.14, Math.random() * 2.0);
             p.frictX = p.frictY = 0.92;
-            p.set_lifeS(0.03 + Math.random() * 0.03);
+            p.lifeS = 0.03 + Math.random() * 0.03;
             p.setFadeS(0.3 + Math.random() * 0.6000000000000001, 0.03, 0.1);
             p.ds = -0.02;
             p.rotation = a + 1.57;
@@ -15740,7 +15740,7 @@ class Fx extends Process {
             p.alphaFlicker = 0.5;
             p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
             p.rotation = a + 1.57 + Math.random() * 0.25 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             p.userData = e;
             p.onUpdate = this._trackEntity;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -15750,7 +15750,7 @@ class Fx extends Process {
             p.alphaFlicker = 0.5;
             p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
             p.rotation = a;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -15766,7 +15766,7 @@ class Fx extends Process {
             p.alphaFlicker = 0.5;
             p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
             p.rotation = a;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -15790,7 +15790,7 @@ class Fx extends Process {
             p.alphaFlicker = 0.5;
             p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
             p.rotation = a + 1.57 + Math.random() * 0.25 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             p.userData = e;
             p.onUpdate = this._trackEntity;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -15802,7 +15802,7 @@ class Fx extends Process {
             p.alphaFlicker = 0.5;
             p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
             p.rotation = a;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -15820,7 +15820,7 @@ class Fx extends Process {
             p.alphaFlicker = 0.5;
             p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
             p.rotation = a;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -15842,7 +15842,7 @@ class Fx extends Process {
             p.moveAng(a, rand);
             p.frictX = p.frictY = 0.8;
             p.ds = -0.02;
-            p.set_lifeS(Math.random() * 0.2);
+            p.lifeS = Math.random() * 0.2;
             p.rotation = a;
         }
     }
@@ -16074,7 +16074,7 @@ class Fx extends Process {
             p.dy = dy;
             p.frictX = p.frictY = 0.88 + Math.random() * 0.09999999999999998;
             p.gy = 0.7 + Math.random() * 0.15000000000000002;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
             p.onUpdate = this._physics;
         }
     }
@@ -16092,7 +16092,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 1.0 + Math.random() * 2.0;
             p.scaleMul = 0.96;
             p.moveAng(a, (2.0 + Math.random() * 12.0));
-            p.set_lifeS(0.3 + Math.random() * 0.10000000000000003);
+            p.lifeS = 0.3 + Math.random() * 0.10000000000000003;
         }
         var i2: Int = 0;
         while (i2 < 30) {
@@ -16111,7 +16111,7 @@ class Fx extends Process {
             var sinVal: Float = Math.sin(a);
             p.dy = sinVal * rand;
             p.frictX = p.frictY = 0.93;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
     }
 
@@ -16134,7 +16134,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 1.0 + value11;
             var rand: Float = (2.0 + Math.random() * 12.0) * cast(pow, Float);
             p.moveAng(a, rand);
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
         i = 0;
         while (i < 30) {
@@ -16152,7 +16152,7 @@ class Fx extends Process {
             var sinVal: Float = Math.sin(a);
             p.dy = sinVal * rand;
             p.frictX = p.frictY = 0.93;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
     }
 
@@ -16170,7 +16170,7 @@ class Fx extends Process {
         p.frictX = p.frictY = 0.92 + value8;
         p.rotation = Math.random() * 6.28;
         p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
-        p.set_lifeS(0.2 + Math.random() * 0.49999999999999994);
+        p.lifeS = 0.2 + Math.random() * 0.49999999999999994;
         p.onUpdate = this._physicsHard;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocBgNormal(assetsFxTile2._rockPart[Std.random(assetsFxTile2._rockPart.length)], x + Math.random() * 10.0 * (Std.random(2) * 2 - 1), y + Math.random() * 5.0 * (Std.random(2) * 2 - 1));
@@ -16185,7 +16185,7 @@ class Fx extends Process {
         p.frictX = p.frictY = 0.92 + value16;
         p.rotation = Math.random() * 6.28;
         p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
-        p.set_lifeS(0.2 + Math.random() * 0.49999999999999994);
+        p.lifeS = 0.2 + Math.random() * 0.49999999999999994;
         p.onUpdate = this._physicsHard;
     }
 
@@ -16208,7 +16208,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.95 + value11;
             p.rotation = Math.random() * 6.28;
             p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             p.onUpdate = this._physicsHard;
             var value12: Float = (durationS - 0.2) * i / (n - 1) + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             var pFps: Int = p.fps;
@@ -16232,7 +16232,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.95 + value25;
             p.rotation = Math.random() * 6.28;
             p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             p.onUpdate = this._physicsHard;
             var value26: Float = durationS * (0.6 + 0.4 * i / (n - 1));
             var pFps3: Int = p.fps;
@@ -16269,7 +16269,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.92 + value16;
             p.rotation = Math.random() * 6.28;
             p.scaleMul = 0.97 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(2.0 + Math.random());
+            p.lifeS = 2.0 + Math.random();
             p.onUpdate = this._physicsHard;
         }
         i = 0;
@@ -16298,7 +16298,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.92 + value32;
             p.rotation = Math.random() * 6.28;
             p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.2 + Math.random() * 0.49999999999999994);
+            p.lifeS = 0.2 + Math.random() * 0.49999999999999994;
             p.onUpdate = this._physicsHard;
         }
     }
@@ -16324,7 +16324,7 @@ class Fx extends Process {
             p.moveAng(a, rand);
             var value13: Float = Math.random() * 0.029999999999999916;
             p.frictX = p.frictY = 0.93 + value13;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             var delayS2: Float = cast(delayS, Float);
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -16348,7 +16348,7 @@ class Fx extends Process {
             var sinVal: Float = Math.sin(a);
             p.dy = sinVal * rand;
             p.frictX = p.frictY = 0.93;
-            p.set_lifeS(0.2 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.2 + Math.random() * 0.39999999999999997;
             var delayS3: Float = cast(delayS, Float);
             var pFps3: Int = p.fps;
             var pFps4: Float = p.fps;
@@ -16371,7 +16371,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 0.5 + random;
             p.dr = (0.06 + Math.random() * 0.09) * dir;
             p.frictX = p.frictY = 0.94;
-            p.set_lifeS(0.7 + Math.random() * 0.8);
+            p.lifeS = 0.7 + Math.random() * 0.8;
             p.data0 = 1 + Std.random(3);
             var delayS4: Float = cast(delayS, Float);
             var pFps5: Int = p.fps;
@@ -16389,7 +16389,7 @@ class Fx extends Process {
         p.scaleY = 0.5 + Math.random() * 0.09999999999999998;
         p.scaleXMul = 0.91;
         p.scaleYMul = 1.05;
-        p.set_lifeS(0.03);
+        p.lifeS = 0.03;
         var pT: h2d.Tile = p.t;
         pT.dx = -Std.int(0.5 * pT.width);
         pT.dy = -Std.int(0.93 * pT.height);
@@ -16417,7 +16417,7 @@ class Fx extends Process {
             p.dsX = 0.5 + Math.random() * 0.09999999999999998;
             p.dsFrict = 0.7 + Math.random() * 0.10000000000000009;
             p.scaleMul = 0.94 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
         n = 7 + Std.random(3);
         for (i in 0...n) {
@@ -16438,7 +16438,7 @@ class Fx extends Process {
             var value24: Float = Math.random() * 0.2;
             p.scaleX = p.scaleY = 0.3 + value24;
             p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         }
         n = 4 + Std.random(3);
         for (i in 0...n) {
@@ -16455,7 +16455,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = rand * randSign;
             p.rotation = Math.random() * 6.28;
             p.dr = 0.06 + Math.random() * 0.09;
-            p.set_lifeS(0.7 + Math.random() * 0.8);
+            p.lifeS = 0.7 + Math.random() * 0.8;
             p.data0 = 1 + Std.random(3);
             var physics: ((HParticle) -> Void) = (i % 3 == 0 ? this._physics : this._physicsHard);
             p.onUpdate = physics;
@@ -16476,7 +16476,7 @@ class Fx extends Process {
             var value44: Float = Math.random() * 0.30000000000000004;
             p.scaleX = p.scaleY = 0.7 + value44;
             p.scaleMul = 0.98 + Math.random() * 0.010000000000000009;
-            p.set_lifeS(0.4 + Math.random() * 0.5);
+            p.lifeS = 0.4 + Math.random() * 0.5;
         }
     }
 
@@ -16506,7 +16506,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = rand * randSign;
             p.dr = (0.06 + Math.random() * 0.04000000000000001) * (i % 2 == 0 ? -1 : 1);
             p.frictX = p.frictY = 0.94;
-            p.set_lifeS(0.6 + Math.random() * 0.9);
+            p.lifeS = 0.6 + Math.random() * 0.9;
         }
     }
 
@@ -16533,7 +16533,7 @@ class Fx extends Process {
             p.gy = Math.sin(a) * g;
             var value10: Float = Math.random() * 0.08000000000000007;
             p.frictX = p.frictY = 0.84 + value10;
-            p.set_lifeS(0.5 + Math.random());
+            p.lifeS = 0.5 + Math.random();
             var value11: Float = d * i / n + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -16552,7 +16552,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = rand * randSign;
             p.rotation = Math.random() * 6.28;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             var value24: Float = d * i / n + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
             var pFps3: Int = p.fps;
             var pFps4: Float = p.fps;
@@ -16585,7 +16585,7 @@ class Fx extends Process {
             p.dsY = (0.3 + Math.random() * 0.2) * (0.4 + 0.6 * ratio);
             p.dsFrict = 0.75 + Math.random() * 0.050000000000000044;
             p.scaleYMul = 0.97 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.5 + Math.random());
+            p.lifeS = 0.5 + Math.random();
             var value28: Float = d * i / n + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
             var pFps5: Int = p.fps;
             var pFps6: Float = p.fps;
@@ -16606,7 +16606,7 @@ class Fx extends Process {
             p.moveAng(ang, rand);
             var value34: Float = Math.random() * 0.15000000000000002;
             p.scaleX = p.scaleY = 0.25 + value34;
-            p.set_lifeS(0.25 + Math.random() * 0.15000000000000002);
+            p.lifeS = 0.25 + Math.random() * 0.15000000000000002;
             var value35: Float = d * i / n + Math.random() * 0.06 * (Std.random(2) * 2 - 1);
             var pFps7: Int = p.fps;
             var delayF: Float = value35 * p.fps;
@@ -16647,7 +16647,7 @@ class Fx extends Process {
         var p: HParticle = this.allocRadius(x, y, 30.0, 15053824, null);
         p.ds = 0.4;
         p.dsFrict = 0.85;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 25;
         var i: Int;
         for (i in 0...n) {
@@ -16665,7 +16665,7 @@ class Fx extends Process {
             p.scaleY = 2.0 + Math.random() * 2.0;
             p.dsY = 0.2 + Math.random() * 0.09999999999999998;
             p.dsFrict = 0.75 + Math.random() * 0.050000000000000044;
-            p.set_lifeS(0.06 + Math.random() * 0.06);
+            p.lifeS = 0.06 + Math.random() * 0.06;
         }
         if (Main.ME != null && Main.ME.options.noBlood == false) {
             n = 200;
@@ -16688,9 +16688,9 @@ class Fx extends Process {
                 p.rotation = Math.random() * 6.28;
                 p.dr = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
                 p.onUpdate = this._physicsFlatten;
-                p.set_lifeS(2.0 + Math.random());
+                p.lifeS = 2.0 + Math.random();
                 var value19: Float = 0.5 + 0.3 * i / n + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-                p.set_delayS(value19);
+                p.delayS = value19;
             }
         }
         n = 90;
@@ -16713,8 +16713,8 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.92 + (Math.random() * 0.019999999999999907);
             p.rotation = Math.random() * 6.28;
             p.dr = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
-            p.set_lifeS(15.0 + Math.random() * 5.0);
-            p.set_delayS(0.3);
+            p.lifeS = 15.0 + Math.random() * 5.0;
+            p.delayS = 0.3;
             p.onUpdate = this._khPartsPhysics;
         }
         n = 100;
@@ -16735,8 +16735,8 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.87 + (Math.random() * 0.06000000000000005);
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.01 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(8.0 + Math.random() * 7.0);
-            p.set_delayS(0.3);
+            p.lifeS = 8.0 + Math.random() * 7.0;
+            p.delayS = 0.3;
             p.onUpdate = this._physicsStops;
         }
         n = 20;
@@ -16758,8 +16758,8 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.92 + (Math.random() * 0.019999999999999907);
             p.rotation = Math.random() * 6.28;
             p.dr = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
-            p.set_lifeS(15.0 + Math.random() * 5.0);
-            p.set_delayS(0.3);
+            p.lifeS = 15.0 + Math.random() * 5.0;
+            p.delayS = 0.3;
             p.onUpdate = this._khPartsPhysics;
         }
     }
@@ -16791,7 +16791,7 @@ class Fx extends Process {
             p.dr = Math.random() * 0.003;
             p.ds = 0.3 + Math.random() * 0.10000000000000003;
             p.dsFrict = 0.6;
-            p.set_lifeS(0.25 + Math.random() * 0.5);
+            p.lifeS = 0.25 + Math.random() * 0.5;
         }
         n = 150;
         for (i in 0...n) {
@@ -16812,7 +16812,7 @@ class Fx extends Process {
             var value23: Float = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.88 + value23;
             p.gy = 0.45 + Math.random() * 0.10000000000000003;
-            p.set_lifeS(0.3 + Math.random() * 1.7);
+            p.lifeS = 0.3 + Math.random() * 1.7;
             p.onUpdate = this._physicsHard;
         }
     }
@@ -16823,7 +16823,7 @@ class Fx extends Process {
         p.colorize(c);
         p.scaleX = p.scaleY = 0.1875;
         p.setFadeS(0.4 + 0.6 * r, 0.0, 0.03);
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
     }
 
     public function khRaiseStones(e: Entity, x: Float, y: Float, dist: Float, c: Int): Void {
@@ -16857,7 +16857,7 @@ class Fx extends Process {
             p.dr = 0.02 + Math.random() * 0.13;
             p.scaleMul = 0.98 + Math.random() * 0.010000000000000009;
             p.rotation = Math.random() * 6.28;
-            p.set_lifeS(0.3 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.3 + Math.random() * 0.39999999999999997;
             p.onUpdate = this._raisedStone;
             var value13: Float = Math.random() * 0.5;
             var pFps: Int = p.fps;
@@ -16900,7 +16900,7 @@ class Fx extends Process {
             p.dr = 0.02 + Math.random() * 0.13;
             p.scaleMul = 0.98 + Math.random() * 0.010000000000000009;
             p.rotation = Math.random() * 6.28;
-            p.set_lifeS(0.8 + Math.random() * 0.7);
+            p.lifeS = 0.8 + Math.random() * 0.7;
             p.onUpdate = this._raisedStone;
             var value32: Float = Math.random() * 0.5;
             var pFps3: Int = p.fps;
@@ -16926,7 +16926,7 @@ class Fx extends Process {
             p.scaleMul = 0.98 + Math.random() * 0.010000000000000009;
             p.rotation = -1.57 + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
             p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
             var value44: Float = Math.random() * 0.5;
             var pFps5: Int = p.fps;
             var pFps6: Float = p.fps;
@@ -16950,7 +16950,7 @@ class Fx extends Process {
             p.dy = -1.0 - (2.0 + Math.random() * 5.0) * (1.0 - r);
             p.gy = -(0.1 + Math.random() * 0.1) * (1.0 - r);
             p.frictX = p.frictY = 0.8 + 0.15 * (1.0 - r);
-            p.set_lifeS(0.8 + Math.random() * 0.7);
+            p.lifeS = 0.8 + Math.random() * 0.7;
             var value49: Float = Math.random() * 0.5;
             var pFps7: Int = p.fps;
             var delayF: Float = value49 * p.fps;
@@ -16994,7 +16994,7 @@ class Fx extends Process {
             p.dr = 0.02 + Math.random() * 0.13;
             p.scaleMul = 0.96 + Math.random() * 0.030000000000000027;
             p.rotation = Math.random() * 6.28;
-            p.set_lifeS(0.8 + Math.random() * 0.7);
+            p.lifeS = 0.8 + Math.random() * 0.7;
             p.onUpdate = this._raisedStone;
             var value20: Float = Math.random() * 0.5;
             var pFps: Int = p.fps;
@@ -17034,7 +17034,7 @@ class Fx extends Process {
             p.gy = 0.2 + Math.random() * 0.2;
             var value39: Float = Math.random() * 0.09999999999999998;
             p.frictX = p.frictY = 0.8 + value39;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
             var value40: Float = Math.random() * 0.5;
             var pFps3: Int = p.fps;
             var pFps4: Float = p.fps;
@@ -17073,7 +17073,7 @@ class Fx extends Process {
             p.rotation = Math.atan2(p.dy, p.dx);
             p.scaleX = 0.6 + Math.random() * 1.4;
             p.scaleXMul = 0.92 + Math.random() * 0.029999999999999916;
-            p.set_lifeS(0.06 + Math.random() * 0.09);
+            p.lifeS = 0.06 + Math.random() * 0.09;
             p.onUpdate = this._spark;
         }
     }
@@ -17104,7 +17104,7 @@ class Fx extends Process {
             p.rotation = Math.atan2(p.dy, p.dx);
             p.scaleX = 0.6 + Math.random() * 1.4;
             p.scaleXMul = 0.92 + Math.random() * 0.029999999999999916;
-            p.set_lifeS(0.06 + Math.random() * 0.09);
+            p.lifeS = 0.06 + Math.random() * 0.09;
             p.onUpdate = this._spark;
         }
     }
@@ -17134,7 +17134,7 @@ class Fx extends Process {
             var value14: Float = Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.78 + value14;
             p.scaleMul = 1.02 + Math.random() * 0.010000000000000009;
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -17153,7 +17153,7 @@ class Fx extends Process {
             p.setFadeS(0.7, 0.0, 0.0);
             p.rotation = a + 1.57;
             p.scaleY = 1.5 + Math.random();
-            p.set_lifeS(0.03);
+            p.lifeS = 0.03;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -17173,7 +17173,7 @@ class Fx extends Process {
             p.setFadeS(0.7, 0.0, 0.0);
             p.rotation = a + 1.57;
             p.scaleY = 1.5 + Math.random();
-            p.set_lifeS(0.03);
+            p.lifeS = 0.03;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -17194,7 +17194,7 @@ class Fx extends Process {
             p.setFadeS(0.7, 0.0, 0.0);
             p.rotation = a + 1.57;
             p.scaleY = 1.5 + Math.random();
-            p.set_lifeS(0.03);
+            p.lifeS = 0.03;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -17207,7 +17207,7 @@ class Fx extends Process {
             p.setFadeS(0.7, 0.0, 0.0);
             p.rotation = a + 1.57;
             p.scaleY = 1.5 + Math.random();
-            p.set_lifeS(0.03);
+            p.lifeS = 0.03;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -17224,7 +17224,7 @@ class Fx extends Process {
             p.dx = e.dir * (1.0 + Math.random() * 2.0);
             var value25: Float = Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.94 + value25;
-            p.set_lifeS(0.06 + Math.random() * 0.04000000000000001);
+            p.lifeS = 0.06 + Math.random() * 0.04000000000000001;
         }
     }
 
@@ -17250,7 +17250,7 @@ class Fx extends Process {
             p.rotation = Math.atan2(p.dy, p.dx);
             var value12: Float = Math.random() * 0.10000000000000009;
             p.frictX = p.frictY = 0.7 + value12;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             var value13: Float = Math.random() * 0.1;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -17274,7 +17274,7 @@ class Fx extends Process {
         p.dy = -(3.0 + Math.random() * 2.0);
         p.gy = 0.02 + Math.random() * 0.009999999999999998;
         p.frictX = p.frictY = 0.75;
-        p.set_lifeS(0.5 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.5 + Math.random() * 0.09999999999999998;
         n = 10;
         for (i in 0...n) {
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -17302,7 +17302,7 @@ class Fx extends Process {
             p.dy = -(2.0 + Math.random() * 2.0);
             p.gy = -0.03 + Math.random() * 0.32999999999999996;
             p.frictX = p.frictY = 0.75;
-            p.set_lifeS(0.4 + Math.random() * 0.29999999999999993);
+            p.lifeS = 0.4 + Math.random() * 0.29999999999999993;
             var value33: Float = 0.1 * i / (n - 1);
             var pFps3: Int = p.fps;
             var pFps4: Float = p.fps;
@@ -17329,7 +17329,7 @@ class Fx extends Process {
             p.dsFrict = 0.6 + Math.random() * 0.020000000000000018;
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
         }
     }
 
@@ -17353,7 +17353,7 @@ class Fx extends Process {
         p.animXr = 0.0;
         p.animYr = 0.5;
         p.rotation = 1.57;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile2._fxSimpleLine[Std.random(assetsFxTile2._fxSimpleLine.length)], x + d * (1.0 - r), y);
         p.setFadeS((0.4 + Math.random() * 0.19999999999999996) * r, 0.0, 0.1);
@@ -17372,7 +17372,7 @@ class Fx extends Process {
         p.animXr = 0.0;
         p.animYr = 0.5;
         p.rotation = 1.57;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var i: Int = 0;
         while (i < 20) {
             i++;
@@ -17390,7 +17390,7 @@ class Fx extends Process {
             p.dy = 1.0 + Math.random();
             var value42: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.92 + value42;
-            p.set_lifeS(0.03 + Math.random() * 0.06);
+            p.lifeS = 0.03 + Math.random() * 0.06;
         }
     }
 
@@ -17398,7 +17398,7 @@ class Fx extends Process {
         var p: HParticle = this.allocRadius(x, y, radius, c, null);
         var a: Float;
         p.a = 0.2 * ratio * ratio;
-        p.set_lifeS(0.06);
+        p.lifeS = 0.06;
         var base: Float = this.ftime * 0.2;
         var n: Int = 15;
         for (i in 0...n) {
@@ -17411,7 +17411,7 @@ class Fx extends Process {
             p.scaleX = 1.5;
             p.scaleY = 0.5 + 1.5 * ratio;
             p.rotation = a - 1.57;
-            p.set_lifeS(Math.random() * 0.06);
+            p.lifeS = Math.random() * 0.06;
         }
     }
 
@@ -17434,12 +17434,12 @@ class Fx extends Process {
         var p: HParticle = fx.allocDisk(x, y, radius, color, null);
         var a: Float;
         p.a = 0.8;
-        p.set_lifeS(0.15);
+        p.lifeS = 0.15;
         p = this.allocRadius(x, y, radius - 10.0, color, null);
         p.a = 1.0;
         p.ds = 0.5;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 60;
         var c0: Int = color;
         var c1: Int = 6638006;
@@ -17451,7 +17451,7 @@ class Fx extends Process {
             var c0_2: Int = (irnd(0, 1) == 0 ? c0 : c1);
             p.colorize(c0_2);
             p.alphaFlicker = 0.5;
-            p.set_lifeS(rnd(1.5, 3.0));
+            p.lifeS = rnd(1.5, 3.0);
         }
         n = 40;
         for (i in 0...n) {
@@ -17468,7 +17468,7 @@ class Fx extends Process {
             p.dy = -Math.sin(ang) * rnd2;
             p.frictX = p.frictY = rnd(0.85, 0.92);
             p.gy = rnd(0.0, 0.5);
-            p.set_lifeS(rnd(1.5, 3.0));
+            p.lifeS = rnd(1.5, 3.0);
             p.onUpdate = fx._physicsHard;
         }
         n = 30;
@@ -17486,7 +17486,7 @@ class Fx extends Process {
                 p.scaleY = rnd(0.7, 1.0, true);
                 p.scaleMul = rnd(0.96, 0.99);
                 p.rotation = a + 1.57 + rnd(0.0, 0.3, true);
-                p.set_lifeS(rnd(2.0, 4.0));
+                p.lifeS = rnd(2.0, 4.0);
                 p.data0 = fx.secToFrames(0.3 + Math.random() * 1.2);
                 p.onUpdate = fx._delayedFall;
             }
@@ -17515,7 +17515,7 @@ class Fx extends Process {
             p.scaleY *= 0.5 + 0.1 * j;
             p.ds = 0.5 + Math.random() * 0.09999999999999998;
             p.dsFrict = 0.5;
-            p.set_lifeS(0.5 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.5 + Math.random() * 0.09999999999999998;
         }
         for (i in 0...n) {
             j = n - 1 - i;
@@ -17535,7 +17535,7 @@ class Fx extends Process {
             p.scaleY *= 0.5 + 0.1 * j;
             p.ds = 0.5 + Math.random() * 0.09999999999999998;
             p.dsFrict = 0.5;
-            p.set_lifeS(0.5 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.5 + Math.random() * 0.09999999999999998;
         }
         n = 20;
         for (i in 0...n) {
@@ -17555,7 +17555,7 @@ class Fx extends Process {
             var value25: Float = Math.random() * 0.06999999999999995;
             p.frictX = p.frictY = 0.88 + value25;
             p.gy = 0.45 + Math.random() * 0.10000000000000003;
-            p.set_lifeS(0.3 + Math.random() * 1.7);
+            p.lifeS = 0.3 + Math.random() * 1.7;
             p.data0 = Std.random(3);
             p.data2 = 1.0;
             p.onUpdate = this._physicsHard;
@@ -17592,7 +17592,7 @@ class Fx extends Process {
             p.scaleX = 1.2 + Math.random() * 0.10000000000000009;
             p.scaleY = 0.4 + Math.random() * 0.09999999999999998;
             p.scaleMul = 0.97 + Math.random() * 0.010000000000000009;
-            p.set_lifeS(0.3 + Math.random() * 0.10000000000000003);
+            p.lifeS = 0.3 + Math.random() * 0.10000000000000003;
         }
     }
 
@@ -17629,7 +17629,7 @@ class Fx extends Process {
             p.rotation = Math.atan2(p.dy, p.dx);
             var value10: Float = Math.random() * 0.10000000000000009;
             p.frictX = p.frictY = 0.7 + value10;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             var value11: Float = Math.random() * 0.1;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -17655,7 +17655,7 @@ class Fx extends Process {
         p.dy = -(3.0 + Math.random() * 2.0);
         p.gy = 0.01 + Math.random() * 0.01;
         p.frictX = p.frictY = 0.75;
-        p.set_lifeS(0.5 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.5 + Math.random() * 0.09999999999999998;
         n = 6 + Std.random(3);
         for (i in 0...n) {
             p = this.allocTopNormal(bigRockTile, x - 20.0 + 40 * i / (n - 1) + Math.random() * 6.0 * (Std.random(2) * 2 - 1), y + 15.0 + Math.random() * 4.0);
@@ -17682,7 +17682,7 @@ class Fx extends Process {
             p.dy = -(2.0 + Math.random() * 2.0);
             p.gy = -0.01 + Math.random() * 0.03;
             p.frictX = p.frictY = 0.75;
-            p.set_lifeS(0.4 + Math.random() * 0.29999999999999993);
+            p.lifeS = 0.4 + Math.random() * 0.29999999999999993;
             var value29: Float = 0.1 * i / (n - 1);
             var pFps3: Int = p.fps;
             var pFps4: Float = p.fps;
@@ -17706,7 +17706,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 0.5 + value38;
             p.dr = (0.06 + Math.random() * 0.09) * dir;
             p.frictX = p.frictY = 0.94;
-            p.set_lifeS(0.7 + Math.random() * 0.8);
+            p.lifeS = 0.7 + Math.random() * 0.8;
             p.data0 = 1 + Std.random(3);
             p.onUpdate = this._physics;
         }
@@ -17727,7 +17727,7 @@ class Fx extends Process {
                 p.colorAnimS(c0, c1, 0.3 + Math.random() * 0.2);
                 p.setFadeS(0.2 + 0.4 * z * (1.0 - i * 0.15), 0.0, 0.2);
                 p.scaleX = p.scaleY = 1.0 + 0.8 * z;
-                p.set_lifeS(0.3);
+                p.lifeS = 0.3;
                 p.userData = e;
                 p.onUpdate = this._trackEntity;
             }
@@ -17755,9 +17755,9 @@ class Fx extends Process {
             p.moveAng(a, ((12.0 + Math.random() * 8.0) * (0.2 + 0.8 * i / n)));
             p.scaleMul = 0.96 + Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.93 + (Math.random() * 0.029999999999999916);
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             var value: Float = (i <= 10 ? 0.0 : t * i / n + Math.random() * 0.1 * (Std.random(2) * 2 - 1));
-            p.set_delayS(value);
+            p.delayS = value;
         }
         n = 50;
         for (i in 0...n) {
@@ -17773,9 +17773,9 @@ class Fx extends Process {
             p.scaleX = p.scaleY = (1 + Std.random(2));
             p.moveAng(a, (0.5 + Math.random() * 5.5));
             p.frictX = p.frictY = 0.93;
-            p.set_lifeS(0.2 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.2 + Math.random() * 0.39999999999999997;
             var value2: Float = t - Math.random() * 0.2;
-            p.set_delayS(value2);
+            p.delayS = value2;
         }
         n = 2;
         for (i in 0...n) {
@@ -17792,7 +17792,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 0.5 + Math.random();
             p.dr = (0.06 + Math.random() * 0.09) * dir;
             p.frictX = p.frictY = 0.94;
-            p.set_lifeS(0.7 + Math.random() * 0.8);
+            p.lifeS = 0.7 + Math.random() * 0.8;
             p.data0 = 1 + Std.random(3);
             p.onUpdate = this._physics;
         }
@@ -17806,7 +17806,7 @@ class Fx extends Process {
         p.ds = 0.2;
         p.dsFrict = 0.6;
         p.scaleX = p.scaleY = 0.01;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], x, y);
         p.rotation = 1.57;
@@ -17815,7 +17815,7 @@ class Fx extends Process {
         p.scaleY = 1.4;
         p.scaleYMul = 0.95;
         p.scaleXMul = 1.02;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var n: Int = 12;
         for (i in 0...n) {
             a = 6.28 * (i / n);
@@ -17827,7 +17827,7 @@ class Fx extends Process {
             p.moveAng(a, (i % 2 == 0 ? 5.0 : 4.0));
             p.rotation = a;
             p.frictX = p.frictY = 0.8;
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
         }
     }
 
@@ -17848,7 +17848,7 @@ class Fx extends Process {
             p.alphaFlicker = 0.5;
             var pA: Float = p.a;
             p.fadeOutSpeed = p.a * 0.33;
-            p.set_lifeS(Math.random() * 0.2);
+            p.lifeS = Math.random() * 0.2;
             var value9: Float = durationS * i / n + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             var pFps: Int = p.fps;
             var delayF: Float = value9 * p.fps;
@@ -17879,7 +17879,7 @@ class Fx extends Process {
             p.scaleMul = 0.92 + Math.random() * 0.039999999999999925;
             var value13: Float = Math.random() * 0.029999999999999916;
             p.frictX = p.frictY = 0.93 + value13;
-            p.set_lifeS(0.4 + Math.random() * 1.1);
+            p.lifeS = 0.4 + Math.random() * 1.1;
             var value14: Float = 0.3 * i / n + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -17899,7 +17899,7 @@ class Fx extends Process {
             p.dx = (2.0 + Math.random() * 4.0) * (Std.random(2) * 2 - 1);
             p.dy = -(Math.random() * 0.7);
             p.frictX = p.frictY = 0.93;
-            p.set_lifeS(0.2 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.2 + Math.random() * 0.39999999999999997;
         }
         n = 50;
         for (i in 0...n) {
@@ -17916,7 +17916,7 @@ class Fx extends Process {
             p.dy = -(0.5 + Math.random() * 7.5);
             p.gy = 0.1 + Math.random() * 0.1;
             p.frictX = p.frictY = 0.94;
-            p.set_lifeS(1.5 + Math.random());
+            p.lifeS = 1.5 + Math.random();
             p.data0 = 1 + Std.random(3);
             p.onUpdate = this._physics;
         }
@@ -17933,7 +17933,7 @@ class Fx extends Process {
         p.ds = 0.04;
         p.dsFrict = 0.93;
         p.frictX = p.frictY = 0.7;
-        p.set_lifeS(0.7);
+        p.lifeS = 0.7;
         p.userData = bmp;
         p.onUpdate = this._linkBmp;
         p.onKill = bmp.remove;
@@ -17949,7 +17949,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.85 + value33;
             p.gy = Math.random() * 0.2;
             p.alphaFlicker = 0.4;
-            p.set_lifeS(0.7 + Math.random() * 0.5);
+            p.lifeS = 0.7 + Math.random() * 0.5;
         }
     }
 
@@ -17986,7 +17986,7 @@ class Fx extends Process {
             p.dx = Math.cos(a) * value9;
             p.dy = Math.sin(a) * value9;
             p.frictX = p.frictY = rnd(0.9, 0.94);
-            p.set_lifeS(rnd(0.2, 0.4));
+            p.lifeS = rnd(0.2, 0.4);
         }
         var i: Int = 0;
         while (i < 7) {
@@ -18000,7 +18000,7 @@ class Fx extends Process {
             var sinVal: Float = Math.sin(a);
             p.dy = sinVal * rnd2;
             p.frictX = p.frictY = 0.93;
-            p.set_lifeS(rnd(0.5, 1.0));
+            p.lifeS = rnd(0.5, 1.0);
         }
         i = 0;
         while (i < 8) {
@@ -18015,7 +18015,7 @@ class Fx extends Process {
             p.gy = rnd(0.02, 0.3);
             var rnd3: Float = rnd(0.3, 1.2);
             p.delayF = rnd3 * p.fps;
-            p.set_lifeS(rnd(0.2, 0.5));
+            p.lifeS = rnd(0.2, 0.5);
         }
         n = 12;
         for (i in 0...9) {
@@ -18026,7 +18026,7 @@ class Fx extends Process {
             p.frictX = p.frictY = rnd(0.9, 0.96);
             p.dy = -rnd(1.0, 7.0);
             p.gy = rnd(0.4, 0.6);
-            p.set_lifeS(rnd(0.8, 2.0));
+            p.lifeS = rnd(0.8, 2.0);
             p.onUpdate = fx._physicsStops;
         }
     }
@@ -18038,7 +18038,7 @@ class Fx extends Process {
         p.colorize(col);
         var tWidth: Int = p.t.width;
         p.scaleX = p.scaleY = radius * 2.0 / tWidth;
-        p.set_lifeS(0.03);
+        p.lifeS = 0.03;
         return p;
     }
 
@@ -18055,7 +18055,7 @@ class Fx extends Process {
         var p: HParticle = top(fxLargeHalo, x, y);
         p.colorize(col);
         p.scaleX = p.scaleY = radiusPx * 2.0 / (radiusPx > 128.0 ? 240 : 128);
-        p.set_lifeS(0.03);
+        p.lifeS = 0.03;
         return p;
     }
 
@@ -18066,12 +18066,12 @@ class Fx extends Process {
         p.scaleY += (cast(contracting, Bool) ? 0.45 : -0.4);
         p.ds = 0.1 * (cast(contracting, Bool) ? -1 : 1);
         p.dsFrict = 0.8;
-        p.set_lifeS(0.03);
+        p.lifeS = 0.03;
         p = this.allocRadius(x, y, cradius * 24.0, col, false);
         p.a = 0.85 + Math.random() * 0.15000000000000002;
         var delayF: Float = 0.05 * p.fps;
         p.delayF = delayF;
-        p.set_lifeS(0.03);
+        p.lifeS = 0.03;
     }
 
     public function radiusFlask(x: Float, y: Float, col: Int): Void {
@@ -18080,7 +18080,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 0.0;
         p.ds = 0.15;
         p.dsFrict = 0.8;
-        p.set_lifeS(0.03);
+        p.lifeS = 0.03;
     }
 
     public function radiusATSwitch(x: Float, y: Float, col: Int): Void {
@@ -18089,7 +18089,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 0.45;
         p.ds = 0.1;
         p.dsFrict = 0.9;
-        p.set_lifeS(0.5);
+        p.lifeS = 0.5;
     }
 
     public function knockDoor(x: Float, y: Float, dir: Int): Void {
@@ -18109,7 +18109,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.83 + value2;
             p.scaleXMul = 0.94 + Math.random() * 0.020000000000000018;
             p.rotation = a;
-            p.set_lifeS(0.2 + Math.random() * 0.3);
+            p.lifeS = 0.2 + Math.random() * 0.3;
         }
     }
 
@@ -18124,7 +18124,7 @@ class Fx extends Process {
             onTop = false;
         }
         var p: HParticle = this.allocRadius(e.getFootX(), e.getCenterY(), cRadius * (1.0 + (1.0 - ratio) * 0.1) * 24.0, c, onTop);
-        p.set_lifeS(0.03);
+        p.lifeS = 0.03;
         p.setFadeS(0.1 + 0.3 * ratio, 0.0, 0.03);
         if (ratio < 1.0) {
             var onTop: Null<Bool> = true;
@@ -18132,16 +18132,16 @@ class Fx extends Process {
                 onTop = false;
             }
             p = this.allocRadius(e.getFootX(), e.getCenterY(), cRadius * (1.0 + (1.0 - ratio)) * 24.0, c, onTop);
-            p.set_lifeS(0.03);
+            p.lifeS = 0.03;
             p.setFadeS(0.05 + 0.5 * ratio, 0.0, 0.06);
         }
     }
 
     public function _mobDeathBlack(p: HParticle): Void {
-        if (p.get_curLifeRatio() >= 0.1) {
+        if (p.curLifeRatio >= 0.1) {
             p.frictX = p.frictY = 0.9;
         }
-        if (p.get_curLifeRatio() >= 0.25) {
+        if (p.curLifeRatio >= 0.25) {
             p.scaleMul = 0.93 + Math.random() * 0.029999999999999916;
         }
     }
@@ -18251,7 +18251,7 @@ class Fx extends Process {
             p.dr = rnd(0.0, 0.1, true);
             p.frictX = p.frictY = rnd(0.7, 0.8);
             p.scaleMul = rnd(0.94, 0.97);
-            p.set_lifeS(rnd(0.5, 1.0));
+            p.lifeS = rnd(0.5, 1.0);
             p.onUpdate = fx._mobDeathFlesh;
         }
         ox = mob.getFootX();
@@ -18279,7 +18279,7 @@ class Fx extends Process {
             p.gy = rnd(0.05, 0.2);
             p.frictX = p.frictY = rnd(0.9, 0.95);
             p.scaleMul = rnd(0.96, 0.99);
-            p.set_lifeS(rnd(0.4, 0.7));
+            p.lifeS = rnd(0.4, 0.7);
         }
         if (Main.ME != null && Main.ME.options.noBlood == false) {
             var i: Int = 0;
@@ -18293,7 +18293,7 @@ class Fx extends Process {
                 p.frictX = p.frictY = 0.95;
                 p.gy = 0.4;
                 p.scaleMul = rnd(0.94, 0.99);
-                p.set_lifeS(rnd(3.5, 5.0));
+                p.lifeS = rnd(3.5, 5.0);
                 var rnd4: Float = rnd(0.0, 0.03);
                 var pFps: Int = p.fps;
                 var pFps2: Float = p.fps;
@@ -18315,7 +18315,7 @@ class Fx extends Process {
             p.dx = -(Math.cos(ang) : Float) * rnd5;
             p.dy = -(Math.sin(ang) : Float) * rnd5;
             p.scaleMul = rnd(0.9, 0.95);
-            p.set_lifeS(rnd(1.5, 2.0));
+            p.lifeS = rnd(1.5, 2.0);
             p.frictX = p.frictY = rnd(0.8, 0.9);
         }
         var i2: Int = 0;
@@ -18330,7 +18330,7 @@ class Fx extends Process {
             p.dx = (Math.cos(a) : Float) * rnd6;
             p.dy = (Math.sin(a) : Float) * rnd6;
             p.scaleMul = rnd(0.7, 0.9);
-            p.set_lifeS(rnd(0.5, 0.9));
+            p.lifeS = rnd(0.5, 0.9);
             p.frictX = p.frictY = rnd(0.6, 0.8);
         }
     }
@@ -18362,7 +18362,7 @@ class Fx extends Process {
             p.dx = -Math.cos(ang) * rnd2;
             p.dy = -Math.sin(ang) * rnd2;
             p.scaleMul = rnd(0.9, 0.95);
-            p.set_lifeS(rnd(1.5, 2.0));
+            p.lifeS = rnd(1.5, 2.0);
             p.frictX = p.frictY = rnd(0.8, 0.9);
         }
         p = fx.allocBg(fxLineWhite, mob.getFootX() + rnd(0.0, 30.0, true), mob.getCenterY() + rnd(-25.0, 10.0));
@@ -18374,7 +18374,7 @@ class Fx extends Process {
         p.dx = Math.cos(a) * rnd3;
         p.dy = Math.sin(a) * rnd3;
         p.scaleMul = rnd(0.7, 0.9);
-        p.set_lifeS(rnd(0.5, 0.9));
+        p.lifeS = rnd(0.5, 0.9);
         p.frictX = p.frictY = rnd(0.6, 0.8);
         p = fx.allocBg(fxLineWhite, mob.getFootX() + rnd(0.0, 30.0, true), mob.getCenterY() + rnd(-25.0, 10.0));
         p.colorize(7733297);
@@ -18385,7 +18385,7 @@ class Fx extends Process {
         p.dx = Math.cos(a) * rnd4;
         p.dy = Math.sin(a) * rnd4;
         p.scaleMul = rnd(0.7, 0.9);
-        p.set_lifeS(rnd(0.5, 0.9));
+        p.lifeS = rnd(0.5, 0.9);
         p.frictX = p.frictY = rnd(0.6, 0.8);
     }
 
@@ -18409,7 +18409,7 @@ class Fx extends Process {
                 p.frictX = p.frictY = 0.95;
                 p.gy = 0.4;
                 p.scaleMul = rnd(0.94, 0.99);
-                p.set_lifeS(rnd(1.0, 3.0));
+                p.lifeS = rnd(1.0, 3.0);
                 var rnd2: Float = rnd(0.0, 0.03);
                 var pFps: Int = p.fps;
                 var delayF: Float = rnd2 * p.fps;
@@ -18456,7 +18456,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.5;
             p.gx = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             p.gy = -0.1 + Math.random() * 0.12000000000000001;
-            p.set_lifeS(2.0 + Math.random());
+            p.lifeS = 2.0 + Math.random();
             var value15: Float = Math.random() * 0.03;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -18486,7 +18486,7 @@ class Fx extends Process {
                 p.dr = (0.1 + Math.random() * 0.1) * (Std.random(2) * 2 - 1);
                 p.gy = 0.4;
                 p.scaleMul = 0.94 + Math.random() * 0.050000000000000044;
-                p.set_lifeS(3.5 + Math.random() * 1.5);
+                p.lifeS = 3.5 + Math.random() * 1.5;
                 var value32: Float = Math.random() * 0.03;
                 var pFps3: Int = p.fps;
                 var pFps4: Float = p.fps;
@@ -18517,7 +18517,7 @@ class Fx extends Process {
             var sinVal: Float = Math.sin(ang);
             p.dy = -sinVal * rand;
             p.scaleMul = 0.9 + Math.random() * 0.04999999999999993;
-            p.set_lifeS(1.5 + Math.random() * 0.5);
+            p.lifeS = 1.5 + Math.random() * 0.5;
             var value51: Float = Math.random() * 0.09999999999999998;
             p.frictX = p.frictY = 0.8 + value51;
         }
@@ -18541,7 +18541,7 @@ class Fx extends Process {
             var sinVal: Float = Math.sin(a);
             p.dy = sinVal * rand;
             p.scaleMul = 0.7 + Math.random() * 0.20000000000000007;
-            p.set_lifeS(0.5 + Math.random() * 0.4);
+            p.lifeS = 0.5 + Math.random() * 0.4;
             var value65: Float = Math.random() * 0.20000000000000007;
             p.frictX = p.frictY = 0.6 + value65;
         }
@@ -18565,7 +18565,7 @@ class Fx extends Process {
             var value11: Float = Math.random() * 0.029999999999999916;
             p.frictX = p.frictY = 0.92 + value11;
             p.scaleMul = 0.97 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.8 + Math.random() * 1.2);
+            p.lifeS = 0.8 + Math.random() * 1.2;
             var value12: Float = Math.random() * 0.3;
             var pFps: Int = p.fps;
             var delayF: Float = value12 * p.fps;
@@ -18601,7 +18601,7 @@ class Fx extends Process {
             var value15: Float = Math.random() * 0.1499999999999999;
             p.frictX = p.frictY = 0.8 + value15;
             p.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
             p.onUpdate = this._physicsFlatten;
         }
         if (Main.ME != null && Main.ME.options.noBlood == false) {
@@ -18619,7 +18619,7 @@ class Fx extends Process {
                 p.frictX = p.frictY = 0.95;
                 p.gy = 0.4;
                 p.scaleMul = 0.94 + Math.random() * 0.050000000000000044;
-                p.set_lifeS(3.5 + Math.random() * 1.5);
+                p.lifeS = 3.5 + Math.random() * 1.5;
                 var value16: Float = Math.random() * 0.03;
                 var pFps: Int = p.fps;
                 var pFps2: Float = p.fps;
@@ -18648,7 +18648,7 @@ class Fx extends Process {
             var sinVal: Float = Math.sin(ang);
             p.dy = -sinVal * rand;
             p.scaleMul = 0.9 + Math.random() * 0.04999999999999993;
-            p.set_lifeS(1.5 + Math.random() * 0.5);
+            p.lifeS = 1.5 + Math.random() * 0.5;
             var value33: Float = Math.random() * 0.09999999999999998;
             p.frictX = p.frictY = 0.8 + value33;
         }
@@ -18672,7 +18672,7 @@ class Fx extends Process {
             var sinVal: Float = Math.sin(a);
             p.dy = sinVal * rand;
             p.scaleMul = 0.7 + Math.random() * 0.20000000000000007;
-            p.set_lifeS(0.5 + Math.random() * 0.4);
+            p.lifeS = 0.5 + Math.random() * 0.4;
             var value47: Float = Math.random() * 0.20000000000000007;
             p.frictX = p.frictY = 0.6 + value47;
         }
@@ -18680,7 +18680,7 @@ class Fx extends Process {
 
     public function _heroCorpseConsume(p: HParticle): Void {
         var n: Int = (Main.ME != null && Main.ME.options.noBlood == false ? 16711680 : 16221445);
-        var curLifeRatio: Float = p.get_curLifeRatio();
+        var curLifeRatio: Float = p.curLifeRatio;
         var red: Float = (cast(16766464, UInt)) >>> 16;
         var mixedRed: Float = red + ((cast(n, UInt) >>> 16) - red) * curLifeRatio;
         var green: Float = (cast(16766464, UInt)) >>> 8 & 255;
@@ -18705,7 +18705,7 @@ class Fx extends Process {
         p.gx = dir * (0.1 + value7);
         p.gy = 0.1 + Math.random() * 0.1;
         p.frictX = p.frictY = 0.85;
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         p.onUpdate = this._heroCorpseConsume;
     }
 
@@ -18714,13 +18714,13 @@ class Fx extends Process {
         p.setFadeS(0.6, 0.0, 0.06);
         p.ds = 0.1;
         p.dsFrict = 0.7;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
     }
 
     public function pointerArea(x: Float, y: Float, r: Float, c: Int): Void {
         var p: HParticle = this.allocRadius(x, y, r, c, true);
         p.a = 0.1;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var a: Float = this.ftime * 0.08;
         var off: Float = 0.0;
         var i: Int = 0;
@@ -18742,7 +18742,7 @@ class Fx extends Process {
             p.dy = sinVal * random;
             var value14: Float = Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.94 + value14;
-            p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
         }
     }
 
@@ -18750,7 +18750,7 @@ class Fx extends Process {
         var p: HParticle = this.allocRadius(x, y, radius, cast(c, Int), null);
         var a: Float;
         p.a = 0.2 * int * int;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var base: Float = Math.random() * 6.28;
         var n: Int = 15;
         for (i in 0...n) {
@@ -18763,7 +18763,7 @@ class Fx extends Process {
             p.setFadeS((0.4 + Math.random() * 0.09999999999999998) * int, 0.0, 0.06);
             p.scaleX = (0.8 + Math.random() * 0.3999999999999999) * int;
             p.rotation = a + 1.57 + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.03 + Math.random() * 0.03);
+            p.lifeS = 0.03 + Math.random() * 0.03;
         }
     }
 
@@ -18781,7 +18781,7 @@ class Fx extends Process {
             p.setFadeS((0.4 + Math.random() * 0.09999999999999998) * t, 0.0, 0.06);
             p.scaleX = (0.8 + Math.random() * 0.3999999999999999) * t;
             p.rotation = -a + Math.PI / 2.0;
-            p.set_lifeS(0.03 + Math.random() * 0.03);
+            p.lifeS = 0.03 + Math.random() * 0.03;
         }
     }
 
@@ -18789,12 +18789,12 @@ class Fx extends Process {
         var p: HParticle = this.allocRadius(x, y, radius, cast(c, Int), null);
         p.setFadeS(0.15, durationS * 0.1, durationS * 0.9);
         p.a = 0.2;
-        p.set_lifeS(durationS * 0.1);
+        p.lifeS = durationS * 0.1;
         p = this.allocRadius(x, y, radius, cast(c, Int), null);
         p.setFadeS(0.3, durationS * 0.9, durationS * 0.1);
         p.a = 0.2;
         p.scaleMul = 0.94;
-        p.set_lifeS(durationS * 0.9);
+        p.lifeS = durationS * 0.9;
     }
 
     public function warnCircle(x: Float, y: Float, radius: Float, durationS: Float, c: Null<Int> = 16762368): Void {
@@ -18802,7 +18802,7 @@ class Fx extends Process {
         p.setFadeS(0.3, 0.1, 0.1);
         var a: Float;
         p.a = 0.2;
-        p.set_lifeS(durationS);
+        p.lifeS = durationS;
         var base: Float = Math.random() * 6.28;
         var n: Int = 30;
         for (i in 0...n) {
@@ -18819,7 +18819,7 @@ class Fx extends Process {
             var pFps: Int = p.fps;
             var delayF: Float = value10 * p.fps;
             p.delayF = delayF;
-            p.set_lifeS(durationS * 0.3);
+            p.lifeS = durationS * 0.3;
         }
     }
 
@@ -18829,11 +18829,11 @@ class Fx extends Process {
         if (isSweet) {
             p = this.allocRadius(x, y, 8.0, c, null);
             p.setFadeS(0.6, 0.0, 0.0);
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile._fxDotLarge[Std.random(assetsFxTile._fxDotLarge.length)], x, y);
             p.colorize(c);
-            p.set_lifeS(0.03);
+            p.lifeS = 0.03;
             i = 0;
             while (i < 5) {
                 i++;
@@ -18845,7 +18845,7 @@ class Fx extends Process {
                 var rand: Float = 0.3 + Math.random() * 0.39999999999999997;
                 var randSign: Float = Std.random(2) * 2 - 1;
                 p.scaleX = p.scaleY = rand * randSign;
-                p.set_lifeS(0.0);
+                p.lifeS = 0.0;
             }
         }
         var n: Int = 20;
@@ -18855,7 +18855,7 @@ class Fx extends Process {
             p = this.allocTop(assetsFxTile3._fxDotLarge[Std.random(assetsFxTile3._fxDotLarge.length)], x - 10.0 + 20 * i / (n - 1) + Std.random(3) * (Std.random(2) * 2 - 1), y + Std.random(2) * (Std.random(2) * 2 - 1));
             p.setFadeS(0.6 + Math.random() * 0.20000000000000007, 0.0, 0.0);
             p.colorize(c);
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
         }
     }
 
@@ -18865,7 +18865,7 @@ class Fx extends Process {
         if (int >= 0.5) {
             p = this.allocRadius(x, y, 4.0 + (radius - 4.0) * (1.0 - (int - 0.5) / 0.5), cast(c, Int), true);
             p.a = 0.1 + 0.5 * (int - 0.5) / 0.5;
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
         }
         var base: Float = this.ftime * 0.2;
         var n: Int = 3;
@@ -18894,7 +18894,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = rand * int;
             p.rotation = a + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             p.dr = (0.03 + Math.random() * 0.07) * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.03 + Math.random() * 0.03);
+            p.lifeS = 0.03 + Math.random() * 0.03;
         }
     }
 
@@ -18920,7 +18920,7 @@ class Fx extends Process {
             p.scaleX = 0.8 + Math.random() * 0.7;
             p.scaleY = 1.0 + Math.random();
             p.rotation = a + 1.57 + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
         n = 15;
         for (i in 0...n) {
@@ -18933,17 +18933,17 @@ class Fx extends Process {
             p.scaleX = 0.8 + Math.random() * 0.7;
             p.scaleY = 1.0 + Math.random();
             p.rotation = a + 1.57 + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
     }
 
     public function pokeCharge(x: Float, y: Float, radius: Float, int: Float, startCol: Int, endCol: Int): Void {
         var p: HParticle = this.allocRadius(x, y, radius + (1.0 - int) * 20.0, startCol, null);
         p.a = 0.7 * int;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p = this.allocRadius(x, y, radius, endCol, null);
         p.a = int * int;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
     }
 
     public function chargeArea(a: tool.Area, f: Float, c: Null<Int> = 16762368): Void {
@@ -19005,7 +19005,7 @@ class Fx extends Process {
         p.colorize(c2);
         var value19: Float = a.widPx / 24.0 * 24.0 * 0.5 * 2.0 / p.t.width;
         p.scaleX = p.scaleY = value19 - (1.0 - f) * 0.1;
-        p.set_lifeS(d);
+        p.lifeS = d;
         p.fadeOutSpeed = 0.15;
         p.a = 0.1 + 0.5 * f;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -19033,7 +19033,7 @@ class Fx extends Process {
         p.colorize(c2);
         var value28: Float = a.widPx / 24.0 * 24.0 * 0.5 * 2.0 / (p.t.width - 14);
         p.scaleX = p.scaleY = value28 + (1.0 - f) * 0.7;
-        p.set_lifeS(d * 2.0);
+        p.lifeS = d * 2.0;
         p.fadeOutSpeed = 0.15;
         p.a = 0.1 + 0.5 * f;
     }
@@ -19046,7 +19046,7 @@ class Fx extends Process {
         var n: Int = cast(c, Int);
         p.colorize(n);
         p.setFadeS(targetAlpha, fadeIn, fadeOut);
-        p.set_lifeS(fadeIn + fadeOut);
+        p.lifeS = fadeIn + fadeOut;
     }
 
     public function debugArea(a: tool.Area, c: Null<Int> = 16711935): Void {
@@ -19083,7 +19083,7 @@ class Fx extends Process {
         var n: Int = cast(c, Int);
         p.colorize(n);
         p.setFadeS(1.0, 0.0, 0.1);
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
     }
 
     public function debugShockWaveHit(x: Float, y: Float, halfWidth: Float, halfHeight: Float, c: Null<Int> = 16711935): Void {
@@ -19094,7 +19094,7 @@ class Fx extends Process {
         var n: Int = cast(c, Int);
         p.colorize(n);
         p.setFadeS(1.0, 0.0, 0.1);
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
     }
 
     public function linePreview(x: Float, y: Float, ang: Float, len: Float, durationS: Float, col: Int, delayS: Null<Float> = 0.0, keepParticlesAlive: Bool = true): Void {
@@ -19109,7 +19109,7 @@ class Fx extends Process {
         p.setFadeS(1.0, durationS * 0.3, durationS * 0.3);
         p.scaleX = len / p.t.width;
         p.rotation = ang;
-        p.set_lifeS(durationS * 0.7);
+        p.lifeS = durationS * 0.7;
         var delayF: Float = cast(delayS, Float) * p.fps;
         p.delayF = delayF;
         var dot: Int = 20;
@@ -19137,7 +19137,7 @@ class Fx extends Process {
             p.a = 0.4 + 0.6 * (1.0 - i / n);
             p.scaleX = dot / p.t.width;
             p.rotation = ang;
-            p.set_lifeS(durationS);
+            p.lifeS = durationS;
             var spd: Float = 9.0 * Math.sqrt((p.x - x) * (p.x - x) + (p.y - y) * (p.y - y)) / this.secToFrames(durationS);
             var dy: Float = y - p.y;
             var ang: Float = Math.atan2(dy, x - p.x);
@@ -19162,7 +19162,7 @@ class Fx extends Process {
         p.setFadeS(1.0, durationS * 0.5, durationS * 0.2);
         p.scaleX = len / p.t.width;
         p.rotation = ang;
-        p.set_lifeS(durationS);
+        p.lifeS = durationS;
     }
 
     public function linePreviewFaded(x: Float, y: Float, ang: Float, len: Float, durationS: Float, col: Int, delayS: Null<Float> = 0.0): Void {
@@ -19178,7 +19178,7 @@ class Fx extends Process {
         p.scaleX = len / p.t.width;
         p.scaleXMul = 0.98;
         p.rotation = ang;
-        p.set_lifeS(durationS * 0.5);
+        p.lifeS = durationS * 0.5;
         var delayF: Float = cast(delayS, Float) * p.fps;
         p.delayF = delayF;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -19193,7 +19193,7 @@ class Fx extends Process {
         p.scaleX = 0.5 * len / p.t.width;
         p.scaleXMul = 1.04;
         p.rotation = ang;
-        p.set_lifeS(durationS * 0.5);
+        p.lifeS = durationS * 0.5;
         var delayF2: Float = cast(delayS, Float) * p.fps;
         p.delayF = delayF2;
     }
@@ -19210,7 +19210,7 @@ class Fx extends Process {
         p.setFadeS(0.1 + Math.random() * 0.1, 0.06, 0.1);
         p.scaleX = len / p.t.width;
         p.rotation = ang;
-        p.set_lifeS(0.06 + Math.random() * 0.04000000000000001);
+        p.lifeS = 0.06 + Math.random() * 0.04000000000000001;
         var n: Int = 3;
         var i: Int = 0;
         while (i < n) {
@@ -19235,7 +19235,7 @@ class Fx extends Process {
             p.dy = sinVal * rand;
             p.scaleY = (0.2 + Math.random() * 0.2) * (Std.random(2) * 2 - 1);
             p.rotation = ang;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             p.onUpdate = this._lightningFlicker;
         }
     }
@@ -19262,7 +19262,7 @@ class Fx extends Process {
             p.gy = 0.06 + Math.random() * 0.14;
             var value13: Float = Math.random() * 0.039999999999999925;
             p.frictX = p.frictY = 0.92 + value13;
-            p.set_lifeS(0.1 + Math.random() * 0.5);
+            p.lifeS = 0.1 + Math.random() * 0.5;
             p.onUpdate = this._lightningFlicker;
         }
         n = 1;
@@ -19281,7 +19281,7 @@ class Fx extends Process {
             p.scaleX = (0.2 + Math.random() * 0.2) * (Std.random(2) * 2 - 1);
             p.scaleY = (0.3 + Math.random() * 0.3) * (Std.random(2) * 2 - 1);
             p.rotation = ang + 1.57;
-            p.set_lifeS(0.06 + Math.random() * 0.04000000000000001);
+            p.lifeS = 0.06 + Math.random() * 0.04000000000000001;
             p.onUpdate = this._lightningFlicker;
         }
     }
@@ -19314,7 +19314,7 @@ class Fx extends Process {
             p.dx = cosVal2 * value13;
             var sinVal2: Float = Math.sin(ang);
             p.dy = sinVal2 * value13;
-            p.set_lifeS(0.06);
+            p.lifeS = 0.06;
             p.fadeOutSpeed = 0.2;
         }
     }
@@ -19352,7 +19352,7 @@ class Fx extends Process {
             var sinVal2: Float = Math.sin(ang);
             p.dy = sinVal2 * value17;
             p.rotation = a;
-            p.set_lifeS(0.06);
+            p.lifeS = 0.06;
             p.fadeOutSpeed = 0.2;
             p.userData = b;
             p.onUpdate = this._trackEntity;
@@ -19376,7 +19376,7 @@ class Fx extends Process {
             p.colorize(c);
             p.scaleX = 0.75 + Math.random() * 0.5;
             p.rotation = a;
-            p.set_lifeS(0.05 + Math.random() * 0.05);
+            p.lifeS = 0.05 + Math.random() * 0.05;
         }
     }
 
@@ -19390,10 +19390,10 @@ class Fx extends Process {
             var d: Float = r * 0.7;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var fxLightning: tool.FxTileCache.FxTile = assetsFxTile._fxLightning[Std.random(assetsFxTile._fxLightning.length)];
-            var shootX: Float = e.get_shootX();
+            var shootX: Float = e.shootX;
             var cosVal: Float = Math.cos(a);
             var x: Float = shootX + cosVal * d;
-            var shootY: Float = e.get_shootY();
+            var shootY: Float = e.shootY;
             var sinVal: Float = Math.sin(a);
             var p: HParticle = this.allocTop(fxLightning, x, shootY + sinVal * d);
             p.colorize(outer);
@@ -19401,25 +19401,25 @@ class Fx extends Process {
             p.scaleX = r * 0.5 / p.t.width * (Std.random(2) * 2 - 1);
             p.scaleY = p.scaleX * 1.5;
             p.rotation = a;
-            p.set_lifeS(0.06);
+            p.lifeS = 0.06;
             p.onUpdate = this._lightningFlicker;
         }
         for (i in 0...Std.int(1.0 + f * 3.0)) {
             var a: Float = -0.5 + Math.random() * 4.140000000000001;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             var fxLightning2: tool.FxTileCache.FxTile = assetsFxTile2._fxLightning[Std.random(assetsFxTile2._fxLightning.length)];
-            var shootX2: Float = e.get_shootX();
+            var shootX2: Float = e.shootX;
             var cosVal: Float = Math.cos(a);
             var x: Float = shootX2 + cosVal * r;
-            var shootY2: Float = e.get_shootY();
+            var shootY2: Float = e.shootY;
             var sinVal: Float = Math.sin(a);
             var p: HParticle = this.allocTop(fxLightning2, x, shootY2 + sinVal * r);
             p.colorize(outer);
             p.setFadeS(0.2 + f * 0.3, 0.0, 0.2);
             p.scaleX = (0.4 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1);
             p.scaleY = (0.3 + Math.random() * 0.2) * (Std.random(2) * 2 - 1);
-            var shootX3: Float = e.get_shootX();
-            var shootY3: Float = e.get_shootY();
+            var shootX3: Float = e.shootX;
+            var shootY3: Float = e.shootY;
             var value20: Float = Math.random() * 0.3;
             var dy: Float = shootY3 - p.y;
             var ang: Float = Math.atan2(dy, shootX3 - p.x);
@@ -19428,7 +19428,7 @@ class Fx extends Process {
             var sinVal2: Float = Math.sin(ang);
             p.dy = sinVal2 * value20;
             p.rotation = a + 1.57;
-            p.set_lifeS(0.06);
+            p.lifeS = 0.06;
             p.onUpdate = this._lightningFlicker;
         }
         var d: Int = 5;
@@ -19436,10 +19436,10 @@ class Fx extends Process {
             var a: Float = Math.random() * 6.28;
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             var fxLightning3: tool.FxTileCache.FxTile = assetsFxTile3._fxLightning[Std.random(assetsFxTile3._fxLightning.length)];
-            var shootX4: Float = e.get_shootX();
+            var shootX4: Float = e.shootX;
             var cosVal: Float = Math.cos(a);
             var x: Float = shootX4 + cosVal * d;
-            var shootY4: Float = e.get_shootY();
+            var shootY4: Float = e.shootY;
             var sinVal: Float = Math.sin(a);
             var p: HParticle = this.allocTop(fxLightning3, x, shootY4 + sinVal * d);
             p.colorize(core);
@@ -19448,7 +19448,7 @@ class Fx extends Process {
             var randSign: Float = Std.random(2) * 2 - 1;
             p.scaleX = p.scaleY = rand * randSign;
             p.rotation = a + 1.57;
-            p.set_lifeS(0.06);
+            p.lifeS = 0.06;
             p.onUpdate = this._lightningFlicker;
         }
         var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
@@ -19457,7 +19457,7 @@ class Fx extends Process {
         p.rotation = Math.random() * 6.28;
         p.scaleX = p.scaleY = 2.0 + Math.random();
         p.setFadeS(1.0, 0.0, 0.1);
-        p.set_lifeS(Math.random() * 0.1);
+        p.lifeS = Math.random() * 0.1;
         p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         var assetsFxTile5: tool.FxTileCache = Assets.fxTile;
         var p2: HParticle = this.allocBg(assetsFxTile5._fxSmallStar[Std.random(assetsFxTile5._fxSmallStar.length)], e.leftHandOrb.x + Math.random() * (Std.random(2) * 2 - 1), e.leftHandOrb.y + Math.random() * (Std.random(2) * 2 - 1));
@@ -19465,7 +19465,7 @@ class Fx extends Process {
         p2.rotation = Math.random() * 6.28;
         p2.scaleX = p2.scaleY = 2.0 + Math.random();
         p2.setFadeS(1.0, 0.0, 0.1);
-        p2.set_lifeS(Math.random() * 0.1);
+        p2.lifeS = Math.random() * 0.1;
         p2.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         var assetsFxTile6: tool.FxTileCache = Assets.fxTile;
         var p3: HParticle = this.allocBg(assetsFxTile6._fxSmallStar[Std.random(assetsFxTile6._fxSmallStar.length)], e.rightHandOrb.x + Math.random() * (Std.random(2) * 2 - 1), e.rightHandOrb.y + Math.random() * (Std.random(2) * 2 - 1));
@@ -19473,7 +19473,7 @@ class Fx extends Process {
         p3.rotation = Math.random() * 6.28;
         p3.scaleX = p3.scaleY = 2.0 + Math.random();
         p3.setFadeS(1.0, 0.0, 0.1);
-        p3.set_lifeS(Math.random() * 0.1);
+        p3.lifeS = Math.random() * 0.1;
         p3.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         var assetsFxTile7: tool.FxTileCache = Assets.fxTile;
         var p4: HParticle = this.allocBg(assetsFxTile7._fxSmallStar[Std.random(assetsFxTile7._fxSmallStar.length)], e.rightHandOrb.x + Math.random() * (Std.random(2) * 2 - 1), e.rightHandOrb.y + Math.random() * (Std.random(2) * 2 - 1));
@@ -19481,7 +19481,7 @@ class Fx extends Process {
         p4.rotation = Math.random() * 6.28;
         p4.scaleX = p4.scaleY = 2.0 + Math.random();
         p4.setFadeS(1.0, 0.0, 0.1);
-        p4.set_lifeS(Math.random() * 0.1);
+        p4.lifeS = Math.random() * 0.1;
         p4.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
     }
 
@@ -19518,7 +19518,7 @@ class Fx extends Process {
             var sinVal2: Float = Math.sin(ang);
             p.dy = sinVal2 * rand;
             p.rotation = a;
-            p.set_lifeS(0.06);
+            p.lifeS = 0.06;
             p.fadeOutSpeed = 0.2;
             p.userData = e;
             p.onUpdate = this._trackEntity;
@@ -19597,7 +19597,7 @@ class Fx extends Process {
             var sinVal: Float = Math.sin(ang);
             p.dy = sinVal * value17;
             p.rotation = a;
-            p.set_lifeS(0.06);
+            p.lifeS = 0.06;
             p.fadeOutSpeed = 0.2;
             p.userData = entity;
             p.onUpdate = fx._trackEntity;
@@ -19624,7 +19624,7 @@ class Fx extends Process {
             p.dx = -Math.cos(ang) * rand;
             p.dy = -Math.sin(ang) * rand;
             p.rotation = a;
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
         }
     }
 
@@ -19664,7 +19664,7 @@ class Fx extends Process {
         var randSign: Int = Std.random(2) * 2 - 1;
         p.scaleX = p.scaleY = rand * randSign;
         p.rotation = Math.random() * 6.28;
-        p.set_lifeS(0.06 + Math.random() * 0.06);
+        p.lifeS = 0.06 + Math.random() * 0.06;
         p.scaleMul = 0.98 + Math.random() * 0.010000000000000009;
         p.onUpdate = this._electricCharge;
     }
@@ -19708,7 +19708,7 @@ class Fx extends Process {
             p.fadeIn(1.0, 0.5);
             p.rotation = (isHor ? 0.0 : 1.57);
             p.scaleX = 1.5 + Math.random() * 0.5;
-            p.set_lifeS(0.06);
+            p.lifeS = 0.06;
             p.fadeOutSpeed = 0.2;
             p.userData = e;
             p.onUpdate = this._trackEntity;
@@ -19742,7 +19742,7 @@ class Fx extends Process {
         p.rotation = 1.57 + ang;
         p.scaleX = h / 12.0;
         p.scaleY = 2.0;
-        p.set_lifeS(0.015);
+        p.lifeS = 0.015;
         p.fadeOutSpeed = 0.2;
         var txRight: Float = centerX + dir * radius / 2.0;
         p = fx.allocTop(fxLineWhite, txRight, ty);
@@ -19751,7 +19751,7 @@ class Fx extends Process {
         p.rotation = 1.57 - ang;
         p.scaleX = h / 12.0;
         p.scaleY = 2.0;
-        p.set_lifeS(0.015);
+        p.lifeS = 0.015;
         p.fadeOutSpeed = 0.2;
         var max2: Int = 12;
         var i: Int = 0;
@@ -19766,7 +19766,7 @@ class Fx extends Process {
             p.fadeIn(1.0, 0.5);
             p.rotation = 1.57;
             p.scaleX = rnd(1.5, 2.0);
-            p.set_lifeS(0.02);
+            p.lifeS = 0.02;
             p.fadeOutSpeed = 0.2;
         }
     }
@@ -19779,7 +19779,7 @@ class Fx extends Process {
         p.setFadeS(0.4, 0.0, 0.1);
         p.scaleX = p.scaleY = 0.7;
         p.ds = 0.04;
-        p.set_lifeS(totalDurationS);
+        p.lifeS = totalDurationS;
     }
 
     public function chargeStarFree(x: Float, y: Float, totalDurationS: Float, c: Int): Array<HParticle> {
@@ -19797,7 +19797,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 3.0;
             var pScaleX: Float = p.scaleX;
             p.ds = -p.scaleX / this.secToFrames(totalDurationS);
-            p.set_lifeS(totalDurationS - 0.1);
+            p.lifeS = totalDurationS - 0.1;
             particles.push(p);
         }
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -19807,7 +19807,7 @@ class Fx extends Process {
         p.setFadeS(0.4, 0.0, 0.1);
         p.scaleX = p.scaleY = 0.4;
         p.ds = -p.scaleX / this.secToFrames(totalDurationS);
-        p.set_lifeS(totalDurationS - 0.1);
+        p.lifeS = totalDurationS - 0.1;
         particles.push(p);
         return particles;
     }
@@ -19819,8 +19819,8 @@ class Fx extends Process {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var fxSmallStar: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxSmallStar;
             var fxSmallStar2: tool.FxTileCache.FxTile = assetsFxTile._fxSmallStar[Std.random(assetsFxTile._fxSmallStar.length)];
-            var shootX: Float = (cast(atShootPoint, Bool) ? e.get_shootX() : e.getFootX());
-            var shootY: Float = (cast(atShootPoint, Bool) ? e.get_shootY() : e.getCenterY());
+            var shootX: Float = (cast(atShootPoint, Bool) ? e.shootX : e.getFootX());
+            var shootY: Float = (cast(atShootPoint, Bool) ? e.shootY : e.getCenterY());
             var p: HParticle = this.allocTop(fxSmallStar2, shootX, shootY);
             p.colorize(c);
             p.a = 0.0;
@@ -19833,7 +19833,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 6.0 + value9 * randSign;
             var pScaleX: Float = p.scaleX;
             p.ds = -p.scaleX / this.secToFrames(totalDurationS);
-            p.set_lifeS(totalDurationS);
+            p.lifeS = totalDurationS;
             p.userData = e;
             p.onUpdate = this._trackEntity;
             particles.push(p);
@@ -19858,7 +19858,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 6.0 + value9 * randSign;
             var pScaleX: Float = p.scaleX;
             p.ds = -p.scaleX / this.secToFrames(totalDurationS);
-            p.set_lifeS(totalDurationS);
+            p.lifeS = totalDurationS;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -19872,7 +19872,7 @@ class Fx extends Process {
         var value7: Float = Math.random() * 0.3999999999999999;
         p.scaleX = p.scaleY = 0.8 + value7;
         p.setFadeS(1.0, 0.0, 0.1);
-        p.set_lifeS(Math.random() * 0.1);
+        p.lifeS = Math.random() * 0.1;
         p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocBg(assetsFxTile2._fxSmallStar[Std.random(assetsFxTile2._fxSmallStar.length)], x + Math.random() * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
@@ -19881,7 +19881,7 @@ class Fx extends Process {
         var value14: Float = Math.random() * 0.3999999999999999;
         p.scaleX = p.scaleY = 0.8 + value14;
         p.setFadeS(1.0, 0.0, 0.1);
-        p.set_lifeS(Math.random() * 0.1);
+        p.lifeS = Math.random() * 0.1;
         p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
     }
 
@@ -19913,7 +19913,7 @@ class Fx extends Process {
             p.rotation = a + 1.57;
             p.scaleMul = 0.9;
             p.frictX = p.frictY = 0.96;
-            p.set_lifeS(0.1 + Math.random() * 0.15);
+            p.lifeS = 0.1 + Math.random() * 0.15;
         }
         n = 4;
         var i2: Int = 0;
@@ -19940,7 +19940,7 @@ class Fx extends Process {
             p.dx = dx;
             p.dr = (0.02 + Math.random() * 0.039999999999999994) * (Std.random(2) * 2 - 1);
             p.ds = Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.3);
+            p.lifeS = 0.3;
         }
         n = 4;
         i = 0;
@@ -19966,7 +19966,7 @@ class Fx extends Process {
             p.dx = dx * (0.15 + Math.random() * 0.35);
             p.dr = Math.random() * 0.02;
             p.scaleMul = 1.0 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
         }
     }
 
@@ -20090,7 +20090,7 @@ class Fx extends Process {
             p.frictX = p.frictY = rnd(0.88, 0.92);
             p.scaleMul = rnd(0.96, 0.99);
             p.dr = rnd(0.0, 0.05, true);
-            p.set_lifeS(rnd(0.5, 0.66));
+            p.lifeS = rnd(0.5, 0.66);
             p.fadeOutSpeed = 0.01;
         }
         var n: Int = ceil(range / (8 * GRID));
@@ -20106,7 +20106,7 @@ class Fx extends Process {
             p.ds = 0.6;
             p.dsFrict = 0.52;
             p.frictX = p.frictY = rnd(0.9, 0.91);
-            p.set_lifeS(rnd(0.3, 0.35));
+            p.lifeS = rnd(0.3, 0.35);
             p.userData = followEntity;
             p.onUpdate = fx._trackEntity;
         }
@@ -20123,7 +20123,7 @@ class Fx extends Process {
             p.dsFrict = 0.9;
             p.frictX = p.frictY = rnd(0.9, 0.91);
             p.scaleMul = rnd(0.7, 0.75);
-            p.set_lifeS(rnd(0.3, 0.35));
+            p.lifeS = rnd(0.3, 0.35);
             p.userData = followEntity;
             p.onUpdate = fx._trackEntity;
         }
@@ -20137,7 +20137,7 @@ class Fx extends Process {
         p.gx = rnd(0.0, 0.06, true);
         p.gy = -rnd(-0.01, 0.04);
         p.frictX = p.frictY = rnd(0.93, 0.97);
-        p.set_lifeS(rnd(0.1, 0.2));
+        p.lifeS = rnd(0.1, 0.2);
         p.userData = followEntity;
         p.onUpdate = fx._trackEntity;
     }
@@ -20155,7 +20155,7 @@ class Fx extends Process {
         p.gy = -(0.06 + Math.random() * 0.06);
         var value2: Float = Math.random() * 0.039999999999999925;
         p.frictX = p.frictY = 0.93 + value2;
-        p.set_lifeS(0.4 + Math.random() * 0.04999999999999999);
+        p.lifeS = 0.4 + Math.random() * 0.04999999999999999;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile2._fxDotLarge[Std.random(assetsFxTile2._fxDotLarge.length)], x + Math.random() * 2.0 * (Std.random(2) * 2 - 1), y + Math.random() * 4.0 * (Std.random(2) * 2 - 1));
         p.colorAnimS(16775594, 10168421, 0.2 + Math.random() * 0.39999999999999997);
@@ -20167,7 +20167,7 @@ class Fx extends Process {
         p.gy = -(0.03 + Math.random() * 0.17);
         var value4: Float = Math.random() * 0.039999999999999925;
         p.frictX = p.frictY = 0.93 + value4;
-        p.set_lifeS(0.2 + Math.random() * 0.3);
+        p.lifeS = 0.2 + Math.random() * 0.3;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile3._fxDotLarge[Std.random(assetsFxTile3._fxDotLarge.length)], x + Math.random() * 2.0 * (Std.random(2) * 2 - 1), y + Math.random() * 4.0 * (Std.random(2) * 2 - 1));
         p.colorAnimS(16775594, 10168421, 0.2 + Math.random() * 0.39999999999999997);
@@ -20179,7 +20179,7 @@ class Fx extends Process {
         p.gy = -(0.03 + Math.random() * 0.17);
         var value6: Float = Math.random() * 0.039999999999999925;
         p.frictX = p.frictY = 0.93 + value6;
-        p.set_lifeS(0.2 + Math.random() * 0.3);
+        p.lifeS = 0.2 + Math.random() * 0.3;
     }
 
     public function torchFlame(x: Float, y: Float, c: Int): Void {
@@ -20192,7 +20192,7 @@ class Fx extends Process {
         p.scaleMul = 0.985;
         p.dx = 0.1 + Math.random() * 0.19999999999999998;
         p.dy = -(0.4 + Math.random() * 0.7000000000000001);
-        p.set_lifeS(1.0 + Math.random() * 0.10000000000000009);
+        p.lifeS = 1.0 + Math.random() * 0.10000000000000009;
         p = this.allocDisplaceBg(this.getDisplaceTile("dispFire"), x + Math.random() * 4.0 * (Std.random(2) * 2 - 1), y - (10.0 + Math.random() * 10.0));
         p.setFadeS(0.07 + Math.random() * 0.01999999999999999, 0.5, 0.5);
         p.rotation = Math.random() * 6.28;
@@ -20202,7 +20202,7 @@ class Fx extends Process {
         p.scaleMul = 0.985;
         p.dx = 0.1 + Math.random() * 0.19999999999999998;
         p.dy = -(0.4 + Math.random() * 0.7000000000000001);
-        p.set_lifeS(1.0 + Math.random() * 0.10000000000000009);
+        p.lifeS = 1.0 + Math.random() * 0.10000000000000009;
         var i: Int = 0;
         while (i < 3) {
             i++;
@@ -20218,7 +20218,7 @@ class Fx extends Process {
             p.dy = -(0.4 + Math.random() * 0.19999999999999996);
             p.ds = -0.003;
             p.dsFrict = 0.98;
-            p.set_lifeS(1.5 + Math.random());
+            p.lifeS = 1.5 + Math.random();
         }
         i = 0;
         var random: Int = Std.random(4);
@@ -20231,7 +20231,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.92;
             p.gy = 0.02 + Math.random() * 0.06;
             p.alphaFlicker = 0.4;
-            p.set_lifeS(0.7 + Math.random() * 0.8);
+            p.lifeS = 0.7 + Math.random() * 0.8;
         }
     }
 
@@ -20257,7 +20257,7 @@ class Fx extends Process {
         p.gx = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
         p.gy = Math.random() * 0.04 * (Std.random(2) * 2 - 1);
         p.dr = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
-        p.set_lifeS(1.0 + Math.random());
+        p.lifeS = 1.0 + Math.random();
         var value: Float = Math.random() * 0.12;
         p.frictX = p.frictY = 0.8 + value;
         p.data0 = minY;
@@ -20276,7 +20276,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 2.0 + random;
         p.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
         p.dy = Math.random() * 0.2;
-        p.set_lifeS(0.5 + Math.random() * 0.30000000000000004);
+        p.lifeS = 0.5 + Math.random() * 0.30000000000000004;
     }
 
     public function _waterfallTracking(p: HParticle): Void {
@@ -20297,7 +20297,7 @@ class Fx extends Process {
         p.a = 0.1 + Math.random() * 0.1;
         p.scaleY = 2.0 + Math.random();
         p.dy = 8.0 + Math.random() * 2.0;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         p.userData = wf;
         p.data0 = offX;
         p.data1 = ymax;
@@ -20315,7 +20315,7 @@ class Fx extends Process {
         p.rotation = 1.57;
         p.scaleX = 3.0 + Math.random() * 2.0;
         p.dy = 15.0 + Math.random() * 2.0;
-        p.set_lifeS(0.2 + Math.random() * 0.2);
+        p.lifeS = 0.2 + Math.random() * 0.2;
         p.userData = wf;
         p.data0 = offX;
         p.data1 = ymax;
@@ -20335,7 +20335,7 @@ class Fx extends Process {
         p.scaleX = 1.0 + Math.random();
         p.scaleY = 1.0 + Math.random();
         p.frictX = p.frictY = 0.99;
-        p.set_lifeS(0.8 + Math.random() * 0.7);
+        p.lifeS = 0.8 + Math.random() * 0.7;
         p.userData = e;
         p.onUpdate = this._trackEmitter;
         var emitPool1537 = this.pool;
@@ -20357,7 +20357,7 @@ class Fx extends Process {
         p.dy = -Math.sin(ang) * rand;
         p.rotation = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
         p.frictX = p.frictY = 0.97;
-        p.set_lifeS(0.8 + Math.random() * 0.7);
+        p.lifeS = 0.8 + Math.random() * 0.7;
         p.userData = e;
         p.onUpdate = this._trackEmitter;
     }
@@ -20383,7 +20383,7 @@ class Fx extends Process {
         p.dy = -Math.sin(ang) * rand;
         p.rotation = Math.random() * 0.06 * (Std.random(2) * 2 - 1);
         p.frictX = p.frictY = 0.97;
-        p.set_lifeS(0.9 + Math.random() * 1.1);
+        p.lifeS = 0.9 + Math.random() * 1.1;
         var rand2: Float = Math.random() * 0.2 * p.fps;
         p.delayF = rand2;
         p.data0 = z;
@@ -20408,7 +20408,7 @@ class Fx extends Process {
         p.dy = -Math.sin(ang) * rand;
         p.rotation = Math.random() * 0.06 * (Std.random(2) * 2 - 1);
         p.frictX = p.frictY = 0.97;
-        p.set_lifeS(0.9 + Math.random() * 1.1);
+        p.lifeS = 0.9 + Math.random() * 1.1;
         var rand2: Float = Math.random() * 0.2 * p.fps;
         p.delayF = rand2;
         p.data0 = z;
@@ -20444,7 +20444,7 @@ class Fx extends Process {
 		p.delayF = delayF;
 		p.data0 = z;
 		p.onUpdate = this._parallaxX;
-		p.set_lifeS(0.4 + Math.random() * 0.29999999999999993);
+		p.lifeS = 0.4 + Math.random() * 0.29999999999999993;
 	}
 }
 
@@ -20468,7 +20468,7 @@ class Fx extends Process {
             var value9: Float = Math.random() * 0.3;
             p.scaleX = p.scaleY = 0.2 + value9;
             p.scaleMul = 1.01 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.4 + Math.random() * 0.4);
+            p.lifeS = 0.4 + Math.random() * 0.4;
         }
     }
 
@@ -20487,7 +20487,7 @@ class Fx extends Process {
         p.setFadeS(0.3 + Math.random() * 0.2, 0.4 + Math.random() * 0.4, 0.5 + Math.random() * 0.5);
         p.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
         p.frictX = p.frictY = 0.96;
-        p.set_lifeS(0.8 + Math.random() * 0.7);
+        p.lifeS = 0.8 + Math.random() * 0.7;
     }
 
     public function waterPoolSurfaceWithSpriteBatch(x: Float, y: Float, spriteBatch: HSpriteBatch): Void {
@@ -20505,7 +20505,7 @@ class Fx extends Process {
         p.setFadeS(0.3 + Math.random() * 0.2, 0.4 + Math.random() * 0.4, 0.5 + Math.random() * 0.5);
         p.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
         p.frictX = p.frictY = 0.96;
-        p.set_lifeS(0.8 + Math.random() * 0.7);
+        p.lifeS = 0.8 + Math.random() * 0.7;
     }
 
     public function _waterSpout(p: HParticle): Void {
@@ -20530,7 +20530,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 0.25 + value9;
             p.setFadeS(0.6 + Math.random() * 0.20000000000000007, 0.1, 0.3);
             p.scaleMul = 0.9;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             p.frictX = p.frictY = 0.93;
             p.onUpdate = this._waterSpout;
             var value10: Float = Math.random() * 0.1;
@@ -20561,7 +20561,7 @@ class Fx extends Process {
             p.scaleX = 0.4 + Math.random() * 0.4;
             p.scaleMul = 0.92;
             p.frictX = p.frictY = 0.93;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             var value21: Float = Math.random() * 0.1;
             var pFps3: Int = p.fps;
             var pFps4: Float = p.fps;
@@ -20590,7 +20590,7 @@ class Fx extends Process {
             p.rotation = Math.random() * 6.28;
             var duration2: Float = cast(duration, Float);
             var value10: Float = cast(duration, Float) * 2.0;
-            p.set_lifeS(duration2 + Math.random() * (value10 - duration2));
+            p.lifeS = duration2 + Math.random() * (value10 - duration2);
         }
         i = 0;
         while (i < 4) {
@@ -20609,7 +20609,7 @@ class Fx extends Process {
             p.rotation = Math.random() * 6.28;
             var duration3: Float = cast(duration, Float);
             var value20: Float = cast(duration, Float) * 2.0;
-            p.set_lifeS(duration3 + Math.random() * (value20 - duration3));
+            p.lifeS = duration3 + Math.random() * (value20 - duration3);
         }
         var c1: Int = 16772096;
         var c2: Int = 16014097;
@@ -20626,7 +20626,7 @@ class Fx extends Process {
         p.frictX = p.frictY = 0.9 + value28;
         var duration4: Float = cast(duration, Float);
         var value29: Float = cast(duration, Float) * 2.0;
-        p.set_lifeS(duration4 + Math.random() * (value29 - duration4));
+        p.lifeS = duration4 + Math.random() * (value29 - duration4);
         p.alphaFlicker = 0.5;
         var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
         p = this.allocBg(assetsFxTile4._fxDotLarge[Std.random(assetsFxTile4._fxDotLarge.length)], x + Math.random() * 15.0 * (Std.random(2) * 2 - 1), y + Math.random() * 15.0 * (Std.random(2) * 2 - 1));
@@ -20641,7 +20641,7 @@ class Fx extends Process {
         p.frictX = p.frictY = 0.9 + value37;
         var duration5: Float = cast(duration, Float);
         var value38: Float = cast(duration, Float) * 2.0;
-        p.set_lifeS(duration5 + Math.random() * (value38 - duration5));
+        p.lifeS = duration5 + Math.random() * (value38 - duration5);
         p.alphaFlicker = 0.5;
     }
 
@@ -20673,7 +20673,7 @@ class Fx extends Process {
             p.setFadeS(rnd(0.6, 0.8), 0.2, 0.4);
             p.scaleX = rnd(1.4, 3.0);
             p.scaleMul = 0.9;
-            p.set_lifeS(rnd(0.5, 0.8));
+            p.lifeS = rnd(0.5, 0.8);
             p.frictX = p.frictY = 0.93;
             p.onUpdate = _waterSpout;
             var delayF: Float = rnd(0.0, 0.1) * p.fps;
@@ -20696,7 +20696,7 @@ class Fx extends Process {
             p.scaleX = rnd(1.4, 3.0);
             p.scaleMul = 0.92;
             p.frictX = p.frictY = 0.93;
-            p.set_lifeS(rnd(0.6, 0.8));
+            p.lifeS = rnd(0.6, 0.8);
             var delayF: Float = rnd(0.0, 0.1) * p.fps;
             p.delayF = delayF;
             p.onUpdate = _waterSpout;
@@ -20725,7 +20725,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 0.25 + (Math.random() * 0.75);
         p.setFadeS(0.6 + Math.random() * 0.20000000000000007, 0.1, 0.3);
         p.scaleMul = 0.9;
-        p.set_lifeS(0.2 + Math.random() * 0.2);
+        p.lifeS = 0.2 + Math.random() * 0.2;
         p.frictX = p.frictY = 0.93;
         p.onUpdate = this._waterSpout;
         var rand: Float = Math.random() * 0.1 * p.fps;
@@ -20740,7 +20740,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 0.25 + (Math.random() * 0.75);
         p.setFadeS(0.6 + Math.random() * 0.20000000000000007, 0.1, 0.3);
         p.scaleMul = 0.9;
-        p.set_lifeS(0.2 + Math.random() * 0.2);
+        p.lifeS = 0.2 + Math.random() * 0.2;
         p.frictX = p.frictY = 0.93;
         p.onUpdate = this._waterSpout;
         var rand2: Float = Math.random() * 0.1 * p.fps;
@@ -20760,7 +20760,7 @@ class Fx extends Process {
         p.scaleX = 0.4 + Math.random() * 0.4;
         p.scaleMul = 0.92;
         p.frictX = p.frictY = 0.93;
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         var rand3: Float = Math.random() * 0.1 * p.fps;
         p.delayF = rand3;
         p.onUpdate = this._waterSpout;
@@ -20779,7 +20779,7 @@ class Fx extends Process {
         p.scaleX = 0.4 + Math.random() * 0.4;
         p.scaleMul = 0.92;
         p.frictX = p.frictY = 0.93;
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         var rand4: Float = Math.random() * 0.1 * p.fps;
         p.delayF = rand4;
         p.onUpdate = this._waterSpout;
@@ -20805,7 +20805,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.96;
             p.groundY = y;
             p.bounceMul = 0.3 + Math.random() * 0.39999999999999997;
-            p.set_lifeS(0.2 + Math.random() * 0.7);
+            p.lifeS = 0.2 + Math.random() * 0.7;
             p.onUpdate = this._waterDropPhysics;
         }
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -20818,7 +20818,7 @@ class Fx extends Process {
         p.ds = 0.1;
         p.dsFrict = 0.9;
         p.scaleMul = 0.95;
-        p.set_lifeS(0.2 + Math.random() * 0.2);
+        p.lifeS = 0.2 + Math.random() * 0.2;
         p.dx = Math.random() * (Std.random(2) * 2 - 1);
         p.frictX = p.frictY = 0.93;
         p.onUpdate = this._waterDropPhysics;
@@ -20832,7 +20832,7 @@ class Fx extends Process {
         p.ds = 0.1;
         p.dsFrict = 0.9;
         p.scaleMul = 0.95;
-        p.set_lifeS(0.2 + Math.random() * 0.2);
+        p.lifeS = 0.2 + Math.random() * 0.2;
         p.dx = Math.random() * (Std.random(2) * 2 - 1);
         p.frictX = p.frictY = 0.93;
         p.onUpdate = this._waterDropPhysics;
@@ -20846,7 +20846,7 @@ class Fx extends Process {
         p.ds = 0.1;
         p.dsFrict = 0.9;
         p.scaleMul = 0.95;
-        p.set_lifeS(0.2 + Math.random() * 0.2);
+        p.lifeS = 0.2 + Math.random() * 0.2;
         p.dx = Math.random() * (Std.random(2) * 2 - 1);
         p.frictX = p.frictY = 0.93;
         p.onUpdate = this._waterDropPhysics;
@@ -20876,7 +20876,7 @@ class Fx extends Process {
             p.ds = 0.1;
             p.dsFrict = 0.9;
             p.scaleMul = 0.95;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             p.dx = Math.random() * (Std.random(2) * 2 - 1);
             p.frictX = p.frictY = 0.93;
             p.onUpdate = this._waterDropPhysics;
@@ -20912,7 +20912,7 @@ class Fx extends Process {
             p.scaleYMul = 0.97 + Math.random() * 0.020000000000000018;
             p.rotation = 1.57;
             p.frictX = p.frictY = 0.93;
-            p.set_lifeS(0.5 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.5 + Math.random() * 0.30000000000000004;
             p.groundY = y;
             var pKill: (Void -> Void) = p.kill;
             p.onBounce = p.kill;
@@ -20936,7 +20936,7 @@ class Fx extends Process {
             p.alphaFlicker = 0.4;
             p.frictX = p.frictY = 0.93;
             p.groundY = y;
-            p.set_lifeS(0.4 + Math.random() * 0.5);
+            p.lifeS = 0.4 + Math.random() * 0.5;
             p.bounceMul = 0.4 + Math.random() * 0.6;
             if (shouldCollide) {
                 p.onUpdate = this._waterDropPhysics;
@@ -20955,7 +20955,7 @@ class Fx extends Process {
             p.ds = 0.1;
             p.dsFrict = 0.9;
             p.scaleMul = 0.95;
-            p.set_lifeS(0.6 + Math.random() * 0.9);
+            p.lifeS = 0.6 + Math.random() * 0.9;
             p.dx = Math.random() * 2.0 * (Std.random(2) * 2 - 1);
             p.frictX = p.frictY = 0.93;
         }
@@ -20973,7 +20973,7 @@ class Fx extends Process {
             var p: HParticle = this.allocBg(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
             p.scaleX = 0.5 + Math.random() * 0.25;
             p.a = 0.3 + Math.random() * 0.5;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             p.dx = (0.2 + Math.random() * 1.3) * (Std.random(2) * 2 - 1);
             p.dy = -(2.0 + Math.random() * 3.0);
             p.gy = 0.3 + Math.random() * 0.3;
@@ -20992,7 +20992,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 0.3 + Math.random() * 0.45;
         p.dx = 0.5 + Math.random() * 0.30000000000000004;
         p.dy = -(0.7 + Math.random() * 1.3);
-        p.set_lifeS(0.25 + Math.random() * 0.15000000000000002);
+        p.lifeS = 0.25 + Math.random() * 0.15000000000000002;
     }
 
     public function dispSwamp(x: Float, y: Float, sb: h2d.SpriteBatch): Void {
@@ -21009,7 +21009,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 0.3 + Math.random() * 0.45;
         p.dx = 0.1 + Math.random() * 0.1;
         p.dy = -(0.025 + Math.random() * 0.1);
-        p.set_lifeS(0.4 + Math.random() * 0.4);
+        p.lifeS = 0.4 + Math.random() * 0.4;
     }
 
     @:inject
@@ -21045,7 +21045,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.92;
             p.gy = -rnd(0.015, 0.06);
             p.alphaFlicker = 0.4;
-            p.set_lifeS(rnd(1.5, 3.0));
+            p.lifeS = rnd(1.5, 3.0);
         }
         i = 0;
         while (i < 4) {
@@ -21060,7 +21060,7 @@ class Fx extends Process {
             p.gx = rnd(0.0, 0.05);
             p.gy = rnd(-0.05, 0.1);
             p.frictX = p.frictY = rnd(0.87, 0.92);
-            p.set_lifeS(rnd(1.0, 1.2));
+            p.lifeS = rnd(1.0, 1.2);
             var rnd2: Float = rnd(0.0, 0.15);
             var pFps: Int = p.fps;
             var delayF: Float = rnd2 * p.fps;
@@ -21081,7 +21081,7 @@ class Fx extends Process {
         p.setFadeS(cast(alpha, Float), 0.12, 0.5);
         p.ds = 0.4;
         p.dsFrict = 0.9;
-        p.set_lifeS(cast(newlifeS, Float));
+        p.lifeS = cast(newlifeS, Float);
         p.onUpdate = this._dispShockWave;
     }
 
@@ -21093,7 +21093,7 @@ class Fx extends Process {
         p.setFadeS(cast(alpha, Float), 0.12, 0.5);
         p.ds = 0.4;
         p.dsFrict = 0.9;
-        p.set_lifeS(cast(newlifeS, Float));
+        p.lifeS = cast(newlifeS, Float);
         p.dx = dir * radius * cast(speedFactor, Float);
         p.onUpdate = this._dispShockWave;
     }
@@ -21105,7 +21105,7 @@ class Fx extends Process {
         p.setFadeS(1.0, 0.0, 0.25);
         p.ds = 0.4;
         p.dsFrict = 0.9;
-        p.set_lifeS(0.25);
+        p.lifeS = 0.25;
         p.onUpdate = this._dispShockWave;
         var n: Int = 100;
         var base: Float = Math.random() * 6.28;
@@ -21129,7 +21129,7 @@ class Fx extends Process {
             p.scaleMul = 0.9 + Math.random() * 0.05999999999999994;
             var value4: Float = Math.random() * 0.10000000000000009;
             p.frictX = p.frictY = 0.7 + value4;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
         n = 100;
         var base2: Float = Math.random() * 6.28;
@@ -21161,7 +21161,7 @@ class Fx extends Process {
             p.scaleMul = 0.9 + Math.random() * 0.05999999999999994;
             var value9: Float = Math.random() * 0.10000000000000009;
             p.frictX = p.frictY = 0.7 + value9;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
     }
 
@@ -21211,7 +21211,7 @@ class Fx extends Process {
             p.scaleMul = 0.98 + Math.random() * 0.020000000000000018;
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
         }
     }
 
@@ -21234,35 +21234,35 @@ class Fx extends Process {
         var value8: Float = Math.random() * 2.0;
         p.dx = dir * (1.0 + value8);
         p.frictX = p.frictY = 0.95;
-        p.set_lifeS(0.1 + Math.random() * 0.15);
+        p.lifeS = 0.1 + Math.random() * 0.15;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocBg(assetsFxTile2._fxDotWhite[Std.random(assetsFxTile2._fxDotWhite.length)], x + Math.random() * radius * (Std.random(2) * 2 - 1), y + Math.random() * radius * (Std.random(2) * 2 - 1));
         p.colorize(16711680);
         var value15: Float = Math.random() * 2.0;
         p.dx = dir * (1.0 + value15);
         p.frictX = p.frictY = 0.95;
-        p.set_lifeS(0.1 + Math.random() * 0.15);
+        p.lifeS = 0.1 + Math.random() * 0.15;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocBg(assetsFxTile3._fxDotWhite[Std.random(assetsFxTile3._fxDotWhite.length)], x + Math.random() * radius * (Std.random(2) * 2 - 1), y + Math.random() * radius * (Std.random(2) * 2 - 1));
         p.colorize(16711680);
         var value22: Float = Math.random() * 2.0;
         p.dx = dir * (1.0 + value22);
         p.frictX = p.frictY = 0.95;
-        p.set_lifeS(0.1 + Math.random() * 0.15);
+        p.lifeS = 0.1 + Math.random() * 0.15;
         var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
         p = this.allocBg(assetsFxTile4._fxDotWhite[Std.random(assetsFxTile4._fxDotWhite.length)], x + Math.random() * radius * (Std.random(2) * 2 - 1), y + Math.random() * radius * (Std.random(2) * 2 - 1));
         p.colorize(16711680);
         var value29: Float = Math.random() * 2.0;
         p.dx = dir * (1.0 + value29);
         p.frictX = p.frictY = 0.95;
-        p.set_lifeS(0.1 + Math.random() * 0.15);
+        p.lifeS = 0.1 + Math.random() * 0.15;
         var assetsFxTile5: tool.FxTileCache = Assets.fxTile;
         p = this.allocBg(assetsFxTile5._fxDotWhite[Std.random(assetsFxTile5._fxDotWhite.length)], x + Math.random() * radius * (Std.random(2) * 2 - 1), y + Math.random() * radius * (Std.random(2) * 2 - 1));
         p.colorize(16711680);
         var value36: Float = Math.random() * 2.0;
         p.dx = dir * (1.0 + value36);
         p.frictX = p.frictY = 0.95;
-        p.set_lifeS(0.1 + Math.random() * 0.15);
+        p.lifeS = 0.1 + Math.random() * 0.15;
     }
 
     public function shockwaveGroundSmoke(x: Float, y: Float, dir: Int): Void {
@@ -21285,7 +21285,7 @@ class Fx extends Process {
             p.scaleMul = 0.98 + Math.random() * 0.020000000000000018;
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.03 * dir;
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
         }
         n = 2 + Std.random(4);
         for (i in 0...n) {
@@ -21303,7 +21303,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 0.4 + value20;
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.03 * dir;
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
             p.onUpdate = this._physicsHard;
         }
     }
@@ -21318,7 +21318,7 @@ class Fx extends Process {
         p.frictX = p.frictY = 0.95;
         p.ds = 0.3;
         p.dsFrict = 0.7;
-        p.set_lifeS(0.19);
+        p.lifeS = 0.19;
     }
 
     public function _rootsUpdate(p: HParticle): Void {
@@ -21335,13 +21335,13 @@ class Fx extends Process {
             p.mulLife(0.0);
             p.scaleMul = 0.87;
         }
-        if (p.get_curLifeRatio() >= 0.7) {
+        if (p.curLifeRatio >= 0.7) {
             p.ds = -0.02;
             p.dsFrict = 0.98;
             p.gy = 0.02;
             p.dr = 0.03;
         }
-        if (p.get_remainingLifeS() > 0.0) {
+        if (p.remainingLifeS > 0.0) {
             if (!Math.isNaN(p.data0)) {
                 var pX: Float = p.x;
                 p.x = pX + (e.spr.x - p.data0);
@@ -21351,7 +21351,7 @@ class Fx extends Process {
             p.data0 = e.spr.x;
             p.data1 = e.spr.y;
         } else {
-            if (p.get_remainingLifeS() <= 0.0 && p.data0 != 1.0) {
+            if (p.remainingLifeS <= 0.0 && p.data0 != 1.0) {
                 p.data0 = 1.0;
                 p.dx = Math.random() * 3.0 * (Std.random(2) * 2 - 1);
                 p.dy = -(1.0 + Math.random() * 2.0);
@@ -21390,7 +21390,7 @@ class Fx extends Process {
             p.dr = (0.1 + Math.random() * 0.1) * (Std.random(2) * 2 - 1);
             var value20: Float = Math.random() * 0.4;
             p.scaleX = p.scaleY = 0.35 + value20;
-            p.set_lifeS(durationS * (0.8 + Math.random() * 0.19999999999999996));
+            p.lifeS = durationS * (0.8 + Math.random() * 0.19999999999999996);
             p.userData = e;
             p.onUpdate = this._rootsUpdate;
         }
@@ -21423,7 +21423,7 @@ class Fx extends Process {
             p.delayF = delayF;
             var rand2: Float = durationS * (0.8 + Math.random() * 0.19999999999999996);
             var pFps3: Int = p.fps;
-            p.set_lifeS(rand2 - p.delayF / p.fps);
+            p.lifeS = rand2 - p.delayF / p.fps;
             p.userData = e;
             p.onUpdate = this._rootsUpdate;
         }
@@ -21471,7 +21471,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 0.5 + value17;
             p.rotation = Math.random() * 6.28;
             p.dr = (0.1 + Math.random() * 0.1) * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.6 + Math.random() * 0.4);
+            p.lifeS = 0.6 + Math.random() * 0.4;
             if (i >= 5) {
                 rand = Math.random() * 0.15 * p.fps;
                 p.delayF = rand;
@@ -21483,12 +21483,12 @@ class Fx extends Process {
         var p: HParticle = this.allocDisk(x, y, r, c, null);
         var a: Float;
         p.a = 0.5;
-        p.set_lifeS(0.15);
+        p.lifeS = 0.15;
         p = this.allocRadius(x, y, r - 10.0, c, null);
         p.a = 0.5;
         p.ds = 0.5;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 120;
         for (i in 0...n) {
             a = 12.56 * i / n + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
@@ -21507,7 +21507,7 @@ class Fx extends Process {
             var pFps2: Float = p.fps;
             var delayF: Float = value10 * pFps2;
             p.delayF = delayF;
-            p.set_lifeS(0.8 + Math.random() * 0.3999999999999999);
+            p.lifeS = 0.8 + Math.random() * 0.3999999999999999;
         }
         n = 120;
         var i1: Int = 0;
@@ -21531,7 +21531,7 @@ class Fx extends Process {
             var pFps3: Int = p.fps;
             var delayF: Float = value23 * p.fps;
             p.delayF = delayF;
-            p.set_lifeS(0.8 + Math.random() * 0.3999999999999999);
+            p.lifeS = 0.8 + Math.random() * 0.3999999999999999;
         }
     }
 
@@ -21549,7 +21549,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.95;
             p.scaleX = 2.0 + Math.random();
             p.scaleY = 2.0 + Math.random();
-            p.set_lifeS(0.3 + Math.random() * 0.10000000000000003);
+            p.lifeS = 0.3 + Math.random() * 0.10000000000000003;
         }
     }
 
@@ -21573,7 +21573,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.95;
             p.scaleX = 3.0 + Math.random() * 2.0;
             p.scaleY = 1.0 + Math.random();
-            p.set_lifeS(0.3 + Math.random() * 0.10000000000000003);
+            p.lifeS = 0.3 + Math.random() * 0.10000000000000003;
         }
         n = 1 + Std.random(4);
         for (i in 0...n) {
@@ -21599,7 +21599,7 @@ class Fx extends Process {
             p.scaleX = 0.6 + Math.random() * 1.4;
             p.scaleXMul = 0.9 + Math.random() * 0.020000000000000018;
             p.scaleYMul = 0.98;
-            p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -21626,7 +21626,7 @@ class Fx extends Process {
             p.ds = 0.3 + Math.random() * 0.10000000000000003;
             p.dsFrict = 0.6;
             p.scaleMul = 0.99 + Math.random() * 0.010000000000000009;
-            p.set_lifeS(1.3 + Math.random() * 0.9999999999999998);
+            p.lifeS = 1.3 + Math.random() * 0.9999999999999998;
             var pA: Float = p.a;
             p.fadeOutSpeed = p.a * 0.005;
             var value10: Float = Math.random() * 0.07000000000000006;
@@ -21659,7 +21659,7 @@ class Fx extends Process {
             var value27: Float = Math.random() * 2.0;
             p.scaleX = p.scaleY = 1.0 + value27;
             p.scaleMul = 0.8 + Math.random() * 0.1499999999999999;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
             var value28: Float = Math.random() * 0.20000000000000007;
             p.frictX = p.frictY = 0.7 + value28;
         }
@@ -21692,7 +21692,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.95;
             p.scaleX = 3.0 + Math.random() * 2.0;
             p.scaleY = 1.0 + Math.random();
-            p.set_lifeS(0.3 + Math.random() * 0.10000000000000003);
+            p.lifeS = 0.3 + Math.random() * 0.10000000000000003;
         }
         n = 1 + Std.random(4);
         for (i in 0...n) {
@@ -21716,7 +21716,7 @@ class Fx extends Process {
             p.scaleX = 0.6 + Math.random() * 1.4;
             p.scaleXMul = 0.9 + Math.random() * 0.020000000000000018;
             p.scaleYMul = 0.98;
-            p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -21734,7 +21734,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.96;
             p.scaleXMul = 0.9 + Math.random() * 0.020000000000000018;
             p.scaleYMul = 0.98;
-            p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.1 + Math.random() * 0.30000000000000004;
             p.onUpdate = this._shinyPart;
         }
     }
@@ -21780,7 +21780,7 @@ class Fx extends Process {
             p.scaleX = rnd(0.6, 1.0);
             p.scaleXMul = rnd(0.9, 0.92);
             p.scaleYMul = 0.98;
-            p.set_lifeS(rnd(0.05, 0.1));
+            p.lifeS = rnd(0.05, 0.1);
         }
     }
 
@@ -21808,7 +21808,7 @@ class Fx extends Process {
             p.gy = Math.random() * 0.01;
             var value14: Float = Math.random() * 0.09999999999999998;
             p.frictX = p.frictY = 0.8 + value14;
-            p.set_lifeS(3.0 + Math.random() * 4.0);
+            p.lifeS = 3.0 + Math.random() * 4.0;
         }
         i = 0;
         while (i < 40) {
@@ -21832,7 +21832,7 @@ class Fx extends Process {
             p.gy = 0.01 + Math.random() * 0.01;
             var value28: Float = Math.random() * 0.12;
             p.frictX = p.frictY = 0.85 + value28;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
         }
         i = 0;
         while (i < 60) {
@@ -21855,7 +21855,7 @@ class Fx extends Process {
             p.gy = 0.2 + Math.random() * 0.2;
             var value42: Float = Math.random() * 0.12;
             p.frictX = p.frictY = 0.85 + value42;
-            p.set_lifeS(0.6 + Math.random() * 1.9);
+            p.lifeS = 0.6 + Math.random() * 1.9;
             p.onUpdate = this._physics;
         }
     }
@@ -21882,7 +21882,7 @@ class Fx extends Process {
             p.moveAng(a, (i % 2 == 0 ? 5.0 : 4.0));
             p.rotation = a;
             p.frictX = p.frictY = 0.9;
-            p.set_lifeS(0.3);
+            p.lifeS = 0.3;
         }
         var i: Int = 0;
         while (i < 3) {
@@ -21899,7 +21899,7 @@ class Fx extends Process {
             var value2: Float = Math.random() * 0.30000000000000004;
             p.scaleX = p.scaleY = 0.5 + value2;
             p.scaleMul = 1.0 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.6 + Math.random() * 0.4);
+            p.lifeS = 0.6 + Math.random() * 0.4;
         }
     }
 
@@ -21910,27 +21910,27 @@ class Fx extends Process {
             var a: Float = -0.31400000000000006 - i / (n - 1) * arc + Math.random() * 0.05 * (Std.random(2) * 2 - 1);
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var fxLineWhite: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxLineWhite;
-            var p: HParticle = this.allocMid(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], e.get_headX() + Math.cos(a) * 15.0, e.get_headY() + Math.sin(a) * 15.0);
+            var p: HParticle = this.allocMid(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], e.headX + Math.cos(a) * 15.0, e.headY + Math.sin(a) * 15.0);
             var n2: Int = cast(c, Int);
             p.colorize(n2);
             p.scaleX = (i % 2 == 0 ? 1.5 : 0.75);
             p.moveAng(a, (i % 2 == 0 ? 5.0 : 4.0));
             p.rotation = a;
             p.frictX = p.frictY = 0.9;
-            p.set_lifeS(0.06);
+            p.lifeS = 0.06;
         }
     }
 
     public function cellBonusAura(e: Entity, c: Int): Void {
         var d: Int = 18;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var p: HParticle = this.allocBg(assetsFxTile._fxSpikedCircle[Std.random(assetsFxTile._fxSpikedCircle.length)], e.get_headX() + e.dx * 24.0, e.get_headY() + e.dy * 24.0);
+        var p: HParticle = this.allocBg(assetsFxTile._fxSpikedCircle[Std.random(assetsFxTile._fxSpikedCircle.length)], e.headX + e.dx * 24.0, e.headY + e.dy * 24.0);
         p.colorize(c);
         p.scaleX = p.scaleY = 1.5;
         p.rotation = Math.random() * 6.28;
         p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
         p.setFadeS(0.4 + Math.random() * 0.09999999999999998, 0.1, 0.15);
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p.userData = e;
         p.onUpdate = this._trackEntityHead;
         var flag: Bool = e.isOnGround();
@@ -21955,7 +21955,7 @@ class Fx extends Process {
                     p.gy = Math.random() * 0.11;
                 }
                 p.frictX = p.frictY = 0.92 + (Math.random() * 0.039999999999999925);
-                p.set_lifeS(0.2 + Math.random() * 1.3);
+                p.lifeS = 0.2 + Math.random() * 1.3;
             }
         }
     }
@@ -21967,13 +21967,13 @@ class Fx extends Process {
             var a: Float = -0.31400000000000006 - i / (n - 1) * arc + Math.random() * 0.05 * (Std.random(2) * 2 - 1);
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var fxLineWhite: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxLineWhite;
-            var p: HParticle = this.allocMid(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], e.get_headX() + Math.cos(a) * 6.0, e.get_headY() + Math.sin(a) * 6.0);
+            var p: HParticle = this.allocMid(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], e.headX + Math.cos(a) * 6.0, e.headY + Math.sin(a) * 6.0);
             p.setFadeS(0.5, 0.0, 0.3);
             p.scaleX = (i % 2 == 0 ? 0.9 : 0.5);
             p.moveAng(a, 3.0);
             p.rotation = a;
             p.frictX = p.frictY = 0.8;
-            p.set_lifeS(0.4);
+            p.lifeS = 0.4;
         }
     }
 
@@ -21985,7 +21985,7 @@ class Fx extends Process {
         var p: HParticle = this.allocTopNormal(assetsFxTile._fxWarning[Std.random(assetsFxTile._fxWarning.length)], x, y - 8.0);
         p.dy = -6.0;
         p.frictX = p.frictY = 0.78;
-        p.set_lifeS(0.32);
+        p.lifeS = 0.32;
         var a: Float;
         p.fadeOutSpeed = p.a * 0.2;
         var me: Main = Main.ME;
@@ -22007,7 +22007,7 @@ class Fx extends Process {
             p.moveAng(a, (i % 2 == 0 ? 5.0 : 4.0));
             p.rotation = a;
             p.frictX = p.frictY = 0.9;
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
             if (owner != null) {
                 p.userData = owner;
                 p.onUpdate = this._trackEntity;
@@ -22017,7 +22017,7 @@ class Fx extends Process {
         p.a = 0.2;
         p.ds = 0.1;
         p.dsFrict = 0.9;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         if (owner != null) {
             p.userData = owner;
             p.onUpdate = this._trackEntity;
@@ -22028,7 +22028,7 @@ class Fx extends Process {
         if (pr.Game.ME.hero != null && Std.is(pr.Game.ME.hero, en.hero.Richter)) {
             return;
         }
-        this.attackAnnounceFree(e.get_headX(), e.get_headY(), null);
+        this.attackAnnounceFree(e.headX, e.headY, null);
     }
 
     public function attackAnnounceOutOfScreen(e: Entity, fCenterX: Null<Float>, fCenterY: Null<Float>, viewport: Viewport): Void {
@@ -22077,7 +22077,7 @@ class Fx extends Process {
         p.dx = -dirX * 6.0;
         p.dy = -dirY * 6.0;
         p.frictX = p.frictY = 0.78;
-        p.set_lifeS(0.32);
+        p.lifeS = 0.32;
         p.fadeOutSpeed = p.a * 0.2;
         var me: Main = Main.ME;
         p.scaleX = p.scaleY = me.options.attackAnnounceScale;
@@ -22096,7 +22096,7 @@ class Fx extends Process {
         var arrow: HParticle = this.allocTopNormal(assetsFxTile2._SimpleArrow[Std.random(assetsFxTile2._SimpleArrow.length)], posX + dirX * 5.0, posY + dirY * 5.0);
         arrow.scaleX = arrow.scaleY = 0.75;
         arrow.frictX = arrow.frictY = 0.78;
-        arrow.set_lifeS(0.32);
+        arrow.lifeS = 0.32;
         arrow.fadeOutSpeed = p.a * 0.2;
         arrow.onUpdate = (p2) -> {
         var dirX2: Float = 0;
@@ -22115,10 +22115,10 @@ class Fx extends Process {
             return;
         }
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var p: HParticle = this.allocTopNormal(assetsFxTile._fxWarningB[Std.random(assetsFxTile._fxWarningB.length)], e.get_headX(), e.get_headY() - 8.0);
+        var p: HParticle = this.allocTopNormal(assetsFxTile._fxWarningB[Std.random(assetsFxTile._fxWarningB.length)], e.headX, e.headY - 8.0);
         p.dy = -6.0;
         p.frictX = p.frictY = 0.78;
-        p.set_lifeS(0.32);
+        p.lifeS = 0.32;
         var a: Float;
         p.fadeOutSpeed = p.a * 0.2;
         var me: Main = Main.ME;
@@ -22130,19 +22130,19 @@ class Fx extends Process {
             a = -0.31400000000000006 - i / (n - 1) * arc + Math.random() * 0.05 * (Std.random(2) * 2 - 1);
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             var fxLineWhite: Array<tool.FxTileCache.FxTile> = cast assetsFxTile2._fxLineWhite;
-            p = this.allocMid(assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], e.get_headX() + Math.cos(a) * 15.0, e.get_headY() + Math.sin(a) * 15.0);
+            p = this.allocMid(assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], e.headX + Math.cos(a) * 15.0, e.headY + Math.sin(a) * 15.0);
             p.colorize(c);
             p.scaleX = (i % 2 == 0 ? 1.5 : 0.75);
             p.moveAng(a, (i % 2 == 0 ? 5.0 : 4.0));
             p.rotation = a;
             p.frictX = p.frictY = 0.9;
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
         }
-        p = this.allocRadius(e.get_headX(), e.get_headY(), 24.0, c, false);
+        p = this.allocRadius(e.headX, e.headY, 24.0, c, false);
         p.a = 0.2;
         p.ds = 0.1;
         p.dsFrict = 0.9;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
     }
 
     public function sparkBomb(x: Float, y: Float, col: Int): Void {
@@ -22155,7 +22155,7 @@ class Fx extends Process {
         var random2: Float = Math.random();
         p.scaleX = p.scaleY = 1.0 + random2;
         p.dsFrict = 0.9;
-        p.set_lifeS(0.1 + Math.random() * 0.15);
+        p.lifeS = 0.1 + Math.random() * 0.15;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile2._fxDotWhite[Std.random(assetsFxTile2._fxDotWhite.length)], x, y);
         p.colorize(col);
@@ -22165,11 +22165,11 @@ class Fx extends Process {
         var random3: Float = Math.random();
         p.scaleX = p.scaleY = 1.0 + random3;
         p.dsFrict = 0.9;
-        p.set_lifeS(0.1 + Math.random() * 0.15);
+        p.lifeS = 0.1 + Math.random() * 0.15;
     }
 
     public function wakeUp(e: Entity, c: Int = 16482308): Void {
-        this.wakeUpFree(e.get_headX(), e.get_headY(), c);
+        this.wakeUpFree(e.headX, e.headY, c);
     }
 
     public function wakeUpFree(x: Float, y: Float, c: Int = 16482308, arcRatio: Float = 0.8): Void {
@@ -22187,13 +22187,13 @@ class Fx extends Process {
             p.moveAng(a, (i % 2 == 0 ? 5.0 : 4.0));
             p.rotation = a;
             p.frictX = p.frictY = 0.9;
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
         }
         p = this.allocRadius(x, y, 24.0, c, false);
         p.a = 0.2;
         p.ds = 0.1;
         p.dsFrict = 0.9;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
     }
 
     public function batWakeUp(e: Entity): Void {
@@ -22206,19 +22206,19 @@ class Fx extends Process {
             a = 0.31400000000000006 + i / (n - 1) * arc;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var fxLineWhite: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxLineWhite;
-            p = this.allocMid(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], e.get_headX() + Math.cos(a) * 15.0, e.get_headY() + Math.sin(a) * 15.0);
+            p = this.allocMid(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], e.headX + Math.cos(a) * 15.0, e.headY + Math.sin(a) * 15.0);
             p.colorize(c);
             p.moveAng(a, 10.0);
             p.rotation = a;
             p.frictX = p.frictY = 0.8;
-            p.set_lifeS(0.3);
+            p.lifeS = 0.3;
         }
-        p = this.allocRadius(e.get_headX(), e.get_headY(), 12.0, c, false);
+        p = this.allocRadius(e.headX, e.headY, 12.0, c, false);
         p.a = 0.2;
         p.colorize(c);
         p.ds = 0.05;
         p.dsFrict = 0.85;
-        p.set_lifeS(0.15);
+        p.lifeS = 0.15;
     }
 
     public function whipHit(x: Float, y: Float, c: Int): Void {
@@ -22233,14 +22233,14 @@ class Fx extends Process {
             p.rotation = 3.14 * i / n;
             p.dr = 0.3;
             p.scaleMul = 0.92;
-            p.set_lifeS(0.15);
+            p.lifeS = 0.15;
         }
         p = this.allocRadius(x, y, 5.0, c, null);
         p.a = 0.4;
         p.colorize(c);
         p.ds = 0.05;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.15);
+        p.lifeS = 0.15;
     }
 
     public function portalPart(x: Float, y: Float, c: Int): Void {
@@ -22277,7 +22277,7 @@ class Fx extends Process {
             var pScaleY: Float = p.scaleY;
             p.scaleY *= Std.random(2) * 2 - 1;
             p.scaleMul = 0.93 + Math.random() * 0.029999999999999916;
-            p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+            p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
         }
         i = 0;
         var n2: Int = 3 + Std.random(2);
@@ -22295,7 +22295,7 @@ class Fx extends Process {
             var dy2: Float = Math.sin(ang + 3.14);
             p.dy = dy2;
             p.rotation = ang;
-            p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+            p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
             p.scaleX = 0.4 + Math.random() * 0.29999999999999993;
             p.setFadeS(0.1 + Math.random() * 0.19999999999999998, 0.1, 0.5);
             p.scaleXMul = 1.06;
@@ -22306,7 +22306,7 @@ class Fx extends Process {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var p: HParticle = this.allocBg(assetsFxTile._portalEnterRing[Std.random(assetsFxTile._portalEnterRing.length)], x, y);
         p.scaleMul = 0.95;
-        p.set_lifeS(0.8);
+        p.lifeS = 0.8;
         var n: Int = 60;
         var dx: Float = 36.0;
         var dy: Float = 45.599999999999994;
@@ -22333,7 +22333,7 @@ class Fx extends Process {
             var pFps2: Float = p.fps;
             var delayF: Float = value13 * pFps2;
             p.delayF = delayF;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
         }
         n = 10;
         for (i in 0...n) {
@@ -22351,7 +22351,7 @@ class Fx extends Process {
             var pFps3: Int = p.fps;
             var delayF: Float = value24 * p.fps;
             p.delayF = delayF;
-            p.set_lifeS(2.0 + Math.random());
+            p.lifeS = 2.0 + Math.random();
         }
     }
 
@@ -22359,7 +22359,7 @@ class Fx extends Process {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var p: HParticle = this.allocBg(assetsFxTile._portalEnterRing[Std.random(assetsFxTile._portalEnterRing.length)], x, y);
         p.scaleMul = 0.9;
-        p.set_lifeS(0.8);
+        p.lifeS = 0.8;
         var n: Int = 60;
         var dx: Float = 36.0;
         var dy: Float = 45.599999999999994;
@@ -22386,7 +22386,7 @@ class Fx extends Process {
             var pFps2: Float = p.fps;
             var delayF: Float = value13 * pFps2;
             p.delayF = delayF;
-            p.set_lifeS((1.0 + Math.random()) / 10.0);
+            p.lifeS = (1.0 + Math.random()) / 10.0;
         }
         n = 10;
         for (i in 0...n) {
@@ -22404,7 +22404,7 @@ class Fx extends Process {
             var pFps3: Int = p.fps;
             var delayF: Float = value24 * p.fps;
             p.delayF = delayF;
-            p.set_lifeS((2.0 + Math.random()) / 10.0);
+            p.lifeS = (2.0 + Math.random()) / 10.0;
         }
     }
 
@@ -22426,7 +22426,7 @@ class Fx extends Process {
             p.moveAng(value2, spd);
             p.frictX = p.frictY = 0.94;
             p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
-            p.set_lifeS((0.3 + Math.random() * 0.7) / 10.0);
+            p.lifeS = (0.3 + Math.random() * 0.7) / 10.0;
             var value4: Float = (0.5 + Math.random() * 0.5) * i / n / 10.0;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -22452,7 +22452,7 @@ class Fx extends Process {
             var spd: Float = Math.random() * 2.0 * 10.0;
             p.moveAng(a, spd);
             p.frictX = p.frictY = 0.8;
-            p.set_lifeS((0.5 + Math.random() * 0.30000000000000004) / 10.0);
+            p.lifeS = (0.5 + Math.random() * 0.30000000000000004) / 10.0;
             var value19: Float = 0.5 * i / n / 10.0;
             var pFps3: Int = p.fps;
             var delayF: Float = value19 * p.fps;
@@ -22490,7 +22490,7 @@ class Fx extends Process {
             var random: Float = Math.random();
             p.scaleX = p.scaleY = 2.0 + random;
             p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
         }
     }
 
@@ -22540,7 +22540,7 @@ class Fx extends Process {
             p.moveAng(value13, rand);
             p.frictX = p.frictY = 0.94;
             p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.3 + Math.random() * 0.7);
+            p.lifeS = 0.3 + Math.random() * 0.7;
             var value15: Float = (0.5 + Math.random() * 0.5) * i / n;
             var pFps3: Int = p.fps;
             var pFps4: Float = p.fps;
@@ -22566,7 +22566,7 @@ class Fx extends Process {
             var spd: Float = Math.random() * 2.0;
             p.moveAng(a, spd);
             p.frictX = p.frictY = 0.8;
-            p.set_lifeS(0.5 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.5 + Math.random() * 0.30000000000000004;
             var value30: Float = 0.5 * i / n;
             var pFps5: Int = p.fps;
             var delayF: Float = value30 * p.fps;
@@ -22604,7 +22604,7 @@ class Fx extends Process {
             var random3: Float = Math.random();
             p.scaleX = p.scaleY = 2.0 + random3;
             p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
-            p.set_lifeS(0.4 + Math.random() * 0.4);
+            p.lifeS = 0.4 + Math.random() * 0.4;
         }
         n = 200;
         dx = 36.0;
@@ -22635,7 +22635,7 @@ class Fx extends Process {
             var random5: Float = Math.random();
             p.scaleX = p.scaleY = 2.0 + random5;
             p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
-            p.set_lifeS(0.4 + Math.random() * 0.4);
+            p.lifeS = 0.4 + Math.random() * 0.4;
         }
     }
 
@@ -22717,7 +22717,7 @@ class Fx extends Process {
         p.setFadeS(0.5 + Math.random() * 0.30000000000000004, 0.1, 0.2);
         p.dr = 0.2 + Math.random() * 0.09999999999999998;
         p.scaleMul = 1.01;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         p.data0 = Math.random();
         p.onUpdate = this._parallax;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -22797,7 +22797,7 @@ class Fx extends Process {
         p.setFadeS(0.5 + Math.random() * 0.30000000000000004, 0.1, 0.2);
         p.dr = 0.2 + Math.random() * 0.09999999999999998;
         p.scaleMul = 1.01;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         p.data0 = Math.random();
         p.onUpdate = this._parallax;
     }
@@ -22822,7 +22822,7 @@ class Fx extends Process {
             p.gy = sinVal * s;
             p.frictX = p.frictY = 0.9;
             p.rotation = a + 1.57 + Math.random() * 0.15 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
     }
 
@@ -22880,7 +22880,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 0.4 + Math.random() * 0.5;
             p.scaleXMul = 0.95 + Math.random() * 0.020000000000000018;
             p.scaleYMul = 1.01 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.7 + Math.random() * 0.20000000000000007);
+            p.lifeS = 0.7 + Math.random() * 0.20000000000000007;
             var value10: Float = 0.35 * i / n;
             var delayF: Float = value10 * p.fps;
             p.delayF = delayF;
@@ -22923,7 +22923,7 @@ class Fx extends Process {
             p.scaleYMul = 0.93 + Math.random() * 0.019999999999999907;
             p.rotation = Math.atan2(ly - y, ly2 - x);
             p.moveAng(p.rotation, 0.1 + Math.random() * 0.19999999999999998);
-            p.set_lifeS(0.3 + 0.1 * (i / n));
+            p.lifeS = 0.3 + 0.1 * (i / n);
             var value24: Float = 0.35 * i / n;
             var delayF: Float = value24 * p.fps;
             p.delayF = delayF;
@@ -22947,7 +22947,7 @@ class Fx extends Process {
             p.scaleY = 0.8 + Math.random() * 0.3999999999999999;
             p.scaleXMul = 1.02 + Math.random() * 0.020000000000000018;
             p.scaleYMul = 0.95 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.2 + 0.1 * (i / n));
+            p.lifeS = 0.2 + 0.1 * (i / n);
             var delayS2: Float = cast(delayS, Float);
             var value9: Float = (i <= 3 ? 0.0 : Math.random() * 0.1);
             var value10: Float = delayS2 + value9;
@@ -22974,7 +22974,7 @@ class Fx extends Process {
             p.gy = Math.random() * 0.07;
             var value22: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.9 + value22;
-            p.set_lifeS(0.4 + Math.random() * 0.29999999999999993);
+            p.lifeS = 0.4 + Math.random() * 0.29999999999999993;
             var delayS3: Float = cast(delayS, Float);
             var value23: Float = (i <= 3 ? 0.0 : Math.random() * 0.1);
             var value24: Float = delayS3 + value23;
@@ -22997,7 +22997,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.93;
             var value37: Float = Math.random() * 0.5;
             p.scaleX = p.scaleY = 0.4 + value37;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
             var delayS4: Float = cast(delayS, Float);
             var delayF: Float = delayS4 * p.fps;
             p.delayF = delayF;
@@ -23019,7 +23019,7 @@ class Fx extends Process {
             p.scaleXMul = 1.02 + Math.random() * 0.020000000000000018;
             p.scaleYMul = 0.95 + Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.93;
-            p.set_lifeS(0.5 + 0.1 * (i / n));
+            p.lifeS = 0.5 + 0.1 * (i / n);
             var delayF: Float = 0.7 * i / n * p.fps;
             p.delayF = delayF;
         }
@@ -23040,7 +23040,7 @@ class Fx extends Process {
             p.scaleYMul = 1.02 + Math.random() * 0.020000000000000018;
             p.gy = Math.random() * 0.07;
             p.frictX = p.frictY = 0.9 + Math.random() * 0.030000000000000027;
-            p.set_lifeS(0.4 + Math.random() * 0.29999999999999993);
+            p.lifeS = 0.4 + Math.random() * 0.29999999999999993;
             var delayF: Float = 0.7 * i / n2 * p.fps;
             p.delayF = delayF;
         }
@@ -23058,7 +23058,7 @@ class Fx extends Process {
             p.scaleY = 0.5 + Math.random() * 0.30000000000000004;
             p.scaleXMul = 1.02 + Math.random() * 0.020000000000000018;
             p.scaleYMul = 0.93 + Math.random() * 0.039999999999999925;
-            p.set_lifeS(0.3 + 0.1 * (i / n));
+            p.lifeS = 0.3 + 0.1 * (i / n);
             var value9: Float = 0.7 * i / n;
             var delayF: Float = value9 * p.fps;
             p.delayF = delayF;
@@ -23090,7 +23090,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 0.2 + rand;
             p.dx = (-0.02 + Math.random() * 0.22) * (0.3 + 0.7 * z);
             p.dy = (0.06 + Math.random() * 0.24) * (0.3 + 0.7 * z);
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
             p.data0 = z;
             p.onUpdate = this._parallax;
         }
@@ -23116,7 +23116,7 @@ class Fx extends Process {
             p.dr = (0.01 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
             p.dx = (-0.04 + Math.random() * 0.44) * (0.3 + 0.7 * z);
             p.dy = (0.15 + Math.random() * 0.5499999999999999) * (0.3 + 0.7 * z);
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
             p.data0 = z;
             p.onUpdate = this._parallax;
             padding = 300;
@@ -23140,7 +23140,7 @@ class Fx extends Process {
             p.dr = (0.01 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
             p.dx = (-0.04 + Math.random() * 0.44) * (0.3 + 0.7 * z);
             p.dy = (0.15 + Math.random() * 0.5499999999999999) * (0.3 + 0.7 * z);
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
             p.data0 = z;
             p.onUpdate = this._parallax;
         }
@@ -23185,7 +23185,7 @@ class Fx extends Process {
                 p.dy = 1.5 + Math.random() * 1.5;
                 p.gx = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
                 p.gy = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
-                p.set_lifeS(2.0 + Math.random() * 0.5);
+                p.lifeS = 2.0 + Math.random() * 0.5;
                 p.data0 = z;
                 p.onUpdate = this._ash;
             case 1:
@@ -23221,7 +23221,7 @@ class Fx extends Process {
                 p.dy = 1.5 + Math.random() * 1.5;
                 p.gx = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
                 p.gy = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
-                p.set_lifeS(2.0 + Math.random() * 0.5);
+                p.lifeS = 2.0 + Math.random() * 0.5;
                 p.data0 = z;
                 p.onUpdate = this._ash;
         }
@@ -23246,7 +23246,7 @@ class Fx extends Process {
             p.dy = -0.3 + Math.random() * -0.2;
             p.gx = 0.05 * dir + Math.random() * (0.1 * dir - 0.05 * dir);
             p.gy = (0.05 + Math.random() * 0.05) * (Std.random(2) * 2 - 1);
-            p.set_lifeS(1.0 + Math.random() * 0.5);
+            p.lifeS = 1.0 + Math.random() * 0.5;
             p.data0 = z;
             p.onUpdate = this._ash;
         }
@@ -23277,7 +23277,7 @@ class Fx extends Process {
         p.dy = 1.5 + Math.random() * 1.5;
         p.gx = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
         p.gy = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
-        p.set_lifeS(2.0 + Math.random() * 0.5);
+        p.lifeS = 2.0 + Math.random() * 0.5;
         p.data0 = z;
         p.onUpdate = this._ash;
         z = 0.2 + Math.random() * 0.2;
@@ -23304,7 +23304,7 @@ class Fx extends Process {
         p.dy = 1.5 + Math.random() * 1.5;
         p.gx = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
         p.gy = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
-        p.set_lifeS(2.0 + Math.random() * 0.5);
+        p.lifeS = 2.0 + Math.random() * 0.5;
         p.data0 = z;
         p.onUpdate = this._ash;
     }
@@ -23340,7 +23340,7 @@ class Fx extends Process {
                 var scaleY: Float = 1.0 + Math.random() * 2.0 * z;
                 p.scaleY = scaleY;
                 p.scaleYMul = 1.01 + Math.random() * 0.010000000000000009;
-                p.set_lifeS(2.0 + Math.random());
+                p.lifeS = 2.0 + Math.random();
                 p.data0 = z;
                 p.onUpdate = this._parallax;
             }
@@ -23383,7 +23383,7 @@ class Fx extends Process {
             p.dy = 20.0;
             p.scaleX = 4.0;
             p.scaleY = 0.1;
-            p.set_lifeS(0.4);
+            p.lifeS = 0.4;
             p.data0 = z;
             p.onUpdate = this._parallax;
         }
@@ -23467,7 +23467,7 @@ class Fx extends Process {
         var fxWindIDArray2: String = fxWindIDArray[i2];
         var rnd2: Float = rnd(1.2, 1.5);
         p.playAnimAndKill(assetsFx, fxWindIDArray2, rnd2);
-        p.set_lifeS(5.0);
+        p.lifeS = 5.0;
         p.a = rnd(0.1, 0.5);
         return;
     };
@@ -23501,7 +23501,7 @@ class Fx extends Process {
         var fxWindIDArray3: String = fxWindIDArray[i2];
         var rnd3: Float = rnd(0.4, 0.7);
         p.playAnimAndKill(assetsFx, fxWindIDArray3, rnd3);
-        p.set_lifeS(5.0);
+        p.lifeS = 5.0;
         p.a = rnd(0.05, 0.25);
         return;
     };
@@ -23597,7 +23597,7 @@ class Fx extends Process {
             p.gx = rnd2(0.0, 0.008, flag3);
             var flag4: Bool = true;
             p.gy = rnd2(0.0, 0.01, flag4);
-            p.set_lifeS(rnd2(2.0, 2.5));
+            p.lifeS = rnd2(2.0, 2.5);
             p.data0 = z;
             p.onUpdate = fx3._ash;
         }
@@ -23682,7 +23682,7 @@ class Fx extends Process {
                 p.dy = rnd2(-1.0, 0.0);
                 p.gx = rnd2(0.0, 0.05);
                 p.gy = 0.0;
-                p.set_lifeS(rnd2(1.0, 2.0));
+                p.lifeS = rnd2(1.0, 2.0);
             }
         }
     }
@@ -23711,7 +23711,7 @@ class Fx extends Process {
                 p.dy = 0.0;
                 p.gx = 0.0;
                 p.gy = -0.05;
-                p.set_lifeS(rnd(0.5, 1.0));
+                p.lifeS = rnd(0.5, 1.0);
             }
         }
     }
@@ -23731,7 +23731,7 @@ class Fx extends Process {
         p.scaleMul = 0.97 + Math.random() * 0.040000000000000036;
         p.rotation = 3.49 + 0.35 * (0.8 + Math.random() * 0.3999999999999999);
         p.colorize(color);
-        p.set_lifeS(4.8 + Math.random() * 3.2);
+        p.lifeS = 4.8 + Math.random() * 3.2;
         p.userData = e;
         p.onUpdate = this._trackEmitter;
     }
@@ -23771,7 +23771,7 @@ class Fx extends Process {
             var pDx: Float = p.dx;
             var rotation: Float = Math.atan2(p.dy, p.dx);
             p.rotation = rotation;
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
             p.data0 = z;
             p.onUpdate = this._parallax;
         }
@@ -23812,7 +23812,7 @@ class Fx extends Process {
             var pDx: Float = p.dx;
             var rotation: Float = Math.atan2(p.dy, p.dx);
             p.rotation = rotation;
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
             p.data0 = z;
             p.onUpdate = this._parallax;
         }
@@ -23853,7 +23853,7 @@ class Fx extends Process {
             var pDx: Float = p.dx;
             var rotation: Float = Math.atan2(p.dy, p.dx);
             p.rotation = rotation;
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
             p.data0 = z;
             p.onUpdate = this._parallax;
         }
@@ -23884,7 +23884,7 @@ class Fx extends Process {
         p.dy = 1.5 + Math.random() * 1.5;
         p.gx = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
         p.gy = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
-        p.set_lifeS(2.0 + Math.random() * 0.5);
+        p.lifeS = 2.0 + Math.random() * 0.5;
         p.data0 = z;
         p.onUpdate = this._ash;
         z = 0.2 + Math.random() * 0.2;
@@ -23911,7 +23911,7 @@ class Fx extends Process {
         p.dy = 1.5 + Math.random() * 1.5;
         p.gx = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
         p.gy = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
-        p.set_lifeS(2.0 + Math.random() * 0.5);
+        p.lifeS = 2.0 + Math.random() * 0.5;
         p.data0 = z;
         p.onUpdate = this._ash;
         if (Std.random(100) < 20) {
@@ -23938,7 +23938,7 @@ class Fx extends Process {
             p.dy = (0.5 + Math.random() * 0.5) * (big ? 2 : 1);
             p.rotation = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
             p.dr = Math.random() * 0.2;
-            p.set_lifeS(life);
+            p.lifeS = life;
             p.data0 = z;
             p.onUpdate = this._parallax;
         }
@@ -23995,7 +23995,7 @@ class Fx extends Process {
                 p.dsX = -1.0 / (life * 24.0);
                 p.a = 1.0;
                 p.da = -(p.a / (life * 24.0));
-                p.set_lifeS(life);
+                p.lifeS = life;
                 p.fadeOutSpeed = 0.0;
             }
         }
@@ -24029,7 +24029,7 @@ class Fx extends Process {
             p.dy = 0.5 + Math.random() * 0.30000000000000004;
             p.rotation = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
             p.dr = Math.random() * 0.2;
-            p.set_lifeS(life);
+            p.lifeS = life;
             p.data0 = z;
             p.onUpdate = this._parallax;
         }
@@ -24074,7 +24074,7 @@ class Fx extends Process {
                 p.setFadeS(0.4 + Math.random() * 0.6, 0.2 + Math.random() * 0.09999999999999998, 0.4 + Math.random() * 0.29999999999999993);
                 p.dx = (2.0 + Math.random() * 2.0) * z;
                 p.dy = (1.5 + Math.random() * 1.5) * z * -1.0;
-                p.set_lifeS(2.0 + Math.random() * 0.5);
+                p.lifeS = 2.0 + Math.random() * 0.5;
                 p.data0 = z;
                 p.onUpdate = this._ash;
             case 1:
@@ -24108,7 +24108,7 @@ class Fx extends Process {
                 p.setFadeS(0.4 + Math.random() * 0.6, 0.2 + Math.random() * 0.09999999999999998, 0.4 + Math.random() * 0.29999999999999993);
                 p.dx = (2.0 + Math.random() * 2.0) * z;
                 p.dy = (1.5 + Math.random() * 1.5) * z * -1.0;
-                p.set_lifeS(2.0 + Math.random() * 0.5);
+                p.lifeS = 2.0 + Math.random() * 0.5;
                 p.data0 = z;
                 p.onUpdate = this._ash;
             case 2:
@@ -24142,7 +24142,7 @@ class Fx extends Process {
                 p.setFadeS(0.4 + Math.random() * 0.6, 0.2 + Math.random() * 0.09999999999999998, 0.4 + Math.random() * 0.29999999999999993);
                 p.dx = (2.0 + Math.random() * 2.0) * (0.1 + 0.9 * z);
                 p.dy = (1.5 + Math.random() * 1.5) * (0.1 + 0.9 * z) * -1.0;
-                p.set_lifeS(2.0 + Math.random() * 0.5);
+                p.lifeS = 2.0 + Math.random() * 0.5;
                 p.data0 = z;
                 p.onUpdate = this._ash;
         }
@@ -24181,7 +24181,7 @@ class Fx extends Process {
             p.dy = 1.5 + Math.random() * 1.5;
             p.gx = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
             p.gy = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(2.0 + Math.random() * 0.5);
+            p.lifeS = 2.0 + Math.random() * 0.5;
             p.data0 = z;
             p.onUpdate = this._ash;
         }
@@ -24209,7 +24209,7 @@ class Fx extends Process {
         p.dy = 1.5 + Math.random() * 1.5;
         p.gx = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
         p.gy = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
-        p.set_lifeS(2.0 + Math.random() * 0.5);
+        p.lifeS = 2.0 + Math.random() * 0.5;
         p.data0 = z;
         p.onUpdate = this._ash;
         z = 0.1 + Math.random() * 0.1;
@@ -24236,7 +24236,7 @@ class Fx extends Process {
         p.dy = 1.5 + Math.random() * 1.5;
         p.gx = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
         p.gy = Math.random() * 0.005 * (Std.random(2) * 2 - 1);
-        p.set_lifeS(2.0 + Math.random() * 0.5);
+        p.lifeS = 2.0 + Math.random() * 0.5;
         p.data0 = z;
         p.onUpdate = this._ash;
     }
@@ -24257,7 +24257,7 @@ class Fx extends Process {
         hasColl = p.data1 > 0.0
             && this.level.map.hasColl(Std.int((p.x + p.dx * this.tmod) / 24.0), Std.int((p.y + p.dy * this.tmod) / 24.0));
         if (hasColl) {
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
             p.a = 0.0;
             var cx: Int = Std.int(x / 24.0);
             var cy: Int = Std.int(y / 24.0);
@@ -24327,7 +24327,7 @@ class Fx extends Process {
         var cx: Int = Std.int(p.data1);
         var cy: Int = Std.int(p.data2);
         var offsetX: Float = p.data3;
-        if (p.get_curLifeRatio() > 0.5 && p.data0 == 0.0) {
+        if (p.curLifeRatio > 0.5 && p.data0 == 0.0) {
             this.waterSmallHit((cx + offsetX) * 24.0, (this.level.map.getGroundY(cx, cy) + 1) * 24, true);
             p.data0 = 1.0;
         }
@@ -24389,7 +24389,7 @@ class Fx extends Process {
             p.dy = 30.0;
             p.scaleX = rnd(4.0, 6.0);
             p.scaleY = 0.1;
-            p.set_lifeS(0.4);
+            p.lifeS = 0.4;
             p.data0 = z;
             p.data1 = 1.0;
             p.onUpdate = fx._updateCliffRain(waterColor);
@@ -24434,7 +24434,7 @@ class Fx extends Process {
             p.dy = 30.0;
             p.scaleX = rnd(4.0, 6.0);
             p.scaleY = 0.1;
-            p.set_lifeS(0.4);
+            p.lifeS = 0.4;
             p.data0 = z;
             p.onUpdate = fx._parallax;
         }
@@ -24537,7 +24537,7 @@ class Fx extends Process {
                 p.dsX = -1.0 / (life * ConstGRID);
                 p.a = rnd(0.7, 0.9);
                 p.da = -(p.a / (life * ConstGRID));
-                p.set_lifeS(life);
+                p.lifeS = life;
                 p.fadeOutSpeed = 0.0;
                 p.killOnLifeOut = true;
                 p.data0 = 0.0;
@@ -24655,7 +24655,7 @@ class Fx extends Process {
                 p.dsX = -1.0 / (life * ConstGRID);
                 p.a = rnd(0.7, 0.9);
                 p.da = -(p.a / (life * ConstGRID));
-                p.set_lifeS(life);
+                p.lifeS = life;
                 p.fadeOutSpeed = 0.0;
                 p.killOnLifeOut = true;
             }
@@ -24702,7 +24702,7 @@ class Fx extends Process {
             p.gy = 1.0;
             p.rotation = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
             p.dr = Math.random() * 0.2;
-            p.set_lifeS(life);
+            p.lifeS = life;
             var random: Float = Math.random();
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -24777,7 +24777,7 @@ class Fx extends Process {
                 p.dsX = -1.0 / (life * 24.0);
                 p.a = 1.0;
                 p.da = -(p.a / (life * 24.0));
-                p.set_lifeS(life);
+                p.lifeS = life;
                 var rand: Float = Math.random() * 0.5 * p.fps;
                 p.delayF = rand;
                 p.fadeOutSpeed = 0.0;
@@ -24787,8 +24787,8 @@ class Fx extends Process {
 
     public function _ash(p: HParticle): Void {
         this._parallax(p);
-        p.rotation = Math.cos(p.get_remainingLifeS()) * 2.25;
-        p.scaleX = Math.cos(p.get_remainingLifeS() * 2.0);
+        p.rotation = Math.cos(p.remainingLifeS) * 2.25;
+        p.scaleX = Math.cos(p.remainingLifeS * 2.0);
     }
 
     public function _homunculusDirt(p: HParticle): Void {
@@ -24827,7 +24827,7 @@ class Fx extends Process {
         p.gy = 0.3;
         p.frictX = p.frictY = 0.95;
         p.scaleMul = 0.985;
-        p.set_lifeS(1.0 + Math.random() * 2.0);
+        p.lifeS = 1.0 + Math.random() * 2.0;
         p.data0 = Std.random(2);
         p.onUpdate = this._homunculusDirt;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -24842,7 +24842,7 @@ class Fx extends Process {
         p.gy = 0.3;
         p.frictX = p.frictY = 0.95;
         p.scaleMul = 0.985;
-        p.set_lifeS(1.0 + Math.random() * 2.0);
+        p.lifeS = 1.0 + Math.random() * 2.0;
         p.data0 = Std.random(2);
         p.onUpdate = this._homunculusDirt;
     }
@@ -24871,7 +24871,7 @@ class Fx extends Process {
             p.gy = 0.4;
             p.frictX = p.frictY = 0.95;
             p.scaleMul = 0.985;
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
             p.onUpdate = this._homunculusDirt;
         }
     }
@@ -24908,7 +24908,7 @@ class Fx extends Process {
             p.gy = 0.4;
             p.frictX = p.frictY = 0.95;
             p.scaleMul = 0.985;
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
             p.onUpdate = this._homunculusDirt;
         }
     }
@@ -24959,13 +24959,13 @@ class Fx extends Process {
             p.data0 = 1.0;
         }
         if (!Math.isNaN(p.data1)) {
-            var x: Float = p.x + (e.get_headX() - p.data1) * p.data0;
-            var y: Float = p.y + (e.get_headY() - p.data2) * p.data0;
+            var x: Float = p.x + (e.headX - p.data1) * p.data0;
+            var y: Float = p.y + (e.headY - p.data2) * p.data0;
             p.x = x;
             p.y = y;
         }
-        p.data1 = e.get_headX();
-        p.data2 = e.get_headY();
+        p.data1 = e.headX;
+        p.data2 = e.headY;
         if (e.destroyed) {
             p.mulLife(0.0);
         }
@@ -25147,7 +25147,7 @@ class Fx extends Process {
         if (dist < 12.0) {
             p.kill();
         }
-        var speed2: Float = 15.0 / p.get_remainingLifeS();
+        var speed2: Float = 15.0 / p.remainingLifeS;
         var speed: Float = (speed2 < 300.0 ? speed2 : 300.0);
         var ang: Float = Math.atan2(e.getCenterY() - p.y, e.getFootX() - p.x);
         p.moveAng(ang, speed);
@@ -25166,7 +25166,7 @@ class Fx extends Process {
         p.gy = 0.4;
         p.frictX = p.frictY = 0.95;
         p.scaleMul = 0.985;
-        p.set_lifeS(0.5 + Math.random() * 0.5);
+        p.lifeS = 0.5 + Math.random() * 0.5;
         p.data0 = Std.random(2);
         p.onUpdate = this._homunculusDirt;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -25181,15 +25181,15 @@ class Fx extends Process {
         p.gy = 0.4;
         p.frictX = p.frictY = 0.95;
         p.scaleMul = 0.985;
-        p.set_lifeS(0.5 + Math.random() * 0.5);
+        p.lifeS = 0.5 + Math.random() * 0.5;
         p.data0 = Std.random(2);
         p.onUpdate = this._homunculusDirt;
     }
 
     public function _trackHead(p: HParticle): Void {
         var e: Entity = p.userData;
-        var x: Float = e.get_headX() + p.data0;
-        var y: Float = e.get_headY() + p.data1;
+        var x: Float = e.headX + p.data0;
+        var y: Float = e.headY + p.data1;
         p.x = x;
         p.y = y;
     }
@@ -25207,7 +25207,7 @@ class Fx extends Process {
         p.dy = -3.0 + Math.random() * 4.0;
         p.gy = 0.2 + Math.random() * 0.09999999999999998;
         p.frictX = p.frictY = 0.94;
-        p.set_lifeS(1.5 + Math.random() * 2.5);
+        p.lifeS = 1.5 + Math.random() * 2.5;
         p.onUpdate = this._physicsFlatten;
     }
 
@@ -25215,7 +25215,7 @@ class Fx extends Process {
         var ox: Float = Math.random() * 3.0 * (Std.random(2) * 2 - 1);
         var oy: Float = Math.random() * 2.0 * (Std.random(2) * 2 - 1) - 2.0;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var p: HParticle = this.allocTopNormal(assetsFxTile._fxDirt[Std.random(assetsFxTile._fxDirt.length)], e.get_headX() + ox, e.get_headY() + oy);
+        var p: HParticle = this.allocTopNormal(assetsFxTile._fxDirt[Std.random(assetsFxTile._fxDirt.length)], e.headX + ox, e.headY + oy);
         p.colorize(c);
         p.setFadeS((oy >= 1.0 ? 0.5 : 1.0), 0.0, 0.3);
         var rand: Float = 0.7 + Math.random() * 0.30000000000000004;
@@ -25223,7 +25223,7 @@ class Fx extends Process {
         p.rotation = Math.random() * 6.28;
         p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
-        p.set_lifeS(0.4 + Math.random() * 0.19999999999999996);
+        p.lifeS = 0.4 + Math.random() * 0.19999999999999996;
         p.data0 = ox;
         p.data1 = oy;
         p.userData = e;
@@ -25231,7 +25231,7 @@ class Fx extends Process {
         ox = Math.random() * 3.0 * (Std.random(2) * 2 - 1);
         oy = Math.random() * 2.0 * (Std.random(2) * 2 - 1) - 2.0;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
-        p = this.allocTopNormal(assetsFxTile2._fxDirt[Std.random(assetsFxTile2._fxDirt.length)], e.get_headX() + ox, e.get_headY() + oy);
+        p = this.allocTopNormal(assetsFxTile2._fxDirt[Std.random(assetsFxTile2._fxDirt.length)], e.headX + ox, e.headY + oy);
         p.colorize(c);
         p.setFadeS((oy >= 1.0 ? 0.5 : 1.0), 0.0, 0.3);
         var rand2: Float = 0.7 + Math.random() * 0.30000000000000004;
@@ -25239,13 +25239,13 @@ class Fx extends Process {
         p.rotation = Math.random() * 6.28;
         p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
-        p.set_lifeS(0.4 + Math.random() * 0.19999999999999996);
+        p.lifeS = 0.4 + Math.random() * 0.19999999999999996;
         p.data0 = ox;
         p.data1 = oy;
         p.userData = e;
         p.onUpdate = this._trackHead;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
-        p = this.allocTopNormal(assetsFxTile3._fxDirt[Std.random(assetsFxTile3._fxDirt.length)], e.get_headX() + Math.random() * 2.0 * (Std.random(2) * 2 - 1), e.get_headY() - Math.random() * 3.0);
+        p = this.allocTopNormal(assetsFxTile3._fxDirt[Std.random(assetsFxTile3._fxDirt.length)], e.headX + Math.random() * 2.0 * (Std.random(2) * 2 - 1), e.headY - Math.random() * 3.0);
         p.colorize(c);
         p.setFadeS(1.0, 0.0, 4.0 + Math.random() * 4.0);
         var rand3: Float = 0.6 + Math.random() * 0.20000000000000007;
@@ -25256,13 +25256,13 @@ class Fx extends Process {
         p.dy = -2.0 + Math.random() * 3.0;
         p.gy = 0.2 + Math.random() * 0.09999999999999998;
         p.frictX = p.frictY = 0.94;
-        p.set_lifeS(1.5 + Math.random() * 2.5);
+        p.lifeS = 1.5 + Math.random() * 2.5;
         p.onUpdate = this._physicsFlatten;
     }
 
     public function heroHeadCharge(e: en.Hero, r: Float, c: Int): Void {
-        var tx: Float = e.get_headX();
-        var ty: Float = e.get_headY();
+        var tx: Float = e.headX;
+        var ty: Float = e.headY;
         var n: Int = 2;
         var i: Int = 0;
         while (i < n) {
@@ -25280,7 +25280,7 @@ class Fx extends Process {
             p.scaleY = (0.5 + Math.random()) * (Std.random(2) * 2 - 1);
             p.scaleYMul = 0.97;
             p.alphaFlicker = 0.4;
-            p.set_lifeS(Math.random() * 0.3);
+            p.lifeS = Math.random() * 0.3;
         }
     }
 
@@ -25332,7 +25332,7 @@ class Fx extends Process {
                 p.scaleY = 0.5 + Math.random() * 0.5;
                 var rotation: Float = Math.atan2(ly - y, lx - x);
                 p.rotation = rotation;
-                p.set_lifeS(0.1 + Math.random() * 0.1);
+                p.lifeS = 0.1 + Math.random() * 0.1;
                 var value12: Float = j * 0.01 + 0.06 * i / n;
                 var pFps: Int = p.fps;
                 var pFps2: Float = p.fps;
@@ -25431,13 +25431,13 @@ class Fx extends Process {
             p.a = 0.2;
             p.ds = 0.15;
             p.dsFrict = 0.7;
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
             var n: Int;
             var p: HParticle = this.allocRadius(tx, ty, 24.0, c, false);
             p.a = 0.25;
             p.ds = 0.2;
             p.dsFrict = 0.6;
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
             var delayF: Float = 0.05 * p.fps;
             p.delayF = delayF;
             var p2: HParticle;
@@ -25466,7 +25466,7 @@ class Fx extends Process {
                 p2.alphaFlicker = 0.5;
                 var delayF: Float = 0.03 * p2.fps;
                 p2.delayF = delayF;
-                p2.set_lifeS(0.3 + Math.random() * 0.3);
+                p2.lifeS = 0.3 + Math.random() * 0.3;
             }
         }
         for (l in 0...3) {
@@ -25510,7 +25510,7 @@ class Fx extends Process {
                 p.scaleX = (Math.sqrt((x - lx) * (x - lx) + (y - ly) * (y - ly)) + (3.0 + Math.random() * 2.0)) / p.t.width;
                 p.scaleY = (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1) * cast(thickness, Float);
                 p.rotation = ang + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-                p.set_lifeS(0.05);
+                p.lifeS = 0.05;
                 var value24: Float = l * 0.1 + 0.06 * i / n;
                 var delayF: Float = value24 * p.fps;
                 p.delayF = delayF;
@@ -25533,7 +25533,7 @@ class Fx extends Process {
             p.a = 0.25;
             p.ds = 0.2;
             p.dsFrict = 0.6;
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
             var delayF: Float = 0.05 * p.fps;
             p.delayF = delayF;
             n = 12;
@@ -25559,8 +25559,8 @@ class Fx extends Process {
                 p.scaleY = (0.8 + Math.random() * 0.7) * (Std.random(2) * 2 - 1);
                 p.scaleMul = 0.92;
                 p.alphaFlicker = 0.5;
-                p.set_delayS(0.03);
-                p.set_lifeS(0.3 + Math.random() * 0.3);
+                p.delayS = 0.03;
+                p.lifeS = 0.3 + Math.random() * 0.3;
             }
         }
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
@@ -25576,7 +25576,7 @@ class Fx extends Process {
         p.rotation = 1.57;
         p.scaleX = d / p.t.width;
         p.scaleY = 2.0;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         for (l in 0...3) {
             var rand: Float = (l == 0 ? 0.0 : (0.01 + Math.random() * 0.01) * (Std.random(2) * 2 - 1));
             var a: Float = a + rand;
@@ -25620,8 +25620,8 @@ class Fx extends Process {
                 p.scaleX = value20 / p.t.width;
                 p.scaleY = (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1) * cast(thickness, Float);
                 p.rotation = ang + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-                p.set_lifeS(0.05);
-                p.set_delayS((l * 0.03 + 0.06 * i / n));
+                p.lifeS = 0.05;
+                p.delayS = (l * 0.03 + 0.06 * i / n);
                 p.data2 = p.a;
                 p.onUpdate = this._lightningFlicker;
                 lx = x;
@@ -25636,7 +25636,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 0.8 + Math.random() * 0.3999999999999999;
         p.a = 0.8 + Math.random() * 0.19999999999999996;
         p.colorAnimS(c, fadeColor, 0.03 + Math.random() * 0.07);
-        p.set_lifeS(0.05);
+        p.lifeS = 0.05;
         p.fadeOutSpeed = 0.2;
         p.userData = e;
         p.onUpdate = this._trackEntity;
@@ -25649,7 +25649,7 @@ class Fx extends Process {
         p.colorAnimS(c, fadeColor, 0.03 + Math.random() * 0.07);
         var value: Float = Math.random() * 2.0;
         p.scaleX = p.scaleY = 1.0 + value;
-        p.set_lifeS((0.05 + Math.random() * 0.05) * 2.0);
+        p.lifeS = (0.05 + Math.random() * 0.05) * 2.0;
         p.fadeOutSpeed = 0.2;
         p.userData = col;
         p.onUpdate = this._trackEntity;
@@ -25659,7 +25659,7 @@ class Fx extends Process {
         p.colorAnimS(c, fadeColor, 0.03 + Math.random() * 0.07);
         var value2: Float = Math.random() * 2.0;
         p.scaleX = p.scaleY = 1.0 + value2;
-        p.set_lifeS((0.05 + Math.random() * 0.05) * 2.0);
+        p.lifeS = (0.05 + Math.random() * 0.05) * 2.0;
         p.fadeOutSpeed = 0.2;
         p.userData = col;
         p.onUpdate = this._trackEntity;
@@ -25669,7 +25669,7 @@ class Fx extends Process {
         p.colorAnimS(c, fadeColor, 0.03 + Math.random() * 0.07);
         var value3: Float = Math.random() * 2.0;
         p.scaleX = p.scaleY = 1.0 + value3;
-        p.set_lifeS((0.05 + Math.random() * 0.05) * 2.0);
+        p.lifeS = (0.05 + Math.random() * 0.05) * 2.0;
         p.fadeOutSpeed = 0.2;
         p.userData = col;
         p.onUpdate = this._trackEntity;
@@ -25687,7 +25687,7 @@ class Fx extends Process {
             p.colorAnimS(c, fadeColor, 0.03 + Math.random() * 0.07);
             var value: Float = Math.random() * 2.0;
             p.scaleX = p.scaleY = 1.0 + value;
-            p.set_lifeS(0.05 + Math.random() * 0.05);
+            p.lifeS = 0.05 + Math.random() * 0.05;
             p.groundY = ty;
             var pKill: (Void -> Void) = p.kill;
             p.onBounce = p.kill;
@@ -25700,7 +25700,7 @@ class Fx extends Process {
         p.scaleX = 0.1 + Math.random() * 0.15;
         p.scaleY = (ty - fy) / p.t.height;
         p.colorAnimS(c, fadeColor, 0.03 + Math.random() * 0.07);
-        p.set_lifeS(0.05);
+        p.lifeS = 0.05;
         p.fadeOutSpeed = 0.2;
         p.userData = col;
         p.onUpdate = this._trackEntity;
@@ -25716,7 +25716,7 @@ class Fx extends Process {
         p.scaleMul = 0.99 + Math.random() * 0.020000000000000018;
         p.rotation = Math.random() * 6.28;
         p.dr = (0.1 + Math.random() * 0.1) * (Std.random(2) * 2 - 1);
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile2._fxLightningBall[Std.random(assetsFxTile2._fxLightningBall.length)], x, y);
         p.setFadeS(0.7 + Math.random() * 0.20000000000000007, 0.03 + Math.random() * 0.07, 0.1);
@@ -25726,7 +25726,7 @@ class Fx extends Process {
         p.scaleMul = 0.99 + Math.random() * 0.020000000000000018;
         p.rotation = Math.random() * 6.28;
         p.dr = (0.1 + Math.random() * 0.1) * (Std.random(2) * 2 - 1);
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile3._fxLightningBall[Std.random(assetsFxTile3._fxLightningBall.length)], x, y);
         p.colorize(core);
@@ -25734,7 +25734,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = scale * 0.6;
         p.rotation = Math.random() * 6.28;
         p.dr = (0.1 + Math.random() * 0.1) * (Std.random(2) * 2 - 1);
-        p.set_lifeS(0.06);
+        p.lifeS = 0.06;
     }
 
     public function lightningWall(fx: Float, fy: Float, tx: Float, ty: Float, dx: Float, curveDist: Float, c: Int, glowColor: Int, onTop: Null<Bool> = false, onlyDisplace: Null<Bool> = false, alp: Float = 1.0): Void {
@@ -25788,7 +25788,7 @@ class Fx extends Process {
                     var value11: Float = dist + (3.0 + Math.random() * 2.0);
                     p.scaleX = value11 / p.t.width;
                     p.rotation = ang;
-                    p.set_lifeS(0.0);
+                    p.lifeS = 0.0;
                     p.dx = dx * 0.5;
                     p.frictX = p.frictY = 0.97;
                     p.data2 = p.a;
@@ -25816,7 +25816,7 @@ class Fx extends Process {
                     p.scaleX = value20 / p.t.width;
                     p.scaleY = (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
                     p.rotation = ang + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-                    p.set_lifeS(0.03);
+                    p.lifeS = 0.03;
                     p.dx = dx * 0.5;
                     p.frictX = p.frictY = 0.97;
                     p.data2 = p.a;
@@ -25833,7 +25833,7 @@ class Fx extends Process {
         p.dr = (0.05 + Math.random() * 0.039999999999999994) * (Std.random(2) * 2 - 1);
         p.scaleX = p.scaleY = 0.6 + Math.random() * 0.30000000000000004;
         p.scaleMul = 0.97;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
     }
 
     public function lightningWallBase(x: Float, y: Float, c0: Int, c1: Int, onColl: Bool): Void {
@@ -25856,7 +25856,7 @@ class Fx extends Process {
             p.scaleY = (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
             p.scaleX = (0.7 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
             p.scaleYMul = 0.96 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.2 + Math.random() * 0.3);
+            p.lifeS = 0.2 + Math.random() * 0.3;
         } else {
             var i: Int = 0;
             while (i < 3) {
@@ -25883,7 +25883,7 @@ class Fx extends Process {
                 var randSign: Float = Std.random(2) * 2 - 1;
                 p.scaleX = p.scaleY = rand * randSign;
                 p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
-                p.set_lifeS(0.1 + Math.random() * 0.1);
+                p.lifeS = 0.1 + Math.random() * 0.1;
             }
         }
     }
@@ -25919,7 +25919,7 @@ class Fx extends Process {
             var randSign: Float = Std.random(2) * 2 - 1;
             p.scaleX = p.scaleY = rand2 * randSign;
             p.scaleMul = 0.97 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             var value14: Float = i / (n - 1) + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             var pFps: Int = p.fps;
             var delayF: Float = value14 * p.fps;
@@ -25938,12 +25938,12 @@ class Fx extends Process {
             p.a = 0.2;
             p.ds = 0.15;
             p.dsFrict = 0.7;
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
             p = this.allocRadius(tx, ty, 24.0, c, false);
             p.a = 0.25;
             p.ds = 0.2;
             p.dsFrict = 0.6;
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
             var delayF: Float = 0.05 * p.fps;
             p.delayF = delayF;
             n = 12;
@@ -25970,8 +25970,8 @@ class Fx extends Process {
                 p.scaleY = (0.8 + Math.random() * 0.7) * (Std.random(2) * 2 - 1);
                 p.scaleMul = 0.92;
                 p.alphaFlicker = 0.5;
-                p.set_delayS(0.03);
-                p.set_lifeS(0.3 + Math.random() * 0.3);
+                p.delayS = 0.03;
+                p.lifeS = 0.3 + Math.random() * 0.3;
             }
         }
         for (l in 0...3) {
@@ -26016,9 +26016,9 @@ class Fx extends Process {
                 p.scaleX = value21 / p.t.width;
                 p.scaleY = (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1) * 0.5 * ratio;
                 p.rotation = ang + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-                p.set_lifeS(0.05);
+                p.lifeS = 0.05;
                 var value22: Float = l * 0.1 + 0.06 * i / n;
-                p.set_delayS(value22);
+                p.delayS = value22;
                 p.data2 = p.a;
                 p.onUpdate = this._lightningFlicker;
                 lx = x;
@@ -26034,7 +26034,7 @@ class Fx extends Process {
         p.a = 0.2;
         p.ds = 0.15;
         p.dsFrict = 0.7;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int;
         var ang: Float;
         if (hitSomething) {
@@ -26042,7 +26042,7 @@ class Fx extends Process {
             p.a = 0.25;
             p.ds = 0.2;
             p.dsFrict = 0.6;
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
             var delayF: Float = 0.05 * p.fps;
             p.delayF = delayF;
             n = 12;
@@ -26070,7 +26070,7 @@ class Fx extends Process {
                 p.alphaFlicker = 0.5;
                 var delayF: Float = 0.03 * p.fps;
                 p.delayF = delayF;
-                p.set_lifeS(0.3 + Math.random() * 0.3);
+                p.lifeS = 0.3 + Math.random() * 0.3;
             }
         }
         for (l in 0...3) {
@@ -26111,7 +26111,7 @@ class Fx extends Process {
                     p.scaleY = (1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1) * (0.2 + 0.8 * (1.0 - i / n));
                 }
                 p.rotation = ang + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-                p.set_lifeS(0.0);
+                p.lifeS = 0.0;
                 var value30: Float = l * 0.06 + 0.06 * i / n;
                 var delayF: Float = value30 * p.fps;
                 p.delayF = delayF;
@@ -26128,7 +26128,7 @@ class Fx extends Process {
                 p.animYr = 0.5;
                 p.scaleX = (Math.sqrt((x - lx) * (x - lx) + (y - ly) * (y - ly)) + (6.0 + Math.random() * 2.0)) / p.t.width;
                 p.rotation = ang + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-                p.set_lifeS(0.0);
+                p.lifeS = 0.0;
                 var value41: Float = l * 0.06 + 0.06 * i / n;
                 var delayF2: Float = value41 * p.fps;
                 p.delayF = delayF2;
@@ -26148,7 +26148,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 1.5 + Math.random() * 0.5;
         p.rotation = Math.random() * 6.28;
         p.dr = 0.3 + Math.random() * 0.10000000000000003;
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         p.scaleMul = 0.94 + Math.random() * 0.020000000000000018;
         for (l in 0...3) {
             var a: Float = a + (l == 0 ? 0.0 : (0.01 + Math.random() * 0.01) * (Std.random(2) * 2 - 1));
@@ -26190,7 +26190,7 @@ class Fx extends Process {
                     p.scaleY = (1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1) * (0.2 + 0.8 * (1.0 - i / n));
                 }
                 p.rotation = ang + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-                p.set_lifeS(0.0);
+                p.lifeS = 0.0;
                 var value15: Float = l * 0.06 + 0.06 * i / n;
                 var delayF: Float = value15 * p.fps;
                 p.delayF = delayF;
@@ -26208,7 +26208,7 @@ class Fx extends Process {
                 var value24: Float = Math.sqrt((x - lx) * (x - lx) + (y - ly) * (y - ly)) + (6.0 + Math.random() * 2.0);
                 p.scaleX = value24 / p.t.width;
                 p.rotation = ang + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-                p.set_lifeS(0.0);
+                p.lifeS = 0.0;
                 var value25: Float = l * 0.06 + 0.06 * i / n;
                 var delayF2: Float = value25 * p.fps;
                 p.delayF = delayF2;
@@ -26226,7 +26226,7 @@ class Fx extends Process {
             var p: HParticle = this.allocBgNormal(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], x + 20.0 * ratio * (Std.random(2) * 2 - 1), fromY + Math.random() * (toY - fromY));
             p.rotation = 1.57;
             p.colorize(c);
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
         }
     }
 
@@ -26238,7 +26238,7 @@ class Fx extends Process {
             var p: HParticle = this.allocTop(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], x + 4.0 * (1.0 - ratio) * (Std.random(2) * 2 - 1), fromY + Math.random() * (toY - fromY));
             p.rotation = 1.57;
             p.colorize(c);
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
         }
     }
 
@@ -26263,7 +26263,7 @@ class Fx extends Process {
             var p: HParticle = this.allocTop(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], x, y);
             p.rotation = angle;
             p.colorize(c);
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
         }
     }
 
@@ -26291,7 +26291,7 @@ class Fx extends Process {
             var random3: Float = Math.random();
             p.scaleX = p.scaleY = 1.0 + random3;
             p.dx = Math.random() * 2.0 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.2 + Math.random() * 0.14999999999999997);
+            p.lifeS = 0.2 + Math.random() * 0.14999999999999997;
         }
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocTopNormal(assetsFxTile2._fxDirt[Std.random(assetsFxTile2._fxDirt.length)], footX + Math.random() * rad * (Std.random(2) * 2 - 1), footY);
@@ -26301,7 +26301,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 1.0 + random4;
         p.rotation = Math.random() * 6.28;
         p.dx = Math.random() * 2.0 * (Std.random(2) * 2 - 1);
-        p.set_lifeS(0.2 + Math.random() * 0.14999999999999997);
+        p.lifeS = 0.2 + Math.random() * 0.14999999999999997;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocTopNormal(assetsFxTile3._fxDirt[Std.random(assetsFxTile3._fxDirt.length)], footX + Math.random() * rad * (Std.random(2) * 2 - 1), footY);
         p.colorize(7871773);
@@ -26310,34 +26310,34 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 1.0 + random5;
         p.rotation = Math.random() * 6.28;
         p.dx = Math.random() * 2.0 * (Std.random(2) * 2 - 1);
-        p.set_lifeS(0.2 + Math.random() * 0.14999999999999997);
+        p.lifeS = 0.2 + Math.random() * 0.14999999999999997;
     }
 
     public function _fireWallRock(p: HParticle): Void {
         if (p.onBounce == null) {
             var fw: en.FireWall = p.userData;
             var value: Float = (fw.spr != null ? fw.spr.x : fw.getFootX());
-            p.x = value + Math.cos((p.get_remainingLifeS() + p.data4) * 15.0) * p.data1;
+            p.x = value + Math.cos((p.remainingLifeS + p.data4) * 15.0) * p.data1;
             var value2: Float = (fw.spr != null ? fw.spr.x : fw.getFootX());
             var value3: Float = (p.x - value2) / p.data1;
             var value4: Float = 1.0 - (value3 < 0.0 ? -value3 : value3);
-            var signCosVal: Int = (Math.cos((p.get_remainingLifeS() + p.data4) * 15.0) > 0.0 ? 1 : -1);
+            var signCosVal: Int = (Math.cos((p.remainingLifeS + p.data4) * 15.0) > 0.0 ? 1 : -1);
             p.scaleX = (value4 < 0.35 ? 0.35 : value4) * signCosVal * p.data2;
             if (p.data3 >= p.y) {
-                p.set_lifeS(0.0);
+                p.lifeS = 0.0;
             } else {
                 if (fw.destroyed) {
-                    p.set_lifeS(999.0);
+                    p.lifeS = 999.0;
                     p.fadeOutSpeed = 0.25;
                     p.dy = 0.0;
                     p.gy = 0.9 + Math.random() * 0.20000000000000007;
                     p.bounceMul = 0.25 + Math.random() * 0.15000000000000002;
                     p.onBounce = function() {
         if (p.dy > -1.0) {
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
             p.dy = p.gy = 0.0;
         } else {
-            p.set_lifeS(Math.random() * 0.3);
+            p.lifeS = Math.random() * 0.3;
         }
     };
                 }
@@ -26369,7 +26369,7 @@ class Fx extends Process {
             var value12: Float = (fw.spr != null ? fw.spr.y : fw.getFootY());
             p.data3 = value12 - hei;
             p.onUpdate = this._fireWallRock;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             p.data4 = Math.random() * (Std.random(2) * 2 - 1);
             p.onUpdate(p);
         }
@@ -26379,16 +26379,16 @@ class Fx extends Process {
         var fw: en.FireWall = p.userData;
         if (!fw.destroyed) {
             var value: Float = (fw.spr != null ? fw.spr.x : fw.getFootX());
-            p.x = value + Math.cos((pr.Game.ME.ftime + fw.__uid * 50) / 10.0 + p.y / p.data5) * p.data5 + Math.cos((p.get_remainingLifeS() + p.data4) * 15.0) * p.data1;
+            p.x = value + Math.cos((pr.Game.ME.ftime + fw.__uid * 50) / 10.0 + p.y / p.data5) * p.data5 + Math.cos((p.remainingLifeS + p.data4) * 15.0) * p.data1;
             var value2: Float = (fw.spr != null ? fw.spr.x : fw.getFootX());
             var value3: Float = (p.x - value2) / p.data1;
             var value4: Float = 1.0 - (value3 < 0.0 ? -value3 : value3);
-            var signCosVal: Int = (Math.cos((p.get_remainingLifeS() + p.data4) * 15.0) > 0.0 ? 1 : -1);
+            var signCosVal: Int = (Math.cos((p.remainingLifeS + p.data4) * 15.0) > 0.0 ? 1 : -1);
             p.scaleX = (value4 < 0.35 ? 0.35 : value4) * signCosVal * p.data2;
-            var rotation: Float = (Math.cos((p.get_remainingLifeS() + p.data4) * 15.0 + Math.PI / 4.0) > 0.0 ? -Math.PI * 0.8 : -Math.PI / 5.0);
+            var rotation: Float = (Math.cos((p.remainingLifeS + p.data4) * 15.0 + Math.PI / 4.0) > 0.0 ? -Math.PI * 0.8 : -Math.PI / 5.0);
             p.rotation = rotation;
             if (p.data3 >= p.y || fw.destroyed) {
-                p.set_lifeS(0.0);
+                p.lifeS = 0.0;
             }
         }
     }
@@ -26411,7 +26411,7 @@ class Fx extends Process {
             var value8: Float = (fw.spr != null ? fw.spr.y : fw.getFootY());
             p.data3 = value8 - hei;
             p.onUpdate = this._fireWall;
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
             p.data4 = Math.random() * (Std.random(2) * 2 - 1);
             p.data5 = wallWidth;
             p.fadeOutSpeed = 0.25;
@@ -26429,7 +26429,7 @@ class Fx extends Process {
             p.setFadeS(0.6 + Math.random() * 0.30000000000000004, 0.1, 0.1 + Math.random() * 0.1);
             p.rotation = 1.57;
             p.scaleX = 0.5 + Math.random() * 0.5;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
         }
     }
 
@@ -26485,7 +26485,7 @@ class Fx extends Process {
             p.scaleX = value19 / p.t.width;
             p.scaleY = (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
             p.rotation = ang + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.05);
+            p.lifeS = 0.05;
             var value20: Float = 0.2 * i / n;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -26509,7 +26509,7 @@ class Fx extends Process {
         p.dr = 0.4;
         p.scaleX = p.scaleY = 2.5;
         p.scaleMul = 0.97 + Math.random() * 0.010000000000000009;
-        p.set_lifeS(0.6);
+        p.lifeS = 0.6;
         var n: Int = 3;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile2._fxSpin[Std.random(assetsFxTile2._fxSpin.length)], fx, fy);
@@ -26519,7 +26519,7 @@ class Fx extends Process {
         p.dr = 0.2 + Math.random() * 0.2;
         p.ds = 0.3;
         p.dsFrict = 0.8;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile4._fxSpin[Std.random(assetsFxTile4._fxSpin.length)], fx, fy);
         p.colorize(c);
@@ -26528,7 +26528,7 @@ class Fx extends Process {
         p.dr = 0.2 + Math.random() * 0.2;
         p.ds = 0.3;
         p.dsFrict = 0.8;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var assetsFxTile5: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile5._fxSpin[Std.random(assetsFxTile5._fxSpin.length)], fx, fy);
         p.colorize(c);
@@ -26537,7 +26537,7 @@ class Fx extends Process {
         p.dr = 0.2 + Math.random() * 0.2;
         p.ds = 0.3;
         p.dsFrict = 0.8;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var assetsFxTile6: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile6._fxLongFadedLine[Std.random(assetsFxTile6._fxLongFadedLine.length)], fx, fy);
         p.setFadeS(1.0, 0.0, 0.2);
@@ -26550,7 +26550,7 @@ class Fx extends Process {
         p.scaleX = 0.75 * d / p.t.width;
         p.scaleY = 2.0;
         p.rotation = a + 3.14;
-        p.set_lifeS(0.15);
+        p.lifeS = 0.15;
         n = 40 + Std.random(11);
         var i: Int = 0;
         while (i < n) {
@@ -26573,7 +26573,7 @@ class Fx extends Process {
             p.rotation = a;
             p.scaleX = 0.6 + Math.random();
             p.scaleXMul = 0.96 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
     }
 
@@ -26585,7 +26585,7 @@ class Fx extends Process {
         p.dr = (0.01 + Math.random() * 0.049999999999999996) * (Std.random(2) * 2 - 1);
         p.setFadeS(0.6 + Math.random() * 0.20000000000000007, 0.1, 0.1 + Math.random() * 0.1);
         p.scaleX = p.scaleY = 1.78;
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         var n: Int = 20;
         for (i in 0...n) {
             var a: Float = Math.random() * 6.28;
@@ -26608,7 +26608,7 @@ class Fx extends Process {
             var pFps: Int = p.fps;
             var delayF: Float = value15 * p.fps;
             p.delayF = delayF;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
     }
 
@@ -26667,7 +26667,7 @@ class Fx extends Process {
             p.scaleX = value19 / p.t.width;
             p.scaleY = (1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
             p.rotation = ang + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
             var value20: Float = delay + 0.2 * i / n;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -26683,7 +26683,7 @@ class Fx extends Process {
         p.a = 0.4;
         p.ds = 0.2;
         p.dsFrict = 0.7;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
     }
 
     public function powerLink(fx: Float, fy: Float, tx: Float, ty: Float, curveDist: Float, c: Int, alpha: Null<Float> = 0.15): Void {
@@ -26738,7 +26738,7 @@ class Fx extends Process {
             p.scaleX = value19 / p.t.width;
             p.scaleY = (0.4 + Math.random() * 0.09999999999999998) * (Std.random(2) * 2 - 1);
             p.rotation = ang + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.05);
+            p.lifeS = 0.05;
             var value20: Float = 0.1 * i / n;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -26800,7 +26800,7 @@ class Fx extends Process {
         p.frictX = p.frictY = 0.9;
         p.ds = 0.02;
         p.dsFrict = 0.97;
-        p.set_lifeS(0.3);
+        p.lifeS = 0.3;
         p.userData = { e: e, bmp: bmp };
         p.onUpdate = this._flaskDepleted;
         p.onKill = function() {
@@ -26821,7 +26821,7 @@ class Fx extends Process {
         p2.frictX = p2.frictY = 0.9;
         p2.ds = 0.03;
         p2.dsFrict = 0.97;
-        p2.set_lifeS(0.3);
+        p2.lifeS = 0.3;
         p2.userData = { e: e, bmp: bmp2 };
         p2.onUpdate = this._flaskDepleted;
         p2.onKill = function() {
@@ -26861,8 +26861,8 @@ class Fx extends Process {
     }
 
     public function flaskHealFree(e: Entity, c: Int, pts: Array<h2d.col.IPoint>): Void {
-        var tx: Float = e.get_headX();
-        var ty: Float = e.get_headY();
+        var tx: Float = e.headX;
+        var ty: Float = e.headY;
         var lMap: LevelMap = e._level.map;
         var n: Int = 100;
         var i: Int = 0;
@@ -26877,7 +26877,7 @@ class Fx extends Process {
             p.gy = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             var value9: Float = Math.random() * 0.039999999999999925;
             p.frictX = p.frictY = 0.8 + value9;
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
             var value10: Float = Math.random() * 0.3;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -26943,7 +26943,7 @@ class Fx extends Process {
                     p.scaleY = 0.5 + Math.random() * 0.5;
                     var rotation: Float = Math.atan2(ly - y, lx - x);
                     p.rotation = rotation;
-                    p.set_lifeS(0.1 + Math.random() * 0.1);
+                    p.lifeS = 0.1 + Math.random() * 0.1;
                     var value24: Float = k * 0.06 + j * 0.01 + 0.06 * i / n;
                     var pFps3: Int = p.fps;
                     var pFps4: Float = p.fps;
@@ -26965,7 +26965,7 @@ class Fx extends Process {
         p.gy = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         var value7: Float = Math.random() * 0.039999999999999925;
         p.frictX = p.frictY = 0.8 + value7;
-        p.set_lifeS(1.0 + Math.random() * 2.0);
+        p.lifeS = 1.0 + Math.random() * 2.0;
         var rand: Float = Math.random() * 0.3 * p.fps;
         p.delayF = rand;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -26976,21 +26976,21 @@ class Fx extends Process {
         p.gy = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         var value16: Float = Math.random() * 0.039999999999999925;
         p.frictX = p.frictY = 0.8 + value16;
-        p.set_lifeS(1.0 + Math.random() * 2.0);
+        p.lifeS = 1.0 + Math.random() * 2.0;
         var rand2: Float = Math.random() * 0.3 * p.fps;
         p.delayF = rand2;
     }
 
     public function heroHeadPopFinal(e: en.Hero, c: Int, flashBangBool: Null<Bool> = true, circleAttachToEnt: Null<Bool> = false): Void {
-        var x: Float = e.get_headX();
-        var y: Float = e.get_headY();
+        var x: Float = e.headX;
+        var y: Float = e.headY;
         if (cast(flashBangBool, Bool)) {
             this.flashMask(c, 0.35, 0.2);
         }
         var p: HParticle = this.allocRadius(x, y, 12.0, 16744448, false);
         p.ds = 0.35;
         p.dsFrict = 0.7;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         if (cast(circleAttachToEnt, Bool)) {
             this.attachToEntity(p, e, null, null);
         }
@@ -27015,10 +27015,10 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.9;
             p.scaleMul = 0.9;
             p.alphaFlicker = 0.4;
-            p.set_lifeS(0.5 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.5 + Math.random() * 0.30000000000000004;
             p.userData = e;
-            p.data1 = e.get_headX();
-            p.data2 = e.get_headY();
+            p.data1 = e.headX;
+            p.data2 = e.headY;
             p.onUpdate = this._trackEntityHead;
         }
         if (!cast(circleAttachToEnt, Bool)) {
@@ -27044,15 +27044,15 @@ class Fx extends Process {
                 p.colorize(c);
                 p.scaleYMul = 0.97;
                 p.alphaFlicker = 0.4;
-                p.set_lifeS(Math.random() * 0.3);
+                p.lifeS = Math.random() * 0.3;
                 var value22: Float = (i <= 2 ? 0.0 : i * 0.03 + Math.random() * 0.06);
                 var pFps: Int = p.fps;
                 var pFps2: Float = p.fps;
                 var delayF: Float = value22 * pFps2;
                 p.delayF = delayF;
                 p.userData = e;
-                p.data1 = e.get_headX();
-                p.data2 = e.get_headY();
+                p.data1 = e.headX;
+                p.data2 = e.headY;
                 p.onUpdate = this._trackEntityHead;
             }
         }
@@ -27069,15 +27069,15 @@ class Fx extends Process {
             p.gx = -0.03 + Math.random() * 0.13;
             p.gy = -0.05 + Math.random() * 0.07;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
             p.frictX = p.frictY = 0.8;
             var value33: Float = i * 0.01 + Math.random() * 0.02;
             var pFps3: Int = p.fps;
             var delayF: Float = value33 * p.fps;
             p.delayF = delayF;
             p.userData = e;
-            p.data1 = e.get_headX();
-            p.data2 = e.get_headY();
+            p.data1 = e.headX;
+            p.data2 = e.headY;
             p.onUpdate = this._trackEntityHead;
         }
     }
@@ -27110,7 +27110,7 @@ class Fx extends Process {
 			p.colorize(c);
 			p.gy = 0.1 + Math.random() * 0.1;
 			p.frictX = p.frictY = 0.9;
-			p.set_lifeS(0.1 + Math.random() * 0.15);
+			p.lifeS = 0.1 + Math.random() * 0.15;
 		}
 		dp.kill();
 	}
@@ -27137,7 +27137,7 @@ class Fx extends Process {
             p.setFadeS(0.4 + Math.random() * 0.4, 0.15, 0.0);
             p.scaleY = Math.random() * 0.25;
             p.colorize(c);
-            p.set_lifeS(5.0);
+            p.lifeS = 5.0;
             p.frictX = p.frictY = 0.92;
             var pT: h2d.Tile;
             if (cast(fallImmediatly, Bool)) {
@@ -27180,7 +27180,7 @@ class Fx extends Process {
             p.colorize(c);
             p.scaleY = Math.random() * 0.25;
             p.frictX = p.frictY = 0.92;
-            p.set_lifeS(5.0);
+            p.lifeS = 5.0;
             p.data0 = this.secToFrames(0.7 + Math.random() * 2.3);
             p.data1 = cast(c, UInt);
             p.onUpdate = this._drip;
@@ -27207,7 +27207,7 @@ class Fx extends Process {
             var value10: Float = Math.random() * 0.029999999999999916;
             p.frictX = p.frictY = 0.92 + value10;
             p.scaleMul = 0.97 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.8 + Math.random() * 1.2);
+            p.lifeS = 0.8 + Math.random() * 1.2;
             var value11: Float = i * 0.2 + Math.random() * 0.1;
             var pFps: Int = p.fps;
             var delayF: Float = value11 * p.fps;
@@ -27235,12 +27235,12 @@ class Fx extends Process {
             p.scaleX = (0.7 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
             p.scaleY = 1.0 + Math.random();
             p.scaleYMul = 0.985 + Math.random() * 0.014000000000000012;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
     }
 
     public function _eliteGradient(p: HParticle): Void {
-        var r: Float = p.get_curLifeRatio();
+        var r: Float = p.curLifeRatio;
         p.scaleX = p.data3 * (1.0 - r);
         p.scaleY = 0.2 + r * p.data3 * p.data4;
         this._trackEntity(p);
@@ -27269,7 +27269,7 @@ class Fx extends Process {
             p.data3 = 1.1 + Math.random() * 0.09999999999999987;
             p.data4 = 1.4;
             p.userData = e;
-            p.set_lifeS(0.85 + Math.random() * 0.15000000000000002);
+            p.lifeS = 0.85 + Math.random() * 0.15000000000000002;
         }
         var flag2: Bool = e.isOnGround();
         var flag3: Bool;
@@ -27303,7 +27303,7 @@ class Fx extends Process {
             p.scaleY *= ((0.9 + Math.random() * 0.9) * (Std.random(2) * 2 - 1));
             p.scaleMul = 0.9 + Math.random() * 0.04999999999999993;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(0.3 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.3 + Math.random() * 0.39999999999999997;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -27337,7 +27337,7 @@ class Fx extends Process {
             p.scaleY *= (0.6 + Math.random() * 0.4) * (Std.random(2) * 2 - 1);
             p.scaleMul = 0.9 + Math.random() * 0.04999999999999993;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(0.3 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.3 + Math.random() * 0.39999999999999997;
         }
     }
 
@@ -27356,7 +27356,7 @@ class Fx extends Process {
             var value9: Float = Math.random() * 0.5;
             p.scaleX = p.scaleY = 0.5 + value9;
             p.gy = 0.5;
-            p.set_lifeS(0.25 + Math.random() * 1.75);
+            p.lifeS = 0.25 + Math.random() * 1.75;
             p.onUpdate = this._physicsFlatten;
         }
     }
@@ -27401,7 +27401,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = 1.0;
         p.dy = -10.0;
         p.frictX = p.frictY = 0.8;
-        p.set_lifeS(0.5);
+        p.lifeS = 0.5;
         p.userData = bmp;
         p.onUpdate = this._linkBmp;
         p.onKill = function() {
@@ -27423,7 +27423,7 @@ class Fx extends Process {
             p.gy = -(Math.random() * 0.02);
             p.frictX = p.frictY = 0.8 + Math.random() * 0.12;
             p.alphaFlicker = 0.3;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
         i2 = 0;
         while (i2 < 30) {
@@ -27432,7 +27432,7 @@ class Fx extends Process {
             p = this.allocBg(assetsFxTile3._fxDotWhite[Std.random(assetsFxTile3._fxDotWhite.length)], x + Math.random() * 10.0 * (Std.random(2) * 2 - 1), y + 7.0 - Math.random());
             p.colorize(c);
             p.alphaFlicker = 0.5;
-            p.set_lifeS(2.5 + Math.random() * 3.5);
+            p.lifeS = 2.5 + Math.random() * 3.5;
             p.onUpdate = this._physicsHard;
         }
         i2 = 0;
@@ -27445,7 +27445,7 @@ class Fx extends Process {
             p.gy = 0.04 + Math.random() * 0.07999999999999999;
             p.frictX = p.frictY = 0.8 + Math.random() * 0.12;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(2.5 + Math.random() * 3.5);
+            p.lifeS = 2.5 + Math.random() * 3.5;
             var value25: Float = Math.random() * 1.6;
             p.delayF = value25 * p.fps;
             p.onUpdate = this._physicsHard;
@@ -27502,7 +27502,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 1.2 + value18;
             p.dr = (0.01 + Math.random() * 0.019999999999999997) * (Std.random(2) * 2 - 1);
             p.scaleMul = 0.99 + Math.random() * 0.0040000000000000036;
-            p.set_lifeS(1.5 + Math.random() * 1.5);
+            p.lifeS = 1.5 + Math.random() * 1.5;
         }
         i = 0;
         while (i < 30) {
@@ -27521,7 +27521,7 @@ class Fx extends Process {
             var value30: Float = Math.random() * 0.12;
             p.frictX = p.frictY = 0.8 + value30;
             p.alphaFlicker = 0.3;
-            p.set_lifeS(1.5 + Math.random() * 1.5);
+            p.lifeS = 1.5 + Math.random() * 1.5;
         }
         i = 0;
         while (i < 30) {
@@ -27530,7 +27530,7 @@ class Fx extends Process {
             p = this.allocBg(assetsFxTile5._fxDotWhite[Std.random(assetsFxTile5._fxDotWhite.length)], x + Math.random() * 10.0 * (Std.random(2) * 2 - 1), y + 7.0 - Math.random());
             p.colorize(c);
             p.alphaFlicker = 0.5;
-            p.set_lifeS(2.5 + Math.random() * 3.5);
+            p.lifeS = 2.5 + Math.random() * 3.5;
             p.onUpdate = this._physicsHard;
         }
         i = 0;
@@ -27544,7 +27544,7 @@ class Fx extends Process {
             var value47: Float = Math.random() * 0.12;
             p.frictX = p.frictY = 0.8 + value47;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(2.5 + Math.random() * 3.5);
+            p.lifeS = 2.5 + Math.random() * 3.5;
             var value48: Float = Math.random() * 1.6;
             var pFps: Int = p.fps;
             var delayF: Float = value48 * p.fps;
@@ -27569,7 +27569,7 @@ class Fx extends Process {
             p.rotation = 1.57;
             var value9: Float = Math.random() * 0.039999999999999925;
             p.frictX = p.frictY = 0.92 + value9;
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -27591,7 +27591,7 @@ class Fx extends Process {
             p.scaleY *= (0.9 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
             p.scaleMul = 0.9 + Math.random() * 0.04999999999999993;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(0.3 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.3 + Math.random() * 0.39999999999999997;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -27613,7 +27613,7 @@ class Fx extends Process {
             p.scaleY *= (0.6 + Math.random() * 0.4) * (Std.random(2) * 2 - 1);
             p.scaleMul = 0.9 + Math.random() * 0.04999999999999993;
             p.alphaFlicker = 0.5;
-            p.set_lifeS(0.3 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.3 + Math.random() * 0.39999999999999997;
         }
     }
 
@@ -27632,7 +27632,7 @@ class Fx extends Process {
             p.rotation = 1.57;
             var value9: Float = Math.random() * 0.040000000000000036;
             p.frictX = p.frictY = 0.86 + value9;
-            p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+            p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -27676,7 +27676,7 @@ class Fx extends Process {
                 p.scaleY = p.scaleY * ((0.9 + Math.random() * 0.9) * (Std.random(2) * 2 - 1));
                 p.scaleMul = 0.9 + ((Math.random()) * (0.04999999999999993));
                 p.alphaFlicker = 0.5;
-                p.set_lifeS(0.3 + ((Math.random()) * (0.39999999999999997)));
+                p.lifeS = 0.3 + ((Math.random()) * (0.39999999999999997));
                 p.userData = e;
                 p.onUpdate = this._trackEntity;
             }
@@ -27710,7 +27710,7 @@ class Fx extends Process {
                 p.scaleY *= (0.6 + Math.random() * 0.4) * (Std.random(2) * 2 - 1);
                 p.scaleMul = 0.9 + Math.random() * 0.04999999999999993;
                 p.alphaFlicker = 0.5;
-                p.set_lifeS(0.3 + Math.random() * 0.39999999999999997);
+                p.lifeS = 0.3 + Math.random() * 0.39999999999999997;
             }
         }
     }
@@ -27740,7 +27740,7 @@ class Fx extends Process {
                 p.scaleY = p.scaleY * ((0.9 + Math.random() * 0.9) * (Std.random(2) * 2 - 1));
                 p.scaleMul = 0.93 + ((Math.random()) * (0.04999999999999993));
                 p.alphaFlicker = 0.5;
-                p.set_lifeS(0.3 + ((Math.random()) * (0.39999999999999997)));
+                p.lifeS = 0.3 + ((Math.random()) * (0.39999999999999997));
                 p.userData = e;
                 p.onUpdate = this._trackEntity;
             }
@@ -27774,7 +27774,7 @@ class Fx extends Process {
                 p.scaleY *= (0.6 + Math.random() * 0.4) * (Std.random(2) * 2 - 1);
                 p.scaleMul = 0.9 + Math.random() * 0.04999999999999993;
                 p.alphaFlicker = 0.5;
-                p.set_lifeS(0.3 + Math.random() * 0.39999999999999997);
+                p.lifeS = 0.3 + Math.random() * 0.39999999999999997;
             }
         }
     }
@@ -27822,8 +27822,8 @@ class Fx extends Process {
         p.setFadeS(1.0, 0.1, 0.8 + Math.random() * 0.7);
         p.colorize(12464690);
         p.rotation = Math.random() * 6.28;
-        var value35: Float = e.get_headX() + Math.random() * (Std.random(2) * 2 - 1);
-        var headY: Float = e.get_headY();
+        var value35: Float = e.headX + Math.random() * (Std.random(2) * 2 - 1);
+        var headY: Float = e.headY;
         var rand4: Float = 0.2 + Math.random() * 0.09999999999999998;
         var ang3: Float = Math.atan2(headY - p.y, value35 - p.x);
         p.moveAng(ang3, rand4);
@@ -27833,7 +27833,7 @@ class Fx extends Process {
         p.ds = 0.06 + Math.random() * 0.04000000000000001;
         p.dsFrict = 0.96;
         p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
-        p.set_lifeS(1.0 + Math.random());
+        p.lifeS = 1.0 + Math.random();
         for (i in 0...3) {
             assetsFxTile2 = Assets.fxTile;
             fxFlesh = cast assetsFxTile2._fxFlesh;
@@ -27842,8 +27842,8 @@ class Fx extends Process {
             cageColor = this._cageColor(e, p, i);
             p.colorize(cageColor);
             p.rotation = Math.random() * 6.28;
-            value10 = e.get_headX() + Math.random() * (Std.random(2) * 2 - 1);
-            eHeadY = e.get_headY();
+            value10 = e.headX + Math.random() * (Std.random(2) * 2 - 1);
+            eHeadY = e.headY;
             rand = 0.2 + Math.random() * 0.09999999999999998;
             pY = p.y;
             dy = eHeadY - p.y;
@@ -27856,15 +27856,15 @@ class Fx extends Process {
             p.ds = 0.08 + Math.random() * 0.020000000000000004;
             p.dsFrict = 0.96;
             p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
         }
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocBgNormal(assetsFxTile3._fxFlesh[Std.random(assetsFxTile3._fxFlesh.length)], { var sequenceRadius = e.radius; e.getFootX() + Math.random() * sequenceRadius * (Std.random(2) * 2 - 1); }, e.getFootY() + 5.0 - e.hei * (0.3 + Math.random() * 0.27999999999999997));
         p.setFadeS(1.0, 0.1, 0.8 + Math.random() * 0.7);
         p.colorize(8857383);
         p.rotation = Math.random() * 6.28;
-        var value44: Float = e.get_headX() + Math.random() * (Std.random(2) * 2 - 1);
-        var eHeadY2: Float = e.get_headY();
+        var value44: Float = e.headX + Math.random() * (Std.random(2) * 2 - 1);
+        var eHeadY2: Float = e.headY;
         var rand5: Float = 0.2 + Math.random() * 0.09999999999999998;
         var ang4: Float = Math.atan2(eHeadY2 - p.y, value44 - p.x);
         p.moveAng(ang4, rand5);
@@ -27874,14 +27874,14 @@ class Fx extends Process {
         p.ds = 0.08 + Math.random() * 0.020000000000000004;
         p.dsFrict = 0.96;
         p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
-        p.set_lifeS(1.0 + Math.random());
+        p.lifeS = 1.0 + Math.random();
         var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
         p = this.allocBgNormal(assetsFxTile4._fxFlesh[Std.random(assetsFxTile4._fxFlesh.length)], { var sequenceRadius = e.radius; e.getFootX() + Math.random() * sequenceRadius * (Std.random(2) * 2 - 1); }, e.getFootY() + 5.0 - e.hei * (0.3 + Math.random() * 0.27999999999999997));
         p.setFadeS(1.0, 0.1, 0.8 + Math.random() * 0.7);
         p.colorize(8857383);
         p.rotation = Math.random() * 6.28;
-        var value53: Float = e.get_headX() + Math.random() * (Std.random(2) * 2 - 1);
-        var eHeadY3: Float = e.get_headY();
+        var value53: Float = e.headX + Math.random() * (Std.random(2) * 2 - 1);
+        var eHeadY3: Float = e.headY;
         var rand6: Float = 0.2 + Math.random() * 0.09999999999999998;
         var ang5: Float = Math.atan2(eHeadY3 - p.y, value53 - p.x);
         p.moveAng(ang5, rand6);
@@ -27891,7 +27891,7 @@ class Fx extends Process {
         p.ds = 0.08 + Math.random() * 0.020000000000000004;
         p.dsFrict = 0.96;
         p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
-        p.set_lifeS(1.0 + Math.random());
+        p.lifeS = 1.0 + Math.random();
         for (i in 0...3) {
             assetsFxTile5 = Assets.fxTile;
             fxFlesh2 = cast assetsFxTile5._fxFlesh;
@@ -27915,7 +27915,7 @@ class Fx extends Process {
             p.ds = 0.05 + Math.random() * 0.009999999999999995;
             p.dsFrict = 0.98;
             p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
         }
     }
 
@@ -27938,7 +27938,7 @@ class Fx extends Process {
             p.moveAng(a, rand);
             p.frictX = p.frictY = 0.9;
             p.rotation = a;
-            p.set_lifeS(0.4 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.4 + Math.random() * 0.09999999999999998;
         }
         var i: Int = 0;
         while (i < 80) {
@@ -27955,7 +27955,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 1.0 + random;
             p.rotation = Math.random() * 6.28;
             p.dr = (0.1 + Math.random() * 0.1) * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.6 + Math.random() * 0.4);
+            p.lifeS = 0.6 + Math.random() * 0.4;
             p.onUpdate = this._physicsFlatten;
         }
     }
@@ -27979,7 +27979,7 @@ class Fx extends Process {
             var minTime2: Float = cast(minTime, Float);
             var maxTime2: Float = cast(maxTime, Float);
             var rand: Float = Math.random() * (maxTime2 - minTime2);
-            p.set_lifeS(minTime2 + rand);
+            p.lifeS = minTime2 + rand;
             p.onUpdate = this._physicsFlatten;
         }
     }
@@ -28000,7 +28000,7 @@ class Fx extends Process {
             var value9: Float = Math.random() * 0.09999999999999998;
             p.frictX = p.frictY = 0.8 + value9;
             p.scaleMul = 0.92 + Math.random() * 0.05999999999999994;
-            p.set_lifeS(0.3 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.3 + Math.random() * 0.39999999999999997;
         }
         i = 0;
         while (i < 40) {
@@ -28014,7 +28014,7 @@ class Fx extends Process {
             p.dx = dir * (1.0 + Math.random() * 2.0);
             var value19: Float = Math.random() * 0.09999999999999998;
             p.frictX = p.frictY = 0.8 + value19;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
     }
 
@@ -28034,7 +28034,7 @@ class Fx extends Process {
             var value9: Float = Math.random() * 0.09999999999999998;
             p.frictX = p.frictY = 0.8 + value9;
             p.scaleMul = 0.92 + Math.random() * 0.05999999999999994;
-            p.set_lifeS(0.3 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.3 + Math.random() * 0.39999999999999997;
         }
         i = 0;
         while (i < 40) {
@@ -28053,7 +28053,7 @@ class Fx extends Process {
             p.dy = dir * (1.0 + Math.random() * 2.0);
             var value21: Float = Math.random() * 0.09999999999999998;
             p.frictX = p.frictY = 0.8 + value21;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
     }
 
@@ -28075,7 +28075,7 @@ class Fx extends Process {
             p.setFadeS(0.1 + Math.random() * 0.1, 0.2 + Math.random() * 0.09999999999999998, 0.2 + Math.random() * 0.09999999999999998);
             p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
             p.rotation = a + 1.57 + Math.random() * 0.05 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         }
         n = 1;
         var i: Int = 0;
@@ -28092,7 +28092,7 @@ class Fx extends Process {
             p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.06 + Math.random() * 0.09);
+            p.lifeS = 0.06 + Math.random() * 0.09;
         }
         n = 2;
         var base2: Float = Math.random() * 6.28;
@@ -28119,7 +28119,7 @@ class Fx extends Process {
             p.scaleMul = 0.98 + Math.random() * 0.010000000000000009;
             var value29: Float = Math.random() * 0.039999999999999925;
             p.frictX = p.frictY = 0.92 + value29;
-            p.set_lifeS(0.15 + Math.random() * 0.1);
+            p.lifeS = 0.15 + Math.random() * 0.1;
         }
     }
 
@@ -28129,7 +28129,7 @@ class Fx extends Process {
         var a: Float;
         p.maxAlpha = a2;
         p.alphaFlicker = p.maxAlpha;
-        p.set_lifeS(0.06);
+        p.lifeS = 0.06;
         var n: Int = 20;
         var base: Float = Math.random() * 6.28;
         for (i in 0...n) {
@@ -28144,7 +28144,7 @@ class Fx extends Process {
             p.alphaFlicker = p.maxAlpha;
             p.scaleMul = 0.95 + Math.random() * 0.030000000000000027;
             p.rotation = a + 1.57 + Math.random() * 0.05 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.03 + Math.random() * 0.06);
+            p.lifeS = 0.03 + Math.random() * 0.06;
         }
     }
 
@@ -28159,12 +28159,12 @@ class Fx extends Process {
             p.dr = 0.5;
             p.rotation = 1.57 * i / n;
             p.colorize(c);
-            p.set_lifeS(0.5);
+            p.lifeS = 0.5;
             p.scaleMul = 0.97;
         }
         p = this.allocRadius(x, y, r, c, null);
         p.setFadeS(0.2, 0.0, 0.1);
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
     }
 
     @:inject
@@ -28205,19 +28205,19 @@ class Fx extends Process {
         var fxBlurrySmoke: tool.FxTileCache.FxTile = fxBlurrySmoke2;
         var p: HParticle = fx.allocDisk(x, y, r, 16711680, null);
         p.setFadeS(1.0, 0.0, 0.3);
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         p = this.allocRadius(x, y, r, 16711680, null);
         p.setFadeS(0.6, 0.0, 0.1);
         p.ds = 0.1;
         p.dsFrict = 0.7;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         p = fx.allocRadius(x, y, r, 16711680, null);
         p.setFadeS(0.9, 0.0, 0.1);
         p.scaleX *= 0.3;
         p.scaleY *= 0.3;
         p.ds = 1.5;
         p.dsFrict = 0.5;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 70;
         for (i in 0...n) {
             dr = rnd(0.0, 0.9);
@@ -28238,7 +28238,7 @@ class Fx extends Process {
             p.dy = -Math.sin(ang) * value7;
             p.scaleMul = rnd(0.97, 0.99);
             p.frictX = p.frictY = rnd(0.85, 0.9);
-            p.set_lifeS(rnd(0.2, 0.4));
+            p.lifeS = rnd(0.2, 0.4);
             rnd2 = (n * 0.5 >= i ? 0.0 : rnd(0.0, 0.2));
             pFps = p.fps;
             pFps2 = p.fps;
@@ -28262,7 +28262,7 @@ class Fx extends Process {
             p.rotation = Math.atan2(p.dy, p.dx);
             p.scaleMul = rnd(0.98, 0.99);
             p.frictX = p.frictY = rnd(0.92, 0.96);
-            p.set_lifeS(rnd(0.1, 0.2));
+            p.lifeS = rnd(0.1, 0.2);
         }
         n = 20;
         for (i in 0...n) {
@@ -28284,7 +28284,7 @@ class Fx extends Process {
             p.dr = rnd(0.1, 0.2, true);
             p.scaleMul = rnd(0.98, 0.99);
             p.frictX = p.frictY = rnd(0.92, 0.96);
-            p.set_lifeS(rnd(0.2, 0.4));
+            p.lifeS = rnd(0.2, 0.4);
         }
         var i: Int = 0;
         while (i < 35) {
@@ -28307,17 +28307,17 @@ class Fx extends Process {
             p.rotation = rnd(0.0, 6.28);
             p.dr = rnd(0.03, 0.05, true);
             p.frictX = p.frictY = rnd(0.92, 0.95);
-            p.set_lifeS(rnd(0.2, 0.3));
+            p.lifeS = rnd(0.2, 0.3);
         }
     }
 
     public function pullTrapCharge(x: Float, y: Float, radius: Float, ratio: Float, c: Int): Void {
         var p: HParticle = this.allocRadius(x, y, radius, c, null);
         p.setFadeS(0.1 + 0.1 * (1.0 - ratio), 0.0, 0.1);
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p = this.allocRadius(x, y, radius * (0.2 + 0.8 * (1.0 - ratio)), c, null);
         p.setFadeS(0.03 + 0.1 * ratio, 0.0, 0.1);
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var d: Float = 10.0 + (1.0 - ratio) * (0.3 + Math.random() * 0.39999999999999997) * radius;
         var a: Float = Math.random() * 6.28;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -28330,7 +28330,7 @@ class Fx extends Process {
         p.rotation = p.getMoveAng();
         var value9: Float = Math.random() * 0.050000000000000044;
         p.frictX = p.frictY = 0.85 + value9;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         d = 10.0 + (1.0 - ratio) * (0.3 + Math.random() * 0.39999999999999997) * radius;
         a = Math.random() * 6.28;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -28343,7 +28343,7 @@ class Fx extends Process {
         p.rotation = p.getMoveAng();
         var value18: Float = Math.random() * 0.050000000000000044;
         p.frictX = p.frictY = 0.85 + value18;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         var n: Int = 3;
         var base: Float = Math.random() * 6.28;
         for (i in 0...n) {
@@ -28369,7 +28369,7 @@ class Fx extends Process {
             p.scaleMul = 0.98 + Math.random() * 0.010000000000000009;
             var value28: Float = Math.random() * 0.039999999999999925;
             p.frictX = p.frictY = 0.92 + value28;
-            p.set_lifeS(0.08 + Math.random() * 0.039999999999999994);
+            p.lifeS = 0.08 + Math.random() * 0.039999999999999994;
         }
         var d2: Float = 10.0 + (1.0 - ratio) * (0.3 + Math.random() * 0.39999999999999997) * radius;
         a = Math.random() * 6.28;
@@ -28384,7 +28384,7 @@ class Fx extends Process {
         p.dr = Math.random() * 0.02 * (Std.random(2) * 2 - 1);
         var value38: Float = Math.random() * 0.010000000000000009;
         p.frictX = p.frictY = 0.92 + value38;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         var d3: Float = 10.0 + (1.0 - ratio) * (0.3 + Math.random() * 0.39999999999999997) * radius;
         a = Math.random() * 6.28;
         var assetsFxTile5: tool.FxTileCache = Assets.fxTile;
@@ -28398,7 +28398,7 @@ class Fx extends Process {
         p.dr = Math.random() * 0.02 * (Std.random(2) * 2 - 1);
         var value48: Float = Math.random() * 0.010000000000000009;
         p.frictX = p.frictY = 0.92 + value48;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         var i: Int = 0;
         while (i < 5) {
             i++;
@@ -28424,7 +28424,7 @@ class Fx extends Process {
             p.rotation = rotation;
             var value65: Float = Math.random() * 0.050000000000000044;
             p.frictX = p.frictY = 0.85 + value65;
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         }
     }
 
@@ -28439,12 +28439,12 @@ class Fx extends Process {
             p.dr = 0.5;
             p.rotation = 1.57 * i / n;
             p.colorize(c);
-            p.set_lifeS(0.5);
+            p.lifeS = 0.5;
             p.scaleMul = 0.97;
         }
         p = this.allocRadius(x, y, r, c, null);
         p.setFadeS(0.2, 0.0, 0.1);
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
     }
 
     public function bombTrapCharge(x: Float, y: Float, ratio: Float, c: Int): Void {
@@ -28474,7 +28474,7 @@ class Fx extends Process {
             p.rotation = rotation;
             var value16: Float = Math.random() * 0.050000000000000044;
             p.frictX = p.frictY = 0.85 + value16;
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         }
     }
 
@@ -28487,7 +28487,7 @@ class Fx extends Process {
         p.moveAng(a, rand);
         p.frictX = p.frictY = 0.85;
         p.scaleXMul = 0.96 + Math.random() * 0.020000000000000018;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
     }
 
     public function trapShine(x: Float, y: Float, c: Int): Void {
@@ -28499,7 +28499,7 @@ class Fx extends Process {
             p.dr = 0.5;
             p.rotation = 1.57 * i / n;
             p.colorize(c);
-            p.set_lifeS(0.5);
+            p.lifeS = 0.5;
             p.scaleMul = 0.97;
         }
     }
@@ -28516,7 +28516,7 @@ class Fx extends Process {
             random = Math.random();
             p.scaleX = p.scaleY = 1.0 + random;
             p.colorize(c);
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
             p.scaleMul = 0.97;
         }
     }
@@ -28531,7 +28531,7 @@ class Fx extends Process {
         var value7: Float = Math.random() * 0.19999999999999996;
         p.scaleX = p.scaleY = 0.4 + value7;
         p.scaleMul = 0.97;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
     }
 
     public function lootSpawn(e: Entity, scale: Float, n: Int, c: Int): Void {
@@ -28548,7 +28548,7 @@ class Fx extends Process {
             var rand: Float = 2.5 + Math.random() * 0.5;
             p.scaleX = p.scaleY = rand * scale;
             p.scaleMul = 0.97;
-            p.set_lifeS(d);
+            p.lifeS = d;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -28575,7 +28575,7 @@ class Fx extends Process {
             p.scaleX = (0.4 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1);
             p.scaleY = (0.3 + Math.random() * 0.2) * (Std.random(2) * 2 - 1);
             p.scaleMul = 0.97 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+            p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
             p.onUpdate = this._lightningFlicker;
         }
     }
@@ -28591,7 +28591,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = rand * scaleMul;
         p.scaleMul = 0.97 + Math.random() * 0.020000000000000018;
         p.rotation = Math.random() * 6.28;
-        p.set_lifeS(0.06 + Math.random() * 0.04000000000000001);
+        p.lifeS = 0.06 + Math.random() * 0.04000000000000001;
         var value8: Float = ang + 3.14;
         var random2: Float = Math.random();
         p.moveAng(value8, random2);
@@ -28609,7 +28609,7 @@ class Fx extends Process {
         p.scaleX = p.scaleY = rand2 * scaleMul;
         p.scaleMul = 0.97 + Math.random() * 0.020000000000000018;
         p.rotation = Math.random() * 6.28;
-        p.set_lifeS(0.06 + Math.random() * 0.04000000000000001);
+        p.lifeS = 0.06 + Math.random() * 0.04000000000000001;
         var value17: Float = ang + 3.14;
         var random3: Float = Math.random();
         p.moveAng(value17, random3);
@@ -28641,7 +28641,7 @@ class Fx extends Process {
             p.moveAng(ang, rand);
             p.scaleX = (0.4 + Math.random() * 0.19999999999999996) * scaleMul;
             p.scaleY = (0.4 + Math.random() * 0.29999999999999993) * (Std.random(2) * 2 - 1) * scaleMul;
-            p.set_lifeS(0.1 + Math.random() * 0.04999999999999999);
+            p.lifeS = 0.1 + Math.random() * 0.04999999999999999;
             p.onUpdate = this._lightningFlicker;
         }
     }
@@ -28671,7 +28671,7 @@ class Fx extends Process {
             p.dx = -Math.cos(ang) * value9;
             p.dy = -Math.sin(ang) * value9;
             p.scaleMul = 0.99 + Math.random() * 0.010000000000000009;
-            p.set_lifeS(1.0 + Math.random());
+            p.lifeS = 1.0 + Math.random();
             var pMaxAlpha: Float = p.maxAlpha;
             p.fadeOutSpeed = p.maxAlpha * 0.005;
             var value12: Float = Math.random() * 0.07000000000000006;
@@ -28713,7 +28713,7 @@ class Fx extends Process {
             p.scaleMul = 0.95;
             p.dy = -(10.0 + Math.random() * 10.0);
             p.frictX = p.frictY = 0.9;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
         }
         n = 40;
         for (i in 0...n) {
@@ -28728,7 +28728,7 @@ class Fx extends Process {
             p.scaleMul = 0.85 + Math.random() * 0.050000000000000044;
             p.scaleX = 1.0 + Math.random() * 2.0;
             p.frictX = p.frictY = 0.7 + (Math.random() * 0.20000000000000007);
-            p.set_lifeS(0.2 + Math.random() * 0.39999999999999997);
+            p.lifeS = 0.2 + Math.random() * 0.39999999999999997;
             p.alphaFlicker = 0.4;
         }
     }
@@ -28741,7 +28741,7 @@ class Fx extends Process {
         p.scaleX = (1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
         p.scaleY = 1.5 + Math.random();
         p.scaleMul = 0.94 + Math.random() * 0.020000000000000018;
-        p.set_lifeS(0.3 + Math.random() * 0.2);
+        p.lifeS = 0.3 + Math.random() * 0.2;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile2._fxFireRiseTurquoise[Std.random(assetsFxTile2._fxFireRiseTurquoise.length)], x + Math.random() * 15.0 * (Std.random(2) * 2 - 1), y - (3.0 + Math.random() * 11.0));
         p.setFadeS(0.2 + Math.random() * 0.2, 0.1 + Math.random() * 0.1, 0.2 + Math.random() * 0.09999999999999998);
@@ -28749,7 +28749,7 @@ class Fx extends Process {
         p.scaleX = (1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
         p.scaleY = 1.5 + Math.random();
         p.scaleMul = 0.94 + Math.random() * 0.020000000000000018;
-        p.set_lifeS(0.3 + Math.random() * 0.2);
+        p.lifeS = 0.3 + Math.random() * 0.2;
     }
 
     public function fireAffect(e: Entity, withOil: Bool): Void {
@@ -28770,7 +28770,7 @@ class Fx extends Process {
         p.scaleX = (1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
         p.scaleY = 1.5 + Math.random();
         p.scaleMul = 0.94 + Math.random() * 0.020000000000000018;
-        p.set_lifeS(0.3 + Math.random() * 0.2);
+        p.lifeS = 0.3 + Math.random() * 0.2;
         p.userData = e;
         p.onUpdate = this._trackEntity;
         var fxFireRiseBlue2: tool.FxTileCache.FxTile;
@@ -28790,7 +28790,7 @@ class Fx extends Process {
         p.scaleX = (1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
         p.scaleY = 1.5 + Math.random();
         p.scaleMul = 0.94 + Math.random() * 0.020000000000000018;
-        p.set_lifeS(0.3 + Math.random() * 0.2);
+        p.lifeS = 0.3 + Math.random() * 0.2;
         p.userData = e;
         p.onUpdate = this._trackEntity;
     }
@@ -28809,7 +28809,7 @@ class Fx extends Process {
         p.scaleMul = 0.94 + Math.random() * 0.08000000000000007;
         p.dr = Math.random() * 0.06 * (Std.random(2) * 2 - 1);
         p.alphaFlicker = 0.4;
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         p.userData = e;
         p.onUpdate = this._trackEntity;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -28825,7 +28825,7 @@ class Fx extends Process {
         p.scaleMul = 0.94 + Math.random() * 0.08000000000000007;
         p.dr = Math.random() * 0.06 * (Std.random(2) * 2 - 1);
         p.alphaFlicker = 0.4;
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         p.userData = e;
         p.onUpdate = this._trackEntity;
     }
@@ -28844,7 +28844,7 @@ class Fx extends Process {
         p.scaleMul = 0.94 + Math.random() * 0.08000000000000007;
         p.dr = Math.random() * 0.06 * (Std.random(2) * 2 - 1);
         p.alphaFlicker = 0.4;
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         p.userData = e;
         p.onUpdate = this._trackEntity;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -28860,7 +28860,7 @@ class Fx extends Process {
         p.scaleMul = 0.94 + Math.random() * 0.08000000000000007;
         p.dr = Math.random() * 0.06 * (Std.random(2) * 2 - 1);
         p.alphaFlicker = 0.4;
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         p.userData = e;
         p.onUpdate = this._trackEntity;
     }
@@ -28871,14 +28871,14 @@ class Fx extends Process {
         p.a = 0.4;
         p.ds = 0.2;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile._fxStar[Std.random(assetsFxTile._fxStar.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
         p.colorize(c);
         p.rotation = Math.random() * 6.28;
         p.scaleX = 0.6 + Math.random() * 0.09999999999999998;
         p.scaleMul = 0.95 + Math.random() * 0.010000000000000009;
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile2._fxLightningBall[Std.random(assetsFxTile2._fxLightningBall.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
         p.colorize(c);
@@ -28889,7 +28889,7 @@ class Fx extends Process {
         p.scaleMul = 0.95 + Math.random() * 0.06000000000000005;
         p.dr = (0.3 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1);
         p.alphaFlicker = 0.5;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile3._fxLightningBall[Std.random(assetsFxTile3._fxLightningBall.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
         p.colorize(c);
@@ -28900,7 +28900,7 @@ class Fx extends Process {
         p.scaleMul = 0.95 + Math.random() * 0.06000000000000005;
         p.dr = (0.3 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1);
         p.alphaFlicker = 0.5;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile4._fxLightningBall[Std.random(assetsFxTile4._fxLightningBall.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
         p.colorize(c);
@@ -28911,7 +28911,7 @@ class Fx extends Process {
         p.scaleMul = 0.95 + Math.random() * 0.06000000000000005;
         p.dr = (0.3 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1);
         p.alphaFlicker = 0.5;
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
     }
 
     public function oilAffect(e: Entity, color: Int = 2040114): Void {
@@ -28933,7 +28933,7 @@ class Fx extends Process {
         p.scaleY = 0.2 + Math.random() * 0.39999999999999997;
         p.dsY = 0.08 + Math.random() * 0.06999999999999999;
         p.rotation = e.dx * (0.4 + Math.random() * 0.6);
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         p.userData = e;
         p.onUpdate = this._trackEntity;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -28954,7 +28954,7 @@ class Fx extends Process {
         p.scaleY = 0.2 + Math.random() * 0.39999999999999997;
         p.dsY = 0.08 + Math.random() * 0.06999999999999999;
         p.rotation = e.dx * (0.4 + Math.random() * 0.6);
-        p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
         p.userData = e;
         p.onUpdate = this._trackEntity;
     }
@@ -28996,7 +28996,7 @@ class Fx extends Process {
         p.scaleY = 0.5 + Math.random() * 0.5;
         p.dy = Math.random() * 3.0 * (Std.random(2) * 2 - 1);
         p.frictX = p.frictY = 0.9;
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         p.alphaFlicker = (isBlue ? 0.7 : 0.3);
         var spinnerFxBlue2: tool.FxTileCache.FxTile;
         if (isBlue) {
@@ -29015,7 +29015,7 @@ class Fx extends Process {
         p.scaleY = 0.5 + Math.random() * 0.5;
         p.dy = Math.random() * 3.0 * (Std.random(2) * 2 - 1);
         p.frictX = p.frictY = 0.9;
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         p.alphaFlicker = (isBlue ? 0.7 : 0.3);
         var i: Int = 0;
         while (i < 4) {
@@ -29033,7 +29033,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 0.7 + value17;
             p.rotation = Math.random() * 0.7 * (Std.random(2) * 2 - 1);
             p.dr = 0.35 + Math.random() * 0.15000000000000002;
-            p.set_lifeS(0.4 + Math.random() * 0.25);
+            p.lifeS = 0.4 + Math.random() * 0.25;
             p.data0 = Math.random() * 6.28;
             var rand2: Float = 45.0 + Math.random() * 35.0;
             var pY: Float = p.y;
@@ -29111,7 +29111,7 @@ class Fx extends Process {
             p.a = 0.5 + Math.random() * 0.25;
             p.scaleX = 2.0;
             p.frictX = p.frictY = 1.05;
-            p.set_lifeS(lifeS);
+            p.lifeS = lifeS;
             p.onUpdate = this._chargeckSpin;
             p.userData = e;
         }
@@ -29193,7 +29193,7 @@ class Fx extends Process {
             p.scaleMul = 1.01;
             p.dx = -dir * (Math.random() * 1.2);
             p.frictX = p.frictY = 0.94;
-            p.set_lifeS(0.6 + Math.random() * 0.7000000000000001);
+            p.lifeS = 0.6 + Math.random() * 0.7000000000000001;
         }
         n = 3 + Std.random(3);
         for (i in 0...n) {
@@ -29206,7 +29206,7 @@ class Fx extends Process {
             p.dy = -(0.5 + Math.random() * 1.5);
             p.gy = 0.2 + Math.random() * 0.09999999999999998;
             p.frictX = p.frictY = 0.94;
-            p.set_lifeS(0.6 + Math.random() * 0.7000000000000001);
+            p.lifeS = 0.6 + Math.random() * 0.7000000000000001;
             p.onUpdate = this._physicsOnce;
         }
     }
@@ -29241,7 +29241,7 @@ class Fx extends Process {
             p.scaleX = h / p.t.width;
             p.scaleX *= Std.random(2) * 2 - 1;
             p.scaleY = 1.0 + Math.random() * 1.5;
-            p.set_lifeS(0.03 + Math.random() * 0.03);
+            p.lifeS = 0.03 + Math.random() * 0.03;
         }
         for (j in 0...n) {
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -29256,7 +29256,7 @@ class Fx extends Process {
             p.scaleX = h / p.t.width;
             p.scaleX *= Std.random(2) * 2 - 1;
             p.scaleY = 1.0 + Math.random() * 1.5;
-            p.set_lifeS(0.03 + Math.random() * 0.03);
+            p.lifeS = 0.03 + Math.random() * 0.03;
         }
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile3._fxLightning[Std.random(assetsFxTile3._fxLightning.length)], x + (Std.random(2) * 2 - 1) * w, y - (20.0 + Math.random() * (hei - 20.0 - 20.0)));
@@ -29271,7 +29271,7 @@ class Fx extends Process {
         var value20: Float = Math.random() * 0.019999999999999907;
         p.frictX = p.frictY = 0.92 + value20;
         p.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-        p.set_lifeS(0.03 + Math.random() * 0.03);
+        p.lifeS = 0.03 + Math.random() * 0.03;
         var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile4._fxLightning[Std.random(assetsFxTile4._fxLightning.length)], x + (Std.random(2) * 2 - 1) * w, y - (20.0 + Math.random() * (hei - 20.0 - 20.0)));
         p.colorize(c);
@@ -29285,7 +29285,7 @@ class Fx extends Process {
         var value27: Float = Math.random() * 0.019999999999999907;
         p.frictX = p.frictY = 0.92 + value27;
         p.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-        p.set_lifeS(0.03 + Math.random() * 0.03);
+        p.lifeS = 0.03 + Math.random() * 0.03;
         var assetsFxTile5: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile5._fxLightning[Std.random(assetsFxTile5._fxLightning.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y - (20.0 + Math.random() * (hei - 20.0 - 20.0)));
         p.colorize(c);
@@ -29299,7 +29299,7 @@ class Fx extends Process {
         p.dy = -(Math.random() * 2.0);
         var value34: Float = Math.random() * 0.019999999999999907;
         p.frictX = p.frictY = 0.92 + value34;
-        p.set_lifeS(0.03 + Math.random() * 0.03);
+        p.lifeS = 0.03 + Math.random() * 0.03;
         var assetsFxTile6: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile6._fxLightning[Std.random(assetsFxTile6._fxLightning.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y - (20.0 + Math.random() * (hei - 20.0 - 20.0)));
         p.colorize(c);
@@ -29313,7 +29313,7 @@ class Fx extends Process {
         p.dy = -(Math.random() * 2.0);
         var value41: Float = Math.random() * 0.019999999999999907;
         p.frictX = p.frictY = 0.92 + value41;
-        p.set_lifeS(0.03 + Math.random() * 0.03);
+        p.lifeS = 0.03 + Math.random() * 0.03;
         var i: Int = 0;
         while (i < 9) {
             i++;
@@ -29330,7 +29330,7 @@ class Fx extends Process {
             var random3: Float = Math.random();
             p.frictX = p.frictY = 0.92 + random3 * 0.019999999999999907;
             p.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-            p.set_lifeS(0.03 + Math.random() * 0.03);
+            p.lifeS = 0.03 + Math.random() * 0.03;
         }
         i = 0;
         while (i < 8) {
@@ -29341,7 +29341,7 @@ class Fx extends Process {
             p.dy = -(Math.random() * 4.0);
             var random5: Float = Math.random();
             p.frictX = p.frictY = 0.85 + random5 * 0.050000000000000044;
-            p.set_lifeS(0.03 + Math.random() * 0.07);
+            p.lifeS = 0.03 + Math.random() * 0.07;
         }
         var assetsFxTile9: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile9._fxLightning[Std.random(assetsFxTile9._fxLightning.length)], x + Math.random() * 10.0 * (Std.random(2) * 2 - 1), y);
@@ -29352,7 +29352,7 @@ class Fx extends Process {
         p.scaleX = (0.6 + Math.random() * 0.20000000000000007) * (Std.random(2) * 2 - 1);
         p.scaleY = (0.3 + Math.random() * 0.2) * (Std.random(2) * 2 - 1);
         p.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-        p.set_lifeS(0.03 + Math.random() * 0.03);
+        p.lifeS = 0.03 + Math.random() * 0.03;
         var assetsFxTile10: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile10._fxLightning[Std.random(assetsFxTile10._fxLightning.length)], x + Math.random() * 10.0 * (Std.random(2) * 2 - 1), y);
         p.colorize(c);
@@ -29362,7 +29362,7 @@ class Fx extends Process {
         p.scaleX = (0.6 + Math.random() * 0.20000000000000007) * (Std.random(2) * 2 - 1);
         p.scaleY = (0.3 + Math.random() * 0.2) * (Std.random(2) * 2 - 1);
         p.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-        p.set_lifeS(0.03 + Math.random() * 0.03);
+        p.lifeS = 0.03 + Math.random() * 0.03;
         i = 0;
         while (i < 5) {
             i++;
@@ -29389,7 +29389,7 @@ class Fx extends Process {
             p.gy = sinVal2 * s;
             var random7: Float = Math.random();
             p.frictX = p.frictY = 0.8 + random7 * 0.09999999999999998;
-            p.set_lifeS(0.4 + Math.random() * 0.6);
+            p.lifeS = 0.4 + Math.random() * 0.6;
         }
     }
 
@@ -29406,7 +29406,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.8;
             p.scaleMul = 0.94 + Math.random() * 0.020000000000000018;
             p.scaleX = 2.0 + Math.random();
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
         }
     }
 
@@ -29424,7 +29424,7 @@ class Fx extends Process {
             p.scaleX = hei / p.t.width;
             var pScaleX: Float = p.scaleX;
             p.scaleX *= Std.random(2) * 2 - 1;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
         var n2: Int = Std.int(hei / 24.0);
         for (i in 0...n2) {
@@ -29438,7 +29438,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.8;
             p.scaleMul = 0.94 + Math.random() * 0.020000000000000018;
             p.scaleX = 1.0 + Math.random();
-            p.set_lifeS(0.4 + Math.random() * 0.6);
+            p.lifeS = 0.4 + Math.random() * 0.6;
         }
     }
 
@@ -29540,7 +29540,7 @@ class Fx extends Process {
         p.dy = (up ? -1 : 1) * rand;
         var value10: Float = Math.random() * 0.030000000000000027;
         p.frictX = p.frictY = 0.89 + value10;
-        p.set_lifeS(0.4 + Math.random() * 0.19999999999999996);
+        p.lifeS = 0.4 + Math.random() * 0.19999999999999996;
     }
 }
 
@@ -29557,7 +29557,7 @@ class Fx extends Process {
         p.colorize(n2);
         p.dy = -14.0;
         p.frictX = p.frictY = 0.8;
-        p.set_lifeS(2.5);
+        p.lifeS = 2.5;
         var n: Int = 10;
         for (i in 0...n) {
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -29575,7 +29575,7 @@ class Fx extends Process {
             p.dy = -(Math.random() * 3.0);
             var value18: Float = Math.random() * 0.029999999999999916;
             p.frictX = p.frictY = 0.93 + value18;
-            p.set_lifeS(2.5 + Math.random() * 1.5);
+            p.lifeS = 2.5 + Math.random() * 1.5;
             var value19: Float = Math.random() * 0.1 + 0.1 * i / n;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -29593,7 +29593,7 @@ class Fx extends Process {
             p.gy = -(Math.random() * 0.03);
             var value30: Float = Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.95 + value30;
-            p.set_lifeS(2.0 + Math.random() * 2.0);
+            p.lifeS = 2.0 + Math.random() * 2.0;
             var value31: Float = Math.random() * 0.1 + 0.35 * i / n;
             var pFps3: Int = p.fps;
             var pFps4: Float = p.fps;
@@ -29613,7 +29613,7 @@ class Fx extends Process {
             p.dy = -(2.0 + Math.random() * 6.0);
             var value42: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.95 + value42;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             var value43: Float = Math.random() * 0.1 + 0.25 * i / n;
             var pFps5: Int = p.fps;
             var delayF: Float = value43 * p.fps;
@@ -29636,7 +29636,7 @@ class Fx extends Process {
             p.gy = 0.2 + Math.random() * 0.2;
             var value: Float = Math.random() * 0.029999999999999916;
             p.frictX = p.frictY = 0.92 + value;
-            p.set_lifeS(0.2 + Math.random() * 1.3);
+            p.lifeS = 0.2 + Math.random() * 1.3;
             p.onUpdate = this._physicsOnce;
         }
         i = 0;
@@ -29649,7 +29649,7 @@ class Fx extends Process {
             p.gy = 0.2 + Math.random() * 0.2;
             var value10: Float = Math.random() * 0.029999999999999916;
             p.frictX = p.frictY = 0.92 + value10;
-            p.set_lifeS(0.7 + Math.random() * 0.8);
+            p.lifeS = 0.7 + Math.random() * 0.8;
             p.onUpdate = this._physicsOnce;
         }
         i = 0;
@@ -29684,7 +29684,7 @@ class Fx extends Process {
             p.dy = sinVal * value19;
             var value22: Float = Math.random() * 0.039999999999999925;
             p.frictX = p.frictY = 0.93 + value22;
-            p.set_lifeS(0.2 + Math.random() * 0.3);
+            p.lifeS = 0.2 + Math.random() * 0.3;
         }
     }
 
@@ -29721,7 +29721,7 @@ class Fx extends Process {
             p.dy = -rnd(1.0, 4.0);
             p.gy = rnd(0.1, 0.2);
             p.frictX = p.frictY = rnd(0.92, 0.95);
-            p.set_lifeS(rnd(0.2, 1.5));
+            p.lifeS = rnd(0.2, 1.5);
             p.onUpdate = self._physicsOnce;
         }
     }
@@ -29741,7 +29741,7 @@ class Fx extends Process {
             p.gy = 0.2 + Math.random() * 0.2;
             var value: Float = Math.random() * 0.029999999999999916;
             p.frictX = p.frictY = 0.92 + value;
-            p.set_lifeS(0.2 + Math.random() * 1.3);
+            p.lifeS = 0.2 + Math.random() * 1.3;
             p.onUpdate = this._physicsOnce;
         }
         i = 0;
@@ -29754,7 +29754,7 @@ class Fx extends Process {
             p.gy = 0.2 + Math.random() * 0.2;
             var value10: Float = Math.random() * 0.029999999999999916;
             p.frictX = p.frictY = 0.92 + value10;
-            p.set_lifeS(0.7 + Math.random() * 0.8);
+            p.lifeS = 0.7 + Math.random() * 0.8;
             p.onUpdate = this._physicsOnce;
         }
         i = 0;
@@ -29789,7 +29789,7 @@ class Fx extends Process {
             p.dy = sinVal * value19;
             var value22: Float = Math.random() * 0.039999999999999925;
             p.frictX = p.frictY = 0.93 + value22;
-            p.set_lifeS(0.2 + Math.random() * 0.3);
+            p.lifeS = 0.2 + Math.random() * 0.3;
         }
     }
 
@@ -29811,7 +29811,7 @@ class Fx extends Process {
         p.alphaFlicker = 0.5;
         p.ds = (0.1 + Math.random() * 0.15) * (Std.random(2) * 2 - 1);
         p.dsFrict = 0.9;
-        p.set_lifeS(Math.random() * 0.03);
+        p.lifeS = Math.random() * 0.03;
         p.dr = Math.random() * 0.02 * (Std.random(2) * 2 - 1);
         p.userData = e;
         p.onUpdate = this._trackEntity;
@@ -29825,7 +29825,7 @@ class Fx extends Process {
         p.scaleMul = 0.92;
         p.dr = 0.2 + Math.random() * 0.2;
         p.rotation = Math.random() * 6.28;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         p.userData = e;
         p.onUpdate = this._trackEntity;
     }
@@ -29863,7 +29863,7 @@ class Fx extends Process {
             var value18: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.9 + value18;
             p.scaleXMul = 0.93 + Math.random() * 0.029999999999999916;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
         n = 0;
         for (i in 0...n) {
@@ -29893,7 +29893,7 @@ class Fx extends Process {
             var value34: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.9 + value34;
             p.scaleXMul = 0.93 + Math.random() * 0.029999999999999916;
-            p.set_lifeS(0.03 + Math.random() * 0.07);
+            p.lifeS = 0.03 + Math.random() * 0.07;
         }
         n = 6;
         var i: Int = 0;
@@ -29920,7 +29920,7 @@ class Fx extends Process {
             p.gy = -(0.1 + Math.random() * 0.19999999999999998);
             var value52: Float = Math.random() * 0.10999999999999999;
             p.frictX = p.frictY = 0.86 + value52;
-            p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
+            p.lifeS = 0.1 + Math.random() * 0.19999999999999998;
         }
         i = 0;
         while (i < 3) {
@@ -29932,7 +29932,7 @@ class Fx extends Process {
             var value53: Float = Math.random() * 0.2;
             p.scaleX = p.scaleY = 0.25 + value53;
             p.scaleMul = 0.97;
-            p.set_lifeS(0.2 + Math.random() * 0.2);
+            p.lifeS = 0.2 + Math.random() * 0.2;
             var value54: Float = Math.random() * 0.1;
             var delayF: Float = value54 * p.fps;
             p.delayF = delayF;
@@ -29973,7 +29973,7 @@ class Fx extends Process {
             var value18: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.9 + value18;
             p.scaleXMul = 0.93 + Math.random() * 0.029999999999999916;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
         n = 0;
         for (i in 0...n) {
@@ -30004,7 +30004,7 @@ class Fx extends Process {
             var value34: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.9 + value34;
             p.scaleXMul = 0.93 + Math.random() * 0.029999999999999916;
-            p.set_lifeS(0.03 + Math.random() * 0.07);
+            p.lifeS = 0.03 + Math.random() * 0.07;
         }
         var i: Int = 0;
         while (i < 4) {
@@ -30018,7 +30018,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 0.7 + value43;
             p.rotation = Math.random() * 0.7 * (Std.random(2) * 2 - 1);
             p.dr = 0.35 + Math.random() * 0.15000000000000002;
-            p.set_lifeS(0.4 + Math.random() * 0.25);
+            p.lifeS = 0.4 + Math.random() * 0.25;
             p.data0 = Math.random() * 6.28;
             p.data1 = (60.0 + Math.random() * 20.0) * (r / hei * 0.5 + 1.0);
             p.data2 = 0.08 + Math.random() * 0.06999999999999999;
@@ -30033,7 +30033,7 @@ class Fx extends Process {
         var value44: Float = Math.random() * 0.2;
         p.scaleX = p.scaleY = 0.25 + value44;
         p.scaleMul = 0.97;
-        p.set_lifeS(0.2 + Math.random() * 0.2);
+        p.lifeS = 0.2 + Math.random() * 0.2;
         var rand: Float = Math.random() * 0.1 * p.fps;
         p.delayF = rand;
         p.dx = dx;
@@ -30044,7 +30044,7 @@ class Fx extends Process {
         var value47: Float = Math.random() * 0.2;
         p.scaleX = p.scaleY = 0.25 + value47;
         p.scaleMul = 0.97;
-        p.set_lifeS(0.2 + Math.random() * 0.2);
+        p.lifeS = 0.2 + Math.random() * 0.2;
         var rand2: Float = Math.random() * 0.1 * p.fps;
         p.delayF = rand2;
         p.dx = dx;
@@ -30055,7 +30055,7 @@ class Fx extends Process {
         var value50: Float = Math.random() * 0.2;
         p.scaleX = p.scaleY = 0.25 + value50;
         p.scaleMul = 0.97;
-        p.set_lifeS(0.2 + Math.random() * 0.2);
+        p.lifeS = 0.2 + Math.random() * 0.2;
         var rand3: Float = Math.random() * 0.1 * p.fps;
         p.delayF = rand3;
         p.dx = dx;
@@ -30090,7 +30090,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.88 + value17;
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.2 + Math.random() * 0.3);
+            p.lifeS = 0.2 + Math.random() * 0.3;
             var value18: Float = Math.random() * 0.3;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -30124,7 +30124,7 @@ class Fx extends Process {
             p.gy = 0.03 + Math.random() * 0.020000000000000004;
             p.dr = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
             p.scaleMul = 1.001 + Math.random() * 0.0020000000000000018;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
         i = 0;
         var rand3: Int = 2 + Std.random(4);
@@ -30155,7 +30155,7 @@ class Fx extends Process {
             p.scaleY = scaleY;
             p.rotation = -1.57 + (0.5 + Math.random() * 0.4) * (Std.random(2) * 2 - 1);
             p.scaleMul = 0.97 + Math.random() * 0.010000000000000009;
-            p.set_lifeS(0.2 + Math.random() * 0.3);
+            p.lifeS = 0.2 + Math.random() * 0.3;
         }
     }
 
@@ -30214,7 +30214,7 @@ class Fx extends Process {
         p.scaleYMul = 0.96 + Math.random() * 0.010000000000000009;
         var delayF: Float = 0.5 * totalDurationS * ratio * p.fps;
         p.delayF = delayF;
-        p.set_lifeS(totalDurationS - p.get_delayS());
+        p.lifeS = totalDurationS - p.delayS;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         p = this.allocMid(assetsFxTile2._fxLightning[Std.random(assetsFxTile2._fxLightning.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y - 3.0 + Math.random() * (Std.random(2) * 2 - 1));
         var n: Int = (Main.ME != null && Main.ME.options.noBlood == false ? 16711680 : 16221445);
@@ -30224,7 +30224,7 @@ class Fx extends Process {
         p.scaleY = 0.7 + Math.random() * 0.30000000000000004;
         p.scaleMul = 0.97 + Math.random() * 0.010000000000000009;
         p.alphaFlicker = 0.5;
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         var delayF2: Float = (totalDurationS - Const.value0("MobAttackAnnounce")) * p.fps;
         p.delayF = delayF2;
         p.onUpdate = this._lightningFlicker;
@@ -30237,7 +30237,7 @@ class Fx extends Process {
         p.scaleY = 0.7 + Math.random() * 0.30000000000000004;
         p.scaleMul = 0.97 + Math.random() * 0.010000000000000009;
         p.alphaFlicker = 0.5;
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         var delayF3: Float = (totalDurationS - Const.value0("MobAttackAnnounce")) * p.fps;
         p.delayF = delayF3;
         p.onUpdate = this._lightningFlicker;
@@ -30265,7 +30265,7 @@ class Fx extends Process {
             p.rotation = Math.atan2(p.dy, p.dx);
             var value12: Float = Math.random() * 0.10000000000000009;
             p.frictX = p.frictY = 0.7 + value12;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
             var value13: Float = Math.random() * 0.1;
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
@@ -30289,7 +30289,7 @@ class Fx extends Process {
         p.dy = -(3.0 + Math.random() * 2.0);
         p.gy = 0.01 + Math.random() * 0.01;
         p.frictX = p.frictY = 0.75;
-        p.set_lifeS(0.5 + Math.random() * 0.09999999999999998);
+        p.lifeS = 0.5 + Math.random() * 0.09999999999999998;
         n = 3 + Std.random(2);
         for (i in 0...n) {
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -30316,7 +30316,7 @@ class Fx extends Process {
             p.dy = -(2.0 + Math.random() * 2.0);
             p.gy = -0.01 + Math.random() * 0.03;
             p.frictX = p.frictY = 0.75;
-            p.set_lifeS(0.4 + Math.random() * 0.29999999999999993);
+            p.lifeS = 0.4 + Math.random() * 0.29999999999999993;
             var value33: Float = 0.1 * i / (n - 1);
             var pFps3: Int = p.fps;
             var pFps4: Float = p.fps;
@@ -30340,7 +30340,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 0.5 + value45;
             p.dr = (0.06 + Math.random() * 0.09) * dir;
             p.frictX = p.frictY = 0.94;
-            p.set_lifeS(0.7 + Math.random() * 0.8);
+            p.lifeS = 0.7 + Math.random() * 0.8;
             p.data0 = 1 + Std.random(3);
             p.onUpdate = this._physics;
         }
@@ -30370,7 +30370,7 @@ class Fx extends Process {
                 p.animXr = 0.9;
                 p.animYr = 0.5;
                 p.rotation = bp.getMoveAng();
-                p.set_lifeS(0.2);
+                p.lifeS = 0.2;
                 bp.data6 = this.secToFrames(0.06);
             }
             return;
@@ -30380,7 +30380,7 @@ class Fx extends Process {
         p.setFadeS(0.2 + Math.random() * 0.09999999999999998, 0.0, 0.1);
         p.ds = 0.3 + Math.random() * 0.10000000000000003;
         p.dsFrict = 0.5;
-        p.set_lifeS(0.0);
+        p.lifeS = 0.0;
         var i: Int = 0;
         while (i < 30) {
             i++;
@@ -30404,7 +30404,7 @@ class Fx extends Process {
             p.rotation = rotation;
             var value20: Float = Math.random() * 0.009999999999999898;
             p.frictX = p.frictY = 0.81 + value20;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
         i = 0;
         while (i < 40) {
@@ -30426,7 +30426,7 @@ class Fx extends Process {
             var value34: Float = Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.85 + value34;
             p.gy = 0.05 + Math.random() * 0.05;
-            p.set_lifeS(0.5 + Math.random() * 0.5);
+            p.lifeS = 0.5 + Math.random() * 0.5;
         }
     }
 
@@ -30442,12 +30442,12 @@ class Fx extends Process {
             p.scaleX = p.scaleY = 1.2 + (Math.random() * 0.30000000000000004);
             p.rotation = Math.random() * 6.28;
             p.dr = (1.2 + Math.random() * 0.10000000000000009) * (Std.random(2) * 2 - 1);
-            p.set_lifeS(3.0);
+            p.lifeS = 3.0;
             p.data0 = (cast c : UInt);
             p.data7 = this.secToFrames(0.7 + Math.random() * 0.30000000000000004);
             p.onUpdate = this._fireworkExplosion;
             var value9: Float = i * 0.1 + Math.random() * 0.06 * (Std.random(2) * 2 - 1);
-            p.set_delayS(value9);
+            p.delayS = value9;
         }
     }
 
@@ -30470,7 +30470,7 @@ class Fx extends Process {
                 p.rotation = Math.random() * 6.28;
                 p.alphaFlicker = 0.5;
                 p.dsFrict = 0.8;
-                p.set_lifeS(0.2 + Math.random() * 0.2);
+                p.lifeS = 0.2 + Math.random() * 0.2;
                 var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
                 var fxLightningBall2: Array<tool.FxTileCache.FxTile> = cast assetsFxTile2._fxLightningBall;
                 p = this.allocTop(assetsFxTile2._fxLightningBall[Std.random(assetsFxTile2._fxLightningBall.length)], x + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.random() * 5.0 * (Std.random(2) * 2 - 1));
@@ -30478,7 +30478,7 @@ class Fx extends Process {
                 p.rotation = Math.random() * 6.28;
                 p.alphaFlicker = 0.5;
                 p.dsFrict = 0.8;
-                p.set_lifeS(0.2 + Math.random() * 0.2);
+                p.lifeS = 0.2 + Math.random() * 0.2;
             }
         }
         var n4: Int = cx + cwid;
@@ -30503,7 +30503,7 @@ class Fx extends Process {
                 var value10: Float = Math.random() * 0.020000000000000018;
                 p.frictX = p.frictY = 0.96 + value10;
                 p.onUpdate = this._physicsHard;
-                p.set_lifeS(2.0 + Math.random());
+                p.lifeS = 2.0 + Math.random();
             }
             i = 0;
             while (i < 3) {
@@ -30520,7 +30520,7 @@ class Fx extends Process {
                 var value20: Float = Math.random() * 0.039999999999999925;
                 p.frictX = p.frictY = 0.9 + value20;
                 p.gy = Math.random() * 0.02;
-                p.set_lifeS(4.0 + Math.random() * 2.0);
+                p.lifeS = 4.0 + Math.random() * 2.0;
             }
             i = 0;
             while (i < 30) {
@@ -30535,7 +30535,7 @@ class Fx extends Process {
                 p.dy = -(Math.random() * 2.0);
                 p.gx = Math.random() * 0.002 * (Std.random(2) * 2 - 1);
                 p.gy = Math.random() * 0.04;
-                p.set_lifeS(4.0 + Math.random() * 2.0);
+                p.lifeS = 4.0 + Math.random() * 2.0;
             }
             var n2: Int = 6 + Std.random(2);
             for (i in 0...n2) {
@@ -30560,7 +30560,7 @@ class Fx extends Process {
                 var value32: Float = Math.random() * 0.04999999999999993;
                 p.frictX = p.frictY = 0.89 + value32;
                 p.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-                p.set_lifeS(0.4 + Math.random() * 0.19999999999999996);
+                p.lifeS = 0.4 + Math.random() * 0.19999999999999996;
             }
         }
     }
@@ -30582,7 +30582,7 @@ class Fx extends Process {
                 p.rotation = Math.random() * 6.28;
                 p.alphaFlicker = 0.5;
                 p.dsFrict = 0.8;
-                p.set_lifeS(0.2 + Math.random() * 0.2);
+                p.lifeS = 0.2 + Math.random() * 0.2;
                 var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
                 var fxLightningBall2: Array<tool.FxTileCache.FxTile> = cast assetsFxTile2._fxLightningBall;
                 p = this.allocTop(assetsFxTile2._fxLightningBall[Std.random(assetsFxTile2._fxLightningBall.length)], x + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.random() * 5.0 * (Std.random(2) * 2 - 1));
@@ -30590,7 +30590,7 @@ class Fx extends Process {
                 p.rotation = Math.random() * 6.28;
                 p.alphaFlicker = 0.5;
                 p.dsFrict = 0.8;
-                p.set_lifeS(0.2 + Math.random() * 0.2);
+                p.lifeS = 0.2 + Math.random() * 0.2;
             }
         }
         for (cx in cx...cx + cwid) {
@@ -30611,7 +30611,7 @@ class Fx extends Process {
                 var value10: Float = Math.random() * 0.039999999999999925;
                 p.frictX = p.frictY = 0.9 + value10;
                 p.gy = Math.random() * 0.02;
-                p.set_lifeS(4.0 + Math.random() * 2.0);
+                p.lifeS = 4.0 + Math.random() * 2.0;
             }
             i = 0;
             while (i < 30) {
@@ -30629,7 +30629,7 @@ class Fx extends Process {
                 var value20: Float = Math.random() * 0.09999999999999998;
                 p.frictX = p.frictY = 0.88 + value20;
                 p.gy = 0.7 + Math.random() * 0.15000000000000002;
-                p.set_lifeS(1.0 + Math.random());
+                p.lifeS = 1.0 + Math.random();
                 p.onUpdate = this._physics;
             }
             var n: Int = 6 + Std.random(2);
@@ -30649,7 +30649,7 @@ class Fx extends Process {
                 var value21: Float = Math.random() * 0.04999999999999993;
                 p.frictX = p.frictY = 0.89 + value21;
                 p.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-                p.set_lifeS(0.4 + Math.random() * 0.19999999999999996);
+                p.lifeS = 0.4 + Math.random() * 0.19999999999999996;
             }
         }
     }
@@ -30673,7 +30673,7 @@ class Fx extends Process {
                 p.rotation = Math.random() * 6.28;
                 p.alphaFlicker = 0.5;
                 p.dsFrict = 0.8;
-                p.set_lifeS(0.2 + Math.random() * 0.2);
+                p.lifeS = 0.2 + Math.random() * 0.2;
             }
         }
         var n4: Int = cx + cwid;
@@ -30695,7 +30695,7 @@ class Fx extends Process {
             var value10: Float = Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.96 + value10;
             p.onUpdate = this._physicsHard;
-            p.set_lifeS(2.0 + Math.random());
+            p.lifeS = 2.0 + Math.random();
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             var fxBlurrySmoke: Array<tool.FxTileCache.FxTile> = cast assetsFxTile3._fxBlurrySmoke;
             p = this.allocTopNormal(assetsFxTile3._fxBlurrySmoke[Std.random(assetsFxTile3._fxBlurrySmoke.length)], x + Math.random() * 20.0 * (Std.random(2) * 2 - 1), y - 10.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1));
@@ -30709,7 +30709,7 @@ class Fx extends Process {
             var value20: Float = Math.random() * 0.039999999999999925;
             p.frictX = p.frictY = 0.9 + value20;
             p.gy = Math.random() * 0.02;
-            p.set_lifeS(4.0 + Math.random() * 2.0);
+            p.lifeS = 4.0 + Math.random() * 2.0;
             var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
             var fxDotWhite: Array<tool.FxTileCache.FxTile> = cast assetsFxTile4._fxDotWhite;
             p = this.allocTop(assetsFxTile4._fxDotWhite[Std.random(assetsFxTile4._fxDotWhite.length)], x + Math.random() * 20.0 * (Std.random(2) * 2 - 1), y - 10.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1));
@@ -30721,7 +30721,7 @@ class Fx extends Process {
             p.dy = -(Math.random() * 2.0);
             p.gx = Math.random() * 0.002 * (Std.random(2) * 2 - 1);
             p.gy = Math.random() * 0.04;
-            p.set_lifeS(4.0 + Math.random() * 2.0);
+            p.lifeS = 4.0 + Math.random() * 2.0;
             var n: Int = 1;
             for (i in 0...n) {
                 var x: Float = (cx + 0.1 + 0.8 * i / (n - 1)) * 24.0;
@@ -30745,7 +30745,7 @@ class Fx extends Process {
                 var value32: Float = Math.random() * 0.04999999999999993;
                 p.frictX = p.frictY = 0.89 + value32;
                 p.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-                p.set_lifeS(0.4 + Math.random() * 0.19999999999999996);
+                p.lifeS = 0.4 + Math.random() * 0.19999999999999996;
             }
         }
     }
@@ -30768,7 +30768,7 @@ class Fx extends Process {
                 p.rotation = Math.random() * 6.28;
                 p.alphaFlicker = 0.5;
                 p.dsFrict = 0.8;
-                p.set_lifeS(0.2 + Math.random() * 0.2);
+                p.lifeS = 0.2 + Math.random() * 0.2;
             }
         }
         var x: Int = (cx - halfWid * dir) * 24;
@@ -30785,7 +30785,7 @@ class Fx extends Process {
             p.gy = 0.45 + Math.random() * 0.35000000000000003;
             p.frictX = p.frictY = 0.96 + Math.random() * 0.020000000000000018;
             p.onUpdate = this._physicsHard;
-            p.set_lifeS(2.0 + Math.random());
+            p.lifeS = 2.0 + Math.random();
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             var p2: HParticle = this.allocTopNormal(assetsFxTile2._fxBlurrySmoke[Std.random(assetsFxTile2._fxBlurrySmoke.length)], x + dir * 10 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), y + Math.random() * 20.0 * (Std.random(2) * 2 - 1));
             p2.setFadeS(0.2 + Math.random() * 0.09999999999999998, 0.1, 4.0 + Math.random() * 4.0);
@@ -30796,7 +30796,7 @@ class Fx extends Process {
             p2.dsFrict = 0.83 + Math.random() * 0.030000000000000027;
             p2.frictX = p2.frictY = 0.9 + Math.random() * 0.039999999999999925;
             p2.gy = Math.random() * 0.02;
-            p2.set_lifeS(4.0 + Math.random() * 2.0);
+            p2.lifeS = 4.0 + Math.random() * 2.0;
             var i: Int = 0;
             while (i < 15) {
                 i++;
@@ -30810,7 +30810,7 @@ class Fx extends Process {
                 p.dy = -Math.random();
                 p.gx = dir * (Math.random() * 0.002);
                 p.gy = Math.random() * 0.04;
-                p.set_lifeS(lifeS);
+                p.lifeS = lifeS;
             }
             for (i in 0...3) {
                 var assetsFxTile5: tool.FxTileCache = Assets.fxTile;
@@ -30826,7 +30826,7 @@ class Fx extends Process {
                 p.moveAng(pRotation, rand);
                 p.frictX = p.frictY = 0.89 + Math.random() * 0.04999999999999993;
                 p.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-                p.set_lifeS(0.4 + Math.random() * 0.19999999999999996);
+                p.lifeS = 0.4 + Math.random() * 0.19999999999999996;
             }
         }
     }
@@ -30854,7 +30854,7 @@ class Fx extends Process {
             p.scaleXMul = 0.94 + Math.random() * 0.030000000000000027;
             p.scaleYMul = 0.98 + Math.random() * 0.010000000000000009;
             p.rotation = -1.57;
-            p.set_lifeS(0.5 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.5 + Math.random() * 0.30000000000000004;
         }
         i = 0;
         while (i < 20) {
@@ -30872,7 +30872,7 @@ class Fx extends Process {
             p.scaleYMul = 0.97 + Math.random() * 0.020000000000000018;
             p.rotation = 1.57;
             p.frictX = p.frictY = 0.93;
-            p.set_lifeS(0.5 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.5 + Math.random() * 0.30000000000000004;
             p.groundY = y;
             var pKill: (Void -> Void) = p.kill;
             p.onBounce = p.kill;
@@ -30893,7 +30893,7 @@ class Fx extends Process {
             p.alphaFlicker = 0.4;
             p.frictX = p.frictY = 0.93;
             p.groundY = y;
-            p.set_lifeS(0.4 + Math.random() * 0.5);
+            p.lifeS = 0.4 + Math.random() * 0.5;
             p.bounceMul = 0.4 + Math.random() * 0.6;
             p.onUpdate = this._waterDropPhysics;
         }
@@ -30911,7 +30911,7 @@ class Fx extends Process {
             p.scaleMul = 0.95;
             p.dx = Math.random() * 2.0 * (Std.random(2) * 2 - 1);
             p.frictX = p.frictY = 0.93;
-            p.set_lifeS(0.6 + Math.random() * 0.9);
+            p.lifeS = 0.6 + Math.random() * 0.9;
         }
         var n: Int = 70;
         for (i in 0...n) {
@@ -30933,7 +30933,7 @@ class Fx extends Process {
             var pFps: Int = p.fps;
             var delayF: Float = value35 * p.fps;
             p.delayF = delayF;
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
         }
     }
 
@@ -30977,7 +30977,7 @@ class Fx extends Process {
             var random4: Float = Math.random();
             p.scaleX = p.scaleY = 1.0 + random4;
             p.scaleMul = 1.01 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.4 + Math.random() * 0.4);
+            p.lifeS = 0.4 + Math.random() * 0.4;
         }
         for (i in 0...n) {
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -30999,7 +30999,7 @@ class Fx extends Process {
             var pFps2: Float = p.fps;
             var delayF: Float = value19 * pFps2;
             p.delayF = delayF;
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
         }
         var n2: Int = n;
         for (i in 0...n) {
@@ -31020,7 +31020,7 @@ class Fx extends Process {
             var pFps4: Float = p.fps;
             var delayF: Float = value22 * pFps4;
             p.delayF = delayF;
-            p.set_lifeS(0.2 + Math.random() * 1.8);
+            p.lifeS = 0.2 + Math.random() * 1.8;
         }
         i = 0;
         while (i < n2) {
@@ -31037,7 +31037,7 @@ class Fx extends Process {
             p.dy = -(Math.random() * 0.6);
             p.ds = -0.003;
             p.dsFrict = 0.98;
-            p.set_lifeS(0.3 + Math.random() * 0.10000000000000003);
+            p.lifeS = 0.3 + Math.random() * 0.10000000000000003;
         }
     }
 
@@ -31122,7 +31122,7 @@ class Fx extends Process {
             var pY: Float = p.y;
             p.dy = (y - p.y) * rnd(0.01, 0.03);
             p.frictX = p.frictY = rnd(0.95, 0.97);
-            p.set_lifeS(rnd(0.4, 0.8));
+            p.lifeS = rnd(0.4, 0.8);
         }
         i = 0;
         while (i < mul) {
@@ -31140,7 +31140,7 @@ class Fx extends Process {
             p.setFadeS(rnd(0.6, 0.8), rnd(0.2, 0.3), 0.0);
             p.scaleX = p.scaleY = rnd(0.2, 0.5);
             p.scaleMul = rnd(1.01, 1.03);
-            p.set_lifeS(rnd(0.4, 0.8));
+            p.lifeS = rnd(0.4, 0.8);
         }
         var n: Int = mul;
         for (i in 0...mul) {
@@ -31159,7 +31159,7 @@ class Fx extends Process {
             pFps2 = p.fps;
             delayF = value * pFps2;
             p.delayF = delayF;
-            p.set_lifeS(rnd(0.3, 0.5));
+            p.lifeS = rnd(0.3, 0.5);
         }
         n = mul;
         for (i in 0...mul) {
@@ -31176,7 +31176,7 @@ class Fx extends Process {
             pFps4 = p.fps;
             delayF2 = value4 * pFps4;
             p.delayF = delayF2;
-            p.set_lifeS(rnd(0.2, 2.0));
+            p.lifeS = rnd(0.2, 2.0);
         }
         i = 0;
         while (i < mul) {
@@ -31191,7 +31191,7 @@ class Fx extends Process {
             p.dy = -rnd(0.0, 0.6);
             p.ds = -0.003;
             p.dsFrict = 0.98;
-            p.set_lifeS(rnd(0.3, 0.4));
+            p.lifeS = rnd(0.3, 0.4);
         }
     }
 
@@ -31235,7 +31235,7 @@ class Fx extends Process {
             p.dy = dy;
             var value17: Float = Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.95 + value17;
-            p.set_lifeS(0.4 + Math.random() * 0.4);
+            p.lifeS = 0.4 + Math.random() * 0.4;
         }
         i = 0;
         var n6: Int = 2 * mul;
@@ -31263,7 +31263,7 @@ class Fx extends Process {
             var value33: Float = Math.random() * 0.3;
             p.scaleX = p.scaleY = 0.2 + value33;
             p.scaleMul = 1.01 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.4 + Math.random() * 0.4);
+            p.lifeS = 0.4 + Math.random() * 0.4;
         }
         var n: Int = mul;
         for (i in 0...mul) {
@@ -31286,7 +31286,7 @@ class Fx extends Process {
             var pFps2: Float = p.fps;
             var delayF: Float = value36 * pFps2;
             p.delayF = delayF;
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
         }
         n = mul;
         for (i in 0...mul) {
@@ -31305,7 +31305,7 @@ class Fx extends Process {
             var pFps4: Float = p.fps;
             var delayF: Float = value39 * pFps4;
             p.delayF = delayF;
-            p.set_lifeS(0.2 + Math.random() * 1.8);
+            p.lifeS = 0.2 + Math.random() * 1.8;
         }
         i = 0;
         while (i < mul) {
@@ -31322,7 +31322,7 @@ class Fx extends Process {
             p.dy = -(Math.random() * 0.6);
             p.ds = -0.003;
             p.dsFrict = 0.98;
-            p.set_lifeS(0.3 + Math.random() * 0.10000000000000003);
+            p.lifeS = 0.3 + Math.random() * 0.10000000000000003;
         }
     }
 
@@ -31351,7 +31351,7 @@ class Fx extends Process {
             var sinVal2: Float = Math.sin(ang);
             p.dy = sinVal2 * value11;
             p.rotation = a;
-            p.set_lifeS(0.06);
+            p.lifeS = 0.06;
             p.fadeOutSpeed = 0.2;
         }
     }
@@ -31402,7 +31402,7 @@ class Fx extends Process {
             p.colorAnimS(color, fadeColor, 0.03 + Math.random() * 0.07);
             var value25: Float = Math.random() * 2.0;
             p.scaleX = p.scaleY = 1.0 + value25;
-            p.set_lifeS(0.05 + Math.random() * 0.05);
+            p.lifeS = 0.05 + Math.random() * 0.05;
             p.groundY = toY;
             var pKill: (Void -> Void) = p.kill;
             p.onBounce = p.kill;
@@ -31420,7 +31420,7 @@ class Fx extends Process {
         p.scaleY = dist / p.t.height;
         p.rotation = angle - Math.PI * 0.5;
         p.colorAnimS(color, fadeColor, 0.03 + Math.random() * 0.07);
-        p.set_lifeS(0.05);
+        p.lifeS = 0.05;
         p.fadeOutSpeed = 0.2;
         var n4: Int = 6 + Std.random(5);
         for (i in 0...n4) {
@@ -31444,7 +31444,7 @@ class Fx extends Process {
             p.rotation = Math.atan2(p.dy, p.dx);
             p.scaleX = 0.6 + Math.random() * 1.4;
             p.scaleXMul = 0.92 + Math.random() * 0.029999999999999916;
-            p.set_lifeS(0.06 + Math.random() * 0.09);
+            p.lifeS = 0.06 + Math.random() * 0.09;
             p.onUpdate = this._spark;
         }
         var n: Int = 6 + Std.random(5);
@@ -31468,18 +31468,18 @@ class Fx extends Process {
             p.moveAng(a, rand);
             random = Math.random();
             p.scaleX = p.scaleY = 1.0 + random;
-            p.set_lifeS(0.1 + Math.random() * 0.1);
+            p.lifeS = 0.1 + Math.random() * 0.1;
         }
         var assetsFxTile6: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile6._fxSpikedCircle[Std.random(assetsFxTile6._fxSpikedCircle.length)], fromX, fromY);
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         var value26: Float = Math.random() * 0.30000000000000004;
         p.scaleX = p.scaleY = 0.5 + value26;
         p.colorAnimS(color, fadeColor, 0.03 + Math.random() * 0.07);
         p.rotation = Math.random() * 2.0 * Math.PI;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         p = this.allocTop(assetsFxTile3._fxCircleWhite[Std.random(assetsFxTile3._fxCircleWhite.length)], fromX, fromY);
-        p.set_lifeS(0.1 + Math.random() * 0.1);
+        p.lifeS = 0.1 + Math.random() * 0.1;
         var value27: Float = Math.random() * 0.30000000000000004;
         p.scaleX = p.scaleY = 0.5 + value27;
         p.colorAnimS(color, fadeColor, 0.03 + Math.random() * 0.07);
@@ -31502,7 +31502,7 @@ class Fx extends Process {
             p.scaleMul = 0.94 + Math.random() * 0.020000000000000018;
             var value10: Float = Math.random() * 0.10000000000000009;
             p.frictX = p.frictY = 0.7 + value10;
-            p.set_lifeS(0.03 + Math.random() * 0.03);
+            p.lifeS = 0.03 + Math.random() * 0.03;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -31518,7 +31518,7 @@ class Fx extends Process {
             p.moveAng(ang, rand);
             var value20: Float = Math.random() * 0.10000000000000009;
             p.frictX = p.frictY = 0.7 + value20;
-            p.set_lifeS(0.06 + Math.random() * 0.04000000000000001);
+            p.lifeS = 0.06 + Math.random() * 0.04000000000000001;
             p.userData = e;
             p.onUpdate = this._trackEntity;
         }
@@ -31541,7 +31541,7 @@ class Fx extends Process {
             p.scaleMul = 1.01 + Math.random() * 0.020000000000000018;
             var value12: Float = Math.random() * 0.07000000000000006;
             p.frictX = p.frictY = 0.85 + value12;
-            p.set_lifeS(0.2 + Math.random() * 0.09999999999999998);
+            p.lifeS = 0.2 + Math.random() * 0.09999999999999998;
             var value13: Float = 0.1 * i / n + Math.random() * 0.1;
             var pFps: Int = p.fps;
             var delayF: Float = value13 * p.fps;
@@ -31555,13 +31555,13 @@ class Fx extends Process {
         t.dx = -Std.int(0.5 * t.width);
         t.dy = -Std.int(0.5 * t.height);
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var p: HParticle = this.allocMid(assetsFxTile._empty[Std.random(assetsFxTile._empty.length)], e.get_headX(), e.get_headY());
+        var p: HParticle = this.allocMid(assetsFxTile._empty[Std.random(assetsFxTile._empty.length)], e.headX, e.headY);
         p.a = 0.6;
         p.scaleX = p.scaleY = 0.8;
         p.dy = -16.0;
         p.ds = 0.02;
         p.frictX = p.frictY = 0.7;
-        p.set_lifeS(1.1);
+        p.lifeS = 1.1;
         p.userData = bmp;
         p.onUpdate = this._linkBmp;
         p.onKill = function() {
@@ -31581,7 +31581,7 @@ class Fx extends Process {
         if (flip) {
             p.scaleX *= -1.0;
         }
-        p.set_lifeS(duration);
+        p.lifeS = duration;
         p.da = 0.0;
         p.userData = bmp;
         var fxHitPlayed: Bool = false;
@@ -31607,7 +31607,7 @@ class Fx extends Process {
         p2.setFadeS(1.0, 0.12, 0.5);
         p2.ds = 0.4;
         p2.dsFrict = 0.9;
-        p2.set_lifeS(0.25);
+        p2.lifeS = 0.25;
         p2.onUpdate = this._dispShockWave;
     }
 
@@ -31618,7 +31618,7 @@ class Fx extends Process {
         var tile: tool.FxTileCache.FxTile = this.makeFxTile(sprLib.getTileRandom("fxLibrarianPenta", nx, ny, null, null), null);
         var p: HParticle = this.allocExternal(batch, tile, e.spr != null ? e.spr.x : e.getFootX(), (e.spr != null ? e.spr.y : e.getFootY()) - e.hei * 0.5);
         p.playAnimAndStop(sprLib, "fxLibrarianPenta", cast 2);
-        p.set_lifeS(99999.0);
+        p.lifeS = 99999.0;
         p.onUpdate = function(_p: HParticle) {
             if (e == null || e.life <= 0 || e.destroyed) {
                 p.kill();
@@ -31637,15 +31637,15 @@ class Fx extends Process {
         p.a = 1.0;
         p.dy = cast(originDy, Float) * (0.7 + Math.random() * 0.6000000000000001);
         p.gy = 0.1 + Math.random() * 0.04999999999999999;
-        p.set_lifeS(3.5 + Math.random() * 1.5);
+        p.lifeS = 3.5 + Math.random() * 1.5;
         var xAmp: Float = 30.0 + Math.random() * 15.0;
         var yAmp: Float = 20.0 + Math.random() * 15.0;
         var offset: Float = Math.random();
         var angle: Float = Math.random() * 0.25 * (Std.random(2) * 2 - 1) * Math.PI;
         var onUpdate: ((HParticle) -> Void);
         var fn: ((HParticle) -> Float) = function(p: HParticle): Float {
-            var xo: Float = Math.sin((p.get_curLifeRatio() * 2.0 + offset) * Math.PI) * xAmp;
-            var yo: Float = Math.sin((p.get_curLifeRatio() * 4.0 + offset) * Math.PI) * yAmp;
+            var xo: Float = Math.sin((p.curLifeRatio * 2.0 + offset) * Math.PI) * xAmp;
+            var yo: Float = Math.sin((p.curLifeRatio * 4.0 + offset) * Math.PI) * yAmp;
             var onUpdate: Float = xo * Math.cos(angle);
             p.x = x + onUpdate - yo * Math.sin(angle);
             p.rotation = xo / 30.0 * -1.0;
@@ -31662,14 +31662,14 @@ class Fx extends Process {
         p.playAnimLoop(Assets.fx, "butterfly", 0.5);
         p.colorize(color);
         p.a = 1.0;
-        p.set_lifeS(3.5 + Math.random() * 1.5);
+        p.lifeS = 3.5 + Math.random() * 1.5;
         var xAmp: Float = 45.0 + Math.random() * 35.0;
         var yAmp: Float = 20.0 + Math.random() * 15.0;
         var offset: Float = Math.random();
         var angle: Float = Math.random() * 0.25 * (Std.random(2) * 2 - 1) * Math.PI;
         var fn: ((HParticle) -> Float) = function(p: HParticle): Float {
-            var xo: Float = Math.sin((p.get_curLifeRatio() * 2.0 + offset) * Math.PI) * xAmp;
-            var yo: Float = Math.sin((p.get_curLifeRatio() * 4.0 + offset) * Math.PI) * yAmp;
+            var xo: Float = Math.sin((p.curLifeRatio * 2.0 + offset) * Math.PI) * xAmp;
+            var yo: Float = Math.sin((p.curLifeRatio * 4.0 + offset) * Math.PI) * yAmp;
             var dx: Float = xo * Math.cos(angle);
             p.x = x + dx - yo * Math.sin(angle);
             var dy: Float = xo * Math.sin(angle);
@@ -31686,19 +31686,19 @@ class Fx extends Process {
         var p: HParticle = this.allocTopNormal(assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], x, y);
         p.colorize(color);
         p.a = 0.0;
-        p.set_lifeS(3.2 + Math.random() * 0.5999999999999996);
+        p.lifeS = 3.2 + Math.random() * 0.5999999999999996;
         var xAmp: Float = 28.0 + Math.random() * 12.0;
         var yAmp: Float = 4.2 + Math.random() * 0.8999999999999995;
         var offset: Float = Math.random();
         var angle: Float = Math.random() * 0.25 * (Std.random(2) * 2 - 1) * Math.PI;
         p.onUpdate = function(p: HParticle) {
-            var xo: Float = Math.sin((p.get_curLifeRatio() * 2.0 + offset) * Math.PI) * xAmp;
-            var yo: Float = Math.sin((p.get_curLifeRatio() * 4.0 + offset) * Math.PI) * yAmp;
+            var xo: Float = Math.sin((p.curLifeRatio * 2.0 + offset) * Math.PI) * xAmp;
+            var yo: Float = Math.sin((p.curLifeRatio * 4.0 + offset) * Math.PI) * yAmp;
             var dx: Float = xo * Math.cos(angle);
             p.x = x + dx - yo * Math.sin(angle);
             var dy: Float = xo * Math.sin(angle);
             p.y = y + dy + yo * Math.cos(angle);
-            p.a = Math.cos((p.get_curLifeRatio() * 2.0 + 1.0) * Math.PI) / 2.0 + 0.5;
+            p.a = Math.cos((p.curLifeRatio * 2.0 + 1.0) * Math.PI) / 2.0 + 0.5;
         };
     }
 
@@ -31722,7 +31722,7 @@ class Fx extends Process {
             p.dx = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
             p.dy = -6.0 + Math.random() * 4.0;
             p.frictX = p.frictY = 0.9;
-            p.set_lifeS(0.5 + Math.random() * 0.7);
+            p.lifeS = 0.5 + Math.random() * 0.7;
         }
     }
 
@@ -31761,7 +31761,7 @@ class Fx extends Process {
             p.dy = -sinVal * rnd2;
             p.dr = rnd(0.0, 0.2, true);
             p.frictX = p.frictY = rnd(0.5, 0.7);
-            p.set_lifeS(rnd(0.5, 0.6));
+            p.lifeS = rnd(0.5, 0.6);
             p.onUpdate = fx._icePhysics;
         }
     }
@@ -31780,7 +31780,7 @@ class Fx extends Process {
             p.rotation = 3.14 * i / n;
             p.dr = 0.3;
             p.scaleMul = 0.92;
-            p.set_lifeS(0.9);
+            p.lifeS = 0.9;
             p.userData = e;
             p.onUpdate = x2._trackEntity;
         }
@@ -31807,7 +31807,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = rnd(1.0, 3.0);
             p.scaleMul = rnd(0.8, 0.95);
             p.frictX = p.frictY = rnd(0.7, 0.9);
-            p.set_lifeS(rnd(0.3, 0.9));
+            p.lifeS = rnd(0.3, 0.9);
         }
     }
 
@@ -31827,7 +31827,7 @@ class Fx extends Process {
         p.a = 0.1;
         p.ds = 0.3;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 200;
         for (i in 0...n) {
             p = fx.allocTopNormal(fxDirt, x2 + rnd(0.0, width2 * 0.5, true), y2 + rnd(0.0, height2 * 0.5, true));
@@ -31843,7 +31843,7 @@ class Fx extends Process {
             p.dr = rnd(0.1, 0.3, true);
             p.frictX = p.frictY = rnd(0.85, 0.91);
             p.gy = rnd(0.65, 0.85);
-            p.set_lifeS(rnd(0.5, 1.0));
+            p.lifeS = rnd(0.5, 1.0);
             p.groundY = groundY2;
             p.bounceMul = 0.5;
         }
@@ -31875,7 +31875,7 @@ class Fx extends Process {
             p.dx = speed * cos(angle2);
             p.dy = speed * sin(angle2);
             p.scaleX = p.scaleY = rnd(1.0, 2.0);
-            p.set_lifeF(rnd(2.0, 10.0));
+            p.lifeF = rnd(2.0, 10.0);
             p.data0 = x2 + len2 * cos(angle2);
             p.data1 = dir;
         }
@@ -31945,7 +31945,7 @@ class Fx extends Process {
             p.dr = rnd(0.0, 0.1, true);
             p.frictX = p.frictY = rnd(0.7, 0.8);
             p.scaleMul = rnd(0.94, 0.97);
-            p.set_lifeS(rnd(0.5, 1.0));
+            p.lifeS = rnd(0.5, 1.0);
             p.onUpdate = fx._mobDeathFlesh;
         }
         ox = mob.getFootX();
@@ -31973,7 +31973,7 @@ class Fx extends Process {
             p.gy = rnd(0.05, 0.2);
             p.frictX = p.frictY = rnd(0.9, 0.95);
             p.scaleMul = rnd(0.96, 0.99);
-            p.set_lifeS(rnd(0.4, 0.7));
+            p.lifeS = rnd(0.4, 0.7);
         }
         var i: Int = 0;
         while (i < 20) {
@@ -31986,7 +31986,7 @@ class Fx extends Process {
             p.frictX = p.frictY = 0.95;
             p.gy = 0.4;
             p.scaleMul = rnd(0.94, 0.99);
-            p.set_lifeS(rnd(3.5, 5.0));
+            p.lifeS = rnd(3.5, 5.0);
             var delayF: Float = (rnd(0.0, 0.03) : Float) * (p.fps : Float);
             p.delayF = delayF;
             p.data0 = irnd(0, 2);
@@ -32005,7 +32005,7 @@ class Fx extends Process {
             p.dx = -(Math.cos(ang) : Float) * rnd4;
             p.dy = -(Math.sin(ang) : Float) * rnd4;
             p.scaleMul = rnd(0.9, 0.95);
-            p.set_lifeS(rnd(1.5, 2.0));
+            p.lifeS = rnd(1.5, 2.0);
             p.frictX = p.frictY = rnd(0.8, 0.9);
         }
         var i3: Int = 0;
@@ -32020,7 +32020,7 @@ class Fx extends Process {
             p.dx = (Math.cos(a) : Float) * rnd5;
             p.dy = (Math.sin(a) : Float) * rnd5;
             p.scaleMul = rnd(0.7, 0.9);
-            p.set_lifeS(rnd(0.5, 0.9));
+            p.lifeS = rnd(0.5, 0.9);
             p.frictX = p.frictY = rnd(0.6, 0.8);
         }
     }
@@ -32066,7 +32066,7 @@ class Fx extends Process {
             var spd: Float = rnd(2.0, 14.0) * fxLightning;
             p.moveAng(a, spd);
             p.frictX = p.frictY = rnd(0.9, 0.94);
-            p.set_lifeS(rnd(0.2, 0.4));
+            p.lifeS = rnd(0.2, 0.4);
         }
         var i: Int = 0;
         while (i < 7) {
@@ -32080,7 +32080,7 @@ class Fx extends Process {
             var sinVal: Float = Math.sin(a);
             p.dy = sinVal * rnd2;
             p.frictX = p.frictY = 0.93;
-            p.set_lifeS(rnd(0.5, 1.0));
+            p.lifeS = rnd(0.5, 1.0);
         }
         i = 0;
         while (i < 8) {
@@ -32097,7 +32097,7 @@ class Fx extends Process {
             var pFps: Float = p.fps;
             var delayF: Float = rnd3 * pFps;
             p.delayF = delayF;
-            p.set_lifeS(rnd(0.2, 0.5));
+            p.lifeS = rnd(0.2, 0.5);
         }
         n = 12;
         for (i in 0...9) {
@@ -32108,7 +32108,7 @@ class Fx extends Process {
             p.frictX = p.frictY = rnd(0.9, 0.96);
             p.dy = -rnd(1.0, 7.0);
             p.gy = rnd(0.4, 0.6);
-            p.set_lifeS(rnd(0.8, 2.0));
+            p.lifeS = rnd(0.8, 2.0);
             p.onUpdate = fx._physicsStops;
         }
         p = fx.allocMid(fxDirt, x, y);
@@ -32126,7 +32126,7 @@ class Fx extends Process {
         p.scaleYMul = rnd(0.96, 0.97);
         var delayF: Float = 0.5 * power * c * p.fps;
         p.delayF = delayF;
-        p.set_lifeS(power - p.get_delayS());
+        p.lifeS = power - p.delayS;
         p = fx.allocMid(fxDotLarge0, x + rnd(0.0, 3.0, true), y - 3.0 + rnd(0.0, 1.0, true));
         p.colorize(16711680);
         p.setFadeS(rnd(0.5, 0.6), 0.0, 0.15);
@@ -32134,7 +32134,7 @@ class Fx extends Process {
         p.scaleY = rnd(0.7, 1.0);
         p.scaleMul = rnd(0.97, 0.98);
         p.alphaFlicker = 0.5;
-        p.set_lifeS(rnd(0.1, 0.2));
+        p.lifeS = rnd(0.1, 0.2);
         var delayF2: Float = (power - mobAttackAnnounce) * p.fps;
         p.delayF = delayF2;
         p.onUpdate = lightningFlicker;
@@ -32145,7 +32145,7 @@ class Fx extends Process {
         p.scaleY = rnd(0.7, 1.0);
         p.scaleMul = rnd(0.97, 0.98);
         p.alphaFlicker = 0.5;
-        p.set_lifeS(rnd(0.1, 0.2));
+        p.lifeS = rnd(0.1, 0.2);
         var delayF3: Float = (power - mobAttackAnnounce) * p.fps;
         p.delayF = delayF3;
         p.onUpdate = lightningFlicker;
@@ -32184,7 +32184,7 @@ class Fx extends Process {
             p.scaleX = p.scaleY = rnd2 * power;
             p.frictX = p.frictY = 0.95;
             p.scaleMul = rnd(0.9, 0.94);
-            p.set_lifeS(rnd(0.9, 1.0) * power);
+            p.lifeS = rnd(0.9, 1.0) * power;
             p.groundY = rnd(y, y + 5.0 * power);
             p.onUpdate = fx._fisherboatWavesUpdate(color);
         }
@@ -32229,7 +32229,7 @@ class Fx extends Process {
         p.dx = rnd(-0.1, 0.1);
         p.dy = -rnd(0.5, 0.9);
         p.frictX = p.frictY = rnd(0.99, 0.991);
-        p.set_lifeS(rnd(3.0, 5.0));
+        p.lifeS = rnd(3.0, 5.0);
     }
 
     public function _firefly(p: HParticle): Void {
@@ -32299,7 +32299,7 @@ class Fx extends Process {
         p.dx = rnd(0.0, 1.5, true);
         p.dy = rnd(0.0, 1.5, true);
         p.frictX = p.frictY = rnd(0.87, 0.92);
-        p.set_lifeS(rnd(1.0, 2.0));
+        p.lifeS = rnd(1.0, 2.0);
         p.onUpdate = this._firefly;
     }
 
@@ -32317,11 +32317,11 @@ class Fx extends Process {
         var a: Float;
         p.maxAlpha = 0.2;
         p.alphaFlicker = p.maxAlpha;
-        p.set_lifeS(0.12);
+        p.lifeS = 0.12;
         p = this.allocRadius(x, y, 48.0, color, null);
         p.maxAlpha = 0.4;
         p.ds = -0.05;
-        p.set_lifeS(0.24);
+        p.lifeS = 0.24;
         var n: Int = 40;
         var base: Float = rnd(0.0, 6.28);
         for (i in 0...n) {
@@ -32335,7 +32335,7 @@ class Fx extends Process {
             p.alphaFlicker = p.maxAlpha;
             p.scaleMul = rnd(0.95, 0.98);
             p.rotation = a + 1.57 + rnd(0.0, 0.05, true);
-            p.set_lifeS(rnd(0.03, 0.09));
+            p.lifeS = rnd(0.03, 0.09);
         }
     }
 
@@ -32345,7 +32345,7 @@ class Fx extends Process {
         var p: HParticle = fx.allocRadius(x2, y2, radius, 2179071, null);
         p.setFadeS(0.5, 0.15, 0.35);
         p.ds = speed;
-        p.set_lifeS(0.55);
+        p.lifeS = 0.55;
     }
 
     public function holyFire(x: Float, y: Float, range: Float): Void {
@@ -32421,7 +32421,7 @@ class Fx extends Process {
             p.scaleMul = 0.985;
             p.dx = rnd(0.0, 1.5, true);
             p.dy = -rnd(0.8, 2.0);
-            p.set_lifeS(rnd(0.8, 1.0));
+            p.lifeS = rnd(0.8, 1.0);
         }
         var n: Int = ceil(range / (2 * GRID));
         n = 3;
@@ -32438,7 +32438,7 @@ class Fx extends Process {
             p.ds = -0.2;
             p.dsFrict = 0.7;
             p.frictX = p.frictY = rnd(0.85, 0.92);
-            p.set_lifeS(rnd(0.3, 0.35));
+            p.lifeS = rnd(0.3, 0.35);
         }
         var n2: Int = ceil(range / (2 * GRID));
         n2 = 10;
@@ -32455,7 +32455,7 @@ class Fx extends Process {
             p.ds = -0.1;
             p.dsFrict = 0.98;
             p.frictX = p.frictY = rnd(0.85, 0.92);
-            p.set_lifeS(rnd(0.3, 0.35));
+            p.lifeS = rnd(0.3, 0.35);
         }
         n2 = ceil(range / (2 * GRID));
         n2 = 10;
@@ -32472,7 +32472,7 @@ class Fx extends Process {
             p.ds = -0.1;
             p.dsFrict = 0.8;
             p.frictX = p.frictY = rnd(0.85, 0.92);
-            p.set_lifeS(rnd(0.3, 0.35));
+            p.lifeS = rnd(0.3, 0.35);
         }
     }
 
@@ -32526,7 +32526,7 @@ class Fx extends Process {
         p.dr = rnd(0.0, 0.15, true);
         p.gy = 0.6;
         p.frictX = p.frictY = rnd(0.8, 0.9);
-        p.set_lifeS(0.6);
+        p.lifeS = 0.6;
         p.data0 = maxScale;
         p.data1 = rnd(0.015, 0.04);
         p.data2 = rnd(0.0, PI3, true);
@@ -32539,12 +32539,12 @@ class Fx extends Process {
         var layer: Int = Const.DP_ROOM_MAIN;
         var p: HSprite = fxWeap.h_getAndPlay(fxId, 1, true);
         p.alpha = 0.85;
-        var play: AnimManager = p.get_anim().play(fxId, null, null);
+        var play: AnimManager = p.anim.play(fxId, null, null);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = 0.3;
         }
         p.setCenterRatio(0.5, 0.5);
-        p.get_anim().killAfterPlay();
+        p.anim.killAfterPlay();
         p.x = from2.getFootX() + from2.dir * 40;
         p.y = from2.getCenterY() + 30.0;
         p.scaleX = from2.dir;
@@ -32668,7 +32668,7 @@ class Fx extends Process {
             p.frictX = p.frictY = rnd(0.88, 0.92);
             p.scaleMul = rnd(0.96, 0.99);
             p.dr = rnd(0.0, 0.05, true);
-            p.set_lifeS(rnd(0.5, 0.66));
+            p.lifeS = rnd(0.5, 0.66);
             p.fadeOutSpeed = 0.01;
         }
         var n: Int = ceil(range / (8 * GRID));
@@ -32677,7 +32677,7 @@ class Fx extends Process {
             p.colorAnimS(4870542, 8784651, rnd(0.3, 0.4));
             p.scaleX = p.scaleY = 1.0;
             p.rotation = (dir2 == 1 ? 0.0 : PI);
-            p.set_lifeS(rnd(0.3, 0.35));
+            p.lifeS = rnd(0.3, 0.35);
             p.userData = followEntity;
             p.onUpdate = fx._trackEntity;
         }
@@ -32714,7 +32714,7 @@ class Fx extends Process {
             p.playAnimLoop(fxLib, fxAnimStr, 0.5);
             p.setFadeS(rnd(0.4, 0.6), rnd(0.05, 0.1), 0.3);
             p.rotation = rnd(0.0, 0.07, true);
-            p.set_lifeS(duration2);
+            p.lifeS = duration2;
             p.scaleX = dir2;
             p.alphaFlicker = 0.2;
             p.scaleX = p.scaleY = rnd(1.0, 1.5);
@@ -32731,7 +32731,7 @@ class Fx extends Process {
             var d: Float = radius * rnd(0.3, 1.0);
             var p: HParticle = fx.allocExternal(sBatch, fx.makeFxTile(sprLib.getTileRandom(fxStr, (null : Null<(Int) -> Int>), null), null), x, y);
             p.playAnimLoop(sprLib, fxStr, 1.0);
-            p.set_lifeS(rnd(0.15, 0.4));
+            p.lifeS = rnd(0.15, 0.4);
             p.setFadeS(0.8, 0.0, 0.1);
             p.rotation = a;
             var rnd2: Float = rnd(radius * 0.2, radius * 0.28);
@@ -32758,7 +32758,7 @@ class Fx extends Process {
         p.setFadeS(0.8, 0.0, 0.25);
         p.ds = 0.1;
         p.dsFrict = 0.6;
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         var n: Int = 25;
         for (i in 0...n) {
             var ang: Float = i * (2.0 * PI / n);
@@ -32775,7 +32775,7 @@ class Fx extends Process {
             p.rotation = Math.atan2(p.dy, p.dx);
             p.frictX = p.frictY = rnd(0.55, 0.75);
             p.scaleX = rnd(0.5, 1.5);
-            p.set_lifeS(rnd(0.1, 0.15));
+            p.lifeS = rnd(0.1, 0.15);
         }
     }
 
@@ -32808,7 +32808,7 @@ class Fx extends Process {
             p.scaleMul = 0.95;
             p.frictX = p.frictY = rnd(0.8, 0.85);
             p.alphaFlicker = 0.5;
-            p.set_lifeS(rnd(1.0, 2.0));
+            p.lifeS = rnd(1.0, 2.0);
         }
         n = 15;
         for (i in 0...n) {
@@ -32830,7 +32830,7 @@ class Fx extends Process {
             p.dr = rnd(0.0, 0.003);
             p.ds = rnd(0.3, 0.4);
             p.dsFrict = 0.6;
-            p.set_lifeS(rnd(2.0, 3.5));
+            p.lifeS = rnd(2.0, 3.5);
             var pA: Float = p.a;
             p.fadeOutSpeed = p.a * 0.005;
         }
@@ -32845,7 +32845,7 @@ class Fx extends Process {
             p.rotation = a;
             p.scaleX = rnd(0.9, 1.5);
             p.alphaFlicker = 0.5;
-            p.set_lifeS(rnd(1.0, 2.0));
+            p.lifeS = rnd(1.0, 2.0);
             p.groundY = y;
             p.gy = 0.4;
         }
@@ -32900,7 +32900,7 @@ class Fx extends Process {
         p.moveAng(value7, rnd2);
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
         p.dsFrict = 0.9;
-        p.set_lifeS(rnd(0.1, 0.25));
+        p.lifeS = rnd(0.1, 0.25);
         rad2 = radius * rnd(0.8, 1.0);
         ang = rnd(0.0, 2.0 * PI);
         p = this.allocTop(sparkFx, x2 + rad2 * cos(ang), y2 + rad2 * sin(ang));
@@ -32910,7 +32910,7 @@ class Fx extends Process {
         p.moveAng(value14, rnd3);
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
         p.dsFrict = 0.9;
-        p.set_lifeS(rnd(0.1, 0.25));
+        p.lifeS = rnd(0.1, 0.25);
     }
 
     @:inject
@@ -32926,12 +32926,12 @@ class Fx extends Process {
         p.setFadeS(0.08, 0.05, 0.5);
         p.ds = 0.16;
         p.dsFrict = 0.8;
-        p.set_lifeS(0.3);
+        p.lifeS = 0.3;
         p = this.allocDisk(x, y, radius * 0.7, 7098037, true);
         p.setFadeS(0.1, 0.05, 0.2);
         p.ds = 0.08;
         p.dsFrict = 0.8;
-        p.set_lifeS(0.3);
+        p.lifeS = 0.3;
         var nbLines: Int = 30;
         var ang: Float;
         var dist1: Float;
@@ -32956,7 +32956,7 @@ class Fx extends Process {
             p.ds = rnd(0.2, 0.3);
             p.dsFrict = 0.93;
             p.rotation = ang;
-            p.set_lifeS(0.3);
+            p.lifeS = 0.3;
             p.frictX = p.frictY = 0.98;
         }
         var nbDots: Int = 30;
@@ -32968,7 +32968,7 @@ class Fx extends Process {
             p.colorize(color);
             p.dx = cos(ang) * rnd(3.0, 7.0);
             p.dy = sin(ang) * rnd(3.0, 7.0);
-            p.set_lifeS(0.3);
+            p.lifeS = 0.3;
             p.frictX = p.frictY = 0.99;
         }
     }
@@ -32981,14 +32981,14 @@ class Fx extends Process {
         p.setFadeS(alpha, 0.0, 0.5);
         p.ds = 0.55;
         p.dsFrict = 0.9;
-        p.set_lifeS(0.35);
+        p.lifeS = 0.35;
         p.onUpdate = this._dispShockWave;
         var p2: HParticle = fx.allocRadius(x2, y2, radius, col, null);
         p2.scaleX = p2.scaleY = 0.05 * radius * 2.0 / p.t.width;
         p2.setFadeS(alpha, 0.0, 0.5);
         p2.ds = 0.5;
         p2.dsFrict = 0.85;
-        p2.set_lifeS(0.35);
+        p2.lifeS = 0.35;
         p2.onUpdate = this._dispShockWave;
     }
 
@@ -33009,7 +33009,7 @@ class Fx extends Process {
         this.level.scroller.addChildAt(e, Const.DP_FOREGROUND);
         e.x = x;
         e.y = 0.0;
-        var customStageHeight: Int = Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height();
+        var customStageHeight: Int = Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height;
         var scaleY: Float = customStageHeight * e.tile.height / this.level.scroller.scaleX;
         e.scaleY = scaleY;
         e.scaleX = 0.0;
@@ -33133,7 +33133,7 @@ class Fx extends Process {
                             p.scaleX = p.scaleY = rnd(0.2, 0.6);
                             p.dy = rnd(-18.0, -25.0, false);
                             p.frictX = p.frictY = 1.0;
-                            p.set_lifeS(1.0);
+                            p.lifeS = 1.0;
                             p.a = rnd(0.4, 0.8);
                         }
                     }
@@ -33200,7 +33200,7 @@ class Fx extends Process {
         p.dx = rnd(0.0, 0.1, true);
         p.dy = -rnd(2.0, 2.6);
         p.frictX = p.frictY = rnd(0.95, 0.98);
-        p.set_lifeS(rnd(1.0, 2.0));
+        p.lifeS = rnd(1.0, 2.0);
     }
 
     @:inject
@@ -33229,7 +33229,7 @@ class Fx extends Process {
             p.gx = dirX * rnd(-0.4, 0.25);
             p.gy = -rnd(0.3, 0.45) * y2;
             p.frictX = p.frictY = rnd(0.93, 0.97);
-            p.set_lifeS(rnd(0.1, 0.15));
+            p.lifeS = rnd(0.1, 0.15);
         }
     }
 
@@ -33280,7 +33280,7 @@ class Fx extends Process {
         p.scaleX = 1.7 * d / p.t.width;
         p.scaleY = 1.0;
         p.scaleYMul = 0.74;
-        p.set_lifeS(0.12);
+        p.lifeS = 0.12;
         var i: Int;
         var midPos: FloatPoint;
         var x1: Float;
@@ -33305,7 +33305,7 @@ class Fx extends Process {
                 var value16: Float = sin(newAng);
                 p.dy = value16 * force;
                 p.frictX = p.frictY = 0.98;
-                p.set_lifeS(rnd(0.2, 0.4));
+                p.lifeS = rnd(0.2, 0.4);
             }
         }
         for (i in 0...stepStar2) {
@@ -33323,7 +33323,7 @@ class Fx extends Process {
                 p.dx = cos(newAng) * force;
                 p.dy = sin(newAng) * force;
                 p.frictX = p.frictY = 0.95;
-                p.set_lifeS(rnd(0.3, 0.6));
+                p.lifeS = rnd(0.3, 0.6);
                 p.scaleYMul = p.scaleXMul = rnd(0.92, 0.98);
             }
         }
@@ -33354,7 +33354,7 @@ class Fx extends Process {
             var value10: Float = sin(ang);
             p.dy = value10 * force;
             p.frictX = p.frictY = 0.98;
-            p.set_lifeS(rnd(0.2, 0.4));
+            p.lifeS = rnd(0.2, 0.4);
         }
         i = 0;
         while (i < countStar) {
@@ -33368,7 +33368,7 @@ class Fx extends Process {
             var value12: Float = sin(ang);
             p.dy = value12 * force;
             p.frictX = p.frictY = 0.95;
-            p.set_lifeS(rnd(0.7, 1.0));
+            p.lifeS = rnd(0.7, 1.0);
             p.scaleYMul = p.scaleXMul = rnd(0.92, 0.98);
         }
     }
@@ -33398,7 +33398,7 @@ class Fx extends Process {
             p.setFadeS(1.0, 0.03, 0.1);
             p.scaleX = 1.2 * d / p.t.width;
             p.scaleY = (1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.12);
+            p.lifeS = 0.12;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile2._fxLightning[Std.random(assetsFxTile2._fxLightning.length)], lx, ly);
             var pT2: h2d.Tile = p.t;
@@ -33412,7 +33412,7 @@ class Fx extends Process {
             p.scaleX = (1.8 + Math.random() * 0.7) * d / p.t.width;
             p.scaleY = (0.5 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1);
             p.scaleYMul = 0.96 + Math.random() * 0.010000000000000009;
-            p.set_lifeS(0.12);
+            p.lifeS = 0.12;
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile3._fxLightning[Std.random(assetsFxTile3._fxLightning.length)], lx, ly);
             var pT3: h2d.Tile = p.t;
@@ -33426,7 +33426,7 @@ class Fx extends Process {
             p.scaleX = (1.8 + Math.random() * 0.7) * d / p.t.width;
             p.scaleY = (0.5 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1);
             p.scaleYMul = 0.96 + Math.random() * 0.010000000000000009;
-            p.set_lifeS(0.12);
+            p.lifeS = 0.12;
         }
         e.lastTail.tailX = tx;
         e.lastTail.tailY = ty;
@@ -33482,7 +33482,7 @@ class Fx extends Process {
         p.setFadeS(1.0, 0.1, 0.2);
         p.scaleY = 2.0;
         p.scaleMul = 1.02;
-        p.set_lifeS(0.4);
+        p.lifeS = 0.4;
         p.gy = -0.7;
     }
 
@@ -33495,7 +33495,7 @@ class Fx extends Process {
         var p: HParticle = fx.allocRadius(x2, y, radius, color, null);
         p.setFadeS(0.7, 0.0, 0.1);
         p.ds = speed;
-        p.set_lifeS(0.25);
+        p.lifeS = 0.25;
     }
 
     public override function update(): Void {
@@ -33577,7 +33577,7 @@ class Fx extends Process {
                 var rotation: Float = Math.atan2(stop.y - previous.y, stop.x - previous.x);
                 p.rotation = rotation;
         }
-            p.set_lifeS(0.5);
+            p.lifeS = 0.5;
             if (maxChildren > 0 && segments >= 8 && i < segments - 1 && branchChance >= Math.random()) {
                 var newSegments = Math.round(segments / 4.0) + Std.random(3) * (Std.random(2) * 2 - 1);
                 var rpDiffX = stop.x - previous.x;
@@ -33655,7 +33655,7 @@ class Fx extends Process {
         }
         p.scaleX = centerDist / p.t.width;
         p.scaleY = thickness;
-        p.set_lifeS(duration);
+        p.lifeS = duration;
         p.userData = cutLine;
         var updateFunction2: ((HParticle) -> Void) = updateFunction;
         p.onUpdate = updateFunction2;
@@ -33674,7 +33674,7 @@ class Fx extends Process {
         }
         p.scaleX = buff / p.t.width;
         p.scaleY = thickness;
-        p.set_lifeS(duration);
+        p.lifeS = duration;
         p.userData = cutLine;
         var updateFunction3: ((HParticle) -> Void) = updateFunction;
         p.onUpdate = updateFunction3;
@@ -33693,7 +33693,7 @@ class Fx extends Process {
         }
         p.scaleX = buff / p.t.width;
         p.scaleY = thickness;
-        p.set_lifeS(duration);
+        p.lifeS = duration;
         p.userData = cutLine;
         var updateFunction4: ((HParticle) -> Void) = updateFunction;
         p.onUpdate = updateFunction4;
@@ -33881,7 +33881,7 @@ class Fx extends Process {
             }
         }
         p.setFadeS((alphaMin + Math.random() * (alphaMax - alphaMin)) * alphaMul, fadeInDuration, fadeOutDuration);
-        p.set_lifeS(lifeDurationMin + Math.random() * (lifeDurationMax - lifeDurationMin));
+        p.lifeS = lifeDurationMin + Math.random() * (lifeDurationMax - lifeDurationMin);
         if (animated) {
             if (cast(loop, Bool)) {
                 if (animSpeedMin != null) {

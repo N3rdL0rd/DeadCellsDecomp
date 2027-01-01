@@ -102,7 +102,7 @@ class UnstablePF extends en.LevelTrap {
         var enumIndex: Int = Type.enumIndex(this.mode);
         switch (enumIndex) {
             case 0:
-                this.spr.get_anim().play(this.tDown, null, null);
+                this.spr.anim.play(this.tDown, null, null);
                 this._level.lAudio.playEventAt(hxd.Res.sfx.hero.step_trap, this.getFootX(), this.getCenterY(), null, null, null);
             case 1:
                 this._level.fx.breakGround(this.cx, this.cy, 1, 1);
@@ -118,7 +118,7 @@ class UnstablePF extends en.LevelTrap {
     public function closeGfx(): Void {
         switch (Type.enumIndex(this.mode)) {
             case 0:
-                this.spr.get_anim().play(this.tUp, null, null).onEnd(function() {
+                this.spr.anim.play(this.tUp, null, null).onEnd(function() {
                     this.spr.set(null, this.tIdle);
                 });
             case 1:

@@ -35,7 +35,7 @@ class MoreMobs extends pr.InfectionRule {
 
     public override function onActiveUpdate(): Void {
         var flag: Bool;
-        if (!this.infection.isLessThanTenPrctMobsLeft && !this.infection.get_isInGracePeriod()) {
+        if (!this.infection.isLessThanTenPrctMobsLeft && !this.infection.isInGracePeriod) {
             var zzShiftGen: Null<Int> = null;
             var zzShiftLoot: Null<Int> = null;
             var zzShiftGameplay: Null<Int> = null;

@@ -60,7 +60,7 @@ class GroundSaw extends en.Active {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         for (s in this.sawSprites) {
-            s.set_visible(!this.isOutOfGame && this.visible);
+            s.visible = !this.isOutOfGame && this.visible;
         }
     }
 
@@ -222,7 +222,7 @@ class GroundSaw extends en.Active {
 				var rotation: Float = sp.rotation + s.dr * super.get_tmod();
 				sp.rotation = rotation;
 			}
-			sp.set_visible(this.spr.visible);
+			sp.visible = this.spr.visible;
 			sp.alpha = this.spr.alpha;
 			i++;
 		}

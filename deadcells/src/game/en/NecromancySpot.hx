@@ -29,12 +29,13 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         this.cd.setF("resurrectDelay", 3.0 * this.cd.baseFps, false);
     }
 
+    public var activated(get, never): Bool;
     public function get_activated(): Bool {
         return this.activator != null;
     }
 
     public function canStartNecromancy(): Bool {
-        if (!this.get_activated() && !this.cd.has("resurrectDelay") && !this.cd.has("ressurectDelayAfterBurst")) {
+        if (!this.activated && !this.cd.has("resurrectDelay") && !this.cd.has("ressurectDelayAfterBurst")) {
             return this.isOnScreen;
         }
         return false;
@@ -85,7 +86,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             var cos: ((Float) -> Float) = Math.cos;
             var fx2: Fx = this._level.fx;
             var headX: Float = super.get_headX();
-            var headY: Float = this.get_headY();
+            var headY: Float = this.headY;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var fxDotWhite2: tool.FxTileCache.FxTile = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -109,12 +110,12 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             var colorParticles2: Int = 6306536;
             var p: HParticle = fx.allocDisk(x, y, radius, colorDisc, null);
             p.a = 0.5;
-            p.set_lifeS(0.15);
+            p.lifeS = 0.15;
             var p2: HParticle = fx.allocRadius(x, y, radius - 10.0, colorDisc, null);
             p2.a = 0.5;
             p2.ds = 0.5;
             p2.dsFrict = 0.6;
-            p2.set_lifeS(0.1);
+            p2.lifeS = 0.1;
             var n: Int = 30;
             for (i in 0...n) {
                 var a: Float = 6.28 * i / n + rnd(0.0, 0.2, true);
@@ -127,7 +128,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 p.gx = rnd(0.0, 0.05, true);
                 p.gy = -rnd(0.0, 0.1);
                 p.frictX = p.frictY = rnd(0.9, 0.96);
-                p.set_lifeS(rnd(1.5, 3.0));
+                p.lifeS = rnd(1.5, 3.0);
                 var rnd2: Float = rnd(0.1, 0.3);
                 var pFps: Float = p.fps;
                 var delayF: Float = rnd2 * pFps;
@@ -145,7 +146,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 p.alphaFlicker = 0.5;
                 p.scaleMul = rnd(0.93, 0.96);
                 p.rotation = a + 1.57 + rnd(0.0, 0.1, true);
-                p.set_lifeS(rnd(0.8, 1.2));
+                p.lifeS = rnd(0.8, 1.2);
             }
             this.smallSoul.setActive(true);
             this.cd.setF("ressurectDelayAfterBurst", 1.5 * this.cd.baseFps, false);
@@ -282,9 +283,9 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 p.scaleX = value / p.t.width;
                 p.scaleY = rnd(1.0, 1.5, true);
                 p.rotation = ang + rnd(0.0, 0.02, true);
-                p.set_lifeS(rnd(0.2, 0.3));
+                p.lifeS = rnd(0.2, 0.3);
                 var value2: Float = j * (0.2 * i / n);
-                p.set_delayS(value2);
+                p.delayS = value2;
             }
             lx = x;
             ly = y;
@@ -353,7 +354,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 var fx: Fx;
                 fx = this._level.fx;
                 var x: Float = super.get_headX();
-                var y: Float = this.get_headY();
+                var y: Float = this.headY;
                 var _assetsTile: tool.FxTileCache = Assets.fxTile;
                 var getRatio: Float;
                 getRatio = this.cd.getRatio("resurrectDelay");
@@ -387,7 +388,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 p.scaleMul = 0.97;
             }
         } else {
-            this.smallSoul.setPosPixel(super.get_headX(), this.get_headY());
+            this.smallSoul.setPosPixel(super.get_headX(), this.headY);
         }
     }
 

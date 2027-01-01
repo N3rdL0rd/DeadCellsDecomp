@@ -519,9 +519,9 @@ class HiddenTrigger extends en.Interactive {
                                                 hero.lookAt(door);
                                                 hero.bumpAwayFrom(door, 1.2, null);
                                                 1500;
-                                                hero.spr.get_anim().play("what", null, null).stopOnLastFrame();
+                                                hero.spr.anim.play("what", null, null).stopOnLastFrame();
                                                 1000;
-                                                hero.spr.get_anim().stopWithStateAnims();
+                                                hero.spr.anim.stopWithStateAnims();
                                                 300;
                                                 hero.getUser().story.counters.set("cursedLevelDoorSurprise", 1);
                                                 gc.destroyed = true;

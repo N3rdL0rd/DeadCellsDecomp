@@ -25,41 +25,50 @@ class RoomNode {
 
     public static var p_RoomMap: haxe.ds.ObjectMap<Dynamic,tool.mod.script.RoomNode> = new haxe.ds.ObjectMap();
 
+    public var parent(get, never): tool.mod.script.RoomNode;
     public function get_parent(): tool.mod.script.RoomNode {
         tool.mod.script.Struct.p_RebuildAllRooms();
         return tool.mod.script.RoomNode.p_RoomMap.get(this.p_RoomNode.parent);
     }
 
+    public var root(get, never): tool.mod.script.RoomNode;
     public function get_root(): tool.mod.script.RoomNode {
         tool.mod.script.Struct.p_RebuildAllRooms();
         return tool.mod.script.RoomNode.p_RoomMap.get(this.p_RoomNode.getRoot());
     }
 
+    public var firstChild(get, never): tool.mod.script.RoomNode;
     public function get_firstChild(): tool.mod.script.RoomNode {
         tool.mod.script.Struct.p_RebuildAllRooms();
         return tool.mod.script.RoomNode.p_RoomMap.get(this.p_RoomNode.children[0]);
     }
 
+    public var constraint(get, never): LinkConstraint;
     public inline function get_constraint(): LinkConstraint {
         return this.p_RoomNode.parentLinkConstraint;
     }
 
+    public var childrenCount(get, never): Int;
     public inline function get_childrenCount(): Int {
         return this.p_RoomNode.children.length;
     }
 
+    public var parentCount(get, never): Int;
     public inline function get_parentCount(): Int {
         return this.p_RoomNode.countParents();
     }
 
+    public var type(get, never): String;
     public inline function get_type(): String {
         return this.p_RoomNode.rType;
     }
 
+    public var group(get, never): String;
     public inline function get_group(): String {
         return Data.Room_group.NAMES[this.p_RoomNode.group];
     }
 
+    public var spawnDistance(get, never): Int;
     public inline function get_spawnDistance(): Int {
         return this.p_RoomNode.spawnDistance;
     }

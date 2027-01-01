@@ -46,7 +46,7 @@ class Demon extends en.Mob {
         this.yFlightOff = 0.0;
         var lib: SpriteLib = Assets.lib.get("atlas/Demon.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Demon0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
@@ -56,8 +56,8 @@ class Demon extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var arg0Cx: Int;
         var n2: Int;
         var arg0Yr: Float;
@@ -67,25 +67,25 @@ class Demon extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walkB", 3, null, () -> this.dy + this.bdy < -0.05);
-        this.spr.get_anim().registerStateAnim("walkC", 2, null, () -> this.dy + this.bdy > 0.05);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("*", "atkALoad", "idleAtkALoad", null, null, null);
-        this.spr.get_anim().registerTransition("atkA", "*", "atkAIdle", cast 2, null, null);
-        this.spr.get_anim().registerTransition("*", "atkBLoad", "idleAtkBLoad", null, null, null);
-        this.spr.get_anim().registerTransition("atkB", "*", "atkBIdle", cast 2, null, null);
-        this.spr.get_anim().registerTransition("*", "atkCLoad", "idleAtkCLoad", null, null, null);
-        this.spr.get_anim().registerTransition("atkC", "*", "atkCIdle", cast 2, null, null);
-        this.spr.get_anim().registerTransition("land", "*", "rise", cast 2, null, null);
-        this.spr.get_anim().registerTransition("stun", "*", "stunIdle", 1.5, null, null);
+        this.spr.anim.registerStateAnim("walkB", 3, null, () -> this.dy + this.bdy < -0.05);
+        this.spr.anim.registerStateAnim("walkC", 2, null, () -> this.dy + this.bdy > 0.05);
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("*", "atkALoad", "idleAtkALoad", null, null, null);
+        this.spr.anim.registerTransition("atkA", "*", "atkAIdle", cast 2, null, null);
+        this.spr.anim.registerTransition("*", "atkBLoad", "idleAtkBLoad", null, null, null);
+        this.spr.anim.registerTransition("atkB", "*", "atkBIdle", cast 2, null, null);
+        this.spr.anim.registerTransition("*", "atkCLoad", "idleAtkCLoad", null, null, null);
+        this.spr.anim.registerTransition("atkC", "*", "atkCIdle", cast 2, null, null);
+        this.spr.anim.registerTransition("land", "*", "rise", cast 2, null, null);
+        this.spr.anim.registerTransition("stun", "*", "stunIdle", 1.5, null, null);
         this.sprScaleX = this.sprScaleY = 0.55 + Math.random() * 0.04999999999999993;
         this.onFront = false;
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function initSkills(): Void {
@@ -95,12 +95,12 @@ class Demon extends en.Mob {
         atk.canUse = () -> !this.cd.has("recentAtkLock");
         atk.addFrontRect(inf.radius, 3.0, 0.75, null, null);
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+        this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -134,12 +134,12 @@ class Demon extends en.Mob {
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk4.addFrontRect(inf1.radius, 3.0, 0.75, null, null);
         atk4.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null).setSpeed(cast(inf1.chargeAnimSpd, Float));
+        this.spr.anim.play(inf1.chargeAnim, null, null).loop(null).setSpeed(cast(inf1.chargeAnimSpd, Float));
         atk4.playChargeSfx(null, null);
         return;
     };
         atk4.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf1.execAnim, null, null).setSpeed(cast(inf1.execAnimSpd, Float));
+        this.spr.anim.play(inf1.execAnim, null, null).setSpeed(cast(inf1.execAnimSpd, Float));
         atk4.playReleaseSfx(null, null);
         return;
     };
@@ -163,12 +163,12 @@ class Demon extends en.Mob {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(inf2.radius, 3.0, 0.75, null, null);
         atk2.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
+        this.spr.anim.play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
         atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
+        this.spr.anim.play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
         atk2.playReleaseSfx(null, null);
         return;
     };
@@ -197,7 +197,7 @@ class Demon extends en.Mob {
         atk3.areas.push(a);
         atk3.dynOnAttackAnim = () -> {
         atk3.playChargeSfx(null, null);
-        this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
+        this.spr.anim.play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
         this.lookAt(this.aTarget);
         return;
     };
@@ -282,7 +282,7 @@ class Demon extends en.Mob {
                 this._level.fx.deflagration(b.getFootX(), b.getCenterY(), 26.400000000000002, 16777088, 16739328);
             }
         };
-        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
+        this._level.fx.shoot(this.shootX, this.shootY, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
         atk = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
         var b2: en.bu.FireBall = new en.bu.FireBall(this, atk, ang, cast(inf3.props.speed, Float) - 0.1);
         b2.init();
@@ -298,7 +298,7 @@ class Demon extends en.Mob {
         }
         return;
         };
-        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b2.dy + b2.bdy, b2.dx + b2.bdx), 16711680);
+        this._level.fx.shoot(this.shootX, this.shootY, Math.atan2(b2.dy + b2.bdy, b2.dx + b2.bdx), 16711680);
         return;
     };
         var inf4: Data.Mob_skill = super.getOldSkillInfos("fly");
@@ -398,11 +398,11 @@ class Demon extends en.Mob {
         } else {
             this.yFlightOff += (-18.0 - this.yFlightOff) * 0.1;
         }
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
         var flag2: Bool;
         if (group != "idle") {
-            var anim2: AnimManager = this.spr.get_anim();
+            var anim2: AnimManager = this.spr.anim;
             var group2: String = (!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[0].group : null);
             flag2 = group2.substring(0, 4) == "walk";
         } else {
@@ -967,7 +967,7 @@ class Demon extends en.Mob {
                             var item12: h2d.col.IPoint = all9.item;
                             var levelMap5: LevelMap = owner.getLevelMap();
                             var all10: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i6];
-                            all10.score += (levelMap5.platformGrid[item12.x + (item12.y + 3) * levelMap5.wid] == owner.aTarget.get_pf() ? 20.0 : 0.0);
+                            all10.score += (levelMap5.platformGrid[item12.x + (item12.y + 3) * levelMap5.wid] == owner.aTarget.pf ? 20.0 : 0.0);
                         }
                     }
                     for (i7 in 0...dh.elementsCount) {
@@ -1031,7 +1031,7 @@ class Demon extends en.Mob {
                                 var levelMap7: LevelMap = owner.getLevelMap();
                                 var platformGrid: Platform = levelMap7.platformGrid[item22.x + (item22.y + 2) * levelMap7.wid];
                                 var aTarget9: Entity = owner.aTarget;
-                                flag17 = platformGrid == aTarget9.get_pf();
+                                flag17 = platformGrid == aTarget9.pf;
                             } else {
                                 flag17 = false;
                             }
@@ -1103,7 +1103,7 @@ class Demon extends en.Mob {
             }
             var flag21: Bool;
             if (noColl) {
-                var pf2: Platform = this.aTarget.get_pf();
+                var pf2: Platform = this.aTarget.pf;
                 var levelMap9: LevelMap = this.getLevelMap();
                 var cx9: Int = this.cx;
                 var levelMap10: LevelMap = this.getLevelMap();
@@ -1166,7 +1166,7 @@ class Demon extends en.Mob {
                         } else {
                             flag27 = true;
                         }
-                        if (flag27 && this.aTarget.get_pf() != super.get_pf()) {
+                        if (flag27 && this.aTarget.pf != super.get_pf()) {
                             this.flySkill.prepare(1);
                         } else {
                             var aTarget16: Entity = this.aTarget;

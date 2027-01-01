@@ -45,7 +45,7 @@ class Door extends en.Interactive {
         super.initLife(1.0, null);
         super.set_targetable(true);
         this.locked = false;
-        this.set_breakable(false);
+        this.breakable = false;
         this.autoClose = true;
         this.activationPriority = 2.0;
         this.setAffectS(25, 99999.0);
@@ -85,6 +85,7 @@ class Door extends en.Interactive {
     public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = null): Void {
     }
 
+    public var closed(never, set): Bool;
     public function set_closed(b: Bool): Bool {
         if (this._breakable && this.broken && b) {
             throw "Can't close broken door";
@@ -95,6 +96,7 @@ class Door extends en.Interactive {
         return b;
     }
 
+    public var breakable(never, set): Bool;
     public function set_breakable(b: Bool): Bool {
         this._breakable = b;
         if (this._breakable) {
@@ -107,14 +109,14 @@ class Door extends en.Interactive {
 
     public override function colorize(c: Int, ratio: Null<Float> = 1.0): Void {
         super.colorize(c, ratio);
-        this.face.set_colorMatrix(this.colorMatrix);
-        this.side.set_colorMatrix(this.colorMatrix);
+        this.face.colorMatrix = this.colorMatrix;
+        this.side.colorMatrix = this.colorMatrix;
     }
 
     public override function uncolorize(): Void {
         super.uncolorize();
-        this.face.set_colorMatrix(null);
-        this.side.set_colorMatrix(null);
+        this.face.colorMatrix = null;
+        this.side.colorMatrix = null;
     }
 
     public function updateDoorSkin(): Void {
@@ -123,10 +125,10 @@ class Door extends en.Interactive {
             var max: Float = 1.0;
             return f < min ? min : (f > max ? max : f);
         }
-        this.gradient.set_visible(this.spr.visible && this.life > 0);
-        this.face.set_visible(this.side.set_visible(this.hinge.set_visible(this.spr.visible)));
+        this.gradient.visible = this.spr.visible && this.life > 0;
+        this.face.visible = this.side.visible = this.hinge.visible = this.spr.visible;
         if (!this.occlusion.destroyed) {
-            this.occlusion.set_visible(this.spr.visible && this.life > 0);
+            this.occlusion.visible = this.spr.visible && this.life > 0;
         }
         if (this.life <= 0 && !this.darkColorsApplied) {
             this.darkColorsApplied = true;
@@ -249,7 +251,7 @@ class Door extends en.Interactive {
             var value15: Float = cast(value12, Float) * (dark >>> 8 & 255) / 255.0;
             var value16: Float = cast(value12, Float) * (dark & 255) / 255.0;
             var values: Array<Float> = [cast(value13, Float) + value14, value15, value16, 0.0, value14, cast(value13, Float) + value15, value16, 0.0, value14, value15, cast(value13, Float) + value16, 0.0, 0.0, 0.0, 0.0, 1.0];
-            this.face.set_colorMatrix(h3d.Matrix.L(values));
+            this.face.colorMatrix = h3d.Matrix.L(values);
             var value17: Null<Float> = 0.5;
             var value18: Null<Float> = null;
             if (value17 == null) {
@@ -262,7 +264,7 @@ class Door extends en.Interactive {
             var value20: Float = cast(value17, Float) * (dark >>> 8 & 255) / 255.0;
             var value21: Float = cast(value17, Float) * (dark & 255) / 255.0;
             var values2: Array<Float> = [cast(value18, Float) + value19, value20, value21, 0.0, value19, cast(value18, Float) + value20, value21, 0.0, value19, value20, cast(value18, Float) + value21, 0.0, 0.0, 0.0, 0.0, 1.0];
-            this.hinge.set_colorMatrix(h3d.Matrix.L(values2));
+            this.hinge.colorMatrix = h3d.Matrix.L(values2);
             var value22: Null<Float> = 0.7;
             var value23: Null<Float> = null;
             if (value22 == null) {
@@ -275,7 +277,7 @@ class Door extends en.Interactive {
             var value25: Float = cast(value22, Float) * (dark >>> 8 & 255) / 255.0;
             var value26: Float = cast(value22, Float) * (dark & 255) / 255.0;
             var values3: Array<Float> = [cast(value23, Float) + value24, value25, value26, 0.0, value24, cast(value23, Float) + value25, value26, 0.0, value24, value25, cast(value23, Float) + value26, 0.0, 0.0, 0.0, 0.0, 1.0];
-            this.side.set_colorMatrix(h3d.Matrix.L(values3));
+            this.side.colorMatrix = h3d.Matrix.L(values3);
         }
     }
 
@@ -537,7 +539,7 @@ class Door extends en.Interactive {
         if (this._breakable && this.broken || !this._closed) {
             return;
         }
-        this.set_closed(false);
+        this.closed = false;
         this.dir = openDir;
         this.openFactor = cast(finalRatio, Float);
         if (cast(finalRatio, Float) < 1.0) {
@@ -552,7 +554,7 @@ class Door extends en.Interactive {
     public function close(delayMs: Int = 400): Void {
         this.openFactor = 0.0;
         this.tw.createMs(this.fxOpenFactor, this.openFactor, TType.TLinear, (delayMs : Float));
-        this.set_closed(true);
+        this.closed = true;
         var entitys: Array<Entity> = cast this._level.getEntities(en.Active);
         this.bumpOutOfTheDoor(entitys);
         var entitys2: Array<Entity> = cast this._level.getEntities(en.Hero);
@@ -578,7 +580,7 @@ class Door extends en.Interactive {
         this.dir = this.getFootX() < by.getFootX() ? -1 : 1;
         this.cd.setF("keepOpen", 2.0 * this.cd.baseFps, false);
         by.lockControlsS(0.3);
-        var play: AnimManager = by.spr.get_anim().play("rollStart", null, null);
+        var play: AnimManager = by.spr.anim.play("rollStart", null, null);
         play.setSpeed(0.5);
         play.chain("rollEnd");
         if (!play.destroyed && play.stack.length > 0) {
@@ -587,7 +589,7 @@ class Door extends en.Interactive {
         by.bump(this.dir * 0.4, 0.0, null);
         this._level.fx.flashMask(16777215, 0.04, 0.5);
         this._level.fx.hitLines(this.getFootX(), this.getCenterY(), this.dir, 14332798, null);
-        this.set_closed(false);
+        this.closed = false;
         this._level.viewport.bumpDir(this.dir, null);
         this.openFactor = 1.0;
 
@@ -600,7 +602,7 @@ class Door extends en.Interactive {
         this.cd.setF("keepOpen", 2.0 * this.cd.baseFps, false);
         this._level.fx.flashMask(16777215, 0.04, 0.5);
         this._level.fx.hitLines(this.getFootX(), this.getCenterY(), dir, 14332798, null);
-        this.set_closed(false);
+        this.closed = false;
         this._level.viewport.bumpDir(dir, null);
         this.openFactor = 1.0;
         this.tw.createMs(this.fxOpenFactor, 50.0|0>1.0, TType.TLinear, 200).end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(cast(finalFactor, Float), TType.TEaseOut, cast 1500);
@@ -609,7 +611,7 @@ class Door extends en.Interactive {
 
     public function closeFast(cb: (Void -> Void)): Void {
         this._level.fx.flashMask(16777215, 0.04, 0.5);
-        this.set_closed(true);
+        this.closed = true;
         this._level.viewport.bumpAng((this.dir == 1 ? 0.0 : 3.14), null);
         this.openFactor = 0.0;
 
@@ -707,7 +709,7 @@ class Door extends en.Interactive {
 
     public override function onDie(): Void {
         this.broken = true;
-        this.set_closed(false);
+        this.closed = false;
         this.openFactor = 1.0;
         this.tw.createMs(this.fxOpenFactor, 0>1.0, TType.TBurnIn, 150).end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(0.7, TType.TEaseOut, cast 1500);
         this.applyPermanentlyOpen();

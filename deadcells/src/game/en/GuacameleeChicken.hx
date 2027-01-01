@@ -29,7 +29,7 @@ class GuacameleeChicken extends Entity {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "chickenBlue_fly", 0.5, cast 1, null, false, null, null);
-        this.spr.get_anim().registerStateAnim("chickenBlue_fly", 0, 1.0, null);
+        this.spr.anim.registerStateAnim("chickenBlue_fly", 0, 1.0, null);
         var sprScaleY: Float = (this.hasItem ? 1.0 : 0.7 + Math.random() * 0.30000000000000004);
         this.sprScaleY = sprScaleY;
         this.sprScaleX = sprScaleY;
@@ -73,7 +73,7 @@ class GuacameleeChicken extends Entity {
             var dir: Int = (e == null ? this.dir : (e.getFootX() < this.getFootX() ? -1 : 1));
             e.bump(dir * 0.4, -0.25, null);
             this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_kick_hit, this.getFootX(), this.getCenterY(), null, null, null);
-            e.spr.get_anim().stopWithStateAnims();
+            e.spr.anim.stopWithStateAnims();
             this.jumpOffScreen();
             this.dropItem("PolloPower");
             this.hasTouched = true;

@@ -23,7 +23,7 @@ class Pan extends tool.Weapon {
 
     public override function dynOnAttackAnim(cinf2: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.animId != null) {
-            var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId, null, null).stopOnLastFrame();
+            var a: AnimManager = this.owner.spr.anim.play(cinf.animId, null, null).stopOnLastFrame();
             var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
                 var cinfAnimSpd: Float = cast(cinf.animSpd, Float);
@@ -50,15 +50,15 @@ class Pan extends tool.Weapon {
             var bumpSign: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
             var absDiff: Float;
-            if (owner2.get_pf() == null) {
+            if (owner2.pf == null) {
                 absDiff = 0.0;
             } else {
                 var pfX: Float = owner2.cx + owner2.xr;
                 var left: Int;
                 if (bumpSign == -1) {
-                    left = owner2.get_pf().left;
+                    left = owner2.pf.left;
                 } else {
-                    var pf: Platform = owner2.get_pf();
+                    var pf: Platform = owner2.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = pfX - left;

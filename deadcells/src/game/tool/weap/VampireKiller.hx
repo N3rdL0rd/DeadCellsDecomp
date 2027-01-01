@@ -36,15 +36,15 @@ class VampireKiller extends tool.Weapon {
             var n3: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner6.dx + owner6.bdx + (value < 0.0 ? -value : value)) * 5.0;
             var absDiff: Float;
-            if (owner6.get_pf() == null) {
+            if (owner6.pf == null) {
                 absDiff = 0.0;
             } else {
                 var ownerCellX: Float = owner6.cx + owner6.xr;
                 var left: Int;
                 if (n3 == -1) {
-                    left = owner6.get_pf().left;
+                    left = owner6.pf.left;
                 } else {
-                    var pf: Platform = owner6.get_pf();
+                    var pf: Platform = owner6.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = ownerCellX - left;
@@ -83,15 +83,15 @@ class VampireKiller extends tool.Weapon {
                 var n: Int = (value > 0.0 ? 1 : -1);
                 var value2: Float = 0.5 + (owner.dx + owner.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
-                if (owner.get_pf() == null) {
+                if (owner.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var ownerCellX: Float = owner.cx + owner.xr;
                     var left: Int;
                     if (n == -1) {
-                        left = owner.get_pf().left;
+                        left = owner.pf.left;
                     } else {
-                        var pf: Platform = owner.get_pf();
+                        var pf: Platform = owner.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = ownerCellX - left;

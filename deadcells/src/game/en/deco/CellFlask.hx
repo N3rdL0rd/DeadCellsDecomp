@@ -79,16 +79,16 @@ class CellFlask extends en.deco.Pendulum {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.flask != null) {
-            this.flask.set_visible(!this.isOutOfGame && this.visible);
+            this.flask.visible = !this.isOutOfGame && this.visible;
         }
         if (this.liquid != null) {
-            this.liquid.set_visible(!this.isOutOfGame && this.visible);
+            this.liquid.visible = !this.isOutOfGame && this.visible;
         }
         if (this.glow != null) {
-            this.glow.set_visible(!this.isOutOfGame && this.visible);
+            this.glow.visible = !this.isOutOfGame && this.visible;
         }
         if (this.item != null) {
-            this.item.set_visible(!this.isOutOfGame && this.visible);
+            this.item.visible = !this.isOutOfGame && this.visible;
         }
     }
 

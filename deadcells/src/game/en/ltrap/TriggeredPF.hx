@@ -77,7 +77,7 @@ class TriggeredPF extends en.LevelTrap {
 
     public function openGfx(): Void {
         if (this._level.map.biome.id != Data.BiomeKind.Throne && this._level.map.biome.id != Data.BiomeKind.Giant) {
-            this.spr.get_anim().play(this.tDown, null, null);
+            this.spr.anim.play(this.tDown, null, null);
         } else {
             this.visible = false;
             this._level.fx.breakGround(this.cx, this.cy, 1, 1);
@@ -86,7 +86,7 @@ class TriggeredPF extends en.LevelTrap {
 
     public function closeGfx(): Void {
         if (this._level.map.biome.id != Data.BiomeKind.Throne && this._level.map.biome.id != Data.BiomeKind.Giant) {
-            this.spr.get_anim().play(this.tUp, null, null).onEnd(function() {
+            this.spr.anim.play(this.tUp, null, null).onEnd(function() {
                 this.spr.set(null, this.tIdle);
             });
         } else {

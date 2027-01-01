@@ -76,7 +76,7 @@ class Torch extends en.Bullet {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.sec != null) {
-            this.sec.set_visible(this.fireActive && !this.isOutOfGame && this.visible);
+            this.sec.visible = this.fireActive && !this.isOutOfGame && this.visible;
         }
     }
 
@@ -354,7 +354,7 @@ var flag3: Bool;
         var sec4: HSprite = this.sec;
         sec4.scaleX = this.spr.scaleX;
         this.sec.alpha = this.sprAlpha * 0.4;
-        this.sec.set_visible(this.fireActive);
+        this.sec.visible = this.fireActive;
     }
 
     public override function fixedUpdate(): Void {

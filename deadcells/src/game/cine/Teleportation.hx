@@ -19,7 +19,7 @@ class Teleportation extends GameCinematic {
         HUD.ME.fullscreenMap(false, false);
         var df: Int = 66;
         var ds: Float = df / 60.0;
-        hero.spr.get_anim().play("teleport", null, null);
+        hero.spr.anim.play("teleport", null, null);
         hero.setAffectS(4, ds + 0.9);
         hero.disableRepellingForS(ds + 1.2, true);
         hero.lockControlsS(2.5);
@@ -30,7 +30,7 @@ class Teleportation extends GameCinematic {
         pr.Game.ME.curLevel.fx.teleporterStart(from, 16022016, 53492);
         var curLevelViewport2: Viewport = pr.Game.ME.curLevel.viewport;
         if (ds == 0.0) {
-            curLevelViewport2.set_zoom(1.1);
+            curLevelViewport2.zoom = 1.1;
             curLevelViewport2.updateSizes();
         } else {
             curLevelViewport2.tw.createS(curLevelViewport2.zoom, 1.1, ds).update(curLevelViewport2.updateSizes);

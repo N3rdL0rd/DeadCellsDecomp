@@ -27,7 +27,7 @@ class Ossuary extends BiomeDisp {
     public function new(p: pr.Level, map: LevelMap) {
         super(p, map, null);
         var tex: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        tex.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        tex.wrap = h3d.mat.Data.Wrap.Repeat;
         this.glowShader = new GlowKey([{ inner: 16744576, outer: 16711680, animationTextureMask: tex }]);
         this.groupBackProps.addShader(this.glowShader);
         this.groupMainProps.addShader(this.glowShader);

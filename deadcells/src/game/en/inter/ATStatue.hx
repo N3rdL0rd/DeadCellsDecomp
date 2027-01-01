@@ -158,7 +158,7 @@ class ATStatue extends Entity {
                 spr3.setEmptyTexture();
             }
         }
-        this.spr.get_anim().stopWithoutStateAnims(null, null);
+        this.spr.anim.stopWithoutStateAnims(null, null);
         (cast this.spr.addShader(new Stone(this.cont, this.brig)) : Stone);
         this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_BACK);
         if (this.lMob.kind == "Shielder") {

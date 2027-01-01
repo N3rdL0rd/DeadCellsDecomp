@@ -334,7 +334,7 @@ class ErrorHandler {
         } catch (var2:Dynamic) {
         }
         try {
-            obj.system = { name: Sys.systemName(), locale: hxd.System.get_lang(), date: { timestamp: Date.now().getTime(), locale: DateTools.format(Date.now(), "%Y-%m-%dT%H:%M:%S") }, programStart: { timestamp: tool.ErrorHandler.start.getTime(), locale: DateTools.format(tool.ErrorHandler.start, "%Y-%m-%dT%H:%M:%S") } };
+            obj.system = { name: Sys.systemName(), locale: hxd.System.lang, date: { timestamp: Date.now().getTime(), locale: DateTools.format(Date.now(), "%Y-%m-%dT%H:%M:%S") }, programStart: { timestamp: tool.ErrorHandler.start.getTime(), locale: DateTools.format(tool.ErrorHandler.start, "%Y-%m-%dT%H:%M:%S") } };
             var parameter: Dynamic = sdl.GL.getParameter(7938);
             var vendor: Dynamic = sdl.GL.getParameter(7936);
             var renderer: Dynamic = sdl.GL.getParameter(7937);
@@ -346,7 +346,7 @@ class ErrorHandler {
                 if (controllerGc.device == null) {
                     deviceName = null;
                 } else {
-                    deviceName = controllerGc.device.get_name();
+                    deviceName = controllerGc.device.name;
                 }
                 (obj : Dynamic).system.gameController = { name: deviceName };
             }

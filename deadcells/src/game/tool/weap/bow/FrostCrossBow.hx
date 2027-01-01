@@ -20,7 +20,7 @@ class FrostCrossBow extends tool.weap.BaseBow {
 
     public override function onBowCharging(r: Float): Void {
         super.onBowCharging(r);
-        this.owner._level.fx.chargeCircleToDot(super.get_shootX() + this.owner.dir * 22, this.get_shootY(), 20.0, r, 3127504, null);
+        this.owner._level.fx.chargeCircleToDot(super.get_shootX() + this.owner.dir * 22, this.shootY, 20.0, r, 3127504, null);
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
@@ -52,17 +52,17 @@ class FrostCrossBow extends tool.weap.BaseBow {
     };
         b.onBulletHit = function(e: Entity, atk: tool.atk.AttackData) {
         if (atk.isSuccess()) {
-            e.setAffectS(23, cast(this.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(39, 4, 9, null));
+            e.setAffectS(23, cast(this.curSkillInf.props.duration, Float) * e.getDiminishingFactor(39, 4, 9, null));
         }
     };
         if (!this.disableSounds) {
             super.playReleaseSfx(null, null, (null : Null<Float>), null);
         }
-        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), (this.owner.dir == 1 ? 0.0 : 3.14), 767893);
+        this.owner._level.fx.shoot(super.get_shootX(), this.shootY, (this.owner.dir == 1 ? 0.0 : 3.14), 767893);
         super.executeAffixes();
         this.affixesDone = false;
         this.owner._level.viewport.bumpDir(-this.owner.dir, 0.6);
-        FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), 33023, 48.0, 0.8, null, null);
+        FlashLight.create(this.owner._level, super.get_shootX(), this.shootY, 33023, 48.0, 0.8, null, null);
     }
 }
 
@@ -84,7 +84,7 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
 
     public override function onBowCharging(r: Float): Void {
         super.onBowCharging(r);
-        this.owner._level.fx.chargeCircleToDot(super.get_shootX() + this.owner.dir * 22, this.get_shootY(), 20.0, r, super.get_curSkillInf().fxProps.fxInnerColor, null);
+        this.owner._level.fx.chargeCircleToDot(super.get_shootX() + this.owner.dir * 22, this.shootY, 20.0, r, super.get_curSkillInf().fxProps.fxInnerColor, null);
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
@@ -253,7 +253,7 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             bSpr.setEmptyTexture();
         }
         b.shootFromWeapon(super.getMainWeapon(), (cast 0 : Float));
-        b.setPosPixel(curPx, (this.get_shootY()));
+        b.setPosPixel(curPx, (this.shootY));
         if (bulletsOut != null) {
             bulletsOut.push(b);
         }
@@ -262,13 +262,13 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         var dist: Float = (diff < 0.0 ? -diff : diff);
         dist /= 1.5;
         var startX2: Float = curPx - this.owner.dir * dist;
-        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
-        this.owner._level.fx.railgunLine(startX, this.get_shootY(), curPx, this.get_shootY(), cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), 1.0, 2.0, 0.3);
-        this.owner._level.fx.tailLineFree(startX2, this.get_shootY(), curPx, this.get_shootY(), 16777215, 1.0, 1.0, 0.5);
+        this.owner._level.fx.shoot(super.get_shootX(), this.shootY, ang, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
+        this.owner._level.fx.railgunLine(startX, this.shootY, curPx, this.shootY, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), 1.0, 2.0, 0.3);
+        this.owner._level.fx.tailLineFree(startX2, this.shootY, curPx, this.shootY, 16777215, 1.0, 1.0, 0.5);
         if (!this.disableSounds) {
             super.playReleaseSfx(null, null);
         }
         this.owner._level.viewport.bumpDir(-this.owner.dir, 0.6);
-        FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(super.get_curSkillInf().glowColor, Int), 48.0, 0.8, null, null);
+        FlashLight.create(this.owner._level, super.get_shootX(), this.shootY, cast(super.get_curSkillInf().glowColor, Int), 48.0, 0.8, null, null);
     }
 }

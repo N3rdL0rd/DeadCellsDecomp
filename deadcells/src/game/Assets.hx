@@ -369,11 +369,11 @@ class Assets {
 
     public static function getColorMap(model: String, colorMap: String): h3d.mat.Texture {
         var path: String = 'atlas/${model}_${colorMap}_s.png';
-        if (!hxd.Res.get_loader().exists(path)) {
+        if (!hxd.Res.loader.exists(path)) {
             return null;
         }
         var t: h3d.mat.Texture = hxd.Res.load(path).toTexture();
-        t.set_filter(h3d.mat.Data.Filter.Nearest);
+        t.filter = h3d.mat.Data.Filter.Nearest;
         return t;
     }
 
@@ -415,13 +415,13 @@ class Assets {
         var entryIterator: hxd.impl.ArrayIterator<hxd.fs.FileEntry> = hxd.Res.load(path).entry.iterator();
         while (entryIterator.i < entryIterator.l) {
             e = entryIterator.a[entryIterator.i++];
-            if (e.get_isDirectory()) {
-                loadSfxIn(e.get_path());
+            if (e.isDirectory) {
+                loadSfxIn(e.path);
             } else {
                 if (e.name.charCodeAt(0) == 46) {
                     continue;
                 }
-                hxd.Res.load(e.get_path()).toSound().getData();
+                hxd.Res.load(e.path).toSound().getData();
                 Boot.tryRender();
             }
         }
@@ -444,7 +444,7 @@ class Assets {
     public static function preloadShaders(): Void {
         var allowCompile: Bool = false;
         var recompileRT: Bool = false;
-        if (Std.is(hxd.Res.get_loader().fs, hxd.fmt.pak.FileSystem)) {
+        if (Std.is(hxd.Res.loader.fs, hxd.fmt.pak.FileSystem)) {
             hxsl.CacheFile.FILENAME = "shaders.cache";
             hxsl.CacheFile.USE_RESOURCE = true;
         }
@@ -685,8 +685,8 @@ class Assets {
 
     public static function makeText(str: String, col: Null<Int> = 16777215, big: Null<Bool> = false, p: h2d.Object): Text {
         var t: Text = new Text(p, big, null, (null : Null<Float>), null, null);
-        t.set_textColor(cast(col, Int));
-        t.set_text((str != null ? str : Lang.t.untranslated("")));
+        t.textColor = cast(col, Int);
+        t.text = (str != null ? str : Lang.t.untranslated(""));
         return t;
     }
 
@@ -694,14 +694,14 @@ class Assets {
         var t: Text = new Text(parent, big, true, (null : Null<Float>), null, customFont);
         t.setLangCharset(Lang.getCurrentCharset());
         if (str != null) {
-            t.set_text(str);
+            t.text = str;
         }
         return t;
     }
 
     public static function getAnimationTracks(res: hxd.res.Resource): haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>> {
-        if (Assets.animationTracks.exists(res.entry.get_path())) {
-            return Assets.animationTracks.get(res.entry.get_path());
+        if (Assets.animationTracks.exists(res.entry.path)) {
+            return Assets.animationTracks.get(res.entry.path);
         }
         var animTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>> = new haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>();
         var dat: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(res.entry.getBytes().toString())).doParse());
@@ -714,7 +714,7 @@ class Assets {
             }
             animTracks.set(anim, tmap);
         }
-        Assets.animationTracks.set(res.entry.get_path(), animTracks);
+        Assets.animationTracks.set(res.entry.path, animTracks);
         return animTracks;
     }
 
@@ -781,11 +781,11 @@ class Assets {
         var k: String = "textures/loadingScreens/" + level.id.toString() + ".png";
         var kNoBlood: String = "textures/loadingScreens/" + level.id.toString() + "_noblood.png";
         var res: h2d.Tile;
-        if ((Main.ME == null || Main.ME.options.noBlood != false) && hxd.Res.get_loader().exists(kNoBlood)) {
+        if ((Main.ME == null || Main.ME.options.noBlood != false) && hxd.Res.loader.exists(kNoBlood)) {
             res = hxd.Res.load(kNoBlood).toTile();
             return res.sub(0, 0, 640, 180);
         }
-        if (hxd.Res.get_loader().exists(k)) {
+        if (hxd.Res.loader.exists(k)) {
             res = hxd.Res.load(k).toTile();
             return res.sub(0, 0, 640, 180);
         }
@@ -810,7 +810,7 @@ class Assets {
                 if (controller2.gc.device == null) {
                     name2 = null;
                 } else {
-                    name2 = controller2.gc.device.get_name();
+                    name2 = controller2.gc.device.name;
                 }
                 isPS4 = name2.indexOf("PS4", null) >= 0;
             } else {
@@ -822,7 +822,7 @@ class Assets {
                 if (gc3.device == null) {
                     name2 = null;
                 } else {
-                    name2 = gc3.device.get_name();
+                    name2 = gc3.device.name;
                 }
                 isPS5 = name2.indexOf("PS5", null) >= 0;
             } else {
@@ -835,7 +835,7 @@ class Assets {
                 if (gc4.device == null) {
                     name2 = null;
                 } else {
-                    name2 = gc4.device.get_name();
+                    name2 = gc4.device.name;
                 }
                 isNX2 = (isNX = name2.indexOf("Nintendo Switch", null) >= 0);
             } else {
@@ -1392,7 +1392,7 @@ class Assets {
                 var value5: Float = cast(value3, Float) * red / 255.0;
                 var value6: Float = cast(value3, Float) * green / 255.0;
                 var value7: Float = cast(value3, Float) * blue / 255.0;
-                spr.set_colorMatrix(h3d.Matrix.L([cast(value4, Float) + value5, value6, value7, 0.0, value5, cast(value4, Float) + value6, value7, 0.0, value5, value6, cast(value4, Float) + value7, 0.0, 0.0, 0.0, 0.0, 1.0]));
+                spr.colorMatrix = h3d.Matrix.L([cast(value4, Float) + value5, value6, value7, 0.0, value5, cast(value4, Float) + value6, value7, 0.0, value5, value6, cast(value4, Float) + value7, 0.0, 0.0, 0.0, 0.0, 1.0]);
             case "S_ProtectorMushroom":
                 var lib73: SpriteLib = Assets.lib.get("atlas/Hardypet.atlas");
                 var hSprite77: HSprite = lib73.h_get("idle", 0.5, 0);
@@ -1428,7 +1428,7 @@ class Assets {
                 var value12: Float = cast(value10, Float) * red / 255.0;
                 var value13: Float = cast(value10, Float) * green / 255.0;
                 var value14: Float = cast(value10, Float) * blue / 255.0;
-                spr.set_colorMatrix(h3d.Matrix.L([cast(value11, Float) + value12, value13, value14, 0.0, value12, cast(value11, Float) + value13, value14, 0.0, value12, value13, cast(value11, Float) + value14, 0.0, 0.0, 0.0, 0.0, 1.0]));
+                spr.colorMatrix = h3d.Matrix.L([cast(value11, Float) + value12, value13, value14, 0.0, value12, cast(value11, Float) + value13, value14, 0.0, value12, value13, cast(value11, Float) + value14, 0.0, 0.0, 0.0, 0.0, 1.0]);
             case "Samurai":
                 var lib75: SpriteLib = Assets.lib.get("atlas/Samurai.atlas");
                 var hSprite81: HSprite = lib75.h_get("idle", 0.5, 0);
@@ -1556,19 +1556,19 @@ class Assets {
         }
         if (spr != null && spr.lib != null) {
             if (spr.lib.exists("idle")) {
-                spr.get_anim().play("idle", null, null).loop(null);
+                spr.anim.play("idle", null, null).loop(null);
             } else {
                 if (spr.lib.exists("Idle")) {
-                    spr.get_anim().play("Idle", null, null).loop(null);
+                    spr.anim.play("Idle", null, null).loop(null);
                 } else {
                     if (spr.lib.exists("fly")) {
-                        spr.get_anim().play("fly", null, null).loop(null);
+                        spr.anim.play("fly", null, null).loop(null);
                     } else {
                         if (spr.lib.exists("heroTrackerIdleA")) {
-                            spr.get_anim().play("heroTrackerIdleA", null, null).loop(null);
+                            spr.anim.play("heroTrackerIdleA", null, null).loop(null);
                         } else {
                             if (spr.lib.exists("behemothWalkIdleA")) {
-                                spr.get_anim().play("behemothWalkIdleA", null, null).loop(null);
+                                spr.anim.play("behemothWalkIdleA", null, null).loop(null);
                             }
                         }
                     }
@@ -1629,7 +1629,7 @@ class Assets {
             return false;
         }
         for (window in modeInfo) {
-            var anim: AnimManager = spr.get_anim();
+            var anim: AnimManager = spr.anim;
             var animCursor: Int;
             if (!anim.destroyed && anim.stack.length > 0 || anim.spr.frame != anim.spr.totalFrames() - 1) {
                 if (!anim.destroyed && anim.stack.length > 0) {
@@ -1642,7 +1642,7 @@ class Assets {
             }
             var flag: Bool;
             if (animCursor >= window.start) {
-                var anim2: AnimManager = spr.get_anim();
+                var anim2: AnimManager = spr.anim;
                 var animCursor2: Int;
                 if (!anim2.destroyed && anim2.stack.length > 0 || anim2.spr.frame != anim2.spr.totalFrames() - 1) {
                     if (!anim2.destroyed && anim2.stack.length > 0) {

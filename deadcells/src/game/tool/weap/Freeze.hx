@@ -52,7 +52,7 @@ class Freeze extends tool.Weapon {
             }
             d++;
         }
-        this.owner._level.fx.frostExplosion(this.get_shootX(), this.get_shootY(), this.owner.dir, d * 24, cast(super.get_curSkillInf().glowColor, Int));
+        this.owner._level.fx.frostExplosion(this.shootX, this.shootY, this.owner.dir, d * 24, cast(super.get_curSkillInf().glowColor, Int));
         var anyHit: Bool = false;
         var owner: en.Hero = this.owner;
         var e: tool.Team.TeamIterator;

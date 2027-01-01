@@ -110,7 +110,7 @@ class TickWall extends en.inter.ForceField {
             }
             var str: String = (i % 2 == 0 ? "wallAppear1" : "wallAppear2");
             arm.anim.state.setAnimationByName(0, str, false);
-            arm.anim.set_visible(true);
+            arm.anim.visible = true;
             arm.update();
         }
     }

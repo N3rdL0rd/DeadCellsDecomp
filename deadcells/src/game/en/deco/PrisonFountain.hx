@@ -61,7 +61,7 @@ class PrisonFountain extends en.Deco {
             t.dy = -Std.int(0.0 * t.height);
             t.setSize(t.width, Std.int(this.waterSurfaceY - this.getCenterY()));
             bmp = new h2d.Bitmap(t, null);
-            bmp.set_tileWrap(true);
+            bmp.tileWrap = true;
             bmp.alpha = (i == 0 ? 0.7 : 0.5);
             this._level.scroller.addChildAt(bmp, Const.DP_ROOM_MAIN);
             this.waters[i] = { bmp: bmp, spd: (this.waterSurfaceY - this.getCenterY() >= 144.0 ? 1.5 : 1.0) * (i == 0 ? 1.5 + Math.random() : 1.5 + Math.random() * 0.5), off: i * 20 + Math.random() * 5.0 * (Std.random(2) * 2 - 1) };
@@ -115,7 +115,7 @@ class PrisonFountain extends en.Deco {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         for (e in this.waters) {
-            e.bmp.set_visible(this.isOnScreen);
+            e.bmp.visible = this.isOnScreen;
         }
     }
 
@@ -135,7 +135,7 @@ class PrisonFountain extends en.Deco {
             for (e in this._level.getEntities(en.Hero)) {
                 var flag: Bool;
                 if (e.getCenterY() >= this.getCenterY() + 20.0) {
-                    var value: Float = e.get_headY() + 5.0;
+                    var value: Float = e.headY + 5.0;
                     if (this.waterSurfaceY >= value) {
                         var value2: Float = this.getFootX() - (e.getFootX() - e.dir * 3);
                         flag = (value2 < 0.0 ? -value2 : value2) <= 12.0;
@@ -146,7 +146,7 @@ class PrisonFountain extends en.Deco {
                     flag = false;
                 }
                 if (flag) {
-                    this._level.fx.waterShowered(this.getFootX(), e.get_headY() + (1.0 + Math.random() * 3.0));
+                    this._level.fx.waterShowered(this.getFootX(), e.headY + (1.0 + Math.random() * 3.0));
                 }
             }
         }

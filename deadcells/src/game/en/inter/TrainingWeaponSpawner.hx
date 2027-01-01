@@ -37,43 +37,48 @@ class TrainingWeaponSpawner extends en.Interactive {
         }
     }
 
+    public var training(get, never): tool.training.TrainingMode;
     public function get_training(): tool.training.TrainingMode {
         return this._level.game.training;
     }
 
+    public var weaponLevel(get, set): Int;
     public function get_weaponLevel(): Int {
-        return this.get_training().weaponLevel;
+        return this.training.weaponLevel;
     }
 
     public function set_weaponLevel(v: Int): Int {
-        this.get_training().weaponLevel = v;
+        this.training.weaponLevel = v;
         return v;
     }
 
+    public var weaponQuality(get, set): Int;
     public function get_weaponQuality(): Int {
-        return this.get_training().weaponQuality;
+        return this.training.weaponQuality;
     }
 
     public function set_weaponQuality(v: Int): Int {
-        this.get_training().weaponQuality = v;
+        this.training.weaponQuality = v;
         return v;
     }
 
+    public var weaponColorless(get, set): Bool;
     public function get_weaponColorless(): Bool {
-        return this.get_training().weaponColorless;
+        return this.training.weaponColorless;
     }
 
     public function set_weaponColorless(v: Bool): Bool {
-        this.get_training().weaponColorless = v;
+        this.training.weaponColorless = v;
         return v;
     }
 
+    public var weaponLegendary(get, set): Bool;
     public function get_weaponLegendary(): Bool {
-        return this.get_training().weaponLegendary;
+        return this.training.weaponLegendary;
     }
 
     public function set_weaponLegendary(v: Bool): Bool {
-        this.get_training().weaponLegendary = v;
+        this.training.weaponLegendary = v;
         return v;
     }
 
@@ -120,7 +125,7 @@ class TrainingWeaponSpawner extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var itemSelectorUI: FreeWeaponSelector = new FreeWeaponSelector(this.spawnItem, this.tier, this.get_weaponLevel() + 1, this.get_weaponQuality(), this.get_weaponColorless(), this.get_weaponLegendary(), this);
+        var itemSelectorUI: FreeWeaponSelector = new FreeWeaponSelector(this.spawnItem, this.tier, this.weaponLevel + 1, this.weaponQuality, this.weaponColorless, this.weaponLegendary, this);
     }
 
     public function flush(): Void {
@@ -134,18 +139,18 @@ class TrainingWeaponSpawner extends en.Interactive {
         this.rseed = new Rand(this.baseSeed + random);
         var inventItem: tool.InventItem = tool.InventItem.fromItem(item, null);
         if (inventItem != null) {
-            if (this.get_weaponLegendary()) {
-                en.inter.TrainingWeaponSpawner.lootGen.finalizeLegendaryItem(inventItem, this.get_weaponLevel(), true, null, null);
+            if (this.weaponLegendary) {
+                en.inter.TrainingWeaponSpawner.lootGen.finalizeLegendaryItem(inventItem, this.weaponLevel, true, null, null);
             } else {
-                en.inter.TrainingWeaponSpawner.lootGen.finalizeItem(inventItem, this.get_weaponLevel(), true, null, null);
+                en.inter.TrainingWeaponSpawner.lootGen.finalizeItem(inventItem, this.weaponLevel, true, null, null);
             }
             var i: Int = 0;
-            var weaponQuality: Int = this.get_weaponQuality();
+            var weaponQuality: Int = this.weaponQuality;
             while (i < weaponQuality) {
                 i++;
                 inventItem.addAffix("QualityUp");
             }
-            if (this.get_weaponColorless() && !this.get_weaponLegendary()) {
+            if (this.weaponColorless && !this.weaponLegendary) {
                 inventItem.addAffix("Colorless");
             }
             var spawnCy: Int = this.cy - this.spawnHeight;

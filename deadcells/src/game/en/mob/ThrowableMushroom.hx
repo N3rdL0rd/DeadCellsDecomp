@@ -87,13 +87,13 @@ class ThrowableMushroom extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/Hardy.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Hardy0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (!this.isOnGround()) {
             return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, function(): Bool {
         var frames: Float;
         var flag3: Bool;
         if (this.cd.has("drifting")) {
@@ -108,29 +108,29 @@ class ThrowableMushroom extends en.Mob {
         }
         return true;
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("charge", 5, 1.5, () -> this.cd.has("charging"));
+        this.spr.anim.registerStateAnim("charge", 5, 1.5, () -> this.cd.has("charging"));
         if (!this.fromBoss) {
-            this.spr.get_anim().registerStateAnim("shield2", 3, null, () -> this.cd.has("hiding"));
+            this.spr.anim.registerStateAnim("shield2", 3, null, () -> this.cd.has("hiding"));
         }
-        this.spr.get_anim().registerStateAnim("run", 2, 1.1, () -> this.isWalking() && this.laurelCalling != null);
-        this.spr.get_anim().registerStateAnim("walk", 1, 1.1, function(): Bool {
+        this.spr.anim.registerStateAnim("run", 2, 1.1, () -> this.isWalking() && this.laurelCalling != null);
+        this.spr.anim.registerStateAnim("walk", 1, 1.1, function(): Bool {
         if (this.isWalking()) {
             return !this.cd.has("hiding");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "jumpLoad", "idleJumpLoad", cast 1, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "jumpLoad", "idleJumpLoad", cast 1, null, null);
         if (!this.fromBoss) {
-            this.spr.get_anim().registerTransition("shield2", "idle", "shield3", null, null, null);
+            this.spr.anim.registerTransition("shield2", "idle", "shield3", null, null, null);
         }
     }
 
@@ -147,7 +147,7 @@ class ThrowableMushroom extends en.Mob {
     };
         this.hidingSkill.dynOnChargeStart = function() {
         this._level.fx.wakeUp(this, 12303359);
-        this.spr.get_anim().play(this.hidingSkillInf.chargeAnim, null, null).setSpeed(cast(this.hidingSkillInf.chargeAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(this.hidingSkillInf.chargeAnim, null, null).setSpeed(cast(this.hidingSkillInf.chargeAnimSpd, Float)).stopOnLastFrame();
         this.hidingSkill.playChargeSfx(null, null);
     };
         this.hidingSkill.dynOnChargeComplete = function() {
@@ -159,7 +159,7 @@ class ThrowableMushroom extends en.Mob {
         this.chargingSkill.addFrontRect(this.chargingSkillInf.radius, 4.0, null, null, null);
         this.chargingSkill.lockControlsAfterUseS = 0.0;
         this.chargingSkill.canUse = function(): Bool {
-        if (this.laurelCalling == null && !this.launching && !this.cd.has("charging") && !this.cd.has("hiding") && this.get_pf() != null) {
+        if (this.laurelCalling == null && !this.launching && !this.cd.has("charging") && !this.cd.has("hiding") && this.pf != null) {
             return this.isOnSamePf(this.aTarget);
         }
         return false;
@@ -169,7 +169,7 @@ class ThrowableMushroom extends en.Mob {
         var left: Int;
         var arg0Cd: tool.Cooldown = this.cd;
         arg0Cd.unset("chargeAsap");
-        this.spr.get_anim().play(this.chargingSkillInf.chargeAnim, null, null).setSpeed(cast(this.chargingSkillInf.chargeAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(this.chargingSkillInf.chargeAnim, null, null).setSpeed(cast(this.chargingSkillInf.chargeAnimSpd, Float)).stopOnLastFrame();
         if (this.aTarget == null) {
             dir = this.dir;
         } else {
@@ -177,14 +177,14 @@ class ThrowableMushroom extends en.Mob {
         }
         this.chargingDir = dir;
         this.dir = this.chargingDir;
-        var pf: Platform = this.get_pf();
+        var pf: Platform = this.pf;
         if (this.dir == -1) {
             left = pf.left;
         } else {
             left = pf.left + pf.wid - 1;
         }
         this.chargingCX = left;
-        this.chargingCY = this.get_pf().walkY;
+        this.chargingCY = this.pf.walkY;
         this.chargingSkill.playChargeSfx(null, null);
         this._level.fx.wakeUp(this);
     };
@@ -192,7 +192,7 @@ class ThrowableMushroom extends en.Mob {
         var arg0Cd: tool.Cooldown = this.cd;
         arg0Cd.setF("charging", 99999.0 * this.cd.baseFps, false);
         this._level.fx.landDirt(this.getFootX(), this.getFootY());
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         this.chargingSkill.playReleaseSfx(1.0, () -> this.cd.has("charging"), true, 0.1, null);
         this.chargingSkill.startCooldown(null);
     };
@@ -206,7 +206,7 @@ class ThrowableMushroom extends en.Mob {
         } else {
             flag = true;
         }
-        if (flag || this.laurelCalling.get_pf() != this.get_pf()) {
+        if (flag || this.laurelCalling.pf != this.pf) {
             this.gotoLaurelSkill.interrupt();
         }
         this.lookAt(this.laurelCalling);
@@ -219,7 +219,7 @@ class ThrowableMushroom extends en.Mob {
         } else {
             flag2 = true;
         }
-        if (!flag2 && this.laurelCalling.get_pf() == this.get_pf()) {
+        if (!flag2 && this.laurelCalling.pf == this.pf) {
             this.gotoLaurelSkill.playReleaseSfx(null, null);
             this.move.goto(this.laurelCalling.cx, this.laurelCalling.cy);
             return;
@@ -335,7 +335,7 @@ class ThrowableMushroom extends en.Mob {
         if (aTarget == null) {
             return false;
         }
-        if (aTarget.get_pf() == super.get_pf()) {
+        if (aTarget.pf == super.get_pf()) {
             return true;
         }
         var xmin: Int;
@@ -412,7 +412,7 @@ class ThrowableMushroom extends en.Mob {
         }
         if (this.laurelCalling != null) {
             var laurelCalling: en.mob.Pitcher = this.laurelCalling;
-            if (laurelCalling.life > 0 && !laurelCalling.destroyed && this.laurelCalling.tHardy == this && this.laurelCalling.get_pf() == super.get_pf() && this.move.goto(this.laurelCalling.cx, this.laurelCalling.cy)) {
+            if (laurelCalling.life > 0 && !laurelCalling.destroyed && this.laurelCalling.tHardy == this && this.laurelCalling.pf == super.get_pf() && this.move.goto(this.laurelCalling.cx, this.laurelCalling.cy)) {
                 return;
             }
             this.laurelCalling = null;
@@ -518,7 +518,7 @@ class ThrowableMushroom extends en.Mob {
 
     public function startHiding(): Void {
         this.cd.setF("hiding", 99999.0 * this.cd.baseFps, false);
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         this.setAffectS(96, 99999.0, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), null);
         this.setAffectS(97, 99999.0, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), null);
         this.bumpResistance = 99999.0;
@@ -787,7 +787,7 @@ class ThrowableMushroom extends en.Mob {
         if (this.launching) {
             return;
         }
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
         if (group == "charge" && !this.cd.hasSetF("chargeFx", 0.1 * this.cd.baseFps, false)) {
             this._level.fx.driftDirtAndSmoke(this.getFootX(), this.getFootY(), -this.dir);

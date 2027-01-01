@@ -31,7 +31,7 @@ class ThrowingAxeEntity extends Entity {
         this.infos = (this.weapon.item.getItemData());
         this.radius = 0.5 * cast(this.infos.props.range, Float) * 24.0;
         this.hei = cast(this.infos.props.range, Float) * 24.0;
-        super.setPosPixel(w.get_shootX(), w.get_shootY());
+        super.setPosPixel(w.shootX, w.shootY);
         this.lastCx = this.originCx = this.cx;
         this.lastCy = this.originCy = this.cy;
         this.updateStatus();

@@ -50,7 +50,7 @@ class HiddenBlock extends en.Interactive {
         super.init();
         this.dmgSounds = [hxd.Res.sfx.env.rock_impact1, hxd.Res.sfx.env.rock_impact2];
         this.dieSounds = [hxd.Res.sfx.env.rock_impact3];
-        this.foodKind = Main.ME.options.get_foodKindEnum();
+        this.foodKind = Main.ME.options.foodKindEnum;
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
@@ -357,7 +357,7 @@ class HiddenBlock extends en.Interactive {
         spr2.scaleX *= -1.0;
         var spr3: HSprite = this.spr;
         spr3.y -= 12.0;
-        this.rune.set_visible(this.item != null);
+        this.rune.visible = this.item != null;
         var rune: HSprite = this.rune;
         rune.x = this.spr.x;
         rune.y = this.spr.y;
@@ -512,7 +512,7 @@ class HiddenBlock extends en.Interactive {
 
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
-        this.rune.set_visible(this.isOnScreen);
+        this.rune.visible = this.isOnScreen;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

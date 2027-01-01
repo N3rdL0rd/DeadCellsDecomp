@@ -50,7 +50,7 @@ class VineLadder extends en.Interactive {
         super.onOutOfGameChange();
         if (this.parts != null) {
             for (s in this.parts) {
-                s.set_visible(!this.isOutOfGame && this.visible);
+                s.visible = !this.isOutOfGame && this.visible;
             }
         }
     }

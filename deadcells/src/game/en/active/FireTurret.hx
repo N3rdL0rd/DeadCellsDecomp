@@ -131,13 +131,13 @@ class FireTurret extends en.active.Turret {
         }
         if (this.cd.has("firing") && !this.cd.hasSetS("firingFx", 0.03, false)) {
             var fx2: Fx = this._level.fx;
-            var shootX: Float = this.get_shootX();
-            var shootY2: Float = this.get_shootY();
+            var shootX: Float = this.shootX;
+            var shootY2: Float = this.shootY;
             var diff: Float = this.leftMax - this.cx;
             fx2.fireThrow(shootX, shootY2, -1, (diff < 0.0 ? -diff : diff) * 24.0, this);
             var fx3: Fx = this._level.fx;
-            var shootX2: Float = this.get_shootX();
-            var shootY: Float = this.get_shootY();
+            var shootX2: Float = this.shootX;
+            var shootY: Float = this.shootY;
             var diff2: Float = this.rightMax - this.cx;
             fx3.fireThrow(shootX2, shootY, 1, (diff2 < 0.0 ? -diff2 : diff2) * 24.0, this);
         }

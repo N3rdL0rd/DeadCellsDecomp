@@ -87,6 +87,7 @@ class MapGenerator {
         }
     }
 
+    public var levelLeftToRight(get, never): Bool;
     public function get_levelLeftToRight(): Bool {
         var n: Null<Int> = 0;
         var hasFlag: Bool = n != null ? this.ldat.flagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? this.ldat.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.ldat.flagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.ldat.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
@@ -419,7 +420,7 @@ class MapGenerator {
             case VerticalOnly:
                 return parentLink.vert;
             case HorizontalLevelDirOnly:
-                return !parentLink.vert && parentLink.doorX > 0 == this.get_levelLeftToRight();
+                return !parentLink.vert && parentLink.doorX > 0 == this.levelLeftToRight;
             case RightOnly:
                 return parentLink.dir == LinkDirection.Right;
             case LeftOnly:

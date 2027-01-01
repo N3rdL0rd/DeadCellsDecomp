@@ -39,6 +39,7 @@ class Blowgunner extends en.Mob {
         tool.EntityHelper.EntityInit.spawn(e);
     }
 
+    public var blowgunTracks(get, never): Array<Int>;
     public function get_blowgunTracks(): Array<Int> {
         if (this.animationTracks != null) {
             return (this.animationTracks.get("atk") : haxe.ds.StringMap<Dynamic>).get("boneGun");
@@ -50,7 +51,7 @@ class Blowgunner extends en.Mob {
         if (this.shootAng != null && this.animationTracks != null) {
             var px: Float = this.spr.x - this.spr.frameData.realWid * this.spr.pivot.centerFactorX * this.dir;
             var frame: Int = this.spr.frame;
-            return px + (this.get_blowgunTracks() : tool.AnimationTrack.AnimationTrack).x(frame) * this.dir;
+            return px + (this.blowgunTracks : tool.AnimationTrack.AnimationTrack).x(frame) * this.dir;
         }
         return this.getFootX() + 24 * this.dir * (this.shootOffsetX + this.shootOffsetDist);
     }
@@ -59,7 +60,7 @@ class Blowgunner extends en.Mob {
         if (this.shootAng != null && this.animationTracks != null) {
             var py: Float = this.spr.y - this.spr.frameData.realHei * this.spr.pivot.centerFactorY;
             var frame: Int = this.spr.frame;
-            return py + (this.get_blowgunTracks() : tool.AnimationTrack.AnimationTrack).y(frame);
+            return py + (this.blowgunTracks : tool.AnimationTrack.AnimationTrack).y(frame);
         }
         return this.getFootY() + 24.0 * this.shootOffsetY;
     }
@@ -70,15 +71,15 @@ class Blowgunner extends en.Mob {
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Blowgunner0_n));
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.Blowgunner_tracks);
         super.setGlowColor(16744448, 16711680, null, null);
-        this.spr.get_anim().registerStateAnim("jump", 20, null, function(): Bool {
+        this.spr.anim.registerStateAnim("jump", 20, null, function(): Bool {
             if (this.cd.has("teleJumping")) {
                 var frames: Float = this.cd.getF("teleJumping");
                 return frames / this.cd.baseFps >= 0.1;
             }
             return false;
         });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
             var flag: Bool = this.isOnGround();
             var flag2: Bool;
             if (!flag) {
@@ -88,25 +89,25 @@ class Blowgunner extends en.Mob {
             }
             return !flag2;
         });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
             if (this.isOnGround()) {
                 return this.cd.has("land");
             }
             return false;
         });
-        this.spr.get_anim().registerStateAnim("walk", 2, cast 3, () -> this.isWalking() && this.aTarget != null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, () -> this.isWalking() && this.aTarget == null);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "jump", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 2, cast 3, () -> this.isWalking() && this.aTarget != null);
+        this.spr.anim.registerStateAnim("walk", 1, null, () -> this.isWalking() && this.aTarget == null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "jump", "stunIdle", null, null, null);
     }
 
     public function getJumpingSpot(): GridPoint {
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.cx, this.cy, Std.int(cast(this.teleJumpInf.props.distance, Float))) : Array<h2d.col.IPoint>));
         dh.keepOnly(function(element1) {
             var levelMap: LevelMap = this.getLevelMap();
-            var noColl: Bool = levelMap.platformGrid[element1.x + (element1.y + 1) * levelMap.wid] != this.get_pf()
+            var noColl: Bool = levelMap.platformGrid[element1.x + (element1.y + 1) * levelMap.wid] != this.pf
                 && !(this.getLevelMap().hasColl(element1.x, (element1.y - 1)));
             var noColl2: Bool = noColl && !(this.getLevelMap().hasColl(element1.x, element1.y));
             var hasColl: Bool;
@@ -119,7 +120,7 @@ class Blowgunner extends en.Mob {
         if (this.aTarget != null) {
             dh.score(function(element3) {
                 var levelMap7: LevelMap = this.getLevelMap();
-                return levelMap7.platformGrid[element3.x + (element3.y + 1) * levelMap7.wid] != this.aTarget.get_pf() ? 20.0 : 0.0;
+                return levelMap7.platformGrid[element3.x + (element3.y + 1) * levelMap7.wid] != this.aTarget.pf ? 20.0 : 0.0;
             });
             dh.score(function(element4) {
                 var aTarget2: Entity = this.aTarget;
@@ -168,7 +169,7 @@ class Blowgunner extends en.Mob {
             } else {
                 var mobs: Array<en.Mob> = ([] : Array<en.Mob>);
                 for (item2 in this._level.getEntities(en.Mob)) {
-                    if (item2.get_pf() == platformGrid) {
+                    if (item2.pf == platformGrid) {
                         mobs.push(item2);
                     }
                 }
@@ -208,12 +209,12 @@ class Blowgunner extends en.Mob {
 
     public function setAtkLoadAngle(ang: Float): Void {
         var ratio: Float = this.getAnimRatioFromAng(ang);
-        this.spr.get_anim().play("atkLoad", null, null).setSpeed(0.0).setPlayRatio(ratio);
+        this.spr.anim.play("atkLoad", null, null).setSpeed(0.0).setPlayRatio(ratio);
     }
 
     public function setAtkAngle(ang: Float): Void {
         var ratio: Float = this.getAnimRatioFromAng(ang);
-        this.spr.get_anim().play("atk", null, null).setSpeed(0.0).setPlayRatio(ratio);
+        this.spr.anim.play("atk", null, null).setSpeed(0.0).setPlayRatio(ratio);
     }
 
     public override function initSkills(): Void {
@@ -279,7 +280,7 @@ class Blowgunner extends en.Mob {
                 this.shoot.interrupt();
             }
             this.shootAng = ang;
-            this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).onEnd(() -> this.setAtkLoadAngle(lastAngle));
+            this.spr.anim.play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).onEnd(() -> this.setAtkLoadAngle(lastAngle));
             this.shoot.playChargeSfx(null, null);
             announced = false;
         };
@@ -387,8 +388,8 @@ class Blowgunner extends en.Mob {
             this.shootAng = (ang != null ? ang : this.shootAng);
             this.setAtkLoadAngle(cast(this.shootAng, Float));
             var fx2: Fx = this._level.fx;
-            var shootX: Float = this.get_shootX();
-            var shootY: Float = this.get_shootY();
+            var shootX: Float = this.shootX;
+            var shootY: Float = this.shootY;
             var shootAng: Null<Float> = this.shootAng;
             var aTarget6: Entity = this.aTarget;
             var dist: Float;
@@ -431,8 +432,8 @@ class Blowgunner extends en.Mob {
             bSpr3.scaleX = 1.0;
             bSpr3.scaleY = 1.0;
             b.ignoreOneWays = true;
-            this._level.fx.shoot(this.get_shootX(), this.get_shootY(), cast(this.shootAng, Float), color);
-            this.spr.get_anim().stopWithStateAnims();
+            this._level.fx.shoot(this.shootX, this.shootY, cast(this.shootAng, Float), color);
+            this.spr.anim.stopWithStateAnims();
             return;
         };
         this.shoot.canUseOn = function(e: Entity): Bool {
@@ -722,7 +723,7 @@ class Blowgunner extends en.Mob {
             return (cast 11 : Float) * (flag && Math.abs(this.aTarget.cy - this.cy) <= 2.0 ? 0.5 : 0.33) < dist ? 5.0 : 0.0;
         });
         dh.score(function(element4) {
-            var pf: Platform = this.get_pf();
+            var pf: Platform = this.pf;
             var cx2: Int = element4.cx;
             var diff: Int = cx2 - pf.left;
             var n2: Int = pf.left + pf.wid - 1 - cx2;

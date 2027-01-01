@@ -154,7 +154,7 @@ class ShopMimic extends en.Mob {
         }
         var lib: SpriteLib = Assets.lib.get("atlas/ShopMimic.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.ShopMimic0_n));
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
         var skin: String;
         var enumIndex: Int = Type.enumIndex(this.merchantType);
         skin = switch (enumIndex) {
@@ -168,10 +168,10 @@ class ShopMimic extends en.Mob {
     }
 
     public function initStateAnims(): Void {
-    this.spr.get_anim().registerStateAnim("jump", 23, 2.25 * cast(this.walkBounceInf.props.speed, Float), function(): Bool {
+    this.spr.anim.registerStateAnim("jump", 23, 2.25 * cast(this.walkBounceInf.props.speed, Float), function(): Bool {
         var ratio: Float;
-        if (this.get_mvBounce() != null && this.get_mvBounce().curJump != null) {
-            var mvBounce: tool.mv.MobWalkBounce = this.get_mvBounce();
+        if (this.mvBounce != null && this.mvBounce.curJump != null) {
+            var mvBounce: tool.mv.MobWalkBounce = this.mvBounce;
             if (mvBounce.curJump != null) {
                 ratio = mvBounce.curJump.ratio;
             } else {
@@ -182,7 +182,7 @@ class ShopMimic extends en.Mob {
         }
         return ratio < 0.8;
     }, false, null);
-    this.spr.get_anim().registerStateAnim("fall", 22, null, function(): Bool {
+    this.spr.anim.registerStateAnim("fall", 22, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
@@ -234,7 +234,7 @@ class ShopMimic extends en.Mob {
         }
         return !flag2;
     });
-    this.spr.get_anim().registerStateAnimWithDuration("loadJump", 21, cast(this.walkBounceInf.props.delay, Float), function(): Bool {
+    this.spr.anim.registerStateAnimWithDuration("loadJump", 21, cast(this.walkBounceInf.props.delay, Float), function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
@@ -283,8 +283,8 @@ class ShopMimic extends en.Mob {
         }
         return false;
     }, false, null);
-    this.spr.get_anim().registerStateAnim("stun", 20, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-    this.spr.get_anim().registerStateAnim("land", 19, null, function(): Bool {
+    this.spr.anim.registerStateAnim("stun", 20, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+    this.spr.anim.registerStateAnim("land", 19, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
@@ -333,8 +333,8 @@ class ShopMimic extends en.Mob {
         }
         return false;
     });
-    this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-    this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+    this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+    this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
 }
 
     public override function initSkills(): Void {
@@ -347,7 +347,7 @@ class ShopMimic extends en.Mob {
         }
         this.melee.dynOnChargeStart = function() {
             var currentGroup: LibGroup;
-            var play: AnimManager = this.spr.get_anim().play(this.meleeInf.chargeAnim, null, null);
+            var play: AnimManager = this.spr.anim.play(this.meleeInf.chargeAnim, null, null);
             var meleeInfCharge: Float = this.meleeInf.charge;
             if (!play.destroyed && play.stack.length > 0) {
                 var sprLib: SpriteLib = play.spr.lib;
@@ -364,7 +364,7 @@ class ShopMimic extends en.Mob {
         this.melee.dynOnAttackAnim = function() {
             var currentGroup2: LibGroup;
             this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.meleeInf.fxId, this.getFootX(), this.getFootY(), this.dir, 90, 1.0, this.melee.getCastSpeed());
-            var play: AnimManager = this.spr.get_anim().play(this.meleeInf.execAnim, null, null);
+            var play: AnimManager = this.spr.anim.play(this.meleeInf.execAnim, null, null);
             var meleeInfLockAiAfter: Float = this.meleeInf.lockAiAfter;
             if (!play.destroyed && play.stack.length > 0) {
                 var sprLib: SpriteLib = play.spr.lib;
@@ -601,7 +601,7 @@ class ShopMimic extends en.Mob {
         }
         this.midRange.dynOnChargeStart = function() {
             var currentGroup: LibGroup;
-            var play: AnimManager = this.spr.get_anim().play(this.midRangeInf.chargeAnim, null, null);
+            var play: AnimManager = this.spr.anim.play(this.midRangeInf.chargeAnim, null, null);
             var midRangeInfCharge: Float = this.midRangeInf.charge;
             if (!play.destroyed && play.stack.length > 0) {
                 var sprLib: SpriteLib = play.spr.lib;
@@ -617,7 +617,7 @@ class ShopMimic extends en.Mob {
         };
         this.midRange.dynOnAttackAnim = function() {
             this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.midRangeInf.fxId, this.getFootX(), this.getFootY(), this.dir, 90, 1.0, this.midRange.getCastSpeed());
-            this.spr.get_anim().play(this.midRangeInf.execAnim, null, null);
+            this.spr.anim.play(this.midRangeInf.execAnim, null, null);
             this.midRange.playReleaseSfx(null, null);
         };
         this.midRange.dynOnExecute = function(r: Float) {
@@ -846,12 +846,12 @@ class ShopMimic extends en.Mob {
             this.rangedArea.setRelativePos(this, this.rangedArea.widPx * 0.5, 12.0);
         }
         this.ranged.dynOnChargeStart = function() {
-            this.spr.get_anim().play(this.rangedInf.chargeAnim, null, null).play("loadChainsH", 99999, true);
+            this.spr.anim.play(this.rangedInf.chargeAnim, null, null).play("loadChainsH", 99999, true);
             this.ranged.playChargeSfx(null, null);
         };
         this.ranged.dynOnAttackAnim = function() {
             this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.rangedInf.fxId, this.getFootX() + 120 * this.dir, this.getFootY(), this.dir, 90, 1.0, this.ranged.getCastSpeed());
-            this.spr.get_anim().play(this.rangedInf.execAnim, null, null);
+            this.spr.anim.play(this.rangedInf.execAnim, null, null);
             this.ranged.playReleaseSfx(null, null);
         };
         this.ranged.dynOnExecute = function(r: Float) {
@@ -1085,7 +1085,7 @@ class ShopMimic extends en.Mob {
         this.hook.hitFrame = this.hookInf.hitFrame;
         this.hook.useSoundsFromMob(this.hookInf);
         this.hook.dynOnChargeStart = () -> {
-            this.spr.get_anim().play(this.hookInf.chargeAnim, null, null).play("loadChainsH", 99999, true);
+            this.spr.anim.play(this.hookInf.chargeAnim, null, null).play("loadChainsH", 99999, true);
             this.hook.playChargeSfx(null, null);
             this.lookAt(this.nemesisTarget);
             this.fxHook = this._level.fx.playTimeKeeperAttack(this, "fxThrowLoadKingsBlade", 99999, 16773535, 16530435);
@@ -1117,7 +1117,7 @@ class ShopMimic extends en.Mob {
                 arg0FxHook.parent.removeChild(arg0FxHook);
             }
             this.fxHook = null;
-            var play: AnimManager = this.spr.get_anim().play(this.hookInf.execAnim, null, null);
+            var play: AnimManager = this.spr.anim.play(this.hookInf.execAnim, null, null);
             var hookInfCharge: Float = this.hookInf.charge;
             if (!play.destroyed && play.stack.length > 0) {
                 var sprLib: SpriteLib = play.spr.lib;
@@ -1172,7 +1172,7 @@ class ShopMimic extends en.Mob {
         this.hookObj.onRetractComplete = function(hooked: Bool) {
             this.unlockAi();
             this.lockAiS(this.hookInf.lockAiAfter);
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
             if (hooked) {
                 this.lookAt(this.aTarget);
                 (this.afterHookDeckDh.getScoredRandom(Lib.rnd) : OldSkill).prepare(null);
@@ -1223,7 +1223,7 @@ class ShopMimic extends en.Mob {
             }
             this.bAtkMelee.dynOnChargeStart = function() {
                 var currentGroup: LibGroup;
-                var play: AnimManager = this.spr.get_anim().play(this.bAtkMeleeInf.chargeAnim, null, null);
+                var play: AnimManager = this.spr.anim.play(this.bAtkMeleeInf.chargeAnim, null, null);
                 var bAtkMeleeInfCharge: Float = this.bAtkMeleeInf.charge;
                 if (!play.destroyed && play.stack.length > 0) {
                     var sprLib: SpriteLib = play.spr.lib;
@@ -1240,7 +1240,7 @@ class ShopMimic extends en.Mob {
             this.bAtkMelee.dynOnAttackAnim = function() {
                 var currentGroup2: LibGroup;
                 this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.bAtkMeleeInf.fxId, this.getFootX(), this.getFootY(), this.dir, 90, 1.0, this.bAtkMelee.getCastSpeed());
-                var play: AnimManager = this.spr.get_anim().play(this.bAtkMeleeInf.execAnim, null, null);
+                var play: AnimManager = this.spr.anim.play(this.bAtkMeleeInf.execAnim, null, null);
                 var bAtkMeleeInfLockAiAfter: Float = this.bAtkMeleeInf.lockAiAfter;
                 if (!play.destroyed && play.stack.length > 0) {
                     var sprLib: SpriteLib = play.spr.lib;
@@ -1473,7 +1473,7 @@ class ShopMimic extends en.Mob {
             var shootDir=0;
             this.bAtkRanged.dynOnChargeStart = () -> {
                 var currentGroup3: LibGroup;
-                var play: AnimManager = this.spr.get_anim().play(this.bAtkRangedInf.chargeAnim, null, null);
+                var play: AnimManager = this.spr.anim.play(this.bAtkRangedInf.chargeAnim, null, null);
                 var bAtkRangedInfCharge: Float = this.bAtkRangedInf.charge;
                 if (!play.destroyed && play.stack.length > 0) {
                     var sprLib: SpriteLib = play.spr.lib;
@@ -1519,7 +1519,7 @@ class ShopMimic extends en.Mob {
                     b.tail = en.BulletTail.Line(16711680, 1.0, null);
                     b.sprScaleX = b.sprScaleY = 1.0;
                     this._level.fx.playAnimOld("shot", b.getFootX(), b.getCenterY(), this.dir, null, null, null);
-                    this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
+                    this._level.fx.shoot(this.shootX, this.shootY, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
                     return;
                 };
                 var shootWave: (Void -> Void) = () -> {
@@ -1541,7 +1541,7 @@ class ShopMimic extends en.Mob {
                 while(i<propsPower){var i=i++;
                     this.delayer.addS(null, () -> {
                         var currentGroup: LibGroup;
-                        var play: AnimManager = this.spr.get_anim().play(this.bAtkRangedInf.execAnim, null, null);
+                        var play: AnimManager = this.spr.anim.play(this.bAtkRangedInf.execAnim, null, null);
                         if (!play.destroyed && play.stack.length > 0) {
                             var sprLib: SpriteLib = play.spr.lib;
                             var group: String = play.stack[0].group;
@@ -1566,7 +1566,7 @@ class ShopMimic extends en.Mob {
             this.bAtkShield.useMobSkillInfos(this.bAtkShieldInf, 1.0);
             this.bAtkShield.dynOnChargeStart = function() {
                 var framesToSec: Float;
-                this.spr.get_anim().play(this.bAtkShieldInf.chargeAnim, null, null).setSpeed(cast(this.bAtkShieldInf.chargeAnimSpd, Float)).play("shield", 99999, true);
+                this.spr.anim.play(this.bAtkShieldInf.chargeAnim, null, null).setSpeed(cast(this.bAtkShieldInf.chargeAnimSpd, Float)).play("shield", 99999, true);
                 this.bAtkShield.playChargeSfx(null, null);
                 Boot.ME.slowMo(0.25, 0.75, false, true);
                 this._level.fx.shieldParryStart(this, 4480637, null);
@@ -1593,7 +1593,7 @@ class ShopMimic extends en.Mob {
             };
             this.bAtkShield.dynOnExecute = function(_arg: Float) {
                 var currentGroup3: LibGroup;
-                var play: AnimManager = this.spr.get_anim().play(this.bAtkShieldInf.execAnim, null, null);
+                var play: AnimManager = this.spr.anim.play(this.bAtkShieldInf.execAnim, null, null);
                 var bAtkShieldInfLockAiAfter: Float = this.bAtkShieldInf.lockAiAfter;
                 if (!play.destroyed && play.stack.length > 0) {
                     var sprLib: SpriteLib = play.spr.lib;
@@ -1610,7 +1610,7 @@ class ShopMimic extends en.Mob {
             };
             this.bAtkShield.dynOnInterrupt = function(_arg: Float) {
                 var currentGroup3: LibGroup;
-                var play: AnimManager = this.spr.get_anim().play(this.bAtkShieldInf.execAnim, null, null);
+                var play: AnimManager = this.spr.anim.play(this.bAtkShieldInf.execAnim, null, null);
                 var bAtkShieldInfLockAiAfter: Float = this.bAtkShieldInf.lockAiAfter;
                 if (!play.destroyed && play.stack.length > 0) {
                     var sprLib: SpriteLib = play.spr.lib;
@@ -1636,7 +1636,7 @@ class ShopMimic extends en.Mob {
             this.bAtkPowerAffects = [88, 89, 90, 94];
             this.bAtkPower.dynOnChargeStart = function() {
                 this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, "fxShopmimicLoadPowerAtk", this.getFootX(), this.getFootY(), this.dir).setAnimDuration(this.bAtkPowerInf.charge / this.bAtkPower.getCastSpeed());
-                var play: AnimManager = this.spr.get_anim().play(this.bAtkPowerInf.chargeAnim, null, null);
+                var play: AnimManager = this.spr.anim.play(this.bAtkPowerInf.chargeAnim, null, null);
                 var bAtkPowerInfCharge: Float = this.bAtkPowerInf.charge;
                 if (!play.destroyed && play.stack.length > 0) {
                     var sprLib: SpriteLib = play.spr.lib;
@@ -1653,7 +1653,7 @@ class ShopMimic extends en.Mob {
             };
             this.bAtkPower.dynOnAttackAnim = function() {
                 this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxShopMimic, this.bAtkPowerInf.fxId, this.getFootX(), this.getFootY(), this.dir, 90, 1.0, this.bAtkPower.getCastSpeed());
-                this.spr.get_anim().play(this.bAtkPowerInf.execAnim, null, null);
+                this.spr.anim.play(this.bAtkPowerInf.execAnim, null, null);
                 this.bAtkPower.playReleaseSfx(null, null);
             };
             this.bAtkPower.dynOnExecute = function(r: Float) {
@@ -1881,7 +1881,7 @@ class ShopMimic extends en.Mob {
             this.bAtkFood = super.createOldMobSkill(this.bAtkFoodInf);
             this.bAtkFood.dynOnChargeStart = function() {
                 var currentGroup: LibGroup;
-                var play: AnimManager = this.spr.get_anim().play(this.bAtkFoodInf.chargeAnim, null, null);
+                var play: AnimManager = this.spr.anim.play(this.bAtkFoodInf.chargeAnim, null, null);
                 var bAtkFoodInfCharge: Float = this.bAtkFoodInf.charge;
                 if (!play.destroyed && play.stack.length > 0) {
                     var sprLib: SpriteLib = play.spr.lib;
@@ -1897,7 +1897,7 @@ class ShopMimic extends en.Mob {
             };
             this.bAtkFood.dynOnAttackAnim = function() {
                 var currentGroup: LibGroup;
-                var play: AnimManager = this.spr.get_anim().play(this.bAtkFoodInf.execAnim, null, null);
+                var play: AnimManager = this.spr.anim.play(this.bAtkFoodInf.execAnim, null, null);
                 var bAtkFoodInfLockAiAfter: Float = this.bAtkFoodInf.lockAiAfter;
                 if (!play.destroyed && play.stack.length > 0) {
                     var sprLib: SpriteLib = play.spr.lib;
@@ -2109,7 +2109,7 @@ class ShopMimic extends en.Mob {
                 flag = false;
             }
             var flag2: Bool;
-            if (!(flag && this.aTarget.get_pf() != super.get_pf())) {
+            if (!(flag && this.aTarget.pf != super.get_pf())) {
                 var aTarget3: Entity = this.aTarget;
                 var dist: Float;
                 if (aTarget3 == null) {
@@ -2227,9 +2227,9 @@ class ShopMimic extends en.Mob {
         }
         var list: Array<GridPoint>;
         var points: Array<tool.CPoint>;
-        if (flag && this.aTarget.get_pf() != null) {
+        if (flag && this.aTarget.pf != null) {
             list = ([] : Array<GridPoint>);
-            points = this.aTarget.get_pf().getPoints();
+            points = this.aTarget.pf.getPoints();
         } else {
             return null;
         }

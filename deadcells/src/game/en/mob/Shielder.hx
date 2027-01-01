@@ -33,7 +33,7 @@ class Shielder extends en.Mob {
         var activeLoop: Event = this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_shielder_loop2, this, null, null, null);
         activeLoop.holdWhile(this.isAlive, true, 0.25, function(chan: hxd.snd.Channel) {
         var target: Float = (this.shieldingSomeone ? 1.0 : 0.0);
-        chan.set_volume(chan.volume + (target - chan.volume) * 0.1);
+        chan.volume = chan.volume + (target - chan.volume) * 0.1;
     });
     }
 
@@ -42,7 +42,7 @@ class Shielder extends en.Mob {
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "shielder", 0.5, 0.95, null, true, null, null);
-        this.spr.get_anim().registerStateAnim("shielder", 0, null, null);
+        this.spr.anim.registerStateAnim("shielder", 0, null, null);
         var hSprite: HSprite = Assets.gameElements.h_get("shielderAdd", 0.5, 0.95, __dcNs, __dcNp);
         this.addHS = hSprite;
         this.addHS.blendMode = h2d.BlendMode.Add;

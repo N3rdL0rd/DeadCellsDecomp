@@ -36,7 +36,7 @@ class Worm extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/unstableWorm.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.unstableWorm_n));
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
     }
 
     public override function initSkills(): Void {
@@ -45,14 +45,14 @@ class Worm extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, null, null);
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoad", null, null).loop(null);
+        this.spr.anim.play("atkLoad", null, null).loop(null);
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
         atk.playReleaseSfx(null, null);
         this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX() + this.dir * 25, this.getCenterY(), this.dir, 0.35, atk.getCastSpeed(), null);
-        var anim: libs.heaps.slib.AnimManager = this.spr.get_anim();
+        var anim: libs.heaps.slib.AnimManager = this.spr.anim;
         anim.play("atk", null, null).loop(null);
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].playDuration = 9.0;
@@ -210,7 +210,7 @@ class Worm extends en.Mob {
 
     public override function onHorizontalStep(): Void {
         super.onHorizontalStep();
-        this.spr.get_anim().play("walk", null, null).setSpeed(2.0);
+        this.spr.anim.play("walk", null, null).setSpeed(2.0);
     }
 
     public override function postUpdate(): Void {

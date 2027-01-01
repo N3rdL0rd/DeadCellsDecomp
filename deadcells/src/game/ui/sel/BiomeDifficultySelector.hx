@@ -23,30 +23,30 @@ class BiomeDifficultySelector extends BiomeSelector {
     public override function initRightFlow(): Void {
         super.initRightFlow();
         this.depthText = Assets.makeText(Lang.t.untranslated(""), null, true, null);
-        this.depthText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        this.depthText.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.depthText.textColor = cast(Text.COLORS.get("ST"), Int);
+        this.depthText.textAlign = h2d.Text.Align.MultilineCenter;
         this.root.addChild(this.depthText);
         this.difficultyText = Assets.makeText(Lang.t.untranslated(""), null, true, null);
-        this.difficultyText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        this.difficultyText.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.difficultyText.textColor = cast(Text.COLORS.get("ST"), Int);
+        this.difficultyText.textAlign = h2d.Text.Align.MultilineCenter;
         this.root.addChild(this.difficultyText);
         this.recommendedScrollsText = Assets.makeText(Lang.t.untranslated(""), null, true, null);
-        this.recommendedScrollsText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        this.recommendedScrollsText.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.recommendedScrollsText.textColor = cast(Text.COLORS.get("ST"), Int);
+        this.recommendedScrollsText.textAlign = h2d.Text.Align.MultilineCenter;
         this.root.addChild(this.recommendedScrollsText);
         this.gearLevelText = Assets.makeText(Lang.t.untranslated(""), null, true, null);
-        this.gearLevelText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        this.gearLevelText.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.gearLevelText.textColor = cast(Text.COLORS.get("ST"), Int);
+        this.gearLevelText.textAlign = h2d.Text.Align.MultilineCenter;
         this.root.addChild(this.gearLevelText);
     }
 
     public override function updateRightFlow(): Void {
         super.updateRightFlow();
         var locked: Bool = super.isEntryLocked(super.getEntryAt(this.curX, this.curY).i);
-        this.depthText.set_text(Lang.t._("U34_MAP_DEPTH : ::v::", { v: locked ? 0 : super.get_curBiome().level.mapDepth }));
-        this.difficultyText.set_text(Lang.t._("U34_MOBS_DIFFICULTY : ::v::", { v: locked ? 0 : super.get_curBiome().mobTier }));
-        this.recommendedScrollsText.set_text(Lang.t._("U34_RECOMMENDED_SCROLLS : ::v::", { v: locked ? 0 : super.get_curBiome().scrollUps }));
-        this.gearLevelText.set_text(Lang.t._("U34_GEAR_LEVEL : ::v::", { v: locked ? 0 : super.get_curBiome().gearLevel }));
+        this.depthText.text = Lang.t._("U34_MAP_DEPTH : ::v::", { v: locked ? 0 : super.get_curBiome().level.mapDepth });
+        this.difficultyText.text = Lang.t._("U34_MOBS_DIFFICULTY : ::v::", { v: locked ? 0 : super.get_curBiome().mobTier });
+        this.recommendedScrollsText.text = Lang.t._("U34_RECOMMENDED_SCROLLS : ::v::", { v: locked ? 0 : super.get_curBiome().scrollUps });
+        this.gearLevelText.text = Lang.t._("U34_GEAR_LEVEL : ::v::", { v: locked ? 0 : super.get_curBiome().gearLevel });
         this.updateTextsPosition();
     }
 

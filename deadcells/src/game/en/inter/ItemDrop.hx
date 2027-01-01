@@ -992,7 +992,7 @@ class ItemDrop extends en.Interactive {
         }
         icon10.posChanged = true;
         @:bypassAccessor icon10.rotation = rotation3;
-        this.icon.set_visible(this.visible);
+        this.icon.visible = this.visible;
         if (this.pickLocked && this.lockIcon == null) {
             var hSprite: HSprite = Assets.gameElements.h_get("lock", 0, 0.5, 0.5);
             this.lockIcon = hSprite;
@@ -1006,7 +1006,7 @@ class ItemDrop extends en.Interactive {
             this.lockIcon = null;
         }
         if (this.lockIcon != null) {
-            this.lockIcon.set_visible(this.visible);
+            this.lockIcon.visible = this.visible;
             var lockIcon3: HSprite = this.lockIcon;
             lockIcon3.posChanged = true;
             var x: Float;
@@ -1165,7 +1165,7 @@ class ItemDrop extends en.Interactive {
 
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
-        this.icon.set_visible(!this.isOutOfGame && this.visible);
+        this.icon.visible = !this.isOutOfGame && this.visible;
     }
 
     public function spawnFx(): Void {

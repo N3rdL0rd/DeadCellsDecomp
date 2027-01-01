@@ -41,26 +41,26 @@ class EndCollectorPostSmashKS extends GameCinematic {
         this.cm.create({
             pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 1000);
             pr.Game.ME.curLevel.viewport.track(this.hero, true);
-            this.hero.spr.get_anim().playCustomSequence("kickChest", 19, 34, null);
+            this.hero.spr.anim.playCustomSequence("kickChest", 19, 34, null);
             2000;
             this.hero.say(Lang.t.get("C'est enfin terminé... Quel gâchis !", null), null, null, null);
-            this.hero.spr.get_anim().play("what", null, null);
+            this.hero.spr.anim.play("what", null, null);
             1000;
             end;
             this.hero.say(Lang.t.get("Le remède...", null), null, null, null);
             end;
             this.closeAllSays();
-            this.hero.spr.get_anim().play("lookAtHimself", null, null);
+            this.hero.spr.anim.play("lookAtHimself", null, null);
             2500;
             this.closeAllSays();
             this.hero.say(Lang.t.get("Malgrès le peu que j'en ai bu...On dirait qu'il fonctionne !", null), null, null, null);
             end;
             this.hero.say(Lang.t.get("Mon enveloppe semble enfin à nouveau lié à mon esprit...", null), null, null, null);
-            this.hero.spr.get_anim().play("determined", null, null);
+            this.hero.spr.anim.play("determined", null, null);
             1000;
             end;
             this.closeAllSays();
-            this.hero.spr.get_anim().stopWithStateAnims();
+            this.hero.spr.anim.stopWithStateAnims();
             @:step {
                 var absDiff: Float;
                 var left: Int;
@@ -69,14 +69,14 @@ class EndCollectorPostSmashKS extends GameCinematic {
                 var arg0HeroX: Float = this.hero.getFootX();
                 var arg0Hero3: en.Hero = this.hero;
                 var dirToExit: Int = this.exitDir;
-                if (arg0Hero3.get_pf() == null) {
+                if (arg0Hero3.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var arg0HeroCellX: Float = arg0Hero3.cx + arg0Hero3.xr;
                     if (dirToExit == -1) {
-                        left = arg0Hero3.get_pf().left;
+                        left = arg0Hero3.pf.left;
                     } else {
-                        pf = arg0Hero3.get_pf();
+                        pf = arg0Hero3.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = arg0HeroCellX - left;
@@ -109,7 +109,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
         if (this.endMask != null) {
             this.endMask.clear();
             this.endMask.beginFill(0, 1.0);
-            this.endMask.drawRect(0.0, 0.0, cast((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()), Int), cast((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), Int));
+            this.endMask.drawRect(0.0, 0.0, cast((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width), Int), cast((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), Int));
             this.endMask.endFill();
         }
     }
@@ -133,7 +133,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
             flag = false;
         }
         if (flag) {
-            this.hero.spr.get_anim().play("kickChest", null, null);
+            this.hero.spr.anim.play("kickChest", null, null);
             this.delayer.addS(null, function() {
         en.BodyPart.fromEntity(this.collectorCorpse, [6843289], 2.0, null, true, null, null, null, null);
         pr.Game.ME.curLevel.viewport.bumpDir(this.hero.dir, null);

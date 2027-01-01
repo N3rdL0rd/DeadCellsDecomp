@@ -45,7 +45,7 @@ class LineSelector extends Process {
         super.createControlLabel(cast ([{ acts: [14], label: Lang.t._("Valider"), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t._("Retour"), cond: () -> this.canCancel }] : Array<ExtendedControllerAction>));
         this.box = UIBox.drawBoxValidation(0.0, 0.0, false);
         this.root.addChild(this.box);
-        this.mask = new h2d.Mask(this.get_widBox(), this.get_heiBox(), this.root);
+        this.mask = new h2d.Mask(this.widBox, this.heiBox, this.root);
         this.wrapperSkin = new h2d.Object(this.mask);
         this.wrapperSkin.alpha = 0.0;
         this.createObjects();
@@ -59,20 +59,20 @@ class LineSelector extends Process {
         this.root.addChild(this.rightArrow);
         this.fbSelect = FlowBox.createBoxValidationWithBiomeParam(this.root, cast 10, cast 10);
         var _tween: Tween = this.tw.createMs(this.fbSelect.alpha, 0>1.0, 200.0);
-        this.selectText = Assets.makeText(this.get_selectTextStr(), null, true, null);
+        this.selectText = Assets.makeText(this.selectTextStr, null, true, null);
         this.fbSelect.addChild(this.selectText);
-        this.currentText = Assets.makeText(this.get_currentTextStr(), 16760576, true, null);
+        this.currentText = Assets.makeText(this.currentTextStr, 16760576, true, null);
         this.currentText.alpha = 0.0;
         this.root.addChild(this.currentText);
         this.nameText = Assets.makeText(Lang.t.untranslated(""), null, true, null);
         this.nameText.alpha = 0.0;
-        this.nameText.set_textColor(cast(Text.COLORS.get("ST"), Int));
+        this.nameText.textColor = cast(Text.COLORS.get("ST"), Int);
         this.root.addChild(this.nameText);
         this.descText = Assets.makeText(Lang.t.untranslated(""), null, null, null);
         this.descText.alpha = 0.0;
-        this.descText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        this.descText.set_maxWidth(this.get_widBox() * 0.8);
-        this.descText.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.descText.textColor = cast(Text.COLORS.get("ST"), Int);
+        this.descText.maxWidth = this.widBox * 0.8;
+        this.descText.textAlign = h2d.Text.Align.MultilineCenter;
         this.root.addChild(this.descText);
         this.controller = Boot.ME.controller.createAccess("switchBossRune", true);
         var cd2: Cooldown = this.cd;
@@ -95,14 +95,14 @@ class LineSelector extends Process {
         box6.scaleY = 0.0;
         _tween.update(() -> {
         var box2: UIBox = this.box;
-        var scaleX: Float = i * this.get_pixelScale();
+        var scaleX: Float = i * this.pixelScale;
         box2.scaleX = scaleX;
         box2.scaleY = scaleX;
         var box5: UIBox = this.box;
         var box3: UIBox = this.box;
-        var x: Float = -(box3.wid + Std.int(box3.padH * box3.get_pixelScale()) * 2 >> 1) * i;
+        var x: Float = -(box3.wid + Std.int(box3.padH * box3.pixelScale) * 2 >> 1) * i;
         var box4: UIBox = this.box;
-        var value: Float = -(box4.hei + Std.int(box4.padV * box4.get_pixelScale()) * 2 >> 1);
+        var value: Float = -(box4.hei + Std.int(box4.padV * box4.pixelScale) * 2 >> 1);
         var value2: Float = i;
         box5.x = x;
         box5.y = value * value2;
@@ -111,20 +111,24 @@ class LineSelector extends Process {
         _tween.end(this.showContent);
     }
 
+    public var widBox(get, never): Int;
     public function get_widBox(): Int {
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         return Std.int(customStageWidth * 0.4);
     }
 
+    public var heiBox(get, never): Int;
     public function get_heiBox(): Int {
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         return Std.int(customStageHeight * 0.4);
     }
 
+    public var selectTextStr(get, never): String;
     public function get_selectTextStr(): String {
         return "";
     }
 
+    public var currentTextStr(get, never): String;
     public function get_currentTextStr(): String {
         return "";
     }
@@ -166,20 +170,20 @@ class LineSelector extends Process {
     public function updateData(isCurrent: Bool, name: String, desc: String): Void {
         this.tw.createMs(this.currentText.alpha, (isCurrent ? 1.0 : 0.0), 200.0);
         this.tw.createMs(this.nameText.alpha, 0>1.0, 200.0);
-        this.nameText.set_text(name);
+        this.nameText.text = name;
         var nameText3: Text = this.nameText;
         var nameText2: Text = this.nameText;
-        var x: Float = -(Std.int(nameText2.get_textWidth() * nameText2.scaleX) >> 1);
-        var y: Float = this.box.y + Std.int(this.get_pixelScale() * 10.0);
+        var x: Float = -(Std.int(nameText2.textWidth * nameText2.scaleX) >> 1);
+        var y: Float = this.box.y + Std.int(this.pixelScale * 10.0);
         nameText3.x = x;
         nameText3.y = y;
         if (desc != null) {
             this.tw.createMs(this.descText.alpha, 0>1.0, 200.0);
-            this.descText.set_text(desc);
+            this.descText.text = desc;
             var descText2: Text = this.descText;
             var descText3: Text = this.descText;
-            var x2: Float = -Std.int(descText3.get_textWidth() * descText3.scaleX) >> 1;
-            var y2: Float = this.currentText.y + Std.int(this.get_pixelScale() * 20.0);
+            var x2: Float = -Std.int(descText3.textWidth * descText3.scaleX) >> 1;
+            var y2: Float = this.currentText.y + Std.int(this.pixelScale * 20.0);
             descText2.x = x2;
             descText2.y = y2;
         }
@@ -201,63 +205,63 @@ class LineSelector extends Process {
     public override function onResize(): Void {
         super.onResize();
         var root: h2d.Layers = this.root;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         root.x = customStageWidth >> 1;
         root.y = customStageHeight >> 1;
         var leftArrow: HSprite = this.leftArrow;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         leftArrow.scaleX = pixelScale;
         leftArrow.scaleY = pixelScale;
         var rightArrow: HSprite = this.rightArrow;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         rightArrow.scaleX = pixelScale2;
         rightArrow.scaleY = pixelScale2;
-        this.box.onResize(this.get_widBox(), this.get_heiBox());
+        this.box.onResize(this.widBox, this.heiBox);
         var box4: UIBox = this.box;
         var box2: UIBox = this.box;
-        var x: Float = -(box2.wid + Std.int(box2.padH * box2.get_pixelScale()) * 2 >> 1);
+        var x: Float = -(box2.wid + Std.int(box2.padH * box2.pixelScale) * 2 >> 1);
         var box3: UIBox = this.box;
-        var n: Int = box3.hei + Std.int(box3.padV * box3.get_pixelScale()) * 2 >> 1;
+        var n: Int = box3.hei + Std.int(box3.padV * box3.pixelScale) * 2 >> 1;
         box4.x = x;
         box4.y = -n;
         this.selectText.onResize();
         this.fbSelect.reflow();
         var fbSelect: FlowBox = this.fbSelect;
         var fbSelectBox: UIBox = this.fbSelect.box;
-        var x2: Float = -(fbSelectBox.wid + Std.int(fbSelectBox.padH * fbSelectBox.get_pixelScale()) * 2) >> 1;
+        var x2: Float = -(fbSelectBox.wid + Std.int(fbSelectBox.padH * fbSelectBox.pixelScale) * 2) >> 1;
         var boxY: Float = this.box.y;
         var fbSelectBox2: UIBox = this.fbSelect.box;
-        var y: Float = boxY - (fbSelectBox2.hei + Std.int(fbSelectBox2.padV * fbSelectBox2.get_pixelScale()) * 2) * 0.5 - Std.int(this.get_pixelScale() * 50.0);
+        var y: Float = boxY - (fbSelectBox2.hei + Std.int(fbSelectBox2.padV * fbSelectBox2.pixelScale) * 2) * 0.5 - Std.int(this.pixelScale * 50.0);
         fbSelect.x = x2;
         fbSelect.y = y;
         this.currentText.onResize();
         var currentText3: Text = this.currentText;
         var currentText2: Text = this.currentText;
-        var x3: Float = -Std.int(currentText2.get_textWidth() * currentText2.scaleX) >> 1;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var x3: Float = -Std.int(currentText2.textWidth * currentText2.scaleX) >> 1;
+        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var value: Float = customStageHeight2 * 0.1;
         var value2: Int = Std.int(value);
         currentText3.x = x3;
         currentText3.y = value2;
         var descText: Text = this.descText;
-        var layoutWidth: Float = this.get_widBox() * 0.8;
+        var layoutWidth: Float = this.widBox * 0.8;
         descText.maxWidthWanted = layoutWidth;
         descText.onResize();
         this.descText.onResize();
         this.nameText.onResize();
-        this.mask.width = this.get_widBox();
-        this.mask.height = this.get_heiBox();
+        this.mask.width = this.widBox;
+        this.mask.height = this.heiBox;
         var mask: h2d.Mask = this.mask;
         mask.x = this.box.x;
         mask.y = this.box.y;
         var wrapperSkin2: h2d.Object = this.wrapperSkin;
-        var pixelScale3: Float = this.get_pixelScale();
+        var pixelScale3: Float = this.pixelScale;
         wrapperSkin2.scaleX = pixelScale3;
         wrapperSkin2.scaleY = pixelScale3;
         var wrapperSkin3: h2d.Object = this.wrapperSkin;
-        var n2: Int = this.get_heiBox() >> 1;
-        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var n2: Int = this.heiBox >> 1;
+        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var n3: Int = Std.int(customStageHeight3 * 0.1);
         wrapperSkin3.y = n2 + n3;
         this.updatePos(this.curId, cast 0);
@@ -330,11 +334,11 @@ class LineSelector extends Process {
             this.controlsUpdate();
         }
         var leftArrow: HSprite = this.leftArrow;
-        var x: Float = -Std.int(this.arrowsOffset * this.get_pixelScale()) + Math.cos(this.ftime / 10.0) * 10.0;
+        var x: Float = -Std.int(this.arrowsOffset * this.pixelScale) + Math.cos(this.ftime / 10.0) * 10.0;
         leftArrow.x = x;
         leftArrow.y = 0.0;
         var rightArrow: HSprite = this.rightArrow;
-        var x2: Float = Std.int(this.arrowsOffset * this.get_pixelScale()) - Math.cos(this.ftime / 10.0) * 10.0;
+        var x2: Float = Std.int(this.arrowsOffset * this.pixelScale) - Math.cos(this.ftime / 10.0) * 10.0;
         rightArrow.x = x2;
         rightArrow.y = 0.0;
     }
@@ -348,7 +352,7 @@ class LineSelector extends Process {
             }
         }
         this.curId = newId;
-        this.tw.createS(this.wrapperSkin.x, (this.get_widBox() >> 1) - this.curId * this.offsetX * this.wrapperSkin.scaleX, 0.2 * speedMult);
+        this.tw.createS(this.wrapperSkin.x, (this.widBox >> 1) - this.curId * this.offsetX * this.wrapperSkin.scaleX, 0.2 * speedMult);
         for (i in 0...this.getItemNumber()) {
             var item = this.getItem(i);
             this.updateItemScale(item, i);

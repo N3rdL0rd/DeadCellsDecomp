@@ -20,6 +20,7 @@ class BootlegSwordsman extends en.mob.BootlegRandom.BootlegBase {
         tool.EntityHelper.EntityInit.spawn(e);
     }
 
+    public var isRunning(get, never): Bool;
     public function get_isRunning(): Bool {
         return this.cd.has("running");
     }
@@ -28,8 +29,8 @@ class BootlegSwordsman extends en.mob.BootlegRandom.BootlegBase {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedSword.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheadedSword0_n));
-        this.spr.get_anim().registerStateAnim("bootlegRaise", 12, 0.0, () -> this.hidden);
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("bootlegRaise", 12, 0.0, () -> this.hidden);
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
@@ -41,8 +42,8 @@ class BootlegSwordsman extends en.mob.BootlegRandom.BootlegBase {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
@@ -54,7 +55,7 @@ class BootlegSwordsman extends en.mob.BootlegRandom.BootlegBase {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("rollEnd", 4, 0.6, function(): Bool {
+        this.spr.anim.registerStateAnim("rollEnd", 4, 0.6, function(): Bool {
         var arg0Cx: Int;
         var n4: Int;
         var arg0Yr: Float;
@@ -68,25 +69,25 @@ class BootlegSwordsman extends en.mob.BootlegRandom.BootlegBase {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("rolling", 3, null, function(): Bool {
+        this.spr.anim.registerStateAnim("rolling", 3, null, function(): Bool {
         if (this.isWalking()) {
             var affect = this.affects[3];
             return affect.length > 0;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("bootlegRun", 2, null, function(): Bool {
+        this.spr.anim.registerStateAnim("bootlegRun", 2, null, function(): Bool {
         if (this.isWalking()) {
-            return this.get_isRunning();
+            return this.isRunning;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("bootlegWalk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("bootlegIdle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "bootlegIdle", "bootlegRaise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "bootlegIdle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("rollEnd", "run", "rollRun", 0.75, null, null);
-        this.spr.get_anim().registerTransition("rolling", "bootlegIdle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("bootlegWalk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("bootlegIdle", 0, null, null);
+        this.spr.anim.registerTransition("land", "bootlegIdle", "bootlegRaise", null, null, null);
+        this.spr.anim.registerTransition("stun", "bootlegIdle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("rollEnd", "run", "rollRun", 0.75, null, null);
+        this.spr.anim.registerTransition("rolling", "bootlegIdle", "stunIdle", null, null, null);
         this.visible = true;
     }
 
@@ -98,13 +99,13 @@ class BootlegSwordsman extends en.mob.BootlegRandom.BootlegBase {
         atk.fxStartFrame = Std.int(cast(inf.props.delay, Float));
         atk.addFrontCircle(inf.radius, false, null);
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+        this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         return;
         };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
-        this.spr.get_anim().stopOnLastFrame();
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+        this.spr.anim.stopOnLastFrame();
         atk.playReleaseSfx(null, null);
         return;
         };
@@ -149,7 +150,7 @@ class BootlegSwordsman extends en.mob.BootlegRandom.BootlegBase {
             return;
         }
         atk.playReleaseSfx(null, null);
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         var cd5: tool.Cooldown = this.cd;
         cd5.setF("rolling", cast(inf.props.duration, Float) * this.cd.baseFps, false);
         this.lockAiS(cast(inf.props.duration, Float));
@@ -170,7 +171,7 @@ class BootlegSwordsman extends en.mob.BootlegRandom.BootlegBase {
         if (this.cd.has("rolling")) {
             speed = super.getOldSkillInfos("roll").props.speed;
         } else {
-            if (this.get_isRunning()) {
+            if (this.isRunning) {
                 speed = this.infos.props.speed;
             } else {
                 speed = cast 1;
@@ -183,13 +184,13 @@ class BootlegSwordsman extends en.mob.BootlegRandom.BootlegBase {
         super.fixedUpdate();
         var flag: Bool;
         if (!super.aiLocked()) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             flag = (anim.destroyed || anim.stack.length <= 0) && anim.spr.frame == anim.spr.totalFrames() - 1;
         } else {
             flag = false;
         }
         if (flag) {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         }
         if (this.aTarget != null && this.queuedOldSkill == null) {
             this.cd.setF("running", 1.5 * this.cd.baseFps, false);

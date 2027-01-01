@@ -30,12 +30,12 @@ class QuickFists extends tool.Weapon {
             var cinfAnimId: String = cinf.animId;
             var a: AnimManager;
             if (cinfAnimId == null) {
-                a = this.owner.spr.get_anim().play(cinf.animId, null, null);
+                a = this.owner.spr.anim.play(cinf.animId, null, null);
             } else {
                 a = switch (cinfAnimId) {
-                    case "atkPunchA": this.owner.spr.get_anim().playCustomSequence(cinf.animId, 0, 7, null);
-                    case "atkPunchB": this.owner.spr.get_anim().playCustomSequence(cinf.animId, 0, 5, null);
-                    default: this.owner.spr.get_anim().play(cinf.animId, null, null);
+                    case "atkPunchA": this.owner.spr.anim.playCustomSequence(cinf.animId, 0, 7, null);
+                    case "atkPunchB": this.owner.spr.anim.playCustomSequence(cinf.animId, 0, 5, null);
+                    default: this.owner.spr.anim.play(cinf.animId, null, null);
                 }
             }
             var stopOnLastFrame: AnimManager = a.stopOnLastFrame();
@@ -88,15 +88,15 @@ class QuickFists extends tool.Weapon {
                 var n2: Int = (value > 0.0 ? 1 : -1);
                 var value2: Float = 0.5 + (owner3.dx + owner3.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
-                if (owner3.get_pf() == null) {
+                if (owner3.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var ownerCellX: Float = owner3.cx + owner3.xr;
                     var left: Int;
                     if (n2 == -1) {
-                        left = owner3.get_pf().left;
+                        left = owner3.pf.left;
                     } else {
-                        var pf: Platform = owner3.get_pf();
+                        var pf: Platform = owner3.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = ownerCellX - left;

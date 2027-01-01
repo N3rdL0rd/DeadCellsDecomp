@@ -20,20 +20,20 @@ class DebugThresholdValueText {
 
     public function new(font: h2d.Font, colorByThreshold: haxe.ds.IntMap<Int>, prefix: String, suffix: String, parent: h2d.Object) {
         this.root = new h2d.Flow(parent);
-        this.root.set_verticalAlign(h2d.Flow.FlowAlign.Top);
-        this.root.set_verticalSpacing(6);
-        this.root.set_paddingTop(2);
-        this.root.set_paddingRight(2);
+        this.root.verticalAlign = h2d.Flow.FlowAlign.Top;
+        this.root.verticalSpacing = 6;
+        this.root.paddingTop = 2;
+        this.root.paddingRight = 2;
         if (prefix != null) {
             this.prefixText = new h2d.Text(font, this.root);
-            this.prefixText.set_text(prefix);
-            this.prefixText.set_textColor(ui.debug.DebugThresholdValue.DebugThresholdValueText.DEFAULT_COLOR);
+            this.prefixText.text = prefix;
+            this.prefixText.textColor = ui.debug.DebugThresholdValue.DebugThresholdValueText.DEFAULT_COLOR;
         }
         this.text = new h2d.Text(font, this.root);
         if (suffix != null) {
             this.suffixText = new h2d.Text(font, this.root);
-            this.suffixText.set_text(suffix);
-            this.suffixText.set_textColor(ui.debug.DebugThresholdValue.DebugThresholdValueText.DEFAULT_COLOR);
+            this.suffixText.text = suffix;
+            this.suffixText.textColor = ui.debug.DebugThresholdValue.DebugThresholdValueText.DEFAULT_COLOR;
         }
         this.colorByThreshold = colorByThreshold;
         this.value = -1;
@@ -81,7 +81,7 @@ class DebugThresholdValueText {
     }
 
     public function updateText(): Void {
-        this.text.set_textColor(this.color);
-        this.text.set_text(this.value > 1000 ? tool.utils.StringUtils.toHumanReadableSize(this.value) : Std.string(this.value));
+        this.text.textColor = this.color;
+        this.text.text = this.value > 1000 ? tool.utils.StringUtils.toHumanReadableSize(this.value) : Std.string(this.value);
     }
 }

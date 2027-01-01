@@ -12,8 +12,8 @@ class DamageBuff extends Power {
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
         var spd: Float = 3.0;
-        this.owner.spr.get_anim().play("headPopStart", null, null).setSpeed(spd).stopOnLastFrame();
-        var d: Float = this.owner.spr.get_anim().getDurationS(30.0) / spd - 0.05;
+        this.owner.spr.anim.play("headPopStart", null, null).setSpeed(spd).stopOnLastFrame();
+        var d: Float = this.owner.spr.anim.getDurationS(30.0) / spd - 0.05;
         var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
@@ -50,7 +50,7 @@ class DamageBuff extends Power {
             }
             var dmgPrct: Float = cast(itemData2.props.prct2, Float) * (1.0 + this.item.getDamageBonus());
             this.owner.setAffectS(95, duration, dmgPrct, null);
-            var anim: AnimManager = this.owner.spr.get_anim();
+            var anim: AnimManager = this.owner.spr.anim;
             var secToFrames: Float = super.secToFrames(0.2);
             if (secToFrames > 0.0) {
                 anim.play("headPopLoop", null, null).loop(null);
@@ -69,7 +69,7 @@ class DamageBuff extends Power {
     public override function onEnd(): Void {
         super.onEnd();
         this.owner._level.fx.flashMask(this.color, 0.2, 0.5);
-        this.owner._level.fx.headDotsExplosion(this.owner.get_headX(), this.owner.get_headY(), this.color);
+        this.owner._level.fx.headDotsExplosion(this.owner.headX, this.owner.headY, this.color);
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_orb, null, null, null);
     }
 

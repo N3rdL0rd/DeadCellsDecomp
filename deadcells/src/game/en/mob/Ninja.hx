@@ -33,8 +33,8 @@ class Ninja extends en.Mob {
         super.initGfx();
         var atlas = Assets.lib.get("atlas/ninja.atlas");
         super.initSprite(atlas, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.ninja_n));
-        this.spr.get_anim().registerStateAnim("roll", 12, cast 3, () -> this.crawlX >= 0);
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("roll", 12, cast 3, () -> this.crawlX >= 0);
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var n: Int;
         var n2: Int;
         var flag: Bool = this.isOnGround();
@@ -46,9 +46,9 @@ class Ninja extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.has("crouching"));
-        this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("stun", 9, null, () -> this.cd.has("crouching"));
+        this.spr.anim.registerStateAnim("land", 8, null, function(): Bool {
         var n: Int;
         var n2: Int;
         if (this.isOnGround()) {
@@ -56,24 +56,24 @@ class Ninja extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("run", 4, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransitions(["land"], ["idle"], "rise");
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().onEnterFrame = function(f: Int) {
-        var anim: AnimManager = this.spr.get_anim();
+        this.spr.anim.registerStateAnim("run", 4, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransitions(["land"], ["idle"], "rise");
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.onEnterFrame = function(f: Int) {
+        var anim: AnimManager = this.spr.anim;
         if (!anim.destroyed && anim.stack.length > 0) {
             if (anim.stack[0].group == "atkA" && f == 7) {
                 var fx2: Fx = this._level.fx;
-                var anim2: AnimManager = this.spr.get_anim();
+                var anim2: AnimManager = this.spr.anim;
                 fx2.playMobAttackAnim(this, "ninjaFxAtkA", null, (1.0 : Null<Float>), (anim2.genSpeed : Float) * ((!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[anim2.stack.length - 1].speed : 1.0) : Float));
             }
         }
-        var anim4: AnimManager = this.spr.get_anim();
+        var anim4: AnimManager = this.spr.anim;
         if (!anim4.destroyed && anim4.stack.length > 0) {
             if (anim4.stack[0].group == "atkB" && f == 1) {
                 var fx3: Fx = this._level.fx;
-                var anim3: AnimManager = this.spr.get_anim();
+                var anim3: AnimManager = this.spr.anim;
                 fx3.playMobAttackAnim(this, "ninjaFxAtkB", null, (1.0 : Null<Float>), (anim3.genSpeed : Float) * ((!anim3.destroyed && anim3.stack.length > 0 ? anim3.stack[anim3.stack.length - 1].speed : 1.0) : Float));
             }
         }
@@ -90,14 +90,14 @@ class Ninja extends en.Mob {
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function onAttackTargetChange(old: Entity): Void {
         super.onAttackTargetChange(old);
         if (this.aTarget != null) {
             for (e in this._level.getEntities(en.mob.Ninja)) {
-                if (e != this && e.get_pf() == super.get_pf() && e.aTarget == null) {
+                if (e != this && e.pf == super.get_pf() && e.aTarget == null) {
                     e.addThreat(this.aTarget, 100.0);
                 }
             }
@@ -111,12 +111,12 @@ class Ninja extends en.Mob {
         a.addFrontCircle(inf.radius, null, null);
         a.canUse = () -> !this.cd.has("opportunity");
         a.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoadA", null, null).loop(null);
+        this.spr.anim.play("atkLoadA", null, null).loop(null);
         a.playChargeSfx(null, null);
         return;
     };
         a.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play("atkA", null, null);
+        this.spr.anim.play("atkA", null, null);
         a.playReleaseSfx(null, null);
         return;
     };
@@ -137,7 +137,7 @@ class Ninja extends en.Mob {
         a2.canUse = () -> this.cd.has("opportunity");
         a2.dynOnChargeStart = () -> {
         this.cancelVelocities();
-        this.spr.get_anim().play("atkLoadB", null, null).loop(null);
+        this.spr.anim.play("atkLoadB", null, null).loop(null);
         this._level.fx.chargeStarFree(this.getFootX() - this.dir * 21, this.getFootY() - 53.0, inf1.charge, 11836390);
         a2.playChargeSfx(null, null);
         return;
@@ -146,7 +146,7 @@ class Ninja extends en.Mob {
         var fx2: Fx = this._level.fx;
         var castSpeed: Float = a2.getCastSpeed();
         fx2.playMobAttackAnim(this, "ninjaFxAtkB", null, 1.0, castSpeed);
-        this.spr.get_anim().play("atkB", null, null);
+        this.spr.anim.play("atkB", null, null);
         a2.playReleaseSfx(null, null);
         return;
     };
@@ -179,7 +179,7 @@ class Ninja extends en.Mob {
         var levelMap: LevelMap = this.getLevelMap();
         var arg0Cy: Int = this.cy;
         if (!(levelMap.hasColl(tcx, arg0Cy))) {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
             this.disableRepellingForS(99999.0, true);
             this.cancelVelocities();
             if (this.delayedVolte != null) {
@@ -198,15 +198,15 @@ class Ninja extends en.Mob {
         s = super.createOldSkill(inf3.id, null);
         s.useSoundsFromMob(inf3);
         s.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("stun", null, null).loop(null);
+        this.spr.anim.play("stun", null, null).loop(null);
         s.playChargeSfx(null, null);
         var cd3: tool.Cooldown = this.cd;
         this.cd.setF("avoiding", (0.8 + Math.random() * 0.5999999999999999) * cd3.baseFps, false);
         return;
     };
         s.dynOnExecute = (e) -> {
-        this.spr.get_anim().stopWithStateAnims();
-        this.get_mvWalk().hJump(-this.dir * cast(inf3.props.distance, Float), 0.6, 1.4, false);
+        this.spr.anim.stopWithStateAnims();
+        this.mvWalk.hJump(-this.dir * cast(inf3.props.distance, Float), 0.6, 1.4, false);
         a2.playReleaseSfx(null, null);
         return;
     };
@@ -314,15 +314,15 @@ class Ninja extends en.Mob {
             var aSource: Entity = a.source;
             var dir: Int = (aSource == null ? this.dir : (aSource.getFootX() < this.getFootX() ? -1 : 1));
             var absDiff: Float;
-            if (aSource4.get_pf() == null) {
+            if (aSource4.pf == null) {
                 absDiff = 0.0;
             } else {
                 var aSourceCellX: Float = aSource4.cx + aSource4.xr;
                 var left: Int;
                 if (dir == -1) {
-                    left = aSource4.get_pf().left;
+                    left = aSource4.pf.left;
                 } else {
-                    var pf: Platform = aSource4.get_pf();
+                    var pf: Platform = aSource4.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = aSourceCellX - left;
@@ -346,7 +346,7 @@ class Ninja extends en.Mob {
             super.behaviour_platformPatrol();
         } else {
             var inRange: Bool;
-            if (super.canTeleportNow() && this.aTarget.get_pf() != null && super.get_pf() != this.aTarget.get_pf()) {
+            if (super.canTeleportNow() && this.aTarget.pf != null && super.get_pf() != this.aTarget.pf) {
                 var aTarget5: Entity = this.aTarget;
                 var dist: Float;
                 if (aTarget5 == null) {
@@ -369,7 +369,7 @@ class Ninja extends en.Mob {
             }
             if (inRange && super.getOldSkill("teleport").isReady() && !this.cd.has("blockTeleport") && !this.cd.hasSetS("teleportCheck", 0.3, false) && !super.moveBlocked()) {
                 var pfCells: Array<Int> = ([] : Array<Int>);
-                var pf: Platform = this.aTarget.get_pf();
+                var pf: Platform = this.aTarget.pf;
                 var x: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
                 while (x.hasNext()) {
                     var x2: Int = x.next();
@@ -393,13 +393,13 @@ class Ninja extends en.Mob {
                     }
                     var teleportTo: tool.CPoint;
                     teleportTo = this.teleportTo;
-                    var walkY2: Int = this.aTarget.get_pf().walkY;
+                    var walkY2: Int = this.aTarget.pf.walkY;
                     teleportTo.cx = cast(x2, Int);
                     teleportTo.cy = walkY2;
                     super.getOldSkill("teleport").prepare(null);
                 }
             }
-            if (this.aTarget.get_pf() == super.get_pf()) {
+            if (this.aTarget.pf == super.get_pf()) {
                 if (!this.cd.has("crawlLock") && !super.hasSkillCharging() && super.getOldSkill("crawl").isReady()) {
                     var aTarget6: Entity = this.aTarget;
                     var dist: Float;
@@ -430,15 +430,15 @@ class Ninja extends en.Mob {
                         var aTarget3: Entity = this.aTarget;
                         var dir3: Int = (aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1));
                         var absDiff: Float;
-                        if (aTarget7.get_pf() == null) {
+                        if (aTarget7.pf == null) {
                             absDiff = 0.0;
                         } else {
                             var aTargetCellX: Float = aTarget7.cx + aTarget7.xr;
                             var left: Int;
                             if (dir3 == -1) {
-                                left = aTarget7.get_pf().left;
+                                left = aTarget7.pf.left;
                             } else {
-                                var pf2: Platform = aTarget7.get_pf();
+                                var pf2: Platform = aTarget7.pf;
                                 left = pf2.left + pf2.wid - 1 + 1;
                             }
                             var diff: Float = aTargetCellX - left;

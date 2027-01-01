@@ -16,6 +16,7 @@ class HeartCounter extends h2d.Layers {
     public static var WIDTH: Int = 24;
     public static var HEIGHT: Int = 14;
 
+    public var pixelScale(get, never): Float;
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
@@ -53,12 +54,12 @@ class HeartCounter extends h2d.Layers {
             this.cptTxt = Assets.makeText("0", color, true, null);
             super.addChildAt(this.cptTxt, HeartCounter.DP_CPT);
         }
-        this.cptTxt.set_visible(true);
-        this.cptTxt.set_textColor(color);
+        this.cptTxt.visible = true;
+        this.cptTxt.textColor = color;
         if (animated && v != this.value) {
             this.couterIncrementAnim();
         } else {
-            this.cptTxt.set_text("" + v);
+            this.cptTxt.text = "" + v;
         }
         this.value = v;
         this.onResize();
@@ -70,31 +71,31 @@ class HeartCounter extends h2d.Layers {
         _tween.onUpdate = function() {
         var arg0CptTxt: Text = this.cptTxt;
         var width: Float = HeartCounter.WIDTH;
-        var n: Int = Std.int(this.get_pixelScale() * width);
+        var n: Int = Std.int(this.pixelScale * width);
         var arg0CptTxt2: Text = this.cptTxt;
-        var x: Float = (n - Std.int(arg0CptTxt2.get_textWidth() * arg0CptTxt2.scaleX)) * 0.2;
+        var x: Float = (n - Std.int(arg0CptTxt2.textWidth * arg0CptTxt2.scaleX)) * 0.2;
         var height: Float = HeartCounter.HEIGHT;
-        var n2: Int = Std.int(this.get_pixelScale() * height);
+        var n2: Int = Std.int(this.pixelScale * height);
         var arg0CptTxt3: Text = this.cptTxt;
-        var y: Float = (n2 - Std.int(arg0CptTxt3.get_textHeight() * arg0CptTxt3.scaleY)) * 0.5;
+        var y: Float = (n2 - Std.int(arg0CptTxt3.textHeight * arg0CptTxt3.scaleY)) * 0.5;
         arg0CptTxt.x = x;
         arg0CptTxt.y = y;
         this.cptTxt.onResize();
     };
         _tween.onEnd = function() {
-        this.cptTxt.set_text("" + this.value);
+        this.cptTxt.text = "" + this.value;
         var _tween: Tween = HUD.ME.tw.createMs(this.cptTxt.customScale, 1.5>1.0, TType.TEaseIn, 200.0);
         var txtReduce: Tween = _tween;
         _tween.onUpdate = function() {
         var arg0CptTxt: Text = this.cptTxt;
         var width: Float = HeartCounter.WIDTH;
-        var n: Int = Std.int(this.get_pixelScale() * width);
+        var n: Int = Std.int(this.pixelScale * width);
         var arg0CptTxt2: Text = this.cptTxt;
-        var x: Float = (n - Std.int(arg0CptTxt2.get_textWidth() * arg0CptTxt2.scaleX)) * 0.2;
+        var x: Float = (n - Std.int(arg0CptTxt2.textWidth * arg0CptTxt2.scaleX)) * 0.2;
         var height: Float = HeartCounter.HEIGHT;
-        var n2: Int = Std.int(this.get_pixelScale() * height);
+        var n2: Int = Std.int(this.pixelScale * height);
         var arg0CptTxt3: Text = this.cptTxt;
-        var y: Float = (n2 - Std.int(arg0CptTxt3.get_textHeight() * arg0CptTxt3.scaleY)) * 0.5;
+        var y: Float = (n2 - Std.int(arg0CptTxt3.textHeight * arg0CptTxt3.scaleY)) * 0.5;
         arg0CptTxt.x = x;
         arg0CptTxt.y = y;
         this.cptTxt.onResize();
@@ -104,44 +105,44 @@ class HeartCounter extends h2d.Layers {
 
     public function onResize(): Void {
         var bg2: h2d.ScaleGrid = this.bg;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         bg2.scaleX = pixelScale;
         bg2.scaleY = pixelScale;
         var bg4: h2d.ScaleGrid = this.bg;
         var width: Float = HeartCounter.WIDTH;
-        var n: Int = Std.int(this.get_pixelScale() * width);
-        var pixelScale2: Float = this.get_pixelScale();
-        bg4.set_width(Std.int(n / pixelScale2));
+        var n: Int = Std.int(this.pixelScale * width);
+        var pixelScale2: Float = this.pixelScale;
+        bg4.width = Std.int(n / pixelScale2);
         var bg3: h2d.ScaleGrid = this.bg;
         var height: Float = HeartCounter.HEIGHT;
-        var n2: Int = Std.int(this.get_pixelScale() * height);
-        var pixelScale3: Float = this.get_pixelScale();
-        bg3.set_height(Std.int(n2 / pixelScale3));
+        var n2: Int = Std.int(this.pixelScale * height);
+        var pixelScale3: Float = this.pixelScale;
+        bg3.height = Std.int(n2 / pixelScale3);
         var cptTxt2: Text = this.cptTxt;
         var width2: Float = HeartCounter.WIDTH;
-        var n3: Int = Std.int(this.get_pixelScale() * width2);
+        var n3: Int = Std.int(this.pixelScale * width2);
         var cptTxt3: Text = this.cptTxt;
-        var x: Float = (n3 - Std.int(cptTxt3.get_textWidth() * cptTxt3.scaleX)) * 0.2;
+        var x: Float = (n3 - Std.int(cptTxt3.textWidth * cptTxt3.scaleX)) * 0.2;
         var height2: Float = HeartCounter.HEIGHT;
-        var n4: Int = Std.int(this.get_pixelScale() * height2);
+        var n4: Int = Std.int(this.pixelScale * height2);
         var cptTxt4: Text = this.cptTxt;
-        var y: Float = (n4 - Std.int(cptTxt4.get_textHeight() * cptTxt4.scaleY)) * 0.5;
+        var y: Float = (n4 - Std.int(cptTxt4.textHeight * cptTxt4.scaleY)) * 0.5;
         cptTxt2.x = x;
         cptTxt2.y = y;
         this.cptTxt.get_pixelScale = this.get_pixelScale;
         this.cptTxt.onResize();
         var icon2: h2d.Bitmap = this.icon;
-        var scaleX: Float = 0.5 * this.get_pixelScale();
+        var scaleX: Float = 0.5 * this.pixelScale;
         icon2.scaleX = scaleX;
         icon2.scaleY = scaleX;
         var icon3: h2d.Bitmap = this.icon;
         var cptTxtX: Float = this.cptTxt.x;
         var cptTxt5: Text = this.cptTxt;
-        var value: Float = cptTxtX + Std.int(cptTxt5.get_textWidth() * cptTxt5.scaleX) + this.icon.getSize(null).xMax * 0.5;
+        var value: Float = cptTxtX + Std.int(cptTxt5.textWidth * cptTxt5.scaleX) + this.icon.getSize(null).xMax * 0.5;
         var width3: Float = HeartCounter.WIDTH;
-        var x2: Float = (value + Std.int(this.get_pixelScale() * width3) - 12.0) * 0.5;
+        var x2: Float = (value + Std.int(this.pixelScale * width3) - 12.0) * 0.5;
         var height3: Float = HeartCounter.HEIGHT;
-        var y2: Float = Std.int(this.get_pixelScale() * height3) * 0.5;
+        var y2: Float = Std.int(this.pixelScale * height3) * 0.5;
         icon3.x = x2;
         icon3.y = y2;
     }
@@ -152,13 +153,13 @@ class HeartCounter extends h2d.Layers {
         var t: h2d.Tile = Assets.fx.getTile("squareGlow", 0, 0.5, 0.5, null);
         var me: Main = Main.ME;
         var width: Float = HeartCounter.WIDTH;
-        var ptX: Float = Std.int(this.get_pixelScale() * width) * 0.5;
+        var ptX: Float = Std.int(this.pixelScale * width) * 0.5;
         var height: Int = HeartCounter.HEIGHT;
-        var pt: h2d.col.Point = me.localToGlobal(this, ptX, Std.int(this.get_pixelScale() * height) * 0.5);
+        var pt: h2d.col.Point = me.localToGlobal(this, ptX, Std.int(this.pixelScale * height) * 0.5);
         var width2: Float = HeartCounter.WIDTH;
-        var pscaleW: Float = Std.int(this.get_pixelScale() * width2) / t.width;
+        var pscaleW: Float = Std.int(this.pixelScale * width2) / t.width;
         var height2: Float = HeartCounter.HEIGHT;
-        var pscaleH: Float = Std.int(this.get_pixelScale() * height2) / t.height;
+        var pscaleH: Float = Std.int(this.pixelScale * height2) / t.height;
         for (i in 0...nparts) {
             var p: HParticle = HUD.ME.createPart(t, pt.x, pt.y, false);
             var value2: Float = i / (nparts - 1);
@@ -170,16 +171,16 @@ class HeartCounter extends h2d.Layers {
             p.scaleY = pscaleH;
             p.ds = pscaleW * 0.025;
             p.setFadeS(1.0, 0.0, 0.3);
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
         }
     }
 
     public override function getBoundsRec(relativeTo: h2d.Object, out: h2d.col.Bounds, forSize: Bool): Void {
         super.syncPos();
         var width: Float = HeartCounter.WIDTH;
-        var n: Int = Std.int(this.get_pixelScale() * width);
+        var n: Int = Std.int(this.pixelScale * width);
         var height: Int = HeartCounter.HEIGHT;
-        var value: Float = this.get_pixelScale() * height;
+        var value: Float = this.pixelScale * height;
         super.addBounds(relativeTo, out, 0.0, 0.0, n, Std.int(value));
     }
 }

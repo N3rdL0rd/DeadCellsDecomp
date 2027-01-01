@@ -9,7 +9,7 @@ class HeroMainSkillsManager extends tool.HeroManager {
         super(h);
         this.skills = ([] : Array<tool.HeroMainSkill>);
         this.blackBoards = ([] : Array<tool.mainSkills.blackboards.MainSkillBlackBoard>);
-        var skills: Array<Data.Hero_skills> = this.hero.get_infos().skills;
+        var skills: Array<Data.Hero_skills> = this.hero.infos.skills;
         var i: Int = 0;
         while (i < skills.length) {
             var skillData: Data.Hero_skills = skills[i++];

@@ -62,10 +62,10 @@ class StandardTurret extends en.active.Turret {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.bow != null) {
-            this.bow.set_visible(!this.isOutOfGame && this.visible);
+            this.bow.visible = !this.isOutOfGame && this.visible;
         }
         for (s in this.saws) {
-            s.set_visible(!this.isOutOfGame && this.visible);
+            s.visible = !this.isOutOfGame && this.visible;
         }
     }
 
@@ -199,8 +199,8 @@ class StandardTurret extends en.active.Turret {
             e.setAffectS(89, cast(propsDuration, Float), Const.scaleHeroValueToTier(arg0Item2._itemData.props.dps2, Std.int(value7)) * (1.0 + this.item.getDamageBonus()), null);
         }
     };
-        this._level.fx.playAnimOld("shot", this.get_shootX(), this.get_shootY(), sdir, null, null, null);
-        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX())), b.getTailColor());
+        this._level.fx.playAnimOld("shot", this.shootX, this.shootY, sdir, null, null, null);
+        this._level.fx.shoot(this.shootX, this.shootY, (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.shootY, e.getFootX() - this.shootX)), b.getTailColor());
         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_turret_shot, super.get_headX(), super.get_headY(), 0.5, null, null);
         var cd3: tool.Cooldown = this.cd;
         cd3.setF("recentShoot", this.cd.baseFps, false);
@@ -237,7 +237,7 @@ class StandardTurret extends en.active.Turret {
         var sawsLength: Int = this.saws.length;
         for (i in 0...sawsLength) {
             var saw: HSprite = this.saws[i];
-            var shootY: Float = this.get_shootY();
+            var shootY: Float = this.shootY;
             var me: pr.Game = pr.Game.ME;
             var ftime: Float;
             ftime = me.ftime;
@@ -262,7 +262,7 @@ class StandardTurret extends en.active.Turret {
         }
         var bow2: HSprite = this.bow;
         var x2: Float = this.getFootX() + this.dir * 2;
-        var y: Float = this.get_shootY() + d;
+        var y: Float = this.shootY + d;
         bow2.x = x2;
         bow2.y = y;
         var bow3: HSprite = this.bow;

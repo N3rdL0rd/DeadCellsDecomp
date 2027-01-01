@@ -50,7 +50,7 @@ class Fly extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
         var dpForeground: Int = Const.DP_FOREGROUND;
         super.initSprite(lib, "fly", 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.macFly_n));
-        this.spr.get_anim().registerStateAnim("fly", 0, 0.5, null);
+        this.spr.anim.registerStateAnim("fly", 0, 0.5, null);
     }
 
     public override function initSkills(): Void {
@@ -60,7 +60,7 @@ class Fly extends en.Mob {
         atk.canUse = () -> !this.cd.has("fleeing");
         atk.addFrontCircle(inf.radius, null, null);
         atk.dynOnChargeStart = () -> {
-            this.spr.get_anim().play("atkLoad", null, null).loop(null).setSpeed(0.2);
+            this.spr.anim.play("atkLoad", null, null).loop(null).setSpeed(0.2);
             this.move.stop();
             this.dx *= 0.1;
             this.dy *= 0.1;
@@ -68,7 +68,7 @@ class Fly extends en.Mob {
         };
         atk.dynOnChargeComplete = () -> {
             this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX() + this.dir * 25, this.getCenterY(), this.dir, 0.35, atk.getCastSpeed(), null);
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             anim.play("atk", null, null).loop(null);
             if (!anim.destroyed && anim.stack.length > 0) {
                 anim.stack[anim.stack.length - 1].playDuration = 9.0;

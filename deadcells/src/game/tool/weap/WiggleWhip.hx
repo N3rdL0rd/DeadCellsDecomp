@@ -51,7 +51,7 @@ class WiggleWhip extends tool.Weapon {
         s.dynOnChargeStart = function() {
         this.shouldUpdateChain = true;
         this.wigglingChain.setVisible(true);
-        this.chainBoulderSprite.set_visible(true);
+        this.chainBoulderSprite.visible = true;
     };
         var propsRange: Null<Float> = inf.props.range;
         this.range = cast(propsRange, Float);
@@ -74,7 +74,7 @@ class WiggleWhip extends tool.Weapon {
         this.wigglingChain.setVisible(false);
         this.chainBoulderSprite = new HSprite(Assets.gameElements, "wiggleWhipBall");
         this.chainBoulderSprite.setCenterRatio(0.5, 0.5);
-        this.chainBoulderSprite.set_visible(false);
+        this.chainBoulderSprite.visible = false;
         this.shouldUpdateChain = false;
         this.isPlayingWiggleSound = false;
     }
@@ -158,23 +158,23 @@ class WiggleWhip extends tool.Weapon {
                     wrapAngle = angle;
                 }
             }
-            var anim: AnimManager = this.owner.spr.get_anim();
+            var anim: AnimManager = this.owner.spr.anim;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group == "AtkWiggleWhipB") {
                     if (!(0.5 >= intensity) && (!(wrapAngle >= -Math.PI / 4.0) || !(Math.PI / 4.0 >= wrapAngle))) {
                         if (Math.PI / 4.0 < wrapAngle && 3.0 * Math.PI / 4.0 >= wrapAngle) {
-                            this.owner.spr.get_anim().setFrame(2);
+                            this.owner.spr.anim.setFrame(2);
                         } else {
                             if (wrapAngle >= -3.0 * Math.PI / 4.0 && wrapAngle < -Math.PI / 4.0) {
-                                this.owner.spr.get_anim().setFrame(1);
+                                this.owner.spr.anim.setFrame(1);
                             } else {
                                 var n4: Int = (this.owner.dir == 1 ? 3 : 0);
-                                this.owner.spr.get_anim().setFrame(n4);
+                                this.owner.spr.anim.setFrame(n4);
                             }
                         }
                     } else {
                         var flag: Bool = this.owner.dir == 1 || intensity <= 0.5;
-                        this.owner.spr.get_anim().setFrame((flag ? 0 : 3));
+                        this.owner.spr.anim.setFrame((flag ? 0 : 3));
                     }
                 }
             }
@@ -246,6 +246,7 @@ class WiggleWhip extends tool.Weapon {
         return lastBoulderPosY2 + (this.getBoulderPosY() - lastBoulderPosY2) * r;
     }
 
+    public var whipTracks(get, never): Array<Int>;
     public function get_whipTracks(): Array<Int> {
         if (this.animationTracks != null) {
             return (this.animationTracks.get(this.owner.spr.groupName) : haxe.ds.StringMap<Dynamic>).get("weaponBone0.WiggleWhip.wiggleBone");
@@ -255,14 +256,14 @@ class WiggleWhip extends tool.Weapon {
 
     public function getWhipPosX(): Float {
         var pivotX: Float = this.owner.spr.x - this.owner.spr.frameData.realWid * this.owner.spr.pivot.centerFactorX * this.owner.dir;
-        var n: Int = (this.get_whipTracks() != null ? (this.get_whipTracks() : tool.AnimationTrack.AnimationTrack).x(this.owner.spr.frame) : 96);
+        var n: Int = (this.whipTracks != null ? (this.whipTracks : tool.AnimationTrack.AnimationTrack).x(this.owner.spr.frame) : 96);
         var adjustX: Int = n * this.owner.dir;
         return pivotX + adjustX;
     }
 
     public function getWhipPosY(): Float {
         var pivotY: Float = this.owner.spr.y - this.owner.spr.frameData.realHei * this.owner.spr.pivot.centerFactorY;
-        var adjustY: Int = (this.get_whipTracks() != null ? (this.get_whipTracks() : tool.AnimationTrack.AnimationTrack).y(this.owner.spr.frame) : 40);
+        var adjustY: Int = (this.whipTracks != null ? (this.whipTracks : tool.AnimationTrack.AnimationTrack).y(this.owner.spr.frame) : 40);
         return pivotY + adjustY;
     }
 
@@ -306,7 +307,7 @@ class WiggleWhip extends tool.Weapon {
                 if (r < 1.0 && !this.initWhipDone) {
                     this.initWhipDone = true;
                     this.wigglingChain.setVisible(true);
-                    this.chainBoulderSprite.set_visible(true);
+                    this.chainBoulderSprite.visible = true;
                 } else {
                     var t: Float = (r - this.chainVisibilityRatio) / (1.0 - this.chainVisibilityRatio);
                     var value: Float = (this.owner.dir == 1 ? 3.0 * Math.PI / 4.0 : Math.PI / 4.0);
@@ -440,11 +441,11 @@ class WiggleWhip extends tool.Weapon {
 
     public function stopWiggling(): Void {
         this.wigglingChain.setVisible(false);
-        this.chainBoulderSprite.set_visible(false);
+        this.chainBoulderSprite.visible = false;
         this.isPlayingWiggleSound = false;
         if (this.owner.spr != null) {
-            this.owner.spr.get_anim().unsuspend();
-            this.owner.spr.get_anim().stopWithStateAnims();
+            this.owner.spr.anim.unsuspend();
+            this.owner.spr.anim.stopWithStateAnims();
         }
         var ownerController: tool.Controller.ControllerAccess = this.owner.controller;
         var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -457,13 +458,13 @@ class WiggleWhip extends tool.Weapon {
             value = 0.0;
         } else {
             var parent3: tool.Controller = ownerController.parent;
-            var primary: Int = parent3.get_bindings().primary[rtAxis11_464];
+            var primary: Int = parent3.bindings.primary[rtAxis11_464];
             var isDown: Bool;
             isDown = parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary);
             var isDown2: Bool;
             if (!isDown) {
                 var secondary: Int;
-                secondary = parent3.get_bindings().secondary[rtAxis11_464];
+                secondary = parent3.bindings.secondary[rtAxis11_464];
                 isDown2 = parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0 ? false : hxd.Key.isDown(secondary);
             } else {
                 isDown2 = true;
@@ -471,21 +472,21 @@ class WiggleWhip extends tool.Weapon {
             var isDown3: Bool;
             if (!isDown2) {
                 var third: Int;
-                third = parent3.get_bindings().third[rtAxis11_464];
+                third = parent3.bindings.third[rtAxis11_464];
                 isDown3 = parent3.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isDown(third);
             } else {
                 isDown3 = true;
             }
-            if (!(!isDown3 && !parent3.padIsDown(parent3.get_bindings().padA[rtAxis11_464]) && !parent3.padIsDown(parent3.get_bindings().padB[rtAxis11_464])) || parent3.padIsDown(parent3.get_bindings().padC[rtAxis11_464])) {
+            if (!(!isDown3 && !parent3.padIsDown(parent3.bindings.padA[rtAxis11_464]) && !parent3.padIsDown(parent3.bindings.padB[rtAxis11_464])) || parent3.padIsDown(parent3.bindings.padC[rtAxis11_464])) {
                 value = -1.0 * n;
             } else {
                 var parent2: tool.Controller = ownerController.parent;
-                var primary2: Int = parent2.get_bindings().primary[rtAxis13_464];
+                var primary2: Int = parent2.bindings.primary[rtAxis13_464];
                 var isDown4: Bool = parent2.mode & tool.Controller.ENABLE_KEY == 0
                     || primary2 < 0 ? false : hxd.Key.isDown(primary2);
                 var isDown5: Bool;
                 if (!isDown4) {
-                    var secondary2: Int = parent2.get_bindings().secondary[rtAxis13_464];
+                    var secondary2: Int = parent2.bindings.secondary[rtAxis13_464];
                     isDown5 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                         || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                 } else {
@@ -493,12 +494,12 @@ class WiggleWhip extends tool.Weapon {
                 }
                 var isDown6: Bool;
                 if (!isDown5) {
-                    var third2: Int = parent2.get_bindings().third[rtAxis13_464];
+                    var third2: Int = parent2.bindings.third[rtAxis13_464];
                     isDown6 = parent2.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isDown(third2);
                 } else {
                     isDown6 = true;
                 }
-                if (!(!isDown6 && !parent2.padIsDown(parent2.get_bindings().padA[rtAxis13_464]) && !parent2.padIsDown(parent2.get_bindings().padB[rtAxis13_464])) || parent2.padIsDown(parent2.get_bindings().padC[rtAxis13_464])) {
+                if (!(!isDown6 && !parent2.padIsDown(parent2.bindings.padA[rtAxis13_464]) && !parent2.padIsDown(parent2.bindings.padB[rtAxis13_464])) || parent2.padIsDown(parent2.bindings.padC[rtAxis13_464])) {
                     value = 1.0 * n;
                 } else {
                     if (ownerController.parent.gc == null) {
@@ -545,12 +546,12 @@ class WiggleWhip extends tool.Weapon {
                 value6 = 0.0;
             } else {
                 var parent4: tool.Controller = ownerController2.parent;
-                var primary3: Int = parent4.get_bindings().primary[rtAxis11_6052];
+                var primary3: Int = parent4.bindings.primary[rtAxis11_6052];
                 var isDown7: Bool = parent4.mode & tool.Controller.ENABLE_KEY == 0
                     || primary3 < 0 ? false : hxd.Key.isDown(primary3);
                 var isDown8: Bool;
                 if (!isDown7) {
-                    var secondary3: Int = parent4.get_bindings().secondary[rtAxis11_6052];
+                    var secondary3: Int = parent4.bindings.secondary[rtAxis11_6052];
                     isDown8 = parent4.mode & tool.Controller.ENABLE_KEY == 0
                         || secondary3 < 0 ? false : hxd.Key.isDown(secondary3);
                 } else {
@@ -558,21 +559,21 @@ class WiggleWhip extends tool.Weapon {
                 }
                 var isDown9: Bool;
                 if (!isDown8) {
-                    var third3: Int = parent4.get_bindings().third[rtAxis11_6052];
+                    var third3: Int = parent4.bindings.third[rtAxis11_6052];
                     isDown9 = parent4.mode & tool.Controller.ENABLE_KEY == 0 || third3 < 0 ? false : hxd.Key.isDown(third3);
                 } else {
                     isDown9 = true;
                 }
-                if (!(!isDown9 && !parent4.padIsDown(parent4.get_bindings().padA[rtAxis11_6052]) && !parent4.padIsDown(parent4.get_bindings().padB[rtAxis11_6052])) || parent4.padIsDown(parent4.get_bindings().padC[rtAxis11_6052])) {
+                if (!(!isDown9 && !parent4.padIsDown(parent4.bindings.padA[rtAxis11_6052]) && !parent4.padIsDown(parent4.bindings.padB[rtAxis11_6052])) || parent4.padIsDown(parent4.bindings.padC[rtAxis11_6052])) {
                     value6 = -1.0 * n2;
                 } else {
                     var parent5: tool.Controller = ownerController2.parent;
-                    var primary4: Int = parent5.get_bindings().primary[rtAxis13_6052];
+                    var primary4: Int = parent5.bindings.primary[rtAxis13_6052];
                     var isDown10: Bool = parent5.mode & tool.Controller.ENABLE_KEY == 0
                         || primary4 < 0 ? false : hxd.Key.isDown(primary4);
                     var isDown11: Bool;
                     if (!isDown10) {
-                        var secondary4: Int = parent5.get_bindings().secondary[rtAxis13_6052];
+                        var secondary4: Int = parent5.bindings.secondary[rtAxis13_6052];
                         isDown11 = parent5.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary4 < 0 ? false : hxd.Key.isDown(secondary4);
                     } else {
@@ -580,12 +581,12 @@ class WiggleWhip extends tool.Weapon {
                     }
                     var isDown12: Bool;
                     if (!isDown11) {
-                        var third4: Int = parent5.get_bindings().third[rtAxis13_6052];
+                        var third4: Int = parent5.bindings.third[rtAxis13_6052];
                         isDown12 = parent5.mode & tool.Controller.ENABLE_KEY == 0 || third4 < 0 ? false : hxd.Key.isDown(third4);
                     } else {
                         isDown12 = true;
                     }
-                    if (!(!isDown12 && !parent5.padIsDown(parent5.get_bindings().padA[rtAxis13_6052]) && !parent5.padIsDown(parent5.get_bindings().padB[rtAxis13_6052])) || parent5.padIsDown(parent5.get_bindings().padC[rtAxis13_6052])) {
+                    if (!(!isDown12 && !parent5.padIsDown(parent5.bindings.padA[rtAxis13_6052]) && !parent5.padIsDown(parent5.bindings.padB[rtAxis13_6052])) || parent5.padIsDown(parent5.bindings.padC[rtAxis13_6052])) {
                         value6 = 1.0 * n2;
                     } else {
                         if (ownerController2.parent.gc == null) {
@@ -638,7 +639,7 @@ class WiggleWhip extends tool.Weapon {
         if (!super.isPlayingAttackAnim() && !super.isCharging()) {
             this.shouldUpdateChain = false;
             this.wigglingChain.setVisible(false);
-            this.chainBoulderSprite.set_visible(false);
+            this.chainBoulderSprite.visible = false;
             this.isPlayingWiggleSound = false;
         }
         this.wigglingChain.update();
@@ -668,7 +669,7 @@ class WiggleWhip extends tool.Weapon {
         if (k == "resetChain" && !(0.0 < super.get_curSkill().chargeF)) {
             this.shouldUpdateChain = false;
             this.wigglingChain.setVisible(false);
-            this.chainBoulderSprite.set_visible(false);
+            this.chainBoulderSprite.visible = false;
             this.isPlayingWiggleSound = false;
         }
     }
@@ -676,7 +677,7 @@ class WiggleWhip extends tool.Weapon {
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         super.dynOnAttackAnim(s, cinf);
         if (super.get_cycle() == 1) {
-            this.owner.spr.get_anim().suspend();
+            this.owner.spr.anim.suspend();
         }
     }
 

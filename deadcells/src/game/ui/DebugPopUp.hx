@@ -28,11 +28,11 @@ class DebugPopUp extends Window {
     public function new(p: Pkg_libs_Process) {
         this.pageIncr = 25;
         super(p, null);
-        this.flow.set_maxHeight(Std.int(((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())) * 0.9));
-        this.flow.set_multiline(true);
+        this.flow.maxHeight = Std.int(((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)) * 0.9);
+        this.flow.multiline = true;
         DebugPopUp.ALL.push(this);
         this.controller = Boot.ME.controller.createAccess("popUp", true);
-        this.root.set_visible(true);
+        this.root.visible = true;
         this.ctrap = new h2d.Interactive(128.0, 128.0, this.root, null);
         this.root.under(this.ctrap);
         var value: Null<Float> = 0.7;
@@ -107,16 +107,16 @@ class DebugPopUp extends Window {
     public override function render(): Void {
         super.render();
         var ctrap: h2d.Interactive = this.ctrap;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         ctrap.scaleX = customStageWidth / this.ctrap.width;
         var ctrap2: h2d.Interactive = this.ctrap;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         ctrap2.scaleY = customStageHeight / this.ctrap.height;
         var b: h2d.col.Bounds = this.flow.getSize(null);
         var win: Wrapper = this.win;
-        var x: Float = Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.5 - (b.xMax - b.xMin) * 0.5);
+        var x: Float = Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) * 0.5 - (b.xMax - b.xMin) * 0.5);
         win.x = x;
-        this.tw.createMs(this.win.y, (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.5 - (b.yMax - b.yMin) * 0.5, 150);
+        this.tw.createMs(this.win.y, (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) * 0.5 - (b.yMax - b.yMin) * 0.5, 150);
     }
 
     public function getFirstInteractive(): WindowElement {
@@ -215,8 +215,8 @@ class DebugPopUp extends Window {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        this.focusSpr.set_visible(this.focus != null);
-        this.fc0.set_visible(this.fc1.set_visible(this.fc2.set_visible(this.fc3.set_visible(this.focusSpr.visible))));
+        this.focusSpr.visible = this.focus != null;
+        this.fc0.visible = this.fc1.visible = this.fc2.visible = this.fc3.visible = this.focusSpr.visible;
         if (this.focusSpr.visible) {
             var x: Float = this.flow.x + this.focus.root.x;
             var y: Float = this.flow.y + this.focus.root.y;
@@ -225,7 +225,7 @@ class DebugPopUp extends Window {
             focusSpr2.x = x - (value < 0.0 ? -value : value);
             var focusSpr3: HSprite = this.focusSpr;
             var focus2: WindowElement = this.focus;
-            var y2: Float = focusSpr3.y + (y + (focus2.contentWrapper.get_innerHeight() + focus2.contentWrapper.paddingTop + focus2.contentWrapper.paddingBottom) * 0.5 - this.focusSpr.y) * 0.6;
+            var y2: Float = focusSpr3.y + (y + (focus2.contentWrapper.innerHeight + focus2.contentWrapper.paddingTop + focus2.contentWrapper.paddingBottom) * 0.5 - this.focusSpr.y) * 0.6;
             focusSpr3.y = y2;
             var p: Int = 3;
             var fc02: HSprite = this.fc0;
@@ -233,19 +233,19 @@ class DebugPopUp extends Window {
             fc02.y = y - p;
             var fc12: HSprite = this.fc1;
             var focus3: WindowElement = this.focus;
-            var x2: Float = x + (focus3.contentWrapper.get_innerWidth() + focus3.contentWrapper.paddingLeft + focus3.contentWrapper.paddingRight) + p;
+            var x2: Float = x + (focus3.contentWrapper.innerWidth + focus3.contentWrapper.paddingLeft + focus3.contentWrapper.paddingRight) + p;
             fc12.x = x2;
             fc12.y = y - p;
             var fc22: HSprite = this.fc2;
             var focus4: WindowElement = this.focus;
-            var x3: Float = x + (focus4.contentWrapper.get_innerWidth() + focus4.contentWrapper.paddingLeft + focus4.contentWrapper.paddingRight) + p;
+            var x3: Float = x + (focus4.contentWrapper.innerWidth + focus4.contentWrapper.paddingLeft + focus4.contentWrapper.paddingRight) + p;
             var focus5: WindowElement = this.focus;
-            var y3: Float = y + (focus5.contentWrapper.get_innerHeight() + focus5.contentWrapper.paddingTop + focus5.contentWrapper.paddingBottom) + p;
+            var y3: Float = y + (focus5.contentWrapper.innerHeight + focus5.contentWrapper.paddingTop + focus5.contentWrapper.paddingBottom) + p;
             fc22.x = x3;
             fc22.y = y3;
             var fc32: HSprite = this.fc3;
             var focus6: WindowElement = this.focus;
-            var y4: Float = y + (focus6.contentWrapper.get_innerHeight() + focus6.contentWrapper.paddingTop + focus6.contentWrapper.paddingBottom) + p;
+            var y4: Float = y + (focus6.contentWrapper.innerHeight + focus6.contentWrapper.paddingTop + focus6.contentWrapper.paddingBottom) + p;
             fc32.x = x - p;
             fc32.y = y4;
             this.win.over(this.fc0);

@@ -21,7 +21,7 @@ class ArenaEntrance extends LoreManager {
             cabinetClose.x = cabinetSpr.x;
             cabinetClose.y = cabinetSpr.y;
             this.level.scroller.addChildAt(cabinetClose, Const.DP_ROOM_WALLS);
-            this.get_fx().flashMask(16777215, 0.15, 0.3);
+            this.fx.flashMask(16777215, 0.15, 0.3);
             if (cabinetSpr != null && cabinetSpr.parent != null) {
                 cabinetSpr.parent.removeChild(cabinetSpr);
             }
@@ -32,7 +32,7 @@ class ArenaEntrance extends LoreManager {
             sprOff.x = spr.x;
             sprOff.y = spr.y;
             this.level.scroller.addChildAt(sprOff, Const.DP_ROOM_BACK_DECO);
-            this.get_fx().flashMask(16777215, 0.15, 0.3);
+            this.fx.flashMask(16777215, 0.15, 0.3);
             if (spr != null && spr.parent != null) {
                 spr.parent.removeChild(spr);
             }

@@ -69,7 +69,7 @@ class SewerCreature extends en.inter.Npc {
     public override function onCooldownEnd(k: String, idx: Int): Void {
         super.onCooldownEnd(k, idx);
         if (k == "idleAnimOn") {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         }
     }
 
@@ -83,9 +83,9 @@ class SewerCreature extends en.inter.Npc {
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/gollum.atlas"), null, 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
-        this.spr.get_anim().registerStateAnim("gollumIdle", 0, 0.2, null);
-        this.spr.get_anim().registerStateAnim("gollumOff", 99, 0.2, () -> !this.isPresent);
-        this.spr.get_anim().registerTransition("idle", "gollumGrabStart", "gollumGrab", null, null, null);
+        this.spr.anim.registerStateAnim("gollumIdle", 0, 0.2, null);
+        this.spr.anim.registerStateAnim("gollumOff", 99, 0.2, () -> !this.isPresent);
+        this.spr.anim.registerTransition("idle", "gollumGrabStart", "gollumGrab", null, null, null);
         var lib: SpriteLib = Assets.lib.get("atlas/gollum.atlas");
         var hSprite: HSprite = lib.h_get("gollumWall", 0.5, 1, __dcNs, __dcNp);
         this.wall = hSprite;
@@ -99,17 +99,17 @@ class SewerCreature extends en.inter.Npc {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.wall != null) {
-            this.wall.set_visible(!this.isOutOfGame && this.visible);
+            this.wall.visible = !this.isOutOfGame && this.visible;
         }
     }
 
     public function leave(): Void {
         this.isPresent = false;
-        this.spr.get_anim().play("gollumLeft", null, null).setSpeed(0.25);
+        this.spr.anim.play("gollumLeft", null, null).setSpeed(0.25);
     }
 
     public function show(instant: Bool = false): Void {
-        this.spr.get_anim().play("gollumSpawn", null, null).setSpeed(0.5);
+        this.spr.anim.play("gollumSpawn", null, null).setSpeed(0.5);
         if (!instant) {
             this.delayer.addS(null, () -> this._level.viewport.shakeS(0.0, 2.0, 0.5), 0.2);
         }
@@ -161,22 +161,22 @@ class SewerCreature extends en.inter.Npc {
                     this._level.viewport.track(this, null);
                     gc.heroWalkUntil(this.h, this.getFootX() + this.dir * 24 * 0.5, -this.dir, (null : (Void -> Void)));
                     end("walk");
-                    this.h.spr.get_anim().play("interact", null, null).loop(null);
+                    this.h.spr.anim.play("interact", null, null).loop(null);
                     if (this.willShow) {
                         1800 >> this._level.fx.attackAnnounce(this.h);
                     }
                     2000;
-                    this.h.spr.get_anim().stopWithStateAnims();
+                    this.h.spr.anim.stopWithStateAnims();
                     if (this.willShow) {
                         this.angryRandomPhrase();
                         this.h.bumpAwayFrom(this, cast 2, null);
                         100;
-                        this.spr.get_anim().play("gollumGrab", null, null).loop(null).setSpeed(0.5);
+                        this.spr.anim.play("gollumGrab", null, null).loop(null).setSpeed(0.5);
                         this.isPresent = true;
                         end;
-                        this.h.spr.get_anim().play("fuckOff", null, null);
+                        this.h.spr.anim.play("fuckOff", null, null);
                         1500;
-                        this.spr.get_anim().stopWithStateAnims();
+                        this.spr.anim.stopWithStateAnims();
                         this.angryRandomEndPhrase();
                         end;
                         this.closeAllSays();
@@ -252,11 +252,11 @@ class SewerCreature extends en.inter.Npc {
                     this.say(Lang.t._("Tu ne voudrais pas aller me la chercher ?"), null, null, null);
                     end;
                     this.closeAllSays();
-                    h.spr.get_anim().play("me", null, null);
+                    h.spr.anim.play("me", null, null);
                     800;
-                    h.spr.get_anim().play("remain", null, null);
+                    h.spr.anim.play("remain", null, null);
                     1200;
-                    h.spr.get_anim().play("yes", null, null);
+                    h.spr.anim.play("yes", null, null);
                     1000;
                     this.say(Lang.t._("Hé hé, merci. Elle est quelque part dans ces égouts, de ton côté de la grille."), null, null, null);
                     end;
@@ -274,7 +274,7 @@ class SewerCreature extends en.inter.Npc {
                 var gc: GameCinematic = new GameCinematic();
                 gc.cm.create({
                     h.cancelVelocities();
-                    this.spr.get_anim().stopWithStateAnims();
+                    this.spr.anim.stopWithStateAnims();
                     this._level.viewport.track(this, null);
                     this.say(Lang.t._("Ah ! Te revoilà !"), null, null, null);
                     end;
@@ -286,10 +286,10 @@ class SewerCreature extends en.inter.Npc {
                     this.closeAllSays();
                     gc.heroWalkUntil(h, this.getFootX() - 139.2 * this.dir, -this.dir, (null : (Void -> Void)));
                     end("walk");
-                    h.spr.get_anim().play("remain", null, null);
+                    h.spr.anim.play("remain", null, null);
                     1200;
                     h.lookAt(this);
-                    h.spr.get_anim().play("no", null, null);
+                    h.spr.anim.play("no", null, null);
                     1000;
                     this.say(Lang.t._("Quoi ? Mais non, tu n'as rien à craindre !"), null, null, null);
                     end;
@@ -305,7 +305,7 @@ class SewerCreature extends en.inter.Npc {
                 var gc = new GameCinematic();
                 gc.cm.create({
                     h.cancelVelocities();
-                    this.spr.get_anim().stopWithStateAnims();
+                    this.spr.anim.stopWithStateAnims();
                     this._level.viewport.track(this, null);
                     this.say(Lang.t._("Hey, par ici !"), null, null, null);
                     end;
@@ -317,33 +317,33 @@ class SewerCreature extends en.inter.Npc {
                     this.say(Lang.t._("Est-ce que... tu l'as récupérée ?"), null, null, null);
                     end;
                     this.closeAllSays();
-                    h.spr.get_anim().play("ohYes", null, null);
+                    h.spr.anim.play("ohYes", null, null);
                     1000;
                     this.say(Lang.t._("Très bien. Maintenant, donne la moi."), null, null, null);
                     end;
                     this.closeAllSays();
-                    h.spr.get_anim().play("remain", null, null);
+                    h.spr.anim.play("remain", null, null);
                     1200;
-                    h.spr.get_anim().play("no", null, null);
+                    h.spr.anim.play("no", null, null);
                     1000;
                     this.say(Lang.t._("J'ai dit..."), null, null, null);
                     end;
                     this.say(Lang.t._("DONNE LA MOI !"), 12589080, null, null);
                     100;
-                    this.spr.get_anim().play("gollumGrab", null, null).loop(null).setSpeed(0.5);
+                    this.spr.anim.play("gollumGrab", null, null).loop(null).setSpeed(0.5);
                     h.bumpAwayFrom(this, null, null);
                     this._level.fx.attackAnnounce(h);
                     end;
                     this.closeAllSays();
-                    h.spr.get_anim().play("fuckOff", null, null);
+                    h.spr.anim.play("fuckOff", null, null);
                     1500;
-                    this.spr.get_anim().stopWithStateAnims();
+                    this.spr.anim.stopWithStateAnims();
                     this.say(Lang.t._("J'en étais sûr... Tu es comme les autres, après tout..."), null, null, null);
                     end;
                     this.say(Lang.t._("Tu vas le regretter..."), null, null, null);
                     end;
                     this.closeAllSays();
-                    h.spr.get_anim().play("what", null, null);
+                    h.spr.anim.play("what", null, null);
                     this.leave();
                     1000;
                     this.onEndCinematic(gc);
@@ -408,7 +408,7 @@ class SewerCreature extends en.inter.Npc {
     public function onEndCinematic(gc: GameCinematic): Void {
         var user: User = this.getUser();
         user.story.incNpcProgress(this.npcId);
-        this.h.spr.get_anim().stopWithStateAnims();
+        this.h.spr.anim.stopWithStateAnims();
         super.closeAllSays();
         this._level.viewport.track(this.h, null);
         this.talkDone = true;
@@ -509,7 +509,7 @@ class SewerCreature extends en.inter.Npc {
         }
         var owner = this.cd;
         if (flag2 && !owner.hasSetS("idleAnim", (10.0 + Math.random() * 10.0), false)) {
-            this.spr.get_anim().play("gollumGrab", null, null).loop(null).setSpeed(0.5);
+            this.spr.anim.play("gollumGrab", null, null).loop(null).setSpeed(0.5);
             var cd4: tool.Cooldown = this.cd;
             var checkedCooldown = this.cd;
             cd4.setF("idleAnimOn", (1.0 + Math.random()) * checkedCooldown.baseFps, false);
@@ -536,7 +536,7 @@ class SewerCreature extends en.inter.Npc {
         if (flag3) {
             var cd5: tool.Cooldown = this.cd;
             cd5.unset("idleAnimOn");
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         }
     }
 

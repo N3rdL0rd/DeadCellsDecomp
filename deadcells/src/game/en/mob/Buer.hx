@@ -42,15 +42,15 @@ class Buer extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/buer.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.buer0_n));
-        this.spr.get_anim().registerStateAnim("Atk", 4, null, function(): Bool {
+        this.spr.anim.registerStateAnim("Atk", 4, null, function(): Bool {
         if (!this.cd.has("rushing")) {
             return this.cd.has("sRushing");
         }
         return true;
     });
-        this.spr.get_anim().registerStateAnim("Load", 3, null, () -> this.hasSkillCharging());
-        this.spr.get_anim().registerStateAnim("Stun", 2, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("Walk", 0, null, null);
+        this.spr.anim.registerStateAnim("Load", 3, null, () -> this.hasSkillCharging());
+        this.spr.anim.registerStateAnim("Stun", 2, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("Walk", 0, null, null);
         var fxBuer: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxBuer);
         if (fxBuer != null) {
             this.backFx = new HSprite(fxBuer, "fxBuerIdle");
@@ -58,15 +58,15 @@ class Buer extends en.Mob {
             this.backFx.alpha = 0.5;
             this._level.scroller.addChildAt(this.backFx, Const.DP_ROOM_BACK_FX);
         }
-        this.backFx.get_anim().registerStateAnim("fxBuerAtk", 4, null, function(): Bool {
+        this.backFx.anim.registerStateAnim("fxBuerAtk", 4, null, function(): Bool {
         if (!this.cd.has("rushing")) {
             return this.cd.has("sRushing");
         }
         return true;
     });
-        this.backFx.get_anim().registerStateAnim("fxBuerLoad", 3, null, () -> this.hasSkillCharging());
-        this.backFx.get_anim().registerStateAnim("fxBuerWalk", 1, null, () -> this.isWalking());
-        this.backFx.get_anim().registerStateAnim("fxBuerIdle", 0, null, () -> this.affects[8].length <= 0);
+        this.backFx.anim.registerStateAnim("fxBuerLoad", 3, null, () -> this.hasSkillCharging());
+        this.backFx.anim.registerStateAnim("fxBuerWalk", 1, null, () -> this.isWalking());
+        this.backFx.anim.registerStateAnim("fxBuerIdle", 0, null, () -> this.affects[8].length <= 0);
     }
 
     public override function disposeGfx(): Void {
@@ -87,7 +87,7 @@ class Buer extends en.Mob {
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.addFrontRect(cast(inf.props.distance, Float), 4.0, null, null, null);
             atk.canUse = () -> {
-            if (this.get_pf() != null && this.get_mvWalk().curJump == null) {
+            if (this.pf != null && this.mvWalk.curJump == null) {
                 return Math.random() < cast(inf.props.chance, Float);
             }
             return false;
@@ -108,7 +108,7 @@ class Buer extends en.Mob {
             var inf: Data.Mob_skill = super.getOldSkillInfos("rush");
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.addFrontRect(cast(inf.props.distance, Float), 4.0, null, null, null);
-            atk.canUse = () -> this.get_pf() != null && this.aTarget != null && this.aTarget.get_pf() == this.get_pf() && this.get_mvWalk().curJump == null;
+            atk.canUse = () -> this.pf != null && this.aTarget != null && this.aTarget.pf == this.pf && this.mvWalk.curJump == null;
             atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
             atk.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16711680); };
             atk.dynOnChargeComplete = () -> {
@@ -201,16 +201,16 @@ class Buer extends en.Mob {
         this.backFx.y = this.spr.y;
         this.backFx.scaleX = this.spr.scaleX;
         this.backFx.scaleY = this.spr.scaleY;
-        this.backFx.set_visible(this.spr.visible);
+        this.backFx.visible = this.spr.visible;
     }
 
     public override function onAffectChange(x: Int, isActive: Bool): Void {
         super.onAffectChange(x, isActive);
         if (x == 8) {
             if (isActive) {
-                this.backFx.get_anim().play("fxBuerStun", null, null);
+                this.backFx.anim.play("fxBuerStun", null, null);
             } else {
-                this.backFx.get_anim().stopWithStateAnims();
+                this.backFx.anim.stopWithStateAnims();
             }
         }
     }

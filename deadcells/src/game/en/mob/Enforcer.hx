@@ -35,65 +35,65 @@ class Enforcer extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/Enforcer.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Enforcer0_n));
-        this.spr.get_anim().registerStateAnim("stunSHIELD", 110, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stunSHIELD", 110, null, function(): Bool {
         if (this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15) {
             return this.shielded;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("fallSHIELD", 104, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fallSHIELD", 104, null, function(): Bool {
         if (!this.isOnGround() && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
             return this.shielded;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("landSHIELD", 103, null, function(): Bool {
+        this.spr.anim.registerStateAnim("landSHIELD", 103, null, function(): Bool {
         if (this.isOnGround() && this.cd.has("land")) {
             return this.shielded;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walkSHIELD", 101, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walkSHIELD", 101, null, function(): Bool {
         if (this.isWalking()) {
             return this.shielded;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idleSHIELD", 100, null, () -> this.shielded);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 4, null, function(): Bool {
+        this.spr.anim.registerStateAnim("idleSHIELD", 100, null, () -> this.shielded);
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 4, null, function(): Bool {
         if (!this.isOnGround()) {
             return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("land", 3, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 3, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("run", 2, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerStateAnim("run", 2, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
         {
-            this.spr.get_anim().registerTransitions(["landSHIELD"], ["idleSHIELD", "walkSHIELD"], "riseSHIELD");
+            this.spr.anim.registerTransitions(["landSHIELD"], ["idleSHIELD", "walkSHIELD"], "riseSHIELD");
         }
-        this.spr.get_anim().registerTransition("stunSHIELD", "idleSHIELD", "stunIdleSHIELD", null, null, null);
+        this.spr.anim.registerTransition("stunSHIELD", "idleSHIELD", "stunIdleSHIELD", null, null, null);
         {
-            this.spr.get_anim().registerTransitions(["land"], ["idle", "walk"], "rise");
+            this.spr.anim.registerTransitions(["land"], ["idle", "walk"], "rise");
         }
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
         {
-            this.spr.get_anim().registerTransitions(["idleSHIELD", "walkSHIELD"], ["loadAtkASHIELD"], "idleLoadAtkASHIELD");
-        }
-        {
-            this.spr.get_anim().registerTransitions(["idleSHIELD", "walkSHIELD"], ["loadAtkB"], "idleLoadAtkB");
+            this.spr.anim.registerTransitions(["idleSHIELD", "walkSHIELD"], ["loadAtkASHIELD"], "idleLoadAtkASHIELD");
         }
         {
-            this.spr.get_anim().registerTransitions(["idle", "run"], ["loadAtkC1"], "idleLoadAtkC1", 2);
+            this.spr.anim.registerTransitions(["idleSHIELD", "walkSHIELD"], ["loadAtkB"], "idleLoadAtkB");
         }
-        this.spr.get_anim().registerTransition("atkC1", "loadAtkC2", "atkC1LoadAtkC2", null, null, null);
-        this.spr.get_anim().registerTransition("atkB", "idle", "atkBIdle", null, null, null);
+        {
+            this.spr.anim.registerTransitions(["idle", "run"], ["loadAtkC1"], "idleLoadAtkC1", 2);
+        }
+        this.spr.anim.registerTransition("atkC1", "loadAtkC2", "atkC1LoadAtkC2", null, null, null);
+        this.spr.anim.registerTransition("atkB", "idle", "atkBIdle", null, null, null);
     }
 
     public override function initSkills(): Void {
@@ -119,12 +119,12 @@ class Enforcer extends en.Mob {
             }
             this.dir = group;
         }
-        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+        this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         return;
         };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
         this._level.fx.landDirt(this.getFootX() + this.dir * inf.radius * 24.0, this.getFootY());
         this._level.viewport.shakeS(0.0, 0.4, 0.6);
@@ -164,18 +164,18 @@ class Enforcer extends en.Mob {
         atk.addFrontRect(inf.radius, this.hei / 24.0 * 1.5, null, null, null);
         atk.canUse = () -> this.shielded;
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+        this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = function(): Void {
-                this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+                this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
                 atk.playReleaseSfx(null, null);
                 this.delayer.addS(null, function() {
-                var anim: AnimManager = this.spr.get_anim();
+                var anim: AnimManager = this.spr.anim;
                 var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
                 if (group == inf.execAnim) {
-                    this.spr.get_anim().play("atkBIdle", null, null);
+                    this.spr.anim.play("atkBIdle", null, null);
                 }
             }, inf.lockAiAfter);
         };
@@ -214,9 +214,9 @@ class Enforcer extends en.Mob {
                 }
             }
         }
-        if (this.get_pf() != null) {
+        if (this.pf != null) {
             var fn2: ((Int, Int) -> Int) = (this.dir == -1 ? MLib.max : MLib.min);
-            var pf: Platform = this.get_pf();
+            var pf: Platform = this.pf;
             x = fn2(this.dir == -1 ? pf.left : pf.left + pf.wid - 1, x);
         }
         this.setPosCase(x, this.cy, null, null);
@@ -227,15 +227,15 @@ class Enforcer extends en.Mob {
                 var signDx: Int = (dx > 0.0 ? 1 : -1);
                 var value10: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
                 var absDiff: Float;
-                if (this.get_pf() == null) {
+                if (this.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var cellX: Float = this.cx + this.xr;
                     var left: Int;
                     if (signDx == -1) {
-                        left = this.get_pf().left;
+                        left = this.pf.left;
                     } else {
-                        var pf2: Platform = this.get_pf();
+                        var pf2: Platform = this.pf;
                         left = pf2.left + pf2.wid - 1 + 1;
                     }
                     var diff: Float = cellX - left;
@@ -272,7 +272,7 @@ class Enforcer extends en.Mob {
                 super.removeAllAffects(96);
                 super.lockAiS(0.5);
                 var play: AnimManager;
-                play = this.spr.get_anim().play("hit", null, null);
+                play = this.spr.anim.play("hit", null, null);
                 if (!play.destroyed && play.stack.length > 0) {
                     play.stack[play.stack.length - 1].speed = 0.3;
                 }
@@ -301,7 +301,7 @@ class Enforcer extends en.Mob {
                     }
                 }
                 super.setGlowColor(16347714, 14756869, null, null);
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
             }
         }
     }
@@ -367,7 +367,7 @@ class Enforcer extends en.Mob {
         if (flag2) {
             this.stopEverything();
             super.lockAiS(1.0);
-            this.spr.get_anim().play("hitSHIELD", null, null).setSpeed(0.0);
+            this.spr.anim.play("hitSHIELD", null, null).setSpeed(0.0);
             this.spr.setFrame(3);
         }
     }
@@ -375,7 +375,7 @@ class Enforcer extends en.Mob {
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         super.onCooldownEnd(k, subIndex);
         if (k == "blocking") {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         }
     }
 
@@ -499,8 +499,8 @@ class Enforcer extends en.Mob {
             this.delayedVolte = null;
         }
         super.resetQueuedOldSkill();
-        this.spr.get_anim().stopWithStateAnims();
-        this.spr.get_anim().clearOverlapAnim();
+        this.spr.anim.stopWithStateAnims();
+        this.spr.anim.clearOverlapAnim();
     }
 
     public override function getEntityCLIDS(): Array<Int> {

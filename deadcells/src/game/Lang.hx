@@ -1473,7 +1473,7 @@ class Lang {
         if (q == null) {
             return;
         }
-        q.set_returnChildren(true);
+        q.returnChildren = true;
         q.send(function(b: Bool) {
         if (!b) {
             q.close();
@@ -1485,7 +1485,7 @@ class Lang {
         if (q2 == null) {
             return;
         }
-        q2.set_returnKeyValueTags(true);
+        q2.returnKeyValueTags = true;
         q2.send(function(b: Bool) {
         var obj: Result;
         var score: Int;

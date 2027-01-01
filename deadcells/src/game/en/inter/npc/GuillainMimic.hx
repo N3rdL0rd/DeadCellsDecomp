@@ -35,9 +35,9 @@ class GuillainMimic extends en.inter.Npc {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/bankGuillains.atlas"), "ScaredGuillain", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         if (this._level.map.id == "Bank") {
-            this.spr.get_anim().registerStateAnim("ScaredGuillain", 0, 0.2, null);
+            this.spr.anim.registerStateAnim("ScaredGuillain", 0, 0.2, null);
         } else {
-            this.spr.get_anim().registerStateAnim("PsychoGuillain", 0, 0.2, null);
+            this.spr.anim.registerStateAnim("PsychoGuillain", 0, 0.2, null);
         }
     }
 

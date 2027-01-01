@@ -25,7 +25,7 @@ class LongBow extends tool.weap.BaseBow {
                 b.spr.set(null, "bumperArrow");
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
         b.createBulletLight(glowColor, 2);
-        b.beforeHit = (e2, a) -> a.setTag(2, b.getElapsedDistCase() >= cast(this.get_curSkillInf().props.range, Float));
+        b.beforeHit = (e2, a) -> a.setTag(2, b.getElapsedDistCase() >= cast(this.curSkillInf.props.range, Float));
         if (bulletsOut != null) {
             bulletsOut.push(b);
         }

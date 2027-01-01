@@ -65,10 +65,10 @@ class Dash extends Power {
             itemData = (item3.getItemData());
         }
         this.range = cast(itemData.props.range, Float);
-        var flag: Bool = (o.get_pf() != null) && ((o._level != null) && ((o.getLevelMap()) != null)) && ((o.getLevelMap()).hasColl(o.cx, o.cy + 1) && o.yr >= (o.getLevelMap()).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0
+        var flag: Bool = (o.pf != null) && ((o._level != null) && ((o.getLevelMap()) != null)) && ((o.getLevelMap()).hasColl(o.cx, o.cy + 1) && o.yr >= (o.getLevelMap()).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0
             || !o.ignoreSlopes && Math.abs(o.dy) < 0.1 && ({ var slopeMap: LevelMap = (o.getLevelMap()); var sx: Int = o.cx; var sy: Int = o.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }));
         if (flag) {
-            var pf: Platform = o.get_pf();
+            var pf: Platform = o.pf;
             var cxPlat: Int = o.cx;
             var rang_plat: Int = (this.dir == -1 ? cxPlat - pf.left : pf.left + pf.wid - 1 - cxPlat);
             var flag2: Bool;
@@ -149,7 +149,7 @@ class Dash extends Power {
             }
         }
         this.owner._level.fx.playTimeKeeperAttack(o, "kingsBladeFxDash", 1, 16773535, 16530435);
-        (cast this.owner : en.Hero).spr.get_anim().play("dash", null, null).loop(null);
+        (cast this.owner : en.Hero).spr.anim.play("dash", null, null).loop(null);
         tool.OnionSkin.fromEntity((cast this.owner : en.Hero), null, 16777011, 1.0, 1.0, false);
         if (isBack) {
             var rtPaired26693Obj = this.owner._level.lAudio;
@@ -220,8 +220,8 @@ class Dash extends Power {
 
     public override function onEnd(): Void {
         super.onEnd();
-        (cast this.owner : en.Hero).spr.get_anim().stopWithStateAnims();
-        (cast this.owner : en.Hero).spr.get_anim().play("dash", null, null);
+        (cast this.owner : en.Hero).spr.anim.stopWithStateAnims();
+        (cast this.owner : en.Hero).spr.anim.play("dash", null, null);
         if (!this.isBack) {
             (cast this.owner : en.Hero).transformInventoryItem(this.item, null);
             var me: Boot = Boot.ME;

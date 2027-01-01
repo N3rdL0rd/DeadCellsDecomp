@@ -154,8 +154,8 @@ class BeholderTtcl extends en.Mob {
                 var lib: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
                 var group: String = "groundTentacleIdle" + this.idLevel;
                 super.initSprite(lib, group, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
-                this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
-                this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
+                this.spr.anim.registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
+                this.spr.anim.registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
                 this.sprScaleY = (this._isInGround ? 0.0 : 1.0);
             case "offGround":
                 if (this.isStrokeAttk) {
@@ -202,21 +202,21 @@ class BeholderTtcl extends en.Mob {
     public override function onAffectChange(x: Int, isActive: Bool): Void {
         super.onAffectChange(x, isActive);
         if (x == 133) {
-            var anim: libs.heaps.slib.AnimManager = this.fxSweep.get_anim();
+            var anim: libs.heaps.slib.AnimManager = this.fxSweep.anim;
             anim.genSpeed = isActive ? super.get_slowFactor() : 0.5;
         }
         if ((x == 23 || x == 8 || x == 15) && this.isStrokeAttk) {
             if (isActive) {
                 this.timeLeftOffGround = this.cd.getF("offGround") / this.cd.baseFps;
                 this.cd.unset("offGround");
-                this.fxSweep.get_anim().genSpeed = 0.0;
+                this.fxSweep.anim.genSpeed = 0.0;
             } else {
-                this.fxSweep.get_anim().genSpeed = 0.5;
+                this.fxSweep.anim.genSpeed = 0.5;
                 this.cd.setS("offGround", this.timeLeftOffGround, false);
             }
         }
         if (x == 24) {
-            this.fxSweep.get_anim().genSpeed = (isActive ? Const.value0("TimeDistorsionMul") : 0.5);
+            this.fxSweep.anim.genSpeed = (isActive ? Const.value0("TimeDistorsionMul") : 0.5);
         }
     }
 
@@ -333,14 +333,14 @@ class BeholderTtcl extends en.Mob {
         }
         this.idLevel = idLevel;
         super.initSprite(Assets.lib.get("atlas/beholder.atlas"), ("groundTentacleIdle" + this.idLevel), 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
-        this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
-        this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
+        this.spr.anim.registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
+        this.spr.anim.registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
         this.sprScaleY = (this._isInGround ? 0.0 : 1.0);
         var hSprite: HSprite = Assets.fxEnemy.h_get("fxDashBeholderA");
         this.fxSweep = hSprite;
         this.fxSweep.setCenterRatio(1.0, 1.0);
-        this.fxSweep.get_anim().play("fxDashBeholderA", null, null).loop(null);
-        this.fxSweep.get_anim().genSpeed = 0.5;
+        this.fxSweep.anim.play("fxDashBeholderA", null, null).loop(null);
+        this.fxSweep.anim.genSpeed = 0.5;
         this.fxSweep.alpha = 0.0;
         this._level.scroller.addChildAt(this.fxSweep, Const.DP_ROOM_MAIN);
         super.set_easeSpritePos(true);
@@ -357,7 +357,7 @@ class BeholderTtcl extends en.Mob {
         e.holdWhile(this.isAlive, true, 0.25, function(chan: hxd.snd.Channel) {
         var sqSpeed: Float = this.dx * this.dx + this.dy * this.dy;
         var target: Float = (sqSpeed > 0.0 ? 0.33 : 0.0);
-        chan.set_volume(chan.volume + (target - chan.volume) * 0.1);
+        chan.volume = chan.volume + (target - chan.volume) * 0.1;
         });
     }, Math.random() * 0.33);
     }
@@ -410,7 +410,7 @@ class BeholderTtcl extends en.Mob {
             this.hei = this.heiC * 24;
             this.radius = this.hei * 0.25;
             this._level.fx.tentacleOut(this.getFootX(), this.getFootY(), 20.0);
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             anim.play("groundTentacleAtk" + this.idLevel, null, null).loop(null);
             if (!anim.destroyed && anim.stack.length > 0) {
                 anim.stack[anim.stack.length - 1].playDuration = 30.0;
@@ -481,9 +481,9 @@ class BeholderTtcl extends en.Mob {
         var sweepBeginX3: Int;
         this.isSweepingAttk = true;
         if (Std.random(2) == 0) {
-            sweepBeginX = this.get_pf().left + 1;
+            sweepBeginX = this.pf.left + 1;
         } else {
-            var pf: Platform = this.get_pf();
+            var pf: Platform = this.pf;
             sweepBeginX = pf.left + pf.wid - 1 - 1;
         }
         this.sweepBeginX = sweepBeginX;
@@ -496,11 +496,11 @@ class BeholderTtcl extends en.Mob {
         var propsDistance: Float = cast(inf2.props.distance, Float);
         if (dist < propsDistance) {
             var sweepBeginX2: Int = this.sweepBeginX;
-            if (sweepBeginX2 == this.get_pf().left + 1) {
-                pf2 = this.get_pf();
+            if (sweepBeginX2 == this.pf.left + 1) {
+                pf2 = this.pf;
                 sweepBeginX3 = pf2.left + pf2.wid - 1 - 1;
             } else {
-                sweepBeginX3 = this.get_pf().left + 1;
+                sweepBeginX3 = this.pf.left + 1;
             }
             this.sweepBeginX = sweepBeginX3;
         }
@@ -508,7 +508,7 @@ class BeholderTtcl extends en.Mob {
         return;
     };
             this.sweepAtk.canUse = function(): Bool {
-        if (this.get_pf() == null) {
+        if (this.pf == null) {
             return false;
         }
         if (this.isStrokeAttk) {
@@ -665,7 +665,7 @@ class BeholderTtcl extends en.Mob {
             this.hei = this.heiC * 24;
             this.radius = this.hei * 0.25;
             this.tw.createMs(this.sprScaleY, 1.0, 50.0);
-            this.spr.get_anim().play("groundTentacleDash" + this.idLevel, null, null).loop(null);
+            this.spr.anim.play("groundTentacleDash" + this.idLevel, null, null).loop(null);
             this.dir = this.sweepBeginX < this.sweepEndX ? 1 : -1;
         } else {
             if (this.cx == this.sweepEndX && !this._isInGround) {

@@ -23,7 +23,7 @@ class IconText extends WindowElement {
         icon.scaleX = pixelScale;
         icon.scaleY = pixelScale;
         var win: Window = this.win;
-        this.tf.set_maxWidth(Std.int(win.uMaxWid * win.get_pixelScale()) / this.tf.scaleX);
-        this.contentWrapper.set_minHeight(Std.int(this.tf.get_textHeight() * this.tf.scaleY));
+        this.tf.maxWidth = Std.int(win.uMaxWid * win.pixelScale) / this.tf.scaleX;
+        this.contentWrapper.minHeight = Std.int(this.tf.textHeight * this.tf.scaleY);
     }
 }

@@ -75,9 +75,9 @@ class MagicSalve extends tool.Weapon {
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
         b.createBulletLight(glowColor, 2);
         b.sprScaleX = b.sprScaleY = cast(super.get_curSkillInf().props.scale, Float);
-        this.owner._level.fx.sonicShoot(this.get_shootX(), this.get_shootY(), ang, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
+        this.owner._level.fx.sonicShoot(this.shootX, this.shootY, ang, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
         this.owner._level.viewport.bumpDir(this.owner.dir, null);
-        FlashLight.create(this.owner._level, this.get_shootX(), this.get_shootY(), cast(super.get_curSkillInf().glowColor, Int), 48.0, 0.8, null, null);
+        FlashLight.create(this.owner._level, this.shootX, this.shootY, cast(super.get_curSkillInf().glowColor, Int), 48.0, 0.8, null, null);
         return false;
     }
 }

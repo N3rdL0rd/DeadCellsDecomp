@@ -15,7 +15,7 @@ class GotoClockTower extends GameCinematic {
             hero.cancelVelocities();
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.clock_bell2, cast 1, cast 1, null);
             300 >> pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-            600 >> hero.spr.get_anim().play("what", null, null);
+            600 >> hero.spr.anim.play("what", null, null);
             1000;
             @:step {
                 var portal_: en.inter.Portal = new en.inter.Portal(hero._level, hero.cx, hero.cy, null, false);
@@ -27,7 +27,7 @@ class GotoClockTower extends GameCinematic {
             pr.Game.ME.curLevel.fx.portalStart((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041, 16301458);
             portal[0].lightVisible = true;
             1100;
-            hero.spr.get_anim().play("travolta", null, null);
+            hero.spr.anim.play("travolta", null, null);
             portal[0].show();
             800;
             @:step {
@@ -50,7 +50,7 @@ class GotoClockTower extends GameCinematic {
     public override function update(): Void {
         super.update();
         if (this.cd.has("fadeOut")) {
-            this.hero.set_sprAlpha(this.cd.getRatio("fadeOut"));
+            this.hero.sprAlpha = this.cd.getRatio("fadeOut");
         }
     }
 }

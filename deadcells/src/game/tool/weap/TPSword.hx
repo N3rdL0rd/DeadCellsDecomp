@@ -58,10 +58,12 @@ class TPSword extends tool.Weapon {
         }
     }
 
+    public var hasShield(get, never): Bool;
     public function get_hasShield(): Bool {
         return this.owner.weaponsManager.hasInMain(tool.weap.AlucardShield);
     }
 
+    public var shouldDoSpecialAtk(get, never): Bool;
     public function get_shouldDoSpecialAtk(): Bool {
         var aShield: tool.Weapon = this.owner.weaponsManager.findInMain(tool.weap.AlucardShield);
         if (aShield != null) {
@@ -77,9 +79,9 @@ class TPSword extends tool.Weapon {
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.animId != null) {
             var cinfAnimId: String = cinf.animId;
-            var altAnim: String = (this.get_hasShield() ? cinf.props.altAnim : "");
+            var altAnim: String = (this.hasShield ? cinf.props.altAnim : "");
             var animId: String = cinfAnimId + altAnim;
-            var a: AnimManager = this.owner.spr.get_anim().play(animId, null, null).stopOnLastFrame();
+            var a: AnimManager = this.owner.spr.anim.play(animId, null, null).stopOnLastFrame();
             var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
                 var cinfAnimSpd: Float = cast(cinf.animSpd, Float);
@@ -94,7 +96,7 @@ class TPSword extends tool.Weapon {
             if (cinf.animSpd != null && cast(cinf.animSpd, Float) < 0.0) {
                 a.reverse();
             }
-            if (this.get_hasShield() && (super.get_cycle() == 1 || super.get_cycle() == 3 || super.get_cycle() == 5 || super.get_cycle() == 7)) {
+            if (this.hasShield && (super.get_cycle() == 1 || super.get_cycle() == 3 || super.get_cycle() == 5 || super.get_cycle() == 7)) {
                 var shield: tool.weap.BaseShield = (cast this.owner.weaponsManager.findInMain(tool.weap.AlucardShield) : tool.weap.BaseShield);
                 var aluShield: tool.weap.AlucardShield = (cast shield : tool.weap.AlucardShield);
                 aluShield.parryForS(0.25);
@@ -108,7 +110,7 @@ class TPSword extends tool.Weapon {
     public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.fxId != null) {
             var cinfFxId: String = cinf.fxId;
-            var altAnim: String = (this.get_shouldDoSpecialAtk() ? cinf.props.altAnim : "");
+            var altAnim: String = (this.shouldDoSpecialAtk ? cinf.props.altAnim : "");
             var fxId: String = cinfFxId + altAnim;
             var innerColor: Null<Int> = (cinf.fxProps != null ? cinf.fxProps.fxInnerColor : null);
             var outerColor: Null<Int> = (cinf.fxProps != null && cinf.fxProps.fxOuterColor != null ? cinf.fxProps.fxOuterColor : innerColor);
@@ -143,7 +145,7 @@ class TPSword extends tool.Weapon {
         for (item in reset.toArray()) {
             var area: tool.Area;
             if (rtThis.areas != null) {
-                area = rtThis.areas[rtThis.get_cycle()];
+                area = rtThis.areas[rtThis.cycle];
             } else {
                 area = null;
             }
@@ -830,7 +832,7 @@ class TPSword extends tool.Weapon {
             }
             this.owner._level.viewport.shakeS(0.5, 0.1, 0.3);
         } else {
-            rtThis.set_cycle(rtThis.get_cycle() + (this.skills.length >> 1));
+            rtThis.cycle = rtThis.cycle + (this.skills.length >> 1);
         }
     }
 
@@ -1033,8 +1035,8 @@ class TPSword extends tool.Weapon {
         viewport.customSlowSpeed = cast(customSlowSpeed, Float);
         viewport.cd.setF("slow", viewport.cd.baseFps, true, null);
         this.tpOnion((tcx + txr) * 24.0, (tcy + tyr) * 24.0);
-        var previousEyeX: Float = this.owner.get_headX() + this.owner.dir * 24 * 1.0;
-        var previousEyeY: Float = this.owner.get_headY();
+        var previousEyeX: Float = this.owner.headX + this.owner.dir * 24 * 1.0;
+        var previousEyeY: Float = this.owner.headY;
         this.owner.safeTpTo(tcx, tcy, txr, tyr, true);
         this.owner.dir = dirToE;
         if (tcx == e.cx) {

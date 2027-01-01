@@ -40,7 +40,7 @@ class Necromant extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/Necromant.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Necromant0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -88,8 +88,8 @@ class Necromant extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -134,10 +134,10 @@ class Necromant extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 
     public override function initSkills(): Void {
@@ -146,12 +146,12 @@ class Necromant extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, true, null);
         atk.dynOnChargeStart = function(): Void {
-            this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+            this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
             atk.playChargeSfx(null, null);
             this.isFleeing = false;
         };
         atk.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+            this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
             atk.playReleaseSfx(null, null);
         };
         atk.dynOnChargeComplete = function(): Void {
@@ -176,12 +176,12 @@ class Necromant extends en.Mob {
             this.reviveSkill.interrupt();
             return;
         }
-        this.spr.get_anim().play(this.reviveSkillInf.chargeAnim, null, null).loop(null).setSpeed(cast(this.reviveSkillInf.chargeAnimSpd, Float));
+        this.spr.anim.play(this.reviveSkillInf.chargeAnim, null, null).loop(null).setSpeed(cast(this.reviveSkillInf.chargeAnimSpd, Float));
         this.reviveSkill.playChargeSfx(null, null);
         return;
     };
         this.reviveSkill.dynOnAttackAnim = function() {
-        this.spr.get_anim().play(this.reviveSkillInf.execAnim, null, null).setSpeed(cast(this.reviveSkillInf.execAnimSpd, Float));
+        this.spr.anim.play(this.reviveSkillInf.execAnim, null, null).setSpeed(cast(this.reviveSkillInf.execAnimSpd, Float));
     };
         this.reviveSkill.dynOnChargeComplete = () -> {
         this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", this.getFootX(), this.getCenterY(), this.dir, 0.75, this.reviveSkill.getCastSpeed(), null);
@@ -202,8 +202,8 @@ class Necromant extends en.Mob {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk2.addFrontCircle(inf.radius, true, inf.props.distance);
         atk2.canUse = function(): Bool {
-            if (this.get_pf() != null) {
-                var pf = this.get_pf();
+            if (this.pf != null) {
+                var pf = this.pf;
                 var targetBarrierCx = this.getTargetBarrierCx();
                 var target = this.aTarget;
                 var rel = target == null ? this.dir : ((this.getFootX() > target.getFootX()) ? -1 : 1);
@@ -213,12 +213,12 @@ class Necromant extends en.Mob {
             return false;
     };
         atk2.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+        this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk2.playReleaseSfx(null, null);
         return;
     };
@@ -238,7 +238,7 @@ class Necromant extends en.Mob {
                 } else {
                     flag2 = false;
                 }
-                flag = flag2 && e.cy <= this.get_pf().walkY;
+                flag = flag2 && e.cy <= this.pf.walkY;
             } else {
                 flag = true;
             }
@@ -247,7 +247,7 @@ class Necromant extends en.Mob {
                 e.bump(value2, 0.0, true);
             }
         }
-        (new en.inter.NecromantForceField(this._level, targetCx, this.get_pf().walkY, this, cast(inf.props.duration, Float), cast(inf.props.delay, Float))).init();
+        (new en.inter.NecromantForceField(this._level, targetCx, this.pf.walkY, this, cast(inf.props.duration, Float), cast(inf.props.delay, Float))).init();
         return;
     };
     }
@@ -398,7 +398,7 @@ class Necromant extends en.Mob {
         var dx: Float;
         var centerY: Float;
         if (this.isOnScreen && aTarget != null) {
-            if (aTarget.get_pf() != super.get_pf()) {
+            if (aTarget.pf != super.get_pf()) {
                 if (aTarget == null) {
                     dist = 99999.0;
                 } else {

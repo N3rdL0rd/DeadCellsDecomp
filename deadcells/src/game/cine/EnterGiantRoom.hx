@@ -33,15 +33,15 @@ class EnterGiantRoom extends GameCinematic {
             this.nameBossTxt = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(this.nameBossTxt, Const.ROOT_DP_CTX_UI);
             var nameBossTxt4: Text = this.nameBossTxt;
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
             var nameBossTxt3: Text = this.nameBossTxt;
-            var x: Int = Std.int(customStageWidth - Std.int(nameBossTxt3.get_textWidth() * nameBossTxt3.scaleX)) >> 1;
+            var x: Int = Std.int(customStageWidth - Std.int(nameBossTxt3.textWidth * nameBossTxt3.scaleX)) >> 1;
             nameBossTxt4.x = x;
             var nameBossTxt5: Text = this.nameBossTxt;
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
             nameBossTxt5.y = customStageHeight * 0.18;
             this.nameBossTxt.alpha = 0.0;
-            this.nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
+            this.nameBossTxt.visible = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
             var e: en.inter.door.BossDoor;
             if (!game.isTraining() && !game.isBossRush()) {
                 this.cm.create({
@@ -53,7 +53,7 @@ class EnterGiantRoom extends GameCinematic {
                     this.heroWalkUntil(hero, this.boss.combatZoneCXMid * 24, null, (null : (Void -> Void)));
                     1250;
                     pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_giant_fist_lavaout, this.boss.leftHand, null, null, null);
-                    this.boss.leftHand.moveTo(this.boss.leftHand.get_idleX() - 48.0, (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
+                    this.boss.leftHand.moveTo(this.boss.leftHand.idleX - 48.0, (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
                     end("walk");
                     this.boss.leftHand.cineStomp();
                     if (bossDoors.length > 0) {
@@ -65,27 +65,27 @@ class EnterGiantRoom extends GameCinematic {
                     50;
                     this.boss.setLeftFloorState(false);
                     pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-                    pr.Game.ME.curLevel.viewport.goTo(this.boss.leftHand.getFootX() + (hero.getFootX() - this.boss.leftHand.getFootX()) * 0.5, hero.get_headY(), null);
-                    hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
+                    pr.Game.ME.curLevel.viewport.goTo(this.boss.leftHand.getFootX() + (hero.getFootX() - this.boss.leftHand.getFootX()) * 0.5, hero.headY, null);
+                    hero.spr.anim.play("crouch", null, null).stopOnLastFrame();
                     500;
                     hero.lookAt(this.boss.leftHand);
                     500;
-                    hero.spr.get_anim().play("rise", null, null);
+                    hero.spr.anim.play("rise", null, null);
                     1000;
                     pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_giant_fist_lavaout, this.boss.rightHand, null, null, null);
-                    this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
+                    this.boss.rightHand.moveTo(this.boss.rightHand.idleX + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
                     250;
                     hero.lookAt(this.boss.rightHand);
-                    pr.Game.ME.curLevel.viewport.goTo(this.boss.rightHand.getFootX() - (this.boss.rightHand.getFootX() - hero.getFootX()) * 0.5, hero.get_headY(), null);
+                    pr.Game.ME.curLevel.viewport.goTo(this.boss.rightHand.getFootX() - (this.boss.rightHand.getFootX() - hero.getFootX()) * 0.5, hero.headY, null);
                     750;
                     hero.bump(((this.boss.combatZoneCXMin + 4.5) * 24.0 - hero.getFootX()) / 24.0 * 0.2, -0.4, true);
-                    pr.Game.ME.curLevel.viewport.goTo(this.boss.getFootX(), hero.get_headY(), null);
+                    pr.Game.ME.curLevel.viewport.goTo(this.boss.getFootX(), hero.headY, null);
                     this.boss.rightHand.cineStomp();
                     50;
                     this.boss.setRightFloorState(false);
                     500;
                     pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_lavaout, null, null, null);
-                    this.boss.moveTo(this.boss.get_idleX(), this.boss.get_idleY(), 1.0, null);
+                    this.boss.moveTo(this.boss.idleX, this.boss.idleY, 1.0, null);
                     pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 2.0);
                     1000;
                     pr.Game.ME.curLevel.viewport.track(this.boss, false);
@@ -103,7 +103,7 @@ class EnterGiantRoom extends GameCinematic {
                     game.tw.createMs(this.nameBossTxt.alpha, 0.0, 600.0).end(this.nameBossTxt.remove);
                     500;
                     this.boss.setHeadOffset(-19.200000000000003, 28.799999999999997, null, null);
-                    pr.Game.ME.curLevel.viewport.goTo(hero.getFootX() + (this.boss.getFootX() - hero.getFootX()) * 0.5, this.boss.get_headY() + (hero.get_headY() - this.boss.get_headY()) * 0.66, null);
+                    pr.Game.ME.curLevel.viewport.goTo(hero.getFootX() + (this.boss.getFootX() - hero.getFootX()) * 0.5, this.boss.headY + (hero.headY - this.boss.headY) * 0.66, null);
                     500;
                     this.boss.spr.set(null, "sniff", 0, false);
                     pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_sniff, null, null, null);
@@ -120,12 +120,12 @@ class EnterGiantRoom extends GameCinematic {
                     this.boss.closeSay();
                     this.boss.setHeadOffset(0.0, 0.0, null, null);
                     300;
-                    hero.spr.get_anim().play("yes", null, null);
+                    hero.spr.anim.play("yes", null, null);
                     800;
                     this.boss.say(Lang.t._("Le Mal-être vous a bien changé !"), null, null, null);
                     end;
                     this.boss.closeSay();
-                    hero.spr.get_anim().play("what", null, null);
+                    hero.spr.anim.play("what", null, null);
                     this.boss.spr.set(null, "smile", 0, false);
                     pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_laugh, null, null, null);
                     this.tw.createMs(this.boss.laughRate, Math.PI * 2.0 * 6.0, TType.TEaseOut, 2000.0);
@@ -149,7 +149,7 @@ class EnterGiantRoom extends GameCinematic {
                     100;
                     this.boss.say(Lang.t._("Malgrès toutes mes mises en garde..."), null, null, null);
                     end;
-                    this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.1, null);
+                    this.boss.rightHand.moveTo(this.boss.rightHand.idleX + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.1, null);
                     200;
                     this.boss.rightHand.cineStomp();
                     100;
@@ -162,8 +162,8 @@ class EnterGiantRoom extends GameCinematic {
                     end;
                     this.boss.closeSay();
                     500;
-                    this.boss.leftHand.moveTo(this.boss.leftHand.get_idleX() - 48.0, (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.2, null);
-                    this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.2, null);
+                    this.boss.leftHand.moveTo(this.boss.leftHand.idleX - 48.0, (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.2, null);
+                    this.boss.rightHand.moveTo(this.boss.rightHand.idleX + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.2, null);
                     500;
                     this.boss.leftHand.cineStomp();
                     this.boss.rightHand.cineStomp();
@@ -195,7 +195,7 @@ class EnterGiantRoom extends GameCinematic {
                     this.heroWalkUntil(hero, this.boss.combatZoneCXMid * 24, null, (null : (Void -> Void)));
                     1250;
                     pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_giant_fist_lavaout, this.boss.leftHand, null, null, null);
-                    this.boss.leftHand.moveTo(this.boss.leftHand.get_idleX() - 48.0, (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
+                    this.boss.leftHand.moveTo(this.boss.leftHand.idleX - 48.0, (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
                     end("walk");
                     this.boss.leftHand.cineStomp();
                 });
@@ -215,32 +215,32 @@ class EnterGiantRoom extends GameCinematic {
                     this.boss.setLeftFloorState(false);
                     pr.Game.ME.curLevel.fx.attackAnnounce(hero);
                     @:step {
-                        pr.Game.ME.curLevel.viewport.goTo(this.boss.leftHand.getFootX() + (hero.getFootX() - this.boss.leftHand.getFootX()) * 0.5, hero.get_headY(), null);
+                        pr.Game.ME.curLevel.viewport.goTo(this.boss.leftHand.getFootX() + (hero.getFootX() - this.boss.leftHand.getFootX()) * 0.5, hero.headY, null);
                     };
-                    hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
+                    hero.spr.anim.play("crouch", null, null).stopOnLastFrame();
                     500;
                     hero.lookAt(this.boss.leftHand);
                     500;
-                    hero.spr.get_anim().play("rise", null, null);
+                    hero.spr.anim.play("rise", null, null);
                     1000;
                     pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_giant_fist_lavaout, this.boss.rightHand, null, null, null);
-                    this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
+                    this.boss.rightHand.moveTo(this.boss.rightHand.idleX + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
                     250;
                     hero.lookAt(this.boss.rightHand);
                     @:step {
-                        pr.Game.ME.curLevel.viewport.goTo(this.boss.rightHand.getFootX() - (this.boss.rightHand.getFootX() - hero.getFootX()) * 0.5, hero.get_headY(), null);
+                        pr.Game.ME.curLevel.viewport.goTo(this.boss.rightHand.getFootX() - (this.boss.rightHand.getFootX() - hero.getFootX()) * 0.5, hero.headY, null);
                     };
                     750;
                     hero.bump(((this.boss.combatZoneCXMin + 4.5) * 24.0 - hero.getFootX()) / 24.0 * 0.2, -0.4, true);
                     @:step {
-                        pr.Game.ME.curLevel.viewport.goTo(this.boss.getFootX(), hero.get_headY(), null);
+                        pr.Game.ME.curLevel.viewport.goTo(this.boss.getFootX(), hero.headY, null);
                     };
                     this.boss.rightHand.cineStomp();
                     50;
                     this.boss.setRightFloorState(false);
                     500;
                     pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_lavaout, null, null, null);
-                    this.boss.moveTo(this.boss.get_idleX(), this.boss.get_idleY(), 1.0, null);
+                    this.boss.moveTo(this.boss.idleX, this.boss.idleY, 1.0, null);
                     pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 2.0);
                     1000;
                     pr.Game.ME.curLevel.viewport.track(this.boss, false);
@@ -304,7 +304,7 @@ class EnterGiantRoom extends GameCinematic {
         });
             }
         }
-        this.boss.moveTo(this.boss.get_idleX(), this.boss.get_idleY(), 0.1, null);
+        this.boss.moveTo(this.boss.idleX, this.boss.idleY, 0.1, null);
         this.boss.setNemesisTarget(hero);
         this.boss.laughRate = 0.0;
         if (this.nameBossTxt != null) {
@@ -315,8 +315,8 @@ class EnterGiantRoom extends GameCinematic {
         }
         this.boss.leftHand.forceClosed = false;
         this.boss.rightHand.forceClosed = false;
-        this.boss.leftHand.setPosPixel(this.boss.leftHand.get_idleX(), this.boss.leftHand.get_idleY());
-        this.boss.rightHand.setPosPixel(this.boss.rightHand.get_idleX(), this.boss.rightHand.get_idleY());
+        this.boss.leftHand.setPosPixel(this.boss.leftHand.idleX, this.boss.leftHand.idleY);
+        this.boss.rightHand.setPosPixel(this.boss.rightHand.idleX, this.boss.rightHand.idleY);
         this.boss.setLeftFloorState(false);
         this.boss.setRightFloorState(false);
         this.boss._level.viewport.tweenZoom(1.0, 500.0);

@@ -34,7 +34,7 @@ class DeadCultist extends en.Interactive {
         var group: String = "dead" + this.deadCultistID;
         var dpRoomMainBack: Int = Const.DP_ROOM_MAIN_BACK;
         super.initSprite(lib, group, 0.5, 0.5, dpRoomMainBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.DeadCultist0_n));
-        this.spr.get_anim().play("dead" + this.deadCultistID, null, null).stopOnLastFrame();
+        this.spr.anim.play("dead" + this.deadCultistID, null, null).stopOnLastFrame();
     }
 
     public override function canBeActivated(by: en.Hero): Bool {

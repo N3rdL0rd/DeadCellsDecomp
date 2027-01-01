@@ -37,34 +37,34 @@ class AggressiveZombie extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/AgressiveZombi.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.AgressiveZombi0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("*", "atkLoadA", "idleAtkLoadA", null, null, null);
-        this.spr.get_anim().registerTransition("*", "atkLoadB", "idleAtkLoadB", null, null, null);
-        this.spr.get_anim().registerTransition("*", "atkLoadC", "idleAtkLoadC", null, null, null);
-        this.spr.get_anim().registerTransition("atkA", "*", "atkIdleA", null, null, null);
-        this.spr.get_anim().registerTransition("atkB", "*", "atkIdleB", null, null, null);
-        this.spr.get_anim().registerTransition("atkC", "*", "atkIdleC", null, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("*", "atkLoadA", "idleAtkLoadA", null, null, null);
+        this.spr.anim.registerTransition("*", "atkLoadB", "idleAtkLoadB", null, null, null);
+        this.spr.anim.registerTransition("*", "atkLoadC", "idleAtkLoadC", null, null, null);
+        this.spr.anim.registerTransition("atkA", "*", "atkIdleA", null, null, null);
+        this.spr.anim.registerTransition("atkB", "*", "atkIdleB", null, null, null);
+        this.spr.anim.registerTransition("atkC", "*", "atkIdleC", null, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function initSkills(): Void {
@@ -74,12 +74,12 @@ class AggressiveZombie extends en.Mob {
         atk.canUse = () -> !(this.cd.has("jumping") || this.cd.has("swapping"));
         atk.addFrontRect(inf.radius, 2.0, inf.props.x, null, null);
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+        this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -94,14 +94,14 @@ class AggressiveZombie extends en.Mob {
         if (this.life > 0 && !this.destroyed) {
             var signBump: Int = (bump > 0.0 ? 1 : -1);
             var value3: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 if (signBump == -1) {
-                    left = this.get_pf().left;
+                    left = this.pf.left;
                 } else {
-                    pf = this.get_pf();
+                    pf = this.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 absDiff = hxd.Math.abs((cellX - left : Float));
@@ -132,12 +132,12 @@ class AggressiveZombie extends en.Mob {
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontRect(inf1.radius, 2.0, inf1.props.x, null, null);
         atk1.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null).setSpeed(cast(inf1.chargeAnimSpd, Float));
+        this.spr.anim.play(inf1.chargeAnim, null, null).loop(null).setSpeed(cast(inf1.chargeAnimSpd, Float));
         atk1.playChargeSfx(null, null);
         return;
     };
         atk1.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf1.execAnim, null, null).setSpeed(cast(inf1.execAnimSpd, Float));
+        this.spr.anim.play(inf1.execAnim, null, null).setSpeed(cast(inf1.execAnimSpd, Float));
         atk1.playReleaseSfx(null, null);
         return;
     };
@@ -152,14 +152,14 @@ class AggressiveZombie extends en.Mob {
         if (this.life > 0 && !this.destroyed) {
             var signBump: Int = (bump > 0.0 ? 1 : -1);
             var value3: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 if (signBump == -1) {
-                    left = this.get_pf().left;
+                    left = this.pf.left;
                 } else {
-                    pf = this.get_pf();
+                    pf = this.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 absDiff = hxd.Math.abs((cellX - left : Float));
@@ -190,12 +190,12 @@ class AggressiveZombie extends en.Mob {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(inf2.radius, 2.0, inf2.props.x, null, null);
         atk2.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
+        this.spr.anim.play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
         atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
+        this.spr.anim.play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
         atk2.playReleaseSfx(null, null);
         return;
     };
@@ -210,14 +210,14 @@ class AggressiveZombie extends en.Mob {
         if (this.life > 0 && !this.destroyed) {
             var signBump: Int = (bump > 0.0 ? 1 : -1);
             var value3: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 if (signBump == -1) {
-                    left = this.get_pf().left;
+                    left = this.pf.left;
                 } else {
-                    pf = this.get_pf();
+                    pf = this.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 absDiff = hxd.Math.abs((cellX - left : Float));
@@ -251,12 +251,12 @@ class AggressiveZombie extends en.Mob {
         if (!this.moveBlocked()) {
             this.lookAt(this.aTarget);
         }
-        this.spr.get_anim().play(inf3.chargeAnim, null, null).loop(null).setSpeed(cast(inf3.chargeAnimSpd, Float));
+        this.spr.anim.play(inf3.chargeAnim, null, null).loop(null).setSpeed(cast(inf3.chargeAnimSpd, Float));
         atk3.playChargeSfx(null, null);
         return;
     };
         atk3.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float)).stopOnLastFrame();
         atk3.playReleaseSfx(null, null);
         return;
     };
@@ -271,14 +271,14 @@ class AggressiveZombie extends en.Mob {
         if (this.life > 0 && !this.destroyed) {
             var signBump: Int = (bump > 0.0 ? 1 : -1);
             var value4: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 left = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 if (signBump == -1) {
-                    left2 = this.get_pf().left;
+                    left2 = this.pf.left;
                 } else {
-                    pf = this.get_pf();
+                    pf = this.pf;
                     left2 = pf.left + pf.wid - 1 + 1;
                 }
                 left = hxd.Math.abs((cellX - left2 : Float));
@@ -306,10 +306,10 @@ class AggressiveZombie extends en.Mob {
         var inf4: Data.Mob_skill = super.getOldSkillInfos("jump");
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk4.addFrontRect(cast(inf4.props.distance, Float), 3.0, cast 3, null, null);
-        atk4.canUseOn = (e) -> this.get_pf() != null && e.get_pf() == this.get_pf();
+        atk4.canUseOn = (e) -> this.pf != null && e.pf == this.pf;
         atk4.dynOnExecute = (inf) -> {
         this.resetQueuedOldSkill();
-        this.spr.get_anim().play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float));
+        this.spr.anim.play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float));
         this._level.fx.jumpFrom(this.getFootX(), this.getFootY(), this.dir, 16711680);
         var fx: HParticle = this._level.fx.playAnimOld("fxAirDash", this.getFootX(), this.getFootY(), 1, 0.5, cast 1, false);
         fx.a = 0.4;
@@ -319,7 +319,7 @@ class AggressiveZombie extends en.Mob {
         fx.animXr = 0.5;
         fx.animYr = 0.7;
         if (!this.moveBlocked()) {
-            this.get_mvWalk().hJump(this.dir * (cast(inf4.props.distance, Float) + 3.0), 1.2, cast(inf4.props.speed, Float), false);
+            this.mvWalk.hJump(this.dir * (cast(inf4.props.distance, Float) + 3.0), 1.2, cast(inf4.props.speed, Float), false);
         }
         this.cd.setF("jumping", this.cd.baseFps, false);
         atk4.playReleaseSfx(null, null);
@@ -327,7 +327,7 @@ class AggressiveZombie extends en.Mob {
     };
         atk4.dynOnChargeStart = () -> {
         atk4.playChargeSfx(null, null);
-        this.spr.get_anim().play(inf4.chargeAnim, null, null).loop(null).setSpeed(cast(inf4.chargeAnimSpd, Float));
+        this.spr.anim.play(inf4.chargeAnim, null, null).loop(null).setSpeed(cast(inf4.chargeAnimSpd, Float));
         return;
     };
         this.jumpHit = new tool.Area(38.400000000000006, cast 72);
@@ -342,7 +342,7 @@ class AggressiveZombie extends en.Mob {
         if (!this.moveBlocked()) {
             this._level.fx.entityHorizontalTeleport(this, this.getFootX(), this.getCenterY(), (cast(s.data, Int) + 0.5) * 24.0, this.getCenterY(), 2654423);
             this.cancelVelocities();
-            this.get_mvWalk().hJump((cast(s.data, Int) : Int) - this.cx, 0.33, cast(inf5.props.speed, Float), false);
+            this.mvWalk.hJump((cast(s.data, Int) : Int) - this.cx, 0.33, cast(inf5.props.speed, Float), false);
             this.disableRepellingForS(cast(inf5.props.duration, Float), true);
             this.setAffectS(5, cast(inf5.props.duration, Float));
             var aTarget: Entity = this.aTarget;
@@ -461,7 +461,7 @@ class AggressiveZombie extends en.Mob {
         }
         this.lastFrame = this.spr.frame;
         if (this.spr.groupName == "atkC" && !this.aiLocked()) {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         }
     }
 
@@ -489,8 +489,8 @@ class AggressiveZombie extends en.Mob {
             this.delayedVolte = null;
         }
         super.resetQueuedOldSkill();
-        this.spr.get_anim().stopWithStateAnims();
-        this.spr.get_anim().clearOverlapAnim();
+        this.spr.anim.stopWithStateAnims();
+        this.spr.anim.clearOverlapAnim();
     }
 
     public function stopJumping(): Void {
@@ -818,15 +818,15 @@ class AggressiveZombie extends en.Mob {
             var dir7: Int;
             if (aTarget6 == null) { dir7 = this.dir; } else if (this.getFootX() > aTarget6.getFootX()) { dir7 = -1; } else { dir7 = 1; }
             var absDiff: Float;
-            if (aTarget5.get_pf() == null) {
+            if (aTarget5.pf == null) {
                 absDiff = 0.0;
             } else {
                 var aTargetCellX: Float = aTarget5.cx + aTarget5.xr;
                 var left: Int;
                 if (dir7 == -1) {
-                    left = aTarget5.get_pf().left;
+                    left = aTarget5.pf.left;
                 } else {
-                    var pf: Platform = aTarget5.get_pf();
+                    var pf: Platform = aTarget5.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = aTargetCellX - left;

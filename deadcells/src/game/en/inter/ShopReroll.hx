@@ -80,7 +80,7 @@ class ShopReroll extends en.Interactive {
             icon.x = this.getFootX();
             icon.y = this.getFootY() - 55.0;
         }
-        this.icon.set_visible(this.visible);
+        this.icon.visible = this.visible;
         if (this.visible && Std.int(cast 0) > 0 && !this.permanentLT.visible) {
             this.permanentLT.show();
         } else {
@@ -89,7 +89,7 @@ class ShopReroll extends en.Interactive {
             }
         }
         if (!this.cd.hasSetF("colorUpdate", 0.5 * this.cd.baseFps, false)) {
-            this.pText.set_textColor(Std.int(cast 0) <= this._level.game.data.money ? cast(Text.COLORS.get("GO"), Int) : cast(Text.COLORS.get("LO"), Int));
+            this.pText.textColor = Std.int(cast 0) <= this._level.game.data.money ? cast(Text.COLORS.get("GO"), Int) : cast(Text.COLORS.get("LO"), Int);
         }
     }
 
@@ -103,7 +103,7 @@ class ShopReroll extends en.Interactive {
 
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
-        this.icon.set_visible(this.visible && !this.isOutOfGame);
+        this.icon.visible = this.visible && !this.isOutOfGame;
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

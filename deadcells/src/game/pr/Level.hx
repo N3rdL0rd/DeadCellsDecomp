@@ -396,10 +396,12 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         this.watchTmxHotReload();
     }
 
+    public var totalMobCount(get, never): Int;
     public function get_totalMobCount(): Int {
         return this.game.subLevels[0].nbTotalMobs;
     }
 
+    public var mobsLeftCount(get, set): Int;
     public function get_mobsLeftCount(): Int {
         return this.game.subLevels[0].nbMobsLeft;
     }
@@ -1032,7 +1034,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         var ldat: Data.Level = null;
         var customLevelInfo: Data.Level;
         if (this.map.id == "ModedLevel") {
-            customLevelInfo = tool.mod.script.ScriptManager.get_instance().getCustomLevelInfo(null);
+            customLevelInfo = tool.mod.script.ScriptManager.instance.getCustomLevelInfo(null);
             ldat = customLevelInfo;
         } else {
             customLevelInfo = Data.level.byId.get(this.map.id);
@@ -1440,7 +1442,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         }
         this.minimap = null;
         if (this.root != null) {
-            this.root.set_visible(false);
+            this.root.visible = false;
         }
         for (e in this.entities) {
             e.isOnScreen = false;
@@ -1616,7 +1618,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         chroma.effects.ChromaEffectList.setAllLevelEffects(cast(this.map.infos.props.chromaColor, Int));
 #end
         Boot.tryRender();
-        this.root.set_visible(true);
+        this.root.visible = true;
         Boot.ME.frameProfiler.reset();
         hxd.Timer.reset();
 #if deadcells_windows
@@ -2842,7 +2844,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
     }
 
     public function updateBgDarkenerVisibility(): Void {
-        this.bgDarkener.set_visible(Main.ME.options.backgroundDarkenerShow && Main.ME.options.backgroundDarkenerAlpha > 0.0);
+        this.bgDarkener.visible = Main.ME.options.backgroundDarkenerShow && Main.ME.options.backgroundDarkenerAlpha > 0.0;
         if (this.bgDarkener.visible) {
             this.bgDarkener.tile = h2d.Tile.fromColor(Main.ME.options.backgroundDarkenerColor, 1, 1, Main.ME.options.backgroundDarkenerAlpha, null);
         }
@@ -3070,12 +3072,12 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         for (item2 in var3) {
             if (entity) {
                 if (var2 && item2.spr != null) {
-                    item2.spr.get_anim().suspendForF(60.0 * var1);
+                    item2.spr.anim.suspendForF(60.0 * var1);
                 }
                 item2.isFreeze = true;
             } else {
                 if (var2 && item2.spr != null) {
-                    item2.spr.get_anim().suspendForF(0.0);
+                    item2.spr.anim.suspendForF(0.0);
                 }
                 item2.isFreeze = false;
             }
@@ -3523,7 +3525,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             while (i < loreManagers4.length) {
                 var e = loreManagers4[i];
                 i++;
-                var e2Viewport: Viewport = e.get_viewport();
+                var e2Viewport: Viewport = e.viewport;
                 var left:Float = e.r.x*24; var top:Float=e.r.y*24;var pad:Int=100;  var visible:Bool;  if(e2Viewport.x+(e2Viewport.wid>>1)+pad<left || e2Viewport.x-(e2Viewport.wid>>1)-pad>left+e.r.wid*24) visible=false;else if(e2Viewport.y+(e2Viewport.hei>>1)+pad<top || e2Viewport.y-(e2Viewport.hei>>1)-pad>top+e.r.hei*24)visible=false;else visible=true;  e.set_visible(visible);
                 if (e.visible) {
                     e.postUpdate(this.tmod);
@@ -3684,11 +3686,11 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 var boost:Int=1;var offsetX:Float=0.0;var offsetY:Float=0.0;            var controller3: tool.Controller.ControllerAccess = this.controller;
                 var n50: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int> = controller3.getCameraSticks(null);
-                var offsetX1:Float;{var back:Int=30;var forward:Int=32;var deadZone:Null<Float>=controller3.rightDeadZone; if(controller3.isInputLocked()) {var offsetX:Float=0.0;offsetX1=offsetX;} else if(controller3.parent.isHeld(back)){var offsetX:Float=-1.0*n50;offsetX1=offsetX;}else if(controller3.parent.isHeld(forward)) {var offsetX:Float=1.0*n50;offsetX1=offsetX;}else if(controller3.parent.gc==null){var offsetX:Float=0.0;offsetX1=offsetX;}else {var total:Float=0.0;for(stick in cameraSticks)total+=controller3.parent.gc.stickValue(stick,deadZone);{var offsetX:Float=total*n50;offsetX1=offsetX;}}}
+                var offsetX1: Float = controller3.axisValue(30, 32, cameraSticks, controller3.rightDeadZone, n50);
                 var controller2: tool.Controller.ControllerAccess = this.controller;
                 var n51: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int> = controller2.getCameraSticks(true);
-                var offsetY1:Float;{var back:Int=31;var forward:Int=29;var deadZone:Null<Float>=controller2.rightDeadZone; if(controller2.isInputLocked()) {var offsetY:Float=0.0;offsetY1=offsetY;} else if(controller2.parent.isHeld(back)){var offsetY:Float=-1.0*n51;offsetY1=offsetY;}else if(controller2.parent.isHeld(forward)) {var offsetY:Float=1.0*n51;offsetY1=offsetY;}else if(controller2.parent.gc==null){var offsetY:Float=0.0;offsetY1=offsetY;}else {var total:Float=0.0;for(stick in cameraSticks2)total+=controller2.parent.gc.stickValue(stick,deadZone);{var offsetY:Float=total*n51;offsetY1=offsetY;}}}
+                var offsetY1: Float = controller2.axisValue(31, 29, cameraSticks2, controller2.rightDeadZone, n51);
                 var input1540=this.controller;            if (!input1540.isInputLocked() && input1540.parent.gc != null && input1540.parent.gc.isPressed(13) && this.game.hero != null && this.game.hero._level == this) {
                     this.game.hero.setPosCase(Std.int(this.viewport.tx / 24.0), Std.int(this.viewport.ty / 24.0), null, null);
                 }
@@ -3835,7 +3837,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                         var ang: Float = Math.atan2(this.currentCollisionData.distY, this.currentCollisionData.distX);
                         var value2: Float = entityA.circularRepel * (currentCollisionDataCombinedRadius - Math.sqrt(currentCollisionDataCombinedSquareDistance)) * 0.041666666666666664;
                         var dx: Float = Math.cos(ang) * value2;
-                        var value4: Float = entityA.get_weight() * entityA.getAdjustedWeightFactor(entityB) / (entityB.get_weight() * entityB.getAdjustedWeightFactor(entityA));
+                        var value4: Float = entityA.weight * entityA.getAdjustedWeightFactor(entityB) / (entityB.weight * entityB.getAdjustedWeightFactor(entityA));
                         if (value4 <= 0.2) {
                             value4 = 0.0;
                         }
@@ -3851,8 +3853,8 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
     }
 
     public function getMouse(): MousePosition {
-        var gx: Int = hxd.Window.getInstance().get_mouseX();
-        var gy: Int = hxd.Window.getInstance().get_mouseY();
+        var gx: Int = hxd.Window.getInstance().mouseX;
+        var gy: Int = hxd.Window.getInstance().mouseY;
         var sx: Int = Std.int((gx - this.scroller.x) / this.scroller.scaleX);
         var sy: Int = Std.int((gy - this.scroller.y) / this.scroller.scaleY);
         return { gx: gx, gy: gy, sx: sx, sy: sy, cx: Std.int(sx / 24), cy: Std.int(sy / 24) };
@@ -5176,7 +5178,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     }
                 }
             case "BossRushTreasure":
-                if (this.game.isBossRush() && !this.game.bossRush.get_isCustomRoute()) {
+                if (this.game.isBossRush() && !this.game.bossRush.isCustomRoute) {
                     var pt = r.getMarkerCenterByType("SpecialEquipment", null);
                     (new en.inter.BossRushChest(this, pt.cx, pt.cy)).init();
                     this.map.addPlatformOccupation(pt.cx, pt.cy, 3);

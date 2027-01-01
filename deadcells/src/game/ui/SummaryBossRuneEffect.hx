@@ -26,6 +26,7 @@ class SummaryBossRuneEffect extends h2d.Layers {
         this.parentProcess.tw.createMs(this.alpha, 0>1.0, 200);
     }
 
+    public var pixelScale(get, never): Float;
     public function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
@@ -44,28 +45,28 @@ class SummaryBossRuneEffect extends h2d.Layers {
             return;
         }
         var flow: h2d.Flow = new h2d.Flow(null);
-        flow.set_isVertical(true);
-        flow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        flow.set_verticalSpacing(Std.int(10.0 * this.get_pixelScale()));
+        flow.isVertical = true;
+        flow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
+        flow.verticalSpacing = Std.int(10.0 * this.pixelScale);
         if (!this.isInUI) {
-            flow.set_padding(Std.int(5.0 * this.get_pixelScale()));
+            flow.padding = Std.int(5.0 * this.pixelScale);
         }
         super.addChildAt(flow, 1);
         var title: Text = Assets.makeText(Lang.t._("Configuration actuelle"), null, false, null);
         flow.addChild(title);
         var flowIcons: h2d.Flow = new h2d.Flow(null);
-        flowIcons.set_isVertical(false);
-        flowIcons.set_horizontalSpacing(Std.int(15.0 * this.get_pixelScale()));
+        flowIcons.isVertical = false;
+        flowIcons.horizontalSpacing = Std.int(15.0 * this.pixelScale);
         flow.addChild(flowIcons);
         if (this.maxWid != null) {
-            flowIcons.set_maxWidth(this.maxWid);
-            flowIcons.set_multiline(true);
-            flowIcons.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-            flowIcons.set_verticalSpacing(Std.int(15.0 * this.get_pixelScale()));
+            flowIcons.maxWidth = this.maxWid;
+            flowIcons.multiline = true;
+            flowIcons.horizontalAlign = h2d.Flow.FlowAlign.Middle;
+            flowIcons.verticalSpacing = Std.int(15.0 * this.pixelScale);
         }
         if (user.br_getDifficulty() > 0) {
             var b: h2d.Bitmap = new h2d.Bitmap(Assets.getDifficulty(user.br_getDifficulty()), null);
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             b.scaleX = pixelScale;
             b.scaleY = pixelScale;
             flowIcons.addChild(b);
@@ -84,7 +85,7 @@ class SummaryBossRuneEffect extends h2d.Layers {
                     sub = null;
             }
             var b: h2d.Bitmap = new h2d.Bitmap(sub, null);
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             b.scaleX = pixelScale;
             b.scaleY = pixelScale;
             flowIcons.addChild(b);
@@ -108,7 +109,7 @@ class SummaryBossRuneEffect extends h2d.Layers {
                     sub = null;
             }
             var b: h2d.Bitmap = new h2d.Bitmap(sub, null);
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             b.scaleX = pixelScale;
             b.scaleY = pixelScale;
             flowIcons.addChild(b);
@@ -116,7 +117,7 @@ class SummaryBossRuneEffect extends h2d.Layers {
         if (user.br_hasAnyActivated()) {
             var truelleData = Data.truelle.byId.get("Forge");
             var b: h2d.Bitmap = new h2d.Bitmap(Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size), null);
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             b.scaleX = pixelScale;
             b.scaleY = pixelScale;
             flowIcons.addChild(b);
@@ -124,15 +125,15 @@ class SummaryBossRuneEffect extends h2d.Layers {
         if (user.br_hasInfection()) {
             var truelleData = Data.truelle.byId.get("Infection");
             var b: h2d.Bitmap = new h2d.Bitmap(Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size), null);
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             b.scaleX = pixelScale;
             b.scaleY = pixelScale;
             flowIcons.addChild(b);
         }
-        flow.set_padding(Std.int(10.0 * this.get_pixelScale()));
+        flow.padding = Std.int(10.0 * this.pixelScale);
         flow.reflow();
-        this.hei = flow.get_outerHeight();
-        this.wid = flow.get_outerWidth();
+        this.hei = flow.outerHeight;
+        this.wid = flow.outerWidth;
         if (!this.isInUI) {
             var bg: UIBox = UIBox.drawBoxValidation(this.wid, this.hei, 0, 0, null, null);
             super.addChildAt(bg, 0);
@@ -140,8 +141,8 @@ class SummaryBossRuneEffect extends h2d.Layers {
     }
 
     public function update(): Void {
-        if (this.previousPS != this.get_pixelScale()) {
-            this.previousPS = this.get_pixelScale();
+        if (this.previousPS != this.pixelScale) {
+            this.previousPS = this.pixelScale;
             this.onResize();
         }
     }

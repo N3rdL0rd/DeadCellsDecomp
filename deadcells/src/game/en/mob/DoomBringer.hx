@@ -29,7 +29,7 @@ class DoomBringer extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/DoomBringer.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.DoomBringer0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -77,8 +77,8 @@ class DoomBringer extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -123,7 +123,7 @@ class DoomBringer extends en.Mob {
         }
         return false;
     }, false, null);
-        this.spr.get_anim().registerStateAnim("walk", 2, cast 1, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 2, cast 1, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -175,8 +175,8 @@ class DoomBringer extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransitions(["land"], ["idle", "walk"], "rise", 0.5);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransitions(["land"], ["idle", "walk"], "rise", 0.5);
     }
 
     public override function initSkills(): Void {
@@ -207,7 +207,7 @@ class DoomBringer extends en.Mob {
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
         var speed: Null<Float>;
-        if (this.aTarget != null && this.aTarget.get_pf() == super.get_pf()) {
+        if (this.aTarget != null && this.aTarget.pf == super.get_pf()) {
             speed = this.infos.props.speed;
         } else {
             speed = 1.0;

@@ -20,7 +20,7 @@ class HomingSoul extends en.Bullet {
         this.hitFrequency = 0.1;
         this.ignoreWalls = true;
         this.maxDist = 99999.0;
-        super.initOrigin(from.get_shootX(), from.get_shootY());
+        super.initOrigin(from.shootX, from.shootY);
         this.dx = Math.cos(ang) * this.speed;
         this.dy = Math.sin(ang) * this.speed;
         this.cd.setF("life", lifeDuration * this.cd.baseFps, false);
@@ -29,7 +29,7 @@ class HomingSoul extends en.Bullet {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.tryGetAtlas(DynamicLoadAtlas.FxDeath), "FXAmesChercheuse", 0.5, 0.5, Const.DP_FOREGROUND, false, null, null);
-        this.spr.get_anim().play("FXAmesChercheuse", null, null).loop(null);
+        this.spr.anim.play("FXAmesChercheuse", null, null).loop(null);
     }
 
     public override function fixedUpdate(): Void {

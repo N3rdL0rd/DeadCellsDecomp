@@ -35,18 +35,18 @@ class EnterRoomDeathBoss extends GameCinematic {
             var shadowSprFront: HSprite = hSprite2;
             pr.Game.ME.curLevel.scroller.addChildAt(shadowSprBack, Const.DP_BACKGROUND);
             pr.Game.ME.curLevel.scroller.addChildAt(shadowSprFront, Const.DP_FOREGROUND);
-            shadowSprBack.set_visible(false);
-            shadowSprFront.set_visible(false);
+            shadowSprBack.visible = false;
+            shadowSprFront.visible = false;
             var langT: GetText = Lang.t;
             var name: String = langT.get(boss.infos.name, null);
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-            var x: Int = Std.int(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+            var x: Int = Std.int(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) - Std.int(nameBossTxt.textWidth * nameBossTxt.scaleX)) >> 1;
             nameBossTxt.x = x;
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
             nameBossTxt.y = customStageHeight * 0.18;
             nameBossTxt.alpha = 0.0;
-            nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
+            nameBossTxt.visible = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
             var roomAt: Room;
             if (hero._level == null) {
                 roomAt = null;
@@ -94,7 +94,7 @@ class EnterRoomDeathBoss extends GameCinematic {
                     shadowSprBack.x = curLevelViewport.realX + curLevelViewport.wid * 0.5 + 360.0;
                     shadowSprBack.y = (moveDestY - 1.5) * 24.0;
                 };
-                shadowSprBack.set_visible(true);
+                shadowSprBack.visible = true;
                 @:step {
                     var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
                     this.tw.createMs(shadowSprBack.x, curLevelViewport.realX - curLevelViewport.wid * 0.5 - 240.0, 600.0);
@@ -112,7 +112,7 @@ class EnterRoomDeathBoss extends GameCinematic {
                     shadowSprFront.x = curLevelViewport.realX - curLevelViewport.wid * 0.5 - 360.0;
                     shadowSprFront.y = moveDestY * 24;
                 };
-                shadowSprFront.set_visible(true);
+                shadowSprFront.visible = true;
                 @:step {
                     var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
                     this.tw.createMs(shadowSprFront.x, curLevelViewport.realX + curLevelViewport.wid * 0.5 + 240.0, 750.0);
@@ -125,17 +125,17 @@ class EnterRoomDeathBoss extends GameCinematic {
                         shadowSprFront.parent.removeChild(shadowSprFront);
                     }
                 };
-                boss.get_mvFly().onTargetReached = function() {
+                boss.mvFly.onTargetReached = function() {
                     boss.setPosPixel(moveDestX * 24, boss.getFootY());
                     boss.resetMove();
                     this.cm.signal("targetReached");
                 };
                 boss.move.goto(moveDestX, boss.cy);
                 boss.move.speed = 7.0;
-                boss.spr.get_anim().play("walk", null, null).loop(null);
+                boss.spr.anim.play("walk", null, null).loop(null);
                 end("targetReached");
                 100;
-                boss.spr.get_anim().play("taunt_start", null, null).play("taunt_loop", 99999, true);
+                boss.spr.anim.play("taunt_start", null, null).play("taunt_loop", 99999, true);
                 this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
                 if (boss.infos.props.combatMusic != null) {
                     @:step {
@@ -155,7 +155,7 @@ class EnterRoomDeathBoss extends GameCinematic {
                 }
                 500;
                 hero.lookAt(boss);
-                boss.spr.get_anim().stopWithStateAnims();
+                boss.spr.anim.stopWithStateAnims();
                 game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
                 pr.Game.ME.curLevel.viewport.track(hero, false);
                 HUD.ME.show(null);

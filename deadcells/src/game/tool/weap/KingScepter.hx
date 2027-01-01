@@ -14,8 +14,8 @@ class KingScepter extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         this.reset();
-        if (this.owner != null && this.owner.spr != null && this.owner.spr.get_anim() != null) {
-            this.owner.spr.get_anim().registerStateAnim("AtkKingScepterSpin", 17, null, () -> this.spinning);
+        if (this.owner != null && this.owner.spr != null && this.owner.spr.anim != null) {
+            this.owner.spr.anim.registerStateAnim("AtkKingScepterSpin", 17, null, () -> this.spinning);
         }
         this.owner.heroSignals.dodgeSignal.add(this.onDodge, null, null, null);
         this.owner.heroSignals.touchSignal.add(this.onOwnerTouch, null, null, null);
@@ -44,9 +44,9 @@ class KingScepter extends tool.Weapon {
         this.reset();
         this.owner.dy = 0.0;
         this.owner.bdy = 0.0;
-        var play: AnimManager = this.owner.spr.get_anim().play("AtkKingScepterLoad", null, null);
+        var play: AnimManager = this.owner.spr.anim.play("AtkKingScepterLoad", null, null);
         play.chain("AtkKingScepterImpact");
-        play.onEnd(function() { this.owner.spr.get_anim().play("AtkKingScepterLoop", null, null).loop(null); });
+        play.onEnd(function() { this.owner.spr.anim.play("AtkKingScepterLoop", null, null).loop(null); });
         this.owner.bump(this.owner.dir * (cast(super.get_curSkillInf().props.bump, Float) * 0.6), 0.0, null);
         this.owner.cd.setF("contactHit", 0.5 * this.owner.cd.baseFps, false);
         this.owner.ignoreGround = null;
@@ -82,14 +82,14 @@ class KingScepter extends tool.Weapon {
         this.skills[0].active = false;
         this.spinning = true;
         this.spinCount = Std.int(cast(this.itemInf.props.effectCharge, Float));
-        this.owner.spr.get_anim().play("AtkKingScepterSpin", null, null).loop(null);
+        this.owner.spr.anim.play("AtkKingScepterSpin", null, null).loop(null);
         this.owner.setAffectS(13, 10.0);
         this.owner.cd.setF("noVolte", 10.0 * this.owner.cd.baseFps, false);
         this.onOwnerTouch(e);
     }
 
     public function stopSpin(): Void {
-        this.owner.spr.get_anim().stopWithStateAnims();
+        this.owner.spr.anim.stopWithStateAnims();
         this.reset();
         this.owner.removeAllAffects(13);
         this.owner.cd.unset("noVolte");
@@ -208,15 +208,15 @@ class KingScepter extends tool.Weapon {
             if (this.dashingF <= 0.0) {
                 this.dashingF = 0.0;
                 if (!this.owner.isChargingSkill() && this.spinning == false) {
-                    this.owner.spr.get_anim().stopWithStateAnims();
+                    this.owner.spr.anim.stopWithStateAnims();
                 }
             }
         }
     }
 
     public override function dispose(): Void {
-        if (this.owner != null && this.owner.spr != null && this.owner.spr.get_anim() != null) {
-            this.owner.spr.get_anim().removeStateAnim("AtkKingScepterSpin", 17);
+        if (this.owner != null && this.owner.spr != null && this.owner.spr.anim != null) {
+            this.owner.spr.anim.removeStateAnim("AtkKingScepterSpin", 17);
         }
         super.dispose();
         this.owner.heroSignals.dodgeSignal.remove(this.onDodge);

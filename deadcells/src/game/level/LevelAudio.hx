@@ -75,8 +75,8 @@ class LevelAudio extends Process {
     public function addAmbientLoop(snd: hxd.res.Sound, volume: Null<Float> = 1.0): hxd.snd.Channel {
         var c: hxd.snd.Channel = snd.play(null, null, Audio.ME.ambientChanGroup, Audio.ME.ambientSoundGroup);
         c.loop = true;
-        c.set_volume(cast(volume, Float));
-        c.set_position(Math.random() * c.duration);
+        c.volume = cast(volume, Float);
+        c.position = Math.random() * c.duration;
         this.ambientChannels.push(c);
         return c;
     }
@@ -177,10 +177,10 @@ class LevelAudio extends Process {
                 c.priority = Std.int(this.ftime);
                 var fadeInTime: Float = closestEvent.fadeInTime;
                 if (fadeInTime > 0.0) {
-                    c.set_volume(0.0);
+                    c.volume = 0.0;
                     c.fadeTo(biggestVolume, closestEvent.fadeInTime, null);
                 } else {
-                    c.set_volume(biggestVolume);
+                    c.volume = biggestVolume;
                 }
                 var closestDist2: Float = closestDist;
                 if (closestDist2 >= 0.0) {
@@ -223,10 +223,10 @@ class LevelAudio extends Process {
                     var effect113 = TypedEffect.attach(c.addEffect(s));
                 }
                 if (e.fadeInTime > 0.0) {
-                    c.set_volume(0.0);
+                    c.volume = 0.0;
                     c.fadeTo(e.volume, e.fadeInTime, null);
                 } else {
-                    c.set_volume(e.volume);
+                    c.volume = e.volume;
                 }
                 e.channel = c;
                 e.nextOnHold = this.onHoldEvents;
@@ -323,12 +323,12 @@ class LevelAudio extends Process {
     public override function pause(): Void {
         super.pause();
         for (c in this.ambientChannels) {
-            c.set_pause(true);
+            c.pause = true;
         }
         var e: Event = this.onHoldEvents;
         while (e != null) {
             var eChannel: hxd.snd.Channel = e.channel;
-            e.channel.set_pause(true);
+            e.channel.pause = true;
             e = e.nextOnHold;
         }
     }
@@ -336,18 +336,18 @@ class LevelAudio extends Process {
     public override function resume(): Void {
         super.resume();
         for (c in this.ambientChannels) {
-            c.set_pause(false);
+            c.pause = false;
         }
         var e: Event = this.onHoldEvents;
         while (e != null) {
             var eChannel: hxd.snd.Channel = e.channel;
-            e.channel.set_pause(false);
+            e.channel.pause = false;
             e = e.nextOnHold;
         }
     }
 
     public function getSfxChannelGroup(event: Event): hxd.snd.ChannelGroup {
-        var split: Array<String> = event.snd.entry.get_directory().split("/");
+        var split: Array<String> = event.snd.entry.directory.split("/");
         var dirString: String = split[split.length - 1];
         switch (dirString) {
             case "active":

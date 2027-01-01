@@ -30,15 +30,15 @@ class ScoreTip extends Process {
         this.isTop = cast(isTop, Bool);
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_CTX_UI);
         this.f = new h2d.Flow(this.root);
-        this.f.set_isVertical(true);
-        this.f.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.f.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        this.f.set_verticalSpacing(Std.int(3.0 * this.get_pixelScale()));
+        this.f.isVertical = true;
+        this.f.horizontalAlign = h2d.Flow.FlowAlign.Middle;
+        this.f.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        this.f.verticalSpacing = Std.int(3.0 * this.pixelScale);
         this.distance = 8.0 + Math.random() * 4.0;
         this.offY = 40.0;
         this.text = new Text(this.f, true);
-        this.text.set_text(cast(isTop, Bool) ? Lang.t.get("Bonus +::num:: points !",{ _num: Std.int(cast Const.value0("ScoreBonus")) }) : (cast(v, Int) <= 1 ? Lang.t._("::n:: pt",{ n: v }) : Lang.t._("::n:: pts",{ n: v })));
-        this.text.set_textColor(cast(isTop, Bool) ? 11459583 : Const.color("ScoreColor"));
+        this.text.text = cast(isTop, Bool) ? Lang.t.get("Bonus +::num:: points !",{ _num: Std.int(cast Const.value0("ScoreBonus")) }) : (cast(v, Int) <= 1 ? Lang.t._("::n:: pt",{ n: v }) : Lang.t._("::n:: pts",{ n: v }));
+        this.text.textColor = cast(isTop, Bool) ? 11459583 : Const.color("ScoreColor");
         if (!cast(isTop, Bool) && cast(stepExtra, Int) > 0) {
             var t: String;
             if (stepExtra == null) {
@@ -55,7 +55,7 @@ class ScoreTip extends Process {
             var hSprite: HSprite = Assets.gameElements.h_get(t);
             this.hs = hSprite;
             var hs2: HSprite = this.hs;
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             hs2.scaleX = pixelScale;
             hs2.scaleY = pixelScale;
             this.f.addChild(this.hs);
@@ -73,42 +73,42 @@ class ScoreTip extends Process {
         super.onResize();
         if (this.hs != null) {
             var hs2: HSprite = this.hs;
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             hs2.scaleX = pixelScale;
             hs2.scaleY = pixelScale;
         }
         if (this.text != null) {
             this.text.onResize();
         }
-        this.f.set_verticalSpacing(Std.int(3.0 * this.get_pixelScale()));
-        this.f.set_needReflow(true);
+        this.f.verticalSpacing = Std.int(3.0 * this.pixelScale);
+        this.f.needReflow = true;
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        this.root.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
+        this.root.visible = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
         var flow: h2d.Flow = this.f;
-        var x: Int = Std.int(-this.f.get_innerWidth() * 0.5);
+        var x: Int = Std.int(-this.f.innerWidth * 0.5);
         flow.x = x;
         if (this.isTop) {
             var flow: h2d.Flow = this.f;
-            var y: Int = Std.int(-this.offY * this.get_pixelScale() - this.f.get_outerHeight());
+            var y: Int = Std.int(-this.offY * this.pixelScale - this.f.outerHeight);
             flow.y = y;
             var root2: h2d.Layers = this.root;
-            var globalUiX: Float = this.e.get_globalUiX();
+            var globalUiX: Float = this.e.globalUiX;
             root2.x = globalUiX;
             var root3: h2d.Layers = this.root;
-            var y2: Float = this.e.get_globalUiY() - 84.0 * this.get_pixelScale();
+            var y2: Float = this.e.globalUiY - 84.0 * this.pixelScale;
             root3.y = y2;
         } else {
             var flow: h2d.Flow = this.f;
-            var y3: Int = Std.int(this.offY * this.get_pixelScale());
+            var y3: Int = Std.int(this.offY * this.pixelScale);
             flow.y = y3;
             var root4: h2d.Layers = this.root;
             var toGlobalX2: Float = this.level.toGlobalX(this.fromX);
             root4.x = toGlobalX2;
             var root5: h2d.Layers = this.root;
-            var y4: Float = this.level.toGlobalY(this.fromY) + this.distance * this.get_pixelScale();
+            var y4: Float = this.level.toGlobalY(this.fromY) + this.distance * this.pixelScale;
             root5.y = y4;
         }
         if (!this.cd.has("delay")) {

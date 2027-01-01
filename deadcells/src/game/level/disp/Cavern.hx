@@ -93,7 +93,7 @@ class Cavern extends BiomeDisp {
         }
         this.rockDeck.shuffle();
         var toTile2: h2d.Tile = hxd.Res.scroller.cavern.archeSmallBg_0.toTile();
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        var loader: hxd.res.Loader = hxd.Res.loader;
         var shared: Int = 2;
         var nativeArray: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(shared);
         nativeArray[0] = toTile2;
@@ -101,7 +101,7 @@ class Cavern extends BiomeDisp {
         nativeArray[1] = loadCache2.toTile();
         this.scrollerBgs = cast hl.types.ArrayObj.alloc(nativeArray);
         var toTile3: h2d.Tile = hxd.Res.scroller.cavern.archeSmallFg_0.toTile();
-        var loader2: hxd.res.Loader = hxd.Res.get_loader();
+        var loader2: hxd.res.Loader = hxd.Res.loader;
         var nativeArray2: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(shared);
         nativeArray2[0] = toTile3;
         var loadCache3: hxd.res.Image = (cast loader2.loadCache("scroller/cavern/archeSmallFg_1.png", hxd.res.Image) : hxd.res.Image);

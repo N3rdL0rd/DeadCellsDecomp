@@ -64,7 +64,7 @@ class Eye extends en.Mob {
         var br_numActivated: Int = user.br_numActivated();
         if (br_numActivated == 4) {
             var user2: User = this.getUser();
-            if (!user2.itemMeta.hasPermanentItem("BossRune5") && !this._level.game.hero.inventory.hasAspect() && !this._level.game.get_isInSubMode()) {
+            if (!user2.itemMeta.hasPermanentItem("BossRune5") && !this._level.game.hero.inventory.hasAspect() && !this._level.game.isInSubMode) {
                 new GiantDeath4(this._level.game.hero);
             } else {
                 new GiantDeath(this._level.game.hero);
@@ -104,7 +104,7 @@ class Eye extends en.Mob {
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/giant.atlas"), "eye", 0.5, 0.5, null, null, null, null);
-        this.spr.get_anim().play("eyePulse", 99999, null);
+        this.spr.anim.play("eyePulse", 99999, null);
         var lib: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var hSprite: HSprite = lib.h_get("eyeNerve", 0, 0.5, 0.0, __dcNs, __dcNp);
         this.nerve = hSprite;

@@ -260,19 +260,19 @@ class RotatingAxes extends en.LevelTrap {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.axe0 != null) {
-            this.axe0.set_visible(!this.isOutOfGame && this.visible);
+            this.axe0.visible = !this.isOutOfGame && this.visible;
         }
         if (this.axe1 != null) {
-            this.axe1.set_visible(!this.isOutOfGame && this.visible);
+            this.axe1.visible = !this.isOutOfGame && this.visible;
         }
         if (this.chains0 != null) {
             for (s in this.chains0) {
-                s.set_visible(!this.isOutOfGame && this.visible);
+                s.visible = !this.isOutOfGame && this.visible;
             }
         }
         if (this.chains1 != null) {
             for (s in this.chains1) {
-                s.set_visible(!this.isOutOfGame && this.visible);
+                s.visible = !this.isOutOfGame && this.visible;
             }
         }
     }

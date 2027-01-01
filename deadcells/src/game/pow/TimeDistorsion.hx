@@ -99,7 +99,7 @@ class TimeDistorsion extends Power {
         if (!this.endSfxLaunched) {
             var frames: Float = this.cd.getF("duration");
             var remaining: Float = frames / this.cd.baseFps;
-            var duration: Float = hxd.Res.sfx.active.active_timedist_end.getData().get_duration();
+            var duration: Float = hxd.Res.sfx.active.active_timedist_end.getData().duration;
             if (duration >= remaining) {
                 this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_timedist_end, null, null, null);
                 this.endSfxLaunched = true;

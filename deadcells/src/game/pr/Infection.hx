@@ -68,6 +68,7 @@ class Infection extends Process {
         return rule.maxTier != null && tier <= cast(rule.maxTier, Int);
     }
 
+    public var isInGracePeriod(get, never): Bool;
     public function get_isInGracePeriod(): Bool {
         return this.gracePeriodSources.length > 0;
     }

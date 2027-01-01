@@ -38,9 +38,9 @@ class PiggyBankKid extends en.inter.Npc {
         this.dir = dir;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/bankGuillains.atlas"), "GuillainKidIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("GuillainKidCrying", 2, 0.2, () -> this.crying);
-        this.spr.get_anim().registerStateAnim("GuillainKidIdleFlip", 1, 0.2, () -> this.headFlip);
-        this.spr.get_anim().registerStateAnim("GuillainKidIdle", 0, 0.2, null);
+        this.spr.anim.registerStateAnim("GuillainKidCrying", 2, 0.2, () -> this.crying);
+        this.spr.anim.registerStateAnim("GuillainKidIdleFlip", 1, 0.2, () -> this.headFlip);
+        this.spr.anim.registerStateAnim("GuillainKidIdle", 0, 0.2, null);
     }
 
     public override function onFocus(): Void {

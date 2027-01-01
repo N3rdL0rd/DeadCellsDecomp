@@ -18,11 +18,12 @@ class WindowElement {
         this.root = new h2d.Object(this.win.flow);
         this.bgWrapper = new h2d.Object(this.root);
         this.contentWrapper = new h2d.Flow(this.root);
-        this.contentWrapper.set_needReflow(true);
-        this.contentWrapper.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        this.contentWrapper.set_horizontalSpacing(5);
+        this.contentWrapper.needReflow = true;
+        this.contentWrapper.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        this.contentWrapper.horizontalSpacing = 5;
     }
 
+    public var pixelScale(get, never): Float;
     public function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
@@ -41,7 +42,7 @@ class WindowElement {
 
     public function reflow(): Void {
         var win: Window = this.win;
-        this.contentWrapper.set_minWidth(this.contentWrapper.set_maxWidth(Std.int(Std.int(win.uMaxWid * win.get_pixelScale()))));
+        this.contentWrapper.minWidth = this.contentWrapper.maxWidth = Std.int(Std.int(win.uMaxWid * win.pixelScale));
         this.contentWrapper.reflow();
     }
 }

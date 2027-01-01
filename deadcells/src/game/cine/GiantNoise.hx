@@ -12,14 +12,14 @@ class GiantNoise extends GameCinematic {
         this.cm.create({
             pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.big_door_break, this.hero.getFootX() + 48.0, this.hero.getCenterY(), null, null, null);
             500;
-            this.hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
+            this.hero.spr.anim.play("crouch", null, null).stopOnLastFrame();
             pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
             this.hero.dir = 1;
             pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5);
             pr.Game.ME.curLevel.fx.flashMask(15031087, 0.15, 2);
             pr.Game.ME.curLevel.fx.monsterDoorSmokeExplosion(h.getFootX() + pr.Game.ME.curLevel.viewport.wid * 0.5 + 60.0, h.getCenterY() + 30.0, 96.0, 13219221, -1);
             1500;
-            this.hero.spr.get_anim().play("rise", null, null);
+            this.hero.spr.anim.play("rise", null, null);
             1000;
             this.destroyed = true;
         });

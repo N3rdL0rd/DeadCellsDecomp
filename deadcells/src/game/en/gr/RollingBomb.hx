@@ -58,7 +58,7 @@ class RollingBomb extends en.Grenade {
         var groundYr: Float;
         var flag: Bool = this.isOnGround();
         var target: Float = (flag ? 1.0 : 0.0);
-        chan.set_volume(chan.volume + (target - chan.volume) * 0.1);
+        chan.volume = chan.volume + (target - chan.volume) * 0.1;
     });
     }
 
@@ -123,7 +123,7 @@ class RollingBomb extends en.Grenade {
                     var create: en.mob.S_HeroChicken;
                     create = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                     hero.addSideKick(create);
-                    create.set_team(hero._team);
+                    create.team = hero._team;
                     create.parent = hero;
                     create.dx = 0.2 * hero.dir;
                     create.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);
@@ -177,7 +177,7 @@ class RollingBomb extends en.Grenade {
                             var value6=en.Mob.create(mob.id.toString(),this._level,this.cx,this.cy,Std.int(value5));
                             var sKick: en.mob.S_HeroChicken = (cast value6 : en.mob.S_HeroChicken);
                             hero.addSideKick(sKick);
-                            sKick.set_team(hero._team);
+                            sKick.team = hero._team;
                             sKick.parent = hero;
                             sKick.dx = 0.2 * hero.dir;
                             sKick.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);
@@ -259,7 +259,7 @@ class RollingBomb extends en.Grenade {
                         var create: en.mob.S_HeroChicken;
                         create = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                         hero.addSideKick(create);
-                        create.set_team(hero._team);
+                        create.team = hero._team;
                         create.parent = hero;
                         create.dx = 0.2 * hero.dir;
                         create.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);

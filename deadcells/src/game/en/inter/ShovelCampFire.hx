@@ -71,8 +71,8 @@ class ShovelCampFire extends en.Interactive {
         fire.x = this.getFootX();
         fire.y = this.getCenterY();
         this.fire.setCenterRatio(0.6, 0.5);
-        this.fire.get_anim().play("fxLHFireSmall", null, null).loop(null);
-        var anim: AnimManager = this.fire.get_anim();
+        this.fire.anim.play("fxLHFireSmall", null, null).loop(null);
+        var anim: AnimManager = this.fire.anim;
         var speed: Float = 0.4 + Math.random() * 0.19999999999999996;
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = speed;

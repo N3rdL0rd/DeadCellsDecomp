@@ -32,7 +32,7 @@ class TwitchEnemyGrenade extends en.Grenade {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.glow != null) {
-            this.glow.set_visible(!this.isOutOfGame && this.visible);
+            this.glow.visible = !this.isOutOfGame && this.visible;
         }
     }
 

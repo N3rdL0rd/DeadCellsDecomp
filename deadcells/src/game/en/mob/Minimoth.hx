@@ -29,26 +29,26 @@ class Minimoth extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/Minimoth.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Minimoth0_n));
-        this.spr.get_anim().registerStateAnim("roll", 12, cast 2, () -> this.cd.has("rolling"));
-        this.spr.get_anim().registerStateAnim("fall", 11, 1.5, function(): Bool {
+        this.spr.anim.registerStateAnim("roll", 12, cast 2, () -> this.cd.has("rolling"));
+        this.spr.anim.registerStateAnim("fall", 11, 1.5, function(): Bool {
         if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, 1.6, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", cast 2, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", cast 2, null, null);
-        this.spr.get_anim().registerTransition("idle", "atkLoad", "idleAtkLoad", null, null, null);
-        this.spr.get_anim().registerTransition("atk", "idle", "atkIdle", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, 1.6, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", cast 2, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", cast 2, null, null);
+        this.spr.anim.registerTransition("idle", "atkLoad", "idleAtkLoad", null, null, null);
+        this.spr.anim.registerTransition("atk", "idle", "atkIdle", null, null, null);
     }
 
     public override function initSkills(): Void {
@@ -56,13 +56,13 @@ class Minimoth extends en.Mob {
         var inf: Data.Mob_skill = super.getOldSkillInfos("shockWave");
         this.wave = super.createOldMobSkill(inf);
         this.wave.addFrontRect(cast(inf.props.range, Int), 3.0, inf.props.distance, null, null);
-        this.wave.canUse = () -> this.get_pf() != null && this.aTarget != null && this.get_pf() == this.aTarget.get_pf();
+        this.wave.canUse = () -> this.pf != null && this.aTarget != null && this.pf == this.aTarget.pf;
         this.wave.dynOnChargeStart = function() {
         this.wave.playChargeSfx(null, null);
-        this.spr.get_anim().play("atkLoad", null, null).loop(null);
+        this.spr.anim.play("atkLoad", null, null).loop(null);
     };
         this.wave.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play("atk", null, null);
+            this.spr.anim.play("atk", null, null);
         };
         this.wave.dynOnAnnounce = function(): Void { this.lookAt(this.aTarget); };
         var shockDir: Int = 0;
@@ -198,7 +198,7 @@ class Minimoth extends en.Mob {
         this._level.fx.dash(this, this.dir, 7628951);
         this.roll.playReleaseSfx(null, null);
         this.bump(this.dir * 0.2, -0.1, null);
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         this.cd.setF("rolling", cast(this.rollInfo.props.duration, Float) * this.cd.baseFps, false);
         this.queueAttack(this.wave, false, null);
     };
@@ -300,7 +300,7 @@ class Minimoth extends en.Mob {
                 }
                 distTo = Math.sqrt(distSq);
             }
-            if (this.aTarget.get_pf() == super.get_pf() && this.aTarget.canBeDetected()) {
+            if (this.aTarget.pf == super.get_pf() && this.aTarget.canBeDetected()) {
                 super.lookAtDelayed(this.aTarget);
                 if (cast(this.rollInfo.props.range, Int) >= distTo) {
                     var dirToEnd: Float;

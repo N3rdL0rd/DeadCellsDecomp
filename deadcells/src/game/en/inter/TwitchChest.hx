@@ -306,19 +306,19 @@ class TwitchChest extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.rockFront != null) {
-            this.rockFront.set_visible(!this.isOutOfGame && this.visible);
+            this.rockFront.visible = !this.isOutOfGame && this.visible;
         }
         if (this.rockBack != null) {
-            this.rockBack.set_visible(!this.isOutOfGame && this.visible);
+            this.rockBack.visible = !this.isOutOfGame && this.visible;
         }
         if (this.godRays != null) {
             this.godRays.visible = !this.isOutOfGame && this.visible;
         }
         if (this.rune != null) {
-            this.rune.set_visible(!this.isOpen && !this.isOutOfGame && this.visible);
+            this.rune.visible = !this.isOpen && !this.isOutOfGame && this.visible;
         }
         if (this.runeGlow != null) {
-            this.runeGlow.set_visible(!this.isOpen && !this.isOutOfGame && this.visible);
+            this.runeGlow.visible = !this.isOpen && !this.isOutOfGame && this.visible;
         }
     }
 
@@ -404,7 +404,7 @@ class TwitchChest extends en.Interactive {
         var value7: Float = 0.7 + 0.3 * Math.cos(this.glowT);
         this.runeGlow.alpha = (0.3 + 0.7 * int) * value7;
         this.rune.alpha = 0.6 + 0.4 * int;
-        this.rune.set_visible(this.runeGlow.set_visible(!this.isOpen));
+        this.rune.visible = this.runeGlow.visible = !this.isOpen;
         if (!this.isOpen) {
             this._level.fx.bigChestDust(this.getFootX(), this.getFootY(), this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
             var cd1: tool.Cooldown = this.cd;

@@ -69,8 +69,8 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         var makeBird: ((String, Int) -> HSprite) = function(id: String, c: Int): HSprite {
         var e: HSprite = Assets.gameElements.h_getAndPlay(id, this.wrapper);
         e.setCenterRatio(0.5, 0.5);
-        e.get_anim().unsync();
-        var anim: AnimManager = e.get_anim();
+        e.anim.unsync();
+        var anim: AnimManager = e.anim;
         var speed: Float = 0.15 + Math.random() * 0.05000000000000002;
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = speed;
@@ -386,12 +386,12 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         var spdMul: Float = (progressive ? 0.35 : 1.0);
         var spd: Float = 0.5 + 0.5 * (1.0 - z);
         var e: HSprite = Assets.gameElements.h_getAndPlay("critterCrowFly", this.crowWrapper);
-        var anim: AnimManager = e.get_anim();
+        var anim: AnimManager = e.anim;
         var animSpeed: Float = 0.35 + Math.random() * 0.15000000000000002;
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = animSpeed;
         }
-        e.get_anim().unsync();
+        e.anim.unsync();
         e.setCenterRatio(0.5, 0.5);
         e.colorize(col);
         var scaleX: Float = (0.5 + Math.random() * 0.19999999999999996) * (1.0 - z);
@@ -501,9 +501,9 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             p.scaleY = 1.5 + Math.random() * 0.5;
             p.scaleMul = 0.96 + Math.random() * 0.015000000000000013;
             p.frictX = p.frictY = 0.98;
-            p.set_lifeS(0.7 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.7 + Math.random() * 0.30000000000000004;
             var value2: Float = Math.random() * 0.5;
-            p.set_delayS(value2);
+            p.delayS = value2;
         }
         i = 0;
         while (i < 9) {
@@ -532,9 +532,9 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             p.scaleY = 1.0 + Math.random() * 0.5;
             p.scaleMul = 0.96 + Math.random() * 0.015000000000000013;
             p.frictX = p.frictY = 0.98;
-            p.set_lifeS(0.7 + Math.random() * 0.30000000000000004);
+            p.lifeS = 0.7 + Math.random() * 0.30000000000000004;
             var value6: Float = Math.random() * 0.5;
-            p.set_delayS(value6);
+            p.delayS = value6;
         }
         var rand: Float = 260.0 + Math.random() * 476.0;
         var random2: Float = Math.random();
@@ -553,7 +553,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         p.scaleY = 1.0 + Math.random() * 0.5;
         p.scaleMul = 0.98 + Math.random() * 0.015000000000000013;
         p.frictX = p.frictY = 0.98;
-        p.set_lifeS(0.7 + Math.random() * 0.30000000000000004);
+        p.lifeS = 0.7 + Math.random() * 0.30000000000000004;
         var rand2: Float = Math.random() * 0.5 * p.fps;
         p.delayF = rand2;
         var rand3: Float = 260.0 + Math.random() * 476.0;
@@ -573,7 +573,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         p.scaleY = 1.0 + Math.random() * 0.5;
         p.scaleMul = 0.98 + Math.random() * 0.015000000000000013;
         p.frictX = p.frictY = 0.98;
-        p.set_lifeS(0.7 + Math.random() * 0.30000000000000004);
+        p.lifeS = 0.7 + Math.random() * 0.30000000000000004;
         var rand4: Float = Math.random() * 0.5 * p.fps;
         p.delayF = rand4;
     }
@@ -602,7 +602,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         p.gy = 0.01 + Math.random() * 0.004999999999999999;
         p.frictX = p.frictY = 0.94 + (Math.random() * 0.020000000000000018);
         p.dr = (0.03 + Math.random() * 0.05) * (Std.random(2) * 2 - 1);
-        p.set_lifeS(1.0 + Math.random());
+        p.lifeS = 1.0 + Math.random();
         var rand3: Float = Math.random() * 0.5 * p.fps;
         p.delayF = rand3;
         var rand4: Float = 613.0 + Math.random() * 10.0;
@@ -624,7 +624,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         p.gy = 0.005 + Math.random() * 0.003;
         p.frictX = p.frictY = 0.94 + Math.random() * 0.020000000000000018;
         p.dr = (0.02 + Math.random() * 0.039999999999999994) * (Std.random(2) * 2 - 1);
-        p.set_lifeS(1.0 + Math.random());
+        p.lifeS = 1.0 + Math.random();
         var rand6: Float = Math.random() * 0.5 * p.fps;
         p.delayF = rand6;
     }
@@ -642,7 +642,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         p.rotation = Math.random() * 6.28;
         p.dr = Math.random() * 0.01 * (Std.random(2) * 2 - 1);
         p.scaleMul = 0.99 + Math.random() * 0.010000000000000009;
-        p.set_lifeS(1.0 + Math.random());
+        p.lifeS = 1.0 + Math.random();
     }
 
     public function godLights(): Void {
@@ -698,7 +698,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         {
             p.colorize(15118660);
         }
-        p.set_lifeS(0.6 + Math.random() * 0.4);
+        p.lifeS = 0.6 + Math.random() * 0.4;
     }
 
     public function dustFx(): Void {
@@ -804,7 +804,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             var dy: Float = (-0.15 + Math.random() * 0.25) * iz;
             p.dy = dy;
             p.gy = Math.random() * 0.005;
-            p.set_lifeS(1.2 + Math.random() * 0.30000000000000004);
+            p.lifeS = 1.2 + Math.random() * 0.30000000000000004;
         }
         }
     }
@@ -908,7 +908,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             p.scaleX = p.scaleY = 0.2 + z * (0.4 + Math.random() * 0.19999999999999996);
             p.dx = (-0.02 + Math.random() * 0.22) * (0.3 + 0.7 * z);
             p.dy = (0.06 + Math.random() * 0.24) * (0.3 + 0.7 * z);
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
         }
         if (smallDustAlpha > 0.0) {
             padding = 100;
@@ -1006,7 +1006,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             p.dr = (0.01 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
             p.dx = (-0.04 + Math.random() * 0.44) * (0.3 + 0.7 * z);
             p.dy = (0.15 + Math.random() * 0.5499999999999999) * (0.3 + 0.7 * z);
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
         }
     }
 

@@ -38,8 +38,8 @@ class BoneThrower extends en.Mob {
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -81,7 +81,7 @@ class BoneThrower extends en.Mob {
         }
         return !flag;
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap4: LevelMap;
         var arg0Yr: Float;
@@ -126,7 +126,7 @@ class BoneThrower extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walkBack", 1, cast 3, function(): Bool {
+        this.spr.anim.registerStateAnim("walkBack", 1, cast 3, function(): Bool {
         var levelMap: LevelMap;
         var levelMap6: LevelMap;
         var arg0Yr: Float;
@@ -178,7 +178,7 @@ class BoneThrower extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, cast 2, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, cast 2, function(): Bool {
         var levelMap: LevelMap;
         var levelMap6: LevelMap;
         var arg0Yr: Float;
@@ -230,9 +230,9 @@ class BoneThrower extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 
     public override function initSkills(): Void {
@@ -290,10 +290,10 @@ class BoneThrower extends en.Mob {
         var tPoint_cy = tPoint_cy2;
         atk.dynOnChargeStart = () -> {
         this._level.fx.attackAnnounce(this);
-        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+        this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         tLocked = false;
-        var cx: Int = Std.int(this.aTarget.get_headX() / 24.0);
-        var belowATargetHeadCy: Int = Std.int(this.aTarget.get_headY() / 24.0) + 1;
+        var cx: Int = Std.int(this.aTarget.headX / 24.0);
+        var belowATargetHeadCy: Int = Std.int(this.aTarget.headY / 24.0) + 1;
         var rtCellX2: Array<Int> = tPoint_cx;
         rtCellX2[0] = cx;
         var rtCellY2: Array<Int> = tPoint_cy;
@@ -304,8 +304,8 @@ class BoneThrower extends en.Mob {
         atk.dynOnCharging = function(value: Float) {
             var tLocked2: Bool = tLocked;
             if (!tLocked2 && atk.getTouchingAreaFor(this.aTarget) != null) {
-                var aTargetHeadCx: Int = Std.int(this.aTarget.get_headX() / 24.0);
-                var belowATargetHeadCy: Int = Std.int(this.aTarget.get_headY() / 24.0) + 1;
+                var aTargetHeadCx: Int = Std.int(this.aTarget.headX / 24.0);
+                var belowATargetHeadCy: Int = Std.int(this.aTarget.headY / 24.0) + 1;
                 var rtCellX3: Array<Int> = tPoint_cx;
                 rtCellX3[0] = aTargetHeadCx;
                 var rtCellY3: Array<Int> = tPoint_cy;
@@ -314,7 +314,7 @@ class BoneThrower extends en.Mob {
         };
         atk.dynOnAnnounce = function(): Void { tLocked = true; };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -363,7 +363,7 @@ class BoneThrower extends en.Mob {
         var n5: Int;
         var dir: Int;
         s.playReleaseSfx(null, null);
-        var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
+        var mvWalk: tool.mv.MobWalk = this.mvWalk;
         var aTarget2: Entity = this.aTarget;
         mvWalk.hJump(-(aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1)) * cast(inf2.props.distance, Float), 0.5, 0.75, false);
         var cd2: tool.Cooldown = this.cd;

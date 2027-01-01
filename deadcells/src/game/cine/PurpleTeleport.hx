@@ -24,7 +24,7 @@ class PurpleTeleport extends GameCinematic {
             this.heroWalkUntil(hero, from.getFootX(), hero.dir, (null : (Void -> Void)));
             end;
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.reverse_room_use_1, null, null, null);
-            hero.spr.get_anim().play("teleport", null, null).stopOnLastFrame();
+            hero.spr.anim.play("teleport", null, null).stopOnLastFrame();
             hero.setAffectS(4, totalTime);
             hero.disableRepellingForS(totalTime, true);
             hero.lockControlsS(totalTime);

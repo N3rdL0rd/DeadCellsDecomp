@@ -46,13 +46,13 @@ class EnterLighthouse extends GameCinematic {
         var playerFinalPos: Marker = this.entranceRoom.getMarker("CustomSpot", "PlayerFinalPos");
         var nameBossTxt: Text = Assets.makeMedievalText(Lang.t.get(pr.Game.ME.curLevel.map.infos.name, null), true, null, null);
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-        var stageW: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var textX: Int = (Std.int(stageW - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1);
+        var stageW: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var textX: Int = (Std.int(stageW - Std.int(nameBossTxt.textWidth * nameBossTxt.scaleX)) >> 1);
         nameBossTxt.x = textX;
-        var stageH: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var stageH: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         nameBossTxt.y = stageH * 0.18;
         nameBossTxt.alpha = 0.0;
-        nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
+        nameBossTxt.visible = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
         var lustreBaseY: Float = lustre.spr.y;
         var x: Array<Tween> = ([] : Array<Tween>);
         this.cm.create({
@@ -88,7 +88,7 @@ class EnterLighthouse extends GameCinematic {
             hero.setPosCase(this.entranceRoom.x + playerFinalPos.cx, this.entranceRoom.y + playerFinalPos.cy, null, null);
             pr.Game.ME.curLevel.viewport.track(this.servanteSurvival, false);
             pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
-            this.servanteSurvival.spr.get_anim().play("introduction", null, null);
+            this.servanteSurvival.spr.anim.play("introduction", null, null);
             200;
             this.servanteSurvival.didIntroduce = true;
             this.servanteSurvival.lookAt(hero);

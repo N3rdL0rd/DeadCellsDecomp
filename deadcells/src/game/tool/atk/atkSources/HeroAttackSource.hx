@@ -444,7 +444,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             cd9.setF("P_CDR_Locked_CD", cast(inf.props.cooldown, Float) * this.parent.cd.baseFps, false);
         }
         if (atk.hasTag(1) && atk.finalDmg > 0 && targetIsMob) {
-            var heroProps: Data.Hero_props = this.parent.get_infos().props;
+            var heroProps: Data.Hero_props = this.parent.infos.props;
             var heal: Float = atk.finalDmg * heroProps.rallyPerHit;
             var value23: Float = this.parent.maxLife * heroProps.rallyPerHitCap;
             var heal2: Float = (value23 < heal ? value23 : heal);

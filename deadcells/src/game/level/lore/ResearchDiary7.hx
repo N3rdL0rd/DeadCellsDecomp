@@ -11,6 +11,7 @@ class ResearchDiary7 extends LoreManager {
         super(l, r);
     }
 
+    public var pt(get, never): tool.CPoint;
     public function get_pt(): tool.CPoint {
         if (this._pt == null) {
             var markerPoint: tool.CPoint = super.getMarkerPoint("pile");

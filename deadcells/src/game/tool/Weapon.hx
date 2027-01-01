@@ -24,7 +24,7 @@ class WeaponSkill extends OldSkill {
     }
 
     public override function getCastSpeed(): Float {
-        return super.getCastSpeed() * cast(this.weapon.get_attackSpeed(), Float);
+        return super.getCastSpeed() * cast(this.weapon.attackSpeed, Float);
     }
 }
 
@@ -80,7 +80,7 @@ class Weapon {
             this.initSkill(idx, cinf, s);
             idx++;
         }
-        this.set_cycle(0);
+        this.cycle = 0;
         this.areas = ([] : Array<tool.Area>);
         var a: tool.Area;
         for (i in 0...this.skills.length) {
@@ -398,20 +398,23 @@ class Weapon {
         throw "No constructor for weapon " + Std.string(i);
     }
 
+    public var curSkill(get, never): tool.Weapon.WeaponSkill;
     public function get_curSkill(): tool.Weapon.WeaponSkill {
         var skill: tool.Weapon.WeaponSkill;
         if (this.skills != null) {
-            skill = this.skills[this.get_cycle()];
+            skill = this.skills[this.cycle];
         } else {
             return null;
         }
         return skill;
     }
 
+    public var curSkillInf(get, never): Data.Weapon_strikeChain;
     public function get_curSkillInf(): Data.Weapon_strikeChain {
-        return this.wInfos.strikeChain[this.get_cycle()];
+        return this.wInfos.strikeChain[this.cycle];
     }
 
+    public var cycle(get, set): Int;
     public function get_cycle(): Int {
         return this._cycle;
     }
@@ -426,6 +429,7 @@ class Weapon {
         return v;
     }
 
+    public var attackSpeed(get, set): Float;
     public function get_attackSpeed(): Float {
         return this._attackSpeed;
     }
@@ -435,6 +439,7 @@ class Weapon {
         return v;
     }
 
+    public var hudSkill(get, never): Skill;
     public function get_hudSkill(): Skill {
         var inventoryNbWeapons: Int = this.owner.inventory.nbWeapons;
         for (i in 0...inventoryNbWeapons) {
@@ -470,10 +475,12 @@ class Weapon {
     public function initSkill(idx: Int, chainInf: Data.Weapon_strikeChain, s: tool.Weapon.WeaponSkill): Void {
     }
 
+    public var shootX(get, never): Float;
     public function get_shootX(): Float {
         return this.owner.get_shootX();
     }
 
+    public var shootY(get, never): Float;
     public function get_shootY(): Float {
         return this.owner.get_shootY();
     }
@@ -630,10 +637,10 @@ class Weapon {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = (t == null ? 99999.0 : cast(t, Float));
         cd2.setF("critFeedback", value * this.cd.baseFps, false);
-        if (!this.critFeedback && this.get_hudSkill() != null) {
-            this.get_hudSkill().setPoweredFeedback();
-            this.owner._level.fx.eyeSpark(this.owner, this.owner.get_headX(), this.owner.get_headY());
-            this.owner._level.fx.chargeStarFree(this.owner.get_headX(), this.owner.get_headY(), 0.25, 16751872);
+        if (!this.critFeedback && this.hudSkill != null) {
+            this.hudSkill.setPoweredFeedback();
+            this.owner._level.fx.eyeSpark(this.owner, this.owner.headX, this.owner.headY);
+            this.owner._level.fx.chargeStarFree(this.owner.headX, this.owner.headY, 0.25, 16751872);
         }
         this.critFeedback = true;
     }
@@ -652,8 +659,8 @@ class Weapon {
         if (stopHeadMode) {
             this.owner.heroHead.stopHeadMode(this.item.permanentId);
         }
-        if (this.get_hudSkill() != null) {
-            this.get_hudSkill().stopPoweredFeedback();
+        if (this.hudSkill != null) {
+            this.hudSkill.stopPoweredFeedback();
         }
     }
 
@@ -683,7 +690,7 @@ class Weapon {
         if (this.destroyed || this.owner.destroyed) {
             return;
         }
-        var area: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
+        var area: tool.Area = (this.areas != null ? this.areas[this.cycle] : null);
         this.doAreaEffect(area);
         var anyHit: Bool = this.onExecute();
         if (this.destroyed || this.owner.destroyed) {
@@ -696,7 +703,7 @@ class Weapon {
         if (this.canComboNextSkillEarly()) {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            ownerCd.setF("earlyComboWeaponLock" + this.item.permanentId, cast(this.get_curSkillInf().earlyCombo, Float) * ownerCd2.baseFps, false);
+            ownerCd.setF("earlyComboWeaponLock" + this.item.permanentId, cast(this.curSkillInf.earlyCombo, Float) * ownerCd2.baseFps, false);
             var ownerCd3: tool.Cooldown = this.owner.cd;
             ownerCd3.setF("earlyComboWeapon" + this.item.permanentId, this.owner.cd.baseFps, false);
         }
@@ -706,23 +713,23 @@ class Weapon {
 
     public function incrementCycle(): Void {
         if (this.isLastCycle()) {
-            this.set_cycle(0);
+            this.cycle = 0;
         } else {
             var weapon = this;
-            weapon.set_cycle(weapon.get_cycle() + 1);
+            weapon.cycle = weapon.cycle + 1;
         }
     }
 
     public function isLastCycle(): Bool {
-        return this.skills != null && this.get_cycle() >= this.skills.length - 1;
+        return this.skills != null && this.cycle >= this.skills.length - 1;
     }
 
     public function isCharging(): Bool {
-        return this.get_curSkill().chargeF > 0.0;
+        return this.curSkill.chargeF > 0.0;
     }
 
     public function isReady(): Bool {
-        return this.get_curSkill().isReady();
+        return this.curSkill.isReady();
     }
 
     public function allowTurnDuringCharge(): Bool {
@@ -730,7 +737,7 @@ class Weapon {
     }
 
     public function canComboNextSkillEarly(): Bool {
-        return this.get_curSkillInf() != null && this.get_curSkillInf().earlyCombo != null && cast(this.get_curSkillInf().earlyCombo, Float) < this.get_curSkillInf().lockCtrlAfter;
+        return this.curSkillInf != null && this.curSkillInf.earlyCombo != null && cast(this.curSkillInf.earlyCombo, Float) < this.curSkillInf.lockCtrlAfter;
     }
 
     public function canStartChargeEarly(): Bool {
@@ -741,8 +748,8 @@ class Weapon {
     }
 
     public function interrupt(): Void {
-        if (!this.destroyed && this.get_curSkill() != null) {
-            this.get_curSkill().interrupt();
+        if (!this.destroyed && this.curSkill != null) {
+            this.curSkill.interrupt();
         }
     }
 
@@ -881,9 +888,9 @@ class Weapon {
                     var dir3: Int = owner5.dir;
                     var dir5 = (e == null ? owner5.dir : (e.getFootX() < owner5.getFootX() ? -1 : 1));
                     if (dir3 == dir5) {
-                        var area: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
+                        var area: tool.Area = (this.areas != null ? this.areas[this.cycle] : null);
                         if (area != null) {
-                            var area2: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
+                            var area2: tool.Area = (this.areas != null ? this.areas[this.cycle] : null);
                             if (e.life <= 0 || e.destroyed) {
                                 flag = false;
                             } else {
@@ -1212,7 +1219,7 @@ class Weapon {
 
     public function canHit(e: Entity, area: tool.Area): Bool {
         if (area == null) {
-            var area2: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
+            var area2: tool.Area = (this.areas != null ? this.areas[this.cycle] : null);
             area = area2;
         }
             var flag: Bool;
@@ -1515,10 +1522,10 @@ class Weapon {
             }
             while (e.hasNext()) {
                 var e2: Entity = e.next();
-                var area: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
+                var area: tool.Area = (this.areas != null ? this.areas[this.cycle] : null);
                 var flag: Bool;
                 if (area != null) {
-                    var area2: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
+                    var area2: tool.Area = (this.areas != null ? this.areas[this.cycle] : null);
                     if (e2.life > 0 && !e2.destroyed) {
                         if (e2.useRectHitbox) {
                             if (area2.isCircle) {
@@ -1768,14 +1775,14 @@ class Weapon {
             this.onOutOfAmmoTry();
             return;
         }
-        this.set_attackSpeed(attackSpeed);
-        var area: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
+        this.attackSpeed = attackSpeed;
+        var area: tool.Area = (this.areas != null ? this.areas[this.cycle] : null);
         if (area != null && !this.owner.cd.has("suspendAutoAim")) {
             this.autoAim();
         }
         this.onBeforeCurSkillPrepare();
         this.affixesDone = false;
-        this.get_curSkill().prepare(null);
+        this.curSkill.prepare(null);
         this.airControlOwner();
         this.setWeaponGlow();
         if (!this.disableSounds && !this.customSoundManagement) {
@@ -1791,7 +1798,7 @@ class Weapon {
 
     public function setWeaponGlow(): Void {
         var colorsData = this.owner.getGlowColorsData();
-        colorsData.push({ key: tool.Weapon.WEAPON_GLOW_KEY, inner: this.get_curSkillInf().glowColor == null ? 16777215 : cast(this.get_curSkillInf().glowColor, Int) });
+        colorsData.push({ key: tool.Weapon.WEAPON_GLOW_KEY, inner: this.curSkillInf.glowColor == null ? 16777215 : cast(this.curSkillInf.glowColor, Int) });
         this.owner.setGlowDatas(colorsData, null);
     }
 
@@ -1817,7 +1824,7 @@ class Weapon {
         }
         var flag: Bool;
         if (this.isShield()) {
-            var curSkill: tool.Weapon.WeaponSkill = this.get_curSkill();
+            var curSkill: tool.Weapon.WeaponSkill = this.curSkill;
             var value: Float;
             if (curSkill.chargeF <= 0.01) {
                 value = 1.0;
@@ -1834,7 +1841,7 @@ class Weapon {
         }
         for (s in this.skills) {
             if (s.chargeF > 0.0) {
-                this.owner.spr.get_anim().stopWithStateAnims();
+                this.owner.spr.anim.stopWithStateAnims();
                 s.interrupt();
                 return true;
             }
@@ -1844,7 +1851,7 @@ class Weapon {
 
     public function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.animId != null) {
-            var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId, null, null).stopOnLastFrame();
+            var a: AnimManager = this.owner.spr.anim.play(cinf.animId, null, null).stopOnLastFrame();
             var animSpd: Float;
             if (cinf.animSpd != null) {
                 var v: Float = cast(cinf.animSpd, Float);
@@ -1852,7 +1859,7 @@ class Weapon {
             } else {
                 animSpd = 1.0;
             }
-            var speed: Float = animSpd * this.get_curSkill().getCastSpeed();
+            var speed: Float = animSpd * this.curSkill.getCastSpeed();
             if (!a.destroyed && a.stack.length > 0) {
                 a.stack[a.stack.length - 1].speed = speed;
             }
@@ -1863,24 +1870,24 @@ class Weapon {
     }
 
     public function customPlaySfx(sfxType: String, sound: hxd.res.Sound, volume: Null<Float>, holdCond: (Void -> Bool), loop: Bool = false, fadeOutTime: Null<Float>, pitch: Null<Float>): Void {
-        if (this.skills == null || this.get_curSkill() == null) {
+        if (this.skills == null || this.curSkill == null) {
             return;
         }
         var sfxFunction: ((Null<Float>, (Void -> Bool), ?Bool, ?Float, Null<Float>) -> Void);
         switch (sfxType) {
             case "Charge":
-                sfxFunction = this.get_curSkill().playChargeSfx;
+                sfxFunction = this.curSkill.playChargeSfx;
             case "Custom":
                 if (sound != null) {
-                    this.get_curSkill().sfxCustom = sound;
-                    sfxFunction = this.get_curSkill().playCustomSfx;
+                    this.curSkill.sfxCustom = sound;
+                    sfxFunction = this.curSkill.playCustomSfx;
                 } else {
                     throw "Illegal SFX type (should be 'Charge', 'Release', 'Hit' or 'Custom' with a sfx precised).";
                 }
             case "Hit":
-                sfxFunction = this.get_curSkill().playHitSfx;
+                sfxFunction = this.curSkill.playHitSfx;
             case "Release":
-                sfxFunction = this.get_curSkill().playReleaseSfx;
+                sfxFunction = this.curSkill.playReleaseSfx;
             default:
                 throw "Illegal SFX type (should be 'Charge', 'Release', 'Hit' or 'Custom' with a sfx precised).";
         }
@@ -1888,12 +1895,12 @@ class Weapon {
         var pitchPropsName: String = "sfx" + sfxType + "Pitch";
         var fadeOutPropsName: String = "sfx" + sfxType + "FadeOutTime";
         if (volume == null) {
-            volume = Reflect.field(this.get_curSkillInf().sfxProps, volumePropsName);
+            volume = Reflect.field(this.curSkillInf.sfxProps, volumePropsName);
         }
         if (fadeOutTime == null) {
-            fadeOutTime = Reflect.field(this.get_curSkillInf().sfxProps, fadeOutPropsName);
+            fadeOutTime = Reflect.field(this.curSkillInf.sfxProps, fadeOutPropsName);
         }
-        var pitchData: Dynamic = Reflect.field(this.get_curSkillInf().sfxProps, pitchPropsName);
+        var pitchData: Dynamic = Reflect.field(this.curSkillInf.sfxProps, pitchPropsName);
         if (pitch == null && pitchData != null) {
             var typeof: Type.ValueType = Type.typeof(pitchData);
             switch (typeof) {
@@ -1933,7 +1940,7 @@ class Weapon {
     }
 
     public function playChargeSfx(volume: Null<Float>, holdCond: (Void -> Bool), loop: Bool = false, fadeOutTime: Null<Float> = null, pitch: Null<Float> = null): Void {
-        var chargeSkill: tool.Weapon.WeaponSkill = this.get_curSkill();
+        var chargeSkill: tool.Weapon.WeaponSkill = this.curSkill;
         if (holdCond == null && this.owner != null && chargeSkill != null) {
             holdCond = () -> {
         var flag: Bool;
@@ -1943,8 +1950,8 @@ class Weapon {
         } else {
             flag = false;
         }
-        if (flag && this.get_curSkill() == chargeSkill) {
-            return this.get_curSkill().chargeF > 0.0;
+        if (flag && this.curSkill == chargeSkill) {
+            return this.curSkill.chargeF > 0.0;
         }
         return false;
     };
@@ -1963,7 +1970,7 @@ class Weapon {
             this.playReleaseSfx(null, null);
         }
         if (cinf.fxId != null) {
-            this.lastFx = this.owner._level.fx.playWeaponAnim(this.owner, cinf, this.get_curSkill().getCastSpeed(), null, null, null);
+            this.lastFx = this.owner._level.fx.playWeaponAnim(this.owner, cinf, this.curSkill.getCastSpeed(), null, null, null);
         }
     }
 
@@ -1999,8 +2006,8 @@ class Weapon {
             b = bullet;
             b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
             bullet.shootFromWeapon(this, false);
-            var offsetX: Float = this.owner.get_shootX() + Math.cos(ang) * 15.0;
-            var shootY: Float = this.owner.get_shootY();
+            var offsetX: Float = this.owner.shootX + Math.cos(ang) * 15.0;
+            var shootY: Float = this.owner.shootY;
             var value2: Float = Math.sin(ang) * 15.0;
             bullet.initOrigin(offsetX, shootY + value2);
             var bSpr: HSprite = b.spr;
@@ -2062,8 +2069,8 @@ class Weapon {
             var bullet2: en.Bullet = en.Bullet.shoot(this.owner, a, ang);
             b = bullet2;
             bullet2.shootFromWeapon(this, false);
-            var offsetX: Float = this.owner.get_shootX() + Math.cos(ang) * 15.0;
-            var shootY2: Float = this.owner.get_shootY();
+            var offsetX: Float = this.owner.shootX + Math.cos(ang) * 15.0;
+            var shootY2: Float = this.owner.shootY;
             var value4: Float = Math.sin(ang) * 15.0;
             bullet2.initOrigin(offsetX, shootY2 + value4);
             b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
@@ -2128,8 +2135,8 @@ class Weapon {
             var bullet3: en.Bullet = en.Bullet.shoot(this.owner, a, ang);
             b = bullet3;
             bullet3.shootFromWeapon(this, false);
-            var offsetX: Float = this.owner.get_shootX() + Math.cos(ang) * 15.0;
-            var shootY3: Float = this.owner.get_shootY();
+            var offsetX: Float = this.owner.shootX + Math.cos(ang) * 15.0;
+            var shootY3: Float = this.owner.shootY;
             var value6: Float = Math.sin(ang) * 15.0;
             bullet3.initOrigin(offsetX, shootY3 + value6);
             var bSpr3: HSprite = b.spr;
@@ -2188,18 +2195,18 @@ class Weapon {
 
     public function onExecute(): Bool {
         this.executeAffixes();
-        if (this.get_curSkillInf().onionSkinFrame != null) {
-            var t: h2d.Tile = this.owner.spr.lib.getTile(this.get_curSkillInf().animId, this.get_curSkillInf().onionSkinFrame, (null : libs.heaps.slib.TileFlipMode)).clone();
+        if (this.curSkillInf.onionSkinFrame != null) {
+            var t: h2d.Tile = this.owner.spr.lib.getTile(this.curSkillInf.animId, this.curSkillInf.onionSkinFrame, (null : libs.heaps.slib.TileFlipMode)).clone();
             t.dx = -Std.int(0.5 * t.width);
             t.dy = -Std.int(t.height);
-            var s: tool.OnionSkin = tool.OnionSkin.fromEntity(this.owner, t, this.get_curSkillInf().glowColor, 0.6, 0.5, false);
-            s.offset(this.owner.dir * cast(((this.get_curSkillInf().onionSkinOffX == null ? cast 15 : this.get_curSkillInf().onionSkinOffX)), Float), 0.0);
+            var s: tool.OnionSkin = tool.OnionSkin.fromEntity(this.owner, t, this.curSkillInf.glowColor, 0.6, 0.5, false);
+            s.offset(this.owner.dir * cast(((this.curSkillInf.onionSkinOffX == null ? cast 15 : this.curSkillInf.onionSkinOffX)), Float), 0.0);
             s.dx = this.owner.dir * 1.2;
             s.ds = -0.002;
             s.frict = 0.87;
         }
-        if (((this.areas != null ? this.areas[this.get_cycle()] : null)) != null && ui.Console.ME.flags.exists("area")) {
-            this.owner._level.fx.debugArea(((this.areas != null ? this.areas[this.get_cycle()] : null)), null);
+        if (((this.areas != null ? this.areas[this.cycle] : null)) != null && ui.Console.ME.flags.exists("area")) {
+            this.owner._level.fx.debugArea(((this.areas != null ? this.areas[this.cycle] : null)), null);
         }
         this.owner.weaponsManager.onWeaponExecute(this);
         var n: Null<Int> = 5;
@@ -2423,7 +2430,7 @@ class Weapon {
 
     public function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         if (_cycle != -1) {
-            this.set_cycle(_cycle);
+            this.cycle = _cycle;
         }
     }
 
@@ -2443,10 +2450,10 @@ class Weapon {
     }
 
     public function cancelChain(): Void {
-        if (this.get_curSkill() != null && this.isCharging()) {
+        if (this.curSkill != null && this.isCharging()) {
             this.interrupt();
         }
-        this.set_cycle(0);
+        this.cycle = 0;
     }
 
     public function postUpdate(): Void {
@@ -2456,8 +2463,8 @@ class Weapon {
         var ammoRecoveryTick: Float;
         var maxAmmo2: Int;
         var maxAmmo3: Int;
-        var chargeF2: Float = this.get_curSkill().chargeF;
-        if (!(0.0 < chargeF2) && this.get_cycle() > 0 && !this.hasCycleLossCD()) {
+        var chargeF2: Float = this.curSkill.chargeF;
+        if (!(0.0 < chargeF2) && this.cycle > 0 && !this.hasCycleLossCD()) {
             this.cancelChain();
         }
         var flag3: Bool;

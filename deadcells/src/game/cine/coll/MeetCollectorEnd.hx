@@ -114,15 +114,15 @@ class MeetCollectorEnd extends GameCinematic {
                 this.collector.say(Lang.t._("Oh... Je vois que vous avez retrouvé votre enveloppe originelle."), null, null, null);
                 end;
                 this.closeAllSays();
-                this.hero.spr.get_anim().play("ohYes", null, null);
+                this.hero.spr.anim.play("ohYes", null, null);
                 1000;
             } else {
                 this.collector.say(Lang.t._("Bienvenue mon lugubre ami !"), null, null, null);
                 end;
                 this.closeAllSays();
-                this.hero.spr.get_anim().play("heyIdle", null, null).reverse().play("hey", 99999, true);
+                this.hero.spr.anim.play("heyIdle", null, null).reverse().play("hey", 99999, true);
                 1000;
-                this.hero.spr.get_anim().play("heyIdle", null, null);
+                this.hero.spr.anim.play("heyIdle", null, null);
             }
             this.collector.lookAt(this.cureMachine);
             300;
@@ -183,7 +183,7 @@ class MeetCollectorEnd extends GameCinematic {
             this.collector.say(Lang.t._("Combien d'aberrations avez-vous fait disparaître cette fois ? Combien de Cellules m’avez-vous amenées ?"), null, null, null);
             end;
             this.closeAllSays();
-            this.hero.spr.get_anim().play("what", null, null);
+            this.hero.spr.anim.play("what", null, null);
             1000;
             this.collector.lookAt(this.cureMachine);
             500;
@@ -199,15 +199,15 @@ class MeetCollectorEnd extends GameCinematic {
             pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x + 50.0, pr.Game.ME.curLevel.viewport.y - 40.0, null);
             end("walk");
             500;
-            pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_cells_load, this.hero.get_headX(), this.hero.get_headY() - 48.0, null, null, null);
-            this.hero.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
+            pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_cells_load, this.hero.headX, this.hero.headY - 48.0, null, null, null);
+            this.hero.spr.anim.play("carryItem", null, null).stopOnLastFrame();
             this.cd.setF("chargeCell", 0.5 * this.cd.baseFps, true, null);
             pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.5, 5.0);
             500;
             for (c in cells) {
                 @:step {
-                    var moved20283: Float = this.hero.get_headX();
-                    var moved20349: Float = (this.hero.get_headY() - 48.0);
+                    var moved20283: Float = this.hero.headX;
+                    var moved20349: Float = (this.hero.headY - 48.0);
                     c.x = moved20283;
                     c.y = moved20349;
                 };
@@ -227,7 +227,7 @@ class MeetCollectorEnd extends GameCinematic {
             }
             700;
             pr.Game.ME.curLevel.viewport.cancelSlowDown();
-            this.hero.spr.get_anim().stopWithStateAnims();
+            this.hero.spr.anim.stopWithStateAnims();
             pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 0.3);
             @:step {
                 var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
@@ -248,7 +248,7 @@ class MeetCollectorEnd extends GameCinematic {
                             var cd2: tool.Cooldown = arg0CureMachine.cd;
                             cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
                             arg0CureMachine.delayer.addS(null, function(): Void {
-                var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
+                var play: AnimManager = (arg0CureMachine).potion.anim.play("cureMachinePotion", null, null);
                 play.genSpeed = 0.1;
                 play.stopOnLastFrame();
                 (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
@@ -281,7 +281,7 @@ class MeetCollectorEnd extends GameCinematic {
                             var cd2: tool.Cooldown = arg0CureMachine.cd;
                             cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
                             arg0CureMachine.delayer.addS(null, function(): Void {
-                var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
+                var play: AnimManager = (arg0CureMachine).potion.anim.play("cureMachinePotion", null, null);
                 play.genSpeed = 0.1;
                 play.stopOnLastFrame();
                 (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
@@ -317,11 +317,11 @@ class MeetCollectorEnd extends GameCinematic {
             this.collector.say(Lang.t._("...distillé à partir de l’essence même de la vie."), null, null, null);
             end;
             this.closeAllSays();
-            this.hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
+            this.hero.spr.anim.play("idleThink", null, null).play("think", 99999, true);
             1000;
-            this.hero.spr.get_anim().play("idleThink", null, null).reverse().onEnd(() -> this.cm.signal("anim"));
+            this.hero.spr.anim.play("idleThink", null, null).reverse().onEnd(() -> this.cm.signal("anim"));
             end("anim");
-            this.hero.spr.get_anim().play("no", null, null);
+            this.hero.spr.anim.play("no", null, null);
             1000;
             this.collector.lookAt(this.cureMachine);
             500;
@@ -354,7 +354,7 @@ class MeetCollectorEnd extends GameCinematic {
                             var cd2: tool.Cooldown = arg0CureMachine.cd;
                             cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
                             arg0CureMachine.delayer.addS(null, function(): Void {
-                var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
+                var play: AnimManager = (arg0CureMachine).potion.anim.play("cureMachinePotion", null, null);
                 play.genSpeed = 0.1;
                 play.stopOnLastFrame();
                 (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
@@ -389,7 +389,7 @@ class MeetCollectorEnd extends GameCinematic {
                             var cd2: tool.Cooldown = arg0CureMachine.cd;
                             cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
                             arg0CureMachine.delayer.addS(null, function(): Void {
-                var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
+                var play: AnimManager = (arg0CureMachine).potion.anim.play("cureMachinePotion", null, null);
                 play.genSpeed = 0.1;
                 play.stopOnLastFrame();
                 (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
@@ -435,7 +435,7 @@ class MeetCollectorEnd extends GameCinematic {
                             var cd2: tool.Cooldown = arg0CureMachine.cd;
                             cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
                             arg0CureMachine.delayer.addS(null, function(): Void {
-                var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
+                var play: AnimManager = (arg0CureMachine).potion.anim.play("cureMachinePotion", null, null);
                 play.genSpeed = 0.1;
                 play.stopOnLastFrame();
                 (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
@@ -459,7 +459,7 @@ class MeetCollectorEnd extends GameCinematic {
                 var potionSound = hxd.Res.sfx.cine.rtc_collector_potion_loop;
                 potionAudio.playEventAt(potionSound, this.collector.getFootX(), this.collector.getCenterY(), null, null, null).holdWhile(() -> !this.destroyed, true, (null : (hxd.snd.Channel -> Void)));
             };
-            this.collector.spr.get_anim().play("npcCollectorTake", null, null).setSpeed(0.25).onEnd(() -> this.cm.signal("anim"));
+            this.collector.spr.anim.play("npcCollectorTake", null, null).setSpeed(0.25).onEnd(() -> this.cm.signal("anim"));
             end("anim");
             @:step {
                 var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
@@ -480,7 +480,7 @@ class MeetCollectorEnd extends GameCinematic {
                             var cd2: tool.Cooldown = arg0CureMachine.cd;
                             cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
                             arg0CureMachine.delayer.addS(null, function(): Void {
-                var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
+                var play: AnimManager = (arg0CureMachine).potion.anim.play("cureMachinePotion", null, null);
                 play.genSpeed = 0.1;
                 play.stopOnLastFrame();
                 (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
@@ -493,7 +493,7 @@ class MeetCollectorEnd extends GameCinematic {
                     }
                 }
             };
-            this.collector.spr.get_anim().play("npcCollectorIdlePotion", null, null).loop(null).setSpeed(0.25);
+            this.collector.spr.anim.play("npcCollectorIdlePotion", null, null).loop(null).setSpeed(0.25);
             pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 500.0);
             this.collector.lookAt(this.hero);
             @:step {
@@ -507,7 +507,7 @@ class MeetCollectorEnd extends GameCinematic {
             this.collector.say(Lang.t._("...et disséqué les vivants. Peu furent volontaires, tous m'ont supplié d'arrêter."), null, null, null);
             end;
             this.closeAllSays();
-            this.collector.spr.get_anim().play("npcCollectorIdlePotionUp", null, null).loop(null).setSpeed(0.25);
+            this.collector.spr.anim.play("npcCollectorIdlePotionUp", null, null).loop(null).setSpeed(0.25);
             1000;
             this.collector.say(Lang.t._("Est-ce là le seul espoir qu'il me reste ? De vieux contes et légendes ?"), null, null, null);
             end;
@@ -516,16 +516,16 @@ class MeetCollectorEnd extends GameCinematic {
             this.collector.say(Lang.t._("Pathétique..."), null, null, null);
             end;
             this.closeAllSays();
-            this.hero.spr.get_anim().play("what", null, null);
-            this.collector.spr.get_anim().play("npcCollectorDrink", null, null).setSpeed(0.25).stopOnLastFrame().onEnd(() -> this.cm.signal("anim"));
-            pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_drink, this.collector.get_headX(), this.collector.get_headY(), null, null, null);
+            this.hero.spr.anim.play("what", null, null);
+            this.collector.spr.anim.play("npcCollectorDrink", null, null).setSpeed(0.25).stopOnLastFrame().onEnd(() -> this.cm.signal("anim"));
+            pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_drink, this.collector.headX, this.collector.headY, null, null, null);
             2000 >> pr.Game.ME.curLevel.fx.flashMask(16777215);
             2000 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_white_screen, null, null, null);
             end("anim");
             pr.Game.ME.curLevel.fx.flashMask(16777215);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_white_screen, null, null, null);
             @:step {
-                var play: AnimManager = this.collector.spr.get_anim().play("npcCollectorFall", null, null);
+                var play: AnimManager = this.collector.spr.anim.play("npcCollectorFall", null, null);
                 play.setSpeed(0.25);
                 play.play("npcCollectorFallIdle", 99999, true);
                 if (!play.destroyed && play.stack.length > 0) {
@@ -577,7 +577,7 @@ class MeetCollectorEnd extends GameCinematic {
             this.cm.signal("onGround");
         }
         if (this.cd.has("chargeCell")) {
-            pr.Game.ME.curLevel.fx.chargePunchGolem(0, this.hero.get_headX(), this.hero.get_headY() - 48.0, 100.0, (1.0 - this.cd.getRatio("chargeCell")), cast(Text.COLORS.get("CE"), Int));
+            pr.Game.ME.curLevel.fx.chargePunchGolem(0, this.hero.headX, this.hero.headY - 48.0, 100.0, (1.0 - this.cd.getRatio("chargeCell")), cast(Text.COLORS.get("CE"), Int));
         }
         var cd3: Cooldown = this.cd;
         var rand: Float = (1.0 + Math.random()) * cd3.baseFps;
@@ -589,7 +589,7 @@ class MeetCollectorEnd extends GameCinematic {
             flag2 = false;
         }
         if (!flag2) {
-            var anim: AnimManager = this.collector.spr.get_anim();
+            var anim: AnimManager = this.collector.spr.anim;
             var p: HParticle;
             var anim2: AnimManager;
             var collector: en.inter.npc.Collector;
@@ -601,14 +601,14 @@ class MeetCollectorEnd extends GameCinematic {
                 p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", this.collector.getFootX() + this.collector.dir * 35, this.collector.getCenterY() + 30.0, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
                 p.rotation = Math.random() * 6.28;
             } else {
-                anim2 = this.collector.spr.get_anim();
+                anim2 = this.collector.spr.anim;
                 if ((!anim2.destroyed && anim2.stack.length > 0) && (anim2.stack[0].group == "npcCollectorIdlePotionUp")) {
                     collector = this.collector;
                     collector4 = this.collector;
                     p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", collector.getFootX() + this.collector.dir * 45, collector4.getCenterY(), Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
                     p.rotation = Math.random() * 6.28;
                 } else {
-                    anim3 = this.collector.spr.get_anim();
+                    anim3 = this.collector.spr.anim;
                     if (!anim3.destroyed && anim3.stack.length > 0) {
                         if (anim3.stack[0].group == "npcCollectorFallIdle") {
                             collector5 = this.collector;

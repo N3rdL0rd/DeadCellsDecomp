@@ -35,7 +35,7 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/BootlegBeheaded.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheaded0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -83,8 +83,8 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -129,11 +129,11 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("bootlegWalk", 2, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("headPopLoop", 1, null, () -> this.homunculusOut);
-        this.spr.get_anim().registerStateAnim("bootlegIdle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "bootlegIdle", "bootlegRaise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "bootlegIdle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("bootlegWalk", 2, null, this.isWalking);
+        this.spr.anim.registerStateAnim("headPopLoop", 1, null, () -> this.homunculusOut);
+        this.spr.anim.registerStateAnim("bootlegIdle", 0, null, null);
+        this.spr.anim.registerTransition("land", "bootlegIdle", "bootlegRaise", null, null, null);
+        this.spr.anim.registerTransition("stun", "bootlegIdle", "stunIdle", null, null, null);
         this.throwHeadInf = super.getOldSkillInfos("throwHead");
         var weakHomunculusHead: en.mob.WeakHomunculusHead = new en.mob.WeakHomunculusHead(this._level, this.cx, this.cy - 2, this, this.throwHeadInf, true);
         weakHomunculusHead.init();
@@ -149,7 +149,7 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
         this.throwHead.dynOnAttackAnim = function() {
         this.lookAt(this.aTarget);
         this.throwHead.playChargeSfx(null, null);
-        this.spr.get_anim().play(this.throwHeadInf.execAnim, null, null).setSpeed(cast(this.throwHeadInf.execAnimSpd, Float));
+        this.spr.anim.play(this.throwHeadInf.execAnim, null, null).setSpeed(cast(this.throwHeadInf.execAnimSpd, Float));
     };
         this.throwHead.dynOnExecute = function(_arg: Float) {
         this.throwHead.playReleaseSfx(null, null);
@@ -157,15 +157,15 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
         this.homunculus.bodyScale = 1.0;
         this.homunculus.dash(this.dir);
         this.homunculusOut = true;
-        this._level.fx.dirtExplosion(this.get_headX(), this.get_headY(), 24.0, 6725166, 4026967);
-        this._level.fx.bloodHitFree(this.get_headX(), this.get_headY(), this.dir);
+        this._level.fx.dirtExplosion(this.headX, this.headY, 24.0, 6725166, 4026967);
+        this._level.fx.bloodHitFree(this.headX, this.headY, this.dir);
     };
         this.recallHeadInf = super.getOldSkillInfos("recallHead");
         this.recallHead = super.createOldMobSkill(this.recallHeadInf);
         this.recallHead.dynOnAnnounce = function(): Void { this._level.fx.attackAnnounce(this.homunculus); };
         this.recallHead.dynOnAttackAnim = function() {
         this.recallHead.playChargeSfx(null, null);
-        this.spr.get_anim().play(this.recallHeadInf.execAnim, null, null).setSpeed(cast(this.recallHeadInf.execAnimSpd, Float));
+        this.spr.anim.play(this.recallHeadInf.execAnim, null, null).setSpeed(cast(this.recallHeadInf.execAnimSpd, Float));
     };
         this.recallHead.dynOnExecute = function(_arg: Float) {
         var onReattach: (Void -> Void);

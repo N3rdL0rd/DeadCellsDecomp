@@ -49,7 +49,7 @@ class ScoringLimit extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         for (s in this.arSpr) {
-            s.set_visible(!this.isOutOfGame && this.visible);
+            s.visible = !this.isOutOfGame && this.visible;
         }
     }
 

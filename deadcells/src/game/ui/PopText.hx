@@ -21,21 +21,21 @@ class PopText extends Process {
         this.tracked = e;
         this.isTracked = isTracked;
         super.createRootInLayers(this.level.root, Const.ROOT_DP_CTX_UI);
-        this.startIGX = this.tracked.get_headX();
-        this.startIGY = this.tracked.get_headY();
+        this.startIGX = this.tracked.headX;
+        this.startIGY = this.tracked.headY;
         this.text = new Text(this.root, true, null);
-        this.text.set_textAlign(h2d.Text.Align.Center);
-        this.text.set_text(str);
-        this.text.set_textColor(col);
+        this.text.textAlign = h2d.Text.Align.Center;
+        this.text.text = str;
+        this.text.textColor = col;
         var tw2: Tweenie = this.tw;
         var textX: Float = this.text.x;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         var value: Float = if (textIdx == 0) 0.0 else if (textIdx == 1) -15.0 else 15.0;
         var toX: Float = textX + Std.int(pixelScale * value);
         tw2.createMs(this.text.x, toX, 200.0);
         var tw3: Tweenie = this.tw;
         var textY: Float = this.text.y;
-        var rand: Float = (25 + Std.random(11)) * this.get_pixelScale();
+        var rand: Float = (25 + Std.random(11)) * this.pixelScale;
         var toY: Float = textY - Std.int(rand);
 
         tw3.createMs(this.text.y, toY, 200.0);
@@ -59,8 +59,8 @@ class PopText extends Process {
     public override function postUpdate(): Void {
         super.postUpdate();
         var root: h2d.Layers = this.root;
-        var toGlobalX2: Float = this.tracked._level.toGlobalX(this.isTracked ? this.tracked.get_headX() : this.startIGX);
-        var toGlobalY2: Float = this.tracked._level.toGlobalY(this.isTracked ? this.tracked.get_headY() : this.startIGY);
+        var toGlobalX2: Float = this.tracked._level.toGlobalX(this.isTracked ? this.tracked.headX : this.startIGX);
+        var toGlobalY2: Float = this.tracked._level.toGlobalY(this.isTracked ? this.tracked.headY : this.startIGY);
         root.x = toGlobalX2;
         root.y = toGlobalY2;
     }

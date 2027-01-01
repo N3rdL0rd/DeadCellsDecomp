@@ -42,7 +42,7 @@ class Boomerang extends Entity {
         this.radius = this.hei * 0.5;
         this.dir = this.parent.dir;
         this.isAlwaysUpdated = true;
-        super.setPosPixel(from.get_shootX(), from.get_shootY());
+        super.setPosPixel(from.shootX, from.shootY);
         this.origin = new tool.FPoint(this.getFootX(), this.getCenterY());
         var dx: Float = Math.cos(ang);
         dx *= cast(this.inf.props.speed, Float);

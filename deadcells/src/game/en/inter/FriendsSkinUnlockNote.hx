@@ -18,7 +18,7 @@ class FriendsSkinUnlockNote extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "bookClueSkin", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.set_visible(false);
+        this.spr.visible = false;
     }
 
     public override function onFocus(): Void {
@@ -49,9 +49,9 @@ class FriendsSkinUnlockNote extends en.Interactive {
             200;
             this._level.viewport.goTo(this.getFootX(), this.getCenterY(), null);
             by.lookAt(this);
-            by.spr.get_anim().play("idleThink", null, null).stopOnLastFrame();
+            by.spr.anim.play("idleThink", null, null).stopOnLastFrame();
             800;
-            by.spr.get_anim().play("think", null, null).loop(null);
+            by.spr.anim.play("think", null, null).loop(null);
             by.say(Lang.t._("U26_START_SKINUNLOCK"), null, null, null);
             end;
             by.say(Lang.t._("U26_START_BIS_SKINUNLOCK"), null, null, null);
@@ -66,7 +66,7 @@ class FriendsSkinUnlockNote extends en.Interactive {
                 by.say(Lang.t._("U26_BLASPHEMOUS_SKINUNLOCK"), null, null, null);
                 end;
                 @:step {
-                    var play: AnimManager = by.spr.get_anim().play("what", null, null);
+                    var play: AnimManager = by.spr.anim.play("what", null, null);
                     play.chain("idleThink");
                     play.play("think", 99999, true);
                 };
@@ -77,7 +77,7 @@ class FriendsSkinUnlockNote extends en.Interactive {
                 by.say(Lang.t._("U26_HLD_SKINUNLOCK"), null, null, null);
                 end;
                 @:step {
-                    var play: AnimManager = by.spr.get_anim().play("yes", null, null);
+                    var play: AnimManager = by.spr.anim.play("yes", null, null);
                     play.chain("idleThink");
                     play.play("think", 99999, true);
                 };
@@ -88,7 +88,7 @@ class FriendsSkinUnlockNote extends en.Interactive {
                 by.say(Lang.t._("U26_HK_SKINUNLOCK"), null, null, null);
                 end;
                 @:step {
-                    var play: AnimManager = by.spr.get_anim().play("travolta", null, null);
+                    var play: AnimManager = by.spr.anim.play("travolta", null, null);
                     play.chain("travoltaIdle");
                     play.chain("idleThink");
                     play.play("think", 99999, true);
@@ -99,11 +99,11 @@ class FriendsSkinUnlockNote extends en.Interactive {
             if (!this._level.game.user.itemMeta.hasRevealedItem("Guacamelee") && !this._level.game.hero.hasBlueprint("Guacamelee")) {
                 by.say(Lang.t._("U26_GUACAMELEE_SKINUNLOCK"), null, null, null);
                 end;
-                by.spr.get_anim().play("idleFight", null, null).play("fightStance", 99999, true);
+                by.spr.anim.play("idleFight", null, null).play("fightStance", 99999, true);
                 by.say(Lang.t._("U26_GUACAMELEE_SKINUNLOCK_REACT"), null, null, null);
                 end;
                 @:step {
-                    var play: AnimManager = by.spr.get_anim().play("fightIdle", null, null);
+                    var play: AnimManager = by.spr.anim.play("fightIdle", null, null);
                     play.chain("idleThink");
                     play.play("think", 99999, true);
                 };
@@ -112,7 +112,7 @@ class FriendsSkinUnlockNote extends en.Interactive {
                 by.say(Lang.t._("U26_COTDG_SKINUNLOCK"), null, null, null);
                 end;
                 @:step {
-                    var play: AnimManager = by.spr.get_anim().play("AtkBlasphemousFlask", null, null);
+                    var play: AnimManager = by.spr.anim.play("AtkBlasphemousFlask", null, null);
                     play.chain("idleThink");
                     play.play("think", 99999, true);
                 };
@@ -122,60 +122,60 @@ class FriendsSkinUnlockNote extends en.Interactive {
             if (!this._level.game.user.itemMeta.hasRevealedItem("Skul") && !this._level.game.hero.hasBlueprint("Skul")) {
                 by.say(Lang.t._("U26_SKUL_SKINUNLOCK"), null, null, null);
                 end;
-                by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);
+                by.spr.anim.play("idleRemain", null, null).play("remain", 99999, true);
                 by.say(Lang.t._("U26_SKUL_SKINUNLOCK_REACT"), null, null, null);
                 end;
-                by.spr.get_anim().play("remainIdle", null, null);
+                by.spr.anim.play("remainIdle", null, null);
             }
             by.say(Lang.t._("U32_START_BIS_SKINUNLOCK"), null, null, null);
             end;
             if (!this._level.game.user.itemMeta.hasRevealedItem("ShovelKnight") && !this._level.game.hero.hasBlueprint("ShovelKnight")) {
                 by.say(Lang.t._("U32_SHOVELKNIGHT_SKINUNLOCK"), null, null, null);
                 end;
-                by.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
+                by.spr.anim.play("idleThink", null, null).play("think", 99999, true);
                 by.say(Lang.t._("U32_SHOVELKNIGHT_SKINUNLOCK_REACT"), null, null, null);
                 end;
-                by.spr.get_anim().play("remainIdle", null, null);
+                by.spr.anim.play("remainIdle", null, null);
             }
             if (!this._level.game.user.itemMeta.hasRevealedItem("HotlineMiamiChicken") && !this._level.game.hero.hasBlueprint("HotlineMiamiChicken")) {
-                by.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
+                by.spr.anim.play("idleThink", null, null).play("think", 99999, true);
                 by.say(Lang.t._("U32_HOTLINEMIAMI_SKINUNLOCK"), null, null, null);
                 end;
-                by.spr.get_anim().play("what", null, null);
+                by.spr.anim.play("what", null, null);
                 by.say(Lang.t._("U32_HOTLINEMIAMI_SKINUNLOCK_REACT"), null, null, null);
                 end;
             }
             if (!this._level.game.user.itemMeta.hasRevealedItem("KatanaZero") && !this._level.game.hero.hasBlueprint("KatanaZero")) {
-                by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);
+                by.spr.anim.play("idleRemain", null, null).play("remain", 99999, true);
                 by.say(Lang.t._("U32_KATANAZERO_SKINUNLOCK"), null, null, null);
                 end;
-                by.spr.get_anim().play("remainIdle", null, null).chain("yes");
+                by.spr.anim.play("remainIdle", null, null).chain("yes");
                 by.say(Lang.t._("U32_KATANAZERO_SKINUNLOCK_REACT"), null, null, null);
                 end;
             }
             if (!this._level.game.user.itemMeta.hasRevealedItem("RiskOfRain") && !this._level.game.hero.hasBlueprint("RiskOfRain")) {
-                by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);
+                by.spr.anim.play("idleRemain", null, null).play("remain", 99999, true);
                 by.say(Lang.t._("U32_RISKOFRAIN_SKINUNLOCK"), null, null, null);
                 end;
-                by.spr.get_anim().play("remainIdle", null, null).chain("determined");
+                by.spr.anim.play("remainIdle", null, null).chain("determined");
                 by.say(Lang.t._("U32_RISKOFRAIN_SKINUNLOCK_REACT"), null, null, null);
                 end;
             }
             if (!this._level.game.user.itemMeta.hasRevealedItem("Terraria") && !this._level.game.hero.hasBlueprint("Terraria")) {
-                by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);
+                by.spr.anim.play("idleRemain", null, null).play("remain", 99999, true);
                 by.say(Lang.t._("U32_TERRARIA_SKINUNLOCK"), null, null, null);
                 end;
-                by.spr.get_anim().play("remainIdle", null, null).chain("no");
+                by.spr.anim.play("remainIdle", null, null).chain("no");
                 by.say(Lang.t._("U32_TERRARIA_SKINUNLOCK_REACT"), null, null, null);
                 end;
             }
             if (!this._level.game.user.itemMeta.hasRevealedItem("SlayTheSpire") && !this._level.game.hero.hasBlueprint("SlayTheSpire")) {
                 by.say(Lang.t._("U32_SLAYTHESPIRE_SKINUNLOCK"), null, null, null);
                 end;
-                by.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
+                by.spr.anim.play("idleThink", null, null).play("think", 99999, true);
                 by.say(Lang.t._("U32_SLAYTHESPIRE_SKINUNLOCK_REACT"), null, null, null);
                 end;
-                by.spr.get_anim().play("thinkIdle", null, null);
+                by.spr.anim.play("thinkIdle", null, null);
             }
             this.onCompleteCine();
             gc.destroyed = true;
@@ -186,7 +186,7 @@ class FriendsSkinUnlockNote extends en.Interactive {
     public function onCompleteCine(): Void {
         this.closeAllSays();
         var hero: en.Hero = pr.Game.ME.hero;
-        hero.spr.get_anim().stopWithStateAnims();
+        hero.spr.anim.stopWithStateAnims();
         this._level.viewport.track(hero, null);
     }
 

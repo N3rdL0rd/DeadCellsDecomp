@@ -109,8 +109,8 @@ class BankATMButton extends en.Interactive {
         this._level.game.hero.addDebt(this.baseMoneyValue);
         this._level.game.hero.addMoney(this.baseMoneyValue);
         if (!this.cd.has("giveMoney")) {
-            this.spr.get_anim().play("givingMachineActive", null, null);
-            this.cd.setF("giveMoney", this.spr.get_anim().getDurationF(), false);
+            this.spr.anim.play("givingMachineActive", null, null);
+            this.cd.setF("giveMoney", this.spr.anim.getDurationF(), false);
         }
     }
 

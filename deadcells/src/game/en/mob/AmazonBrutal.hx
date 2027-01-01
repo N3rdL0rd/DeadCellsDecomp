@@ -83,7 +83,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         var dpRoomMain: Int = Const.DP_ROOM_MAIN;
         super.initSprite(lib, null, 0.5, 0.5, dpRoomMain, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.ServanteC0_n));
         super.setColorMap("ServanteC", "default", null);
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var get2m: LevelMap;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
@@ -124,9 +124,9 @@ class AmazonBrutal extends en.mob.AmazonBase {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.has("crouching"));
-        this.spr.get_anim().registerStateAnim("rise", 8, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("stun", 9, null, () -> this.cd.has("crouching"));
+        this.spr.anim.registerStateAnim("rise", 8, null, function(): Bool {
         var get2m: LevelMap;
         var levelMap4: LevelMap;
         var levelMap2: LevelMap;
@@ -167,16 +167,16 @@ class AmazonBrutal extends en.mob.AmazonBase {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("run", 4, null, function(): Bool {
+        this.spr.anim.registerStateAnim("run", 4, null, function(): Bool {
         if (this.isWalking()) {
             return !this.dashPhase;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> !this.dashPhase);
-        this.spr.get_anim().registerTransitions(["land"], ["idle"], "rise");
-        this.spr.get_anim().registerTransition("stun", "idle", "rise", null, null, null);
-        this.spr.get_anim().play("sit", null, null).loop(null);
+        this.spr.anim.registerStateAnim("idle", 0, null, () -> !this.dashPhase);
+        this.spr.anim.registerTransitions(["land"], ["idle"], "rise");
+        this.spr.anim.registerTransition("stun", "idle", "rise", null, null, null);
+        this.spr.anim.play("sit", null, null).loop(null);
     }
 
     public override function initSkills(): Void {
@@ -204,7 +204,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         a.dynOnChargeStart = () -> {
         this.cancelVelocities();
         this.lookAt(this.aTarget);
-        this.spr.get_anim().play("atkC", null, null);
+        this.spr.anim.play("atkC", null, null);
         a.playChargeSfx(null, null);
         return;
     };
@@ -253,7 +253,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         a4.dynOnChargeStart = () -> {
         this.cancelVelocities();
         this.lookAt(this.aTarget);
-        this.spr.get_anim().play("atkB", null, null);
+        this.spr.anim.play("atkB", null, null);
         a4.playChargeSfx(null, null);
         return;
     };
@@ -292,7 +292,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         a2.canUse = () -> !this._level.game.hasCinematic();
         a2.dynOnChargeStart = () -> {
         this.cancelVelocities();
-        this.spr.get_anim().play("atkA", null, null);
+        this.spr.anim.play("atkA", null, null);
         a2.playChargeSfx(null, null);
         this.lookAt(this.aTarget);
         return;
@@ -347,8 +347,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
         a3.dynOnChargeStart = () -> {
         spinFeedbackStarted = false;
             a3.setChargeMul(this.bossRushModifiers.modifiersEnabled ? this.brutalBossRushModifiers.dashChargeMultiplier : 1.0);
-        this.spr.get_anim().play("wallJump", null, null).onEnd(startSpinFeedback);
-        this.spr.get_anim().play(inf3.execAnim, 99999, true);
+        this.spr.anim.play("wallJump", null, null).onEnd(startSpinFeedback);
+        this.spr.anim.play(inf3.execAnim, 99999, true);
         a3.playChargeSfx(null, null);
         var angleToTarget2: Float = 3.141592653589793 + Math.atan2(this.getCenterY() - this.targetWallPos.y * 24, this.getFootX() - this.targetWallPos.x * 24);
         angleToTarget = angleToTarget2;
@@ -386,7 +386,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         s.setTimers(this.infTeleport.charge, this.infTeleport.coolDown, null);
         s.dynOnCharging = function(r: Float) {
         if (r > 0.3 && !this.onWall) {
-            this.spr.get_anim().play(this.infTeleport.chargeAnim, null, null);
+            this.spr.anim.play(this.infTeleport.chargeAnim, null, null);
         }
         var flag: Bool;
         if (r >= 0.4) {
@@ -423,9 +423,9 @@ class AmazonBrutal extends en.mob.AmazonBase {
         var cd4: tool.Cooldown = this.cd;
         cd4.unset("nextIsDashFromHeroAir");
         if (this.onWall) {
-            this.spr.get_anim().play("wallJump", null, null);
+            this.spr.anim.play("wallJump", null, null);
         } else {
-            this.spr.get_anim().play(this.infTeleport.chargeAnim, null, null);
+            this.spr.anim.play(this.infTeleport.chargeAnim, null, null);
         }
         if (this.teleportTo == null) {
             this.teleportTo = new tool.CPoint(0, 0);
@@ -475,7 +475,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
     };
         s.dynOnChargeComplete = function(): Void {
             this._level.fx.entityTeleport(this.getFootX(), this.getCenterY(), (this.teleportTo.cx + 0.5) * 24.0 * 24.0, ((this.teleportTo.cy + 0.5) * 24.0 + 1.0) * 24.0 - this.hei * 0.5, 16612096);
-            this.spr.get_anim().play(this.infTeleport.execAnim, null, null).onEnd(() -> this.spr.get_anim().stopWithStateAnims());
+            this.spr.anim.play(this.infTeleport.execAnim, null, null).onEnd(() -> this.spr.anim.stopWithStateAnims());
             if (this.tpAwayFromHeroBool || this.fledChase) {
                     s.playReleaseSfx(null, null);
                     this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
@@ -650,7 +650,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             this.ignoreGround = null;
             super.disableRepellingForS(99999.0, true);
             this.hasGravity = false;
-            this.spr.get_anim().play("wallLand", null, null).stopOnLastFrame();
+            this.spr.anim.play("wallLand", null, null).stopOnLastFrame();
             if (this.wallSide == "right") {
                 this.dir = -1;
             } else if (this.wallSide == "left") {
@@ -742,7 +742,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             this.collisionMode = CollisionMode.Normal;
             this.cd.setF("dashPhaseInterrupt", 3.0 * this.cd.baseFps, false);
             if (!this.stoppedDashFromFrost) {
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
             } else {
                 this.stoppedDashFromFrost = false;
             }
@@ -974,7 +974,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             var diffY: Int = this.cy - this.aTarget.cy;
             if (!super.inBossRoom()) {
                 if (diffY > 2 || diffY < -6) {
-                    if (this.isOnGround() && this.aTarget != null && this.aTarget.get_pf() != null && super.get_pf() != this.aTarget.get_pf() && super.getOldSkill("teleport").isReady()) {
+                    if (this.isOnGround() && this.aTarget != null && this.aTarget.pf != null && super.get_pf() != this.aTarget.pf && super.getOldSkill("teleport").isReady()) {
                         if (this.hasFight) {
                             super.findTPSpotBehindHero(true);
                         } else {
@@ -985,12 +985,12 @@ class AmazonBrutal extends en.mob.AmazonBase {
                         }
                     }
                 } else {
-                    if (this.aTarget != null && super.canTeleportNow() && this.aTarget.get_pf() != null && super.get_pf() != this.aTarget.get_pf() && super.getOldSkill("teleport").isReady() && !this.cd.has("blockTeleport") && !this.cd.hasSetS("teleportCheck", 0.3, false) && !super.moveBlocked()) {
+                    if (this.aTarget != null && super.canTeleportNow() && this.aTarget.pf != null && super.get_pf() != this.aTarget.pf && super.getOldSkill("teleport").isReady() && !this.cd.has("blockTeleport") && !this.cd.hasSetS("teleportCheck", 0.3, false) && !super.moveBlocked()) {
                         this.forceTeleport();
                     }
                 }
             }
-            if (this.aTarget != null && this.aTarget.get_pf() == super.get_pf()) {
+            if (this.aTarget != null && this.aTarget.pf == super.get_pf()) {
                 this.dy = 0.0;
                 var aTarget2: Entity = this.aTarget;
                 var dir: Int = (aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1));
@@ -1090,7 +1090,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 if (!this.cd.has("wantCcAttack")) {
                     this.cd.setF("wantCcAttack", 2.5 * this.cd.baseFps, false);
                 }
-                if (this.aTarget.get_pf() == super.get_pf() && Math.abs(this.aTarget.cx - this.cx) < 5.0 && !super.hasSkillCharging()) {
+                if (this.aTarget.pf == super.get_pf() && Math.abs(this.aTarget.cx - this.cx) < 5.0 && !super.hasSkillCharging()) {
                     var oldSkill: OldSkill = super.getOldSkill("atkA");
                     if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "atkA";
@@ -1100,7 +1100,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     this.cd.unset("wantCcAttack");
                 } else {
                     if (Math.abs(this.aTarget.cx - this.cx) < 5.0) {
-                        var anim: AnimManager = this.spr.get_anim();
+                        var anim: AnimManager = this.spr.anim;
                         var group: String;
                         if (!anim.destroyed && anim.stack.length > 0) {
                             group = anim.stack[0].group;
@@ -1108,7 +1108,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                             group = null;
                         }
                         if (group == "run") {
-                            this.spr.get_anim().stopWithStateAnims();
+                            this.spr.anim.stopWithStateAnims();
                         }
                         if (!this.cd.has("nextIsDashFromHeroAir")) {
                             this.cd.setF("nextIsDashFromHeroAir", this.cd.baseFps, false);
@@ -1124,7 +1124,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     if (this.cd.has("nextIsDashFromHeroAir")) {
                         this.cd.unset("nextIsDashFromHeroAir");
                     }
-                    var anim2: AnimManager = this.spr.get_anim();
+                    var anim2: AnimManager = this.spr.anim;
                     var group2: String;
                     if (!anim2.destroyed && anim2.stack.length > 0) {
                         group2 = anim2.stack[0].group;
@@ -1133,7 +1133,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     }
                     if (group2 != "run") {
                         this.walking = true;
-                        this.spr.get_anim().play("run", null, null).loop(null);
+                        this.spr.anim.play("run", null, null).loop(null);
                     }
                 }
             }
@@ -1169,10 +1169,10 @@ class AmazonBrutal extends en.mob.AmazonBase {
             this.move.stop();
             this.startClimbing();
         } else {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             if (group != "spinAtk") {
-                this.spr.get_anim().play("spinAtk", null, null).loop(null);
+                this.spr.anim.play("spinAtk", null, null).loop(null);
             }
             this.move.gotoPixel((this.targetWallPos.x + offsetX) * 24, this.targetWallPos.y * 24, true);
         }
@@ -1195,14 +1195,14 @@ class AmazonBrutal extends en.mob.AmazonBase {
             this.move.stop();
             super.enableAllPhysics();
             this._level.viewport.shakeS(1.0, 0.2, 0.5);
-            this.spr.get_anim().play("jumpLand", null, null).stopOnLastFrame();
+            this.spr.anim.play("jumpLand", null, null).stopOnLastFrame();
             super.bump(0.7, 0.0, null);
             this.cineTargetWallPos = null;
         } else {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             if (group != "spinAtk") {
-                this.spr.get_anim().play("spinAtk", null, null).loop(null);
+                this.spr.anim.play("spinAtk", null, null).loop(null);
             }
             this.move.gotoPixel(this.cineTargetWallPos.x * 24, this.cineTargetWallPos.y * 24, true);
         }
@@ -1211,8 +1211,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
     public function forceTeleport(): Bool {
         var amazon: en.mob.AmazonBrutal = this;
         var pfCells: Array<Int> = ([] : Array<Int>);
-        if (this.aTarget != null && this.aTarget.get_pf() != null) {
-            var pf: Platform = this.aTarget.get_pf();
+        if (this.aTarget != null && this.aTarget.pf != null) {
+            var pf: Platform = this.aTarget.pf;
             var x: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (x.hasNext()) {
                 var x2: Int = x.next();
@@ -1268,7 +1268,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 }
                 var teleportTo: tool.CPoint;
                 teleportTo = this.teleportTo;
-                var walkY2: Int = this.aTarget.get_pf().walkY;
+                var walkY2: Int = this.aTarget.pf.walkY;
                 teleportTo.cx = cast(x2, Int);
                 teleportTo.cy = walkY2;
                 super.getOldSkill("teleport").prepare(null);
@@ -1345,13 +1345,13 @@ class AmazonBrutal extends en.mob.AmazonBase {
             this.cd.unset("nextIsDashFromHeroAir");
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_defeat, null, null, null);
             if (this.manager.activeAmazon.length == 1) {
-                this.spr.get_anim().play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
+                this.spr.anim.play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
                 end("deathAnim");
                 1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
                 1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, this.getFootX(), this.getCenterY(), null, null, null);
             } else {
                 this.checkForBossRushEnrage();
-                this.spr.get_anim().play("death", null, null).stopOnLastFrame();
+                this.spr.anim.play("death", null, null).stopOnLastFrame();
                 1300;
                 1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
                 1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, this.getFootX(), this.getCenterY(), null, null, null);

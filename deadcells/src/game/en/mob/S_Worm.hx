@@ -46,7 +46,7 @@ class S_Worm extends en.Mob {
         }
         this.trailColor = 3238995;
         super.initSprite(Assets.gameElements, this.idleAnim, 0.5, cast 1, null, null, null, null);
-        this.spr.get_anim().registerStateAnim(this.idleAnim, 0, null, null);
+        this.spr.anim.registerStateAnim(this.idleAnim, 0, null, null);
     }
 
     public override function initSkills(): Void {
@@ -98,13 +98,13 @@ class S_Worm extends en.Mob {
         atk.dynOnChargeStart = () -> {
         var this2: en.mob.S_Worm = this;
         this2.dx *= 0.25;
-        this.spr.get_anim().play(this.atkLoadAnim, null, null).loop(null);
+        this.spr.anim.play(this.atkLoadAnim, null, null).loop(null);
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
         atk.playReleaseSfx(null, null);
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         anim.play(this.atkAnim, null, null).loop(null);
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].playDuration = 9.0;
@@ -118,32 +118,32 @@ class S_Worm extends en.Mob {
         var inf4: Data.Mob_skill = super.getOldSkillInfos("jump");
         var jump: OldSkill = super.createOldSkill(inf4.id, null);
         jump.dynOnExecute = (this_) -> {
-        this.spr.get_anim().play(this.atkLoadAnim, null, null);
-        this.get_mvWalk().hJump(this.dir * (cast(inf4.props.distance, Float) + 1.0), 0.7 + Math.random() * 0.30000000000000004, 0.4, true);
+        this.spr.anim.play(this.atkLoadAnim, null, null);
+        this.mvWalk.hJump(this.dir * (cast(inf4.props.distance, Float) + 1.0), 0.7 + Math.random() * 0.30000000000000004, 0.4, true);
         jump.playReleaseSfx(null, null);
         return;
     };
         jump.useSoundsFromMob(inf4);
         jump.dynOnChargeStart = function(): Void {
-    this.spr.get_anim().play(this.atkAnim, null, null).loop(null);
+    this.spr.anim.play(this.atkAnim, null, null).loop(null);
 };
-        jump.dynOnChargeComplete = function(): Void { this.spr.get_anim().stopWithStateAnims(); };
-        jump.dynOnInterrupt = function(_arg): Void { this.spr.get_anim().stopWithStateAnims(); };
+        jump.dynOnChargeComplete = function(): Void { this.spr.anim.stopWithStateAnims(); };
+        jump.dynOnInterrupt = function(_arg): Void { this.spr.anim.stopWithStateAnims(); };
         jump.setTimers(inf4.charge, inf4.coolDown, null);
         var inf2: Data.Mob_skill = super.getOldSkillInfos("jumpAbove");
         var s: OldSkill = super.createOldSkill(inf2.id, null);
         s.dynOnExecute = (this_) -> {
-        this.get_mvWalk().hJump(this.dir * (cast(inf2.props.distance, Float) + 1.0), 2.0, 0.4, false);
+        this.mvWalk.hJump(this.dir * (cast(inf2.props.distance, Float) + 1.0), 2.0, 0.4, false);
         this.disableRepellingForS(3.0, true);
         s.playReleaseSfx(null, null);
         return;
     };
         s.useSoundsFromMob(inf2);
         s.dynOnChargeStart = function(): Void {
-    this.spr.get_anim().play(this.atkAnim, null, null).loop(null);
+    this.spr.anim.play(this.atkAnim, null, null).loop(null);
 };
-        s.dynOnChargeComplete = function(): Void { this.spr.get_anim().stopWithStateAnims(); };
-        s.dynOnInterrupt = function(_arg): Void { this.spr.get_anim().stopWithStateAnims(); };
+        s.dynOnChargeComplete = function(): Void { this.spr.anim.stopWithStateAnims(); };
+        s.dynOnInterrupt = function(_arg): Void { this.spr.anim.stopWithStateAnims(); };
         s.setTimers(inf2.charge, inf2.coolDown, null);
         var inf3: Data.Mob_skill = super.getOldSkillInfos("teleport");
         var s2: OldSkill = super.createOldSkill(inf3.id, function(_arg: Float) {
@@ -300,7 +300,7 @@ class S_Worm extends en.Mob {
             } else {
                 var flag3: Bool = this.isOnGround();
                 var inRange: Bool;
-                if (flag3 && super.get_mvWalk().curJump == null && this.aTarget.get_pf() != null && super.get_pf() != this.aTarget.get_pf()) {
+                if (flag3 && super.get_mvWalk().curJump == null && this.aTarget.pf != null && super.get_pf() != this.aTarget.pf) {
                     var aTarget3: Entity = this.aTarget;
                 var distSq: Float;
                     var dist: Float;
@@ -340,7 +340,7 @@ class S_Worm extends en.Mob {
                 }
                 if (flag5 && !super.moveBlocked()) {
                     var pfCells: Array<Int> = ([] : Array<Int>);
-                    var pf2: Platform = this.aTarget.get_pf();
+                    var pf2: Platform = this.aTarget.pf;
                     var x: Iterator<Int> = new IntIterator(pf2.left, pf2.left + pf2.wid - 1 + 1);
                     while (x.hasNext()) {
                         var x: Int = x.next();
@@ -410,7 +410,7 @@ class S_Worm extends en.Mob {
                             this.teleportTo = new tool.CPoint(0, 0);
                         }
                         var teleportTo: tool.CPoint = this.teleportTo;
-                        var walkY2: Int = this.aTarget.get_pf().walkY;
+                        var walkY2: Int = this.aTarget.pf.walkY;
                         teleportTo.cx = cast(x2, Int);
                         teleportTo.cy = walkY2;
                         super.getOldSkill("teleport").prepare(null);
@@ -428,7 +428,7 @@ class S_Worm extends en.Mob {
                     flag10 = false;
                 }
                 var flag11: Bool;
-                if (flag10 && super.get_pf() == this.aTarget.get_pf() && !super.getOldSkill("cc").isReady() && super.getOldSkill("jumpAbove").isReady()) {
+                if (flag10 && super.get_pf() == this.aTarget.pf && !super.getOldSkill("cc").isReady() && super.getOldSkill("jumpAbove").isReady()) {
                     var pf3: Platform = super.get_pf();
                     var cx11: Int = this.cx;
                     var rpDistance2: Int = (this.dir == -1 ? cx11 - pf3.left : pf3.left + pf3.wid - 1 - cx11);

@@ -41,27 +41,29 @@ class TombstoneEntity extends Entity {
         this.dmgRatio = dmgRatio;
         if (doomedMob != null) {
             this.doomedMob = doomedMob;
-            super.setPosPixel(doomedMob.getFootX(), doomedMob.getCenterY() - 24.0 * cast(this.get_itemInf().props.height, Float));
+            super.setPosPixel(doomedMob.getFootX(), doomedMob.getCenterY() - 24.0 * cast(this.itemInf.props.height, Float));
             this.killOnLand = true;
             this.etheral = true;
             super.disableAllPhysics();
             var cd2: tool.Cooldown = this.cd;
-            cd2.setS("hover", cast(this.get_itemInf().props.duration, Float), false);
-            super.setAffectS(5, cast(this.get_itemInf().props.duration, Float) + cast(this.get_itemInf().props.duration2, Float));
+            cd2.setS("hover", cast(this.itemInf.props.duration, Float), false);
+            super.setAffectS(5, cast(this.itemInf.props.duration, Float) + cast(this.itemInf.props.duration2, Float));
         } else {
             super.setAffectS(5, 0.5);
         }
-        var life: Float = Const.scaleMobLifeToTier(this.get_itemInf().props.life, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
+        var life: Float = Const.scaleMobLifeToTier(this.itemInf.props.life, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
         super.initLife(life, null);
         super.setAffectS(21, 99999.0);
         super.setAffectS(18, 99999.0);
         super.setAffectS(80, 99999.0);
     }
 
+    public var itemInf(get, never): Data.Item;
     public function get_itemInf(): Data.Item {
         return Data.item.byId.get("Tombstone");
     }
 
+    public var weaponInf(get, never): Data.Weapon;
     public function get_weaponInf(): Data.Weapon {
         return Cdb.getWeapon("Tombstone");
     }
@@ -92,7 +94,7 @@ class TombstoneEntity extends Entity {
         var spriteName: String = "Weapon_Tombstone" + (this.modelNum * 10);
         var depth: Int = (this.etheral ? Const.DP_FOREGROUND : Const.DP_ROOM_MAIN_BACK);
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        var loader: hxd.res.Loader = hxd.Res.loader;
         var xr: Null<Float> = 0.5;
         var yr: Null<Float> = 0.9;
         var depth2: Null<Int> = depth;
@@ -127,8 +129,8 @@ class TombstoneEntity extends Entity {
         } else {
             flag = false;
         }
-        groundSprite3.set_visible(flag);
-        this.setGlowColor(cast(this.get_itemInf().props.color, Int), this.get_itemInf().props.color2, null, null);
+        groundSprite3.visible = flag;
+        this.setGlowColor(cast(this.itemInf.props.color, Int), this.itemInf.props.color2, null, null);
         super.enableBar(16776960, true);
         if (this.etheral) {
             super.colorize(4456635, 0.5);
@@ -169,9 +171,9 @@ class TombstoneEntity extends Entity {
         }
         var glowShader: GlowKey = (cast sspr.getShader(GlowKey) : GlowKey);
         var glowAnimationMask: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        var scale: Null<Float> = this.get_itemInf().props.size;
+        var scale: Null<Float> = this.itemInf.props.size;
         var nativeArray = new hl.NativeArray<GlowKeyParams>(1);
-        var info: GlowKeyParams = { inner: inner, outer: outer, power: power, animationTextureMask: glowAnimationMask, animationSpeed: this.get_itemInf().props.speed, animationScale: new h3d.Vector(cast(scale, Float) / glowAnimationMask.width, cast(scale, Float) / glowAnimationMask.height) };
+        var info: GlowKeyParams = { inner: inner, outer: outer, power: power, animationTextureMask: glowAnimationMask, animationSpeed: this.itemInf.props.speed, animationScale: new h3d.Vector(cast(scale, Float) / glowAnimationMask.width, cast(scale, Float) / glowAnimationMask.height) };
         nativeArray[0] = info;
         var colorsData: Array<GlowKeyParams> = cast hl.types.ArrayObj.alloc(nativeArray);
         if (glowShader == null) {
@@ -188,7 +190,7 @@ class TombstoneEntity extends Entity {
         var negDir: Int = -this.dir;
         var rand: Float = 0.15 + Math.random() * 0.05000000000000002;
         spr.rotation = negDir * rand;
-        this.groundSprite.set_visible(true);
+        this.groundSprite.visible = true;
         this.groundSprite.rotation = -this.spr.rotation;
         if (this.cd.has("glasDamage")) {
             this.glasDamage();
@@ -252,7 +254,7 @@ class TombstoneEntity extends Entity {
         } else {
             if (k == "hover") {
                 tool.OnionSkin.fromEntity(this, null, 4456635, 0.5, 0.2);
-                this.cd.setS("glasDamage", cast(this.get_itemInf().props.duration2, Float), false);
+                this.cd.setS("glasDamage", cast(this.itemInf.props.duration2, Float), false);
                 this.cd.setF("kill", this.cd.baseFps, false);
                 this.hasGravity = true;
                 this.collisionMode = CollisionMode.Normal;
@@ -285,7 +287,7 @@ class TombstoneEntity extends Entity {
         if (parentWeapon != null) {
             var tombstone: tool.weap.Tombstone = (cast parentWeapon : tool.weap.Tombstone);
             if (parentItem.hasAffix("CascadingTomb")) {
-                var weaponSkillInf = this.get_weaponInf().strikeChain[this.get_weaponInf().strikeChain.length - 1];
+                var weaponSkillInf = this.weaponInf.strikeChain[this.weaponInf.strikeChain.length - 1];
                 var reset: tool.Team.TeamMobIterator;
                 if (pHero._team == null) {
                     reset = null;
@@ -339,12 +341,12 @@ class TombstoneEntity extends Entity {
         }
         var parent: en.Hero = (cast this.parent : en.Hero);
         var weaponItem: tool.InventItem = this.weaponItem;
-        var propsPower: Dynamic = this.get_itemInf().props.power;
+        var propsPower: Dynamic = this.itemInf.props.power;
         var propsPower2: Float = Const.toFloat(propsPower);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(parent, weaponItem, propsPower2 * this.dmgRatio);
         atk.addTag(14);
         atk.addTag(7);
-        this.doomedMob.setAffectS(8, cast(this.get_itemInf().props.duration3, Float));
+        this.doomedMob.setAffectS(8, cast(this.itemInf.props.duration3, Float));
         tool.atk.AttackUtils.hit(atk, this.doomedMob);
         super.removeAllAffects(5);
         if (this.doomedMob.life <= 0) {
@@ -367,7 +369,7 @@ class TombstoneEntity extends Entity {
 
     public override function fixedUpdate(): Void {
         if (this.cd.has("glasDamage")) {
-            this.dy = cast(this.get_itemInf().props.bump, Float);
+            this.dy = cast(this.itemInf.props.bump, Float);
         }
         super.fixedUpdate();
         if (this.etheral && this.doomedMob != null && (this.cd.has("hover") || this.cd.has("glasDamage"))) {
@@ -375,7 +377,7 @@ class TombstoneEntity extends Entity {
             if (doomedMob3.life > 0 && !doomedMob3.destroyed) {
                 var posY: Float = this.getFootY();
                 if (this.cd.has("hover")) {
-                    posY = this.doomedMob.getCenterY() - 24.0 * (cast(this.get_itemInf().props.height, Float) + cast(this.get_itemInf().props.distance, Float) * (1.0 - this.cd.getRatio("hover")));
+                    posY = this.doomedMob.getCenterY() - 24.0 * (cast(this.itemInf.props.height, Float) + cast(this.itemInf.props.distance, Float) * (1.0 - this.cd.getRatio("hover")));
                 }
                 this.setPosFluid(this.doomedMob.getFootX(), posY);
             } else {

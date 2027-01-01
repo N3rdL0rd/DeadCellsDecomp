@@ -29,7 +29,7 @@ class Cross extends tool.Weapon {
             this.owner.tryToPlayAtkSound(cast 1);
         }
         super.consumeAmmo();
-        var crossEntity: en.CrossEntity = new en.CrossEntity(this.owner, this, this.item, super.get_shootX(), this.get_shootY(), this.owner.dir);
+        var crossEntity: en.CrossEntity = new en.CrossEntity(this.owner, this, this.item, super.get_shootX(), this.shootY, this.owner.dir);
         crossEntity.init();
         return false;
     }

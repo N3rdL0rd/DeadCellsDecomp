@@ -40,11 +40,11 @@ class AdeleScythe extends tool.Weapon {
     lvl.lAudio.playEventAt(hxd.Res.sfx.enm.purpleDLC_scytheGhost_spawn, mob.getFootX(), mob.getCenterY(), null, null, null);
     var p: HSprite = Assets.fxWeapon.h_getAndPlay("FXghostTransformation", 1, true);
     p.setCenterRatio(0.5, 0.5);
-    var anim: AnimManager = p.get_anim();
+    var anim: AnimManager = p.anim;
     if (!anim.destroyed && anim.stack.length > 0) {
         anim.stack[anim.stack.length - 1].speed = 0.5;
     }
-    p.get_anim().killAfterPlay();
+    p.anim.killAfterPlay();
     var mobCellX: Float = mob.cx + mob.xr;
     p.x = mobCellX * 24.0;
     var y: Float = mob.getCenterY();
@@ -54,7 +54,7 @@ class AdeleScythe extends tool.Weapon {
     sprData.mob = mob;
     sprData.lib = mob.spr.lib;
     sprData.pivotY = mob.spr.pivot.centerFactorY;
-    sprData.stateAnims = mob.spr.get_anim().stateAnims;
+    sprData.stateAnims = mob.spr.anim.stateAnims;
     lvl.delayer.addF(null, () -> {
         lvl.viewport.shakeS(0.45, 0.45, 0.2);
         var tier: Int = lvl.game.hero.getRelevantTierFor(item);
@@ -62,7 +62,7 @@ class AdeleScythe extends tool.Weapon {
         ghost.init();
         ghost.dir = mob.dir;
         ghost.setPosPixel(mob.getFootX(), mob.getFootY() - 1.0);
-        ghost.set_sprAlpha(0.0);
+        ghost.sprAlpha = 0.0;
         ghost.tw.createMs(ghost.sprAlpha, 0>0.85, 300.0);
         return;
     }, 22.0);
@@ -89,15 +89,15 @@ class AdeleScythe extends tool.Weapon {
         var n: Int = (value > 0.0 ? 1 : -1);
         var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
         var absDiff: Float;
-        if (owner2.get_pf() == null) {
+        if (owner2.pf == null) {
             absDiff = 0.0;
         } else {
             var ownerCellX: Float = owner2.cx + owner2.xr;
             var left: Int;
             if (n == -1) {
-                left = owner2.get_pf().left;
+                left = owner2.pf.left;
             } else {
-                var pf: Platform = owner2.get_pf();
+                var pf: Platform = owner2.pf;
                 left = pf.left + pf.wid - 1 + 1;
             }
             var diff: Float = ownerCellX - left;
@@ -161,15 +161,15 @@ class AdeleScythe extends tool.Weapon {
                 var n: Int = (value > 0.0 ? 1 : -1);
                 var value2: Float = 0.5 + (e.dx + e.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
-                if (e.get_pf() == null) {
+                if (e.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var eCellX: Float = e.cx + e.xr;
                     var left: Int;
                     if (n == -1) {
-                        left = e.get_pf().left;
+                        left = e.pf.left;
                     } else {
-                        var pf: Platform = e.get_pf();
+                        var pf: Platform = e.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = eCellX - left;

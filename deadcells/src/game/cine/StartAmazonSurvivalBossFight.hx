@@ -55,8 +55,8 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.servante.setAffectS(27, 99999.0);
         this.servante.setAffectS(25, 99999.0);
         this.servante.setAffectS(5, 99999.0);
-        this.servante.spr.get_anim().play("idle", null, null).loop(null);
-        this.servante.spr.get_anim().stopWithStateAnims();
+        this.servante.spr.anim.play("idle", null, null).loop(null);
+        this.servante.spr.anim.stopWithStateAnims();
         var flag2: Bool;
         if (this.servante != null) {
             var servante11: en.mob.AmazonSurvival = this.servante;
@@ -74,12 +74,12 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         var langT: GetText = Lang.t;
         var nameBossTxt: Text = Assets.makeMedievalText(langT.get(this.servante.infos.name, null), true, null, null);
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-        var moved5189: Float = (Std.int(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1);
+        var moved5189: Float = (Std.int(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) - Std.int(nameBossTxt.textWidth * nameBossTxt.scaleX)) >> 1);
         nameBossTxt.x = moved5189;
-        var moved5432: Float = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())) * 0.18;
+        var moved5432: Float = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)) * 0.18;
         nameBossTxt.y = moved5432;
         nameBossTxt.alpha = 0.0;
-        nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
+        nameBossTxt.visible = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
         this.cm.create({});
         var servante13: en.mob.AmazonSurvival = this.servante;
         this.cm.chain({
@@ -148,7 +148,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
             pr.Game.ME.curLevel.viewport.track(this.servante, false);
             hero.lookAt(this.servante);
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-            this.servante.spr.get_anim().play("atkE", null, null);
+            this.servante.spr.anim.play("atkE", null, null);
             500;
             @:step {
                 var arg0Servante: en.mob.AmazonSurvival = this.servante;

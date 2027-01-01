@@ -28,7 +28,7 @@ class GodAxeBullet extends en.Bullet {
         this.frict = 0.94;
         this.rotDir = from.dir;
         this.weapon = weap;
-        super.initOrigin(from.get_shootX(), from.get_shootY());
+        super.initOrigin(from.shootX, from.shootY);
     }
 
     public override function playBlockSound(): Void {
@@ -64,7 +64,7 @@ class GodAxeBullet extends en.Bullet {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         for (s in this.retinas) {
-            s.set_visible(!this.isOutOfGame && this.visible);
+            s.visible = !this.isOutOfGame && this.visible;
         }
     }
 

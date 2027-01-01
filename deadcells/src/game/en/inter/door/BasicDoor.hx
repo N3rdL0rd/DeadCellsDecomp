@@ -25,7 +25,7 @@ class BasicDoor extends en.inter.Door {
 
     public override function updateDoorSkin(): Void {
         super.updateDoorSkin();
-        this.side.set_visible(this.spr.visible && this.life > 0);
+        this.side.visible = this.spr.visible && this.life > 0;
         this.face.set(null, this.life <= 0 ? "normalDoorBroken" : "normalDoor");
     }
 

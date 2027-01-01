@@ -199,14 +199,14 @@ class LightedLayers extends h2d.Layers {
         this.blendFilter = BlendFilter.All;
         this.deferreds = new DeferredList();
         var t: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        t.wrap = h3d.mat.Data.Wrap.Repeat;
         this.lightCombine = new h3d.pass.ScreenFx(new CombineLight(t), null);
         this.displaceFx = new h3d.pass.ScreenFx(new Displacement(), null);
         this.scatterFx = new h3d.pass.ScreenFx(new Scatter(), null);
         this.debugDepth = new h3d.pass.ScreenFx(new DebugDepth(), null);
         this.lightningMaskFx = new h3d.pass.ScreenFx(new LightningMask(), null);
         t = hxd.Res.darknessCloud.toTexture();
-        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        t.wrap = h3d.mat.Data.Wrap.Repeat;
         this.darknessFx = new h3d.pass.ScreenFx(new Darkness(t), null);
         this.postProcessing = new h3d.pass.ScreenFx(new PostProcessing(), null);
         this.glowBlurPass = new h3d.pass.Blur(cast 4, 1.8, cast 0, cast 1);
@@ -440,7 +440,7 @@ class LightedLayers extends h2d.Layers {
                 this.depthBuffer = new h3d.mat.DepthBuffer(width, height, null);
             }
             newOutput.depthBuffer = this.depthBuffer;
-            colorSillu.set_filter(h3d.mat.Data.Filter.Nearest);
+            colorSillu.filter = h3d.mat.Data.Filter.Nearest;
             RecoveredField.read(this.lightningMaskFx.shader,(null:LightningMask)).texture = colorSillu;
             this.ctx.pushTarget(newOutput, xmin, ymin, width, height);
             owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
@@ -458,7 +458,7 @@ class LightedLayers extends h2d.Layers {
         this.setState(this.lightState);
         var lightAccu: h3d.mat.Texture = this.ctx.textures.allocTarget(null, width, height, false, hxd.PixelFormat.RGBA16F, null);
         lightAccu.depthBuffer = this.depthBuffer;
-        lightData.set_filter(h3d.mat.Data.Filter.Nearest);
+        lightData.filter = h3d.mat.Data.Filter.Nearest;
         this.ctx.pushTarget(lightAccu, xmin, ymin, width, height);
         owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
         this.ctx.engine.clear(LightedLayers.CLEAR_COLOR_BLACK, null, null);
@@ -507,10 +507,10 @@ class LightedLayers extends h2d.Layers {
         }
         texture4.depthBuffer = this.depthBuffer;
         var output: h3d.mat.Texture = texture4;
-        colorSillu.set_filter(h3d.mat.Data.Filter.Nearest);
-        lightData.set_filter(h3d.mat.Data.Filter.Nearest);
-        lightAccu.set_filter(h3d.mat.Data.Filter.Nearest);
-        splatters.set_filter(h3d.mat.Data.Filter.Nearest);
+        colorSillu.filter = h3d.mat.Data.Filter.Nearest;
+        lightData.filter = h3d.mat.Data.Filter.Nearest;
+        lightAccu.filter = h3d.mat.Data.Filter.Nearest;
+        splatters.filter = h3d.mat.Data.Filter.Nearest;
         this.ctx.pushTarget(output, xmin, ymin, width, height);
         owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
         var s: CombineLight = RecoveredField.read(this.lightCombine.shader,(null:CombineLight));
@@ -568,7 +568,7 @@ class LightedLayers extends h2d.Layers {
                 this.depthBuffer = new h3d.mat.DepthBuffer(width, height, null);
             }
             t.depthBuffer = this.depthBuffer;
-            t.set_filter(h3d.mat.Data.Filter.Linear);
+            t.filter = h3d.mat.Data.Filter.Linear;
             this.ctx.pushTarget(t, xmin, ymin, width, height);
             owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
             this.ctx.engine.clear(LightedLayers.CLEAR_COLOR_BLACK, null, null);
@@ -592,7 +592,7 @@ class LightedLayers extends h2d.Layers {
                 this.depthBuffer = new h3d.mat.DepthBuffer(width, height, null);
             }
             newOutput.depthBuffer = this.depthBuffer;
-            output.set_filter(h3d.mat.Data.Filter.Nearest);
+            output.filter = h3d.mat.Data.Filter.Nearest;
             RecoveredField.read(this.darknessFx.shader,(null:Darkness)).srcTex = output;
             RecoveredField.read(this.darknessFx.shader,(null:Darkness)).bplTex = t;
             RecoveredField.read(this.darknessFx.shader,(null:Darkness)).time = this.level.game.ftime / hxd.Timer.wantedFPS;
@@ -671,7 +671,7 @@ class LightedLayers extends h2d.Layers {
         if (this.captureFrameRTs) {
             this.saveRenderTarget(output, "alpha_output");
         }
-        glowColor.set_filter(h3d.mat.Data.Filter.Linear);
+        glowColor.filter = h3d.mat.Data.Filter.Linear;
         this.glowBlurPass.apply(this.ctx, glowColor, null);
         if (this.captureFrameRTs) {
             this.saveRenderTarget(glowColor, "glow_blurred");
@@ -693,12 +693,12 @@ class LightedLayers extends h2d.Layers {
             newOutput.depthBuffer = this.depthBuffer;
             h3d.pass.Copy.run(output, newOutput, null, null);
             this.ctx.manager.globals.map.set(this.reflectDepthId, rdepth);
-            rdepth.set_filter(h3d.mat.Data.Filter.Nearest);
+            rdepth.filter = h3d.mat.Data.Filter.Nearest;
             this.ctx.manager.globals.map.set(this.reflectColorId, output);
-            output.set_filter(h3d.mat.Data.Filter.Nearest);
+            output.filter = h3d.mat.Data.Filter.Nearest;
             if (this.hasReflectBg) {
                 this.ctx.manager.globals.map.set(this.reflectBgColorId, rbg);
-                rbg.set_filter(h3d.mat.Data.Filter.Nearest);
+                rbg.filter = h3d.mat.Data.Filter.Nearest;
             } else {
                 this.ctx.manager.globals.map.set(this.reflectBgColorId, output);
             }
@@ -790,7 +790,7 @@ class LightedLayers extends h2d.Layers {
                 var tmp1: h3d.mat.Texture = ctx17.textures.allocTarget(null, width >> 1, height >> 1, false, null, null);
                 var ctx18: h2d.RenderContext = this.ctx;
                 var tmp2: h3d.mat.Texture = ctx18.textures.allocTarget(null, width >> 1, height >> 1, false, null, null);
-                tex.set_filter(lscatocc.set_filter(tmp1.set_filter(tmp2.set_filter(h3d.mat.Data.Filter.Linear)))); var s2:Scatterer=Std.downcast(s,Scatterer);
+                tex.filter = lscatocc.filter = tmp1.filter = tmp2.filter = h3d.mat.Data.Filter.Linear; var s2:Scatterer=Std.downcast(s,Scatterer);
                 this.ctx.pushTarget(tex, xmin, ymin, width, height);
                 owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
                 var ctx19: h2d.RenderContext = this.ctx;
@@ -844,7 +844,7 @@ class LightedLayers extends h2d.Layers {
                 nlscats++;
             }}
         this.releaseRenderTarget(lscatocc);
-        displace.set_filter(h3d.mat.Data.Filter.Nearest);
+        displace.filter = h3d.mat.Data.Filter.Nearest;
         RecoveredField.read(this.displaceFx.shader,(null:Displacement)).normalMap = displace;
         var displacement__2: h3d.Vector = RecoveredField.read(this.displaceFx.shader,(null:Displacement)).displacement;
         displacement__2.set(6.0 / width, 6.0 / height);
@@ -860,7 +860,7 @@ class LightedLayers extends h2d.Layers {
             this.depthBuffer = new h3d.mat.DepthBuffer(width, height, null);
         }
         newOutput.depthBuffer = this.depthBuffer;
-        output.set_filter(h3d.mat.Data.Filter.Nearest);
+        output.filter = h3d.mat.Data.Filter.Nearest;
         RecoveredField.read(this.displaceFx.shader,(null:Displacement)).texture = output;
         this.ctx.pushTarget(newOutput, xmin, ymin, width, height);
         owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
@@ -884,7 +884,7 @@ class LightedLayers extends h2d.Layers {
         s2.enableFlipY = this.flipY;
         s2.enableVignette = this.vignetteAmount > 0.0;
         if (s2.enableChromaticAberration || s2.enableDesaturation || s2.enableDecal || s2.enableGlitch || s2.enableVhs || s2.enableCropping || s2.enableFlipX || s2.enableFlipY || s2.enableVignette) {
-            output.set_filter(h3d.mat.Data.Filter.Nearest);
+            output.filter = h3d.mat.Data.Filter.Nearest;
             s2.time = this.level.game.ftime / hxd.Timer.wantedFPS;
             s2.maxUV.x = rWid / this.maxWid;
             s2.maxUV.y = rHei / this.maxHei;
@@ -927,8 +927,8 @@ class LightedLayers extends h2d.Layers {
             if (s2.enableGlitch) {
                 if (this.glitchNoise == null) {
                     this.glitchNoise = hxd.Res.rgbNoise.toTexture();
-                    this.glitchNoise.set_wrap(h3d.mat.Data.Wrap.Repeat);
-                    this.glitchNoise.set_filter(h3d.mat.Data.Filter.Nearest);
+                    this.glitchNoise.wrap = h3d.mat.Data.Wrap.Repeat;
+                    this.glitchNoise.filter = h3d.mat.Data.Filter.Nearest;
                 }
                 s2.glitchTexture = this.glitchNoise;
                 s2.glitchAmount = this.glitchAmount;
@@ -940,8 +940,8 @@ class LightedLayers extends h2d.Layers {
                 s2.hShiftScale = (((this.level.game.cd.has("vhs") ? 0.8 : this.vhsHShift)) : Float);
                 if (this.noiseTex == null) {
                     this.noiseTex = hxd.Res.rgbNoise.toTexture();
-                    this.noiseTex.set_wrap(h3d.mat.Data.Wrap.Repeat);
-                    this.noiseTex.set_filter(h3d.mat.Data.Filter.Nearest);
+                    this.noiseTex.wrap = h3d.mat.Data.Wrap.Repeat;
+                    this.noiseTex.filter = h3d.mat.Data.Filter.Nearest;
                 }
                 s2.noiseTexture = this.noiseTex;
             }
@@ -954,8 +954,8 @@ class LightedLayers extends h2d.Layers {
             if (s2.enableVignette) {
                 if (this.smokeMask == null) {
                     this.smokeMask = hxd.Res.smokeMask.toTexture();
-                    this.smokeMask.set_wrap(h3d.mat.Data.Wrap.Repeat);
-                    this.smokeMask.set_filter(h3d.mat.Data.Filter.Nearest);
+                    this.smokeMask.wrap = h3d.mat.Data.Wrap.Repeat;
+                    this.smokeMask.filter = h3d.mat.Data.Filter.Nearest;
                 }
                 s2.vignetteAmount = this.vignetteAmount;
                 s2.vignetteDeadArea = Const.value0("RichterModeVignettingArea");
@@ -989,7 +989,7 @@ class LightedLayers extends h2d.Layers {
             this.saveRenderTarget(output, "final");
         }
         this.setState(this.defaultState);
-        output.set_filter(h3d.mat.Data.Filter.Nearest);
+        output.filter = h3d.mat.Data.Filter.Nearest;
         this.captureFrameRTs = false;
         this.tileOutput.setTexture(output);
         this.tileOutput.width = width;

@@ -38,27 +38,27 @@ class Cannon extends en.active.Turret {
         this._level.scroller.addChildAt(this.rightCannon, Const.DP_ROOM_MAIN_BACK);
         this._level.scroller.addChildAt(this.leftCannon, Const.DP_ROOM_MAIN_BACK);
         var rightCannon: HSprite = this.rightCannon;
-        var x: Float = this.get_shootX() - 16.0;
-        var y: Float = this.get_shootY() - 2.0;
+        var x: Float = this.shootX - 16.0;
+        var y: Float = this.shootY - 2.0;
         rightCannon.x = x;
         rightCannon.y = y;
         var leftCannon: HSprite = this.leftCannon;
-        var x2: Float = this.get_shootX() + 16.0;
-        var y2: Float = this.get_shootY() - 2.0;
+        var x2: Float = this.shootX + 16.0;
+        var y2: Float = this.shootY - 2.0;
         leftCannon.x = x2;
         leftCannon.y = y2;
-        this.rightCannon.set_visible(true);
-        this.leftCannon.set_visible(false);
+        this.rightCannon.visible = true;
+        this.leftCannon.visible = false;
         this.sdir = 1;
     }
 
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.rightCannon != null) {
-            this.rightCannon.set_visible(!this.isOutOfGame && this.visible);
+            this.rightCannon.visible = !this.isOutOfGame && this.visible;
         }
         if (this.leftCannon != null) {
-            this.leftCannon.set_visible(false);
+            this.leftCannon.visible = false;
         }
     }
 
@@ -145,7 +145,7 @@ class Cannon extends en.active.Turret {
             itemData = (this.item.getItemData());
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData.props.effectCD, Float));
-        var ang: Float = (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX()));
+        var ang: Float = (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.shootY, e.getFootX() - this.shootX));
         if (this.item == null) {
             itemData2 = null;
         } else {
@@ -162,8 +162,8 @@ class Cannon extends en.active.Turret {
         b.addAllAffixesFrom(this.item);
         b.maxDist = this.rangeCase * 1.3 * 24.0;
         b.tail = en.BulletTail.Line(11567312, 0.5, null);
-        this._level.fx.playAnimOld("shot", this.get_shootX(), this.get_shootY(), this.sdir, null, null, null);
-        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX())), b.getTailColor());
+        this._level.fx.playAnimOld("shot", this.shootX, this.shootY, this.sdir, null, null, null);
+        this._level.fx.shoot(this.shootX, this.shootY, (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.shootY, e.getFootX() - this.shootX)), b.getTailColor());
         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_cannon_shot, super.get_headX(), super.get_headY(), null, null, null);
     }
 
@@ -173,17 +173,17 @@ class Cannon extends en.active.Turret {
         var spr: HSprite = this.spr;
         spr.y += d;
         if (this.sdir > 0 && !this.rightCannon.visible) {
-            this.rightCannon.set_visible(true);
-            this.leftCannon.set_visible(false);
+            this.rightCannon.visible = true;
+            this.leftCannon.visible = false;
         } else {
             if (this.sdir < 0 && !this.leftCannon.visible) {
-                this.rightCannon.set_visible(false);
-                this.leftCannon.set_visible(true);
+                this.rightCannon.visible = false;
+                this.leftCannon.visible = true;
             }
         }
         var rightCannon2: HSprite = this.rightCannon;
-        var x: Float = this.get_shootX() - 16.0;
-        var y: Float = this.get_shootY() - 2.0 + d;
+        var x: Float = this.shootX - 16.0;
+        var y: Float = this.shootY - 2.0 + d;
         rightCannon2.x = x;
         rightCannon2.y = y;
         var rightCannon3: HSprite = this.rightCannon;
@@ -193,8 +193,8 @@ class Cannon extends en.active.Turret {
         var rand2: Float = (this.cd.has("shake") ? Math.random() * 0.1 * (Std.random(2) * 2 - 1) : 0.0);
         rightCannon4.scaleY = 1.0 + rand2;
         var leftCannon2: HSprite = this.leftCannon;
-        var x2: Float = this.get_shootX() + 16.0;
-        var y2: Float = this.get_shootY() - 2.0 + d;
+        var x2: Float = this.shootX + 16.0;
+        var y2: Float = this.shootY - 2.0 + d;
         leftCannon2.x = x2;
         leftCannon2.y = y2;
         var leftCannon3: HSprite = this.leftCannon;

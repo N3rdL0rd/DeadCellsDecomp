@@ -34,6 +34,7 @@ class StatusIcon {
         this.set_visible(true);
     }
 
+    public var game(get, never): pr.Game;
     public function get_game(): pr.Game {
         return pr.Game.ME;
     }
@@ -43,11 +44,13 @@ class StatusIcon {
         this.icon = null;
     }
 
+    public var x(never, set): Float;
     public function set_x(v: Float): Float {
         this.icon.x = v;
         return v;
     }
 
+    public var y(never, set): Float;
     public function set_y(v: Float): Float {
         this.icon.y = v;
         return v;
@@ -60,7 +63,7 @@ class StatusIcon {
     }
 
     public function update(dt: Float): Void {
-        if (this.get_game().hasCinematic()) {
+        if (this.game.hasCinematic()) {
             this.icon.visible = false;
             return;
         }

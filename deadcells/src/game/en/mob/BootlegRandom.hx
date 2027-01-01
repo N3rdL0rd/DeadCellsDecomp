@@ -133,8 +133,8 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
     }
 
     public override function preRevealAnim(r: Float): Void {
-        this.spr.get_anim().play("bootlegRaise", null, null);
-        this.spr.get_anim().setPlayRatio(r);
+        this.spr.anim.play("bootlegRaise", null, null);
+        this.spr.anim.setPlayRatio(r);
     }
 
     public function rescaleBootLeg(): Void {
@@ -180,8 +180,8 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
         var fx2: Fx = this._level.fx;
         var _necroX: Float = _necro.getFootX();
         var _necroCenterY: Float = _necro.getCenterY();
-        var headX: Float = this.get_headX();
-        var headY: Float = this.get_headY();
+        var headX: Float = this.headX;
+        var headY: Float = this.headY;
         var glowInnerColor: Null<Int> = _necro.infos.glowInnerColor;
         fx2.lightningBolt(_necroX, _necroCenterY, headX, headY, 0.5, cast(glowInnerColor, Int), cast(_necro.infos.glowOuterColor, Int), null, null, null);
         return this;
@@ -241,7 +241,7 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
             return;
         }
         if (this.soulHead != null) {
-            this.soulHead.setPosPixel(this.get_headX() + this.dir * 2, this.get_headY() - 2.0);
+            this.soulHead.setPosPixel(this.headX + this.dir * 2, this.headY - 2.0);
         }
         if (this.cd.has("risingFx") && !this.cd.hasSetF("riseFx", 0.06 * this.cd.baseFps, false)) {
             this._level.fx.riseFromGround(this.getFootX(), this.getFootY(), this.cd.getRatio("risingFx"), null);

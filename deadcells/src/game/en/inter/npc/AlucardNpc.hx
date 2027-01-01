@@ -73,7 +73,7 @@ class AlucardNpc extends en.inter.Npc {
         if (this._level.map.id != "RichterCastle") {
             if (this.progress == 0) {
                 super.setDepth(Const.DP_ROOM_MAIN_BACK);
-                this.spr.get_anim().play("alucardSleep", null, null).loop(null);
+                this.spr.anim.play("alucardSleep", null, null).loop(null);
                 this.hei = 84.0;
                 super.setPosPixel(this.getFootX() - 4.0, this.getFootY());
                 if (this.coffin == null) {
@@ -85,7 +85,7 @@ class AlucardNpc extends en.inter.Npc {
             } else {
                 if (this.progress == 1 && this._level.map.id == "DeathArena") {
                     var loop: AnimManager;
-                    loop = this.spr.get_anim().play("alucardBatFly", null, null).loop(null);
+                    loop = this.spr.anim.play("alucardBatFly", null, null).loop(null);
                     if (!loop.destroyed && loop.stack.length > 0) {
                         loop.stack[loop.stack.length - 1].speed = 0.3;
                     }
@@ -97,15 +97,15 @@ class AlucardNpc extends en.inter.Npc {
                 this.headFlip = false;
             }
         }
-        this.spr.get_anim().registerStateAnim("alucardIdleTalkFlip", 3, 1.0, function(): Bool {
+        this.spr.anim.registerStateAnim("alucardIdleTalkFlip", 3, 1.0, function(): Bool {
         if (this.cd.has("talking")) {
             return this.headFlip;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("alucardIdleTalk", 2, 1.0, () -> this.cd.has("talking"));
-        this.spr.get_anim().registerStateAnim("alucardIdleFlip", 1, 1.0, () -> this.headFlip);
-        this.spr.get_anim().registerStateAnim("alucardIdle", 0, 1.0, null);
+        this.spr.anim.registerStateAnim("alucardIdleTalk", 2, 1.0, () -> this.cd.has("talking"));
+        this.spr.anim.registerStateAnim("alucardIdleFlip", 1, 1.0, () -> this.headFlip);
+        this.spr.anim.registerStateAnim("alucardIdle", 0, 1.0, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
@@ -333,7 +333,7 @@ class AlucardNpc extends en.inter.Npc {
             flag = false;
         }
         if (flag) {
-            var play: AnimManager = this.spr.get_anim().play("alucardMorphBat", null, null);
+            var play: AnimManager = this.spr.anim.play("alucardMorphBat", null, null);
             play.setSpeed(0.4);
             var onEnd: AnimManager = play.onEnd(function() {
         if (!this._level.game.user.itemMeta.hasRevealedItem("TPSword") && !this._level.game.hero.hasBlueprint("TPSword")) {

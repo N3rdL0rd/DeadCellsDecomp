@@ -95,7 +95,7 @@ class Lightning extends tool.Weapon {
         th.closestTo(th.owner, area.widPx / 24.0, 1.0);
         var e: Entity = th.getBest();
         if (e != null) {
-            this.owner._level.fx.lightningBolt(this.get_shootX(), this.get_shootY(), e.getFootX(), e.getCenterY(), (8.0 + Math.random() * 7.0) * this.curveDir, cast(c, Int), cast(c, Int), null, null, null);
+            this.owner._level.fx.lightningBolt(this.shootX, this.shootY, e.getFootX(), e.getCenterY(), (8.0 + Math.random() * 7.0) * this.curveDir, cast(c, Int), cast(c, Int), null, null, null);
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
             a.addTag(14);
             a.dmgType = DamageType.Electricity;
@@ -113,9 +113,9 @@ class Lightning extends tool.Weapon {
                 }
             }
             this.curveDir *= -1;
-            this.owner._level.addTickLineAreaAffectS(this.get_shootX(), this.get_shootY(), e.getFootX(), e.getCenterY(), 93, cast(inf.props.duration, Float), cast(inf.props.dps, Float));
+            this.owner._level.addTickLineAreaAffectS(this.shootX, this.shootY, e.getFootX(), e.getCenterY(), 93, cast(inf.props.duration, Float), cast(inf.props.dps, Float));
             FlashLight.create(e._level, e.getFootX(), e.getCenterY(), cast(c, Int), 144.0, 0.8, null, null);
-            this.checkForQuadTreeElementsOnWay(this.get_shootX(), this.get_shootY(), e.getFootX(), e.getCenterY());
+            this.checkForQuadTreeElementsOnWay(this.shootX, this.shootY, e.getFootX(), e.getCenterY());
         } else {
             var d: Int = 0;
             while (true) {
@@ -123,11 +123,11 @@ class Lightning extends tool.Weapon {
                 if (d < range) {
                     var levelMap: LevelMap = this.owner._level.map;
                     var cx: Int = this.owner.cx + this.owner.dir * d;
-                    var shootCy: Int = Std.int(this.get_shootY() / 24.0);
+                    var shootCy: Int = Std.int(this.shootY / 24.0);
                     if (levelMap.hasColl(cx, shootCy)) {
                         var levelMap: LevelMap = this.owner._level.map;
                     var spotK = 30;
-                        var idx: Int = this.owner.cx + this.owner.dir * d + Std.int(this.get_shootY() / 24.0) * levelMap.wid;
+                        var idx: Int = this.owner.cx + this.owner.dir * d + Std.int(this.shootY / 24.0) * levelMap.wid;
                         if (idx >= levelMap.fastSpots.length) {
                             noColl = false;
                         } else {
@@ -146,11 +146,11 @@ class Lightning extends tool.Weapon {
                 d++;
             }
             var tx: Float = (this.owner.cx + 0.5) * 24.0 + this.owner.dir * d * 24;
-            var ty = this.get_shootY() + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
-            this.owner._level.addTickLineAreaAffectS(this.get_shootX(), this.get_shootY(), tx, ty, 93, cast(inf.props.duration, Float), cast(inf.props.dps, Float));
-            this.owner._level.fx.lightningBolt(this.get_shootX(), this.get_shootY(), tx, ty, (8.0 + Math.random() * 7.0) * this.curveDir, cast(c, Int), cast(c, Int), null, null, null);
+            var ty = this.shootY + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
+            this.owner._level.addTickLineAreaAffectS(this.shootX, this.shootY, tx, ty, 93, cast(inf.props.duration, Float), cast(inf.props.dps, Float));
+            this.owner._level.fx.lightningBolt(this.shootX, this.shootY, tx, ty, (8.0 + Math.random() * 7.0) * this.curveDir, cast(c, Int), cast(c, Int), null, null, null);
             FlashLight.create(this.owner._level, tx, ty, cast(c, Int), 144.0, 0.8, null, null);
-            this.checkForQuadTreeElementsOnWay(this.get_shootX(), this.get_shootY(), tx, ty);
+            this.checkForQuadTreeElementsOnWay(this.shootX, this.shootY, tx, ty);
         }
         this.owner._level.fx.flashMask(cast(c,Int), 0.1 + ratio * 0.08, 0.1);
         if (this.ticks >= cast(super.get_curSkillInf().props.limit, Float)) {

@@ -33,9 +33,9 @@ class BaseBow extends tool.Weapon {
         this.bowChargeF = 0.0;
         this.fullChargeAnnounce = 0;
         if (this.item.hasTag("IsCrossbow")) {
-            this.owner.spr.get_anim().play(this.getAnimId(), null, null).setSpeed(0.0).setPlayRatio(0.0);
+            this.owner.spr.anim.play(this.getAnimId(), null, null).setSpeed(0.0).setPlayRatio(0.0);
         } else {
-            var play3: AnimManager = this.owner.spr.get_anim().play(this.getAnimId(), null, null);
+            var play3: AnimManager = this.owner.spr.anim.play(this.getAnimId(), null, null);
             var animSpeed: Float = cast(this.getAnimSpeed(), Float);
             if (!play3.destroyed && play3.stack.length > 0) {
                 play3.stack[play3.stack.length - 1].speed = animSpeed;
@@ -45,23 +45,23 @@ class BaseBow extends tool.Weapon {
         this.onBowChargeStart();
     };
             s.dynOnCharging = (sr) -> {
-        var dynamicCharge: Int = this.get_curSkillInf().dynamicCharge.toInt();
-        var this2: Float = (dynamicCharge == 3 ? this.getBowElapsedChargeS() / cast(this.get_curSkillInf().props.fullCharge, Float) : sr);
+        var dynamicCharge: Int = this.curSkillInf.dynamicCharge.toInt();
+        var this2: Float = (dynamicCharge == 3 ? this.getBowElapsedChargeS() / cast(this.curSkillInf.props.fullCharge, Float) : sr);
         this.onBowCharging(this2);
         if (this.item.hasTag("IsCrossbow")) {
             if (this.owner.spr.groupName != this.getAnimId()) {
-                this.owner.spr.get_anim().play(this.getAnimId(), null, null).setSpeed(0.0).setPlayRatio(0.0);
+                this.owner.spr.anim.play(this.getAnimId(), null, null).setSpeed(0.0).setPlayRatio(0.0);
             }
         } else {
-            var ar: Float = this.owner.spr.get_anim().getPlayRatio();
+            var ar: Float = this.owner.spr.anim.getPlayRatio();
             if (this.owner.spr.groupName != this.getAnimId()) {
-                var play3: AnimManager = this.owner.spr.get_anim().play(this.getAnimId(), null, null);
+                var play3: AnimManager = this.owner.spr.anim.play(this.getAnimId(), null, null);
                 var animSpeed: Float = cast(this.getAnimSpeed(), Float);
                 if (!play3.destroyed && play3.stack.length > 0) {
                     play3.stack[play3.stack.length - 1].speed = animSpeed;
                 }
                 play3.stopOnLastFrame();
-                this.owner.spr.get_anim().setPlayRatio(ar);
+                this.owner.spr.anim.setPlayRatio(ar);
             }
         }
         if (inf.dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.Holded || inf.dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.OnceThenHolded) {
@@ -186,7 +186,7 @@ class BaseBow extends tool.Weapon {
                 currentGroup = sprLib.groups.get(animId);
             }
             var anim: Array<Int> = currentGroup.anim;
-            this.owner.spr.get_anim().play(this.getAnimId(), null, null).setPlayRatio(1.0).stopOnLastFrame();
+            this.owner.spr.anim.play(this.getAnimId(), null, null).setPlayRatio(1.0).stopOnLastFrame();
         }
     }
 
@@ -210,10 +210,10 @@ class BaseBow extends tool.Weapon {
 
     public function playShootAnim(): Void {
         if (this.item.hasTag("IsCrossbow")) {
-            this.owner.spr.get_anim().stopWithStateAnims();
-            this.owner.spr.get_anim().playOverlap(this.getShootAnimId(), super.get_curSkillInf().animSpd);
+            this.owner.spr.anim.stopWithStateAnims();
+            this.owner.spr.anim.playOverlap(this.getShootAnimId(), super.get_curSkillInf().animSpd);
         } else {
-            this.owner.spr.get_anim().playOverlap(this.getShootAnimId(), this.overlapAnimSpeed);
+            this.owner.spr.anim.playOverlap(this.getShootAnimId(), this.overlapAnimSpeed);
         }
         this.owner.pushScarf(1.5);
     }
@@ -279,7 +279,7 @@ class BaseBow extends tool.Weapon {
             var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge.toInt();
             if (dynamicCharge == 3 && this.fullChargeAnnounce == 0 && this.isFullCharge()) {
                 this.fullChargeAnnounce = 1;
-                this.owner._level.fx.chargeStarFree(this.get_shootX(), this.get_shootY(), 0.25, 33023);
+                this.owner._level.fx.chargeStarFree(this.shootX, this.shootY, 0.25, 33023);
             }
         }
         if (super.isCharging() && super.get_curSkillInf().dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.ShortOrFull && this.isFullCharge()) {

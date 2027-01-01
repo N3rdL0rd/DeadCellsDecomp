@@ -27,7 +27,7 @@ class ChickenGrenade extends en.Grenade {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, null, null, null, null, true, null, null);
-        this.spr.get_anim().registerStateAnim("chicken_egg", 0, null, null);
+        this.spr.anim.registerStateAnim("chicken_egg", 0, null, null);
     }
 
     public override function onTouch(e: Entity): Void {
@@ -74,7 +74,7 @@ class ChickenGrenade extends en.Grenade {
                     var create: en.mob.S_HeroChicken;
                     create = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                     hero.addSideKick(create);
-                    create.set_team(hero._team);
+                    create.team = hero._team;
                     create.parent = hero;
                     create.dx = 0.2 * hero.dir;
                     create.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);

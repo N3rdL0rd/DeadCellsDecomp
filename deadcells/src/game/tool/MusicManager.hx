@@ -99,7 +99,7 @@ class MusicManager {
         }
         var curPos: Float = Audio.ME.music.position;
         Audio.ME.playMusic(tool.MusicManager.get(Audio.ME.currentMusicName, null), null);
-        Audio.ME.music.set_position(curPos);
+        Audio.ME.music.position = curPos;
     }
 
     public static function isCurrentMusic(musicName: String): Bool {
@@ -112,7 +112,7 @@ class MusicManager {
         }
         musicName = tool.MusicManager.extractMusicName(musicName);
         var filePath: String = tool.MusicManager.getMusicFilePath(musicName, folder);
-        if (hxd.Res.get_loader().exists(filePath)) {
+        if (hxd.Res.loader.exists(filePath)) {
             return hxd.Res.load(filePath).toSound();
         }
         return hxd.Res.load(tool.MusicManager.getMusicFilePath(musicName, tool.MusicManager.get_defaultFolder())).toSound();

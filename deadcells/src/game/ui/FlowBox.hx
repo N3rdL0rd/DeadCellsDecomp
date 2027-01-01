@@ -62,11 +62,11 @@ class FlowBox extends h2d.Flow {
             fb.blackBG = hSprite;
             fb.blackBG.colorize(0);
             fb.addChild(fb.blackBG);
-            fb.getProperties(fb.blackBG).set_isAbsolute(true);
+            fb.getProperties(fb.blackBG).isAbsolute = true;
         }
         fb.box = UIBox.drawBoxValidation(0.0, 0.0, 0, 0, logo, null);
         fb.addChild(fb.box);
-        fb.getProperties(fb.box).set_isAbsolute(true);
+        fb.getProperties(fb.box).isAbsolute = true;
         fb.padH = padH;
         fb.padV = padV;
         return fb;
@@ -76,7 +76,7 @@ class FlowBox extends h2d.Flow {
         var fb: FlowBox = new FlowBox(p);
         fb.box = UIBox.drawBoxMain(0.0, 0.0, 0, 0, bgColor, null);
         fb.addChild(fb.box);
-        fb.getProperties(fb.box).set_isAbsolute(true);
+        fb.getProperties(fb.box).isAbsolute = true;
         fb.padH = padH;
         fb.padV = padV;
         return fb;
@@ -86,7 +86,7 @@ class FlowBox extends h2d.Flow {
         var fb: FlowBox = new FlowBox(p);
         fb.box = UIBox.drawBoxInfo(0.0, 0.0, padH, padV, col, alpha, null);
         fb.addChild(fb.box);
-        fb.getProperties(fb.box).set_isAbsolute(true);
+        fb.getProperties(fb.box).isAbsolute = true;
         fb.padH = padH;
         fb.padV = padV;
         fb.box.setBgAlpha(alpha);
@@ -97,12 +97,13 @@ class FlowBox extends h2d.Flow {
         var fb: FlowBox = new FlowBox(p);
         fb.box = UIBox.drawBoxBlueAssist(0.0, 0.0, 0, 0, bgColor);
         fb.addChild(fb.box);
-        fb.getProperties(fb.box).set_isAbsolute(true);
+        fb.getProperties(fb.box).isAbsolute = true;
         fb.padH = padH;
         fb.padV = padV;
         return fb;
     }
 
+    public var pixelScale(get, never): Float;
     public function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
@@ -110,10 +111,10 @@ class FlowBox extends h2d.Flow {
     public override function removeChildren(): Void {
         super.removeChildren();
         super.addChild(this.box);
-        super.getProperties(this.box).set_isAbsolute(true);
+        super.getProperties(this.box).isAbsolute = true;
         if (this.blackBG != null) {
             super.addChild(this.blackBG);
-            super.getProperties(this.blackBG).set_isAbsolute(true);
+            super.getProperties(this.blackBG).isAbsolute = true;
         }
     }
 
@@ -121,33 +122,33 @@ class FlowBox extends h2d.Flow {
         var n: Int;
         if (this.padTop != null) {
             var padTop: Float = cast(this.padTop, Float);
-            n = Std.int(this.get_pixelScale() * padTop);
+            n = Std.int(this.pixelScale * padTop);
         } else {
-            n = Std.int(this.padV * this.get_pixelScale());
+            n = Std.int(this.padV * this.pixelScale);
         }
         super.set_paddingTop(n);
         var n2: Int;
         if (this.padBot != null) {
             var padBot: Float = cast(this.padBot, Float);
-            n2 = Std.int(this.get_pixelScale() * padBot);
+            n2 = Std.int(this.pixelScale * padBot);
         } else {
-            n2 = Std.int(this.padV * this.get_pixelScale());
+            n2 = Std.int(this.padV * this.pixelScale);
         }
         super.set_paddingBottom(n2);
         var n3: Int;
         if (this.padLeft != null) {
             var padLeft: Float = cast(this.padLeft, Float);
-            n3 = Std.int(this.get_pixelScale() * padLeft);
+            n3 = Std.int(this.pixelScale * padLeft);
         } else {
-            n3 = Std.int(this.padH * this.get_pixelScale());
+            n3 = Std.int(this.padH * this.pixelScale);
         }
         super.set_paddingLeft(n3);
         var n4: Int;
         if (this.padRight != null) {
             var padRight: Float = cast(this.padRight, Float);
-            n4 = Std.int(this.get_pixelScale() * padRight);
+            n4 = Std.int(this.pixelScale * padRight);
         } else {
-            n4 = Std.int(this.padH * this.get_pixelScale());
+            n4 = Std.int(this.padH * this.pixelScale);
         }
         super.set_paddingRight(n4);
         super.reflow();
@@ -156,21 +157,21 @@ class FlowBox extends h2d.Flow {
         var box4: UIBox = this.box;
         var outerWidth: Int = super.get_outerWidth();
         var box2: UIBox = this.box;
-        var x: Float = outerWidth - (box2.wid + Std.int(box2.padH * box2.get_pixelScale()) * 2) >> 1;
+        var x: Float = outerWidth - (box2.wid + Std.int(box2.padH * box2.pixelScale) * 2) >> 1;
         var outerHeight: Int = super.get_outerHeight();
         var box3: UIBox = this.box;
-        var y: Int = outerHeight - (box3.hei + Std.int(box3.padV * box3.get_pixelScale()) * 2) >> 1;
+        var y: Int = outerHeight - (box3.hei + Std.int(box3.padV * box3.pixelScale) * 2) >> 1;
         box4.x = x;
         box4.y = y;
         if (this.blackBG != null) {
             var blackBG2: HSprite = this.blackBG;
             var box5: UIBox = this.box;
-            var n5: Int = box5.wid + Std.int(box5.padH * box5.get_pixelScale()) * 2;
+            var n5: Int = box5.wid + Std.int(box5.padH * box5.pixelScale) * 2;
             var n6: Int = Std.int(2.0 * Main.ME.pixelScale) * 2;
             blackBG2.scaleX = n5 - n6;
             var blackBG3: HSprite = this.blackBG;
             var box6: UIBox = this.box;
-            var n7: Int = box6.hei + Std.int(box6.padV * box6.get_pixelScale()) * 2;
+            var n7: Int = box6.hei + Std.int(box6.padV * box6.pixelScale) * 2;
             var n8: Int = Std.int(2.0 * Main.ME.pixelScale) * 2;
             blackBG3.scaleY = n7 - n8;
             var blackBG4: HSprite = this.blackBG;

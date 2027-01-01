@@ -17,6 +17,7 @@ class InfectionRule extends Process {
         this.checkData();
     }
 
+    public var game(get, never): pr.Game;
     public function get_game(): pr.Game {
         return pr.Game.ME;
     }

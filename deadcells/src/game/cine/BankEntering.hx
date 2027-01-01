@@ -15,7 +15,7 @@ class BankEntering extends GameCinematic {
             if (!isOpen) {
                 this.heroWalkUntil(hero, chest.getFootX() - 38.0, 1, (null : (Void -> Void)));
                 end("walk");
-                hero.spr.get_anim().play("kickChest", null, null);
+                hero.spr.anim.play("kickChest", null, null);
                 600;
                 pr.Game.ME.curLevel.fx.footKick(hero);
                 pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_break, 0.75, null, null);
@@ -34,7 +34,7 @@ class BankEntering extends GameCinematic {
                 chest.setDepth(Const.DP_ROOM_FRONT_HERO);
                 hero.collisionMode = CollisionMode.None;
                 450;
-                hero.spr.get_anim().play("crouch", null, null).loop(null);
+                hero.spr.anim.play("crouch", null, null).loop(null);
                 hero.collisionMode = CollisionMode.Normal;
                 this.enterBank();
             }

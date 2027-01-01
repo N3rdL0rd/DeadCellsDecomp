@@ -144,10 +144,12 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         tool.EntityHelper.EntityInit.spawn(e);
     }
 
+    public var idleX(get, never): Int;
     public function get_idleX(): Int {
         return this.combatZoneCXMid * 24;
     }
 
+    public var idleY(get, never): Int;
     public function get_idleY(): Int {
         return (this.combatZoneCYMax - 7) * 24;
     }
@@ -235,7 +237,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.init();
         if (!super.isReady()) {
             for (hand in this.hands) {
-                hand.setPosPixel(hand.get_idleX(), ((hand.giant.combatZoneCYMax : Int) - 1 + 1) * 24 + 144.0);
+                hand.setPosPixel(hand.idleX, ((hand.giant.combatZoneCYMax : Int) - 1 + 1) * 24 + 144.0);
             }
         } else {
             HUD.ME.initBossBar(this.eye, null);
@@ -347,7 +349,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.time = 0.0;
         super.initSprite(Assets.lib.get("atlas/giant.atlas"), "headMiddle", 0.5, 0.75, null, null, null, null);
         this.spr.blendMode = h2d.BlendMode.Alpha;
-        if (!this._level.game.get_isInSubMode()) {
+        if (!this._level.game.isInSubMode) {
             user = this.getUser();
             var br_numActivated: Int = user.br_numActivated();
             if (br_numActivated == 4) {
@@ -437,7 +439,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (cast this.leftShoulderGlow.addShader(glowShader) : GlowKey);
         (cast this.rightShoulderGlow.addShader(glowShader) : GlowKey);
         var t: h3d.mat.Texture = hxd.Res.textures.impulse.toTexture();
-        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        t.wrap = h3d.mat.Data.Wrap.Repeat;
         this.glowMaskShader = new h3d.shader.AlphaMap(t);
         var glowMaskShaderUvScale__: h3d.Vector = this.glowMaskShader.uvScale;
         var leftShoulder: HSprite = this.leftShoulder;
@@ -711,7 +713,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.cd.setF("eyePoppedOut", this.cd.baseFps, false);
             }
             if (this.cd.has("eyePoppedOut") && this.lastGroundedHand != null) {
-                this.jaws.set_visible(true);
+                this.jaws.visible = true;
                 if (({ var hand: en.mob.boss.giant.Hand = this.lastGroundedHand; hand.getFootX(); }) < this.weakenedX) {
                                         this.spr.set(null, "leftHeadSide", destroyedLevel);
                                         this.jaws.set(null, "leftMouthSide", destroyedLevel);
@@ -721,16 +723,16 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             } else {
                 if (this.cd.has("laserVise")) {
-                    this.jaws.set_visible(false);
+                    this.jaws.visible = false;
                                         this.spr.set(null, "headMiddle", destroyedLevel);
                 } else {
                     if (this.stableHeroTime > 0.2) {
                         if (this.stableHeroTime < 0.3 && this.stableHeroSide != heroSide) {
                                                         this.spr.set(null, "headMiddle", destroyedLevel);
                                                         this.jaws.set(null, "rightMouthSide", destroyedLevel);
-                            this.jaws.set_visible(false);
+                            this.jaws.visible = false;
                         } else {
-                            this.jaws.set_visible(true);
+                            this.jaws.visible = true;
                             if (heroSide) {
                                                                 this.spr.set(null, "rightHeadSide", destroyedLevel);
                                                                 this.jaws.set(null, "rightMouthSide", destroyedLevel);
@@ -746,7 +748,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lastHeroSide = heroSide;
         } else {
                         this.jaws.set(null, "leftMouthSide", destroyedLevel);
-            this.jaws.set_visible(true);
+            this.jaws.visible = true;
         }
         if (this.ruby != null) {
             if (this.spr.groupName == "rightHeadSide") {
@@ -850,14 +852,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.interruptAllSkills();
         this.weakenedX = this.lastGroundedHand.getFootX() + 96 * (this.lastGroundedHand.getFootX() - this.getFootX() > 0.0 ? -1 : 1);
-        this.moveTo(this.weakenedX, this.get_idleY() + 24, 0.1, "weakPosition");
+        this.moveTo(this.weakenedX, this.idleY + 24, 0.1, "weakPosition");
     }
 
     public function onHandRecover(hand: en.mob.boss.giant.Hand): Void {
         if (this.leftHand.curAction != en.mob.boss.giant.GHAction.GH_Grounded && this.rightHand.curAction != en.mob.boss.giant.GHAction.GH_Grounded) {
             this.lastGroundedHand = null;
             this.eye.popIn();
-            this.moveTo(this.get_idleX(), this.get_idleY(), 0.25, null);
+            this.moveTo(this.idleX, this.idleY, 0.25, null);
         }
     }
 
@@ -978,7 +980,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.rotation = a + 1.57;
             p.scaleMul = 0.9;
             p.frictX = p.frictY = 0.96;
-            p.set_lifeS(0.1 + Math.random() * 0.15);
+            p.lifeS = 0.1 + Math.random() * 0.15;
         }
         n = 4;
         var i2: Int = 0;
@@ -1003,7 +1005,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.scaleY = rand3 / p.t.height;
             p.rotation = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
             p.ds = Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.3);
+            p.lifeS = 0.3;
         }
         n = 4;
         i = 0;
@@ -1028,7 +1030,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.scaleY = rand3 / p.t.height;
             p.rotation = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
             p.scaleMul = 1.0 + Math.random() * 0.020000000000000018;
-            p.set_lifeS(0.3 + Math.random() * 0.2);
+            p.lifeS = 0.3 + Math.random() * 0.2;
         }
     }
 
@@ -1052,7 +1054,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.frictX = p.frictY = 0.85 + Math.random() * 0.050000000000000044;
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
-            p.set_lifeS(0.5);
+            p.lifeS = 0.5;
         }
         i = 0;
         while (i < 10) {
@@ -1064,7 +1066,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.dx = Math.random() * 4.0 * (Std.random(2) * 2 - 1);
             p.dy = Math.random() * 4.0 * (Std.random(2) * 2 - 1);
             p.frictX = p.frictY = 0.85 + Math.random() * 0.050000000000000044;
-            p.set_lifeS(0.1 + Math.random() * 0.4);
+            p.lifeS = 0.1 + Math.random() * 0.4;
         }
     }
 
@@ -1072,8 +1074,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.destroyed || s == null) {
             return;
         }
-        if (s.get_colorMatrix() == null) {
-            s.set_colorMatrix(h3d.Matrix.I());
+        if (s.colorMatrix == null) {
+            s.colorMatrix = h3d.Matrix.I();
         }
         var powers = new hl.NativeArray<Null<Float>>(1);
         powers[0] = pow;
@@ -1085,7 +1087,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             _tween.endWithoutCallbacks();
             return;
         }
-        var colorMatrix: h3d.Matrix = s.get_colorMatrix();
+        var colorMatrix: h3d.Matrix = s.colorMatrix;
         this.colorBlend(colorMatrix, c, cast(blinkPow[0], Float));
         return;
     };
@@ -1093,7 +1095,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.destroyed) {
             return;
         }
-        s.set_colorMatrix(this.colorMatrix);
+        s.colorMatrix = this.colorMatrix;
         return;
     };
     }
@@ -1123,7 +1125,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.colorize(c);
             p.scaleX = 1.75 + Math.random() * 0.5;
             p.rotation = a;
-            p.set_lifeS(0.05 + Math.random() * 0.05);
+            p.lifeS = 0.05 + Math.random() * 0.05;
         }
     }
 
@@ -1229,7 +1231,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.dy = Math.sin(a) * rand;
             p.setFadeS(0.5 + Math.random() * 0.30000000000000004, 0.0, 0.3);
             p.rotation = a;
-            p.set_lifeS(0.2 + Math.random() * 0.6000000000000001);
+            p.lifeS = 0.2 + Math.random() * 0.6000000000000001;
             var rand2: Float = 0.87 + Math.random() * 0.06000000000000005;
             p.frictY = rand2;
             p.frictX = rand2;
@@ -1250,7 +1252,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.setFadeS(0.5 + Math.random() * 0.30000000000000004, 0.0, 0.2);
             p.scaleX = 1.0 + Math.random() * 0.5;
             p.rotation = a;
-            p.set_lifeS(0.1 + Math.random() * 0.4);
+            p.lifeS = 0.1 + Math.random() * 0.4;
             var rand2: Float = 0.8 + Math.random() * 0.04999999999999993;
             p.frictY = rand2;
             p.frictX = rand2;
@@ -1259,7 +1261,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         p = this.particlePool.alloc(this.sbFxAdd, this._level.fx.makeFxTile(Assets.fx.getTile("fxGlowYellow", 0.5, 0.5), null), pt.x, pt.y, (null : AllocPos), null);
         p.colorize(16753408);
-        p.set_lifeS(0.2);
+        p.lifeS = 0.2;
         p.setFadeS(glowAlpha, 0.0, 0.8);
         p.scaleX = p.scaleY = 3.0;
     }

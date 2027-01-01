@@ -120,19 +120,19 @@ class WreckingBallHero extends en.Bullet {
                 p.destroyed = true;
             }
             var sprite: HSprite = s;
-            var rotation: Float = sprite.rotation + sdr * this.get_tmod();
+            var rotation: Float = sprite.rotation + sdr * this.tmod;
             sprite.rotation = rotation;
             var sprite2: HSprite = s;
-            var x: Float = sprite2.x + sdx * this.get_tmod();
+            var x: Float = sprite2.x + sdx * this.tmod;
             sprite2.x = x;
             var sprite3: HSprite = s;
-            var y: Float = sprite3.y + sdy * this.get_tmod();
+            var y: Float = sprite3.y + sdy * this.tmod;
             sprite3.y = y;
-            sdy += 0.4 * this.get_tmod();
-            sdx *= Math.pow(0.99, (this.get_tmod() : Float));
-            sdy *= Math.pow(0.98, (this.get_tmod() : Float));
-            sdr *= Math.pow(0.95, (this.get_tmod() : Float));
-            t -= this.get_tmod();
+            sdy += 0.4 * this.tmod;
+            sdx *= Math.pow(0.99, (this.tmod : Float));
+            sdy *= Math.pow(0.98, (this.tmod : Float));
+            sdr *= Math.pow(0.95, (this.tmod : Float));
+            t -= this.tmod;
             if (t <= 0.0) {
                 s.alpha -= 0.03;
                 if (s.alpha <= 0.0) {

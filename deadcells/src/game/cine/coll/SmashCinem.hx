@@ -30,7 +30,7 @@ class SmashCinem extends KeyframesCinematic {
     public var funnySfx: Array<hxd.res.Sound>;
 
     public function new(hasKingSkin: Bool, endCb: (Void -> Void)) {
-        this.funnySfx = [(cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick4.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick5.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick6.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick7.wav", hxd.res.Sound) : hxd.res.Sound)];
+        this.funnySfx = [(cast hxd.Res.loader.loadCache("sfx/cine/rtc_collector_kick4.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.loader.loadCache("sfx/cine/rtc_collector_kick5.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.loader.loadCache("sfx/cine/rtc_collector_kick6.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.loader.loadCache("sfx/cine/rtc_collector_kick7.wav", hxd.res.Sound) : hxd.res.Sound)];
         this.funnyTexts = [Lang.t.get("Incapable de régler un conflit pacifiquement...", null), Lang.t.get("J’espère que tout le monde est dans les crédits ici.", null), Lang.t.get("J’ai tellement crunché pour en arriver là !", null), Lang.t.get("Je n’avais jamais remarqué à quel point le carrelage était froid.", null), Lang.t.get("Oh mon dieu ! Ils ont tué le collecteur !", null), Lang.t.get("La princesse est dans un autre château.", null), Lang.t.get("Plus besoin de dentiste !", null), Lang.t.get("Git gu...", null), Lang.t.get("Si je n’étais pas là, vous seriez vous ?", null)];
         this.texts = [Lang.t.get("Vous ne pouvez me vaincre !", null), Lang.t.get("J’ai rien senti !", null), Lang.t.get("Sans la potion vous ne valez rien !", null)];
         this.painTexts = [Lang.t.get("Outch !", null), Lang.t.get("Aïe !", null), Lang.t.get("Urgh !", null)];
@@ -78,6 +78,7 @@ class SmashCinem extends KeyframesCinematic {
     }, 0.5);
     }
 
+    public var pixelScale(get, never): Float;
     public function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
@@ -90,8 +91,8 @@ class SmashCinem extends KeyframesCinematic {
         if (nt != null) {
             this.cs = new CollectorSaying(this, nt, this.speechSfxDeck, null);
             var csRoot: h2d.Layers = this.cs.root;
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
             var bounds: h2d.col.Bounds = this.cs.root.getBounds(null, null);
             csRoot.x = customStageWidth * 0.2;
             csRoot.y = customStageHeight * 0.3 - (bounds.yMax - bounds.yMin) * 0.5;
@@ -103,19 +104,19 @@ class SmashCinem extends KeyframesCinematic {
         if (this.startMask != null) {
             this.startMask.clear();
             this.startMask.beginFill(16777215, 1.0);
-            this.startMask.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int));
+            this.startMask.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width, Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height, Int));
             this.startMask.endFill();
         }
         if (this.endMask != null) {
             this.endMask.clear();
             this.endMask.beginFill(16777215, 1.0);
-            this.endMask.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int));
+            this.endMask.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width, Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height, Int));
             this.endMask.endFill();
         }
         if (this.cs != null) {
             var csRoot: h2d.Layers = this.cs.root;
-            var customStageWidth = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var customStageHeight = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var customStageWidth = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageHeight = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
             var bounds: h2d.col.Bounds = this.cs.root.getBounds(null, null);
             csRoot.x = customStageWidth * 0.2;
             csRoot.y = customStageHeight * 0.3 - (bounds.yMax - bounds.yMin) * 0.5;
@@ -123,8 +124,8 @@ class SmashCinem extends KeyframesCinematic {
         if (this.clb != null) {
             this.clb.reflow();
             var clb: ControlLabel = this.clb;
-            var x: Float = Std.int(cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int) * 0.95) - this.clb.get_outerWidth() - Std.int(this.get_pixelScale() * 5.0);
-            var y: Float = Std.int(cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int) * 0.95) - this.clb.get_outerHeight() - Std.int(this.get_pixelScale() * 5.0);
+            var x: Float = Std.int(cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width, Int) * 0.95) - this.clb.outerWidth - Std.int(this.pixelScale * 5.0);
+            var y: Float = Std.int(cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height, Int) * 0.95) - this.clb.outerHeight - Std.int(this.pixelScale * 5.0);
             clb.x = x;
             clb.y = y;
         }
@@ -156,7 +157,7 @@ class SmashCinem extends KeyframesCinematic {
         if (!flag && !this.cd.has("lock")) {
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             var fxLightningA: tool.FxTileCache.FxTile = assetsFxTile2._fxLightningA[Std.random(assetsFxTile2._fxLightningA.length)];
-            var value3: Float = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) / this.fxSbAdd.scaleX;
+            var value3: Float = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) / this.fxSbAdd.scaleX;
             if (value3 > 0.0) {
                 var n3: Int = Std.int(value3 + 0.5);
                 n = (n3 < value3 ? n3 + 1 : n3);
@@ -168,7 +169,7 @@ class SmashCinem extends KeyframesCinematic {
                     n = 0;
                 }
             }
-            var value4: Float = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) / this.fxSbAdd.scaleY;
+            var value4: Float = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) / this.fxSbAdd.scaleY;
             if (value4 > 0.0) {
                 var n5: Int = Std.int(value4 + 0.5);
                 n2 = (n5 < value4 ? n5 + 1 : n5);
@@ -188,7 +189,7 @@ class SmashCinem extends KeyframesCinematic {
         var n8: Int;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxLightningB: tool.FxTileCache.FxTile = assetsFxTile._fxLightningB[Std.random(assetsFxTile._fxLightningB.length)];
-        var value5: Float = ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) / this.fxSbAdd.scaleX;
+        var value5: Float = ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) / this.fxSbAdd.scaleX;
         if (value5 > 0.0) {
             var n9: Int = Std.int(value5 + 0.5);
             n7 = (n9 < value5 ? n9 + 1 : n9);
@@ -200,7 +201,7 @@ class SmashCinem extends KeyframesCinematic {
                 n7 = 0;
             }
         }
-        var value: Float = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) / this.fxSbAdd.scaleY;
+        var value: Float = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) / this.fxSbAdd.scaleY;
         if (value > 0.0) {
             var n11: Int = Std.int(value + 0.5);
             n8 = (n11 < value ? n11 + 1 : n11);
@@ -232,7 +233,7 @@ class SmashCinem extends KeyframesCinematic {
             } else {
                 if ((!this.cd.has("lock") ? pr.Game.ME.controller.isPressed(14) : false) && this.waitForActionFrame.length > 0) {
                     this.kfs[this.cur].pause = false;
-                    this.kfs[this.cur].set_currentFrame(cast(this.waitForActionFrame.shift(), Int) + 1);
+                    this.kfs[this.cur].currentFrame = cast(this.waitForActionFrame.shift(), Int) + 1;
                     this.delayer.cancelById("newText");
                     pr.Game.ME.curLevel.lAudio.playEvent(this.kickSfxDeck.pop(), null, null, null);
                     this.setText(null);
@@ -279,7 +280,7 @@ class SmashCinem extends KeyframesCinematic {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var fxWhiteRay: tool.FxTileCache.FxTile = assetsFxTile._fxWhiteRay[Std.random(assetsFxTile._fxWhiteRay.length)];
             var value2: Float = Math.random() * 17.0;
-            var value3: Float = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) / this.fxSbAdd.scaleX;
+            var value3: Float = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) / this.fxSbAdd.scaleX;
             if (value3 > 0.0) {
                 var n2: Int = Std.int(value3 + 0.5);
                 n = (n2 < value3 ? n2 + 1 : n2);
@@ -299,7 +300,7 @@ class SmashCinem extends KeyframesCinematic {
             p.scaleMul = 0.97 + Math.random() * 0.040000000000000036;
             p.rotation = 3.14 - 0.35 * (0.8 + Math.random() * 0.3999999999999999);
             p.colorize(4443621);
-            p.set_lifeS(0.6 + Math.random() * 0.4);
+            p.lifeS = 0.6 + Math.random() * 0.4;
         }
     }
 }
@@ -338,18 +339,18 @@ class CollectorSaying extends Pkg_ui_Process {
         this.box = UIBox.drawBoxCollector(0.0, 0.0, this.padding, this.padding, this.bgColor);
         this.root.addChildAt(this.box, 0);
         var color: Int = cast(Text.COLORS.get("CO"), Int);
-        this.tf.set_textColor(color);
+        this.tf.textColor = color;
         this.text = str;
         var tf3: Text = this.tf;
         var uMaxWid: Float = this.uMaxWid;
-        tf3.maxWidthWanted = Std.int(this.get_pixelScale() * uMaxWid);
+        tf3.maxWidthWanted = Std.int(this.pixelScale * uMaxWid);
         tf3.onResize();
-        this.tf.set_text(this.text);
+        this.tf.text = this.text;
         var tf4: Text = this.tf;
-        this.tWid = Std.int(tf4.get_textWidth() * tf4.scaleX);
+        this.tWid = Std.int(tf4.textWidth * tf4.scaleX);
         var tf2: Text = this.tf;
-        this.tHei = Std.int(tf2.get_textHeight() * tf2.scaleY);
-        this.tf.set_text("");
+        this.tHei = Std.int(tf2.textHeight * tf2.scaleY);
+        this.tf.text = "";
         this.tags = ([] : Array<SayingTag>);
         var stringBuf: StringBuf = new StringBuf();
         var stringBuf2: StringBuf = new StringBuf();
@@ -383,27 +384,27 @@ class CollectorSaying extends Pkg_ui_Process {
         this.ox = (2 + Std.random(7)) * (Std.random(2) * 2 - 1);
         this.oy = -Std.random(9);
         this.onResize();
-        this.tf.set_text("");
+        this.tf.text = "";
     }
 
     public override function onResize(): Void {
         super.onResize();
         var tf2: Text = this.tf;
         var uMaxWid: Float = this.uMaxWid;
-        tf2.maxWidthWanted = Std.int(this.get_pixelScale() * uMaxWid);
+        tf2.maxWidthWanted = Std.int(this.pixelScale * uMaxWid);
         tf2.onResize();
         this.tf.onResize();
-        this.tf.set_text(this.text);
+        this.tf.text = this.text;
         var tf5: Text = this.tf;
-        this.tWid = Std.int(tf5.get_textWidth() * tf5.scaleX);
+        this.tWid = Std.int(tf5.textWidth * tf5.scaleX);
         var tf3: Text = this.tf;
-        this.tHei = Std.int(tf3.get_textHeight() * tf3.scaleY);
+        this.tHei = Std.int(tf3.textHeight * tf3.scaleY);
         this.box.onResize(this.tWid, this.tHei);
         var tf4: Text = this.tf;
         var box3: UIBox = this.box;
-        var x: Float = Std.int(box3.wid + Std.int(box3.padH * box3.get_pixelScale()) * 2 - this.tWid) * 0.5;
+        var x: Float = Std.int(box3.wid + Std.int(box3.padH * box3.pixelScale) * 2 - this.tWid) * 0.5;
         var box2: UIBox = this.box;
-        var y: Float = Std.int(box2.hei + Std.int(box2.padV * box2.get_pixelScale()) * 2 - this.tHei) * 0.5;
+        var y: Float = Std.int(box2.hei + Std.int(box2.padV * box2.pixelScale) * 2 - this.tHei) * 0.5;
         tf4.x = x;
         tf4.y = y;
     }
@@ -485,7 +486,7 @@ class CollectorSaying extends Pkg_ui_Process {
                                 }
                             }
                         }
-                        this.tf.set_text(t);
+                        this.tf.text = t;
                         var c: Null<Int> = this.chars[Std.int(this.charId)];
                         if (c == 33 || c == 65281) {
                             this.shake = 0.5;

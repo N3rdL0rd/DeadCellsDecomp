@@ -80,7 +80,7 @@ class ModManager {
                 modItems.push(mod);
             }
             var query: Query = Query.details(modItems);
-            query.set_returnKeyValueTags(true);
+            query.returnKeyValueTags = true;
             query.send((b) -> {
                 if (b && this.modStates != null) {
                     for (i in 0...query.resultsReturned) {
@@ -117,7 +117,7 @@ class ModManager {
                 modState.activated = false;
             }
         }
-        tool.mod.script.ScriptManager.get_instance().reset();
+        tool.mod.script.ScriptManager.instance.reset();
         this.reloadAssets();
         this.workshopTest = _workshopTest;
         return deactivated;
@@ -186,7 +186,7 @@ class ModManager {
                 modState.item.download(true);
             }
             this.loadModPak(inf.path + "/res.pak");
-            tool.mod.script.ScriptManager.get_instance().loadScripts(modState.pakPath.substr(0, modState.pakPath.lastIndexOf("/res.pak", null)) + "/Scripts/");
+            tool.mod.script.ScriptManager.instance.loadScripts(modState.pakPath.substr(0, modState.pakPath.lastIndexOf("/res.pak", null)) + "/Scripts/");
             modState.activated = true;
             return;
         }

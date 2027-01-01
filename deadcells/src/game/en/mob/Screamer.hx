@@ -75,23 +75,23 @@ class Screamer extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/hammer.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.hammer_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.sprScaleX = this.sprScaleY = 0.7;
         super.colorize(16711680, null);
         en.mob.CastleFly.preloadGfx();
@@ -105,7 +105,7 @@ class Screamer extends en.Mob {
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
         if (this.pointer != null) {
             this.pointer.destroyed = true;
         }
@@ -120,7 +120,7 @@ class Screamer extends en.Mob {
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.addSurroundingCircle(inf.radius);
             atk.dynOnChargeStart = function(): Void {
-                this.spr.get_anim().play("atkLoad", null, null).loop(null);
+                this.spr.anim.play("atkLoad", null, null).loop(null);
                 atk.playChargeSfx(null, null);
                 left = right = this.cx;
                 for (i in 0...Std.int(inf.radius)) {
@@ -144,7 +144,7 @@ class Screamer extends en.Mob {
                 }
             };
             atk.dynOnAttackAnim = function(): Void {
-                this.spr.get_anim().play("atk", null, null);
+                this.spr.anim.play("atk", null, null);
                 atk.playReleaseSfx(null, null);
             };
             atk.dynOnExecute = (r) -> {
@@ -211,12 +211,12 @@ class Screamer extends en.Mob {
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.addFrontCircle(inf.radius, false, null);
             atk.dynOnChargeStart = () -> {
-            this.spr.get_anim().play("atkLoadA", null, null).loop(null);
+            this.spr.anim.play("atkLoadA", null, null).loop(null);
             atk.playChargeSfx(null, null);
             return;
         };
             atk.dynOnAttackAnim = () -> {
-            this.spr.get_anim().play("atkA", null, null);
+            this.spr.anim.play("atkA", null, null);
             atk.playReleaseSfx(null, null);
             return;
         };
@@ -249,13 +249,13 @@ class Screamer extends en.Mob {
             this.initLife(this.maxLife * lifeRatio, this.maxLife);
             this.lockAiS(2.0);
             this.cd.setS("isScreaming", 2.0, false);
-            this._level.fx.behemothScream(this.get_headX(), this.get_headY(), this.dir);
+            this._level.fx.behemothScream(this.headX, this.headY, this.dir);
             this._level.viewport.shakeS(0.0, 1.0, 3.0);
             this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_behemoth_shout, this, null, null, null);
             this._level.fx.flashMask(16777215);
             var n7: Int = 0;
             for (n in this._level.getEntities(en.Mob)) {
-                if (n.life > 0 && !n.destroyed && n.get_pf() == this.get_pf()) {
+                if (n.life > 0 && !n.destroyed && n.pf == this.pf) {
                     n7++;
                 }
             }
@@ -353,7 +353,7 @@ class Screamer extends en.Mob {
                 } else {
                     inRange = false;
                 }
-                if (inRange && this.aTarget.get_pf() == super.get_pf()) {
+                if (inRange && this.aTarget.pf == super.get_pf()) {
                     this.tpCounter = 3;
                     this.visitedPoint = ([] : Array<VisitedArea>);
                 } else {
@@ -465,7 +465,7 @@ class Screamer extends en.Mob {
                 var levelMap7: LevelMap = s.getLevelMap();
                 var all: tool.DecisionHelper.DecisionElement<Dynamic>;
                 all = h.all[i5];
-                all.score += (levelMap7.platformGrid[item5.x + item5.y * levelMap7.wid] != s.aTarget.get_pf() ? 10.0 : 0.0);
+                all.score += (levelMap7.platformGrid[item5.x + item5.y * levelMap7.wid] != s.aTarget.pf ? 10.0 : 0.0);
             }
         }
         for (vp in this.visitedPoint) {

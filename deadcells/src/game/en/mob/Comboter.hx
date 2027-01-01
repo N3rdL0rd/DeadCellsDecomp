@@ -32,13 +32,13 @@ class Comboter extends en.Mob {
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, function(): Bool {
         if (this.cd != null && this.cd.has("tempDeath")) {
             return true;
         }
         return this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15;
     });
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -79,7 +79,7 @@ class Comboter extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -117,7 +117,7 @@ class Comboter extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -162,11 +162,11 @@ class Comboter extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().onEnterFrame = function(f: Int) {
-        var anim: AnimManager = this.spr.get_anim();
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.onEnterFrame = function(f: Int) {
+        var anim: AnimManager = this.spr.anim;
         if (!anim.destroyed && anim.stack.length > 0) {
             if (anim.stack[0].group == "atk") {
                 if (f == 5) {
@@ -186,7 +186,7 @@ class Comboter extends en.Mob {
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function initSkills(): Void {
@@ -195,11 +195,11 @@ class Comboter extends en.Mob {
         var slash0: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         slash0.addFrontCircle(inf.radius, null, null);
         slash0.dynOnChargeStart = () -> {
-            this.spr.get_anim().play("atkLoad", null, null).loop(null);
+            this.spr.anim.play("atkLoad", null, null).loop(null);
             slash0.playChargeSfx(null, null);
             return;
         };
-        slash0.dynOnAttackAnim = function(): Void { this.spr.get_anim().playCustomSequence("atk", 6, 12, null).stopOnLastFrame(); };
+        slash0.dynOnAttackAnim = function(): Void { this.spr.anim.playCustomSequence("atk", 6, 12, null).stopOnLastFrame(); };
         slash0.dynOnChargeComplete = () -> {
             var value: Float;
             var cellX: Float;
@@ -211,14 +211,14 @@ class Comboter extends en.Mob {
             if (life > 0 && !this.destroyed) {
                 var signDx: Int = (dx > 0.0 ? 1 : -1);
                 var value5: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
-                if (this.get_pf() == null) {
+                if (this.pf == null) {
                     value = 0.0;
                 } else {
                     cellX = this.cx + this.xr;
                     if (signDx == -1) {
-                        left = this.get_pf().left;
+                        left = this.pf.left;
                     } else {
-                        pf = this.get_pf();
+                        pf = this.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     diff = cellX - left;
@@ -266,7 +266,7 @@ class Comboter extends en.Mob {
             }
         };
         slash1.dynOnChargeStart = function(): Void { slash1.playChargeSfx(null, null); };
-        slash1.dynOnAttackAnim = function(): Void { this.spr.get_anim().playCustomSequence("atk", 0, 6, null).stopOnLastFrame(); };
+        slash1.dynOnAttackAnim = function(): Void { this.spr.anim.playCustomSequence("atk", 0, 6, null).stopOnLastFrame(); };
         slash1.dynOnChargeComplete = () -> {
             var value: Float;
             var cellX: Float;
@@ -278,14 +278,14 @@ class Comboter extends en.Mob {
             if (life > 0 && !this.destroyed) {
                 var signDx: Int = (dx > 0.0 ? 1 : -1);
                 var value5: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
-                if (this.get_pf() == null) {
+                if (this.pf == null) {
                     value = 0.0;
                 } else {
                     cellX = this.cx + this.xr;
                     if (signDx == -1) {
-                        left = this.get_pf().left;
+                        left = this.pf.left;
                     } else {
-                        pf = this.get_pf();
+                        pf = this.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     diff = cellX - left;
@@ -333,12 +333,12 @@ class Comboter extends en.Mob {
             }
         };
         slash2.dynOnChargeStart = () -> {
-            this.spr.get_anim().stopWithoutStateAnims("atk", 6);
+            this.spr.anim.stopWithoutStateAnims("atk", 6);
             slash2.playChargeSfx(null, null);
             this._level.fx.chargeStarFree(this.getFootX() - this.dir * 24 * 0.6, this.getFootY() - 72.0, inf2.charge, 10862801);
             return;
         };
-        slash2.dynOnAttackAnim = function(): Void { this.spr.get_anim().playCustomSequence("atk", 6, 12, null).stopOnLastFrame(); };
+        slash2.dynOnAttackAnim = function(): Void { this.spr.anim.playCustomSequence("atk", 6, 12, null).stopOnLastFrame(); };
         var shockWaveHit: ((Float, Float) -> Void) = (inf, y) -> {
             this._level.fx.groundExplosion(inf, y, 13117457, cast 0);
             var e: tool.Team.TeamIterator;
@@ -382,14 +382,14 @@ class Comboter extends en.Mob {
                 var signDx: Int = (dx > 0.0 ? 1 : -1);
                 var value7: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
                 var value8: Float;
-                if (this.get_pf() == null) {
+                if (this.pf == null) {
                     value8 = 0.0;
                 } else {
                     cellX = this.cx + this.xr;
                     if (signDx == -1) {
-                        downcast = this.get_pf().left;
+                        downcast = this.pf.left;
                     } else {
-                        pf = this.get_pf();
+                        pf = this.pf;
                         downcast = pf.left + pf.wid - 1 + 1;
                     }
                     value8 = {var rpTmp: Float = ((cellX - downcast) : Float); rpTmp < 0.0 ? -rpTmp : rpTmp;};
@@ -445,7 +445,7 @@ class Comboter extends en.Mob {
         atk.addFrontRect(cast(maxDist, Float) - 8.0, 2.0, cast 8, null, null);
         var target:tool.CPoint=null;
         atk.dynOnChargeStart = () -> {
-            var dh: tool.DecisionHelper<tool.CPoint> = new tool.DecisionHelper<tool.CPoint>((cast this.aTarget.get_pf().getPoints() : Array<tool.CPoint>));
+            var dh: tool.DecisionHelper<tool.CPoint> = new tool.DecisionHelper<tool.CPoint>((cast this.aTarget.pf.getPoints() : Array<tool.CPoint>));
             for (levelMap in 0...dh.elementsCount) {
                 var value14: Bool;
                 if (!dh.all[levelMap].out) {
@@ -519,7 +519,7 @@ class Comboter extends en.Mob {
         };
         atk.canUseOn = function(e: Entity): Bool {
             var distSq: Float;
-            if (e.get_pf() != null) {
+            if (e.pf != null) {
                 if (e == null) {
                     distSq = 99999.0;
                 } else {
@@ -539,7 +539,7 @@ class Comboter extends en.Mob {
             if (!atk.canUse() || this.aTarget == null || target == null) return;
             atk.playReleaseSfx(null, null);
             this._level.fx.entityHorizontalTeleport(this, (this.cx+this.xr)*24.0, (this.cy+this.yr)*24.0-this.hei*0.5, (target.cx+0.5)*24.0, (target.cy+1)*24-this.hei*0.5, 3250126);
-            this.get_mvWalk().hJump(target.cx - this.cx, 0.0, 3.0, true);
+            this.mvWalk.hJump(target.cx - this.cx, 0.0, 3.0, true);
             this.lockAiS(0.5);
             if (this.delayedVolte != null) {
                 this.onDelayedVolteCancel();
@@ -578,7 +578,7 @@ class Comboter extends en.Mob {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spd: Float = (this.aTarget != null ? 1.8 : 1.0);
-        this.spr.get_anim().setStateAnimSpeed("walk", spd);
+        this.spr.anim.setStateAnimSpeed("walk", spd);
     }
 
     public override function behaviourAi(): Void {
@@ -593,7 +593,7 @@ class Comboter extends en.Mob {
             flag = false;
         }
         var inRange: Bool;
-        if (flag && super.get_pf() == this.aTarget.get_pf()) {
+        if (flag && super.get_pf() == this.aTarget.pf) {
             var aTarget3: Entity = this.aTarget;
             var dist: Float;
             if (aTarget3 == null) {
@@ -625,7 +625,7 @@ class Comboter extends en.Mob {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (!super.aiLocked() && !super.hasSkillCharging() && (this.spr.groupName == "atk" || this.spr.groupName == "hit" || this.spr.groupName == "atkLoad")) {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         }
     }
 

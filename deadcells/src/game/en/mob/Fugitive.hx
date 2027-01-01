@@ -360,8 +360,8 @@ class Fugitive extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/Fugitive.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Fugitive0_n));
-        this.spr.get_anim().registerStateAnim("hide", 15, null, () -> !this.hasGravity);
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("hide", 15, null, () -> !this.hasGravity);
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
             var grounded: Bool = this.isOnGround();
             var flag: Bool;
             if (!grounded) {
@@ -371,26 +371,26 @@ class Fugitive extends en.Mob {
             }
             return !flag;
         });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
             if (this.isOnGround()) {
                 return this.cd.has("land");
             }
             return false;
         });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("chargeLoad", "charge", "chargeLoadCharge", 1.5, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("hide", "fall", "hideFall", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "loadAtk", "idleLoadAtk", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("chargeLoad", "charge", "chargeLoadCharge", 1.5, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("hide", "fall", "hideFall", null, null, null);
+        this.spr.anim.registerTransition("idle", "loadAtk", "idleLoadAtk", null, null, null);
         this.sprScaleX = this.sprScaleY = 1.0 + Math.random() * 0.10000000000000009;
         var hSprite: HSprite = Assets.fxEnemy.h_get("fxFugitiveCharge", 0, 0.5, 0.5);
         this.chargeFx = hSprite;
         this.chargeFx.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(this.chargeFx, Const.DP_ROOM_MAIN_FX);
-        this.chargeFx.set_visible(false);
+        this.chargeFx.visible = false;
         var chargeFx: HSprite = this.chargeFx;
         var scaleX: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
         chargeFx.scaleX = scaleX;
@@ -408,28 +408,28 @@ class Fugitive extends en.Mob {
         atk.addFrontRect(inf.radius, 3.0, null, null, null);
         atk.canUse = () -> !this.charged;
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+        this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         this.lookAt(this.aTarget);
         this.charged = true;
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnChargeComplete = function(): Void {
-                if (this.get_pf() == null) {
+                if (this.pf == null) {
                     return;
                 }
                 var fn: ((Int, Int) -> Int) = (this.dir > 0 ? MLib.min : MLib.max);
                 var n: Int = Std.int(this.cx + cast(inf.props.distance, Float) * this.dir);
-                var pf: Platform = this.get_pf();
+                var pf: Platform = this.pf;
                 this.destX = fn(n, (this.dir == -1 ? pf.left : pf.left + pf.wid - 1));
                 this.cd.setF("charging", 99999.0 * this.cd.baseFps, false);
-                this.spr.get_anim().play(inf.execAnim, null, null).loop(null).setSpeed(cast(inf.execAnimSpd, Float));
+                this.spr.anim.play(inf.execAnim, null, null).loop(null).setSpeed(cast(inf.execAnimSpd, Float));
                 atk.playReleaseSfx(null, () -> this.cd.has("charging"));
                 this.delayer.addS(null, function() {
                 this.move.goto(this.destX, this.cy);
-                this.chargeFx.set_visible(true);
-                this.chargeFx.get_anim().play("fxFugitiveCharge", null, null).loop(null);
-                var anim: AnimManager = this.chargeFx.get_anim();
+                this.chargeFx.visible = true;
+                this.chargeFx.anim.play("fxFugitiveCharge", null, null).loop(null);
+                var anim: AnimManager = this.chargeFx.anim;
                 if (!anim.destroyed && anim.stack.length > 0) {
                     anim.stack[anim.stack.length - 1].speed = 0.5;
                 }
@@ -442,13 +442,13 @@ class Fugitive extends en.Mob {
         atk2.addFrontRect(inf2.radius, 1.0, null, null, null);
         atk2.canUse = () -> !this.cd.has("charging");
         atk2.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
+        this.spr.anim.play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
         atk2.playChargeSfx(null, null);
         this.lookAt(this.aTarget);
         return;
     };
         atk2.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
+        this.spr.anim.play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
         atk2.playReleaseSfx(null, null);
         this._level.fx.playEnmAnim("fxFugitiveAtk/fxFugitiveAtk", this.getFootX(), this.getFootY(), this.dir, cast 1, atk2.getCastSpeed(), null);
         return;
@@ -459,7 +459,7 @@ class Fugitive extends en.Mob {
     }
 
     public function onChargeEnd(): Void {
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         this.cd.unset("charging");
         this.delayer.cancelEverything();
         if (this.chargeFx != null) {
@@ -704,7 +704,7 @@ class Fugitive extends en.Mob {
         var scaleX: Float;
         if (!this.cd.has("charging")) {
             scaleX = (this.aTarget != null ? 1.8 : 1.0);
-            this.spr.get_anim().setStateAnimSpeed("walk", scaleX);
+            this.spr.anim.setStateAnimSpeed("walk", scaleX);
             if (this.chargeFx != null && this.chargeFx.visible) {
                 var chargeFx2: HSprite = this.chargeFx;
                 if (chargeFx2 != null && chargeFx2.parent != null) {

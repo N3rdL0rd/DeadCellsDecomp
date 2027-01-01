@@ -44,7 +44,7 @@ class Spawner extends en.Mob {
         super.initGfx();
         super.initSprite(Assets.gameElements, "spawnerCenter", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         super.disableBar();
-        this.spr.get_anim().registerStateAnim("spawnerCenter", 0, null, null);
+        this.spr.anim.registerStateAnim("spawnerCenter", 0, null, null);
         this.spr.blendMode = h2d.BlendMode.Alpha;
         var hSprite: HSprite = Assets.gameElements.h_get("meatPile", __dcNs, __dcNp);
         this.meat = hSprite;
@@ -122,7 +122,7 @@ class Spawner extends en.Mob {
 
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
-        this.bar.set_visible(!this.isOutOfGame);
+        this.bar.visible = !this.isOutOfGame;
     }
 
     public override function postUpdate(): Void {

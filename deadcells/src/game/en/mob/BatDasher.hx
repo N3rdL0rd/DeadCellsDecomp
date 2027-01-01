@@ -37,8 +37,8 @@ class BatDasher extends en.mob.Bat {
         super.initGfx();
         super.initSprite(Assets.gameElements, this.getAnimName(), 0.5, 0.5, Const.DP_FOREGROUND, true, null, null);
         super.setGlowColor(16744448, 16711680, null, null);
-        this.spr.get_anim().registerStateAnim(this.getAnimName() + "Sleep", 1, null, () -> !this.awake);
-        this.spr.get_anim().registerStateAnim(this.getAnimName(), 0, 0.5, null);
+        this.spr.anim.registerStateAnim(this.getAnimName() + "Sleep", 1, null, () -> !this.awake);
+        this.spr.anim.registerStateAnim(this.getAnimName(), 0, 0.5, null);
         super.set_easeSpritePos(true);
     }
 
@@ -334,7 +334,7 @@ class BatDasher extends en.mob.Bat {
                     tooFar = false;
                 }
                 if (tooFar) {
-                    this.move.gotoPixel(this.aTarget.get_headX(), this.aTarget.get_headY() - 60.0);
+                    this.move.gotoPixel(this.aTarget.headX, this.aTarget.headY - 60.0);
                 } else {
                     var cd3: tool.Cooldown = this.cd;
                     cd3.unset("switching");

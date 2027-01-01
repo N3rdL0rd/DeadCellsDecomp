@@ -53,7 +53,7 @@ class BouncingStoneBullet extends en.Bullet {
         this.dir = dir;
         this.hitFrequency = cast(this.itemInf.props.tick, Float);
         this.collisionMode = CollisionMode.All;
-        super.initOrigin(from.get_shootX(), from.get_shootY());
+        super.initOrigin(from.shootX, from.shootY);
         this.isAlwaysUpdated = true;
         this.tailDuration = 4.0;
         this.bulletRotation = Math.PI / 2.0;

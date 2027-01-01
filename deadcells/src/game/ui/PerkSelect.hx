@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;
@@ -74,19 +75,19 @@ class PerkSelect extends Process {
         this.controller = Boot.ME.controller.createAccess("perkSelect", true);
         this.fbMain = FlowBox.createBoxValidationWithBiomeParam(null, cast 8, cast 10);
         this.root.addChildAt(this.fbMain, 0);
-        this.fbMain.set_isVertical(true);
-        this.fbMain.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.fbMain.isVertical = true;
+        this.fbMain.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.title = Assets.makeMedievalText(Lang.t._("Title"), null, this.fbMain, null);
         var maxPerksHere: Int = this.getMaxPerksHere();
         maxPerksHere -= this.hero.inventory.countItemGroup(12);
         if (maxPerksHere == 0) {
-            this.title.set_text(Lang.t.get("NOMBRE MAXIMUM DE MUTATIONS ATTEINT", null));
+            this.title.text = Lang.t.get("NOMBRE MAXIMUM DE MUTATIONS ATTEINT", null);
         } else {
-            this.title.set_text(this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) > 1
+            this.title.text = this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) > 1
             ? Lang.t.get("CHOISISSEZ ::n:: MUTATIONS", { _n: this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) })
-            : Lang.t.get("CHOISISSEZ 1 MUTATION", null));
+            : Lang.t.get("CHOISISSEZ 1 MUTATION", null);
         }
-        this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.title.textAlign = h2d.Text.Align.MultilineCenter;
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fbMain);
         this.line = hSprite;
         this.line.alpha = 0.2;
@@ -96,13 +97,13 @@ class PerkSelect extends Process {
         cast { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }];
         super.createControlLabel(controls);
         this.fCount = new h2d.Flow(null);
-        this.fCount.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
+        this.fCount.horizontalAlign = h2d.Flow.FlowAlign.Right;
         this.root.addChildAt(this.fCount, 1);
         this.count = new Count(Assets.ui.getTile("iconGold"), this.fCount);
         this.count.setValue(pr.Game.ME.data.money, false);
         var count: Count = this.count;
         var color: Int = cast(Text.COLORS.get("GO"), Int);
-        count.text.set_textColor(color);
+        count.text.textColor = color;
         this.perkMask = new h2d.Mask(0, 0, this.fbMain);
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
         this.perkMask.addChild(this.boxScroller);
@@ -146,21 +147,21 @@ class PerkSelect extends Process {
             if (flag) {
                 return;
             }
-            if (e.wheelDelta > 0.0 && view.perkFlow.y > -view.perkFlow.get_outerHeight() + view.perkMask.height || e.wheelDelta < 1.0 && view.perkFlow.y < 0.0) {
+            if (e.wheelDelta > 0.0 && view.perkFlow.y > -view.perkFlow.outerHeight + view.perkMask.height || e.wheelDelta < 1.0 && view.perkFlow.y < 0.0) {
                 var slider = view.sliderScroller;
                 var top = view.boxScroller.y;
                 var box = view.boxScroller;
-                var extent: Float = box.hei + Std.int(box.padV * box.get_pixelScale()) * 2;
-                var position = top + extent * -(view.perkFlow.y / (view.perkFlow.get_outerHeight() - view.perkMask.height));
+                var extent: Float = box.hei + Std.int(box.padV * box.pixelScale) * 2;
+                var position = top + extent * -(view.perkFlow.y / (view.perkFlow.outerHeight - view.perkMask.height));
                 slider.y = position;
                 if (e.wheelDelta > 0.0) {
                     var f = view.perkFlow;
-                    var step = view.get_pixelScale() * 20.0;
+                    var step = view.pixelScale * 20.0;
                     var nextY = f.y - Std.int(step);
                     f.y = nextY;
                 } else if (e.wheelDelta < 1.0) {
                     var f = view.perkFlow;
-                    var step = view.get_pixelScale() * 20.0;
+                    var step = view.pixelScale * 20.0;
                     var nextY = f.y + Std.int(step);
                     f.y = nextY;
                 }
@@ -168,23 +169,23 @@ class PerkSelect extends Process {
                     var f = view.perkFlow;
                     f.y = 0.0;
                 }
-                if (view.perkFlow.y < -view.perkFlow.get_outerHeight() + view.perkMask.height) {
+                if (view.perkFlow.y < -view.perkFlow.outerHeight + view.perkMask.height) {
                     var f = view.perkFlow;
-                    var clampY: Float = -view.perkFlow.get_outerHeight() + view.perkMask.height;
+                    var clampY: Float = -view.perkFlow.outerHeight + view.perkMask.height;
                     f.y = clampY;
                 }
                 var manager = view.tw;
                 var from = view.boxScroller.y;
                 var bounds = view.boxScroller;
                 var base = bounds.hei;
-                var padding = bounds.padV * bounds.get_pixelScale();
-                manager.createMs(view.sliderScroller.y, from + (base + Std.int(padding) * 2) * -(view.perkFlow.y / (view.perkFlow.get_outerHeight() - view.perkMask.height)), 200.0);
+                var padding = bounds.padV * bounds.pixelScale;
+                manager.createMs(view.sliderScroller.y, from + (base + Std.int(padding) * 2) * -(view.perkFlow.y / (view.perkFlow.outerHeight - view.perkMask.height)), 200.0);
             }
         };
         this.perkFlow = new h2d.Flow(this.perkMask);
-        this.perkFlow.set_isVertical(true);
+        this.perkFlow.isVertical = true;
         this.selection = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, this.perkFlow);
-        this.perkFlow.getProperties(this.selection).set_isAbsolute(true);
+        this.perkFlow.getProperties(this.selection).isAbsolute = true;
         var items: Array<Data.Item> = ([] : Array<Data.Item>);
         for (item in Data.item.all.castArray()) {
             if (item.group == Data.Item_group.Perk && view.isVisible(item.id.toString()) && item.droppable) {
@@ -263,14 +264,14 @@ class PerkSelect extends Process {
             }
         }
         this.perkFlow.onBeforeReflow = () -> {
-            view.perkFlow.set_verticalSpacing(Std.int(view.get_pixelScale() * 2.0));
+            view.perkFlow.verticalSpacing = Std.int(view.pixelScale * 2.0);
             var i: Int = 0;
             while (i < texts.length) {
                 var t: Text = texts[i];
                 i++;
                 t.onResize();
                 var view2: PerkSelect = view;
-                var pixelScale2: Float = view2.get_pixelScale();
+                var pixelScale2: Float = view2.pixelScale;
                 var paddingLeft: Int = Std.int(pixelScale2 * 5.0);
                 var view3: PerkSelect = view;
                 view3.perkFlow.getProperties(t).paddingLeft = paddingLeft;
@@ -282,20 +283,20 @@ class PerkSelect extends Process {
                 var view4: PerkSelect = view;
                 var perkMaskWidth: Int = view4.perkMask.width;
                 var view5: PerkSelect = view;
-                var pixelScale4: Float = view5.get_pixelScale();
+                var pixelScale4: Float = view5.pixelScale;
                 var scaleX: Float = perkMaskWidth - Std.int(pixelScale4 * 6.0);
                 l.scaleX = scaleX;
                 var pivot2: PerkSelect = view;
-                var pixelScale6: Float = pivot2.get_pixelScale();
+                var pixelScale6: Float = pivot2.pixelScale;
                 l.scaleY = pixelScale6;
                 var view6: PerkSelect = view;
-                var pixelScale8: Float = view6.get_pixelScale();
+                var pixelScale8: Float = view6.pixelScale;
                 var paddingLeft2: Int = Std.int(pixelScale8 * 3.0);
                 var view7: PerkSelect = view;
                 var properties: h2d.Flow.FlowProperties = view7.perkFlow.getProperties(l);
                 properties.paddingLeft = paddingLeft2;
                 var view8: PerkSelect = view;
-                var pixelScale10: Float = view8.get_pixelScale();
+                var pixelScale10: Float = view8.pixelScale;
                 var paddingTop: Int = Std.int(pixelScale10 * 3.0);
                 view.perkFlow.getProperties(l).paddingBottom = view.perkFlow.getProperties(l).paddingTop = paddingTop;
             }
@@ -318,10 +319,10 @@ class PerkSelect extends Process {
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         this.onResize();
         var fbMain3: FlowBox = this.fbMain;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         fbMain3.y -= customStageHeight;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
-        this.tw.createMs(view.fbMain.y, this.fbMain.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(view.fbMain.y, this.fbMain.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function() {
             var fn4: (Void -> Float);
             var fn5: ((Float) -> Void);
             view.tw.createMs(view.fCount.alpha, 1.0, 100.0);
@@ -655,10 +656,10 @@ class PerkSelect extends Process {
         var onlyName144: String;
         var rtSuffix145: String;
         var fbPerk: FlowBox = FlowBox.createBoxMain(this.perkFlow, (ii != null ? 5 : 10), 5, 0);
-        fbPerk.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        fbPerk.verticalAlign = h2d.Flow.FlowAlign.Middle;
         fbPerk.box.alpha = 0.2;
-        fbPerk.set_enableInteractive(true);
-        fbPerk.interactive.set_cursor(hxd.Cursor.Button);
+        fbPerk.enableInteractive = true;
+        fbPerk.interactive.cursor = hxd.Cursor.Button;
         fbPerk.interactive.propagateEvents = true;
         var perk: PerkEntry = { fb: fbPerk, ii: ii, canBeSelected: null };
         this.perks.push(perk);
@@ -2570,11 +2571,11 @@ class PerkSelect extends Process {
                     }
                 }
             }
-            tName.set_text(untranslated);
+            tName.text = untranslated;
             var tDesc: Text = Assets.makeText(ii.getGameplayDesc(null), null, true, fbPerk);
             var subIcon: HSprite = Assets.ui.h_get("unlocked");
             fbPerk.addChild(subIcon);
-            fbPerk.getProperties(subIcon).set_isAbsolute(true);
+            fbPerk.getProperties(subIcon).isAbsolute = true;
             fbPerk.onBeforeReflow = () -> {
         var str2: String;
         var pivot2: SpritePivot;
@@ -2588,18 +2589,18 @@ class PerkSelect extends Process {
         var scaleX: Float;
         var onlyName16: Icon;
         var rtSuffix17: Icon;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         subIcon.scaleX = pixelScale;
         subIcon.scaleY = pixelScale;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         icon.scaleX = pixelScale2;
         icon.scaleY = pixelScale2;
         tName.onResize();
-        var n: Int = Std.int(this.get_pixelScale() * 3.0);
-        fbPerk.set_horizontalSpacing(n);
+        var n: Int = Std.int(this.pixelScale * 3.0);
+        fbPerk.horizontalSpacing = n;
         var diff: Int = Std.int(this.perkMask.width - this.perkFlow.x);
-        var maxWidth: Null<Int> = fbPerk.set_maxWidth(diff);
-        fbPerk.set_minWidth(maxWidth);
+        var maxWidth: Null<Int> = fbPerk.maxWidth = diff;
+        fbPerk.minWidth = maxWidth;
         var minWidth: Int = Std.int(0.3 * cast(fbPerk.minWidth, Int));
         fbPerk.getProperties(tName).minWidth = minWidth;
         var maxWidthWanted: Int = Std.int(0.62 * cast(fbPerk.minWidth, Int));
@@ -2694,7 +2695,7 @@ class PerkSelect extends Process {
                                     subIcon.setEmptyTexture();
                                 }
                             }
-            subIcon.set_visible(true);
+            subIcon.visible = true;
             icon.alpha = tName.alpha = tDesc.alpha = 0.5;
         } else {
             var kindId: String = ii.getKindId();
@@ -2745,14 +2746,14 @@ class PerkSelect extends Process {
                                             subIcon.setEmptyTexture();
                                         }
                                     }
-                scaleX = this.get_pixelScale() * 0.75;
+                scaleX = this.pixelScale * 0.75;
                 subIcon.scaleX = scaleX;
                 subIcon.scaleY = scaleX;
-                subIcon.set_visible(true);
+                subIcon.visible = true;
                 icon.alpha = tName.alpha = tDesc.alpha = 0.5;
             } else {
                 icon.alpha = tName.alpha = tDesc.alpha = 1.0;
-                subIcon.set_visible(false);
+                subIcon.visible = false;
             }
         }
         return;
@@ -2812,7 +2813,7 @@ class PerkSelect extends Process {
             this.refreshResetLabel();
             fbPerk.onBeforeReflow = function() {
         this.reset.onResize();
-        this.reset.set_textColor((this.hero.inventory.countItemGroup(12) <= 0 || this.hero._level.game.data.money < this.getResetCost() || !this.isRemainingPerksCanBeRerolled() ? 10066329 : 16777215));
+        this.reset.textColor = (this.hero.inventory.countItemGroup(12) <= 0 || this.hero._level.game.data.money < this.getResetCost() || !this.isRemainingPerksCanBeRerolled() ? 10066329 : 16777215);
     };
             perk.canBeSelected = () -> this.hero.inventory.countItemGroup(12) > 0 && this.hero._level.game.data.money >= this.getResetCost();
         }
@@ -2836,11 +2837,11 @@ class PerkSelect extends Process {
 
     public function refreshResetLabel(): Void {
         if (pr.Game.ME.isTraining() || (pr.Game.ME.isBossRush() && pr.Game.ME.bossRush.shouldPerkResetBeFree())) {
-            this.reset.set_text(Lang.t._("Reset mutations || Mutation reset"));
+            this.reset.text = Lang.t._("Reset mutations || Mutation reset");
         } else {
-            this.reset.set_text(pr.Game.ME.data.money < this.getResetCost()
+            this.reset.text = pr.Game.ME.data.money < this.getResetCost()
                 ? Lang.t._("Reset mutations ({::gold::@LO}{iconCoin@img})",{ gold: this.getResetCost() })
-                : Lang.t._("Reset mutations ({::gold::@GO}{iconCoin@img})",{ gold: this.getResetCost() }));
+                : Lang.t._("Reset mutations ({::gold::@GO}{iconCoin@img})",{ gold: this.getResetCost() });
         }
     }
 
@@ -2860,41 +2861,41 @@ class PerkSelect extends Process {
         var tile: h2d.Tile = (this.perks[this.curPerkId].canBeSelected() ? Assets.ui.getTile("boxSelect") : Assets.ui.getTile("boxSelectRed"));
         this.selection.tile = tile;
         var selection3: h2d.ScaleGrid = this.selection;
-        var x: Float = this.perks[this.curPerkId].fb.x - Std.int(this.get_pixelScale() * 2.0);
-        var y: Float = this.perks[this.curPerkId].fb.y - Std.int(this.get_pixelScale() * 2.0);
+        var x: Float = this.perks[this.curPerkId].fb.x - Std.int(this.pixelScale * 2.0);
+        var y: Float = this.perks[this.curPerkId].fb.y - Std.int(this.pixelScale * 2.0);
         selection3.x = x;
         selection3.y = y;
         var selection4: h2d.ScaleGrid = this.selection;
         var fbBox: UIBox = this.perks[this.curPerkId].fb.box;
-        var n: Int = fbBox.wid + Std.int(fbBox.padH * fbBox.get_pixelScale()) * 2;
-        var n2: Int = Std.int(this.get_pixelScale() * 4.0);
+        var n: Int = fbBox.wid + Std.int(fbBox.padH * fbBox.pixelScale) * 2;
+        var n2: Int = Std.int(this.pixelScale * 4.0);
         var rtSpanpixelScale:Float = (n + n2);
-        var pixelScale:Float = this.get_pixelScale();
-        selection4.set_width(Std.int(rtSpanpixelScale / pixelScale));
+        var pixelScale:Float = this.pixelScale;
+        selection4.width = Std.int(rtSpanpixelScale / pixelScale);
         var selection2: h2d.ScaleGrid = this.selection;
         var fbBox2: UIBox = this.perks[this.curPerkId].fb.box;
-        var n3: Int = fbBox2.hei + Std.int(fbBox2.padV * fbBox2.get_pixelScale()) * 2;
-        var n4: Int = Std.int(this.get_pixelScale() * 5.0);
+        var n3: Int = fbBox2.hei + Std.int(fbBox2.padV * fbBox2.pixelScale) * 2;
+        var n4: Int = Std.int(this.pixelScale * 5.0);
         var rtSpanpixelScale2:Float = (n3 + n4);
-        var pixelScale2:Float = this.get_pixelScale();
-        selection2.set_height(Std.int(rtSpanpixelScale2 / pixelScale2));
+        var pixelScale2:Float = this.pixelScale;
+        selection2.height = Std.int(rtSpanpixelScale2 / pixelScale2);
         var newY: Float = this.perkFlow.y;
         if (scroll) {
             var value: Float = newY + this.perks[this.curPerkId].fb.y;
             var fbBox3: UIBox = this.perks[this.curPerkId].fb.box;
-            var value2: Float = value + (fbBox3.hei + Std.int(fbBox3.padV * fbBox3.get_pixelScale()) * 2);
-            if (this.perkMask.height * 0.75 < value2 && -(this.perkFlow.get_outerHeight() - this.perkMask.height) < newY) {
+            var value2: Float = value + (fbBox3.hei + Std.int(fbBox3.padV * fbBox3.pixelScale) * 2);
+            if (this.perkMask.height * 0.75 < value2 && -(this.perkFlow.outerHeight - this.perkMask.height) < newY) {
                 var fbY: Float = this.perks[this.curPerkId].fb.y;
                 var fbBox4: UIBox = this.perks[this.curPerkId].fb.box;
-                newY = -(fbY + (fbBox4.hei + Std.int(fbBox4.padV * fbBox4.get_pixelScale()) * 2) - this.perkMask.height * 0.75);
+                newY = -(fbY + (fbBox4.hei + Std.int(fbBox4.padV * fbBox4.pixelScale) * 2) - this.perkMask.height * 0.75);
             } else {
                 var value3: Float = newY + this.perks[this.curPerkId].fb.y;
                 if (value3 < this.perkMask.height * 0.15 && newY < 0.0) {
                     newY = -(this.perks[this.curPerkId].fb.y - this.perkMask.height * 0.15);
                 }
             }
-            if (newY < -(this.perkFlow.get_outerHeight() - this.perkMask.height)) {
-                newY = -(this.perkFlow.get_outerHeight() - this.perkMask.height);
+            if (newY < -(this.perkFlow.outerHeight - this.perkMask.height)) {
+                newY = -(this.perkFlow.outerHeight - this.perkMask.height);
             }
             if (newY > 0.0) {
                 newY = 0.0;
@@ -2930,7 +2931,7 @@ class PerkSelect extends Process {
 
             tw3.createS(this.gt.alpha, (newY < 0.0 ? 1.0 : 0.0), cast(v03_2, Float));
             var tw4: Tweenie = this.tw;
-            var value4: Float = newY + this.perkFlow.get_outerHeight();
+            var value4: Float = newY + this.perkFlow.outerHeight;
             var value5: Float = (this.perkMask.height < value4 ? 1.0 : 0.0);
             var v04_2: Null<Float>;
             if (instant) {
@@ -2949,11 +2950,11 @@ class PerkSelect extends Process {
         } else {
             var value6: Float = newY + this.perks[this.curPerkId].fb.y;
             var fbBox5: UIBox = this.perks[this.curPerkId].fb.box;
-            var value7: Float = value6 + (fbBox5.hei + Std.int(fbBox5.padV * fbBox5.get_pixelScale()) * 2);
-            if (this.perkMask.height < value7 && -(this.perkFlow.get_outerHeight() - this.perkMask.height) < newY) {
+            var value7: Float = value6 + (fbBox5.hei + Std.int(fbBox5.padV * fbBox5.pixelScale) * 2);
+            if (this.perkMask.height < value7 && -(this.perkFlow.outerHeight - this.perkMask.height) < newY) {
                 var fbY2: Float = this.perks[this.curPerkId].fb.y;
                 var fbBox6: UIBox = this.perks[this.curPerkId].fb.box;
-                newY = -(fbY2 + (fbBox6.hei + Std.int(fbBox6.padV * fbBox6.get_pixelScale()) * 2) - this.perkMask.height);
+                newY = -(fbY2 + (fbBox6.hei + Std.int(fbBox6.padV * fbBox6.pixelScale) * 2) - this.perkMask.height);
                 var tw5: Tweenie = this.tw;
                 var v05: Null<Float>;
                 var rtGuits_speedCursor = "ts_speedCursor";
@@ -2983,9 +2984,9 @@ class PerkSelect extends Process {
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller: UIBox = this.boxScroller;
         var hei: Int = boxScroller.hei;
-        var value9: Float = boxScroller.padV * boxScroller.get_pixelScale();
+        var value9: Float = boxScroller.padV * boxScroller.pixelScale;
 
-        tw7.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value9) * 2) * -(newY / (this.perkFlow.get_outerHeight() - this.perkMask.height)), 200.0);
+        tw7.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value9) * 2) * -(newY / (this.perkFlow.outerHeight - this.perkMask.height)), 200.0);
     }
 
     public function onValidate(): Void {
@@ -3188,19 +3189,19 @@ class PerkSelect extends Process {
                     && me.game.hero != null
                     && !me.game.hero.destroyed
                     && me.game.hero.hasPerkCooldownFor(null, item.getKindId());
-                createItemIcon.alpha = (hasPerkCooldownFor ? 0.25 : me.get_maxAlpha());
+                createItemIcon.alpha = (hasPerkCooldownFor ? 0.25 : me.maxAlpha);
             }
         }
-        me.perkStock.set_minWidth(me.perkStock.set_minHeight(me.game.hero.inventory.hasPerk() ? 24 : 0));
+        me.perkStock.minWidth = me.perkStock.minHeight = me.game.hero.inventory.hasPerk() ? 24 : 0;
         me.updateLifeSize(null);
         me.onResize();
         var data: tool.GameData = pr.Game.ME.data;
         data.perkResetCount++;
         this.refreshResetLabel();
         if (this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) == 0) {
-            this.title.set_text(Lang.t.get("NOMBRE MAXIMUM DE MUTATIONS ATTEINT", null));
+            this.title.text = Lang.t.get("NOMBRE MAXIMUM DE MUTATIONS ATTEINT", null);
         } else {
-            this.title.set_text(this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) > 1 ? Lang.t.get("CHOISISSEZ ::n:: MUTATIONS", { _n: this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) }) : Lang.t.get("CHOISISSEZ 1 MUTATION", null));
+            this.title.text = this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) > 1 ? Lang.t.get("CHOISISSEZ ::n:: MUTATIONS", { _n: this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) }) : Lang.t.get("CHOISISSEZ 1 MUTATION", null);
         }
     }
 
@@ -3293,18 +3294,18 @@ class PerkSelect extends Process {
             } else {
                 this.hero.applyItemPickEffect(this.source, this.perks[this.curPerkId].ii);
                 pt = this.perks[this.curPerkId].fb.localToGlobal(null);
-                HUD.ME.onItemPick(this.perks[this.curPerkId].ii, pt.x + Std.int(this.get_pixelScale() * 12.0), pt.y + Std.int(this.get_pixelScale() * 12.0));
+                HUD.ME.onItemPick(this.perks[this.curPerkId].ii, pt.x + Std.int(this.pixelScale * 12.0), pt.y + Std.int(this.pixelScale * 12.0));
                 this.hero.updateLifeBar();
                 this.perkFlow.reflow();
                 this.select(this.curPerkId);
                 if (this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) == 0) {
-                    this.title.set_text(Lang.t.get("NOMBRE MAXIMUM DE MUTATIONS ATTEINT", null));
+                    this.title.text = Lang.t.get("NOMBRE MAXIMUM DE MUTATIONS ATTEINT", null);
                 } else {
-                    this.title.set_text(if (this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) > 1) {
+                    this.title.text = if (this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) > 1) {
                         Lang.t.get("CHOISISSEZ ::n:: MUTATIONS", { _n: this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) });
                     } else {
                         Lang.t.get("CHOISISSEZ 1 MUTATION", null);
-                    });
+                    };
                 }
             }
         }
@@ -3312,13 +3313,13 @@ class PerkSelect extends Process {
 
     public override function blur(sigma: Float = 6.0, gain: Float = 1.25): Void {
         super.blur(sigma, gain);
-        this.fControlLabel.set_visible(false);
+        this.fControlLabel.visible = false;
         pr.Game.ME.hud.blur();
     }
 
     public override function unblur(): Void {
         super.unblur();
-        this.fControlLabel.set_visible(true);
+        this.fControlLabel.visible = true;
         pr.Game.ME.hud.unblur();
     }
 
@@ -3929,33 +3930,33 @@ class PerkSelect extends Process {
         this.count.onResize();
         this.fCount.reflow();
         var fCount: h2d.Flow = this.fCount;
-        var x: Float = this.fControlLabel.x + this.fControlLabel.get_outerWidth() - this.fCount.get_outerWidth();
-        var y: Float = this.fControlLabel.y - this.fCount.get_outerHeight() - Std.int(this.get_pixelScale() * 10.0);
+        var x: Float = this.fControlLabel.x + this.fControlLabel.outerWidth - this.fCount.outerWidth;
+        var y: Float = this.fControlLabel.y - this.fCount.outerHeight - Std.int(this.pixelScale * 10.0);
         fCount.x = x;
         fCount.y = y;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var coWindowWid: String = "co_windowWid";
         var v02: Null<Float> = Data.gui.byId.get(coWindowWid).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + coWindowWid;
         }
         this.perkMask.width = Std.int(customStageWidth * (cast(v02, Float) * 0.01));
-        var height: Int = Std.int(this.get_pixelScale() * 200.0);
+        var height: Int = Std.int(this.pixelScale * 200.0);
         this.perkMask.height = height;
-        this.boxScroller.onResize(Std.int(this.get_pixelScale() * 10.0), this.perkMask.height * 0.9);
+        this.boxScroller.onResize(Std.int(this.pixelScale * 10.0), this.perkMask.height * 0.9);
         var boxScroller2: UIBox = this.boxScroller;
         var boxScroller3: UIBox = this.boxScroller;
-        var x2: Float = (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2) * 0.5;
+        var x2: Float = (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.pixelScale) * 2) * 0.5;
         boxScroller2.x = x2;
         boxScroller2.y = this.perkMask.height * 0.05;
         var sliderScroller2: HSprite = this.sliderScroller;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         sliderScroller2.scaleX = pixelScale;
         sliderScroller2.scaleY = pixelScale;
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller4: UIBox = this.boxScroller;
-        var x3: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
+        var x3: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.pixelScale) * 2 >> 1);
         sliderScroller3.x = x3;
         sliderScroller3.y = this.boxScroller.y;
         var perkInter2: h2d.Interactive = this.perkInter;
@@ -3966,15 +3967,15 @@ class PerkSelect extends Process {
         perkInter3.height = perkMaskHeight;
         var perkFlow: h2d.Flow = this.perkFlow;
         var boxScroller5: UIBox = this.boxScroller;
-        var x4: Float = boxScroller5.wid + Std.int(boxScroller5.padH * boxScroller5.get_pixelScale()) * 2 + this.boxScroller.x + Std.int(this.get_pixelScale() * 10.0);
+        var x4: Float = boxScroller5.wid + Std.int(boxScroller5.padH * boxScroller5.pixelScale) * 2 + this.boxScroller.x + Std.int(this.pixelScale * 10.0);
         perkFlow.x = x4;
         this.perkFlow.reflow();
-        this.fbMain.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        var paddingBottom: Int = Std.int(this.get_pixelScale() * 5.0);
+        this.fbMain.verticalSpacing = Std.int(this.pixelScale * 2.0);
+        var paddingBottom: Int = Std.int(this.pixelScale * 5.0);
         this.fbMain.getProperties(this.title).paddingBottom = paddingBottom;
         this.title.onResize();
         var line3: HSprite = this.line;
-        var n: Int = this.perkMask.width - Std.int(this.get_pixelScale() * 12.0);
+        var n: Int = this.perkMask.width - Std.int(this.pixelScale * 12.0);
         var line2: HSprite = this.line;
         var offset: h2d.col.IPoint;
         if (!line2.destroyed && line2.lib != null && line2.groupName != null && line2.frameData != null) {
@@ -4017,18 +4018,18 @@ class PerkSelect extends Process {
         line2.rawTile.dy = offset.y;
         line3.scaleX = n / line2.rawTile.width;
         var line4: HSprite = this.line;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         line4.scaleY = pixelScale2;
         this.fbMain.reflow();
         var fbMain: FlowBox = this.fbMain;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var fbMainBox: UIBox = this.fbMain.box;
-        var x5: Float = Std.int(customStageWidth2 - (fbMainBox.wid + Std.int(fbMainBox.padH * fbMainBox.get_pixelScale()) * 2)) >> 1;
-        var y2: Float = Std.int(pr.Game.ME.hud.perkStock.localToGlobal(null).y - this.fbMain.get_outerHeight()) * 0.5;
+        var x5: Float = Std.int(customStageWidth2 - (fbMainBox.wid + Std.int(fbMainBox.padH * fbMainBox.pixelScale) * 2)) >> 1;
+        var y2: Float = Std.int(pr.Game.ME.hud.perkStock.localToGlobal(null).y - this.fbMain.outerHeight) * 0.5;
         fbMain.x = x5;
         fbMain.y = y2;
         var gb2: HSprite = this.gb;
-        var pixelScale3: Int = Std.int(this.get_pixelScale());
+        var pixelScale3: Int = Std.int(this.pixelScale);
         gb2.x = pixelScale3;
         var gb3: HSprite = this.gb;
         gb3.y = this.perkMask.height;
@@ -4076,10 +4077,10 @@ class PerkSelect extends Process {
         gb5.rawTile.dy = offset2.y;
         gb4.scaleY = perkMaskWidth2 / gb5.rawTile.height;
         var gb6: HSprite = this.gb;
-        var scaleX: Float = this.get_pixelScale() * 0.15;
+        var scaleX: Float = this.pixelScale * 0.15;
         gb6.scaleX = scaleX;
         var gt2: HSprite = this.gt;
-        var scaleX2: Float = this.get_pixelScale() * 0.15;
+        var scaleX2: Float = this.pixelScale * 0.15;
         gt2.scaleX = scaleX2;
         var gt3: HSprite = this.gt;
         var perkMaskWidth3: Int = this.perkMask.width;
@@ -4127,10 +4128,10 @@ class PerkSelect extends Process {
         var gt5: HSprite = this.gt;
         gt5.x = this.perkMask.width;
         var gt6: HSprite = this.gt;
-        var pixelScale4: Int = Std.int(this.get_pixelScale());
+        var pixelScale4: Int = Std.int(this.pixelScale);
         gt6.y = -pixelScale4;
         var selection: h2d.ScaleGrid = this.selection;
-        var pixelScale5: Float = this.get_pixelScale();
+        var pixelScale5: Float = this.pixelScale;
         selection.scaleX = pixelScale5;
         selection.scaleY = pixelScale5;
         this.select(this.curPerkId, true);
@@ -4141,10 +4142,10 @@ class PerkSelect extends Process {
             var isPressedDir: Bool;
             if (this.curPerkId < this.perks.length - 1) {
                 var controller6: tool.Controller.ControllerAccess = this.controller;
-                var isDownDir: Bool = controller6.isDownDir(12);
+                var isDownDir: Bool = controller6.isDownDir(GameAction.DOWN);
                 isPressedDir = isDownDir && !this.cd.has("moveLock");
             } else {
-                isPressedDir = this.controller.isPressedDir(12);
+                isPressedDir = this.controller.isPressedDir(GameAction.DOWN);
             }
             if (isPressedDir) {
                 if (!Math.isNaN(this.cpBaseX)) {
@@ -4162,10 +4163,10 @@ class PerkSelect extends Process {
             var isPressedDir2: Bool;
             if (this.curPerkId > 0) {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
-                var isDownDir2: Bool = controller8.isDownDir(10);
+                var isDownDir2: Bool = controller8.isDownDir(GameAction.UP);
                 isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
             } else {
-                isPressedDir2 = this.controller.isPressedDir(10);
+                isPressedDir2 = this.controller.isPressedDir(GameAction.UP);
             }
             if (isPressedDir2) {
                 if (!Math.isNaN(this.cpBaseX)) {
@@ -4181,11 +4182,11 @@ class PerkSelect extends Process {
                 this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
-            var isDownDir3: Bool = controller10.isDownDir(12);
+            var isDownDir3: Bool = controller10.isDownDir(GameAction.DOWN);
             var flag: Bool;
             if (!isDownDir3) {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
-                var isDownDir4: Bool = controller2.isDownDir(10);
+                var isDownDir4: Bool = controller2.isDownDir(GameAction.UP);
                 flag = !isDownDir4;
             } else {
                 flag = false;
@@ -4194,22 +4195,22 @@ class PerkSelect extends Process {
                 this.cd.unset("fast");
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
-            var isPressed: Bool = controller11.isPressed(22);
+            var isPressed: Bool = controller11.isPressed(GameAction.UI_PREV);
             if (isPressed) {
                 this.goToPrevCategory();
             } else {
                 var controller3: tool.Controller.ControllerAccess = this.controller;
-                var isPressed2: Bool = controller3.isPressed(23);
+                var isPressed2: Bool = controller3.isPressed(GameAction.UI_NEXT);
                 if (isPressed2) {
                     this.goToNextCategory();
                 } else {
                     var controller4: tool.Controller.ControllerAccess = this.controller;
-                    var isPressed3: Bool = controller4.isPressed(14);
+                    var isPressed3: Bool = controller4.isPressed(GameAction.VALIDATE);
                     if (isPressed3) {
                         this.onValidate();
                     } else {
                         var controller5: tool.Controller.ControllerAccess = this.controller;
-                        var isPressed4: Bool = controller5.isPressed(16);
+                        var isPressed4: Bool = controller5.isPressed(GameAction.CANCEL);
                         if (isPressed4) {
                             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
 
@@ -4217,7 +4218,7 @@ class PerkSelect extends Process {
 
                             this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
 
-                            this.tw.createMs(this.fbMain.y, this.fbMain.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                            this.tw.createMs(this.fbMain.y, this.fbMain.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                             if (pr.Game.ME != null) {
                                 pr.Game.ME.resume();
                             }

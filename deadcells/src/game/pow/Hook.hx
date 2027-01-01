@@ -34,7 +34,7 @@ class Hook extends Power {
         chain.item = this.item;
         (cast this.owner : en.Hero).lockControlsS(3.0);
         super.setDurationS(3.0);
-        (cast this.owner : en.Hero).spr.get_anim().play("throw", null, null);
+        (cast this.owner : en.Hero).spr.anim.play("throw", null, null);
         (cast this.owner : en.Hero).cancelVelocities();
         (cast this.owner : en.Hero).airControl();
         this.owner.setAffectS(4, 0.4);
@@ -192,12 +192,12 @@ class Hook extends Power {
             return;
         }
         for (entity in this.owner._level.listCurrentQuadElements) {
-            if ((entity.cx == Std.int((chain.owner.get_shootX() + (chain.dir * chain.maxChainLength) * chain.ratio) / 24.0) && entity.cy == Std.int(chain.owner.get_shootY() / 24.0))) {
+            if ((entity.cx == Std.int((chain.owner.shootX + (chain.dir * chain.maxChainLength) * chain.ratio) / 24.0) && entity.cy == Std.int(chain.owner.shootY / 24.0))) {
                 tool.atk.AttackUtils.createFromHeroAndHit((cast this.owner : en.Hero), 1, null, entity);
-                var closeDir: Int = ((chain.owner.get_shootY() * 0.041666666666666664) % 1.0 <= 0.3 ? -1 : ((chain.owner.get_shootY() * 0.041666666666666664) % 1.0 >= 0.7 ? 1 : 0));
+                var closeDir: Int = ((chain.owner.shootY * 0.041666666666666664) % 1.0 <= 0.3 ? -1 : ((chain.owner.shootY * 0.041666666666666664) % 1.0 >= 0.7 ? 1 : 0));
                 if (closeDir != 0) {
                     for (nearEntity in this.owner._level.listCurrentQuadElements) {
-                        if (nearEntity.cx == Std.int((chain.owner.get_shootX() + ((chain.dir : Float) * chain.maxChainLength : Float) * chain.ratio) / 24.0) && nearEntity.cy == Std.int(chain.owner.get_shootY() / 24.0) + closeDir) {
+                        if (nearEntity.cx == Std.int((chain.owner.shootX + ((chain.dir : Float) * chain.maxChainLength : Float) * chain.ratio) / 24.0) && nearEntity.cy == Std.int(chain.owner.shootY / 24.0) + closeDir) {
                             tool.atk.AttackUtils.createFromHeroAndHit((cast this.owner : en.Hero), 1, null, nearEntity);
                             break;
                         }

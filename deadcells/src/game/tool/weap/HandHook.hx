@@ -25,15 +25,15 @@ class HandHook extends tool.Weapon {
                 var n: Int = (value > 0.0 ? 1 : -1);
                 var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
-                if (owner2.get_pf() == null) {
+                if (owner2.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
-                        left = owner2.get_pf().left;
+                        left = owner2.pf.left;
                     } else {
-                        var pf: Platform = owner2.get_pf();
+                        var pf: Platform = owner2.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = ownerCellX - left;
@@ -80,7 +80,7 @@ class HandHook extends tool.Weapon {
             (cast e : en.Mob).interruptSkills();
             var propsColor: Int = cast(super.get_curSkillInf().props.color, Int);
             e.colorBlink(propsColor, cast 1, 0.3);
-            e.spr.get_anim().suspendForF(18.0);
+            e.spr.anim.suspendForF(18.0);
             var mob: en.Mob = (cast e : en.Mob);
             if (cast(mob.infos.props.bumpResistance, Float) < 1.0) {
                 this.enemiesToDrag.push(e);
@@ -97,7 +97,7 @@ class HandHook extends tool.Weapon {
         super.fixedUpdate();
         if (this.shouldDrag && !this.owner.cd.has("handHookDragDelay")) {
             this.shouldDrag = false;
-            this.owner.spr.get_anim().play("AtkHookDPull", null, null);
+            this.owner.spr.anim.play("AtkHookDPull", null, null);
             for (e in this.enemiesToDrag) {
                 if (e.life > 0 && !e.destroyed) {
                     e.setAffectS(74, 0.1);

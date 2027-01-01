@@ -65,7 +65,7 @@ class FlyingCrow extends en.Mob {
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var dpForeground: Int = Const.DP_FOREGROUND;
         super.initSprite(assetsGameElements, "crow", 0.6, 0.7, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
-        this.spr.get_anim().play("crow", null, null).loop(null).setSpeed(0.4);
+        this.spr.anim.play("crow", null, null).loop(null).setSpeed(0.4);
     }
 
     public override function dispose(): Void {

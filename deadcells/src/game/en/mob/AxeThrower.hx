@@ -31,8 +31,8 @@ class AxeThrower extends en.Mob {
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -76,7 +76,7 @@ class AxeThrower extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -117,11 +117,11 @@ class AxeThrower extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransitions(["land"], ["walk"], "rise");
-        this.spr.get_anim().registerTransitions(["stun"], ["idle", "walk"], "stunIdle");
-        this.spr.get_anim().registerTransition("idle", "atk", "idleAtk", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransitions(["land"], ["walk"], "rise");
+        this.spr.anim.registerTransitions(["stun"], ["idle", "walk"], "stunIdle");
+        this.spr.anim.registerTransition("idle", "atk", "idleAtk", null, null, null);
     }
 
     public override function dispose(): Void {
@@ -131,7 +131,7 @@ class AxeThrower extends en.Mob {
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function get_shootX(): Float {
@@ -139,7 +139,7 @@ class AxeThrower extends en.Mob {
     }
 
     public function onCatch(e: en.bu.MobThrowingAxe): Void {
-        this.spr.get_anim().play("hit", null, null);
+        this.spr.anim.play("hit", null, null);
         super.bump(e.dir * 0.1, 0.0, null);
         if (e == this.mainAxe) {
             this.mainAxe = null;
@@ -154,7 +154,7 @@ class AxeThrower extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(cast(inf.props.distance, Float), 3.0, null, null, null);
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoad", null, null).loop(null);
+        this.spr.anim.play("atkLoad", null, null).loop(null);
         var fx2: Fx = this._level.fx;
         var x: Float = this.getFootX() - this.dir * 30;
         var y: Float = this.getFootY() - 93.0;
@@ -167,10 +167,10 @@ class AxeThrower extends en.Mob {
         atk.playChargeSfx(null, null);
     };
         atk.dynOnAttackAnim = function(): Void {
-        this.spr.get_anim().play("atk", null, null);
+        this.spr.anim.play("atk", null, null);
         atk.playReleaseSfx(null, null);
     };
-        atk.dynOnInterrupt = function(_arg): Void { this.spr.get_anim().stopWithStateAnims(); };
+        atk.dynOnInterrupt = function(_arg): Void { this.spr.anim.stopWithStateAnims(); };
         atk.dynOnExecute = function(value3: Float): Void {
         this.bump(this.dir * 0.2, 0.0, null);
         var atkData: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);

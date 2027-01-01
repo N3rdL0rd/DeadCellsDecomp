@@ -208,7 +208,7 @@ class FlaskGoggles extends en.Interactive {
                 gc.heroWalkUntil(this._level.game.hero, this.getFootX(), null, (null : (Void -> Void)));
                 end("walk");
                 100;
-                this._level.game.hero.spr.get_anim().play("idleThink", null, null);
+                this._level.game.hero.spr.anim.play("idleThink", null, null);
                 200;
                 gc.destroyed = true;
             });

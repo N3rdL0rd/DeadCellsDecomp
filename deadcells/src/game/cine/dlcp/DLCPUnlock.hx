@@ -17,7 +17,7 @@ class DLCPUnlock extends GameCinematic {
             this.hero.dir = -1;
             pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
             500;
-            this.hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
+            this.hero.spr.anim.play("crouch", null, null).stopOnLastFrame();
             this.hero.cd.setF("ignoreVignette", 4.0 * this.hero.cd.baseFps, false);
             @:step {
                 var me: pr.Game = pr.Game.ME;
@@ -68,7 +68,7 @@ class DLCPUnlock extends GameCinematic {
             @:step {
                 this.hero.cd.unset("ignoreVignette");
             };
-            this.hero.spr.get_anim().play("rise", null, null).onEnd(() -> this.cm.signal("next"));
+            this.hero.spr.anim.play("rise", null, null).onEnd(() -> this.cm.signal("next"));
             end("next");
             @:step {
                 var arg0Hero: en.Hero = this.hero;
@@ -81,7 +81,7 @@ class DLCPUnlock extends GameCinematic {
             };
             500;
             pr.Game.ME.curLevel.scroller.lightFactor = 1.0;
-            this.hero.spr.get_anim().play("what", null, null).onEnd(() -> this.cm.signal("next1"));
+            this.hero.spr.anim.play("what", null, null).onEnd(() -> this.cm.signal("next1"));
             end("next1");
             this.destroyed = true;
         });

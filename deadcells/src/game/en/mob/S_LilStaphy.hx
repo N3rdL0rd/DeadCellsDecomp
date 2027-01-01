@@ -55,24 +55,27 @@ class S_LilStaphy extends en.pet.PetMob {
         tool.EntityHelper.EntityInit.spawn(e);
     }
 
+    public var mainItem(get, never): tool.InventItem;
     public function get_mainItem(): tool.InventItem {
         return this._level.game.hero.inventory.getByPermanentId(this.item.permanentId);
     }
 
+    public var evoCounterItem(get, never): tool.InventItem;
     public function get_evoCounterItem(): tool.InventItem {
         return this._level.game.hero.inventory.findItemKindOrTransformed("LilStaphyEvoDummy", null);
     }
 
+    public var isGrownUp(get, never): Bool;
     public function get_isGrownUp(): Bool {
-        if (this.get_evoCounterItem() != null && this.get_mainItem() != null) {
-            var rawItemLevel: Int = this.get_evoCounterItem().getRawItemLevel();
+        if (this.evoCounterItem != null && this.mainItem != null) {
+            var rawItemLevel: Int = this.evoCounterItem.getRawItemLevel();
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
             var kindId: String;
             var flag: Bool;
             if (!(rawItemLevel >= cast(this._infos.props.bloodGauge, Float))) {
-                switch (this.get_mainItem().kind) {
+                switch (this.mainItem.kind) {
                     case Weapon(id):
                         kindId = id;
                     case Active(id):
@@ -105,7 +108,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 flag = true;
             }
             if (!flag) {
-                switch (this.get_mainItem().kind) {
+                switch (this.mainItem.kind) {
                     case Weapon(id):
                         kindId = id;
                     case Active(id):
@@ -173,38 +176,38 @@ class S_LilStaphy extends en.pet.PetMob {
 
     public override function init(): Void {
         super.init();
-        if (this.get_evoCounterItem() == null) {
+        if (this.evoCounterItem == null) {
             this._level.game.hero.inventory.add(tool.InventItem.fromItem("LilStaphyEvoDummy", 0));
         }
         this.grownUpHeight = 42.0;
-        this.wasGrouwnUpBefore = this.get_isGrownUp();
-        var grownUpHeight: Float = (this.get_isGrownUp() ? this.grownUpHeight : this.hei);
+        this.wasGrouwnUpBefore = this.isGrownUp;
+        var grownUpHeight: Float = (this.isGrownUp ? this.grownUpHeight : this.hei);
         this.hei = grownUpHeight;
-        this.initPaws(this.get_isGrownUp());
+        this.initPaws(this.isGrownUp);
         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_staphy_summon, this.getFootX(), this.getCenterY(), null, null, null);
     }
 
     public function initPaws(withClaw: Bool): Void {
-        var n: Int = (this.get_isGrownUp() ? 8 : 4);
+        var n: Int = (this.isGrownUp ? 8 : 4);
         var paws: Array<en.mob.Paw.AnimatedPaw> = ([] : Array<en.mob.Paw.AnimatedPaw>);
         if (n > 0) {
             paws[n - 1] = cast null;
         }
         this.paws = paws;
         var angRange: Float = Math.PI;
-        var stepAng: Float = angRange / ((this.get_isGrownUp() ? 8 : 4) + 1);
+        var stepAng: Float = angRange / ((this.isGrownUp ? 8 : 4) + 1);
         var offset: Float = (Math.PI - angRange) / 2.0;
-        for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
+        for (i in 0...((this.isGrownUp ? 8 : 4))) {
             this.paws[i] = new en.mob.Paw.AnimatedPaw(this, Assets.lib.get("atlas/staphy.atlas"), ImageExtender.toNormalMap(hxd.Res.atlas.staphy_n));
-            this.paws[i].set_segmentLength((this.get_isGrownUp() ? 12 : 8));
+            this.paws[i].segmentLength = (this.isGrownUp ? 12 : 8);
             var mode: en.mob.PawMode = en.mob.PawMode.Ground;
             var fixedCD: Float = cast(this.infos.props.fixedCD, Float);
-            var startingCD: Float = i * (fixedCD + cast(this.infos.props.moveCD, Float)) / ((this.get_isGrownUp() ? 8 : 4));
-            this.paws[i].init(this._level, (this.get_isGrownUp() ? 6 : 4), (this.get_isGrownUp() ? 4 : 2), mode, startingCD, stepAng * i + stepAng + offset);
-            this.paws[i].moveCD = cast(this.infos.props.moveCD, Float) * (this.get_isGrownUp() ? 2 : 1);
+            var startingCD: Float = i * (fixedCD + cast(this.infos.props.moveCD, Float)) / ((this.isGrownUp ? 8 : 4));
+            this.paws[i].init(this._level, (this.isGrownUp ? 6 : 4), (this.isGrownUp ? 4 : 2), mode, startingCD, stepAng * i + stepAng + offset);
+            this.paws[i].moveCD = cast(this.infos.props.moveCD, Float) * (this.isGrownUp ? 2 : 1);
             this.paws[i].fixedCD = cast(this.infos.props.fixedCD, Float);
             this.paws[i].yStepOffset = cast(this.infos.props.yStepOffset, Float);
-            this.paws[i].set_hasClaw(withClaw);
+            this.paws[i].hasClaw = withClaw;
         }
         this._level.scroller.over(this.spr);
     }
@@ -213,9 +216,9 @@ class S_LilStaphy extends en.pet.PetMob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/staphy.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.staphy_n));
-        var anim: AnimManager = this.spr.get_anim();
-        anim.registerStateAnim("staphy_2_idleA", 1, this.infos.props.idleAnimSpeed, () -> this.get_isGrownUp());
-        var anim2: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
+        anim.registerStateAnim("staphy_2_idleA", 1, this.infos.props.idleAnimSpeed, () -> this.isGrownUp);
+        var anim2: AnimManager = this.spr.anim;
         anim2.registerStateAnim("staphy_1_idleA", 0, this.infos.props.idleAnimSpeed, null);
         this.attackFxSpriteBatchGroup = new SpriteBatchGroup([Assets.fxWeapon], this.spr);
         this.attackFxSpriteBatchGroup.setBlendMode(h2d.BlendMode.Add);
@@ -237,9 +240,9 @@ class S_LilStaphy extends en.pet.PetMob {
         if (Std.is(this.tJumpTarget, en.Mob)) {
             return { x: this.tJumpTarget.cx, y: this.tJumpTarget.cy };
         }
-        if (this.tJumpTarget.get_pf() != null) {
+        if (this.tJumpTarget.pf != null) {
             var list: Array<GridPoint> = ([] : Array<GridPoint>);
-            for (point in this.tJumpTarget.get_pf().getPoints()) {
+            for (point in this.tJumpTarget.pf.getPoints()) {
                 list.push({ x: point.cx, y: point.cy });
             }
             var dh = new tool.DecisionHelper<GridPoint>(list);
@@ -297,9 +300,9 @@ class S_LilStaphy extends en.pet.PetMob {
         this.teleJump.chargeAnimSequence = function() {
             var fn: (Void -> Float);
             var power6: ((Float) -> Void);
-            this.bodyChargePositionY = this.get_headY() + this.hei * 0.75;
+            this.bodyChargePositionY = this.headY + this.hei * 0.75;
             var cd: Float = this.teleJumpInf.charge;
-            this.animPositionY = this.get_headY();
+            this.animPositionY = this.headY;
             this.tw.createS(this.animPositionY, this.bodyChargePositionY, TType.TBurnOut, cd);
             this.bodyAnimatedY = true;
         };
@@ -327,7 +330,7 @@ class S_LilStaphy extends en.pet.PetMob {
             if (this.teleJumpInf.radius < dist) {
                 this.tpTo(this.tJumpTarget);
             }
-            this.bodyEndPositionY = this.get_headY();
+            this.bodyEndPositionY = this.headY;
             var _tween: Tween = this.tw.createMs(this.animPositionY, this.bodyEndPositionY, TType.TElasticStart, 100.0);
             var tweenie: Tween = _tween;
             _tween.onEnd = function():Void {this.bodyAnimatedY = false;};
@@ -362,7 +365,7 @@ class S_LilStaphy extends en.pet.PetMob {
         this.superbite1.useMobSkillInfos(inf, 1.0);
         this.superbite1.dynOnChargeStart = function(): Void { this.superbite1.playChargeSfx(null, null); };
         this.superbite1.dynOnAttackAnim = () -> {
-            this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+            this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
             this.superbite1.playReleaseSfx(null, null);
             return;
         };
@@ -830,7 +833,7 @@ class S_LilStaphy extends en.pet.PetMob {
         this.superbite2.useMobSkillInfos(inf1, 1.0);
         this.superbite2.dynOnChargeStart = function(): Void { this.superbite2.playChargeSfx(null, null); };
         this.superbite2.dynOnAttackAnim = () -> {
-            this.spr.get_anim().play(inf1.execAnim, null, null).setSpeed(cast(inf1.execAnimSpd, Float));
+            this.spr.anim.play(inf1.execAnim, null, null).setSpeed(cast(inf1.execAnimSpd, Float));
             this.superbite2.playReleaseSfx(null, null);
             return;
         };
@@ -1295,14 +1298,14 @@ class S_LilStaphy extends en.pet.PetMob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk.addFrontCircle(inf2.radius, false, null);
         atk.canUse = function(): Bool {
-            if (!this.get_isGrownUp()) {
+            if (!this.isGrownUp) {
                 return !this.superbite;
             }
             return false;
         };
         atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
         atk.dynOnAttackAnim = () -> {
-            this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
+            this.spr.anim.play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
             atk.playReleaseSfx(null, null);
             return;
         };
@@ -1330,7 +1333,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 }
                 tool.atk.AttackUtils.hit(atk, this.aTarget);
                 if (atk.isSuccess()) {
-                    this.get_evoCounterItem().setItemLevel(this.get_evoCounterItem().getRawItemLevel() + 1);
+                    this.evoCounterItem.setItemLevel(this.evoCounterItem.getRawItemLevel() + 1);
                 }
             }
             return;
@@ -1339,14 +1342,14 @@ class S_LilStaphy extends en.pet.PetMob {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk2.addFrontCircle(inf3.radius, false, null);
         atk2.canUse = function(): Bool {
-            if (this.get_isGrownUp()) {
+            if (this.isGrownUp) {
                 return !this.superbite;
             }
             return false;
         };
         atk2.dynOnChargeStart = function(): Void { atk2.playChargeSfx(null, null); };
         atk2.dynOnAttackAnim = () -> {
-            this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
+            this.spr.anim.play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
             atk2.playReleaseSfx(null, null);
             return;
         };
@@ -1379,17 +1382,17 @@ class S_LilStaphy extends en.pet.PetMob {
     }
 
     public function setPawsForJumping(): Void {
-        for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
+        for (i in 0...((this.isGrownUp ? 8 : 4))) {
             var paw: en.mob.Paw.AnimatedPaw = this.paws[i];
             paw.setRelativeToParent();
         }
     }
 
     public function setPawsForWalking(): Void {
-        for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
+        for (i in 0...((this.isGrownUp ? 8 : 4))) {
             var paw: en.mob.Paw.AnimatedPaw = this.paws[i];
             paw.unsetRelativeToParent();
-            paw.moveTo = super.chooseAnchoredPoint((this.get_isGrownUp() ? 4 : 2), null, null);
+            paw.moveTo = super.chooseAnchoredPoint((this.isGrownUp ? 4 : 2), null, null);
             var pawMoveTo: tool.FPoint = paw.moveTo;
             var x2: Float = pawMoveTo.x;
             pawMoveTo.x += Std.random(13) * (Std.random(2) * 2 - 1);
@@ -1406,7 +1409,7 @@ class S_LilStaphy extends en.pet.PetMob {
     public override function onBuff(): Void {
         super.interruptSkills();
         var flag: Bool;
-        if (this.get_isGrownUp()) {
+        if (this.isGrownUp) {
             var superbite2Area2: tool.Area = this.superbite2Area;
             var aTarget2: Entity = this.aTarget;
             if (aTarget2.life > 0 && !aTarget2.destroyed) {
@@ -1595,7 +1598,7 @@ class S_LilStaphy extends en.pet.PetMob {
             this.superbite2.prepare(null);
         } else {
             var flag9: Bool;
-            if (!this.get_isGrownUp()) {
+            if (!this.isGrownUp) {
                 var superbite1Area2: tool.Area = this.superbite1Area;
                 var aTarget3: Entity = this.aTarget;
                 if (aTarget3.life > 0 && !aTarget3.destroyed) {
@@ -1793,7 +1796,7 @@ class S_LilStaphy extends en.pet.PetMob {
         super.onTeleJumpEnd();
         this.setPawsForWalking();
         if (this.tJumpTarget != null && Std.is(this.tJumpTarget, en.Mob)) {
-            if (this.get_isGrownUp()) {
+            if (this.isGrownUp) {
                 this.superbite2.prepare(null);
             } else {
                 this.superbite1.prepare(null);
@@ -1806,7 +1809,7 @@ class S_LilStaphy extends en.pet.PetMob {
         if (this.parent.life <= 0 || this.cd.has("teleJumping")) {
             return;
         }
-        if (this.parent.get_pf() != null && this.parent.get_pf() != super.get_pf()) {
+        if (this.parent.pf != null && this.parent.pf != super.get_pf()) {
             this.tJumpTarget = this.parent;
             this.teleJump.prepare(null);
         } else {
@@ -1872,9 +1875,9 @@ class S_LilStaphy extends en.pet.PetMob {
         super.postUpdate();
         this.updatePaws();
         this.updateWinking();
-        if (!this.wasGrouwnUpBefore && this.get_isGrownUp() && !this.cd.has("evolved")) {
+        if (!this.wasGrouwnUpBefore && this.isGrownUp && !this.cd.has("evolved")) {
             this.triggerEvolution();
-            this.wasGrouwnUpBefore = this.get_isGrownUp();
+            this.wasGrouwnUpBefore = this.isGrownUp;
         }
         if (!this.cd.has("teleJumping")) {
             if (this.cd.has("overlapElevator")) {
@@ -1918,18 +1921,18 @@ class S_LilStaphy extends en.pet.PetMob {
             flag = true;
         }
         if (flag && !super.hasSkillCharging() && !super.aiLocked()) {
-            var offset: tool.FPoint = new tool.FPoint(this.getFootX() + (this.get_isGrownUp() ? 4 : 2) * 24 * (this.dx + this.bdx), this.getCenterY() + (this.get_isGrownUp() ? 4 : 2) * 24 * (this.dy + this.bdy));
-            for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
+            var offset: tool.FPoint = new tool.FPoint(this.getFootX() + (this.isGrownUp ? 4 : 2) * 24 * (this.dx + this.bdx), this.getCenterY() + (this.isGrownUp ? 4 : 2) * 24 * (this.dy + this.bdy));
+            for (i in 0...((this.isGrownUp ? 8 : 4))) {
                 var paw: en.mob.Paw.AnimatedPaw = this.paws[i];
                 if (paw != null) {
                     var pt: tool.FPoint = paw.anchoredPoint;
                     if (this.cd.has("stopPaws") || paw.cd.has("movingCD") || paw.cd.has("fixedCD")) {
                         var distSq: Float = (pt.x - this.getFootX()) * (pt.x - this.getFootX()) + (pt.y - this.getCenterY()) * (pt.y - this.getCenterY());
-                        if (!((this.get_isGrownUp() ? 4 : 2) * 24 * (this.get_isGrownUp() ? 4 : 2) * 24 < distSq)) {
+                        if (!((this.isGrownUp ? 4 : 2) * 24 * (this.isGrownUp ? 4 : 2) * 24 < distSq)) {
                             continue;
                         }
                     }
-                    paw.moveTo = super.chooseAnchoredPoint((this.get_isGrownUp() ? 4 : 2), null, offset);
+                    paw.moveTo = super.chooseAnchoredPoint((this.isGrownUp ? 4 : 2), null, offset);
                     var pawMoveTo: tool.FPoint = paw.moveTo;
                     pawMoveTo.x += Std.random(13) * (Std.random(2) * 2 - 1);
                     paw.moveFrom = paw.anchoredPoint;
@@ -1942,7 +1945,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 }
             }
         }
-        for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
+        for (i in 0...((this.isGrownUp ? 8 : 4))) {
             if (this.paws[i] != null) {
                 this.paws[i].update(this.getMoveSpeedMul());
             }
@@ -1960,8 +1963,8 @@ class S_LilStaphy extends en.pet.PetMob {
             flag = false;
         }
         if (!flag && !super.hasSkillCharging() && !super.aiLocked()) {
-            if (this.get_isGrownUp()) {
-                var play2: AnimManager = this.spr.get_anim().play("staphy_2_idleB", null, null);
+            if (this.isGrownUp) {
+                var play2: AnimManager = this.spr.anim.play("staphy_2_idleB", null, null);
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
@@ -1969,7 +1972,7 @@ class S_LilStaphy extends en.pet.PetMob {
                     play2.stack[play2.stack.length - 1].speed = cast(this._infos.props.idleAnimSpeed, Float);
                 }
             } else {
-                var play3: AnimManager = this.spr.get_anim().play("staphy_1_idleB", null, null);
+                var play3: AnimManager = this.spr.anim.play("staphy_1_idleB", null, null);
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
@@ -1982,15 +1985,15 @@ class S_LilStaphy extends en.pet.PetMob {
 
     public override function onHeroTeleport(): Void {
         super.onHeroTeleport();
-        for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
+        for (i in 0...((this.isGrownUp ? 8 : 4))) {
             var paw: en.mob.Paw.AnimatedPaw = this.paws[i];
-            paw.anchoredPoint = super.chooseAnchoredPoint((this.get_isGrownUp() ? 4 : 2), null, null);
+            paw.anchoredPoint = super.chooseAnchoredPoint((this.isGrownUp ? 4 : 2), null, null);
             paw.anchoredPoint.x += Std.random(13) * (Std.random(2) * 2 - 1);
         }
     }
 
     public function triggerEvolution(): Void {
-        var play: AnimManager = this.spr.get_anim().play("staphy_evolution", null, null);
+        var play: AnimManager = this.spr.anim.play("staphy_evolution", null, null);
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
@@ -2002,7 +2005,7 @@ class S_LilStaphy extends en.pet.PetMob {
             this._level.fx.staphyBloodEvolution(this);
         }
     };
-        var n: Int = this.spr.get_anim().stack[0].frames.length * 2;
+        var n: Int = this.spr.anim.stack[0].frames.length * 2;
         var animLengthS: Float = n / (60.0 * cast(this.infos.props.speed, Float));
         super.lockAiS(animLengthS + 0.1);
         this.cd.setF("evolving", animLengthS * this.cd.baseFps, false);
@@ -2041,9 +2044,9 @@ class S_LilStaphy extends en.pet.PetMob {
         }
         this.initPaws(true);
         this.cd.setF("evolved", 99999.0 * this.cd.baseFps, false);
-        var adultItem: tool.InventItem = this.get_mainItem().clone(true, "AdultLilStaphyStab");
+        var adultItem: tool.InventItem = this.mainItem.clone(true, "AdultLilStaphyStab");
         tool.log.LogUtils.logInformation('Staphy evolution: {${Std.string(this.get_mainItem())}} -> {${Std.string(adultItem)}}', cast { fileName: "src/en/mob/S_LilStaphy.hx", lineNumber: 649, className: "en.mob.S_LilStaphy", methodName: "triggerEvolution" });
-        this._level.game.hero.transformInventoryItem(this.get_mainItem(), adultItem);
+        this._level.game.hero.transformInventoryItem(this.mainItem, adultItem);
         Achievements.setAchievement(EAchievement.FEAT_STAPHY_EVOLVE);
     }
 

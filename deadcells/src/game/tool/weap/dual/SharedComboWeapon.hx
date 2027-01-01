@@ -33,7 +33,7 @@ class SharedComboWeapon extends tool.Weapon {
 
     public override function cancelChain(): Void {
         for (weapon in this.owner.weaponsManager.mainWeapons) {
-            if (weapon != null && weapon != this && weapon.get_curSkill().chargeF > 0.0) {
+            if (weapon != null && weapon != this && weapon.curSkill.chargeF > 0.0) {
                 return;
             }
         }
@@ -45,10 +45,10 @@ class SharedComboWeapon extends tool.Weapon {
         var self = this;
         if (this.share) {
             if (super.isLastCycle()) {
-                this.set_cycle(0);
+                this.cycle = 0;
                 tool.weap.dual.SharedComboWeapon.sharedCombo = ([] : Array<tool.Weapon>);
             } else {
-                self.set_cycle(self.get_cycle() + 1);
+                self.cycle = self.cycle + 1;
                 tool.weap.dual.SharedComboWeapon.sharedCombo.push(this);
             }
         } else {

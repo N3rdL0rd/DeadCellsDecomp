@@ -199,7 +199,7 @@ class BankEntrance extends en.Interactive {
         var value5: Float = 0.7 + 0.3 * Math.cos(this.glowT);
         this.runeGlow.alpha = (0.3 + 0.7 * int) * value5;
         this.rune.alpha = 0.6 + 0.4 * int;
-        this.rune.set_visible(this.runeGlow.set_visible(!this.isOpen));
+        this.rune.visible = this.runeGlow.visible = !this.isOpen;
         if (!this.isOpen) {
             this._level.fx.bigChestDust(this.getFootX(), this.getFootY(), this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
             var cd1: tool.Cooldown = this.cd;

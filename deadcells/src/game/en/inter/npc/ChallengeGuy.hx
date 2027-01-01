@@ -30,8 +30,8 @@ class ChallengeGuy extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/ghost.atlas"), "npcGhostIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("npcGhostTalk", 1, 0.2, () -> this.cd.has("talking"));
-        this.spr.get_anim().registerStateAnim("npcGhostIdle", 0, 0.2, null);
+        this.spr.anim.registerStateAnim("npcGhostTalk", 1, 0.2, () -> this.cd.has("talking"));
+        this.spr.anim.registerStateAnim("npcGhostIdle", 0, 0.2, null);
         this.glowSpr = new HSprite(Assets.lib.get("atlas/ghost.atlas"), "npcGhostIdleGlow");
         this._level.scroller.addChildAt(this.glowSpr, this.curLayer);
         this.glowSpr.setCenterRatio(0.5, 1.0);
@@ -82,12 +82,12 @@ class ChallengeGuy extends en.inter.Npc {
             this.say(Lang.t._("Alors comme ça, tu as réussi à trouver cet endroit..."), null, null, null);
             end;
             this.closeAllSays();
-            hero.spr.get_anim().play("yes", null, null);
+            hero.spr.anim.play("yes", null, null);
             1000;
             this._level.fx.attackAnnounce(hero);
             this.tw.createMs(this.sprAlpha, 0.0, 300.0).end(() -> gc.cm.signal("twAlpha"));
             end("twAlpha");
-            300 >> hero.spr.get_anim().play("remain", null, null).loop(null);
+            300 >> hero.spr.anim.play("remain", null, null).loop(null);
             this.setPosCase(hero.cx + 7, hero.cy, null, null);
             this.lookAt(hero);
             this.tw.createMs(this.sprAlpha, 1.0, 300.0).end(() -> gc.cm.signal("twAlpha"));
@@ -95,16 +95,16 @@ class ChallengeGuy extends en.inter.Npc {
             1500;
             hero.lookAt(this);
             this._level.fx.attackAnnounce(hero);
-            hero.spr.get_anim().stopWithStateAnims();
+            hero.spr.anim.stopWithStateAnims();
             this.say(Lang.t._("Et tu aimerais bien prendre ces trésors, hein ?"), null, null, null);
             end;
             this.closeAllSays();
             300;
-            hero.spr.get_anim().play("ohYes", null, null);
+            hero.spr.anim.play("ohYes", null, null);
             1000;
             this.tw.createMs(this.sprAlpha, 0.0, 300.0).end(() -> gc.cm.signal("twAlpha"));
             end("twAlpha");
-            300 >> hero.spr.get_anim().play("remain", null, null).loop(null);
+            300 >> hero.spr.anim.play("remain", null, null).loop(null);
             this.setPosCase(hero.cx - 4, hero.cy, null, null);
             this.lookAt(hero);
             this.tw.createMs(this.sprAlpha, 1.0, 300.0).end(() -> gc.cm.signal("twAlpha"));
@@ -112,11 +112,11 @@ class ChallengeGuy extends en.inter.Npc {
             1000;
             hero.lookAt(this);
             this._level.fx.attackAnnounce(hero);
-            hero.spr.get_anim().stopWithStateAnims();
+            hero.spr.anim.stopWithStateAnims();
             this.closeAllSays();
             this.say(Lang.t._("Et bien sache que si tu décides de les prendre, sortir d'ici sera beaucoup moins aisé que d'y entrer..."), null, null, null);
             end;
-            hero.spr.get_anim().play("what", null, null);
+            hero.spr.anim.play("what", null, null);
             this.say(Lang.t._("Bonne chance... NYAH AH AH AH AH AH AH"), 12589080, null, null);
             this.tw.createMs(this.sprAlpha, 0.0, 500.0);
             2500;
@@ -130,7 +130,7 @@ class ChallengeGuy extends en.inter.Npc {
     }
 
     public function onComplete(): Void {
-        this._level.game.hero.spr.get_anim().stopWithStateAnims();
+        this._level.game.hero.spr.anim.stopWithStateAnims();
         var user: User = this.getUser();
         user.story.incNpcProgress(this.npcId);
         this.tw.createMs(this.sprAlpha, 0.0, 300.0);

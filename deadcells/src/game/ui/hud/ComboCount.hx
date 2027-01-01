@@ -8,6 +8,7 @@ import ui.ImageVerticalAlign;
 import ui.Text;
 
 class ComboCount extends h2d.Flow {
+    public var pixelScale(get, never): Float;
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
@@ -53,14 +54,14 @@ class ComboCount extends h2d.Flow {
         this.sizePopLerp = 0.0;
         super(p);
         this.text = new Text(this, true, true, cast 1, ImageVerticalAlign.Bottom, { chars: "latin", font: "classic" });
-        this.text.set_textAlign(h2d.Text.Align.Center);
+        this.text.textAlign = h2d.Text.Align.Center;
         this.text.dropShadow = { dx: cast 3, dy: cast 3, color: 3355443, alpha: 0.8 };
         this.text.get_pixelScale = this.get_pixelScale;
         this.text.highResFont = true;
         this.text.canHaveBackground = false;
         this.multText = new Text(this, true, true, cast 1, ImageVerticalAlign.Bottom, { chars: "latin", font: "classic" });
         this.multText.get_pixelScale = this.get_pixelScale;
-        this.multText.set_textAlign(h2d.Text.Align.Center);
+        this.multText.textAlign = h2d.Text.Align.Center;
         this.multText.canHaveBackground = false;
         super.set_overflow(true);
         super.set_minWidth(super.set_maxWidth(1));
@@ -147,7 +148,7 @@ class ComboCount extends h2d.Flow {
         } else {
             this.setText(this.value + "");
         }
-        this.multText.set_text("x" + MLib.floatToStringPrecision(mult, 2));
+        this.multText.text = "x" + MLib.floatToStringPrecision(mult, 2);
         if (this.value == 0) {
             this.reset();
             return 0;
@@ -164,7 +165,7 @@ class ComboCount extends h2d.Flow {
         this.multSizePopLerp = value3 < 0.0 ? 0.0 : (value4 < value3 ? value4 : value3);
         var value5: Float = this.value / this.colorlerpSpeed;
         var lerpPos: Float = (value5 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
-        this.text.set_textColor(this.startColor);
+        this.text.textColor = this.startColor;
         if (lerpPos > 0.14 && lerpPos <= 0.33) {
             var startColor: Int = this.startColor;
             var endColorS12: Int = this.endColorS1;
@@ -175,7 +176,7 @@ class ComboCount extends h2d.Flow {
             var mixedGreen: Float = green + ((((endColorS12 >>> 8 & 255 : UInt))) - green) * value6;
             var blue: Float = (startColor & 255 : UInt);
             var mixedBlue: Float = blue + (((endColorS12 & 255 : UInt)) - blue) * value6;
-            this.text.set_textColor(Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))));
+            this.text.textColor = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0)));
         } else {
             if (lerpPos > 0.33 && lerpPos <= 0.66) {
                 var endColorS13: Int = this.endColorS1;
@@ -187,7 +188,7 @@ class ComboCount extends h2d.Flow {
                 var mixedGreen: Float = green + ((((endColorS22 >>> 8 & 255 : UInt))) - green) * value13;
                 var blue: Float = (endColorS13 & 255 : UInt);
                 var mixedBlue: Float = blue + (((endColorS22 & 255 : UInt)) - blue) * value13;
-                this.text.set_textColor(Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))));
+                this.text.textColor = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0)));
             } else {
                 if (lerpPos > 0.66) {
                     var endColorS23: Int = this.endColorS2;
@@ -199,7 +200,7 @@ class ComboCount extends h2d.Flow {
                     var mixedGreen: Float = green + ((((endColorS32 >>> 8 & 255 : UInt))) - green) * value20;
                     var blue: Float = (endColorS23 & 255 : UInt);
                     var mixedBlue: Float = blue + (((endColorS32 & 255 : UInt)) - blue) * value20;
-                    this.text.set_textColor(Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))));
+                    this.text.textColor = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0)));
                 }
             }
         }
@@ -212,7 +213,7 @@ class ComboCount extends h2d.Flow {
         this.onResize();
         this.sizePopLerp = 0.0;
         this.multSizePopLerp = 0.0;
-        this.text.set_textColor(this.startColor);
+        this.text.textColor = this.startColor;
     }
 
     public override function sync(ctx: h2d.RenderContext): Void {
@@ -245,7 +246,7 @@ class ComboCount extends h2d.Flow {
     public function playFx(fxName: String): Void {
         var p1: HParticle = HUD.ME.createPart(Assets.fx.getTile(fxName), null, null, true);
         var pt: h2d.col.Point = Main.ME.localToGlobal(this, cast 0, super.get_innerHeight() * 0.75);
-        var ps: Float = this.get_pixelScale();
+        var ps: Float = this.pixelScale;
         p1.playAnimAndKill(Assets.fx, fxName, 0.33);
         var p1T: h2d.Tile = p1.t;
         p1T.dx = -Std.int(0.6 * p1T.width);
@@ -259,7 +260,7 @@ class ComboCount extends h2d.Flow {
     }
 
     public function setText(str: String): Void {
-        this.text.set_text(str);
+        this.text.text = str;
     }
 
     public function onResize(): Void {

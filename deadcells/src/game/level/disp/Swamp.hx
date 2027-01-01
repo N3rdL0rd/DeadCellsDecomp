@@ -232,7 +232,7 @@ class Swamp extends BiomeDisp {
             t.dy = -Std.int(0.0 * t.height);
             t.setSize(t.width, Std.int(this.waterHeight));
             bmp = new h2d.Bitmap(t, null);
-            bmp.set_tileWrap(true);
+            bmp.tileWrap = true;
             bmp.alpha = 0.8;
             var bmpColor: h3d.Vector = bmp.color;
             var level2: pr.Level = this.level;
@@ -915,7 +915,7 @@ class Swamp extends BiomeDisp {
             p.gx = Math.random() * 0.005;
             p.gy = Math.random() * 0.005;
             p.dr = Math.PI * 0.01;
-            p.set_lifeS(2.5 + Math.random() * 2.5);
+            p.lifeS = 2.5 + Math.random() * 2.5;
             p.data0 = z;
             p.onUpdate = this.level.fx._parallax;
         }
@@ -1104,7 +1104,7 @@ class Swamp extends BiomeDisp {
     public function addWater(): Void {
         var w: Water = new Water(null);
         var t: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        t.wrap = h3d.mat.Data.Wrap.Repeat;
         w.shader.normal = t;
         var wShader: SSReflection = w.shader;
         wShader.applyNoiseOnOriginalColor = true;
@@ -1117,7 +1117,7 @@ class Swamp extends BiomeDisp {
             g.x = (zone.left : Int) * 24;
             g.y = (zone.waterLevel : Int) * 24;
             g.scaleY = ((zone.depth : Int) * 24) / tile.height;
-            g.set_tileWrap(true);
+            g.tileWrap = true;
             g.blendMode = h2d.BlendMode.None;
             (cast g.addShader(w.shader) : SSReflection);
             var levelFx: Fx = this.level.fx;

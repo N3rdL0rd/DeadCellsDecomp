@@ -34,7 +34,7 @@ class Fogger extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/fogger.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.fogger_n));
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
     }
 
     public override function behaviourAi(): Void {

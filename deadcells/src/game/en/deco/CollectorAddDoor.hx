@@ -54,10 +54,10 @@ class CollectorAddDoor extends en.Deco {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.hsFront != null) {
-            this.hsFront.set_visible(!this.isOutOfGame && this.visible);
+            this.hsFront.visible = !this.isOutOfGame && this.visible;
         }
         if (this.hsDarkDoor != null) {
-            this.hsDarkDoor.set_visible(!this.isOutOfGame && this.visible);
+            this.hsDarkDoor.visible = !this.isOutOfGame && this.visible;
         }
     }
 

@@ -57,7 +57,7 @@ class BossSelector extends GridSelector {
     }
 
     public override function get_maxPixelHei(): Int {
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         return Std.int(customStageHeight * 0.75);
     }
 
@@ -69,17 +69,17 @@ class BossSelector extends GridSelector {
         super.disableScrollTweenOnce();
         super.selectEntry(this.entries[0]);
         this.rightFlow = FlowBox.createBoxInfo(null, 5, 5, null, null);
-        this.rightFlow.set_isVertical(false);
-        this.rightFlow.set_horizontalSpacing(10);
-        this.rightFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.rightFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        this.rightFlow.isVertical = false;
+        this.rightFlow.horizontalSpacing = 10;
+        this.rightFlow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
+        this.rightFlow.verticalAlign = h2d.Flow.FlowAlign.Middle;
         this.mainFlow.addChild(this.rightFlow);
     }
 
     public override function createNewSectionText(f: h2d.Flow, sectionName: String): Text {
         var text: Text = Assets.makeText(sectionName, 9147597, true, f);
-        f.set_isVertical(true);
-        f.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+        f.isVertical = true;
+        f.verticalAlign = h2d.Flow.FlowAlign.Top;
         var separator: HSprite = Assets.ui.h_get("walterWhite", f);
         var v02: Null<Float> = Data.gui.byId.get("co_alphaLine").v0;
         if (v02 == null) {
@@ -88,7 +88,7 @@ class BossSelector extends GridSelector {
         separator.alpha = cast(v02, Float);
         this.separators.push(separator);
         f.reflow();
-        f.set_verticalSpacing(Std.int(5.0 * this.get_pixelScale()));
+        f.verticalSpacing = Std.int(5.0 * this.pixelScale);
         return text;
     }
 
@@ -147,16 +147,16 @@ class BossSelector extends GridSelector {
     public function addOrderListSection(lastSection: h2d.Flow): FlowBox {
         if (lastSection != null) {
             var arrow: HSprite = Assets.ui.h_get("listArrowROff");
-            var scaleX: Float = 0.3 * this.get_pixelScale();
+            var scaleX: Float = 0.3 * this.pixelScale;
             arrow.scaleX = scaleX;
             arrow.scaleY = scaleX;
             this.rightFlow.addChild(arrow);
         }
         var newSection: FlowBox = FlowBox.createBoxInfo(null, 3, 3, null, null);
-        newSection.set_isVertical(true);
-        newSection.set_verticalSpacing(10);
-        newSection.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        newSection.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        newSection.isVertical = true;
+        newSection.verticalSpacing = 10;
+        newSection.horizontalAlign = h2d.Flow.FlowAlign.Middle;
+        newSection.verticalAlign = h2d.Flow.FlowAlign.Middle;
         this.rightFlow.addChild(newSection);
         return newSection;
     }
@@ -179,13 +179,13 @@ class BossSelector extends GridSelector {
             curSectionIndex = entryIndex;
         } else {
             var arrow: HSprite = Assets.ui.h_get("listArrowDownOff");
-            var arrowScale: Float = 0.3 * this.get_pixelScale();
+            var arrowScale: Float = 0.3 * this.pixelScale;
             arrow.scaleX = arrowScale;
             arrow.scaleY = arrowScale;
             curSection.addChild(arrow);
         }
         var spr: HSprite = this.getBossSpr(entry.idx, entry.state == 2);
-        var sprScale: Float = 20.0 * this.get_pixelScale();
+        var sprScale: Float = 20.0 * this.pixelScale;
         var offset: h2d.col.IPoint;
         if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
             var frameData: FrameData = spr.frameData;
@@ -317,7 +317,7 @@ class BossSelector extends GridSelector {
         }
     }
 
-    public function updateBackground(bgSpr: HSprite, bgFrontSpr: HSprite, state: Int, hasCursor: Bool): Void { var bgGroup:String = "iconBRCustomBack"; var bgFrontGroup:String = "iconBRCustomFrame"; if (state > 0) { bgFrontGroup += "Selected"; } if (state > 1) { bgFrontGroup += "Mod"; } if (hasCursor) { bgGroup += "Highlight"; } var entryWid:Int = this.get_entryWid(); var offset:h2d.col.IPoint; if (!bgFrontSpr.destroyed && bgFrontSpr.lib != null && bgFrontSpr.groupName != null && bgFrontSpr.frameData != null) { var frameData:FrameData = bgFrontSpr.frameData; bgFrontSpr.rawTile.setPosition(frameData.x, frameData.y); bgFrontSpr.rawTile.setSize(frameData.wid, frameData.hei); var realX:Float = frameData.realX; var realY:Float = frameData.realY; var realWid:Float = frameData.realWid; var realHei:Float = frameData.realHei; offset = new h2d.col.IPoint(); var pivot1:SpritePivot = bgFrontSpr.pivot; if (!pivot1.isUndefined && !pivot1.usingFactor) { @:bypassAccessor offset.x = -Std.int(bgFrontSpr.pivot.coordX + realX); @:bypassAccessor offset.y = -Std.int(bgFrontSpr.pivot.coordY + realY); } else { var pivot2:SpritePivot = bgFrontSpr.pivot; if (!pivot2.isUndefined && pivot2.usingFactor) { @:bypassAccessor offset.x = -Std.int(realWid * bgFrontSpr.pivot.centerFactorX + realX); @:bypassAccessor offset.y = -Std.int(realHei * bgFrontSpr.pivot.centerFactorY + realY); } } } else { var rawTileWidth:Float = bgFrontSpr.rawTile.width; var rawTileHeight:Float = bgFrontSpr.rawTile.height; offset = new h2d.col.IPoint(); var pivot3:SpritePivot = bgFrontSpr.pivot; if (!pivot3.isUndefined && !pivot3.usingFactor) { @:bypassAccessor offset.x = -Std.int(bgFrontSpr.pivot.coordX); @:bypassAccessor offset.y = -Std.int(bgFrontSpr.pivot.coordY); } else { var pivot4:SpritePivot = bgFrontSpr.pivot; if (!pivot4.isUndefined && pivot4.usingFactor) { @:bypassAccessor offset.x = -Std.int(rawTileWidth * bgFrontSpr.pivot.centerFactorX); @:bypassAccessor offset.y = -Std.int(rawTileHeight * bgFrontSpr.pivot.centerFactorY); } } } bgFrontSpr.rawTile.dx = offset.x; bgFrontSpr.rawTile.dy = offset.y; bgFrontSpr.posChanged = true; bgSpr.scaleX = @:bypassAccessor bgFrontSpr.scaleX = entryWid / bgFrontSpr.rawTile.width; var entryHei:Int = this.get_entryHei(); var offset2:h2d.col.IPoint; if (!bgFrontSpr.destroyed && bgFrontSpr.lib != null && bgFrontSpr.groupName != null && bgFrontSpr.frameData != null) { var frameData2:FrameData = bgFrontSpr.frameData; bgFrontSpr.rawTile.setPosition(frameData2.x, frameData2.y); bgFrontSpr.rawTile.setSize(frameData2.wid, frameData2.hei); var realX2:Float = frameData2.realX; var realY2:Float = frameData2.realY; var realWid2:Float = frameData2.realWid; var realHei2:Float = frameData2.realHei; offset2 = new h2d.col.IPoint(); var pivot5:SpritePivot = bgFrontSpr.pivot; if (!pivot5.isUndefined && !pivot5.usingFactor) { @:bypassAccessor offset2.x = -Std.int(bgFrontSpr.pivot.coordX + realX2); @:bypassAccessor offset2.y = -Std.int(bgFrontSpr.pivot.coordY + realY2); } else { var pivot6:SpritePivot = bgFrontSpr.pivot; if (!pivot6.isUndefined && pivot6.usingFactor) { @:bypassAccessor offset2.x = -Std.int(realWid2 * bgFrontSpr.pivot.centerFactorX + realX2); @:bypassAccessor offset2.y = -Std.int(realHei2 * bgFrontSpr.pivot.centerFactorY + realY2); } } } else { var rawTileWidth2:Float = bgFrontSpr.rawTile.width; var rawTileHeight2:Float = bgFrontSpr.rawTile.height; offset2 = new h2d.col.IPoint(); var pivot7:SpritePivot = bgFrontSpr.pivot; if (!pivot7.isUndefined && !pivot7.usingFactor) { @:bypassAccessor offset2.x = -Std.int(bgFrontSpr.pivot.coordX); @:bypassAccessor offset2.y = -Std.int(bgFrontSpr.pivot.coordY); } else { var pivot8:SpritePivot = bgFrontSpr.pivot; if (!pivot8.isUndefined && pivot8.usingFactor) { @:bypassAccessor offset2.x = -Std.int(rawTileWidth2 * bgFrontSpr.pivot.centerFactorX); @:bypassAccessor offset2.y = -Std.int(rawTileHeight2 * bgFrontSpr.pivot.centerFactorY); } } } bgFrontSpr.rawTile.dx = offset2.x; bgFrontSpr.rawTile.dy = offset2.y; bgFrontSpr.posChanged = true; bgSpr.scaleY = @:bypassAccessor bgFrontSpr.scaleY = entryHei / bgFrontSpr.rawTile.height; bgSpr.set(null, bgGroup); bgFrontSpr.set(null, bgFrontGroup); }
+    public function updateBackground(bgSpr: HSprite, bgFrontSpr: HSprite, state: Int, hasCursor: Bool): Void { var bgGroup:String = "iconBRCustomBack"; var bgFrontGroup:String = "iconBRCustomFrame"; if (state > 0) { bgFrontGroup += "Selected"; } if (state > 1) { bgFrontGroup += "Mod"; } if (hasCursor) { bgGroup += "Highlight"; } var entryWid:Int = this.entryWid; var offset:h2d.col.IPoint; if (!bgFrontSpr.destroyed && bgFrontSpr.lib != null && bgFrontSpr.groupName != null && bgFrontSpr.frameData != null) { var frameData:FrameData = bgFrontSpr.frameData; bgFrontSpr.rawTile.setPosition(frameData.x, frameData.y); bgFrontSpr.rawTile.setSize(frameData.wid, frameData.hei); var realX:Float = frameData.realX; var realY:Float = frameData.realY; var realWid:Float = frameData.realWid; var realHei:Float = frameData.realHei; offset = new h2d.col.IPoint(); var pivot1:SpritePivot = bgFrontSpr.pivot; if (!pivot1.isUndefined && !pivot1.usingFactor) { @:bypassAccessor offset.x = -Std.int(bgFrontSpr.pivot.coordX + realX); @:bypassAccessor offset.y = -Std.int(bgFrontSpr.pivot.coordY + realY); } else { var pivot2:SpritePivot = bgFrontSpr.pivot; if (!pivot2.isUndefined && pivot2.usingFactor) { @:bypassAccessor offset.x = -Std.int(realWid * bgFrontSpr.pivot.centerFactorX + realX); @:bypassAccessor offset.y = -Std.int(realHei * bgFrontSpr.pivot.centerFactorY + realY); } } } else { var rawTileWidth:Float = bgFrontSpr.rawTile.width; var rawTileHeight:Float = bgFrontSpr.rawTile.height; offset = new h2d.col.IPoint(); var pivot3:SpritePivot = bgFrontSpr.pivot; if (!pivot3.isUndefined && !pivot3.usingFactor) { @:bypassAccessor offset.x = -Std.int(bgFrontSpr.pivot.coordX); @:bypassAccessor offset.y = -Std.int(bgFrontSpr.pivot.coordY); } else { var pivot4:SpritePivot = bgFrontSpr.pivot; if (!pivot4.isUndefined && pivot4.usingFactor) { @:bypassAccessor offset.x = -Std.int(rawTileWidth * bgFrontSpr.pivot.centerFactorX); @:bypassAccessor offset.y = -Std.int(rawTileHeight * bgFrontSpr.pivot.centerFactorY); } } } bgFrontSpr.rawTile.dx = offset.x; bgFrontSpr.rawTile.dy = offset.y; bgFrontSpr.posChanged = true; bgSpr.scaleX = @:bypassAccessor bgFrontSpr.scaleX = entryWid / bgFrontSpr.rawTile.width; var entryHei:Int = this.entryHei; var offset2:h2d.col.IPoint; if (!bgFrontSpr.destroyed && bgFrontSpr.lib != null && bgFrontSpr.groupName != null && bgFrontSpr.frameData != null) { var frameData2:FrameData = bgFrontSpr.frameData; bgFrontSpr.rawTile.setPosition(frameData2.x, frameData2.y); bgFrontSpr.rawTile.setSize(frameData2.wid, frameData2.hei); var realX2:Float = frameData2.realX; var realY2:Float = frameData2.realY; var realWid2:Float = frameData2.realWid; var realHei2:Float = frameData2.realHei; offset2 = new h2d.col.IPoint(); var pivot5:SpritePivot = bgFrontSpr.pivot; if (!pivot5.isUndefined && !pivot5.usingFactor) { @:bypassAccessor offset2.x = -Std.int(bgFrontSpr.pivot.coordX + realX2); @:bypassAccessor offset2.y = -Std.int(bgFrontSpr.pivot.coordY + realY2); } else { var pivot6:SpritePivot = bgFrontSpr.pivot; if (!pivot6.isUndefined && pivot6.usingFactor) { @:bypassAccessor offset2.x = -Std.int(realWid2 * bgFrontSpr.pivot.centerFactorX + realX2); @:bypassAccessor offset2.y = -Std.int(realHei2 * bgFrontSpr.pivot.centerFactorY + realY2); } } } else { var rawTileWidth2:Float = bgFrontSpr.rawTile.width; var rawTileHeight2:Float = bgFrontSpr.rawTile.height; offset2 = new h2d.col.IPoint(); var pivot7:SpritePivot = bgFrontSpr.pivot; if (!pivot7.isUndefined && !pivot7.usingFactor) { @:bypassAccessor offset2.x = -Std.int(bgFrontSpr.pivot.coordX); @:bypassAccessor offset2.y = -Std.int(bgFrontSpr.pivot.coordY); } else { var pivot8:SpritePivot = bgFrontSpr.pivot; if (!pivot8.isUndefined && pivot8.usingFactor) { @:bypassAccessor offset2.x = -Std.int(rawTileWidth2 * bgFrontSpr.pivot.centerFactorX); @:bypassAccessor offset2.y = -Std.int(rawTileHeight2 * bgFrontSpr.pivot.centerFactorY); } } } bgFrontSpr.rawTile.dx = offset2.x; bgFrontSpr.rawTile.dy = offset2.y; bgFrontSpr.posChanged = true; bgSpr.scaleY = @:bypassAccessor bgFrontSpr.scaleY = entryHei / bgFrontSpr.rawTile.height; bgSpr.set(null, bgGroup); bgFrontSpr.set(null, bgFrontGroup); }
 
     public function getSelectedState(index: Int): Null<Int> {
         var self: BossSelector = this;
@@ -416,18 +416,18 @@ class BossSelector extends GridSelector {
 
     public override function onResize(): Void {
         super.onResize();
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var value: Float = customStageWidth * 0.5;
         var totalWidth: Int = Std.int(value);
         for (s in this.separators) {
             s.scaleX = totalWidth;
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             s.scaleY = pixelScale;
         }
         this.updateOrderList();
-        var hei: Int = this.get_maxPixelHei();
-        this.rightFlow.set_minHeight(this.rightFlow.set_maxHeight(Std.int(hei / 2)));
-        this.rightFlow.set_minWidth(this.rightFlow.set_maxWidth(Std.int(this.get_pixelScale() * 112.0)));
+        var hei: Int = this.maxPixelHei;
+        this.rightFlow.minHeight = this.rightFlow.maxHeight = Std.int(hei / 2);
+        this.rightFlow.minWidth = this.rightFlow.maxWidth = Std.int(this.pixelScale * 112.0);
         this.rightFlow.reflow();
     }
 
@@ -452,19 +452,19 @@ class BossSelector extends GridSelector {
             var __clAction1: Int = 21;
             if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                 var parent2: tool.Controller = controller2.parent;
-                if (!parent2.padIsPressed(parent2.get_bindings().padA[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padB[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padC[__clAction1])) {
-                    var primary: Int = parent2.get_bindings().primary[__clAction1];
+                if (!parent2.padIsPressed(parent2.bindings.padA[__clAction1]) && !parent2.padIsPressed(parent2.bindings.padB[__clAction1]) && !parent2.padIsPressed(parent2.bindings.padC[__clAction1])) {
+                    var primary: Int = parent2.bindings.primary[__clAction1];
                     var isPressed5: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isPressed(primary));
                     var isPressed: Bool;
                     if (!isPressed5) {
-                        var secondary: Int = parent2.get_bindings().secondary[__clAction1];
+                        var secondary: Int = parent2.bindings.secondary[__clAction1];
                         isPressed = parent2.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                     } else {
                         isPressed = true;
                     }
                     if (!isPressed) {
-                        var third: Int = parent2.get_bindings().third[__clAction1];
+                        var third: Int = parent2.bindings.third[__clAction1];
                         isPressed2 = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third));
                     } else {
                         isPressed2 = true;
@@ -487,19 +487,19 @@ class BossSelector extends GridSelector {
             var __clAction2: Int = 15;
             if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                 var parent3: tool.Controller = controller3.parent;
-                if (!parent3.padIsPressed(parent3.get_bindings().padA[__clAction2]) && !parent3.padIsPressed(parent3.get_bindings().padB[__clAction2]) && !parent3.padIsPressed(parent3.get_bindings().padC[__clAction2])) {
-                    var primary2: Int = parent3.get_bindings().primary[__clAction2];
+                if (!parent3.padIsPressed(parent3.bindings.padA[__clAction2]) && !parent3.padIsPressed(parent3.bindings.padB[__clAction2]) && !parent3.padIsPressed(parent3.bindings.padC[__clAction2])) {
+                    var primary2: Int = parent3.bindings.primary[__clAction2];
                     var isPressed6: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isPressed(primary2));
                     var isPressed3: Bool;
                     if (!isPressed6) {
-                        var secondary2: Int = parent3.get_bindings().secondary[__clAction2];
+                        var secondary2: Int = parent3.bindings.secondary[__clAction2];
                         isPressed3 = parent3.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary2 < 0 ? false : hxd.Key.isPressed(secondary2);
                     } else {
                         isPressed3 = true;
                     }
                     if (!isPressed3) {
-                        var third2: Int = parent3.get_bindings().third[__clAction2];
+                        var third2: Int = parent3.bindings.third[__clAction2];
                         isPressed4 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isPressed(third2));
                     } else {
                         isPressed4 = true;

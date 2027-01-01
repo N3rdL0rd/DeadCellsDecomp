@@ -553,7 +553,7 @@ class Mob extends Entity {
     @:generated public static function createSideKick(h: en.Hero, k: String, cx: Int, cy: Int, tier: Int): en.Mob {
         var e: en.Mob = en.Mob.create(k, h._level, cx, cy, tier);
         h.addSideKick(e);
-        e.set_team(h._team);
+        e.team = h._team;
         e.parent = h;
         e.dx = 0.2 * h.dir;
         return e;
@@ -586,16 +586,19 @@ class Mob extends Entity {
         return atk;
     }
 
+    public var mvWalk(get, never): tool.mv.MobWalk;
     public function get_mvWalk(): tool.mv.MobWalk {
         var move: tool.AutoMove = this.move;
         return Std.downcast(move, tool.mv.MobWalk);
     }
 
+    public var mvFly(get, never): tool.mv.MvFly;
     public function get_mvFly(): tool.mv.MvFly {
         var move: tool.AutoMove = this.move;
         return Std.downcast(move, tool.mv.MvFly);
     }
 
+    public var mvBounce(get, never): tool.mv.MobWalkBounce;
     public function get_mvBounce(): tool.mv.MobWalkBounce {
         var move: tool.AutoMove = this.move;
         return Std.downcast(move, tool.mv.MobWalkBounce);
@@ -605,16 +608,19 @@ class Mob extends Entity {
         return false;
     }
 
+    public var flying(get, never): Bool;
     public function get_flying(): Bool {
         return this.infos.genTags.has(Data.Mob_genTags.Flying);
     }
 
+    public var slowPerStack(get, never): Float;
     public function get_slowPerStack(): Float {
         return 1.0 / this.thawMaxStacks;
     }
 
+    public var slowFactor(get, never): Float;
     public function get_slowFactor(): Float {
-        var value: Float = 1.0 - this.get_slowPerStack() * super.countAffect(133);
+        var value: Float = 1.0 - this.slowPerStack * super.countAffect(133);
         if (value < 0.0) {
             return 0.0;
         }
@@ -2250,14 +2256,14 @@ class Mob extends Entity {
                             n138 = (this5 > 0.0 ? 1 : -1);
                             var value12: Float = 0.5 + (this.dx + this.bdx + (this5 < 0.0 ? -this5 : this5)) * 5.0;
                             var absDiff: Float;
-                            if (this.get_pf() == null) {
+                            if (this.pf == null) {
                                 absDiff = 0.0;
                             } else {
                                 cellX = this.cx + this.xr;
                                 if (n138 == -1) {
-                                    value19 = this.get_pf().left;
+                                    value19 = this.pf.left;
                                 } else {
-                                    pf = this.get_pf();
+                                    pf = this.pf;
                                     value19 = pf.left + pf.wid - 1 + 1;
                                 }
                                 var diff: Float = cellX - value19;
@@ -2271,14 +2277,14 @@ class Mob extends Entity {
                         if (e.life > 0 && !e.destroyed) {
                             var signPropsBump: Int = (propsBump > 0.0 ? 1 : -1);
                             var value23: Float = 0.5 + (e.dx + e.bdx + (propsBump < 0.0 ? -propsBump : propsBump)) * 5.0;
-                            if (e.get_pf() == null) {
+                            if (e.pf == null) {
                                 team = 0.0;
                             } else {
                                 eCellX = e.cx + e.xr;
                                 if (signPropsBump == -1) {
-                                    this3 = e.get_pf().left;
+                                    this3 = e.pf.left;
                                 } else {
-                                    var pf2: Platform = e.get_pf();
+                                    var pf2: Platform = e.pf;
                                     this3 = pf2.left + pf2.wid - 1 + 1;
                                 }
                                 var edgeDelta = eCellX - this3;
@@ -2365,10 +2371,10 @@ class Mob extends Entity {
                     } else {
                         flag22 = false;
                     }
-                    if (flag22 && this.get_pf() != null) {
+                    if (flag22 && this.pf != null) {
                         var count: Int = en.inter.ShieldPylon.countFor(this);
                         while(count++<cast(inf.props.count,Int)){
-                            var pf: Platform = this.get_pf();
+                            var pf: Platform = this.pf;
                             var list8: Array<Int> = ([] : Array<Int>);
                             var intIterator: IntIterator = new IntIterator(pf.left, pf.left+pf.wid-1+1);
                             var intIterator2: Iterator<Int> = intIterator;
@@ -2633,7 +2639,7 @@ class Mob extends Entity {
     }
 
     public function shortCautiousJump(jDir: Int, dCase: Float, spd: Null<Float> = 1.0): Void {
-        this.get_mvWalk().hJump(jDir * dCase, (dCase >= 2.0 ? 0.6 : 0.25), 1.5 * cast(spd, Float), false);
+        this.mvWalk.hJump(jDir * dCase, (dCase >= 2.0 ? 0.6 : 0.25), 1.5 * cast(spd, Float), false);
     }
 
     public function createOldMobSkill(inf: Data.Mob_skill): tool.skill.OldMobSkill {
@@ -3182,7 +3188,7 @@ class Mob extends Entity {
         var cd3: tool.Cooldown = this.cd;
         var cd4: tool.Cooldown = this.cd;
         cd3.setF("tempDeathRevive", cast(this.infos.props.immortalityDuration, Float) * (1 + this.revivals) * cd4.baseFps, false);
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         super.disableRepellingForS(99999.0, true);
         if (this.lastAtkData != null) {
             var dirSourceToTarget: Int = this.lastAtkData.dirSourceToTarget();
@@ -3311,7 +3317,7 @@ class Mob extends Entity {
         }
         if (!this.onDieDone && this.cd.has("accountedInMobCount")) {
             var level3: pr.Level = this._level;
-            level3.set_mobsLeftCount(level3.get_mobsLeftCount() - 1);
+            level3.mobsLeftCount = level3.mobsLeftCount - 1;
         }
         if (this._level.game.infection != null && this.cd.has("infectionGracePeriod")) {
             this._level.game.infection.cancelGracePeriodFrom(this);
@@ -4527,13 +4533,13 @@ class Mob extends Entity {
         }
         var flag3: Bool;
         if (flag2) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             flag3 = !(!anim.destroyed && anim.stack.length > 0 && anim.stack[0].group == "breach");
         } else {
             flag3 = false;
         }
         if (flag3 && !this.cd.has("imminentAtk")) {
-            this.spr.get_anim().playOverlap("breach", 1.5);
+            this.spr.anim.playOverlap("breach", 1.5);
         }
         var flag4: Bool;
         if (this.allowHitOverlapAnims && a.dmgType == DamageType.Physical && a.hitResult != HitResult.Critical) {
@@ -4544,7 +4550,7 @@ class Mob extends Entity {
         }
         var flag5: Bool;
         if (flag4) {
-            var anim2: AnimManager = this.spr.get_anim();
+            var anim2: AnimManager = this.spr.anim;
             flag5 = !(!anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "hit");
         } else {
             flag5 = false;
@@ -4553,7 +4559,7 @@ class Mob extends Entity {
             var cd5: tool.Cooldown = this.cd;
             var ctlRate = this.cd;
             cd5.setF("hitOverlap", (0.2 + Math.random() * 0.09999999999999998) * ctlRate.baseFps, false);
-            this.spr.get_anim().playOverlap("hit", 1.5);
+            this.spr.anim.playOverlap("hit", 1.5);
         }
         if (a.source != null) {
             var aRawFinalDmg2: Float = a.rawFinalDmg;
@@ -4891,12 +4897,12 @@ class Mob extends Entity {
     public function onBreach(a: tool.atk.AttackData): Void {
         this.interruptSkills();
         this.bump(0.0, -0.2, null);
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         this.setAffectS(8, this.breachStunDuration);
         this._level.fx.breach(a);
         var sprLib: SpriteLib = this.spr.lib;
         if (sprLib.exists("breach")) {
-            this.spr.get_anim().play("breach", null, null).setSpeed(1.25);
+            this.spr.anim.play("breach", null, null).setSpeed(1.25);
         }
         Boot.ME.slowMo(0.05, 0.3, null, null);
     }
@@ -4909,7 +4915,7 @@ class Mob extends Entity {
                     && !e.cd.has("contactHit")
                     && !this.cd.has("contactHit")
                     && this.infos.props.noContactAttack != true;
-                if (hasContactAttack && !this._level.game.hasCinematic() && e.get_weight() * e.getAdjustedWeightFactor(this) < 99999.0) {
+                if (hasContactAttack && !this._level.game.hasCinematic() && e.weight * e.getAdjustedWeightFactor(this) < 99999.0) {
                     this.cd.setS("recentContact", (0.6 + Math.random() * 0.20000000000000007), false);
                     this.contactAttack(e);
                     this.attackeds.set(e.__uid, true);
@@ -5000,12 +5006,12 @@ class Mob extends Entity {
                 this.delayedVolte = null;
             }
             this.move.stop();
-            if (this.get_mvWalk() != null) {
-                this.get_mvWalk().cancelJump();
+            if (this.mvWalk != null) {
+                this.mvWalk.cancelJump();
             }
         }
         if (x == 8 && isActive && !pr.Game.ME.hasCinematic()) {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         }
         if (x == 23) {
             if (isActive) {
@@ -5216,9 +5222,9 @@ class Mob extends Entity {
         }
         var value: Float = 0.5;
         var slowFactor: Float;
-        if (!this.spr.get_anim().hasOverlapAnim()) {
+        if (!this.spr.anim.hasOverlapAnim()) {
             if (this.affects[133].length > 0) {
-                slowFactor = this.get_slowFactor();
+                slowFactor = this.slowFactor;
             } else {
                 slowFactor = 1.0;
             }
@@ -5239,7 +5245,7 @@ class Mob extends Entity {
             @:bypassAccessor this.invisibilityAlpha = 0.68;
         }
         super.postUpdate();
-        this.spr.get_anim().genSpeed = this.getAnimSpeed();
+        this.spr.anim.genSpeed = this.getAnimSpeed();
         var slowed: Bool = (this.affects[133].length > 0 || this.affects[24].length > 0) && !this.cd.hasSetS("slowFx", 0.1, false);
         if (slowed) {
             this._level.fx.slowedDown(this, 16511628);
@@ -5348,9 +5354,9 @@ class Mob extends Entity {
                     p.scaleX = value2 / p.t.width;
                     p.scaleY = rnd(1.0, 1.5, true);
                     p.rotation = ang + rnd(0.0, 0.02, true);
-                    p.set_lifeS(rnd(0.2, 0.3));
+                    p.lifeS = rnd(0.2, 0.3);
                     var value3: Float = j * (0.2 * i / n);
-                    p.set_delayS(value3);
+                    p.delayS = value3;
                 }
                 lx = x;
                 ly = y;
@@ -5452,8 +5458,8 @@ class Mob extends Entity {
 
     public override function onTouchWall(wDir: Int): Void {
         super.onTouchWall(wDir);
-        if (this.get_mvWalk() != null) {
-            this.get_mvWalk().cancelJump();
+        if (this.mvWalk != null) {
+            this.mvWalk.cancelJump();
         }
         if (this.affects[104].length > 0) {
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(null, super.getHighestAffectValue(104), null);
@@ -5591,7 +5597,7 @@ class Mob extends Entity {
 
     public function getMoveSpeedMul(): Float {
         var baseMoveSpeedMul: Float = this.baseMoveSpeedMul;
-        var slowFactor: Float = (this.affects[133].length > 0 ? this.get_slowFactor() : 1.0);
+        var slowFactor: Float = (this.affects[133].length > 0 ? this.slowFactor : 1.0);
         var timeDistorsionFactor: Float = (this.affects[24].length > 0 ? this.timeDistorsionFactor : 1.0);
         var flag: Bool = this.elite && this.affects[34].length > 0;
         var value: Float = (this._level.game.infection.mobsSpeedMultiplier.isActive && !this.elite ? this._level.game.infection.mobsSpeedMultiplier.value : 1.0);
@@ -5605,7 +5611,7 @@ class Mob extends Entity {
 
     public function getMovePauseMul(): Float {
         var value: Float = this.baseMovePauseMul * (this.elite ? 0.6 : 1.0);
-        var value2: Float = (this.affects[133].length > 0 ? 1.0 / this.get_slowFactor() : 0.0);
+        var value2: Float = (this.affects[133].length > 0 ? 1.0 / this.slowFactor : 0.0);
         return value * value2;
     }
 
@@ -5721,7 +5727,7 @@ class Mob extends Entity {
             this.onScreenRecent = 10.0 * this.cd.baseFps;
             if (super.get_pf() != null && !this.cd.hasSetF("wakePfMobs", this.cd.baseFps, false)) {
                 for (e in this._team.asMobs) {
-                    if (e != this && e.get_pf() == super.get_pf() && e.isOutOfGame) {
+                    if (e != this && e.pf == super.get_pf() && e.isOutOfGame) {
                         e.onScreenRecent = this.onScreenRecent;
                     }
                 }
@@ -5920,17 +5926,17 @@ class Mob extends Entity {
     }
 
     public function aggressiveTeleportAi(): Void {
-        if (super.get_pf() == null || this.aTarget == null || this.aTarget.get_pf() == null) {
+        if (super.get_pf() == null || this.aTarget == null || this.aTarget.pf == null) {
             return;
         }
         var flag: Bool;
-        if (this.canTeleportNow() && !this.get_flying()) {
+        if (this.canTeleportNow() && !this.flying) {
             flag = this.isOnGround();
         } else {
             flag = false;
         }
         var inRange: Bool;
-        if (flag && !this.aiLocked() && !this.moveBlocked() && this.aTarget.canBeDetected() && super.get_pf() != this.aTarget.get_pf()) {
+        if (flag && !this.aiLocked() && !this.moveBlocked() && this.aTarget.canBeDetected() && super.get_pf() != this.aTarget.pf) {
             var aTarget3: Entity = this.aTarget;
             var dist: Float;
             if (aTarget3 == null) {
@@ -5977,7 +5983,7 @@ class Mob extends Entity {
                 return;
             }
             var pfCells: Array<Int> = ([] : Array<Int>);
-            var pf: Platform = this.aTarget.get_pf();
+            var pf: Platform = this.aTarget.pf;
             var x: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (x.hasNext()) {
                 var x2: Int = x.next();
@@ -5993,7 +5999,7 @@ class Mob extends Entity {
                     score = all.score;
                     var gameCd: Cooldown = (this : Mob)._level.game.cd;
                     var levelMap3: LevelMap = (this : Mob).getLevelMap();
-                    var n: Int = 83886080 | (cast(dh.all[i].item, Int) + (this : Mob).aTarget.get_pf().walkY * levelMap3.wid & 4194303);
+                    var n: Int = 83886080 | (cast(dh.all[i].item, Int) + (this : Mob).aTarget.pf.walkY * levelMap3.wid & 4194303);
                     all.score = score + (gameCd.fastCheck.exists(n) ? -20.0 : 0.0);
                 }
             }
@@ -6032,7 +6038,7 @@ class Mob extends Entity {
                 }
                 var btTarget: tool.CPoint;
                 btTarget = this.btTarget;
-                var walkY2: Int = this.aTarget.get_pf().walkY;
+                var walkY2: Int = this.aTarget.pf.walkY;
                 btTarget.cx = cast(x2, Int);
                 btTarget.cy = walkY2;
                 var inf: Data.Mob_skill = this.getEliteSkillInfos("aggressiveTeleport");
@@ -6103,11 +6109,11 @@ class Mob extends Entity {
 
     public function eliteTeleportAi(): Void {
         var mob: en.Mob = this;
-        if (super.get_pf() == null || this.aTarget == null || this.aTarget.get_pf() == null) {
+        if (super.get_pf() == null || this.aTarget == null || this.aTarget.pf == null) {
             return;
         }
         var inRange: Bool;
-        if (this.canTeleportNow() && !this.get_flying() && super.get_pf() != this.aTarget.get_pf()) {
+        if (this.canTeleportNow() && !this.flying && super.get_pf() != this.aTarget.pf) {
             var aTarget: Entity = this.aTarget;
             var dist: Float;
             if (aTarget == null) {
@@ -6129,7 +6135,7 @@ class Mob extends Entity {
         }
         if (inRange && this.eTeleport.isReady() && !this.cd.hasSetS("eliteTeleportCheck", 0.3, false) && !this.cd.has("eTeleportLock")) {
             var pfCells: Array<Int> = ([] : Array<Int>);
-            var pf: Platform = this.aTarget.get_pf();
+            var pf: Platform = this.aTarget.pf;
             var x: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (x.hasNext()) {
                 var x2: Int = x.next();
@@ -6172,7 +6178,7 @@ class Mob extends Entity {
                 }
                 var etTarget: tool.CPoint;
                 etTarget = this.etTarget;
-                var walkY2: Int = this.aTarget.get_pf().walkY;
+                var walkY2: Int = this.aTarget.pf.walkY;
                 etTarget.cx = cast(x2, Int);
                 etTarget.cy = walkY2;
                 this.eTeleport.prepare(null);
@@ -6187,17 +6193,17 @@ class Mob extends Entity {
         if (this.aTarget == null) {
             this.setAttackTarget(this._level.game.hero);
         }
-        if (!(super.get_pf() != null && this.aTarget.get_pf() != null) || this._level.game.user.br_hasAggressiveMobs()) {
+        if (!(super.get_pf() != null && this.aTarget.pf != null) || this._level.game.user.br_hasAggressiveMobs()) {
             return;
         }
         var flag: Bool;
-        if (this.canTeleportNow() && !this.get_flying()) {
+        if (this.canTeleportNow() && !this.flying) {
             flag = this.isOnGround();
         } else {
             flag = false;
         }
         var inRange: Bool;
-        if (flag && !this.aiLocked() && !this.moveBlocked() && this.aTarget.canBeDetected() && super.get_pf() != this.aTarget.get_pf()) {
+        if (flag && !this.aiLocked() && !this.moveBlocked() && this.aTarget.canBeDetected() && super.get_pf() != this.aTarget.pf) {
             var aTarget: Entity = this.aTarget;
             var dist: Float;
             if (aTarget == null) {
@@ -6219,7 +6225,7 @@ class Mob extends Entity {
         }
         if (inRange && this.aggrTeleport.isReady() && !this.cd.hasSetS("aggrTeleportCheck", 0.45, false) && !this.cd.has("aggrTeleportLock")) {
             var pfCells: Array<Int> = ([] : Array<Int>);
-            var pf: Platform = this.aTarget.get_pf();
+            var pf: Platform = this.aTarget.pf;
             var x: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (x.hasNext()) {
                 var x2: Int = x.next();
@@ -6235,7 +6241,7 @@ class Mob extends Entity {
                     score = all.score;
                     var gameCd: Cooldown = (this : Mob)._level.game.cd;
                     var levelMap: LevelMap = (this : Mob).getLevelMap();
-                    var n: Int = 83886080 | (cast(dh.all[i].item, Int) + (this : Mob).aTarget.get_pf().walkY * levelMap.wid & 4194303);
+                    var n: Int = 83886080 | (cast(dh.all[i].item, Int) + (this : Mob).aTarget.pf.walkY * levelMap.wid & 4194303);
                     all.score = score + (gameCd.fastCheck.exists(n) ? -20.0 : 0.0);
                 }
             }
@@ -6274,7 +6280,7 @@ class Mob extends Entity {
                 }
                 var btTarget: tool.CPoint;
                 btTarget = this.btTarget;
-                var walkY2: Int = this.aTarget.get_pf().walkY;
+                var walkY2: Int = this.aTarget.pf.walkY;
                 btTarget.cx = cast(x2, Int);
                 btTarget.cy = walkY2;
                 var inf: Data.Mob_skill = this.getEliteSkillInfos("necromancedTeleport");
@@ -6529,7 +6535,7 @@ class Mob extends Entity {
         var centerY2: Float;
         var flag: Bool;
         if (h.canBeDetected()) {
-            if (h.get_pf() == super.get_pf()) {
+            if (h.pf == super.get_pf()) {
                 if (h == null) {
                     distSq = 99999.0;
                 } else {
@@ -6717,7 +6723,7 @@ class Mob extends Entity {
                 }
             }
         }
-        var noColl2: Bool = this.get_flying() && !(this.getLevelMap().hasColl(this.cx, this.cy));
+        var noColl2: Bool = this.flying && !(this.getLevelMap().hasColl(this.cx, this.cy));
         if (noColl2) {
             var lastStablePt: tool.CPoint = this.lastStablePt;
             lastStablePt.cx = this.cx;
@@ -6988,11 +6994,11 @@ class Mob extends Entity {
     }
 
     public function shootXHook(): Float {
-        return this.get_shootX();
+        return this.shootX;
     }
 
     public function shootYHook(): Float {
-        return this.get_shootY();
+        return this.shootY;
     }
 
     public override function destroy(): Void {

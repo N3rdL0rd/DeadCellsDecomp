@@ -32,8 +32,8 @@ class Shocker extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/shocker.atlas");
         super.initSprite(lib, "idle", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.shocker_n));
-        this.spr.get_anim().registerStateAnim("atkLoad", 1, null, () -> this.cd.has("shocking"));
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerStateAnim("atkLoad", 1, null, () -> this.cd.has("shocking"));
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
     }
 
     public override function init(): Void {
@@ -78,7 +78,7 @@ class Shocker extends en.Mob {
     };
         atk.dynOnChargeStart = () -> {
         atk.playChargeSfx(null, this.isAlive, false, 0.2, null);
-        this.spr.get_anim().play("atkLoad", null, null).loop(null);
+        this.spr.anim.play("atkLoad", null, null).loop(null);
         this.cd.setF("glowChanged", 99999.0 * this.cd.baseFps, false);
         return;
     };
@@ -112,7 +112,7 @@ class Shocker extends en.Mob {
         return;
     };
         atk.dynOnExecute = function(value7: Float): Void {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
             atk.playReleaseSfx(null, null);
             this.cd.setF("shocking", cast(inf.props.duration, Float) * this.cd.baseFps, false);
         };

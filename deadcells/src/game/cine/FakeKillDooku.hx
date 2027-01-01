@@ -64,16 +64,16 @@ class SpawnTheBeast extends Entity {
         var name: String = langT.get(this.boss.infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, { chars: Lang.getCurrentCharset(), font: "avril" });
         this._level.game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var x: Float = Std.int(customStageWidth - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var x: Float = Std.int(customStageWidth - Std.int(nameBossTxt.textWidth * nameBossTxt.scaleX)) >> 1;
         nameBossTxt.x = x;
-        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         nameBossTxt.y = customStageHeight * 0.18;
         nameBossTxt.alpha = 0.0;
-        if (this.boss.get_hardMode()) {
-            nameBossTxt.set_textColor(cast(Text.COLORS.get("BL"), Int));
+        if (this.boss.hardMode) {
+            nameBossTxt.textColor = cast(Text.COLORS.get("BL"), Int);
         }
-        nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
+        nameBossTxt.visible = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
         var gc: GameCinematic = new GameCinematic();
         gc.disableBars();
         gc.cm.create({
@@ -96,7 +96,7 @@ class SpawnTheBeast extends Entity {
             500;
             hero.dir = 1;
             500;
-            hero.spr.get_anim().play("what", 1, null);
+            hero.spr.anim.play("what", 1, null);
             500;
             this.boss.sprite.anim.blendMode = h2d.BlendMode.Alpha;
             @:step {
@@ -107,7 +107,7 @@ class SpawnTheBeast extends Entity {
             };
             this.boss.sprite.setVisible(true);
             1700;
-            hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
+            hero.spr.anim.play("idleThink", null, null).play("think", 99999, true);
             2400;
             this.boss.sprite.anim.blendMode = h2d.BlendMode.None;
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_purpleDLC_dookuBeast_platform_stomp, cast 1, null, null);
@@ -116,7 +116,7 @@ class SpawnTheBeast extends Entity {
             this._level.viewport.tweenZoom(0.76, 150.0);
             hero.dir = -1;
             @:step {
-                var play: AnimManager = hero.spr.get_anim().play("idleHoulala", null, null);
+                var play: AnimManager = hero.spr.anim.play("idleHoulala", null, null);
                 play.chain("houlala");
                 play.chain("houlalaIdle");
                 play.play("crouch", 99999, true);
@@ -139,9 +139,9 @@ class SpawnTheBeast extends Entity {
                 }
             };
             this._level.viewport.shakeS(1.0, 1.0, 3.0);
-            this._level.fx.behemothScream(this.boss.get_headX(), this.boss.get_headY(), this.boss.dir, 0.5, (this.boss.get_hardMode() ? 16711680 : 16777215));
+            this._level.fx.behemothScream(this.boss.headX, this.boss.headY, this.boss.dir, 0.5, (this.boss.hardMode ? 16711680 : 16777215));
             hero.lookAt(this.boss);
-            hero.spr.get_anim().stopWithStateAnims();
+            hero.spr.anim.stopWithStateAnims();
             2100;
             this.boss.head.visible = true;
             1000;

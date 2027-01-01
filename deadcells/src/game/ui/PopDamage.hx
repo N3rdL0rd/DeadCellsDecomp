@@ -25,8 +25,8 @@ class PopDamage extends Process {
         this.level.uiProcesses.push(this);
         this.tracked = e;
         super.createRootInLayers(this.level.root, Const.ROOT_DP_CTX_UI);
-        this.startIGX = this.tracked.get_headX();
-        this.startIGY = this.tracked.get_headY();
+        this.startIGX = this.tracked.headX;
+        this.startIGY = this.tracked.headY;
         this.flow = new h2d.Flow(this.root);
         var col:Int = Type.enumIndex(ad.dmgType);
         switch (col) {
@@ -45,12 +45,12 @@ class PopDamage extends Process {
             col = 16760576;
         }
         this.text = new Text(this.flow, ad.hitResult == HitResult.Critical || ad.dmgType == DamageType.BleedExplosion, null, (null : Null<Float>), null, customFont);
-        this.text.set_textAlign(h2d.Text.Align.Center);
-        this.text.set_text(Std.string(ad.finalDmg) + ((1.0 < ad.dmgBonusMul || 0.0 < ad.dmgScaledAdd) ? "+" : ""));
-        this.text.set_textColor(col);
+        this.text.textAlign = h2d.Text.Align.Center;
+        this.text.text = Std.string(ad.finalDmg) + ((1.0 < ad.dmgBonusMul || 0.0 < ad.dmgScaledAdd) ? "+" : "");
+        this.text.textColor = col;
         this.text.canHaveBackground = false;
         this.flow.x = 0.0;
-        var d:Int = Std.int(this.get_pixelScale() * 9.0);
+        var d:Int = Std.int(this.pixelScale * 9.0);
         this.flow.y = switch (dmgIdx) {
             case 0: 0.0;
             case 1: d;
@@ -80,15 +80,15 @@ class PopDamage extends Process {
 
     public function doMovement(e: Entity, ad: tool.atk.AttackData): Void {
         var tw2: Tweenie = this.tw;
-        var n: Int = ad.dirSourceToTarget() * Std.int(this.get_pixelScale() * 45.0);
+        var n: Int = ad.dirSourceToTarget() * Std.int(this.pixelScale * 45.0);
         var random: Int = Std.random(5);
         var randSign: Int = Std.random(2) * 2 - 1;
-        var value: Float = random * randSign * this.get_pixelScale();
+        var value: Float = random * randSign * this.pixelScale;
         var value2: Int = Std.int(value);
         tw2.createMs(this.flow.x, n + value2, TType.TEaseOut, 120);
         var tw4: Tweenie = this.tw;
-        var n3: Int = Std.int(this.get_pixelScale() * 5.0);
-        tw4.createMs(this.flow.y, -n3, TType.TEaseOut, 100).chainMs(this.flow.y - Std.int(this.get_pixelScale() * 4.0), null, cast 200);
+        var n3: Int = Std.int(this.pixelScale * 5.0);
+        tw4.createMs(this.flow.y, -n3, TType.TEaseOut, 100).chainMs(this.flow.y - Std.int(this.pixelScale * 4.0), null, cast 200);
         this.tw.createMs(this.flow.scaleY, 1>1.5, TType.TLinear, 50).chainMs(1.0, null, cast 100);
     }
 

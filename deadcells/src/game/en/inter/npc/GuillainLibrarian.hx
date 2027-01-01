@@ -32,7 +32,7 @@ class GuillainLibrarian extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/bankGuillains.atlas"), "GuillainLibrarian", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("GuillainLibrarian", 0, 0.11, null);
+        this.spr.anim.registerStateAnim("GuillainLibrarian", 0, 0.11, null);
     }
 
     public override function onFocus(): Void {

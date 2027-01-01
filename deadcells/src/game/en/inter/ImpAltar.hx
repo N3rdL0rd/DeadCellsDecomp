@@ -72,7 +72,7 @@ class ImpAltar extends en.Interactive {
         });
         dh.score(function(element3) {
             var levelMap: LevelMap = this.getLevelMap();
-            return levelMap.platformGrid[element3.x + (element3.y + 1) * levelMap.wid] != m.get_pf() ? 10.0 : 0.0;
+            return levelMap.platformGrid[element3.x + (element3.y + 1) * levelMap.wid] != m.pf ? 10.0 : 0.0;
         });
         dh.score(function(element4) {
             element4;

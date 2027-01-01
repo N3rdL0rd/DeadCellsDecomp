@@ -37,14 +37,14 @@ class Fisherfish extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/fisherman.atlas"), "fishermanScavengeFood/fishermanScavFood_idle", 0.5, 0.8074, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("fishermanScavengeFood/fishermanScavFood_talkright", 2, 0.2, () -> this.cd.has("talking"));
-        this.spr.get_anim().registerStateAnim("fishermanScavengeFood/fishermanScavFood_talkleft", 3, 0.2, function(): Bool {
+        this.spr.anim.registerStateAnim("fishermanScavengeFood/fishermanScavFood_talkright", 2, 0.2, () -> this.cd.has("talking"));
+        this.spr.anim.registerStateAnim("fishermanScavengeFood/fishermanScavFood_talkleft", 3, 0.2, function(): Bool {
         if (this.cd.has("talking")) {
             return this.headFlip;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("fishermanScavengeFood/fishermanScavFood_idle", 0, 0.2, null);
+        this.spr.anim.registerStateAnim("fishermanScavengeFood/fishermanScavFood_idle", 0, 0.2, null);
         var levelMap: LevelMap = this._level.map;
         var cx: Int = this.cx - 3;
         var cy2: Int = this.cy;
@@ -67,7 +67,7 @@ class Fisherfish extends en.inter.Npc {
         super.onActivate(hero, longPress);
         var onComplete: (Void -> Void) = () -> {
         this.closeAllSays();
-        hero.spr.get_anim().stopWithStateAnims();
+        hero.spr.anim.stopWithStateAnims();
         this._level.viewport.track(hero, null);
         return;
     };
@@ -94,28 +94,28 @@ class Fisherfish extends en.inter.Npc {
                     gc.heroWalkUntil(hero, (fisher.cx - 6 * fisher.dir) * 24, hero.dirTo(fisher), (null : Null<Float>), null);
                     end;
                     100;
-                    hero.spr.get_anim().play("hey", null, null).loop(null);
+                    hero.spr.anim.play("hey", null, null).loop(null);
                     500;
-                    hero.spr.get_anim().play("heyIdle", null, null);
+                    hero.spr.anim.play("heyIdle", null, null);
                     this.say(Lang.t._("Hello! || Fisherman first encounter dialog"), null, null, null);
                     end;
                     this.say(Lang.t._("I heard tales about a dubious yet capable being roaming around the island... I guess you’re the one?"), null, null, null);
                     end;
-                    hero.spr.get_anim().play("me", null, null);
+                    hero.spr.anim.play("me", null, null);
                     700;
-                    hero.spr.get_anim().play("ohYes", null, null);
+                    hero.spr.anim.play("ohYes", null, null);
                     1000;
                     this.say(Lang.t._("Well no matter what or who you are, you’re stuck in here too, right?"), null, null, null);
                     end;
                 } else {
-                    hero.spr.get_anim().play("hey", null, null).loop(null);
+                    hero.spr.anim.play("hey", null, null).loop(null);
                     500;
-                    hero.spr.get_anim().play("heyIdle", null, null);
+                    hero.spr.anim.play("heyIdle", null, null);
                     this.say(Lang.t._("Hey, I know you! || Fisherman first encounter dialog, if the player has seen him in BoatDock"), null, null, null);
                     end;
-                    hero.spr.get_anim().play("me", null, null);
+                    hero.spr.anim.play("me", null, null);
                     700;
-                    hero.spr.get_anim().play("ohYes", null, null);
+                    hero.spr.anim.play("ohYes", null, null);
                     1000;
                     this.say(Lang.t._("We met on the docks and I..."), null, null, null);
                     end;
@@ -124,17 +124,17 @@ class Fisherfish extends en.inter.Npc {
                     this.say(Lang.t._("Anyhow, you’re stuck in here too, right?"), null, null, null);
                     end;
                 }
-                hero.spr.get_anim().play("yes", null, null);
+                hero.spr.anim.play("yes", null, null);
                 500;
                 this.say(Lang.t._("I may have an idea to get us out, but I need your help."), null, null, null);
                 end;
                 this.say(Lang.t._("While I was roaming around the island, looking for a ship decent enough to go across the sea, I discovered an old extinguished lighthouse at the extreme north of the Island."), null, null, null);
                 300;
-                hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
+                hero.spr.anim.play("idleThink", null, null).play("think", 99999, true);
                 end;
                 this.say(Lang.t._("It's probably not much, but at least, that’s our best chance."), null, null, null);
                 end;
-                hero.spr.get_anim().play("determined", null, null);
+                hero.spr.anim.play("determined", null, null);
                 this.say(Lang.t._("I will be waiting for you near the Castle, to bring you as close as I can... Unfortunately, the abominations hanging around mean I can’t go very close."), null, null, null);
                 end;
                 @:step {
@@ -165,7 +165,7 @@ class Fisherfish extends en.inter.Npc {
                 end;
                 this.say(Lang.t._("Michel, one of the old keepers, used to live in the stilt village... Maybe you should pay a visit to his house?"), null, null, null);
                 end;
-                hero.spr.get_anim().play("yes", null, null).stopOnLastFrame();
+                hero.spr.anim.play("yes", null, null).stopOnLastFrame();
                 end;
             });
         } else {

@@ -68,7 +68,7 @@ class HeadSelector extends GridSelector {
         var lib: SpriteLib = Assets.lib.get("atlas/customHead.atlas");
         var hSprite: HSprite = lib.h_get("noHead", 0.5, 0.5, this.headContainer);
         this.lockedSprite = hSprite;
-        this.lockedSprite.set_visible(false);
+        this.lockedSprite.visible = false;
         var availableHeads: Array<Data.CustomHead> = Data.customHead.all.toArrayCopy();
         for (headInf in availableHeads) {
             var heroHead: tool.HeroHead = null;
@@ -113,12 +113,12 @@ class HeadSelector extends GridSelector {
             hSprite.smooth = zzSmooth;
         }
         this.heroSpr = hSprite;
-        this.heroSpr.get_anim().play(userSkinInfos.model + "_idle", null, null).loop(null);
-        this.heroSpr.get_anim().genSpeed = 0.5;
+        this.heroSpr.anim.play(userSkinInfos.model + "_idle", null, null).loop(null);
+        this.heroSpr.anim.genSpeed = 0.5;
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.load("atlas/heroSkins_tracks.json"));
         (cast this.heroSpr.addShader(new DirLighted()) : DirLighted);
         var normalMap: h3d.mat.Texture = ImageExtender.toNormalMap(hxd.Res.atlas.heroSkins0_n);
-        normalMap.set_filter(h3d.mat.Data.Filter.Nearest);
+        normalMap.filter = h3d.mat.Data.Filter.Nearest;
         var normalShader: NormalMap = new NormalMap(normalMap);
         (cast this.heroSpr.addShader(normalShader) : NormalMap);
         var skinInfo: Data.Skin = Cdb.getSkinInfo(userSkinInfos.itemId.toString());
@@ -151,19 +151,19 @@ class HeadSelector extends GridSelector {
 
     public override function initRightFlow(): Void {
         this.rightFlow = FlowBox.createBoxValidation(null, cast 5, cast 5, false, null);
-        this.rightFlow.set_isVertical(true);
-        this.rightFlow.set_verticalAlign(this.rightFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle));
+        this.rightFlow.isVertical = true;
+        this.rightFlow.verticalAlign = this.rightFlow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.mainFlow.addChild(this.rightFlow);
         this.nameText = Assets.makeText(Lang.t.untranslated(""), null, true, null);
-        this.nameText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        this.nameText.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.nameText.textColor = cast(Text.COLORS.get("ST"), Int);
+        this.nameText.textAlign = h2d.Text.Align.MultilineCenter;
         this.root.addChild(this.nameText);
         this.descText = Assets.makeText(Lang.t.untranslated(""), null, null, null);
-        this.descText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        this.descText.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.descText.textColor = cast(Text.COLORS.get("ST"), Int);
+        this.descText.textAlign = h2d.Text.Align.MultilineCenter;
         this.root.addChild(this.descText);
         this.hintText = Assets.makeText(Lang.t.untranslated(""), null, null, null);
-        this.hintText.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.hintText.textAlign = h2d.Text.Align.MultilineCenter;
         this.root.addChild(this.hintText);
     }
 
@@ -220,18 +220,18 @@ class HeadSelector extends GridSelector {
         var info3: HeadEntry;
         var head6: HeadEntry;
         if (this.isEntryLocked(super.getEntryAt(this.curX, this.curY).i)) {
-            this.nameText.set_text(Lang.t._("VERROUILLÉ"));
+            this.nameText.text = Lang.t._("VERROUILLÉ");
             var unknown = "???";
-            this.descText.set_text(unknown);
-            this.hintText.set_text(tool.InventItem.fromItem((super.getEntryAt(this.curX, this.curY) == null ? null : this.heads[super.getEntryAt(this.curX, this.curY).i]).id, null).getGameplayDesc(null));
+            this.descText.text = unknown;
+            this.hintText.text = tool.InventItem.fromItem((super.getEntryAt(this.curX, this.curY) == null ? null : this.heads[super.getEntryAt(this.curX, this.curY).i]).id, null).getGameplayDesc(null);
             if (super.getEntryAt(this.curX, this.curY) == null) {
                 head2 = null;
             } else {
                 head2 = this.heads[super.getEntryAt(this.curX, this.curY).i];
             }
             this.setHeadVisibility(head2, false);
-            this.lockedSprite.get_anim().stopWithoutStateAnims(null, 0);
-            this.lockedSprite.set_visible(!this.isEntryIncompatible(super.getEntryAt(this.curX, this.curY).i));
+            this.lockedSprite.anim.stopWithoutStateAnims(null, 0);
+            this.lockedSprite.visible = !this.isEntryIncompatible(super.getEntryAt(this.curX, this.curY).i);
         } else {
             var str: String;
             var text: String;
@@ -1832,20 +1832,20 @@ class HeadSelector extends GridSelector {
                         }
                     }
                 }
-                nameText2.set_text(untranslated);
-                this.descText.set_text(Lang.t._("U35_INCOMPATIBLE_HEAD"));
+                nameText2.text = untranslated;
+                this.descText.text = Lang.t._("U35_INCOMPATIBLE_HEAD");
                 var blank = "";
-                this.hintText.set_text(blank);
+                this.hintText.text = blank;
                 if (super.getEntryAt(this.curX, this.curY) == null) {
                     head4 = null;
                 } else {
                     head4 = this.heads[super.getEntryAt(this.curX, this.curY).i];
                 }
                 this.setHeadVisibility(head4, false);
-                this.lockedSprite.get_anim().play("noHead", null, null).loop(null);
-                this.lockedSprite.get_anim().genSpeed = 0.5;
+                this.lockedSprite.anim.play("noHead", null, null).loop(null);
+                this.lockedSprite.anim.genSpeed = 0.5;
                 heroSkin = (Main.ME.user.getHeroSkinInfos());
-                this.lockedSprite.set_visible(heroSkin == null || heroSkin.head);
+                this.lockedSprite.visible = heroSkin == null || heroSkin.head;
             } else {
                 var nameText3: Text = this.nameText;
                 if (super.getEntryAt(this.curX, this.curY) == null) {
@@ -3442,16 +3442,16 @@ class HeadSelector extends GridSelector {
                         }
                     }
                 }
-                nameText3.set_text(untranslated2);
-                this.descText.set_text(tool.InventItem.fromItem((super.getEntryAt(this.curX, this.curY) == null ? null : this.heads[super.getEntryAt(this.curX, this.curY).i]).id, null).getAmbiantDesc());
-                this.hintText.set_text(tool.InventItem.fromItem((super.getEntryAt(this.curX, this.curY) == null ? null : this.heads[super.getEntryAt(this.curX, this.curY).i]).id, null).getGameplayDesc(null));
+                nameText3.text = untranslated2;
+                this.descText.text = tool.InventItem.fromItem((super.getEntryAt(this.curX, this.curY) == null ? null : this.heads[super.getEntryAt(this.curX, this.curY).i]).id, null).getAmbiantDesc();
+                this.hintText.text = tool.InventItem.fromItem((super.getEntryAt(this.curX, this.curY) == null ? null : this.heads[super.getEntryAt(this.curX, this.curY).i]).id, null).getGameplayDesc(null);
                 if (super.getEntryAt(this.curX, this.curY) == null) {
                     head6 = null;
                 } else {
                     head6 = this.heads[super.getEntryAt(this.curX, this.curY).i];
                 }
                 this.setHeadVisibility(head6, true);
-                this.lockedSprite.set_visible(false);
+                this.lockedSprite.visible = false;
             }
         }
         this.updateTextsPosition();
@@ -3464,42 +3464,42 @@ class HeadSelector extends GridSelector {
     public override function onResize(): Void {
         super.onResize();
         var rightFlowWid: Float = this.rightFlowWid;
-        this.rightFlow.set_minWidth(this.rightFlow.set_maxWidth(Std.int(this.get_pixelScale() * rightFlowWid)));
+        this.rightFlow.minWidth = this.rightFlow.maxWidth = Std.int(this.pixelScale * rightFlowWid);
         var rightFlowHei: Float = this.rightFlowHei;
-        this.rightFlow.set_minHeight(this.rightFlow.set_maxHeight(Std.int(this.get_pixelScale() * rightFlowHei)));
+        this.rightFlow.minHeight = this.rightFlow.maxHeight = Std.int(this.pixelScale * rightFlowHei);
         this.rightFlow.reflow();
         this.mainFlow.reflow();
         var mainFlow: h2d.Flow = this.mainFlow;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var x: Float = customStageWidth / 2.0 - this.mainFlow.get_outerWidth() / 2.0;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var y: Float = customStageHeight / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var x: Float = customStageWidth / 2.0 - this.mainFlow.outerWidth / 2.0;
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var y: Float = customStageHeight / 2.0 - this.mainFlow.outerHeight / 2.0;
         mainFlow.x = x;
         mainFlow.y = y;
         var globalRightFlow: h2d.col.Point = Main.ME.localToGlobal(this.rightFlow);
-        var globalRightFlowCenterX: Float = globalRightFlow.x + this.rightFlow.get_outerWidth() / 2.0;
-        var globalRightFlowCenterY: Float = globalRightFlow.y + this.rightFlow.get_outerHeight() / 2.0;
+        var globalRightFlowCenterX: Float = globalRightFlow.x + this.rightFlow.outerWidth / 2.0;
+        var globalRightFlowCenterY: Float = globalRightFlow.y + this.rightFlow.outerHeight / 2.0;
         var headContainer2: h2d.Object = this.headContainer;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         headContainer2.scaleX = pixelScale;
         headContainer2.scaleY = pixelScale;
         var headContainer3: h2d.Object = this.headContainer;
         headContainer3.x = globalRightFlowCenterX;
         var headContainer4: h2d.Object = this.headContainer;
-        var y2: Float = globalRightFlowCenterY + Std.int(this.get_pixelScale() * 26.0);
+        var y2: Float = globalRightFlowCenterY + Std.int(this.pixelScale * 26.0);
         headContainer4.y = y2;
         this.updateTextsPosition(true);
     }
 
     public function updateTextsPosition(resize: Bool = false): Void {
         var globalRightFlow: h2d.col.Point = Main.ME.localToGlobal(this.rightFlow);
-        var globalRightFlowCenterX: Float = globalRightFlow.x + this.rightFlow.get_outerWidth() / 2.0;
-        var globalRightFlowCenterY: Float = globalRightFlow.y + this.rightFlow.get_outerHeight() / 2.0;
+        var globalRightFlowCenterX: Float = globalRightFlow.x + this.rightFlow.outerWidth / 2.0;
+        var globalRightFlowCenterY: Float = globalRightFlow.y + this.rightFlow.outerHeight / 2.0;
         if (resize) {
             var nameText2: Text = this.nameText;
             var hintText2: Text = this.hintText;
             var descText2: Text = this.descText;
-            var maxWidthWanted: Float = this.rightFlow.get_innerWidth() - Std.int(this.get_pixelScale() * 10.0);
+            var maxWidthWanted: Float = this.rightFlow.innerWidth - Std.int(this.pixelScale * 10.0);
             descText2.maxWidthWanted = maxWidthWanted;
             descText2.onResize();
             hintText2.maxWidthWanted = maxWidthWanted;
@@ -3512,26 +3512,26 @@ class HeadSelector extends GridSelector {
         }
         var nameText3: Text = this.nameText;
         var nameText4: Text = this.nameText;
-        var x: Float = globalRightFlowCenterX - Std.int(nameText4.get_textWidth() * nameText4.scaleX) / 2.0;
-        var y: Float = globalRightFlow.y + Std.int(this.get_pixelScale() * 10.0);
+        var x: Float = globalRightFlowCenterX - Std.int(nameText4.textWidth * nameText4.scaleX) / 2.0;
+        var y: Float = globalRightFlow.y + Std.int(this.pixelScale * 10.0);
         nameText3.x = x;
         nameText3.y = y;
         var descText3: Text = this.descText;
         var descText4: Text = this.descText;
-        var x2: Float = globalRightFlowCenterX - Std.int(descText4.get_textWidth() * descText4.scaleX) / 2.0;
-        var value: Float = globalRightFlow.y + this.rightFlow.get_innerHeight();
+        var x2: Float = globalRightFlowCenterX - Std.int(descText4.textWidth * descText4.scaleX) / 2.0;
+        var value: Float = globalRightFlow.y + this.rightFlow.innerHeight;
         var descText5: Text = this.descText;
-        var value2: Float = value - Std.int(descText5.get_textHeight() * descText5.scaleY);
+        var value2: Float = value - Std.int(descText5.textHeight * descText5.scaleY);
         var hintText3: Text = this.hintText;
-        var y2: Float = value2 - Std.int(hintText3.get_textHeight() * hintText3.scaleY) - 2 * Std.int(this.get_pixelScale() * 10.0);
+        var y2: Float = value2 - Std.int(hintText3.textHeight * hintText3.scaleY) - 2 * Std.int(this.pixelScale * 10.0);
         descText3.x = x2;
         descText3.y = y2;
         var hintText4: Text = this.hintText;
         var hintText5: Text = this.hintText;
-        var x3: Float = globalRightFlowCenterX - Std.int(hintText5.get_textWidth() * hintText5.scaleX) / 2.0;
-        var value3: Float = globalRightFlow.y + this.rightFlow.get_innerHeight();
+        var x3: Float = globalRightFlowCenterX - Std.int(hintText5.textWidth * hintText5.scaleX) / 2.0;
+        var value3: Float = globalRightFlow.y + this.rightFlow.innerHeight;
         var hintText6: Text = this.hintText;
-        var y3: Float = value3 - Std.int(hintText6.get_textHeight() * hintText6.scaleY) - Std.int(this.get_pixelScale() * 10.0);
+        var y3: Float = value3 - Std.int(hintText6.textHeight * hintText6.scaleY) - Std.int(this.pixelScale * 10.0);
         hintText4.x = x3;
         hintText4.y = y3;
     }

@@ -58,25 +58,25 @@ class StompSkeleton extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/StompSkeleton.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.StompSkeleton0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, 1.1, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "atkPreLoad", "idleAtkLoad", null, null, null);
-        this.spr.get_anim().registerTransition("atkLand", "idle", "atkLandIdle", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, 1.1, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "atkPreLoad", "idleAtkLoad", null, null, null);
+        this.spr.anim.registerTransition("atkLand", "idle", "atkLandIdle", null, null, null);
     }
 
     public override function initSkills(): Void {
@@ -86,10 +86,10 @@ class StompSkeleton extends en.Mob {
         this.hellStomp.addFrontRect(this.hellStompInf.radius, 3.0, null, null, null);
         this.hellStomp.dynOnChargeStart = function() {
         this.hellStomp.playChargeSfx(null, null);
-        this.spr.get_anim().play("atkPreLoad", null, null).loop(null);
-        this.stompGroundY = this.get_pf().walkY;
-        this.stompGroundXMin = this.get_pf().left;
-        var pf: Platform = this.get_pf();
+        this.spr.anim.play("atkPreLoad", null, null).loop(null);
+        this.stompGroundY = this.pf.walkY;
+        this.stompGroundXMin = this.pf.left;
+        var pf: Platform = this.pf;
         this.stompGroundXMax = pf.left + pf.wid - 1;
         this.stompGroundXStart = this.cx;
     };
@@ -97,20 +97,20 @@ class StompSkeleton extends en.Mob {
         this.stopMove();
         this.consecutiveStompCount = en.mob.StompSkeleton.N_CONSECUTIVE_STOMPS;
         this.cd.setF("hellStomping", 99999.0 * this.cd.baseFps, false);
-        this.spr.get_anim().play("atkLoad", null, null).setSpeed(0.5).chain("atk");
+        this.spr.anim.play("atkLoad", null, null).setSpeed(0.5).chain("atk");
         this.lockAiS(99999.0);
         this.hasGravity = false;
         this.setDepth(Const.DP_FOREGROUND);
         this.collisionMode = CollisionMode.None;
     };
         this.hellStomp.dynOnInterrupt = function(_arg): Void { this.stopHellStomp(); };
-        this.hellStomp.canUse = () -> this.get_pf() != null;
+        this.hellStomp.canUse = () -> this.pf != null;
         var inf: Data.Mob_skill = super.getOldSkillInfos("jump");
         var a: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         a.addFrontRect(inf.radius, 3.0, null, null, null);
         a.dynOnExecute = function(value: Float): Void {
             a.playReleaseSfx(null, null);
-            var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
+            var mvWalk: tool.mv.MobWalk = this.mvWalk;
             var aTarget: Entity = this.aTarget;
             mvWalk.hJump(-(aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget.getFootX() ? -1 : 1)) * cast(inf.props.distance, Float), 0.5, 1.2, false);
             this.cd.setF("smokeLand", 2.0 * this.cd.baseFps, false);
@@ -186,9 +186,9 @@ class StompSkeleton extends en.Mob {
                     this.cd.unset("stomping");
                     super.cancelVelocities();
                     this.consecutiveStompCount--;
-                    this.spr.get_anim().play("atkLand", null, null).setSpeed(this.consecutiveStompCount == 0 ? 1.0 : 3.0);
+                    this.spr.anim.play("atkLand", null, null).setSpeed(this.consecutiveStompCount == 0 ? 1.0 : 3.0);
                     if (this.consecutiveStompCount > 0) {
-                        var anim: AnimManager = this.spr.get_anim();
+                        var anim: AnimManager = this.spr.anim;
                         anim.chain("atkLoad");
                         if (!anim.destroyed && anim.stack.length > 0) {
                             anim.stack[anim.stack.length - 1].speed = 0.5;
@@ -247,7 +247,7 @@ class StompSkeleton extends en.Mob {
         this.cd.unset("stomping");
         this.hasGravity = true;
         this.stopMove();
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         super.setDepth(Const.DP_ROOM_MAIN);
         this.collisionMode = CollisionMode.Normal;
         super.bump(0.0, -0.2, null);

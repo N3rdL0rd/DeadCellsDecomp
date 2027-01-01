@@ -340,7 +340,7 @@ class Pokecharge extends Power {
                 itemData2 = (item10.getItemData());
             }
             var ct: Null<Float> = itemData2.props.castTime;
-            var play: AnimManager = owner.spr.get_anim().play("idleCastA", null, null);
+            var play: AnimManager = owner.spr.anim.play("idleCastA", null, null);
             var speed: Float = (owner.spr.lib.groups.get("idleCastA") : LibGroup).anim.length / 30.0 / cast(ct, Float);
                         if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = speed;
@@ -419,7 +419,7 @@ class Pokecharge extends Power {
 
     public override function onEnd(): Void {
         super.onEnd();
-        this.owner.spr.get_anim().stopWithStateAnims();
+        this.owner.spr.anim.stopWithStateAnims();
     }
 
     public function isTooFar(): Bool {
@@ -491,13 +491,13 @@ class Pokecharge extends Power {
         this.owner.lookAt(this.target);
         var flag2: Bool;
         if (!this.cd.has("charging")) {
-            var anim: AnimManager = this.owner.spr.get_anim();
+            var anim: AnimManager = this.owner.spr.anim;
             flag2 = !(!anim.destroyed && anim.stack.length > 0 && anim.stack[0].group == "castA");
         } else {
             flag2 = false;
         }
         if (flag2) {
-            this.owner.spr.get_anim().play("castA", null, null).loop(null);
+            this.owner.spr.anim.play("castA", null, null).loop(null);
         }
         var flag3: Bool;
         if (!this.cd.has("charging")) {
@@ -515,8 +515,8 @@ class Pokecharge extends Power {
             flag3 = false;
         }
         if (flag3) {
-            var shootX: Float = this.owner.get_shootX();
-            var shootY: Float = this.owner.get_shootY();
+            var shootX: Float = this.owner.shootX;
+            var shootY: Float = this.owner.shootY;
             var targetX: Float = this.target.getFootX();
             var targetCenterY: Float = this.target.getCenterY();
             var d: Float = Math.sqrt((shootX - targetX) * (shootX - targetX) + (shootY - targetCenterY) * (shootY - targetCenterY));
@@ -535,10 +535,10 @@ class Pokecharge extends Power {
                     d -= 36.0;
                 }
             }
-            var dy: Float = this.target.getCenterY() - this.owner.get_shootY();
-            var a: Float = Math.atan2(dy, this.target.getFootX() - this.owner.get_shootX());
+            var dy: Float = this.target.getCenterY() - this.owner.shootY;
+            var a: Float = Math.atan2(dy, this.target.getFootX() - this.owner.shootX);
             var c: Int = (this.ok ? 8443688 : 14182761);
-            this.owner._level.fx.lightningBolt(this.owner.get_shootX(), this.owner.get_shootY(), this.owner.get_shootX() + Math.cos(a) * d, this.owner.get_shootY() + Math.sin(a) * d, Math.random() * 3.0 * (Std.random(2) * 2 - 1), c, c, 0.8, true, false);
+            this.owner._level.fx.lightningBolt(this.owner.shootX, this.owner.shootY, this.owner.shootX + Math.cos(a) * d, this.owner.shootY + Math.sin(a) * d, Math.random() * 3.0 * (Std.random(2) * 2 - 1), c, c, 0.8, true, false);
             if (this.ok) {
                 var target5: en.Mob = this.target;
                 var target6: en.Mob = this.target;

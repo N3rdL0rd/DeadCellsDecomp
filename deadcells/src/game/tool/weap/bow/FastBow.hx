@@ -16,7 +16,7 @@ class FastBow extends tool.weap.BaseBow {
     }
 
     public override function playShootAnim(): Void {
-        var play: AnimManager = this.owner.spr.get_anim().play(super.getAnimId(), null, null);
+        var play: AnimManager = this.owner.spr.anim.play(super.getAnimId(), null, null);
         var animSpeed: Float = cast(super.getAnimSpeed(), Float);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = animSpeed;

@@ -68,7 +68,7 @@ class FlashLight {
         e.light.ignoredByHero = true;
         e.light.setColor(col);
         e.light.set_range(radiusPx);
-        e.light.set_visible(true);
+        e.light.visible = true;
         return e;
     }
 
@@ -82,7 +82,7 @@ class FlashLight {
 
     public function disable(): Void {
         this.active = false;
-        this.light.set_visible(false);
+        this.light.visible = false;
     }
 
     public function update(): Void {

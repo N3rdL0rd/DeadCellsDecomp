@@ -138,7 +138,7 @@ class Taunt extends Power {
             (cast this.owner : en.Hero).createGrenadeFromAffix(this.item);
         }
         var anims: Array<String> = ["fuckOffFast", "grimace", "spanking", "mockery"];
-        (cast this.owner : en.Hero).spr.get_anim().play(ArrayStd.getRandom((cast anims : Array<Dynamic>), null), null, null);
+        (cast this.owner : en.Hero).spr.anim.play(ArrayStd.getRandom((cast anims : Array<Dynamic>), null), null, null);
     }
 
     public function playEffect(): Void {

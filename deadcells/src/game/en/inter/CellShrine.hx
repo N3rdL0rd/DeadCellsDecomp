@@ -71,7 +71,7 @@ class CellShrine extends en.Interactive {
         }
         this._level.scroller.over(this.spr);
         if (this.pText != null) {
-            this.pText.set_text(Lang.t.untranslated(this.cells > 0 ? this.cells : ""));
+            this.pText.text = Lang.t.untranslated(this.cells > 0 ? this.cells : "");
         }
     }
 
@@ -300,7 +300,7 @@ class CellShrine extends en.Interactive {
                 }
                 this.cells--;
             }
-            this.pText.set_text(Lang.t.untranslated(this.cells > 0 ? this.cells : ""));
+            this.pText.text = Lang.t.untranslated(this.cells > 0 ? this.cells : "");
             while (this.cells < this.cellIcons.length) {
                 e2 = this.cellIcons.splice(0, 1)[0];
                 e1E = e2.e;

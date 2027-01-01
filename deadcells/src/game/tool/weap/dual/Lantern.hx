@@ -25,15 +25,15 @@ class LanternMelee extends tool.Weapon {
                 var n: Int = (value > 0.0 ? 1 : -1);
                 var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
-                if (owner2.get_pf() == null) {
+                if (owner2.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
-                        left = owner2.get_pf().left;
+                        left = owner2.pf.left;
                     } else {
-                        var pf: Platform = owner2.get_pf();
+                        var pf: Platform = owner2.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = ownerCellX - left;
@@ -150,7 +150,7 @@ class LanternRanged extends tool.weap.BaseBow {
         }
         this.bowChargeF = 0.0;
         this.fullChargeAnnounce = 0;
-        var loop: libs.heaps.slib.AnimManager = this.owner.spr.get_anim().play(this.getAnimId()).loop(null);
+        var loop: libs.heaps.slib.AnimManager = this.owner.spr.anim.play(this.getAnimId()).loop(null);
         var animSpeed: Float = cast(this.getAnimSpeed(), Float);
         if (!loop.destroyed && loop.stack.length > 0) {
             loop.stack[loop.stack.length - 1].speed = animSpeed;
@@ -160,16 +160,16 @@ class LanternRanged extends tool.weap.BaseBow {
     };
             s.dynOnCharging = function(sr: Float) {
         this.onBowCharging(sr);
-        var ar: Float = this.owner.spr.get_anim().getPlayRatio();
+        var ar: Float = this.owner.spr.anim.getPlayRatio();
         if (this.owner.spr.groupName != this.getAnimId()) {
-            this.owner.spr.get_anim().play(this.getAnimId()).loop(null);
-            this.owner.spr.get_anim().setPlayRatio(ar);
+            this.owner.spr.anim.play(this.getAnimId()).loop(null);
+            this.owner.spr.anim.setPlayRatio(ar);
         }
         var animSpeed: Float = cast(this.getAnimSpeed(), Float);
         var nbSoulCast: Int = this.getNbSoulCast();
-        var propsPct: Float = cast(this.get_curSkillInf().props.pct, Float);
+        var propsPct: Float = cast(this.curSkillInf.props.pct, Float);
         var speed: Float = animSpeed * (1.0 + nbSoulCast * propsPct);
-        var anim: libs.heaps.slib.AnimManager = this.owner.spr.get_anim();
+        var anim: libs.heaps.slib.AnimManager = this.owner.spr.anim;
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = speed;
         }
@@ -301,7 +301,7 @@ class LanternRanged extends tool.weap.BaseBow {
     public override function playShootAnim(): Void {
         var id: String = super.get_curSkillInf().animId;
         var speed: Null<Float> = super.getAnimSpeed();
-        this.owner.spr.get_anim().play(id, null, null).setSpeed(cast(speed, Float)).stopOnLastFrame();
+        this.owner.spr.anim.play(id, null, null).setSpeed(cast(speed, Float)).stopOnLastFrame();
         this.owner.pushScarf(1.5);
     }
 
@@ -361,15 +361,15 @@ class LanternRanged extends tool.weap.BaseBow {
             var n2: Int = (value2 > 0.0 ? 1 : -1);
             var value3: Float = 0.5 + (owner.dx + owner.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
             var absDiff: Float;
-            if (owner.get_pf() == null) {
+            if (owner.pf == null) {
                 absDiff = 0.0;
             } else {
                 var ownerCellX: Float = owner.cx + owner.xr;
                 var left: Int;
                 if (n2 == -1) {
-                    left = owner.get_pf().left;
+                    left = owner.pf.left;
                 } else {
-                    var pf = owner.get_pf();
+                    var pf = owner.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = ownerCellX - left;
@@ -460,9 +460,9 @@ class LanternRanged extends tool.weap.BaseBow {
         b.createBulletLight(glowColor, 2);
         var propsScale: Null<Float> = super.get_curSkillInf().props.scale;
         b.sprScaleX = b.sprScaleY = cast(propsScale, Float);
-        this.owner._level.fx.sonicShoot(this.get_shootX(), this.get_shootY(), ang, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
+        this.owner._level.fx.sonicShoot(this.shootX, this.shootY, ang, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
         this.owner._level.viewport.bumpDir(this.owner.dir, null);
-        FlashLight.create(this.owner._level, this.get_shootX(), this.get_shootY(), cast(super.get_curSkillInf().glowColor, Int), 48.0, 0.8, null, null);
+        FlashLight.create(this.owner._level, this.shootX, this.shootY, cast(super.get_curSkillInf().glowColor, Int), 48.0, 0.8, null, null);
         return b;
     }
 

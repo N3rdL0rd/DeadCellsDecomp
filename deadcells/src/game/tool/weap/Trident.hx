@@ -65,7 +65,7 @@ class Trident extends tool.Weapon {
         if (idx == 1) {
             s.dynOnChargeStart = function(): Int {
         var animSpd3: Float;
-        var stopOnLastFrame: AnimManager = this.owner.spr.get_anim().play(chainInf.props.altAnim, null, null).stopOnLastFrame();
+        var stopOnLastFrame: AnimManager = this.owner.spr.anim.play(chainInf.props.altAnim, null, null).stopOnLastFrame();
         if (chainInf.animSpd != null) {
             var animSpd: Float = cast(chainInf.animSpd, Float);
             animSpd3 = (animSpd < 0.0 ? -animSpd : animSpd);
@@ -92,13 +92,13 @@ class Trident extends tool.Weapon {
         return propsCount;
     };
             s.dynOnCharging = function(r: Float) {
-        if (cast(this.get_curSkillInf().props.duration, Float) / this.get_curSkillInf().charge < r) {
+        if (cast(this.curSkillInf.props.duration, Float) / this.curSkillInf.charge < r) {
             this.doChargeAttack(r);
         }
     };
             var fn: ((Float) -> Bool) = function(r: Float): Bool {
         if (this.cancelByWeapon) {
-            this.set_cycle(2);
+            this.cycle = 2;
         }
         this.hasBegunCharge = false;
         this.isDoingCharge = false;
@@ -117,7 +117,7 @@ class Trident extends tool.Weapon {
             if (super.get_cycle() == 1) {
                 this.hasBegunCharge = false;
                 this.isDoingCharge = false;
-                this.set_cycle(2);
+                this.cycle = 2;
                 return false;
             }
         }
@@ -131,15 +131,15 @@ class Trident extends tool.Weapon {
                 var n: Int = (value > 0.0 ? 1 : -1);
                 var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
-                if (owner2.get_pf() == null) {
+                if (owner2.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
-                        left = owner2.get_pf().left;
+                        left = owner2.pf.left;
                     } else {
-                        var pf: Platform = owner2.get_pf();
+                        var pf: Platform = owner2.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = ownerCellX - left;
@@ -179,7 +179,7 @@ class Trident extends tool.Weapon {
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (super.get_cycle() == 1) {
-            this.owner.spr.get_anim().stopWithStateAnims();
+            this.owner.spr.anim.stopWithStateAnims();
             return;
         }
         super.dynOnAttackAnim(s, cinf);
@@ -206,7 +206,7 @@ class Trident extends tool.Weapon {
 
     public function doChargeAttack(r: Float): Void {
         var curcycle: Int = super.get_cycle();
-        this.set_cycle(1);
+        this.cycle = 1;
         var inf: Data.Weapon_strikeChain = super.get_curSkillInf();
         this.isCrit = r > (cast(inf.props.duration, Float) + (1.0 - cast(inf.props.pct, Float)) * (inf.charge - cast(inf.props.duration, Float))) / inf.charge;
         if (this.isCrit && !this.critFeedback) {
@@ -217,7 +217,7 @@ class Trident extends tool.Weapon {
             this.owner.setAffectS(80, cast(super.get_curSkillInf().props.duration, Float));
             var a: AnimManager;
             if (inf.animId != null) {
-                a = this.owner.spr.get_anim().play(inf.animId, null, null).loop(null);
+                a = this.owner.spr.anim.play(inf.animId, null, null).loop(null);
                 var infAnimSpd2: Float;
                 if (inf.animSpd != null) {
                     var infAnimSpd: Float = cast(inf.animSpd, Float);
@@ -230,7 +230,7 @@ class Trident extends tool.Weapon {
                     a.stack[a.stack.length - 1].speed = speed;
                 }
             }
-            this.owner.spr.get_anim().onEnterFrame = (indexFrame) -> {
+            this.owner.spr.anim.onEnterFrame = (indexFrame) -> {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var cx2: Int;
@@ -475,8 +475,8 @@ class Trident extends tool.Weapon {
             var rpFactor2 = 1.0;
             var speedComboRun2: Float = owner5.speedComboRun;
             var spdComboKills2: Float = owner5.spdComboKills;
-            var props2: Data.Hero_props = owner5.get_infos().props;
-            var value18: Float = (spdComboKills2 >= props2.speedComboMaxMobs ? 1.0 : (owner5.spdComboKills >= owner5.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
+            var props2: Data.Hero_props = owner5.infos.props;
+            var value18: Float = (spdComboKills2 >= props2.speedComboMaxMobs ? 1.0 : (owner5.spdComboKills >= owner5.infos.props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
             var value19: Float = rpFactor2 + speedComboRun2 * value18;
             var highestAffectValue: Float = (owner5.affects[116].length > 0 ? owner5.getHighestAffectValue(116) : 0.0);
             var value20: Float = value19 + highestAffectValue;
@@ -493,8 +493,8 @@ class Trident extends tool.Weapon {
             var rpFactor3 = 1.0;
             var speedComboRun3: Float = owner6.speedComboRun;
             var spdComboKills3: Float = owner6.spdComboKills;
-            var props3: Data.Hero_props = owner6.get_infos().props;
-            var value22: Float = (spdComboKills3 >= props3.speedComboMaxMobs ? 1.0 : (owner6.spdComboKills >= owner6.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
+            var props3: Data.Hero_props = owner6.infos.props;
+            var value22: Float = (spdComboKills3 >= props3.speedComboMaxMobs ? 1.0 : (owner6.spdComboKills >= owner6.infos.props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
             var value23: Float = rpFactor3 + speedComboRun3 * value22;
             var highestAffectValue2: Float = (owner6.affects[116].length > 0 ? owner6.getHighestAffectValue(116) : 0.0);
             var value24: Float = value23 + highestAffectValue2;
@@ -563,6 +563,6 @@ class Trident extends tool.Weapon {
                 }
             }
         }
-        this.set_cycle(curcycle);
+        this.cycle = curcycle;
     }
 }

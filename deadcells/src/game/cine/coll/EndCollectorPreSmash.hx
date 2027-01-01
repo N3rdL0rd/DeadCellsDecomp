@@ -22,12 +22,12 @@ class EndCollectorPreSmash extends GameCinematic {
         return collector.hei;
     };
         var m: hxd.snd.Channel = Audio.ME.playMusic(tool.MusicManager.get("observatory_ambiance_full", null), null);
-        m.set_volume(0.0);
+        m.volume = 0.0;
         m.fadeTo(1.0, 10.0, null);
         this.cm.create({
             collector.lookAt(this.hero);
             pr.Game.ME.curLevel.viewport.goTo(collector.getFootX(), collector.getCenterY(), null);
-            collector.spr.get_anim().play("lethalHit", null, null).onEnd(() -> this.cm.signal("anim"));
+            collector.spr.anim.play("lethalHit", null, null).onEnd(() -> this.cm.signal("anim"));
             end("anim");
             250;
             collector.say(Lang.t.get("Vous...", null), null, null, null);
@@ -45,12 +45,12 @@ class EndCollectorPreSmash extends GameCinematic {
             collector.say(Lang.t.get("...", null), null, null, null);
             end;
             this.closeAllSays();
-            this.hero.spr.get_anim().play("remain", null, null);
+            this.hero.spr.anim.play("remain", null, null);
             1000;
             collector.say(Lang.t.get("Le sauver...d'un couillon comme vous !!!", null), null, null, null);
             end;
             this.closeAllSays();
-            this.hero.spr.get_anim().play("fuckOff", null, null);
+            this.hero.spr.anim.play("fuckOff", null, null);
             1000;
             collector.say(Lang.t.get("Nous sommes tellement foutus, ah ah ah...", null), null, null, null);
             end;

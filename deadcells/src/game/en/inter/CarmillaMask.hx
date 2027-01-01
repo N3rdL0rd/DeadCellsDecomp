@@ -68,11 +68,11 @@ class CarmillaMask extends en.Interactive {
             this._level.viewport.track(this, null);
             gc.heroWalkUntil(h, this.getFootX() - 24.0, this.dir, (null : Null<Float>), null);
             end;
-            h.spr.get_anim().play("idleInteract", null, null).play("interact", 99999, true);
+            h.spr.anim.play("idleInteract", null, null).play("interact", 99999, true);
             850;
-            blood.get_anim().play(blood.groupName, 1, null).setSpeed(0.2);
+            blood.anim.play(blood.groupName, 1, null).setSpeed(0.2);
             blood.setCenterRatio(0.5, 1.0);
-            blood.get_anim().stack[0].onEnd = () -> this.startBloodLoop(loreAtlas);
+            blood.anim.stack[0].onEnd = () -> this.startBloodLoop(loreAtlas);
             @:step {
                 var x: Float = (this.spr != null ? this.spr.x : this.getFootX());
                 var y: Float = (this.spr != null ? this.spr.y : this.getFootY());
@@ -84,7 +84,7 @@ class CarmillaMask extends en.Interactive {
             300;
             this._level.lAudio.addAmbientPoint(hxd.Res.sfx.inter.purpleDLC_bloodFountain_loop, this.getFootX(), this.getCenterY(), null);
             @:step {
-                var play: AnimManager = h.spr.get_anim().play("idleHoulala", null, null);
+                var play: AnimManager = h.spr.anim.play("idleHoulala", null, null);
                 var plays: Null<Int> = 2;
                 if (plays == null) {
                     plays = 1;
@@ -96,7 +96,7 @@ class CarmillaMask extends en.Interactive {
             this._level.fx.attackAnnounce(h);
             h.bump(this.dirTo(h) * 0.5, -0.3, null);
             end("anim");
-            h.spr.get_anim().play("lookAtHimself", null, null).onEnd(() -> gc.cm.signal("anim1"));
+            h.spr.anim.play("lookAtHimself", null, null).onEnd(() -> gc.cm.signal("anim1"));
             end("anim1");
             if (!((this.getUser()).itemMeta.hasRevealedItem("Simon"))) {
                 if (!(this.getUser()).itemMeta.hasUnlockedItem("Simon")) {
@@ -190,7 +190,7 @@ class CarmillaMask extends en.Interactive {
             blood = loreAtlas.h_getAndPlay("carmillaPixelAnimLoop", this.spr);
         }
         blood.setCenterRatio(0.5, 1.0);
-        blood.get_anim().stack[0].speed = 0.1;
+        blood.anim.stack[0].speed = 0.1;
         blood.x = this.spr != null ? this.spr.x : this.getFootX();
         blood.y = this.spr != null ? this.spr.y : this.getFootY();
         this._level.scroller.addChildAt(blood, Const.DP_ROOM_BACK_DECO);

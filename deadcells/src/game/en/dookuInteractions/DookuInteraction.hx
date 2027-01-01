@@ -111,7 +111,7 @@ class DookuInteraction {
         this.startupTimer = (Data.dookuInteraction.byId.get(this.type).startup.time + (Data.dookuInteraction.byId.get(this.parent.type).startup.time + Data.dookuInteraction.byId.get(this.parent.type).execute.time)) * 60.0;
         if (Data.dookuInteraction.byId.get(this.type).startup.anim != null) {
             this.parent.delayer.addS(null, function() {
-                var play: AnimManager = this.parent.spr.get_anim().play(Data.dookuInteraction.byId.get(this.type).startup.anim, null, null);
+                var play: AnimManager = this.parent.spr.anim.play(Data.dookuInteraction.byId.get(this.type).startup.anim, null, null);
                 var startupTime: Float = Data.dookuInteraction.byId.get(this.type).startup.time;
                 if (!play.destroyed && play.stack.length > 0) {
                     var sprLib: SpriteLib = play.spr.lib;
@@ -138,7 +138,7 @@ class DookuInteraction {
         this.executeTimer = Data.dookuInteraction.byId.get(this.type).execute.time * 60.0;
         var execute2: Data.DookuInteraction_startup = Data.dookuInteraction.byId.get(this.type).execute;
         if (execute2.anim != null) {
-            var play: AnimManager = this.parent.spr.get_anim().play(Data.dookuInteraction.byId.get(this.type).execute.anim, null, null);
+            var play: AnimManager = this.parent.spr.anim.play(Data.dookuInteraction.byId.get(this.type).execute.anim, null, null);
             var executeTime: Float = Data.dookuInteraction.byId.get(this.type).execute.time;
             if (!play.destroyed && play.stack.length > 0) {
                 var sprLib: SpriteLib = play.spr.lib;
@@ -171,7 +171,7 @@ class DookuInteraction {
         this.recoveryTimer = Data.dookuInteraction.byId.get(this.type).recovery.time * 60.0;
         var recovery2: Data.DookuInteraction_startup = Data.dookuInteraction.byId.get(this.type).recovery;
         if (recovery2.anim != null) {
-            var play: AnimManager = this.parent.spr.get_anim().play(Data.dookuInteraction.byId.get(this.type).recovery.anim, null, null);
+            var play: AnimManager = this.parent.spr.anim.play(Data.dookuInteraction.byId.get(this.type).recovery.anim, null, null);
             var recoveryTime: Float = Data.dookuInteraction.byId.get(this.type).recovery.time;
             if (!play.destroyed && play.stack.length > 0) {
                 var sprLib: SpriteLib = play.spr.lib;
@@ -213,7 +213,7 @@ class DookuInteraction {
         });
         dh.score(function(element2) {
             var levelMap: LevelMap = target.getLevelMap();
-            return levelMap.platformGrid[element2.x + element2.y * levelMap.wid] == target.get_pf() ? 10.0 : 0.0;
+            return levelMap.platformGrid[element2.x + element2.y * levelMap.wid] == target.pf ? 10.0 : 0.0;
         });
         dh.score(function(element3) {
             var targetCellX: Float = target.cx + target.xr;

@@ -82,14 +82,14 @@ class U28_VacuumCleaner extends en.Mob {
                 super.initSprite((Assets.lib.get("atlas/GoldGorgerbig.atlas")), null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.GoldGorgerbig0_n));
                 super.setGlowColor(cast(this.infos.glowInnerColor, Int), 16768303, null, this.spr);
         }
-        this.spr.get_anim().registerStateAnim("Stun", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("Stun", 11, null, function(): Bool {
         if (this.cd != null) {
             return this.cd.has("tempDeath");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("Stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("Fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("Stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("Fall", 10, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
@@ -130,7 +130,7 @@ class U28_VacuumCleaner extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("Land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("Land", 9, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
@@ -169,18 +169,18 @@ class U28_VacuumCleaner extends en.Mob {
         return false;
     });
         var flag3: Bool = this.state == en.mob.VacuumState.Medium || this.state == en.mob.VacuumState.OofSize;
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         anim.registerStateAnim("Walk", 1, ((flag3 ? cast 1 : 1.5) : Null<Float>), this.isWalking);
-        this.spr.get_anim().registerStateAnim("Idle", 0, null, null);
+        this.spr.anim.registerStateAnim("Idle", 0, null, null);
         if (this.state == en.mob.VacuumState.Medium || this.state == en.mob.VacuumState.OofSize) {
-            this.spr.get_anim().registerTransition("Idle", "LoadAtkA", "IdleLoadAtkA", cast 1, null, null);
-            this.spr.get_anim().registerTransition("AtkA", "Idle", "AtkAIdle", cast 1, null, null);
-            this.spr.get_anim().registerTransition("AtkB", "Idle", "AtkBIdle", cast 1, null, null);
+            this.spr.anim.registerTransition("Idle", "LoadAtkA", "IdleLoadAtkA", cast 1, null, null);
+            this.spr.anim.registerTransition("AtkA", "Idle", "AtkAIdle", cast 1, null, null);
+            this.spr.anim.registerTransition("AtkB", "Idle", "AtkBIdle", cast 1, null, null);
         }
         if (this.state == en.mob.VacuumState.OofSize) {
-            this.spr.get_anim().registerTransition("AtkSpikes", "Idle", "AtkSpikesIdle", cast 1, null, null);
+            this.spr.anim.registerTransition("AtkSpikes", "Idle", "AtkSpikesIdle", cast 1, null, null);
         }
-        this.spr.get_anim().registerTransition("Land", "Idle", "Rise", 1.3, null, null);
+        this.spr.anim.registerTransition("Land", "Idle", "Rise", 1.3, null, null);
         en.mob.U28_VacuumCleaner.preloadGfx();
     }
 
@@ -246,9 +246,9 @@ class U28_VacuumCleaner extends en.Mob {
             atk.playChargeSfx(null, null);
             var state2: en.mob.VacuumState = this.state;
             if (state2 == en.mob.VacuumState.Small) {
-                this.spr.get_anim().play("AtkA", null, null);
+                this.spr.anim.play("AtkA", null, null);
             } else {
-                this.spr.get_anim().play("LoadAtkA", null, null).loop(null);
+                this.spr.anim.play("LoadAtkA", null, null).loop(null);
             }
             return;
         };
@@ -265,7 +265,7 @@ class U28_VacuumCleaner extends en.Mob {
             }
             var state2: en.mob.VacuumState = this.state;
             if (state2 != en.mob.VacuumState.Small) {
-                this.spr.get_anim().play("AtkA", null, null).loop(null).stopOnLastFrame();
+                this.spr.anim.play("AtkA", null, null).loop(null).stopOnLastFrame();
             }
         };
         atk.dynOnChargeComplete = () -> {
@@ -278,15 +278,15 @@ class U28_VacuumCleaner extends en.Mob {
                 var signDx: Int = (dx > 0.0 ? 1 : -1);
                 var value4: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
                 var rpAbs2: Float;
-                if (this.get_pf() == null) {
+                if (this.pf == null) {
                     rpAbs2 = 0.0;
                 } else {
                     cellX = this.cx + this.xr;
                     var left: Int;
                     if (signDx == -1) {
-                        left = this.get_pf().left;
+                        left = this.pf.left;
                     } else {
-                        pf = this.get_pf();
+                        pf = this.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = cellX - left;
@@ -337,7 +337,7 @@ class U28_VacuumCleaner extends en.Mob {
         }
         atk4.dynOnChargeStart = () -> {
             atk4.playChargeSfx(null, null);
-            this.spr.get_anim().play("AtkB", null, null);
+            this.spr.anim.play("AtkB", null, null);
             return;
         };
         atk4.dynOnAttackAnim = function(): Void { atk4.playReleaseSfx(null, null); };
@@ -395,7 +395,7 @@ class U28_VacuumCleaner extends en.Mob {
             } else {
                 downcast = false;
             }
-            if (downcast && this.get_pf() != null && e.distToGroundCase() < 3.0 && e.get_pf() != null) {
+            if (downcast && this.pf != null && e.distToGroundCase() < 3.0 && e.pf != null) {
                 var arg0Cx2: Float = this.cx;
                 var arg0Cy: Float = this.cy;
                 var eCx: Float = e.cx;
@@ -407,8 +407,8 @@ class U28_VacuumCleaner extends en.Mob {
         };
         atk3.dynOnChargeStart = () -> {
             atk3.playChargeSfx(null, null);
-            this.spr.get_anim().play("AtkSpikes", null, null);
-            if(this.aTarget!=null && this.aTarget.get_pf()!=null && this.get_pf()!=null){ var pf=this.get_pf();
+            this.spr.anim.play("AtkSpikes", null, null);
+            if(this.aTarget!=null && this.aTarget.pf!=null && this.pf!=null){ var pf=this.pf;
                 var lMap2: LevelMap = pf.lMap;
                 var dir = pf.left - 1;
                 var walkY2: Int = pf.walkY;
@@ -422,11 +422,11 @@ class U28_VacuumCleaner extends en.Mob {
                     noColl = false;
                 }
                 var flag2:Bool;
-                if (!(noColl && this.cx-4<=this.get_pf().left+this.pfEndMinDist && this.setDirDelayed(-1))) {
-                    var right=this.get_pf();
+                if (!(noColl && this.cx-4<=this.pf.left+this.pfEndMinDist && this.setDirDelayed(-1))) {
+                    var right=this.pf;
                     var sideOpen=!right.lMap.hasColl(right.left+right.wid-1+1,right.walkY) && !right.lMap.hasColl(right.left+right.wid-1+1,right.walkY+1);
                     var near:Bool;
-                    if(sideOpen){var x=this.cx+4; var p=this.get_pf();near=x>=p.left+p.wid-1-this.pfEndMinDist;} else near=false;
+                    if(sideOpen){var x=this.cx+4; var p=this.pf;near=x>=p.left+p.wid-1-this.pfEndMinDist;} else near=false;
                     if(near && this.setDirDelayed(1)) {
                         var cx:Float=this.cx;var cy:Float=this.cy;var cx2:Float=this.aTarget.cx;var cy3:Float=this.aTarget.cy;
                         flag2 = Math.sqrt((cx - cx2) * (cx - cx2) + (cy - cy3) * (cy - cy3)) > 4.5;} else flag2=false;
@@ -441,10 +441,10 @@ class U28_VacuumCleaner extends en.Mob {
                     @:bypassAccessor this.dir = dir4;
                 }
                 atkPos[0]=new tool.CPoint(0,0);
-                var pf2: Platform = this.aTarget.get_pf();
+                var pf2: Platform = this.aTarget.pf;
                 targetPf[0] = pf2;
                 var aTargetCx: Int = this.aTarget.cx;
-                var cy4: Int = this.aTarget.get_pf().walkY + 1;
+                var cy4: Int = this.aTarget.pf.walkY + 1;
                 atkPos[0].cx = aTargetCx;
                 atkPos[0].cy = cy4;
             }else{targetPf[0]=null;atkPos[0]=null;}
@@ -721,7 +721,7 @@ class U28_VacuumCleaner extends en.Mob {
                     var o1Cx2: Int = o.cx;
                     var atkPo3: tool.CPoint = atkPos[0];
                     if (Math.abs(o1Cx2 - atkPo3.cx) < (cast(inf3.props.width, Float) * (this.upgradeMultiplier * 2.5) + 1.0) / 2.0) {
-                        var pf = o.get_pf();
+                        var pf = o.pf;
                         var targetPf2: Platform = targetPf[0];
                         if (pf == targetPf2) {
                             a = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
@@ -833,7 +833,7 @@ class U28_VacuumCleaner extends en.Mob {
         }
         super.resetQueuedOldSkill();
         if (tier == 0 || tier == 1) {
-            this.spr.get_anim().play("Transform", null, null).loop(null);
+            this.spr.anim.play("Transform", null, null).loop(null);
         }
         this.initSkills();
         this.life += Math.ceil(Const.scaleMobLifeToTier(lifeToAdd + (this.elite ? 420 : 0), this.trueLifeTier));
@@ -1042,7 +1042,7 @@ class U28_VacuumCleaner extends en.Mob {
             var flag2: Bool;
             if (!flag) {
                 if (this.state == en.mob.VacuumState.Medium || (this.state == en.mob.VacuumState.Small && this._level.game.user.br_hasAggressiveMobs())) {
-                    if (this.aTarget.get_pf() == super.get_pf()) {
+                    if (this.aTarget.pf == super.get_pf()) {
                         var cx4: Float = this.cx;
                         var cy: Float = this.cy;
                         var aTargetCx3: Float = this.aTarget.cx;
@@ -1093,7 +1093,7 @@ class U28_VacuumCleaner extends en.Mob {
             } else {
                 flag4 = false;
             }
-            if (flag4 && this.aTarget.get_pf() != null) {
+            if (flag4 && this.aTarget.pf != null) {
                 var infRadius: Float = inf.radius;
                 var pts: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
                 for (item in Bresenham.getDisc(this.cx, this.cy, Std.int(infRadius))) {
@@ -1158,15 +1158,15 @@ class U28_VacuumCleaner extends en.Mob {
                     return (dx < 0.0 ? -dx : dx) == 1.0 && element2.y == this.aTarget.cy ? 8.0 : 0.0;
                 });
                 h.score(function(element3) {
-                    var pf: Platform = this.get_pf();
+                    var pf: Platform = this.pf;
                     var x4: Int = element3.x;
                     var elemY = element3.y;
                     return x4 >= pf.left && pf.left + pf.wid - 1 >= x4 && elemY >= pf.walkY && pf.collY >= elemY ? 0.0 : 5.0;
                 });
                 h.score(function(element4) {
                     var flag9: Bool;
-                    if (this.aTarget.get_pf() != null) {
-                        var pf2: Platform = this.aTarget.get_pf();
+                    if (this.aTarget.pf != null) {
+                        var pf2: Platform = this.aTarget.pf;
                         var x5: Int = element4.x;
                         var y3: Int = element4.y;
                         flag9 = x5 >= pf2.left && pf2.left + pf2.wid - 1 >= x5 && y3 >= pf2.walkY && pf2.collY >= y3;
@@ -1204,7 +1204,7 @@ class U28_VacuumCleaner extends en.Mob {
     }
 
     public function walkToTarget(): Void {
-        if (super.get_pf() == this.aTarget.get_pf()) {
+        if (super.get_pf() == this.aTarget.pf) {
             var aTarget3: Entity = this.aTarget;
             var dir: Int = this.dir;
             var dir3: Int = aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1);
@@ -1320,7 +1320,7 @@ class U28_VacuumCleaner extends en.Mob {
             spr.scaleX = this.dir * -1;
         }
         for (e in this.spikes) {
-            e.e.set_visible(e.t >= 0.0);
+            e.e.visible = e.t >= 0.0;
             e.t += 0.01 * super.get_tmod();
             if (e.t < 0.4) {
                 e.e.scaleX += ((e.s - e.e.scaleX) * 0.15);

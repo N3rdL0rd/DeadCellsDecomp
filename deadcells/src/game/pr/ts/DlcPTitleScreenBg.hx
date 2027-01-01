@@ -122,7 +122,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             sb_bats3.y = this.wrapper.y;
         }
         var sb_bats4: HSpriteBatch = this.sb_bats;
-        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var value: Float = customStageWidth / ({
         var bg2: HSprite = this.bg;
         var iPoint: h2d.col.IPoint;
@@ -166,7 +166,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg2.rawTile.dy = iPoint.y;
         bg2.rawTile;
         }).width;
-        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var value2: Float = customStageHeight / ({
         var bg3: HSprite = this.bg;
         var iPoint2: h2d.col.IPoint;
@@ -212,7 +212,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }).height;
         sb_bats4.scaleX = (value2 < value ? value : value2);
         var sb_bats5: HSpriteBatch = this.sb_bats;
-        var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var value3: Float = customStageWidth2 / ({
         var bg4: HSprite = this.bg;
         var iPoint3: h2d.col.IPoint;
@@ -256,7 +256,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg4.rawTile.dy = iPoint3.y;
         bg4.rawTile;
         }).width;
-        var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var value4: Float = customStageHeight2 / ({
         var bg5: HSprite = this.bg;
         var iPoint4: h2d.col.IPoint;
@@ -370,8 +370,8 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     public function makeBird(id: String, c: Int): HSprite {
         var e: HSprite = this.titleLib.h_getAndPlay(id, this.wrapper);
         e.setCenterRatio(0.5, 0.5);
-        e.get_anim().unsync();
-        var anim: AnimManager = e.get_anim();
+        e.anim.unsync();
+        var anim: AnimManager = e.anim;
         var speed: Float = 0.17 + Math.random() * 0.07999999999999999;
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = speed;
@@ -1288,12 +1288,12 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         var spdMul: Float = 0.97 + Math.random() * 0.06000000000000005;
         var spd: Float = (0.97 + Math.random() * 0.06000000000000005) * z;
         var e: HSprite = Assets.gameElements.h_getAndPlay("brigittePurple", this.sb_bats);
-        var anim: AnimManager = e.get_anim();
+        var anim: AnimManager = e.anim;
         var speed: Float = 0.35 + Math.random() * 0.15000000000000002;
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = speed;
         }
-        e.get_anim().unsync();
+        e.anim.unsync();
         e.setCenterRatio(0.5, 0.5);
         e.colorize(col);
         var scaleX: Float = (0.7 + Math.random() * 0.30000000000000004) * z;
@@ -1459,7 +1459,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         p.rotation = Math.random() * 6.28;
         p.dr = Math.random() * 0.01 * (Std.random(2) * 2 - 1);
         p.scaleMul = 0.99 + Math.random() * 0.010000000000000009;
-        p.set_lifeS(1.0 + Math.random());
+        p.lifeS = 1.0 + Math.random();
         var bg4: HSprite = this.bg;
         var iPoint3: h2d.col.IPoint;
         if (!bg4.destroyed && bg4.lib != null && bg4.groupName != null && bg4.frameData != null) {
@@ -1553,7 +1553,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         p.rotation = Math.random() * 6.28;
         p.dr = Math.random() * 0.01 * (Std.random(2) * 2 - 1);
         p.scaleMul = 0.99 + Math.random() * 0.010000000000000009;
-        p.set_lifeS(1.0 + Math.random());
+        p.lifeS = 1.0 + Math.random();
     }
 
     public function godLights(): Void {
@@ -1610,7 +1610,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         {
             p.colorize(n);
         }
-        p.set_lifeS(0.6 + Math.random() * 0.4);
+        p.lifeS = 0.6 + Math.random() * 0.4;
     }
 
     public function dustFx(): Void {
@@ -1716,7 +1716,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var dy: Float = (-0.15 + Math.random() * 0.25) * iz;
             p.dy = dy;
             p.gy = Math.random() * 0.005;
-            p.set_lifeS(0.6 + Math.random() * 0.4);
+            p.lifeS = 0.6 + Math.random() * 0.4;
         }
     }
 
@@ -1819,7 +1819,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             p.scaleX = p.scaleY = 0.2 + z * (0.4 + Math.random() * 0.19999999999999996);
             p.dx = (-0.02 + Math.random() * 0.22) * (0.3 + 0.7 * z);
             p.dy = (0.06 + Math.random() * 0.24) * (0.3 + 0.7 * z);
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
         }
         if (smallDustAlpha > 0.0) {
             padding = 100;
@@ -1917,7 +1917,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             p.dr = (0.01 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
             p.dx = (-0.04 + Math.random() * 0.44) * (0.3 + 0.7 * z);
             p.dy = (0.15 + Math.random() * 0.5499999999999999) * (0.3 + 0.7 * z);
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
         }
     }
 }

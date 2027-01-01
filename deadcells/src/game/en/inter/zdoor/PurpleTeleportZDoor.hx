@@ -14,7 +14,7 @@ class PurpleTeleportZDoor extends en.inter.ZDoor {
 
     public override function initGfx(): Void {
         super.initGfx();
-        this.spr.set_visible(false);
+        this.spr.visible = false;
         super.set_sprAlpha(0.0);
     }
 

@@ -38,26 +38,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 var controller = this.hero.controller;
                 var value = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks = controller.getMovementSticks(null);
-                var back = 11;
-                var forward = 13;
-                var leftDeadZone = controller.leftDeadZone;
-                var value2: Float;
-                if (controller.isInputLocked()) {
-                    value2 = 0.0;
-                } else if (controller.parent.isHeld(back)) {
-                    value2 = -1.0 * value;
-                } else if (controller.parent.isHeld(forward)) {
-                    value2 = 1.0 * value;
-                } else if (controller.parent.gc == null) {
-                    value2 = 0.0;
-                } else {
-                    var rpSum: Float = 0.0;
-                    for (rpStick in movementSticks) {
-                        rpSum += controller.parent.gc.stickValue(rpStick, leftDeadZone);
-                    }
-                    value2 = rpSum * value;
-                }
-                flag = value2 < 0.0;
+                var value2: Float = controller.axisValue(11, 13, movementSticks, controller.leftDeadZone, value);flag = value2 < 0.0;
             } else {
                 flag = false;
             }
@@ -75,7 +56,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 var value3 = this.hero.isOnGround();
                 if (value3) {
                     this.hero.cd.setF("noVolte", 0.3 * this.hero.cd.baseFps, false);
-                    this.hero.spr.get_anim().play("rollRun", null, null).setSpeed(0.6);
+                    this.hero.spr.anim.play("rollRun", null, null).setSpeed(0.6);
                 }
             } else {
                 var flag3:Bool;
@@ -83,26 +64,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                     var controller2 = this.hero.controller;
                     var value4 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks2 = controller2.getMovementSticks(null);
-                    var back = 11;
-                    var forward = 13;
-                    var leftDeadZone2 = controller2.leftDeadZone;
-                    var value5: Float;
-                    if (controller2.isInputLocked()) {
-                        value5 = 0.0;
-                    } else if (controller2.parent.isHeld(back)) {
-                        value5 = -1.0 * value4;
-                    } else if (controller2.parent.isHeld(forward)) {
-                        value5 = 1.0 * value4;
-                    } else if (controller2.parent.gc == null) {
-                        value5 = 0.0;
-                    } else {
-                        var rpSum2: Float = 0.0;
-                        for (rpStick2 in movementSticks2) {
-                            rpSum2 += controller2.parent.gc.stickValue(rpStick2, leftDeadZone2);
-                        }
-                        value5 = rpSum2 * value4;
-                    }
-                    flag3 = value5 > 0.0;
+                    var value5: Float = controller2.axisValue(11, 13, movementSticks2, controller2.leftDeadZone, value4);flag3 = value5 > 0.0;
                 } else {
                     flag3 = false;
                 }
@@ -120,7 +82,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                     var value6 = this.hero.isOnGround();
                     if (value6) {
                         this.hero.cd.setF("noVolte", 0.3 * this.hero.cd.baseFps, false);
-                        this.hero.spr.get_anim().play("rollRun", null, null).setSpeed(0.6);
+                        this.hero.spr.anim.play("rollRun", null, null).setSpeed(0.6);
                     }
                 }
             }
@@ -129,8 +91,8 @@ class DodgeRoll extends tool.mainSkills.Dodge {
 
     public override function activeFixedUpdate(): Void {
         var flag: Bool;
-        if (Main.ME.options.stopDodgeOnCliff && this.hero.get_pf() != null && this.stopDodgeOnCliff) {
-            var pf: Platform = this.hero.get_pf();
+        if (Main.ME.options.stopDodgeOnCliff && this.hero.pf != null && this.stopDodgeOnCliff) {
+            var pf: Platform = this.hero.pf;
             flag = this.hero.dir == -1 ? !pf.lMap.hasColl(pf.left - 1, pf.walkY)
                 && !pf.lMap.hasColl(pf.left - 1, pf.walkY + 1) : !pf.lMap.hasColl(pf.left + pf.wid - 1 + 1, pf.walkY)
                 && !pf.lMap.hasColl(pf.left + pf.wid - 1 + 1, pf.walkY + 1);
@@ -139,7 +101,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         }
         var flag2: Bool;
         if (flag) {
-            var pf2: Platform = this.hero.get_pf();
+            var pf2: Platform = this.hero.pf;
             var heroCx: Int = this.hero.cx;
             var n: Int = (this.hero.dir == -1 ? heroCx - pf2.left : pf2.left + pf2.wid - 1 - heroCx);
             flag2 = n <= 0.8;
@@ -150,7 +112,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             super.cancel();
             this.hero.dx *= 0.5;
             if (this.hero.isOnGround()) {
-                this.hero.spr.get_anim().play("rollIdle", null, null).setSpeed(0.6);
+                this.hero.spr.anim.play("rollIdle", null, null).setSpeed(0.6);
             }
         }
         this.applyDodgeMovement();
@@ -192,22 +154,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 var heroController: tool.Controller.ControllerAccess = this.hero.controller;
                 var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 heroController.getMovementSticks(true);
-                var rpButton: Int = 12;
-                var rpButton2: Int = 10;
-                var leftDeadZone: Null<Float> = heroController.leftDeadZone;
-
-                var value: Float;
-                if (heroController.isInputLocked()) {
-                    value = 0.0;
-                } else {
-                    if (heroController.parent.isHeld(rpButton)) {
-                        value = -1.0 * n;
-                    } else if (heroController.parent.isHeld(rpButton2)) {
-                        value = 1.0 * n;
-                    } else {
-                        value = 0.0;
-                    }
-                }
+                var value: Float = heroController.digitalAxis(12, 10, n);
                 flag = value > 0.0;
             } else {
                 flag = true;
@@ -295,7 +242,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         var rpTimer = this.cd;
         rpCooldown.setF("noDodgeCancel", this.duration * this.getNoDodgeCancelRatio() * rpTimer.baseFps, false);
         this.stopDodgeOnCliff = false;
-        var pf: Platform = this.hero.get_pf();
+        var pf: Platform = this.hero.pf;
         if (pf != null) {
             var noColl: Bool;
             if (this.hero.dir == 1) {
@@ -348,11 +295,11 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             }
         }
         if (!isWingsDash) {
-            var play: AnimManager = this.hero.spr.get_anim().play("rollStart", null, null);
-            var propsSpeedComboRoll: Float = this.hero.get_infos().props.speedComboRoll;
+            var play: AnimManager = this.hero.spr.anim.play("rollStart", null, null);
+            var propsSpeedComboRoll: Float = this.hero.infos.props.speedComboRoll;
             var hero14: en.Hero = this.hero;
             var rpPower = 0.75;
-            var value3: Float = 1.0 + propsSpeedComboRoll * (hero14.spdComboKills >= hero14.get_infos().props.speedComboMaxMobs ? 1.0 : (hero14.spdComboKills >= hero14.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
+            var value3: Float = 1.0 + propsSpeedComboRoll * (hero14.spdComboKills >= hero14.infos.props.speedComboMaxMobs ? 1.0 : (hero14.spdComboKills >= hero14.infos.props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
             var rpEffect = 0.33;
             var highestAffectValue: Float = (this.hero.affects[116].length > 0 ? this.hero.getHighestAffectValue(116) : 0.0);
             var prct: Null<Float>;
@@ -497,14 +444,14 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             var value: Float;
             if (flag) {
                 var value2: Float = this.hero.dir * cast(this.skillInfos.props.speed, Float);
-                var propsSpeedComboRoll: Float = this.hero.get_infos().props.speedComboRoll;
+                var propsSpeedComboRoll: Float = this.hero.infos.props.speedComboRoll;
                 var hero3: en.Hero = this.hero;
-                value = value2 * (1.0 + propsSpeedComboRoll * (hero3.spdComboKills >= hero3.get_infos().props.speedComboMaxMobs ? 1.0 : (hero3.spdComboKills >= hero3.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0)) + 0.33 * ((this.hero.affects[116].length > 0 ? this.hero.getHighestAffectValue(116) : 0.0) + cast((this.hero.affects[72].length > 0 ? Data.item.byId.get("P_Traps").props.prct2 : 0.0), Float) + (this.hero.affects[69].length > 0 ? 0.4 : 0.0) + (this.hero.affects[71].length > 0 ? 0.2 : 0.0) + (this.hero.affects[70].length > 0 ? 0.2 : 0.0) + this.hero.activeSkillsManager.getDodgeSpeedMul()));
+                value = value2 * (1.0 + propsSpeedComboRoll * (hero3.spdComboKills >= hero3.infos.props.speedComboMaxMobs ? 1.0 : (hero3.spdComboKills >= hero3.infos.props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0)) + 0.33 * ((this.hero.affects[116].length > 0 ? this.hero.getHighestAffectValue(116) : 0.0) + cast((this.hero.affects[72].length > 0 ? Data.item.byId.get("P_Traps").props.prct2 : 0.0), Float) + (this.hero.affects[69].length > 0 ? 0.4 : 0.0) + (this.hero.affects[71].length > 0 ? 0.2 : 0.0) + (this.hero.affects[70].length > 0 ? 0.2 : 0.0) + this.hero.activeSkillsManager.getDodgeSpeedMul()));
             } else {
                 var value3: Float = this.hero.dir * cast(this.skillInfos.props.speed, Float) * 0.7;
-                var propsSpeedComboRoll2: Float = this.hero.get_infos().props.speedComboRoll;
+                var propsSpeedComboRoll2: Float = this.hero.infos.props.speedComboRoll;
                 var hero4: en.Hero = this.hero;
-                value = value3 * (1.0 + propsSpeedComboRoll2 * (hero4.spdComboKills >= hero4.get_infos().props.speedComboMaxMobs ? 1.0 : (hero4.spdComboKills >= hero4.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0)) + 0.33 * ((this.hero.affects[116].length > 0 ? this.hero.getHighestAffectValue(116) : 0.0) + cast((this.hero.affects[72].length > 0 ? Data.item.byId.get("P_Traps").props.prct2 : 0.0), Float) + (this.hero.affects[69].length > 0 ? 0.4 : 0.0) + (this.hero.affects[71].length > 0 ? 0.2 : 0.0) + (this.hero.affects[70].length > 0 ? 0.2 : 0.0) + this.hero.activeSkillsManager.getDodgeSpeedMul()));
+                value = value3 * (1.0 + propsSpeedComboRoll2 * (hero4.spdComboKills >= hero4.infos.props.speedComboMaxMobs ? 1.0 : (hero4.spdComboKills >= hero4.infos.props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0)) + 0.33 * ((this.hero.affects[116].length > 0 ? this.hero.getHighestAffectValue(116) : 0.0) + cast((this.hero.affects[72].length > 0 ? Data.item.byId.get("P_Traps").props.prct2 : 0.0), Float) + (this.hero.affects[69].length > 0 ? 0.4 : 0.0) + (this.hero.affects[71].length > 0 ? 0.2 : 0.0) + (this.hero.affects[70].length > 0 ? 0.2 : 0.0) + this.hero.activeSkillsManager.getDodgeSpeedMul()));
             }
             skill.hero.dx = heroDx + value;
         }

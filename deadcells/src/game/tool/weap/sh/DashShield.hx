@@ -26,7 +26,7 @@ class DashShield extends tool.weap.BaseShield {
 
     public override function onShieldStartParry(): Void {
         super.onShieldStartParry();
-        this.owner.spr.get_anim().play(this.holdAnimId, null, null).stopOnLastFrame();
+        this.owner.spr.anim.play(this.holdAnimId, null, null).stopOnLastFrame();
         this.owner.bump(this.owner.dir * cast(super.get_curSkillInf().props.bump, Float) * this.dashMul, 0.0, null);
         this.owner.ignoreGround = null;
         this.owner.unlockControls();
@@ -69,7 +69,7 @@ class DashShield extends tool.weap.BaseShield {
         }
         if (this.dashingF > 0.0) {
             if (!this.owner.isChargingSkill()) {
-                this.owner.spr.get_anim().play(this.holdAnimId, null, null).stopOnLastFrame();
+                this.owner.spr.anim.play(this.holdAnimId, null, null).stopOnLastFrame();
             }
             for (e in this.owner._level.getEntities(en.Grenade)) {
                 if (!e.destroyed && e.parent != null && this.owner.isOpponent(e)) {
@@ -821,7 +821,7 @@ class DashShield extends tool.weap.BaseShield {
             if (this.dashingF <= 0.0) {
                 this.cancelDash();
                 if (!this.owner.isChargingSkill()) {
-                    this.owner.spr.get_anim().stopWithStateAnims();
+                    this.owner.spr.anim.stopWithStateAnims();
                 }
             }
         }

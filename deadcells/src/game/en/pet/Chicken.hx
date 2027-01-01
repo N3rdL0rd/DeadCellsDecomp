@@ -37,17 +37,17 @@ class Chicken extends en.Pet {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, null, null, null, null, null, null, null);
-        this.spr.get_anim().registerStateAnim("chickenFlyFront", 4, null, function(): Bool {
+        this.spr.anim.registerStateAnim("chickenFlyFront", 4, null, function(): Bool {
         var flag: Bool = this.isOnGround();
         return !flag && this.delayedDirVal != 0;
     });
-        this.spr.get_anim().registerStateAnim("chickenFlySide", 3, null, function(): Bool {
+        this.spr.anim.registerStateAnim("chickenFlySide", 3, null, function(): Bool {
         var flag: Bool = this.isOnGround();
         return !flag;
     });
-        this.spr.get_anim().registerStateAnim("chickenPick", 2, null, () -> this.cd.has("picking"));
-        this.spr.get_anim().registerStateAnim("chickenIdleFront", 1, null, () -> this.delayedDirVal != 0);
-        this.spr.get_anim().registerStateAnim("chickenIdleSide", 0, null, null);
+        this.spr.anim.registerStateAnim("chickenPick", 2, null, () -> this.cd.has("picking"));
+        this.spr.anim.registerStateAnim("chickenIdleFront", 1, null, () -> this.delayedDirVal != 0);
+        this.spr.anim.registerStateAnim("chickenIdleSide", 0, null, null);
         this.sprScaleX = this.sprScaleY = 1.5;
         super.set_easeSpritePos(true);
     }
@@ -144,7 +144,7 @@ class Chicken extends en.Pet {
         var shootAng: Float = 0.0;
         this.shoot.dynOnChargeStart = () -> {
         var target: Entity = this.target;
-        var ang: Float = (target == null ? 0.0 : Math.atan2(target.getCenterY() - this.get_shootY(), target.getFootX() - this.get_shootX()));
+        var ang: Float = (target == null ? 0.0 : Math.atan2(target.getCenterY() - this.shootY, target.getFootX() - this.shootX));
         shootAng = ang;
         return;
     };
@@ -771,8 +771,8 @@ class Chicken extends en.Pet {
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(parent, item14, propsDps3 * t * (1.0 + this.item.getDamageBonus()));
         var b: en.Bullet = en.Bullet.shoot(this.parent, atk, shootAng, 0.8);
-        var shootX: Float = this.get_shootX();
-        var shootY: Float = this.get_shootY();
+        var shootX: Float = this.shootX;
+        var shootY: Float = this.shootY;
         b.initOrigin(shootX, shootY);
         if (this._baseInfCache == null) {
             var item19: tool.InventItem = this.item;
@@ -1403,7 +1403,7 @@ class Chicken extends en.Pet {
                     }
                     var noColl: Bool = value19 <= 7.0
                         && bpf != null
-                        && bpf == this.parent.get_pf()
+                        && bpf == this.parent.pf
                         && !(this.getLevelMap().hasColl(this.cx, this.cy));
                     if (noColl) {
                         this.stopFlight();
@@ -1808,7 +1808,7 @@ class Chicken extends en.Pet {
                 if (this.target == null) {
                     this.tx = this.parent.getFootX();
                 } else {
-                    if (this.target.get_pf() == this.getBeneathPf()) {
+                    if (this.target.pf == this.getBeneathPf()) {
                         var target6: Entity = this.target;
                         var ty: Float;
                         var value25: Float;
@@ -1834,7 +1834,7 @@ class Chicken extends en.Pet {
                         this.startFlight();
                     }
                 }
-                if (this.getBeneathPf() != this.parent.get_pf()) {
+                if (this.getBeneathPf() != this.parent.pf) {
                     this.startFlight();
                 }
                 if (this.isOnGround()) {

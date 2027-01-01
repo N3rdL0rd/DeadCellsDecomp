@@ -46,6 +46,7 @@ class FlipPF extends en.LevelTrap {
         this.setCollisionState(true);
     }
 
+    public var width(get, never): Int;
     public function get_width(): Int {
         return this.xRight - this.xLeft + 1;
     }
@@ -113,7 +114,7 @@ class FlipPF extends en.LevelTrap {
     }
 
     public function setCollisionState(closed: Bool): Void {
-    for (x in 0...this.get_width()) {
+    for (x in 0...this.width) {
         var m:LevelMap = this.getLevelMap();
         var c:Int = m.collisions[this.xLeft + x + this.cy * m.wid];
         var nc:Bool = !closed;

@@ -31,7 +31,7 @@ class FakeDooku extends Entity {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/dooku.atlas"), "dookuIntroSatloop", 0.5, 1.0, Const.DP_FOREGROUND_BG, null, null, null);
-        this.spr.get_anim().play("dookuIntroSatloop", null, null).loop(null).setSpeed(this.animSpd);
+        this.spr.anim.play("dookuIntroSatloop", null, null).loop(null).setSpeed(this.animSpd);
     }
 
     public override function initSpeechDeck(): Void {

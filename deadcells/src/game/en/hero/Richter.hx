@@ -69,12 +69,12 @@ class Richter extends en.Hero {
         var dpRoomMainHero: Int = Const.DP_ROOM_MAIN_HERO;
         super.initSprite(lib, "idle", 0.5, 0.5, dpRoomMainHero, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.beheadedRichterROB0_n));
         this.spr.blendMode = h2d.BlendMode.None;
-        this.spr.get_anim().registerStateAnim("atkSpin", 16, null, () -> this.affects[62].length > 0);
-        this.spr.get_anim().registerStateAnim("richterMode_tackle_end", 15, 0.6, function(): Bool {
+        this.spr.anim.registerStateAnim("atkSpin", 16, null, () -> this.affects[62].length > 0);
+        this.spr.anim.registerStateAnim("richterMode_tackle_end", 15, 0.6, function(): Bool {
             var ok=this.affects[3].length > 0 && this.getHighestAffectDurationS(3) <= (this.spr.lib.groups.get("richterMode_tackle_end") : LibGroup).anim.length / 60.0 * 0.5;if(ok){var value=(this._level==null?null:this._level.map);    var arg0Cx: Int = this.cx;    var arg0Cy: Int = this.cy;    return !(arg0Cx >= 0 && arg0Cx < value.wid && arg0Cy >= 0 && arg0Cy < value.hei && value.collisions[arg0Cx + arg0Cy * value.wid] & 64 != 0);}return false;
         });
-        this.spr.get_anim().registerStateAnim("richterMode_tackle_loop", 12, null, () -> this.affects[3].length > 0);
-        this.spr.get_anim().registerStateAnim("jumpDown", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("richterMode_tackle_loop", 12, null, () -> this.affects[3].length > 0);
+        this.spr.anim.registerStateAnim("jumpDown", 11, null, function(): Bool {
             var arg0Cx: Int;
             var n: Int;
             var arg0Yr: Float;
@@ -92,7 +92,7 @@ class Richter extends en.Hero {
             }
             return false;
         });
-        this.spr.get_anim().registerStateAnim("jumpUp", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("jumpUp", 10, null, function(): Bool {
             var arg0Cx: Int;
             var n3: Int;
             var arg0Yr: Float;
@@ -105,11 +105,11 @@ class Richter extends en.Hero {
             var n5: Int;
             if (!this.cd.has("forceRunAnim") && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {var ground=this.isOnGround();return !ground;}return false;
         });
-        this.spr.get_anim().registerStateAnim("climbIdleB", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("climbIdleB", 9, null, function(): Bool {
             if(this.collisionMode==CollisionMode.Pully){var c=this.collisionMode==CollisionMode.Ladder||this.collisionMode==CollisionMode.WallGrab;return !c;}return false;
         });
-        this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.has("land"));
-        this.spr.get_anim().registerStateAnim("stun", 6, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 7, null, () -> this.cd.has("land"));
+        this.spr.anim.registerStateAnim("stun", 6, null, function(): Bool {
             var arg0Cx: Int;
             var n6: Int;
             var arg0Yr: Float;
@@ -122,10 +122,10 @@ class Richter extends en.Hero {
             }
             return false;
         });
-        this.spr.get_anim().registerStateAnim("crouch", 5, null, function(): Bool {
+        this.spr.anim.registerStateAnim("crouch", 5, null, function(): Bool {
             if(this.affects[3].length<=0)return this.affects[0].length>0;return true;
         });
-        this.spr.get_anim().registerStateAnim("walk", 4, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 4, null, function(): Bool {
             var arg0Cx: Int;
             var n8: Int;
             var arg0Yr: Float;
@@ -141,7 +141,7 @@ class Richter extends en.Hero {
             return false;
         });
         for(id in this.runAnims){
-            this.spr.get_anim().registerStateAnim(id, 2, null, () -> {
+            this.spr.anim.registerStateAnim(id, 2, null, () -> {
                 var runAnimId=this.getRunAnimId();
                 if(id==runAnimId){
                     var dx=this.dx;
@@ -154,50 +154,12 @@ class Richter extends en.Hero {
                         var controller2=this.controller;
                         var value2=Main.ME.options.invertPlayerMovements?-1:1;
                         var movementSticks: Array<Int> = controller2.getMovementSticks(null);
-                        var rpButton = 11;
-                        var rpButton2 = 13;
-                        var leftDeadZone2: Null<Float> = controller2.leftDeadZone;
-                        var value3: Float;
-                        if (controller2.isInputLocked()) {
-                            value3 = 0.0;
-                        } else if (controller2.parent.isHeld(rpButton)) {
-                            value3 = -1.0 * value2;
-                        } else if (controller2.parent.isHeld(rpButton2)) {
-                            value3 = 1.0 * value2;
-                        } else if (controller2.parent.gc == null) {
-                            value3 = 0.0;
-                        } else {
-                            var rpSum: Float = 0.0;
-                            for (rpStick in movementSticks) {
-                                rpSum += controller2.parent.gc.stickValue(rpStick, leftDeadZone2);
-                            }
-                            value3 = rpSum * value2;
-                        }
-                        var flag5: Bool;
+                        var value3: Float = controller2.axisValue(11, 13, movementSticks, controller2.leftDeadZone, value2);var flag5: Bool;
                         if (!(value3 < 0.0)) {
                             var controller3: tool.Controller.ControllerAccess = this.controller;
                             var n11: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                             var movementSticks2: Array<Int> = controller3.getMovementSticks(null);
-                            var rpButton3 = 11;
-                            var rpButton4 = 13;
-                            var leftDeadZone3: Null<Float> = controller3.leftDeadZone;
-                            var value4: Float;
-                            if (controller3.isInputLocked()) {
-                                value4 = 0.0;
-                            } else if (controller3.parent.isHeld(rpButton3)) {
-                                value4 = -1.0 * n11;
-                            } else if (controller3.parent.isHeld(rpButton4)) {
-                                value4 = 1.0 * n11;
-                            } else if (controller3.parent.gc == null) {
-                                value4 = 0.0;
-                            } else {
-                                var rpSum2: Float = 0.0;
-                                for (rpStick2 in movementSticks2) {
-                                    rpSum2 += controller3.parent.gc.stickValue(rpStick2, leftDeadZone3);
-                                }
-                                value4 = rpSum2 * n11;
-                            }
-                            flag5 = value4 > 0.0;
+                            var value4: Float = controller3.axisValue(11, 13, movementSticks2, controller3.leftDeadZone, n11);flag5 = value4 > 0.0;
                         } else {
                             flag5 = true;
                         }
@@ -207,13 +169,13 @@ class Richter extends en.Hero {
                         return true;
                     }return false;}return false;});
         }
-        this.spr.get_anim().registerStateAnim("wallRun", 3, 1.5, function(): Bool {
+        this.spr.anim.registerStateAnim("wallRun", 3, 1.5, function(): Bool {
             if(this.collisionMode==CollisionMode.WallGrab){var dy=this.dy+this.bdy;return (dy<0.?-dy:dy)>=0.1;}return false;
         });
-        this.spr.get_anim().registerStateAnim("wallIdle", 2, null, () -> this.collisionMode == CollisionMode.WallGrab);
-        this.spr.get_anim().registerStateAnim("climbIdleA", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && this.climbPhase);
-        this.spr.get_anim().registerStateAnim("climbIdleB", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && !this.climbPhase);
-        this.spr.get_anim().registerStateAnim("headPopLoop", 1, null, function(): Bool {
+        this.spr.anim.registerStateAnim("wallIdle", 2, null, () -> this.collisionMode == CollisionMode.WallGrab);
+        this.spr.anim.registerStateAnim("climbIdleA", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && this.climbPhase);
+        this.spr.anim.registerStateAnim("climbIdleB", 1, null, () -> (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && !this.climbPhase);
+        this.spr.anim.registerStateAnim("headPopLoop", 1, null, function(): Bool {
             var levelMap8: LevelMap;
             var levelMap8: LevelMap;
             var arg0Cx: Int;
@@ -228,42 +190,42 @@ class Richter extends en.Hero {
             var flag3: Bool = this.isOnGround();
             return flag3 && this._level.getEntities(en.Homunculus).length > 0;
         });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("richterMode_tackle_loop", "crouch", "endDashCrouch", null, null, null);
-        this.spr.get_anim().registerTransition("richterMode_tackle_loop", "idle", "endDashCrouch", null, null, null);
-        this.spr.get_anim().registerTransition("jumpUp", "jumpDown", "jumpTransition", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "jumpDown", "jumpTransition", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("rollEnd", "idle", "rollIdle", 0.6, null, null);
-        this.spr.get_anim().registerTransition("idle", "interact", "idleInteract", 2.5, null, null);
-        this.spr.get_anim().registerTransition("interact", "idle", "interactIdle", cast 2, null, null);
-        this.spr.get_anim().registerTransition("idle", "crouchInteract", "idleCrouchInteract", 2.5, null, null);
-        this.spr.get_anim().registerTransition("crouchInteract", "idle", "crouchInteractIdle", cast 1, null, null);
-        this.spr.get_anim().registerTransition("idle", "knocking", "idleKnocking", 1.5, null, null);
-        this.spr.get_anim().registerTransition("knocking", "idle", "knockingIdle", 1.25, null, null);
-        this.spr.get_anim().registerTransition("idle", "remain", "idleRemain", null, null, null);
-        this.spr.get_anim().registerTransition("remain", "idle", "remainIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "stairs", "idleStairs", 1.5, null, null);
-        this.spr.get_anim().registerTransition("idle", "castA", "idleCastA", 1.5, null, null);
-        this.spr.get_anim().registerTransition("castA", "idle", "castAIdle", 1.5, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("richterMode_tackle_loop", "crouch", "endDashCrouch", null, null, null);
+        this.spr.anim.registerTransition("richterMode_tackle_loop", "idle", "endDashCrouch", null, null, null);
+        this.spr.anim.registerTransition("jumpUp", "jumpDown", "jumpTransition", null, null, null);
+        this.spr.anim.registerTransition("idle", "jumpDown", "jumpTransition", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("rollEnd", "idle", "rollIdle", 0.6, null, null);
+        this.spr.anim.registerTransition("idle", "interact", "idleInteract", 2.5, null, null);
+        this.spr.anim.registerTransition("interact", "idle", "interactIdle", cast 2, null, null);
+        this.spr.anim.registerTransition("idle", "crouchInteract", "idleCrouchInteract", 2.5, null, null);
+        this.spr.anim.registerTransition("crouchInteract", "idle", "crouchInteractIdle", cast 1, null, null);
+        this.spr.anim.registerTransition("idle", "knocking", "idleKnocking", 1.5, null, null);
+        this.spr.anim.registerTransition("knocking", "idle", "knockingIdle", 1.25, null, null);
+        this.spr.anim.registerTransition("idle", "remain", "idleRemain", null, null, null);
+        this.spr.anim.registerTransition("remain", "idle", "remainIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "stairs", "idleStairs", 1.5, null, null);
+        this.spr.anim.registerTransition("idle", "castA", "idleCastA", 1.5, null, null);
+        this.spr.anim.registerTransition("castA", "idle", "castAIdle", 1.5, null, null);
         for (id in this.runAnims) {
-            this.spr.get_anim().registerTransitions(["castA"], ["idle", id], "castAIdle", 1.5);
-            this.spr.get_anim().registerTransitions(["land"], ["idle", id], "rise", 1.5);
-            this.spr.get_anim().registerTransitions(["crouch"], ["idle", id], "rise", 1.5);
-            this.spr.get_anim().registerTransitions(["endClimb"], ["idle", id], "rise", 1.25);
-            this.spr.get_anim().registerTransition("dash", id, "endDashRun", null, null, null);
-            this.spr.get_anim().registerTransition(id, "jumpDown", "jumpTransition", null, null, null);
-            this.spr.get_anim().registerTransition(id, "idle", "runIdle", 1.25, null, () -> this.runFrames >= 15.0);
-            this.spr.get_anim().registerTransition("idle", id, "idleRun", null, null, null);
-            this.spr.get_anim().registerTransition("runIdle", id, "idleRun", null, null, null);
-            this.spr.get_anim().registerTransition("rollEnd", id, "rollRun", 0.75, null, null);
-            this.spr.get_anim().registerTransitions(["blockDashShield"], ["idle", id], "blockEndDashShield", 2);
-            this.spr.get_anim().registerTransitions(["atkPunchA"], ["idle", id], "fightIdle", 2);
-            this.spr.get_anim().registerTransitions(["atkPunchB"], ["idle", id], "fightIdle", 2);
-            this.spr.get_anim().registerTransitions(["atkPunchC"], ["idle", id], "fightIdle", 2);
-            this.spr.get_anim().registerTransitions(["comboKickA"], ["idle", id], "fightIdle", 2);
-            this.spr.get_anim().registerTransitions(["comboKickB"], ["idle", id], "fightIdle", 2);
-            this.spr.get_anim().registerTransitions(["comboKickC"], ["idle", id], "fightIdle", 2);
+            this.spr.anim.registerTransitions(["castA"], ["idle", id], "castAIdle", 1.5);
+            this.spr.anim.registerTransitions(["land"], ["idle", id], "rise", 1.5);
+            this.spr.anim.registerTransitions(["crouch"], ["idle", id], "rise", 1.5);
+            this.spr.anim.registerTransitions(["endClimb"], ["idle", id], "rise", 1.25);
+            this.spr.anim.registerTransition("dash", id, "endDashRun", null, null, null);
+            this.spr.anim.registerTransition(id, "jumpDown", "jumpTransition", null, null, null);
+            this.spr.anim.registerTransition(id, "idle", "runIdle", 1.25, null, () -> this.runFrames >= 15.0);
+            this.spr.anim.registerTransition("idle", id, "idleRun", null, null, null);
+            this.spr.anim.registerTransition("runIdle", id, "idleRun", null, null, null);
+            this.spr.anim.registerTransition("rollEnd", id, "rollRun", 0.75, null, null);
+            this.spr.anim.registerTransitions(["blockDashShield"], ["idle", id], "blockEndDashShield", 2);
+            this.spr.anim.registerTransitions(["atkPunchA"], ["idle", id], "fightIdle", 2);
+            this.spr.anim.registerTransitions(["atkPunchB"], ["idle", id], "fightIdle", 2);
+            this.spr.anim.registerTransitions(["atkPunchC"], ["idle", id], "fightIdle", 2);
+            this.spr.anim.registerTransitions(["comboKickA"], ["idle", id], "fightIdle", 2);
+            this.spr.anim.registerTransitions(["comboKickB"], ["idle", id], "fightIdle", 2);
+            this.spr.anim.registerTransitions(["comboKickC"], ["idle", id], "fightIdle", 2);
         }
     }
 
@@ -389,7 +351,7 @@ class Richter extends en.Hero {
                 var n: Int = activesManager.hearts + heartValue;
                 var maxHearts: Int = tool.hero.activeSkills.RichterActiveSkillsManager.MAX_HEARTS;
                 var n2: Int = (n < maxHearts ? n : maxHearts);
-                activesManager.set_hearts(n2);
+                activesManager.hearts = n2;
             }
             this.hudSetHearts(activesManager.hearts, tool.hero.activeSkills.RichterActiveSkillsManager.MAX_HEARTS);
         }

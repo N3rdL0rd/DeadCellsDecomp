@@ -44,13 +44,13 @@ class Homunculus extends tool.HeroMainSkill {
                 var gameplayBit: Null<Int> = null;
                 var metaBit: Null<Int> = 0;
                 var visualBit: Null<Int> = null;
-                !(genBit != null ? this.hero._level.map.infos.flagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? this.hero._level.map.infos.flagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (gameplayBit != null ? this.hero._level.map.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(gameplayBit, Int) != 0 : (metaBit != null ? this.hero._level.map.infos.flagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : visualBit == null || this.hero._level.map.infos.flagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0)))) || this.hero._level.get_mobsLeftCount() / this.hero._level.get_totalMobCount() > Const.value0("HomSkill");
+                !(genBit != null ? this.hero._level.map.infos.flagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? this.hero._level.map.infos.flagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (gameplayBit != null ? this.hero._level.map.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(gameplayBit, Int) != 0 : (metaBit != null ? this.hero._level.map.infos.flagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : visualBit == null || this.hero._level.map.infos.flagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0)))) || this.hero._level.mobsLeftCount / this.hero._level.totalMobCount > Const.value0("HomSkill");
             }) : false)) {
-                this.hero._level.fx.refusal(this.hero.get_headX(), this.hero.get_headY(), 0.75);
+                this.hero._level.fx.refusal(this.hero.headX, this.hero.headY, 0.75);
                 return false;
             }
             if (!super.canUse()) {
-                this.hero._level.fx.refusal(this.hero.get_headX(), this.hero.get_headY(), 0.75);
+                this.hero._level.fx.refusal(this.hero.headX, this.hero.headY, 0.75);
                                 this.hero.popError(Lang.t._("Pas prêt"), null);
                 return false;
             }
@@ -66,7 +66,7 @@ class Homunculus extends tool.HeroMainSkill {
 
     public override function onStart(): Void {
         super.onStart();
-        this.hero.spr.get_anim().play("headPopStart", null, null).setSpeed(3.0);
+        this.hero.spr.anim.play("headPopStart", null, null).setSpeed(3.0);
     }
 
     public override function onEnd(): Void {
@@ -88,8 +88,8 @@ class Homunculus extends tool.HeroMainSkill {
         e = new en.Homunculus(this.hero._level, this.hero.cx, this.hero.cy - 2, false, true, this);
         e.init();
         e.dash(this.hero.dir);
-        this.hero._level.fx.dirtExplosion(this.hero.get_headX(), this.hero.get_headY(), 24.0, 6725166, 4026967);
-        this.hero._level.fx.bloodHitFree(this.hero.get_headX(), this.hero.get_headY(), this.hero.dir);
+        this.hero._level.fx.dirtExplosion(this.hero.headX, this.hero.headY, 24.0, 6725166, 4026967);
+        this.hero._level.fx.bloodHitFree(this.hero.headX, this.hero.headY, this.hero.dir);
         this.hero.heroHead.killAllParticles();
         this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.homunculus_release, null, null, null);
         this.hero.eyeShine = false;
@@ -134,8 +134,8 @@ class Homunculus extends tool.HeroMainSkill {
             } else {
                 return false;
             }
-            if (!parent2.padIsPressed(parent2.get_bindings().padA[act]) && !parent2.padIsPressed(parent2.get_bindings().padB[act]) && !parent2.padIsPressed(parent2.get_bindings().padC[act])) {
-                var key: Int = parent2.get_bindings().primary[act];
+            if (!parent2.padIsPressed(parent2.bindings.padA[act]) && !parent2.padIsPressed(parent2.bindings.padB[act]) && !parent2.padIsPressed(parent2.bindings.padC[act])) {
+                var key: Int = parent2.bindings.primary[act];
                 var isPressed: Bool;
                 if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && key >= 0) {
                     isPressed = hxd.Key.isPressed(key);
@@ -144,7 +144,7 @@ class Homunculus extends tool.HeroMainSkill {
                 }
                 var isPressed2: Bool;
                 if (!isPressed) {
-                    key = parent2.get_bindings().secondary[act];
+                    key = parent2.bindings.secondary[act];
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && key >= 0) {
                         isPressed2 = hxd.Key.isPressed(key);
                     } else {
@@ -154,7 +154,7 @@ class Homunculus extends tool.HeroMainSkill {
                     isPressed2 = true;
                 }
                 if (!isPressed2) {
-                    key = parent2.get_bindings().third[act];
+                    key = parent2.bindings.third[act];
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && key >= 0) {
                         return hxd.Key.isPressed(key);
                     }
@@ -172,8 +172,8 @@ class Homunculus extends tool.HeroMainSkill {
         } else {
             return false;
         }
-        if (!parent3.padIsPressed(parent3.get_bindings().padA[act2]) && !parent3.padIsPressed(parent3.get_bindings().padB[act2]) && !parent3.padIsPressed(parent3.get_bindings().padC[act2])) {
-            var key2: Int = parent3.get_bindings().primary[act2];
+        if (!parent3.padIsPressed(parent3.bindings.padA[act2]) && !parent3.padIsPressed(parent3.bindings.padB[act2]) && !parent3.padIsPressed(parent3.bindings.padC[act2])) {
+            var key2: Int = parent3.bindings.primary[act2];
             var isPressed3: Bool;
             if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && key2 >= 0) {
                 isPressed3 = hxd.Key.isPressed(key2);
@@ -182,7 +182,7 @@ class Homunculus extends tool.HeroMainSkill {
             }
             var isPressed4: Bool;
             if (!isPressed3) {
-                key2 = parent3.get_bindings().secondary[act2];
+                key2 = parent3.bindings.secondary[act2];
                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && key2 >= 0) {
                     isPressed4 = hxd.Key.isPressed(key2);
                 } else {
@@ -192,7 +192,7 @@ class Homunculus extends tool.HeroMainSkill {
                 isPressed4 = true;
             }
             if (!isPressed4) {
-                key2 = parent3.get_bindings().third[act2];
+                key2 = parent3.bindings.third[act2];
                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && key2 >= 0) {
                     return hxd.Key.isPressed(key2);
                 }

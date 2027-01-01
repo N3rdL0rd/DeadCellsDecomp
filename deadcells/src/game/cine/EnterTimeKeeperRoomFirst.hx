@@ -49,25 +49,25 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
             500;
             this.boss.say(Lang.t._("VOUS!!!"), null, null, null);
             Audio.ME.playSpeechEvent(hxd.Res.sfx.npc.npc_speech_lady_shout, null, null);
-            this.boss.spr.get_anim().play("show", null, null);
+            this.boss.spr.anim.play("show", null, null);
             end;
             this.boss.say(Lang.t._("Vous avez finalement réussi à détruire toutes les possibilités pour nous sauver du mal-être..."), null, null, null);
             end;
             this.boss.say(Lang.t._("Tous ces efforts permanents que je fais pour contenir ce fléau sont vains..."), null, null, null);
             end;
-            this.boss.spr.get_anim().play("show", null, null);
+            this.boss.spr.anim.play("show", null, null);
             Audio.ME.playSpeechEvent(hxd.Res.sfx.npc.npc_speech_lady_shout, null, null);
             this.boss.say(Lang.t._("PAR VOTRE FAUTE !"), null, null, null);
             pr.Game.ME.curLevel.viewport.shakeS(1.3, 1.3, 0.5);
             1500;
             this.boss.closeSay();
-            this.hero.spr.get_anim().play("what", null, null);
+            this.hero.spr.anim.play("what", null, null);
             1000;
             this.boss.say(Lang.t._("Je n'ai plus le choix, je vais devoir faire quelques changements..."), null, null, null);
             3000;
             this.boss.closeSay();
             @:step {
-                var reverse: AnimManager = this.boss.spr.get_anim().play("castIdle", null, null).reverse();
+                var reverse: AnimManager = this.boss.spr.anim.play("castIdle", null, null).reverse();
                 reverse.chain("cast");
                 reverse.loop(null);
             };
@@ -88,19 +88,19 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
             1100;
             portal[0].show();
             800;
-            this.boss.spr.get_anim().play("castIdle", null, null).onEnd(() -> this.cm.signal("anim"));
+            this.boss.spr.anim.play("castIdle", null, null).onEnd(() -> this.cm.signal("anim"));
             end("anim");
             @:step {
                 var arg0Cd: Cooldown = this.cd;
                 arg0Cd.setF("bossRunning", this.cd.baseFps, true, null);
             };
-            this.boss.spr.get_anim().play("run", null, null);
+            this.boss.spr.anim.play("run", null, null);
             1000;
-            this.boss.spr.get_anim().play("spartanKick", null, null);
+            this.boss.spr.anim.play("spartanKick", null, null);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_kick, null, null, null);
             200;
             @:step {
-                var play: AnimManager = this.hero.spr.get_anim().play("lethalHit", null, null);
+                var play: AnimManager = this.hero.spr.anim.play("lethalHit", null, null);
                 play.chain("lethalFall");
                 play.loop(null);
             };
@@ -152,7 +152,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
             this.hero.dy = -0.3;
         }
         if (this.cd.has("fadeOut")) {
-            this.hero.set_sprAlpha(this.cd.getRatio("fadeOut"));
+            this.hero.sprAlpha = this.cd.getRatio("fadeOut");
         }
     }
 }

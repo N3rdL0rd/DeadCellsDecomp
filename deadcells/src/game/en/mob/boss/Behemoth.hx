@@ -85,7 +85,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var lib: SpriteLib = Assets.lib.get("atlas/behemoth.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.behemoth0_n));
         super.setColorMap("behemoth", "default", null);
-        this.spr.get_anim().registerStateAnim("behemothFall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("behemothFall", 10, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -128,7 +128,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("behemothLand", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("behemothLand", 9, null, function(): Bool {
         var loader: LevelMap;
         var levelMap4: LevelMap;
         var arg0Cx: Int;
@@ -172,11 +172,11 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("behemothWalkIdleA", 0, null, () -> this.walkPhase);
-        this.spr.get_anim().registerStateAnim("behemothWalkIdleB", 0, null, () -> !this.walkPhase);
-        this.spr.get_anim().registerTransitions(["behemothLand"], ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"], "behemothRise", 0.5);
-        this.spr.get_anim().registerTransitions(["behemothEndClimb"], ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"], "behemothRise");
-        this.spr.get_anim().registerTransitions(["behemothShout"], ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"], "behemothWalkIdleB");
+        this.spr.anim.registerStateAnim("behemothWalkIdleA", 0, null, () -> this.walkPhase);
+        this.spr.anim.registerStateAnim("behemothWalkIdleB", 0, null, () -> !this.walkPhase);
+        this.spr.anim.registerTransitions(["behemothLand"], ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"], "behemothRise", 0.5);
+        this.spr.anim.registerTransitions(["behemothEndClimb"], ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"], "behemothRise");
+        this.spr.anim.registerTransitions(["behemothShout"], ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"], "behemothWalkIdleB");
     }
 
     public function isLast(): Bool {
@@ -231,7 +231,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 for (e in this._level.getEntities(en.inter.ForceField)) {
                     e.open();
                 }
-                this.spr.get_anim().play("lethalHit", null, null).stopOnLastFrame().onEnd(() -> gc.cm.signal("anim"));
+                this.spr.anim.play("lethalHit", null, null).stopOnLastFrame().onEnd(() -> gc.cm.signal("anim"));
                 1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
                 1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, this.getFootX(), this.getCenterY(), null, null, null);
                 end("anim");
@@ -240,8 +240,8 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 gc.destroyed = true;
             });
         } else {
-            this.spr.get_anim().play("lethalHit", null, null).stopOnLastFrame();
-            this.cd.setF("delayedKill", this.spr.get_anim().getDurationF(), false);
+            this.spr.anim.play("lethalHit", null, null).stopOnLastFrame();
+            this.cd.setF("delayedKill", this.spr.anim.getDurationF(), false);
             var behemoths: Array<en.mob.boss.Behemoth> = ([] : Array<en.mob.boss.Behemoth>);
             for (item in this._level.getEntities(en.mob.boss.Behemoth)) {
                 if (item != this) {
@@ -311,7 +311,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var headX: Float = super.get_headX();
         var n: Int;
         if (this.life > 0 && !this.destroyed && this.spr != null) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group == "behemothShout") {
                     n = this.dir * 25;
@@ -331,7 +331,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var headY: Float = super.get_headY();
         var n: Int;
         if (this.life > 0 && !this.destroyed && this.spr != null) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             if (!anim.destroyed && anim.stack.length > 0) {
                 n = (anim.stack[0].group == "behemothShout" ? 8 : 0);
             } else {
@@ -350,11 +350,11 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.addFrontCircle(inf.radius, null, null);
         atk.dynOnChargeStart = () -> {
         atk.playChargeSfx(null, null);
-        this.spr.get_anim().play("behemothAtkLoadA", null, null).loop(null);
+        this.spr.anim.play("behemothAtkLoadA", null, null).loop(null);
         return;
     };
         atk.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play("behemothAtkA", null, null);
+            this.spr.anim.play("behemothAtkA", null, null);
         };
         atk.dynOnChargeComplete = () -> {
         atk.playReleaseSfx(null, null);
@@ -387,7 +387,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
             atk.dynOnAttackAnim = function(): Void {
-                this.spr.get_anim().play("behemothCast", null, null);
+                this.spr.anim.play("behemothCast", null, null);
             };
             atk.dynOnCharging = function(r: Float) {
         this._level.fx.chargeCaster(this, r, 16711680);
@@ -417,11 +417,11 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk2.addFrontRect(cast(dist, Float), 3.0, (minDist : Float), null, null);
         atk2.dynOnChargeStart = () -> {
         atk2.playChargeSfx(null, null);
-        this.spr.get_anim().play("behemothAtkLoadB", null, null).loop(null);
+        this.spr.anim.play("behemothAtkLoadB", null, null).loop(null);
         return;
     };
         atk2.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play("behemothAtkB", null, null);
+            this.spr.anim.play("behemothAtkB", null, null);
         };
         var shockDir: Int = 0;
         var shockWaveHit: ((Float, Float) -> Void) = (inf, y) -> {
@@ -564,13 +564,13 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk3.addFrontRect(50.0, 5.0, cast 0, -0.5, null);
         atk3.dynOnChargeStart = () -> {
         atk3.playChargeSfx(null, null);
-        this.spr.get_anim().play("behemothLand", null, null).loop(null);
+        this.spr.anim.play("behemothLand", null, null).loop(null);
         return;
     };
         atk3.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.ToolCdInst;
         atk3.playReleaseSfx(null, null);
-        this.spr.get_anim().play("behemothFall", null, null).setSpeed(0.5);
+        this.spr.anim.play("behemothFall", null, null).setSpeed(0.5);
         var fx: HParticle = this._level.fx.playAnimOld("fxAirDash", this.getFootX(), this.getFootY(), 1, 0.5, cast 1, false);
         fx.a = 0.4;
         var fxT: h2d.Tile = fx.t;
@@ -578,7 +578,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         fxT.dy = -Std.int(0.7 * fxT.height);
         fx.animXr = 0.5;
         fx.animYr = 0.7;
-        this.get_mvWalk().hJump(this.dir * (cast(inf3.props.distance, Float) + 3.0), 1.2, 2.5, false);
+        this.mvWalk.hJump(this.dir * (cast(inf3.props.distance, Float) + 3.0), 1.2, 2.5, false);
         this.cd.setF("jumping", 0.2 * this.cd.baseFps, false);
         this.isJumping = true;
         return;
@@ -606,8 +606,8 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.onScream();
         if (this.shouldScream) {
             this._level.viewport.shakeS(0.0, 1.0, 3.0);
-            this._level.fx.behemothScream(this.get_headX() + 20 * this.dir, this.get_headY() + 35.0, this.dir, 0.5);
-            this.spr.get_anim().play("behemothShout", null, null);
+            this._level.fx.behemothScream(this.headX + 20 * this.dir, this.headY + 35.0, this.dir, 0.5);
+            this.spr.anim.play("behemothShout", null, null);
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_behemoth_shout, null, null, null);
             this.cd.setF("screamBump", 0.5 * this.cd.baseFps, false);
         }
@@ -682,7 +682,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var a: Float = Math.atan2(distY, distX);
             var base: Float = this.circularRepel * (r * 2.0 - Math.sqrt(d)) * 0.041666666666666664;
             var cachedCoef: Float = Math.cos(a) * base;
-            var ratio: Float = super.get_weight() * super.getAdjustedWeightFactor(e) / (e.get_weight() * e.getAdjustedWeightFactor(this));
+            var ratio: Float = super.get_weight() * super.getAdjustedWeightFactor(e) / (e.weight * e.getAdjustedWeightFactor(this));
             if (ratio <= Const.value0("CircularCollWeightThresholdMin")) {
                 ratio = 0.0;
             }
@@ -710,7 +710,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.onHorizontalStep();
         var walkPhase: Bool = this.walkPhase;
         this.walkPhase = !walkPhase;
-        this.spr.get_anim().play("behemothWalk" + (this.walkPhase ? "A" : "B"), null, null);
+        this.spr.anim.play("behemothWalk" + (this.walkPhase ? "A" : "B"), null, null);
     }
 
     public function canWalkTo(target: Entity): Bool {

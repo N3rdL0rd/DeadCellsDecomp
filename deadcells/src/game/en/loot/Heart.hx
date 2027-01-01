@@ -47,7 +47,7 @@ class Heart extends en.Loot {
         forbiddenFx.scaleX = 0.8;
         forbiddenFx.scaleY = 0.8;
         this.forbiddenFx.alpha = 0.8;
-        this.forbiddenFx.set_visible(false);
+        this.forbiddenFx.visible = false;
     }
 
     public override function pickUp(h: en.Hero): Void {
@@ -95,7 +95,7 @@ class Heart extends en.Loot {
                 } else {
                     var forbiddenFx: HSprite;
                     forbiddenFx = this.forbiddenFx;
-                    this.forbiddenFx.set_visible(true);
+                    this.forbiddenFx.visible = true;
                     var flag2: Bool;
                     if (HUD.ME.heartCounter != null) {
                         var cd2 = HUD.ME.cd;
@@ -118,7 +118,7 @@ class Heart extends en.Loot {
                 }
                 break;
             }
-            this.forbiddenFx.set_visible(false);
+            this.forbiddenFx.visible = false;
         }
     }
 

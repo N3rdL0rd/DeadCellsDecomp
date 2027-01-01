@@ -404,7 +404,7 @@ class QueenArena extends BiomeDisp {
                     var rpDelay = rnd(0.0, 0.05) + 0.2 * i / n;
                     var rpF = rpDelay * p.fps;
                     p.delayF = rpF;
-                    p.set_lifeS(rnd(0.2, 0.6));
+                    p.lifeS = rnd(0.2, 0.6);
                 }
                 var n = 2;
                 i = 0;
@@ -422,7 +422,7 @@ class QueenArena extends BiomeDisp {
                     p.scaleMul = 0.985;
                     p.dx = rnd(0.1, 0.3);
                     p.dy = -rnd(0.4, 1.1);
-                    p.set_lifeS(rnd(1.0, 1.1));
+                    p.lifeS = rnd(1.0, 1.1);
                 }
             }
         }

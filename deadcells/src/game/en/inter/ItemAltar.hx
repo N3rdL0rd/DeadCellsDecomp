@@ -183,16 +183,16 @@ class ItemAltar extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.icon != null) {
-            this.icon.set_visible(!this.isOutOfGame && this.visible);
+            this.icon.visible = !this.isOutOfGame && this.visible;
         }
         if (this.link != null) {
-            this.link.set_visible(!this.isOutOfGame && this.visible);
+            this.link.visible = !this.isOutOfGame && this.visible;
         }
         if (this.linkGlow != null) {
-            this.linkGlow.set_visible(!this.isOutOfGame && this.visible);
+            this.linkGlow.visible = !this.isOutOfGame && this.visible;
         }
         if (this.off != null) {
-            this.off.set_visible(!this.isOutOfGame && this.visible);
+            this.off.visible = !this.isOutOfGame && this.visible;
         }
     }
 

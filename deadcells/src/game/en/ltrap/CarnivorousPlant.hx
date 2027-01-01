@@ -100,14 +100,14 @@ class CarnivorousPlant extends en.LevelTrap {
 
     public function setOpenSprites(): Void {
         this.rootSprite.set(Assets.gameElements, "flytrapOpen_Plants");
-        this.backSprite.set_visible(true);
+        this.backSprite.visible = true;
         this.frontSprite.set(Assets.gameElements, "flytrapOpen_MouthFront");
         return;
     }
 
     public function setClosedSprites(): Void {
         this.rootSprite.set(Assets.gameElements, "flytrapClosed_Plants");
-        this.backSprite.set_visible(false);
+        this.backSprite.visible = false;
         this.frontSprite.set(Assets.gameElements, "flytrapClosed_Mouth");
         var x: Int = 0;
     }
@@ -1026,7 +1026,7 @@ class CarnivorousPlant extends en.LevelTrap {
             }
             frontSprite2.rawTile.dx = iPoint.x;
             frontSprite2.rawTile.dy = iPoint.y;
-            frontSprite2.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Nearest);
+            frontSprite2.rawTile.innerTex.filter = h3d.mat.Data.Filter.Nearest;
             this.frontSprite.smooth = false;
             var backSprite2: HSprite = this.backSprite;
             var iPoint2: h2d.col.IPoint;
@@ -1064,7 +1064,7 @@ class CarnivorousPlant extends en.LevelTrap {
             }
             backSprite2.rawTile.dx = iPoint2.x;
             backSprite2.rawTile.dy = iPoint2.y;
-            backSprite2.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Nearest);
+            backSprite2.rawTile.innerTex.filter = h3d.mat.Data.Filter.Nearest;
             this.backSprite.smooth = false;
             var difform: Float = Math.cos(Math.PI * 3.0 * this.bumpAnimRatio) * this.bumpAnimRatio * 0.3;
             var rootSprite2: HSprite = this.rootSprite;
@@ -1117,7 +1117,7 @@ class CarnivorousPlant extends en.LevelTrap {
                 }
                 frontSprite8.rawTile.dx = iPoint3.x;
                 frontSprite8.rawTile.dy = iPoint3.y;
-                frontSprite8.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Linear);
+                frontSprite8.rawTile.innerTex.filter = h3d.mat.Data.Filter.Linear;
                 this.frontSprite.smooth = true;
                 var backSprite8: HSprite = this.backSprite;
                 var iPoint4: h2d.col.IPoint;
@@ -1155,7 +1155,7 @@ class CarnivorousPlant extends en.LevelTrap {
                 }
                 backSprite8.rawTile.dx = iPoint4.x;
                 backSprite8.rawTile.dy = iPoint4.y;
-                backSprite8.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Linear);
+                backSprite8.rawTile.innerTex.filter = h3d.mat.Data.Filter.Linear;
                 this.backSprite.smooth = true;
                 var rootSprite6: HSprite = this.rootSprite;
                 rootSprite6.scaleX = 1.0;
@@ -1208,7 +1208,7 @@ class CarnivorousPlant extends en.LevelTrap {
                 }
                 frontSprite5.rawTile.dx = iPoint5.x;
                 frontSprite5.rawTile.dy = iPoint5.y;
-                frontSprite5.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Nearest);
+                frontSprite5.rawTile.innerTex.filter = h3d.mat.Data.Filter.Nearest;
                 this.frontSprite.smooth = false;
                 var backSprite5: HSprite = this.backSprite;
                 var iPoint6: h2d.col.IPoint;
@@ -1246,7 +1246,7 @@ class CarnivorousPlant extends en.LevelTrap {
                 }
                 backSprite5.rawTile.dx = iPoint6.x;
                 backSprite5.rawTile.dy = iPoint6.y;
-                backSprite5.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Nearest);
+                backSprite5.rawTile.innerTex.filter = h3d.mat.Data.Filter.Nearest;
                 this.backSprite.smooth = false;
                 var rootSprite4: HSprite = this.rootSprite;
                 rootSprite4.scaleX = 1.0 / this.rootStretch;

@@ -19,7 +19,7 @@ class ScoringGuy extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/scribe.atlas"), "npcScribeIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("npcScribeIdle", 0, 0.2, null);
+        this.spr.anim.registerStateAnim("npcScribeIdle", 0, 0.2, null);
     }
 
     public override function initSpeechDeck(): Void {
@@ -53,7 +53,7 @@ class ScoringGuy extends en.inter.Npc {
             var onComplete: (Void -> Void) = function() {
         var user: User = this.getUser();
         user.global_incNpcProgress(this.npcId);
-        this.h.spr.get_anim().stopWithStateAnims();
+        this.h.spr.anim.stopWithStateAnims();
         this.closeAllSays();
         this._level.viewport.track(this.h, null);
     };
@@ -65,7 +65,7 @@ class ScoringGuy extends en.inter.Npc {
                 end;
                 this.closeAllSays();
                 150;
-                this.h.spr.get_anim().play("yes", null, null);
+                this.h.spr.anim.play("yes", null, null);
                 1000;
                 this.say(Lang.t._("Ici, seuls les meilleurs des meilleurs..."), null, null, null);
                 end;
@@ -77,13 +77,13 @@ class ScoringGuy extends en.inter.Npc {
                 end;
                 this.closeAllSays();
                 150;
-                this.h.spr.get_anim().play("me", null, null);
+                this.h.spr.anim.play("me", null, null);
                 1000;
                 this.say(Lang.t._("Tu t'en crois digne ?"), null, null, null);
                 end;
                 this.closeAllSays();
                 150;
-                this.h.spr.get_anim().play("ohYes", null, null);
+                this.h.spr.anim.play("ohYes", null, null);
                 1000;
                 this.say(Lang.t._("Dans ce cas, descends derrière moi, et occis le boss d'ici le plus vite possible tout en faisant un maximum de points."), null, null, null);
                 end;

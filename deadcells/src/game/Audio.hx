@@ -145,7 +145,7 @@ class Audio extends Process {
             this.music = intro.play(true, null, this.musicChanGroup, null);
             this.music.queueSound(loop);
         }
-        this.currentMusicName = loop.entry.get_path();
+        this.currentMusicName = loop.entry.path;
         return this.music;
     }
 
@@ -177,7 +177,7 @@ class Audio extends Process {
     public function fadeMainMusicToVolume(volume: Float, d: Null<Float> = -1.0, onEndCb: (Void -> Void)): Void {
         if (this.music != null) {
             if (cast(d, Float) <= 0.0) {
-                this.music.set_volume(volume);
+                this.music.volume = volume;
             } else {
                 this.music.fadeTo(volume, d, onEndCb);
             }
@@ -187,7 +187,7 @@ class Audio extends Process {
     public function fadeOverrideMusicToVolume(volume: Float, d: Null<Float> = -1.0, onEndCb: (Void -> Void)): Void {
         if (this.musicOverride != null) {
             if (cast(d, Float) <= 0.0) {
-                this.musicOverride.set_volume(volume);
+                this.musicOverride.volume = volume;
             } else {
                 this.musicOverride.fadeTo(volume, d, onEndCb);
             }
@@ -204,7 +204,7 @@ class Audio extends Process {
             this.musicOverride = intro.play(true, null, this.musicChanGroup, null);
             this.musicOverride.queueSound(loop);
         }
-        this.musicOverride.set_volume(0.0);
+        this.musicOverride.volume = 0.0;
         if (this.music != null) {
             this.music.fadeTo(0.0, crossFadeTime, null);
         }
@@ -241,7 +241,7 @@ class Audio extends Process {
             }
             position = musicOverrideDuration2;
         }
-        this.musicOverride.set_position(position);
+        this.musicOverride.position = position;
     }
 
     public function getOverrideMusicPosition(): Float {
@@ -294,28 +294,28 @@ class Audio extends Process {
         var jingleEffectGainHF: Float = -0.98 * this.jingleEffectMix + 1.0;
         var timeEffectGainHF: Float = -0.98 * this.timeEffectMix + 1.0;
         var options1: Options = Main.ME.options;
-        this.ambientChanGroup.set_volume((options1.mute ? 0.0 : options1.ambientVolume) * modalEffectGain);
+        this.ambientChanGroup.volume = (options1.mute ? 0.0 : options1.ambientVolume) * modalEffectGain;
         var options2: Options = Main.ME.options;
-        this.musicChanGroup.set_volume((options2.mute ? 0.0 : options2.musicVolume) * modalEffectGain * jingleEffectGain * this.musicVolumeOverride);
+        this.musicChanGroup.volume = (options2.mute ? 0.0 : options2.musicVolume) * modalEffectGain * jingleEffectGain * this.musicVolumeOverride;
         var options3: Options = Main.ME.options;
-        this.sfxChanGroup.set_volume((options3.mute ? 0.0 : options3.sfxVolume) * modalEffectGain);
+        this.sfxChanGroup.volume = (options3.mute ? 0.0 : options3.sfxVolume) * modalEffectGain;
         if (this.keyFrameCineMute) {
-            this.sfxActiveChanGroup.set_volume(this.sfxEnmChanGroup.set_volume(this.sfxEnvChanGroup.set_volume(this.sfxHeroChanGroup.set_volume(this.sfxInterChanGroup.set_volume(this.sfxNpcChanGroup.set_volume(this.sfxWeaponChanGroup.set_volume(this.sfxChanGroup.set_volume(0.0))))))));
+            this.sfxActiveChanGroup.volume = this.sfxEnmChanGroup.volume = this.sfxEnvChanGroup.volume = this.sfxHeroChanGroup.volume = this.sfxInterChanGroup.volume = this.sfxNpcChanGroup.volume = this.sfxWeaponChanGroup.volume = this.sfxChanGroup.volume = 0.0;
         } else {
             var options4: Options = Main.ME.options;
-            this.sfxActiveChanGroup.set_volume(options4.sfxActVolume * (options4.mute ? 0.0 : options4.sfxVolume) * modalEffectGain);
+            this.sfxActiveChanGroup.volume = options4.sfxActVolume * (options4.mute ? 0.0 : options4.sfxVolume) * modalEffectGain;
             var options5: Options = Main.ME.options;
-            this.sfxEnmChanGroup.set_volume(options5.sfxEnmVolume * (options5.mute ? 0.0 : options5.sfxVolume) * modalEffectGain);
+            this.sfxEnmChanGroup.volume = options5.sfxEnmVolume * (options5.mute ? 0.0 : options5.sfxVolume) * modalEffectGain;
             var options6: Options = Main.ME.options;
-            this.sfxEnvChanGroup.set_volume(options6.sfxEnvVolume * (options6.mute ? 0.0 : options6.sfxVolume) * modalEffectGain);
+            this.sfxEnvChanGroup.volume = options6.sfxEnvVolume * (options6.mute ? 0.0 : options6.sfxVolume) * modalEffectGain;
             var options7: Options = Main.ME.options;
-            this.sfxHeroChanGroup.set_volume(options7.sfxHeroVolume * (options7.mute ? 0.0 : options7.sfxVolume) * modalEffectGain);
+            this.sfxHeroChanGroup.volume = options7.sfxHeroVolume * (options7.mute ? 0.0 : options7.sfxVolume) * modalEffectGain;
             var options8: Options = Main.ME.options;
-            this.sfxInterChanGroup.set_volume(options8.sfxInterVolume * (options8.mute ? 0.0 : options8.sfxVolume) * modalEffectGain);
+            this.sfxInterChanGroup.volume = options8.sfxInterVolume * (options8.mute ? 0.0 : options8.sfxVolume) * modalEffectGain;
             var options9: Options = Main.ME.options;
-            this.sfxNpcChanGroup.set_volume(options9.sfxNpcVolume * (options9.mute ? 0.0 : options9.sfxVolume) * modalEffectGain);
+            this.sfxNpcChanGroup.volume = options9.sfxNpcVolume * (options9.mute ? 0.0 : options9.sfxVolume) * modalEffectGain;
             var options10: Options = Main.ME.options;
-            this.sfxWeaponChanGroup.set_volume(options10.sfxWeapVolume * (options10.mute ? 0.0 : options10.sfxVolume) * modalEffectGain);
+            this.sfxWeaponChanGroup.volume = options10.sfxWeapVolume * (options10.mute ? 0.0 : options10.sfxVolume) * modalEffectGain;
         }
         this.levelFilter.gainHF = modalEffectGainHF * timeEffectGainHF;
         this.musicFilter.gainHF = modalEffectGainHF * jingleEffectGainHF * timeEffectGainHF;

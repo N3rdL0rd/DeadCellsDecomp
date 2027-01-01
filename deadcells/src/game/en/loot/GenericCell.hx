@@ -209,10 +209,10 @@ class GenericCell extends en.Loot {
     }
 
     public override function updateMagnet(pow: Float): Void {
-        var headX: Float = (cast this.magnetedTo : en.Hero).get_headX();
+        var headX: Float = (cast this.magnetedTo : en.Hero).headX;
         var magnetedTo2: en.Hero = (cast this.magnetedTo : en.Hero);
         var tx: Float = headX + (magnetedTo2.dx + magnetedTo2.bdx) * 24.0 * 2.0;
-        var headY: Float = (cast this.magnetedTo : en.Hero).get_headY();
+        var headY: Float = (cast this.magnetedTo : en.Hero).headY;
         var magnetedTo3: en.Hero = (cast this.magnetedTo : en.Hero);
         var ty: Float = headY + (magnetedTo3.dy + magnetedTo3.bdy) * 24.0 * 2.0;
         if (!this.stuckToHead) {

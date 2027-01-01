@@ -14,6 +14,7 @@ class Transition extends level.LevelStruct {
         super(user, level, rng);
     }
 
+    public var bankChance(get, never): Float;
     public function get_bankChance(): Float {
         return (this.lInfos.worldDepth + 1) / (cast Const.value0("BankMaxDepth"));
     }
@@ -160,7 +161,7 @@ class Transition extends level.LevelStruct {
         var byId3: haxe.ds.StringMap<Dynamic>;
         var level: Data.Level;
         var flag: Bool;
-        if (!(1.0 < this.get_bankChance())) {
+        if (!(1.0 < this.bankChance)) {
             var userStory: tool.StoryManager = pr.Game.ME.user.story;
             if (userStory.counters.exists("BankUnlockPopUp")) {
                 counter = userStory.counters.get("BankUnlockPopUp");
@@ -192,7 +193,7 @@ class Transition extends level.LevelStruct {
             return false;
         }
         var shouldSpawn: Bool = false;
-        var bankChance: Float = this.get_bankChance();
+        var bankChance: Float = this.bankChance;
         var rng: Rand = this.rng;
         var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
         rng.seed = seed;

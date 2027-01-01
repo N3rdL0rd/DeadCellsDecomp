@@ -57,7 +57,7 @@ class Arm {
         (cast this.braceletGlow.addShader(this.glowShader) : GlowKey);
         this.time = 0.0;
         var t: h3d.mat.Texture = hxd.Res.textures.impulse.toTexture();
-        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        t.wrap = h3d.mat.Data.Wrap.Repeat;
         this.upperMaskShader = new h3d.shader.AlphaMap(t);
         var upperMaskShaderUvScale__: h3d.Vector = this.upperMaskShader.uvScale;
         var upper: HSprite = this.upper;
@@ -197,12 +197,12 @@ class Arm {
     }
 
     public function setVisibility(v: Bool): Bool {
-        this.upper.set_visible(v);
-        this.lower.set_visible(v);
-        this.bracelet.set_visible(v);
-        this.upperGlow.set_visible(v);
-        this.lowerGlow.set_visible(v);
-        this.braceletGlow.set_visible(v);
+        this.upper.visible = v;
+        this.lower.visible = v;
+        this.bracelet.visible = v;
+        this.upperGlow.visible = v;
+        this.lowerGlow.visible = v;
+        this.braceletGlow.visible = v;
         return v;
     }
 
@@ -237,14 +237,14 @@ class Arm {
         braceletMaskShaderUvScale__.set(0.0, this.impulseDir);
         var hand2: en.mob.boss.giant.HandBase = this.hand;
         var handX: Float = hand2.spr.x + (hand2.right ? -11 : 11);
-        if (hand2.spr.get_anim() != null) {
-            var anim: AnimManager = hand2.spr.get_anim();
+        if (hand2.spr.anim != null) {
+            var anim: AnimManager = hand2.spr.anim;
             var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             if (group != "leftHandClosed" && group != "rightHandClosed") {
                 if (group == "leftOpenToClose" || group == "rightOpenToClose") {
                     var sprX: Float = hand2.spr.x;
                     var n: Int = (hand2.right ? 30 : -30);
-                    var playRatio: Float = hand2.spr.get_anim().getPlayRatio();
+                    var playRatio: Float = hand2.spr.anim.getPlayRatio();
                     handX = sprX + n * playRatio;
                 }
             } else {
@@ -280,9 +280,9 @@ class Arm {
             var angleMid: Float = this.angleMid;
             upperA = (this.angleRight - angleMid) * upperQX + angleMid;
         }
-        var value4: Float = this.hand.get_idleY() - this.hand.spr.y;
+        var value4: Float = this.hand.idleY - this.hand.spr.y;
         var nextPrevCombatZoneCYMaxPx: Int = (this.hand.giant.combatZoneCYMax - 1 + 1) * 24;
-        var idleY: Float = this.hand.get_idleY();
+        var idleY: Float = this.hand.idleY;
         var upperQY: Float = value4 / (nextPrevCombatZoneCYMaxPx - idleY);
         upperA += upperQY * 0.07 * (this.hand.right ? -1 : 1);
         var upper2: HSprite = this.upper;

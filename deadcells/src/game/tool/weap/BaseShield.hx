@@ -87,7 +87,7 @@ class BaseShield extends tool.Weapon {
                 this.owner.setAffectS(99, chargeS + 0.1, Data.affix.byId.get("ShieldBulletAbsorb").props.prct, null);
             }
         }
-        var reverse: AnimManager = this.owner.spr.get_anim().playCustomSequence(this.parryAnimId, 0, 4, null).reverse();
+        var reverse: AnimManager = this.owner.spr.anim.playCustomSequence(this.parryAnimId, 0, 4, null).reverse();
         reverse.chain(this.holdAnimId);
         reverse.stopOnLastFrame();
         this.onShieldChargeStart();
@@ -99,7 +99,7 @@ class BaseShield extends tool.Weapon {
             }
             if (this.canBeHeld && r >= 1.0) {
                 this.executeAffixes();
-                this.owner.spr.get_anim().play(this.holdAnimId, null, null).stopOnLastFrame();
+                this.owner.spr.anim.play(this.holdAnimId, null, null).stopOnLastFrame();
                 this.owner.setAffectS(98, 0.3, partialPct, null);
                 if (this.item.hasAffix("ShieldBulletAbsorb")) {
                     this.owner.setAffectS(99, 0.3, Data.affix.byId.get("ShieldBulletAbsorb").props.prct, null);
@@ -114,9 +114,9 @@ class BaseShield extends tool.Weapon {
                     playedNonHeldParryAnim = true;
                     var elapsedS: Float = (pr.Game.ME.ftime - this.startTimeF) / 60.0;
                     var parryDurationS: Float = this.totalParryDurationS * (Main.ME.options.assistMode.easyParry ? 2 : 1) - elapsedS;
-                    this.owner.spr.get_anim().stopWithStateAnims();
+                    this.owner.spr.anim.stopWithStateAnims();
                     var play: AnimManager;
-                    play = this.owner.spr.get_anim().play(this.parryAnimId, null, null);
+                    play = this.owner.spr.anim.play(this.parryAnimId, null, null);
                     var sprLib: SpriteLib = this.owner.spr.lib;
                     var parryAnimId: String;
                     parryAnimId = this.parryAnimId;
@@ -142,7 +142,7 @@ class BaseShield extends tool.Weapon {
         } else {
             this.owner.removeAllAffects(98);
             this.owner.removeAllAffects(99);
-            this.owner.spr.get_anim().stopWithStateAnims();
+            this.owner.spr.anim.stopWithStateAnims();
         }
     };
         s.dynOnChargeComplete = () -> {
@@ -185,7 +185,7 @@ class BaseShield extends tool.Weapon {
         this.owner._level.fx.shieldParryStart(this.owner, 4480637, null);
         this.owner.setAffectS(96, parryDurationS, this.owner.getRelevantTierFor(this.item), null);
         this.owner.lastParryShield = this;
-        var play: AnimManager = this.owner.spr.get_anim().play(this.parryAnimId, null, null);
+        var play: AnimManager = this.owner.spr.anim.play(this.parryAnimId, null, null);
         var sprLib: SpriteLib = this.owner.spr.lib;
         var currentGroup: LibGroup = (this.parryAnimId == null ? sprLib.currentGroup : sprLib.groups.get(this.parryAnimId));
         if (!play.destroyed && play.stack.length > 0) {
@@ -1142,7 +1142,7 @@ class BaseShield extends tool.Weapon {
 
     public function onOwnerAttackResultReceived(a: tool.atk.AttackData): Void {
     var owner2: en.Hero = this.owner;
-    if ((owner2.life > 0 && !owner2.destroyed && this.owner.lastParryShield == this && a.hitResult == HitResult.Block || this.owner.get_isRollParry() && this.owner.inventory != null && this.owner.inventory.getBackpackWeapon() == this.item) && !a.hasTag(7)) {
+    if ((owner2.life > 0 && !owner2.destroyed && this.owner.lastParryShield == this && a.hitResult == HitResult.Block || this.owner.isRollParry && this.owner.inventory != null && this.owner.inventory.getBackpackWeapon() == this.item) && !a.hasTag(7)) {
         this.triggerParryFeedbacks();
         this.applyStunAndBumpFromParry(a);
         var kindId: String = this.item.getKindId();
@@ -1183,7 +1183,7 @@ class BaseShield extends tool.Weapon {
     }
     if (a.hitResult == HitResult.Partial && !a.hasTag(7) && super.get_curSkill() != null && super.get_curSkill().chargeF > 0.0) {
         this.applyStunAndBumpFromParry(a);
-        this.owner.spr.get_anim().playCustomSequence(this.parryAnimId, 0, 4, null);
+        this.owner.spr.anim.playCustomSequence(this.parryAnimId, 0, 4, null);
         this.owner.recoil(a.dirSourceToTarget() * 7);
         this.owner._level.fx.hitLines(this.owner.getFootX(), this.owner.getCenterY(), this.owner.dir, 16777215, null);
         super.playHitSfx(null, null);

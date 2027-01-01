@@ -45,7 +45,7 @@ class Defender extends en.Mob {
         var activeLoop: Event = this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_shielder_loop2, this, null, null, null);
         activeLoop.holdWhile(this.isAlive, true, 0.25, function(chan: hxd.snd.Channel) {
         var target: Float = (this.shieldingSomeone ? 1.0 : 0.0);
-        chan.set_volume(chan.volume + (target - chan.volume) * 0.1);
+        chan.volume = chan.volume + (target - chan.volume) * 0.1;
     });
     }
 
@@ -53,32 +53,32 @@ class Defender extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/defender.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.defender0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (!this.isOnGround()) {
             return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("run", 8, cast 2, function(): Bool {
+        this.spr.anim.registerStateAnim("run", 8, cast 2, function(): Bool {
         if (this.dx + this.bdx != 0.0) {
             return this.cd.has("running");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, cast 4, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("atk", "idle", "atkIdle", 0.5, null, null);
-        this.spr.get_anim().registerTransition("idle", "atkLoad", "idleAtkLoad", 0.75, null, null);
-        this.spr.get_anim().registerTransition("walk", "atkLoad", "idleAtkLoad", 0.75, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, cast 4, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("atk", "idle", "atkIdle", 0.5, null, null);
+        this.spr.anim.registerTransition("idle", "atkLoad", "idleAtkLoad", 0.75, null, null);
+        this.spr.anim.registerTransition("walk", "atkLoad", "idleAtkLoad", 0.75, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 
     public override function dispose(): Void {
@@ -88,7 +88,7 @@ class Defender extends en.Mob {
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function initSkills(): Void {
@@ -99,11 +99,11 @@ class Defender extends en.Mob {
         atk.canUse = () -> !this.cd.has("running") && this.protege == null;
         atk.addFrontRect(inf.radius, 2.0, null, null, null);
         atk.dynOnChargeStart = function(): Void {
-            this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+            this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
             atk.playChargeSfx(null, null);
         };
         atk.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+            this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
             atk.playReleaseSfx(null, null);
         };
         atk.dynOnTouchEntity = function(e: Entity): Void {

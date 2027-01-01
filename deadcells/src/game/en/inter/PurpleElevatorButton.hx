@@ -72,7 +72,7 @@ class PurpleElevatorButton extends en.Interactive {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         this._level.lAudio.playEventAt(hxd.Res.sfx.env.purpleDLC_callElevator, this.getFootX(), this.getFootY(), null, null, null);
-        this.set_isActivated(true);
+        this.isActivated = true;
         this._level.fx.activateATSwitch(this, 10946356);
         this._level.fx.radiusATSwitch(super.get_headX(), super.get_headY(), 10946356);
         if (this.elevatorTarget != null) {
@@ -114,7 +114,7 @@ class PurpleElevatorButton extends en.Interactive {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.elevatorTarget.isReady()) {
-            this.set_isActivated(this.elevatorTarget.cy == this.cy || this.elevatorTarget.isGoingTo(this.cy));
+            this.isActivated = this.elevatorTarget.cy == this.cy || this.elevatorTarget.isGoingTo(this.cy);
         }
     }
 

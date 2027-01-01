@@ -69,7 +69,7 @@ class BibleBullet extends en.Bullet {
         var lib: SpriteLib = Assets.lib.get("atlas/bibleRigged.atlas");
         var dpForeground: Int = Const.DP_FOREGROUND;
         super.initSprite(lib, null, 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.bibleRigged0_n));
-        this.spr.get_anim().play("idle", null, null).loop(null);
+        this.spr.anim.play("idle", null, null).loop(null);
     }
 
     public override function onFatalFallStart(delay: Float = 1.0): Void {

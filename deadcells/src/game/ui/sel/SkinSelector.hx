@@ -69,13 +69,13 @@ class SkinSelector extends GridSelector {
         var lib: SpriteLib = Assets.lib.get("atlas/heroSkins.atlas");
         var hSprite: HSprite = lib.h_get("beheaded_idle", 0.5, 0.5, this.skinContainer);
         this.lockedSprite = hSprite;
-        this.lockedSprite.get_anim().play("beheaded_idle", null, null).loop(null);
-        this.lockedSprite.get_anim().genSpeed = 0.5;
+        this.lockedSprite.anim.play("beheaded_idle", null, null).loop(null);
+        this.lockedSprite.anim.genSpeed = 0.5;
         (cast this.lockedSprite.addShader(new GradientHiLo(0, 0, null)) : GradientHiLo);
-        this.lockedSprite.set_visible(false);
+        this.lockedSprite.visible = false;
         var noiseTex: h3d.mat.Texture = hxd.Res.rgbNoise.toTexture();
-        noiseTex.set_wrap(h3d.mat.Data.Wrap.Repeat);
-        noiseTex.set_filter(h3d.mat.Data.Filter.Nearest);
+        noiseTex.wrap = h3d.mat.Data.Wrap.Repeat;
+        noiseTex.filter = h3d.mat.Data.Filter.Nearest;
         var lockedSprite: HSprite = this.lockedSprite;
         var iPoint: h2d.col.IPoint;
         if (!lockedSprite.destroyed && lockedSprite.lib != null && lockedSprite.groupName != null && lockedSprite.frameData != null) {
@@ -133,11 +133,11 @@ class SkinSelector extends GridSelector {
                 lib = Assets.lib.get("atlas/heroSkins.atlas");
                 var hSprite2: HSprite = lib.h_get(s.model + "_idle", 0.5, 0.5, this.skinContainer);
                 spr = hSprite2;
-                spr.get_anim().play(s.model + "_idle", null, null).loop(null);
-                spr.get_anim().genSpeed = 0.5;
+                spr.anim.play(s.model + "_idle", null, null).loop(null);
+                spr.anim.genSpeed = 0.5;
                 (cast spr.addShader(new DirLighted()) : DirLighted);
                 var normalMap: h3d.mat.Texture = ImageExtender.toNormalMap(hxd.Res.atlas.heroSkins0_n);
-                normalMap.set_filter(h3d.mat.Data.Filter.Nearest);
+                normalMap.filter = h3d.mat.Data.Filter.Nearest;
                 var normalShader: NormalMap = new NormalMap(normalMap);
                 (cast spr.addShader(normalShader) : NormalMap);
                 var colorsData = tool.CdbTypeConverter.getGlowData(cast s);
@@ -151,7 +151,7 @@ class SkinSelector extends GridSelector {
                 if (map != null) {
                     (cast hSprite2.addShader(new ColorMap(map)) : ColorMap);
                 }
-                spr.set_visible(false);
+                spr.visible = false;
                 spr.onPageChange = () -> {
         if (spr != null && spr.frameData != null && spr.lib != null) {
             var curPage: Int = spr.frameData.page;
@@ -201,16 +201,16 @@ class SkinSelector extends GridSelector {
 
     public override function initRightFlow(): Void {
         this.rightFlow = FlowBox.createBoxValidation(null, cast 5, cast 5, false, null);
-        this.rightFlow.set_isVertical(true);
-        this.rightFlow.set_verticalAlign(this.rightFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle));
+        this.rightFlow.isVertical = true;
+        this.rightFlow.verticalAlign = this.rightFlow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.mainFlow.addChild(this.rightFlow);
         this.nameText = Assets.makeText(Lang.t.untranslated(""), null, true, null);
-        this.nameText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        this.nameText.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.nameText.textColor = cast(Text.COLORS.get("ST"), Int);
+        this.nameText.textAlign = h2d.Text.Align.MultilineCenter;
         this.root.addChild(this.nameText);
         this.descText = Assets.makeText(Lang.t.untranslated(""), null, null, null);
-        this.descText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        this.descText.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.descText.textColor = cast(Text.COLORS.get("ST"), Int);
+        this.descText.textAlign = h2d.Text.Align.MultilineCenter;
         this.root.addChild(this.descText);
     }
 
@@ -267,7 +267,7 @@ class SkinSelector extends GridSelector {
             } else {
                 spr3 = this.lockedSprite;
             }
-            spr3.set_visible(false);
+            spr3.visible = false;
         }
     }
 
@@ -298,12 +298,12 @@ class SkinSelector extends GridSelector {
         } else {
             lockedSprite = this.lockedSprite;
         }
-        lockedSprite.set_visible(true);
+        lockedSprite.visible = true;
         if (this.isEntryLocked(super.getEntryAt(this.curX, this.curY).i)) {
-            this.nameText.set_text(Lang.t._("VERROUILLÉ"));
-            this.descText.set_text(Lang.t.untranslated("???"));
+            this.nameText.text = Lang.t._("VERROUILLÉ");
+            this.descText.text = Lang.t.untranslated("???");
             this.lockedSprite.removeShader(this.glitchShader);
-            this.lockedSprite.set_visible(true);
+            this.lockedSprite.visible = true;
         } else {
             var str: String;
             var text: String;
@@ -1905,12 +1905,12 @@ class SkinSelector extends GridSelector {
                         }
                     }
                 }
-                nameText2.set_text(untranslated);
-                this.descText.set_text(Lang.t._("U35_INCOMPATIBLE_SKIN"));
+                nameText2.text = untranslated;
+                this.descText.text = Lang.t._("U35_INCOMPATIBLE_SKIN");
                 if ((cast this.lockedSprite.getShader(Glitch) : Glitch) == null) {
                     (cast this.lockedSprite.addShader(this.glitchShader) : Glitch);
                 }
-                this.lockedSprite.set_visible(true);
+                this.lockedSprite.visible = true;
             } else {
                 var nameText3: Text = this.nameText;
                 if (super.getEntryAt(this.curX, this.curY) == null) {
@@ -3507,9 +3507,9 @@ class SkinSelector extends GridSelector {
                         }
                     }
                 }
-                nameText3.set_text(untranslated2);
-                this.descText.set_text(tool.InventItem.fromItem((super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]).id, null).getGameplayDesc(null));
-                this.lockedSprite.set_visible(false);
+                nameText3.text = untranslated2;
+                this.descText.text = tool.InventItem.fromItem((super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]).id, null).getGameplayDesc(null);
+                this.lockedSprite.visible = false;
             }
         }
         if (super.getEntryAt(this.curX, this.curY) == null) {
@@ -3528,43 +3528,43 @@ class SkinSelector extends GridSelector {
     public override function onResize(): Void {
         super.onResize();
         var rightFlowWid: Float = this.rightFlowWid;
-        this.rightFlow.set_minWidth(this.rightFlow.set_maxWidth(Std.int(this.get_pixelScale() * rightFlowWid)));
+        this.rightFlow.minWidth = this.rightFlow.maxWidth = Std.int(this.pixelScale * rightFlowWid);
         var rightFlowHei: Float = this.rightFlowHei;
-        this.rightFlow.set_minHeight(this.rightFlow.set_maxHeight(Std.int(this.get_pixelScale() * rightFlowHei)));
+        this.rightFlow.minHeight = this.rightFlow.maxHeight = Std.int(this.pixelScale * rightFlowHei);
         this.rightFlow.reflow();
         this.mainFlow.reflow();
         var mainFlow: h2d.Flow = this.mainFlow;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var x: Float = customStageWidth / 2.0 - this.mainFlow.get_outerWidth() / 2.0;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var y: Float = customStageHeight / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var x: Float = customStageWidth / 2.0 - this.mainFlow.outerWidth / 2.0;
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var y: Float = customStageHeight / 2.0 - this.mainFlow.outerHeight / 2.0;
         mainFlow.x = x;
         mainFlow.y = y;
         var globalRightFlow: h2d.col.Point = Main.ME.localToGlobal(this.rightFlow);
-        var globalRightFlowCenterX: Float = globalRightFlow.x + this.rightFlow.get_outerWidth() / 2.0;
-        var globalRightFlowCenterY: Float = globalRightFlow.y + this.rightFlow.get_outerHeight() / 2.0;
+        var globalRightFlowCenterX: Float = globalRightFlow.x + this.rightFlow.outerWidth / 2.0;
+        var globalRightFlowCenterY: Float = globalRightFlow.y + this.rightFlow.outerHeight / 2.0;
         var skinContainer2: h2d.Object = this.skinContainer;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         skinContainer2.scaleX = pixelScale;
         skinContainer2.scaleY = pixelScale;
         var skinContainer3: h2d.Object = this.skinContainer;
         skinContainer3.x = globalRightFlowCenterX;
         var skinContainer4: h2d.Object = this.skinContainer;
-        var y2: Float = globalRightFlowCenterY + Std.int(this.get_pixelScale() * 26.0);
+        var y2: Float = globalRightFlowCenterY + Std.int(this.pixelScale * 26.0);
         skinContainer4.y = y2;
         this.updateTextsPosition(true);
     }
 
     public function updateTextsPosition(resize: Bool = false): Void {
         var globalRightFlow: h2d.col.Point = Main.ME.localToGlobal(this.rightFlow);
-        var globalRightFlowCenterX: Float = globalRightFlow.x + this.rightFlow.get_outerWidth() / 2.0;
-        var globalRightFlowCenterY: Float = globalRightFlow.y + this.rightFlow.get_outerHeight() / 2.0;
+        var globalRightFlowCenterX: Float = globalRightFlow.x + this.rightFlow.outerWidth / 2.0;
+        var globalRightFlowCenterY: Float = globalRightFlow.y + this.rightFlow.outerHeight / 2.0;
         if (resize) {
             this.nameText.onResize();
             this.descText.onResize();
             var nameText2: Text = this.nameText;
             var descText2: Text = this.descText;
-            var maxWidthWanted: Float = this.rightFlow.get_innerWidth() - Std.int(this.get_pixelScale() * 10.0);
+            var maxWidthWanted: Float = this.rightFlow.innerWidth - Std.int(this.pixelScale * 10.0);
             descText2.maxWidthWanted = maxWidthWanted;
             descText2.onResize();
             nameText2.maxWidthWanted = maxWidthWanted;
@@ -3572,16 +3572,16 @@ class SkinSelector extends GridSelector {
         }
         var nameText3: Text = this.nameText;
         var nameText4: Text = this.nameText;
-        var x: Float = globalRightFlowCenterX - Std.int(nameText4.get_textWidth() * nameText4.scaleX) / 2.0;
-        var y: Float = globalRightFlow.y + Std.int(this.get_pixelScale() * 10.0);
+        var x: Float = globalRightFlowCenterX - Std.int(nameText4.textWidth * nameText4.scaleX) / 2.0;
+        var y: Float = globalRightFlow.y + Std.int(this.pixelScale * 10.0);
         nameText3.x = x;
         nameText3.y = y;
         var descText4: Text = this.descText;
         var descText5: Text = this.descText;
-        var x2: Float = globalRightFlowCenterX - Std.int(descText5.get_textWidth() * descText5.scaleX) / 2.0;
-        var value: Float = globalRightFlow.y + this.rightFlow.get_innerHeight();
+        var x2: Float = globalRightFlowCenterX - Std.int(descText5.textWidth * descText5.scaleX) / 2.0;
+        var value: Float = globalRightFlow.y + this.rightFlow.innerHeight;
         var descText3: Text = this.descText;
-        var y2: Float = value - Std.int(descText3.get_textHeight() * descText3.scaleY) - Std.int(this.get_pixelScale() * 10.0);
+        var y2: Float = value - Std.int(descText3.textHeight * descText3.scaleY) - Std.int(this.pixelScale * 10.0);
         descText4.x = x2;
         descText4.y = y2;
     }

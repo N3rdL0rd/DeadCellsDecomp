@@ -31,7 +31,7 @@ class Grenade extends Entity {
 
     public function new(from: Entity, timerS: Null<Float> = 3.0) {
         super(from._level, 0, 0);
-        this.setPosPixel(from.get_shootX(), from.get_shootY());
+        this.setPosPixel(from.shootX, from.shootY);
         var levelMap: LevelMap = this.getLevelMap();
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
@@ -326,25 +326,25 @@ class Grenade extends Entity {
     p.destroyed = true;
 }
 var sprite: HSprite = s;
-var rotation: Float = sprite.rotation + sdr * this.get_tmod();
+var rotation: Float = sprite.rotation + sdr * this.tmod;
 sprite.rotation = rotation;
 var sprite2: HSprite = s;
-var x: Float = sprite2.x + sdx * this.get_tmod();
+var x: Float = sprite2.x + sdx * this.tmod;
 sprite2.x = x;
 var sprite3: HSprite = s;
-var y: Float = sprite3.y + sdy * this.get_tmod();
+var y: Float = sprite3.y + sdy * this.tmod;
 sprite3.y = y;
-sdy += g * this.get_tmod();
-sdx *= Math.pow(0.99, (this.get_tmod() : Float));
-sdy *= Math.pow(0.98, (this.get_tmod() : Float));
-sdr *= Math.pow(0.95, (this.get_tmod() : Float));
+sdy += g * this.tmod;
+sdx *= Math.pow(0.99, (this.tmod : Float));
+sdy *= Math.pow(0.98, (this.tmod : Float));
+sdr *= Math.pow(0.95, (this.tmod : Float));
 var sprite4: HSprite = s;
 var scaleX: Float = sprite4.scaleX * ss;
 sprite4.scaleX = scaleX;
 var sprite5: HSprite = s;
 var scaleY: Float = sprite5.scaleY * ss;
 sprite5.scaleY = scaleY;
-t -= this.get_tmod();
+t -= this.tmod;
 if (t <= 0.0) {
     s.alpha -= 0.03;
     if (s.alpha <= 0.0) {
@@ -413,7 +413,7 @@ if (t <= 0.0) {
                     var create: en.mob.S_HeroChicken;
                     create = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                     hero.addSideKick(create);
-                    create.set_team(hero._team);
+                    create.team = hero._team;
                     create.parent = hero;
                     create.dx = 0.2 * hero.dir;
                     create.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);
@@ -471,7 +471,7 @@ if (t <= 0.0) {
                     var create: en.mob.S_HeroChicken;
                     create = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                     hero.addSideKick(create);
-                    create.set_team(hero._team);
+                    create.team = hero._team;
                     create.parent = hero;
                     create.dx = 0.2 * hero.dir;
                     create.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);
@@ -528,7 +528,7 @@ if (t <= 0.0) {
                     var create: en.mob.S_HeroChicken;
                     create = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                     hero.addSideKick(create);
-                    create.set_team(hero._team);
+                    create.team = hero._team;
                     create.parent = hero;
                     create.dx = 0.2 * hero.dir;
                     create.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);
@@ -773,7 +773,7 @@ if (t <= 0.0) {
             for (rpI in 0...n4) {
                     var create: en.mob.S_HeroChicken = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                     hero.addSideKick(create);
-                    create.set_team(hero._team);
+                    create.team = hero._team;
                     create.parent = hero;
                     create.dx = 0.2 * hero.dir;
                     create.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);

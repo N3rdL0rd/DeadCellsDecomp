@@ -35,11 +35,11 @@ class CollectorDoorSign extends en.Interactive {
             end("walk");
             100;
             by.lookAt(this);
-            by.spr.get_anim().play("remain", null, null).loop(null);
+            by.spr.anim.play("remain", null, null).loop(null);
             by.say(Lang.t._("\"Please DO NOT break that door!\" || Collector's door sign"), null, null, null);
             end;
             by.closeSay();
-            by.spr.get_anim().play("what", null, null);
+            by.spr.anim.play("what", null, null);
             600;
             gc.destroyed = true;
         });

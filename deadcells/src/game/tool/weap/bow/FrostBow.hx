@@ -45,7 +45,7 @@ class FrostBow extends tool.weap.BaseBow {
                 this.owner._level.fx.smallIceExplosion(b.getFootX(), b.getCenterY(), b.getTailColor());
                 if (a.isSuccess()) {
                     var f: Float = e.getDiminishingFactor(27, 5, 30, null);
-                    e.setAffectS(23, cast(this.get_curSkillInf().props.duration, Float) * f);
+                    e.setAffectS(23, cast(this.curSkillInf.props.duration, Float) * f);
                     var owner: en.Hero = this.owner;
                     var ee: tool.Team.TeamIterator;
                     if (owner._team == null) {
@@ -85,7 +85,7 @@ class FrostBow extends tool.weap.BaseBow {
                                 }
                                 dist = Math.sqrt(distSq);
                             }
-                            inRange = dist <= cast(this.get_curSkillInf().props.range, Float);
+                            inRange = dist <= cast(this.curSkillInf.props.range, Float);
                         } else {
                             inRange = false;
                         }
@@ -97,7 +97,7 @@ class FrostBow extends tool.weap.BaseBow {
                         }
                         if (sightCheckCase) {
                             f = ee2.getDiminishingFactor(27, 5, 30, null);
-                            ee2.setAffectS(23, cast(this.get_curSkillInf().props.duration, Float) * f);
+                            ee2.setAffectS(23, cast(this.curSkillInf.props.duration, Float) * f);
                         }
                     }
                     Bresenham.iterateDisc(b.cx, b.cy, 2, function(x2: Int, y: Int) {

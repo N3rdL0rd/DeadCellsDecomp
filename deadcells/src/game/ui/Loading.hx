@@ -40,11 +40,11 @@ class Loading extends h2d.Layers {
         this.bgMask = new h2d.Graphics(null);
         super.addChildAt(this.bgMask, 0);
         this.loadingFlow = new h2d.Flow(null);
-        this.loadingFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        this.loadingFlow.verticalAlign = h2d.Flow.FlowAlign.Middle;
         super.addChildAt(this.loadingFlow, 100);
         var hSprite: HSprite = Assets.loading.h_getAndPlay("loading", this.loadingFlow);
         this.spr = hSprite;
-        this.spr.get_anim().setSpeed(0.33);
+        this.spr.anim.setSpeed(0.33);
         this.setColor(null);
     }
 
@@ -105,15 +105,15 @@ class Loading extends h2d.Layers {
         }
         this.setColor(color);
         this.lvlFlow = new h2d.Flow(this.lvlContent);
-        this.lvlFlow.set_isVertical(true);
+        this.lvlFlow.isVertical = true;
         this.lines = ([] : Array<h2d.Graphics>);
         this.lvlTexts = ([] : Array<Text>);
         this.lvlName = new Text(this.lvlFlow, false, true);
         var lvlName: Text = this.lvlName;
         var caption: String;
         caption = Lang.t.get(level.name, null).toUpperCase();
-        lvlName.set_text(caption);
-        this.lvlName.set_textAlign(h2d.Text.Align.Center);
+        lvlName.text = caption;
+        this.lvlName.textAlign = h2d.Text.Align.Center;
         this.addLine();
         var descText: String = null;
         if (level.loreDescriptions.length > 0) {
@@ -125,18 +125,18 @@ class Loading extends h2d.Layers {
         }
         if (descText != null) {
             this.lvlDesc = new Text(this.lvlFlow, true, false);
-            this.lvlDesc.set_text(Lang.t.get(descText, null));
-            this.lvlDesc.set_textColor((level.props.loadingDescColor == null ? Color.brightnessInt(cast(color, Int), 0.65) : cast(level.props.loadingDescColor, Int)));
+            this.lvlDesc.text = Lang.t.get(descText, null);
+            this.lvlDesc.textColor = (level.props.loadingDescColor == null ? Color.brightnessInt(cast(color, Int), 0.65) : cast(level.props.loadingDescColor, Int));
         }
         this.subFlow = new h2d.Flow(this.lvlFlow);
         if (data.gameTimeS != null) {
             var timeText: Text = new Text(this.subFlow, true, false);
-            timeText.set_text(Lang.t._("Temps actuel : ::time::",{ time: Lang.ftime(cast(data.gameTimeS, Float), false, Main.ME.options.displayMilliseconds) }));
+            timeText.text = Lang.t._("Temps actuel : ::time::",{ time: Lang.ftime(cast(data.gameTimeS, Float), false, Main.ME.options.displayMilliseconds) });
             this.lvlTexts.push(timeText);
         }
         if (data.bossRuneActivated != null && cast(data.bossRuneActivated, Int) > 0 && cast(data.bossRuneActivated, Int) < Data.difficulty.all.length) {
             var runeText: Text = new Text(this.subFlow, true, false);
-            runeText.set_text(Lang.t.get(Data.difficulty.all[cast(data.bossRuneActivated, Int)].name, null));
+            runeText.text = Lang.t.get(Data.difficulty.all[cast(data.bossRuneActivated, Int)].name, null);
             this.subFlow.getProperties(runeText).horizontalAlign = h2d.Flow.FlowAlign.Right;
             this.lvlTexts.push(runeText);
         }
@@ -170,16 +170,16 @@ class Loading extends h2d.Layers {
     }
 
     public function showContent(): Void {
-        this.loadingFlow.set_visible(true);
+        this.loadingFlow.visible = true;
         if (this.lvlContent != null) {
-            this.lvlContent.set_visible(true);
+            this.lvlContent.visible = true;
         }
     }
 
     public function hideContent(): Void {
-        this.loadingFlow.set_visible(false);
+        this.loadingFlow.visible = false;
         if (this.lvlContent != null) {
-            this.lvlContent.set_visible(false);
+            this.lvlContent.visible = false;
         }
     }
 
@@ -198,13 +198,13 @@ class Loading extends h2d.Layers {
         if (this.text != null) {
             this.text.onResize();
         }
-        this.loadingFlow.set_horizontalSpacing(Std.int(5.0 * pixelScale));
+        this.loadingFlow.horizontalSpacing = Std.int(5.0 * pixelScale);
         this.loadingFlow.reflow();
         var loadingFlow2: h2d.Flow = this.loadingFlow;
-        var x: Int = Std.int(w * 0.94 - this.loadingFlow.get_outerWidth());
+        var x: Int = Std.int(w * 0.94 - this.loadingFlow.outerWidth);
         loadingFlow2.x = x;
         var loadingFlow3: h2d.Flow = this.loadingFlow;
-        var y: Int = Std.int(h * 0.94 - this.loadingFlow.get_outerHeight());
+        var y: Int = Std.int(h * 0.94 - this.loadingFlow.outerHeight);
         loadingFlow3.y = y;
         if (this.lvlBmp != null) {
             var lvlBmp2: h2d.Bitmap = this.lvlBmp;
@@ -215,8 +215,8 @@ class Loading extends h2d.Layers {
             lvlBmp3.x = x2;
         }
         if (this.lvlFlow != null) {
-            this.lvlFlow.set_maxWidth(w >> 1);
-            this.subFlow.set_minWidth(this.subFlow.set_maxWidth(this.lvlFlow.maxWidth));
+            this.lvlFlow.maxWidth = w >> 1;
+            this.subFlow.minWidth = this.subFlow.maxWidth = this.lvlFlow.maxWidth;
             var spacing: Int = Std.int(15.0 * pixelScale);
             this.lvlName.onResize();
             if (this.lvlDesc != null) {
@@ -238,7 +238,7 @@ class Loading extends h2d.Layers {
             }
             this.lvlFlow.reflow();
             var lvlFlow2: h2d.Flow = this.lvlFlow;
-            var x3: Int = w - this.lvlFlow.get_outerWidth() >> 1;
+            var x3: Int = w - this.lvlFlow.outerWidth >> 1;
             lvlFlow2.x = x3;
             if (this.lvlBmp != null) {
                 var lvlFlow3: h2d.Flow;
@@ -248,7 +248,7 @@ class Loading extends h2d.Layers {
                 var lvlFlow4: h2d.Flow;
                 lvlFlow4 = this.lvlFlow;
                 var y2: Int;
-                y2 = h - this.lvlFlow.get_outerHeight() >> 1;
+                y2 = h - this.lvlFlow.outerHeight >> 1;
                 lvlFlow4.y = y2;
             }
         }

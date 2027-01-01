@@ -58,7 +58,7 @@ class GardenerSickleBullet extends en.Bullet {
         this.hitFrequency = cast(this.itemInf.props.tick, Float);
         this.hitCount = 0;
         this.deathCount = 0;
-        super.initOrigin(from.get_shootX(), from.get_shootY());
+        super.initOrigin(from.shootX, from.shootY);
     }
 
     public function setOtherSickle(sickle: en.bu.GardenerSickleBullet): Void {
@@ -85,7 +85,7 @@ class GardenerSickleBullet extends en.Bullet {
         var lib: SpriteLib = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
         var dpForeground: Int = Const.DP_FOREGROUND;
         super.initSprite(lib, "spin", 0.5, 0.5, null, true, (dpForeground : Float), ImageExtender.toNormalMap(hxd.Res.atlas.Gardener_Sickle_Bullet0_n));
-        this.spr.get_anim().play("spin", null, null).loop(null);
+        this.spr.anim.play("spin", null, null).loop(null);
         this.sprScaleX = this.sprScaleY = 0.75;
         var retinas: Array<HSprite> = ([] : Array<HSprite>);
         retinas[2] = cast null;
@@ -96,8 +96,8 @@ class GardenerSickleBullet extends en.Bullet {
             var lib: SpriteLib;
             lib = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
             var e: HSprite = lib.h_get("spin", 0, 0.5, 0.5);
-            e.get_anim().play("spin", null, null).loop(null);
-            e.get_anim().suspendForF(2 + 2 * i);
+            e.anim.play("spin", null, null).loop(null);
+            e.anim.suspendForF(2 + 2 * i);
             this._level.scroller.addChildAt(e, Const.DP_FOREGROUND);
             this.retinas[i] = e;
             e.alpha = 0.2 + 0.35 * (1.0 - i / (this.retinas.length - 1));
@@ -126,7 +126,7 @@ class GardenerSickleBullet extends en.Bullet {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         for (s in this.retinas) {
-            s.set_visible(!this.isOutOfGame && this.visible);
+            s.visible = !this.isOutOfGame && this.visible;
         }
     }
 
@@ -258,8 +258,8 @@ class GardenerSickleBullet extends en.Bullet {
         for (retina in this.retinas) {
             retina.x = this.spr != null ? this.spr.x : this.getFootX();
             retina.y = this.spr != null ? this.spr.y : this.getFootY();
-            var anim: AnimManager = retina.get_anim();
-            var anim2: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = retina.anim;
+            var anim2: AnimManager = this.spr.anim;
             if (!anim.destroyed && anim.stack.length > 0) {
                 var inst: AnimInstance = anim.stack[anim.stack.length - 1];
                 inst.speed = anim2.genSpeed * (!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[anim2.stack.length - 1].speed : 1.0);

@@ -53,7 +53,7 @@ class ShopCategory extends en.Interactive {
         iconTile.dy = -Std.int(0.5 * iconTile.height);
         this._level.scroller.addChildAt(this.icon, Const.DP_ROOM_BACK);
         super.setPermanentLightTip(this.getCategoryName(), null, null);
-        this.pText.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.pText.textAlign = h2d.Text.Align.MultilineCenter;
         var permanentLT2: LightTip = this.permanentLT;
         permanentLT2.uWidText = 70;
         permanentLT2.onResize();
@@ -168,7 +168,7 @@ class ShopCategory extends en.Interactive {
 
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
-        this.icon.set_visible(!this.isOutOfGame);
+        this.icon.visible = !this.isOutOfGame;
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

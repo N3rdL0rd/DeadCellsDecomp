@@ -23,9 +23,9 @@ class ImageExtender {
         }
         image.tex = new h3d.mat.Texture(width, height, [h3d.mat.Data.TextureFlags.NoAlloc], hxd.PixelFormat.RG8, null);
         if (hxd.res.Image.DEFAULT_FILTER != h3d.mat.Data.Filter.Linear) {
-            image.tex.set_filter(hxd.res.Image.DEFAULT_FILTER);
+            image.tex.filter = hxd.res.Image.DEFAULT_FILTER;
         }
-        image.tex.setName(image.entry.get_path());
+        image.tex.setName(image.entry.path);
         image.loadTexture();
         return image.tex;
     }

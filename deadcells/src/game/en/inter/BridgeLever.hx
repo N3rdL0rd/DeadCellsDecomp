@@ -126,11 +126,11 @@ class BridgeLever extends en.Interactive {
             gc.heroWalkUntil(by, this.getFootX() - 30.0, this.dir, (null : (Void -> Void)));
             end;
             by.lookAt(this);
-            by.spr.get_anim().play("activationLevier", null, null);
+            by.spr.anim.play("activationLevier", null, null);
             865;
             this._level.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_leverBridge, null, null, null);
             @:step {
-                var play: AnimManager = this.spr.get_anim().play("Activation", null, null);
+                var play: AnimManager = this.spr.anim.play("Activation", null, null);
                 play.chain("End");
                 play.stopOnLastFrame();
             };

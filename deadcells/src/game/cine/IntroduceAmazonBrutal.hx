@@ -20,13 +20,13 @@ class IntroduceAmazonBrutal extends GameCinematic {
         var name: String = langT.get(this.servante.infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
         pr.Game.ME.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var x: Int = Std.int(customStageWidth - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var x: Int = Std.int(customStageWidth - Std.int(nameBossTxt.textWidth * nameBossTxt.scaleX)) >> 1;
         nameBossTxt.x = x;
-        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         nameBossTxt.y = customStageHeight * 0.18;
         nameBossTxt.alpha = 0.0;
-        nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
+        nameBossTxt.visible = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
         if (this.servante != null && this.servante.didIntroduce == false) {
             this.servante.didIntroduce = true;
             this.cm.create({
@@ -35,7 +35,7 @@ class IntroduceAmazonBrutal extends GameCinematic {
                 this.servante.setAffectS(5, 99999.0);
                 this.servante.manager.inFightAmazon = 0;
                 HUD.ME.hide(null);
-                this.servante.spr.get_anim().play("sit", null, null).loop(null);
+                this.servante.spr.anim.play("sit", null, null).loop(null);
                 500;
                 pr.Game.ME.curLevel.viewport.track(this.servante, false);
                 this.servante._level.viewport.tweenZoom(1.3, 300.0);
@@ -43,7 +43,7 @@ class IntroduceAmazonBrutal extends GameCinematic {
                 pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
                 this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
                 2000;
-                this.servante.spr.get_anim().play("introduction", null, null);
+                this.servante.spr.anim.play("introduction", null, null);
                 pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
                 pr.Game.ME.curLevel.fx.attackAnnounce(this.servante);
                 this.servante.scream();

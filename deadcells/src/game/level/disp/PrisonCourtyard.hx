@@ -250,7 +250,7 @@ class PrisonCourtyard extends BiomeDisp {
         }
         var t: h2d.Tile = atlas.pages[0];
         var tfog: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        tfog.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        tfog.wrap = h3d.mat.Data.Wrap.Repeat;
         var cloudShader: Foggy = new Foggy(tfog);
         cloudShader.speed = 0.033;
         cloudShader.contrib = 0.75;

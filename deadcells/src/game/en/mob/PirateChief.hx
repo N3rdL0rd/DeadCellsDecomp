@@ -43,8 +43,8 @@ class PirateChief extends en.Mob {
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -92,7 +92,7 @@ class PirateChief extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -137,7 +137,7 @@ class PirateChief extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -189,16 +189,16 @@ class PirateChief extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "atkLoad", "idleAtkLoad", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "bashLoad", "idleBashLoad", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("idle", "atkLoad", "idleAtkLoad", null, null, null);
+        this.spr.anim.registerTransition("idle", "bashLoad", "idleBashLoad", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function onAffectChange(x: Int, isActive: Bool): Void {
@@ -233,7 +233,7 @@ class PirateChief extends en.Mob {
             this.bashAtk.dynOnChargeStart = () -> {
             announced = false;
             if (this.hitCounts == null) {
-                this.spr.get_anim().play("bashLoad", null, null).loop(null);
+                this.spr.anim.play("bashLoad", null, null).loop(null);
                 this.bashAtk.playChargeSfx(null, null);
                 this.hitCounts = 0;
             }
@@ -253,7 +253,7 @@ class PirateChief extends en.Mob {
             }
         };
             this.bashAtk.dynOnAttackAnim = function(): Void {
-                this.spr.get_anim().play("bash", null, null).stopOnLastFrame();
+                this.spr.anim.play("bash", null, null).stopOnLastFrame();
             };
             this.bashAtk.dynOnExecute = (r) -> {
             this.hitCounts++;
@@ -269,12 +269,12 @@ class PirateChief extends en.Mob {
             } else {
                 this.hitCounts = null;
                 this.lockAiS(inf.lockAiAfter);
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
             }
         };
             this.bashAtk.dynOnInterrupt = function(r: Float) {
             this.hitCounts = null;
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         };
         }
         {
@@ -286,16 +286,16 @@ class PirateChief extends en.Mob {
             this.bombAtk.dynOnChargeStart = function() {
             var timer = this.cd;
             this.cd.setF("freeBomb", (5.0 + Math.random() * 5.0) * timer.baseFps, false);
-            this.spr.get_anim().play("atkLoad", null, null).loop(null);
+            this.spr.anim.play("atkLoad", null, null).loop(null);
             this.bombAtk.playChargeSfx(null, null);
         };
             this.bombAtk.dynOnAttackAnim = function(): Void {
-                this.spr.get_anim().play("atk", null, null);
+                this.spr.anim.play("atk", null, null);
             };
             this.bombAtk.dynOnExecute = (inf) -> {
             this.bump(-this.dir * 0.2, 0.0, null);
             this._level.viewport.shakeS(0.4, 0.0, 0.25);
-            this._level.fx.bombPirateShot(this.get_shootX(), this.get_shootY() - 8.0, this.dir);
+            this._level.fx.bombPirateShot(this.shootX, this.shootY - 8.0, this.dir);
             var b: en.gr.RollingBomb = new en.gr.RollingBomb(this, cast(inf2.props.triggerDelay, Float), false, 0.25, cast 1);
             b.init();
             b.onTrigger = () -> this.explosion(inf2, b);

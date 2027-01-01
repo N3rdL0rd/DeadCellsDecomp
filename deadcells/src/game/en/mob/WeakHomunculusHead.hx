@@ -264,7 +264,7 @@ class WeakHomunculusHead extends Entity {
         super.onDie();
         this._level.fx.headDotsExplosion(this.getFootX(), this.getCenterY(), 16208154);
         if (this.body != null) {
-            this._level.fx.dirtExplosion(this.body.get_headX(), this.body.get_headY(), 24.0, this.color, 4026967);
+            this._level.fx.dirtExplosion(this.body.headX, this.body.headY, 24.0, this.color, 4026967);
         }
     }
 
@@ -290,7 +290,7 @@ class WeakHomunculusHead extends Entity {
         var cd3: tool.Cooldown = this.cd;
         cd3.unset("dashing");
         var body3: en.mob.BootlegHomunculus = this.body;
-        var a: Float = (body3 == null ? 0.0 : Math.atan2(body3.get_headY() - 4.0 - this.getCenterY(), body3.get_headX() - this.getFootX()));
+        var a: Float = (body3 == null ? 0.0 : Math.atan2(body3.headY - 4.0 - this.getCenterY(), body3.headX - this.getFootX()));
         super.bump(-Math.cos(a) * 0.5, -Math.sin(a) * 0.5, null);
         var cd4: tool.Cooldown = this.cd;
         cd4.setF("reincarnateComeBack", 0.3 * this.cd.baseFps, false);
@@ -343,9 +343,9 @@ class WeakHomunculusHead extends Entity {
 
     public override function postUpdate(): Void {
         if(this.isAttachedToVictim()){
-            var headX: Float = this.victim.get_headX();
+            var headX: Float = this.victim.headX;
             var victim3: Entity = this.victim;
-            var xx=(headX + (victim3.cx+victim3.xr)*24.0)*0.5;var headY=this.victim.get_headY();var victim4=this.victim;this.setPosPixel(xx,(headY+((victim4.cy+victim4.yr)*24.-victim4.hei*0.5))*0.5);
+            var xx=(headX + (victim3.cx+victim3.xr)*24.0)*0.5;var headY=this.victim.headY;var victim4=this.victim;this.setPosPixel(xx,(headY+((victim4.cy+victim4.yr)*24.-victim4.hei*0.5))*0.5);
         }
         super.postUpdate();
         if (this.wallClimbing) {
@@ -369,13 +369,13 @@ class WeakHomunculusHead extends Entity {
             var eyeY: Float = Std.int(this.eye.y);
             eye5.posChanged = true;
             @:bypassAccessor eye5.y = eyeY;}
-        this.eye.set_visible(this.visible);
+        this.eye.visible = this.visible;
         var fxSb: HSpriteBatch = this.fxSb;
         fxSb.posChanged = true;
         @:bypassAccessor fxSb.x = this.eye.x;
         fxSb.posChanged = true;
         @:bypassAccessor fxSb.y = this.eye.y;
-        this.fxSb.set_visible(this.visible);
+        this.fxSb.visible = this.visible;
         if (this.wallClimbing) {
             var eye6: HSprite = this.eye;
             eye6.posChanged = true;
@@ -618,7 +618,7 @@ class WeakHomunculusHead extends Entity {
         var pcx=0;var pcy=0;    for (i in 0...this.parts.length) {
             var a=this.rotation+6.28*i/this.parts.length;var notGround:Bool;if(this.collisionMode!=CollisionMode.None){var ground=this.isOnGround();notGround=!ground;}else notGround=false;var fallStretch=notGround&&this.bodyScale>=0.9;
             var e: HSprite = this.parts[i];
-            e.set_visible(this.visible);
+            e.visible = this.visible;
             var spr4: HSprite = this.spr;
             var sprX: Float = spr4.x;
             var cosVal: Float = Math.cos(a);
@@ -673,7 +673,7 @@ class WeakHomunculusHead extends Entity {
             e.posChanged = true;
             @:bypassAccessor e.scaleY=bodyScale5*(sc+(!fallStretch?0.:0.2));
             var e2: HSprite = this.backParts[i];
-            e2.set_visible(this.visible);
+            e2.visible = this.visible;
             var spr3: HSprite = this.spr;
             var sprX2: Float = spr3.x;
             var dir: Int = this.dir;
@@ -743,7 +743,7 @@ class WeakHomunculusHead extends Entity {
             p.frictX = p.frictY = 0.9;
             @:bypassAccessor p.rotation = Math.random() * 6.28;
             p.scaleMul = 0.97;
-            p.set_lifeS(0.2 + Math.random() * 0.3);
+            p.lifeS = 0.2 + Math.random() * 0.3;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.pool.alloc(this.fxSb, assetsFxTile2._fxDotWhite[Std.random(assetsFxTile2._fxDotWhite.length)], Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : AllocPos), null);
             var body4: en.mob.BootlegHomunculus = this.body;
@@ -756,7 +756,7 @@ class WeakHomunculusHead extends Entity {
             p.frictX = p.frictY = 0.9;
             @:bypassAccessor p.rotation = Math.random() * 6.28;
             p.scaleMul = 0.97;
-            p.set_lifeS(0.2 + Math.random() * 0.3);
+            p.lifeS = 0.2 + Math.random() * 0.3;
         }
         this.pool.update(super.get_tmod() * 0.5, null);
         var body5: en.mob.BootlegHomunculus = this.body;
@@ -792,9 +792,9 @@ class WeakHomunculusHead extends Entity {
                     var hei4: Float = this.hei;
                     var fy: Float = value51 - hei4 * 0.5;
                     var body3: en.mob.BootlegHomunculus = this.body;
-                    var headX2: Float = body3.get_headX();
+                    var headX2: Float = body3.headX;
                     var body6: en.mob.BootlegHomunculus = this.body;
-                    var headY2: Float = body6.get_headY();
+                    var headY2: Float = body6.headY;
                     var cd8: tool.Cooldown = this.cd;
                     var exists: Bool = cd8.has("comingBack");
                     var value53: Float;
@@ -866,7 +866,7 @@ class WeakHomunculusHead extends Entity {
         }
         if (this.cd.has("comingBack")) {
             var body2: en.mob.BootlegHomunculus = this.body;
-            var a: Float = (body2 == null ? 0.0 : Math.atan2(body2.get_headY() - 4.0 - this.getCenterY(), body2.get_headX() - this.getFootX()));
+            var a: Float = (body2 == null ? 0.0 : Math.atan2(body2.headY - 4.0 - this.getCenterY(), body2.headX - this.getFootX()));
             this.dx += Math.cos(a) * 0.45;
             this.dy += Math.sin(a) * 0.45;
             var ang: Float = Math.atan2(this.dy, this.dx);
@@ -909,8 +909,8 @@ class WeakHomunculusHead extends Entity {
         if (this.cd.has("comingBack")) {
             var xPx: Float = this.getFootX();
             var centerY: Float = this.getCenterY();
-            var headX: Float = this.body.get_headX();
-            var headY: Float = this.body.get_headY();
+            var headX: Float = this.body.headX;
+            var headY: Float = this.body.headY;
             inRange = Math.sqrt((xPx - headX) * (xPx - headX) + (centerY - headY) * (centerY - headY)) <= 36.0;
         } else {
             inRange = false;
@@ -1344,7 +1344,7 @@ class WeakHomunculusHead extends Entity {
                     var cx15: Float = item5.cx;
                     var xr7: Float = item5.xr;
                     var value15: Float = value14 - (cx15 + item5.xr) * 24.0;
-                    flag5 = (value15 < 0.0 ? -value15 : value15) > 48.0 || ((this : WeakHomunculusHead).cy + (this : WeakHomunculusHead).yr) * 24.0 - (this : WeakHomunculusHead).hei * 0.5 < item5.get_headY() - 36.0 - (this : WeakHomunculusHead).radius || item5.getFootY() + 15.0 < ((this : WeakHomunculusHead).cy + (this : WeakHomunculusHead).yr) * 24.0 - (this : WeakHomunculusHead).hei * 0.5;
+                    flag5 = (value15 < 0.0 ? -value15 : value15) > 48.0 || ((this : WeakHomunculusHead).cy + (this : WeakHomunculusHead).yr) * 24.0 - (this : WeakHomunculusHead).hei * 0.5 < item5.headY - 36.0 - (this : WeakHomunculusHead).radius || item5.getFootY() + 15.0 < ((this : WeakHomunculusHead).cy + (this : WeakHomunculusHead).yr) * 24.0 - (this : WeakHomunculusHead).hei * 0.5;
                 } else {
                     flag5 = false;
                 }

@@ -43,7 +43,7 @@ class HangedDeadBody extends en.deco.Pendulum {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.dc != null) {
-            this.dc.set_visible(!this.isOutOfGame && this.visible);
+            this.dc.visible = !this.isOutOfGame && this.visible;
         }
     }
 

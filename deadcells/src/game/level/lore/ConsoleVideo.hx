@@ -12,6 +12,7 @@ class ConsoleVideo extends LoreManager {
         super(l, r);
     }
 
+    public var pt(get, never): tool.CPoint;
     public function get_pt(): tool.CPoint {
         if (this._pt == null) {
             var markerPoint: tool.CPoint = super.getMarkerPoint("treasure");
@@ -48,7 +49,7 @@ class ConsoleVideo extends LoreManager {
                 treasureChest.init();
                 this.treasure = treasureChest;
                 e = super.getExaminable("treas");
-                this.get_viewport().track(e, true);
+                this.viewport.track(e, true);
                 var n2: Int = 0;
                 var groundParts: Array<en.GroundPart> = this.level.getEntities(en.GroundPart);
                 while (true) {
@@ -61,20 +62,20 @@ class ConsoleVideo extends LoreManager {
                     e.destroy();
                 }
             case "kill":
-                this.get_viewport().shakeS(0.2, 1.5, 2.0);
+                this.viewport.shakeS(0.2, 1.5, 2.0);
                 h.visible = false;
                 h.setHeadMode(tool.HeadMode.None, 99999.0, null);
-                this.level.lAudio.playEvent(hxd.Res.load(h.get_infos().sounds.dmg).toSound(), null, null, null);
+                this.level.lAudio.playEvent(hxd.Res.load(h.infos.sounds.dmg).toSound(), null, null, null);
                 this.level.lAudio.playEvent(hxd.Res.sfx.hero.stomp_floorbreak, null, null, null);
-                this.get_fx().heavyMobDeath(h, 8136483);
+                this.fx.heavyMobDeath(h, 8136483);
             case "open":
-                this.get_fx().footKick(h);
+                this.fx.footKick(h);
                 this.level.lAudio.playEvent(hxd.Res.sfx.inter.door_break, 0.75, null, null);
-                this.get_viewport().shakeS(1.0, 0.3, 0.6);
+                this.viewport.shakeS(1.0, 0.3, 0.6);
                 this.treasure.open(h);
             case "rocks":
-                this.get_viewport().shakeS(0.2, 0.5, 2.0);
-                var y: Int = this.get_lMap().getCeilY(h.cx, h.cy, null, null);
+                this.viewport.shakeS(0.2, 0.5, 2.0);
+                var y: Int = this.lMap.getCeilY(h.cx, h.cy, null, null);
                 var n: Int = 35;
                 for (i in 0...n) {
                     pr.Game.ME.delayer.addS(null, () -> {

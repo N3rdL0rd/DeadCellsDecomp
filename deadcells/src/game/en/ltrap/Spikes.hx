@@ -39,12 +39,14 @@ class Spikes extends en.LevelTrap {
         this.onScreenPadding = 24;
     }
 
+    public var normalSprite(get, never): String;
     public function get_normalSprite(): String {
         return (this.natural ? "secretThorns" : "secretSpikes") + this.variant;
     }
 
+    public var bloodySprite(get, never): String;
     public function get_bloodySprite(): String {
-        return this.get_normalSprite() + "Blood";
+        return this.normalSprite + "Blood";
     }
 
     public override function init(): Void {
@@ -120,7 +122,7 @@ class Spikes extends en.LevelTrap {
     public override function initGfx(): Void {
         super.initGfx();
         var lib: SpriteLib = (this.variant == "" ? Assets.gameElements : Assets.common);
-        var bloodySprite: String = (this.blood && Main.ME != null && Main.ME.options.noBlood == false ? this.get_bloodySprite() : this.get_normalSprite());
+        var bloodySprite: String = (this.blood && Main.ME != null && Main.ME.options.noBlood == false ? this.bloodySprite : this.normalSprite);
         this.initSprite(lib, bloodySprite, 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         var scrollerFogColor: h3d.Vector = this._level.lDisp.level.scroller.fogColor;
         var w2: Float = scrollerFogColor.w;
@@ -328,7 +330,7 @@ class Spikes extends en.LevelTrap {
             this.blood = true;
             if (Main.ME != null && Main.ME.options.noBlood == false) {
                 var spr: HSprite = this.spr;
-                var bloodySprite: String = this.get_bloodySprite();
+                var bloodySprite: String = this.bloodySprite;
                                 spr.set(null, bloodySprite);
             }
         }

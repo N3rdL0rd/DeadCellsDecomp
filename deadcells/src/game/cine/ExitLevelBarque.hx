@@ -35,7 +35,7 @@ class ExitLevelBarque extends GameCinematic {
             hero.cancelVelocities();
             hero.collisionMode = CollisionMode.IgnoreWalls;
             hero.dir = 1;
-            hero.spr.get_anim().play("idle", null, null).loop(null);
+            hero.spr.anim.play("idle", null, null).loop(null);
             barqueExit.isMoving = true;
             hero.frict = 1.0;
             barqueExit.frict = 1.0;

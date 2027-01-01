@@ -61,7 +61,7 @@ class FirstCastleScreamerMeeting extends GameCinematic {
             300;
             pr.Game.ME.curLevel.viewport.tweenZoom(1.25, 200.0);
             200;
-            this.mob.spr.get_anim().play("atkA", null, null);
+            this.mob.spr.anim.play("atkA", null, null);
             150;
             this.mob.us.breakIt();
             200;

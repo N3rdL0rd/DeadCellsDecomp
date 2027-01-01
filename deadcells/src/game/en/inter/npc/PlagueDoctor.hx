@@ -17,7 +17,7 @@ class PlagueDoctor extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/doctor.atlas"), "DoctorIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("DoctorIdle", 0, 0.2, null);
+        this.spr.anim.registerStateAnim("DoctorIdle", 0, 0.2, null);
         this.dir = -1;
     }
 
@@ -51,7 +51,7 @@ class PlagueDoctor extends en.inter.Npc {
                 end;
                 this.closeSay();
                 150;
-                this.h.spr.get_anim().play("what", null, null);
+                this.h.spr.anim.play("what", null, null);
                 1250;
                 this.say(Lang.t._("Ne vous inquiétez pas, je sais comment soigner les gens."), null, null, null);
                 end;
@@ -86,7 +86,7 @@ class PlagueDoctor extends en.inter.Npc {
             this.say(Lang.t._("Eh voila ! Ca va mieux hein ?"), null, null, null);
             end;
             100;
-            this.h.spr.get_anim().play("fuckOff", null, null);
+            this.h.spr.anim.play("fuckOff", null, null);
             1500;
             this.say(Lang.t._("Quoi ? Une bonne petite saignée ca marche à tous les coups !"), null, null, null);
             end;

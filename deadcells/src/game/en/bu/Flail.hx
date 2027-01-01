@@ -32,9 +32,9 @@ class Flail extends Entity {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.fxEnemy, "orbLauncherFx", 0.5, 0.5, null, null, null, null);
-        this.spr.get_anim().play("orbLauncherFx", null, null).loop(null);
+        this.spr.anim.play("orbLauncherFx", null, null).loop(null);
         if (this._team == this._level.teamHero) {
-            this.spr.get_anim().play("orbLauncherBlueFx", null, null).loop(null);
+            this.spr.anim.play("orbLauncherBlueFx", null, null).loop(null);
         }
         super.set_easeSpritePos(true);
         var hSprite: HSprite = Assets.fx.h_get("fxGlowWhite", 0.5, 0.5);
@@ -69,7 +69,7 @@ class Flail extends Entity {
         super.set_team(this._level.teamHero);
         Boot.ME.slowMo(0.2, 0.1, true, null);
         this.tLight.setConf("OrbLauncherOrbBlue");
-        this.spr.get_anim().play("orbLauncherBlueFx", null, null).loop(null);
+        this.spr.anim.play("orbLauncherBlueFx", null, null).loop(null);
     }
 
     public override function onTouch(e: Entity): Void {

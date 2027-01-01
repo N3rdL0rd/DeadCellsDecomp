@@ -37,9 +37,9 @@ class MeetSmallBS extends GameCinematic {
             end;
             this.closeAllSays();
             300;
-            hero.spr.get_anim().play("what", null, null);
+            hero.spr.anim.play("what", null, null);
             500;
-            hero.spr.get_anim().play("yes", null, null);
+            hero.spr.anim.play("yes", null, null);
             900;
             sbs.say(Lang.t.get("Bon alors vas y, t'as combien sur toi ?", null), null, null, null);
             end;
@@ -53,7 +53,7 @@ class MeetSmallBS extends GameCinematic {
 
     public function onComplete(): Void {
         this.bars = 0.0;
-        pr.Game.ME.hero.spr.get_anim().stopWithStateAnims();
+        pr.Game.ME.hero.spr.anim.stopWithStateAnims();
         pr.Game.ME.user.story.incNpcProgress(this.sbs.npcId);
         super.closeAllSays();
         pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);

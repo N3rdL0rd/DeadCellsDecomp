@@ -104,7 +104,7 @@ class CDBManager {
                 if (subDirName != "") {
                     subDirName = subDirName + "/";
                 }
-                if (entry.get_isDirectory()) {
+                if (entry.isDirectory) {
                     dirUnfolder.push(entry);
                     var subDirName2: String = subDirName + entry.name;
                     dirFullName.push(subDirName2);

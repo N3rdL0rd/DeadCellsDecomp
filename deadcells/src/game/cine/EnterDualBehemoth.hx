@@ -37,13 +37,13 @@ class EnterDualBehemoth extends GameCinematic {
             var name: String = langT.get(this.boss.infos.name, null);
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var x: Int = Std.int(customStageWidth - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var x: Int = Std.int(customStageWidth - Std.int(nameBossTxt.textWidth * nameBossTxt.scaleX)) >> 1;
             nameBossTxt.x = x;
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
             nameBossTxt.y = customStageHeight * 0.18;
             nameBossTxt.alpha = 0.0;
-            nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
+            nameBossTxt.visible = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
             var skipCine: Bool = false;
             this.cm.create({
                 this.boss.lookAt(hero);
@@ -119,7 +119,7 @@ class EnterDualBehemoth extends GameCinematic {
                     };
                     end("bossLand");
                     this.secondBoss.onLandCb = null;
-                    this.secondBoss.spr.get_anim().play("behemothLand", null, null).loop(null);
+                    this.secondBoss.spr.anim.play("behemothLand", null, null).loop(null);
                     @:step {
                         var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
                         pr.Game.ME.curLevel.fx.landHeavy(arg0SecondBoss.getFootX(), this.secondBoss.getFootY(), null, null);
@@ -129,9 +129,9 @@ class EnterDualBehemoth extends GameCinematic {
                     pr.Game.ME.curLevel.fx.attackAnnounce(hero);
                     500;
                     pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
-                    this.secondBoss.spr.get_anim().play("behemothRise", null, null).chain("behemothWalkIdleB");
+                    this.secondBoss.spr.anim.play("behemothRise", null, null).chain("behemothWalkIdleB");
                     1000;
-                    hero.spr.get_anim().play("travolta", null, null);
+                    hero.spr.anim.play("travolta", null, null);
                     1000;
                     this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
                     500;

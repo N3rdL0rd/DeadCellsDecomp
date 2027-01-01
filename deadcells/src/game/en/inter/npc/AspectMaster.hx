@@ -50,9 +50,9 @@ class AspectMaster extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/merchantSmall.atlas"), "merchantAspectsIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("MerchantAspectsNoPerkIdle", 2, 0.1, () -> this.locked);
-        this.spr.get_anim().registerStateAnim("merchantAspectsIdleFlip", 1, 0.2, () -> this.headFlip);
-        this.spr.get_anim().registerStateAnim("merchantAspectsIdle", 0, 0.2, null);
+        this.spr.anim.registerStateAnim("MerchantAspectsNoPerkIdle", 2, 0.1, () -> this.locked);
+        this.spr.anim.registerStateAnim("merchantAspectsIdleFlip", 1, 0.2, () -> this.headFlip);
+        this.spr.anim.registerStateAnim("merchantAspectsIdle", 0, 0.2, null);
     }
 
     public override function onFocus(): Void {
@@ -77,7 +77,7 @@ class AspectMaster extends en.inter.Npc {
         if (this.progress == 0 && !this.cd.has("hasChatted")) {
             var onComplete: (Void -> Void) = () -> {
         var user2: User;
-        this.h.spr.get_anim().stopWithStateAnims();
+        this.h.spr.anim.stopWithStateAnims();
         this.closeAllSays();
         this.stopTalking();
         this._level.viewport.track(this.h, null);

@@ -486,7 +486,7 @@ class User implements hxbit.Serializable {
                 }
                 if (flag2) {
                     var userStats3: UserStats = this.userStats;
-                    userStats3.set_runs(userStats3.runs + 1);
+                    userStats3.runs = userStats3.runs + 1;
                 }
         }
         if (this.heroSkin == Data.ItemKind.KingDefault && !this.itemMeta.hasUnlockedItem("KingDefault")) {

@@ -105,31 +105,31 @@ class ScoringDoor extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.glowDoor != null) {
-            this.glowDoor.set_visible(!this.isOutOfGame && this.visible);
+            this.glowDoor.visible = !this.isOutOfGame && this.visible;
         }
         if (this.leftTriangle != null) {
-            this.leftTriangle.set_visible(!this.isOutOfGame && this.visible);
+            this.leftTriangle.visible = !this.isOutOfGame && this.visible;
         }
         if (this.rightTriangle != null) {
-            this.rightTriangle.set_visible(!this.isOutOfGame && this.visible);
+            this.rightTriangle.visible = !this.isOutOfGame && this.visible;
         }
         if (this.bg != null) {
-            this.bg.set_visible(!this.isOutOfGame && this.visible);
+            this.bg.visible = !this.isOutOfGame && this.visible;
         }
         if (this.leftDoor != null) {
-            this.leftDoor.set_visible(!this.isOutOfGame && this.visible);
+            this.leftDoor.visible = !this.isOutOfGame && this.visible;
         }
         if (this.rightDoor != null) {
-            this.rightDoor.set_visible(!this.isOutOfGame && this.visible);
+            this.rightDoor.visible = !this.isOutOfGame && this.visible;
         }
         if (this.circleClock != null) {
-            this.circleClock.set_visible(!this.isOutOfGame && this.visible);
+            this.circleClock.visible = !this.isOutOfGame && this.visible;
         }
         if (this.minutesClock != null) {
-            this.minutesClock.set_visible(!this.isOutOfGame && this.visible);
+            this.minutesClock.visible = !this.isOutOfGame && this.visible;
         }
         if (this.hourClock != null) {
-            this.hourClock.set_visible(!this.isOutOfGame && this.visible);
+            this.hourClock.visible = !this.isOutOfGame && this.visible;
         }
     }
 
@@ -150,7 +150,7 @@ class ScoringDoor extends en.Interactive {
             gc.cm.create({
                 gc.heroWalkUntil(by, this.getFootX() - 20.0, 1, (null:Void->Void));
                 end("walk");
-                by.spr.get_anim().play("knocking", null, null).loop(null);
+                by.spr.anim.play("knocking", null, null).loop(null);
                 300 >> this._level.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.8, null, null);
                 300 >> this._level.viewport.shakeS(0.0, 0.5, 0.25);
                 300 >> this._level.fx.knockDoor(by.getFootX() + by.dir * 20, by.getFootY() - 60.0, -by.dir);
@@ -162,7 +162,7 @@ class ScoringDoor extends en.Interactive {
                 800 >> this._level.fx.knockDoor(by.getFootX() + by.dir * 20, by.getFootY() - 60.0, -by.dir);
                 800;
                 this.isOpening = true;
-                by.spr.get_anim().stopWithStateAnims();
+                by.spr.anim.stopWithStateAnims();
                 this.tw.createMs(this.circleClock.alpha, 0.0, TType.TBurnOut, 1000);
                 this.tw.createMs(this.minutesClock.alpha, 0.0, TType.TBurnOut, 1000);
                 this.tw.createMs(this.hourClock.alpha, 0.0, TType.TBurnOut, 1000);
@@ -178,7 +178,7 @@ class ScoringDoor extends en.Interactive {
                 gc.heroWalkUntil(by, this.getFootX(), 1, (null:Void->Void));
                 end("walk");
                 by.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
-                by.spr.get_anim().play("walkOut", null, null);
+                by.spr.anim.play("walkOut", null, null);
                 300;
                 by.tw.createMs(by.sprAlpha, 1>0.0, 1000);
                 500;

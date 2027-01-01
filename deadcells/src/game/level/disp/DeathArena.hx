@@ -297,7 +297,7 @@ class DeathArena extends BiomeDisp {
         (cast glowFxSpr.addShader(new LScatContrib(0.0)) : LScatContrib);
         var propsAlpha: Null<Float> = inf.props.alpha;
         glowFxSpr.alpha = cast(propsAlpha, Float);
-        var loop: AnimManager = glowFxSpr.get_anim().play("fx_glow", null, null).loop(null);
+        var loop: AnimManager = glowFxSpr.anim.play("fx_glow", null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
             loop.stack[loop.stack.length - 1].speed = cast(inf.props.prct, Float);
         }
@@ -333,7 +333,7 @@ class DeathArena extends BiomeDisp {
         (cast ghostFxSpr.addShader(new LScatContrib(0.0)) : LScatContrib);
         var propsAlpha: Null<Float> = inf.props.alpha;
         ghostFxSpr.alpha = cast(propsAlpha, Float);
-        var loop: AnimManager = ghostFxSpr.get_anim().play("fx_ghost1", null, null).loop(null);
+        var loop: AnimManager = ghostFxSpr.anim.play("fx_ghost1", null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
             loop.stack[loop.stack.length - 1].speed = cast(inf.props.prct, Float);
         }
@@ -349,7 +349,7 @@ class DeathArena extends BiomeDisp {
         (cast phantomFxSpr.addShader(new LScatContrib(0.0)) : LScatContrib);
         var propsAlpha: Null<Float> = inf.props.alpha;
         phantomFxSpr.alpha = cast(propsAlpha, Float);
-        var loop: AnimManager = phantomFxSpr.get_anim().play("fx_phantom", null, null).loop(null);
+        var loop: AnimManager = phantomFxSpr.anim.play("fx_phantom", null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
             loop.stack[loop.stack.length - 1].speed = cast(inf.props.prct, Float);
         }
@@ -385,7 +385,7 @@ class DeathArena extends BiomeDisp {
         (cast spectreLoopFxSpr.addShader(new LScatContrib(0.0)) : LScatContrib);
         var propsAlpha: Null<Float> = inf.props.alpha;
         spectreLoopFxSpr.alpha = cast(propsAlpha, Float);
-        var loop: AnimManager = spectreLoopFxSpr.get_anim().play("fx_spectre3", null, null).loop(null);
+        var loop: AnimManager = spectreLoopFxSpr.anim.play("fx_spectre3", null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
             loop.stack[loop.stack.length - 1].speed = cast(inf.props.prct, Float);
         }
@@ -436,12 +436,12 @@ class DeathArena extends BiomeDisp {
         }
         if (!flag) {
             var fogFxSpr1: HSprite = this.fogFx.sprites[0];
-            fogFxSpr1.set_visible(true);
-            var play3: AnimManager = fogFxSpr1.get_anim().play("fx_fog1", null, null);
+            fogFxSpr1.visible = true;
+            var play3: AnimManager = fogFxSpr1.anim.play("fx_fog1", null, null);
             if (!play3.destroyed && play3.stack.length > 0) {
                 play3.stack[play3.stack.length - 1].speed = cast(this.fogFx.inf.props.prct, Float);
             }
-            var visible: (Void -> Bool) = () -> fogFxSpr1.set_visible(false);
+            var visible: (Void -> Bool) = () -> fogFxSpr1.visible = false;
             var visible2: (Void -> Void) = visible;
             play3.onEnd(visible2);
             var cd3: Cooldown = this.cd;
@@ -450,12 +450,12 @@ class DeathArena extends BiomeDisp {
             cd3.setF("fogFx2", value8, true, function(): AnimManager {
         var yMin: (Void -> Void);
         var fogFxSpr2: HSprite = self.fogFx.sprites[1];
-        fogFxSpr2.set_visible(true);
-        var play2: AnimManager = fogFxSpr2.get_anim().play("fx_fog2", null, null);
+        fogFxSpr2.visible = true;
+        var play2: AnimManager = fogFxSpr2.anim.play("fx_fog2", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(self.fogFx.inf.props.prct, Float);
         }
-        var visible3: (Void -> Bool) = () -> fogFxSpr2.set_visible(false);
+        var visible3: (Void -> Bool) = () -> fogFxSpr2.visible = false;
         yMin = visible3;
         return play2.onEnd(yMin);
             });
@@ -472,12 +472,12 @@ class DeathArena extends BiomeDisp {
         }
         if (!flag2) {
             var spectreFxSpr1: HSprite = this.spectreFx.sprites[0];
-            spectreFxSpr1.set_visible(true);
-            var play5: AnimManager = spectreFxSpr1.get_anim().play("fx_spectre1", null, null);
+            spectreFxSpr1.visible = true;
+            var play5: AnimManager = spectreFxSpr1.anim.play("fx_spectre1", null, null);
             if (!play5.destroyed && play5.stack.length > 0) {
                 play5.stack[play5.stack.length - 1].speed = cast(this.spectreFx.inf.props.prct, Float);
             }
-            var visible4: (Void -> Bool) = () -> spectreFxSpr1.set_visible(false);
+            var visible4: (Void -> Bool) = () -> spectreFxSpr1.visible = false;
             var visible5: (Void -> Void) = visible4;
             play5.onEnd(visible5);
             var cd4: Cooldown = this.cd;
@@ -486,12 +486,12 @@ class DeathArena extends BiomeDisp {
             cd4.setF("spectreFx2", value10, true, function(): AnimManager {
         var yMin: (Void -> Void);
         var spectreFxSpr2: HSprite = self.spectreFx.sprites[1];
-        spectreFxSpr2.set_visible(true);
-        var play2: AnimManager = spectreFxSpr2.get_anim().play("fx_spectre2", null, null);
+        spectreFxSpr2.visible = true;
+        var play2: AnimManager = spectreFxSpr2.anim.play("fx_spectre2", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(self.spectreFx.inf.props.prct, Float);
         }
-        var visible3: (Void -> Bool) = () -> spectreFxSpr2.set_visible(false);
+        var visible3: (Void -> Bool) = () -> spectreFxSpr2.visible = false;
         yMin = visible3;
         return play2.onEnd(yMin);
             });

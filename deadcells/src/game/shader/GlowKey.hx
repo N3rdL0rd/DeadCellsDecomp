@@ -322,7 +322,7 @@ class GlowKey extends hxsl.Shader {
             glowData.power = 1.0;
         }
         if (glowData.animationTextureMask != null) {
-            glowData.animationTextureMask.set_wrap(h3d.mat.Data.Wrap.Repeat);
+            glowData.animationTextureMask.wrap = h3d.mat.Data.Wrap.Repeat;
             if (glowData.animationScale == null) {
                 glowData.animationScale = new h3d.Vector(3.0 / glowData.animationTextureMask.width, 3.0 / glowData.animationTextureMask.height);
             }
@@ -371,7 +371,7 @@ class GlowKey extends hxsl.Shader {
             glowData.power = 1.0;
         }
         if (glowData.animationTextureMask != null) {
-            glowData.animationTextureMask.set_wrap(h3d.mat.Data.Wrap.Repeat);
+            glowData.animationTextureMask.wrap = h3d.mat.Data.Wrap.Repeat;
             if (glowData.animationScale == null) {
                 glowData.animationScale = new h3d.Vector(3.0 / glowData.animationTextureMask.width, 3.0 / glowData.animationTextureMask.height);
             }

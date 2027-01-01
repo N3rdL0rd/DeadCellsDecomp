@@ -110,9 +110,9 @@ class PetMob extends en.Mob {
 
     public function getJumpingSpot(): GridPoint {
         var self = this;
-        if (this.parent.get_pf() != null) {
+        if (this.parent.pf != null) {
             var points: Array<GridPoint> = ([] : Array<GridPoint>);
-            for (pt in this.parent.get_pf().getPoints()) {
+            for (pt in this.parent.pf.getPoints()) {
                 points.push({ x: pt.cx, y: pt.cy });
             }
             var dh = new tool.DecisionHelper<GridPoint>(points);
@@ -198,7 +198,7 @@ class PetMob extends en.Mob {
             this.tpTo(this.parent);
         }
         var pt = this.getJumpingSpot();
-        if (pt != null && this.parent.get_pf() != this.get_pf()) {
+        if (pt != null && this.parent.pf != this.pf) {
             this.teleJump.defaultOnExecute(ratio);
             var flesh: Int = cast(this.infos.flesh1, Int);
             this.cd.setS("tail", 99999.0, true);
@@ -244,8 +244,8 @@ class PetMob extends en.Mob {
         var parent2: en.Hero = (cast this.parent : en.Hero);
         var speedComboRun2: Float = parent2.speedComboRun;
         var spdComboKills: Float = parent2.spdComboKills;
-        var props: Data.Hero_props = parent2.get_infos().props;
-        var value6: Float = (spdComboKills >= props.speedComboMaxMobs ? 1.0 : (parent2.spdComboKills >= parent2.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
+        var props: Data.Hero_props = parent2.infos.props;
+        var value6: Float = (spdComboKills >= props.speedComboMaxMobs ? 1.0 : (parent2.spdComboKills >= parent2.infos.props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
         var value7: Float = 1.0 + speedComboRun2 * value6;
         var highestAffectValue: Float = (parent2.affects[116].length > 0 ? parent2.getHighestAffectValue(116) : 0.0);
         var value8: Float = value7 + highestAffectValue;
@@ -425,9 +425,9 @@ class PetMob extends en.Mob {
     }
 
     public function playIdleAnim(): Void {
-        var hasIdle = this.spr != null && this.spr.get_anim() != null && this.spr.lib.groups.get("idle") != null;
+        var hasIdle = this.spr != null && this.spr.anim != null && this.spr.lib.groups.get("idle") != null;
         if (hasIdle) {
-            this.spr.get_anim().play("idle", null, null).setPlayRatio(0.0);
+            this.spr.anim.play("idle", null, null).setPlayRatio(0.0);
         }
     }
 
@@ -507,7 +507,7 @@ class PetMob extends en.Mob {
     }
 
     public override function outOfGameUpdate(): Void {
-        if (this.parent != null && this.parent.get_pf() != null && !this.parent.isOutOfGame) {
+        if (this.parent != null && this.parent.pf != null && !this.parent.isOutOfGame) {
             this.tpTo(this.parent);
         }
     }

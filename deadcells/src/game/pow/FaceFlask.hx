@@ -49,11 +49,11 @@ class FaceFlask extends Power {
             itemData3 = (item5.getItemData());
         }
         cd2.setF("prepare", cast(itemData3.props.duration, Float) * cd3.baseFps, true);
-        (cast this.owner : en.Hero).spr.get_anim().play("AtkBlasphemousFlaskA", null, null).onEnd(function() {
+        (cast this.owner : en.Hero).spr.anim.play("AtkBlasphemousFlaskA", null, null).onEnd(function() {
         var arg0Owner: en.Hero = (cast this.owner : en.Hero);
         var arg0Owner2: en.Hero = (cast this.owner : en.Hero);
         this.owner._level.fx.playAnimOld("fxBlasphemousFlask", arg0Owner.getFootX(), arg0Owner2.getFootY(), (cast this.owner : en.Hero).dir, null, null, null);
-        (cast this.owner : en.Hero).spr.get_anim().play("AtkBlasphemousFlaskB", null, null);
+        (cast this.owner : en.Hero).spr.anim.play("AtkBlasphemousFlaskB", null, null);
     });
         var owner3: en.Hero = (cast this.owner : en.Hero);
         var itemData4: Data.Item;

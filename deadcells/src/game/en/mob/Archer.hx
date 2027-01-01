@@ -44,8 +44,8 @@ class Archer extends en.Mob {
         super.initGfx();
         super.initSprite(this.getLib(), null, 0.5, this.getPivotY(), null, true, null, this.getNormalMap());
         super.setGlowColor(16744448, 16711680, null, null);
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
@@ -97,7 +97,7 @@ class Archer extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
@@ -146,7 +146,7 @@ class Archer extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, 1.75, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, 1.75, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
@@ -202,9 +202,9 @@ class Archer extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 
     public override function get_shootY(): Float {
@@ -222,7 +222,7 @@ class Archer extends en.Mob {
     atk.addFrontRect((Const.value0("ShootRange") : Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
     atk.dynOnAttackAnim = () -> {
         atk.playChargeSfx(null, null);
-        this.spr.get_anim().play(inf.execAnim, null, null);
+        this.spr.anim.play(inf.execAnim, null, null);
         this.lookAt(this.aTarget);
         return;
     };
@@ -244,7 +244,7 @@ class Archer extends en.Mob {
             b.canHit = function(e: Entity): Bool {
                 return !e.cd.has("arrowHit" + this.__uid);
             };
-            this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
+            this._level.fx.shoot(this.shootX, this.shootY, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
         }
         return;
     };
@@ -262,7 +262,7 @@ class Archer extends en.Mob {
     var inf2 = super.getOldSkillInfos("dodge");
     this.dodge = new OldSkill(inf2.id, this, function(_arg: Float) {
         this._level.fx.dash(this, cast(this.dodge.data, Int), 7628951);
-        this.get_mvWalk().hJump((cast(this.dodge.data, Int) : Int) * 3, 0.5, 2.0, false);
+        this.mvWalk.hJump((cast(this.dodge.data, Int) : Int) * 3, 0.5, 2.0, false);
         this.dodge.playReleaseSfx(null, null);
     });
     this.dodge.useSoundsFromMob(inf2);

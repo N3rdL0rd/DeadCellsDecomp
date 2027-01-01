@@ -54,7 +54,7 @@ class DoubleHero extends GameCinematic {
         this.king.collisionMode = CollisionMode.None;
         this.king.hasGravity = false;
         this.king.setPosPixel(((throne.spr != null ? throne.spr.x : throne.getFootX())) - 12.0 + 10.0, ((throne.spr != null ? throne.spr.y : throne.getFootY())) - 24.0 - 6.0);
-        this.king.spr.get_anim().play("winePose", null, null).loop(null);
+        this.king.spr.anim.play("winePose", null, null).loop(null);
         this.hero.applySkin("PrisonerDefault");
         this.hero.setPosCase(throne.cx - 35, throne.cy, null, null);
         this.hero.setGlitch(true);
@@ -111,7 +111,7 @@ class DoubleHero extends GameCinematic {
             this.king.say(Lang.t._("Y'a pas à dire..."), null, null, null);
             end;
             this.closeAllSays();
-            this.king.spr.get_anim().play("wineDrink", null, null).play("winePose", 99999, true);
+            this.king.spr.anim.play("wineDrink", null, null).play("winePose", 99999, true);
             500 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_potion_drink, 0.5, null, null);
             4000;
             this.king.say(Lang.t._("On se fait quand même BIEN chier, maintenant..."), null, null, null);
@@ -125,7 +125,7 @@ class DoubleHero extends GameCinematic {
             500 >> pr.Game.ME.curLevel.fx.surprise(this.king, null);
             end("walk");
             300;
-            this.king.spr.get_anim().play("wineSpit", null, null).stopOnLastFrame();
+            this.king.spr.anim.play("wineSpit", null, null).stopOnLastFrame();
             60;
             @:step {
                 var plays: Null<Int> = 1;
@@ -139,9 +139,9 @@ class DoubleHero extends GameCinematic {
                     plays = 99999;
                 }
                 var hSprite: HSprite = Assets.fx.h_get("spit", __dcNs, __dcNp);
-                hSprite.get_anim().play("spit", plays, null);
+                hSprite.anim.play("spit", plays, null);
                 if (cast(flag, Bool)) {
-                    hSprite.get_anim().killAfterPlay();
+                    hSprite.anim.killAfterPlay();
                 }
                 spit[0] = hSprite;
             };
@@ -165,49 +165,49 @@ class DoubleHero extends GameCinematic {
             this.king.say(Lang.t._("Qu'est ce que..."), null, null, null);
             end;
             this.closeAllSays();
-            this.king.spr.get_anim().stopWithStateAnims();
+            this.king.spr.anim.stopWithStateAnims();
             this.king.collisionMode = CollisionMode.Normal;
             this.king.hasGravity = true;
             1000;
-            this.king.spr.get_anim().play("wineThrow", null, null).chain("wineThrowIdle");
+            this.king.spr.anim.play("wineThrow", null, null).chain("wineThrowIdle");
             100 >> @:step {
                 var levelFx = pr.Game.ME.curLevel.fx;
-                var glassX: Float = this.king.get_headX() + this.king.dir * 7;
-                var glassY: Float = this.king.get_headY() - 7.0;
+                var glassX: Float = this.king.headX + this.king.dir * 7;
+                var glassY: Float = this.king.headY - 7.0;
                 var arg0King: en.KingSkin = this.king;
                 levelFx.throwWineGlass(glassX, glassY, arg0King.getFootY(), -this.king.dir);
             };
             this.king.hasWineGlass = false;
             @:step {
-                var play: AnimManager = this.hero.spr.get_anim().play("idleThink", null, null);
+                var play: AnimManager = this.hero.spr.anim.play("idleThink", null, null);
                 play.chain("think");
                 play.chain("idleThink");
                 play.reverse();
             };
             1000;
-            this.hero.spr.get_anim().play("what", null, null);
+            this.hero.spr.anim.play("what", null, null);
             pr.Game.ME.curLevel.fx.surprise(this.hero, null);
-            this.king.spr.get_anim().play("what", null, null);
+            this.king.spr.anim.play("what", null, null);
             pr.Game.ME.curLevel.fx.surprise(this.king, null);
             1500;
-            this.hero.spr.get_anim().play("crouch", null, null).loop(null);
-            this.king.spr.get_anim().play("crouch", null, null).loop(null);
+            this.hero.spr.anim.play("crouch", null, null).loop(null);
+            this.king.spr.anim.play("crouch", null, null).loop(null);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.hero.duck, 0.5, null, null);
             500;
-            this.hero.spr.get_anim().stopWithStateAnims();
-            this.king.spr.get_anim().stopWithStateAnims();
+            this.hero.spr.anim.stopWithStateAnims();
+            this.king.spr.anim.stopWithStateAnims();
             500;
             if (jumpSkill != null) {
                 jumpSkill.normalJump();
                 this.king.dy -= cast(jumpSkill.skillInfos.props.power, Float) + cast(jumpSkill.skillInfos.props.buff, Float);
             }
             1000;
-            this.hero.spr.get_anim().play("crouch", null, null);
-            this.king.spr.get_anim().play("crouch", null, null);
+            this.hero.spr.anim.play("crouch", null, null);
+            this.king.spr.anim.play("crouch", null, null);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.hero.duck, null, null, null);
             500;
-            this.hero.spr.get_anim().play("crouch", null, null);
-            this.king.spr.get_anim().play("crouch", null, null);
+            this.hero.spr.anim.play("crouch", null, null);
+            this.king.spr.anim.play("crouch", null, null);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.hero.duck, null, null, null);
             500;
             if (jumpSkill != null) {
@@ -215,24 +215,24 @@ class DoubleHero extends GameCinematic {
                 this.king.dy -= cast(jumpSkill.skillInfos.props.power, Float) + cast(jumpSkill.skillInfos.props.buff, Float);
             }
             1500;
-            this.hero.spr.get_anim().play("fuckOff", null, null);
-            this.king.spr.get_anim().play("fuckOff", null, null);
+            this.hero.spr.anim.play("fuckOff", null, null);
+            this.king.spr.anim.play("fuckOff", null, null);
             2000;
             @:step {
                 var arg0Hero: en.Hero = this.hero;
                 arg0Hero.dir = -this.hero.dir;
             };
-            this.hero.spr.get_anim().play("idleWineRetreat", null, null).play("wineRetreat", 99999, true);
+            this.hero.spr.anim.play("idleWineRetreat", null, null).play("wineRetreat", 99999, true);
             @:step {
                 var arg0King: en.KingSkin = this.king;
                 arg0King.dir = -this.king.dir;
             };
-            this.king.spr.get_anim().play("idleWineRetreat", null, null).onEnd(() -> this.cm.signal("next")).play("wineRetreat", 99999, true);
+            this.king.spr.anim.play("idleWineRetreat", null, null).onEnd(() -> this.cm.signal("next")).play("wineRetreat", 99999, true);
             end("next");
             300 >> @:step {
                 var arg0Hero2: en.Hero = this.hero;
                 this.walkUntil(this.hero, arg0Hero2.getFootX() - 144.0, null, 0.1, true, function() {
-                    this.hero.spr.get_anim().play("wineRetreatReady", null, null).stopOnLastFrame();
+                    this.hero.spr.anim.play("wineRetreatReady", null, null).stopOnLastFrame();
                     var arg0Hero: en.Hero = this.hero;
                     arg0Hero.dir = 1;
                 });
@@ -240,7 +240,7 @@ class DoubleHero extends GameCinematic {
             300 >> @:step {
                 var arg0King2: en.KingSkin = this.king;
                 this.walkUntil(this.king, arg0King2.getFootX() + 144.0, null, 0.1, true, function() {
-                    this.king.spr.get_anim().play("wineRetreatReady", null, null).stopOnLastFrame();
+                    this.king.spr.anim.play("wineRetreatReady", null, null).stopOnLastFrame();
                     var arg0King: en.KingSkin = this.king;
                     arg0King.dir = -1;
                 });
@@ -269,14 +269,14 @@ class DoubleHero extends GameCinematic {
             pr.Game.ME.curLevel.viewport.stopTracking();
             1000;
             this.cd.setS("dash", 99999.0, true, null);
-            this.hero.spr.get_anim().play("dash", null, null).loop(null);
-            this.king.spr.get_anim().play("dash", null, null).loop(null);
+            this.hero.spr.anim.play("dash", null, null).loop(null);
+            this.king.spr.anim.play("dash", null, null).loop(null);
             this.hero.bump(2.0, 0.0, null);
             this.king.bump(-2.0, 0.0, null);
             300;
             this.tw.createMs(this.whiteFlash.alpha, 0>1.0, 40.0);
-            this.hero.spr.get_anim().stopWithStateAnims();
-            this.king.spr.get_anim().stopWithStateAnims();
+            this.hero.spr.anim.stopWithStateAnims();
+            this.king.spr.anim.stopWithStateAnims();
             pr.Game.ME.curLevel.viewport.cancelShake();
             this.cd.unset("dash");
             600;
@@ -320,13 +320,13 @@ class DoubleHero extends GameCinematic {
         if (this.whiteFlash != null) {
             this.whiteFlash.clear();
             this.whiteFlash.beginFill(16777215);
-            this.whiteFlash.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int));
+            this.whiteFlash.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width, Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height, Int));
             this.whiteFlash.endFill();
         }
         if (this.blackMask != null) {
             this.blackMask.clear();
             this.blackMask.beginFill(0);
-            this.blackMask.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int));
+            this.blackMask.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width, Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height, Int));
             this.blackMask.endFill();
         }
         if (this.logo != null) {
@@ -335,8 +335,8 @@ class DoubleHero extends GameCinematic {
             logo.scaleX = scaleX;
             logo.scaleY = scaleX;
             logo = this.logo;
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
             logo.x = customStageWidth >> 1;
             logo.y = customStageHeight >> 1;
         }
@@ -401,9 +401,9 @@ class DoubleHero extends GameCinematic {
                 var z: Float = Math.random() * 0.9;
                 var assetsFxTile: tool.FxTileCache = Assets.fxTile;
                 var fxDotLarge: tool.FxTileCache.FxTile = assetsFxTile._fxDotLarge[Std.random(assetsFxTile._fxDotLarge.length)];
-                var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
                 var random: Float = Std.random(customStageWidth);
-                var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+                var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
                 var rand: Float = 0.9 + Math.random() * 0.4999999999999999;
                 var p: HParticle = this.fxPool.alloc(this.fxSbAdd, fxDotLarge, random, customStageHeight * rand, (null : AllocPos), null);
                 var c1_2: Int = (Std.random(2) == 0 ? c1 : c2);
@@ -422,10 +422,10 @@ class DoubleHero extends GameCinematic {
                 p.frictX = p.frictY = 0.94;
                 var rotation: Float = Math.atan2(p.dy, p.dx);
                 p.rotation = rotation;
-                p.set_lifeS(1.0 + Math.random() * 2.0);
+                p.lifeS = 1.0 + Math.random() * 2.0;
                 p.onUpdate = function(p: HParticle) {
         if (this.logo.alpha != 1.0) {
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
         }
     };
             }

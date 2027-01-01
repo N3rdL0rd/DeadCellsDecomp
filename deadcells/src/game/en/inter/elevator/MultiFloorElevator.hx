@@ -136,9 +136,9 @@ class MultiFloorElevator extends en.inter.Elevator {
         this._level.scroller.addChildAt(this.activeButtonGlow, Const.DP_ROOM_SMOKE);
         this.activeButtonGlow.blendMode = h2d.BlendMode.Add;
         this.activeButtonGlow.smooth = false;
-        buttonLeftHover.set_visible(false);
-        buttonRightHover.set_visible(false);
-        this.activeButtonGlow.set_visible(false);
+        buttonLeftHover.visible = false;
+        buttonRightHover.visible = false;
+        this.activeButtonGlow.visible = false;
         this.elevatorButtons.push(buttonLeft);
         this.elevatorButtons.push(buttonLeftHover);
         this.elevatorButtons.push(buttonRight);
@@ -591,7 +591,7 @@ class MultiFloorElevator extends en.inter.Elevator {
                 return;
             }
         }
-        this.activeButtonGlow.set_visible(true);
+        this.activeButtonGlow.visible = true;
         this._level.game.hero._level.viewport.shakeS(0.4, 0.4, 0.25);
         this._level.fx.flashMask(15979416, 0.1, 0.25);
         this.ty = (this.elevatorDoors[this.currentFloor].cy + 1) * 24;
@@ -666,15 +666,15 @@ class MultiFloorElevator extends en.inter.Elevator {
         currentDoorLight.l.shader.intensity = 0.0 * currentDoorLight.globalAlpha;
         currentDoorLight.intensity = 0.0;
         this.updateElevatorSprite();
-        this.activeButtonGlow.set_visible(false);
+        this.activeButtonGlow.visible = false;
         this._level.lAudio.playEventAt(this.sfxElevatorArrival[this.currentFloor], currentDoor.getFootX(), currentDoor.getCenterY(), null, null, null);
     }
 
     public function hoverButtons(left: Bool = false, right: Bool = false): Void {
-        this.elevatorButtons[0].set_visible(!left);
-        this.elevatorButtons[1].set_visible(left);
-        this.elevatorButtons[2].set_visible(!right);
-        this.elevatorButtons[3].set_visible(right);
+        this.elevatorButtons[0].visible = !left;
+        this.elevatorButtons[1].visible = left;
+        this.elevatorButtons[2].visible = !right;
+        this.elevatorButtons[3].visible = right;
     }
 
     public function isInElevator(e: Entity): Bool {
@@ -1264,11 +1264,11 @@ class MultiFloorElevator extends en.inter.Elevator {
 
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
-        this.frontElevator.set_visible(!this.isOutOfGame && this.visible);
-        this.gramophone.set_visible(!this.isOutOfGame && this.visible);
-        this.activeButtonGlow.set_visible(!this.isOutOfGame && this.visible);
+        this.frontElevator.visible = !this.isOutOfGame && this.visible;
+        this.gramophone.visible = !this.isOutOfGame && this.visible;
+        this.activeButtonGlow.visible = !this.isOutOfGame && this.visible;
         for (button in this.elevatorButtons) {
-            button.set_visible(!this.isOutOfGame && this.visible);
+            button.visible = !this.isOutOfGame && this.visible;
         }
     }
 

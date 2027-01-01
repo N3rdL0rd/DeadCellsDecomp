@@ -66,7 +66,7 @@ class SpeedRunner extends en.Pet {
         var c: Int = (this.cd != null && this.cd.has("buffed") ? 16728064 : this.color);
         this._level.fx.tailLine(this, c, 0.2, 1.0, 1.0, cast 0, this.hei * 0.5);
         if (this.isBuffingHero() && !this.cd.hasSetS("linkFx", 0.03, false)) {
-            this._level.fx.powerLink(this.getFootX(), this.getCenterY(), (cast this.parent : en.Hero).get_headX(), (cast this.parent : en.Hero).get_headY(), 0.0, 6895050, 0.35);
+            this._level.fx.powerLink(this.getFootX(), this.getCenterY(), (cast this.parent : en.Hero).headX, (cast this.parent : en.Hero).headY, 0.0, 6895050, 0.35);
         }
     }
 
@@ -93,7 +93,7 @@ class SpeedRunner extends en.Pet {
         var item8: tool.InventItem;
         var itemData4: Data.Item;
         this._level.fx.smallIceExplosion(this.getFootX(), this.getCenterY(), 6895050);
-        this._level.fx.powerLink(this.getFootX(), this.getCenterY(), (cast this.parent : en.Hero).get_headX(), (cast this.parent : en.Hero).get_headY(), 0.0, 6895050, 0.8);
+        this._level.fx.powerLink(this.getFootX(), this.getCenterY(), (cast this.parent : en.Hero).headX, (cast this.parent : en.Hero).headY, 0.0, 6895050, 0.8);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         var buffedInfCache: Data.Item;

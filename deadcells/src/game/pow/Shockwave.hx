@@ -16,7 +16,7 @@ class Shockwave extends Power {
             itemData = (this.item.getItemData());
         }
         if (cast(itemData.props.effectCharge, Float) > 0.0) {
-            var play: AnimManager = owner.spr.get_anim().play("headPopStart", null, null);
+            var play: AnimManager = owner.spr.anim.play("headPopStart", null, null);
             var itemData2: Data.Item;
             if (this.item == null) {
                 itemData2 = null;
@@ -338,7 +338,7 @@ class Shockwave extends Power {
                 e.destroy();
             }
         }
-        FlashLight.create(this.owner._level, this.owner.get_shootX(), this.owner.get_shootY(), 826611, 48.0, 0.8, null, null);
+        FlashLight.create(this.owner._level, this.owner.shootX, this.owner.shootY, 826611, 48.0, 0.8, null, null);
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_denialwave, null, null, null);
     }
 }

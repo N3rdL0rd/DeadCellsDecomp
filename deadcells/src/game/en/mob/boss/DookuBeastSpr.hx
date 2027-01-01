@@ -36,7 +36,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
         if (this.dooku.cd == null || !this.dooku.cd.has("dead")) {
             this.anim.state.setAnimationByName(0, "idle", true);
         }
-        this.anim.set_visible(true);
+        this.anim.visible = true;
         this.anim.x = rx;
         this.anim.y = ry;
         var glowAnimationMask: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();

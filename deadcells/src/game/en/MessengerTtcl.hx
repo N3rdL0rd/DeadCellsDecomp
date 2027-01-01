@@ -40,14 +40,14 @@ class MessengerTtcl extends Entity {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/FishermanTentacle.atlas");
         super.initSprite(lib, "idle", 0.5, 1.0, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.FishermanTentacle0_n));
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.dx > 0.0 && this.cx >= this.spot) {
             this.dx = 0.0;
-            this.spr.get_anim().play("idle", null, null).loop(null);
+            this.spr.anim.play("idle", null, null).loop(null);
         }
     }
 

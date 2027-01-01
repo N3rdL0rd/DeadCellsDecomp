@@ -49,19 +49,19 @@ class Jump extends tool.HeroMainSkill {
         var isPressed2: Bool;
         if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
             var parent2: tool.Controller = heroController.parent;
-            if (!parent2.padIsPressed(parent2.get_bindings().padA[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padB[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padC[__clAction1])) {
-                var primary: Int = parent2.get_bindings().primary[__clAction1];
+            if (!parent2.padIsPressed(parent2.bindings.padA[__clAction1]) && !parent2.padIsPressed(parent2.bindings.padB[__clAction1]) && !parent2.padIsPressed(parent2.bindings.padC[__clAction1])) {
+                var primary: Int = parent2.bindings.primary[__clAction1];
                 var isPressed3: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isPressed(primary));
                 var isPressed: Bool;
                 if (!isPressed3) {
-                    var secondary: Int = parent2.get_bindings().secondary[__clAction1];
+                    var secondary: Int = parent2.bindings.secondary[__clAction1];
                     isPressed = parent2.mode & tool.Controller.ENABLE_KEY == 0
                         || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                 } else {
                     isPressed = true;
                 }
                 if (!isPressed) {
-                    var third: Int = parent2.get_bindings().third[__clAction1];
+                    var third: Int = parent2.bindings.third[__clAction1];
                     isPressed2 = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third));
                 } else {
                     isPressed2 = true;
@@ -78,19 +78,19 @@ class Jump extends tool.HeroMainSkill {
             var __clAction2: Int = 0;
             if (!heroController2.manualLock && !heroController2.parent.isLocked && (heroController2.parent.exclusiveId == null || heroController2.parent.exclusiveId == heroController2.id) && !(Sys.time() < heroController2.parent.suspendTimer)) {
                 var parent3: tool.Controller = heroController2.parent;
-                if (!parent3.padIsDown(parent3.get_bindings().padA[__clAction2]) && !parent3.padIsDown(parent3.get_bindings().padB[__clAction2]) && !parent3.padIsDown(parent3.get_bindings().padC[__clAction2])) {
-                    var primary2: Int = parent3.get_bindings().primary[__clAction2];
+                if (!parent3.padIsDown(parent3.bindings.padA[__clAction2]) && !parent3.padIsDown(parent3.bindings.padB[__clAction2]) && !parent3.padIsDown(parent3.bindings.padC[__clAction2])) {
+                    var primary2: Int = parent3.bindings.primary[__clAction2];
                     var isDown3: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isDown(primary2));
                     var isDown: Bool;
                     if (!isDown3) {
-                        var secondary2: Int = parent3.get_bindings().secondary[__clAction2];
+                        var secondary2: Int = parent3.bindings.secondary[__clAction2];
                         isDown = parent3.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                     } else {
                         isDown = true;
                     }
                     if (!isDown) {
-                        var third2: Int = parent3.get_bindings().third[__clAction2];
+                        var third2: Int = parent3.bindings.third[__clAction2];
                         isDown2 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isDown(third2));
                     } else {
                         isDown2 = true;

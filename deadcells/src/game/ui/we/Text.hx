@@ -11,7 +11,7 @@ class Text extends WindowElement {
     public function new(w: Window, str: String, col: Null<Int> = 16777215, big: Null<Bool> = false) {
         super(w);
         this.tf = Assets.makeText(str, col, big, this.contentWrapper);
-        this.contentWrapper.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.contentWrapper.horizontalAlign = h2d.Flow.FlowAlign.Middle;
     }
 
     public override function beforeReflow(): Void {
@@ -19,7 +19,7 @@ class Text extends WindowElement {
         this.tf.onResize();
         var tf2: Pkg_ui_Text = this.tf;
         var win: Window = this.win;
-        tf2.maxWidthWanted = Std.int(win.uMaxWid * win.get_pixelScale());
+        tf2.maxWidthWanted = Std.int(win.uMaxWid * win.pixelScale);
         tf2.onResize();
     }
 }

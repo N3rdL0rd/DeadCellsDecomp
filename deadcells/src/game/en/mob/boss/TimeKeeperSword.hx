@@ -354,7 +354,7 @@ class TimeKeeperSword extends Entity {
             sp.rotation = this.spr.rotation;
         }
         for (o in this.ots) {
-            o.alpha -= 0.02 * this.be.get_tmod();
+            o.alpha -= 0.02 * this.be.tmod;
             if (o.alpha < 0.0) {
                 o.alpha = 0.0;
             }

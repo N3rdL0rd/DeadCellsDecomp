@@ -18,7 +18,7 @@ class SonicCrossbow extends tool.weap.BaseBow {
     }
 
     public override function playShootAnim(): Void {
-        var play: AnimManager = this.owner.spr.get_anim().play(super.getAnimId(), null, null);
+        var play: AnimManager = this.owner.spr.anim.play(super.getAnimId(), null, null);
         var animSpeed: Float = cast(super.getAnimSpeed(), Float);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = animSpeed;
@@ -104,7 +104,7 @@ class SonicCrossbow extends tool.weap.BaseBow {
         } else {
             this.owner._level.fx.shoot(b.getFootX(), b.getCenterY(), ang, cast(super.get_curSkillInf().glowColor, Int));
         }
-        FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(super.get_curSkillInf().glowColor, Int), 48.0, 0.8, null, null);
+        FlashLight.create(this.owner._level, super.get_shootX(), this.shootY, cast(super.get_curSkillInf().glowColor, Int), 48.0, 0.8, null, null);
         this.shootIdx++;
     }
 }

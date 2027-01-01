@@ -60,7 +60,7 @@ class AttackUtils {
     }
 
     public static function createFromHeroWeapon(w: tool.Weapon, forcedSkillInf: Data.Weapon_strikeChain): tool.atk.AttackData {
-        var skillInf: Data.Weapon_strikeChain = (forcedSkillInf == null ? w.get_curSkillInf() : forcedSkillInf);
+        var skillInf: Data.Weapon_strikeChain = (forcedSkillInf == null ? w.curSkillInf : forcedSkillInf);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(w.owner, skillInf.power, w.owner.getRelevantTierFor(w.item));
         a.breachBonus = skillInf.breachBonus;
         var lockCtrlAfter: Float = (skillInf.dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.None ? skillInf.lockCtrlAfter : 0.0);

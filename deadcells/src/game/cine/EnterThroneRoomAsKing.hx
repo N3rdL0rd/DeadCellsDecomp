@@ -41,52 +41,52 @@ class EnterThroneRoomAsKing extends GameCinematic {
             500;
             this.boss.say(Lang.t._("Mon... Mon roi ??"), null, null, null);
             250;
-            this.boss.spr.get_anim().play("idleStand", null, null).onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
+            this.boss.spr.anim.play("idleStand", null, null).onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
             end("anim");
             500;
             end;
             this.boss.closeSay();
-            this.boss.spr.get_anim().play("knee", null, null).stopOnLastFrame();
+            this.boss.spr.anim.play("knee", null, null).stopOnLastFrame();
             300;
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_kneel, null, null, null);
             700;
             this.boss.say(Lang.t._("Comment est-ce possible ?"), null, null, null);
             500;
-            this.boss.spr.get_anim().play("knee", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
+            this.boss.spr.anim.play("knee", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
             end("anim");
             500;
             end;
             this.boss.closeSay();
-            this.boss.spr.get_anim().play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
+            this.boss.spr.anim.play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
             end("anim");
             this.boss.say(Lang.t._("?!"), null, null, null);
             1000;
-            this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
+            this.boss.spr.anim.play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
             end("anim");
             1500;
             this.boss.closeSay();
-            this.boss.spr.get_anim().play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
+            this.boss.spr.anim.play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
             end("anim");
             500;
             this.boss.say(Lang.t._("?!?"), null, null, null);
-            this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
+            this.boss.spr.anim.play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
             end("anim");
             500;
             this.boss.closeSay();
-            this.boss.spr.get_anim().play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
+            this.boss.spr.anim.play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
             end("anim");
             200;
             this.boss.say(Lang.t._("?!?!"), null, null, null);
-            this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
+            this.boss.spr.anim.play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
             end("anim");
             200;
-            this.boss.spr.get_anim().play("show", null, null);
+            this.boss.spr.anim.play("show", null, null);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_point, null, null, null);
             pr.Game.ME.curLevel.fx.surprise(this.boss, null);
             this.boss.say(Lang.t._("Attendez... vous n'êtes pas le Roi !"), null, null, null);
@@ -94,20 +94,20 @@ class EnterThroneRoomAsKing extends GameCinematic {
             this.boss.closeSay();
             this.boss.say(Lang.t._("Vous lui avez volé son corps !"), null, null, null);
             Audio.ME.playSpeechEvent(hxd.Res.sfx.cine.rtc_hotk_shout1, null, null);
-            this.boss.spr.get_anim().play("pasContent", null, null);
+            this.boss.spr.anim.play("pasContent", null, null);
             end;
             this.boss.closeSay();
-            this.boss.spr.get_anim().play("imposteur", null, null);
+            this.boss.spr.anim.play("imposteur", null, null);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_point, null, null, null);
             300;
             this.boss.say(Lang.t._("IMPOSTEUR !!"), null, null, null);
             Audio.ME.playSpeechEvent(hxd.Res.sfx.cine.rtc_hotk_shout2, null, null);
             end;
             this.boss.closeSay();
-            this.boss.spr.get_anim().play("walk", null, null);
+            this.boss.spr.anim.play("walk", null, null);
             this.cd.setF("walking", 0.7 * this.cd.baseFps, true, null);
             700;
-            this.boss.spr.get_anim().play("runShield", null, null).loop(null);
+            this.boss.spr.anim.play("runShield", null, null).loop(null);
             @:step {
                 var value: Float = this.hero.cx + this.hero.xr + 1.0;
                 var timeToRun2: Float = Math.abs((value - (this.boss.cx + this.boss.xr - 0.75)) / 18.0);
@@ -122,7 +122,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
             if (Main.ME != null && Main.ME.options.noBlood == false) {
                 pr.Game.ME.curLevel.fx.playAnimOld("fx_bloodA/bloodA", this.impactX, this.impactY, -1, 3.0, null, false);
             }
-            this.boss.spr.get_anim().play("idle", null, null).loop(null);
+            this.boss.spr.anim.play("idle", null, null).loop(null);
             pr.Game.ME.curLevel.viewport.shakeS(2.5, 0.6, 0.3);
             if (this.boss.infos.props.combatMusic != null) {
                 @:step {
@@ -135,30 +135,30 @@ class EnterThroneRoomAsKing extends GameCinematic {
                 var arg0Cd: Cooldown = this.cd;
                 arg0Cd.setF("heroRolling", 0.4 * this.cd.baseFps, true, null);
             };
-            this.hero.spr.get_anim().play("rolling", null, null).reverse().setSpeed(2.0).loop(null);
+            this.hero.spr.anim.play("rolling", null, null).reverse().setSpeed(2.0).loop(null);
             pr.Game.ME.curLevel.viewport.track(this.hero, false);
             400;
-            this.hero.spr.get_anim().play("land", null, null).loop(null);
+            this.hero.spr.anim.play("land", null, null).loop(null);
             @:step {
                 var arg0Cd: Cooldown = this.cd;
                 arg0Cd.setF("heroSliding", 0.5 * this.cd.baseFps, true, null);
             };
             1000;
-            this.hero.spr.get_anim().play("idle", null, null).loop(null);
+            this.hero.spr.anim.play("idle", null, null).loop(null);
             500;
-            this.hero.spr.get_anim().play("runB", null, null).loop(null);
+            this.hero.spr.anim.play("runB", null, null).loop(null);
             @:step {
                 var arg0Cd: Cooldown = this.cd;
                 arg0Cd.setF("comingBack", this.cd.baseFps, true, null);
             };
             700;
             500;
-            this.hero.spr.get_anim().play("idle", null, null).loop(null);
+            this.hero.spr.anim.play("idle", null, null).loop(null);
             500;
-            this.hero.spr.get_anim().play("no", null, null);
+            this.hero.spr.anim.play("no", null, null);
             500;
-            this.boss.spr.get_anim().stopWithStateAnims();
-            this.hero.spr.get_anim().stopWithStateAnims();
+            this.boss.spr.anim.stopWithStateAnims();
+            this.hero.spr.anim.stopWithStateAnims();
             HUD.ME.show(null);
             this.boss.setNemesisTarget(this.hero);
             this.boss.unlockAi();
@@ -175,7 +175,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         var animFrame: Int;
         if (this.cd.has("walking")) {
             this.boss.dx = 0.1 * this.boss.dir;
-            var anim: AnimManager = this.boss.spr.get_anim();
+            var anim: AnimManager = this.boss.spr.anim;
             if (!anim.destroyed && anim.stack.length > 0 || anim.spr.frame != anim.spr.totalFrames() - 1) {
                 if (!anim.destroyed && anim.stack.length > 0) {
                     animFrame = anim.stack[0].animCursor;
@@ -191,7 +191,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         }
         if (this.cd.has("runningShield")) {
             this.boss.dx = 0.6 * this.boss.dir;
-            var anim2: AnimManager = this.boss.spr.get_anim();
+            var anim2: AnimManager = this.boss.spr.anim;
             if (!anim2.destroyed && anim2.stack.length > 0 || anim2.spr.frame != anim2.spr.totalFrames() - 1) {
                 if (!anim2.destroyed && anim2.stack.length > 0) {
                     animFrame = anim2.stack[0].animCursor;

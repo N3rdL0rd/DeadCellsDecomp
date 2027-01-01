@@ -107,7 +107,7 @@ class Throne extends en.Interactive {
         for (e in this._level.getEntities(en.Hero)) {
             e.bump((e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1)) * 0.9, -0.1, null);
             e.setAffectS(8, 1.0);
-            e.spr.get_anim().stopWithStateAnims();
+            e.spr.anim.stopWithStateAnims();
         }
     }
 
@@ -231,7 +231,7 @@ class Throne extends en.Interactive {
                 spr.posChanged = true;
                 @:bypassAccessor spr.x -= 24.0;
             }
-            this.glow.set_visible(this.kingIsDead());
+            this.glow.visible = this.kingIsDead();
             var value: Float = 0.1 * Math.cos(pr.Game.ME.ftime * 0.3 + Math.random() * 0.1 * (Std.random(2) * 2 - 1));
             this.glow.alpha = 0.9 + value;
             var glow: HSprite = this.glow;

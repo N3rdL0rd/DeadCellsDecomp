@@ -169,7 +169,7 @@ class WreckingBall extends tool.Weapon {
             this.chainedEntity.kill();
         }
         this.chainedEntity = null;
-        this.set_cycle(0);
+        this.cycle = 0;
         if (velocity.magnitude() > 0.0) {
             var ang: Float = Math.atan2(velocity.y, velocity.x);
             bullet[0].shootAtAngle((bullet[0].cx + bullet[0].xr) * 24.0, (bullet[0].cy + bullet[0].yr) * 24.0 - bullet[0].hei * 0.5, ang, cast(chainInf.props.speed, Float) * 0.5);
@@ -214,7 +214,7 @@ class WreckingBall extends tool.Weapon {
             }
             return chainedEntity.getFootX();
         }
-        return cast(this.get_ballX(), Float);
+        return cast(this.ballX, Float);
     }
 
     public function getChainStartY(): Float {
@@ -225,15 +225,15 @@ class WreckingBall extends tool.Weapon {
             }
             return chainedEntity.getFootY();
         }
-        return cast(this.get_ballY(), Float);
+        return cast(this.ballY, Float);
     }
 
     public function getChainEndX(): Null<Float> {
-        return this.get_handX();
+        return this.handX;
     }
 
     public function getChainEndY(): Null<Float> {
-        return this.get_handY();
+        return this.handY;
     }
 
     public override function onExecute(): Bool {
@@ -241,14 +241,14 @@ class WreckingBall extends tool.Weapon {
         if (super.get_cycle() == 0) {
             this.owner.breakBreakableGround(this.owner.cx + Std.int(this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float)), this.owner.cy);
         } else if (super.get_cycle() == 2) {
-            var ratio: Float = this.owner.spr.get_anim().getPlayRatio();
-            var play: AnimManager = this.owner.spr.get_anim().play(super.get_curSkillInf().props.altAnim, null, null);
+            var ratio: Float = this.owner.spr.anim.getPlayRatio();
+            var play: AnimManager = this.owner.spr.anim.play(super.get_curSkillInf().props.altAnim, null, null);
             var animSpd: Float = cast(super.get_curSkillInf().animSpd, Float);
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = animSpd;
             }
             play.stopOnLastFrame();
-            this.owner.spr.get_anim().setPlayRatio(ratio);
+            this.owner.spr.anim.setPlayRatio(ratio);
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
             atk.addTag(7);
             var bu: en.bu.WreckingBallHero = new en.bu.WreckingBallHero(this.owner, atk, this, cast(super.get_curSkillInf().props.scale, Float), false, cast(this.itemInf.props.color, Int), cast(this.itemInf.props.color2, Int));
@@ -353,7 +353,7 @@ class WreckingBall extends tool.Weapon {
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         super.dynOnAttackAnim(s, cinf);
-        this.owner.spr.get_anim().onEnterFrame = (indexFrame) -> {
+        this.owner.spr.anim.onEnterFrame = (indexFrame) -> {
         var props: Data.Weapon_strikeChain_props = cinf.props;
         if (props.threshold != null) {
             var frameShake: Int = Std.int(cast(cinf.props.threshold, Float));
@@ -436,6 +436,7 @@ class WreckingBall extends tool.Weapon {
         super.dispose();
     }
 
+    public var handTracks(get, never): Array<Int>;
     public function get_handTracks(): Array<Int> {
         if (this.animationTracks != null) {
             return (this.animationTracks.get(this.owner.spr.groupName) : haxe.ds.StringMap<Dynamic>).get("Bip001 L Hand");
@@ -443,22 +444,25 @@ class WreckingBall extends tool.Weapon {
         return null;
     }
 
+    public var handX(get, never): Null<Float>;
     public function get_handX(): Null<Float> {
         var pivotXToGlobal: Float = this.owner.spr.x - this.owner.spr.frameData.realWid * this.owner.spr.pivot.centerFactorX * this.owner.dir;
-        if (this.get_handTracks() != null) {
-            return pivotXToGlobal + (this.get_handTracks() : tool.AnimationTrack.AnimationTrack).x(this.owner.spr.frame) * this.owner.dir;
+        if (this.handTracks != null) {
+            return pivotXToGlobal + (this.handTracks : tool.AnimationTrack.AnimationTrack).x(this.owner.spr.frame) * this.owner.dir;
         }
         return null;
     }
 
+    public var handY(get, never): Null<Float>;
     public function get_handY(): Null<Float> {
         var pivotYToGlobal: Float = this.owner.spr.y - this.owner.spr.frameData.realHei * this.owner.spr.pivot.centerFactorY;
-        if (this.get_handTracks() != null) {
-            return pivotYToGlobal + (this.get_handTracks() : tool.AnimationTrack.AnimationTrack).y(this.owner.spr.frame);
+        if (this.handTracks != null) {
+            return pivotYToGlobal + (this.handTracks : tool.AnimationTrack.AnimationTrack).y(this.owner.spr.frame);
         }
         return null;
     }
 
+    public var ballTracks(get, never): Array<Int>;
     public function get_ballTracks(): Array<Int> {
         if (this.animationTracks != null) {
             return (this.animationTracks.get(this.owner.spr.groupName) : haxe.ds.StringMap<Dynamic>).get("Bip001 Prop2");
@@ -466,18 +470,20 @@ class WreckingBall extends tool.Weapon {
         return null;
     }
 
+    public var ballX(get, never): Null<Float>;
     public function get_ballX(): Null<Float> {
         var pivotXToGlobal: Float = this.owner.spr.x - this.owner.spr.frameData.realWid * this.owner.spr.pivot.centerFactorX * this.owner.dir;
-        if (this.get_ballTracks() != null) {
-            return pivotXToGlobal + (this.get_ballTracks() : tool.AnimationTrack.AnimationTrack).x(this.owner.spr.frame) * this.owner.dir;
+        if (this.ballTracks != null) {
+            return pivotXToGlobal + (this.ballTracks : tool.AnimationTrack.AnimationTrack).x(this.owner.spr.frame) * this.owner.dir;
         }
         return null;
     }
 
+    public var ballY(get, never): Null<Float>;
     public function get_ballY(): Null<Float> {
         var pivotYToGlobal: Float = this.owner.spr.y - this.owner.spr.frameData.realHei * this.owner.spr.pivot.centerFactorY;
-        if (this.get_ballTracks() != null) {
-            return pivotYToGlobal + (this.get_ballTracks() : tool.AnimationTrack.AnimationTrack).y(this.owner.spr.frame);
+        if (this.ballTracks != null) {
+            return pivotYToGlobal + (this.ballTracks : tool.AnimationTrack.AnimationTrack).y(this.owner.spr.frame);
         }
         return null;
     }

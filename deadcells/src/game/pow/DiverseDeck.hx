@@ -889,8 +889,8 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
             atk.addTag(14);
             tool.atk.AttackUtils.hit(atk, e);
             var p: HSprite = Assets.fxWeapon.h_getAndPlay("fxThunderSTS", 1, true);
-            var headX: Float = e.get_headX();
-            var headY: Float = e.get_headY();
+            var headX: Float = e.headX;
+            var headY: Float = e.headY;
             p.x = headX;
             p.y = headY;
             p.setCenterRatio(0.5, 0.5);

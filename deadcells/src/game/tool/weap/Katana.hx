@@ -31,9 +31,9 @@ class Katana extends tool.Weapon {
                 var wasDeclaredReady: Bool = false;
                 skill.dynOnChargeStart = function() {
         this.playChargeSfx(null, null, (null : Null<Bool>), null, null);
-        this.owner.spr.get_anim().play("LoadAtkKatanaA", null, null).stopOnLastFrame();
-        var anim: AnimManager = this.owner.spr.get_anim();
-        var animSpd: Float = cast(this.get_curSkillInf().animSpd, Float);
+        this.owner.spr.anim.play("LoadAtkKatanaA", null, null).stopOnLastFrame();
+        var anim: AnimManager = this.owner.spr.anim;
+        var animSpd: Float = cast(this.curSkillInf.animSpd, Float);
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = animSpd;
         }
@@ -41,7 +41,7 @@ class Katana extends tool.Weapon {
                 skill.dynOnExecute = function(ratio: Float): Void {
                 };
                 skill.dynOnCharging = (this_) -> {
-                var value: Float = this.katanaChargeF / 30.0 / cast(this.get_curSkillInf().props.threshold, Float);
+                var value: Float = this.katanaChargeF / 30.0 / cast(this.curSkillInf.props.threshold, Float);
         if ((value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value)) >= 1.0) {
             var wasDeclaredReady2: Bool = wasDeclaredReady;
             if (!wasDeclaredReady2) {
@@ -136,7 +136,7 @@ class Katana extends tool.Weapon {
                                 var e1_2: en.Mob = (cast e2 : en.Mob);
                                 if (!e1_2.infos.genTags.has(Data.Mob_genTags.WorldBoss) && !Std.is(e2, en.mob.AmazonBase)) {
                                     (cast e2 : en.Mob).lockAiS(0.7);
-                                    (cast e2 : en.Mob).spr.get_anim().pauseCurrentAnim();
+                                    (cast e2 : en.Mob).spr.anim.pauseCurrentAnim();
                                 }
                                 this.mobsToHit.push((cast e2 : en.Mob));
                                 this.hitMobEveryF = (this.owner.hasSkin(null, "KatanaZero") ? 0 : 10);
@@ -358,7 +358,7 @@ class Katana extends tool.Weapon {
                 this.onExecute();
                 this.katanaChargeF = 0;
                 super.cancelChain();
-                this.owner.spr.get_anim().play("AtkKatanaA", null, null).stopOnLastFrame();
+                this.owner.spr.anim.play("AtkKatanaA", null, null).stopOnLastFrame();
             }
         }
         if (this.mobsToHit.length > 0) {

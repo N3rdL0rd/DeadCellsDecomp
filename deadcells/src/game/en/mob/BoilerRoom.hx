@@ -66,6 +66,7 @@ class BoilerRoom extends en.Mob {
         tool.EntityHelper.EntityInit.spawn(e);
     }
 
+    public var eyePosX(get, never): Float;
     public function get_eyePosX(): Float {
         if (this.dir > 0) {
             return this.spr.x + 4.0;
@@ -73,6 +74,7 @@ class BoilerRoom extends en.Mob {
         return this.spr.x - 3.0;
     }
 
+    public var eyePosY(get, never): Float;
     public function get_eyePosY(): Float {
         return this.spr.y + 5.0;
     }
@@ -217,7 +219,7 @@ class BoilerRoom extends en.Mob {
 		this.tentacles[i].moveCD = cast(this.infos.props.moveCD, Float);
 		this.tentacles[i].fixedCD = cast(this.infos.props.fixedCD, Float);
 		this.tentacles[i].yStepOffset = cast(this.infos.props.yStepOffset, Float);
-		this.tentacles[i].set_hasClaw(true);
+		this.tentacles[i].hasClaw = true;
 		var paw: en.mob.Paw.AnimatedPaw = this.tentacles[i];
 		var glowInnerColor: Null<Int> = this.infos.glowInnerColor;
 		paw.setGlowColor(cast(glowInnerColor, Int), cast(this.infos.glowOuterColor, Int));
@@ -256,22 +258,22 @@ class BoilerRoom extends en.Mob {
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15 || this.moveBlocked());
-        var anim: AnimManager = this.spr.get_anim();
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15 || this.moveBlocked());
+        var anim: AnimManager = this.spr.anim;
         anim.registerStateAnim("idle", 0, this.infos.props.idleAnimSpeed, null);
-        this.spr.get_anim().registerTransition("idle", "stun", "idleToStun", null, null, null);
+        this.spr.anim.registerTransition("idle", "stun", "idleToStun", null, null, null);
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         for (tentacle in this.tentacles) {
             tentacle.setVisible(!this.isOutOfGame && this.visible);
-            this.eye.set_visible(!this.isOutOfGame && this.visible);
+            this.eye.visible = !this.isOutOfGame && this.visible;
         }
     }
 
@@ -293,7 +295,7 @@ class BoilerRoom extends en.Mob {
         atk.useSoundsFromMob(inf);
         atk.dynOnChargeStart = function(): Void {
             if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
-                this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+                this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
             }
             atk.playChargeSfx(null, null);
             announced= false;
@@ -519,22 +521,22 @@ class BoilerRoom extends en.Mob {
                 var framesToSec2: Float = (chargeF2 > 0.0 ? atk.framesToSec(atk.chargeF) : 0.0);
                 if (framesToSec2 <= Const.value0("MobAttackAnnounce")) {
                     announced= true;
-                    this._level.fx.attackAnnounceFree(this.get_targetSprPosX(), this.get_targetSprPosY() - 10.0, null);
+                    this._level.fx.attackAnnounceFree(this.targetSprPosX, this.targetSprPosY - 10.0, null);
                 }
             }
             var propsStayDuration: Float = cast(inf.props.stayDuration, Float);
             if (propsStayDuration < r && !this.hasCCTarget) {
                 var levelMap: LevelMap = this.getLevelMap();
                 var ceilY: Int = levelMap.getCeilY(this.cx, this.cy, null, null);
-                var extraY = (ceilY+1)*24; var targetSprPosY: Float = this.get_targetSprPosY();
+                var extraY = (ceilY+1)*24; var targetSprPosY: Float = this.targetSprPosY;
                 this.bodyHitPositionY = Math.max(extraY, targetSprPosY - cast(inf.props.height,Float)*24.0);
                 var cd: Float = inf.charge - inf.charge * cast(inf.props.stayDuration, Float);
                 this.tw.createS(this.animPositionY, this.bodyHitPositionY, TType.TElasticBoth, cd);
                 this.hasCCTarget = true;
-                this._level.fx.boilerRoomAttackTail(this.get_targetSprPosX(), this.animPositionY, this.get_targetSprPosX(), this.bodyHitPositionY, 9109564);
+                this._level.fx.boilerRoomAttackTail(this.targetSprPosX, this.animPositionY, this.targetSprPosX, this.bodyHitPositionY, 9109564);
                 if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
                     var loop: AnimManager;
-                    loop = this.spr.get_anim().play(inf.execAnim, null, null).loop(null);
+                    loop = this.spr.anim.play(inf.execAnim, null, null).loop(null);
                     if (!loop.destroyed && loop.stack.length > 0) {
                         loop.stack[loop.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
                     }
@@ -542,7 +544,7 @@ class BoilerRoom extends en.Mob {
             }
         };
         atk.dynOnChargeComplete = function(): Void {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
             this.hasCCTarget = false;
             atk.playReleaseSfx(null, null);
             this._level.viewport.shakeS(0.5, 0.3, 0.3);
@@ -552,7 +554,7 @@ class BoilerRoom extends en.Mob {
         };
         atk.dynOnExecute = function(this_: Float): Void {
             if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
-                this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+                this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
             }
             this.lockAiS(inf.lockAiAfter);
             var o: tool.Team.TeamIterator;
@@ -804,7 +806,7 @@ class BoilerRoom extends en.Mob {
         atk2.useSoundsFromMob(inf);
         atk2.dynOnChargeStart = function(): Void {
             if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
-                this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+                this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
             }
             atk2.playChargeSfx(null, null);
             announced4= false;
@@ -1030,23 +1032,23 @@ class BoilerRoom extends en.Mob {
                 var framesToSec3: Float = (chargeF2 > 0.0 ? atk2.framesToSec(atk2.chargeF) : 0.0);
                 if (framesToSec3 <= Const.value0("MobAttackAnnounce")) {
                     announced4= true;
-                    this._level.fx.attackAnnounceFree(this.get_targetSprPosX(), this.get_targetSprPosY() - 10.0, null);
+                    this._level.fx.attackAnnounceFree(this.targetSprPosX, this.targetSprPosY - 10.0, null);
                 }
             }
             var propsStayDuration: Float = cast(inf.props.stayDuration, Float);
             if (propsStayDuration < r && !this.hasCCTarget) {
                 var levelMap: LevelMap = this.getLevelMap();
                 var groundY: Int = levelMap.getGroundY(this.cx, this.cy);
-                var targetSprPosY: Float = this.get_targetSprPosY();
+                var targetSprPosY: Float = this.targetSprPosY;
                 var heightPx: Float = cast(inf.props.height, Float) * 24.0;
                 this.bodyHitPositionY = Math.min(groundY * 24, targetSprPosY + heightPx);
                 var cd: Float = inf.charge - inf.charge * cast(inf.props.stayDuration, Float);
                 this.tw.createS(this.animPositionY, this.bodyHitPositionY, TType.TElasticBoth, cd);
                 this.hasCCTarget = true;
-                this._level.fx.boilerRoomAttackTail(this.get_targetSprPosX(), this.animPositionY, this.get_targetSprPosX(), this.bodyHitPositionY, 9109564);
+                this._level.fx.boilerRoomAttackTail(this.targetSprPosX, this.animPositionY, this.targetSprPosX, this.bodyHitPositionY, 9109564);
                 if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
                     var loop: AnimManager;
-                    loop = this.spr.get_anim().play(inf.execAnim, null, null).loop(null);
+                    loop = this.spr.anim.play(inf.execAnim, null, null).loop(null);
                     if (!loop.destroyed && loop.stack.length > 0) {
                         loop.stack[loop.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
                     }
@@ -1054,7 +1056,7 @@ class BoilerRoom extends en.Mob {
             }
         };
         atk2.dynOnChargeComplete = function(): Void {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
             this.hasCCTarget = false;
             atk2.playReleaseSfx(null, null);
             this._level.viewport.shakeS(0.5, 0.3, 0.3);
@@ -1064,7 +1066,7 @@ class BoilerRoom extends en.Mob {
         };
         atk2.dynOnExecute = function(r: Float): Void {
             if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
-                this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+                this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
             }
             this.lockAiS(inf.lockAiAfter);
             var oneWayToDestroyCandidatesLength: Int = this.oneWayToDestroyCandidates.length;
@@ -1100,7 +1102,7 @@ class BoilerRoom extends en.Mob {
         };
         atk3.dynOnChargeStart = function(): Void {
             if (inf2.chargeAnim != null && inf2.chargeAnimSpd != null) {
-                this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
+                this.spr.anim.play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
             }
             atk3.playChargeSfx(null, null);
             announced2= false;
@@ -1129,7 +1131,7 @@ class BoilerRoom extends en.Mob {
                 var framesToSec: Float = (chargeF2 > 0.0 ? atk3.framesToSec(atk3.chargeF) : 0.0);
                 if (framesToSec <= Const.value0("MobAttackAnnounce")) {
                     announced2= true;
-                    this._level.fx.attackAnnounceFree(this.get_targetSprPosX(), this.get_targetSprPosY() - 10.0, null);
+                    this._level.fx.attackAnnounceFree(this.targetSprPosX, this.targetSprPosY - 10.0, null);
                 }
             }
             var propsStayDuration: Float = cast(inf2.props.stayDuration, Float);
@@ -1137,14 +1139,14 @@ class BoilerRoom extends en.Mob {
                 var charge: Float = inf2.charge;
                 var propsDelay: Float = cast(inf2.props.delay, Float);
                 if (charge * propsDelay < inf) {
-                    this.animPositionX = this.get_targetSprPosX();
-                    this.animPositionY = this.get_targetSprPosY();
+                    this.animPositionX = this.targetSprPosX;
+                    this.animPositionY = this.targetSprPosY;
                 }
             }
             var propsStayDuration2: Float = cast(inf2.props.stayDuration, Float);
             if (propsStayDuration2 < inf && !this.hasCCTarget) {
-                this.animPositionX = this.get_targetSprPosX();
-                this.animPositionY = this.get_targetSprPosY();
+                this.animPositionX = this.targetSprPosX;
+                this.animPositionY = this.targetSprPosY;
                 var cd: Float = inf2.charge - inf2.charge * cast(inf2.props.stayDuration, Float);
                 this.bodyHitPositionX = this.getFootX() + this.dir * (inf2.radius * 0.75) * 24.0;
                 var tweenie: Tween = this.tw.createS(this.animPositionX, this.bodyHitPositionX, TType.TElasticBoth, cd);
@@ -1154,17 +1156,17 @@ class BoilerRoom extends en.Mob {
                 this.hasCCTarget = true;
                 this._level.fx.boilerRoomAttackTail(this.animPositionX, this.animPositionY, this.bodyHitPositionX, this.bodyHitPositionY, 9109564);
                 if (inf2.chargeAnim != null && inf2.chargeAnimSpd != null) {
-                    this.spr.get_anim().play(inf2.execAnim, null, null).loop(null).setSpeed(cast(inf2.execAnimSpd, Float));
+                    this.spr.anim.play(inf2.execAnim, null, null).loop(null).setSpeed(cast(inf2.execAnimSpd, Float));
                 }
             }
         };
         atk3.dynOnChargeComplete = function(): Void {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
             this.hasCCTarget = false;
             atk3.playReleaseSfx(null, null);
             this._level.viewport.shakeS(0.5, 0.3, 0.3);
-            var currentCX: Int = Std.int(this.get_targetSprPosX() * 0.041666666666666664);
-            var currentCY: Int = Std.int(this.get_targetSprPosY() * 0.041666666666666664);
+            var currentCX: Int = Std.int(this.targetSprPosX * 0.041666666666666664);
+            var currentCY: Int = Std.int(this.targetSprPosY * 0.041666666666666664);
             var levelMap: LevelMap = this._level.map;
             var hasColl: Bool;
             if (!(levelMap.hasColl(currentCX, currentCY))) {
@@ -1174,7 +1176,7 @@ class BoilerRoom extends en.Mob {
                 hasColl = true;
             }
             if (hasColl) {
-                this._level.fx.wood(this.get_targetSprPosX(), this.get_targetSprPosY(), 100, null);
+                this._level.fx.wood(this.targetSprPosX, this.targetSprPosY, 100, null);
             }
             var _tween: Tween = this.tw.createMs(this.animPositionX, this.getFootX(), TType.TElasticBoth, 300.0);
             var tweenieX: Tween = _tween;
@@ -1831,7 +1833,7 @@ class BoilerRoom extends en.Mob {
                     } else {
                         tr1_var361_2 = false;
                     }
-                    if (tr1_var361_2 && o2.canBeHitBy(this) && o2.canBeDetected() && o2.get_pf() != null && this.checkSkillNearby("ccTop")) {
+                    if (tr1_var361_2 && o2.canBeHitBy(this) && o2.canBeDetected() && o2.pf != null && this.checkSkillNearby("ccTop")) {
                         var oldSkill: OldSkill = super.getOldSkill("ccTop");
                         oldSkill.prepare(null);
                         break;
@@ -2284,7 +2286,7 @@ class BoilerRoom extends en.Mob {
                     } else {
                         flag17 = false;
                     }
-                    if (flag17 && o2.canBeHitBy(this) && o2.canBeDetected() && o2.get_pf() != null && this.checkSkillNearby("ccBot")) {
+                    if (flag17 && o2.canBeHitBy(this) && o2.canBeDetected() && o2.pf != null && this.checkSkillNearby("ccBot")) {
                         var oldSkill2: OldSkill = super.getOldSkill("ccBot");
                         oldSkill2.prepare(null);
                         break;
@@ -2490,26 +2492,26 @@ class BoilerRoom extends en.Mob {
     public function updateEye(): Void {
         if (this.eye.visible) {
             if (this.affects[8].length > 0 && super.getHighestAffectDurationS(8) > 0.15) {
-                this.eye.set_visible(false);
+                this.eye.visible = false;
             } else {
                 if (!this.eye.visible) {
                     if (this.affects[8].length <= 0) {
-                        this.eye.set_visible(true);
+                        this.eye.visible = true;
                     }
                 }
             }
         } else {
             if (!this.eye.visible) {
                 if (this.affects[8].length <= 0) {
-                    this.eye.set_visible(true);
+                    this.eye.visible = true;
                 }
             }
         }
         var eye2: HSprite = this.eye;
-        var eyePosX: Float = this.get_eyePosX();
+        var eyePosX: Float = this.eyePosX;
         eye2.x = eyePosX;
         var eye3: HSprite = this.eye;
-        var eyePosY: Float = this.get_eyePosY();
+        var eyePosY: Float = this.eyePosY;
         eye3.y = eyePosY;
     }
 

@@ -207,7 +207,7 @@ class LevelDisp extends Process {
             this.tgSmoke.removeShader(this.smokeShader);
         }
         var tex: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        tex.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        tex.wrap = h3d.mat.Data.Wrap.Repeat;
         this.smokeShader = new Foggy(tex);
         (cast this.tgSmoke.addShader(this.smokeShader) : Foggy);
         if (dat.smokeShader != null) {
@@ -290,7 +290,7 @@ class LevelDisp extends Process {
             this.camFog.blendMode = h2d.BlendMode.Add;
             this.level.scroller.addChildAt(this.camFog, Const.DP_FOREGROUND_FX);
             var t: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-            t.set_wrap(h3d.mat.Data.Wrap.Repeat);
+            t.wrap = h3d.mat.Data.Wrap.Repeat;
             var s: CamFog = new CamFog(t);
             this.camFogShader = s;
             var sColor__: h3d.Vector = s.topColor;
@@ -907,7 +907,7 @@ class LevelDisp extends Process {
 
     public function initCloudShader(): Void {
         var tfog: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        tfog.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        tfog.wrap = h3d.mat.Data.Wrap.Repeat;
         this.cloudShader = new Foggy(tfog);
     }
 
@@ -1250,7 +1250,7 @@ class LevelDisp extends Process {
                     yMin = bounds.yMin;
                     flag = levelViewport.isRectOnScreen(xMin, yMin, (bounds.xMax - bounds.xMin), (bounds.yMax - bounds.yMin));
                 }
-                decoSprite.set_visible(flag);
+                decoSprite.visible = flag;
             }
         }
     }

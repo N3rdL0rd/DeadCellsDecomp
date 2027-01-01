@@ -50,15 +50,15 @@ class Confirmation extends Process {
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 10, cast 20);
         this.fb.box.addLogoDC();
         this.root.addChildAt(this.fb, 1);
-        this.fb.set_isVertical(true);
-        this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.fb.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        this.fb.isVertical = true;
+        this.fb.horizontalAlign = h2d.Flow.FlowAlign.Middle;
+        this.fb.verticalAlign = h2d.Flow.FlowAlign.Middle;
         this.text = Assets.makeText(str, null, true, this.fb);
-        this.text.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.text.textAlign = h2d.Text.Align.MultilineCenter;
         this.fControl = new h2d.Flow(null);
         this.clYes = new ControlLabel([14], validateStr == null ? Lang.t._("Oui") : validateStr, null, null, null, null);
-        this.clYes.set_enableInteractive(true);
-        this.clYes.interactive.set_cursor(hxd.Cursor.Button);
+        this.clYes.enableInteractive = true;
+        this.clYes.interactive.cursor = hxd.Cursor.Button;
         this.clYes.interactive.onClick = function(e: hxd.Event) {
             if (!this.closing) {
                 Audio.ME.playUIEvent(this.validSfx, null);
@@ -70,8 +70,8 @@ class Confirmation extends Process {
         if (onCancel != null) {
             this.clNo = new ControlLabel([16], cancelStr == null ? Lang.t._("Non") : cancelStr, null, null, null, null);
             this.fControl.addChild(this.clNo);
-            this.clNo.set_enableInteractive(true);
-            this.clNo.interactive.set_cursor(hxd.Cursor.Button);
+            this.clNo.enableInteractive = true;
+            this.clNo.interactive.cursor = hxd.Cursor.Button;
             this.clNo.interactive.onClick = (e) -> {
                 if (!this.closing) {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
@@ -89,50 +89,50 @@ class Confirmation extends Process {
         };
         this.fControl.onAfterReflow = function() {
             var arg0FControl: h2d.Flow = this.fControl;
-            var x: Float = this.fb.get_outerWidth() - this.fControl.get_outerWidth() >> 1;
+            var x: Float = this.fb.outerWidth - this.fControl.outerWidth >> 1;
             var fbBox: UIBox = this.fb.box;
-            var n2: Int = fbBox.hei + Std.int(fbBox.padV * fbBox.get_pixelScale()) * 2 - this.fControl.get_outerHeight();
-            var hSprite: Int = Std.int(this.get_pixelScale() * 4.0);
+            var n2: Int = fbBox.hei + Std.int(fbBox.padV * fbBox.pixelScale) * 2 - this.fControl.outerHeight;
+            var hSprite: Int = Std.int(this.pixelScale * 4.0);
             var varY: Float = n2 - hSprite;
             arg0FControl.x = x;
             arg0FControl.y = varY;
         };
         this.fb.addChild(this.fControl);
-        this.fb.getProperties(this.fControl).set_isAbsolute(true);
+        this.fb.getProperties(this.fControl).isAbsolute = true;
         this.onResize();
         var fb2: FlowBox = this.fb;
         var y2: Float = fb2.y;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         fb2.y = y2 + customStageHeight;
-        this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
+        this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), 200.0);
     }
 
     public override function onResize(): Void {
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         blackBG2.scaleX = customStageWidth;
         var blackBG3: HSprite = this.blackBG;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         blackBG3.scaleY = customStageHeight;
         this.text.onResize();
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        fb2.set_minWidth(fb3.set_maxWidth(Std.int(customStageWidth2 * 0.5)));
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        fb2.minWidth = fb3.maxWidth = Std.int(customStageWidth2 * 0.5);
         var fb4: FlowBox = this.fb;
         var fb5: FlowBox = this.fb;
-        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        fb4.set_minHeight(fb5.set_maxHeight(Std.int(customStageHeight2 * 0.4)));
+        var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        fb4.minHeight = fb5.maxHeight = Std.int(customStageHeight2 * 0.4);
         this.fb.reflow();
         var fb6: FlowBox = this.fb;
-        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var x: Float = customStageWidth3 - this.fb.get_outerWidth() >> 1;
-        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var n: Int = customStageHeight3 - this.fb.get_outerHeight();
+        var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var x: Float = customStageWidth3 - this.fb.outerWidth >> 1;
+        var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var n: Int = customStageHeight3 - this.fb.outerHeight;
         fb6.x = x;
         fb6.y = n >> 1;
-        this.fControl.set_horizontalSpacing(Std.int(this.get_pixelScale() * 20.0));
+        this.fControl.horizontalSpacing = Std.int(this.pixelScale * 20.0);
         this.fControl.reflow();
     }
 
@@ -145,7 +145,7 @@ class Confirmation extends Process {
         }
         this.controller = null;
         this.tw.createMs(this.blackBG.alpha, 0.0, 200.0);
-        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
+        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), 200.0);
         this.cd.setS("destroy", 0.2, true, this.destroy);
     }
 
@@ -183,19 +183,19 @@ class Confirmation extends Process {
             var isPressed2: Bool;
             if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                 var parent2: tool.Controller = controller3.parent;
-                if (!parent2.padIsPressed(parent2.get_bindings().padA[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padB[__clAction1]) && !parent2.padIsPressed(parent2.get_bindings().padC[__clAction1])) {
-                    var primary: Int = parent2.get_bindings().primary[__clAction1];
+                if (!parent2.padIsPressed(parent2.bindings.padA[__clAction1]) && !parent2.padIsPressed(parent2.bindings.padB[__clAction1]) && !parent2.padIsPressed(parent2.bindings.padC[__clAction1])) {
+                    var primary: Int = parent2.bindings.primary[__clAction1];
                     var isPressed5: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isPressed(primary));
                     var isPressed: Bool;
                     if (!isPressed5) {
-                        var secondary: Int = parent2.get_bindings().secondary[__clAction1];
+                        var secondary: Int = parent2.bindings.secondary[__clAction1];
                         isPressed = parent2.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                     } else {
                         isPressed = true;
                     }
                     if (!isPressed) {
-                        var third: Int = parent2.get_bindings().third[__clAction1];
+                        var third: Int = parent2.bindings.third[__clAction1];
                         isPressed2 = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third));
                     } else {
                         isPressed2 = true;
@@ -217,19 +217,19 @@ class Confirmation extends Process {
                     var __clAction2: Int = 16;
                     if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                         var parent3: tool.Controller = controller2.parent;
-                        if (!parent3.padIsPressed(parent3.get_bindings().padA[__clAction2]) && !parent3.padIsPressed(parent3.get_bindings().padB[__clAction2]) && !parent3.padIsPressed(parent3.get_bindings().padC[__clAction2])) {
-                            var primary2: Int = parent3.get_bindings().primary[__clAction2];
+                        if (!parent3.padIsPressed(parent3.bindings.padA[__clAction2]) && !parent3.padIsPressed(parent3.bindings.padB[__clAction2]) && !parent3.padIsPressed(parent3.bindings.padC[__clAction2])) {
+                            var primary2: Int = parent3.bindings.primary[__clAction2];
                             var isPressed6: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isPressed(primary2));
                             var isPressed3: Bool;
                             if (!isPressed6) {
-                                var secondary2: Int = parent3.get_bindings().secondary[__clAction2];
+                                var secondary2: Int = parent3.bindings.secondary[__clAction2];
                                 isPressed3 = parent3.mode & tool.Controller.ENABLE_KEY == 0
                                     || secondary2 < 0 ? false : hxd.Key.isPressed(secondary2);
                             } else {
                                 isPressed3 = true;
                             }
                             if (!isPressed3) {
-                                var third2: Int = parent3.get_bindings().third[__clAction2];
+                                var third2: Int = parent3.bindings.third[__clAction2];
                                 isPressed4 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isPressed(third2));
                             } else {
                                 isPressed4 = true;

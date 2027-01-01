@@ -11,6 +11,7 @@ class Infection3 extends LoreManager {
         super(l, r);
     }
 
+    public var pt(get, never): tool.CPoint;
     public function get_pt(): tool.CPoint {
         if (this._pt == null) {
             var markerPoint: tool.CPoint = super.getMarkerPoint("massGrave");
@@ -32,7 +33,7 @@ class Infection3 extends LoreManager {
             flag = false;
         }
         if (!flag) {
-            var fx: Fx = this.get_fx();
+            var fx: Fx = this.fx;
             fx.flies(((this._pt == null ? this._pt = super.getMarkerPoint("massGrave") : this._pt).cx + 0.5) * 24.0, ((this._pt == null ? this._pt = super.getMarkerPoint("massGrave") : this._pt).cy + 1) * 24 - 72.0, cast 72, 60.0);
         }
     }

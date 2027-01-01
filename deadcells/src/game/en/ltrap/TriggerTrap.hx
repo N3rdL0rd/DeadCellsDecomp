@@ -178,11 +178,11 @@ class TriggerTrap extends en.LevelTrap {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.ball != null) {
-            this.ball.set_visible(!this.isOutOfGame && this.visible);
+            this.ball.visible = !this.isOutOfGame && this.visible;
         }
         if (this.chains != null) {
             for (s in this.chains) {
-                s.set_visible(!this.isOutOfGame && this.visible);
+                s.visible = !this.isOutOfGame && this.visible;
             }
         }
     }

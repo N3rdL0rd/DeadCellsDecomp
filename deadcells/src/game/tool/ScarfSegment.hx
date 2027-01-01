@@ -364,7 +364,7 @@ class ScarfSegment {
                 if (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero)) {
                     endX = (cast this.owner : en.Hero).getTrackerPositionX(this.scarf.customAttach) + this.owner.dir * this.infos.attachOffX;
                 } else {
-                    endX = this.owner.get_headX() - this.owner.dir * 3 * (this.isFront ? 0 : 1) + this.owner.dir * this.infos.attachOffX;
+                    endX = this.owner.headX - this.owner.dir * 3 * (this.isFront ? 0 : 1) + this.owner.dir * this.infos.attachOffX;
                 }
             } else {
                 endX = this.parent.endX;
@@ -374,7 +374,7 @@ class ScarfSegment {
                 if (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero)) {
                     endY = (cast this.owner : en.Hero).getTrackerPositionY(this.scarf.customAttach) + this.infos.attachOffY;
                 } else {
-                    endY = this.owner.get_headY() + 1.0 + this.infos.attachOffY;
+                    endY = this.owner.headY + 1.0 + this.infos.attachOffY;
                 }
             } else {
                 endY = this.parent.endY;
@@ -387,7 +387,7 @@ class ScarfSegment {
                 if (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero)) {
                     endY7 = (cast this.owner : en.Hero).getTrackerPositionY(this.scarf.customAttach) + this.infos.attachOffY;
                 } else {
-                    endY7 = this.owner.get_headY() + 1.0 + this.infos.attachOffY;
+                    endY7 = this.owner.headY + 1.0 + this.infos.attachOffY;
                 }
             } else {
                 endY7 = this.parent.endY;
@@ -398,7 +398,7 @@ class ScarfSegment {
                 if (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero)) {
                     endX5 = (cast this.owner : en.Hero).getTrackerPositionX(this.scarf.customAttach) + this.owner.dir * this.infos.attachOffX;
                 } else {
-                    endX5 = this.owner.get_headX() - this.owner.dir * 3 * (this.isFront ? 0 : 1) + this.owner.dir * this.infos.attachOffX;
+                    endX5 = this.owner.headX - this.owner.dir * 3 * (this.isFront ? 0 : 1) + this.owner.dir * this.infos.attachOffX;
                 }
             } else {
                 endX5 = this.parent.endX;
@@ -417,7 +417,7 @@ class ScarfSegment {
                     if (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero)) {
                         endX6 = (cast this.owner : en.Hero).getTrackerPositionX(this.scarf.customAttach) + this.owner.dir * this.infos.attachOffX;
                     } else {
-                        endX6 = this.owner.get_headX() - this.owner.dir * 3 * (this.isFront ? 0 : 1) + this.owner.dir * this.infos.attachOffX;
+                        endX6 = this.owner.headX - this.owner.dir * 3 * (this.isFront ? 0 : 1) + this.owner.dir * this.infos.attachOffX;
                     }
                 } else {
                     endX6 = this.parent.endX;
@@ -428,7 +428,7 @@ class ScarfSegment {
                     if (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero)) {
                         endY8 = (cast this.owner : en.Hero).getTrackerPositionY(this.scarf.customAttach) + this.infos.attachOffY;
                     } else {
-                        endY8 = this.owner.get_headY() + 1.0 + this.infos.attachOffY;
+                        endY8 = this.owner.headY + 1.0 + this.infos.attachOffY;
                     }
                 } else {
                     endY8 = this.parent.endY;
@@ -442,7 +442,7 @@ class ScarfSegment {
                 if (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero)) {
                     endX7 = (cast this.owner : en.Hero).getTrackerPositionX(this.scarf.customAttach) + this.owner.dir * this.infos.attachOffX;
                 } else {
-                    endX7 = this.owner.get_headX() - this.owner.dir * 3 * (this.isFront ? 0 : 1) + this.owner.dir * this.infos.attachOffX;
+                    endX7 = this.owner.headX - this.owner.dir * 3 * (this.isFront ? 0 : 1) + this.owner.dir * this.infos.attachOffX;
                 }
             } else {
                 endX7 = this.parent.endX;
@@ -453,7 +453,7 @@ class ScarfSegment {
                 if (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero)) {
                     endY9 = (cast this.owner : en.Hero).getTrackerPositionY(this.scarf.customAttach) + this.infos.attachOffY;
                 } else {
-                    endY9 = this.owner.get_headY() + 1.0 + this.infos.attachOffY;
+                    endY9 = this.owner.headY + 1.0 + this.infos.attachOffY;
                 }
             } else {
                 endY9 = this.parent.endY;
@@ -465,7 +465,7 @@ class ScarfSegment {
                 if (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero)) {
                     endY10 = (cast this.owner : en.Hero).getTrackerPositionY(this.scarf.customAttach) + this.infos.attachOffY;
                 } else {
-                    endY10 = this.owner.get_headY() + 1.0 + this.infos.attachOffY;
+                    endY10 = this.owner.headY + 1.0 + this.infos.attachOffY;
                 }
             } else {
                 endY10 = this.parent.endY;
@@ -476,7 +476,7 @@ class ScarfSegment {
                 if (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero)) {
                     endX8 = (cast this.owner : en.Hero).getTrackerPositionX(this.scarf.customAttach) + this.owner.dir * this.infos.attachOffX;
                 } else {
-                    endX8 = this.owner.get_headX() - this.owner.dir * 3 * (this.isFront ? 0 : 1) + this.owner.dir * this.infos.attachOffX;
+                    endX8 = this.owner.headX - this.owner.dir * 3 * (this.isFront ? 0 : 1) + this.owner.dir * this.infos.attachOffX;
                 }
             } else {
                 endX8 = this.parent.endX;
@@ -529,7 +529,7 @@ class ScarfSegment {
                                     endX9 = trackerPositionX + ownerDir3 * seg.infos.attachOffX;
                                 } else {
                                     var segOwner4: Entity = seg.owner;
-                                    var headX: Float = seg.owner.get_headX();
+                                    var headX: Float = seg.owner.headX;
                                     var segOwner5: Entity = seg.owner;
                                     var value12: Float = headX - (seg.owner.dir : Int) * 3 * (seg.isFront ? 0 : 1);
                                     var segOwner6: Entity = seg.owner;
@@ -553,7 +553,7 @@ class ScarfSegment {
                                     endY11 = trackerPositionY + seg.infos.attachOffY;
                                 } else {
                                     var segOwner9: Entity = seg.owner;
-                                    var belowOwnerHeadY: Float = seg.owner.get_headY() + 1.0;
+                                    var belowOwnerHeadY: Float = seg.owner.headY + 1.0;
                                     var segInfos4: Data.Skin_scarfs = seg.infos;
                                     endY11 = belowOwnerHeadY + seg.infos.attachOffY;
                                 }
@@ -569,7 +569,7 @@ class ScarfSegment {
                         if (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero)) {
                             endX10 = (cast this.owner : en.Hero).getTrackerPositionX(this.scarf.customAttach) + this.owner.dir * this.infos.attachOffX;
                         } else {
-                            endX10 = this.owner.get_headX() - this.owner.dir * 3 * (this.isFront ? 0 : 1) + this.owner.dir * this.infos.attachOffX;
+                            endX10 = this.owner.headX - this.owner.dir * 3 * (this.isFront ? 0 : 1) + this.owner.dir * this.infos.attachOffX;
                         }
                     } else {
                         endX10 = this.parent.endX;
@@ -580,7 +580,7 @@ class ScarfSegment {
                         if (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero)) {
                             endY12 = (cast this.owner : en.Hero).getTrackerPositionY(this.scarf.customAttach) + this.infos.attachOffY;
                         } else {
-                            endY12 = this.owner.get_headY() + 1.0 + this.infos.attachOffY;
+                            endY12 = this.owner.headY + 1.0 + this.infos.attachOffY;
                         }
                     } else {
                         endY12 = this.parent.endY;
@@ -633,7 +633,7 @@ class ScarfSegment {
                     if (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero)) {
                         endY13 = (cast this.owner : en.Hero).getTrackerPositionY(this.scarf.customAttach) + this.infos.attachOffY;
                     } else {
-                        endY13 = this.owner.get_headY() + 1.0 + this.infos.attachOffY;
+                        endY13 = this.owner.headY + 1.0 + this.infos.attachOffY;
                     }
                 } else {
                     endY13 = this.parent.endY;
@@ -648,7 +648,7 @@ class ScarfSegment {
                     if (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero)) {
                         endY14 = (cast this.owner : en.Hero).getTrackerPositionY(this.scarf.customAttach) + this.infos.attachOffY;
                     } else {
-                        endY14 = this.owner.get_headY() + 1.0 + this.infos.attachOffY;
+                        endY14 = this.owner.headY + 1.0 + this.infos.attachOffY;
                     }
                 } else {
                     endY14 = this.parent.endY;
@@ -661,6 +661,6 @@ class ScarfSegment {
 
     public function instantTurnScarfDirection(): Void {
         this.dx = -this.dx;
-        this.endX = this.endX + 2.0 * ((this.parent == null ? (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero) ? (cast this.owner : en.Hero).getTrackerPositionX(this.scarf.customAttach) + this.owner.dir * this.infos.attachOffX : this.owner.get_headX() - this.owner.dir * 3 * (this.isFront ? 0 : 1) + this.owner.dir * this.infos.attachOffX) : this.parent.endX) - this.endX);
+        this.endX = this.endX + 2.0 * ((this.parent == null ? (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero) ? (cast this.owner : en.Hero).getTrackerPositionX(this.scarf.customAttach) + this.owner.dir * this.infos.attachOffX : this.owner.headX - this.owner.dir * 3 * (this.isFront ? 0 : 1) + this.owner.dir * this.infos.attachOffX) : this.parent.endX) - this.endX);
     }
 }

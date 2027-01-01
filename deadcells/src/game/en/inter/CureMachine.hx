@@ -121,8 +121,8 @@ class CureMachine extends en.Interactive {
         @:bypassAccessor hole.y = value4 + 295.0 - this.hei;
         this._level.scroller.addChildAt(this.hole, Const.DP_ROOM_MAIN_BACK);
         this._level.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_collector_machine_loop1, this, null, null, null).holdWhile(this.isAlive, true, (null : Null<(hxd.snd.Channel) -> Void>));
-        this._level.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_collector_machine_loop2, this, null, null, null).holdWhile(this.isAlive, true, function(chan:hxd.snd.Channel): Void { chan.set_volume(chan.volume + ((this.state == en.inter.CMState.ShakeSteam || this.state == en.inter.CMState.EmptyBigTank || this.state == en.inter.CMState.EmptyLittleTank ? 1 : 0) - chan.volume) * 0.1); });
-        this._level.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_collector_machine_loop3, this, null, null, null).holdWhile(this.isAlive, true, function(chan:hxd.snd.Channel): Void { chan.set_volume(chan.volume + ((this.state == en.inter.CMState.ShakeSteam || this.state == en.inter.CMState.EmptyBigTank || this.state == en.inter.CMState.Wait1 ? 1 : 0) - chan.volume) * 0.1); });
+        this._level.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_collector_machine_loop2, this, null, null, null).holdWhile(this.isAlive, true, function(chan:hxd.snd.Channel): Void { chan.volume = chan.volume + ((this.state == en.inter.CMState.ShakeSteam || this.state == en.inter.CMState.EmptyBigTank || this.state == en.inter.CMState.EmptyLittleTank ? 1 : 0) - chan.volume) * 0.1; });
+        this._level.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_collector_machine_loop3, this, null, null, null).holdWhile(this.isAlive, true, function(chan:hxd.snd.Channel): Void { chan.volume = chan.volume + ((this.state == en.inter.CMState.ShakeSteam || this.state == en.inter.CMState.EmptyBigTank || this.state == en.inter.CMState.Wait1 ? 1 : 0) - chan.volume) * 0.1; });
         var userStory: tool.StoryManager = this._level.game.user.story;
         var counter: Null<Int>;
         if (userStory.counters.exists("collectorMet")) {
@@ -138,11 +138,11 @@ class CureMachine extends en.Interactive {
     public function onSkip(): Void {
         this.cellsContainer.removeChildren();
         this.cells = ([] : Array<FloatingCell>);
-        this.potion.set_visible(false);
+        this.potion.visible = false;
         this.state = en.inter.CMState.WaitFinal;
-        this.smallTankFill.set_visible(false);
-        this.frontSmallBlue.set_visible(false);
-        this.frontBlue.set_visible(false);
+        this.smallTankFill.visible = false;
+        this.frontSmallBlue.visible = false;
+        this.frontBlue.visible = false;
         this.hole.setFrame(0);
     }
 

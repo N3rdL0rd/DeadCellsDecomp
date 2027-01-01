@@ -36,20 +36,20 @@ class Shield extends en.Mob {
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 3, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 3, null, function(): Bool {
         if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("land", 2, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 2, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, null, function(): Bool {
         var flag: Bool = this.isOnGround();
         var tooFar: Bool = flag && (this.dx < 0.0 ? -this.dx : this.dx) >= 0.03;
         if (tooFar && !this.isUnconscious() && !this.moveBlocked()) {
@@ -57,9 +57,9 @@ class Shield extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransitions(["land"], ["idle", "walk"], "rise");
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransitions(["land"], ["idle", "walk"], "rise");
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 
     public override function initSkills(): Void {
@@ -102,7 +102,7 @@ class Shield extends en.Mob {
         return false;
     };
         atk.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play("atk", null, null);
+            this.spr.anim.play("atk", null, null);
         };
         atk.dynOnChargeComplete = () -> {
         var flag: Bool;
@@ -120,7 +120,7 @@ class Shield extends en.Mob {
             return;
         }
         this.cd.setF("dashing", 0.5 * this.cd.baseFps, false);
-        this.get_mvWalk().hJump(this.dir * cast(inf.props.distance, Float), 0.0, 3.0, false);
+        this.mvWalk.hJump(this.dir * cast(inf.props.distance, Float), 0.0, 3.0, false);
         this.lockAiS(this.cd.getF("dashing") / this.cd.baseFps + cast(inf.props.duration, Float));
         atk.playReleaseSfx(null, null);
         return;
@@ -256,7 +256,7 @@ class Shield extends en.Mob {
             super.behaviour_platformPatrol();
         } else {
             if (super.lookAtDelayed(this.aTarget)) {
-                if (super.get_pf() != this.aTarget.get_pf()) {
+                if (super.get_pf() != this.aTarget.pf) {
                     var dx: Float = this.cx - this.aTarget.cx;
                     if ((dx < 0.0 ? -dx : dx) <= 1.0) {
                         this.move.stop();

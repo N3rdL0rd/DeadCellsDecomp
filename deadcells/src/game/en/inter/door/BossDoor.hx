@@ -23,6 +23,7 @@ class BossDoor extends en.inter.Door {
         this.autoClose = false;
     }
 
+    public var isADlcPLevel(get, never): Bool;
     public function get_isADlcPLevel(): Bool {
         return this._level.map.infos.dlcId == Data.DlcKind.Purple;
     }
@@ -40,12 +41,12 @@ class BossDoor extends en.inter.Door {
         }
         this._level.game.hero.resetTpItems();
         this.locked = true;
-        if (this.get_isADlcPLevel()) {
+        if (this.isADlcPLevel) {
             this.bgFx = new HSprite(super.getLevelAtlas("prisonBossDoorSideFx"), "prisonBossDoorSideFx");
             var bgFx: HSprite = this.bgFx;
             bgFx.x = this.getFootX();
             bgFx.y = this.getFootY();
-            var loop: AnimManager = this.bgFx.get_anim().play("prisonBossDoorSideFx", null, null).loop(null);
+            var loop: AnimManager = this.bgFx.anim.play("prisonBossDoorSideFx", null, null).loop(null);
             if (!loop.destroyed && loop.stack.length > 0) {
                 loop.stack[loop.stack.length - 1].speed = 0.2;
             }

@@ -23,15 +23,15 @@ class GlitchedKnight extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/knight.atlas"), "npcKnightIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("npcKnightFlipIdleTalk", 3, 0.4, function(): Bool {
+        this.spr.anim.registerStateAnim("npcKnightFlipIdleTalk", 3, 0.4, function(): Bool {
         if (this.cd.has("talking")) {
             return this.headFlip;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("npcKnightIdleTalk", 2, 0.4, () -> this.cd.has("talking"));
-        this.spr.get_anim().registerStateAnim("npcKnightFlipIdle", 1, 0.2, () -> this.headFlip);
-        this.spr.get_anim().registerStateAnim("npcKnightIdle", 0, 0.2, null);
+        this.spr.anim.registerStateAnim("npcKnightIdleTalk", 2, 0.4, () -> this.cd.has("talking"));
+        this.spr.anim.registerStateAnim("npcKnightFlipIdle", 1, 0.2, () -> this.headFlip);
+        this.spr.anim.registerStateAnim("npcKnightIdle", 0, 0.2, null);
         super.setGlitch(true);
     }
 
@@ -85,7 +85,7 @@ class GlitchedKnight extends en.inter.Npc {
         }
         var onComplete: (Void -> Void) = function() {
         var user: User;
-        this.h.spr.get_anim().stopWithStateAnims();
+        this.h.spr.anim.stopWithStateAnims();
         if (this.progress < 1) {
             user = this.getUser();
             user.story.incNpcProgress(this.npcId);
@@ -104,14 +104,14 @@ class GlitchedKnight extends en.inter.Npc {
                 100;
                 this.h.lookAt(this);
                 300;
-                this.h.spr.get_anim().play("what", null, null).stopOnLastFrame();
+                this.h.spr.anim.play("what", null, null).stopOnLastFrame();
                 600;
                 this.say(Lang.t._("Vous ne seriez pas le prisonnier décapité, vous ?"), null, null, null);
                 end;
                 this.closeSay();
                 this.say("...", null, null, null);
                 end;
-                this.h.spr.get_anim().play("remain", null, null).loop(null);
+                this.h.spr.anim.play("remain", null, null).loop(null);
                 this.say(Lang.t._("Vous avez perdu votre langue ?"), null, null, null);
                 end;
                 this.say(Lang.t._("Oh. Oui, pardon. Vous N'AVEZ PLUS de langue."), 12589080, null, null);
@@ -121,19 +121,19 @@ class GlitchedKnight extends en.inter.Npc {
                 this.say(Lang.t._("Cela doit être étrange de revenir d'entre les morts."), null, null, null);
                 end;
                 this.closeAllSays();
-                this.h.spr.get_anim().play("travolta", null, null).stopOnLastFrame();
+                this.h.spr.anim.play("travolta", null, null).stopOnLastFrame();
                 this.say(Lang.t._("Vous avez sûrement remarqué non ?"), null, null, null);
                 end;
                 this.closeAllSays();
                 this.say(Lang.t._("Vous ne pouvez plus mourir."), 12589080, null, null);
                 end;
-                this.h.spr.get_anim().play("remain", null, null).loop(null);
+                this.h.spr.anim.play("remain", null, null).loop(null);
                 this.say(Lang.t._("J'ignore pourquoi..."), null, null, null);
                 end;
                 this.say(Lang.t._("Mais vous n'êtes pas le premier dans ce cas là, si c'est votre question..."), null, null, null);
                 end;
                 this.closeAllSays();
-                this.h.spr.get_anim().play("what", null, null).onEnd(() -> gc.cm.signal("anim"));
+                this.h.spr.anim.play("what", null, null).onEnd(() -> gc.cm.signal("anim"));
                 end("anim");
                 onComplete();
                 gc.destroyed = true;

@@ -34,8 +34,8 @@ class EliteSideKick extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/zombie.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.zombie0_n));
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
@@ -46,7 +46,7 @@ class EliteSideKick extends en.Mob {
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
@@ -56,22 +56,22 @@ class EliteSideKick extends en.Mob {
         }
         return false;
     });
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         anim.registerStateAnim("walk", 1, this.infos.props.moveSpeedMul, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.sprScaleX = this.sprScaleY = 0.7 + Math.random() * 0.10000000000000009;
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.5);
+        this.spr.anim.setStateAnimSpeed("walk", 2.5);
     }
 
     public override function reveal(): Void {
         super.reveal();
-        var play: AnimManager = this.spr.get_anim().play("rise", null, null);
+        var play: AnimManager = this.spr.anim.play("rise", null, null);
         var speed: Float = 0.6 + Math.random() * 0.09999999999999998;
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = speed;
@@ -86,12 +86,12 @@ class EliteSideKick extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, false, null);
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoadA", null, null).loop(null);
+        this.spr.anim.play("atkLoadA", null, null).loop(null);
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play("atkA", null, null);
+        this.spr.anim.play("atkA", null, null);
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -117,7 +117,7 @@ class EliteSideKick extends en.Mob {
             return;
         }
         if (this.parent != null) {
-            if (this.parent.get_pf() != super.get_pf()) {
+            if (this.parent.pf != super.get_pf()) {
                 this.lostParentCpt++;
                 if (this.lostParentCpt >= 30) {
                     super.kill();

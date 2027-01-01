@@ -9,6 +9,7 @@ class HealBlackBoard extends tool.mainSkills.blackboards.MainSkillBlackBoard {
         this.healings = super.get_game().data.healings;
     }
 
+    public var maxHealings(get, never): Int;
     public function get_maxHealings(): Int {
         var data: tool.GameData = super.get_game().data;
         if (data.cgData != null && super.get_game().data.cgData.numMaxPotions >= 0) {

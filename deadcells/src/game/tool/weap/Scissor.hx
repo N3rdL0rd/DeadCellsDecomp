@@ -163,13 +163,13 @@ class Scissor extends tool.Weapon {
 
     public function setRandomFrame(): Void {
         {
-        var anim: AnimManager = this.owner.spr.get_anim();
+        var anim: AnimManager = this.owner.spr.anim;
         anim.play("scissorsAtkC", null, null).loop(null);
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].playDuration = 1.0;
         }
         }
-        this.owner.spr.get_anim().suspendForF(60.0 * (cast(this.itemInf.props.duration, Float) * 1.2));
+        this.owner.spr.anim.suspendForF(60.0 * (cast(this.itemInf.props.duration, Float) * 1.2));
         {
         var ownerSpr: HSprite = this.owner.spr;
         var rtVisualChooser17:Int->Int = null;

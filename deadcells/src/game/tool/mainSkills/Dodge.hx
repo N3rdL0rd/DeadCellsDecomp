@@ -57,19 +57,19 @@ class Dodge extends tool.HeroMainSkill {
             var rtInputAction559: Int = 1;
             if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
                 var parent2: tool.Controller = heroController.parent;
-                if (!parent2.padIsDown(parent2.get_bindings().padA[rtInputAction559]) && !parent2.padIsDown(parent2.get_bindings().padB[rtInputAction559]) && !parent2.padIsDown(parent2.get_bindings().padC[rtInputAction559])) {
-                    var primary: Int = parent2.get_bindings().primary[rtInputAction559];
+                if (!parent2.padIsDown(parent2.bindings.padA[rtInputAction559]) && !parent2.padIsDown(parent2.bindings.padB[rtInputAction559]) && !parent2.padIsDown(parent2.bindings.padC[rtInputAction559])) {
+                    var primary: Int = parent2.bindings.primary[rtInputAction559];
                     var isDown2: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary));
                     var isDown3: Bool;
                     if (!isDown2) {
-                        var secondary: Int = parent2.get_bindings().secondary[rtInputAction559];
+                        var secondary: Int = parent2.bindings.secondary[rtInputAction559];
                         isDown3 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary < 0 ? false : hxd.Key.isDown(secondary);
                     } else {
                         isDown3 = true;
                     }
                     if (!isDown3) {
-                        var third: Int = parent2.get_bindings().third[rtInputAction559];
+                        var third: Int = parent2.bindings.third[rtInputAction559];
                         isDown = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isDown(third));
                     } else {
                         isDown = true;
@@ -85,19 +85,19 @@ class Dodge extends tool.HeroMainSkill {
             var rtInputAction2349: Int = 1;
             if (!heroController2.manualLock && !heroController2.parent.isLocked && (heroController2.parent.exclusiveId == null || heroController2.parent.exclusiveId == heroController2.id) && !(Sys.time() < heroController2.parent.suspendTimer)) {
                 var parent3: tool.Controller = heroController2.parent;
-                if (!parent3.padIsPressed(parent3.get_bindings().padA[rtInputAction2349]) && !parent3.padIsPressed(parent3.get_bindings().padB[rtInputAction2349]) && !parent3.padIsPressed(parent3.get_bindings().padC[rtInputAction2349])) {
-                    var primary2: Int = parent3.get_bindings().primary[rtInputAction2349];
+                if (!parent3.padIsPressed(parent3.bindings.padA[rtInputAction2349]) && !parent3.padIsPressed(parent3.bindings.padB[rtInputAction2349]) && !parent3.padIsPressed(parent3.bindings.padC[rtInputAction2349])) {
+                    var primary2: Int = parent3.bindings.primary[rtInputAction2349];
                     var isPressed: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isPressed(primary2));
                     var isPressed2: Bool;
                     if (!isPressed) {
-                        var secondary2: Int = parent3.get_bindings().secondary[rtInputAction2349];
+                        var secondary2: Int = parent3.bindings.secondary[rtInputAction2349];
                         isPressed2 = parent3.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary2 < 0 ? false : hxd.Key.isPressed(secondary2);
                     } else {
                         isPressed2 = true;
                     }
                     if (!isPressed2) {
-                        var third2: Int = parent3.get_bindings().third[rtInputAction2349];
+                        var third2: Int = parent3.bindings.third[rtInputAction2349];
                         isDown = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isPressed(third2));
                     } else {
                         isDown = true;
@@ -361,7 +361,7 @@ class Dodge extends tool.HeroMainSkill {
         }
         this.cd.unset("anticipateDodge");
         this.hero.removeAllAffects(3);
-        this.hero.spr.get_anim().stopWithStateAnims();
+        this.hero.spr.anim.stopWithStateAnims();
     }
 
     public function perfectDodge(a: tool.atk.AttackData): Void {

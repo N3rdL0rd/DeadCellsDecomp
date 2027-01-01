@@ -50,7 +50,7 @@ class KunaiMaster extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/kunai.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.kunai0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -91,9 +91,9 @@ class KunaiMaster extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.25);
-        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.has("crouching"));
-        this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.25);
+        this.spr.anim.registerStateAnim("stun", 9, null, () -> this.cd.has("crouching"));
+        this.spr.anim.registerStateAnim("land", 8, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
@@ -131,26 +131,26 @@ class KunaiMaster extends en.Mob {
         }
         return false;
     });
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         anim.registerStateAnim("walk", 1, this.infos.props.walkAnimSpeed, this.isWalking);
-        anim = this.spr.get_anim();
+        anim = this.spr.anim;
         anim.registerStateAnim("idle", 0, null, null);
-        anim = this.spr.get_anim();
+        anim = this.spr.anim;
         anim.registerTransition("atk", "*", "atkIdle", null, null, null);
-        anim = this.spr.get_anim();
+        anim = this.spr.anim;
         anim.registerTransition("atkUp", "*", "atkUpIdle", null, null, null);
-        anim = this.spr.get_anim();
+        anim = this.spr.anim;
         anim.registerTransition("atkDown", "*", "atkDownIdle", null, null, null);
-        anim = this.spr.get_anim();
+        anim = this.spr.anim;
         anim.registerTransition("*", "atkLoad", "idleAtkLoad", null, null, null);
-        this.spr.get_anim().registerTransitions(["land"], ["idle"], "rise");
-        this.spr.get_anim().registerTransitions(["stun"], ["idle", "walk"], "rise", 1.75);
+        this.spr.anim.registerTransitions(["land"], ["idle"], "rise");
+        this.spr.anim.registerTransitions(["stun"], ["idle", "walk"], "rise", 1.75);
         this.sprScaleX = this.sprScaleY = 0.66;
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function initSkills(): Void {
@@ -195,8 +195,8 @@ class KunaiMaster extends en.Mob {
             }
         }
         if (!flag) {
-            if (this.get_pf() != null) {
-                pf = this.get_pf();
+            if (this.pf != null) {
+                pf = this.pf;
                 arg0Cx = this.cx;
                 arg0ATarget2 = this.aTarget;
                 if (arg0ATarget2 == null) {
@@ -215,8 +215,8 @@ class KunaiMaster extends en.Mob {
         a.dynOnChargeStart = () -> {
         aiming[0] = true;
         this.count = cast((inf.props.count : Null<Int>), Int);
-        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
-        this._level.fx.chargeStarFree(this.get_shootX() - this.dir * 24, this.get_shootY(), inf.charge, 16580608);
+        this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+        this._level.fx.chargeStarFree(this.shootX - this.dir * 24, this.shootY, inf.charge, 16580608);
         for (e in this._level.getEntities(en.mob.KunaiMaster)) {
             if (e.life > 0 && !e.destroyed && e != this) {
                 e.cd.setF("alliesShootLock", cast(inf.props.lock, Float) * e.cd.baseFps, false);
@@ -227,12 +227,12 @@ class KunaiMaster extends en.Mob {
     };
         a.dynOnAttackAnim = () -> {
         aiming[0] = false;
-        this.spr.get_anim().play(this.getAnimIdFromShootAng(ang[0]), null, null).setSpeed(cast(inf.execAnimSpd, Float));
+        this.spr.anim.play(this.getAnimIdFromShootAng(ang[0]), null, null).setSpeed(cast(inf.execAnimSpd, Float));
         a.playReleaseSfx(null, null);
         return;
     };
         a.dynOnCharging = function(r: Float): Void {
-            this._level.fx.chargeCircleToDot(this.get_shootX() - this.dir * 24, this.get_shootY(), 24.0, r, 16632320, 16580608);
+            this._level.fx.chargeCircleToDot(this.shootX - this.dir * 24, this.shootY, 24.0, r, 16632320, 16580608);
             if (aiming[0]) {
                 var rtAim: Float = (this.getClampedShootAng(this.aTarget, (this.dir == 1 ? 0.0 : 3.14), cast(inf.props.ang, Float)) : Float);
                 ang[0] = rtAim;
@@ -260,19 +260,19 @@ class KunaiMaster extends en.Mob {
             a2.interrupt();
         }
         aiming[0] = true;
-        this.spr.get_anim().play(inf4.chargeAnim, null, null).loop(null).setSpeed(cast(inf4.chargeAnimSpd, Float));
+        this.spr.anim.play(inf4.chargeAnim, null, null).loop(null).setSpeed(cast(inf4.chargeAnimSpd, Float));
         this._level.fx.chargeStar(this, inf4.charge, 16580608, null);
         a2.playChargeSfx(null, null);
         return;
     };
         a2.dynOnAttackAnim = () -> {
         aiming[0] = false;
-        this.spr.get_anim().play(this.getAnimIdFromShootAng(ang[0]), null, null).setSpeed(cast(inf4.execAnimSpd, Float));
+        this.spr.anim.play(this.getAnimIdFromShootAng(ang[0]), null, null).setSpeed(cast(inf4.execAnimSpd, Float));
         a2.playReleaseSfx(null, null);
         return;
     };
         a2.dynOnCharging = function(r: Float): Void {
-            this._level.fx.chargeCircleToDot(this.get_shootX(), this.get_shootY(), 24.0, r, 16632320, 16580608);
+            this._level.fx.chargeCircleToDot(this.shootX, this.shootY, 24.0, r, 16632320, 16580608);
             if (aiming[0]) {
                 var rtAim: Float = (this.getClampedShootAng(this.aTarget, lastShootAng[0], cast(inf4.props.ang, Float)) : Float);
                 ang[0] = rtAim;
@@ -312,7 +312,7 @@ class KunaiMaster extends en.Mob {
         this.fleeRange = cast(inf3.props.range, Int);
         this.fleeSkill.dynOnExecute = (inf) -> {
         this.cd.setF("fleeing", cast(inf3.props.duration, Float) * this.cd.baseFps, false);
-        var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
+        var mvWalk: tool.mv.MobWalk = this.mvWalk;
         var aTarget: Entity = this.aTarget;
         mvWalk.hJump(-(aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget.getFootX() ? -1 : 1)) * cast(inf3.props.distance, Float), 0.5, cast(inf3.props.speed, Float), false);
         this.cd.setF("smokeLand", 2.0 * this.cd.baseFps, false);
@@ -397,7 +397,7 @@ class KunaiMaster extends en.Mob {
         if (flag) {
             return (this.dir == 1 ? 0.0 : 3.14) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
         }
-        var ang: Float = (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - super.get_shootX()));
+        var ang: Float = (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.shootY, e.getFootX() - super.get_shootX()));
         var a: Float = ang + Math.random() * 0.06 * (Std.random(2) * 2 - 1);
         var value6: Float = a;
         while (value6 < -3.141592653589793) {
@@ -443,7 +443,7 @@ class KunaiMaster extends en.Mob {
     public function shoot(inf: Data.Mob_skill, ang: Float): Void {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         var b: en.Bullet = en.Bullet.shoot(this, atk, ang, inf.props.speed);
-        var p: HParticle = this._level.fx.playAnimOld("shot", super.get_shootX() + Math.cos(ang) * 30.0, this.get_shootY() + Math.sin(ang) * 30.0, this.dir, null, null, null);
+        var p: HParticle = this._level.fx.playAnimOld("shot", super.get_shootX() + Math.cos(ang) * 30.0, this.shootY + Math.sin(ang) * 30.0, this.dir, null, null, null);
         p.scaleX = 1.0;
         p.rotation = ang;
         b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
@@ -489,7 +489,7 @@ class KunaiMaster extends en.Mob {
         if (this.aTarget == null) {
             super.behaviour_platformPatrol();
         } else {
-            if (this.aTarget.get_pf() == super.get_pf()) {
+            if (this.aTarget.pf == super.get_pf()) {
                 var aTarget4: Entity = this.aTarget;
                 var distToTarget: Float;
                 if (aTarget4 == null) {

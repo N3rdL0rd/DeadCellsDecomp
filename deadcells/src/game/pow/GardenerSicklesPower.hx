@@ -26,9 +26,9 @@ class GardenerSicklesPower extends Power {
             itemData = (item.getItemData());
         }
         var castTime: Null<Float> = itemData.props.castTime;
-        this.owner.spr.get_anim().play("smokeBombAtk", null, null).stopOnLastFrame();
-        var anim: AnimManager = this.owner.spr.get_anim();
-        var speed: Float = this.owner.spr.get_anim().getDurationS(60.0) / cast(castTime, Float);
+        this.owner.spr.anim.play("smokeBombAtk", null, null).stopOnLastFrame();
+        var anim: AnimManager = this.owner.spr.anim;
+        var speed: Float = this.owner.spr.anim.getDurationS(60.0) / cast(castTime, Float);
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = speed;
         }

@@ -109,7 +109,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             var servante3: en.mob.AmazonBase = this.servante;
             servante7.dir = servante3.dirTo(hero);
             this.manager.inFightAmazon = 0;
-            this.servante.spr.get_anim().play("wallLand", null, null).stopOnLastFrame();
+            this.servante.spr.anim.play("wallLand", null, null).stopOnLastFrame();
             for (e in this.servante._level.getEntities(en.Bullet)) {
                 e.destroy();
             }
@@ -170,12 +170,12 @@ class StartAmazonBrutalBossFight extends GameCinematic {
                 this.servanteBrutal.cineTargetWallPos = { x: (hero.getRoom().x + spot.cx) + 5, y: hero.getRoom().y + spot.cy };
                 this.servanteBrutal.move = new tool.mv.MvFly(this.servanteBrutal);
                 this.servanteBrutal.move.speed = 0.8;
-                this.servanteBrutal.spr.get_anim().play("wallJump", null, null);
+                this.servanteBrutal.spr.anim.play("wallJump", null, null);
                 100;
-                this.servanteBrutal.spr.get_anim().play("spinAtk", null, null).loop(null);
+                this.servanteBrutal.spr.anim.play("spinAtk", null, null).loop(null);
                 this.servanteBrutal.cd.hasSetF("forceTelejump", 99999.0 * this.servanteBrutal.cd.baseFps, false);
                 750;
-                this.servanteBrutal.spr.get_anim().play("idle", null, null).loop(null);
+                this.servanteBrutal.spr.anim.play("idle", null, null).loop(null);
             }
             pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
             pr.Game.ME.curLevel.viewport.track(this.servante, false);
@@ -209,12 +209,12 @@ class StartAmazonBrutalBossFight extends GameCinematic {
                     var arg0ServanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
                     pr.Game.ME.curLevel.lAudio.playEventAt(this.tpSpellSound, arg0ServanteSurvival.getFootX(), arg0ServanteSurvival2.getCenterY(), null, null, null);
                 };
-                this.servanteSurvival.spr.get_anim().play("idle", null, null).loop(null);
+                this.servanteSurvival.spr.anim.play("idle", null, null).loop(null);
                 pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
             }
             if (this.servanteBrutal != null) {
-                this.servanteBrutal.spr.get_anim().stopWithStateAnims();
-                this.servanteBrutal.spr.get_anim().play("idle", null, null).loop(null);
+                this.servanteBrutal.spr.anim.stopWithStateAnims();
+                this.servanteBrutal.spr.anim.play("idle", null, null).loop(null);
             }
             if (this.servanteTactic != null) {
                 500;
@@ -242,7 +242,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
                 @:step {
                     var cdRecv = this.servante.cd;
                     var cdFps = this.servante.cd;
-                    cdRecv.setF("tickAmazonSwitch", this.manager.get_currentTimeInBossRoom() * cdFps.baseFps, false);
+                    cdRecv.setF("tickAmazonSwitch", this.manager.currentTimeInBossRoom * cdFps.baseFps, false);
                 };
                 this.servante.tpAwayFromHeroBool = false;
                 this.servante.cd.unset("deactivated");

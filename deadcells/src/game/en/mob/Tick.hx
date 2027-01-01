@@ -75,7 +75,7 @@ class Tick extends en.Mob {
         }
         var lib: SpriteLib = Assets.lib.get("atlas/Tick.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Tick0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var flag: Bool = this.isOnGround();
         var flag2: Bool;
         if (!flag) {
@@ -85,25 +85,25 @@ class Tick extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "loadSlash1", "idleLoadSlash1", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "loadSlash2", "idleLoadSlash2", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "loadAtk1", "idleLoadAtk1", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "loadAtk2", "idleLoadAtk2", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "loadJump1", "idleLoadJump1", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "loadJump2", "idleLoadJump2", null, null, null);
-        this.spr.get_anim().registerTransition("Jump1", "idle", "jump1Idle", null, null, null);
-        this.spr.get_anim().registerTransition("Jump2", "idle", "jump2Idle", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "loadSlash1", "idleLoadSlash1", null, null, null);
+        this.spr.anim.registerTransition("idle", "loadSlash2", "idleLoadSlash2", null, null, null);
+        this.spr.anim.registerTransition("idle", "loadAtk1", "idleLoadAtk1", null, null, null);
+        this.spr.anim.registerTransition("idle", "loadAtk2", "idleLoadAtk2", null, null, null);
+        this.spr.anim.registerTransition("idle", "loadJump1", "idleLoadJump1", null, null, null);
+        this.spr.anim.registerTransition("idle", "loadJump2", "idleLoadJump2", null, null, null);
+        this.spr.anim.registerTransition("Jump1", "idle", "jump1Idle", null, null, null);
+        this.spr.anim.registerTransition("Jump2", "idle", "jump2Idle", null, null, null);
     }
 
     public override function eliteAnger(enableBump: Bool = false): Void {
@@ -142,7 +142,7 @@ class Tick extends en.Mob {
         a.setRelativePos(this, w * 0.5 + cast(inf.props.x, Float) * 24.0, this.hei * 0.5 - h * 0.5);
         atk.areas.push(a);
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).stopOnLastFrame();
         if (canTurn) {
             if (this.delayedVolte != null) {
                 this.onDelayedVolteCancel();
@@ -154,7 +154,7 @@ class Tick extends en.Mob {
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -187,7 +187,7 @@ class Tick extends en.Mob {
 
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         this.cd.setF("land", 0.1 * this.cd.baseFps, false);
     }
 
@@ -208,19 +208,19 @@ class Tick extends en.Mob {
         atk.addFrontRect(inf.radius, 3.0, null, null, null);
         this.shotRatio = 1.0 / (cast(inf.props.count, Int) + 1) * cast(inf.props.tick, Float);
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).stopOnLastFrame();
         this.lookAt(this.aTarget);
         this.setAffectS(63, 99999.0);
         this._level.lAudio.playEvent(sfx, null, null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
         return;
     };
         atk.dynOnChargeComplete = () -> {
-        this.get_mvWalk().hJump(this.dir * cast(inf.props.distance, Float), cast(inf.props.height, Float), cast(inf.props.speed, Float), false);
+        this.mvWalk.hJump(this.dir * cast(inf.props.distance, Float), cast(inf.props.height, Float), cast(inf.props.speed, Float), false);
         this.cd.setF("jumpOver", 99999.0 * this.cd.baseFps, false);
         this.nextShot = this.shotRatio;
         return;
@@ -318,7 +318,7 @@ class Tick extends en.Mob {
         }
         this.visible = true;
         super.lockAiS(this.revealDurationS);
-        this.spr.get_anim().play("appear", null, null);
+        this.spr.anim.play("appear", null, null);
         pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.enm.enm_tick_rising, this, null, null, null);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;

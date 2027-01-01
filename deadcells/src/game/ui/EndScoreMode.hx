@@ -70,30 +70,30 @@ class EndScoreMode extends Process {
         this.totalScore = 0;
         this.setControlLabel(true);
         this.fb = FlowBox.createBoxValidationWithBiomeParam(this.root, cast 0, cast 10);
-        this.fb.set_isVertical(true);
-        this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.fb.isVertical = true;
+        this.fb.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.titleText = Assets.makeMedievalText(null, null, this.fb, null);
-        this.titleText.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.titleText.textAlign = h2d.Text.Align.MultilineCenter;
         var titleText: Text = this.titleText;
         var caption: String = Lang.t._("Défi Quotidien").toUpperCase();
-        titleText.set_text(caption);
+        titleText.text = caption;
         this.addSpacerLine();
         this.subTitleText = Assets.makeText(null, null, true, this.fb);
-        this.subTitleText.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.subTitleText.textAlign = h2d.Text.Align.MultilineCenter;
         this.subTitleText2 = Assets.makeText(null, null, true, this.fb);
-        this.subTitleText2.set_textAlign(h2d.Text.Align.MultilineCenter);
-        this.subTitleText2.set_visible(false);
+        this.subTitleText2.textAlign = h2d.Text.Align.MultilineCenter;
+        this.subTitleText2.visible = false;
         this.scoreState = 0;
         if (pr.Game.ME.hero.life <= 0) {
             this.scoreState = this.scoreState | 8;
             if (pr.Game.ME.scoring.isBossBattle) {
                 this.scoreState = this.scoreState | 64;
             }
-            this.subTitleText.set_text(Lang.t._("Vous êtes mort, dommage !"));
+            this.subTitleText.text = Lang.t._("Vous êtes mort, dommage !");
         } else {
             if (pr.Game.ME.scoring.isFail) {
                 this.scoreState = this.scoreState | 4;
-                this.subTitleText.set_text(Lang.t._("Plus de temps, dommage !"));
+                this.subTitleText.text = Lang.t._("Plus de temps, dommage !");
             } else {
                 Achievements.setAchievement(EAchievement.FEAT_COMPLETE_1_DAILYRUN);
                 if ((pr.Game.ME.user.userStats.lastDailyRunWon == null || pr.Game.ME.user.userStats.lastDailyRunWon < Main.ME.dailyParam.date) && pr.Game.ME.user.howManyDaysBeforeDailyRun() != null) {
@@ -102,14 +102,14 @@ class EndScoreMode extends Process {
                 }
                 Main.ME.writeSave();
                 this.scoreState = this.scoreState | 1;
-                this.subTitleText.set_text(Lang.t._("Félicitations, vous avez terminé la partie quotidienne !"));
+                this.subTitleText.text = Lang.t._("Félicitations, vous avez terminé la partie quotidienne !");
                 var daysLeft: Null<Int> = pr.Game.ME.user.howManyDaysBeforeDailyRun();
                 if (daysLeft != null) {
-                    this.subTitleText2.set_visible(true);
+                    this.subTitleText2.visible = true;
                     if (daysLeft == 1) {
-                        this.subTitleText2.set_text(Lang.t._("Prochaine récompense dans ::num:: victoire quotidienne",{ num: daysLeft }));
+                        this.subTitleText2.text = Lang.t._("Prochaine récompense dans ::num:: victoire quotidienne",{ num: daysLeft });
                     } else {
-                        this.subTitleText2.set_text(Lang.t._("Prochaine récompense dans ::num:: victoires quotidiennes",{ num: daysLeft }));
+                        this.subTitleText2.text = Lang.t._("Prochaine récompense dans ::num:: victoires quotidiennes",{ num: daysLeft });
                     }
                 }
                 this.stepBonus = this.addStep(Lang.t._("Bonus de victoire contre le Boss :"), Lang.t.untranslated(Std.int(cast Const.value0("ScoreBossDefeated"))));
@@ -130,9 +130,9 @@ class EndScoreMode extends Process {
         this.cm.create({
             @:step {
                 var fb: FlowBox = this.fb;
-                setY(fb, fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())));
+                setY(fb, fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)));
             };
-            this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 300.0).end(() -> this.cm.signal(null));
+            this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), 300.0).end(() -> this.cm.signal(null));
             end;
             1000;
             if (this.stepBonus != null) {
@@ -170,7 +170,7 @@ class EndScoreMode extends Process {
 
     public function saveScore(): Void {
         if (!tool.ServerApi.canSaveScore() || pr.Game.ME.scoring.startedWithAssistMode) {
-        this.sendText.set_text("");
+        this.sendText.text = "";
         this.saveScoreSuccess = true;
         this.setControlLabel(false);
             return;
@@ -182,14 +182,14 @@ class EndScoreMode extends Process {
         switch (r) {
         case Error(s):
             this.saveScoreSuccess = false;
-            this.sendText.set_text(Lang.t._("Échec de l'envoi du score : ::reason::",{ reason: s }));
-            this.sendText.set_textColor(15081242);
+            this.sendText.text = Lang.t._("Échec de l'envoi du score : ::reason::",{ reason: s });
+            this.sendText.textColor = 15081242;
             this.tw.createMs(this.sendText.alpha, 0>1.0, 200.0);
         case Data(payload):
             var sr = payload;
             this.saveScoreSuccess = true;
-            this.sendText.set_text(Lang.t._("Score envoyé avec succés !"));
-            this.sendText.set_textColor(1632035);
+            this.sendText.text = Lang.t._("Score envoyé avec succés !");
+            this.sendText.textColor = 1632035;
             this.setControlLabel(false);
             this.tw.createMs(this.sendText.alpha, 0>1.0, 200.0);
             this.showRank(sr);
@@ -204,7 +204,7 @@ class EndScoreMode extends Process {
         var nt: Int = this.totalScore + scoreAdded;
         var tween = this.tw.createMs(this.totalScore, nt, 200);
         tween.onUpdate = function(): Void {
-            this.stepTotal.v.set_text(Lang.t.untranslated(this.totalScore));
+            this.stepTotal.v.text = Lang.t.untranslated(this.totalScore);
         };
         tween.end(() -> this.cm.signal("growScore"));
     }
@@ -274,9 +274,9 @@ class EndScoreMode extends Process {
 
     public override function onResize(): Void {
         super.onResize();
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         this.wid = Std.int(customStageWidth * 0.6);
-        this.fb.set_minWidth(this.fb.set_maxWidth(this.wid));
+        this.fb.minWidth = this.fb.maxWidth = this.wid;
         this.titleText.onResize();
         var titleText: Text = this.titleText;
         titleText.maxWidthWanted = this.wid;
@@ -294,28 +294,28 @@ class EndScoreMode extends Process {
         sendText.maxWidthWanted = this.wid;
         sendText.onResize();
         for (sl in this.spaceLine) {
-            var scaleX: Float = this.wid - Std.int(this.get_pixelScale() * 6.0);
+            var scaleX: Float = this.wid - Std.int(this.pixelScale * 6.0);
             sl.scaleX = scaleX;
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             sl.scaleY = pixelScale;
         }
         for (s in this.steps) {
-            s.flow.set_minWidth(s.flow.set_maxWidth(Std.int(this.wid * 0.75)));
+            s.flow.minWidth = s.flow.maxWidth = Std.int(this.wid * 0.75);
             s.flow.reflow();
         }
-        var paddingBottom: Int = Std.int(this.get_pixelScale() * 5.0);
+        var paddingBottom: Int = Std.int(this.pixelScale * 5.0);
         this.fb.getProperties(this.titleText).paddingBottom = paddingBottom;
         var subTitleText: Text = (this.subTitleText2.visible ? this.subTitleText2 : this.subTitleText);
-        var paddingBottom2: Int = Std.int(this.get_pixelScale() * 20.0);
+        var paddingBottom2: Int = Std.int(this.pixelScale * 20.0);
         this.fb.getProperties(subTitleText).paddingBottom = paddingBottom2;
-        var paddingBottom3: Int = Std.int(this.get_pixelScale() * 20.0);
+        var paddingBottom3: Int = Std.int(this.pixelScale * 20.0);
         this.fb.getProperties(this.stepTotal.flow).paddingBottom = paddingBottom3;
-        this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
+        this.fb.verticalSpacing = Std.int(this.pixelScale * 5.0);
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var x: Float = customStageWidth2 - this.fb.get_outerWidth() >> 1;
-        var y: Int = Std.int(this.fControlLabel.y - this.fb.get_outerHeight()) >> 1;
+        var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var x: Float = customStageWidth2 - this.fb.outerWidth >> 1;
+        var y: Int = Std.int(this.fControlLabel.y - this.fb.outerHeight) >> 1;
         fb2.x = x;
         fb2.y = y;
     }
@@ -341,20 +341,20 @@ class EndScoreMode extends Process {
                 var isPressed: Bool;
                 if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                     var parent2: tool.Controller = controller2.parent;
-                    if (!parent2.padIsPressed(parent2.get_bindings().padA[rtInputAction602]) && !parent2.padIsPressed(parent2.get_bindings().padB[rtInputAction602]) && !parent2.padIsPressed(parent2.get_bindings().padC[rtInputAction602])) {
-                        var primary: Int = parent2.get_bindings().primary[rtInputAction602];
+                    if (!parent2.padIsPressed(parent2.bindings.padA[rtInputAction602]) && !parent2.padIsPressed(parent2.bindings.padB[rtInputAction602]) && !parent2.padIsPressed(parent2.bindings.padC[rtInputAction602])) {
+                        var primary: Int = parent2.bindings.primary[rtInputAction602];
                         var isPressed2: Bool = parent2.mode & tool.Controller.ENABLE_KEY == 0
                             || primary < 0 ? false : hxd.Key.isPressed(primary);
                         var isPressed3: Bool;
                         if (!isPressed2) {
-                            var secondary: Int = parent2.get_bindings().secondary[rtInputAction602];
+                            var secondary: Int = parent2.bindings.secondary[rtInputAction602];
                             isPressed3 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                                 || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                         } else {
                             isPressed3 = true;
                         }
                         if (!isPressed3) {
-                            var third: Int = parent2.get_bindings().third[rtInputAction602];
+                            var third: Int = parent2.bindings.third[rtInputAction602];
                             isPressed = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third));
                         } else {
                             isPressed = true;
@@ -383,19 +383,19 @@ class EndScoreMode extends Process {
                     var isPressed4: Bool;
                     if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                         var parent3: tool.Controller = controller3.parent;
-                        if (!parent3.padIsPressed(parent3.get_bindings().padA[rtInputAction3452]) && !parent3.padIsPressed(parent3.get_bindings().padB[rtInputAction3452]) && !parent3.padIsPressed(parent3.get_bindings().padC[rtInputAction3452])) {
-                            var primary2: Int = parent3.get_bindings().primary[rtInputAction3452];
+                        if (!parent3.padIsPressed(parent3.bindings.padA[rtInputAction3452]) && !parent3.padIsPressed(parent3.bindings.padB[rtInputAction3452]) && !parent3.padIsPressed(parent3.bindings.padC[rtInputAction3452])) {
+                            var primary2: Int = parent3.bindings.primary[rtInputAction3452];
                             var isPressed5: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isPressed(primary2));
                             var isPressed6: Bool;
                             if (!isPressed5) {
-                                var secondary2: Int = parent3.get_bindings().secondary[rtInputAction3452];
+                                var secondary2: Int = parent3.bindings.secondary[rtInputAction3452];
                                 isPressed6 = parent3.mode & tool.Controller.ENABLE_KEY == 0
                                     || secondary2 < 0 ? false : hxd.Key.isPressed(secondary2);
                             } else {
                                 isPressed6 = true;
                             }
                             if (!isPressed6) {
-                                var third2: Int = parent3.get_bindings().third[rtInputAction3452];
+                                var third2: Int = parent3.bindings.third[rtInputAction3452];
                                 isPressed4 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isPressed(third2));
                             } else {
                                 isPressed4 = true;

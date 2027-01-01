@@ -14,6 +14,7 @@ class ExitToRichterCastle extends en.Interactive {
         this.activationPriority = 1.0;
     }
 
+    public var active(get, never): Bool;
     public function get_active(): Bool {
         var flag: Bool;
         if (this.richterProgressCheck()) {
@@ -75,7 +76,7 @@ class ExitToRichterCastle extends en.Interactive {
 
     public override function minimapTracking(): Void {
         super.minimapTracking();
-        if (this.get_active()) {
+        if (this.active) {
             HUD.ME.minimap.track(this, 16744448, "minimapExit2", null, null, null, Lang.t.untranslated("???"), null);
         }
     }
@@ -88,8 +89,8 @@ class ExitToRichterCastle extends en.Interactive {
         var userStory: tool.StoryManager = this._level.game.user.story;
         var counter2: Null<Int> = (userStory.counters.exists("richterCastleComplete") ? userStory.counters.get("richterCastleComplete") : 0);
         var hasRichterComplete: Bool = counter2 == 1;
-        var isActive: Bool = this.get_active();
-        if (super.canBeActivated(by) && this.get_active()) {
+        var isActive: Bool = this.active;
+        if (super.canBeActivated(by) && this.active) {
             if (by._level != null) {
                 var levelMap: LevelMap = by.getLevelMap();
                 if (levelMap != null) {

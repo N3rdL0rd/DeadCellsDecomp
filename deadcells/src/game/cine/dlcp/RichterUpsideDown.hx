@@ -31,14 +31,14 @@ class RichterUpsideDown extends GameCinematic {
             end;
             this.heroWalkUntil(this.hero, ((npc.cx + 2 * -npc.dir) * 24), this.hero.dirTo(npc), (null : (Void -> Void)));
             end;
-            this.hero.spr.get_anim().play("kickChest", null, null);
+            this.hero.spr.anim.play("kickChest", null, null);
             600;
             pr.Game.ME.curLevel.fx.footKick(this.hero);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_break, 0.75, null, null);
             pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.3, 0.6);
             npc.cage.set(null, "upsideDownCage", 1);
             500;
-            npc.spr.get_anim().play("npcRichterJump", null, null).setSpeed(0.3).onEnd(() -> this.cm.signal("jumped"));
+            npc.spr.anim.play("npcRichterJump", null, null).setSpeed(0.3).onEnd(() -> this.cm.signal("jumped"));
             200;
             npc.setDepth(Const.DP_ROOM_MAIN);
             end("jumped");

@@ -27,7 +27,7 @@ class BleedAxeBullet extends en.Bullet {
         this.radius = 19.200000000000003;
         this.frict = 0.94;
         this.rotDir = from.dir;
-        super.initOrigin(from.get_shootX(), from.get_shootY());
+        super.initOrigin(from.shootX, from.shootY);
     }
 
     public override function playBlockSound(): Void {
@@ -78,7 +78,7 @@ class BleedAxeBullet extends en.Bullet {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         for (s in this.retinas) {
-            s.set_visible(!this.isOutOfGame && this.visible);
+            s.visible = !this.isOutOfGame && this.visible;
         }
     }
 

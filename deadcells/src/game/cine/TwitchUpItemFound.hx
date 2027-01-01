@@ -31,7 +31,7 @@ class TwitchUpItemFound extends GameCinematic {
         this.cm.create({
             this.heroWalkUntilEntity(hero, e, 26.400000000000002, (null : (Void -> Void)));
             end("walk");
-            hero.spr.get_anim().play("idleCastA", null, null).setSpeed(1.0).stopOnLastFrame();
+            hero.spr.anim.play("idleCastA", null, null).setSpeed(1.0).stopOnLastFrame();
             if (!fromShrine) {
                 this.tw.createMs(this.icon.x, hero.getFootX() + hero.dir * 25, TType.TEaseIn, 250.0);
                 this.tw.createMs(this.icon.y, hero.getFootY() - 25.0 - ih * 0.5, TType.TEaseIn, 100.0);
@@ -192,7 +192,7 @@ class TwitchUpItemFound extends GameCinematic {
             };
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.pick_power, 1.0, 1.0, null);
             pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y, c);
-            this.icon.set_visible(false);
+            this.icon.visible = false;
             100;
             pr.Game.ME.curLevel.viewport.bumpDir(hero.dir, cast 2);
             pr.Game.ME.curLevel.viewport.shakeS(0.5, 0.5, 0.1);

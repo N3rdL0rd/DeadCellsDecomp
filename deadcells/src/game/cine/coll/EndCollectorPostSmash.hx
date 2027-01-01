@@ -43,7 +43,7 @@ class EndCollectorPostSmash extends GameCinematic {
         var animGroup: String = "knee";
         var hSprite: HSprite = spriteLib.h_get(animGroup, 0.5, 0.5);
         this.deadHero = hSprite;
-        this.deadHero.set_visible(false);
+        this.deadHero.visible = false;
         var inf: Data.Skin = this.hero.getSkinInfo();
         var map: h3d.mat.Texture = Assets.getHeroColorMap(inf);
         var normalTexture: h3d.mat.Texture = spriteLib.getNormalMapFromGroup(animGroup);
@@ -70,14 +70,14 @@ class EndCollectorPostSmash extends GameCinematic {
         this.rayOfLight.alpha = 0.0;
         pr.Game.ME.curLevel.scroller.addChildAt(this.rayOfLight, Const.DP_ROOM_MAIN_BACK);
         Audio.ME.overrideMusic(tool.MusicManager.get("obesvatory_end_loop", null), null, null);
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_dissolve_loop, null, null, null).holdWhile(() -> !this.destroyed, true, function(chan: hxd.snd.Channel): Void { chan.set_volume(chan.volume + (this.dissolutionLevel / 100.0 - chan.volume) * 0.05); });
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_dissolve_loop, null, null, null).holdWhile(() -> !this.destroyed, true, function(chan: hxd.snd.Channel): Void { chan.volume = chan.volume + (this.dissolutionLevel / 100.0 - chan.volume) * 0.05; });
         this.cm.create({
             pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 1000);
             pr.Game.ME.curLevel.viewport.track(this.hero, true);
-            this.hero.spr.get_anim().playCustomSequence("kickChest", 19, 34, null);
+            this.hero.spr.anim.playCustomSequence("kickChest", 19, 34, null);
             2000;
             this.hero.say(Lang.t._("C'est enfin terminé... Quel gâchis !"), null, null, null);
-            this.hero.spr.get_anim().play("what", null, null);
+            this.hero.spr.anim.play("what", null, null);
             1000;
             end;
             this.closeAllSays();
@@ -89,7 +89,7 @@ class EndCollectorPostSmash extends GameCinematic {
             this.hero.say(Lang.t._("Le remède..."), null, null, null);
             end;
             this.closeAllSays();
-            this.hero.spr.get_anim().play("lookAtHimself", null, null);
+            this.hero.spr.anim.play("lookAtHimself", null, null);
             this.dissolutionLevel = 5;
             2500;
             this.closeAllSays();
@@ -101,7 +101,7 @@ class EndCollectorPostSmash extends GameCinematic {
             this.closeAllSays();
             pr.Game.ME.curLevel.viewport.slowDown(3.0, 0.2);
             pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x + this.hero.dir * 30, pr.Game.ME.curLevel.viewport.y - 60.0, null);
-            this.hero.spr.get_anim().play("idleKnee", null, null).play("knee", 99999, true);
+            this.hero.spr.anim.play("idleKnee", null, null).play("knee", 99999, true);
             350 >> pr.Game.ME.curLevel.viewport.bumpAng(Math.PI / 2.0, 0.5);
             @:step {
                 var arg0RayOfLight: HSprite = this.rayOfLight;
@@ -131,7 +131,7 @@ class EndCollectorPostSmash extends GameCinematic {
                 var customSlowSpeed: Float;
                 var y: Float;
                 this.hero.visible = false;
-                this.deadHero.set_visible(true);
+                this.deadHero.visible = true;
                 var arg0DeadHero: HSprite = this.deadHero;
                 var arg0Hero2: en.Hero = this.hero;
                 var arg0Hero: en.Hero = this.hero;
@@ -149,7 +149,7 @@ class EndCollectorPostSmash extends GameCinematic {
                     y = arg0Hero.getFootY();
                 }
                 @:bypassAccessor arg0DeadHero.y = y;
-                var play: AnimManager = this.deadHero.get_anim().play("knee", null, null);
+                var play: AnimManager = this.deadHero.anim.play("knee", null, null);
                 if (!play.destroyed && play.stack.length > 0) {
                     play.stack[play.stack.length - 1].speed = 0.1;
                 }
@@ -229,7 +229,7 @@ class EndCollectorPostSmash extends GameCinematic {
         }
     }
 
-    public override function onResize(): Void { super.onResize(); if (this.endMask != null) { this.endMask.clear(); this.endMask.beginFill(0, 1.0); this.endMask.drawRect(0.0, 0.0, cast (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()), cast (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())); this.endMask.endFill(); } }
+    public override function onResize(): Void { super.onResize(); if (this.endMask != null) { this.endMask.clear(); this.endMask.beginFill(0, 1.0); this.endMask.drawRect(0.0, 0.0, cast (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width), cast (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)); this.endMask.endFill(); } }
 
     public override function update(): Void {
         super.update();

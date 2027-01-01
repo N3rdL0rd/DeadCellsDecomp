@@ -42,7 +42,7 @@ class U28_Steal extends en.Mob {
         this.getGoldPile();
     }
 
-    public override function initGfx(): Void { super.initGfx(); var lib: SpriteLib = Assets.lib.get("atlas/guillainThief.atlas"); super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.guillainThief0_n)); this.spr.get_anim().registerStateAnim("fly", 12, null, function(): Bool {   if (!this.isOnGround() && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.cd.has("jump")) { return this.affects[8].length <= 0; } return false; }); this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {  var onGround: Bool = this.isOnGround(); var onLadder: Bool; if (!onGround) { onLadder = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab; } else { return false; } return !onLadder; }); this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15); this.spr.get_anim().registerStateAnim("frisk", 3, 0.8 + Math.random() * 0.3999999999999999, () -> this.onGoldPile); this.spr.get_anim().registerStateAnim("run", 2, null, () -> this.cd.has("run") && this.dx != 0.0, true); this.spr.get_anim().registerStateAnim("walk", 1, null, () -> this.isWalking() && this.queuedOldSkill == null, true); this.spr.get_anim().registerStateAnim("idle", 0, null, null, true); this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null); this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null); this.spr.get_anim().registerTransition("frisk", "idle", "friskIdle", null, null, null); this.spr.get_anim().onEnterFrame = function(f: Int) { var anim: AnimManager = this.spr.get_anim(); if (!anim.destroyed && anim.stack.length > 0) { if (anim.stack[0].group == "run" && (f == 3 || f == 9)) { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_steal_step, this.getFootX(), this.getFootY(), this.getOldSkillInfos("run").props.height, null, null); } } }; }
+    public override function initGfx(): Void { super.initGfx(); var lib: SpriteLib = Assets.lib.get("atlas/guillainThief.atlas"); super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.guillainThief0_n)); this.spr.anim.registerStateAnim("fly", 12, null, function(): Bool {   if (!this.isOnGround() && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.cd.has("jump")) { return this.affects[8].length <= 0; } return false; }); this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {  var onGround: Bool = this.isOnGround(); var onLadder: Bool; if (!onGround) { onLadder = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab; } else { return false; } return !onLadder; }); this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15); this.spr.anim.registerStateAnim("frisk", 3, 0.8 + Math.random() * 0.3999999999999999, () -> this.onGoldPile); this.spr.anim.registerStateAnim("run", 2, null, () -> this.cd.has("run") && this.dx != 0.0, true); this.spr.anim.registerStateAnim("walk", 1, null, () -> this.isWalking() && this.queuedOldSkill == null, true); this.spr.anim.registerStateAnim("idle", 0, null, null, true); this.spr.anim.registerTransition("land", "idle", "rise", null, null, null); this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null); this.spr.anim.registerTransition("frisk", "idle", "friskIdle", null, null, null); this.spr.anim.onEnterFrame = function(f: Int) { var anim: AnimManager = this.spr.anim; if (!anim.destroyed && anim.stack.length > 0) { if (anim.stack[0].group == "run" && (f == 3 || f == 9)) { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_steal_step, this.getFootX(), this.getFootY(), this.getOldSkillInfos("run").props.height, null, null); } } }; }
 
     public function getGoldPile(): Void {
         for (pile in this._level.getEntities(en.inter.PileOfGold)) {
@@ -74,7 +74,7 @@ class U28_Steal extends en.Mob {
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function initSkills(): Void {
@@ -92,7 +92,7 @@ class U28_Steal extends en.Mob {
         var teleJumpExec: ((Float) -> Void) = this.teleJump.dynOnExecute;
         this.teleJump.dynOnExecute = function(value: Float): Void {
             this.cancelChain();
-            this.spr.get_anim().play("teleportStart", null, null).stopOnLastFrame();
+            this.spr.anim.play("teleportStart", null, null).stopOnLastFrame();
             teleJumpExec(value);
         };
         var e: Data.Mob_skill = super.getOldSkillInfos("run");
@@ -107,14 +107,14 @@ class U28_Steal extends en.Mob {
         });
         var arg0ATarget: Entity = this.aTarget;
         this.jumpInDir = (arg0ATarget == null ? this.dir : (this.getFootX() > arg0ATarget.getFootX() ? -1 : 1));
-        this.spr.get_anim().play("rage", null, null);
+        this.spr.anim.play("rage", null, null);
         this._level.fx.wakeUp(this);
         this.comboHit = false;
     };
         this.runSkl.dynOnExecute = function(value: Float): Void {
             this.cd.setF("run", e.coolDown * this.cd.baseFps, false);
             this.runSkl.playReleaseSfx(null, null);
-            this._level.fx.dispShockWave(this.get_headX(), this.get_headY(), 24.0, cast 1, 0.15);
+            this._level.fx.dispShockWave(this.headX, this.headY, 24.0, cast 1, 0.15);
         };
         var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
         var atkCCJump: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
@@ -127,7 +127,7 @@ class U28_Steal extends en.Mob {
     };
         atkCCJump.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
         atkCCJump.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoadA_fly", null, null);
+        this.spr.anim.play("atkLoadA_fly", null, null);
         atkCCJump.playChargeSfx(null, null);
         return;
     };
@@ -136,20 +136,20 @@ class U28_Steal extends en.Mob {
         var left: Int;
         this.cd.unset("run");
         this.cd.unset("jump");
-        this.spr.get_anim().play("atkA", null, null);
+        this.spr.anim.play("atkA", null, null);
         atkCCJump.playReleaseSfx(null, null);
         var bump: Float = cast(inf.props.bump, Float) * this.dir;
         if (this.life > 0 && !this.destroyed) {
             var signBump: Int = (bump > 0.0 ? 1 : -1);
             var value4: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 if (signBump == -1) {
-                    left = this.get_pf().left;
+                    left = this.pf.left;
                 } else {
-                    var pf: Platform = this.get_pf();
+                    var pf: Platform = this.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = cellX - left;
@@ -186,9 +186,9 @@ class U28_Steal extends en.Mob {
     };
         atk.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoadA", null, null).loop(null);
+        this.spr.anim.play("atkLoadA", null, null).loop(null);
         atk.playChargeSfx(null, null);
-        this._level.fx.attackAnnounceFree(this.get_headX(), this.get_headY(), this);
+        this._level.fx.attackAnnounceFree(this.headX, this.headY, this);
         return;
     };
         atk.dynOnChargeComplete = () -> {
@@ -196,20 +196,20 @@ class U28_Steal extends en.Mob {
         var left: Int;
         this.cd.unset("run");
         this.cd.unset("jump");
-        this.spr.get_anim().play("atkA", null, null);
+        this.spr.anim.play("atkA", null, null);
         atk.playReleaseSfx(null, null);
         var bump: Float = cast(inf2.props.bump, Float) * this.dir;
         if (this.life > 0 && !this.destroyed) {
             var signBump: Int = (bump > 0.0 ? 1 : -1);
             var value4: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 if (signBump == -1) {
-                    left = this.get_pf().left;
+                    left = this.pf.left;
                 } else {
-                    var pf: Platform = this.get_pf();
+                    var pf: Platform = this.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = cellX - left;
@@ -246,14 +246,14 @@ class U28_Steal extends en.Mob {
         if (this.life > 0 && !this.destroyed) {
             var signBump: Int = (bump > 0.0 ? 1 : -1);
             var value9: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 if (signBump == -1) {
-                    left2 = this.get_pf().left;
+                    left2 = this.pf.left;
                 } else {
-                    var pf: Platform = this.get_pf();
+                    var pf: Platform = this.pf;
                     left2 = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = cellX - left2;
@@ -272,7 +272,7 @@ class U28_Steal extends en.Mob {
         return;
     };
         atk3.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play("atkB", null, null);
+        this.spr.anim.play("atkB", null, null);
         atk3.playReleaseSfx(null, null);
         return;
     };
@@ -296,20 +296,20 @@ class U28_Steal extends en.Mob {
         atk2.dynOnChargeComplete = () -> {
         var absDiff: Float;
         var left3: Int;
-        this.spr.get_anim().play("atkC", null, null);
+        this.spr.anim.play("atkC", null, null);
         atk2.playReleaseSfx(null, null);
         var bump: Float = cast(inf4.props.bump, Float) * this.dir;
         if (this.life > 0 && !this.destroyed) {
             var signBump: Int = (bump > 0.0 ? 1 : -1);
             var value14: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 if (signBump == -1) {
-                    left3 = this.get_pf().left;
+                    left3 = this.pf.left;
                 } else {
-                    var pf: Platform = this.get_pf();
+                    var pf: Platform = this.pf;
                     left3 = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = cellX - left3;
@@ -386,8 +386,8 @@ class U28_Steal extends en.Mob {
             return;
         }
         this._level.fx.dash(this, cast(this.jumpBack.data, Int), 7628951);
-        this.get_mvWalk().cancelJump();
-        this.get_mvWalk().hJump(cast(this.jumpBack.data, Int) * cast(inf5.props.move, Float), cast(inf5.props.height, Float), 3.0 / (cast(inf5.props.move, Float) / 5.0), true);
+        this.mvWalk.cancelJump();
+        this.mvWalk.hJump(cast(this.jumpBack.data, Int) * cast(inf5.props.move, Float), cast(inf5.props.height, Float), 3.0 / (cast(inf5.props.move, Float) / 5.0), true);
         this.jumpBack.playReleaseSfx(null, null);
         this.setAffectS(63, 0.6);
         this.cd.setF("wait", 0.8 * this.cd.baseFps, false);
@@ -428,8 +428,8 @@ class U28_Steal extends en.Mob {
         this.setAffectS(63, 0.6);
         this.cd.setF("jump", 0.8 * this.cd.baseFps, false);
         this._level.fx.dash(this, cast(this.jumpBack.data, Int), 7628951);
-        this.get_mvWalk().cancelJump();
-        var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
+        this.mvWalk.cancelJump();
+        var mvWalk: tool.mv.MobWalk = this.mvWalk;
         mvWalk.hJumpTo(this.aTarget.getFootX() + this.aTarget.dx * 144.0, cast(inf6.props.height, Float), cast(inf6.props.move, Float));
         this.jumpIn.playReleaseSfx(null, null);
         return;
@@ -540,7 +540,7 @@ class U28_Steal extends en.Mob {
         } else {
             flag5 = false;
         }
-        if (flag5 && this.aTarget.get_pf() != super.get_pf() && this._level.game.user.br_hasAggressiveMobs()) {
+        if (flag5 && this.aTarget.pf != super.get_pf() && this._level.game.user.br_hasAggressiveMobs()) {
             this.teleJump.prepare(null);
         }
         var flag6: Bool;
@@ -582,7 +582,7 @@ class U28_Steal extends en.Mob {
                 flag10 = false;
             }
             var flag11: Bool;
-            if (flag10 && this.aTarget.get_pf() == super.get_pf()) {
+            if (flag10 && this.aTarget.pf == super.get_pf()) {
                 var aTarget6: Entity = this.aTarget;
                 flag11 = this.sightCheck(aTarget6);
             } else {
@@ -680,10 +680,10 @@ class U28_Steal extends en.Mob {
         if (!this.elite) {
             if (target != null && Std.is(target, en.Hero)) {
                 super.get_mvWalk().speed = 2.0;
-                this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+                this.spr.anim.setStateAnimSpeed("walk", 2.0);
             } else {
                 super.get_mvWalk().speed = 1.0;
-                this.spr.get_anim().setStateAnimSpeed("walk", 1.0);
+                this.spr.anim.setStateAnimSpeed("walk", 1.0);
             }
         }
     }

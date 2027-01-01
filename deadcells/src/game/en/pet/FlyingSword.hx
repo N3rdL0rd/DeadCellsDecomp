@@ -94,13 +94,13 @@ class FlyingSword extends en.Pet {
         var dpRoomMainBack: Int = Const.DP_ROOM_MAIN_BACK;
         var text2: String = "atlas/FlyingSword0_n.png";
         super.initSprite(lib, "idle", 0.5, 0.5, dpRoomMainBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.FlyingSword0_n));
-        this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, null, function(): Bool {
         if (!this.aiLocked()) {
             return this.target == null && (this.parent.dx != 0.0 || this.parent.dy != 0.0) || this.isImpatient();
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, () -> this.target == null);
+        this.spr.anim.registerStateAnim("idle", 0, null, () -> this.target == null);
         if (this._baseInfCache == null) {
             var item3: tool.InventItem = this.item;
             itemData = (item3.getItemData());
@@ -336,7 +336,7 @@ class FlyingSword extends en.Pet {
                     continue;
                 }
                 this.target = pet;
-                pet.set_team(this._level.teamMob);
+                pet.team = this._level.teamMob;
                 this.currentAttackId = 0;
                 petKiller = true;
                 if (!(0.0 < this.attackList[this.currentAttackId].chargeF) && this.attackList[this.currentAttackId].isReady()) {
@@ -365,8 +365,8 @@ class FlyingSword extends en.Pet {
         attack.setTimers(chargeCD, 0.0, null);
         attack.dynOnChargeStart = () -> {
         var dir: Int;
-        this.spr.get_anim().play(info.animId, null, null);
-        var value: Float = (this.spr.get_anim().stack[0].frames.length - 1) * 2 / 60.0;
+        this.spr.anim.play(info.animId, null, null);
+        var value: Float = (this.spr.anim.stack[0].frames.length - 1) * 2 / 60.0;
         var attackLengthS2: Array<Float> = attackLengthS;
         attackLengthS2[0] = value;
         this.lockAiS(attackLengthS[0]);
@@ -429,7 +429,7 @@ class FlyingSword extends en.Pet {
             this.nextAttackId = -1;
         };
         attack.dynOnInterrupt = function(_arg: Float) {
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         this.unlockAi();
     };
         this.attackList.push(attack);
@@ -1330,7 +1330,7 @@ class FlyingSword extends en.Pet {
         super.onCooldownEnd(k, subIndex);
         switch (k) {
             case "aiLocked":
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
             case "despawnCD":
                 this.depop();
             case "noCombatCD":
@@ -1371,15 +1371,15 @@ class FlyingSword extends en.Pet {
                                         var n: Int = (value > 0.0 ? 1 : -1);
                                         var value2: Float = 0.5 + (cat.dx + cat.bdx + (value < 0.0 ? -value : value)) * 5.0;
                                         var absDiff: Float;
-                                        if (cat.get_pf() == null) {
+                                        if (cat.pf == null) {
                                             absDiff = 0.0;
                                         } else {
                                             var catCellX: Float = cat.cx + cat.xr;
                                             var left: Int;
                                             if (n == -1) {
-                                                left = cat.get_pf().left;
+                                                left = cat.pf.left;
                                             } else {
-                                                var pf: Platform = cat.get_pf();
+                                                var pf: Platform = cat.pf;
                                                 left = pf.left + pf.wid - 1 + 1;
                                             }
                                             var diff: Float = catCellX - left;
@@ -1781,7 +1781,7 @@ class FlyingSword extends en.Pet {
         var la: level.LevelAudio = this._level.lAudio;
         la.playEventAt(hxd.Res.sfx.active.active_sword_pop, this.getFootX(), this.getCenterY(), 0.5, null, null);
         this._level.fx.petSpawn(this, 15640081);
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         if (!this.item.hasAffix("DurabilityUp")) {
             this.setDepopTimer(Math.max(this.savedDepopCd, 2.0));
         }
@@ -1898,7 +1898,7 @@ class FlyingSword extends en.Pet {
                 parent = this.parent;
                 var dir: Int = (parent == null ? this.dir : (parent.getFootX() < this.getFootX() ? -1 : 1));
                 this.dir = dir;
-                this.spr.get_anim().play("atkB", null, null).onEnd(function() {
+                this.spr.anim.play("atkB", null, null).onEnd(function() {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, 1, null);
         atk.addTags([3, 7, 8, 9, 6, 10, 11, 12, 16]);
         tool.atk.AttackUtils.hit(atk, (cast this.parent : en.Hero));

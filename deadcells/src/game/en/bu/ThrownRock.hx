@@ -20,7 +20,7 @@ class ThrownRock extends en.Bullet {
         this.radius = 19.200000000000003;
         this.frict = 0.94;
         this.rotDir = from.dir;
-        super.initOrigin(from.get_shootX(), from.get_shootY());
+        super.initOrigin(from.shootX, from.shootY);
     }
 
     public override function playBlockSound(): Void {

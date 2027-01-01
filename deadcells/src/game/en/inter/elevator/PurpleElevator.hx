@@ -64,7 +64,7 @@ class PurpleElevator extends SimpleElevator {
 
     public override function onFocus(): Void {
         var lt: LightTip = super.createLightTip(null);
-        lt.distance = Std.int(lt.get_pixelScale() * 14.0);
+        lt.distance = Std.int(lt.pixelScale * 14.0);
         var text: String = (this.isGoingTo(this.yTop) ? Lang.t._("U28_ELEVATOR_GO_DOWN") : Lang.t._("U28_ELEVATOR_GO_UP"));
         lt.addActivate(text, null, null);
     }

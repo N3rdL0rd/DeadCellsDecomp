@@ -203,9 +203,9 @@ class Hero extends Entity {
         this.darknessCounter = 0.0;
         this.awake = false;
         this.sideKicks = ([] : Array<Entity>);
-        this.runSpd = this.get_infos().props.runSpd;
+        this.runSpd = this.infos.props.runSpd;
         this.baseWeight = 1.0;
-        this.gravity = Const.value0("Gravity") * this.get_infos().props.gravityFactor;
+        this.gravity = Const.value0("Gravity") * this.infos.props.gravityFactor;
         this.noDamageDuringBossBattle = null;
         this.setBrutalityTier(game.data.brutalityTier);
         this.setSurvivalTier(game.data.survivalTier);
@@ -217,6 +217,7 @@ class Hero extends Entity {
 
     @:generated public static var __eclids: Array<Int> = [60929, 38538];
 
+    public var isRollParry(get, never): Bool;
     public function get_isRollParry(): Bool {
         if (this.inventory.hasItem("P_Backpack_Shield") && this.weaponsManager.hasInBackpack(tool.weap.BaseShield)) {
             return this.cd.has("BackPack_Shield_Active");
@@ -224,6 +225,7 @@ class Hero extends Entity {
         return false;
     }
 
+    public var infos(get, never): Data.Hero;
     public function get_infos(): Data.Hero {
         if (this._infos == null) {
             this._infos = Data.hero.byId.get(this.type);
@@ -243,6 +245,7 @@ class Hero extends Entity {
         return new tool.HeroHead();
     }
 
+    public var darknessCounterMax(get, never): Float;
     public function get_darknessCounterMax(): Float {
         return (cast Const.value0("DarknessHitDelay")) * 30.0;
     }
@@ -267,33 +270,33 @@ class Hero extends Entity {
             value = 0.0;
         } else {
             var parent3: tool.Controller = controller2.parent;
-            var primary: Int = parent3.get_bindings().primary[leftIndex];
+            var primary: Int = parent3.bindings.primary[leftIndex];
             var isDown: Bool;
             isDown = (parent3.mode & tool.Controller.ENABLE_KEY) == 0 || primary < 0 ? false : hxd.Key.isDown(primary);
             var isDown2: Bool;
             if (!isDown) {
-                var secondary: Int = parent3.get_bindings().secondary[leftIndex];
+                var secondary: Int = parent3.bindings.secondary[leftIndex];
                 isDown2 = (parent3.mode & tool.Controller.ENABLE_KEY) == 0 || secondary < 0 ? false : hxd.Key.isDown(secondary);
             } else {
                 isDown2 = true;
             }
             var isDown3: Bool;
             if (!isDown2) {
-                var third: Int = parent3.get_bindings().third[leftIndex];
+                var third: Int = parent3.bindings.third[leftIndex];
                 isDown3 = (parent3.mode & tool.Controller.ENABLE_KEY) == 0 || third < 0 ? false : hxd.Key.isDown(third);
             } else {
                 isDown3 = true;
             }
-            if (!(!isDown3 && !parent3.padIsDown(parent3.get_bindings().padA[leftIndex]) && !parent3.padIsDown(parent3.get_bindings().padB[leftIndex])) || parent3.padIsDown(parent3.get_bindings().padC[leftIndex])) {
+            if (!(!isDown3 && !parent3.padIsDown(parent3.bindings.padA[leftIndex]) && !parent3.padIsDown(parent3.bindings.padB[leftIndex])) || parent3.padIsDown(parent3.bindings.padC[leftIndex])) {
                 value = -1.0 * n;
             } else {
                 var parent2: tool.Controller = controller2.parent;
-                var primary2: Int = parent2.get_bindings().primary[rightIndex];
+                var primary2: Int = parent2.bindings.primary[rightIndex];
                 var isDown4: Bool = (parent2.mode & tool.Controller.ENABLE_KEY) == 0
                     || primary2 < 0 ? false : hxd.Key.isDown(primary2);
                 var isDown5: Bool;
                 if (!isDown4) {
-                    var secondary2: Int = parent2.get_bindings().secondary[rightIndex];
+                    var secondary2: Int = parent2.bindings.secondary[rightIndex];
                     isDown5 = (parent2.mode & tool.Controller.ENABLE_KEY) == 0
                         || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                 } else {
@@ -301,12 +304,12 @@ class Hero extends Entity {
                 }
                 var isDown6: Bool;
                 if (!isDown5) {
-                    var third2: Int = parent2.get_bindings().third[rightIndex];
+                    var third2: Int = parent2.bindings.third[rightIndex];
                     isDown6 = (parent2.mode & tool.Controller.ENABLE_KEY) == 0 || third2 < 0 ? false : hxd.Key.isDown(third2);
                 } else {
                     isDown6 = true;
                 }
-                if (!(!isDown6 && !parent2.padIsDown(parent2.get_bindings().padA[rightIndex]) && !parent2.padIsDown(parent2.get_bindings().padB[rightIndex])) || parent2.padIsDown(parent2.get_bindings().padC[rightIndex])) {
+                if (!(!isDown6 && !parent2.padIsDown(parent2.bindings.padA[rightIndex]) && !parent2.padIsDown(parent2.bindings.padB[rightIndex])) || parent2.padIsDown(parent2.bindings.padC[rightIndex])) {
                     value = 1.0 * n;
                 } else {
                     if (controller2.parent.gc == null) {
@@ -352,33 +355,33 @@ class Hero extends Entity {
             value6 = 0.0;
         } else {
             var parent4: tool.Controller = controller3.parent;
-            var primary3: Int = parent4.get_bindings().primary[leftIndex2];
+            var primary3: Int = parent4.bindings.primary[leftIndex2];
             var isDown7: Bool = (parent4.mode & tool.Controller.ENABLE_KEY) == 0
                 || primary3 < 0 ? false : hxd.Key.isDown(primary3);
             var isDown8: Bool;
             if (!isDown7) {
-                var secondary3: Int = parent4.get_bindings().secondary[leftIndex2];
+                var secondary3: Int = parent4.bindings.secondary[leftIndex2];
                 isDown8 = (parent4.mode & tool.Controller.ENABLE_KEY) == 0 || secondary3 < 0 ? false : hxd.Key.isDown(secondary3);
             } else {
                 isDown8 = true;
             }
             var isDown9: Bool;
             if (!isDown8) {
-                var third3: Int = parent4.get_bindings().third[leftIndex2];
+                var third3: Int = parent4.bindings.third[leftIndex2];
                 isDown9 = (parent4.mode & tool.Controller.ENABLE_KEY) == 0 || third3 < 0 ? false : hxd.Key.isDown(third3);
             } else {
                 isDown9 = true;
             }
-            if (!(!isDown9 && !parent4.padIsDown(parent4.get_bindings().padA[leftIndex2]) && !parent4.padIsDown(parent4.get_bindings().padB[leftIndex2])) || parent4.padIsDown(parent4.get_bindings().padC[leftIndex2])) {
+            if (!(!isDown9 && !parent4.padIsDown(parent4.bindings.padA[leftIndex2]) && !parent4.padIsDown(parent4.bindings.padB[leftIndex2])) || parent4.padIsDown(parent4.bindings.padC[leftIndex2])) {
                 value6 = -1.0 * n2;
             } else {
                 var parent5: tool.Controller = controller3.parent;
-                var primary4: Int = parent5.get_bindings().primary[rightIndex2];
+                var primary4: Int = parent5.bindings.primary[rightIndex2];
                 var isDown10: Bool = (parent5.mode & tool.Controller.ENABLE_KEY) == 0
                     || primary4 < 0 ? false : hxd.Key.isDown(primary4);
                 var isDown11: Bool;
                 if (!isDown10) {
-                    var secondary4: Int = parent5.get_bindings().secondary[rightIndex2];
+                    var secondary4: Int = parent5.bindings.secondary[rightIndex2];
                     isDown11 = (parent5.mode & tool.Controller.ENABLE_KEY) == 0
                         || secondary4 < 0 ? false : hxd.Key.isDown(secondary4);
                 } else {
@@ -386,12 +389,12 @@ class Hero extends Entity {
                 }
                 var isDown12: Bool;
                 if (!isDown11) {
-                    var third4: Int = parent5.get_bindings().third[rightIndex2];
+                    var third4: Int = parent5.bindings.third[rightIndex2];
                     isDown12 = (parent5.mode & tool.Controller.ENABLE_KEY) == 0 || third4 < 0 ? false : hxd.Key.isDown(third4);
                 } else {
                     isDown12 = true;
                 }
-                if (!(!isDown12 && !parent5.padIsDown(parent5.get_bindings().padA[rightIndex2]) && !parent5.padIsDown(parent5.get_bindings().padB[rightIndex2])) || parent5.padIsDown(parent5.get_bindings().padC[rightIndex2])) {
+                if (!(!isDown12 && !parent5.padIsDown(parent5.bindings.padA[rightIndex2]) && !parent5.padIsDown(parent5.bindings.padB[rightIndex2])) || parent5.padIsDown(parent5.bindings.padC[rightIndex2])) {
                     value6 = 1.0 * n2;
                 } else {
                     if (controller3.parent.gc == null) {
@@ -503,8 +506,8 @@ class Hero extends Entity {
         return false;
     };
             (this._level.lAudio.playEventOn(tool.MusicManager.get("crypt_loop", null), this, null, null, null)).holdWhile(keepSfx, true, 0.25, function(chan: hxd.snd.Channel) {
-        var darknessCounterRatio: Float = this.darknessCounter / this.get_darknessCounterMax();
-        chan.set_volume(1.2 * (darknessCounterRatio < 0.0 ? 0.0 : (darknessCounterRatio > 1.0 ? 1.0 : darknessCounterRatio)));
+        var darknessCounterRatio: Float = this.darknessCounter / this.darknessCounterMax;
+        chan.volume = 1.2 * (darknessCounterRatio < 0.0 ? 0.0 : (darknessCounterRatio > 1.0 ? 1.0 : darknessCounterRatio));
     });
         }
         if (this.curseCounter > 0) {
@@ -783,8 +786,8 @@ class Hero extends Entity {
 
     public function hasAnySpeedBuff(): Bool {
         var spdComboKills: Float = this.spdComboKills;
-        var props: Data.Hero_props = this.get_infos().props;
-        var value: Float = (spdComboKills >= props.speedComboMaxMobs ? 1.0 : (this.spdComboKills >= this.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
+        var props: Data.Hero_props = this.infos.props;
+        var value: Float = (spdComboKills >= props.speedComboMaxMobs ? 1.0 : (this.spdComboKills >= this.infos.props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
         if (!(0.0 < value)) {
             if (this.affects[72].length <= 0) {
                 if (this.affects[69].length <= 0) {
@@ -917,7 +920,7 @@ class Hero extends Entity {
     }
 
     public function initSpeedComboTimer(): Void {
-        var value: Float = 30.0 * this.get_infos().props.speedComboDecayTime;
+        var value: Float = 30.0 * this.infos.props.speedComboDecayTime;
         var count: Null<Int>;
         if (this.inventory.hasItem("P_SpeedBuff")) {
             count = Data.item.byId.get("P_SpeedBuff").props.count;
@@ -978,10 +981,10 @@ class Hero extends Entity {
         }
         this.initSpeedComboTimer();
         var spdComboKills2: Float = this.spdComboKills;
-        var props2: Data.Hero_props = this.get_infos().props;
-        var old: Float = (spdComboKills2 >= props2.speedComboMaxMobs ? 1.0 : (this.spdComboKills >= this.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
+        var props2: Data.Hero_props = this.infos.props;
+        var old: Float = (spdComboKills2 >= props2.speedComboMaxMobs ? 1.0 : (this.spdComboKills >= this.infos.props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
         var nextSpdComboKills: Int = this.spdComboKills + 1;
-        var propsSpeedComboMaxMobs: Int = Std.int(this.get_infos().props.speedComboMaxMobs);
+        var propsSpeedComboMaxMobs: Int = Std.int(this.infos.props.speedComboMaxMobs);
         var propsSpeedComboMaxMobs2: Int;
         if (nextSpdComboKills < 0) {
             propsSpeedComboMaxMobs2 = 0;
@@ -994,8 +997,8 @@ class Hero extends Entity {
         }
         this.spdComboKills = propsSpeedComboMaxMobs2;
         var spdComboKills3: Float = this.spdComboKills;
-        var props3: Data.Hero_props = this.get_infos().props;
-        var value: Float = (spdComboKills3 >= props3.speedComboMaxMobs ? 1.0 : (this.spdComboKills >= this.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
+        var props3: Data.Hero_props = this.infos.props;
+        var value: Float = (spdComboKills3 >= props3.speedComboMaxMobs ? 1.0 : (this.spdComboKills >= this.infos.props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
         if (old != value) {
             this._level.fx.speedComboChange(this, true);
             this.customStatuses.remove("affectSpeedUp");
@@ -1051,7 +1054,7 @@ class Hero extends Entity {
         var r: Float = this.life / this.maxLife;
         var ratioRally: Float = this.curRally / this.maxLife;
         var ratioBonus: Float = this.bonusLife / this.maxLife;
-        this.maxLife = Const.scaleHeroLifeToTier(this.get_infos().props.heroLife, this.inventory, this.brutalityTier, this.tacticTier, this.survivalTier);
+        this.maxLife = Const.scaleHeroLifeToTier(this.infos.props.heroLife, this.inventory, this.brutalityTier, this.tacticTier, this.survivalTier);
         var value: Float = this.maxLife * r;
         var value2: Int;
         if (value >= 0.0) {
@@ -1171,7 +1174,7 @@ class Hero extends Entity {
             this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
             e.setCenterRatio(0.5, 0.5);
             e.colorize(0, 1.0);
-            e.set_visible(false);
+            e.visible = false;
             this.trail[i] = e;
         }
         super.disableBar();
@@ -1196,7 +1199,7 @@ class Hero extends Entity {
         if (this.affects[124].length > 0) {
             super.initIceClones();
             for (c in this.iceClones) {
-                c.e.set_visible(true);
+                c.e.visible = true;
             }
         }
     }
@@ -1780,7 +1783,7 @@ class Hero extends Entity {
             }
             return i.clone(true, i.getItemData().commonProps.itemId.toString());
         }
-        var other: tool.InventItem = i.get_pairedItem();
+        var other: tool.InventItem = i.pairedItem;
         if (!i.hasTag("DualWeaponBase") && other != null) {
             ret = other;
         } else {
@@ -2399,7 +2402,7 @@ class Hero extends Entity {
                     i._itemData = dataItem2.byId.get(text2);
                 }
                 itemData = (i._itemData);
-                if ((itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield || !i.hasTag("DualWeaponBase") && !i.hasTag("DualWeaponOffhand")) && i.get_pairedItem() == null && !i.authorizeDoublons() && itemInInventory != null) {
+                if ((itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield || !i.hasTag("DualWeaponBase") && !i.hasTag("DualWeaponOffhand")) && i.pairedItem == null && !i.authorizeDoublons() && itemInInventory != null) {
                     tool.log.LogUtils.logInformation('Call ReplaceSingleItem, from:{${Std.string(from)}}, i:{${Std.string(i)}}, old:{${Std.string(itemInInventory)}}', cast { fileName: "src/en/Hero.hx", lineNumber: 1624, className: "en.Hero", methodName: "pickItem" });
                     new ReplaceSingleItem(from, i, itemInInventory, finalize);
                 } else {
@@ -2512,8 +2515,8 @@ class Hero extends Entity {
                                 i._itemData = dataItem5.byId.get(text2);
                             }
                             itemData4 = (i._itemData);
-                            if ((itemData4.group == Data.Item_group.Melee || itemData4.group == Data.Item_group.Ranged || itemData4.group == Data.Item_group.Shield) && (i.hasTag("DualWeaponBase") || i.hasTag("DualWeaponOffhand")) || i.get_pairedItem() != null) {
-                                if (i.get_pairedItem() == null) {
+                            if ((itemData4.group == Data.Item_group.Melee || itemData4.group == Data.Item_group.Ranged || itemData4.group == Data.Item_group.Shield) && (i.hasTag("DualWeaponBase") || i.hasTag("DualWeaponOffhand")) || i.pairedItem != null) {
+                                if (i.pairedItem == null) {
                                     switch (i.kind) {
                                         case Weapon(id):
                                             text2 = id;
@@ -2582,7 +2585,7 @@ class Hero extends Entity {
                                     other.setPairedItem(i);
                                 }
                                 tool.log.LogUtils.logInformation('Call ReplaceItemWithDual, from:{${Std.string(from)}}, i:{${Std.string(i)}}', cast { fileName: "src/en/Hero.hx", lineNumber: 1642, className: "en.Hero", methodName: "pickItem" });
-                                new ReplaceItemWithDual(from, i, i.get_pairedItem(), finalize);
+                                new ReplaceItemWithDual(from, i, i.pairedItem, finalize);
                             } else {
                                 tool.log.LogUtils.logInformation('Call ReplaceItem, from:{${Std.string(from)}}, i:{${Std.string(i)}}', cast { fileName: "src/en/Hero.hx", lineNumber: 1649, className: "en.Hero", methodName: "pickItem" });
                                 new ReplaceItem(from, i, finalize);
@@ -2968,7 +2971,7 @@ class Hero extends Entity {
                     this.inventory.add(i);
                 }
                 this.onEquipedItemsChange();
-                this.hudOnItemPick(i, from.get_globalSprX(), from.get_globalSprY());
+                this.hudOnItemPick(i, from.globalSprX, from.globalSprY);
                 if (i._itemData == null) {
                     var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     var iKind12: tool.InventItemKind = i.kind;
@@ -3003,10 +3006,10 @@ class Hero extends Entity {
                     i._itemData = dataItem2.byId.get(kindId3);
                 }
                 var itemData2: Data.Item = (cast i._itemData);
-                if ((itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield) && (i.hasTag("DualWeaponBase") || i.hasTag("DualWeaponOffhand")) && i.get_pairedItem() != null) {
-                    this.inventory.add(i.get_pairedItem());
+                if ((itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield) && (i.hasTag("DualWeaponBase") || i.hasTag("DualWeaponOffhand")) && i.pairedItem != null) {
+                    this.inventory.add(i.pairedItem);
                     this.onEquipedItemsChange();
-                    this.hudOnItemPick(i.get_pairedItem(), from.get_globalSprX(), from.get_globalSprY());
+                    this.hudOnItemPick(i.pairedItem, from.globalSprX, from.globalSprY);
                 }
                 var iKind13: tool.InventItemKind = i.kind;
                 switch (iKind13) {
@@ -3057,7 +3060,7 @@ class Hero extends Entity {
                     this.inventory.add(i);
                 }
                 this.onEquipedItemsChange();
-                this.hudOnItemPick(i, from.get_globalSprX(), from.get_globalSprY());
+                this.hudOnItemPick(i, from.globalSprX, from.globalSprY);
                 if (i._itemData == null) {
                     var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     var iKind15: tool.InventItemKind = i.kind;
@@ -3092,10 +3095,10 @@ class Hero extends Entity {
                     i._itemData = dataItem4.byId.get(kindId3);
                 }
                 var itemData4: Data.Item = (cast i._itemData);
-                if ((itemData4.group == Data.Item_group.Melee || itemData4.group == Data.Item_group.Ranged || itemData4.group == Data.Item_group.Shield) && (i.hasTag("DualWeaponBase") || i.hasTag("DualWeaponOffhand")) && i.get_pairedItem() != null) {
-                    this.inventory.add(i.get_pairedItem());
+                if ((itemData4.group == Data.Item_group.Melee || itemData4.group == Data.Item_group.Ranged || itemData4.group == Data.Item_group.Shield) && (i.hasTag("DualWeaponBase") || i.hasTag("DualWeaponOffhand")) && i.pairedItem != null) {
+                    this.inventory.add(i.pairedItem);
                     this.onEquipedItemsChange();
-                    this.hudOnItemPick(i.get_pairedItem(), from.get_globalSprX(), from.get_globalSprY());
+                    this.hudOnItemPick(i.pairedItem, from.globalSprX, from.globalSprY);
                 }
                 var iKind16: tool.InventItemKind = i.kind;
                 switch (iKind16) {
@@ -3108,7 +3111,7 @@ class Hero extends Entity {
             case Talisman(_):
                 this.inventory.add(i);
                 this.onEquipedItemsChange();
-                this.hudOnItemPick(i, from.get_globalSprX(), from.get_globalSprY());
+                this.hudOnItemPick(i, from.globalSprX, from.globalSprY);
                 Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_talisman, null);
             case BagItem(_):
                 this.inventory.add(i);
@@ -3278,7 +3281,7 @@ class Hero extends Entity {
                             gameLog2.textBmp(value4, 16777215, Icon.createItemIcon(str, null), null);
                             this.onEquipedItemsChange();
                             var me: Audio = Audio.ME;
-                            var loader = hxd.Res.get_loader();
+                            var loader = hxd.Res.loader;
                             text2 = "sfx/inter/pick_book.wav";
                             me.playUIEvent((cast loader.loadCache(text2, hxd.res.Sound) : hxd.res.Sound), null);
                         case "QuarterUp":
@@ -3323,7 +3326,7 @@ class Hero extends Entity {
                             gameLog3.textBmp(value4, 16777215, Icon.createItemIcon(str, null), null);
                             this.onEquipedItemsChange();
                             var me2: Audio = Audio.ME;
-                            var loader2 = hxd.Res.get_loader();
+                            var loader2 = hxd.Res.loader;
                             text2 = "sfx/inter/pick_book.wav";
                             me2.playUIEvent((cast loader2.loadCache(text2, hxd.res.Sound) : hxd.res.Sound), null);
                         case "TacticUp":
@@ -3361,7 +3364,7 @@ class Hero extends Entity {
                             gameLog4.textBmp(value4, 16777215, Icon.createItemIcon(str, null), null);
                             this.onEquipedItemsChange();
                             var me3: Audio = Audio.ME;
-                            var loader3 = hxd.Res.get_loader();
+                            var loader3 = hxd.Res.loader;
                             text2 = "sfx/inter/pick_book.wav";
                             me3.playUIEvent((cast loader3.loadCache(text2, hxd.res.Sound) : hxd.res.Sound), null);
                         case "TridentKey":
@@ -3567,7 +3570,7 @@ class Hero extends Entity {
                     }
                     gameLog5.text(value4, 12759173, item2, null);
                 }
-                this.hudOnItemPick(i, from.get_globalSprX(), from.get_globalSprY());
+                this.hudOnItemPick(i, from.globalSprX, from.globalSprY);
             case __D_Passive:
             case Consumable(_):
                 if (i._itemData == null) {
@@ -3776,13 +3779,13 @@ class Hero extends Entity {
                         case "AllUp":
                             var i2 = tool.InventItem.fromItem("SurvivalUp", null);
                             this.inventory.add(i2);
-                            this.hudOnItemPick(i2, from.get_globalSprX(), from.get_globalSprY());
+                            this.hudOnItemPick(i2, from.globalSprX, from.globalSprY);
                             var i3 = tool.InventItem.fromItem("BrutalityUp", null);
                             this.inventory.add(i3);
-                            this.hudOnItemPick(i3, from.get_globalSprX(), from.get_globalSprY());
+                            this.hudOnItemPick(i3, from.globalSprX, from.globalSprY);
                             var i4 = tool.InventItem.fromItem("TacticUp", null);
                             this.inventory.add(i4);
-                            this.hudOnItemPick(i4, from.get_globalSprX(), from.get_globalSprY());
+                            this.hudOnItemPick(i4, from.globalSprX, from.globalSprY);
                             this.computeTiers();
                             var gameLog6: LogManager = this._level.game.log;
                             var value4 = Lang.t._("Vos 3 caractéristiques ont été augmentées !");
@@ -3834,7 +3837,7 @@ class Hero extends Entity {
                                         i++;
                                         var item = tool.InventItem.fromItem("BrutalityUp", null);
                                         this.inventory.add(item);
-                                        this.hudOnItemPick(item, from.get_globalSprX(), from.get_globalSprY());
+                                        this.hudOnItemPick(item, from.globalSprX, from.globalSprY);
                                     }
                                     var i = 0;
                                     var repartitionGet2: Null<Int> = repartition.get("Tactic");
@@ -3845,7 +3848,7 @@ class Hero extends Entity {
                                         i++;
                                         var item = tool.InventItem.fromItem("TacticUp", null);
                                         this.inventory.add(item);
-                                        this.hudOnItemPick(item, from.get_globalSprX(), from.get_globalSprY());
+                                        this.hudOnItemPick(item, from.globalSprX, from.globalSprY);
                                     }
                                     var i = 0;
                                     var repartitionGet3: Null<Int> = repartition.get("Survival");
@@ -3856,7 +3859,7 @@ class Hero extends Entity {
                                         i++;
                                         var item = tool.InventItem.fromItem("SurvivalUp", null);
                                         this.inventory.add(item);
-                                        this.hudOnItemPick(item, from.get_globalSprX(), from.get_globalSprY());
+                                        this.hudOnItemPick(item, from.globalSprX, from.globalSprY);
                                     }
                                     var flag: Bool;
                                     if (this.inventory.hasTalisman()) {
@@ -3903,7 +3906,7 @@ class Hero extends Entity {
                                         var i2 = tool.InventItem.fromItem("Talisman1", null);
                                         lootgen.finalizeItem(i2, 0, (null : Room), (null : Array<String>));
                                         this.inventory.add(i2);
-                                        this.hudOnItemPick(i2, from.get_globalSprX(), from.get_globalSprY());
+                                        this.hudOnItemPick(i2, from.globalSprX, from.globalSprY);
                                     }
                                     ig.rerollAndReplaceTierAffix(this.inventory.getTalisman(), this.inventory.getMainTier(false));
                                     this.computeTiers();
@@ -4169,7 +4172,7 @@ class Hero extends Entity {
                 } else {
                     from.popText(Lang.t.get("+::n:: {iconCoin@img}", { _n: value2 }), 16760576);
                     this.addMoney(value);
-                    this.hudOnItemPick(i, from.get_globalSprX(), from.get_globalSprY());
+                    this.hudOnItemPick(i, from.globalSprX, from.globalSprY);
                     var iKind33: tool.InventItemKind = i.kind;
                     switch (iKind33) {
                         case Weapon(id):
@@ -4792,7 +4795,7 @@ class Hero extends Entity {
 
     public function onHitGlobalShield(a: tool.atk.AttackData): Void {
         if (this.inventory.hasEquipedTag("Shield") && !a.hasTag(10) && a.dmgType != DamageType.DarkMatter && a.dmgType != DamageType.ElectricityOverflow && a.dmgType != DamageType.Poison && a.dmgType != DamageType.Fire && a.dmgType != DamageType.Bleed && a.dmgType != DamageType.BleedExplosion) {
-            this.setAffectS(28, this.get_infos().props.onHitGlobalShield);
+            this.setAffectS(28, this.infos.props.onHitGlobalShield);
         }
     }
 
@@ -4950,7 +4953,7 @@ class Hero extends Entity {
         if (this.customHitSound != null && this.customHitSound.length > 0) {
             return this.customHitSound[Std.random(this.customHitSound.length - 1 + 1)];
         }
-        return hxd.Res.load(this.get_infos().sounds.dmg).toSound();
+        return hxd.Res.load(this.infos.sounds.dmg).toSound();
     }
 
     public function tryToPlayAtkSound(chance: Float = 0.3, baseVolume: Float = 1.0): Void {
@@ -5129,7 +5132,7 @@ class Hero extends Entity {
         super.removeAllAffects(32);
         Achievements.setAchievement(EAchievement.FEAT_SURVIVE_CURSE);
         var userStats: UserStats = this.getUser().userStats;
-        userStats.set_curseSurvived(userStats.curseSurvived + 1);
+        userStats.curseSurvived = userStats.curseSurvived + 1;
         if (this._level.game.isScoring()) {
             this._level.game.addScore(this, Std.int(cast Const.value0("ScoreEndCurse")) * this._level.game.scoring.curseMult);
             this._level.game.scoring.curseMult = 0;
@@ -5249,7 +5252,7 @@ class Hero extends Entity {
                 super.removeAllAffects(28);
                 var cd3: tool.Cooldown = this.cd;
                 cd3.setF("isFakingDeath", 1.0, false);
-                var heroDeathChannel: hxd.snd.Channel = Audio.ME.playUIEvent(hxd.Res.load(this.get_infos().sounds.death).toSound(), null);
+                var heroDeathChannel: hxd.snd.Channel = Audio.ME.playUIEvent(hxd.Res.load(this.infos.sounds.death).toSound(), null);
                 new cine.FakeHeroDeath(this, (cast this._level.boss : en.mob.boss.Queen), this.cd.has("fatalFalling"), this._level.boss.getOldSkillInfos("grabHero"), heroDeathChannel);
                 HUD.ME.hide(null);
                 var cd4: tool.Cooldown = this.cd;
@@ -5280,7 +5283,7 @@ class Hero extends Entity {
     public function deathRespawn(): Void {
         if (this.cd.has("fatalFalling")) {
             this.respawnOnLastStable(false, 0.0);
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
             this.cd.setF("isFakingDeath", 1.0, false);
         }
         this.life = 1;
@@ -5833,7 +5836,7 @@ class Hero extends Entity {
                     }
                     itemData = (itemToLeg._itemData);
                     if ((itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) && (itemToLeg.hasTag("DualWeaponBase") || itemToLeg.hasTag("DualWeaponOffhand"))) {
-                        var other: tool.InventItem = itemToLeg.get_pairedItem();
+                        var other: tool.InventItem = itemToLeg.pairedItem;
                         if (other != null) {
                             this.inventory.remove(other);
                         }
@@ -5846,8 +5849,8 @@ class Hero extends Entity {
                 var user: User = this.getUser();
                 ig.generateStats(itemToLeg, user, true, true, (null:Array<String>));
                 ig.finalizeLegendary(itemToLeg);
-                if (itemToLeg.hasTag("DualWeaponBase") && itemToLeg.get_pairedItem() != null) {
-                    var offhand: tool.InventItem = itemToLeg.get_pairedItem();
+                if (itemToLeg.hasTag("DualWeaponBase") && itemToLeg.pairedItem != null) {
+                    var offhand: tool.InventItem = itemToLeg.pairedItem;
                     var user2: User = this.getUser();
                     ig.generateStats(offhand, user2, true, true, (null:Array<String>));
                     ig.finalizeLegendary(offhand);
@@ -6008,7 +6011,7 @@ class Hero extends Entity {
         this.lastHitTimer = 36.0;
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        cd2.setF("rallyEffectMaintain", this.get_infos().props.rallyLossTick * cd3.baseFps, false);
+        cd2.setF("rallyEffectMaintain", this.infos.props.rallyLossTick * cd3.baseFps, false);
         var prevLife: Int = this.life;
         super.applyAttackResult(a);
         var preventDeathThreshold: Float = this.maxLife * Const.value0("SuddenDeathPrevention");
@@ -6031,7 +6034,7 @@ class Hero extends Entity {
             if (this.inventory.hasItem("P_Health")) {
                 trueDamage = 0.0;
             } else {
-                trueDamage = damageTaken * this.get_infos().props.unrallyableDamage;
+                trueDamage = damageTaken * this.infos.props.unrallyableDamage;
             }
             this.curRally -= trueDamage;
         }
@@ -6132,7 +6135,7 @@ class Hero extends Entity {
         this.cd.setF("land", (sec + 0.05) * this.cd.baseFps, false);
         if (stun) {
             this.setAffectS(8, sec);
-            this._level.lAudio.playEvent(hxd.Res.load(this.get_infos().sounds.stun).toSound(), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.load(this.infos.sounds.stun).toSound(), null, null, null);
         } else {
             this.lockControlsS(sec);
         }
@@ -6141,7 +6144,7 @@ class Hero extends Entity {
         }
         if (!this.isChargingSkill()) {
             if (this.affects[23].length <= 0) {
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
             }
         }
     }
@@ -6196,24 +6199,24 @@ class Hero extends Entity {
         this.cd.unset("ladderLock");
         var flag: Bool;
         if (this.affects[23].length <= 0) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             var anim2: AnimManager;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group != "airShoot") {
-                    anim2 = this.spr.get_anim();
+                    anim2 = this.spr.anim;
                     flag = !anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "jumpTransition";
                 } else {
                     flag = true;
                 }
             } else {
-                anim2 = this.spr.get_anim();
+                anim2 = this.spr.anim;
                 flag = !anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "jumpTransition";
             }
         } else {
             flag = false;
         }
         if (flag) {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         }
         this.heroSignals.landSignal.dispatch(height);
         if (this.affects[3].length > 0) {
@@ -6472,7 +6475,7 @@ class Hero extends Entity {
         } else {
             this.cd.setS("fatalFallRepop", 0.5, false);
         }
-        this._level.lAudio.playEvent(hxd.Res.load(this.get_infos().sounds.fall).toSound(), null, null, null);
+        this._level.lAudio.playEvent(hxd.Res.load(this.infos.sounds.fall).toSound(), null, null, null);
     }
 
     public function respawnOnLastStable(hasClimbAnim: Bool, immunityS: Float): Void {
@@ -6859,9 +6862,9 @@ class Hero extends Entity {
             if (!(levelMap19.hasColl(rightCx, belowCy2))) {
                 this.dir = -1;
             }
-            this.spr.get_anim().play("endClimb", null, null).setSpeed(0.3);
+            this.spr.anim.play("endClimb", null, null).setSpeed(0.3);
         } else {
-            this.spr.get_anim().play("rise", null, null).setSpeed(0.75);
+            this.spr.anim.play("rise", null, null).setSpeed(0.75);
             this.lockControlsS(0.5);
         }
     }
@@ -7148,14 +7151,14 @@ class Hero extends Entity {
         for (e in this._level.entities) {
             var flag: Bool;
             if (e.canBeActivated(this)) {
-                var dx = this.cx - e.get_interactX() / 24.0;
+                var dx = this.cx - e.interactX / 24.0;
                 flag = (dx < 0.0 ? -dx : dx) >= 5.0;
             } else {
                 flag = true;
             }
             var flag2: Bool;
             if (!flag) {
-                var dy = this.cy - e.get_interactY() / 24.0;
+                var dy = this.cy - e.interactY / 24.0;
                 flag2 = (dy < 0.0 ? -dy : dy) >= 5.0;
             } else {
                 flag2 = true;
@@ -7165,8 +7168,8 @@ class Hero extends Entity {
             }
             var xPx = this.getFootX();
             var centerY = this.getCenterY();
-            var interactX: Float = e.get_interactX();
-            var interactY: Float = e.get_interactY();
+            var interactX: Float = e.interactX;
+            var interactY: Float = e.interactY;
             var dist: Float = Math.sqrt((xPx - interactX) * (xPx - interactX) + (centerY - interactY) * (centerY - interactY));
             var flag3: Bool;
             if (maxDist >= dist) {
@@ -7175,7 +7178,7 @@ class Hero extends Entity {
                     if (e.cx == owner.cx && e.cy == owner.cy) {
                         value4 = 20.0 + e.activationPriority * 0.001;
                     } else {
-                        var dx = owner.getFootX() - e.get_interactX();
+                        var dx = owner.getFootX() - e.interactX;
                         var sc = (maxDist - (dx < 0.0 ? -dx : dx)) / 24.0 + e.activationPriority;
                         value4 = sc + (owner.dir == (e == null ? owner.dir : (owner.getFootX() > e.getFootX() ? -1 : 1)) ? 0.3 : 0.0);
                     }
@@ -7190,7 +7193,7 @@ class Hero extends Entity {
                 if (e.cx == owner.cx && e.cy == owner.cy) {
                     bestScore = 20.0 + e.activationPriority * 0.001;
                 } else {
-                    var dx = owner.getFootX() - e.get_interactX();
+                    var dx = owner.getFootX() - e.interactX;
                     var sc = (maxDist - (dx < 0.0 ? -dx : dx)) / 24.0 + e.activationPriority;
                     bestScore = sc + (owner.dir == (e == null ? owner.dir : (owner.getFootX() > e.getFootX() ? -1 : 1)) ? 0.3 : 0.0);
                 }
@@ -7205,11 +7208,11 @@ class Hero extends Entity {
         }
         var flag4: Bool;
         if (!this._level.game.hasCinematic()) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             if (!anim.destroyed && anim.stack.length > 0 && anim.stack[0].group == "crouchInteract") {
                 flag4 = true;
             } else {
-                var anim3 = this.spr.get_anim();
+                var anim3 = this.spr.anim;
                 flag4 = !anim3.destroyed && anim3.stack.length > 0 && anim3.stack[0].group == "Petting";
             }
         } else {
@@ -7226,7 +7229,7 @@ class Hero extends Entity {
         if (flag5) {
             var flag6: Bool;
             if (this.focused != null) {
-                var anim2: AnimManager = this.spr.get_anim();
+                var anim2: AnimManager = this.spr.anim;
                 flag6 = !(!anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "Petting");
             } else {
                 flag6 = false;
@@ -7234,7 +7237,7 @@ class Hero extends Entity {
             if (flag6) {
                 this.focused.onInterruptLongPress();
             }
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
             var cd2: tool.Cooldown = this.cd;
             cd2.unset("longPressAnim");
         }
@@ -7277,9 +7280,9 @@ class Hero extends Entity {
                         }
                         if (flag8 && !this.cd.has("longPressAnim") && !Std.is(this.focused, en.inter.Npc)) {
                             if (!Std.is(this.focused, en.pet.PetMob) && !Std.is(this.focused, en.Pet)) {
-                                this.spr.get_anim().play("crouchInteract", null, null).loop(null);
+                                this.spr.anim.play("crouchInteract", null, null).loop(null);
                             } else {
-                                this.spr.get_anim().play("Petting", null, null).loop(null);
+                                this.spr.anim.play("Petting", null, null).loop(null);
                             }
                             var cd5: tool.Cooldown = this.cd;
                             cd5.setF("longPressAnim", 99.0 * this.cd.baseFps, false);
@@ -7531,7 +7534,7 @@ class Hero extends Entity {
         HUD.ME.hide(null);
         this._level.game.killTwitchVotes(null);
         pr.ModEventManager.get_instance().heroDies();
-        Audio.ME.playUIEvent(hxd.Res.load(this.get_infos().sounds.death).toSound(), null);
+        Audio.ME.playUIEvent(hxd.Res.load(this.infos.sounds.death).toSound(), null);
         if (!this._level.game.isTraining()) {
             var lockedAspects: Array<Data.Item> = ([] : Array<Data.Item>);
             for (item in Data.item.all.castArray()) {
@@ -7581,12 +7584,12 @@ class Hero extends Entity {
         t.colorize(col);
         var add2: h2d.BlendMode = (cast(add, Bool) ? h2d.BlendMode.Add : h2d.BlendMode.Alpha);
         t.blendMode = add2;
-        t.set_visible(true);
+        t.visible = true;
         t.alpha = cast(alpha, Float);
     }
 
     public function copyTrail(from: HSprite, to: HSprite): Void {
-        to.set_visible(to.x != from.x || to.y != from.y);
+        to.visible = to.x != from.x || to.y != from.y;
         to.x = from.x;
         to.y = from.y;
                 to.set(null, from.groupName, from.frame);
@@ -7641,12 +7644,12 @@ class Hero extends Entity {
             if (isActive) {
                 super.initIceClones();
                 for (c in this.iceClones) {
-                    c.e.set_visible(true);
+                    c.e.visible = true;
                 }
             } else {
                 if (this.affects[124].length <= 0) {
                     for (c in this.iceClones) {
-                        c.e.set_visible(false);
+                        c.e.visible = false;
                     }
                 }
             }
@@ -7663,16 +7666,16 @@ class Hero extends Entity {
             if (isActive) {
                 super.initIceClones();
                 for (c in this.iceClones) {
-                    c.e.set_visible(true);
+                    c.e.visible = true;
                 }
             } else {
                 for (c in this.iceClones) {
-                    c.e.set_visible(false);
+                    c.e.visible = false;
                 }
             }
         }
         if (x == 0 && isActive) {
-            this._level.lAudio.playEvent(hxd.Res.load(this.get_infos().sounds.duck).toSound(), 0.5, null, null);
+            this._level.lAudio.playEvent(hxd.Res.load(this.infos.sounds.duck).toSound(), 0.5, null, null);
         }
         if (x == 72 || x == 69 || x == 71 || x == 70 || x == 78) {
             if (isActive) {
@@ -7828,7 +7831,7 @@ class Hero extends Entity {
     public function triggerExplorerInstinct(feedback: Bool = true): Void {
         if (feedback) {
             this._level.lAudio.playEvent(hxd.Res.sfx.active.active_map_use, null, null, null);
-            this._level.fx.dispShockWave(this.get_headX(), this.get_headY(), 240.0, null, null);
+            this._level.fx.dispShockWave(this.headX, this.headY, 240.0, null, null);
             this._level.game.log.text(Lang.t._("Instinct de l'explorateur"), null, null, null);
         }
         var levelMap: LevelMap = this.getLevelMap();
@@ -8651,8 +8654,8 @@ class Hero extends Entity {
                             this._level.fx.grabJump(this.getFootX(), this.getFootY(), this.dir);
                             this.setAffectS(1, 0.24);
                             if (this.affects[3].length <= 0) {
-                                this.spr.get_anim().stopWithStateAnims();
-                                this.spr.get_anim().play("rise", null, null).setSpeed(1.5);
+                                this.spr.anim.stopWithStateAnims();
+                                this.spr.anim.play("rise", null, null).setSpeed(1.5);
                             }
                             this.lockControlsS(0.1);
                             this.setAffectS(5, 0.08);
@@ -8664,8 +8667,8 @@ class Hero extends Entity {
                                 this._level.fx.grabJump(this.getFootX(), this.getFootY(), this.dir);
                                 this.setAffectS(1, 0.24);
                                 if (this.affects[3].length <= 0) {
-                                    this.spr.get_anim().stopWithStateAnims();
-                                    this.spr.get_anim().play("rise", null, null).setSpeed(1.5);
+                                    this.spr.anim.stopWithStateAnims();
+                                    this.spr.anim.play("rise", null, null).setSpeed(1.5);
                                 }
                                 this.lockControlsS(0.1);
                                 this.setAffectS(5, 0.08);
@@ -8693,7 +8696,7 @@ class Hero extends Entity {
                             this._level.fx.grabClimb(this.getFootX(), this.getFootY(), this.dir);
                             this.bdx = this.bdy = this.dx = this.dy = 0.0;
                             this.setAffectS(1, 0.4);
-                            this.spr.get_anim().play("endClimb", null, null).setSpeed(0.7);
+                            this.spr.anim.play("endClimb", null, null).setSpeed(0.7);
                             this.cd.setF("cliffClimbing", 0.25 * this.cd.baseFps, false);
                             this.lockControlsS(0.25);
                             this.setAffectS(5, 0.23);
@@ -8769,7 +8772,7 @@ class Hero extends Entity {
         this.collisionMode = CollisionMode.Pully;
         this.setAffectS(80, 2.5);
         this.lockControlsS(0.5);
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
     }
 
     public function startClimbing(onLadder: Bool): Void {
@@ -8816,7 +8819,7 @@ class Hero extends Entity {
         this.collisionMode = ladder;
         this.hasGravity = false;
         this.lockControlsS(0.1);
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         if (onLadder) {
             this.playClimbSfx();
         }
@@ -8829,7 +8832,7 @@ class Hero extends Entity {
         this.climbPushDir = 0;
         this.collisionMode = CollisionMode.Normal;
         this.hasGravity = true;
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         this.cd.unset("wasOnGround");
         this.cd.setF("climbLock", 0.25 * this.cd.baseFps, false);
         this.heroSignals.stopClimbingSignal.dispatch();
@@ -8840,7 +8843,7 @@ class Hero extends Entity {
         super.cancelVelocities();
         this.setPosCase(this.cx, tcy, this.xr, cast 1);
         if (!this.isChargingSkill()) {
-            this.spr.get_anim().play("endClimb", null, null).setSpeed(1.0);
+            this.spr.anim.play("endClimb", null, null).setSpeed(1.0);
         }
         this.setAffectS(1, 0.55);
         this.lockControlsS(0.22);
@@ -8949,13 +8952,13 @@ class Hero extends Entity {
                 controller2 = this.controller;
                 var n32: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks: Array<Int> = controller2.getMovementSticks(null);
-                var value3: Float = ({var neg=11;var pos=13;var zone=controller2.leftDeadZone;if(controller2.isInputLocked()){0.;}else if(controller2.parent.isHeld(neg)){-1.*n32;}else if(controller2.parent.isHeld(pos)){1.*n32;}else if(controller2.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks){var gp=controller2.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n32;}});
+                var value3: Float = controller2.axisValue(11, 13, movementSticks, controller2.leftDeadZone, n32);
                 if (value3 < 0.0 && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
                     if (this.dir != -1 && this.dx != 0.0) {
                         this.accelFactor = 0.0;
                         if (this.isOnGround()) {
                             if (this.affects[0].length <= 0 && !this.cd.has("noVolte")) {
-                                this.spr.get_anim().play("volte", null, null);
+                                this.spr.anim.play("volte", null, null);
                             }
                         }
                     }
@@ -8963,7 +8966,7 @@ class Hero extends Entity {
                     var controller3: tool.Controller.ControllerAccess = this.controller;
                     var n33: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks2: Array<Int> = controller3.getMovementSticks(null);
-                    var speed=({var neg=11;var pos=13;var zone=controller3.leftDeadZone;if(controller3.isInputLocked()){0.;}else if(controller3.parent.isHeld(neg)){-1.*n33;}else if(controller3.parent.isHeld(pos)){1.*n33;}else if(controller3.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks2){var gp=controller3.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n33;}});
+                    var speed=controller3.axisValue(11, 13, movementSticks2, controller3.leftDeadZone, n33);
                     {var speed=speed;                this.frameWalkSpd = (speed < 0.0 ? -speed : speed);}
                     var frameWalkSpd = this.frameWalkSpd;
                     if (frameWalkSpd < 0.7) {
@@ -8974,13 +8977,13 @@ class Hero extends Entity {
                 var controller6: tool.Controller.ControllerAccess = this.controller;
                 var n34: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks3: Array<Int> = controller6.getMovementSticks(null);
-                var value5=({var neg=11;var pos=13;var zone=controller6.leftDeadZone;if(controller6.isInputLocked()){0.;}else if(controller6.parent.isHeld(neg)){-1.*n34;}else if(controller6.parent.isHeld(pos)){1.*n34;}else if(controller6.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks3){var gp=controller6.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n34;}});
+                var value5=controller6.axisValue(11, 13, movementSticks3, controller6.leftDeadZone, n34);
                 if (value5 > 0.0 && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
                     if (this.dir != 1 && this.dx != 0.0) {
                         this.accelFactor = 0.0;
                         if (this.isOnGround()) {
                             if (this.affects[0].length <= 0 && !this.cd.has("noVolte")) {
-                                this.spr.get_anim().play("volte", null, null);
+                                this.spr.anim.play("volte", null, null);
                             }
                         }
                     }
@@ -8988,7 +8991,7 @@ class Hero extends Entity {
                     var controller4: tool.Controller.ControllerAccess = this.controller;
                     var n35: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks4: Array<Int> = controller4.getMovementSticks(null);
-                    var speed = ({var neg=11;var pos=13;var zone=controller4.leftDeadZone;if(controller4.isInputLocked()){0.;}else if(controller4.parent.isHeld(neg)){-1.*n35;}else if(controller4.parent.isHeld(pos)){1.*n35;}else if(controller4.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks4){var gp=controller4.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n35;}});
+                    var speed = controller4.axisValue(11, 13, movementSticks4, controller4.leftDeadZone, n35);
                     {var speed=speed;                this.frameWalkSpd = (speed < 0.0 ? -speed : speed);}
                     var frameWalkSpd2 = this.frameWalkSpd;
                     if (frameWalkSpd2 < 0.7) {
@@ -9000,23 +9003,23 @@ class Hero extends Entity {
         var controller7: tool.Controller.ControllerAccess = this.controller;
         var n36: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
         var movementSticks5: Array<Int> = controller7.getMovementSticks(null);
-        var value6: Float = ({var neg=11;var pos=13;var zone=controller7.leftDeadZone;if(controller7.isInputLocked()){0.;}else if(controller7.parent.isHeld(neg)){-1.*n36;}else if(controller7.parent.isHeld(pos)){1.*n36;}else if(controller7.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks5){var gp=controller7.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n36;}});
+        var value6: Float = controller7.axisValue(11, 13, movementSticks5, controller7.leftDeadZone, n36);
         var flag4: Bool;
         if (!(value6 < 0.0)) {
             var controller8: tool.Controller.ControllerAccess = this.controller;
             var n37: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks6: Array<Int> = controller8.getMovementSticks(null);
-            var value7: Float = ({var neg=11;var pos=13;var zone=controller8.leftDeadZone;if(controller8.isInputLocked()){0.;}else if(controller8.parent.isHeld(neg)){-1.*n37;}else if(controller8.parent.isHeld(pos)){1.*n37;}else if(controller8.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks6){var gp=controller8.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n37;}});
+            var value7: Float = controller8.axisValue(11, 13, movementSticks6, controller8.leftDeadZone, n37);
             flag4 = !(value7 > 0.0);
         } else {
             flag4 = false;
         }
         if (flag4) {
             this.accelFactor = 1.0;
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group == "volte") {
-                    this.spr.get_anim().stopWithStateAnims();
+                    this.spr.anim.stopWithStateAnims();
                 }
             }
         }
@@ -9035,7 +9038,7 @@ class Hero extends Entity {
                 var controller9: tool.Controller.ControllerAccess = this.controller;
                 var n38: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 controller9.getMovementSticks(true);
-                var frameWalkSpd2=({var neg=12;var pos=10;var zone=controller9.leftDeadZone;if(controller9.isInputLocked()){0.;}else if(controller9.parent.isHeld(neg)){-1.*n38;}else if(controller9.parent.isHeld(pos)){1.*n38;}else 0.;});
+                var frameWalkSpd2=controller9.digitalAxis(12, 10, n38);
                 flag6 = frameWalkSpd2 < 0.0;
             } else {
                 flag6 = false;
@@ -9056,7 +9059,7 @@ class Hero extends Entity {
             }
         }
         if (this.isOnGround()) {
-            {var cd=this.cd; var fps=this.cd; cd.setF("wasOnGround", this.get_infos().props.coyoteTime*fps.baseFps, false);}
+            {var cd=this.cd; var fps=this.cd; cd.setF("wasOnGround", this.infos.props.coyoteTime*fps.baseFps, false);}
         }
         var flag9: Bool;
         if (!super.moveBlocked()) {
@@ -9069,7 +9072,7 @@ class Hero extends Entity {
             var controller10: tool.Controller.ControllerAccess = this.controller;
             var n39: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             controller10.getMovementSticks(true);
-            var value8=({var neg=12;var pos=10;var zone=controller10.leftDeadZone;if(controller10.isInputLocked()){0.;}else if(controller10.parent.isHeld(neg)){-1.*n39;}else if(controller10.parent.isHeld(pos)){1.*n39;}else 0.;});
+            var value8=controller10.digitalAxis(12, 10, n39);
             flag10 = value8 > 0.0;
         } else {
             flag10 = false;
@@ -9079,7 +9082,7 @@ class Hero extends Entity {
             var controller11: tool.Controller.ControllerAccess = this.controller;
             var n41: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks7: Array<Int> = controller11.getMovementSticks(null);
-            var speed2: Float = ({var neg=11;var pos=13;var zone=controller11.leftDeadZone;if(controller11.isInputLocked()){0.;}else if(controller11.parent.isHeld(neg)){-1.*n41;}else if(controller11.parent.isHeld(pos)){1.*n41;}else if(controller11.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks7){var gp=controller11.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n41;}});
+            var speed2: Float = controller11.axisValue(11, 13, movementSticks7, controller11.leftDeadZone, n41);
             var speed=speed2;        inRange = (speed < 0.0 ? -speed : speed) <= 0.67;
         } else {
             inRange = false;
@@ -9113,12 +9116,12 @@ class Hero extends Entity {
             var controller12: tool.Controller.ControllerAccess = this.controller;
             var n43: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             controller12.getMovementSticks(true);
-            var value10:Float=({var neg=12;var pos=10;var zone=controller12.leftDeadZone;if(controller12.isInputLocked()){0.;}else if(controller12.parent.isHeld(neg)){-1.*n43;}else if(controller12.parent.isHeld(pos)){1.*n43;}else 0.;});
+            var value10:Float=controller12.digitalAxis(12, 10, n43);
             if(!(value10>0.0)){
                 var controller13: tool.Controller.ControllerAccess = this.controller;
                 var n44: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 controller13.getMovementSticks(true);
-                var value11=({var neg=12;var pos=10;var zone=controller13.leftDeadZone;if(controller13.isInputLocked()){0.;}else if(controller13.parent.isHeld(neg)){-1.*n44;}else if(controller13.parent.isHeld(pos)){1.*n44;}else 0.;});
+                var value11=controller13.digitalAxis(12, 10, n44);
                 flag16 = value11 < 0.0;
             } else {
                 flag16 = true;
@@ -9130,13 +9133,13 @@ class Hero extends Entity {
             var controller14: tool.Controller.ControllerAccess = this.controller;
             var n45: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             controller14.getMovementSticks(true);
-            var value10:Float=({var neg=12;var pos=10;var zone=controller14.leftDeadZone;if(controller14.isInputLocked()){0.;}else if(controller14.parent.isHeld(neg)){-1.*n45;}else if(controller14.parent.isHeld(pos)){1.*n45;}else 0.;});
+            var value10:Float=controller14.digitalAxis(12, 10, n45);
             var inRange: Bool;
             if (value10 > 0.0) {
                 var controller15: tool.Controller.ControllerAccess = this.controller;
                 var n46: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks8: Array<Int> = controller15.getMovementSticks(null);
-                var speed2:Float= ({var neg=11;var pos=13;var zone=controller15.leftDeadZone;if(controller15.isInputLocked()){0.;}else if(controller15.parent.isHeld(neg)){-1.*n46;}else if(controller15.parent.isHeld(pos)){1.*n46;}else if(controller15.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks8){var gp=controller15.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n46;}});
+                var speed2:Float= controller15.axisValue(11, 13, movementSticks8, controller15.leftDeadZone, n46);
                 var speed=speed2;            inRange = (speed < 0.0 ? -speed : speed) <= 0.67;
             } else {
                 inRange = false;
@@ -9314,13 +9317,13 @@ class Hero extends Entity {
                 var controller16: tool.Controller.ControllerAccess = this.controller;
                 var n68: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 controller16.getMovementSticks(true);
-                var value16=({var neg=12;var pos=10;var zone=controller16.leftDeadZone;if(controller16.isInputLocked()){0.;}else if(controller16.parent.isHeld(neg)){-1.*n68;}else if(controller16.parent.isHeld(pos)){1.*n68;}else 0.;});
+                var value16=controller16.digitalAxis(12, 10, n68);
                 var inRange: Bool;
                 if (value16 < 0.0) {
                     var controller5: tool.Controller.ControllerAccess = this.controller;
                     var n69: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks9: Array<Int> = controller5.getMovementSticks(null);
-                    var speed2: Float = ({var neg=11;var pos=13;var zone=controller5.leftDeadZone;if(controller5.isInputLocked()){0.;}else if(controller5.parent.isHeld(neg)){-1.*n69;}else if(controller5.parent.isHeld(pos)){1.*n69;}else if(controller5.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks9){var gp=controller5.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n69;}});
+                    var speed2: Float = controller5.axisValue(11, 13, movementSticks9, controller5.leftDeadZone, n69);
                     var speed=speed2;                inRange = (speed < 0.0 ? -speed : speed) <= 0.67;
                 } else {
                     inRange = false;
@@ -9483,7 +9486,7 @@ class Hero extends Entity {
                 var controller17: tool.Controller.ControllerAccess = this.controller;
                 var n83: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 controller17.getMovementSticks(true);
-                var value18=({var neg=12;var pos=10;var zone=controller17.leftDeadZone;if(controller17.isInputLocked()){0.;}else if(controller17.parent.isHeld(neg)){-1.*n83;}else if(controller17.parent.isHeld(pos)){1.*n83;}else 0.;});
+                var value18=controller17.digitalAxis(12, 10, n83);
                 flag38 = value18 > 0.0;
             }else flag38=false;
             if (flag38) {
@@ -9520,14 +9523,14 @@ class Hero extends Entity {
             var controller18: tool.Controller.ControllerAccess = this.controller;
             var n86: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             controller18.getMovementSticks(true);
-            var value10:Float=({var neg=12;var pos=10;var zone=controller18.leftDeadZone;if(controller18.isInputLocked()){0.;}else if(controller18.parent.isHeld(neg)){-1.*n86;}else if(controller18.parent.isHeld(pos)){1.*n86;}else 0.;});
+            var value10:Float=controller18.digitalAxis(12, 10, n86);
             if (value10 > 0.0) {
                 this.climbPushDir = -1;
             }
             var controller19: tool.Controller.ControllerAccess = this.controller;
             var n87: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             controller19.getMovementSticks(true);
-            var value19=({var neg=12;var pos=10;var zone=controller19.leftDeadZone;if(controller19.isInputLocked()){0.;}else if(controller19.parent.isHeld(neg)){-1.*n87;}else if(controller19.parent.isHeld(pos)){1.*n87;}else 0.;});
+            var value19=controller19.digitalAxis(12, 10, n87);
             if (value19 < 0.0) {
                 this.climbPushDir = 1;
             }
@@ -9543,7 +9546,7 @@ class Hero extends Entity {
             var controller20: tool.Controller.ControllerAccess = this.controller;
             var n88: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             controller20.getMovementSticks(true);
-            var value20=({var neg=12;var pos=10;var zone=controller20.leftDeadZone;if(controller20.isInputLocked()){0.;}else if(controller20.parent.isHeld(neg)){-1.*n88;}else if(controller20.parent.isHeld(pos)){1.*n88;}else 0.;});
+            var value20=controller20.digitalAxis(12, 10, n88);
             flag42 = value20 < 0.0;
         } else {
             flag42 = false;
@@ -9553,7 +9556,7 @@ class Hero extends Entity {
             var controller21: tool.Controller.ControllerAccess = this.controller;
             var n89: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks10: Array<Int> = controller21.getMovementSticks(null);
-            var speed2: Float = ({var neg=11;var pos=13;var zone=controller21.leftDeadZone;if(controller21.isInputLocked()){0.;}else if(controller21.parent.isHeld(neg)){-1.*n89;}else if(controller21.parent.isHeld(pos)){1.*n89;}else if(controller21.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks10){var gp=controller21.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n89;}});
+            var speed2: Float = controller21.axisValue(11, 13, movementSticks10, controller21.leftDeadZone, n89);
             var speed=speed2;        inRange2 = (speed < 0.0 ? -speed : speed) <= 0.67;
         } else {
             inRange2 = false;
@@ -9597,18 +9600,18 @@ class Hero extends Entity {
                     flag46 = fastSpot21 != null && (spotK28 > 31 ? fastSpot21.high : fastSpot21.low) & 1 << spotK28 != 0;
                 }
                 if (flag46) {
-                    this.spr.get_anim().play("endClimb", null, null).setSpeed(1.5).reverse();
+                    this.spr.anim.play("endClimb", null, null).setSpeed(1.5).reverse();
                     this.cancelMainSkills(null);
                     super.cancelVelocities();
                     this.setAffectS(1, 0.25);
-                    var d: Float = this.spr.get_anim().getDurationF();
+                    var d: Float = this.spr.anim.getDurationF();
                     this.lockControlsF(d + 3.0);
                     this.xr = 0.5 - this.dir * 0.2;
                     this.dx = 0.0;
                     var cd5: tool.Cooldown = this.cd;
                     cd5.setF("forceLadderSnap", d, false);
                     super.disableRepellingForS(0.6, true);
-                    this.spr.get_anim().onEnd(function() {
+                    this.spr.anim.onEnd(function() {
                         var controller2: SpotFlags;
                         var flag47: Bool;
                         if (!this.isUnconscious()) {
@@ -9643,14 +9646,14 @@ class Hero extends Entity {
             var controller22: tool.Controller.ControllerAccess = this.controller;
             var n94: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks11: Array<Int> = controller22.getMovementSticks(null);
-            var value22: Float = ({var neg=11;var pos=13;var zone=controller22.leftDeadZone;if(controller22.isInputLocked()){0.;}else if(controller22.parent.isHeld(neg)){-1.*n94;}else if(controller22.parent.isHeld(pos)){1.*n94;}else if(controller22.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks11){var gp=controller22.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n94;}});
+            var value22: Float = controller22.axisValue(11, 13, movementSticks11, controller22.leftDeadZone, n94);
             if (value22 < 0.0) {
                 this.dir = -1;
             }
             var controller23: tool.Controller.ControllerAccess = this.controller;
             var n95: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks12: Array<Int> = controller23.getMovementSticks(null);
-            var value23: Float = ({var neg=11;var pos=13;var zone=controller23.leftDeadZone;if(controller23.isInputLocked()){0.;}else if(controller23.parent.isHeld(neg)){-1.*n95;}else if(controller23.parent.isHeld(pos)){1.*n95;}else if(controller23.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks12){var gp=controller23.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n95;}});
+            var value23: Float = controller23.axisValue(11, 13, movementSticks12, controller23.leftDeadZone, n95);
             if (value23 > 0.0) {
                 this.dir = 1;
             }
@@ -9685,7 +9688,7 @@ class Hero extends Entity {
                 var controller24: tool.Controller.ControllerAccess = this.controller;
                 var n98: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 controller24.getMovementSticks(true);
-                var value24=({var neg=12;var pos=10;var zone=controller24.leftDeadZone;if(controller24.isInputLocked()){0.;}else if(controller24.parent.isHeld(neg)){-1.*n98;}else if(controller24.parent.isHeld(pos)){1.*n98;}else 0.;});
+                var value24=controller24.digitalAxis(12, 10, n98);
                 flag51 = value24 > 0.0 || this.dy < 0.0 || this.bdy < 0.0 || this.climbPushDir < 0;
             } else {
                 flag51 = false;
@@ -9724,7 +9727,7 @@ class Hero extends Entity {
                 var controller25: tool.Controller.ControllerAccess = this.controller;
                 var n101: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 controller25.getMovementSticks(true);
-                var value25=({var neg=12;var pos=10;var zone=controller25.leftDeadZone;if(controller25.isInputLocked()){0.;}else if(controller25.parent.isHeld(neg)){-1.*n101;}else if(controller25.parent.isHeld(pos)){1.*n101;}else 0.;});
+                var value25=controller25.digitalAxis(12, 10, n101);
                 flag55 = value25 < 0.0 || this.dy > 0.0 || this.bdy > 0.0 || this.climbPushDir > 0;
             } else {
                 flag55 = false;
@@ -10082,7 +10085,7 @@ class Hero extends Entity {
 
     public function isPlayingRunAnim(): Bool {
         for (id in this.runAnims) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group == id) {
                     return true;
@@ -10173,8 +10176,8 @@ class Hero extends Entity {
             return;
         }
         for (id in this.runAnims) {
-            this.spr.get_anim().setStateAnimSpeed(id, 1.0+this.speedComboRun*
-            (this.spdComboKills>=this.get_infos().props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs*0.5?0.5:0.0))+
+            this.spr.anim.setStateAnimSpeed(id, 1.0+this.speedComboRun*
+            (this.spdComboKills>=this.infos.props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.infos.props.speedComboMaxMobs*0.5?0.5:0.0))+
             (this.affects[116].length>0 ? super.getHighestAffectValue(116):0.0)+(this.affects[72].length>0?this.runSpeedOnTrap:0.0)+
             (this.affects[69].length>0?0.4:0.0)+(this.affects[71].length>0?0.2:0.0)+(this.affects[70].length>0?0.2:0.0)+this.activeSkillsManager.getRunSpeedMul());
         }
@@ -10182,7 +10185,7 @@ class Hero extends Entity {
         var flag: Bool;
         if (this.cd.has("inDeepWater")) {
             if (!this.isPlayingRunAnim()) {
-                var anim4: AnimManager = this.spr.get_anim();
+                var anim4: AnimManager = this.spr.anim;
                 flag = !anim4.destroyed && anim4.stack.length > 0 && anim4.stack[0].group == "walk";
             } else {
                 flag = true;
@@ -10191,9 +10194,9 @@ class Hero extends Entity {
             flag = false;
         }
         if (flag) {
-            this.spr.get_anim().setSpeed(0.6);
+            this.spr.anim.setSpeed(0.6);
         }
-        var anim6: AnimManager = this.spr.get_anim();
+        var anim6: AnimManager = this.spr.anim;
         if (!anim6.destroyed && anim6.stack.length > 0) {
             if (anim6.stack[0].group == "wallRun") {
                 var spr: HSprite = this.spr;
@@ -10227,14 +10230,14 @@ class Hero extends Entity {
         }
         var flag2: Bool;
         if (!this.controlsLocked()) {
-            var anim2: AnimManager = this.spr.get_anim();
+            var anim2: AnimManager = this.spr.anim;
             flag2 = !(!anim2.destroyed && anim2.stack.length > 0);
         } else {
             flag2 = false;
         }
         if (flag2) {
             if (this.affects[23].length <= 0) {
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
             }
         }
         if (this.cd.has("hDrip") && !this.cd.hasSetS("hDripTick", 0.03, false)) {
@@ -10334,8 +10337,8 @@ class Hero extends Entity {
             this.darknessDeferred = new DarknessRemover(null);
             this._level.scroller.addChildAt(this.darknessDeferred, Const.DP_FOREGROUND);
             var darknessDeferred2: DarknessRemover = this.darknessDeferred;
-            var headX: Float = this.get_headX();
-            var headY: Float = this.get_headY();
+            var headX: Float = this.headX;
+            var headY: Float = this.headY;
             darknessDeferred2.x = headX;
             darknessDeferred2.y = headY;
             this.darknessHoles = new Array();
@@ -10379,12 +10382,12 @@ class Hero extends Entity {
         }
         if (this.darknessDeferred != null) {
             {        var darknessDeferred8: DarknessRemover = this.darknessDeferred;
-                var x: Float = darknessDeferred8.x + (this.get_headX() - this.darknessDeferred.x) * 0.18;
+                var x: Float = darknessDeferred8.x + (this.headX - this.darknessDeferred.x) * 0.18;
                 darknessDeferred8.x = x;}
             {        var darknessDeferred9: DarknessRemover = this.darknessDeferred;
-                var y: Float = darknessDeferred9.y + (this.get_headY() - this.darknessDeferred.y) * 0.18;
+                var y: Float = darknessDeferred9.y + (this.headY - this.darknessDeferred.y) * 0.18;
                 darknessDeferred9.y = y;}
-            var darknessCounterRatio: Float = this.darknessCounter / this.get_darknessCounterMax();
+            var darknessCounterRatio: Float = this.darknessCounter / this.darknessCounterMax;
             var r: Float = 1.0 - (darknessCounterRatio < 0.0 ? 0.0 : (darknessCounterRatio > 1.0 ? 1.0 : darknessCounterRatio));
             var i: Int = 0;
             for (e in this.darknessHoles) {
@@ -10398,9 +10401,9 @@ class Hero extends Entity {
                     var rot=e.dr*super.get_tmod();
                     eS3.rotation+=rot;}
                 if (r <= 0.0) {
-                    e.s.set_visible(false);
+                    e.s.visible = false;
                 } else {
-                    (e.s).set_visible(true);
+                    (e.s).visible = true;
                     (e.s).alpha = 0.1 + 0.5 * r;
                     var eS6: HSprite = e.s;
                     var eS7=e.s;
@@ -10456,7 +10459,7 @@ class Hero extends Entity {
                 i++;
             }
         }
-        var anim7: AnimManager = this.spr.get_anim();
+        var anim7: AnimManager = this.spr.anim;
         var group: String;
         if (!anim7.destroyed && anim7.stack.length > 0) {
             group = anim7.stack[0].group;
@@ -10478,7 +10481,7 @@ class Hero extends Entity {
             }
         }
         if (stepFrames != null) {
-            var anim3: AnimManager = this.spr.get_anim();
+            var anim3: AnimManager = this.spr.anim;
             var frame= (anim3.destroyed || anim3.stack.length <= 0) && anim3.spr.frame == anim3.spr.totalFrames()-1 ? anim3.spr.totalFrames()-1:(!anim3.destroyed && anim3.stack.length>0?anim3.stack[0].animCursor:0);
             if (frame != this.lastFootStepFrame) {
                 if (stepFrames.indexOf(frame, null) >= 0 || this.lastFootStepFrame == -1) {
@@ -10621,7 +10624,7 @@ class Hero extends Entity {
             var flag4: Bool;
             if (flag3) {
                 var centerY: Float = this.getCenterY();
-                if (e.get_headY() + 5.0 >= centerY) {
+                if (e.headY + 5.0 >= centerY) {
                     var eCd: tool.Cooldown = e.cd;
                     var frames: Float = 0.3 * e.cd.baseFps;
                     var flag5: Bool;
@@ -10681,8 +10684,8 @@ class Hero extends Entity {
         this.tutoTip.clear();
         this.tutoTip.show();
         var tutoTip: LightTip = this.tutoTip;
-        tutoTip.f.set_isVertical(false);
-        tutoTip.f.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        tutoTip.f.isVertical = false;
+        tutoTip.f.verticalAlign = h2d.Flow.FlowAlign.Middle;
         return this.tutoTip;
     }
 
@@ -10796,7 +10799,7 @@ class Hero extends Entity {
             this.pushScarf(0.16 * (0.6 + 0.4 * Math.cos(pr.Game.ME.ftime * 0.015)) * this.dir * scarfForcedDir, true);
         }
         if (!this.cd.has("rallyEffectMaintain") && this.curRally > this.life) {
-            this.curRally-=this.maxLife*this.get_infos().props.rallyLossPct/30.0*(this.inventory.hasItem("P_Rally")?1.0/cast(Data.item.byId.get("P_Rally").props.count, Int):1.0);
+            this.curRally-=this.maxLife*this.infos.props.rallyLossPct/30.0*(this.inventory.hasItem("P_Rally")?1.0/cast(Data.item.byId.get("P_Rally").props.count, Int):1.0);
             if (this.curRally <= this.life) {
                 if (ui.Console.ME.flags.exists("rally")) {
                     ui.Console.ME.log("Rally ended", 16711680);
@@ -10835,8 +10838,7 @@ class Hero extends Entity {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
                 var invert = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks: Array<Int> = controller2.getMovementSticks(null);
-                var value7: Float;
-                var neg=11;var pos=13;var dz=controller2.leftDeadZone;     if(controller2.isInputLocked())value7=0.0;     else if(controller2.parent.isHeld(neg))value7=-1.0*invert;     else if(controller2.parent.isHeld(pos))value7=1.0*invert;     else if(controller2.parent.gc==null)value7=0.0;     else{var total:Float=0.0;for(stick in movementSticks){var pad=controller2.parent.gc;total+={     var requested:Float;     if(dz==null)requested=-1.0;else{var x:Float=cast(dz,Float);requested=x<0.0?0.0:(x>1.0?1.0:x);}     if(pad.device!=null){     var index:Int=libs.heaps.GamePad.MAPPING[stick];     var value:Float=index> -1 && index<pad.device.values.length?pad.device.values[index]:0.0;     var dead:Float=requested<0.0?pad.deadZone:requested;     value> -dead && value<dead?0.0:value;     }else 0.0;};}value7=total*invert;}
+                var value7: Float = controller2.axisValue(11, 13, movementSticks, controller2.leftDeadZone, invert);
                 flag4 = value7 < 0.0;
             } else {
                 flag4 = false;
@@ -10848,8 +10850,7 @@ class Hero extends Entity {
                     var controller5: tool.Controller.ControllerAccess = this.controller;
                     var invert = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks2: Array<Int> = controller5.getMovementSticks(null);
-                    var value8: Float;
-                    var neg=11;var pos=13;var dz=controller5.leftDeadZone;     if(controller5.isInputLocked())value8=0.0;     else if(controller5.parent.isHeld(neg))value8=-1.0*invert;     else if(controller5.parent.isHeld(pos))value8=1.0*invert;     else if(controller5.parent.gc==null)value8=0.0;     else{var total:Float=0.0;for(stick in movementSticks2){var pad=controller5.parent.gc;total+={     var requested:Float;     if(dz==null)requested=-1.0;else{var x:Float=cast(dz,Float);requested=x<0.0?0.0:(x>1.0?1.0:x);}     if(pad.device!=null){     var index:Int=libs.heaps.GamePad.MAPPING[stick];     var value:Float=index> -1 && index<pad.device.values.length?pad.device.values[index]:0.0;     var dead:Float=requested<0.0?pad.deadZone:requested;     value> -dead && value<dead?0.0:value;     }else 0.0;};}value8=total*invert;}
+                    var value8: Float = controller5.axisValue(11, 13, movementSticks2, controller5.leftDeadZone, invert);
                     flag6 = value8 > 0.0;
                 } else {
                     flag6 = false;
@@ -11022,7 +11023,7 @@ class Hero extends Entity {
                     var controller6: tool.Controller.ControllerAccess = this.controller;
                     var n46: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks3=                controller6.getMovementSticks(true);
-                    var verticalAxis:Float;var neg=12;var pos=10;var dz=controller6.leftDeadZone;     if(controller6.isInputLocked())verticalAxis=0.0;     else if(controller6.parent.isHeld(neg))verticalAxis=-1.0*n46;     else if(controller6.parent.isHeld(pos))verticalAxis=1.0*n46;     else verticalAxis=0.0;
+                    var verticalAxis: Float = controller6.digitalAxis(12, 10, n46);
                     var flag21: Bool;
                     if (!(verticalAxis < 0.0) && this.dy + this.bdy < 0.25 && super.distToCeilCase(true) > 4.0) {
                         var levelMap12: LevelMap = this.getLevelMap();
@@ -11071,8 +11072,8 @@ class Hero extends Entity {
             var climbPhase2: Bool = this.climbPhase;
             this.climbPhase = !climbPhase2;
             if (this.collisionMode != CollisionMode.WallGrab) {
-                var play2: AnimManager = this.spr.get_anim().play("climb" + (this.climbPhase ? "A" : "B"), null, null);
-                var speed: Float = 1.25 * (this.cd.has("climbTurbo") ? 1.5 : 1.0)*(1.0+this.get_infos().props.speedComboClimb*(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs*0.5?0.5:0.0))+0.33*((this.affects[116].length>0?super.getHighestAffectValue(116):0.0)+(this.affects[72].length>0?this.runSpeedOnTrap:0.0)+(this.affects[69].length>0?0.4:0.0)+(this.affects[71].length>0?0.2:0.0)+(this.affects[70].length>0?0.2:0.0)+this.activeSkillsManager.getClimbSpeedMul()));
+                var play2: AnimManager = this.spr.anim.play("climb" + (this.climbPhase ? "A" : "B"), null, null);
+                var speed: Float = 1.25 * (this.cd.has("climbTurbo") ? 1.5 : 1.0)*(1.0+this.infos.props.speedComboClimb*(this.spdComboKills>=this.infos.props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.infos.props.speedComboMaxMobs*0.5?0.5:0.0))+0.33*((this.affects[116].length>0?super.getHighestAffectValue(116):0.0)+(this.affects[72].length>0?this.runSpeedOnTrap:0.0)+(this.affects[69].length>0?0.4:0.0)+(this.affects[71].length>0?0.2:0.0)+(this.affects[70].length>0?0.2:0.0)+this.activeSkillsManager.getClimbSpeedMul()));
                 if (!play2.destroyed && play2.stack.length > 0) {
                     play2.stack[play2.stack.length - 1].speed = speed;
                 }
@@ -11236,9 +11237,9 @@ class Hero extends Entity {
             this.accelFactor+=(1.0-this.accelFactor)*0.15;
             this.walkCycle++;
             if (this.weaponsManager.isPlayingAttackAnim()) {
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
             }
-            this.dx+=this.runSpd*this.accelFactor*this.dir*this.frameWalkSpd*(1.0+this.speedComboRun*(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs*0.5?0.5:0.0))+(this.affects[116].length>0?super.getHighestAffectValue(116):0.0)+(this.affects[72].length>0?this.runSpeedOnTrap:0.0)+(this.affects[69].length>0?0.4:0.0)+(this.affects[71].length>0?0.2:0.0)+(this.affects[70].length>0?0.2:0.0)+this.activeSkillsManager.getRunSpeedMul())*(this.affects[0].length>0?0:1)*(this.cd.has("walking")?0.75+0.25*Math.sin(this.walkCycle*0.55):1.0)*(this.cd.has("inDeepWater")?0.6:(this.cd.has("inWater")?0.8:1.0));
+            this.dx+=this.runSpd*this.accelFactor*this.dir*this.frameWalkSpd*(1.0+this.speedComboRun*(this.spdComboKills>=this.infos.props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.infos.props.speedComboMaxMobs*0.5?0.5:0.0))+(this.affects[116].length>0?super.getHighestAffectValue(116):0.0)+(this.affects[72].length>0?this.runSpeedOnTrap:0.0)+(this.affects[69].length>0?0.4:0.0)+(this.affects[71].length>0?0.2:0.0)+(this.affects[70].length>0?0.2:0.0)+this.activeSkillsManager.getRunSpeedMul())*(this.affects[0].length>0?0:1)*(this.cd.has("walking")?0.75+0.25*Math.sin(this.walkCycle*0.55):1.0)*(this.cd.has("inDeepWater")?0.6:(this.cd.has("inWater")?0.8:1.0));
             if (this.cd.has("inWater")) {
                 var levelMap21: LevelMap = this.getLevelMap();
                 if (levelMap21.infos.id == Data.LevelKind.SwampHeart) {
@@ -11254,17 +11255,17 @@ class Hero extends Entity {
             this.playClimbSfx();
             var climbPhase3: Bool = this.climbPhase;
             this.climbPhase = !climbPhase3;
-            {        var play3: AnimManager = this.spr.get_anim().play("climb" + (this.climbPhase ? "A" : "B"), null, null);
-                var speed2: Float = 1.25 * (this.cd.has("climbTurbo") ? 1.5 : 1.0)*(1.0+this.get_infos().props.speedComboClimb*(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs*0.5?0.5:0.0))+0.33*((this.affects[116].length>0?super.getHighestAffectValue(116):0.0)+(this.affects[72].length>0?this.runSpeedOnTrap:0.0)+(this.affects[69].length>0?0.4:0.0)+(this.affects[71].length>0?0.2:0.0)+(this.affects[70].length>0?0.2:0.0)+this.activeSkillsManager.getClimbSpeedMul()));
+            {        var play3: AnimManager = this.spr.anim.play("climb" + (this.climbPhase ? "A" : "B"), null, null);
+                var speed2: Float = 1.25 * (this.cd.has("climbTurbo") ? 1.5 : 1.0)*(1.0+this.infos.props.speedComboClimb*(this.spdComboKills>=this.infos.props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.infos.props.speedComboMaxMobs*0.5?0.5:0.0))+0.33*((this.affects[116].length>0?super.getHighestAffectValue(116):0.0)+(this.affects[72].length>0?this.runSpeedOnTrap:0.0)+(this.affects[69].length>0?0.4:0.0)+(this.affects[71].length>0?0.2:0.0)+(this.affects[70].length>0?0.2:0.0)+this.activeSkillsManager.getClimbSpeedMul()));
                 if (!play3.destroyed && play3.stack.length > 0) {
                     play3.stack[play3.stack.length - 1].speed = speed2;
                 }}
-            {        var anim: AnimManager = this.spr.get_anim();
-                var speed3: Float = 1.25 * (this.cd.has("climbTurbo") ? 1.5 : 1.0)*(1.0+this.get_infos().props.speedComboClimb*(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs*0.5?0.5:0.0))+0.33*((this.affects[116].length>0?super.getHighestAffectValue(116):0.0)+(this.affects[72].length>0?this.runSpeedOnTrap:0.0)+(this.affects[69].length>0?0.4:0.0)+(this.affects[71].length>0?0.2:0.0)+(this.affects[70].length>0?0.2:0.0)+this.activeSkillsManager.getClimbSpeedMul()));
+            {        var anim: AnimManager = this.spr.anim;
+                var speed3: Float = 1.25 * (this.cd.has("climbTurbo") ? 1.5 : 1.0)*(1.0+this.infos.props.speedComboClimb*(this.spdComboKills>=this.infos.props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.infos.props.speedComboMaxMobs*0.5?0.5:0.0))+0.33*((this.affects[116].length>0?super.getHighestAffectValue(116):0.0)+(this.affects[72].length>0?this.runSpeedOnTrap:0.0)+(this.affects[69].length>0?0.4:0.0)+(this.affects[71].length>0?0.2:0.0)+(this.affects[70].length>0?0.2:0.0)+this.activeSkillsManager.getClimbSpeedMul()));
                 if (!anim.destroyed && anim.stack.length > 0) {
                     anim.stack[anim.stack.length - 1].speed = speed3;
                 }}
-            this.dy=this.climbPushDir*0.55*(this.cd.has("climbTurbo")?1.5:1.0)*(1.0+this.get_infos().props.speedComboClimb*(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs*0.5?0.5:0.0))+0.33*((this.affects[116].length>0?super.getHighestAffectValue(116):0.0)+(this.affects[72].length>0?this.runSpeedOnTrap:0.0)+(this.affects[69].length>0?0.4:0.0)+(this.affects[71].length>0?0.2:0.0)+(this.affects[70].length>0?0.2:0.0)+this.activeSkillsManager.getClimbSpeedMul()));
+            this.dy=this.climbPushDir*0.55*(this.cd.has("climbTurbo")?1.5:1.0)*(1.0+this.infos.props.speedComboClimb*(this.spdComboKills>=this.infos.props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.infos.props.speedComboMaxMobs*0.5?0.5:0.0))+0.33*((this.affects[116].length>0?super.getHighestAffectValue(116):0.0)+(this.affects[72].length>0?this.runSpeedOnTrap:0.0)+(this.affects[69].length>0?0.4:0.0)+(this.affects[71].length>0?0.2:0.0)+(this.affects[70].length>0?0.2:0.0)+this.activeSkillsManager.getClimbSpeedMul()));
             this.climbPushDir = 0;
         }
         if (this.collisionMode == CollisionMode.Ladder || this.cd.has("forceLadderSnap")) {
@@ -11308,8 +11309,8 @@ class Hero extends Entity {
             }
             this.dy -= 0.33;
             this._level.fx.grabJump(this.getFootX(), this.getFootY(), this.dir);
-            this.spr.get_anim().stopWithStateAnims();
-            this.spr.get_anim().play("rise", null, null).setSpeed(1.5);
+            this.spr.anim.stopWithStateAnims();
+            this.spr.anim.play("rise", null, null).setSpeed(1.5);
             var cd15: tool.Cooldown = this.cd;
             cd15.setF("forceRunAnim", 0.35 * this.cd.baseFps, false);
             super.disableRepellingForS(0.5, null);
@@ -11509,7 +11510,7 @@ class Hero extends Entity {
                                     this.cancelMainSkills(null);
                                     this.setAffectS(5, 0.08);
                                     if(!this.isChargingSkill()){
-                                        this.spr.get_anim().play("rise", null, null);
+                                        this.spr.anim.play("rise", null, null);
                                     }
                                     var cd16: tool.Cooldown = this.cd;
                                     cd16.setF("jumpThroughUp", 0.5 * this.cd.baseFps, false);
@@ -11666,7 +11667,7 @@ class Hero extends Entity {
                 var alpha: Float = e2.alpha * 0.95;
                 e2.alpha = alpha;
                 if (e2.alpha <= 0.03) {
-                    e2.set_visible(false);
+                    e2.visible = false;
                 }
             }
         }
@@ -11680,14 +11681,12 @@ class Hero extends Entity {
         var controller7: tool.Controller.ControllerAccess = this.controller;
         n32 = (Main.ME.options.invertCameraMovements ? -1 : 1);
         var cameraSticks: Array<Int> = controller7.getCameraSticks(null);
-        var value16: Float;
-        var neg=30;var pos=32;var dz=controller7.rightDeadZone;     if(controller7.isInputLocked())value16=0.0;     else if(controller7.parent.isHeld(neg))value16=-1.0*n32;     else if(controller7.parent.isHeld(pos))value16=1.0*n32;     else if(controller7.parent.gc==null)value16=0.0;     else{var total:Float=0.0;for(stick in cameraSticks){var pad=controller7.parent.gc;total+={     var requested:Float;     if(dz==null)requested=-1.0;else{var x:Float=cast(dz,Float);requested=x<0.0?0.0:(x>1.0?1.0:x);}     if(pad.device!=null){     var index:Int=libs.heaps.GamePad.MAPPING[stick];     var value:Float=index> -1 && index<pad.device.values.length?pad.device.values[index]:0.0;     var dead:Float=requested<0.0?pad.deadZone:requested;     value> -dead && value<dead?0.0:value;     }else 0.0;};}value16=total*n32;}
+        var value16: Float = controller7.axisValue(30, 32, cameraSticks, controller7.rightDeadZone, n32);
         tx += value16;
         var controller3: tool.Controller.ControllerAccess = this.controller;
         var n64: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
         var cameraSticks2: Array<Int> = controller3.getCameraSticks(true);
-        var value17: Float;
-        var neg=31;var pos=29;var dz=controller3.rightDeadZone;     if(controller3.isInputLocked())value17=0.0;     else if(controller3.parent.isHeld(neg))value17=-1.0*n64;     else if(controller3.parent.isHeld(pos))value17=1.0*n64;     else if(controller3.parent.gc==null)value17=0.0;     else{var total:Float=0.0;for(stick in cameraSticks2){var pad=controller3.parent.gc;total+={     var requested:Float;     if(dz==null)requested=-1.0;else{var x:Float=cast(dz,Float);requested=x<0.0?0.0:(x>1.0?1.0:x);}     if(pad.device!=null){     var index:Int=libs.heaps.GamePad.MAPPING[stick];     var value:Float=index> -1 && index<pad.device.values.length?pad.device.values[index]:0.0;     var dead:Float=requested<0.0?pad.deadZone:requested;     value> -dead && value<dead?0.0:value;     }else 0.0;};}value17=total*n64;}
+        var value17: Float = controller3.axisValue(31, 29, cameraSticks2, controller3.rightDeadZone, n64);
         ty += value17;
         var d = tx * tx + ty * ty;
         if (d >= 0.01) {
@@ -11724,7 +11723,7 @@ class Hero extends Entity {
             var controller4: tool.Controller.ControllerAccess = this.controller;
             var invert = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks4=        controller4.getMovementSticks(true);
-            var value18:Float;var neg=12;var pos=10;var dz=controller4.leftDeadZone;     if(controller4.isInputLocked())value18=0.0;     else if(controller4.parent.isHeld(neg))value18=-1.0*invert;     else if(controller4.parent.isHeld(pos))value18=1.0*invert;     else value18=0.0;
+            var value18: Float = controller4.digitalAxis(12, 10, invert);
             flag57 = value18 > 0.0;
         } else {
             flag57 = false;
@@ -12005,11 +12004,11 @@ class Hero extends Entity {
         if (this.spdComboKills > 0 && !this._level.game.hasCinematic()) {
             this.spdComboFrames -= 1.0;
             if (this.spdComboFrames <= 0.0) {
-                var old:Float=this.spdComboKills>=this.get_infos().props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs*0.5?0.5:0.0);
-                var n71: Int = this.spdComboKills - this.get_infos().props.speedComboDecayKills;
+                var old:Float=this.spdComboKills>=this.infos.props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.infos.props.speedComboMaxMobs*0.5?0.5:0.0);
+                var n71: Int = this.spdComboKills - this.infos.props.speedComboDecayKills;
                 this.spdComboKills = (n71 < 0 ? 0 : n71);
                 this.initSpeedComboTimer();
-                var value28:Float=this.spdComboKills>=this.get_infos().props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs*0.5?0.5:0.0);
+                var value28:Float=this.spdComboKills>=this.infos.props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.infos.props.speedComboMaxMobs*0.5?0.5:0.0);
                 if (old != value28) {
                     this._level.fx.speedComboChange(this, false);
                 }
@@ -12073,8 +12072,8 @@ class Hero extends Entity {
             }
         }
         if (flag63 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap40.infos.group != Data.Level_group.Challenge && levelMap40.infos.group != Data.Level_group.Transition) {
-            if (this.darknessCounter >= this.get_darknessCounterMax() && !this.cd.hasSetF("darknessHit", (0.33)*this.cd.baseFps, false)) {
-                var value29: Float = (this.darknessCounter / this.get_darknessCounterMax() - 1.0) / (this.darknessHitPowerMaxRatio - 1.0);
+            if (this.darknessCounter >= this.darknessCounterMax && !this.cd.hasSetF("darknessHit", (0.33)*this.cd.baseFps, false)) {
+                var value29: Float = (this.darknessCounter / this.darknessCounterMax - 1.0) / (this.darknessHitPowerMaxRatio - 1.0);
                 var overflowRatio: Float = (value29 < 0.0 ? 0.0 : (value29 > 1.0 ? 1.0 : value29));
                 var dmg: Float = this.darknessHitPowerMin + overflowRatio * (this.darknessHitPowerMax - this.darknessHitPowerMin);
                 var attacker:Entity=null;            var dmg2: Dynamic = dmg;
@@ -12117,11 +12116,11 @@ class Hero extends Entity {
         user = this.getUser();
         if (user.br_hasInfection() && this.oldTime > 0.0 && !this.pauseInfection) {
             var deltaTime: Float = this._level.game.data.gameTimeS - this.oldTime;
-            if (this._level.get_totalMobCount() == 0) {
+            if (this._level.totalMobCount == 0) {
                 this.oldTime = this._level.game.data.gameTimeS;
                 return;
             }
-            var normPercentMobsLeft: Float = this._level.get_mobsLeftCount() / this._level.get_totalMobCount();
+            var normPercentMobsLeft: Float = this._level.mobsLeftCount / this._level.totalMobCount;
             var noFlag: Bool;
             if (normPercentMobsLeft < this.infectionMobLeftPercentage) {
                 n = 0;
@@ -12148,7 +12147,7 @@ class Hero extends Entity {
                 flag3 = true;
             }
             if (flag3 && this._level.game.infection.isLessThanTenPrctMobsLeft == false) {
-                infectionToRemove = this._level.get_mobsLeftCount() * this.infectionReductionOnMobKill;
+                infectionToRemove = this._level.mobsLeftCount * this.infectionReductionOnMobKill;
                 this._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.malaise_clear, null, null, null);
                 this.removeInfection(infectionToRemove, false, null);
                 this._level.game.log.text(Lang.t._("Malaise cleared"), 5215927, null, null);
@@ -12318,10 +12317,10 @@ class Hero extends Entity {
                     && me.game.hero != null
                     && !me.game.hero.destroyed
                     && me.game.hero.hasPerkCooldownFor(null, item.getKindId());
-                createItemIcon.alpha = hasPerkCooldownFor ? 0.25 : me.get_maxAlpha();
+                createItemIcon.alpha = hasPerkCooldownFor ? 0.25 : me.maxAlpha;
             }
         }
-        me.perkStock.set_minWidth(me.perkStock.set_minHeight(me.game.hero.inventory.hasPerk() ? 24 : 0));
+        me.perkStock.minWidth = me.perkStock.minHeight = me.game.hero.inventory.hasPerk() ? 24 : 0;
         me.updateLifeSize(null);
         me.onResize();
     }

@@ -149,8 +149,8 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "doorBreaker", 0.5, 0.5, Const.DP_FOREGROUND, true, null, null);
-        this.spr.get_anim().registerStateAnim("doorBreakerSleep", 1, null, () -> !this.awake);
-        this.spr.get_anim().registerStateAnim("doorBreaker", 0, 0.5, null);
+        this.spr.anim.registerStateAnim("doorBreakerSleep", 1, null, () -> !this.awake);
+        this.spr.anim.registerStateAnim("doorBreaker", 0, 0.5, null);
     }
 
     public override function dropLoot(): Void {
@@ -165,8 +165,8 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(inf.radius);
         atk.canUse = function(): Bool {
-        var tx: Float = this.get_tx();
-        var ty: Float = this.get_ty();
+        var tx: Float = this.tx;
+        var ty: Float = this.ty;
         var xPx: Float = this.getFootX();
         var centerY: Float = this.getCenterY();
         return Math.sqrt((xPx - tx) * (xPx - tx) + (centerY - ty) * (centerY - ty)) <= 36.0;

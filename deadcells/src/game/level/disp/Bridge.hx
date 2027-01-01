@@ -105,7 +105,7 @@ class Bridge extends BiomeDisp {
         var _capturedThis: level.disp.Bridge = this;
         var w: light.Water = new light.Water(null);
         var t: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        t.wrap = h3d.mat.Data.Wrap.Repeat;
         w.shader.normal = t;
         var tile: h2d.Tile = hxd.Res.textures.bridgeWaterGradient.toTile().clone();
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
@@ -114,7 +114,7 @@ class Bridge extends BiomeDisp {
         g.x = 0.0;
         g.y = this.horizonY;
         g.scaleY = (this.frontY - this.horizonY) / tile.height;
-        g.set_tileWrap(true);
+        g.tileWrap = true;
         g.blendMode = h2d.BlendMode.None;
         (cast ((g : h2d.Drawable).addShader(w.shader)) : shader.SSReflection);
         this.level.scroller.hasReflectBg = true;

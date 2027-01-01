@@ -50,36 +50,36 @@ class DebugHud extends Pkg_libs_Process {
         super(Main.ME);
         this.fpsAverage = new FPSAverage(2.0);
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_DEBUG);
-        this.root.set_visible(false);
+        this.root.visible = false;
         this.flow = new h2d.Flow(this.root);
-        this.flow.set_isVertical(true);
-        this.flow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
-        this.flow.set_verticalSpacing(6);
-        this.flow.set_paddingTop(2);
-        this.flow.set_paddingRight(2);
-        this.flow.set_maxWidth(400);
-        this.flow.set_backgroundTile(h2d.Tile.fromColor(0, null, null, 0.4, null));
+        this.flow.isVertical = true;
+        this.flow.horizontalAlign = h2d.Flow.FlowAlign.Left;
+        this.flow.verticalSpacing = 6;
+        this.flow.paddingTop = 2;
+        this.flow.paddingRight = 2;
+        this.flow.maxWidth = 400;
+        this.flow.backgroundTile = h2d.Tile.fromColor(0, null, null, 0.4, null);
         this.initGraphicTexts();
         this.initCpuTexts();
         this.initShaderCacheErrorUi();
         this.initLogsUi();
         this.statsText = new h2d.Text(Assets.font12, this.flow);
-        this.statsText.set_textColor(8453888);
+        this.statsText.textColor = 8453888;
         this.game = new h2d.Text(Assets.font12, this.flow);
-        this.game.set_maxWidth(cast this.flow.maxWidth);
+        this.game.maxWidth = cast this.flow.maxWidth;
         this.mouse = new h2d.Text(Assets.font12, this.flow);
-        this.mouse.set_textColor(12306395);
-        this.mouse.set_maxWidth(cast this.flow.maxWidth);
+        this.mouse.textColor = 12306395;
+        this.mouse.maxWidth = cast this.flow.maxWidth;
         this.lights = new h2d.Text(Assets.font12, this.flow);
-        this.lights.set_maxWidth(cast this.flow.maxWidth);
+        this.lights.maxWidth = cast this.flow.maxWidth;
         this.mobs = new h2d.Text(Assets.font12, this.flow);
-        this.mobs.set_maxWidth(cast this.flow.maxWidth);
+        this.mobs.maxWidth = cast this.flow.maxWidth;
         this.custom = new h2d.Text(Assets.font12, this.flow);
-        this.custom.set_textColor(16776960);
-        this.custom.set_maxWidth(cast this.flow.maxWidth);
+        this.custom.textColor = 16776960;
+        this.custom.maxWidth = cast this.flow.maxWidth;
         this.joystick = new h2d.Text(Assets.font12, this.flow);
-        this.joystick.set_textColor(16744576);
-        this.joystick.set_maxWidth(cast this.flow.maxWidth);
+        this.joystick.textColor = 16744576;
+        this.joystick.maxWidth = cast this.flow.maxWidth;
         this.rootGraphicObject = tool.ObjectHelper.getChildOfType(LightedLayers, new hxd.impl.ArrayIterator<h2d.Object>(cast Boot.ME.s2d.children));
         this.graphicsObjects = ([] : Array<h2d.Object>);
         this.refreshGraphicsObjectsTimer = new haxe.Timer(5000);
@@ -97,12 +97,12 @@ class DebugHud extends Pkg_libs_Process {
     public override function onResize(): Void {
         super.onResize();
         var flow: h2d.Flow = this.flow;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         flow.x = customStageWidth - cast(this.flow.maxWidth, Int) * this.flow.scaleX;
         var posX: Int = 0;
         if (this.logsFlow != null && this.logsFlow.visible) {
             this.logsFlow.reflow();
-            posX += this.logsFlow.get_outerWidth();
+            posX += this.logsFlow.outerWidth;
         }
         this.shaderCacheErrorFlow.x = posX;
     }
@@ -119,7 +119,7 @@ class DebugHud extends Pkg_libs_Process {
         this.fpsAverage.update();
         var visible: Bool = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI) && !ui.Console.ME.flags.exists(ui.Console.HIDE_DEBUG) #if !deadcells_debug_console && Main.ME.options.debug != null #end;
         if (this.root.visible && !visible) {
-            this.root.set_visible(false);
+            this.root.visible = false;
         }
         if (!this.root.visible || pr.Game.ME == null || pr.Game.ME.curLevel == null) {
             return;
@@ -130,19 +130,19 @@ class DebugHud extends Pkg_libs_Process {
         if (m != null && r != null) {
             var roomCoordinate: String = '${(m.cx - r.x)}, ${(m.cy - r.y)}';
             var mouse: h2d.Text = this.mouse;
-            mouse.set_text('pixel=${m.sx}, ${m.sy} / case=${m.cx}, ${m.cy} / room=${(r == null ? "--" : roomCoordinate)}');
+            mouse.text = 'pixel=${m.sx}, ${m.sy} / case=${m.cx}, ${m.cy} / room=${(r == null ? "--" : roomCoordinate)}';
         }
         var g: pr.Game = pr.Game.ME;
-        this.statsText.set_text((g != null ? " fx=" + g.curLevel.fx.pool.nalloc : "") + (g != null ? ' critters=${g.curLevel.countActiveCritters()}/${g.curLevel.critters.length}' : "") + (g != null ? " splatters=" + g.curLevel.splatters.length : ""));
+        this.statsText.text = (g != null ? " fx=" + g.curLevel.fx.pool.nalloc : "") + (g != null ? ' critters=${g.curLevel.countActiveCritters()}/${g.curLevel.critters.length}' : "") + (g != null ? " splatters=" + g.curLevel.splatters.length : "");
         var totalVisibleObjectsCount: Int = tool.ObjectHelper.getVisibleObjectsCount(cast this.graphicsObjects);
         this.fpsValueText.updateValue(this.fpsAverage.getAverage());
         this.drawCallsValueText.updateValue(Boot.ME.engine.drawCalls);
-        this.objectVisibilityText.set_text('Object visible: $totalVisibleObjectsCount Object culled: ${(this.graphicsObjects.length - totalVisibleObjectsCount)}');
-        this.tileGroupCountText.set_text("TileGroup count: " + this.getTileGroupTileCount());
+        this.objectVisibilityText.text = 'Object visible: $totalVisibleObjectsCount Object culled: ${(this.graphicsObjects.length - totalVisibleObjectsCount)}';
+        this.tileGroupCountText.text = "TileGroup count: " + this.getTileGroupTileCount();
         this.textureCountText.updateValue(MemoryManagerExtender.getTexturesCount(Boot.ME.engine.mem));
         this.textureMemText.updateValue(Std.int(MemoryManagerExtender.getTextureMemoryUsed(Boot.ME.engine.mem) / 1000.0));
-        this.lights.set_text('lights : nvisible=${PointLight.nvisible} nupdated=${PointLight.nupdated}');
-        this.mobs.set_text('Mobs count=${level.get_mobsLeftCount()} / ${level.get_totalMobCount()} (exclude malaise spawned)');
+        this.lights.text = 'lights : nvisible=${PointLight.nvisible} nupdated=${PointLight.nupdated}';
+        this.mobs.text = 'Mobs count=${level.get_mobsLeftCount()} / ${level.get_totalMobCount()} (exclude malaise spawned)';
         if (g != null && g.hero != null && g.hero.controller != null) {
             var hc: tool.Controller.ControllerAccess = g.hero.controller;
             var joystick: h2d.Text = this.joystick;
@@ -160,9 +160,9 @@ class DebugHud extends Pkg_libs_Process {
             var str3: String = str2 + axisValue3 + ", ry: ";
             var scale4: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks2: Array<Int> = hc.getCameraSticks(true);
-            joystick.set_text(str3 + ((hc.axisValue(31, 29, cameraSticks2, hc.rightDeadZone, scale4)) : Float));
+            joystick.text = str3 + ((hc.axisValue(31, 29, cameraSticks2, hc.rightDeadZone, scale4)) : Float);
         } else {
-            this.joystick.set_text("-");
+            this.joystick.text = "-";
         }
     }
 
@@ -184,36 +184,36 @@ class DebugHud extends Pkg_libs_Process {
 
     public function initGraphicTexts(): Void {
         this.graphicFlow = new h2d.Flow(this.flow);
-        this.graphicFlow.set_isVertical(true);
-        this.graphicFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
-        this.graphicFlow.set_verticalSpacing(6);
-        this.graphicFlow.set_paddingTop(2);
-        this.graphicFlow.set_paddingRight(2);
-        this.graphicFlow.set_maxWidth(400);
+        this.graphicFlow.isVertical = true;
+        this.graphicFlow.horizontalAlign = h2d.Flow.FlowAlign.Left;
+        this.graphicFlow.verticalSpacing = 6;
+        this.graphicFlow.paddingTop = 2;
+        this.graphicFlow.paddingRight = 2;
+        this.graphicFlow.maxWidth = 400;
         this.initGraphicPerformanceText();
         this.objectVisibilityText = new h2d.Text(Assets.font12, this.graphicFlow);
-        this.objectVisibilityText.set_textColor(8453888);
+        this.objectVisibilityText.textColor = 8453888;
         this.tileGroupCountText = new h2d.Text(Assets.font12, this.graphicFlow);
-        this.tileGroupCountText.set_textColor(8453888);
+        this.tileGroupCountText.textColor = 8453888;
         this.initGraphicTextureText();
     }
 
     public function initCpuTexts(): Void {
         this.cpuFlow = new h2d.Flow(this.flow);
-        this.cpuFlow.set_isVertical(true);
-        this.cpuFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
-        this.cpuFlow.set_verticalSpacing(6);
-        this.cpuFlow.set_paddingTop(2);
-        this.cpuFlow.set_paddingRight(2);
-        this.cpuFlow.set_maxWidth(400);
+        this.cpuFlow.isVertical = true;
+        this.cpuFlow.horizontalAlign = h2d.Flow.FlowAlign.Left;
+        this.cpuFlow.verticalSpacing = 6;
+        this.cpuFlow.paddingTop = 2;
+        this.cpuFlow.paddingRight = 2;
+        this.cpuFlow.maxWidth = 400;
         this.initCollisionText();
     }
 
     public function initGraphicPerformanceText(): Void {
         this.graphicPerformanceFlow = new h2d.Flow(this.graphicFlow);
-        this.graphicPerformanceFlow.set_verticalSpacing(6);
-        this.graphicPerformanceFlow.set_paddingTop(2);
-        this.graphicPerformanceFlow.set_paddingRight(2);
+        this.graphicPerformanceFlow.verticalSpacing = 6;
+        this.graphicPerformanceFlow.paddingTop = 2;
+        this.graphicPerformanceFlow.paddingRight = 2;
         var assetsFont12: h2d.Font = Assets.font12;
         var intMap: haxe.ds.IntMap<Int> = new haxe.ds.IntMap<Int>();
         intMap.set(30, DebugHud.colorRed);
@@ -230,9 +230,9 @@ class DebugHud extends Pkg_libs_Process {
 
     public function initGraphicTextureText(): Void {
         this.graphicTextureFlow = new h2d.Flow(this.graphicFlow);
-        this.graphicTextureFlow.set_verticalSpacing(6);
-        this.graphicTextureFlow.set_paddingTop(2);
-        this.graphicTextureFlow.set_paddingRight(2);
+        this.graphicTextureFlow.verticalSpacing = 6;
+        this.graphicTextureFlow.paddingTop = 2;
+        this.graphicTextureFlow.paddingRight = 2;
         var assetsFont12: h2d.Font = Assets.font12;
         var intMap: haxe.ds.IntMap<Int> = new haxe.ds.IntMap<Int>();
         intMap.set(100, DebugHud.colorGreen);
@@ -249,23 +249,23 @@ class DebugHud extends Pkg_libs_Process {
 
     public function initCollisionText(): Void {
         this.cpuCollisionFlow = new h2d.Flow(this.cpuFlow);
-        this.cpuCollisionFlow.set_verticalSpacing(6);
-        this.cpuCollisionFlow.set_paddingTop(2);
-        this.cpuCollisionFlow.set_paddingRight(2);
+        this.cpuCollisionFlow.verticalSpacing = 6;
+        this.cpuCollisionFlow.paddingTop = 2;
+        this.cpuCollisionFlow.paddingRight = 2;
     }
 
     public function initShaderCacheErrorUi(): Void {
         this.shaderCacheErrorFlow = new h2d.Flow(this.root);
-        this.shaderCacheErrorFlow.set_minHeight(50);
+        this.shaderCacheErrorFlow.minHeight = 50;
         var shaderCacheErrorFlow: h2d.Flow = this.shaderCacheErrorFlow;
-        shaderCacheErrorFlow.set_paddingLeft(10);
-        shaderCacheErrorFlow.set_paddingRight(10);
-        this.shaderCacheErrorFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.shaderCacheErrorFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        this.shaderCacheErrorFlow.set_backgroundTile(h2d.Tile.fromColor(16711680, null, null, 0.9, null));
-        this.shaderCacheErrorFlow.set_visible(false);
+        shaderCacheErrorFlow.paddingLeft = 10;
+        shaderCacheErrorFlow.paddingRight = 10;
+        this.shaderCacheErrorFlow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
+        this.shaderCacheErrorFlow.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        this.shaderCacheErrorFlow.backgroundTile = h2d.Tile.fromColor(16711680, null, null, 0.9, null);
+        this.shaderCacheErrorFlow.visible = false;
         this.shaderCacheErrorText = new h2d.Text(Assets.font18, this.shaderCacheErrorFlow);
-        this.shaderCacheErrorText.set_textColor(16777215);
+        this.shaderCacheErrorText.textColor = 16777215;
     }
 
     public function updateLogsDisplay(): Void {
@@ -280,9 +280,9 @@ class DebugHud extends Pkg_libs_Process {
             var count: Int = (cast logOutput.severityData.get(severity) : SeverityDisplay).count;
             var severityName = "" + Std.string(severity);
             var severityShort = severityName.substr(0, 3);
-            text.set_text('$severityShort : $count');
+            text.text = '$severityShort : $count';
             if (count > 0) {
-                this.logsFlow.set_visible(true);
+                this.logsFlow.visible = true;
                 var shouldResize: Bool = true;
             }
         }
@@ -294,25 +294,25 @@ class DebugHud extends Pkg_libs_Process {
             return;
         }
         this.logsFlow = new h2d.Flow(this.root);
-        this.logsFlow.set_minHeight(50);
+        this.logsFlow.minHeight = 50;
         var logsFlow: h2d.Flow = this.logsFlow;
-        logsFlow.set_paddingLeft(10);
-        logsFlow.set_paddingRight(10);
+        logsFlow.paddingLeft = 10;
+        logsFlow.paddingRight = 10;
         logsFlow = this.logsFlow;
-        logsFlow.set_paddingTop(5);
-        logsFlow.set_paddingBottom(5);
-        this.logsFlow.set_horizontalSpacing(25);
-        this.logsFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.logsFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        this.logsFlow.set_backgroundTile(h2d.Tile.fromColor(logOutput.bgColor, null, null, 0.9, null));
-        this.logsFlow.set_visible(false);
+        logsFlow.paddingTop = 5;
+        logsFlow.paddingBottom = 5;
+        this.logsFlow.horizontalSpacing = 25;
+        this.logsFlow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
+        this.logsFlow.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        this.logsFlow.backgroundTile = h2d.Tile.fromColor(logOutput.bgColor, null, null, 0.9, null);
+        this.logsFlow.visible = false;
         this.logsTexts = new haxe.ds.EnumValueMap<Dynamic,h2d.Text>();
         var severity: Iterator<tool.log.Severity> = logOutput.severityData.keys();
         while (severity.hasNext()) {
             var severity: tool.log.Severity = severity.next();
             var text: h2d.Text = new h2d.Text(Assets.font18, this.logsFlow);
             var get2: SeverityDisplay = logOutput.severityData.get(severity);
-            text.set_textColor(get2.textColor);
+            text.textColor = get2.textColor;
             this.logsTexts.set(severity, text);
         }
         this.updateLogsDisplay();

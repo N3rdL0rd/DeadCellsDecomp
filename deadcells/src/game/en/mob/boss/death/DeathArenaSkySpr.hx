@@ -23,7 +23,7 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
         this.anim = new spine.SpineAnimation(animData, null, null);
         this.anim.state.listeners.push(this);
         this.anim.state.setAnimationByName(0, "animation", true);
-        this.anim.set_visible(true);
+        this.anim.visible = true;
     }
 
     public function update(dt: Float): Void {

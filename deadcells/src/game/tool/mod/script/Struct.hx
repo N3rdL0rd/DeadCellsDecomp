@@ -33,6 +33,7 @@ class Struct {
         ModedLevel.nextLevel = "";
     }
 
+    public static var allRooms(get, never): Array<tool.mod.script.RoomNode>;
     public static function get_allRooms(): Array<tool.mod.script.RoomNode> {
         tool.mod.script.Struct.p_RebuildAllRooms();
         return tool.mod.script.Struct.p_allRooms;

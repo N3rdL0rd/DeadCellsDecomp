@@ -22,15 +22,15 @@ class ImpaleSpear extends tool.Weapon {
                 var n: Int = (value > 0.0 ? 1 : -1);
                 var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
-                if (owner2.get_pf() == null) {
+                if (owner2.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
-                        left = owner2.get_pf().left;
+                        left = owner2.pf.left;
                     } else {
-                        var pf: Platform = owner2.get_pf();
+                        var pf: Platform = owner2.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = ownerCellX - left;
@@ -106,8 +106,8 @@ class ImpaleSpear extends tool.Weapon {
         }
         atk.setTag(2, hasWall);
         tool.atk.AttackUtils.hit(atk, e);
-        if (atk.isSuccess() && super.get_curSkillInf().props.bump != null && e.get_pf() != null) {
-            var pf: Platform = e.get_pf();
+        if (atk.isSuccess() && super.get_curSkillInf().props.bump != null && e.pf != null) {
+            var pf: Platform = e.pf;
             var noColl: Bool;
             if (this.owner.dir == -1) {
                 var lMap2: LevelMap = pf.lMap;
@@ -137,15 +137,15 @@ class ImpaleSpear extends tool.Weapon {
             if (noColl) {
                 var ownerDir: Int = this.owner.dir;
                 var absDiff: Float;
-                if (e.get_pf() == null) {
+                if (e.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var eCellX: Float = e.cx + e.xr;
                     var left: Int;
                     if (ownerDir == -1) {
-                        left = e.get_pf().left;
+                        left = e.pf.left;
                     } else {
-                        var pf2: Platform = e.get_pf();
+                        var pf2: Platform = e.pf;
                         left = pf2.left + pf2.wid - 1 + 1;
                     }
                     var diff: Float = eCellX - left;
@@ -155,15 +155,15 @@ class ImpaleSpear extends tool.Weapon {
                 if (propsLimit < absDiff) {
                     var ownerDir2: Int = this.owner.dir;
                     var absDiff: Float;
-                    if (e.get_pf() == null) {
+                    if (e.pf == null) {
                         absDiff = 0.0;
                     } else {
                         var eCellX: Float = e.cx + e.xr;
                         var left2: Int;
                         if (ownerDir2 == -1) {
-                            left2 = e.get_pf().left;
+                            left2 = e.pf.left;
                         } else {
-                            var pf3: Platform = e.get_pf();
+                            var pf3: Platform = e.pf;
                             left2 = pf3.left + pf3.wid - 1 + 1;
                         }
                         var diff: Float = eCellX - left2;

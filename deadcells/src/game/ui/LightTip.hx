@@ -37,8 +37,8 @@ class LightTip extends Process {
         this.texts = ([] : Array<Text>);
         super.createRootInLayers(this.level.root, Const.ROOT_DP_CTX_UI);
         this.f = new h2d.Flow(this.root);
-        this.f.set_isVertical(true);
-        this.f.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.f.isVertical = true;
+        this.f.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.show();
         this.uWidText = null;
         this.onResize();
@@ -112,8 +112,8 @@ class LightTip extends Process {
 
     public function addText(str: String, c: Null<Int> = 16777215): Text {
         var text: Text = new Text(this.f, true, null);
-        text.set_text(Std.string(str));
-        text.set_textColor(cast(c, Int));
+        text.text = Std.string(str);
+        text.textColor = cast(c, Int);
         this.texts.push(text);
         return text;
     }
@@ -132,7 +132,7 @@ class LightTip extends Process {
         super.onResize();
         if (this.bmp != null) {
             var bmp: h2d.Bitmap = this.bmp;
-            var pixelScale: Float = this.get_pixelScale();
+            var pixelScale: Float = this.pixelScale;
             bmp.scaleX = pixelScale;
             bmp.scaleY = pixelScale;
         }
@@ -147,12 +147,12 @@ class LightTip extends Process {
             if (this.uWidText != null) {
                 var uWidText: Float;
                 uWidText = cast(this.uWidText, Int);
-                t.maxWidthWanted = Std.int(this.get_pixelScale() * uWidText);
+                t.maxWidthWanted = Std.int(this.pixelScale * uWidText);
                 t.onResize();
             }
         }
-        this.f.set_verticalSpacing(this.f.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0)));
-        this.f.set_needReflow(true);
+        this.f.verticalSpacing = this.f.horizontalSpacing = Std.int(this.pixelScale * 5.0);
+        this.f.needReflow = true;
     }
 
     public override function update(): Void {
@@ -165,18 +165,18 @@ class LightTip extends Process {
     public override function postUpdate(): Void {
         super.postUpdate();
         var s: Float = Main.ME.pixelScale;
-        this.root.set_visible(this.visible && this.e.isOnScreen && (this.isPermanent || !ui.Console.ME.flags.exists(ui.Console.HIDE_UI)));
+        this.root.visible = this.visible && this.e.isOnScreen && (this.isPermanent || !ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
         var flow: h2d.Flow = this.f;
-        var x: Int = Std.int(-this.f.get_innerWidth() * 0.5);
+        var x: Int = Std.int(-this.f.innerWidth * 0.5);
         flow.x = x;
         var flow2: h2d.Flow = this.f;
         var offY2: Int = Std.int(this.offY);
         flow2.y = offY2;
         var root2: h2d.Layers = this.root;
-        var globalUiX: Float = this.e.get_globalUiX();
+        var globalUiX: Float = this.e.globalUiX;
         root2.x = globalUiX;
         var root3: h2d.Layers = this.root;
-        var globalUiY: Float = this.e.get_globalUiY();
+        var globalUiY: Float = this.e.globalUiY;
         root3.y = globalUiY;
         var enumIndex: Int = Type.enumIndex(this.pos);
         switch (enumIndex) {
@@ -200,7 +200,7 @@ class LightTip extends Process {
                 var value2: Float = (0.0 - this.f.alpha) * 0.1;
                 flow.alpha = alpha3 + value2;
                 if (this.f.alpha <= 0.03) {
-                    this.root.set_visible(false);
+                    this.root.visible = false;
                 }
             }
         }

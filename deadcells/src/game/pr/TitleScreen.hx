@@ -90,8 +90,8 @@ class TitleScreen extends Pkg_ui_Process {
         this.curMenu = 0;
         this.menuItems = ([] : Array<MenuItem>);
         this.mainFlow = new h2d.Flow(this.root);
-        this.mainFlow.set_isVertical(true);
-        this.mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
+        this.mainFlow.isVertical = true;
+        this.mainFlow.horizontalAlign = h2d.Flow.FlowAlign.Left;
         var hSprite: HSprite = titleLib.h_get("logo", this.mainFlow);
         this.logo = hSprite;
         this.logo.smooth = true;
@@ -123,17 +123,17 @@ class TitleScreen extends Pkg_ui_Process {
             hSprite3.smooth = smooth3;
         }
         this.selection = hSprite3;
-        this.mainFlow.getProperties(this.selection).set_isAbsolute(true);
+        this.mainFlow.getProperties(this.selection).isAbsolute = true;
         this.menuItemsWrapper = new h2d.Flow(this.mainFlow);
-        this.menuItemsWrapper.set_isVertical(true);
-        this.menuItemsWrapper.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
+        this.menuItemsWrapper.isVertical = true;
+        this.menuItemsWrapper.horizontalAlign = h2d.Flow.FlowAlign.Left;
         this.setControlLabel();
         this.help = new Text(this.mainFlow, null, null, (null : Null<Float>), null, null);
         this.build = new Text(this.root, null, null, (null : Null<Float>), null, null);
-        this.build.set_textColor(8028539);
+        this.build.textColor = 8028539;
         this.padWarning = new Text(this.root, true, null, (null : Null<Float>), null, null);
-        this.padWarning.set_textColor(16711680);
-        this.padWarning.set_textAlign(h2d.Text.Align.Center);
+        this.padWarning.textColor = 16711680;
+        this.padWarning.textAlign = h2d.Text.Align.Center;
         this.oldUserWarningSeen = false;
         this.setMiscTexts();
         this.leaderboard = new LeaderboardPanel(this);
@@ -248,8 +248,8 @@ class TitleScreen extends Pkg_ui_Process {
         if (k != null) {
             kind = k;
         } else {
-            if (Main.ME.options != null && Main.ME.options.get_musicKind() != null) {
-                kind = Main.ME.options.get_musicKind();
+            if (Main.ME.options != null && Main.ME.options.musicKind != null) {
+                kind = Main.ME.options.musicKind;
             }
         }
         Audio.ME.reset();
@@ -295,16 +295,16 @@ class TitleScreen extends Pkg_ui_Process {
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 customStageWidth = Process.CUSTOM_STAGE_WIDTH;
             } else {
-                customStageWidth = hxd.Window.getInstance().get_width();
+                customStageWidth = hxd.Window.getInstance().width;
             }
-            var x: Float = Std.int(customStageWidth - arg0Leaderboard.mainFlow.get_outerWidth() + Std.int(arg0Leaderboard.get_pixelScale() * 8.0));
+            var x: Float = Std.int(customStageWidth - arg0Leaderboard.mainFlow.outerWidth + Std.int(arg0Leaderboard.pixelScale * 8.0));
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 customStageHeight = Process.CUSTOM_STAGE_HEIGHT;
             } else {
-                customStageHeight = hxd.Window.getInstance().get_height();
+                customStageHeight = hxd.Window.getInstance().height;
             }
-            var value: Float = customStageHeight * 0.95 - this.fControlLabel.get_outerHeight();
-            var y: Int = Std.int(value - Std.int(this.get_pixelScale() * 5.0));
+            var value: Float = customStageHeight * 0.95 - this.fControlLabel.outerHeight;
+            var y: Int = Std.int(value - Std.int(this.pixelScale * 5.0));
             arg0FControlLabel.x = x;
             arg0FControlLabel.y = y;
         } else {
@@ -312,16 +312,16 @@ class TitleScreen extends Pkg_ui_Process {
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 customStageWidth2 = Process.CUSTOM_STAGE_WIDTH;
             } else {
-                customStageWidth2 = hxd.Window.getInstance().get_width();
+                customStageWidth2 = hxd.Window.getInstance().width;
             }
-            var x2: Float = Std.int(customStageWidth2 * 0.95 - this.fControlLabel.get_outerWidth() - Std.int(this.get_pixelScale() * 5.0));
+            var x2: Float = Std.int(customStageWidth2 * 0.95 - this.fControlLabel.outerWidth - Std.int(this.pixelScale * 5.0));
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 customStageHeight2 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
-                customStageHeight2 = hxd.Window.getInstance().get_height();
+                customStageHeight2 = hxd.Window.getInstance().height;
             }
-            var value2: Float = customStageHeight2 * 0.95 - this.fControlLabel.get_outerHeight();
-            var y2: Int = Std.int(value2 - Std.int(this.get_pixelScale() * 5.0));
+            var value2: Float = customStageHeight2 * 0.95 - this.fControlLabel.outerHeight;
+            var y2: Int = Std.int(value2 - Std.int(this.pixelScale * 5.0));
             arg0FControlLabel2.x = x2;
             arg0FControlLabel2.y = y2;
         }
@@ -347,23 +347,23 @@ class TitleScreen extends Pkg_ui_Process {
         versionID += " - Steam";
         var buildTxt: Text = this.build;
         var text: String = Std.string('v${Main.GAME_VERSION} (${versionID})');
-        buildTxt.set_text(text);
+        buildTxt.text = text;
         var lg = Lang.getCurrent();
         if (lg != null && lg.isMod) {
             var build: Text = this.build;
-            build.set_text(build.text + (" - " : LocaleString).add(Lang.t._("Traduction réalisée par un joueur || You can include your name in this text, it will be displayed on the Title Screen")));
+            build.text = build.text + (" - " : LocaleString).add(Lang.t._("Traduction réalisée par un joueur || You can include your name in this text, it will be displayed on the Title Screen"));
         }
         this.build.onResize();
         if (this.padWarning != null) {
-            this.padWarning.set_text(Lang.t._("Il est conseillé de jouer à Dead Cells avec une manette !"));
+            this.padWarning.text = Lang.t._("Il est conseillé de jouer à Dead Cells avec une manette !");
             this.padWarning.onResize();
         }
     }
 
     public function clearMenu(): Void {
-        this.fControlLabel.set_visible(false);
+        this.fControlLabel.visible = false;
         this.menuItemsWrapper.removeChildren();
-        this.menuItemsWrapper.set_needReflow(true);
+        this.menuItemsWrapper.needReflow = true;
         for (mi in this.menuItems) {
             var miT: Text = mi.t;
             if (miT != null && miT.parent != null) {
@@ -454,7 +454,7 @@ class TitleScreen extends Pkg_ui_Process {
                 }
             }
             if (this.menuItems.length > 0) {
-                this.menuItemsWrapper.addSpacing(Std.int(this.get_pixelScale() * 9.0));
+                this.menuItemsWrapper.addSpacing(Std.int(this.pixelScale * 9.0));
             }
             var text: String = Lang.t._("Mode normal");
             var fn2: (Void -> Void) = () -> {
@@ -483,7 +483,7 @@ class TitleScreen extends Pkg_ui_Process {
         }
     }, null, null);
             if (this.menuItems.length > 0) {
-                this.menuItemsWrapper.addSpacing(Std.int(this.get_pixelScale() * 9.0));
+                this.menuItemsWrapper.addSpacing(Std.int(this.pixelScale * 9.0));
             }
             var scoreEnabled: Bool = this.user != null && this.user.itemMeta.hasPermanentItem("ScoringKey");
             var help: String = !scoreEnabled ? Lang.t._("À débloquer dans le mode normal") : Lang.t._("Vous devez être connecté à Internet pour pouvoir jouer à ce mode.");
@@ -493,7 +493,7 @@ class TitleScreen extends Pkg_ui_Process {
         }, Lang.t._("Cette sauvegarde nécessite une version plus récente du jeu."), null);
         }
         if (this.menuItems.length > 0) {
-            this.menuItemsWrapper.addSpacing(Std.int(this.get_pixelScale() * 9.0));
+            this.menuItemsWrapper.addSpacing(Std.int(this.pixelScale * 9.0));
         }
         var text: String = Lang.t._("UPDATE_POPUP_SHOW");
         var popupFn2: (Void -> Void);
@@ -504,7 +504,7 @@ class TitleScreen extends Pkg_ui_Process {
             popupFn2 = popupFn;
         }
         this.addMenu(text, popupFn2, null, null);
-        this.fControlLabel.set_visible(true);
+        this.fControlLabel.visible = true;
         this.fControlLabel.reflow();
         this.select(0);
         if (tool.Save.getSavedBuildDate() < "2023-10-01") {
@@ -524,7 +524,7 @@ class TitleScreen extends Pkg_ui_Process {
     }
 
     public function customModeMenu(isForMod: Bool): Void {
-        this.mainFlow.set_visible(false);
+        this.mainFlow.visible = false;
         if (this.leaderboard != null) {
             this.leaderboard.set_visible(false);
         }
@@ -550,7 +550,7 @@ class TitleScreen extends Pkg_ui_Process {
     }
 
     public function onLeavingSaveMenu(): Void {
-        this.mainFlow.set_visible(true);
+        this.mainFlow.visible = true;
         if (this.leaderboard != null) {
             this.leaderboard.set_visible(true);
         }
@@ -595,27 +595,27 @@ class TitleScreen extends Pkg_ui_Process {
 
     public override function blur(sigma: Float = 6.0, gain: Float = 1.0): Void {
         super.blur(sigma, gain);
-        this.mainFlow.set_visible(false);
-        this.fControlLabel.set_visible(false);
+        this.mainFlow.visible = false;
+        this.fControlLabel.visible = false;
         this.titleScreenBg.blur(sigma, gain);
         if (this.leaderboard != null && this.leaderboard.root != null) {
-            this.leaderboard.root.set_visible(false);
+            this.leaderboard.root.visible = false;
         }
         if (this.news != null && this.news.root != null) {
-            this.news.root.set_visible(false);
+            this.news.root.visible = false;
         }
     }
 
     public override function unblur(): Void {
         super.unblur();
-        this.mainFlow.set_visible(true);
-        this.fControlLabel.set_visible(true);
+        this.mainFlow.visible = true;
+        this.fControlLabel.visible = true;
         this.titleScreenBg.unblur();
         if (this.leaderboard != null && this.leaderboard.root != null) {
-            this.leaderboard.root.set_visible(true);
+            this.leaderboard.root.visible = true;
         }
         if (this.news != null && this.news.root != null) {
-            this.news.root.set_visible(true);
+            this.news.root.visible = true;
         }
     }
 
@@ -627,9 +627,9 @@ class TitleScreen extends Pkg_ui_Process {
 
     public function addMenu(str: String, cb: (Void -> Void), help: String, isEnable: Null<Bool> = true, color: Int = 16777215): MenuItem {
         var t: Text = Assets.makeMedievalText(str, null, this.menuItemsWrapper, null);
-        t.set_text(str);
-        t.set_textColor((cast(isEnable, Bool) ? color : 9541522));
-        var inter: h2d.Interactive = new h2d.Interactive(t.get_textWidth(), t.get_textHeight(), t, null);
+        t.text = str;
+        t.textColor = (cast(isEnable, Bool) ? color : 9541522);
+        var inter: h2d.Interactive = new h2d.Interactive(t.textWidth, t.textHeight, t, null);
         var mi: MenuItem = cast { t: t, inter: inter, cb: cb, isEnable: isEnable, help: help };
         this.menuItems.push(mi);
         inter.onClick = function(e: hxd.Event) {
@@ -668,7 +668,7 @@ class TitleScreen extends Pkg_ui_Process {
                 this.select(this.curMenu);
             }
         }
-        this.selection.set_visible(!this.newsSelected);
+        this.selection.visible = !this.newsSelected;
     }
 
     public function select(id: Int, instant: Bool = true): Void {
@@ -691,16 +691,16 @@ class TitleScreen extends Pkg_ui_Process {
         if (prevId != this.curMenu) {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
         }
-        this.help.set_visible(this.menuItems[this.curMenu].help != null);
+        this.help.visible = this.menuItems[this.curMenu].help != null;
         if (this.help.visible) {
-            this.help.set_text(this.menuItems[this.curMenu].help);
+            this.help.text = this.menuItems[this.curMenu].help;
         }
         for (mi in this.menuItems) {
             mi.t.onResize();
-            var textWidth: Int = mi.t.get_textWidth();
-            var n: Int = Std.int(this.get_pixelScale() * 200.0);
+            var textWidth: Int = mi.t.textWidth;
+            var n: Int = Std.int(this.pixelScale * 200.0);
             mi.inter.width = cast(n < textWidth ? textWidth : n, Int);
-            mi.inter.height = mi.t.get_textHeight();
+            mi.inter.height = mi.t.textHeight;
         }
         var menuItemsWrapper: h2d.Flow = this.menuItemsWrapper;
         var id2: String = "ts_spacingVert";
@@ -708,14 +708,14 @@ class TitleScreen extends Pkg_ui_Process {
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + id2;
         }
-        menuItemsWrapper.set_verticalSpacing(Std.int(cast(v02, Float) * this.get_pixelScale()));
+        menuItemsWrapper.verticalSpacing = Std.int(cast(v02, Float) * this.pixelScale);
         this.menuItemsWrapper.reflow();
         this.mainFlow.reflow();
         var curBtn = this.menuItems[this.curMenu];
         if (curBtn != null) {
             var pt: h2d.col.Point = this.selection.parent.globalToLocal(curBtn.t.localToGlobal(null));
             var selection: HSprite = this.selection;
-            var x: Float = pt.x - Std.int(this.get_pixelScale() * 5.0);
+            var x: Float = pt.x - Std.int(this.pixelScale * 5.0);
             selection.x = x;
             selection.y = pt.y;
         }
@@ -741,9 +741,9 @@ class TitleScreen extends Pkg_ui_Process {
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             customStageWidth = Process.CUSTOM_STAGE_WIDTH;
         } else {
-            customStageWidth = hxd.Window.getInstance().get_width();
+            customStageWidth = hxd.Window.getInstance().width;
         }
-        var n: Int = customStageWidth + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
+        var n: Int = customStageWidth + Std.int({ var pan_: Float = this.pan; this.pixelScale * pan_; });
         if (this.titleScreenBg != null) {
             bg = this.titleScreenBg.bg;
         } else {
@@ -791,9 +791,9 @@ class TitleScreen extends Pkg_ui_Process {
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             customStageHeight = Process.CUSTOM_STAGE_HEIGHT;
         } else {
-            customStageHeight = hxd.Window.getInstance().get_height();
+            customStageHeight = hxd.Window.getInstance().height;
         }
-        var n2: Int = customStageHeight + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
+        var n2: Int = customStageHeight + Std.int({ var pan_: Float = this.pan; this.pixelScale * pan_; });
         if (this.titleScreenBg != null) {
             bg2 = this.titleScreenBg.bg;
         } else {
@@ -849,7 +849,7 @@ class TitleScreen extends Pkg_ui_Process {
     });
         var tw3: Tweenie = this.tw;
         var wrapperX: Float = this.wrapper.x;
-        var value3: Float = this.get_pixelScale() * 45.0;
+        var value3: Float = this.pixelScale * 45.0;
 
         _tween = tw3.create_(function(): Dynamic { return this.wrapper.x; }, function(_setV: Dynamic) {
         var arg0Wrapper: h2d.Object = this.wrapper;
@@ -858,7 +858,7 @@ class TitleScreen extends Pkg_ui_Process {
     }, null, wrapperX - Std.int(value3), TType.TEaseOut, (d : Float));
         var tw4: Tweenie = this.tw;
         var wrapperY: Float = this.wrapper.y;
-        var value4: Float = this.get_pixelScale() * 25.0;
+        var value4: Float = this.pixelScale * 25.0;
 
         tw4.create_(function(): Dynamic { return this.wrapper.y; }, function(_setV: Dynamic) {
         var arg0Wrapper: h2d.Object = this.wrapper;
@@ -1023,8 +1023,8 @@ class TitleScreen extends Pkg_ui_Process {
         bg2.rawTile.dy = iPoint.y;
         front.y = bg2.rawTile.height;
         var wrapper2: h2d.Object = this.wrapper;
-        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var n: Int = customStageWidth + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var n: Int = customStageWidth + Std.int({ var pan_: Float = this.pan; this.pixelScale * pan_; });
         var bg3: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
         var iPoint2: h2d.col.IPoint;
         if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
@@ -1066,8 +1066,8 @@ class TitleScreen extends Pkg_ui_Process {
         bg3.rawTile.dx = iPoint2.x;
         bg3.rawTile.dy = iPoint2.y;
         var value: Float = n / bg3.rawTile.width;
-        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var n2: Int = customStageHeight + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var n2: Int = customStageHeight + Std.int({ var pan_: Float = this.pan; this.pixelScale * pan_; });
         var bg4: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
         var iPoint3: h2d.col.IPoint;
         if (!bg4.destroyed && bg4.lib != null && bg4.groupName != null && bg4.frameData != null) {
@@ -1111,8 +1111,8 @@ class TitleScreen extends Pkg_ui_Process {
         var value2: Float = n2 / bg4.rawTile.height;
         wrapper2.scaleX = (value2 < value ? value : value2) * this.sizeFactorX;
         var wrapper3: h2d.Object = this.wrapper;
-        var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var n3: Int = customStageWidth2 + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
+        var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var n3: Int = customStageWidth2 + Std.int({ var pan_: Float = this.pan; this.pixelScale * pan_; });
         var bg5: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
         var iPoint4: h2d.col.IPoint;
         if (!bg5.destroyed && bg5.lib != null && bg5.groupName != null && bg5.frameData != null) {
@@ -1154,8 +1154,8 @@ class TitleScreen extends Pkg_ui_Process {
         bg5.rawTile.dx = iPoint4.x;
         bg5.rawTile.dy = iPoint4.y;
         var value3: Float = n3 / bg5.rawTile.width;
-        var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var n4: Int = customStageHeight2 + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
+        var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var n4: Int = customStageHeight2 + Std.int({ var pan_: Float = this.pan; this.pixelScale * pan_; });
         var bg6: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
         var iPoint5: h2d.col.IPoint;
         if (!bg6.destroyed && bg6.lib != null && bg6.groupName != null && bg6.frameData != null) {
@@ -1199,17 +1199,17 @@ class TitleScreen extends Pkg_ui_Process {
         var value4: Float = n4 / bg6.rawTile.height;
         wrapper3.scaleY = (value4 < value3 ? value3 : value4) * this.sizeFactorY;
         var logo2: HSprite = this.logo;
-        var scaleX: Float = this.get_pixelScale() * 0.5;
+        var scaleX: Float = this.pixelScale * 0.5;
         logo2.scaleX = scaleX;
         logo2.scaleY = scaleX;
         if (this.updateBtn != null) {
             var updateBtn: HSprite = this.updateBtn;
-            var scaleX2: Float = this.get_pixelScale() * 0.35;
+            var scaleX2: Float = this.pixelScale * 0.35;
             updateBtn.scaleX = scaleX2;
             updateBtn.scaleY = scaleX2;
         }
         var selection: HSprite = this.selection;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         selection.scaleX = pixelScale;
         selection.scaleY = pixelScale;
         var mainFlow2: h2d.Flow = this.mainFlow;
@@ -1221,7 +1221,7 @@ class TitleScreen extends Pkg_ui_Process {
                 throw "Castle - GUI : there is no float value for " + layoutKey2;
             }
         }
-        var customStageWidth3: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth3: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         mainFlow2.x = cast(v03, Float) * 0.01 * customStageWidth3;
         var mainFlow3: h2d.Flow = this.mainFlow;
         var v04: Null<Float>;
@@ -1232,21 +1232,21 @@ class TitleScreen extends Pkg_ui_Process {
                 throw "Castle - GUI : there is no float value for " + layoutKey3;
             }
         }
-        var customStageHeight3: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight3: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         mainFlow3.y = cast(v04, Float) * 0.01 * customStageHeight3;
-        var paddingLeft: Int = Std.int(this.get_pixelScale() * -23.0);
+        var paddingLeft: Int = Std.int(this.pixelScale * -23.0);
         this.mainFlow.getProperties(this.logo).paddingLeft = paddingLeft;
         if (this.updateBtn != null) {
-            var paddingBottom: Int = Std.int(this.get_pixelScale() * -15.0);
+            var paddingBottom: Int = Std.int(this.pixelScale * -15.0);
             this.mainFlow.getProperties(this.logo).paddingBottom = paddingBottom;
-            var paddingLeft2: Int = Std.int(this.get_pixelScale() * -14.0);
+            var paddingLeft2: Int = Std.int(this.pixelScale * -14.0);
             this.mainFlow.getProperties(this.updateBtn).paddingLeft = paddingLeft2;
             var layoutKey4 = "ts_paddingLogoMenu";
             var v05: Null<Float> = Data.gui.byId.get(layoutKey4).v0;
             if (v05 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey4;
             }
-            var paddingBottom2: Int = Std.int(this.get_pixelScale() * cast(v05, Float));
+            var paddingBottom2: Int = Std.int(this.pixelScale * cast(v05, Float));
             this.mainFlow.getProperties(this.updateBtn).paddingBottom = paddingBottom2;
         } else {
             var layoutKey5 = "ts_paddingLogoMenu";
@@ -1254,10 +1254,10 @@ class TitleScreen extends Pkg_ui_Process {
             if (v06 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey5;
             }
-            var paddingBottom3: Int = Std.int(this.get_pixelScale() * (30.0 + cast(v06, Float)));
+            var paddingBottom3: Int = Std.int(this.pixelScale * (30.0 + cast(v06, Float)));
             this.mainFlow.getProperties(this.logo).paddingBottom = paddingBottom3;
         }
-        var paddingTop: Int = Std.int(this.get_pixelScale() * 10.0);
+        var paddingTop: Int = Std.int(this.pixelScale * 10.0);
         this.mainFlow.getProperties(this.help).paddingTop = paddingTop;
         this.news.onResize();
         this.titleScreenBg.onResize();
@@ -1303,28 +1303,28 @@ class TitleScreen extends Pkg_ui_Process {
         }
         logo3.rawTile.dx = iPoint6.x;
         logo3.rawTile.dy = iPoint6.y;
-        var maxW: Float = logo3.rawTile.width * this.logo.scaleX - Std.int(this.get_pixelScale() * 20.0);
+        var maxW: Float = logo3.rawTile.width * this.logo.scaleX - Std.int(this.pixelScale * 20.0);
         help.maxWidthWanted = maxW;
         help.onResize();
         this.help.onResize();
         var padWarning3: Text = this.padWarning;
-        var customStageWidth4: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth4: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         var x: Float = Std.int((customStageWidth4 / 2.0));
         padWarning3.x = x;
         this.padWarning.onResize();
         var padWarning4: Text = this.padWarning;
-        var customStageHeight4: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight4: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var padWarning2: Text = this.padWarning;
-        var y: Float = Std.int(customStageHeight4 - Std.int(padWarning2.get_textHeight() * padWarning2.scaleY) - Std.int(this.get_pixelScale() * 2.0));
+        var y: Float = Std.int(customStageHeight4 - Std.int(padWarning2.textHeight * padWarning2.scaleY) - Std.int(this.pixelScale * 2.0));
         padWarning4.y = y;
         if (this.build != null) {
             var build2: Text = this.build;
-            var x2: Float = Std.int(this.get_pixelScale() * 4.0);
+            var x2: Float = Std.int(this.pixelScale * 4.0);
             build2.x = x2;
             var build3: Text = this.build;
-            var customStageHeight5: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var n5: Int = customStageHeight5 - this.build.get_textHeight();
-            var n6: Int = Std.int(this.get_pixelScale() * 4.0);
+            var customStageHeight5: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var n5: Int = customStageHeight5 - this.build.textHeight;
+            var n6: Int = Std.int(this.pixelScale * 4.0);
             var posY: Float = n5 - n6;
             build3.y = posY;
         }
@@ -1427,7 +1427,7 @@ class TitleScreen extends Pkg_ui_Process {
                 }
             }
         }
-        this.selection.set_visible(this.menuItems.length > 0 && !this.newsSelected);
+        this.selection.visible = this.menuItems.length > 0 && !this.newsSelected;
     }
 
     public override function postUpdate(): Void {
@@ -1449,7 +1449,7 @@ class TitleScreen extends Pkg_ui_Process {
             var cosVal: Float = Math.cos(this.ftime / 50.0);
             wrapper2.x = cosVal * (this.pan * 0.5) - this.pan * 0.5;
             var wrapper3: h2d.Object = this.wrapper;
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
             var bg: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
             var iPoint: h2d.col.IPoint;
             if (!bg.destroyed && bg.lib != null && bg.groupName != null && bg.frameData != null) {
@@ -1491,8 +1491,8 @@ class TitleScreen extends Pkg_ui_Process {
             bg.rawTile.dx = iPoint.x;
             bg.rawTile.dy = iPoint.y;
             var rawTileHeight2: Float = bg.rawTile.height;
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var n: Int = customStageWidth + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
+            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var n: Int = customStageWidth + Std.int({ var pan_: Float = this.pan; this.pixelScale * pan_; });
             var bg2: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
             var iPoint2: h2d.col.IPoint;
             if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
@@ -1534,8 +1534,8 @@ class TitleScreen extends Pkg_ui_Process {
             bg2.rawTile.dx = iPoint2.x;
             bg2.rawTile.dy = iPoint2.y;
             var value4: Float = n / bg2.rawTile.width;
-            var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            var n2: Int = customStageHeight2 + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
+            var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+            var n2: Int = customStageHeight2 + Std.int({ var pan_: Float = this.pan; this.pixelScale * pan_; });
             var bg3: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
             var iPoint3: h2d.col.IPoint;
             if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
@@ -1583,7 +1583,7 @@ class TitleScreen extends Pkg_ui_Process {
             var sinVal: Float = Math.sin(this.ftime / 42.0);
             wrapper3.y = value7 + sinVal * (this.pan * 0.5);
         }
-        this.padWarning.set_visible(Boot.ME.controller.mainMode != tool.MainMode.MM_Gamepad);
+        this.padWarning.visible = Boot.ME.controller.mainMode != tool.MainMode.MM_Gamepad;
         var value9: Float = 0.15 * Math.sin(this.ftime * 0.15);
         this.padWarning.alpha = 0.85 + value9;
     }

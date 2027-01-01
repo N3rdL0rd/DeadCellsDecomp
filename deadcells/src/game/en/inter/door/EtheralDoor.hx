@@ -91,9 +91,9 @@ class EtheralDoor extends en.inter.Door {
         super.onCooldownEnd(k, idx);
         if (k == "destructionByQueen") {
             for (queen in this._level.getEntities(en.mob.boss.Queen)) {
-                if (queen.combatStarted() && !queen.get_isInCutScreenPhase() && !queen.hasSkillCharging()) {
+                if (queen.combatStarted() && !queen.isInCutScreenPhase && !queen.hasSkillCharging()) {
                     queen.move.stop();
-                    if (queen.get_isInTutorialPhase()) {
+                    if (queen.isInTutorialPhase) {
                         queen.chainComboAttack(true);
                     } else {
                         var random: Int;
@@ -123,8 +123,8 @@ class EtheralDoor extends en.inter.Door {
         var levelMap2: LevelMap = this._level.map;
         var pfLeft: Platform = levelMap2.platformGrid[this.cx - 1 + this.cy * levelMap2.wid];
         for (e in mobs) {
-            var mpf: Platform = e.get_pf();
-            if (e.life > 0 && !e.destroyed && e.move != null && e.move.hasTarget() && e.get_pf() != null && (e.get_pf() == pfRight || e.get_pf() == pfLeft) && !Std.is(e, en.mob.boss.Queen)) {
+            var mpf: Platform = e.pf;
+            if (e.life > 0 && !e.destroyed && e.move != null && e.move.hasTarget() && e.pf != null && (e.pf == pfRight || e.pf == pfLeft) && !Std.is(e, en.mob.boss.Queen)) {
                 if (e.dir == (this.getFootX() < e.getFootX() ? -1 : 1)) {
                     e.move.stop();
                 }
@@ -184,7 +184,7 @@ class EtheralDoor extends en.inter.Door {
 
     public override function updateDoorSkin(): Void {
         super.updateDoorSkin();
-        this.side.set_visible(this.spr.visible && this.life > 0);
+        this.side.visible = this.spr.visible && this.life > 0;
         var face: HSprite = this.face;
         face.set(null, this.life <= 0 ? "grenadeDoorBroken" : "grenadeDoor");
    }

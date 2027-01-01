@@ -74,7 +74,7 @@ class Indulgence extends Power {
             itemData5 = (item7.getItemData());
         }
         cd2.setF("prepare", cast(itemData5.props.duration2, Float) * cd3.baseFps, false);
-        (cast this.owner : en.Hero).spr.get_anim().play("AtkIndulgence", null, null);
+        (cast this.owner : en.Hero).spr.anim.play("AtkIndulgence", null, null);
         this.owner._level.fx.playWeaponFx(this.owner, "fxIndulgence", 1.0, null, null, null);
         var targetMob: en.Mob = (cast this.target : en.Mob);
         targetMob.interruptSkills();

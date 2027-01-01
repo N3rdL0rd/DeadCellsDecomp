@@ -1192,7 +1192,7 @@ class DookuCastle extends BiomeDisp {
         fogParallax.hfill([fogTile], ymax * 24 - fogTile.height, null, null, null, null, null);
         fogParallax.autoScrollX = -0.05;
         var tex: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        tex.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        tex.wrap = h3d.mat.Data.Wrap.Repeat;
         var smokeShader: Foggy = new Foggy(tex);
         (cast fogParallax.addShader(smokeShader) : Foggy);
         this.level.scroller.addChildAt(fogParallax, Const.DP_BACKGROUND);

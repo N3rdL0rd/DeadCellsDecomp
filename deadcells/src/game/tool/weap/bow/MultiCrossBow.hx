@@ -24,7 +24,7 @@ class MultiCrossBow extends tool.weap.BaseBow {
         var shootAnimId: String = super.getShootAnimId();
         var currentGroup: LibGroup = (shootAnimId == null ? sprLib.currentGroup : sprLib.groups.get(shootAnimId));
         var a: Array<Int> = currentGroup.anim;
-        this.owner.spr.get_anim().playCustomSequence(super.getShootAnimId(), a[a.length - (4 + Std.random(3))], a[a.length - 1], null);
+        this.owner.spr.anim.playCustomSequence(super.getShootAnimId(), a[a.length - (4 + Std.random(3))], a[a.length - 1], null);
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
@@ -40,9 +40,9 @@ class MultiCrossBow extends tool.weap.BaseBow {
         var n2: Int;
         var n3: Int;
         e.setAffectS(9, e.getDiminishingFactor(30, 10, 30, null) * 0.06);
-        var propsBump: Float = cast(this.get_curSkillInf().props.bump, Float);
+        var propsBump: Float = cast(this.curSkillInf.props.bump, Float);
         if (propsBump > 0.0) {
-            var value2: Float = b.dir * cast(this.get_curSkillInf().props.bump, Float);
+            var value2: Float = b.dir * cast(this.curSkillInf.props.bump, Float);
             var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
             var flag: Bool = e.isOnGround();
             var value4: Float = value2 * rand * (flag ? 1.0 : 1.4) * e.getDiminishingFactor(31, 30, 90, null);
@@ -71,14 +71,14 @@ class MultiCrossBow extends tool.weap.BaseBow {
         b.createBulletLight(glowColor, 1.5);
         b.beforeHit = (e, a) -> a.setTag(2, e.affects[15].length > 0);
         this.owner.onInvisibilityBreakingAction();
-        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), a, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
+        this.owner._level.fx.shoot(super.get_shootX(), this.shootY, a, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
         if (!this.disableSounds) {
             super.playReleaseSfx(null, null);
         }
         super.executeAffixes();
         this.affixesDone = false;
         this.owner._level.viewport.bumpDir(-this.owner.dir, 0.4);
-        FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), 33023, 48.0, 0.8, null, null);
+        FlashLight.create(this.owner._level, super.get_shootX(), this.shootY, 33023, 48.0, 0.8, null, null);
         this.angDir *= -1;
     }
 }
@@ -105,7 +105,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
 
     public override function onBowCharging(r: Float): Void {
         super.onBowCharging(r);
-        this.owner._level.fx.chargeCircleToDot(super.get_shootX() + this.owner.dir * 10, this.get_shootY(), 20.0, r, 14768158, null);
+        this.owner._level.fx.chargeCircleToDot(super.get_shootX() + this.owner.dir * 10, this.shootY, 20.0, r, 14768158, null);
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
@@ -168,7 +168,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
                 bulletsOut.push(b);
             }
             this.owner.onInvisibilityBreakingAction();
-            this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), a, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
+            this.owner._level.fx.shoot(super.get_shootX(), this.shootY, a, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
             i++;
         }
         if (i > 0) {
@@ -178,22 +178,22 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             super.executeAffixes();
             this.affixesDone = false;
             this.owner._level.viewport.bumpDir(-this.owner.dir, 0.4 + i * 0.1);
-            FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), 33023, 48.0, 0.8, null, null);
+            FlashLight.create(this.owner._level, super.get_shootX(), this.shootY, 33023, 48.0, 0.8, null, null);
             var owner: en.Hero = this.owner;
             var value3: Float = -this.owner.dir * 0.3;
             if (owner.life > 0 && !owner.destroyed) {
                 var n2: Int = (value3 > 0.0 ? 1 : -1);
                 var value4: Float = 0.5 + (owner.dx + owner.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
                 var absDiff: Float;
-                if (owner.get_pf() == null) {
+                if (owner.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var ownerCellX: Float = owner.cx + owner.xr;
                     var left: Int;
                     if (n2 == -1) {
-                        left = owner.get_pf().left;
+                        left = owner.pf.left;
                     } else {
-                        var pf: Platform = owner.get_pf();
+                        var pf: Platform = owner.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = ownerCellX - left;

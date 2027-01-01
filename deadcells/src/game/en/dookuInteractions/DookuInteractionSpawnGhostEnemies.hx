@@ -91,7 +91,7 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
                     newMob.initLife(1.0, 1);
                     newMob.cd.setS("dealNoDamage", 99999.0, false);
                     newMob.cd.setS("isClone", 99999.0, false);
-                    newMob.set_sprAlpha(0.0);
+                    newMob.sprAlpha = 0.0;
                     newMob.tw.createS(newMob.sprAlpha, 0.8, cast(Data.dookuInteraction.byId.get(this.type).props.delay, Float));
                     newMob.lockAiS(cast(Data.dookuInteraction.byId.get(this.type).props.delay, Float));
                     newMob.disableRepellingForS(cast(Data.dookuInteraction.byId.get(this.type).props.delay, Float), null);

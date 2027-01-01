@@ -38,7 +38,7 @@ class BarrelLauncher extends tool.weap.BaseBow {
 
     public function spawnBarrel(lessBright: Bool = false): Void {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var barrel: en.inter.LauncherExplosiveBarrel = new en.inter.LauncherExplosiveBarrel(this.owner._level, this.get_shootX(), this.get_shootY(), atk, lessBright);
+        var barrel: en.inter.LauncherExplosiveBarrel = new en.inter.LauncherExplosiveBarrel(this.owner._level, this.shootX, this.shootY, atk, lessBright);
         barrel.init();
         barrel.spr.rotation = Math.PI * 0.45;
         barrel.activate();
@@ -48,8 +48,8 @@ class BarrelLauncher extends tool.weap.BaseBow {
         barrel.setAffectS(5, 0.1);
         this.owner.bump(-this.owner.dir * cast(this.itemInf.props.bump, Float), 0.0, null);
         this.owner._level.viewport.shakeS(0.5, 0.0, 0.5);
-        this.owner._level.fx.simpleSmoke(this.get_shootX(), this.get_shootY(), 16777215);
-        this.owner._level.fx.wood(this.get_shootX(), this.get_shootY(), 5, this.owner.dir);
+        this.owner._level.fx.simpleSmoke(this.shootX, this.shootY, 16777215);
+        this.owner._level.fx.wood(this.shootX, this.shootY, 5, this.owner.dir);
     }
 
     public override function get_shootX(): Float {
@@ -69,8 +69,8 @@ class BarrelLauncher extends tool.weap.BaseBow {
     }
 
     public override function playShootAnim(): Void {
-        this.owner.spr.get_anim().stopWithStateAnims();
-        var play: AnimManager = this.owner.spr.get_anim().play(super.getShootAnimId(), null, null);
+        this.owner.spr.anim.stopWithStateAnims();
+        var play: AnimManager = this.owner.spr.anim.play(super.getShootAnimId(), null, null);
         var animSpd: Float = cast(super.get_curSkillInf().animSpd, Float);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = animSpd;

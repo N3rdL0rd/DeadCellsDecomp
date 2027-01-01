@@ -62,15 +62,15 @@ class Merman extends en.mob.Archer {
                     b.canHit = function(f: Entity): Bool {
                         return !f.cd.has("arrowHit" + this.__uid);
                     };
-                    this._level.fx.shoot(this.get_shootX(), this.get_shootY() + 9.0, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
-                    this._level.fx.playEnmAnim("fxMermanAtkA", this.get_shootX(), this.get_shootY(), this.dir, null, null, null);
+                    this._level.fx.shoot(this.shootX, this.shootY + 9.0, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
+                    this._level.fx.playEnmAnim("fxMermanAtkA", this.shootX, this.shootY, this.dir, null, null, null);
                 }
             };
         }
         if (this.dodge != null) {
             var dodgeInf = super.getOldSkillInfos("dodge");
             this.dodge.dynOnChargeStart = function(): Void {
-                this.spr.get_anim().play(dodgeInf.chargeAnim, null, null);
+                this.spr.anim.play(dodgeInf.chargeAnim, null, null);
             };
         }
     }

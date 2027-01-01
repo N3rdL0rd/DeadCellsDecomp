@@ -37,7 +37,7 @@ class FatZombie extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/FatZombie.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.FatZombie0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -85,8 +85,8 @@ class FatZombie extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -131,13 +131,13 @@ class FatZombie extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransitions(["idle", "walk"], ["atkA"], "idleLoadAtkA");
-        this.spr.get_anim().registerTransitions(["atkB", "loadAtkB", "atkAStomp"], ["idle", "walk"], "atkBIdle");
-        this.spr.get_anim().registerTransitions(["stun", "atkAStomp"], ["loadAtkB"], "stunLoadAtkB");
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransitions(["idle", "walk"], ["atkA"], "idleLoadAtkA");
+        this.spr.anim.registerTransitions(["atkB", "loadAtkB", "atkAStomp"], ["idle", "walk"], "atkBIdle");
+        this.spr.anim.registerTransitions(["stun", "atkAStomp"], ["loadAtkB"], "stunLoadAtkB");
     }
 
     public override function initSkills(): Void {
@@ -147,12 +147,12 @@ class FatZombie extends en.Mob {
         this.roll = super.createOldMobSkill(inf);
         this.roll.addSurroundingCircle(inf.radius, 12.0);
         this.roll.dynOnChargeStart = function(): Array<Int> {
-            this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+            this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
             this.roll.playChargeSfx(null, null);
             return this.atkFrames = [4, 8, 12];
         };
         this.roll.dynOnAttackAnim = () -> {
-            this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+            this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
             this.roll.playReleaseSfx(null, null);
             return;
         };
@@ -178,14 +178,14 @@ class FatZombie extends en.Mob {
                     if (e.life > 0 && !e.destroyed) {
                         var fastSpot: Int = (value2 > 0.0 ? 1 : -1);
                         var value3: Float = 0.5 + (e.dx + e.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
-                        if (e.get_pf() == null) {
+                        if (e.pf == null) {
                             absDiff = 0.0;
                         } else {
                             var eCellX: Float = e.cx + e.xr;
                             if (fastSpot == -1) {
-                                left = e.get_pf().left;
+                                left = e.pf.left;
                             } else {
-                                var pf: Platform = e.get_pf();
+                                var pf: Platform = e.pf;
                                 left = pf.left + pf.wid - 1 + 1;
                             }
                             var diff: Float = eCellX - left;
@@ -201,7 +201,7 @@ class FatZombie extends en.Mob {
         };
         this.roll.dynOnInterrupt = function(r: Float) {
             if (this.aTarget == null) {
-                this.spr.get_anim().play("atkBIdle", null, null);
+                this.spr.anim.play("atkBIdle", null, null);
             }
         };
         var destX: Float = 0.0;
@@ -212,7 +212,7 @@ class FatZombie extends en.Mob {
         atk.addFrontRect(cast(inf3.props.distance, Float), 3.0, null, null, null);
         atk.canUse = () -> !this.moveBlocked();
         atk.dynOnChargeStart = () -> {
-            this.spr.get_anim().play("loadAtkA", null, null).loop(null).setSpeed(cast(inf3.chargeAnimSpd, Float));
+            this.spr.anim.play("loadAtkA", null, null).loop(null).setSpeed(cast(inf3.chargeAnimSpd, Float));
             atk.playChargeSfx(null, null);
             return;
         };
@@ -247,7 +247,7 @@ class FatZombie extends en.Mob {
             return;
         };
         atk.dynOnChargeComplete = function(): (Void -> Void) {
-            var play: AnimManager = this.spr.get_anim().play(inf3.chargeAnim, null, null);
+            var play: AnimManager = this.spr.anim.play(inf3.chargeAnim, null, null);
             play.setSpeed(cast(inf3.chargeAnimSpd, Float));
             play.stopOnLastFrame();
             this.setDepth(Const.DP_FOREGROUND);
@@ -266,7 +266,7 @@ class FatZombie extends en.Mob {
             var jumpYtw: Tween = _tween;
             this.tweens.push(_tween);
             return _tween.onEnd = function(): (Void -> Void) {
-                var play: AnimManager = this.spr.get_anim().play("flip", null, null);
+                var play: AnimManager = this.spr.anim.play("flip", null, null);
                 play.setSpeed(1.5);
                 play.stopOnLastFrame();
                 var value10: Float = destX / 24.0;
@@ -366,7 +366,7 @@ class FatZombie extends en.Mob {
                         }
                     }
                     this.setDepth(Const.DP_ROOM_MAIN);
-                    this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float)).onEnd(() -> this.spr.get_anim().stopWithStateAnims());
+                    this.spr.anim.play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float)).onEnd(() -> this.spr.anim.stopWithStateAnims());
                     this.queueAttack(this.roll, false, null);
                     this.tweens.resize(0);
                 };

@@ -16,8 +16,8 @@ class ExtraHeal extends Power {
         super(o, i);
         var itemData: Data.Item;
         var spd: Float = 3.0;
-        this.owner.spr.get_anim().play("headPopStart", null, null).setSpeed(spd).stopOnLastFrame();
-        var d: Float = this.owner.spr.get_anim().getDurationS(30.0) / spd - 0.05;
+        this.owner.spr.anim.play("headPopStart", null, null).setSpeed(spd).stopOnLastFrame();
+        var d: Float = this.owner.spr.anim.getDurationS(30.0) / spd - 0.05;
         (cast this.owner : en.Hero).lockControlsS(d + 0.1);
         this.cd.setF("casting", d * this.cd.baseFps, false);
         if (this.item == null) {
@@ -31,13 +31,14 @@ class ExtraHeal extends Power {
         this.cooldownToSet = oldSkill.framesToSec(oldSkill.coolDownF);
         (cast this.owner : en.Hero).resetCooldownForItem(i);
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_dmgup, null, null, null);
-        this.get_hudSkill().hideIcon();
+        this.hudSkill.hideIcon();
     }
 
     public override function shouldChangeLevelWithHero(): Bool {
         return true;
     }
 
+    public var hudSkill(get, never): Skill;
     public function get_hudSkill(): Skill {
         var inventoryNbActives: Int = (cast this.owner : en.Hero).inventory.nbActives;
         for (i in 0...inventoryNbActives) {
@@ -55,8 +56,8 @@ class ExtraHeal extends Power {
     public override function onEnd(): Void {
         super.onEnd();
         (cast this.owner : en.Hero).startCooldownForItem(this.item, this.cooldownToSet);
-        if (this.get_hudSkill() != null) {
-            this.get_hudSkill().showIcon();
+        if (this.hudSkill != null) {
+            this.hudSkill.showIcon();
         }
     }
 
@@ -360,7 +361,7 @@ class ExtraHeal extends Power {
                 itemData6 = (item8._itemData);
             }
             owner4.setAffectS(28, cast(itemData6.props.duration2, Float));
-            var anim: AnimManager = this.owner.spr.get_anim();
+            var anim: AnimManager = this.owner.spr.anim;
             var secToFrames: Float = super.secToFrames(0.2);
             if (secToFrames > 0.0) {
                 anim.play("headPopLoop", null, null).loop(null);

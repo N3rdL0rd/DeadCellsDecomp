@@ -19,7 +19,7 @@ class ShootingStar extends en.bu.Homing {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "starfuryMeteor", 0.5, 0.5, null, null, null, null);
-        this.spr.get_anim().play("starfuryMeteor", null, null).loop(null);
+        this.spr.anim.play("starfuryMeteor", null, null).loop(null);
         this.bulletRotation = -Math.PI / 2.0;
         this.createBulletLight(16733850, 2);
     }

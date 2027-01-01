@@ -32,8 +32,8 @@ class ClusterGrenader extends en.Mob {
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
-        this.spr.get_anim().registerStateAnim("stun", 11, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 11, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -75,7 +75,7 @@ class ClusterGrenader extends en.Mob {
         }
         return !flag;
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap4: LevelMap;
         var arg0Yr: Float;
@@ -120,7 +120,7 @@ class ClusterGrenader extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, cast 2, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, cast 2, function(): Bool {
         var levelMap: LevelMap;
         var levelMap4: LevelMap;
         var arg0Yr: Float;
@@ -172,8 +172,8 @@ class ClusterGrenader extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
     }
 
     public override function initSkills(): Void {
@@ -227,7 +227,7 @@ class ClusterGrenader extends en.Mob {
         var tPoint_cx = tPoint_cx2;
         var tPoint_cy = tPoint_cy2;
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoad", null, null).loop(null);
+        this.spr.anim.play("atkLoad", null, null).loop(null);
         tLocked = false;
         var aTargetCy: Int = this.aTarget.cy;
         var rtCellX6: Array<Int> = tPoint_cx;
@@ -253,7 +253,7 @@ class ClusterGrenader extends en.Mob {
         return;
     };
         atk.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play("atk", null, null).stopOnLastFrame();
+            this.spr.anim.play("atk", null, null).stopOnLastFrame();
             atk.playReleaseSfx(null, null);
         };
         atk.dynOnExecute = (this_) -> {
@@ -291,7 +291,7 @@ class ClusterGrenader extends en.Mob {
             rtCellY6[0] = n2;
         }
         var canonAng: Float = (this.dir == 1 ? -1.0 : -2.14);
-        a = Math.atan2((tPoint_cy[0] + 0.5) * 24.0 - this.get_shootY(), (tPoint_cx[0] + 0.5) * 24.0 - this.get_shootX());
+        a = Math.atan2((tPoint_cy[0] + 0.5) * 24.0 - this.shootY, (tPoint_cx[0] + 0.5) * 24.0 - this.shootX);
         var a2: Float = a;
         while (a2 < -3.141592653589793) {
             a2 += 6.283185307179586;
@@ -314,8 +314,8 @@ class ClusterGrenader extends en.Mob {
             value6 -= 6.283185307179586;
         }
         a = (value6 > 0.2 ? canonAng + 0.2 : (value6 < -0.2 ? canonAng - 0.2 : a));
-        this._level.fx.canon(this.get_shootX(), this.get_shootY(), a);
-        FlashLight.create(this._level, this.get_shootX(), this.get_shootY(), 14751763, 96.0, cast 2, 0.1, null);
+        this._level.fx.canon(this.shootX, this.shootY, a);
+        FlashLight.create(this._level, this.shootX, this.shootY, 14751763, 96.0, cast 2, 0.1, null);
         var g: en.gr.EnemyGrenade = new en.gr.EnemyGrenade(this);
         g.init();
         var gSpr: HSprite = g.spr;
@@ -445,7 +445,7 @@ class ClusterGrenader extends en.Mob {
         var value4: Int;
         var cdInst: tool.Cooldown.ToolCdInst;
         s.playReleaseSfx(null, null);
-        var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
+        var mvWalk: tool.mv.MobWalk = this.mvWalk;
         var aTarget: Entity = this.aTarget;
         mvWalk.hJump(cast(inf2.props.distance, Float) * -(aTarget == null ? this.dir : (this.getFootX() > aTarget.getFootX() ? -1 : 1)), 0.75, 1.5, false);
         this.cd.setF("smokeLand", 2.0 * this.cd.baseFps, false);
@@ -798,7 +798,7 @@ class ClusterGrenader extends en.Mob {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.spr.groupName == "atk" && !super.aiLocked()) {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         }
     }
 

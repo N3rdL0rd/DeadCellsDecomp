@@ -45,11 +45,11 @@ class FlameThrower extends tool.Weapon {
     }
 
     public override function get_shootX(): Float {
-        return this.owner.get_headX() + this.owner.dir * 3;
+        return this.owner.headX + this.owner.dir * 3;
     }
 
     public override function get_shootY(): Float {
-        return this.owner.get_headY();
+        return this.owner.headY;
     }
 
     public function isFiring(): Bool {
@@ -63,8 +63,8 @@ class FlameThrower extends tool.Weapon {
         super.postUpdate();
         if (this.firing) {
             var l2: PointLight = this.l;
-            var x: Float = this.get_shootX() + this.owner.dir * 40;
-            var shootY: Float = this.get_shootY();
+            var x: Float = this.shootX + this.owner.dir * 40;
+            var shootY: Float = this.shootY;
             l2.x = x;
             l2.y = shootY;
             var l3: PointLight = this.l;
@@ -554,7 +554,7 @@ class FlameThrower extends tool.Weapon {
             }
         }
         if (!this.owner.cd.hasSetF("fireThrowFx", 0.03 * this.owner.cd.baseFps, false)) {
-            this.owner._level.fx.burningHand(this.get_shootX(), this.get_shootY(), this.owner.dir);
+            this.owner._level.fx.burningHand(this.shootX, this.shootY, this.owner.dir);
             var dist: Int = 0;
             while (true) {
                 var dist2: Float = dist;
@@ -587,7 +587,7 @@ class FlameThrower extends tool.Weapon {
                 dist++;
             }
             if (dist > 1) {
-                this.owner._level.fx.fireThrow(this.get_shootX() - this.owner.dir * 8, this.get_shootY(), this.owner.dir, dist * 24, this.owner);
+                this.owner._level.fx.fireThrow(this.shootX - this.owner.dir * 8, this.shootY, this.owner.dir, dist * 24, this.owner);
             }
         }
         var ownerCd5: tool.Cooldown = this.owner.cd;
@@ -602,10 +602,10 @@ class FlameThrower extends tool.Weapon {
         }
         if (!flag35) {
             var level3: pr.Level = this.owner._level;
-            var shootX: Float = this.get_shootX();
+            var shootX: Float = this.shootX;
             var ownerDir: Int = this.owner.dir;
             var value63: Float = Math.random() * 100.0;
-            var l: FlashLight = FlashLight.create(level3, shootX + ownerDir * (20.0 + value63), this.get_shootY() + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 14225681, 24.0 * (4.0 + Math.random() * 2.0), 2.0 + Math.random(), 0.35 + Math.random() * 0.10000000000000003, null);
+            var l: FlashLight = FlashLight.create(level3, shootX + ownerDir * (20.0 + value63), this.shootY + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 14225681, 24.0 * (4.0 + Math.random() * 2.0), 2.0 + Math.random(), 0.35 + Math.random() * 0.10000000000000003, null);
             l.light.shader.decayStart = 0.2;
         }
     }

@@ -65,7 +65,7 @@ class RunicShrine extends en.Interactive {
         this.glowingCells = hSprite;
         this._level.scroller.addChildAt(this.glowingCells, this.curLayer);
         this.glowingCells.blendMode = h2d.BlendMode.Add;
-        this.glowingCells.set_visible(!this.isSealed);
+        this.glowingCells.visible = !this.isSealed;
     }
 
     public function getColor(): Int {
@@ -441,8 +441,8 @@ class RunicShrine extends en.Interactive {
 
     public function breakIt(): Void {
         this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_scroll_breakglass, null, null, null);
-        this.icon.set_visible(false);
-        this.glowingCells.set_visible(false);
+        this.icon.visible = false;
+        this.glowingCells.visible = false;
         if (HUD.ME != null && HUD.ME.minimap != null) {
             HUD.ME.minimap.stopTracking(this);
         }
@@ -498,7 +498,7 @@ class RunicShrine extends en.Interactive {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         var kindId: String;
         super.onActivate(by, lp);
-        this.icon.set_visible(false);
+        this.icon.visible = false;
         kindId = this.item.getKindId();
         var kindId2: String = "QuarterUp";
         if (kindId == "QuarterUp") {
@@ -524,10 +524,10 @@ class RunicShrine extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.icon != null) {
-            this.icon.set_visible(this.item != null && this.isOnScreen && this.visible);
+            this.icon.visible = this.item != null && this.isOnScreen && this.visible;
         }
         if (this.glowingCells != null) {
-            this.glowingCells.set_visible(this.item != null && !this.isSealed && this.isOnScreen && this.visible);
+            this.glowingCells.visible = this.item != null && !this.isSealed && this.isOnScreen && this.visible;
         }
     }
 

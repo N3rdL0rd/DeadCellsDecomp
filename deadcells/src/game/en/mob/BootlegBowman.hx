@@ -38,6 +38,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         tool.EntityHelper.EntityInit.spawn(e);
     }
 
+    public var isFleeing(get, never): Bool;
     public function get_isFleeing(): Bool {
         return this.fleeDestination != null;
     }
@@ -46,8 +47,8 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedBow.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheadedBow0_n));
-        this.spr.get_anim().registerStateAnim("bootlegRaise", 12, 0.0, () -> this.hidden);
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("bootlegRaise", 12, 0.0, () -> this.hidden);
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -93,8 +94,8 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
@@ -139,16 +140,16 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("bootlegRun", 2, null, function(): Bool {
+        this.spr.anim.registerStateAnim("bootlegRun", 2, null, function(): Bool {
         if (this.isWalking()) {
-            return this.get_isFleeing();
+            return this.isFleeing;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("bootlegWalk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("bootlegIdle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "bootlegIdle", "bootlegRaise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "bootlegIdle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("bootlegWalk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("bootlegIdle", 0, null, null);
+        this.spr.anim.registerTransition("land", "bootlegIdle", "bootlegRaise", null, null, null);
+        this.spr.anim.registerTransition("stun", "bootlegIdle", "stunIdle", null, null, null);
         this.visible = true;
     }
 
@@ -167,7 +168,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         this.bowAtk.addFrontRect((Const.value0("ShootRange") : Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
         this.bowAtk.dynOnAttackAnim = () -> {
         this.bowAtk.playChargeSfx(null, null);
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).stopOnLastFrame();
         this.lookAt(this.aTarget);
         return;
     };
@@ -186,7 +187,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
                     b.tail = en.BulletTail.Line(16711680, 1.0, null);
                     b.sprScaleX = b.sprScaleY = 1.0;
                     b.canHit = (value) -> !value.cd.has("arrowHit" + this.__uid);
-                    this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
+                    this._level.fx.shoot(this.shootX, this.shootY, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
                 }
         };
         this.jumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
@@ -224,7 +225,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
         var speed: Null<Float>;
-        if (this.get_isFleeing()) {
+        if (this.isFleeing) {
             speed = this.infos.props.speed;
         } else {
             speed = cast 1;
@@ -241,7 +242,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         if (hero == null) {
             return false;
         }
-        var dangerDist: Float = cast(this.infos.props.range, Float) * (hero.get_pf() == super.get_pf() ? 2 : 1) * ((this.getFootX() < hero.getFootX() ? -1 : 1) == hero.dir ? 1.5 : 1.0);
+        var dangerDist: Float = cast(this.infos.props.range, Float) * (hero.pf == super.get_pf() ? 2 : 1) * ((this.getFootX() < hero.getFootX() ? -1 : 1) == hero.dir ? 1.5 : 1.0);
         if (hero == null) {
             dist = 99999.0;
         } else {
@@ -307,7 +308,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
                     var item5: h2d.col.IPoint = item4;
                     var levelMap4: LevelMap = owner.getLevelMap();
                     var platformGrid: Platform = levelMap4.platformGrid[item5.x + item5.y * levelMap4.wid];
-                    if (platformGrid != owner.aTarget.get_pf()) {
+                    if (platformGrid != owner.aTarget.pf) {
                         var levelMap2: LevelMap = owner.getLevelMap();
                         flag2 = levelMap2.platformGrid[item5.x + item5.y * levelMap2.wid] == pf;
                     } else {
@@ -610,7 +611,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
             jumpChoices.push({ jumpOrigin: jumpOrigin, jumpDest: chooser.getBest() });
         }
         var chooser = new tool.DecisionHelper((cast jumpChoices : Array<FleeJump>));
-        if (this.aTarget.get_pf() == pf) {
+        if (this.aTarget.pf == pf) {
             for (i8 in 0...(chooser.elementsCount)) {
                 if (!chooser.all[i8].out) {
                     var all9 = chooser.all[i8];
@@ -685,13 +686,13 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         super.fixedUpdate();
         var flag: Bool;
         if (!super.aiLocked()) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             flag = (anim.destroyed || anim.stack.length <= 0) && anim.spr.frame == anim.spr.totalFrames() - 1;
         } else {
             flag = false;
         }
         if (flag) {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         }
     }
 
@@ -702,7 +703,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
 
     public override function behaviourAi(): Void {
         var flag: Bool;
-        if (this.get_isFleeing()) {
+        if (this.isFleeing) {
             flag = this.isOnGround();
         } else {
             flag = false;

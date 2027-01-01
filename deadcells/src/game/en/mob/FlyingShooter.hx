@@ -41,7 +41,7 @@ class FlyingShooter extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/eyeFly.atlas");
         super.initSprite(lib, "idle", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.eyeFly_n));
         super.setDepth(Const.DP_FOREGROUND);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
     }
 
     public override function get_shootX(): Float {
@@ -85,7 +85,7 @@ class FlyingShooter extends en.Mob {
         atk.dynOnAnnounce = () -> {};
         atk.dynOnExecute = function(value6: Float): Void {
                 var aTarget: Entity = this.aTarget;
-                var a: Float = (aTarget == null ? 0.0 : Math.atan2(aTarget.getCenterY() - this.get_shootY(), aTarget.getFootX() - this.get_shootX()));
+                var a: Float = (aTarget == null ? 0.0 : Math.atan2(aTarget.getCenterY() - this.shootY, aTarget.getFootX() - this.shootX));
                 var dist: Int = 15;
                 var propsCount: Null<Int> = inf.props.count;
                 for (i in 0...propsCount) {
@@ -112,7 +112,7 @@ class FlyingShooter extends en.Mob {
                 }
             };
                 }
-                this._level.fx.shoot(this.get_shootX(), this.get_shootY(), a, 7819992);
+                this._level.fx.shoot(this.shootX, this.shootY, a, 7819992);
         };
     }
 

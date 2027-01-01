@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
+import tool.GameAction;
 import libs.Process as Pkg_libs_Process;
 import libs.heaps.GamePad;
 import libs.heaps.slib.HSprite;
@@ -167,12 +168,12 @@ class ReplaceItem extends Process {
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             customStageHeight = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
-            customStageHeight = hxd.Window.getInstance().get_height();
+            customStageHeight = hxd.Window.getInstance().height;
         }
         fb2.y -= customStageHeight;
         this.fControlLabel.alpha = 0.0;
 
-        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function() {
         this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
     };
     }
@@ -189,7 +190,7 @@ class ReplaceItem extends Process {
         this.closing = true;
         this.cd.setS("lock", 0.3, true, null);
         this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
-        this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+        this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
         if (pr.Game.ME != null) {
             pr.Game.ME.resume();
         }
@@ -261,32 +262,32 @@ class ReplaceItem extends Process {
             var nextSelX: Float = this.selection.parent.globalToLocal(this.niDesc.localToGlobal(null)).x;
             var nextSelY: Float = this.selection.parent.globalToLocal(this.niDesc.localToGlobal(null)).y;
             var selection3: h2d.ScaleGrid = this.selection;
-            var selX: Float = (nextSelX - Std.int(this.get_pixelScale() * 4.0));
-            var selY: Float = (nextSelY - Std.int(this.get_pixelScale() * 4.0));
+            var selX: Float = (nextSelX - Std.int(this.pixelScale * 4.0));
+            var selY: Float = (nextSelY - Std.int(this.pixelScale * 4.0));
             selection3.x = selX;
             selection3.y = selY;
-            this.selection.set_width(Std.int((this.niDesc.wid + (Std.int(this.get_pixelScale() * 7.0))) / this.get_pixelScale()));
-            this.selection.set_height(Std.int((this.niDesc.hei + (Std.int(this.get_pixelScale() * 7.0))) / this.get_pixelScale()));
-            this.redCross.set_visible(false);
-            this.redCrossBis.set_visible(false);
-            this.arrowDown.set_visible(false);
+            this.selection.width = Std.int((this.niDesc.wid + (Std.int(this.pixelScale * 7.0))) / this.pixelScale);
+            this.selection.height = Std.int((this.niDesc.hei + (Std.int(this.pixelScale * 7.0))) / this.pixelScale);
+            this.redCross.visible = false;
+            this.redCrossBis.visible = false;
+            this.arrowDown.visible = false;
             this.riDesc.alpha = this.liDesc.alpha = 1.0;
             return;
         }
-        this.arrowLeft.set_visible(this.arrowRight.set_visible(false));
+        this.arrowLeft.visible = this.arrowRight.visible = false;
         this.fControlLabel.reflow();
-        this.selection.set_visible(true);
-        this.redCross.set_visible(true);
-        this.arrowDown.set_visible(true);
+        this.selection.visible = true;
+        this.redCross.visible = true;
+        this.arrowDown.visible = true;
         var nextSelX: Float = this.selection.parent.globalToLocal(this.curDesc.localToGlobal(null)).x;
         var nextSelY: Float = this.selection.parent.globalToLocal(this.curDesc.localToGlobal(null)).y;
         var selection5: h2d.ScaleGrid = this.selection;
-        var selX2: Float = (nextSelX - Std.int(this.get_pixelScale() * 4.0));
-        var selY2: Float = (nextSelY - Std.int(this.get_pixelScale() * 4.0));
+        var selX2: Float = (nextSelX - Std.int(this.pixelScale * 4.0));
+        var selY2: Float = (nextSelY - Std.int(this.pixelScale * 4.0));
         selection5.x = selX2;
         selection5.y = selY2;
-        this.selection.set_width(Std.int((this.curDesc.wid + (Std.int(this.get_pixelScale() * 7.0))) / this.get_pixelScale()));
-        this.selection.set_height(Std.int((this.curDesc.hei + (Std.int(this.get_pixelScale() * 7.0))) / this.get_pixelScale()));
+        this.selection.width = Std.int((this.curDesc.wid + (Std.int(this.pixelScale * 7.0))) / this.pixelScale);
+        this.selection.height = Std.int((this.curDesc.hei + (Std.int(this.pixelScale * 7.0))) / this.pixelScale);
         if (instant) {
             var niDesc: NewItemDesc = this.niDesc;
             niDesc.x = this.curDesc.x;
@@ -329,7 +330,7 @@ class ReplaceItem extends Process {
         var curDescIi: tool.InventItem = this.curDesc.ii;
         var itemData: Data.Item = (curDescIi.getItemData());
         if ((itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) && (curDescIi.hasTag("DualWeaponBase") || curDescIi.hasTag("DualWeaponOffhand"))) {
-            this.redCrossBis.set_visible(true);
+            this.redCrossBis.visible = true;
             if (this.curDesc == this.liDesc) {
                 offDesc = this.riDesc;
             } else {
@@ -352,9 +353,9 @@ class ReplaceItem extends Process {
         var arrowDown: HSprite = this.arrowDown;
         arrowDown.x = this.curDesc.x + this.curDesc.wid * 0.5;
         var tw2: Tweenie = this.tw;
-        var n: Int = (this.fb.get_innerHeight() >> 1) - Std.int(this.get_pixelScale() * m);
-        var n2: Int = this.fb.get_innerHeight() >> 1;
-        tw2.createS(this.arrowDown.y, (n : Float)>n2 + Std.int(this.get_pixelScale() * m), TType.TLinear, ReplaceItem.tArrow);
+        var n: Int = (this.fb.innerHeight >> 1) - Std.int(this.pixelScale * m);
+        var n2: Int = this.fb.innerHeight >> 1;
+        tw2.createS(this.arrowDown.y, (n : Float)>n2 + Std.int(this.pixelScale * m), TType.TLinear, ReplaceItem.tArrow);
         this.tw.createS(this.arrowDown.alpha, 0>1.0, TType.TLinear, ReplaceItem.tArrow);
     }
 
@@ -488,12 +489,12 @@ class ReplaceItem extends Process {
         }
         super.onResize();
         this.fControlLabel.reflow();
-        var wid: Int = Std.int(this.liDesc.wid + this.riDesc.wid + Std.int(this.get_pixelScale() * 10.0));
-        var hei: Int = Std.int(this.riDesc.hei + this.niDesc.hei + Std.int(this.get_pixelScale() * 10.0));
+        var wid: Int = Std.int(this.liDesc.wid + this.riDesc.wid + Std.int(this.pixelScale * 10.0));
+        var hei: Int = Std.int(this.riDesc.hei + this.niDesc.hei + Std.int(this.pixelScale * 10.0));
         var line2: HSprite = this.line;
         line2.scaleX = wid;
         var line4: HSprite = this.line;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         line4.scaleY = pixelScale;
         var line5: HSprite = this.line;
         var line3: HSprite = this.line;
@@ -534,48 +535,48 @@ class ReplaceItem extends Process {
         line3.rawTile.dy = iPoint.y;
                 setPos(line5, 0.0, Std.int(hei - line3.rawTile.height * this.line.scaleY) >> 1);
         var redCross: HSprite = this.redCross;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         redCross.scaleX = pixelScale2;
         redCross.scaleY = pixelScale2;
         var redCrossBis: HSprite = this.redCrossBis;
-        var pixelScale3: Float = this.get_pixelScale();
+        var pixelScale3: Float = this.pixelScale;
         redCrossBis.scaleX = pixelScale3;
         redCrossBis.scaleY = pixelScale3;
         var arrowDown: HSprite = this.arrowDown;
-        var pixelScale4: Float = this.get_pixelScale();
+        var pixelScale4: Float = this.pixelScale;
         arrowDown.scaleX = pixelScale4;
         arrowDown.scaleY = pixelScale4;
         var arrowLeft2: HSprite = this.arrowLeft;
-        var pixelScale5: Float = this.get_pixelScale();
+        var pixelScale5: Float = this.pixelScale;
         arrowLeft2.scaleX = pixelScale5;
         arrowLeft2.scaleY = pixelScale5;
         var arrowRight2: HSprite = this.arrowRight;
-        var pixelScale6: Float = this.get_pixelScale();
+        var pixelScale6: Float = this.pixelScale;
         arrowRight2.scaleX = pixelScale6;
         arrowRight2.scaleY = pixelScale6;
         var arrowRight3: HSprite = this.arrowRight;
         arrowRight3.scaleX *= -1.0;
         var liDesc: NewItemDesc = this.liDesc;
-        var x2: Float = (wid >> 1) - this.liDesc.wid - Std.int(this.get_pixelScale() * 2.0);
-        var n: Int = Std.int(this.get_pixelScale() * 3.0);
+        var x2: Float = (wid >> 1) - this.liDesc.wid - Std.int(this.pixelScale * 2.0);
+        var n: Int = Std.int(this.pixelScale * 3.0);
         liDesc.x = x2;
         liDesc.y = (hei >> 1) + n;
         var riDesc: NewItemDesc = this.riDesc;
-        var n2: Int = Std.int(this.get_pixelScale() * 2.0);
+        var n2: Int = Std.int(this.pixelScale * 2.0);
         riDesc.x = (wid >> 1) + n2;
         riDesc.y = this.liDesc.y;
         var niDesc: NewItemDesc = this.niDesc;
         var x3: Float = wid - this.niDesc.wid >> 1;
         var n3: Int = (hei >> 1) - this.niDesc.hei;
-        var n4: Int = Std.int(this.get_pixelScale() * 3.0);
+        var n4: Int = Std.int(this.pixelScale * 3.0);
         niDesc.x = x3;
         niDesc.y = n3 - n4;
         var arrowLeft3: HSprite = this.arrowLeft;
-        var x4: Float = this.niDesc.x - Std.int(this.get_pixelScale() * 30.0) + Math.cos(this.ftime * 0.1) * Std.int(this.get_pixelScale() * 5.0);
+        var x4: Float = this.niDesc.x - Std.int(this.pixelScale * 30.0) + Math.cos(this.ftime * 0.1) * Std.int(this.pixelScale * 5.0);
         arrowLeft3.x = x4;
         arrowLeft3.y = this.niDesc.y + (this.niDesc.hei >> 1);
         var arrowRight4: HSprite = this.arrowRight;
-        var x5: Float = this.niDesc.x + this.niDesc.wid + Std.int(this.get_pixelScale() * 30.0) - Math.cos(this.ftime * 0.1) * Std.int(this.get_pixelScale() * 5.0);
+        var x5: Float = this.niDesc.x + this.niDesc.wid + Std.int(this.pixelScale * 30.0) - Math.cos(this.ftime * 0.1) * Std.int(this.pixelScale * 5.0);
         arrowRight4.x = x5;
         arrowRight4.y = this.niDesc.y + (this.niDesc.hei >> 1);
         var liInter: h2d.Interactive = this.liInter;
@@ -589,13 +590,13 @@ class ReplaceItem extends Process {
         this.riInter.width = this.riDesc.wid;
         this.riInter.height = this.riDesc.hei;
         var selection: h2d.ScaleGrid = this.selection;
-        var pixelScale7: Float = this.get_pixelScale();
+        var pixelScale7: Float = this.pixelScale;
         selection.scaleX = pixelScale7;
         selection.scaleY = pixelScale7;
         this.select(this.curDesc, true);
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var x6: Float = Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - wid) >> 1;
+        var x6: Float = Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) - wid) >> 1;
         var y2: Int = Std.int(this.fControlLabel.y - hei) >> 1;
         fb2.x = x6;
         fb2.y = y2;
@@ -630,15 +631,15 @@ class ReplaceItem extends Process {
         super.update();
         if (!this.cd.has("lock") && this.controller != null) {
             var controller7: tool.Controller.ControllerAccess = this.controller;
-            var isDown: Bool = controller7.isDown(27);
-            var isDown2: Bool = isDown || this.controller.isDown(12);
+            var isDown: Bool = controller7.isDown(GameAction.MAP_DOWN);
+            var isDown2: Bool = isDown || this.controller.isDown(GameAction.DOWN);
             var flag4: Bool;
             if (!isDown2) {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
                 var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int> = controller8.getCameraSticks(true);
                 var rightDeadZone2: Null<Float> = controller8.rightDeadZone;
-                var axisValue: Float = controller8.axisValue(31, 29, cameraSticks, rightDeadZone2, scale);
+                var axisValue: Float = controller8.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks, rightDeadZone2, scale);
                 flag4 = axisValue < 0.0;
             } else {
                 flag4 = true;
@@ -647,7 +648,7 @@ class ReplaceItem extends Process {
                 var niDesc2: NewItemDesc = this.niDesc;
                 if ((((niDesc2.scrollableMask == null ? false : niDesc2.scrollableContentHeight > niDesc2.scrollableMask.height)) : Bool)) {
                     var scrollableContent2: h2d.Layers = niDesc2.scrollableContent;
-                    var y: Float = scrollableContent2.y - Std.int(niDesc2.get_pixelScale() * 5.0);
+                    var y: Float = scrollableContent2.y - Std.int(niDesc2.pixelScale * 5.0);
                     scrollableContent2.y = y;
                     var scrollableContentY: Float = niDesc2.scrollableContent.y;
                     if (scrollableContentY > 0.0) {
@@ -662,7 +663,7 @@ class ReplaceItem extends Process {
                 var liDesc2: NewItemDesc = this.liDesc;
                 if ((((liDesc2.scrollableMask == null ? false : liDesc2.scrollableContentHeight > liDesc2.scrollableMask.height)) : Bool)) {
                     var scrollableContent5: h2d.Layers = liDesc2.scrollableContent;
-                    var y2: Float = scrollableContent5.y - Std.int(liDesc2.get_pixelScale() * 5.0);
+                    var y2: Float = scrollableContent5.y - Std.int(liDesc2.pixelScale * 5.0);
                     scrollableContent5.y = y2;
                     var scrollableContentY2: Float = liDesc2.scrollableContent.y;
                     if (scrollableContentY2 > 0.0) {
@@ -677,7 +678,7 @@ class ReplaceItem extends Process {
                 var riDesc2: NewItemDesc = this.riDesc;
                 if ((((riDesc2.scrollableMask == null ? false : riDesc2.scrollableContentHeight > riDesc2.scrollableMask.height)) : Bool)) {
                     var scrollableContent8: h2d.Layers = riDesc2.scrollableContent;
-                    var y3: Float = scrollableContent8.y - Std.int(riDesc2.get_pixelScale() * 5.0);
+                    var y3: Float = scrollableContent8.y - Std.int(riDesc2.pixelScale * 5.0);
                     scrollableContent8.y = y3;
                     var scrollableContentY3: Float = riDesc2.scrollableContent.y;
                     if (scrollableContentY3 > 0.0) {
@@ -691,15 +692,15 @@ class ReplaceItem extends Process {
                 }
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
-            var isDown3: Bool = controller9.isDown(26);
-            var isDown4: Bool = isDown3 || this.controller.isDown(10);
+            var isDown3: Bool = controller9.isDown(GameAction.MAP_UP);
+            var isDown4: Bool = isDown3 || this.controller.isDown(GameAction.UP);
             var flag5: Bool;
             if (!isDown4) {
                 var controller10: tool.Controller.ControllerAccess = this.controller;
                 var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int> = controller10.getCameraSticks(true);
                 var rightDeadZone3: Null<Float> = controller10.rightDeadZone;
-                var axisValue2: Float = controller10.axisValue(31, 29, cameraSticks2, rightDeadZone3, scale);
+                var axisValue2: Float = controller10.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks2, rightDeadZone3, scale);
                 flag5 = axisValue2 > 0.0;
             } else {
                 flag5 = true;
@@ -708,7 +709,7 @@ class ReplaceItem extends Process {
                 var niDesc3: NewItemDesc = this.niDesc;
                 if ((((niDesc3.scrollableMask == null ? false : niDesc3.scrollableContentHeight > niDesc3.scrollableMask.height)) : Bool)) {
                     var scrollableContent11: h2d.Layers = niDesc3.scrollableContent;
-                    var y4: Float = scrollableContent11.y + Std.int(niDesc3.get_pixelScale() * 5.0);
+                    var y4: Float = scrollableContent11.y + Std.int(niDesc3.pixelScale * 5.0);
                     scrollableContent11.y = y4;
                     var scrollableContentY4: Float = niDesc3.scrollableContent.y;
                     if (scrollableContentY4 > 0.0) {
@@ -723,7 +724,7 @@ class ReplaceItem extends Process {
                 var liDesc3: NewItemDesc = this.liDesc;
                 if ((((liDesc3.scrollableMask == null ? false : liDesc3.scrollableContentHeight > liDesc3.scrollableMask.height)) : Bool)) {
                     var scrollableContent14: h2d.Layers = liDesc3.scrollableContent;
-                    var y5: Float = scrollableContent14.y + Std.int(liDesc3.get_pixelScale() * 5.0);
+                    var y5: Float = scrollableContent14.y + Std.int(liDesc3.pixelScale * 5.0);
                     scrollableContent14.y = y5;
                     var scrollableContentY5: Float = liDesc3.scrollableContent.y;
                     if (scrollableContentY5 > 0.0) {
@@ -738,7 +739,7 @@ class ReplaceItem extends Process {
                 var riDesc3: NewItemDesc = this.riDesc;
                 if ((((riDesc3.scrollableMask == null ? false : riDesc3.scrollableContentHeight > riDesc3.scrollableMask.height)) : Bool)) {
                     var scrollableContent17: h2d.Layers = riDesc3.scrollableContent;
-                    var y6: Float = scrollableContent17.y + Std.int(riDesc3.get_pixelScale() * 5.0);
+                    var y6: Float = scrollableContent17.y + Std.int(riDesc3.pixelScale * 5.0);
                     scrollableContent17.y = y6;
                     var scrollableContentY6: Float = riDesc3.scrollableContent.y;
                     if (scrollableContentY6 > 0.0) {
@@ -752,19 +753,19 @@ class ReplaceItem extends Process {
                 }
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
-            var isPressedDir: Bool = controller11.isPressedDir(11);
-            var isPressedDir2: Bool = isPressedDir || this.controller.isPressedDir(13);
+            var isPressedDir: Bool = controller11.isPressedDir(GameAction.LEFT);
+            var isPressedDir2: Bool = isPressedDir || this.controller.isPressedDir(GameAction.RIGHT);
             if (isPressedDir2) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 if (this.curDesc == null) {
                     var controller12: tool.Controller.ControllerAccess = this.controller;
-                    var liDesc: NewItemDesc = (controller12.isPressedDir(11) ? this.liDesc : this.riDesc);
+                    var liDesc: NewItemDesc = (controller12.isPressedDir(GameAction.LEFT) ? this.liDesc : this.riDesc);
                     this.select(liDesc, false);
                 } else {
-                    if (this.curDesc == this.liDesc && this.controller.isPressedDir(13)) {
+                    if (this.curDesc == this.liDesc && this.controller.isPressedDir(GameAction.RIGHT)) {
                         this.select(this.riDesc, false);
                     } else {
-                        var isPressedDir3: Bool = this.curDesc == this.riDesc && this.controller.isPressedDir(11);
+                        var isPressedDir3: Bool = this.curDesc == this.riDesc && this.controller.isPressedDir(GameAction.LEFT);
                         if (isPressedDir3) {
                             this.select(this.liDesc, false);
                         }
@@ -772,7 +773,7 @@ class ReplaceItem extends Process {
                 }
             } else {
                 var controller15: tool.Controller.ControllerAccess = this.controller;
-                if (controller15.isPressed(14)) {
+                if (controller15.isPressed(GameAction.VALIDATE)) {
                     if (this.curDesc != null) {
                         this.onValidate();
                     } else {
@@ -801,7 +802,7 @@ class ReplaceItem extends Process {
                         itemData2 = (item4._itemData);
                         var isPressed: Bool;
                         isPressed = (itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield)
-                            && this.controller.isPressed(21);
+                            && this.controller.isPressed(GameAction.UI_SWAP_ALT);
                         if (isPressed) {
                             if (pr.Game.ME.hero.inventory.canPutInBackpack(this.item)) {
                                 this.showUIonDispose = false;
@@ -810,7 +811,7 @@ class ReplaceItem extends Process {
                                 var cd2: Cooldown = this.cd;
                                 cd2.setF("lock", 0.3 * this.cd.baseFps, true, null);
                                 this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
-                                this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                                this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                                 if (pr.Game.ME != null) {
                                     pr.Game.ME.resume();
                                 }
@@ -825,14 +826,14 @@ class ReplaceItem extends Process {
                             }
                         } else {
                             var controller16: tool.Controller.ControllerAccess = this.controller;
-                            if (((controller16.isPressed(16)) : Bool)) {
+                            if (((controller16.isPressed(GameAction.CANCEL)) : Bool)) {
                                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                                 SynergyUIHandler.resetIncludedAndExcluded();
                                 this.closing = true;
                                 var cd3: Cooldown = this.cd;
                                 cd3.setF("lock", 0.3 * this.cd.baseFps, true, null);
                                 this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
-                                this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                                this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                                 if (pr.Game.ME != null) {
                                     pr.Game.ME.resume();
                                 }
@@ -862,11 +863,11 @@ class ReplaceItem extends Process {
         var value2: Float = 0.2 * Math.cos(value * cast(v02, Float));
         this.selection.alpha = 0.8 + value2;
         var arrowLeft: HSprite = this.arrowLeft;
-        var x: Float = this.niDesc.x - Std.int(this.get_pixelScale() * 50.0) + Math.cos(this.ftime * 0.1) * Std.int(this.get_pixelScale() * 5.0);
+        var x: Float = this.niDesc.x - Std.int(this.pixelScale * 50.0) + Math.cos(this.ftime * 0.1) * Std.int(this.pixelScale * 5.0);
         arrowLeft.x = x;
         arrowLeft.y = this.niDesc.y + (this.niDesc.hei >> 1);
         var arrowRight: HSprite = this.arrowRight;
-        var x2: Float = this.niDesc.x + this.niDesc.wid + Std.int(this.get_pixelScale() * 50.0) - Math.cos(this.ftime * 0.1) * Std.int(this.get_pixelScale() * 5.0);
+        var x2: Float = this.niDesc.x + this.niDesc.wid + Std.int(this.pixelScale * 50.0) - Math.cos(this.ftime * 0.1) * Std.int(this.pixelScale * 5.0);
         arrowRight.x = x2;
         arrowRight.y = this.niDesc.y + (this.niDesc.hei >> 1);
     }

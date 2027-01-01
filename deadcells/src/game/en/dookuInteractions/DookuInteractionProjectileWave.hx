@@ -72,7 +72,7 @@ class DookuInteractionProjectileWave extends en.dookuInteractions.DookuInteracti
                 var ctorInput: Float = cast(Data.dookuInteraction.byId.get(this.type).props.speed, Float);
                 var b: en.bu.DookuFireBall = new en.bu.DookuFireBall(ctorReceiver, atk, shootAng, ctorInput, 16737860, false);
                 b.init();
-                b.set_team(this.parent._level.teamMob);
+                b.team = this.parent._level.teamMob;
                 b.dx = this.parent.dir * (cast(Data.dookuInteraction.byId.get(this.type).props.speed, Float) / 30.0);
                 b.dy = 0.0;
                 b.initOrigin(cx * 24, cy * 24 + cast(Data.dookuInteraction.byId.get(this.type).props.offsetY, Float) * i);

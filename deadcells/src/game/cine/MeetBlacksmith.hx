@@ -30,14 +30,14 @@ class MeetBlacksmith extends GameCinematic {
             100;
             bs.headLookAt(pr.Game.ME.hero, true);
             300;
-            300 >> pr.Game.ME.hero.spr.get_anim().play("remain", null, null).loop(null);
+            300 >> pr.Game.ME.hero.spr.anim.play("remain", null, null).loop(null);
             bs.say(Lang.t.get("Je bosse avec le Collecteur, à côté.", null), null, null, null);
             end;
             this.closeAllSays();
             100;
             bs.headLookAt(pr.Game.ME.hero, null);
             300;
-            pr.Game.ME.hero.spr.get_anim().play("yes", null, null);
+            pr.Game.ME.hero.spr.anim.play("yes", null, null);
             900;
             bs.say(Lang.t.get("Donc si t'as des Cellules, je peux améliorer ton équipement.", null), 2977954, null, null);
             end;
@@ -51,7 +51,7 @@ class MeetBlacksmith extends GameCinematic {
 
     public function onComplete(): Void {
         this.bars = 0.0;
-        pr.Game.ME.hero.spr.get_anim().stopWithStateAnims();
+        pr.Game.ME.hero.spr.anim.stopWithStateAnims();
         pr.Game.ME.user.story.incNpcProgress(this.bs.npcId);
         super.closeAllSays();
         pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);

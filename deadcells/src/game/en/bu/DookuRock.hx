@@ -67,7 +67,7 @@ class DookuRock extends en.Bullet {
 
     public override function blockOnCollision(): Void {
         for (pf in this._level.getEntities(en.inter.DookuBreakableFloor)) {
-            if (this.cx >= pf.get_leftX() - 1 && this.cx <= pf.get_rightX() + 1) {
+            if (this.cx >= pf.leftX - 1 && this.cx <= pf.rightX + 1) {
                 this.onTouchDookuBreakableFloor(pf);
             }
         }

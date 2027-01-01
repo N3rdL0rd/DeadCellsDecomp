@@ -36,7 +36,7 @@ class AnathemaProjectile extends Entity {
         this.infos = (this.weapon.item.getItemData());
         this.radius = 0.5 * cast(this.infos.props.range, Float) * 24.0;
         this.hei = cast(this.infos.props.range, Float) * 24.0;
-        super.setPosPixel(w.get_shootX(), w.get_shootY());
+        super.setPosPixel(w.shootX, w.shootY);
         this.lastCx = this.originCx = this.cx;
         this.lastCy = this.originCy = this.cy;
         this.updateStatus();
@@ -61,6 +61,7 @@ class AnathemaProjectile extends Entity {
         this.ignoreSlopes = true;
     }
 
+    public var parentHero(get, never): en.Hero;
     public function get_parentHero(): en.Hero {
         return (cast this.parent : en.Hero);
     }
@@ -699,7 +700,7 @@ class AnathemaProjectile extends Entity {
     public function tryApplyCurse(): Void {
         if (!this.appliedCurse) {
             this.appliedCurse = true;
-            this.get_parentHero().curse(cast(this.infos.props.count, Int), null, true, true);
+            this.parentHero.curse(cast(this.infos.props.count, Int), null, true, true);
         }
     }
 

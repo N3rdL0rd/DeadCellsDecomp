@@ -52,11 +52,11 @@ class Owl extends en.Pet {
         super.initSprite(assetsGameElements, "owl", 0.5, 0.5, dpRoomMainBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
         this.onFront = false;
         super.set_easeSpritePos(true);
-        this.spr.get_anim().registerStateAnim("owl", 0, null, null);
+        this.spr.anim.registerStateAnim("owl", 0, null, null);
     }
 
     public override function playIdleAnim(): Void {
-        this.spr.get_anim().play("owl", null, null).setPlayRatio(0.0);
+        this.spr.anim.play("owl", null, null).setPlayRatio(0.0);
     }
 
     public override function interruptSkills(): Void {
@@ -157,7 +157,7 @@ class Owl extends en.Pet {
         var shootAng: Float = 0.0;
         this.shoot.dynOnChargeStart = () -> {
         var target: Entity = this.target;
-        var ang: Float = (target == null ? 0.0 : Math.atan2(target.getCenterY() - this.get_shootY(), target.getFootX() - this.get_shootX()));
+        var ang: Float = (target == null ? 0.0 : Math.atan2(target.getCenterY() - this.shootY, target.getFootX() - this.shootX));
         shootAng = ang;
         return;
     };
@@ -792,12 +792,12 @@ class Owl extends en.Pet {
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this2, item18, dps * t);
             var b: en.Bullet = en.Bullet.shoot(this.parent, atk, shootAng, 0.9);
             if (n == 1) {
-                var shootX: Float = this.get_shootX();
-                var shootY: Float = this.get_shootY();
+                var shootX: Float = this.shootX;
+                var shootY: Float = this.shootY;
                 b.initOrigin(shootX, shootY);
             } else {
-                var x: Float = this.get_shootX() + 4 * i / (n - 1);
-                var shootY2: Float = this.get_shootY();
+                var x: Float = this.shootX + 4 * i / (n - 1);
+                var shootY2: Float = this.shootY;
                 b.initOrigin(x, shootY2 - 4 * i / (n - 1));
                 var value7: Float = 0.06 * i / (n - 1);
                 b.bulletDelayF = (value7 <= 0.0 ? 0.0 : 60.0 * value7);
@@ -1254,7 +1254,7 @@ class Owl extends en.Pet {
                 super.setDepth(Const.DP_ROOM_MAIN_BACK);
             }
         }
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         {
             var xPx: Float = this.getFootX();
             var yPx: Float = this.getFootY();

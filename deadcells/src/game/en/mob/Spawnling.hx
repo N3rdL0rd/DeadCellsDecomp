@@ -36,11 +36,11 @@ class Spawnling extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/limon.atlas"), null, 0.5, 0.5, null, true, null, null);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, null, function(): Bool {
         var arg0Dx: Float = this.dx;
         return (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) > 0.0;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
     }
 
     public override function initSkills(): Void {
@@ -49,7 +49,7 @@ class Spawnling extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(2.0, 1.0, 0.5, null, null);
         atk.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play("atk", null, null);
+            this.spr.anim.play("atk", null, null);
             atk.playReleaseSfx(null, null, (null : Null<Bool>), (null : Null<Float>), null);
         };
         atk.dynOnChargeComplete = function(): Void {
@@ -111,7 +111,7 @@ class Spawnling extends en.Mob {
         } else {
             flag = true;
         }
-        if (flag || this.source.get_pf() == null) {
+        if (flag || this.source.pf == null) {
             return;
         }
         var flag3: Bool;
@@ -135,7 +135,7 @@ class Spawnling extends en.Mob {
             flag3 = false;
         }
         var tooFar: Bool;
-        if (flag3 && this.source.get_pf() == super.get_pf()) {
+        if (flag3 && this.source.pf == super.get_pf()) {
             var source2: en.mob.Spawner = this.source;
             var dist: Float;
             if (source2 == null) {
@@ -177,7 +177,7 @@ class Spawnling extends en.Mob {
         super.fixedUpdate();
         if (!this.arrived) {
             this.arrived = true;
-            super.lockAiS(this.spr.get_anim().getDurationS(60.0));
+            super.lockAiS(this.spr.anim.getDurationS(60.0));
         }
     }
 

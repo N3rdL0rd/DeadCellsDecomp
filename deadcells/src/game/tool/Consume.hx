@@ -23,7 +23,7 @@ class Consume {
         this.wid = spr.frameData.wid;
         this.hei = spr.frameData.hei;
         this.map = new h3d.mat.Texture(this.wid, this.hei, [h3d.mat.Data.TextureFlags.Target], null, null);
-        this.map.set_filter(h3d.mat.Data.Filter.Nearest);
+        this.map.filter = h3d.mat.Data.Filter.Nearest;
         this.root = new h2d.Object(spr.getScene());
         var bg: h2d.Graphics = new h2d.Graphics(this.root);
         bg.beginFill(-1);
@@ -41,7 +41,7 @@ class Consume {
         this.parts = new ParticlePool(assetsFx2.pages[0], 32, 30);
         this.batch.blendMode = h2d.BlendMode.Multiply;
         this.batch.hasRotationScale = true;
-        this.root.set_visible(false);
+        this.root.visible = false;
         var s: Pkg_shader_Consume = (cast spr.getShader(Pkg_shader_Consume) : Pkg_shader_Consume);
         if (s != null) {
             spr.removeShader(s);
@@ -109,10 +109,10 @@ class Consume {
     }
 
     public function update(tmod: Float): Void {
-        this.root.set_visible(true);
+        this.root.visible = true;
         this.parts.update(tmod * 0.5, null);
         this.root.drawTo(this.map);
-        this.root.set_visible(false);
+        this.root.visible = false;
     }
 
     public function dispose(): Void {
@@ -162,9 +162,9 @@ class Consume {
             pT.dy = -Std.int(0.5 * pT.height);
             p.animXr = 0.5;
             p.animYr = 0.5;
-            p.set_lifeS(999.0);
+            p.lifeS = 999.0;
             var value: Float = (i + 1) / pts.length;
-            p.set_delayS(value * spreadDuration);
+            p.delayS = value * spreadDuration;
         }
     }
 }

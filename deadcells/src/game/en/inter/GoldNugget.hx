@@ -285,7 +285,7 @@ class GoldNugget extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         for (s in this.shards) {
-            s.set_visible(this.isOnScreen);
+            s.visible = this.isOnScreen;
         }
     }
 

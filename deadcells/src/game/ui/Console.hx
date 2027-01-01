@@ -39,7 +39,7 @@ class Console extends h2d.Console {
         Main.ME.root.addChildAt(this, Const.ROOT_DP_DEBUG);
         ui.Console.ME = this;
         this.logBuffer = new tool.RingBuffer(100);
-        super.addCommand("cls", "Clear log", ([] : Array<ConsoleArgDesc>), function(): Void { this.logTxt.set_text(""); });
+        super.addCommand("cls", "Clear log", ([] : Array<ConsoleArgDesc>), function(): Void { this.logTxt.text = ""; });
         super.addCommand("gpu", "Show GPU infos", ([] : Array<ConsoleArgDesc>), function() {
         this.log("GL Version: " + Std.string(sdl.GL.getParameter(7938)), null);
         this.log("GLSL Version: " + Std.string(sdl.GL.getParameter(35724)), null);
@@ -55,7 +55,7 @@ class Console extends h2d.Console {
             if (controllerGc.device == null) {
                 name2 = null;
             } else {
-                name2 = controllerGc.device.get_name();
+                name2 = controllerGc.device.name;
             }
             this.log("Controller used: " + name2, null);
         }
@@ -219,10 +219,10 @@ class Console extends h2d.Console {
 
     public function updateUIVisibility(): Void {
         for (w in Window.ALL) {
-            w.root.set_visible(!this.flags.exists(ui.Console.HIDE_UI));
+            w.root.visible = !this.flags.exists(ui.Console.HIDE_UI);
         }
         if (pr.Game.ME != null && pr.Game.ME.log != null) {
-            pr.Game.ME.log.root.set_visible(!this.flags.exists(ui.Console.HIDE_UI));
+            pr.Game.ME.log.root.visible = !this.flags.exists(ui.Console.HIDE_UI);
         }
         super.set_visible(!this.flags.exists(ui.Console.HIDE_UI) && !this.flags.exists(ui.Console.HIDE_CONSOLE));
     }
@@ -442,7 +442,7 @@ class Console extends h2d.Console {
         super.addCommand("curse", "Add curse to hero", ([{ name: "v", t: h2d.Console.ConsoleArg.AInt, opt: true }] : Array<ConsoleArgDesc>), function(v: Null<Int>) { if (v == null) v = 5; pr.Game.ME.hero.curse(cast(v, Int), null); });
         super.addCommand("tourist", "Hero cannot be target", ([] : Array<ConsoleArgDesc>), function(): Void {
             var h: en.Hero = pr.Game.ME.hero;
-            h.set_targetable(!h._targetable);
+            h.targetable = !h._targetable;
         });
         super.addCommand("btts", "back to title screen", ([] : Array<ConsoleArgDesc>), function(): Void {
             for (p in Process.ALL) {
@@ -476,7 +476,7 @@ class Console extends h2d.Console {
                 return;
             }
             var speed: Null<Float> = (s == null ? 1.0 : s);
-            pr.Game.ME.hero.spr.get_anim().play(n, dur, null).setSpeed(cast(speed, Float));
+            pr.Game.ME.hero.spr.anim.play(n, dur, null).setSpeed(cast(speed, Float));
         });
         super.addCommand("toggleAllCursedLevels", "All next levels will be cursed", ([] : Array<ConsoleArgDesc>), function() {
             if (this.flags.exists("allCursedLevels")) {

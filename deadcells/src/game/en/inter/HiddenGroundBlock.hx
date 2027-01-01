@@ -288,7 +288,7 @@ class HiddenGroundBlock extends en.Interactive {
         spr2.scaleX *= -1.0;
         var spr3: HSprite = this.spr;
         spr3.y -= 12.0;
-        this.rune.set_visible(this.item != null);
+        this.rune.visible = this.item != null;
         var rune: HSprite = this.rune;
         rune.x = this.spr.x;
         rune.y = this.spr.y;
@@ -405,7 +405,7 @@ class HiddenGroundBlock extends en.Interactive {
 
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
-        this.rune.set_visible(this.isOnScreen);
+        this.rune.visible = this.isOnScreen;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

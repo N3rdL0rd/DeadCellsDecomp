@@ -226,8 +226,8 @@ class MobSkill extends tool.skill.Skill {
             if (this.owner._level.viewport != null) {
                 var viewport: Viewport;
                 viewport = this.owner._level.viewport;
-                var headX: Float = this.owner.get_headX();
-                var headY: Float = this.owner.get_headY();
+                var headX: Float = this.owner.headX;
+                var headY: Float = this.owner.headY;
                 var dx: Float = headX - viewport.x;
                 if (((viewport.wid >> 1) + -25 : Float) >= (dx < 0.0 ? -dx : dx)) {
                     var dy: Float = headY - viewport.y;

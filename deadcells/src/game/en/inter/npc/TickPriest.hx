@@ -47,9 +47,9 @@ class TickPriest extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/swampPriest.atlas"), "Idle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("Dance", 2, null, () -> this.cd.has("dance"));
-        this.spr.get_anim().registerStateAnim("IdleBloody", 1, 0.2, () -> this.sacrificed);
-        this.spr.get_anim().registerStateAnim("Idle", 0, 0.2, null);
+        this.spr.anim.registerStateAnim("Dance", 2, null, () -> this.cd.has("dance"));
+        this.spr.anim.registerStateAnim("IdleBloody", 1, 0.2, () -> this.sacrificed);
+        this.spr.anim.registerStateAnim("Idle", 0, 0.2, null);
     }
 
     public override function initSpeechDeck(): Void {

@@ -98,7 +98,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                 }
             }
             this.owner.setDepth(Const.DP_FOREGROUND);
-            this.owner.spr.get_anim().stopWithStateAnims();
+            this.owner.spr.anim.stopWithStateAnims();
             var ownerCd: tool.Cooldown = this.owner.cd;
             ownerCd.setF("teleJumping", 99999.0 * this.owner.cd.baseFps, false);
             (cast this.owner : en.Mob).interruptRunningEliteSkills();
@@ -146,7 +146,7 @@ class TeleJump extends tool.skill.OldMobSkill {
 
     public dynamic function chargeAnimSequence(): Void {
         if (this.infos.chargeAnim != null) {
-            this.owner.spr.get_anim().play(this.infos.chargeAnim, null, null).loop(null).setSpeed(cast(this.infos.chargeAnimSpd, Float));
+            this.owner.spr.anim.play(this.infos.chargeAnim, null, null).loop(null).setSpeed(cast(this.infos.chargeAnimSpd, Float));
         }
     }
 
@@ -214,7 +214,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                 var item5: h2d.col.IPoint = untyped dh.all[i4].item;
                 var levelMap4: LevelMap = me.owner.getLevelMap();
                 var all3: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i4];
-                all3.score += (levelMap4.platformGrid[item5.x + (item5.y + 1) * levelMap4.wid] != me.owner.get_pf() ? 3.0 : 0.0);
+                all3.score += (levelMap4.platformGrid[item5.x + (item5.y + 1) * levelMap4.wid] != me.owner.pf ? 3.0 : 0.0);
             }
         }
         for (i5 in 0...dh.elementsCount) {
@@ -222,7 +222,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                 var item6: h2d.col.IPoint = untyped dh.all[i5].item;
                 var levelMap5: LevelMap = me.owner.getLevelMap();
                 var all4: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i5];
-                all4.score += (levelMap5.platformGrid[item6.x + (item6.y + 1) * levelMap5.wid] == (cast me.owner : en.Mob).aTarget.get_pf() ? 10.0 : 0.0);
+                all4.score += (levelMap5.platformGrid[item6.x + (item6.y + 1) * levelMap5.wid] == (cast me.owner : en.Mob).aTarget.pf ? 10.0 : 0.0);
             }
         }
         for (i6 in 0...dh.elementsCount) {
@@ -262,15 +262,15 @@ class TeleJump extends tool.skill.OldMobSkill {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner4.dx + owner4.bdx + (value < 0.0 ? -value : value)) * 5.0;
             var absDiff: Float;
-            if (owner4.get_pf() == null) {
+            if (owner4.pf == null) {
                 absDiff = 0.0;
             } else {
                 var ownerCellX: Float = owner4.cx + owner4.xr;
                 var left: Int;
                 if (n == -1) {
-                    left = owner4.get_pf().left;
+                    left = owner4.pf.left;
                 } else {
-                    var pf: Platform = owner4.get_pf();
+                    var pf: Platform = owner4.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = ownerCellX - left;

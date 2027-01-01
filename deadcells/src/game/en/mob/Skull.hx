@@ -43,7 +43,7 @@ class Skull extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "skullIdle", 0.5, 0.5, Const.DP_FOREGROUND, true, null, null);
-        this.spr.get_anim().registerStateAnim("skullIdle", 0, null, null);
+        this.spr.anim.registerStateAnim("skullIdle", 0, null, null);
         super.set_easeSpritePos(true);
     }
 
@@ -91,7 +91,7 @@ class Skull extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var checkedCooldown = this.cd;
             cd2.setF("bite", (0.4 + Math.random() * 1.1) * checkedCooldown.baseFps, false);
-            this.spr.get_anim().play("skullBite", null, null).setSpeed(0.4);
+            this.spr.anim.play("skullBite", null, null).setSpeed(0.4);
         }
         var cd3: tool.Cooldown = this.cd;
         var frames: Float = 0.06 * this.cd.baseFps;
@@ -205,7 +205,7 @@ class Skull extends en.Mob {
                 if (this.ceilY >= 0.0 && e2.getCenterY() >= this.ceilY && this.getFootY() >= e2.getCenterY()) {
                     this.wallHit(e2);
                 }
-                if (this.groundY >= 0.0 && e2.getCenterY() >= this.get_headY() && this.groundY >= e2.getCenterY()) {
+                if (this.groundY >= 0.0 && e2.getCenterY() >= this.headY && this.groundY >= e2.getCenterY()) {
                     this.wallHit(e2);
                 }
             }

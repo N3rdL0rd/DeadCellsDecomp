@@ -199,7 +199,7 @@ class SmallSoul extends Entity {
                 p.rotation = rnd(0.0, 6.28);
                 p.scaleX = p.scaleY = 0.12;
                 p.alphaFlicker = 0.05;
-                p.set_lifeS(0.8);
+                p.lifeS = 0.8;
                 var n: Int = (charged2 ? 5 : 2);
                 for (i in 0...n) {
                     var even: Bool = i % 2 == 0;
@@ -213,7 +213,7 @@ class SmallSoul extends Entity {
                     p.ds = (even ? 0.015 : -0.015);
                     p.dsFrict = ((charged && !even ? rnd(0.9, 1.0) : rnd(0.8, 0.9)));
                     p.alphaFlicker = 0.05;
-                    p.set_lifeS(0.8);
+                    p.lifeS = 0.8;
                 }
                 if (charged) {
                     p = fx.allocExternal(spriteBatch, assetSmallStar, 0.0, 0.0, (null : AllocPos));
@@ -224,7 +224,7 @@ class SmallSoul extends Entity {
                     p.scaleX = p.scaleY = rnd(1.0, 2.0);
                     p.frictX = p.frictY = 0.9;
                     p.scaleMul = 0.97;
-                    p.set_lifeS(rnd(0.1, 0.2));
+                    p.lifeS = rnd(0.1, 0.2);
                 }
             }
             if (eyeVisible) {
@@ -236,7 +236,7 @@ class SmallSoul extends Entity {
                 p.scaleX = p.scaleY = rnd(2.0, 3.0);
                 p.frictX = p.frictY = 0.9;
                 p.scaleMul = 0.97;
-                p.set_lifeS(rnd(0.1, 0.2));
+                p.lifeS = rnd(0.1, 0.2);
             }
             var scale: Float = 0.5 + (entity.sprScaleX + entity.sprScaleY) * 0.5 * 0.5;
             var i: Int = 0;
@@ -261,7 +261,7 @@ class SmallSoul extends Entity {
                 p.frictY = frictY;
                 p.frictX = frictY;
                 p.scaleMul = 0.97;
-                p.set_lifeS(0.3);
+                p.lifeS = 0.3;
                 p.data0 = 1.0;
                 p.userData = entity;
                 p.onUpdate = _trackEntity;

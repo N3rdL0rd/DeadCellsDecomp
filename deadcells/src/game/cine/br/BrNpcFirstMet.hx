@@ -8,7 +8,7 @@ class BrNpcFirstMet extends GameCinematic {
         this.onSkip = () -> {
         npc.closeSay();
         pr.Game.ME.curLevel.viewport.track(hero, false);
-        hero.spr.get_anim().stopWithStateAnims();
+        hero.spr.anim.stopWithStateAnims();
         npc.onEndCine();
         return;
     };
@@ -27,9 +27,9 @@ class BrNpcFirstMet extends GameCinematic {
             end;
             npc.say(Lang.t.get("U31_BOSSRUSH_NPC_TALK_MET_5 || Dialog boss rush NPC first encounter in Prison", null), null, null, null);
             end;
-            hero.spr.get_anim().play("yes", null, null).onEnd(() -> this.cm.signal("anim"));
+            hero.spr.anim.play("yes", null, null).onEnd(() -> this.cm.signal("anim"));
             end("anim");
-            hero.spr.get_anim().stopWithStateAnims();
+            hero.spr.anim.stopWithStateAnims();
             npc.closeSay();
             pr.Game.ME.curLevel.viewport.track(hero, false);
             npc.onEndCine();

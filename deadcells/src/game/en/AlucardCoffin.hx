@@ -33,9 +33,9 @@ class AlucardCoffin extends Entity {
 
     public function startDisappearing(): Void {
         {
-        this.spr.get_anim().play("ukood_coffin", null, null).reverse().setSpeed(0.5);
+        this.spr.anim.play("ukood_coffin", null, null).reverse().setSpeed(0.5);
         }
-        this.spr.get_anim().stopOnLastFrame();
+        this.spr.anim.stopOnLastFrame();
         var atlas: SpriteLib = this._level.lDisp.level.slib;
         var baseY: Float = this.getFootY();
         {
@@ -63,7 +63,7 @@ class AlucardCoffin extends Entity {
         this.tw.createMs(this.glow_wireframe.alpha, 0>1.0, 1500.0);
 
         this.tw.createMs(this.sprAlpha, 1>0.0, 1000).onEnd = function() {
-        this.set_sprAlpha(0.0);
+        this.sprAlpha = 0.0;
         this.flash();
         };
     };

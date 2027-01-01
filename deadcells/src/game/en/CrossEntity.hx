@@ -65,13 +65,13 @@ class CrossFake extends HSprite {
     public function fixedUpdate(): Void {
         this.counter++;
         this.oldX = this.nextX;
-        if (this.parentCross.get_currentRegisterLength() > 0) {
+        if (this.parentCross.currentRegisterLength > 0) {
             var index: Int = this.counter - this.parentCross.registerBeginCounter - 1;
-            if (index >= 0 && index < this.parentCross.get_currentRegisterLength()) {
+            if (index >= 0 && index < this.parentCross.currentRegisterLength) {
                 this.nextX = this.parentCross.registeredPos[index];
                 return;
             }
-            if (index >= this.parentCross.get_currentRegisterLength() && !this.isReturning) {
+            if (index >= this.parentCross.currentRegisterLength && !this.isReturning) {
                 this.dx *= -1.0;
                 this.isReturning = true;
             }
@@ -174,6 +174,7 @@ class CrossEntity extends Entity {
         this.ignoreSlopes = true;
     }
 
+    public var currentRegisterLength(get, never): Int;
     public function get_currentRegisterLength(): Int {
         return this.registeredPos.length;
     }

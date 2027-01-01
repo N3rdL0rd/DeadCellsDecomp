@@ -11,21 +11,21 @@ class FlyingSwordJealous extends GameCinematic {
         this.hero = h;
         this.cm.create({
             this.hero.cancelVelocities();
-            this.hero.spr.get_anim().play("what", null, null);
+            this.hero.spr.anim.play("what", null, null);
             2000;
             pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
             this.hero.lookAt(sword);
-            this.hero.spr.get_anim().play("interact", null, null).loop(null);
+            this.hero.spr.anim.play("interact", null, null).loop(null);
             800;
             this.hero.lookAt(sword);
             sword.swordSay(cast sword.killedPetDeck, 16723744, 1118481, true);
-            this.hero.spr.get_anim().stopWithStateAnims();
+            this.hero.spr.anim.stopWithStateAnims();
             800;
             this.hero.lookAt(sword);
-            this.hero.spr.get_anim().play("what", null, null);
+            this.hero.spr.anim.play("what", null, null);
             1300;
             this.hero.lookAt(sword);
-            this.hero.spr.get_anim().play("what", null, null);
+            this.hero.spr.anim.play("what", null, null);
             700;
             this.hero.lookAt(sword);
             this.closeAllSays();

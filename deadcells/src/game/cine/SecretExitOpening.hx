@@ -17,7 +17,7 @@ class SecretExitOpening extends GameCinematic {
             hero.lookAt(lever);
             pr.Game.ME.curLevel.viewport.tweenZoom(1.5, 500.0);
             100;
-            hero.spr.get_anim().play("secretPortal", null, null).stopOnLastFrame();
+            hero.spr.anim.play("secretPortal", null, null).stopOnLastFrame();
             Audio.ME.playUIEvent(hxd.Res.sfx.cine.rune_summon, null);
             750 >> pr.Game.ME.curLevel.fx.handClap(hero.getFootX() + hero.dir * 6, hero.getFootY() - 50.0);
             1170;
@@ -68,7 +68,7 @@ class SecretExitOpening extends GameCinematic {
                 en.inter.DarknessRemover.spawn(pr.Game.ME.curLevel, lever.cx, lever.cy, cast 5, true);
             }
             100;
-            hero.spr.get_anim().play("rise", null, null);
+            hero.spr.anim.play("rise", null, null);
             portal.show();
             lever.destroy();
             1000;

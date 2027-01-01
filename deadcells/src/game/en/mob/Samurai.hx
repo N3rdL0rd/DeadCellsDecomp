@@ -32,26 +32,26 @@ class Samurai extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/Samurai.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Samurai0_n));
-        this.spr.get_anim().registerStateAnim("loadParry", 15, null, () -> this.affects[6].length > 0);
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("loadParry", 15, null, () -> this.affects[6].length > 0);
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("atkA", "idle", "atkAIdle", null, null, null);
-        this.spr.get_anim().registerTransitions(["idle", "walk", "atkA"], ["loadAtkA"], "idleLoadAtkA");
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("atkA", "idle", "atkAIdle", null, null, null);
+        this.spr.anim.registerTransitions(["idle", "walk", "atkA"], ["loadAtkA"], "idleLoadAtkA");
     }
 
     public override function initSkills(): Void {
@@ -61,13 +61,13 @@ class Samurai extends en.Mob {
         var atk: tool.skill.OldMobSkill = this.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, 4.0, null, null, null);
         atk.canUse = function(): Bool {
-        if (this.aTarget != null && this.aTarget.get_pf() == this.get_pf()) {
+        if (this.aTarget != null && this.aTarget.pf == this.pf) {
             return !this.moveBlocked();
         }
         return false;
         };
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+        this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
         atk.playChargeSfx(null, null);
         var baseX: Float = this.getFootX() + this.dir * 4 * 24;
         var endX: Float = this.getFootX() + this.dir * 24 * (Std.int((inf.radius : Float)) + 1);
@@ -80,7 +80,7 @@ class Samurai extends en.Mob {
         this._level.fx.tailLineFree(baseX, this.getCenterY(), endX, this.getCenterY(), 16768256, 1.0, 1.0, 0.5);
         };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float)).stopOnLastFrame();
         atk.playReleaseSfx(null, null);
         return;
         };
@@ -95,9 +95,9 @@ class Samurai extends en.Mob {
         this._level.fx.dash(this, this.dir, 7628951);
         tool.OnionSkin.fromEntity(this, null, 2654423, 1, false);
         var x: Int = Std.int((this.dir == -1 ? this.cx - inf.radius : this.cx + inf.radius));
-        if (this.get_pf() != null) {
+        if (this.pf != null) {
             var fn: ((Int, Int) -> Int) = (this.dir == -1 ? MLib.max : MLib.min);
-            var pf: Platform = this.get_pf();
+            var pf: Platform = this.pf;
             x = fn((this.dir == -1 ? pf.left : pf.left + pf.wid - 1), x);
         }
         var res: HitResult = HitResult.Miss;
@@ -134,9 +134,9 @@ class Samurai extends en.Mob {
             default:
                 x = this.cx + this.dir * Std.int((inf.radius - dis : Float));
         }
-        if (this.get_pf() != null) {
+        if (this.pf != null) {
             var fn2: ((Int, Int) -> Int) = (this.dir == -1 ? MLib.max : MLib.min);
-            var pf2: Platform = this.get_pf();
+            var pf2: Platform = this.pf;
             x = fn2((this.dir == -1 ? pf2.left : pf2.left + pf2.wid - 1), x);
         }
         var oldX: Int = this.cx;
@@ -147,14 +147,14 @@ class Samurai extends en.Mob {
             if (this.life > 0 && !this.destroyed) {
                 var signDx: Int = (dx > 0.0 ? 1 : -1);
                 var value6: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
-                if (this.get_pf() == null) {
+                if (this.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var cellX: Float = this.cx + this.xr;
                     if (signDx == -1) {
-                        left = this.get_pf().left;
+                        left = this.pf.left;
                     } else {
-                        var pf3: Platform = this.get_pf();
+                        var pf3: Platform = this.pf;
                         left = pf3.left + pf3.wid - 1 + 1;
                     }
                     absDiff = hxd.Math.abs((cellX - left : Float));
@@ -242,7 +242,7 @@ class Samurai extends en.Mob {
                                 this.bulletProtec = b;
                                 var dirToBullet: Int = (b == null ? this.dir : (this.getFootX() > b.getFootX() ? -1 : 1));
                                 this.dir = dirToBullet;
-                                this.spr.get_anim().stopWithStateAnims();
+                                this.spr.anim.stopWithStateAnims();
                                 super.setAffectS(6, this.stanceInf.coolDown);
                                 super.lockAiS(this.stanceInf.coolDown);
                                 break;
@@ -262,20 +262,20 @@ class Samurai extends en.Mob {
         }
         var flag3: Bool;
         if (!super.aiLocked()) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             flag3 = (anim.destroyed || anim.stack.length <= 0) && anim.spr.frame == anim.spr.totalFrames() - 1;
         } else {
             flag3 = false;
         }
         if (flag3) {
             if (this.dx != 0.0) {
-                var anim2: AnimManager = this.spr.get_anim();
+                var anim2: AnimManager = this.spr.anim;
                 anim2.play("walk", null, null).loop(null);
                 if (!anim2.destroyed && anim2.stack.length > 0) {
                     anim2.stack[anim2.stack.length - 1].playDuration = 1.0;
                 }
             } else {
-                var anim3: AnimManager = this.spr.get_anim();
+                var anim3: AnimManager = this.spr.anim;
                 anim3.play("idle", null, null).loop(null);
                 if (!anim3.destroyed && anim3.stack.length > 0) {
                     anim3.stack[anim3.stack.length - 1].playDuration = 1.0;

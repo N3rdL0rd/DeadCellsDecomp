@@ -54,7 +54,7 @@ class PipeFall extends en.Deco {
         this._level.scroller.addChildAt(this.cont, Const.DP_ROOM_BACK_DECO);
         tileWater.setSize(this.widWater, this.heiWater);
         this.water = new h2d.Bitmap(tileWater, this.cont);
-        this.water.set_tileWrap(true);
+        this.water.tileWrap = true;
         var alpha: Float = 0.5 + Math.random() * 0.19999999999999996;
         this.water.alpha = alpha;
         var water: h2d.Bitmap = this.water;
@@ -79,8 +79,8 @@ class PipeFall extends en.Deco {
         this._level.scroller.addChildAt(this.top, Const.DP_ROOM_BACK_DECO);
         var hSprite2: HSprite = Assets.fx.h_get("pipeWaterSpec", 0.5, 0.5);
         this.spec = hSprite2;
-        this.spec.get_anim().play("pipeWaterSpec", null, null).loop(null);
-        this.spec.get_anim().genSpeed = 0.2;
+        this.spec.anim.play("pipeWaterSpec", null, null).loop(null);
+        this.spec.anim.genSpeed = 0.2;
         var spec2: HSprite = this.spec;
         spec2.x = this.cont.x + 3.0;
         spec2.y = this.cont.y + 8.0;
@@ -94,16 +94,16 @@ class PipeFall extends en.Deco {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.top != null) {
-            this.top.set_visible(!this.isOutOfGame && this.visible);
+            this.top.visible = !this.isOutOfGame && this.visible;
         }
         if (this.spec != null) {
-            this.spec.set_visible(!this.isOutOfGame && this.visible);
+            this.spec.visible = !this.isOutOfGame && this.visible;
         }
         if (this.water != null) {
-            this.water.set_visible(!this.isOutOfGame && this.visible);
+            this.water.visible = !this.isOutOfGame && this.visible;
         }
         if (this.cont != null) {
-            this.cont.set_visible(!this.isOutOfGame && this.visible);
+            this.cont.visible = !this.isOutOfGame && this.visible;
         }
     }
 

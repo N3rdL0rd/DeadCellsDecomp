@@ -61,11 +61,11 @@ class AlchemicGun extends tool.weap.BaseBow {
         var n: Int = (this.gunCycle : Int) % 3;
         switch (n) {
             case 0:
-                this.owner._level.fx.chargeCircleToDot(super.get_shootX() + this.owner.dir * 30, this.get_shootY(), 20.0, r, super.get_curSkillInf().glowColor, null);
+                this.owner._level.fx.chargeCircleToDot(super.get_shootX() + this.owner.dir * 30, this.shootY, 20.0, r, super.get_curSkillInf().glowColor, null);
             case 1:
-                this.owner._level.fx.chargeCircleToDot(super.get_shootX() + this.owner.dir * 35, this.get_shootY(), 20.0, r, super.get_curSkillInf().glowColor, null);
+                this.owner._level.fx.chargeCircleToDot(super.get_shootX() + this.owner.dir * 35, this.shootY, 20.0, r, super.get_curSkillInf().glowColor, null);
             default:
-                this.owner._level.fx.chargeCircleToDot(super.get_shootX() + this.owner.dir * 28, this.get_shootY(), 20.0, r, super.get_curSkillInf().glowColor, null);
+                this.owner._level.fx.chargeCircleToDot(super.get_shootX() + this.owner.dir * 28, this.shootY, 20.0, r, super.get_curSkillInf().glowColor, null);
         }
     }
 
@@ -294,7 +294,7 @@ class AlchemicGun extends tool.weap.BaseBow {
         }
         if (clear2) {
             var level2: pr.Level = b._level;
-            var propsAoeDuration: Null<Float> = this.get_curSkillInf().props.aoeDuration;
+            var propsAoeDuration: Null<Float> = this.curSkillInf.props.aoeDuration;
             var item2: tool.InventItem = this.item;
             var propsDuration: Null<Float> = item2.getItemData().props.duration;
             var item3: tool.InventItem = this.item;
@@ -341,7 +341,7 @@ class AlchemicGun extends tool.weap.BaseBow {
 				var level: pr.Level = b._level;
 				var cx: Int = b.cx;
 				var cy: Int = b.cy + off;
-				var curSkillInf = this.get_curSkillInf();
+				var curSkillInf = this.curSkillInf;
 				var props2 = curSkillInf.props;
 				var aoe: Float = cast(props2.aoeDuration, Float) * (0.15 + Math.random() * 0.1);
 				var item3: tool.InventItem = this.item;
@@ -396,8 +396,8 @@ class AlchemicGun extends tool.weap.BaseBow {
 		};
 		b.onBlock = (byEnt: Bool) -> this.explode(b, null);
 		if (bulletsOut != null) bulletsOut.push(b);
-		this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, b.getTailColor());
-		FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), 33023, 48.0, 0.8, null, null);
+		this.owner._level.fx.shoot(super.get_shootX(), this.shootY, ang, b.getTailColor());
+		FlashLight.create(this.owner._level, super.get_shootX(), this.shootY, 33023, 48.0, 0.8, null, null);
 		this.gunCycle++;
 	}
 }

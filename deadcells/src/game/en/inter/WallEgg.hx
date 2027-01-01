@@ -497,7 +497,7 @@ class WallEgg extends en.Interactive {
             var scaleX4: Float = (0.8 + Math.random()) * (Std.random(2) * 2 - 1);
             e.posChanged = true;
             @:bypassAccessor e.scaleX = scaleX4;
-            e.set_visible(false);
+            e.visible = false;
             var eColor3: h3d.Vector = e.color;
             var value13: Null<Float> = 1.0;
             if (value13 == null) {
@@ -532,7 +532,7 @@ class WallEgg extends en.Interactive {
             var scaleX5: Float = (0.8 + Math.random()) * (Std.random(2) * 2 - 1);
             e1.posChanged = true;
             @:bypassAccessor e1.scaleX = scaleX5;
-            e1.set_visible(false);
+            e1.visible = false;
             var e1Color2: h3d.Vector = e1.color;
             var value16: Null<Float> = 1.0;
             if (value16 == null) {
@@ -567,7 +567,7 @@ class WallEgg extends en.Interactive {
             var scaleX6: Float = (0.8 + Math.random()) * (Std.random(2) * 2 - 1);
             e11.posChanged = true;
             @:bypassAccessor e11.scaleX = scaleX6;
-            e11.set_visible(false);
+            e11.visible = false;
             e11.colorize(c);
             this._level.scroller.addChildAt(e11, Const.DP_FOREGROUND);
             this.gibs.push({ sy: 0.8 + Math.random() * 0.8, e: e11 });}
@@ -651,7 +651,7 @@ class WallEgg extends en.Interactive {
         for (e2 in this.veins) {
             e = e2;
             if (this.mobData == null) {
-                e.set_visible(false);
+                e.visible = false;
             } else {
                 var rotation: Float;
                 rotation = e.rotation + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
@@ -674,7 +674,7 @@ class WallEgg extends en.Interactive {
             var me2: pr.Game = pr.Game.ME;
             var cosVal: Float = Math.cos(uid2 + me2.ftime * 0.03 + i * 2);
             eE.scaleY = eSy + 0.1 * cosVal;
-            e.e.set_visible(this.mobData == null);
+            e.e.visible = this.mobData == null;
             i++;
         }
         var rate1: tool.Cooldown = this.cd;

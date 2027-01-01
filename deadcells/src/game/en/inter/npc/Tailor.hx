@@ -32,15 +32,15 @@ class Tailor extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/taylor.atlas"), "taylorIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("taylorTalkFlip", 3, 0.25, function(): Bool {
+        this.spr.anim.registerStateAnim("taylorTalkFlip", 3, 0.25, function(): Bool {
         if (this.cd.has("talking")) {
             return this.headFlip;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("taylorTalk", 2, 0.25, () -> this.cd.has("talking"));
-        this.spr.get_anim().registerStateAnim("taylorIdleFlip", 1, 0.25, () -> this.headFlip);
-        this.spr.get_anim().registerStateAnim("taylorIdle", 0, 0.25, null);
+        this.spr.anim.registerStateAnim("taylorTalk", 2, 0.25, () -> this.cd.has("talking"));
+        this.spr.anim.registerStateAnim("taylorIdleFlip", 1, 0.25, () -> this.headFlip);
+        this.spr.anim.registerStateAnim("taylorIdle", 0, 0.25, null);
         Assets.lib.get("atlas/heroSkins.atlas");
     }
 
@@ -75,7 +75,7 @@ class Tailor extends en.inter.Npc {
             var gc: GameCinematic = new GameCinematic();
             gc.cm.create({
                 300;
-                hero.spr.get_anim().play("what", null, null);
+                hero.spr.anim.play("what", null, null);
                 this._level.fx.attackAnnounce(hero);
                 300 >> this._level.viewport.track(this, null);
                 300 >> this.say(Lang.t._("Et bah c'est pas trop tôt !"), null, null, null);
@@ -99,7 +99,7 @@ class Tailor extends en.inter.Npc {
                 this.say(Lang.t._("Vous lui apportez des schémas de tenue, et je vous les confectionne !"), null, null, null);
                 end;
                 this.closeAllSays();
-                this.h.spr.get_anim().play("ohYes", null, null);
+                this.h.spr.anim.play("ohYes", null, null);
                 1000;
                 this.onComplete();
                 gc.destroyed = true;
@@ -166,9 +166,9 @@ class Tailor extends en.inter.Npc {
             Lang.t._("J'ADORE, J'ADHÈRE")
         ];
         this.sayAside(txts[Std.random(txts.length)]);
-        this.spr.get_anim().play("taylorDance", 10, null).setSpeed(0.5);
+        this.spr.anim.play("taylorDance", 10, null).setSpeed(0.5);
         this._level.lAudio.playEventAt(hxd.Res.sfx.npc.skinner_cissor, this.getFootX(), this.getCenterY(), null, null, null);
-        this.spr.get_anim().onEachLoop(function(): Void { var target = this._level.lAudio; target.playEventAt(hxd.Res.sfx.npc.skinner_cissor, this.getFootX(), this.getCenterY(), null, null, null); });
+        this.spr.anim.onEachLoop(function(): Void { var target = this._level.lAudio; target.playEventAt(hxd.Res.sfx.npc.skinner_cissor, this.getFootX(), this.getCenterY(), null, null, null); });
     }
 
     public override function onFocus(): Void {
@@ -257,7 +257,7 @@ class Tailor extends en.inter.Npc {
             e.onDropAsLoot();
             e.dx = 0.8 * this.dir;
         }
-        this._level.game.hero.spr.get_anim().stopWithStateAnims();
+        this._level.game.hero.spr.anim.stopWithStateAnims();
         user = this.getUser();
         user.story.incNpcProgress(this.npcId);
         user2 = this.getUser();

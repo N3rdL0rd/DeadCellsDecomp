@@ -8,7 +8,7 @@ class HeapsSkeletonFileHandle implements spine.support.files.FileHandle {
     public function new(path: String, res: hxd.res.Resource) {
         this.path = "";
         if (res != null) {
-            var path: String = res.entry.get_path();
+            var path: String = res.entry.path;
             this.data = res.entry.getText();
         } else {
             this.path = path;

@@ -59,11 +59,11 @@ class CustomItemManager extends Process {
         this.root.addChildAt(this.blackBG, 0);
         this.blackBG.alpha = 0.85;
         this.title = new Text(null, false, true);
-        this.title.set_text(((group != null ? Lang.getGroupName(cast(group, Int), true) : Lang.getGroupName(9))));
+        this.title.text = ((group != null ? Lang.getGroupName(cast(group, Int), true) : Lang.getGroupName(9)));
         this.root.addChildAt(this.title, 1);
         this.fbItems = FlowBox.createBoxValidation(null, cast 5, cast 5);
-        this.fbItems.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        this.fbItems.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.fbItems.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        this.fbItems.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.root.addChildAt(this.fbItems, 1);
         this.selectionSG = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.root.addChildAt(this.selectionSG, 2);
@@ -100,7 +100,7 @@ class CustomItemManager extends Process {
         this.itemDesc = new NewItemDesc(this, null, (null : Null<Float>), null);
         this.root.addChildAt(this.itemDesc, 1);
         this.flowHelp = new h2d.Flow(this.root);
-        this.flowHelp.set_isVertical(true);
+        this.flowHelp.isVertical = true;
         this.flowHelp.onBeforeReflow = function() {
         var f: h2d.Flow;
         var statusIcon: HSprite;
@@ -114,42 +114,42 @@ class CustomItemManager extends Process {
         var arg0PixelScale2: Float;
         var minWidth3: Int;
         this.flowHelp.removeChildren();
-        this.flowHelp.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
+        this.flowHelp.verticalSpacing = Std.int(this.pixelScale * 5.0);
         for (i in 0...3) {
             f = new h2d.Flow(this.flowHelp);
-            f.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-            f.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
+            f.verticalAlign = h2d.Flow.FlowAlign.Middle;
+            f.horizontalSpacing = Std.int(this.pixelScale * 5.0);
             switch (i) {
                 case 0:
                     statusIcon = Assets.ui.h_get("locked", f);
-                    pixelScale = this.get_pixelScale();
+                    pixelScale = this.pixelScale;
                     statusIcon.scaleX = pixelScale;
                     statusIcon.scaleY = pixelScale;
-                    minWidth = Std.int(this.get_pixelScale() * 25.0);
+                    minWidth = Std.int(this.pixelScale * 25.0);
                     f.getProperties(statusIcon).minWidth = minWidth;
                     text = new Text(f, false, null);
-                    text.set_text(Lang.t._("Nécessite d'être débloqué auprès du Collecteur"));
+                    text.text = Lang.t._("Nécessite d'être débloqué auprès du Collecteur");
                     text.maxWidthWanted = Std.int(this.fbItems.x) >> 1;
                     text.onResize();
                 case 1:
                     bmp = Icon.createItemIcon(this.items[0].id, f);
-                    minWidth2 = Std.int(this.get_pixelScale() * 25.0);
+                    minWidth2 = Std.int(this.pixelScale * 25.0);
                     f.getProperties(bmp).minWidth = minWidth2;
-                    arg0PixelScale = this.get_pixelScale();
+                    arg0PixelScale = this.pixelScale;
                     bmp.scaleX = arg0PixelScale;
                     bmp.scaleY = arg0PixelScale;
                     text = new Text(f, false, null);
-                    text.set_text(Lang.t._("Disponible"));
+                    text.text = Lang.t._("Disponible");
                 case 2:
                     bmp = Icon.createItemIcon(this.items[0].id, f);
-                    arg0PixelScale2 = this.get_pixelScale();
+                    arg0PixelScale2 = this.pixelScale;
                     bmp.scaleX = arg0PixelScale2;
                     bmp.scaleY = arg0PixelScale2;
                     bmp.alpha = 0.2;
-                    minWidth3 = Std.int(this.get_pixelScale() * 25.0);
+                    minWidth3 = Std.int(this.pixelScale * 25.0);
                     f.getProperties(bmp).minWidth = minWidth3;
                     text = new Text(f, false, null);
-                    text.set_text(Lang.t._("Pas disponible"));
+                    text.text = Lang.t._("Pas disponible");
             }
         }
     };
@@ -195,7 +195,7 @@ class CustomItemManager extends Process {
             var item = { f: f, id: id, cx: cx, cy: cy, isLocked: isLocked };
             this.items.push(item);
             f.onBeforeReflow = function(): Void {
-                var pixelScale: Float = this.get_pixelScale();
+                var pixelScale: Float = this.pixelScale;
                 bmp.scaleX = pixelScale;
                 bmp.scaleY = pixelScale;
                 var flag: Bool = this.cg.cgData.itemIsLocked(item.id) && !isLocked;
@@ -259,22 +259,22 @@ class CustomItemManager extends Process {
 
     public function updateSelection(): Void {
         this.updateScrollingBox();
-        this.selectionSG.set_width(Std.int((this.getItemAt(this.curX, this.curY).f.get_outerWidth() + Std.int(this.get_pixelScale() * 10.0)) / this.get_pixelScale()));
-        this.selectionSG.set_height(Std.int((this.getItemAt(this.curX, this.curY).f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0)) / this.get_pixelScale()));
+        this.selectionSG.width = Std.int((this.getItemAt(this.curX, this.curY).f.outerWidth + Std.int(this.pixelScale * 10.0)) / this.pixelScale);
+        this.selectionSG.height = Std.int((this.getItemAt(this.curX, this.curY).f.outerHeight + Std.int(this.pixelScale * 10.0)) / this.pixelScale);
         var pos: h2d.col.Point = Main.ME.localToGlobal(this.getItemAt(this.curX, this.curY).f, cast 0, cast 0);
         var selectionSG3: h2d.ScaleGrid = this.selectionSG;
-        var x: Float = pos.x - Std.int(this.get_pixelScale() * 5.0);
+        var x: Float = pos.x - Std.int(this.pixelScale * 5.0);
         selectionSG3.x = x;
         var selectionSG5: h2d.ScaleGrid = this.selectionSG;
-        var y: Float = pos.y - Std.int(this.get_pixelScale() * 5.0);
+        var y: Float = pos.y - Std.int(this.pixelScale * 5.0);
         selectionSG5.y = y;
         this.itemDesc.setItem(this.getItemAt(this.curX, this.curY).isLocked ? null : tool.InventItem.fromItem(this.getItemAt(this.curX, this.curY).id, null));
         var desc: NewItemDesc = this.itemDesc;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var x2: Float = Std.int(customStageWidth * 0.5 + Std.int(this.get_pixelScale() * 20.0));
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var x2: Float = Std.int(customStageWidth * 0.5 + Std.int(this.pixelScale * 20.0));
         desc.x = x2;
         var desc2: NewItemDesc = this.itemDesc;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         var diff: Float = customStageHeight - this.itemDesc.hei;
         var y2: Float = Std.int(diff) >> 1;
         desc2.y = y2;
@@ -285,10 +285,10 @@ class CustomItemManager extends Process {
         var sliderScroller: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller2: UIBox = this.boxScroller;
-        var x: Float = boxScrollerX + (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2 >> 1);
+        var x: Float = boxScrollerX + (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.pixelScale) * 2 >> 1);
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller3: UIBox = this.boxScroller;
-        var y2: Float = boxScrollerY + Std.int((boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2) * ratio);
+        var y2: Float = boxScrollerY + Std.int((boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.pixelScale) * 2) * ratio);
         sliderScroller.posChanged = true;
         @:bypassAccessor sliderScroller.x = x;
         sliderScroller.posChanged = true;
@@ -303,9 +303,9 @@ class CustomItemManager extends Process {
         } else {
             var maskHeight2: Int = this.mask.height;
             var bounds2: h2d.col.Bounds = this.wrapperItem.getBounds(null, null);
-            var minY: Int = Std.int(maskHeight2 - (bounds2.yMax - bounds2.yMin)) - Std.int(this.get_pixelScale() * 5.0);
-            var maxY: Int = Std.int(this.get_pixelScale() * 5.0);
-            var y: Int = -Std.int(this.getItemAt(this.curX, this.curY).f.y) + Std.int(this.get_pixelScale() * 125.0);
+            var minY: Int = Std.int(maskHeight2 - (bounds2.yMax - bounds2.yMin)) - Std.int(this.pixelScale * 5.0);
+            var maxY: Int = Std.int(this.pixelScale * 5.0);
+            var y: Int = -Std.int(this.getItemAt(this.curX, this.curY).f.y) + Std.int(this.pixelScale * 125.0);
             var wrapperItem3: h2d.Object = this.wrapperItem;
             wrapperItem3.posChanged = true;
             var minY2: Int;
@@ -343,7 +343,7 @@ class CustomItemManager extends Process {
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             customStageWidth = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
-            customStageWidth = hxd.Window.getInstance().get_width();
+            customStageWidth = hxd.Window.getInstance().width;
         }
         blackBG2.scaleX = customStageWidth;
         var blackBG3: HSprite = this.blackBG;
@@ -351,34 +351,34 @@ class CustomItemManager extends Process {
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             customStageHeight = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
-            customStageHeight = hxd.Window.getInstance().get_height();
+            customStageHeight = hxd.Window.getInstance().height;
         }
         blackBG3.scaleY = customStageHeight;
         var selectionSG2: h2d.ScaleGrid = this.selectionSG;
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         selectionSG2.scaleX = pixelScale;
         selectionSG2.scaleY = pixelScale;
         for (i in this.items) {
             i.f.reflow();
             var iF: h2d.Flow = i.f;
-            var x: Float = (i.cx : Int) * (i.f.get_outerWidth() + Std.int(this.get_pixelScale() * 10.0));
-            var y: Float = (i.cy : Int) * (i.f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0));
+            var x: Float = (i.cx : Int) * (i.f.outerWidth + Std.int(this.pixelScale * 10.0));
+            var y: Float = (i.cy : Int) * (i.f.outerHeight + Std.int(this.pixelScale * 10.0));
             iF.x = x;
             iF.y = y;
         }
-        this.fbItems.set_minWidth(this.fbItems.set_maxWidth(Std.int(this.get_pixelScale() * 225.0)));
-        this.fbItems.set_minHeight(this.fbItems.set_maxHeight(Std.int(this.get_pixelScale() * 250.0)));
+        this.fbItems.minWidth = this.fbItems.maxWidth = Std.int(this.pixelScale * 225.0);
+        this.fbItems.minHeight = this.fbItems.maxHeight = Std.int(this.pixelScale * 250.0);
         this.fbItems.reflow();
         var fbItems2: FlowBox = this.fbItems;
         var customStageWidth2: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             customStageWidth2 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
-            customStageWidth2 = hxd.Window.getInstance().get_width();
+            customStageWidth2 = hxd.Window.getInstance().width;
         }
         var fbItemsBox: UIBox = this.fbItems.box;
         var wid: Int = fbItemsBox.wid;
-        var value: Float = fbItemsBox.padH * fbItemsBox.get_pixelScale();
+        var value: Float = fbItemsBox.padH * fbItemsBox.pixelScale;
         var x2: Int = Std.int(customStageWidth2 * 0.5 - (wid + Std.int(value) * 2));
         fbItems2.x = x2;
         var fbItems3: FlowBox = this.fbItems;
@@ -386,29 +386,29 @@ class CustomItemManager extends Process {
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             customStageHeight2 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
-            customStageHeight2 = hxd.Window.getInstance().get_height();
+            customStageHeight2 = hxd.Window.getInstance().height;
         }
         var fbItemsBox3: UIBox = this.fbItems.box;
-        var y2: Int = Std.int(customStageHeight2 - (fbItemsBox3.hei + Std.int(fbItemsBox3.padV * fbItemsBox3.get_pixelScale()) * 2)) >> 1;
+        var y2: Int = Std.int(customStageHeight2 - (fbItemsBox3.hei + Std.int(fbItemsBox3.padV * fbItemsBox3.pixelScale) * 2)) >> 1;
         fbItems3.y = y2;
         var fbItemsBox4: UIBox = this.fbItems.box;
-        var n: Int = fbItemsBox4.wid + Std.int(fbItemsBox4.padH * fbItemsBox4.get_pixelScale()) * 2;
-        var n2: Int = Std.int(this.get_pixelScale() * 20.0);
+        var n: Int = fbItemsBox4.wid + Std.int(fbItemsBox4.padH * fbItemsBox4.pixelScale) * 2;
+        var n2: Int = Std.int(this.pixelScale * 20.0);
         this.mask.width = n + n2;
         var fbItemsBox2: UIBox = this.fbItems.box;
-        var n3: Int = fbItemsBox2.hei + Std.int(fbItemsBox2.padV * fbItemsBox2.get_pixelScale()) * 2;
-        var n4: Int = Std.int(this.get_pixelScale() * 10.0);
+        var n3: Int = fbItemsBox2.hei + Std.int(fbItemsBox2.padV * fbItemsBox2.pixelScale) * 2;
+        var n4: Int = Std.int(this.pixelScale * 10.0);
         this.mask.height = n3 - n4;
         var mask2: h2d.Mask = this.mask;
         mask2.x = this.fbItems.x;
         var mask3: h2d.Mask = this.mask;
-        var y3: Float = this.fbItems.y + Std.int(this.get_pixelScale() * 5.0);
+        var y3: Float = this.fbItems.y + Std.int(this.pixelScale * 5.0);
         mask3.y = y3;
         var wrapperItem2: h2d.Object = this.wrapperItem;
-        var y4: Int = Std.int(this.get_pixelScale() * 5.0);
+        var y4: Int = Std.int(this.pixelScale * 5.0);
         wrapperItem2.y = y4;
         var wrapperItem3: h2d.Object = this.wrapperItem;
-        var x3: Int = Std.int(this.get_pixelScale() * 25.0);
+        var x3: Int = Std.int(this.pixelScale * 25.0);
         wrapperItem3.x = x3;
         var inter2: h2d.Interactive = this.inter;
         var maskWidth: Int = this.mask.width;
@@ -416,7 +416,7 @@ class CustomItemManager extends Process {
         var inter3: h2d.Interactive = this.inter;
         var maskHeight: Int = this.mask.height;
         inter3.height = maskHeight;
-        var scrollerHeight2: Float = this.mask.height - Std.int(this.get_pixelScale() * 20.0);
+        var scrollerHeight2: Float = this.mask.height - Std.int(this.pixelScale * 20.0);
         var bounds: h2d.col.Bounds = this.wrapperItem.getBounds(null, null);
         var diff: Float = bounds.yMax - bounds.yMin;
         var scrollerHeight: Float;
@@ -425,20 +425,20 @@ class CustomItemManager extends Process {
         } else {
             scrollerHeight = diff;
         }
-        this.boxScroller.onResize(Std.int(this.get_pixelScale() * 10.0), scrollerHeight);
+        this.boxScroller.onResize(Std.int(this.pixelScale * 10.0), scrollerHeight);
         var boxScroller2: UIBox = this.boxScroller;
-        var x4: Float = Std.int(this.get_pixelScale() * 5.0);
+        var x4: Float = Std.int(this.pixelScale * 5.0);
         var y5: Int = Std.int(this.mask.height - scrollerHeight) >> 1;
         boxScroller2.x = x4;
         boxScroller2.y = y5;
         var sliderScroller2: HSprite = this.sliderScroller;
-        var pixelScale2: Float = this.get_pixelScale();
+        var pixelScale2: Float = this.pixelScale;
         sliderScroller2.scaleX = pixelScale2;
         sliderScroller2.scaleY = pixelScale2;
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller3: UIBox = this.boxScroller;
-        var x5: Float = boxScrollerX + (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2 >> 1);
+        var x5: Float = boxScrollerX + (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.pixelScale) * 2 >> 1);
         sliderScroller3.x = x5;
         sliderScroller3.y = this.boxScroller.y;
         this.itemDesc.onResize();
@@ -449,15 +449,15 @@ class CustomItemManager extends Process {
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             customStageWidth3 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
-            customStageWidth3 = hxd.Window.getInstance().get_width();
+            customStageWidth3 = hxd.Window.getInstance().width;
         }
         var title2: Text = this.title;
-        var x6: Float = customStageWidth3 - Std.int(title2.get_textWidth() * title2.scaleX) >> 1;
+        var x6: Float = customStageWidth3 - Std.int(title2.textWidth * title2.scaleX) >> 1;
         var customStageHeight3: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             customStageHeight3 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
-            customStageHeight3 = hxd.Window.getInstance().get_height();
+            customStageHeight3 = hxd.Window.getInstance().height;
         }
         var value4: Float = customStageHeight3 * 0.025;
         var value5: Int = Std.int(value4);
@@ -465,14 +465,14 @@ class CustomItemManager extends Process {
         title3.y = value5;
         this.flowHelp.reflow();
         var flowHelp: h2d.Flow = this.flowHelp;
-        var x7: Float = Std.int(this.fbItems.x - this.flowHelp.get_outerWidth()) >> 1;
+        var x7: Float = Std.int(this.fbItems.x - this.flowHelp.outerWidth) >> 1;
         var customStageHeight4: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             customStageHeight4 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
-            customStageHeight4 = hxd.Window.getInstance().get_height();
+            customStageHeight4 = hxd.Window.getInstance().height;
         }
-        var value6: Float = customStageHeight4 - this.flowHelp.get_outerHeight();
+        var value6: Float = customStageHeight4 - this.flowHelp.outerHeight;
         var y6: Int = Std.int(value6) >> 1;
         flowHelp.x = x7;
         flowHelp.y = y6;

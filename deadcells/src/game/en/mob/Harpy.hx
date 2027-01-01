@@ -45,27 +45,27 @@ class Harpy extends en.Mob {
         var lib: SpriteLib = Assets.lib.get("atlas/Harpy.atlas");
         var dpForeground: Int = Const.DP_FOREGROUND;
         super.initSprite(lib, null, 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Harpy0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (!this.isOnGround()) {
             return this.isUnconscious();
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("land", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 10, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("walk", 1, null, () -> this.get_mvFly() != null && this.get_mvFly().speed > 0.1);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("idle", "stun", "idleToStun", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "walk", "idleToWalk", null, null, null);
-        this.spr.get_anim().registerTransition("walk", "idle", "walkToIdle", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "*", "stunToWalk", null, null, null);
-        this.spr.get_anim().registerTransition("hit", "fall", "hitToFall", null, null, null);
-        this.spr.get_anim().registerTransition("atkMelee", "walk", "meleeToWalk", null, null, null);
+        this.spr.anim.registerStateAnim("stun", 9, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("walk", 1, null, () -> this.mvFly != null && this.mvFly.speed > 0.1);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("idle", "stun", "idleToStun", null, null, null);
+        this.spr.anim.registerTransition("idle", "walk", "idleToWalk", null, null, null);
+        this.spr.anim.registerTransition("walk", "idle", "walkToIdle", null, null, null);
+        this.spr.anim.registerTransition("stun", "*", "stunToWalk", null, null, null);
+        this.spr.anim.registerTransition("hit", "fall", "hitToFall", null, null, null);
+        this.spr.anim.registerTransition("atkMelee", "walk", "meleeToWalk", null, null, null);
     }
 
     public function resetPhysicData(): Void {
@@ -90,10 +90,10 @@ class Harpy extends en.Mob {
             return false;
         };
         atk.dynOnChargeStart = () -> {
-            if (this.get_mvFly() != null && this.get_mvFly().speed > 0.1) {
-                this.spr.get_anim().play("walkToLoad", null, null);
+            if (this.mvFly != null && this.mvFly.speed > 0.1) {
+                this.spr.anim.play("walkToLoad", null, null);
             } else {
-                this.spr.get_anim().play("idletoDash", null, null);
+                this.spr.anim.play("idletoDash", null, null);
             }
             this.cancelVelocities();
             this.move.stop();
@@ -113,7 +113,7 @@ class Harpy extends en.Mob {
             }
         };
         atk.dynOnChargeComplete = () -> {
-            this.spr.get_anim().play("atkDash", null, null).loop(null);
+            this.spr.anim.play("atkDash", null, null).loop(null);
             this.charging = true;
             this.remainingDist = 24.0 * cast(inf.props.distance, Float);
             var aTarget: Entity = this.aTarget;
@@ -131,7 +131,7 @@ class Harpy extends en.Mob {
             this.dx *= 0.03;
             this.dy *= 0.03;
             atk2.playChargeSfx(null, null);
-            var play: AnimManager = this.spr.get_anim().play("walkToLoadMelee", null, null);
+            var play: AnimManager = this.spr.anim.play("walkToLoadMelee", null, null);
             play.play("loadMeleeLoop", 99999, true);
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = 0.5;
@@ -139,7 +139,7 @@ class Harpy extends en.Mob {
         };
         atk2.dynOnChargeComplete = () -> {
             var p: HParticle = this._level.fx.playEnmAnimTop("FxHarpy/fxAtkMelee", this.getFootX(), this.getFootY(), this.dir, cast 1, atk2.getCastSpeed(), null);
-            this.spr.get_anim().play("atkMelee", null, null);
+            this.spr.anim.play("atkMelee", null, null);
             atk2.playReleaseSfx(null, null);
         };
         atk2.dynOnTouchEntity = function(inf): Void {
@@ -520,7 +520,7 @@ class Harpy extends en.Mob {
         if (!this.charging) {
             return;
         }
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         this.charging = false;
         this.cd.setF("postCharge", 0.3 * this.cd.baseFps, false);
         this.dx *= 0.7;

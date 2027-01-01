@@ -120,7 +120,7 @@ class StiltVillage extends BiomeDisp {
         var _capturedThis: level.disp.StiltVillage = this;
         var w: light.Water = new light.Water(null);
         var t: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        t.wrap = h3d.mat.Data.Wrap.Repeat;
         w.shader.normal = t;
         var wShader: shader.SSReflection = w.shader;
         wShader.applyNoiseOnOriginalColor = true;
@@ -131,7 +131,7 @@ class StiltVillage extends BiomeDisp {
         g.x = 0.0;
         g.y = this.reflectY;
         g.scaleY = (this.frontY - this.reflectY) / tile.height;
-        g.set_tileWrap(true);
+        g.tileWrap = true;
         g.blendMode = h2d.BlendMode.None;
         (cast ((g : h2d.Drawable).addShader(w.shader)) : shader.SSReflection);
         this.level.scroller.hasReflectBg = false;
@@ -623,7 +623,7 @@ class StiltVillage extends BiomeDisp {
         }
         p2.hfill(tiles3, this.reflectY, null, null, 1.0, this.rng.random, null);
         var tfog: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-        tfog.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        tfog.wrap = h3d.mat.Data.Wrap.Repeat;
         var cloudShader: Foggy = new Foggy(tfog);
         cloudShader.speed = 0.033;
         cloudShader.contrib = 0.75;

@@ -86,7 +86,7 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
         }
         var neededHearts: Int = Std.int(i.getItemData().castCD / 3.0);
         var mgr: tool.hero.activeSkills.RichterActiveSkillsManager = this;
-        mgr.set_hearts(mgr.hearts - neededHearts);
+        mgr.hearts = mgr.hearts - neededHearts;
         this.hudSetHearts(this.hearts, tool.hero.activeSkills.RichterActiveSkillsManager.MAX_HEARTS, false);
     }
 

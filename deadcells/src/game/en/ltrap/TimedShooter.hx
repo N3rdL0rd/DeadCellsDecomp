@@ -76,7 +76,7 @@ class TimedShooter extends en.LevelTrap {
             var d: Float;
             var value: Float;
             this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_multishot, this.getFootX(), this.getCenterY(), 0.75, null, null);
-            this._level.fx.sonicShoot(this.get_shootX(), this.get_shootY(), this.ang, 4789228);
+            this._level.fx.sonicShoot(this.shootX, this.shootY, this.ang, 4789228);
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, (Const.value0("TimedShooterDmg") : Float), null);
             atk.addTag(19);
             var n: Int = Std.int(cast Const.value0("TimedShooterCount"));

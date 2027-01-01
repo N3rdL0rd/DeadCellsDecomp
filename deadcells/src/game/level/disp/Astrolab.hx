@@ -712,7 +712,7 @@ class Astrolab extends BiomeDisp {
             p.dsX = 10.0;
             p.dsFrict = 0.89;
             p.scaleXMul = 0.85;
-            p.set_lifeS(0.4);
+            p.lifeS = 0.4;
             p.a = 0.08;
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.0 * pT.width);
@@ -722,7 +722,7 @@ class Astrolab extends BiomeDisp {
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             var p2: HParticle = this.bgPool.alloc(this.bgParticles, assetsFxTile2._fxSmallStar[Std.random(assetsFxTile2._fxSmallStar.length)], px, py, false, null, null);
             p2.moveAng(pa, pspeed);
-            p2.set_lifeS(0.35);
+            p2.lifeS = 0.35;
             var p2T: h2d.Tile = p2.t;
             p2T.dx = -Std.int(0.5 * p2T.width);
             p2T.dy = -Std.int(0.5 * p2T.height);

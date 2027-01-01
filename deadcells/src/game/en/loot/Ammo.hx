@@ -451,9 +451,9 @@ class Ammo extends en.Loot {
         if (this.snappedEnt != null) {
             var snappedEnt5: Entity = this.snappedEnt;
             if (snappedEnt5.life > 0 && !snappedEnt5.destroyed && (Std.is(this.snappedEnt, en.mob.boss.BeholderTtcl) && (cast this.snappedEnt : en.mob.boss.BeholderTtcl)._isInGround || Std.is(this.snappedEnt, en.mob.SewerTtcl) && (cast this.snappedEnt : en.mob.SewerTtcl).isInGround)) {
-                this.spr.set_visible(false);
+                this.spr.visible = false;
             } else {
-                this.spr.set_visible(true);
+                this.spr.visible = true;
             }
         }
         var spr3: HSprite = this.spr;

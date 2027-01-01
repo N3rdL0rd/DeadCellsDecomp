@@ -80,7 +80,7 @@ class RunicZDoor extends en.inter.ZDoor {
         this._level.scroller.addChildAt(this.hsDoor, this.curLayer);
         var hSprite3: HSprite = Assets.common.h_get("smallDoorMetaGradient", 0, 1, 1);
         this.hsDarkDoor = hSprite3;
-        this.hsDarkDoor.set_visible(false);
+        this.hsDarkDoor.visible = false;
         this.hsDarkDoor.x = -1.0;
         this.hsDarkDoor.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.hsDarkDoor, "MainBackWalls");
@@ -96,13 +96,13 @@ class RunicZDoor extends en.inter.ZDoor {
         this.hsIndicator = hSprite5;
         this._level.scroller.addChildAt(this.hsIndicator, this.curLayer);
         this.hsIndicator.blendMode = h2d.BlendMode.Add;
-        this.hsIndicator.set_visible(!this.isSealed);
+        this.hsIndicator.visible = !this.isSealed;
         if (!this.isSealed) {
             var l: tool.EntityLight = super.createConfLight("RunicZDoor");
             l.offY = -28.0;
         }
         if (this.isOpen) {
-            this.hsDarkDoor.set_visible(true);
+            this.hsDarkDoor.visible = true;
             this.hsDoor.scaleX = 0.25 * (this.isArrival ? -1 : 1);
         }
     }
@@ -149,16 +149,16 @@ class RunicZDoor extends en.inter.ZDoor {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.hsFront != null) {
-            this.hsFront.set_visible(!this.isOutOfGame && this.visible);
+            this.hsFront.visible = !this.isOutOfGame && this.visible;
         }
         if (this.hsDoor != null) {
-            this.hsDoor.set_visible(!this.isOutOfGame && this.visible);
+            this.hsDoor.visible = !this.isOutOfGame && this.visible;
         }
         if (this.hsDarkDoor != null) {
-            this.hsDarkDoor.set_visible(this.isOpen && !this.isOutOfGame && this.visible);
+            this.hsDarkDoor.visible = this.isOpen && !this.isOutOfGame && this.visible;
         }
         if (this.hsIndicator != null) {
-            this.hsIndicator.set_visible(!this.isSealed && !this.isOutOfGame && this.visible);
+            this.hsIndicator.visible = !this.isSealed && !this.isOutOfGame && this.visible;
         }
     }
 
@@ -189,7 +189,7 @@ class RunicZDoor extends en.inter.ZDoor {
 
     public function open(): Void {
         this.isOpen = true;
-        this.hsDarkDoor.set_visible(true);
+        this.hsDarkDoor.visible = true;
 
         this.tw.createMs(this.hsDoor.scaleX, 0.08 * (this.isArrival ? -1 : 1), TType.TLinear, 100.0).end(function() {
 

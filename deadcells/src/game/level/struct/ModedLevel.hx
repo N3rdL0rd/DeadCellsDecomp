@@ -9,12 +9,12 @@ class ModedLevel extends level.LevelStruct {
 
     public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
-        var scriptManager: tool.mod.script.ScriptManager = tool.mod.script.ScriptManager.get_instance();
+        var scriptManager: tool.mod.script.ScriptManager = tool.mod.script.ScriptManager.instance;
         scriptManager.initLevelStruct(this);
     }
 
     public override function buildMainRooms(): RoomNode {
-        var scriptManager: tool.mod.script.ScriptManager = tool.mod.script.ScriptManager.get_instance();
+        var scriptManager: tool.mod.script.ScriptManager = tool.mod.script.ScriptManager.instance;
         var startNode: RoomNode;
         if (scriptManager.doesOverrideStructure()) {
             scriptManager.struct.callBuildMainRooms();
@@ -31,34 +31,34 @@ class ModedLevel extends level.LevelStruct {
     }
 
     public override function buildSecondaryRooms(): Void {
-        if (!tool.mod.script.ScriptManager.get_instance().struct.callBuildSecondaryRooms()) {
+        if (!tool.mod.script.ScriptManager.instance.struct.callBuildSecondaryRooms()) {
             super.buildSecondaryRooms();
         }
     }
 
     public override function buildTriggeredDoors(_combatRooms: Array<RoomNode>): Void {
-        if (!tool.mod.script.ScriptManager.get_instance().struct.callBuildTriggeredDoors(_combatRooms)) {
+        if (!tool.mod.script.ScriptManager.instance.struct.callBuildTriggeredDoors(_combatRooms)) {
             super.buildTriggeredDoors(_combatRooms);
         }
     }
 
     public override function buildTimedDoors(): Void {
-        if (!tool.mod.script.ScriptManager.get_instance().struct.callBuildTimedDoors()) {
+        if (!tool.mod.script.ScriptManager.instance.struct.callBuildTimedDoors()) {
             super.buildTimedDoors();
         }
     }
 
     public override function addTeleports(): Void {
-        if (!tool.mod.script.ScriptManager.get_instance().struct.callAddTeleports()) {
+        if (!tool.mod.script.ScriptManager.instance.struct.callAddTeleports()) {
             super.addTeleports();
         }
     }
 
     public override function finalize(): Void {
-        if (!tool.mod.script.ScriptManager.get_instance().struct.callFinalize()) {
+        if (!tool.mod.script.ScriptManager.instance.struct.callFinalize()) {
             super.finalize();
         }
-        var scriptManager: tool.mod.script.ScriptManager = tool.mod.script.ScriptManager.get_instance();
+        var scriptManager: tool.mod.script.ScriptManager = tool.mod.script.ScriptManager.instance;
         scriptManager.releaseLevelStruct();
     }
 }

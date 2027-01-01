@@ -23,10 +23,10 @@ class ExitToAdele extends GameCinematic {
         this.exit = exit;
         this.blackScreen = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, cast 1, null), null);
         var blackScreen2: h2d.Bitmap = this.blackScreen;
-        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         blackScreen2.scaleX = customStageWidth;
         var blackScreen3: h2d.Bitmap = this.blackScreen;
-        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         blackScreen3.scaleY = customStageHeight;
         this.blackScreen.alpha = 0.0;
         Main.ME.root.addChildAt(this.blackScreen, Const.ROOT_DP_CINE_BARS);
@@ -48,7 +48,7 @@ class ExitToAdele extends GameCinematic {
             end;
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_DeathChain_Loop, null, null, null).holdWhile(() -> sfxShakeLoop, true, 0.1, null);
             pr.Game.ME.curLevel.viewport.shakeS(8.0, 8.0, 4.0);
-            hero.spr.get_anim().play("idleHoulala", null, null).play("houlala", 99999, true);
+            hero.spr.anim.play("idleHoulala", null, null).play("houlala", 99999, true);
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
             500;
             chain.active = true;
@@ -62,7 +62,7 @@ class ExitToAdele extends GameCinematic {
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_DeathChain_Grab, null, null, null);
             end("heroCaught");
             hero.setDepth(Const.DP_FOREGROUND);
-            hero.spr.get_anim().play("Choke", null, null).loop(null);
+            hero.spr.anim.play("Choke", null, null).loop(null);
             1500;
             hero.collisionMode = CollisionMode.None;
             diveSkill.prepare();
@@ -97,7 +97,7 @@ class ExitToAdele extends GameCinematic {
     public function resetHeroBeforeTransition(): Void {
         this.hero.collisionMode = CollisionMode.Normal;
         this.hero.setDepth(Const.DP_ROOM_MAIN_HERO);
-        this.hero.spr.get_anim().stopWithStateAnims();
+        this.hero.spr.anim.stopWithStateAnims();
     }
 
     public function setGradient(): Void {
@@ -110,7 +110,7 @@ class ExitToAdele extends GameCinematic {
         if (libs.Process.CUSTOM_STAGE_WIDTH > 0) {
             customStageWidth = libs.Process.CUSTOM_STAGE_WIDTH;
         } else {
-            customStageWidth = hxd.Window.getInstance().get_width();
+            customStageWidth = hxd.Window.getInstance().width;
         }
         var gradient2: libs.heaps.slib.HSprite = this.gradient;
         var iPoint: h2d.col.IPoint;

@@ -120,7 +120,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             e.y = py;
             e.alpha = this.baseAlpha;
             var loop: AnimManager;
-            loop = e.get_anim().play("chainBank", null, null).loop(null);
+            loop = e.anim.play("chainBank", null, null).loop(null);
             if (!loop.destroyed && loop.stack.length > 0) {
                 loop.stack[loop.stack.length - 1].speed = 0.25;
             }
@@ -219,7 +219,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         }
         if (k == "changeChainFrame") {
             for (c in this.chains) {
-                c.get_anim().setFrame(Std.random(5));
+                c.anim.setFrame(Std.random(5));
                 this.cd.setS("changeChainFrame", 0.4, false);
             }
         }
@@ -263,7 +263,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         for (chainSprite in this.chains) {
-            chainSprite.set_visible(!this.isOutOfGame && this.visible);
+            chainSprite.visible = !this.isOutOfGame && this.visible;
         }
     }
 

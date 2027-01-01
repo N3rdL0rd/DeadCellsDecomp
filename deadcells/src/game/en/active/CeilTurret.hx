@@ -164,7 +164,7 @@ class CeilTurret extends en.active.Turret {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         for (l in this.links) {
-            l.set_visible(!this.isOutOfGame && this.visible);
+            l.visible = !this.isOutOfGame && this.visible;
         }
     }
 
@@ -261,7 +261,7 @@ class CeilTurret extends en.active.Turret {
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData2.props.effectCD, Float));
         atk.breachBonus = -1.0;
-        var b: en.Bullet = en.Bullet.shoot(this, atk, (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX())));
+        var b: en.Bullet = en.Bullet.shoot(this, atk, (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.shootY, e.getFootX() - this.shootX)));
         var bSpr: HSprite = b.spr;
         var rtVisualLibrary:SpriteLib = null;
         var rtVisualFrame:Int = 0;
@@ -309,7 +309,7 @@ class CeilTurret extends en.active.Turret {
         b.maxDist = this.rangeCase * 1.3 * 24.0;
         b.tail = en.BulletTail.Line(4370515, 0.5, null);
         b.beforeHit = (e, atk) -> atk.setTag(2, e.affects[90].length > 0);
-        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.get_shootY(), e.getFootX() - this.get_shootX())), b.getTailColor());
+        this._level.fx.shoot(this.shootX, this.shootY, (e == null ? 0.0 : Math.atan2(e.getCenterY() - this.shootY, e.getFootX() - this.shootX)), b.getTailColor());
         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_ceillingturret_shot, super.get_headX(), super.get_headY(), 0.5, null, null);
     }
 

@@ -76,12 +76,12 @@ class NewsPanel extends Process {
             }
             super.createRoot(null);
             this.flow = new h2d.Flow(this.root);
-            this.flow.set_isVertical(true);
-            this.flow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+            this.flow.isVertical = true;
+            this.flow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
             this.root.addChildAt(this.flow, 1);
             var string2: String = Std.string(NewsPanel.data.title);
             this.title = Assets.makeText(string2, 16777215, true, this.flow);
-            this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
+            this.title.textAlign = h2d.Text.Align.MultilineCenter;
             if (NewsPanel.data.image != null) {
                 var tile: h2d.Tile = (new hxd.res.Image(new hxd.fs.BytesFileSystem.BytesFileEntry("", haxe.crypto.Base64.decode(NewsPanel.data.image)))).toTile();
                 this.bmp = new h2d.Bitmap(tile, this.flow);
@@ -103,9 +103,9 @@ class NewsPanel extends Process {
         this.controller = Boot.ME.controller.createAccess("newsPanel", false);
         this.focused = true;
         this.timeFocused = 0.0;
-        this.title.set_textColor(16777215);
+        this.title.textColor = 16777215;
         if (this.text != null) {
-            this.text.set_textColor(14540253);
+            this.text.textColor = 14540253;
         }
         if (this.bmp != null) {
             var bmp: h2d.Bitmap = this.bmp;
@@ -124,10 +124,10 @@ class NewsPanel extends Process {
         }
         this.controller = null;
         if (this.title != null) {
-            this.title.set_textColor(14540253);
+            this.title.textColor = 14540253;
         }
         if (this.text != null) {
-            this.text.set_textColor(13421772);
+            this.text.textColor = 13421772;
         }
         if (this.bmp != null) {
             this.bmp.adjustColor(null);
@@ -145,24 +145,24 @@ class NewsPanel extends Process {
         if (this.root == null || this.flow == null) {
             return;
         }
-        this.flow.set_minWidth(Std.int(this.get_pixelScale() * 160.0));
-        this.flow.set_borderWidth(Std.int(this.get_pixelScale() * 4.0));
-        this.flow.set_borderHeight(Std.int(this.get_pixelScale() * 4.0));
-        this.flow.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
+        this.flow.minWidth = Std.int(this.pixelScale * 160.0);
+        this.flow.borderWidth = Std.int(this.pixelScale * 4.0);
+        this.flow.borderHeight = Std.int(this.pixelScale * 4.0);
+        this.flow.verticalSpacing = Std.int(this.pixelScale * 2.0);
         if (this.bmp != null) {
             var s: Float = Math.min(160.0 / this.bmp.tile.width, 90.0 / this.bmp.tile.height);
             var bmp: h2d.Bitmap = this.bmp;
-            var scaleX: Float = s * this.get_pixelScale();
+            var scaleX: Float = s * this.pixelScale;
             bmp.scaleX = scaleX;
             bmp.scaleY = scaleX;
         }
         if (this.title != null) {
             this.title.onResize();
-            this.title.set_maxWidth((Std.int(160.0 * this.get_pixelScale() / this.title.scaleX) : Float));
+            this.title.maxWidth = (Std.int(160.0 * this.pixelScale / this.title.scaleX) : Float);
         }
         if (this.text != null) {
             this.text.onResize();
-            this.text.set_maxWidth((Std.int(160.0 * this.get_pixelScale() / this.text.scaleX) : Float));
+            this.text.maxWidth = (Std.int(160.0 * this.pixelScale / this.text.scaleX) : Float);
         }
         this.flow.reflow();
         if (this.bg != null) {
@@ -171,10 +171,10 @@ class NewsPanel extends Process {
                 bg2.parent.removeChild(bg2);
             }
         }
-        this.bg = UIBox.drawBoxMain(this.flow.get_outerWidth(), this.flow.get_outerHeight(), null, null, null, true);
+        this.bg = UIBox.drawBoxMain(this.flow.outerWidth, this.flow.outerHeight, null, null, null, true);
         this.root.addChildAt(this.bg, 0);
-        var outerWidth: Int = this.flow.get_outerWidth();
-        var n: Int = Std.int(this.get_pixelScale() * 35.0);
+        var outerWidth: Int = this.flow.outerWidth;
+        var n: Int = Std.int(this.pixelScale * 35.0);
         this.inter = new h2d.Interactive(outerWidth, n, this.bg, null);
         this.inter.onMove = (_arg) -> this.onMove();
         this.inter.onClick = function(e: hxd.Event) {
@@ -190,13 +190,13 @@ class NewsPanel extends Process {
         }
     };
         var root2: h2d.Layers = this.root;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var outerWidth2: Int = this.flow.get_outerWidth();
-        var value: Float = this.get_pixelScale() * 6.0;
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var outerWidth2: Int = this.flow.outerWidth;
+        var value: Float = this.pixelScale * 6.0;
         var x: Float = customStageWidth - outerWidth2 - value;
         root2.x = x;
         var root3: h2d.Layers = this.root;
-        var y: Float = this.get_pixelScale() * 10.0;
+        var y: Float = this.pixelScale * 10.0;
         root3.y = y;
     }
 
@@ -212,20 +212,20 @@ class NewsPanel extends Process {
             var rtAction:Int = 14;
             if (!controller.manualLock && !controller.parent.isLocked && (controller.parent.exclusiveId == null || controller.parent.exclusiveId == controller.id) && !(Sys.time() < controller.parent.suspendTimer)) {
                 parent = controller.parent;
-                if (!parent.padIsPressed(parent.get_bindings().padA[rtAction]) && !parent.padIsPressed(parent.get_bindings().padB[rtAction]) && !parent.padIsPressed(parent.get_bindings().padC[rtAction])) {
-                    var primary: Int = parent.get_bindings().primary[rtAction];
+                if (!parent.padIsPressed(parent.bindings.padA[rtAction]) && !parent.padIsPressed(parent.bindings.padB[rtAction]) && !parent.padIsPressed(parent.bindings.padC[rtAction])) {
+                    var primary: Int = parent.bindings.primary[rtAction];
                     var isPressed: Bool;
                     isPressed = parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isPressed(primary);
                     var isPressed2: Bool;
                     if (!isPressed) {
-                        var secondary: Int = parent.get_bindings().secondary[rtAction];
+                        var secondary: Int = parent.bindings.secondary[rtAction];
                         isPressed2 = parent.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                     } else {
                         isPressed2 = true;
                     }
                     if (!isPressed2) {
-                        var third: Int = parent.get_bindings().third[rtAction];
+                        var third: Int = parent.bindings.third[rtAction];
                         var isPressed3: Bool = parent.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third);
                         flag = isPressed3;
                     } else {
@@ -261,7 +261,7 @@ class NewsPanel extends Process {
         var value5:Float = (16776960 >>> 8 & 255) / 255;
         var value6:Float = (16776960 & 255) / 255;
         var min2:Float = Math.min(1.0, Math.max(0.0, ratio));
-        title.set_textColor(Std.int((value + (value4 - value) * min2) * 255.0) << 16 | Std.int((value2 + (value5 - value2) * min2) * 255.0) << 8 | Std.int((value3 + (value6 - value3) * min2) * 255.0));
+        title.textColor = Std.int((value + (value4 - value) * min2) * 255.0) << 16 | Std.int((value2 + (value5 - value2) * min2) * 255.0) << 8 | Std.int((value3 + (value6 - value3) * min2) * 255.0);
         if (this.text != null) {
             var text:Text = this.text;
             var value7:Float = (15658734 >>> 16 & 255) / 255;
@@ -271,7 +271,7 @@ class NewsPanel extends Process {
             var value11:Float = (14540253 >>> 8 & 255) / 255;
             var value12:Float = (14540253 & 255) / 255;
             var min3:Float = Math.min(1.0, Math.max(0.0, ratio));
-            text.set_textColor(Std.int((value7 + (value10 - value7) * min3) * 255.0) << 16 | Std.int((value8 + (value11 - value8) * min3) * 255.0) << 8 | Std.int((value9 + (value12 - value9) * min3) * 255.0));
+            text.textColor = Std.int((value7 + (value10 - value7) * min3) * 255.0) << 16 | Std.int((value8 + (value11 - value8) * min3) * 255.0) << 8 | Std.int((value9 + (value12 - value9) * min3) * 255.0);
         }
         if (this.bmp != null) {
             var value13:Float = (16755054 >>> 16 & 255) / 255;

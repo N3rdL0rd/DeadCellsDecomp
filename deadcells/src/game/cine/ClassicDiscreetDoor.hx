@@ -13,7 +13,7 @@ class ClassicDiscreetDoor extends GameCinematic {
         this.cm.create({
             this.heroWalkUntilEntity(hero, door, 19.200000000000003, 2.0, null);
             end;
-            hero.spr.get_anim().play("knocking", null, null).loop(null);
+            hero.spr.anim.play("knocking", null, null).loop(null);
             600 >> pr.Game.ME.curLevel.lAudio.playEvent(sfx, 0.8, null, null);
             600 >> pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.5, 0.25);
             600 >> pr.Game.ME.curLevel.fx.knockDoor(hero.getFootX() + hero.dir * 20, hero.getFootY() - 60.0, -hero.dir);
@@ -24,14 +24,14 @@ class ClassicDiscreetDoor extends GameCinematic {
             1200 >> pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.6, 0.5);
             1200 >> pr.Game.ME.curLevel.fx.knockDoor(hero.getFootX() + hero.dir * 20, hero.getFootY() - 60.0, -hero.dir);
             1300;
-            hero.spr.get_anim().stopWithStateAnims();
+            hero.spr.anim.stopWithStateAnims();
             500;
-            hero.spr.get_anim().play("what", null, null);
+            hero.spr.anim.play("what", null, null);
             if (onWonder != null) {
                 onWonder();
             }
             1000;
-            hero.spr.get_anim().stopWithStateAnims();
+            hero.spr.anim.stopWithStateAnims();
             this.destroyed = true;
         });
     }

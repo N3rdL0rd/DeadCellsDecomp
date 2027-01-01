@@ -148,6 +148,7 @@ class Game extends Process implements hxbit.Serializable {
         return this.bossRush != null;
     }
 
+    public var isInSubMode(get, never): Bool;
     public function get_isInSubMode(): Bool {
         if (!this.isScoring() && !this.isTraining()) {
             return this.isBossRush();
@@ -197,7 +198,7 @@ class Game extends Process implements hxbit.Serializable {
 
     public function gameGenData(): Void {
         var flag: Bool;
-        if (!this.get_isInSubMode()) {
+        if (!this.isInSubMode) {
             var data: tool.GameData = this.data;
             var gameFlag: Null<Int> = (data.gameFlags.exists("shopMimicSpawned") ? data.gameFlags.get("shopMimicSpawned") : 0);
             flag = gameFlag == 0;
@@ -292,7 +293,7 @@ class Game extends Process implements hxbit.Serializable {
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_MAIN);
         this.ctrap = new h2d.Interactive(1.0, 1.0, null, null);
         this.root.addChildAt(this.ctrap, Const.ROOT_DP_MAX);
-        this.ctrap.set_cursor(null);
+        this.ctrap.cursor = null;
         this.ctrap.propagateEvents = true;
         var e: HSprite;
         this.ctrap.onMove = function(e: hxd.Event) {
@@ -397,7 +398,7 @@ class Game extends Process implements hxbit.Serializable {
             var rotation: Float = Math.random() * 6.28;
             e.rotation = rotation;
             e.alpha = 0.6;
-            e.set_visible(false);
+            e.visible = false;
             this.darkness[i] = e;
         }
         this.infection = new pr.Infection(this);
@@ -951,7 +952,7 @@ class Game extends Process implements hxbit.Serializable {
 
     public function canSpawnEvents(): Bool {
         if (this.user.userStats.runs >= Std.int(cast Const.value0("EventsMinRunCount"))) {
-            return !this.get_isInSubMode();
+            return !this.isInSubMode;
         }
         return false;
     }
@@ -984,7 +985,7 @@ class Game extends Process implements hxbit.Serializable {
         var levelRow: Dynamic;
         var levelInfos: Data.Level = Data.level.byId.get(id);
         var isInRichterMode: Bool = Std.is(this.hero, en.hero.Richter) || id == "RichterCastle";
-        if (!this.get_isInSubMode()) {
+        if (!this.isInSubMode) {
             if (id == "PrisonStart") {
                 this.serverStats = { runNum:this.user.userStats.runs,isCustom:this.data.cgData!=null,hasMods:this.user.activeMods!=null&&this.user.activeMods.length>0,bossRune:this.user.br_numActivated(),endKind:null,meta:(cast this.user.itemMeta.getAllMetaUnlocked()),forge:[for(i in 1...this.user.itemMeta.f_getMaxUpgradeLevel()+1)this.user.itemMeta.f_getRawInvestedRatio(i)],history:[]};
             }
@@ -1072,7 +1073,7 @@ class Game extends Process implements hxbit.Serializable {
         Assets.lib.resetUsed();
         if (!isInRichterMode) {
             this.data.sync(this, id);
-            if (!this.get_isInSubMode()) {
+            if (!this.isInSubMode) {
                 tool.Save.syncGameData(this.user, this.data, this);
             }
         }
@@ -1106,7 +1107,7 @@ class Game extends Process implements hxbit.Serializable {
             var r: hxd.res.Resource = levelRow;
             var r2=Std.downcast(r,hxd.res.Resource);
             if(r2==null)continue;
-            if(r2.entry.get_path().substr(0,5)=="music" && Assets.PRELOAD_SUB_MUSICS.indexOf(r2.entry.get_path(),null)<0)cache.remove(r2.entry.get_path());
+            if(r2.entry.path.substr(0,5)=="music" && Assets.PRELOAD_SUB_MUSICS.indexOf(r2.entry.path,null)<0)cache.remove(r2.entry.path);
         }
         this.user.story.onLoadMainLevel(this, id);
         tool.atk.AttackData.initPool(200);
@@ -1118,7 +1119,7 @@ class Game extends Process implements hxbit.Serializable {
                 if (this.curLevel != null && this.curLevel.map.id == "Distillery" && this.hero.cd.has("NoLauncherAchievement")) {
                     Achievements.setAchievement(EAchievement.FEAT_FINISHLEVEL_NOLAUNCHER);
                 }
-                if (!this.get_isInSubMode() && this.curLevel != null && this.curLevel.map.id != "PrisonStart") {
+                if (!this.isInSubMode && this.curLevel != null && this.curLevel.map.id != "PrisonStart") {
                     var data: tool.GameData = this.data;
                     var gameFlag: Null<Int>;
                     if (data.gameFlags.exists("FlawlessBiome")) {
@@ -1134,7 +1135,7 @@ class Game extends Process implements hxbit.Serializable {
                     this.delayer.addS(null, () -> self.log.head("MushroomBoi"), 2.0);
                 }}else{            this.data.killCount = 0;
                 this.data.maxKillCount = 0;
-                if (!this.get_isInSubMode() && id != "PrisonStart") {
+                if (!this.isInSubMode && id != "PrisonStart") {
                     this.data.gameFlags.set("FlawlessBiome", 1);
                 }
                 var me: HUD = HUD.ME;
@@ -1168,8 +1169,8 @@ class Game extends Process implements hxbit.Serializable {
         this.subLevels = ([] : Array<pr.Level>);
         this.curLevel = null;
         var lInfos: Data.Level = null;
-        tool.mod.script.ScriptManager.get_instance().loadLevel(id);
-        lInfos = tool.mod.script.ScriptManager.get_instance().getCustomLevelInfo(levelInfos);
+        tool.mod.script.ScriptManager.instance.loadLevel(id);
+        lInfos = tool.mod.script.ScriptManager.instance.getCustomLevelInfo(levelInfos);
         var gameplayMods3: Array<GameplayMod>;
         if (this.data.cgData != null && !isInRichterMode) {
             gameplayMods3 = this.data.cgData.getGameplayMods();
@@ -1208,7 +1209,7 @@ class Game extends Process implements hxbit.Serializable {
         var hasExplorationBonusIncentive: Bool = false;
         var isCursedLevel: Bool = false;
         this.cursedChestsBonusChance = 0.0;
-        if (!this.get_isInSubMode()) {
+        if (!this.isInSubMode) {
             if (id == this.data.currentIncentivizedLevel) {
                 hasExplorationBonusIncentive = true;
             }
@@ -1231,7 +1232,7 @@ class Game extends Process implements hxbit.Serializable {
         }
         if(tool.utils.GameUtils.haveVisitedBiome("Bank")||Main.ME.options.assistMode.lockMimicSpawn){        this.shopMimicBiomeDepth = null;
             this.spawnMimicInNextLevel = false;
-            this.data.gameFlags.set("shopMimicSpawned", 1);}else         if (this.shopMimicBiomeDepth != null && lInfos.worldDepth >= cast(this.shopMimicBiomeDepth, Int) && !this.get_isInSubMode() && this.user.userStats.hasSeenMob("ShopMimic") && this.user.br_getDifficulty() > 0) {
+            this.data.gameFlags.set("shopMimicSpawned", 1);}else         if (this.shopMimicBiomeDepth != null && lInfos.worldDepth >= cast(this.shopMimicBiomeDepth, Int) && !this.isInSubMode && this.user.userStats.hasSeenMob("ShopMimic") && this.user.br_getDifficulty() > 0) {
             this.shopMimicBiomeDepth = null;
             this.spawnMimicInNextLevel = true;
             this.data.gameFlags.set("shopMimicSpawned", 1);
@@ -1551,8 +1552,8 @@ class Game extends Process implements hxbit.Serializable {
                             if (otherIi != null) {
                                 self.hero.dropAndUpdateItem(otherIi);
                             }
-                            self.hero.inventory.add(newIi.get_pairedItem());
-                            newIi.get_pairedItem().posID = otherPosId;
+                            self.hero.inventory.add(newIi.pairedItem);
+                            newIi.pairedItem.posID = otherPosId;
                         }
                     }
                     return newIi;}else return null;
@@ -1618,8 +1619,8 @@ class Game extends Process implements hxbit.Serializable {
                     var leftItem: tool.InventItem = lg2.customStartEquipment(this.data.cgData.forcedLeftWeapon.id, this.data.cgData.forcedLeftWeapon.forgeLevel, null);
                     refreshWeapon(0, this.hero.inventory.getEquippedWeaponOn(0), leftItem);
                     itemData2 = (cast leftItem.getItemData());
-                    if ((itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield) && (leftItem.hasTag("DualWeaponBase") || leftItem.hasTag("DualWeaponOffhand")) && leftItem.get_pairedItem() != null) {
-                        refreshWeapon(1, this.hero.inventory.getEquippedWeaponOn(1), leftItem.get_pairedItem());
+                    if ((itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield) && (leftItem.hasTag("DualWeaponBase") || leftItem.hasTag("DualWeaponOffhand")) && leftItem.pairedItem != null) {
+                        refreshWeapon(1, this.hero.inventory.getEquippedWeaponOn(1), leftItem.pairedItem);
                         dualWeaponChosen = true;
                     }
                 }
@@ -1998,7 +1999,7 @@ class Game extends Process implements hxbit.Serializable {
         }
         this.curLevel = lvl;
         this.curLevel.resume();
-        if (!this.hero.destroyed && (this.hero.awake || this.curLevel.map.id != "PrisonStart" || this.get_isInSubMode())) {
+        if (!this.hero.destroyed && (this.hero.awake || this.curLevel.map.id != "PrisonStart" || this.isInSubMode)) {
             var heroX: Int = this.curLevel.lastHeroCX;
             var heroY: Int = this.curLevel.lastHeroCY;
             if (linkId != null) {
@@ -2030,7 +2031,7 @@ class Game extends Process implements hxbit.Serializable {
         this.resetPetSavedState(petStatesSaved);
         this.hero.updatePokemonableIcons();
         Process.resizeAll();
-        if (shouldSave && Main.ME.options.debug == null && !this.get_isInSubMode()) {
+        if (shouldSave && Main.ME.options.debug == null && !this.isInSubMode) {
             Main.ME.writeSave();
         }
         if (linkId != null && outAnim) {
@@ -2050,7 +2051,7 @@ class Game extends Process implements hxbit.Serializable {
             this.hero.wakeup(lvl, cx, cy);
         } else {
             this.hero.set_level(lvl);
-            this.hero.set_team(lvl.teamHero);
+            this.hero.team = lvl.teamHero;
             this.hero.initGfx();
             this.hero.setPosCase(cx, cy, null, null);
             this.hero.lastStablePt = new tool.CPoint(cx, cy);
@@ -2067,7 +2068,7 @@ class Game extends Process implements hxbit.Serializable {
             this.hero.entitiesLinked = ([] : Array<Entity>);
         }
         this.hero.minimapTracking();
-        this.hero.set_sprAlpha(1.0);
+        this.hero.sprAlpha = 1.0;
         this.hero.refillAllAmmo();
         this.hero.onLevelChanged(oldLevel);
         if (from != null) {
@@ -2271,18 +2272,18 @@ class Game extends Process implements hxbit.Serializable {
     public override function onResize(): Void {
         super.onResize();
         var ctrap:h2d.Interactive = this.ctrap;
-        var w:Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var w:Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
         ctrap.scaleX = w;
         ctrap = this.ctrap;
-        var h:Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var h:Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         ctrap.scaleY = h;
         for (e in this.outlines) {
-            var ew:Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var eh:Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var ew:Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+            var eh:Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
             e.x = ew * 0.5;
             e.y = eh * 0.5;
             var sx:Float = e.scaleX;
-            var sw:Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var sw:Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
             var offset:h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
                 var fd:FrameData = e.frameData;
@@ -2324,7 +2325,7 @@ class Game extends Process implements hxbit.Serializable {
             e.rawTile.dy = offset.y;
             e.scaleX = (sx > 0.0 ? 1 : (sx < 0.0 ? -1 : 0)) * sw / e.rawTile.width;
             var sy:Float = e.scaleY;
-            var sh:Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var sh:Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
                 var fd2:FrameData = e.frameData;
                 e.rawTile.setPosition(fd2.x, fd2.y);
@@ -2743,7 +2744,7 @@ class Game extends Process implements hxbit.Serializable {
             var diff: Float = ta - e.alpha;
             e.alpha = eAlpha + diff * 0.15;
             var eScaleX: Float = e.scaleX;
-            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
             var iPoint: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
                 var eFrameData: FrameData = e.frameData;
@@ -2785,7 +2786,7 @@ class Game extends Process implements hxbit.Serializable {
             e.rawTile.dy = iPoint.y;
             var sx: Float = (eScaleX > 0.0 ? 1 : (eScaleX < 0.0 ? -1 : 0)) * customStageWidth / e.rawTile.width;
             var eScaleY: Float = e.scaleY;
-            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
             var iPoint2: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
                 var eFrameData2: FrameData = e.frameData;
@@ -2850,17 +2851,17 @@ class Game extends Process implements hxbit.Serializable {
         if (flag) {
             var i = 0;
             var hero2: en.Hero = this.hero;
-            var darknessCounterRatio: Float = hero2.darknessCounter / hero2.get_darknessCounterMax();
+            var darknessCounterRatio: Float = hero2.darknessCounter / hero2.darknessCounterMax;
             var r: Float = (darknessCounterRatio < 0.0 ? 0.0 : (darknessCounterRatio > 1.0 ? 1.0 : darknessCounterRatio));
             for (e in this.darkness) {
-                e.set_visible(true);
-                var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                e.visible = true;
+                var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
                 e.x = customStageWidth2 * 0.5;
-                var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+                var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
                 e.y = customStageHeight2 * 0.5;
-                var customStageWidth3: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                var customStageWidth3: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
                 var customStageWidth4: Float = customStageWidth3;
-                var customStageHeight3: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+                var customStageHeight3: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
                 var customStageHeight4: Float = customStageHeight3;
                 var s: Float = 1.3 * (customStageHeight4 < customStageWidth4 ? customStageWidth4 : customStageHeight4) / e.tile.width + (1.0 - r) * 0.5;
                 var scaleX2: Float = s * (1.03 + 0.03 * Math.cos(this.ftime * 0.021));
@@ -2874,7 +2875,7 @@ class Game extends Process implements hxbit.Serializable {
             }
         } else {
             for (e in this.darkness) {
-                e.set_visible(false);
+                e.visible = false;
             }
         }
         if (this.hero != null && this.hero.spr != null) {

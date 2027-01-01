@@ -49,7 +49,7 @@ class SpeakingFlyingSword extends Entity {
         var dpRoomMainBack: Int = Const.DP_ROOM_MAIN_BACK;
         super.initSprite(lib, "idle", 0.5, 0.5, dpRoomMainBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.FlyingSword0_n));
         super.setGlowColor(cast(Data.item.byId.get("FlyingSword").props.color, Int), Data.item.byId.get("FlyingSword").props.color2, null, null);
-        this.spr.get_anim().play("idle", null, null).loop(null);
+        this.spr.anim.play("idle", null, null).loop(null);
         this.visible = false;
     }
 
@@ -67,7 +67,7 @@ class SpeakingFlyingSword extends Entity {
         var _tween: Tween = this.tw.createMs(this.cachedPositionX, targetX, TType.TLinear, 500.0);
         this.tw.createMs(this.cachedPositionY, targetY, TType.TLinear, 500.0);
         _tween.onEnd = function(): Void { this.moveState = false; };
-        var play: AnimManager = this.spr.get_anim().play("atkC", null, null);
+        var play: AnimManager = this.spr.anim.play("atkC", null, null);
         play.setSpeed(0.8);
         play.chain("idle");
         play.loop(null);

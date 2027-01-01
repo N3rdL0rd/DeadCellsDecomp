@@ -23,7 +23,7 @@ class CombinedTickScythe extends tool.Weapon {
         var rightS: tool.Weapon = ((this.combo : Int) % 2 != 0 ? this.rightS : this.leftS);
         this.lastWeap = rightS;
         var n: Int = (this.combo : Int) % 3;
-        this.lastWeap.set_cycle((n < 0 ? 0 : (n > 1 ? 1 : n)));
+        this.lastWeap.cycle = (n < 0 ? 0 : (n > 1 ? 1 : n));
         if (this.owner.weaponsManager.canUseWeapon(this.lastWeap, this.owner, this.item.posID, (null : Null<Int>)) && this.lastWeap.tryToUse()) {
             var speed: Float = this.owner.weaponsManager.getWeaponAttackSpeed(this.lastWeap);
             this.owner.weaponsManager.onWeaponUse(this.lastWeap, this.item.posID);
@@ -39,7 +39,7 @@ class CombinedTickScythe extends tool.Weapon {
 
     public override function setWeaponGlow(): Void {
         var colorsData = this.owner.getGlowColorsData();
-        colorsData.push({ key: tool.Weapon.WEAPON_GLOW_KEY, inner: (this.lastWeap.get_curSkillInf().glowColor == null ? 16777215 : cast(this.lastWeap.get_curSkillInf().glowColor, Int)) });
+        colorsData.push({ key: tool.Weapon.WEAPON_GLOW_KEY, inner: (this.lastWeap.curSkillInf.glowColor == null ? 16777215 : cast(this.lastWeap.curSkillInf.glowColor, Int)) });
         this.owner.setGlowDatas(colorsData, null);
     }
 
@@ -88,16 +88,17 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
         this.owner.heroSignals.damagedSignal.remove(this.onOwnerDamaged);
     }
 
+    public var otherAreas(get, never): Array<tool.Area>;
     public function get_otherAreas(): Array<tool.Area> {
         return ([] : Array<tool.Area>);
     }
 
     public function canHitBis(e: Entity): Bool {
         var areaHits: Bool = false;
-        if (this.get_otherAreas() == null) {
+        if (this.otherAreas == null) {
             return false;
         }
-        for (areaBis in this.get_otherAreas()) {
+        for (areaBis in this.otherAreas) {
             if (!areaHits) {
                 if (e.life > 0 && !e.destroyed) {
                     if (e.useRectHitbox) {
@@ -349,15 +350,15 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner.dx + owner.bdx + (value < 0.0 ? -value : value)) * 5.0;
             var absDiff: Float;
-            if (owner.get_pf() == null) {
+            if (owner.pf == null) {
                 absDiff = 0.0;
             } else {
                 var ownerCellX: Float = owner.cx + owner.xr;
                 var left: Int;
                 if (n == -1) {
-                    left = owner.get_pf().left;
+                    left = owner.pf.left;
                 } else {
-                    var pf: Platform = owner.get_pf();
+                    var pf: Platform = owner.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = ownerCellX - left;
@@ -368,7 +369,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             }
         }
         if (ui.Console.ME.flags.exists("area")) {
-            for (areaBis in this.get_otherAreas()) {
+            for (areaBis in this.otherAreas) {
                 this.owner._level.fx.debugArea(areaBis, null);
             }
         }
@@ -533,15 +534,15 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                             var n2: Int = (value2 > 0.0 ? 1 : -1);
                             var value3: Float = 0.5 + (e.dx + e.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
                             var absDiff: Float;
-                            if (e.get_pf() == null) {
+                            if (e.pf == null) {
                                 absDiff = 0.0;
                             } else {
                                 var eCellX: Float = e.cx + e.xr;
                                 var left: Int;
                                 if (n2 == -1) {
-                                    left = e.get_pf().left;
+                                    left = e.pf.left;
                                 } else {
-                                    var pf: Platform = e.get_pf();
+                                    var pf: Platform = e.pf;
                                     left = pf.left + pf.wid - 1 + 1;
                                 }
                                 var diff: Float = eCellX - left;
@@ -632,15 +633,15 @@ class TickScytheRight extends tool.weap.dual.TickScythe {
                     var n3: Int = (value > 0.0 ? 1 : -1);
                     var value2: Float = 0.5 + (e.dx + e.bdx + (value < 0.0 ? -value : value)) * 5.0;
                     var absDiff: Float;
-                    if (e.get_pf() == null) {
+                    if (e.pf == null) {
                         absDiff = 0.0;
                     } else {
                         var eCellX: Float = e.cx + e.xr;
                         var left: Int;
                         if (n3 == -1) {
-                            left = e.get_pf().left;
+                            left = e.pf.left;
                         } else {
-                            var pf: Platform = e.get_pf();
+                            var pf: Platform = e.pf;
                             left = pf.left + pf.wid - 1 + 1;
                         }
                         var diff: Float = eCellX - left;

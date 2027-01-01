@@ -136,8 +136,8 @@ class ShopMimicManager extends Entity {
 
     public function setItemReward(item: tool.InventItem, count: Int = 1): Void {
         item.setItemLevel(item.getRawItemLevel() + 2);
-        if (item.get_pairedItem() != null) {
-            item.get_pairedItem().setItemLevel(item.get_pairedItem().getRawItemLevel() + 2);
+        if (item.pairedItem != null) {
+            item.pairedItem.setItemLevel(item.pairedItem.getRawItemLevel() + 2);
         }
         this.getBonusAttackType(item);
         var i: Int = 0;

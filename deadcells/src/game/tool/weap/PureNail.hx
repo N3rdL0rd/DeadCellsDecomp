@@ -1294,7 +1294,7 @@ class PureNail extends tool.Weapon {
                 animId = cinf.animId;
         }
         if (animId != null) {
-            var a: AnimManager = this.owner.spr.get_anim().play(animId, null, null).stopOnLastFrame();
+            var a: AnimManager = this.owner.spr.anim.play(animId, null, null).stopOnLastFrame();
             var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
                 var cinfAnimSpd: Float = cast(cinf.animSpd, Float);
@@ -1362,13 +1362,13 @@ class PureNail extends tool.Weapon {
             result = 0.0;
         } else {
             var parent3: tool.Controller = ownerController.parent;
-            var primary: Int = parent3.get_bindings().primary[rtAxis11_204];
+            var primary: Int = parent3.bindings.primary[rtAxis11_204];
             var isDown: Bool;
             isDown = parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary);
             var isDown2: Bool;
             if (!isDown) {
                 var secondary: Int;
-                secondary = parent3.get_bindings().secondary[rtAxis11_204];
+                secondary = parent3.bindings.secondary[rtAxis11_204];
                 isDown2 = parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0 ? false : hxd.Key.isDown(secondary);
             } else {
                 isDown2 = true;
@@ -1376,21 +1376,21 @@ class PureNail extends tool.Weapon {
             var isDown3: Bool;
             if (!isDown2) {
                 var third: Int;
-                third = parent3.get_bindings().third[rtAxis11_204];
+                third = parent3.bindings.third[rtAxis11_204];
                 isDown3 = parent3.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isDown(third);
             } else {
                 isDown3 = true;
             }
-            if (!(!isDown3 && !parent3.padIsDown(parent3.get_bindings().padA[rtAxis11_204]) && !parent3.padIsDown(parent3.get_bindings().padB[rtAxis11_204])) || parent3.padIsDown(parent3.get_bindings().padC[rtAxis11_204])) {
+            if (!(!isDown3 && !parent3.padIsDown(parent3.bindings.padA[rtAxis11_204]) && !parent3.padIsDown(parent3.bindings.padB[rtAxis11_204])) || parent3.padIsDown(parent3.bindings.padC[rtAxis11_204])) {
                 result = -1.0 * n;
             } else {
                 var parent2: tool.Controller = ownerController.parent;
-                var primary2: Int = parent2.get_bindings().primary[rtAxis13_204];
+                var primary2: Int = parent2.bindings.primary[rtAxis13_204];
                 var isDown4: Bool = parent2.mode & tool.Controller.ENABLE_KEY == 0
                     || primary2 < 0 ? false : hxd.Key.isDown(primary2);
                 var isDown5: Bool;
                 if (!isDown4) {
-                    var secondary2: Int = parent2.get_bindings().secondary[rtAxis13_204];
+                    var secondary2: Int = parent2.bindings.secondary[rtAxis13_204];
                     isDown5 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                         || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                 } else {
@@ -1398,12 +1398,12 @@ class PureNail extends tool.Weapon {
                 }
                 var isDown6: Bool;
                 if (!isDown5) {
-                    var third2: Int = parent2.get_bindings().third[rtAxis13_204];
+                    var third2: Int = parent2.bindings.third[rtAxis13_204];
                     isDown6 = parent2.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isDown(third2);
                 } else {
                     isDown6 = true;
                 }
-                if (!(!isDown6 && !parent2.padIsDown(parent2.get_bindings().padA[rtAxis13_204]) && !parent2.padIsDown(parent2.get_bindings().padB[rtAxis13_204])) || parent2.padIsDown(parent2.get_bindings().padC[rtAxis13_204])) {
+                if (!(!isDown6 && !parent2.padIsDown(parent2.bindings.padA[rtAxis13_204]) && !parent2.padIsDown(parent2.bindings.padB[rtAxis13_204])) || parent2.padIsDown(parent2.bindings.padC[rtAxis13_204])) {
                     result = 1.0 * n;
                 } else {
                     if (ownerController.parent.gc == null) {
@@ -1450,13 +1450,13 @@ class PureNail extends tool.Weapon {
             result = 0.0;
         } else {
             var parent3: tool.Controller = ownerController.parent;
-            var primary: Int = parent3.get_bindings().primary[rtAxis12_202];
+            var primary: Int = parent3.bindings.primary[rtAxis12_202];
             var isDown: Bool;
             isDown = parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary);
             var isDown2: Bool;
             if (!isDown) {
                 var secondary: Int;
-                secondary = parent3.get_bindings().secondary[rtAxis12_202];
+                secondary = parent3.bindings.secondary[rtAxis12_202];
                 isDown2 = parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0 ? false : hxd.Key.isDown(secondary);
             } else {
                 isDown2 = true;
@@ -1464,21 +1464,21 @@ class PureNail extends tool.Weapon {
             var isDown3: Bool;
             if (!isDown2) {
                 var third: Int;
-                third = parent3.get_bindings().third[rtAxis12_202];
+                third = parent3.bindings.third[rtAxis12_202];
                 isDown3 = parent3.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isDown(third);
             } else {
                 isDown3 = true;
             }
-            if (!(!isDown3 && !parent3.padIsDown(parent3.get_bindings().padA[rtAxis12_202]) && !parent3.padIsDown(parent3.get_bindings().padB[rtAxis12_202])) || parent3.padIsDown(parent3.get_bindings().padC[rtAxis12_202])) {
+            if (!(!isDown3 && !parent3.padIsDown(parent3.bindings.padA[rtAxis12_202]) && !parent3.padIsDown(parent3.bindings.padB[rtAxis12_202])) || parent3.padIsDown(parent3.bindings.padC[rtAxis12_202])) {
                 result = -1.0 * n;
             } else {
                 var parent2: tool.Controller = ownerController.parent;
-                var primary2: Int = parent2.get_bindings().primary[rtAxis10_202];
+                var primary2: Int = parent2.bindings.primary[rtAxis10_202];
                 var isDown4: Bool = parent2.mode & tool.Controller.ENABLE_KEY == 0
                     || primary2 < 0 ? false : hxd.Key.isDown(primary2);
                 var isDown5: Bool;
                 if (!isDown4) {
-                    var secondary2: Int = parent2.get_bindings().secondary[rtAxis10_202];
+                    var secondary2: Int = parent2.bindings.secondary[rtAxis10_202];
                     isDown5 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                         || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                 } else {
@@ -1486,12 +1486,12 @@ class PureNail extends tool.Weapon {
                 }
                 var isDown6: Bool;
                 if (!isDown5) {
-                    var third2: Int = parent2.get_bindings().third[rtAxis10_202];
+                    var third2: Int = parent2.bindings.third[rtAxis10_202];
                     isDown6 = parent2.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isDown(third2);
                 } else {
                     isDown6 = true;
                 }
-                if (!(!isDown6 && !parent2.padIsDown(parent2.get_bindings().padA[rtAxis10_202]) && !parent2.padIsDown(parent2.get_bindings().padB[rtAxis10_202])) || parent2.padIsDown(parent2.get_bindings().padC[rtAxis10_202])) {
+                if (!(!isDown6 && !parent2.padIsDown(parent2.bindings.padA[rtAxis10_202]) && !parent2.padIsDown(parent2.bindings.padB[rtAxis10_202])) || parent2.padIsDown(parent2.bindings.padC[rtAxis10_202])) {
                     result = 1.0 * n;
                 } else {
                     if (ownerController.parent.gc == null) {

@@ -20,8 +20,8 @@ class BulletKiller extends Power {
         }
         super.setDurationS(cast(itemData.props.effectCharge, Float));
         var level2: pr.Level = owner._level;
-        var shootX: Float = owner.get_shootX();
-        var shootY: Float = owner.get_shootY();
+        var shootX: Float = owner.shootX;
+        var shootY: Float = owner.shootY;
         var c2: Int = this.c;
         if (this.item == null) {
             itemData2 = null;

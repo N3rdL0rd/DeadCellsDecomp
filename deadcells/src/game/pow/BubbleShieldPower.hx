@@ -181,12 +181,12 @@ class BubbleShieldPower extends Power {
         var r: Float = rx * 0.75;
         var p: HParticle = fx2.allocDisk(ownerX, ownerCenterY, r, 16539907, null);
         p.a = 0.5;
-        p.set_lifeS(0.15);
+        p.lifeS = 0.15;
         p = fx2.allocRadius(ownerX, ownerCenterY, r * 0.5, 16452356, null);
         p.a = 0.5;
         p.ds = 0.7;
         p.dsFrict = 0.4;
-        p.set_lifeS(0.1);
+        p.lifeS = 0.1;
         var n: Int = 50;
         var c0: Int = 16641137;
         var c1: Int = 16593922;
@@ -198,7 +198,7 @@ class BubbleShieldPower extends Power {
             var c0_2: Int = (irnd2 == 0 ? c0 : c1);
             p.colorize(c0_2);
             p.alphaFlicker = 0.5;
-            p.set_lifeS(rnd(1.5, 3.0));
+            p.lifeS = rnd(1.5, 3.0);
         }
         var n2: Int = 10;
         var nr: Int = 8;
@@ -233,7 +233,7 @@ class BubbleShieldPower extends Power {
                 p.dy = -sinVal * rnd5;
                 p.frictX = p.frictY = rnd(0.8, 0.94);
                 var rnd6: Float = rnd(2.0, 4.0);
-                p.set_lifeS(rnd6);
+                p.lifeS = rnd6;
                 var rnd7: Float = rnd(0.5, 2.5);
                 p.data0 = rnd7 / 30.0;
                 var delayedFall: ((HParticle) -> Void) = fx._delayedFall;
@@ -1174,7 +1174,7 @@ class BubbleShieldPower extends Power {
             var t: tool.FxTileCache.FxTile;
             p.scaleX = rx * 2.0 / p.t.width + rnd(0.0, 0.02, true);
             p.scaleY = y * 2.0 / p.t.height + rnd(0.0, 0.02, true);
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
             p.onUpdate = _update;
             var n: Int = irnd(15, 20);
             var time: Float = fx.ftime * 0.06;
@@ -1195,7 +1195,7 @@ class BubbleShieldPower extends Power {
                 var rnd2: Float = rnd(0.6, 0.8);
                 var value4: Float = 0.7 + 0.3 * sin(time);
                 p.scaleX = p.scaleY = rnd2 * value4;
-                p.set_lifeS(rnd(0.1, 0.2));
+                p.lifeS = rnd(0.1, 0.2);
                 p.onUpdate = _update;
             }
         }

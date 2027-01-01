@@ -196,14 +196,14 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var lib: SpriteLib = Assets.lib.get("atlas/HotK.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.HotK0_n));
         super.setColorMap("HotK", "default", null);
-        this.spr.get_anim().registerStateAnim(super.getOldSkillInfos("parry").chargeAnim, 13, null, () -> this.cd.has("parrying"));
-        this.spr.get_anim().registerStateAnim("runShield", 12, null, function(): Bool {
+        this.spr.anim.registerStateAnim(super.getOldSkillInfos("parry").chargeAnim, 13, null, () -> this.cd.has("parrying"));
+        this.spr.anim.registerStateAnim("runShield", 12, null, function(): Bool {
         if (this.cd.has("charging")) {
             return !this.cd.has("chargePause");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("summon", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("summon", 11, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Yr: Float;
@@ -245,8 +245,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return !flag;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 8, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap5: LevelMap;
         var arg0Yr: Float;
@@ -291,21 +291,21 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("runShieldLoad", 2, null, () -> this.cd.has("chargePause"));
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransitions(["land"], ["idle"], "rise");
-        this.spr.get_anim().registerTransitions(["stomp"], ["idle", "walk"], "stompIdle");
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "throwLoad", "idleThrowLoad", null, null, null);
-        this.spr.get_anim().registerTransition("atkA", "idle", "atkAIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "atkLoadA", "idleAtkLoadA", null, null, null);
-        this.spr.get_anim().registerTransition("atkB", "idle", "atkBIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "atkLoadB", "idleAtkLoadB", null, null, null);
-        this.spr.get_anim().registerTransition("atkC", "idle", "atkCIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "atkLoadC", "idleAtkLoadC", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "castBombLoad", "idleCastBombLoad", null, null, null);
-        this.spr.get_anim().registerTransition("castBomb", "idle", "castBombIdle", null, null, null);
+        this.spr.anim.registerStateAnim("runShieldLoad", 2, null, () -> this.cd.has("chargePause"));
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransitions(["land"], ["idle"], "rise");
+        this.spr.anim.registerTransitions(["stomp"], ["idle", "walk"], "stompIdle");
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "throwLoad", "idleThrowLoad", null, null, null);
+        this.spr.anim.registerTransition("atkA", "idle", "atkAIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "atkLoadA", "idleAtkLoadA", null, null, null);
+        this.spr.anim.registerTransition("atkB", "idle", "atkBIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "atkLoadB", "idleAtkLoadB", null, null, null);
+        this.spr.anim.registerTransition("atkC", "idle", "atkCIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "atkLoadC", "idleAtkLoadC", null, null, null);
+        this.spr.anim.registerTransition("idle", "castBombLoad", "idleCastBombLoad", null, null, null);
+        this.spr.anim.registerTransition("castBomb", "idle", "castBombIdle", null, null, null);
         this.headPoint = new tool.FPoint(0.0, 0.0);
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.HotK_tracks);
         var tmp: SpriteLib = Assets.lib.get("atlas/mago360.atlas");
@@ -354,12 +354,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         a.setRelativePos(this, a.widPx * 0.5, 0.0);
         atk.areas.push(a);
         atk.dynOnChargeStart = () -> {
-            this.spr.get_anim().play(e.chargeAnim, null, null).loop(null);
+            this.spr.anim.play(e.chargeAnim, null, null).loop(null);
             atk.playChargeSfx(null, null);
             return;
         };
         atk.dynOnAttackAnim = () -> {
-            this.spr.get_anim().play(e.execAnim, null, null);
+            this.spr.anim.play(e.execAnim, null, null);
             atk.playReleaseSfx(null, null);
             return;
         };
@@ -394,12 +394,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         a.setRelativePos(this, a.widPx * 0.5, 0.0);
         atk1.areas.push(a);
         atk1.dynOnChargeStart = () -> {
-            this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
+            this.spr.anim.play(inf.chargeAnim, null, null).loop(null);
             atk1.playChargeSfx(null, null);
             return;
         };
         atk1.dynOnAttackAnim = () -> {
-            this.spr.get_anim().play(inf.execAnim, null, null);
+            this.spr.anim.play(inf.execAnim, null, null);
             atk1.playReleaseSfx(null, null);
             return;
         };
@@ -423,14 +423,14 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         area.setRelativePos(this, area.widPx * 0.5, -area.heiPx * 0.2);
         atk2.areas.push(area);
         atk2.dynOnChargeStart = () -> {
-            this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
+            this.spr.anim.play(inf2.chargeAnim, null, null).loop(null);
             atk2.playChargeSfx(null, null);
             this.pushScarf(-this.dir);
             return;
         };
         atk2.dynOnAttackAnim = () -> {
             this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxHandOfTheKing, "kingsGuardianFxAtkD", this.getFootX(), this.getFootY(), this.dir, 90, 1.0, atk2.getCastSpeed());
-            this.spr.get_anim().play(inf2.execAnim, null, null);
+            this.spr.anim.play(inf2.execAnim, null, null);
             atk2.playReleaseSfx(null, null);
             return;
         };
@@ -445,13 +445,13 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.addFrontRect(cast(inf3.props.distance, Float), 3.0, null, null, null);
         atk3.dynOnChargeStart = () -> {
-            this.spr.get_anim().play(inf3.chargeAnim, null, null).loop(null);
+            this.spr.anim.play(inf3.chargeAnim, null, null).loop(null);
             atk3.playChargeSfx(null, null);
             return;
         };
         atk3.dynOnAttackAnim = () -> {
             this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxHandOfTheKing, "kingsGuardianFxAtkC", this.getFootX(), this.getFootY(), this.dir, 90, 1.0, atk3.getCastSpeed());
-            this.spr.get_anim().play(inf3.execAnim, null, null);
+            this.spr.anim.play(inf3.execAnim, null, null);
             atk3.playReleaseSfx(null, null);
             return;
         };
@@ -469,7 +469,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var inf4: Data.Mob_skill = super.getOldSkillInfos("ccStomp2");
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk4.dynOnChargeStart = () -> {
-            this.spr.get_anim().play(inf4.chargeAnim, null, null).loop(null);
+            this.spr.anim.play(inf4.chargeAnim, null, null).loop(null);
             atk4.playChargeSfx(null, null);
             this.lookAt(this.aTarget);
             return;
@@ -478,15 +478,15 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var dir: Float;
             var aTarget2: Entity = this.aTarget;
             var dir2 = aTarget2 == null ? this.dir : (this.getFootX() > aTarget2.getFootX() ? -1 : 1);
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 dir = 0.0;
             } else {
                 var cellX: Float = this.cx + this.xr;
                 var left: Int;
                 if (dir2 == -1) {
-                    left = this.get_pf().left;
+                    left = this.pf.left;
                 } else {
-                    var pf: Platform = this.get_pf();
+                    var pf: Platform = this.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = cellX - left;
@@ -498,7 +498,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.setAffectS(5, inf4.charge * 0.9);
             this.disableRepellingForS(inf4.charge * 0.9, true);
-            this.spr.get_anim().play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float)).stopOnLastFrame();
+            this.spr.anim.play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float)).stopOnLastFrame();
             atk4.playReleaseSfx(null, null);
             return;
         };
@@ -519,14 +519,14 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk5: tool.skill.OldMobSkill = super.createOldMobSkill(inf5);
         atk5.addFrontRect(cast(inf5.props.distance, Float), 2.0, null, null, null);
         atk5.dynOnChargeStart = () -> {
-            this.spr.get_anim().play(inf5.chargeAnim, null, null).loop(null);
+            this.spr.anim.play(inf5.chargeAnim, null, null).loop(null);
             atk5.playChargeSfx(null, null);
             this.pushScarf(-this.dir);
             return;
         };
         atk5.dynOnAttackAnim = () -> {
             this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxHandOfTheKing, "kingsGuardianFxAtkA", this.getFootX(), this.getFootY(), this.dir, 90, 1.0, atk5.getCastSpeed());
-            this.spr.get_anim().play(inf5.execAnim, null, null);
+            this.spr.anim.play(inf5.execAnim, null, null);
             atk5.playReleaseSfx(null, null);
             return;
         };
@@ -550,13 +550,13 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk6: tool.skill.OldMobSkill = super.createOldMobSkill(inf6);
         atk6.addFrontRect(cast(inf6.props.distance, Float), 1.5, null, null, null);
         atk6.dynOnChargeStart = () -> {
-            this.spr.get_anim().play(inf6.chargeAnim, null, null).loop(null);
+            this.spr.anim.play(inf6.chargeAnim, null, null).loop(null);
             atk6.playChargeSfx(null, null);
             return;
         };
         atk6.dynOnAttackAnim = () -> {
             this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxHandOfTheKing, "kingsGuardianFxAtkB", this.getFootX(), this.getFootY(), this.dir, 90, 1.0, atk6.getCastSpeed());
-            this.spr.get_anim().play(inf6.execAnim, null, null);
+            this.spr.anim.play(inf6.execAnim, null, null);
             atk6.playReleaseSfx(null, null);
             return;
         };
@@ -586,14 +586,14 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk7: tool.skill.OldMobSkill = super.createOldMobSkill(inf7);
         atk7.addFrontRect(cast(inf7.props.distance, Float), 2.0, null, null, null);
         atk7.dynOnChargeStart = () -> {
-            this.spr.get_anim().play(inf7.chargeAnim, null, null).loop(null);
+            this.spr.anim.play(inf7.chargeAnim, null, null).loop(null);
             atk7.playChargeSfx(null, null);
             this.lookAt(this.aTarget);
             return;
         };
         atk7.dynOnAttackAnim = () -> {
             this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxHandOfTheKing, "kingsGuardianFxAtkC", this.getFootX(), this.getFootY(), this.dir, 90, 1.0, atk7.getCastSpeed());
-            this.spr.get_anim().play(inf7.execAnim, null, null);
+            this.spr.anim.play(inf7.execAnim, null, null);
             atk7.playReleaseSfx(null, null);
             return;
         };
@@ -611,7 +611,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var inf8: Data.Mob_skill = super.getOldSkillInfos("globalStomp");
         var atk8: tool.skill.OldMobSkill = super.createOldMobSkill(inf8);
         atk8.dynOnChargeStart = () -> {
-            this.spr.get_anim().play(inf8.chargeAnim, null, null).loop(null);
+            this.spr.anim.play(inf8.chargeAnim, null, null).loop(null);
             atk8.playChargeSfx(null, null);
             this.lookAt(this.aTarget);
             this._level.fx.chargeStarFree(this.getFootX() - this.dir * 38, this.getCenterY() - 16.0, inf8.charge, 16754176);
@@ -621,7 +621,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
         atk8.dynOnAttackAnim = () -> {
             this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxHandOfTheKing, "kingsGuardianFxStomp", this.getFootX(), this.getFootY(), this.dir, 1);
-            this.spr.get_anim().play(inf8.execAnim, null, null).stopOnLastFrame();
+            this.spr.anim.play(inf8.execAnim, null, null).stopOnLastFrame();
             atk8.playReleaseSfx(null, null);
             this._level.viewport.bumpAng(1.57, cast 4);
             this._level.viewport.shakeS(0.0, 0.5, 1.0);
@@ -675,7 +675,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.delayedVolte = null;
             }
             this.lookAt(this.aTarget);
-            this.spr.get_anim().play(inf9.chargeAnim, null, null).loop(null);
+            this.spr.anim.play(inf9.chargeAnim, null, null).loop(null);
             atk9.playChargeSfx(null, null);
             var n4: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
             this.setAffectS(96, 0.2, n4, null);
@@ -697,7 +697,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         };
         atk9.dynOnAttackAnim = () -> {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
             atk9.playReleaseSfx(null, null);
             return;
         };
@@ -768,7 +768,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return false;
         };
         atk10.dynOnChargeStart = () -> {
-            this.spr.get_anim().play(inf11.chargeAnim, null, null).loop(null);
+            this.spr.anim.play(inf11.chargeAnim, null, null).loop(null);
             tLocked=false;
             var aTarget2: Entity = this.aTarget;
             var aTarget3: Entity = this.aTarget;
@@ -781,7 +781,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var playDynamicAtlasAnim: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxHandOfTheKing, "kingsGuardianFxThrow", this.getFootX(), this.getFootY(), this.dir, 90, 1.0, atk10.getCastSpeed());
             var lastGrenFx3: Array<HParticle> = lastGrenFx;
             lastGrenFx3[0] = playDynamicAtlasAnim;
-            this.spr.get_anim().play(inf11.execAnim, null, null);
+            this.spr.anim.play(inf11.execAnim, null, null);
             atk10.playReleaseSfx(null, null);
             return;
         };
@@ -848,12 +848,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk11.canUse = () -> !this.bossRushModifiers.hasShockers || this._level.getEntities(en.mob.Shocker).length > 1;
         atk11.dynNeedFacing = () -> false;
         atk11.dynOnChargeStart = () -> {
-            this.spr.get_anim().play(inf12.chargeAnim, null, null).loop(null).setSpeed(cast(inf12.chargeAnimSpd, Float));
+            this.spr.anim.play(inf12.chargeAnim, null, null).loop(null).setSpeed(cast(inf12.chargeAnimSpd, Float));
             atk11.playChargeSfx(null, null);
             return;
         };
         atk11.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play(inf12.execAnim, null, null);
+            this.spr.anim.play(inf12.execAnim, null, null);
         };
         atk11.dynOnExecute = (e) -> {
             var playZone: Platform;
@@ -951,7 +951,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var n13: Int = -this.dir;
             var rand: Float = 0.7 + Math.random() * 0.30000000000000004;
             this.pushScarf(n13 * rand);
-            this.spr.get_anim().play(inf13.chargeAnim, null, null).loop(null);
+            this.spr.anim.play(inf13.chargeAnim, null, null).loop(null);
             var playZone: Platform = this.playZone;
             var cellIdx: Float = playZone.left + playZone.wid * 0.5;
             this.dir = this.cx < Std.int(cellIdx) ? 1 : -1;
@@ -1526,7 +1526,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         en.loot.Ammo.dropFromEntity(this, null, null);
         gc.cm.create({
             Boot.ME.slowMo(1.5, 0.6, true, null);
-            this.spr.get_anim().play("lethalHit", null, null).stopOnLastFrame();
+            this.spr.anim.play("lethalHit", null, null).stopOnLastFrame();
             @:step {
                 var gameHero: en.Hero = this._level.game.hero;
                 var fx2: Fx = this._level.fx;
@@ -1536,8 +1536,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             };
             @:step {
                 var fx2: Fx = this._level.fx;
-                var headX: Float = this.get_headX();
-                var headY: Float = this.get_headY();
+                var headX: Float = this.headX;
+                var headY: Float = this.headY;
                 var gameHero: en.Hero = this._level.game.hero;
                 fx2.bloodHitFree(headX, headY, -this.dirTo(gameHero));
             };
@@ -1554,8 +1554,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.fx.khDeathCharge(this.getFootX() + this.dir * 12, this.getFootY(), 3.0);
             this._level.viewport.shakeS(0.2, 0.2, 7.0);
             3000;
-            this._level.game.hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
-            this._level.game.delayer.addS(null, () -> this._level.game.hero.spr.get_anim().stopWithStateAnims(), 0.75);
+            this._level.game.hero.spr.anim.play("crouch", null, null).stopOnLastFrame();
+            this._level.game.delayer.addS(null, () -> this._level.game.hero.spr.anim.stopWithStateAnims(), 0.75);
             this._level.game.hero.lockControlsS(1.0);
             @:step {
                 var gameHero: Entity = this._level.game.hero;
@@ -1673,7 +1673,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_hand_die, this.getFootX(), this.getFootY(), cast 1, null, null);
         this._level.game.hero.noDamageDuringBossBattle = null;
-        if (!this._level.game.get_isInSubMode()) {
+        if (!this._level.game.isInSubMode) {
             var user: User = this.getUser();
             var br_numActivated: Int = user.br_numActivated();
             if (br_numActivated == 4) {
@@ -2635,8 +2635,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.hasGravity = true;
         this.setAction(en.mob.boss.KHAction.KH_Wait);
         this.setTopFloorState(false);
-        this.spr.get_anim().stopWithStateAnims();
-        this.spr.get_anim().playCustomSequence("stomp", 18, 22, null).setSpeed(0.5);
+        this.spr.anim.stopWithStateAnims();
+        this.spr.anim.playCustomSequence("stomp", 18, 22, null).setSpeed(0.5);
         super.lockAiS(super.getOldSkillInfos("castElites").lockAiAfter);
         this._level.fx.flashMask(16372998, 0.2, 0.7);
         Audio.ME.playUIEvent(hxd.Res.load(super.getOldSkillInfos("castElites").sfxHit).toSound(), null);
@@ -2710,7 +2710,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.pushScarf(-this.dir * 0.07 * (0.6 + 0.4 * Math.cos(pr.Game.ME.ftime * 0.02)));
             }
             if (!super.aiLocked() && this.spr.groupName == "stomp") {
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
             }
             var flag: Bool;
             if (this.action != en.mob.boss.KHAction.KH_NextPhase) {
@@ -2924,7 +2924,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         this.dx *= 0.3;
                         this._level.viewport.shakeS(0.5, 0.0, 1.0);
                         this._level.viewport.bumpDir(this.dir, cast 3);
-                        this.spr.get_anim().play("rise", null, null);
+                        this.spr.anim.play("rise", null, null);
                     } else {
                         if (this.bossRushModifiers.chargeChainAttack) {
                             var baseActions: RandList<en.mob.boss.KHAction> = new RandList(null, (cast [en.mob.boss.KHAction.KH_HeavyCC, en.mob.boss.KHAction.KH_CircularCC, en.mob.boss.KHAction.KH_StompCC, en.mob.boss.KHAction.KH_ChargeCC, en.mob.boss.KHAction.KH_ChargePush] : Array<Dynamic>));
@@ -2990,7 +2990,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function giveHeads(): Void {
         super.giveHeads();
-        if (this._level.game.get_isInSubMode()) {
+        if (this._level.game.isInSubMode) {
             return;
         }
     }

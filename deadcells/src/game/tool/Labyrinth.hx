@@ -102,6 +102,7 @@ class LabyrinthNode {
         this.children = ([] : Array<tool.Labyrinth.LabyrinthNode>);
     }
 
+    public var direction(get, never): tool.NodeDirection;
     public function get_direction(): tool.NodeDirection {
         if (this.parent == null) {
             return tool.NodeDirection.None;

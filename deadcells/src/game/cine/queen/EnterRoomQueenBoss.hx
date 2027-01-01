@@ -27,14 +27,14 @@ class EnterRoomQueenBoss extends GameCinematic {
         var name: String = langT.get(this.queen.infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
         pr.Game.ME.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var rpX2: Int = Std.int(customStageWidth - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var rpX2: Int = Std.int(customStageWidth - Std.int(nameBossTxt.textWidth * nameBossTxt.scaleX)) >> 1;
         var rpX: Float = rpX2;
         nameBossTxt.x = rpX;
-        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         nameBossTxt.y = customStageHeight * 0.18;
         nameBossTxt.alpha = 0.0;
-        nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
+        nameBossTxt.visible = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
         var musicChanged = false;
         var counter: Null<Int>;
         this.onSkip = () -> {
@@ -58,7 +58,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         if (pr.Game.ME.isScoring() && !pr.Game.ME.isTraining()) {
             this.triggerEliteScoring();
         }
-        this.queen.spr.get_anim().stopWithStateAnims();
+        this.queen.spr.anim.stopWithStateAnims();
         return;
     };
         var skipCine: Bool = false;
@@ -119,14 +119,14 @@ class EnterRoomQueenBoss extends GameCinematic {
                     this.queen.say(dialogIntro1, 16715828, EnterRoomQueenBoss.textboxXOffset, 10);
                     end;
                     this.queen.closeSay();
-                    this.queen.spr.get_anim().play("introLoop0toLoop1", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop1", 99999, true);
+                    this.queen.spr.anim.play("introLoop0toLoop1", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop1", 99999, true);
                     this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingUpLeft, 0.5);
                     pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_queen_cutscene1, null, null, null);
                     end("anim");
                     1500;
                     this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingDownLeft, 0.5);
                     2000;
-                    this.queen.spr.get_anim().play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true);
+                    this.queen.spr.anim.play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true);
                     pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_queen_cutscene2, null, null, null);
                     end("anim");
                     this.queen.say(dialogIntro2, 16715828, EnterRoomQueenBoss.textboxXOffset, 10);
@@ -147,7 +147,7 @@ class EnterRoomQueenBoss extends GameCinematic {
                     this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
                     this.queen.setHeadPosition(en.mob.boss.HeadPosition.Normal, 0.5);
                     pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_queen_cutscene3, null, null, null);
-                    this.queen.spr.get_anim().play("introLoop2toIdle", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
+                    this.queen.spr.anim.play("introLoop2toIdle", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
                     pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 3.0);
                 });
                 i = 0;
@@ -198,17 +198,17 @@ class EnterRoomQueenBoss extends GameCinematic {
                 500;
                 this.queen.dir = -1;
                 pr.Game.ME.curLevel.viewport.goTo(queenCineMarker.cx * 24, queenCineMarker.cy * 24, false);
-                this.queen.spr.get_anim().play("introLoop0toLoop1", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop1", 99999, true);
+                this.queen.spr.anim.play("introLoop0toLoop1", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop1", 99999, true);
                 end("anim");
                 500;
-                this.queen.spr.get_anim().play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true);
+                this.queen.spr.anim.play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true);
                 end("anim");
                 if (this.queen.infos.props.combatMusic != null) {
                     Audio.ME.overrideMusic(tool.MusicManager.get(this.queen.infos.props.combatMusic, null), tool.MusicManager.get(this.queen.infos.props.combatMusicIntro, null), null);
                 }
                 500;
                 this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-                this.queen.spr.get_anim().play("introLoop2toIdle", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
+                this.queen.spr.anim.play("introLoop2toIdle", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
                 pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 3.0);
             });
             i = 0;

@@ -256,7 +256,7 @@ class BgDoor extends en.inter.Exit {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.grid != null) {
-            this.grid.set_visible(!this.isOutOfGame && this.visible);
+            this.grid.visible = !this.isOutOfGame && this.visible;
         }
         if (this.gadd != null) {
             this.gadd.visible = !this.isOutOfGame && this.visible;

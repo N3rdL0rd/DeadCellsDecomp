@@ -29,9 +29,9 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
             end;
             npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_NO_DOOR_CINE_3", null), null, null, null);
             end;
-            npc.spr.get_anim().play("alucardMorphBat", null, null).setSpeed(0.4).onEnd(() -> this.cm.signal("next"));
+            npc.spr.anim.play("alucardMorphBat", null, null).setSpeed(0.4).onEnd(() -> this.cm.signal("next"));
             end("next");
-            npc.spr.get_anim().play("alucardBatFly", null, null).loop(null).setSpeed(0.4);
+            npc.spr.anim.play("alucardBatFly", null, null).loop(null).setSpeed(0.4);
             npc.dir = 1;
             100;
             pr.Game.ME.curLevel.viewport.track(this.hero, null);
@@ -52,7 +52,7 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
             npc.setDepth(Const.DP_FOREGROUND);
             this.closeAllSays();
             1000;
-            this.hero.spr.get_anim().play("what", null, null).onEnd(() -> this.cm.signal("next1"));
+            this.hero.spr.anim.play("what", null, null).onEnd(() -> this.cm.signal("next1"));
             end("next1");
             story.counters.set("alucardInClockTowerWithoutDoor", 1);
             this.closeAllSays();

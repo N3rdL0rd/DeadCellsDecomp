@@ -76,12 +76,12 @@ class FireflyElite extends en.Interactive {
         if (parentMobATarget == null) {
             shootAng = 0.0;
         } else {
-            shootAng = Math.atan2(parentMobATarget.getCenterY() - this.get_shootY(), parentMobATarget.getFootX() - this.get_shootX());
+            shootAng = Math.atan2(parentMobATarget.getCenterY() - this.shootY, parentMobATarget.getFootX() - this.shootX);
         }
         this.shootAng = shootAng;
         var t: Float = this.skillInf.charge;
-        this._level.fx.chargeStarFree(this.get_shootX(), this.get_shootY(), t, 15176728);
-        this._level.fx.linePreviewFaded(this.get_shootX(), this.get_shootY(), this.shootAng, (cast Const.value0("ShootRange")) * 24.0, t, 15418388, null);
+        this._level.fx.chargeStarFree(this.shootX, this.shootY, t, 15176728);
+        this._level.fx.linePreviewFaded(this.shootX, this.shootY, this.shootAng, (cast Const.value0("ShootRange")) * 24.0, t, 15418388, null);
     };
         this.shoot.dynOnExecute = function(_arg: Float) {
         this.shootCount = cast(this.skillInf.props.count, Int);
@@ -112,7 +112,7 @@ class FireflyElite extends en.Interactive {
         var value3: Float;
         var distSq2: Float;
         super.fixedUpdate();
-        this._level.fx.markerFreeDot(this.get_shootX(), this.get_shootY(), 2415519, 0.06);
+        this._level.fx.markerFreeDot(this.shootX, this.shootY, 2415519, 0.06);
         var parent: Entity = this.parent;
         if (!(parent.life > 0 && !parent.destroyed && this.parentMob.aTarget != null)) {
             super.destroy();
@@ -139,7 +139,7 @@ class FireflyElite extends en.Interactive {
             this.shootCount = 0;
         }
         if (this.shootCount > 0 && !this.cd.hasSetF("shootTick", cast(this.skillInf.props.tick, Float) * this.cd.baseFps, false)) {
-            this._level.fx.shootFromAir(this.get_shootX(), this.get_shootY(), 15418388);
+            this._level.fx.shootFromAir(this.shootX, this.shootY, 15418388);
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, this.skillInf.power, null);
             var b: en.bu.MagicMissile = new en.bu.MagicMissile(this, atk, this.shootAng, 0.7, 15418388, true);
             b.init();
@@ -188,8 +188,8 @@ class FireflyElite extends en.Interactive {
                 this.tx = this.parentMob.aTarget.getFootX() + Math.cos(a) * d;
                 this.ty = this.parentMob.aTarget.getCenterY() + Math.sin(a) * d;
             } else {
-                this.tx = this.parent.get_headX();
-                this.ty = this.parent.get_headY() - 20.0;
+                this.tx = this.parent.headX;
+                this.ty = this.parent.headY - 20.0;
             }
         }
         if (this.shootCount <= 0 && !(0.0 < this.shoot.chargeF)) {

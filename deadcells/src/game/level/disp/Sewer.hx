@@ -288,7 +288,7 @@ class Sewer extends BiomeDisp {
             var toTile3: h2d.Tile = hxd.Res.scroller.sewersOld.archeSmallBg_1.toTile();
             var archeSmallFg2: ArchTiles = { bg: toTile3, fg: hxd.Res.scroller.sewersOld.archeSmallFg_1.toTile(), greenGlow: false };
             var toTile4: h2d.Tile = hxd.Res.scroller.sewersOld.archeSmallBg_2.toTile();
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            var loader: hxd.res.Loader = hxd.Res.loader;
             var nativeArray = new hl.NativeArray<ArchTiles>(3);
             nativeArray[0] = archeSmallFg;
             nativeArray[1] = archeSmallFg2;
@@ -300,7 +300,7 @@ class Sewer extends BiomeDisp {
             var toTile6: h2d.Tile = hxd.Res.scroller.sewers.archeSmallBg_1.toTile();
             var archeSmallFg4: ArchTiles = { bg: toTile6, fg: hxd.Res.scroller.sewers.archeSmallFg_1.toTile(), greenGlow: false };
             var toTile7: h2d.Tile = hxd.Res.scroller.sewers.archeSmallBg_2.toTile();
-            var loader2: hxd.res.Loader = hxd.Res.get_loader();
+            var loader2: hxd.res.Loader = hxd.Res.loader;
             var nativeArray2 = new hl.NativeArray<ArchTiles>(3);
             nativeArray2[0] = archeSmallFg3;
             nativeArray2[1] = archeSmallFg4;

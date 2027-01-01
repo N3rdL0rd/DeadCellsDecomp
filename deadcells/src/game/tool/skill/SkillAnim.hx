@@ -21,11 +21,11 @@ class SkillAnim extends tool.skill.SkillEvent {
     }
 
     public override function trigger(overrideDir: Null<Int>): Void {
-        if (this.name == null || this.name == "" || this.skill.owner == null || this.skill.owner.spr == null || this.skill.owner.spr.get_anim() == null) {
+        if (this.name == null || this.name == "" || this.skill.owner == null || this.skill.owner.spr == null || this.skill.owner.spr.anim == null) {
             return;
         }
         var spr: HSprite = this.skill.owner.spr;
-        var anim: AnimManager = spr.get_anim().play(this.name, null, null);
+        var anim: AnimManager = spr.anim.play(this.name, null, null);
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = this.speed;
         }
@@ -34,10 +34,10 @@ class SkillAnim extends tool.skill.SkillEvent {
             if (this.duration != null) {
                 durationF = Std.int(this.skill.secToFrames(cast(this.duration, Float)));
             }
-            spr.get_anim().loop(durationF);
+            spr.anim.loop(durationF);
         } else {
             if (this.duration != null) {
-                anim = spr.get_anim();
+                anim = spr.anim;
                 var duration: Float;
                 duration = cast(this.duration, Float);
                 if (!anim.destroyed && anim.stack.length > 0) {

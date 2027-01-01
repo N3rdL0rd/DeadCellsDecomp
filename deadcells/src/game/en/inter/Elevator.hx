@@ -167,7 +167,7 @@ class Elevator extends en.Interactive {
         var value4: Float = cast(value, Float) * (cast 0) / 255.0;
         var value5: Float = cast(value, Float) * (cast 0) / 255.0;
         var values: Array<Float> = [cast(value2, Float) + value3, value4, value5, 0.0, value3, cast(value2, Float) + value4, value5, 0.0, value3, value4, cast(value2, Float) + value5, 0.0, 0.0, 0.0, 0.0, 1.0];
-        this.bgChains.set_colorMatrix(h3d.Matrix.L(values));
+        this.bgChains.colorMatrix = h3d.Matrix.L(values);
         for (y in 0...hChainMid) {
             var assetsGameElements2: SpriteLib = Assets.gameElements;
             var bgChains: HSpriteBatch;
@@ -669,9 +669,9 @@ class Elevator extends en.Interactive {
     }
 
     public function setChainsVisibility(isVisible: Bool): Void {
-        this.mainChainsLeft.set_visible(isVisible);
-        this.mainChainsRight.set_visible(isVisible);
-        this.bgChains.set_visible(isVisible);
+        this.mainChainsLeft.visible = isVisible;
+        this.mainChainsRight.visible = isVisible;
+        this.bgChains.visible = isVisible;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

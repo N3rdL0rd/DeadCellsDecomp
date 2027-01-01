@@ -48,7 +48,7 @@ class DookuBatBullet extends en.Bullet {
     }
 
     public function initOnPool(from: Entity, atk: tool.atk.AttackData, ang: Float, spd: Float, dir: Int, amp: Float = 0.15, frequency: Float = 0.09, splatters: Bool = true): Void {
-        super.initOrigin(from.get_shootX(), from.get_shootY());
+        super.initOrigin(from.shootX, from.shootY);
         atk.addTag(7);
         this.atk = atk;
         atk.carrier = this;

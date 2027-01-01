@@ -85,7 +85,7 @@ class TierItemFoundScoring extends GameCinematic {
             if (fromShrine) {
                 this.heroWalkUntilEntity(hero, e, 26.400000000000002, 2.0, null);
                 end("walk");
-                hero.spr.get_anim().play("throw", null, null).setSpeed(2.0);
+                hero.spr.anim.play("throw", null, null).setSpeed(2.0);
                 @:step {
                     var absDiff: Float;
                     var left: Int;
@@ -93,14 +93,14 @@ class TierItemFoundScoring extends GameCinematic {
                     if (hero.life > 0 && !hero.destroyed) {
                         var n: Int = (value3 > 0.0 ? 1 : -1);
                         var value4: Float = 0.5 + (hero.dx + hero.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
-                        if (hero.get_pf() == null) {
+                        if (hero.pf == null) {
                             absDiff = 0.0;
                         } else {
                             var heroCellX: Float = hero.cx + hero.xr;
                             if (n == -1) {
-                                left = hero.get_pf().left;
+                                left = hero.pf.left;
                             } else {
-                                var pf: Platform = hero.get_pf();
+                                var pf: Platform = hero.pf;
                                 left = pf.left + pf.wid - 1 + 1;
                             }
                             var diff: Float = heroCellX - left;
@@ -127,7 +127,7 @@ class TierItemFoundScoring extends GameCinematic {
                 e.destroy();
                 this.heroWalkUntilEntity(hero, e, 26.400000000000002, 2.0, null);
                 end("walk");
-                hero.spr.get_anim().play("rise", null, null).setSpeed(1.5);
+                hero.spr.anim.play("rise", null, null).setSpeed(1.5);
                 this.tw.createMs(this.icon.x, hero.getFootX() + hero.dir * 25>hero.getFootX() + hero.dir * 20, TType.TEaseOut, 250.0);
                 this.tw.createMs(this.icon.y, hero.getFootY() + 9.0 - ih * 0.5>hero.getFootY() - 20.0 - ih * 0.5, TType.TEaseIn, 250.0);
                 this.tw.createMs(this.icon.rotation, hero.dir * 0.6>hero.dir * 0.3, TType.TEaseIn, 250.0);
@@ -143,14 +143,14 @@ class TierItemFoundScoring extends GameCinematic {
                 if (hero.life > 0 && !hero.destroyed) {
                     var n: Int = (value3 > 0.0 ? 1 : -1);
                     var value4: Float = 0.5 + (hero.dx + hero.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
-                    if (hero.get_pf() == null) {
+                    if (hero.pf == null) {
                         absDiff = 0.0;
                     } else {
                         var heroCellX: Float = hero.cx + hero.xr;
                         if (n == -1) {
-                            left = hero.get_pf().left;
+                            left = hero.pf.left;
                         } else {
-                            var pf: Platform = hero.get_pf();
+                            var pf: Platform = hero.pf;
                             left = pf.left + pf.wid - 1 + 1;
                         }
                         var diff: Float = heroCellX - left;
@@ -169,14 +169,14 @@ class TierItemFoundScoring extends GameCinematic {
                 if (life > 0 && !hero.destroyed) {
                     var n2: Int = (n > 0.0 ? 1 : -1);
                     var value5: Float = 0.5 + (hero.dx + hero.bdx + (n < 0.0 ? -n : n)) * 5.0;
-                    if (hero.get_pf() == null) {
+                    if (hero.pf == null) {
                         absDiff = 0.0;
                     } else {
                         var heroCellX: Float = hero.cx + hero.xr;
                         if (n2 == -1) {
-                            left2 = hero.get_pf().left;
+                            left2 = hero.pf.left;
                         } else {
-                            var pf: Platform = hero.get_pf();
+                            var pf: Platform = hero.pf;
                             left2 = pf.left + pf.wid - 1 + 1;
                         }
                         var diff: Float = heroCellX - left2;
@@ -190,13 +190,13 @@ class TierItemFoundScoring extends GameCinematic {
             this.tw.createMs(this.icon.x, hero.getFootX(), TType.TEaseIn, 100.0);
             this.tw.createMs(this.icon.y, hero.getFootY() - hero.hei - 16.0 - ih * 0.5, TType.TEaseIn, 100.0);
             this.tw.createMs(this.icon.rotation, 0.0, TType.TEaseOut, 100.0);
-            hero.spr.get_anim().play("carryItem", null, null).setSpeed(4.0).stopOnLastFrame();
+            hero.spr.anim.play("carryItem", null, null).setSpeed(4.0).stopOnLastFrame();
             150;
             pr.Game.ME.curLevel.fx.majorItemShine(this.icon.x, this.icon.y, c);
             100;
             pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y, c);
             hero.setHeadMode(tool.HeadMode.Electric(c, c), 0.7, null);
-            this.icon.set_visible(false);
+            this.icon.visible = false;
             50;
             HUD.ME.show(null);
             this.hideBars(null);
@@ -207,7 +207,7 @@ class TierItemFoundScoring extends GameCinematic {
             }
             25;
             @:step {
-                var play: AnimManager = hero.spr.get_anim().play("carryItem", null, null);
+                var play: AnimManager = hero.spr.anim.play("carryItem", null, null);
                 play.setSpeed(2.0);
                 var bind: (Void -> Void) = this.cm.signal.bind("anim");
                 play.reverse().onEnd(bind);

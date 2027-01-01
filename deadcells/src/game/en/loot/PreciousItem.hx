@@ -45,7 +45,7 @@ class PreciousItem extends en.Loot {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.icon != null) {
-            this.icon.set_visible(!this.isOutOfGame && this.visible);
+            this.icon.visible = !this.isOutOfGame && this.visible;
         }
     }
 

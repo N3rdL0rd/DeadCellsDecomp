@@ -124,7 +124,7 @@ class BreakableGroundTriggered extends en.Interactive {
 
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
-        this.root.set_visible(!this.isOutOfGame && this.visible);
+        this.root.visible = !this.isOutOfGame && this.visible;
     }
 
     public override function disposeGfx(): Void {

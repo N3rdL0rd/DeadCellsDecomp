@@ -32,6 +32,7 @@ class HeroActiveSkill implements hxbit.Serializable {
         this.entities = ([] : Array<en.Active>);
     }
 
+    public var usesLeft(get, never): Int;
     public function get_usesLeft(): Int {
         var cooldownMaxF: Float = this.skill.coolDownMaxF;
         var cooldownF: Float = this.skill.coolDownF;
@@ -46,7 +47,7 @@ class HeroActiveSkill implements hxbit.Serializable {
             return 0.0;
         }
         var cdLeftF: Float = this.skill.coolDownMaxF - this.skill.coolDownF;
-        var cdOfNextUseF: Float = cdLeftF - this.cdPerUseF * this.get_usesLeft();
+        var cdOfNextUseF: Float = cdLeftF - this.cdPerUseF * this.usesLeft;
         if (cdOfNextUseF < 0.0) {
             return this.cdPerUseF;
         }
@@ -148,7 +149,7 @@ class HeroActiveSkill implements hxbit.Serializable {
     public function initCdPerUse(): Void {
         this.cdPerUseF = this.skill.coolDownMaxF / this.maxUses;
         if (this.maxUses > 1) {
-            this.skill.dynHasCooldown = () -> this.get_usesLeft() <= 0;
+            this.skill.dynHasCooldown = () -> this.usesLeft <= 0;
         }
     }
 
@@ -559,7 +560,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 hudSkill.allowPartialAmmo = true;
                 hudSkill.hasAmmo = () -> s.maxUses > 1;
                 hudSkill.getMaxAmmo = () -> s.maxUses;
-                hudSkill.getAmmo = () -> s.get_usesLeft() + s.getNextUseCooldownRatio();
+                hudSkill.getAmmo = () -> s.usesLeft + s.getNextUseCooldownRatio();
             }
         }
         this.restoreItemCooldowns();

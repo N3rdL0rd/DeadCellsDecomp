@@ -30,8 +30,8 @@ class Scorpio extends en.Mob {
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 10, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
@@ -85,7 +85,7 @@ class Scorpio extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
@@ -134,7 +134,7 @@ class Scorpio extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
@@ -190,18 +190,18 @@ class Scorpio extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "SpitLoad", "idleSpitLoad", null, null, null);
-        this.spr.get_anim().registerTransition("walk", "SpitLoad", "idleSpitLoad", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "SpitLoad", "idleSpitLoad", null, null, null);
+        this.spr.anim.registerTransition("walk", "SpitLoad", "idleSpitLoad", null, null, null);
         var value: Float = Math.random() * 0.10000000000000009;
         this.sprScaleX = this.sprScaleY = 0.7 + value;
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function initSkills(): Void {
@@ -211,7 +211,7 @@ class Scorpio extends en.Mob {
         atk.addFrontCircle(inf.radius, false, null);
         atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
         atk.dynOnAttackAnim = function(): Void {
-            this.spr.get_anim().play("atk", null, null);
+            this.spr.anim.play("atk", null, null);
             atk.playReleaseSfx(null, null);
         };
         atk.dynOnChargeComplete = function(): Void {
@@ -229,12 +229,12 @@ class Scorpio extends en.Mob {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(cast Const.value0("ShootRange"), 3.0, null, null, null);
         atk2.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("SpitLoad", null, null).loop(null);
+        this.spr.anim.play("SpitLoad", null, null).loop(null);
         atk2.playChargeSfx(null, null);
         return;
     };
         atk2.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play("spit", null, null);
+        this.spr.anim.play("spit", null, null);
         atk2.playReleaseSfx(null, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, null);
         a.onHit = (from: Entity, e: Entity) -> {
@@ -247,7 +247,7 @@ class Scorpio extends en.Mob {
         var b: en.bu.PoisonSpit = new en.bu.PoisonSpit(this, a, ang, 7503382, 3329342, 10662943, 9237234, 2583863, 6451747);
         b.init();
         this._level.fx.playAnimOld("shot", b.getFootX(), b.getCenterY(), this.dir, null, null, null);
-        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
+        this._level.fx.shoot(this.shootX, this.shootY, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
         return;
     };
     }
@@ -258,7 +258,7 @@ class Scorpio extends en.Mob {
 
     public override function reveal(): Void {
         super.reveal();
-        var play: AnimManager = this.spr.get_anim().play("rise", null, null);
+        var play: AnimManager = this.spr.anim.play("rise", null, null);
         var speed: Float = 0.6 + Math.random() * 0.09999999999999998;
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = speed;

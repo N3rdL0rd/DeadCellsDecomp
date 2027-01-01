@@ -871,7 +871,7 @@ class LevelStruct {
             this.addLoreRoom(l, null);
         }
         var noFlag: Bool;
-        if (this.user != null && this.user.game != null && this.user.game.spawnMimicInNextLevel && !this.user.game.get_isInSubMode()) {
+        if (this.user != null && this.user.game != null && this.user.game.spawnMimicInNextLevel && !this.user.game.isInSubMode) {
             var n: Null<Int> = 0;
             var hasFlag: Bool = null != null ? this.lInfos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.lInfos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? this.lInfos.flagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? this.lInfos.flagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0 : null == null
                 || this.lInfos.flagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;

@@ -72,7 +72,7 @@ class Examinable extends en.Interactive {
         var icon2: HSprite = this.icon;
         icon2.x = this.getFootX();
         icon2.y = this.getCenterY();
-        this.icon.set_visible(this.visible && !this._level.game.hasCinematic());
+        this.icon.visible = this.visible && !this._level.game.hasCinematic();
         var gameHero: en.Hero = this._level.game.hero;
         if (gameHero.focused != null && this == gameHero.focused && !this.cd.has("autoUse") && !this.cd.has("noTip")) {
             var icon3: HSprite = this.icon;

@@ -152,22 +152,22 @@ class CursedChest extends en.Interactive {
         var hSprite7: HSprite = Assets.common.h_get("chestHeadSurprised", 0, 0.5, 0.5, __dcNs, __dcNp);
         this.headSurprise = hSprite7;
         this._level.scroller.addChildAt(this.headSurprise, Const.DP_ROOM_BACK);
-        this.headSurprise.set_visible(false);
+        this.headSurprise.visible = false;
         var hSprite8: HSprite = Assets.common.h_get("chestHeadEye", 0, 0.5, 0.5, __dcNs, __dcNp);
         this.eye0 = hSprite8;
-        this.eye0.set_colorAdd(new h3d.Vector(153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 255.0 * 0.00392156862745098));
+        this.eye0.colorAdd = new h3d.Vector(153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 255.0 * 0.00392156862745098);
         var eye02: HSprite = this.eye0;
-        var headX: Float = this.get_headX();
-        var headY: Float = this.get_headY();
+        var headX: Float = this.headX;
+        var headY: Float = this.headY;
         eye02.x = headX;
         eye02.y = headY;
         this._level.scroller.addChildAt(this.eye0, Const.DP_ROOM_BACK);
         var hSprite9: HSprite = Assets.common.h_get("chestHeadEye", 0, 0.5, 0.5, __dcNs, __dcNp);
         this.eye1 = hSprite9;
-        this.eye1.set_colorAdd(new h3d.Vector(153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 255.0 * 0.00392156862745098));
+        this.eye1.colorAdd = new h3d.Vector(153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 255.0 * 0.00392156862745098);
         var eye12: HSprite = this.eye1;
-        var headX2: Float = this.get_headX();
-        var headY2: Float = this.get_headY();
+        var headX2: Float = this.headX;
+        var headY2: Float = this.headY;
         eye12.x = headX2;
         eye12.y = headY2;
         this._level.scroller.addChildAt(this.eye1, Const.DP_ROOM_BACK);
@@ -187,7 +187,7 @@ class CursedChest extends en.Interactive {
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
         var hSpriteBE: HSpriteBE = assetsFx.hbe_get(fxMidAddSb, "treasureGodRay", 0, 0.5, 0);
         this.godRays = hSpriteBE;
-        var headX3: Float = this.get_headX();
+        var headX3: Float = this.headX;
         this.godRays.x = headX3 + 10.0;
         var levelMap: LevelMap = this.getLevelMap();
         var value: Float = levelMap.getCeilY(this.cx, this.cy, null, null) - 1.5;
@@ -305,8 +305,8 @@ class CursedChest extends en.Interactive {
         this._level.game.user.userStats.cursedChestOpened++;
         var spr: HSprite = this.spr;
         spr.set(null, "chestOpen");
-        this.top.set_visible(this.eye0.set_visible(this.eye1.set_visible(false)));
-        this.headSurprise.set_visible(this.headTop.set_visible(this.headBot.set_visible(false)));
+        this.top.visible = this.eye0.visible = this.eye1.visible = false;
+        this.headSurprise.visible = this.headTop.visible = this.headBot.visible = false;
         var levelMap: LevelMap = this.getLevelMap();
         var n: Null<Int> = 3;
         var hasFlag: Bool = null != null ? levelMap.infos.flagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? levelMap.infos.flagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? levelMap.infos.flagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? levelMap.infos.flagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
@@ -321,8 +321,8 @@ class CursedChest extends en.Interactive {
         cd2.setF("convulse", 5.0 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
         cd3.setF("gag", t * this.cd.baseFps, false);
-        this.headSurprise.set_visible(true);
-        this.headTop.set_visible(this.headBot.set_visible(false));
+        this.headSurprise.visible = true;
+        this.headTop.visible = this.headBot.visible = false;
         var eye02: HSprite = this.eye0;
         eye02.scaleX *= 3.0;
         eye02.scaleY *= 3.0;
@@ -380,8 +380,8 @@ class CursedChest extends en.Interactive {
                     this.isFocused = false;
                 }
             case "gag":
-                this.headSurprise.set_visible(false);
-                this.headTop.set_visible(this.headBot.set_visible(true));
+                this.headSurprise.visible = false;
+                this.headTop.visible = this.headBot.visible = true;
         }
     }
 
@@ -485,25 +485,25 @@ class CursedChest extends en.Interactive {
                 @:bypassAccessor top3.y = y2 - random;
             }
             var headTop2: HSprite = this.headTop;
-            var headX: Float = this.get_headX();
-            var value6: Float = this.get_headY() + 3.0;
+            var headX: Float = this.headX;
+            var value6: Float = this.headY + 3.0;
             var value7: Float = Math.sin(pr.Game.ME.ftime * 0.04);
             headTop2.posChanged = true;
             @:bypassAccessor headTop2.x = headX;
             headTop2.posChanged = true;
             @:bypassAccessor headTop2.y = value6 + 2.0 * value7;
             var headSurprise: HSprite = this.headSurprise;
-            var x: Float = this.get_headX() + 2.0;
-            var y3: Float = this.get_headY() - 8.0;
+            var x: Float = this.headX + 2.0;
+            var y3: Float = this.headY - 8.0;
             headSurprise.posChanged = true;
             @:bypassAccessor headSurprise.x = x;
             headSurprise.posChanged = true;
             @:bypassAccessor headSurprise.y = y3;
-            this.eye0.set_visible(this.eye1.set_visible(!this.cd.has("gag")));
+            this.eye0.visible = this.eye1.visible = !this.cd.has("gag");
             if (afraid) {
                 headBot2 = this.headBot;
-                headX2 = this.get_headX();
-                value4 = this.get_headY() - 4.0;
+                headX2 = this.headX;
+                value4 = this.headY - 4.0;
                 value7 = Math.cos(pr.Game.ME.ftime * 0.2);
                 headBot2.posChanged = true;
                 @:bypassAccessor headBot2.x = headX2;
@@ -516,11 +516,11 @@ class CursedChest extends en.Interactive {
             } else {
                 if (this.cd.has("gag")) {
                     headBot4 = this.headBot;
-                    headX3 = this.get_headX();
+                    headX3 = this.headX;
                     headBot4.posChanged = true;
                     @:bypassAccessor headBot4.x = headX3;
                     headBot5 = this.headBot;
-                    y = headBot5.y + (this.get_headY() - 16.0 - this.headBot.y) * 0.3;
+                    y = headBot5.y + (this.headY - 16.0 - this.headBot.y) * 0.3;
                     headBot5.posChanged = true;
                     @:bypassAccessor headBot5.y = y;
                     headBot6 = this.headBot;
@@ -529,8 +529,8 @@ class CursedChest extends en.Interactive {
                     @:bypassAccessor headBot6.scaleY = scaleY2;
                 } else {
                     headBot7 = this.headBot;
-                    headX4 = this.get_headX();
-                    value5 = this.get_headY() - 2.0;
+                    headX4 = this.headX;
+                    value5 = this.headY - 2.0;
                     value7 = Math.cos(pr.Game.ME.ftime * 0.03);
                     headBot7.posChanged = true;
                     @:bypassAccessor headBot7.x = headX4;

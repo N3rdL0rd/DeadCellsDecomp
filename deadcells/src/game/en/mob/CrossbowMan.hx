@@ -30,6 +30,7 @@ class CrossbowMan extends en.Mob {
         tool.EntityHelper.EntityInit.spawn(e);
     }
 
+    public var arrowTipTracks(get, never): Array<Int>;
     public function get_arrowTipTracks(): Array<Int> {
         if (this.animationTracks != null) {
             return (this.animationTracks.get(this.spr.groupName) : haxe.ds.StringMap<Dynamic>).get("Bip001 Prop1");
@@ -43,20 +44,20 @@ class CrossbowMan extends en.Mob {
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.CrossbowMan0_n));
         super.setGlowColor(16744448, 16711680, null, null);
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.CrossbowMan_tracks);
-        this.spr.get_anim().registerStateAnim("land", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, 1.75, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, 1.75, function(): Bool {
         var flag: Bool = this.isOnGround();
         var tooFar: Bool = flag && (this.dx < 0.0 ? -this.dx : this.dx) >= 0.03;
         if (tooFar && !this.isUnconscious() && !this.moveBlocked()) {
@@ -64,9 +65,9 @@ class CrossbowMan extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "rise", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "rise", null, null, null);
     }
 
     public override function get_shootY(): Float {
@@ -106,12 +107,12 @@ class CrossbowMan extends en.Mob {
             return;
         }
         atk.playChargeSfx(null, null);
-        this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float)).stopOnLastFrame();
         this.lookAt(this.aTarget);
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         return;
     };
         atk.dynOnExecute = function(value: Float): Void {
@@ -140,12 +141,12 @@ class CrossbowMan extends en.Mob {
             return;
         }
         atk3.playChargeSfx(null, null);
-        this.spr.get_anim().play(inf4.chargeAnim, null, null).setSpeed(cast(inf4.chargeAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(inf4.chargeAnim, null, null).setSpeed(cast(inf4.chargeAnimSpd, Float)).stopOnLastFrame();
         this.lookAt(this.aTarget);
         return;
     };
         atk3.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float));
+        this.spr.anim.play(inf4.execAnim, null, null).setSpeed(cast(inf4.execAnimSpd, Float));
         return;
     };
         atk3.dynOnExecute = (inf) -> {
@@ -168,13 +169,13 @@ class CrossbowMan extends en.Mob {
             return;
         }
         this.cd.setF("melee", 3.0 * this.cd.baseFps, false);
-        this.spr.get_anim().play(inf2.chargeAnim, null, null).setSpeed(cast(inf2.chargeAnimSpd, Float)).stopOnLastFrame();
+        this.spr.anim.play(inf2.chargeAnim, null, null).setSpeed(cast(inf2.chargeAnimSpd, Float)).stopOnLastFrame();
         atk2.playChargeSfx(null, null);
         this.lookAt(this.aTarget);
         return;
     };
         atk2.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
+        this.spr.anim.play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
         return;
     };
         atk2.dynOnExecute = (atk) -> {
@@ -205,7 +206,7 @@ class CrossbowMan extends en.Mob {
         inf3 = super.getOldSkillInfos("dodge");
         this.dodge = new OldSkill(inf3.id, this, function(_arg: Float) {
         this._level.fx.dash(this, cast(this.dodge.data, Int), 7628951);
-        this.get_mvWalk().hJump((cast(this.dodge.data, Int) : Int) * 3, 0.5, 2.0, false);
+        this.mvWalk.hJump((cast(this.dodge.data, Int) : Int) * 3, 0.5, 2.0, false);
         this.dodge.playReleaseSfx(null, null);
     });
         this.dodge.useSoundsFromMob(inf3);
@@ -251,7 +252,7 @@ class CrossbowMan extends en.Mob {
                     this.cd.setF("noDamageFromOtherArrow", 0.3 * this.cd.baseFps, false);
                 }
             };
-            this._level.fx.shoot(super.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
+            this._level.fx.shoot(super.get_shootX(), this.shootY, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
         }
     }
 
@@ -389,17 +390,17 @@ class CrossbowMan extends en.Mob {
 
     public function arrowX(): Float {
         var pivotXToGlobal: Float = this.spr.x - this.spr.frameData.realWid * this.spr.pivot.centerFactorX * this.dir;
-        return pivotXToGlobal + (this.get_arrowTipTracks() : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
+        return pivotXToGlobal + (this.arrowTipTracks : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
     }
 
     public function arrowY(): Float {
         var pivotYToGlobal: Float = this.spr.y - this.spr.frameData.realHei * this.spr.pivot.centerFactorY;
-        return pivotYToGlobal + (this.get_arrowTipTracks() : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
+        return pivotYToGlobal + (this.arrowTipTracks : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.get_arrowTipTracks() == null) {
+        if (this.arrowTipTracks == null) {
             return;
         }
         this._level.fx.candleFire(this.arrowX(), this.arrowY());
@@ -462,7 +463,7 @@ class CrossbowMan extends en.Mob {
                 }
                 dist = Math.sqrt(distSq);
             }
-            if (d / 2.0 >= dist && super.get_pf() == this.aTarget.get_pf() && this.aTarget.canBeDetected() && !super.hasSkillCharging()) {
+            if (d / 2.0 >= dist && super.get_pf() == this.aTarget.pf && this.aTarget.canBeDetected() && !super.hasSkillCharging()) {
                 if (!super.moveBlocked()) {
                     super.lookAt(this.aTarget);
                 }

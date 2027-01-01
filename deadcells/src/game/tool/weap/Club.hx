@@ -75,7 +75,7 @@ class Club extends tool.Weapon {
         this.trueChargeF = 0.0;
         this.fullChargeAnnounceDone = false;
         this.playChargeSfx(null, null);
-        var play: AnimManager = this.owner.spr.get_anim().play(chainInf.animId, null, null);
+        var play: AnimManager = this.owner.spr.anim.play(chainInf.animId, null, null);
         play.play(chainInf.props.altAnim, 99999, true);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = cast(chainInf.animSpd, Float);
@@ -86,7 +86,7 @@ class Club extends tool.Weapon {
             skill.dynOnCharging = function(r: Float): Void {
         this.trueChargeF += skill.tmod * skill.getCastSpeed();
         if (this.getFullChargeRatio() < 1.0) {
-            this.owner._level.fx.chargeCircle(this.owner.get_headX(), this.owner.get_headY(), 20.0 * (1.0 - this.getFullChargeRatio()), this.getFullChargeRatio(), null);
+            this.owner._level.fx.chargeCircle(this.owner.headX, this.owner.headY, 20.0 * (1.0 - this.getFullChargeRatio()), this.getFullChargeRatio(), null);
         } else {
             if (!this.fullChargeAnnounceDone && this.getFullChargeRatio() >= 1.1) {
                 this.fullChargeAnnounceDone = true;
@@ -98,7 +98,7 @@ class Club extends tool.Weapon {
             var props = chainInf.props;
             if (this.owner.spr.groupName != props.altAnim) {
                 var play: AnimManager;
-                play = this.owner.spr.get_anim().play(chainInf.animId, null, null);
+                play = this.owner.spr.anim.play(chainInf.animId, null, null);
                 play.play(chainInf.props.altAnim, 99999, true);
                 if (!play.destroyed && play.stack.length > 0) {
                     play.stack[play.stack.length - 1].speed = cast(chainInf.animSpd, Float);
@@ -106,12 +106,12 @@ class Club extends tool.Weapon {
                 var preloadTime: Float = this.owner.spr.group.frames.length / 30.0 * cast(chainInf.animSpd, Float);
                 if (preloadTime < this.getTrueElapsedChargeS()) {
                     var loop: AnimManager;
-                    loop = this.owner.spr.get_anim().play(chainInf.props.altAnim, null, null).loop(null);
+                    loop = this.owner.spr.anim.play(chainInf.props.altAnim, null, null).loop(null);
                     if (!loop.destroyed && loop.stack.length > 0) {
                         loop.stack[loop.stack.length - 1].speed = cast(chainInf.animSpd, Float);
                     }
                 } else {
-                    this.owner.spr.get_anim().setPlayRatio(this.getTrueElapsedChargeS() / preloadTime);
+                    this.owner.spr.anim.setPlayRatio(this.getTrueElapsedChargeS() / preloadTime);
                 }
             }
         }
@@ -156,15 +156,15 @@ class Club extends tool.Weapon {
                 var n: Int = (value > 0.0 ? 1 : -1);
                 var value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
-                if (owner2.get_pf() == null) {
+                if (owner2.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
-                        left = owner2.get_pf().left;
+                        left = owner2.pf.left;
                     } else {
-                        var pf: Platform = owner2.get_pf();
+                        var pf: Platform = owner2.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = ownerCellX - left;
@@ -276,7 +276,7 @@ class Club extends tool.Weapon {
             this.owner._level.lAudio.playEvent(this.brokenSfx, 1.0, 1.0, null);
             this.owner.transformInventoryItem(this.item, null);
             var remainingFrames: Int = this.owner.spr.group.frames.length - this.owner.spr.frame;
-            var play: AnimManager = this.owner.spr.get_anim().play(super.get_curSkillInf().props.altAnim, null, null);
+            var play: AnimManager = this.owner.spr.anim.play(super.get_curSkillInf().props.altAnim, null, null);
             var animSpd: Float = cast(super.get_curSkillInf().animSpd, Float);
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = animSpd;
@@ -285,18 +285,18 @@ class Club extends tool.Weapon {
             var framesLength: Int = this.owner.spr.group.frames.length;
             spentFrames = spentFrames < 0 ? 0 : (framesLength < spentFrames ? framesLength : spentFrames);
             var ratio: Float = spentFrames / this.owner.spr.group.frames.length;
-            this.owner.spr.get_anim().setPlayRatio(ratio);
+            this.owner.spr.anim.setPlayRatio(ratio);
             this.owner.spr.setFrame(spentFrames);
             var impactX: Float = this.owner.getFootX() + this.owner.dir * 3 * 24;
             var impactY: Float = this.owner.getCenterY();
             Boot.ME.slowMo(0.5, 0.2, false, null);
-            this.owner.spr.get_anim().suspendForF(60.0 * cast(super.get_curSkillInf().props.duration2, Float));
+            this.owner.spr.anim.suspendForF(60.0 * cast(super.get_curSkillInf().props.duration2, Float));
             this.owner._level.fx.doorExplosion(impactX, impactY, this.owner.dir, 14063996);
             this.owner._level.fx.wood(impactX, impactY, 100, this.owner.dir);
         } else {
             if (anyHit) {
                 Boot.ME.slowMo(cast(super.get_curSkillInf().props.duration2, Float), 0.2, false, null);
-                this.owner.spr.get_anim().suspendForF(60.0 * cast(super.get_curSkillInf().props.duration2, Float));
+                this.owner.spr.anim.suspendForF(60.0 * cast(super.get_curSkillInf().props.duration2, Float));
             }
         }
         this._isFullCharge = false;
@@ -330,7 +330,7 @@ class Club extends tool.Weapon {
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if ((super.get_cycle() : Int) % 2 == 1) {
             super.dynOnAttackAnim(s, cinf);
-            var anim: AnimManager = this.owner.spr.get_anim();
+            var anim: AnimManager = this.owner.spr.anim;
             var speed: Float = cast(cinf.animSpd, Float) * super.get_attackSpeed();
             if (!anim.destroyed && anim.stack.length > 0) {
                 anim.stack[anim.stack.length - 1].speed = speed;
@@ -397,15 +397,15 @@ class ClubBroken extends tool.Weapon {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
             var absDiff: Float;
-            if (owner2.get_pf() == null) {
+            if (owner2.pf == null) {
                 absDiff = 0.0;
             } else {
                 var ownerCellX: Float = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
-                    left = owner2.get_pf().left;
+                    left = owner2.pf.left;
                 } else {
-                    var pf: Platform = owner2.get_pf();
+                    var pf: Platform = owner2.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = ownerCellX - left;
@@ -540,7 +540,7 @@ class ClubBroken extends tool.Weapon {
             p.setFadeS(1.0, 0.3, 1.5);
             p.rotation = rnd(0.0, 6.28);
             p.dr = rnd(0.1, 0.3, true);
-            p.set_lifeS(rnd(1.0, 2.0));
+            p.lifeS = rnd(1.0, 2.0);
             p.userData = hero;
             p.onUpdate = fx._attractByEntity;
         }
@@ -602,7 +602,7 @@ class ClubBroken extends tool.Weapon {
             p.dsFrict = 0.9;
             p.rotation = 1.57;
             p.frictX = p.frictY = rnd(0.92, 0.96);
-            p.set_lifeS(rnd(0.2, 0.3));
+            p.lifeS = rnd(0.2, 0.3);
             p.userData = hero;
             p.onUpdate = fx._trackEntity;
         }
@@ -622,7 +622,7 @@ class ClubBroken extends tool.Weapon {
             p.scaleY *= rnd(0.9, 1.8, true);
             p.scaleMul = rnd(0.9, 0.95);
             p.alphaFlicker = 0.5;
-            p.set_lifeS(rnd(0.3, 0.7));
+            p.lifeS = rnd(0.3, 0.7);
             p.userData = hero;
             p.onUpdate = fx._trackEntity;
         }
@@ -642,7 +642,7 @@ class ClubBroken extends tool.Weapon {
             p.scaleY *= rnd(0.6, 1.0, true);
             p.scaleMul = rnd(0.9, 0.95);
             p.alphaFlicker = 0.5;
-            p.set_lifeS(rnd(0.3, 0.7));
+            p.lifeS = rnd(0.3, 0.7);
         }
     }
 

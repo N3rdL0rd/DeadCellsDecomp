@@ -40,7 +40,7 @@ class Runner extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/heroTracker.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.heroTracker_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Yr: Float;
@@ -88,8 +88,8 @@ class Runner extends en.Mob {
         }
         return !flag2;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Yr: Float;
@@ -134,7 +134,7 @@ class Runner extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 2, cast 1, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 2, cast 1, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Yr: Float;
@@ -183,7 +183,7 @@ class Runner extends en.Mob {
         }
         return flag3 && !this.isUnconscious() && !this.moveBlocked() && !this.aiLocked() && this.aTarget != null;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, 0.6, function(): Bool {
+        this.spr.anim.registerStateAnim("walk", 1, 0.6, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Yr: Float;
@@ -235,9 +235,9 @@ class Runner extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransitions(["land"], ["idle", "walk"], "rise", 0.5);
-        this.spr.get_anim().registerTransitions(["stun"], ["idle", "run"], "stunIdle");
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransitions(["land"], ["idle", "walk"], "rise", 0.5);
+        this.spr.anim.registerTransitions(["stun"], ["idle", "run"], "stunIdle");
     }
 
     public override function initSkills(): Void {
@@ -246,12 +246,12 @@ class Runner extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(3.5, 2.0, null, null, null);
         atk.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("atkLoad", null, null).loop(null);
+        this.spr.anim.play("atkLoad", null, null).loop(null);
         atk.playChargeSfx(null, null);
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        this.spr.get_anim().play("atk", null, null);
+        this.spr.anim.play("atk", null, null);
         atk.playReleaseSfx(null, null);
         return;
     };
@@ -340,14 +340,14 @@ class Runner extends en.Mob {
         var levelMap4: LevelMap;
         var levelMap5: LevelMap;
         var levelMap6: LevelMap;
-        if (this.aTarget != null && this.aTarget.get_pf() != null) {
-            if (this.pfHistory[0] != this.aTarget.get_pf()) {
+        if (this.aTarget != null && this.aTarget.pf != null) {
+            if (this.pfHistory[0] != this.aTarget.pf) {
                 var i: Int = this.pfHistory.length - 1;
                 while (i > 0) {
                     this.pfHistory[i] = this.pfHistory[i - 1];
                     i--;
                 }
-                this.pfHistory[0] = this.aTarget.get_pf();
+                this.pfHistory[0] = this.aTarget.pf;
             }
         }
         if (super.get_pf() == null) {
@@ -453,14 +453,14 @@ class Runner extends en.Mob {
                 });
                 h.score(function(element4) return 1.0 - this.getPlatformAge(element4.x, element4.y) / (this.pfHistory.length - 1));
                 h.score(function(element5) {
-                    var pf2: Platform = this.get_pf();
+                    var pf2: Platform = this.pf;
                     var x4: Int = element5.x;
                     return x4 >= pf2.left && pf2.left + pf2.wid - 1 >= x4 && element5.y >= pf2.walkY && pf2.collY >= element5.y ? 0.0 : 0.25;
                 });
                 h.score(function(element6) {
                     var flag4: Bool;
-                    if (this.aTarget.get_pf() != null) {
-                        var pf3: Platform = this.aTarget.get_pf();
+                    if (this.aTarget.pf != null) {
+                        var pf3: Platform = this.aTarget.pf;
                         var x5: Int = element6.x;
                         var y3: Int = element6.y;
                         flag4 = x5 >= pf3.left && pf3.left + pf3.wid - 1 >= x5 && y3 >= pf3.walkY && pf3.collY >= y3;
@@ -488,7 +488,7 @@ class Runner extends en.Mob {
     }
 
     public function walkToTarget(): Void {
-        if (super.get_pf() == this.aTarget.get_pf()) {
+        if (super.get_pf() == this.aTarget.pf) {
             var aTarget3: Entity = this.aTarget;
             var dir: Int = this.dir;
             var dir3: Int = (aTarget3 == null ? this.dir : (this.getFootX() > aTarget3.getFootX() ? -1 : 1));
@@ -526,7 +526,7 @@ class Runner extends en.Mob {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (!super.aiLocked() && !super.hasSkillCharging() && this.spr.groupName == "atkLoad") {
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         }
         this.cd.setF("leavePf", 10.0 * this.cd.baseFps, false);
     }

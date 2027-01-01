@@ -66,7 +66,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 var value: Float = asSkill2.coolDownF / asSkill2.coolDownMaxF;
                 var cooldownRatio: Float = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
                 if (cooldownS >= 0.0) {
-                    if (as.get_usesLeft() == 0) {
+                    if (as.usesLeft == 0) {
                         hudSkill.setCooldown(cooldownS, cooldownRatio);
                     } else {
                         hudSkill.setCooldown(0.0, 0.0);
@@ -210,7 +210,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             g.throwClassic(true);
             this.hero._level.lAudio.playEventOn(hxd.Res.sfx.active.active_grenade_throw, g, null, null, null);
         }
-        g.set_team(this.hero._team);
+        g.team = this.hero._team;
     }
 
     public function spawnSideKickSkill(i: tool.InventItem, infos: Data.Item): Void {
@@ -384,7 +384,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                     for (idx in 0...n) {
                         var create: en.mob.S_HeroChicken = (cast en.Mob.create(mobData.id.toString(), g._level, g.cx, g.cy, Std.int((g.brutalityTier + g.survivalTier + g.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                         hero2.addSideKick(create);
-                        create.set_team(hero2._team);
+                        create.team = hero2._team;
                         create.parent = hero2;
                         create.dx = 0.2 * hero2.dir;
                         create.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);
@@ -676,7 +676,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                         new pow.LightningRod(this.hero, i, cdPerUseF, cdProgressF);
                     case "Map":
                         this.hero._level.lAudio.playEvent(hxd.Res.sfx.active.active_map_use, null, null, null);
-                        this.hero._level.fx.dispShockWave(this.hero.get_headX(), this.hero.get_headY(), 240.0, null, null);
+                        this.hero._level.fx.dispShockWave(this.hero.headX, this.hero.headY, 240.0, null, null);
                         this.hero._level.game.hud.minimap.revealAll();
                         gameLog = this.hero._level.game.log;
                         text = Lang.t._("Les secrets des Architectes vous ont été révélés.");
@@ -704,11 +704,11 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                         if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
                             var parent3: tool.Controller = heroController.parent;
 
-                            var primary: Int = parent3.get_bindings().primary[shared12];
+                            var primary: Int = parent3.bindings.primary[shared12];
                             var isDown: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary));
                             var isDown2: Bool;
                             if (!isDown) {
-                                var secondary: Int = parent3.get_bindings().secondary[shared12];
+                                var secondary: Int = parent3.bindings.secondary[shared12];
                                 isDown2 = parent3.mode & tool.Controller.ENABLE_KEY == 0
                                     || secondary < 0 ? false : hxd.Key.isDown(secondary);
                             } else {
@@ -716,22 +716,22 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                             }
                             var isDown3: Bool;
                             if (!isDown2) {
-                                var third: Int = parent3.get_bindings().third[shared12];
+                                var third: Int = parent3.bindings.third[shared12];
                                 isDown3 = parent3.mode & tool.Controller.ENABLE_KEY == 0
                                     || third < 0 ? false : hxd.Key.isDown(third);
                             } else {
                                 isDown3 = true;
                             }
-                            if (!(!isDown3 && !parent3.padIsDown(parent3.get_bindings().padA[shared12]) && !parent3.padIsDown(parent3.get_bindings().padB[shared12])) || parent3.padIsDown(parent3.get_bindings().padC[shared12])) {
+                            if (!(!isDown3 && !parent3.padIsDown(parent3.bindings.padA[shared12]) && !parent3.padIsDown(parent3.bindings.padB[shared12])) || parent3.padIsDown(parent3.bindings.padC[shared12])) {
                                 value = -1.0 * n2;
                             } else {
                                 var parent2: tool.Controller = heroController.parent;
 
-                                var primary2: Int = parent2.get_bindings().primary[shared10];
+                                var primary2: Int = parent2.bindings.primary[shared10];
                                 var isDown4: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isDown(primary2));
                                 var isDown5: Bool;
                                 if (!isDown4) {
-                                    var secondary2: Int = parent2.get_bindings().secondary[shared10];
+                                    var secondary2: Int = parent2.bindings.secondary[shared10];
                                     isDown5 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                                         || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                                 } else {
@@ -739,13 +739,13 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                                 }
                                 var isDown6: Bool;
                                 if (!isDown5) {
-                                    var third2: Int = parent2.get_bindings().third[shared10];
+                                    var third2: Int = parent2.bindings.third[shared10];
                                     isDown6 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                                         || third2 < 0 ? false : hxd.Key.isDown(third2);
                                 } else {
                                     isDown6 = true;
                                 }
-                                if (!(!isDown6 && !parent2.padIsDown(parent2.get_bindings().padA[shared10]) && !parent2.padIsDown(parent2.get_bindings().padB[shared10])) || parent2.padIsDown(parent2.get_bindings().padC[shared10])) {
+                                if (!(!isDown6 && !parent2.padIsDown(parent2.bindings.padA[shared10]) && !parent2.padIsDown(parent2.bindings.padB[shared10])) || parent2.padIsDown(parent2.bindings.padC[shared10])) {
                                     value = 1.0 * n2;
                                 } else {
                                     value = 0.0;

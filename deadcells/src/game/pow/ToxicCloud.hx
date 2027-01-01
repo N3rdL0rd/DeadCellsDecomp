@@ -11,8 +11,8 @@ class ToxicCloud extends Power {
             (cast this.owner : en.Hero).airControl();
         }
         var spd: Float = 6.0;
-        owner.spr.get_anim().play("headPopStart", null, null).setSpeed(spd).stopOnLastFrame();
-        var d: Float = owner.spr.get_anim().getDurationS(30.0) / spd + 0.03;
+        owner.spr.anim.play("headPopStart", null, null).setSpeed(spd).stopOnLastFrame();
+        var d: Float = owner.spr.anim.getDurationS(30.0) / spd + 0.03;
         super.setDurationS(d);
         (cast this.owner : en.Hero).lockControlsS(d + 0.03);
     }
@@ -23,7 +23,7 @@ class ToxicCloud extends Power {
         var level2: String;
         super.onEnd();
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_poisongas, null, null, null);
-        FlashLight.create(this.owner._level, this.owner.get_shootX(), this.owner.get_shootY(), 8435783, 168.0, cast 1, 1.5, null);
+        FlashLight.create(this.owner._level, this.owner.shootX, this.owner.shootY, 8435783, 168.0, cast 1, 1.5, null);
         this.owner._level.fx.radiusExplosion(this.owner.getFootX(), this.owner.getCenterY(), 72.0, 10803749);
         if (this.item == null) {
             itemData = null;

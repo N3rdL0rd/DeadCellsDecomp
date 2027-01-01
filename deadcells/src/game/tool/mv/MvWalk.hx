@@ -30,7 +30,7 @@ class MvWalk extends tool.AutoMove {
     public function new(entity: Entity) {
         super(entity);
         this.pathFinderWeights = new Map();
-        this.set_canLeavePlatform(false);
+        this.canLeavePlatform = false;
         this.path = new tool.Path();
     }
 
@@ -53,8 +53,9 @@ class MvWalk extends tool.AutoMove {
         return b;
     }
 
+    public var canLeavePlatform(never, set): Bool;
     public function set_canLeavePlatform(b: Bool): Bool {
-        this.set_canFall(b);
+        this.canFall = b;
         return b;
     }
 
@@ -72,10 +73,10 @@ class MvWalk extends tool.AutoMove {
 
     public function basicCanGoto(cx: Int, cy: Int): Bool {
         var flag: Bool;
-        if (this.parent.get_pf() != null) {
-            var dy: Float = this.parent.get_pf().walkY - cy;
-            if (!(2.0 < (dy < 0.0 ? -dy : dy)) && cx >= this.parent.get_pf().left) {
-                var pf: Platform = this.parent.get_pf();
+        if (this.parent.pf != null) {
+            var dy: Float = this.parent.pf.walkY - cy;
+            if (!(2.0 < (dy < 0.0 ? -dy : dy)) && cx >= this.parent.pf.left) {
+                var pf: Platform = this.parent.pf;
                 flag = cx > pf.left + pf.wid - 1;
             } else {
                 flag = true;
@@ -95,7 +96,7 @@ class MvWalk extends tool.AutoMove {
 
     public function hJump(dcx: Float, cHei: Float, spd: Float, canJumpOverGap: Bool): Bool {
         var flag: Bool;
-        if (this.parent.get_pf() != null) {
+        if (this.parent.pf != null) {
             var flag2: Bool = this.parent.isOnGround();
             flag = !flag2;
         } else {
@@ -111,17 +112,17 @@ class MvWalk extends tool.AutoMove {
             var flag3: Bool;
             if (dcx > 0.0) {
                 var value: Float = this.parent.cx + dcx;
-                var pf: Platform = this.parent.get_pf();
+                var pf: Platform = this.parent.pf;
                 flag3 = value > pf.left + pf.wid - 1;
             } else {
                 flag3 = false;
             }
             if (flag3) {
-                var pf2: Platform = this.parent.get_pf();
+                var pf2: Platform = this.parent.pf;
                 dcx = pf2.left + pf2.wid - 1 - this.parent.cx - 0.5;
             }
-            if (dcx < 0.0 && this.parent.cx + dcx < this.parent.get_pf().left) {
-                dcx = this.parent.get_pf().left - this.parent.cx + 0.5;
+            if (dcx < 0.0 && this.parent.cx + dcx < this.parent.pf.left) {
+                dcx = this.parent.pf.left - this.parent.cx + 0.5;
             }
         }
         if (dcx == 0.0) {
@@ -134,7 +135,7 @@ class MvWalk extends tool.AutoMove {
 
     public function hJumpWithoutChecks(dcx: Int, cHei: Float, spd: Float): Bool {
         var flag: Bool;
-        if (this.parent.get_pf() != null) {
+        if (this.parent.pf != null) {
             var parent3: Entity = this.parent;
             var flag2: Bool;
             if (parent3._level != null && parent3.getLevelMap() != null) {
@@ -178,7 +179,7 @@ class MvWalk extends tool.AutoMove {
 
     public function hJumpTo(targetX: Float, cHei: Float, spd: Float): Bool {
         var flag: Bool;
-        if (this.parent.get_pf() != null) {
+        if (this.parent.pf != null) {
             var flag2: Bool = this.parent.isOnGround();
             flag = !flag2;
         } else {

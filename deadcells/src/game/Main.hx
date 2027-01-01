@@ -82,7 +82,7 @@ class Main extends Process {
         super.createRoot(Boot.ME.s2d);
         this.mask = new h2d.Object(null);
         this.root.addChildAt(this.mask, Const.ROOT_DP_MAIN_MASK);
-        this.mask.set_visible(false);
+        this.mask.visible = false;
         this.vpMask = new h2d.Graphics(null);
         this.vpMask.blendMode = h2d.BlendMode.None;
         this.root.addChildAt(this.vpMask, 1000);
@@ -255,7 +255,7 @@ class Main extends Process {
                 case LoadSave:
                 case NewGame(_, _):
                     dispData = cast { level: "PrisonStart", bossRuneActivated: (null:Null<Int>) };
-                    if (tool.mod.script.ScriptManager.get_instance().doesOverrideStructure()) {
+                    if (tool.mod.script.ScriptManager.instance.doesOverrideStructure()) {
                         dispData = null;
                     }
                 case NewScoringGame:
@@ -413,7 +413,7 @@ class Main extends Process {
             default:
                 seed = Std.random(1000000);
                 dat = Data.level.byId.get("PrisonStart");
-                if (tool.mod.script.ScriptManager.get_instance().doesOverrideStructure()) {
+                if (tool.mod.script.ScriptManager.instance.doesOverrideStructure()) {
                     dat = Data.level.byId.get("ModedLevel");
                 }
                 if (useDebug && this.options.debug != null) {
@@ -446,7 +446,7 @@ class Main extends Process {
             if (pause) {
                 this.curProcess.pause();
             }
-            this.mask.set_visible(true);
+            this.mask.visible = true;
             if (this.loading == null && Assets.loading != null) {
                 this.initLoading();
             }
@@ -465,7 +465,7 @@ class Main extends Process {
                         this.hideLoading();
                         var delay: Float = cast Const.value1("Transition");
                         this.tw.createS(this.mask.alpha, 0.0, TType.TEaseOut, delay).end(function() {
-                            this.mask.set_visible(false);
+                            this.mask.visible = false;
                         });
                     }
                 }, 1.0);
@@ -514,7 +514,7 @@ class Main extends Process {
     }
 
     public function fadeIn(col: Null<Int>, dispData: LoadingDisplayData, multFade: Float = 1.0, onEnd: (Void -> Void)): Void {
-        this.mask.set_visible(true);
+        this.mask.visible = true;
         this.showLoading(col, dispData);
         var delay: Float = cast Const.value1("Transition");
         this.tw.createS(this.mask.alpha, 0>1.0, TType.TEaseIn, delay * multFade).end(function() {
@@ -525,53 +525,53 @@ class Main extends Process {
     }
 
     public function fadeOut(multFade: Float = 1.0): Void {
-        this.mask.set_visible(true);
+        this.mask.visible = true;
         this.hideLoading();
         var delay: Float = cast Const.value1("Transition");
         this.tw.createS(this.mask.alpha, 1>0.0, TType.TEaseOut, delay * multFade).end(function() {
-            this.mask.set_visible(false);
+            this.mask.visible = false;
         });
     }
 
     public override function onResize(): Void {
         super.onResize();
         var stage: hxd.Window = hxd.Window.getInstance();
-        this.pixelScale = Math.max(1.0, (cast Const.value0("PixelScale")) * (Math.min(stage.get_width() / 1920.0, stage.get_height() / 1080.0)));
+        this.pixelScale = Math.max(1.0, (cast Const.value0("PixelScale")) * (Math.min(stage.width / 1920.0, stage.height / 1080.0)));
         this.pixelScale = Math.floor(this.pixelScale * 4.0) / 4.0;
-        var width: Int = stage.get_width();
+        var width: Int = stage.width;
         var n: Int = Std.int(this.pixelScale * Viewport.NATIVE_WIDTH);
         Process.CUSTOM_STAGE_WIDTH = ((n < width ? n : width));
-        var height: Int = stage.get_height();
+        var height: Int = stage.height;
         var n2: Int = Std.int(this.pixelScale * Viewport.NATIVE_HEIGHT);
         Process.CUSTOM_STAGE_HEIGHT = ((n2 < height ? n2 : height));
         var pad: Int = 2;
         this.vpMask.clear();
-        if ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) < stage.get_width()) {
+        if ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) < stage.width) {
             var root2: h2d.Layers = this.root;
-            var rootX: Float = Std.int((stage.get_width() - (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) * 0.5);
+            var rootX: Float = Std.int((stage.width - (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) * 0.5);
             root2.x = rootX;
             this.vpMask.beginFill(0, cast 1);
-            this.vpMask.drawRect(-this.root.x - pad, -this.root.y - pad, this.root.x + pad, stage.get_height() + 2 * pad);
-            this.vpMask.drawRect(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) : Int), (-this.root.y - pad), stage.get_width() - ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) + pad, stage.get_height() + 2 * pad);
+            this.vpMask.drawRect(-this.root.x - pad, -this.root.y - pad, this.root.x + pad, stage.height + 2 * pad);
+            this.vpMask.drawRect(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width) : Int), (-this.root.y - pad), stage.width - ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)) + pad, stage.height + 2 * pad);
             this.vpMask.endFill();
         } else {
             var root3: h2d.Layers = this.root;
             root3.x = 0.0;
         }
-        if ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) < stage.get_height()) {
+        if ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) < stage.height) {
             var root4: h2d.Layers = this.root;
-            var rootY: Float = Std.int((stage.get_height() - (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())) * 0.5);
+            var rootY: Float = Std.int((stage.height - (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)) * 0.5);
             root4.y = rootY;
             this.vpMask.beginFill(0, cast 1);
-            this.vpMask.drawRect(-this.root.x - pad, -this.root.y - pad, stage.get_width() + 2 * pad, this.root.y + pad);
-            this.vpMask.drawRect((-this.root.x - pad), ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) : Int), (stage.get_width() + 2 * pad), stage.get_height() - ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())) + pad);
+            this.vpMask.drawRect(-this.root.x - pad, -this.root.y - pad, stage.width + 2 * pad, this.root.y + pad);
+            this.vpMask.drawRect((-this.root.x - pad), ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height) : Int), (stage.width + 2 * pad), stage.height - ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)) + pad);
             this.vpMask.endFill();
         } else {
             var root5: h2d.Layers = this.root;
             root5.y = 0.0;
         }
         if (this.loading != null) {
-            this.loading.onResize(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())), ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())));
+            this.loading.onResize(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width)), ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height)));
         }
     }
 

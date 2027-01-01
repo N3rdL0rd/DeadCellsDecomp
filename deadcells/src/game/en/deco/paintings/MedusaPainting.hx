@@ -82,23 +82,23 @@ class MedusaPainting extends en.deco.paintings.AnimatedPaintingBase {
     }
 
     public function playAnim(): Void {
-        var stopOnLastFrame: AnimManager = this.spr.get_anim().play(en.deco.paintings.MedusaPainting.animSpriteName, null, null).stopOnLastFrame();
+        var stopOnLastFrame: AnimManager = this.spr.anim.play(en.deco.paintings.MedusaPainting.animSpriteName, null, null).stopOnLastFrame();
         var fn: (Void -> Bool) = function(): Bool {
         this.shouldReset = true;
         return true;
     };
         var fn2: (Void -> Void) = fn;
         stopOnLastFrame.onEnd(fn2);
-        this.spr.get_anim().setSpeed(this.speed);
+        this.spr.anim.setSpeed(this.speed);
         this.playedAnim = true;
     }
 
     public function reset(): Void {
-        this.spr.get_anim().play(en.deco.paintings.MedusaPainting.fadeSpriteName, null, null).onEnd(function() {
+        this.spr.anim.play(en.deco.paintings.MedusaPainting.fadeSpriteName, null, null).onEnd(function() {
             this.spr.set(null, en.deco.paintings.MedusaPainting.baseSpriteName);
             this.playedAnim = false;
         });
-        this.spr.get_anim().setSpeed(this.speed);
+        this.spr.anim.setSpeed(this.speed);
         this.shouldReset = false;
     }
 

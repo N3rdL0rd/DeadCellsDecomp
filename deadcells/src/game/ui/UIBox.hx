@@ -5,6 +5,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 
 class UIBox extends h2d.Layers {
+    public var pixelScale(get, never): Float;
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
@@ -26,7 +27,7 @@ class UIBox extends h2d.Layers {
 
     public function new(idTile: String, wid: Float, hei: Float, padH: Int, padV: Int) {
         super(null);
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         this.scaleX = pixelScale;
         this.scaleY = pixelScale;
         this.isAdjusted = false;
@@ -62,25 +63,25 @@ class UIBox extends h2d.Layers {
         }
         var value: Float = this.borderW * 2;
         var wid2: Int;
-        if (Std.int(this.get_pixelScale() * value) < wid) {
+        if (Std.int(this.pixelScale * value) < wid) {
             wid2 = Std.int((wid > 0.0 ? wid + 0.5 : (wid < 0.0 ? wid - 0.5 : 0.0)));
         } else {
             var value2: Float = this.borderW * 2;
-            wid2 = Std.int(this.get_pixelScale() * value2);
+            wid2 = Std.int(this.pixelScale * value2);
         }
         this.wid = wid2;
         var value3: Float = this.borderH * 2;
         var hei2: Int;
-        if (Std.int(this.get_pixelScale() * value3) < hei) {
+        if (Std.int(this.pixelScale * value3) < hei) {
             hei2 = Std.int((hei > 0.0 ? hei + 0.5 : (hei < 0.0 ? hei - 0.5 : 0.0)));
         } else {
             var value4: Float = this.borderH * 2;
-            hei2 = Std.int(this.get_pixelScale() * value4);
+            hei2 = Std.int(this.pixelScale * value4);
         }
         this.hei = hei2;
         this.sg = new h2d.ScaleGrid(Assets.ui.getTile(idTile), this.borderW, this.borderH, null);
-        this.sg.set_width(Std.int(this.wid / this.get_pixelScale() + 2 * padH));
-        this.sg.set_height(Std.int(this.hei / this.get_pixelScale() + 2 * padV));
+        this.sg.width = Std.int(this.wid / this.pixelScale + 2 * padH);
+        this.sg.height = Std.int(this.hei / this.pixelScale + 2 * padV);
         super.addChildAt(this.sg, 2);
     }
 
@@ -195,15 +196,15 @@ class UIBox extends h2d.Layers {
                 throw "You forget to set BorderW & BorderH in UIBox for " + idTile;
         }
         this.secondarySg = new h2d.ScaleGrid(Assets.ui.getTile(idTile), borderW, borderH, null);
-        this.secondarySg.set_width(Std.int(this.wid / this.get_pixelScale() + 2 * this.padH));
-        this.secondarySg.set_height(Std.int(this.hei / this.get_pixelScale() + 2 * this.padV));
+        this.secondarySg.width = Std.int(this.wid / this.pixelScale + 2 * this.padH);
+        this.secondarySg.height = Std.int(this.hei / this.pixelScale + 2 * this.padV);
         super.addChildAt(this.secondarySg, 3);
     }
 
     public function adjust(): Void {
         this.isAdjusted = true;
-        var x: Float = -Std.int(this.padH * this.get_pixelScale());
-        var n: Int = Std.int(this.padV * this.get_pixelScale());
+        var x: Float = -Std.int(this.padH * this.pixelScale);
+        var n: Int = Std.int(this.padV * this.pixelScale);
         this.x = x;
         this.y = -n;
     }
@@ -305,27 +306,27 @@ class UIBox extends h2d.Layers {
         }
         var value: Float = this.borderW * 2;
         var wid: Int;
-        if (Std.int(this.get_pixelScale() * value) < newWid) {
+        if (Std.int(this.pixelScale * value) < newWid) {
             wid = Std.int((newWid > 0.0 ? newWid + 0.5 : (newWid < 0.0 ? newWid - 0.5 : 0.0)));
         } else {
             var value2: Float = this.borderW * 2;
-            wid = Std.int(this.get_pixelScale() * value2);
+            wid = Std.int(this.pixelScale * value2);
         }
         this.wid = wid;
         var value3: Float = this.borderH * 2;
         var hei: Int;
-        if (Std.int(this.get_pixelScale() * value3) < newHei) {
+        if (Std.int(this.pixelScale * value3) < newHei) {
             hei = Std.int((newHei > 0.0 ? newHei + 0.5 : (newHei < 0.0 ? newHei - 0.5 : 0.0)));
         } else {
             var value4: Float = this.borderH * 2;
-            hei = Std.int(this.get_pixelScale() * value4);
+            hei = Std.int(this.pixelScale * value4);
         }
         this.hei = hei;
-        this.sg.set_width(Std.int(this.wid / this.get_pixelScale() + 2 * this.padH));
-        this.sg.set_height(Std.int(this.hei / this.get_pixelScale() + 2 * this.padV));
+        this.sg.width = Std.int(this.wid / this.pixelScale + 2 * this.padH);
+        this.sg.height = Std.int(this.hei / this.pixelScale + 2 * this.padV);
         if (this.secondarySg != null) {
-            this.secondarySg.set_width(Std.int(this.wid / this.get_pixelScale() + 2 * this.padH));
-            this.secondarySg.set_height(Std.int(this.hei / this.get_pixelScale() + 2 * this.padV + 2.0));
+            this.secondarySg.width = Std.int(this.wid / this.pixelScale + 2 * this.padH);
+            this.secondarySg.height = Std.int(this.hei / this.pixelScale + 2 * this.padV + 2.0);
         }
         if (this.maskLogo != null) {
             this.maskLogo.width = this.sg.width;
@@ -343,7 +344,7 @@ class UIBox extends h2d.Layers {
         if (this.isAdjusted) {
             this.adjust();
         }
-        var pixelScale: Float = this.get_pixelScale();
+        var pixelScale: Float = this.pixelScale;
         this.scaleX = pixelScale;
         this.scaleY = pixelScale;
     }

@@ -35,7 +35,7 @@ class Stomper extends en.Mob {
     super.initGfx();
     var lib: SpriteLib = Assets.lib.get("atlas/stomper.atlas");
     super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.stomper0_n));
-    this.spr.get_anim().registerStateAnim("jumpLoop", 20, null, function(): Bool {
+    this.spr.anim.registerStateAnim("jumpLoop", 20, null, function(): Bool {
         var frames: Float;
         var flag: Bool;
         if (this.cd.has("jumping")) {
@@ -55,46 +55,46 @@ class Stomper extends en.Mob {
         }
         return true;
     });
-    this.spr.get_anim().registerStateAnim("land", 12, null, function(): Bool {
+    this.spr.anim.registerStateAnim("land", 12, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("delayedRocks");
         }
         return false;
     });
-    this.spr.get_anim().registerStateAnim("jumpLoop", 11, null, function(): Bool {
+    this.spr.anim.registerStateAnim("jumpLoop", 11, null, function(): Bool {
         if (!this.isOnGround()) {
             return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
         }
         return false;
     });
-    this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-    this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+    this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+    this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-    this.spr.get_anim().registerStateAnim("walk", 3, null, this.isWalking);
-    this.spr.get_anim().registerStateAnim("idleB", 2, 1.5, function(): Bool {
+    this.spr.anim.registerStateAnim("walk", 3, null, this.isWalking);
+    this.spr.anim.registerStateAnim("idleB", 2, 1.5, function(): Bool {
         if (this.cd.has("idling")) {
             return !this.useIdleA;
         }
         return false;
     });
-    this.spr.get_anim().registerStateAnim("idleA", 1, 1.5, function(): Bool {
+    this.spr.anim.registerStateAnim("idleA", 1, 1.5, function(): Bool {
         if (this.cd.has("idling")) {
             return this.useIdleA;
         }
         return false;
     });
-    this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-    this.spr.get_anim().registerTransition("atk", "*", "atkIdle", null, null, null);
-    this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-    this.spr.get_anim().registerTransition("idle", "atkLoad", "idleAtkLoad", cast 2, null, null);
-    this.spr.get_anim().registerTransition("idle", "jumpLoad", "idleJumpLoad", cast 1, null, null);
-    this.spr.get_anim().registerTransition("jumpLoop", "idle", "jumpLoopIdle", cast 2, null, null);
-    this.spr.get_anim().registerTransition("walk", "atkLoad", "idleAtkLoad", cast 2, null, null);
-    this.spr.get_anim().registerTransition("stun", "idle", "stunIlde", null, null, null);
+    this.spr.anim.registerStateAnim("idle", 0, null, null);
+    this.spr.anim.registerTransition("atk", "*", "atkIdle", null, null, null);
+    this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+    this.spr.anim.registerTransition("idle", "atkLoad", "idleAtkLoad", cast 2, null, null);
+    this.spr.anim.registerTransition("idle", "jumpLoad", "idleJumpLoad", cast 1, null, null);
+    this.spr.anim.registerTransition("jumpLoop", "idle", "jumpLoopIdle", cast 2, null, null);
+    this.spr.anim.registerTransition("walk", "atkLoad", "idleAtkLoad", cast 2, null, null);
+    this.spr.anim.registerTransition("stun", "idle", "stunIlde", null, null, null);
     this.sprScaleX = this.sprScaleY = 0.75;
     this.stomp = new tool.CPoint(0, 0);
     this.stompTcx = -1;
@@ -133,7 +133,7 @@ class Stomper extends en.Mob {
                 var this2: en.mob.Stomper = this;
                 this2.dir = this2.dir * -1;
             }
-            this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
+            this.spr.anim.play(inf.chargeAnim, null, null).loop(null).setSpeed(cast(inf.chargeAnimSpd, Float));
             atk.playChargeSfx(null, null);
             var tcx: Int = this.getStompTcx(cast(inf.props.distance, Float));
             var levelMap5: LevelMap = this.getLevelMap();
@@ -162,21 +162,21 @@ class Stomper extends en.Mob {
         var cellX: Float;
         var left: Int;
         var pf: Platform;
-        this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+        this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
         atk.playReleaseSfx(null, null);
         var bump: Float = cast(inf.props.bump, Float) * this.dir;
         var life: Int = this.life;
         if (life > 0 && !this.destroyed) {
             var signBump: Int = (bump > 0.0 ? 1 : -1);
             var value5: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
-            if (this.get_pf() == null) {
+            if (this.pf == null) {
                 absDiff = 0.0;
             } else {
                 cellX = this.cx + this.xr;
                 if (signBump == -1) {
-                    left = this.get_pf().left;
+                    left = this.pf.left;
                 } else {
-                    pf = this.get_pf();
+                    pf = this.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = cellX - left;
@@ -214,7 +214,7 @@ class Stomper extends en.Mob {
         s.setTimers(inf2.charge, inf2.coolDown, null);
         s.useSoundsFromMob(inf2);
         s.dynOnChargeStart = () -> {
-        this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
+        this.spr.anim.play(inf2.chargeAnim, null, null).loop(null).setSpeed(cast(inf2.chargeAnimSpd, Float));
         s.playChargeSfx(null, null);
         return;
     };
@@ -234,10 +234,10 @@ class Stomper extends en.Mob {
         } else {
             d = value;
         }
-        this.get_mvWalk().hJump(this.dir * d, cast(inf2.props.height, Float), cast(inf2.props.speed, Float), false);
+        this.mvWalk.hJump(this.dir * d, cast(inf2.props.height, Float), cast(inf2.props.speed, Float), false);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("jumping", 99999.0 * this.cd.baseFps, false);
-        this.spr.get_anim().stopWithStateAnims();
+        this.spr.anim.stopWithStateAnims();
         s.playReleaseSfx(null, null);
         return;
     };
@@ -331,7 +331,7 @@ class Stomper extends en.Mob {
                 flag = false;
             }
             var flag2: Bool;
-            if (flag && this.queuedOldSkill == null && this.aTarget.get_pf() == super.get_pf()) {
+            if (flag && this.queuedOldSkill == null && this.aTarget.pf == super.get_pf()) {
                 var aTarget2: Entity = this.aTarget;
                 flag2 = this.sightCheck(aTarget2);
             } else {
@@ -417,7 +417,7 @@ class Stomper extends en.Mob {
                     } else {
                         flag19 = false;
                     }
-                    if (flag19 && this.aTarget.get_pf() != super.get_pf()) {
+                    if (flag19 && this.aTarget.pf != super.get_pf()) {
                         this.teleJump.prepare(null);
                     }
                 }

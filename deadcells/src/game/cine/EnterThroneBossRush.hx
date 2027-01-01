@@ -30,16 +30,16 @@ class EnterThroneBossRush extends GameCinematic {
         var langT: GetText = Lang.t;
         var nameBossTxt: Text = Assets.makeMedievalText(langT.get(this.boss.infos.name, null), true, null, null);
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var x: Float = Std.int(customStageWidth - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+        var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var x: Float = Std.int(customStageWidth - Std.int(nameBossTxt.textWidth * nameBossTxt.scaleX)) >> 1;
         nameBossTxt.x = x;
-        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
         nameBossTxt.y = customStageHeight * 0.18;
         nameBossTxt.alpha = 0.0;
-        nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
+        nameBossTxt.visible = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
         this.cm.create({
             this.boss.dir = 1;
-            this.boss.spr.get_anim().play("land", null, null).loop(null);
+            this.boss.spr.anim.play("land", null, null).loop(null);
             hero.lookAt(this.boss);
             HUD.ME.hide(null);
             500;
@@ -53,16 +53,16 @@ class EnterThroneBossRush extends GameCinematic {
                 pr.Game.ME.curLevel.viewport.goTo((this.boss.getFootX() + this.throne.getFootX() * 1.5) / 2.5, this.boss.getCenterY() - 30.0, null);
             }
             900;
-            this.boss.spr.get_anim().stopWithStateAnims();
+            this.boss.spr.anim.stopWithStateAnims();
             600;
-            this.boss.spr.get_anim().play("volte", null, null).stopOnLastFrame().onEnd(() -> this.cm.signal("anim"));
+            this.boss.spr.anim.play("volte", null, null).stopOnLastFrame().onEnd(() -> this.cm.signal("anim"));
             end("anim");
-            this.boss.spr.get_anim().play("volteCrouch", null, null).stopOnLastFrame().onEnd(() -> this.cm.signal("anim"));
+            this.boss.spr.anim.play("volteCrouch", null, null).stopOnLastFrame().onEnd(() -> this.cm.signal("anim"));
             end("anim");
             this.boss.lookAt(hero);
             pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
             pr.Game.ME.curLevel.viewport.goTo((this.boss.playZone.left + this.boss.playZone.wid * 0.5) * 24.0, this.boss.playZone.walkY * 24 - 30, null);
-            this.boss.spr.get_anim().play("stomp", null, null).setSpeed(2.1).stopOnLastFrame();
+            this.boss.spr.anim.play("stomp", null, null).setSpeed(2.1).stopOnLastFrame();
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_jump, null, null, null);
             50;
             pr.Game.ME.curLevel.fx.flashMask(7308232, 0.15, 0.3);
@@ -92,7 +92,7 @@ class EnterThroneBossRush extends GameCinematic {
                 e.close(null);
             }
             1000;
-            this.boss.spr.get_anim().play("stompIdle", null, null).setSpeed(0.66).onEnd(() -> this.cm.signal("anim"));
+            this.boss.spr.anim.play("stompIdle", null, null).setSpeed(0.66).onEnd(() -> this.cm.signal("anim"));
             end("anim");
             350;
             @:step {
@@ -102,7 +102,7 @@ class EnterThroneBossRush extends GameCinematic {
             };
             200;
             this.boss.lookAt(hero);
-            this.boss.spr.get_anim().play("taunt", null, null);
+            this.boss.spr.anim.play("taunt", null, null);
             500;
             this.tw.createMs(nameBossTxt.alpha, 1.0, 200.0);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_introTaunt, null, null, null);

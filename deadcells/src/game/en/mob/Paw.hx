@@ -192,11 +192,13 @@ class AnimatedPaw {
         this.state = en.mob.PawState.Fixed;
     }
 
+    public var hasClaw(never, set): Bool;
     public function set_hasClaw(v: Bool): Bool {
         this.paw.hasClaw = v;
         return v;
     }
 
+    public var segmentLength(never, set): Int;
     public function set_segmentLength(v: Int): Int {
         this.paw.segmentLength = v;
         return v;

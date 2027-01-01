@@ -35,15 +35,15 @@ class BulletBlade extends tool.Weapon {
                     var bumpDir: Int = (value > 0.0 ? 1 : -1);
                     var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                     var absDiff: Float;
-                    if (owner2.get_pf() == null) {
+                    if (owner2.pf == null) {
                         absDiff = 0.0;
                     } else {
                         var ownerX: Float = owner2.cx + owner2.xr;
                         var left: Int;
                         if (bumpDir == -1) {
-                            left = owner2.get_pf().left;
+                            left = owner2.pf.left;
                         } else {
-                            var pf: Platform = owner2.get_pf();
+                            var pf: Platform = owner2.pf;
                             left = pf.left + pf.wid - 1 + 1;
                         }
                         var diff: Float = ownerX - left;

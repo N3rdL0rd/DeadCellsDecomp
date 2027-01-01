@@ -70,15 +70,15 @@ class RichterNpc extends en.inter.Npc {
             cage.y = this.getFootY();
             this._level.scroller.addChildAt(this.cage, Const.DP_ROOM_MAIN_BACK);
         }
-        this.spr.get_anim().registerStateAnim("npcRichterFlipTalk", 3, 1.0, function(): Bool {
+        this.spr.anim.registerStateAnim("npcRichterFlipTalk", 3, 1.0, function(): Bool {
         if (this.cd.has("talking")) {
             return this.headFlip;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("npcRichterTalk", 2, 1.0, () -> this.cd.has("talking"));
-        this.spr.get_anim().registerStateAnim("npcRichterFlip", 1, 1.0, () -> this.headFlip);
-        this.spr.get_anim().registerStateAnim("npcRichter", 0, 1.0, null);
+        this.spr.anim.registerStateAnim("npcRichterTalk", 2, 1.0, () -> this.cd.has("talking"));
+        this.spr.anim.registerStateAnim("npcRichterFlip", 1, 1.0, () -> this.headFlip);
+        this.spr.anim.registerStateAnim("npcRichter", 0, 1.0, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

@@ -12,6 +12,7 @@ class AirJump extends tool.HeroMainSkill {
         super(hero, game, skillInfos);
     }
 
+    public var airJumps(get, set): Int;
     public function get_airJumps(): Int {
         return this.blackboard.airJumps;
     }
@@ -36,7 +37,7 @@ class AirJump extends tool.HeroMainSkill {
     public override function passivePreUpdate(): Void {
         super.passivePreUpdate();
         if (this.hero.isOnGround()) {
-            this.set_airJumps(0);
+            this.airJumps = 0;
         }
     }
 
@@ -45,9 +46,9 @@ class AirJump extends tool.HeroMainSkill {
         var blackboard: tool.mainSkills.blackboards.JumpBlackBoard;
         var flag: Bool;
         if (super.canUse() && !this.hero.moveBlocked() && (Main.ME.options.holdToJump ? !this.blackboard.isHoldJumpLock && this.hero.collisionMode != CollisionMode.Ladder : !this.hero.cd.has("jumpLock"))) {
-            airJumps = this.get_airJumps();
+            airJumps = this.airJumps;
             blackboard = this.blackboard;
-            flag = airJumps < (blackboard.get_game().hasGameplayMod(GameplayMod.SuperJumps) ? 4 : (blackboard.get_game().hero.inventory.hasEquipedAffix("QuadrupleJump") ? 3 : (blackboard.get_game().hero.inventory.hasEquipedAffix("TripleJump") ? 2 : 1)));
+            flag = airJumps < (blackboard.game.hasGameplayMod(GameplayMod.SuperJumps) ? 4 : (blackboard.game.hero.inventory.hasEquipedAffix("QuadrupleJump") ? 3 : (blackboard.game.hero.inventory.hasEquipedAffix("TripleJump") ? 2 : 1)));
         } else {
             flag = false;
         }
@@ -113,8 +114,8 @@ class AirJump extends tool.HeroMainSkill {
             hero.tutoTip.hide();
         }
         var aj: tool.mainSkills.AirJump = this;
-        aj.set_airJumps(aj.get_airJumps() + 1);
-        if (Main.ME.options.holdToJump && this.get_airJumps() != 0) {
+        aj.airJumps = aj.airJumps + 1;
+        if (Main.ME.options.holdToJump && this.airJumps != 0) {
             this.blackboard.isHoldJumpLock = true;
             var cd2: tool.Cooldown = this.cd;
             cd2.setF("holdJumpLock", this.holdDoubleJumpLock * this.cd.baseFps, false);
@@ -125,7 +126,7 @@ class AirJump extends tool.HeroMainSkill {
     }
 
     public function onStartClimbing(onLadder: Bool): Void {
-        this.set_airJumps(0);
+        this.airJumps = 0;
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {

@@ -40,15 +40,15 @@ class Knight extends en.inter.Npc {
             super.initSprite(Assets.lib.get("atlas/knight.atlas"), "npcKnightIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         }
         if (!this.gotKilled()) {
-            this.spr.get_anim().registerStateAnim("npcKnightFlipIdleTalk", 3, 0.4, function(): Bool {
+            this.spr.anim.registerStateAnim("npcKnightFlipIdleTalk", 3, 0.4, function(): Bool {
         if (this.cd.has("talking")) {
             return this.headFlip;
         }
         return false;
     });
-            this.spr.get_anim().registerStateAnim("npcKnightIdleTalk", 2, 0.4, () -> this.cd.has("talking"));
-            this.spr.get_anim().registerStateAnim("npcKnightFlipIdle", 1, 0.2, () -> this.headFlip);
-            this.spr.get_anim().registerStateAnim("npcKnightIdle", 0, 0.2, null);
+            this.spr.anim.registerStateAnim("npcKnightIdleTalk", 2, 0.4, () -> this.cd.has("talking"));
+            this.spr.anim.registerStateAnim("npcKnightFlipIdle", 1, 0.2, () -> this.headFlip);
+            this.spr.anim.registerStateAnim("npcKnightIdle", 0, 0.2, null);
         }
     }
 
@@ -86,7 +86,7 @@ class Knight extends en.inter.Npc {
             return;
         }
         var onComplete: (Void -> Void) = function() {
-            this.h.spr.get_anim().stopWithStateAnims();
+            this.h.spr.anim.stopWithStateAnims();
             this.getUser().story.incNpcProgress(this.npcId);
             this.closeAllSays();
             this.stopTalking();
@@ -107,9 +107,9 @@ class Knight extends en.inter.Npc {
                 end;
                 this.closeSay();
                 150;
-                this.h.spr.get_anim().play("me", null, null);
+                this.h.spr.anim.play("me", null, null);
                 1000;
-                this.h.spr.get_anim().play("yes", null, null);
+                this.h.spr.anim.play("yes", null, null);
                 1250;
                 this.say("...", null, null, null);
                 end;
@@ -122,7 +122,7 @@ class Knight extends en.inter.Npc {
                 this.say(Lang.t._("Cela doit être étrange de revenir d'entre les morts."), null, null, null);
                 end;
                 this.closeAllSays();
-                this.h.spr.get_anim().play("what", null, null).setSpeed(1.5);
+                this.h.spr.anim.play("what", null, null).setSpeed(1.5);
                 600;
                 this.say(Lang.t._("Vous avez sûrement remarqué non ?"), null, null, null);
                 end;
@@ -139,7 +139,7 @@ class Knight extends en.inter.Npc {
                 this.say(Lang.t._("Mais vous n'êtes pas le premier dans ce cas là, si c'est votre question..."), null, null, null);
                 end;
                 this.closeAllSays();
-                this.h.spr.get_anim().play("travolta", null, null).setSpeed(0.75).onEnd(() -> gc.cm.signal("anim"));
+                this.h.spr.anim.play("travolta", null, null).setSpeed(0.75).onEnd(() -> gc.cm.signal("anim"));
                 end("anim");
                 onComplete();
                 gc.destroyed = true;
@@ -160,7 +160,7 @@ class Knight extends en.inter.Npc {
                 end;
                 this.closeAllSays();
                 100;
-                this.h.spr.get_anim().play("no", null, null);
+                this.h.spr.anim.play("no", null, null);
                 1500;
                 this.setHeadFlip(true);
                 1200;
@@ -179,7 +179,7 @@ class Knight extends en.inter.Npc {
                     arg0H.dir = arg0H.dir * -1;
                 };
                 500;
-                this.h.spr.get_anim().play("what", null, null).setSpeed(1.5);
+                this.h.spr.anim.play("what", null, null).setSpeed(1.5);
                 600;
                 this.say(Lang.t._("On croirait presque que cette île est vivante."), 12589080, null, null);
                 end;
@@ -205,7 +205,7 @@ class Knight extends en.inter.Npc {
                 100;
                 this.setHeadFlip(true);
                 200;
-                this.h.spr.get_anim().play("yes", null, null);
+                this.h.spr.anim.play("yes", null, null);
                 1200;
                 this.setHeadFlip(false);
                 300;
@@ -224,7 +224,7 @@ class Knight extends en.inter.Npc {
                 this.say(Lang.t._("Comme tous les autres."), null, null, null);
                 end;
                 this.closeAllSays();
-                this.h.spr.get_anim().play("what", null, null);
+                this.h.spr.anim.play("what", null, null);
                 1000;
                 onComplete();
                 gc2.destroyed = true;
@@ -260,11 +260,11 @@ class Knight extends en.inter.Npc {
                     arg0H.dir = arg0H.dir * -1;
                 };
                 700;
-                this.h.spr.get_anim().play("what", null, null);
+                this.h.spr.anim.play("what", null, null);
                 1500;
                 gc3.heroWalkUntil(this.h, this.getFootX() + this.dir * 24, -this.dir, (null : (Void -> Void)));
                 end;
-                this.h.spr.get_anim().play("kickChest", null, null);
+                this.h.spr.anim.play("kickChest", null, null);
                 600;
                 this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_flesh, this.getFootX(), this.getCenterY(), cast 1, null, null);
                 this._level.fx.footKick(this.h);

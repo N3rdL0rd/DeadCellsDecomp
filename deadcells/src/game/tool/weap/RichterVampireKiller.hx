@@ -47,7 +47,7 @@ class RichterVampireKiller extends tool.Weapon {
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (this.owner.affects[0].length > 0) {
-            var a: AnimManager = this.owner.spr.get_anim().play(cinf.props.altAnim, null, null).stopOnLastFrame();
+            var a: AnimManager = this.owner.spr.anim.play(cinf.props.altAnim, null, null).stopOnLastFrame();
             var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
                 var cinfAnimSpd: Float = cast(cinf.animSpd, Float);

@@ -52,7 +52,7 @@ class FakeHeroDeath extends GameCinematic {
         this.inf = skillInf;
         this.heroDeathChannel = heroDeathChannel;
         this.lostBody = lostBody;
-        if (this.queen.get_isInCutScreenPhase()) {
+        if (this.queen.isInCutScreenPhase) {
             this.queen.prepareLevelUp();
         }
         this.queen.lockAiS(99999.0);
@@ -187,7 +187,7 @@ class FakeHeroDeath extends GameCinematic {
             500;
             this.gameOverScreen.dispose();
             this.queen.say(Lang.t._("Oh no you don't! || Queen reacting to first hero death before reviving him."), null, null, null);
-            this.queen.spr.get_anim().unsuspend();
+            this.queen.spr.anim.unsuspend();
             this.hero.visible = true;
             @:step {
                 var arg0Corpse: en.HeroDeadCorpse = this.corpse;
@@ -201,21 +201,21 @@ class FakeHeroDeath extends GameCinematic {
                 var dir3: Int = arg0Hero2.dirTo(arg0Queen);
                 arg0Hero.dir = dir3;
             };
-            this.hero.spr.get_anim().play("Choke", null, null).loop(null).setSpeed(0.5);
+            this.hero.spr.anim.play("Choke", null, null).loop(null).setSpeed(0.5);
             this.hero.setDepth(Const.DP_ROOM_MAIN);
             this.queen.setDepth(Const.DP_ROOM_MAIN);
             this.hom.kill();
             pr.Game.ME.curLevel.viewport.track(this.queen, null);
             this.corpse.destroy();
             this.repeat(this.holdHeroFx, this.moveTimeS, 0.04);
-            this.queen.spr.get_anim().play("bulletStop", null, null).setPlayRatio(0.66);
+            this.queen.spr.anim.play("bulletStop", null, null).setPlayRatio(0.66);
             this.recalHeroToQueen();
-            this.queen.spr.get_anim().play("idleBulletStop", null, null).play("bulletStop", 99999, true);
+            this.queen.spr.anim.play("idleBulletStop", null, null).play("bulletStop", 99999, true);
             end("heroBack");
-            this.hero.spr.get_anim().setSpeed(1.0);
+            this.hero.spr.anim.setSpeed(1.0);
             this.queen.handGlintFx();
             this.queen.grabbedHero = this.hero;
-            this.queen.spr.get_anim().play("grab", null, null).setPlayRatio(0.66).setSpeed(0.5).stopOnLastFrame().onEnd(() -> this.cm.signal("beheadedRisen"));
+            this.queen.spr.anim.play("grab", null, null).setPlayRatio(0.66).setSpeed(0.5).stopOnLastFrame().onEnd(() -> this.cm.signal("beheadedRisen"));
             end("beheadedRisen");
             this.queen.say(Lang.t._("I'm not done with you. || After Queen recovered beheaded's corpse and is about to revive him."), null, null, null);
             this.hideBars(function(): Void {
@@ -252,7 +252,7 @@ class FakeHeroDeath extends GameCinematic {
             pr.Game.ME.curLevel.viewport.shakeS(0.3, 1.0, 1.0);
             this.hero.heroHead.cineHeadMode = null;
             this.hero.setHeadMode(tool.HeadMode.Electric(16742656, 15213312), 1.5, null);
-            this.hero.spr.get_anim().setSpeed(0.0);
+            this.hero.spr.anim.setSpeed(0.0);
             pr.Game.ME.curLevel.fx.flaskHeal(this.hero, 2337619);
             this.hero.heal(heroHealAmount);
             this.hitQueenFor(queenDmgAmount);
@@ -298,7 +298,7 @@ class FakeHeroDeath extends GameCinematic {
                 heroCd.unset("wallGrabLock" + 1);
             };
             this.hero.removeAllAffects(13);
-            this.hero.spr.get_anim().setSpeed(2.0);
+            this.hero.spr.anim.setSpeed(2.0);
             this.queen.say(Lang.t._("Now fight. For real, this time. || After Queen revived the beheaded."), null, null, null);
             this.queen.unlockAi();
             @:step {
@@ -320,15 +320,15 @@ class FakeHeroDeath extends GameCinematic {
     }
 
     public function pauseMusic(): Void {
-        Audio.ME.musicOverride.set_pause(true);
+        Audio.ME.musicOverride.pause = true;
     }
 
     public function restartMusic(): Void {
         var me: Audio = Audio.ME;
         me.overrideMusic(tool.MusicManager.get(this.queen.infos.props.combatMusic, null), null, null);
-        Audio.ME.musicOverride.set_pause(false);
+        Audio.ME.musicOverride.pause = false;
         var musicOverride: hxd.snd.Channel = Audio.ME.musicOverride;
-        musicOverride.set_position(cast(this.queen.infos.props.range, Float));
+        musicOverride.position = cast(this.queen.infos.props.range, Float);
         Audio.ME.fadeOverrideMusicToVolume(1.0, 0.33, null);
     }
 
@@ -350,14 +350,14 @@ class FakeHeroDeath extends GameCinematic {
         pr.Game.ME.curLevel.fx.flashMask(this.baseColor, 0.05, 0.03);
         var level2: pr.Level = this.hero._level;
         var x: Float = this.hero.getFootX() + (10.0 + Math.random() * 90.0) * (Std.random(2) * 2 - 1);
-        FlashLight.create(level2, x, this.hero.getFootY() - (this.hero.getFootY() - this.hero.get_headY()) * r, this.baseColor, 144.0, 0.35, 0.2, null);
+        FlashLight.create(level2, x, this.hero.getFootY() - (this.hero.getFootY() - this.hero.headY) * r, this.baseColor, 144.0, 0.35, 0.2, null);
         var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
         var hero8: en.Hero = this.hero;
         var fx: Float = this.hero.getFootX() + (40.0 + Math.random() * (40.0 + 150.0 * (1.0 - r) - 40.0)) * (Std.random(2) * 2 - 1);
         var hero5: en.Hero = this.hero;
         var heroCellY: Float = hero5.cy + hero5.yr;
-        var headX: Float = this.hero.get_headX();
-        curLevelFx.heroHeadLightnings(hero8, fx, heroCellY * 24.0, headX, this.hero.getFootY() - (this.hero.getFootY() - this.hero.get_headY()) * r, this.baseColor);
+        var headX: Float = this.hero.headX;
+        curLevelFx.heroHeadLightnings(hero8, fx, heroCellY * 24.0, headX, this.hero.getFootY() - (this.hero.getFootY() - this.hero.headY) * r, this.baseColor);
     }
 
     @:inject
@@ -388,9 +388,9 @@ class FakeHeroDeath extends GameCinematic {
             p.scaleX = rnd(0.25, 0.4) * sizeScale;
             p.scaleY = rnd(0.25, 0.4) * sizeScale;
             p.scaleYMul = 0.98;
-            p.set_lifeS(0.0);
+            p.lifeS = 0.0;
             p.data0 = 1.0;
-            p.set_lifeS(lifeS);
+            p.lifeS = lifeS;
             p.userData = tracked;
             p.onUpdate = followFunction;
         }
@@ -402,8 +402,8 @@ class FakeHeroDeath extends GameCinematic {
         var startX: Float = this.hero.getFootX();
         var startY: Float = this.hero.getFootY();
         var targetHeight: Float = this.queen.getFootY() - 96.0;
-        var targetX: Float = this.queen.get_handX() + this.hero.dir * cast(this.inf.props.x, Float) * 24.0;
-        var targetY: Float = this.queen.get_handY() + cast(this.inf.props.y, Float) * 24.0;
+        var targetX: Float = this.queen.handX + this.hero.dir * cast(this.inf.props.x, Float) * 24.0;
+        var targetY: Float = this.queen.handY + cast(this.inf.props.y, Float) * 24.0;
         var firstEnded = false;
         this.queen.delayer.addS(null, () -> this.queen.startHandSmokeS(this.moveTimeS - 0.15), 0.15);
         this.hero.collisionMode = CollisionMode.None;
@@ -508,10 +508,10 @@ class FakeHeroDeath extends GameCinematic {
             p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             p.frictX = p.frictY = 0.95;
             p.scaleMul = 0.985;
-            p.set_lifeS(1.0 + Math.random() * 2.0);
+            p.lifeS = 1.0 + Math.random() * 2.0;
             p.groundY = groundY;
             var rand2: Float = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-            p.set_delayS(rand2);
+            p.delayS = rand2;
             p.onBounce = this._fxHomunculusExit.bind(p);
         }
         var p: HParticle = this.pool.alloc(this.fxSb, pr.Game.ME.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxSmokeWhite", (null : ((Int) -> Int)), null), null), x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : AllocPos), (null : tool.FxTileCache.FxTile));
@@ -528,7 +528,7 @@ class FakeHeroDeath extends GameCinematic {
         p.frictX = p.frictY = 0.92;
         p.rotation = Math.random() * 6.28;
         p.dr = 0.03 + Math.random() * 0.03;
-        p.set_lifeS(0.3 + Math.random() * 0.2);
+        p.lifeS = 0.3 + Math.random() * 0.2;
         p = this.pool.alloc(this.fxSb, pr.Game.ME.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxSmokeWhite", (null : ((Int) -> Int)), null), null), x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : AllocPos), (null : tool.FxTileCache.FxTile));
         p.colorize(c);
         var value15: Float = Math.random() * 0.15;
@@ -543,7 +543,7 @@ class FakeHeroDeath extends GameCinematic {
         p.frictX = p.frictY = 0.92;
         p.rotation = Math.random() * 6.28;
         p.dr = 0.03 + Math.random() * 0.03;
-        p.set_lifeS(0.3 + Math.random() * 0.2);
+        p.lifeS = 0.3 + Math.random() * 0.2;
     }
 
     public function gameOverTitle(): GameOver {
@@ -595,7 +595,7 @@ class FakeHeroDeath extends GameCinematic {
             this.hero.setPosPixel(this.recoverX, this.recoverY);
             if (this.hero.spr.groupName != "Choke") {
                 var loop: AnimManager;
-                loop = this.hero.spr.get_anim().play("Choke", null, null).loop(null);
+                loop = this.hero.spr.anim.play("Choke", null, null).loop(null);
                 if (!loop.destroyed && loop.stack.length > 0) {
                     loop.stack[loop.stack.length - 1].speed = 0.5;
                 }

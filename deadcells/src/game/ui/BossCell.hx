@@ -114,7 +114,7 @@ class BossCell extends Pkg_libs_Process {
                 p.dsX = 0.1 + Math.random() * 0.04999999999999999;
                 p.dsFrict = 0.97 + Math.random() * 0.010000000000000009;
                 p.scaleXMul = 0.97 + Math.random() * 0.020000000000000018;
-                p.set_lifeS(0.3 + Math.random() * 0.10000000000000003);
+                p.lifeS = 0.3 + Math.random() * 0.10000000000000003;
             }
         }
         s = 0.45;
@@ -128,7 +128,7 @@ class BossCell extends Pkg_libs_Process {
             p.scaleX = s * (1.0 + 0.1 * Math.cos(this.id + i * 0.9 + this.ftime * 0.1));
             p.scaleY = s * (1.0 + 0.1 * Math.sin(this.id + i * 0.9 + this.ftime * 0.1));
             p.rotation = this.id + this.ftime * 0.01 * (i % 2 == 0 ? 1 : -1);
-            p.set_lifeS(0.1);
+            p.lifeS = 0.1;
         }
         var s2: Int = 1;
         var n3: Int = 2;
@@ -141,7 +141,7 @@ class BossCell extends Pkg_libs_Process {
             p.scaleX = s2 * (1.0 + 0.1 * Math.cos(this.ftime * 0.05 + i * 0.1));
             p.scaleY = s2 * (1.0 + 0.1 * Math.sin(this.ftime * 0.05 + i * 0.1));
             p.rotation = this.id + this.ftime * 0.01 + i * 0.15;
-            p.set_lifeS(0.06);
+            p.lifeS = 0.06;
         }
     }
 
@@ -161,7 +161,7 @@ class BossCell extends Pkg_libs_Process {
                 p.colorAnimS(16754176, 2442170, 0.1 + Math.random() * 0.1);
                 p.setFadeS(0.1 + 0.4 * z * (1.0 - i * 0.15), 0.0, 0.15);
                 p.scaleX = p.scaleY = 1.0 + 0.8 * z;
-                p.set_lifeS(0.12);
+                p.lifeS = 0.12;
             }
         }
     }
@@ -194,7 +194,7 @@ class BossCell extends Pkg_libs_Process {
         var coreLight2: HSprite = this.coreLight;
         coreLight2.x = x;
         coreLight2.y = y;
-        this.coreLight.set_visible(this.hasShineFx && !this.inTube);
+        this.coreLight.visible = this.hasShineFx && !this.inTube;
         var rand: Float = 0.7 + Math.random() * 0.30000000000000004;
         this.coreLight.alpha = rand * (this.inTube ? 0.3 : 1.0);
         var coreLight3: HSprite = this.coreLight;
@@ -243,15 +243,15 @@ class BossCell extends Pkg_libs_Process {
     public function setVisibility(isVisible: Bool): Void {
         if (this.isVisible != isVisible) {
             for (smoke in this.backSmoke) {
-                smoke.set_visible(isVisible);
+                smoke.visible = isVisible;
             }
             for (core in this.cores) {
-                core.set_visible(isVisible);
+                core.visible = isVisible;
             }
-            this.coreLight.set_visible(isVisible);
-            this.phong.set_visible(isVisible);
-            this.fxAddSb.set_visible(isVisible);
-            this.fxNormalSb.set_visible(isVisible);
+            this.coreLight.visible = isVisible;
+            this.phong.visible = isVisible;
+            this.fxAddSb.visible = isVisible;
+            this.fxNormalSb.visible = isVisible;
             this.isVisible = isVisible;
         }
     }

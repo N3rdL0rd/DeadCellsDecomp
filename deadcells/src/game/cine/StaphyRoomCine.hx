@@ -64,10 +64,10 @@ class StaphyRoomCine extends GameCinematic {
                 var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
                 arg0LilStaphy.dir = arg0Hero.dirTo(arg0LilStaphy2);
             };
-            this.hero.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);
+            this.hero.spr.anim.play("idleRemain", null, null).play("remain", 99999, true);
             1200;
             @:step {
-                var play: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
+                var play: AnimManager = this.lilStaphy.spr.anim.play("staphy_1_idleB", null, null);
                 var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
                 if (arg0LilStaphy2._infos == null) {
                     arg0LilStaphy2._infos = Data.mob.byId.get(arg0LilStaphy2.type);
@@ -86,7 +86,7 @@ class StaphyRoomCine extends GameCinematic {
             };
             500;
             @:step {
-                var play: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
+                var play: AnimManager = this.lilStaphy.spr.anim.play("staphy_1_idleB", null, null);
                 var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
                 if (arg0LilStaphy2._infos == null) {
                     arg0LilStaphy2._infos = Data.mob.byId.get(arg0LilStaphy2.type);
@@ -114,7 +114,7 @@ class StaphyRoomCine extends GameCinematic {
             };
             500;
             @:step {
-                var play: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
+                var play: AnimManager = this.lilStaphy.spr.anim.play("staphy_1_idleB", null, null);
                 var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
                 if (arg0LilStaphy2._infos == null) {
                     arg0LilStaphy2._infos = Data.mob.byId.get(arg0LilStaphy2.type);
@@ -157,15 +157,15 @@ class StaphyRoomCine extends GameCinematic {
             200;
             this.lilStaphy.removeAllAffects(15);
             pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
-            this.hero.spr.get_anim().play("idle", null, null).loop(null);
+            this.hero.spr.anim.play("idle", null, null).loop(null);
             700;
             this.disableBars();
             this.dropLilStaphy(this.lilStaphy.cx, this.lilStaphy.cy);
             this.lilStaphy.destroy();
             400;
-            this.hero.spr.get_anim().play("what", null, null);
+            this.hero.spr.anim.play("what", null, null);
             700;
-            this.hero.spr.get_anim().stopWithStateAnims();
+            this.hero.spr.anim.stopWithStateAnims();
             this.destroyed = true;
         });
     }

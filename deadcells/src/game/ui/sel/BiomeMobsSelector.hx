@@ -27,8 +27,8 @@ class BiomeMobsSelector extends BiomeSelector {
         var globalRightFlowCenterY: Float = super.get_globalRightFlowCenterY();
         mobsFlow.x = globalRightFlowCenterX;
         mobsFlow.y = globalRightFlowCenterY;
-        this.mobsFlow.set_horizontalAlign(this.mobsFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle));
-        this.mobsFlow.set_maxWidth(this.rightFlow.maxWidth);
+        this.mobsFlow.horizontalAlign = this.mobsFlow.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        this.mobsFlow.maxWidth = this.rightFlow.maxWidth;
         this.root.addChild(this.mobsFlow);
         this.mobs = ([] : Array<String>);
         this.mobsIcons = ([] : Array<Icon>);
@@ -66,7 +66,7 @@ class BiomeMobsSelector extends BiomeSelector {
             }
             this.mobs.push(mob.mob.id.toString());
             icon = Icon.createMobIcon(mob.mob.id.toString(), this.rightFlow);
-            var scaleX: Float = this.get_pixelScale() / 2.0;
+            var scaleX: Float = this.pixelScale / 2.0;
             icon.scaleX = scaleX;
             icon.scaleY = scaleX;
             this.mobsIcons.push(icon);

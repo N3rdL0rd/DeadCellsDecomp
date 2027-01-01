@@ -135,22 +135,22 @@ class PurpleGarden extends BiomeDisp {
             seed %= 2147483647.0;
             rng2.seed = seed;
             var seed2: Float = ((Std.int(seed) & 1073741823) : Int) % 100;
-            var seed3: Float = 90.0 / curGrid.get_length();
+            var seed3: Float = 90.0 / curGrid.length;
             if (seed2 < seed3) {
                 i++;
             } else {
                 var rng3: Rand = this.rng;
-                var length: Int = curGrid.get_length();
+                var length: Int = curGrid.length;
                 var prevMaxHoleLength: Int = maxHoleLength - 1;
                 seed2 = rng3.seed * 16807.0;
                 seed2 %= 2147483647.0;
                 rng3.seed = seed2;
                 var holeLength: Int = (Std.int(seed2) & 1073741823) % (length < prevMaxHoleLength ? length : prevMaxHoleLength) + minHoleLength;
-                if (curGrid.get_length() < holeLength) {
-                    holeLength = curGrid.get_length();
+                if (curGrid.length < holeLength) {
+                    holeLength = curGrid.length;
                 }
                 var rng4: Rand = this.rng;
-                var value = curGrid.get_length() + 1 - holeLength;
+                var value = curGrid.length + 1 - holeLength;
                 seed3 = rng4.seed * 16807.0;
                 seed3 %= 2147483647.0;
                 rng4.seed = seed3;
@@ -162,8 +162,8 @@ class PurpleGarden extends BiomeDisp {
                     grids.insert(i, leftGrid);
                     i++;
                 }
-                if (holePos + holeLength < curGrid.get_length()) {
-                    var rightGrid: Grid = new Grid(curGrid.leftPos + holePos + holeLength, curGrid.yPos, curGrid.get_length() - (holePos + holeLength));
+                if (holePos + holeLength < curGrid.length) {
+                    var rightGrid: Grid = new Grid(curGrid.leftPos + holePos + holeLength, curGrid.yPos, curGrid.length - (holePos + holeLength));
                     grids.insert(i, rightGrid);
                     i++;
                 }
@@ -220,7 +220,7 @@ class PurpleGarden extends BiomeDisp {
     public override function onAddParallax(inf: Data.Level_parallax, p: Parallax, pg: ParallaxGroup): Void {
         if (inf.name == Data.Level_parallaxKind.PGarden_fogtest) {
             var tex: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
-            tex.set_wrap(h3d.mat.Data.Wrap.Repeat);
+            tex.wrap = h3d.mat.Data.Wrap.Repeat;
             var smokeShader: Foggy = new Foggy(tex);
             (cast pg.addShader(smokeShader) : Foggy);
             if (this.lmap.biome.smokeShader != null) {
@@ -940,6 +940,7 @@ class Grid {
         this.yPos = cy;
     }
 
+    public var length(get, never): Int;
     public function get_length(): Int {
         return this.rightPos + 1 - this.leftPos;
     }

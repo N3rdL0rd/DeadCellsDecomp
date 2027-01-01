@@ -20,17 +20,17 @@ class SkulBone extends tool.Weapon {
         super.initSkill(idx, chainInf, s);
         if (idx == this.wInfos.strikeChain.length - 1) {
             s.dynOnChargeStart = () -> {
-        this.owner.spr.get_anim().play(chainInf.props.altAnim, null, null).setSpeed(0.5).stopOnLastFrame();
+        this.owner.spr.anim.play(chainInf.props.altAnim, null, null).setSpeed(0.5).stopOnLastFrame();
         this.launchWhirlwindAttack();
         return;
     };
             s.dynOnCharging = this.updateWhirlwindAttack;
             var fn: (Void -> Int) = function(): Int {
-        var curSkill: tool.Weapon.WeaponSkill = this.get_curSkill();
-        curSkill.chargeMaxF = curSkill.secToFrames(this.get_curSkillInf().charge);
+        var curSkill: tool.Weapon.WeaponSkill = this.curSkill;
+        curSkill.chargeMaxF = curSkill.secToFrames(this.curSkillInf.charge);
         this.stopCritFeedback();
-        this.owner.spr.get_anim().stopWithStateAnims();
-        return this.set_cycle(0);
+        this.owner.spr.anim.stopWithStateAnims();
+        return this.cycle = 0;
     };
             var fn2: (Void -> Void) = fn;
             s.dynOnChargeComplete = fn2;
@@ -39,10 +39,10 @@ class SkulBone extends tool.Weapon {
             s.dynOnExecute = function(r: Float): Void {
             };
             var fn3: ((Float) -> Int) = function(r: Float): Int {
-        var curSkill: tool.Weapon.WeaponSkill = this.get_curSkill();
-        curSkill.chargeMaxF = curSkill.secToFrames(this.get_curSkillInf().charge);
+        var curSkill: tool.Weapon.WeaponSkill = this.curSkill;
+        curSkill.chargeMaxF = curSkill.secToFrames(this.curSkillInf.charge);
         this.stopCritFeedback();
-        return this.set_cycle(0);
+        return this.cycle = 0;
     };
             var fn4: ((Float) -> Void) = fn3;
             s.dynOnInterrupt = fn4;
@@ -90,7 +90,7 @@ class SkulBone extends tool.Weapon {
             var propsDuration: Float = cast(super.get_curSkillInf().props.duration, Float);
             if (propsDuration < elapsedCharge) {
                 var loop: AnimManager;
-                loop = this.owner.spr.get_anim().play(super.get_curSkillInf().animId, null, null).loop(null);
+                loop = this.owner.spr.anim.play(super.get_curSkillInf().animId, null, null).loop(null);
                 var animSpd: Float;
                 animSpd = cast(super.get_curSkillInf().animSpd, Float);
                 if (!loop.destroyed && loop.stack.length > 0) {
@@ -118,15 +118,15 @@ class SkulBone extends tool.Weapon {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
             var absDiff: Float;
-            if (owner2.get_pf() == null) {
+            if (owner2.pf == null) {
                 absDiff = 0.0;
             } else {
                 var ownerCellX: Float = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
-                    left = owner2.get_pf().left;
+                    left = owner2.pf.left;
                 } else {
-                    var pf: Platform = owner2.get_pf();
+                    var pf: Platform = owner2.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = ownerCellX - left;

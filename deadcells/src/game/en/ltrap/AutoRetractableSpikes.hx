@@ -55,7 +55,7 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
             dist = Math.sqrt((xPx - gameHeroX) * (xPx - gameHeroX) + (centerY - gameHeroCenterY) * (centerY - gameHeroCenterY));
         }
         var value6: Float = dist / 240.0;
-        chan.set_volume(1.0 - (value6 < 0.0 ? 0.0 : (value6 > 1.0 ? 1.0 : value6)));
+        chan.volume = 1.0 - (value6 < 0.0 ? 0.0 : (value6 > 1.0 ? 1.0 : value6));
     });
         if (!ignoreOnOut && this.onOut != null) {
             this.onOut();

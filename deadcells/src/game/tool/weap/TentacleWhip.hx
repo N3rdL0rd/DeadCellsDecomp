@@ -31,7 +31,7 @@ class TentacleWhip extends tool.Weapon {
         var dpRoomFrontHero: Int = Const.DP_ROOM_FRONT_HERO;
         this.initSprite(lib, null, 0.5, 0.5, dpRoomFrontHero, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.TentacleWhip0_n));
         this.sprLevel = this.owner._level;
-        this.spr.set_visible(false);
+        this.spr.visible = false;
     }
 
     public override function prepare(attackSpeed: Float): Void {
@@ -55,16 +55,16 @@ class TentacleWhip extends tool.Weapon {
             this.lastFx = this.owner._level.fx.playWeaponAnim(this.owner, cinf, super.get_curSkill().getCastSpeed(), null, null, null);
         } else {
             this.cinf = cinf;
-            this.spr.set_visible(true);
+            this.spr.visible = true;
             var spr2: HSprite = this.spr;
             spr2.scaleX = this.owner.dir;
-            this.owner.spr.get_anim().pauseCurrentAnim();
+            this.owner.spr.anim.pauseCurrentAnim();
             var spr3: HSprite = this.spr;
             var x: Float = this.owner.getFootX() + cast(cinf.fxProps.fxOffset[0], Float) * this.owner.dir;
             var y: Float = this.owner.getCenterY() + cast(cinf.fxProps.fxOffset[1], Float);
             spr3.x = x;
             spr3.y = y;
-            var play: AnimManager = this.spr.get_anim().play("TentacleOut", null, null);
+            var play: AnimManager = this.spr.anim.play("TentacleOut", null, null);
             if (!play.destroyed && play.stack.length > 0) {
                 var stack: AnimInstance;
                 stack = play.stack[play.stack.length - 1];
@@ -76,7 +76,7 @@ class TentacleWhip extends tool.Weapon {
 
     public override function dynOnInterrupt(s: tool.Weapon.WeaponSkill, r: Float): Void {
         super.dynOnInterrupt(s, r);
-        this.spr.set_visible(false);
+        this.spr.visible = false;
         if (this.chain != null) {
             this.chain.destroyed = true;
         }
@@ -126,15 +126,15 @@ class TentacleWhip extends tool.Weapon {
             var flag3: Bool;
             if (inRange2) {
                 var arg0Chain: tool.HookChain = this.chain;
-                var value3: Float = arg0Chain.owner.get_shootX() + arg0Chain.dir * arg0Chain.maxChainLength * arg0Chain.ratio;
-                var shootY: Float = this.chain.owner.get_shootY();
+                var value3: Float = arg0Chain.owner.shootX + arg0Chain.dir * arg0Chain.maxChainLength * arg0Chain.ratio;
+                var shootY: Float = this.chain.owner.shootY;
                 var eX: Float = e.getFootX();
                 var eCenterY: Float = e.getCenterY();
                 if (!(Math.sqrt((eX - value3) * (eX - value3) + (eCenterY - shootY) * (eCenterY - shootY)) <= e.radius + this.chain.hookRadius)) {
                     var arg0Chain2: tool.HookChain = this.chain;
-                    var value5: Float = e.getFootX() - (arg0Chain2.owner.get_shootX() + arg0Chain2.dir * arg0Chain2.maxChainLength * arg0Chain2.ratio);
+                    var value5: Float = e.getFootX() - (arg0Chain2.owner.shootX + arg0Chain2.dir * arg0Chain2.maxChainLength * arg0Chain2.ratio);
                     var dx: Float = e.getFootX() - this.lastGrapX;
-                    flag3 = (value5 > 0.0 ? 1 : (value5 < 0.0 ? -1 : 0)) != (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0)) && this.chain.owner.get_shootY() >= e.getFootY() - e.hei && this.chain.owner.get_shootY() <= e.getFootY();
+                    flag3 = (value5 > 0.0 ? 1 : (value5 < 0.0 ? -1 : 0)) != (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0)) && this.chain.owner.shootY >= e.getFootY() - e.hei && this.chain.owner.shootY <= e.getFootY();
                 } else {
                     flag3 = true;
                 }
@@ -146,15 +146,15 @@ class TentacleWhip extends tool.Weapon {
             }
         }
         var arg0Chain3: tool.HookChain = this.chain;
-        this.lastGrapX = arg0Chain3.owner.get_shootX() + arg0Chain3.dir * arg0Chain3.maxChainLength * arg0Chain3.ratio;
+        this.lastGrapX = arg0Chain3.owner.shootX + arg0Chain3.dir * arg0Chain3.maxChainLength * arg0Chain3.ratio;
     };
         this.chain.onHook = function(e: Entity): Void {
             if (this.chain == null) {
                 return;
             }
             this.owner._level.fx.hooked(this.chain, true);
-            this.owner.spr.get_anim().resumeCurrentAnim();
-            this.spr.get_anim().play("TentacleIn", null, null).setPlayRatio(1.0 - this.chain.ratio).setSpeed(cast((cinf.props.speed : Null<Float>), Float)).onEnd(() -> this.spr.set_visible(false));
+            this.owner.spr.anim.resumeCurrentAnim();
+            this.spr.anim.play("TentacleIn", null, null).setPlayRatio(1.0 - this.chain.ratio).setSpeed(cast((cinf.props.speed : Null<Float>), Float)).onEnd(() -> this.spr.visible = false);
             this.playHitSfx(null, null, (null : Null<Bool>), null, null);
             if (Std.is(e, en.Mob)) {
                 var owner3: en.Hero = this.owner;
@@ -207,10 +207,10 @@ class TentacleWhip extends tool.Weapon {
                 return;
             }
             this.owner._level.fx.hooked(this.chain, false);
-            this.owner.spr.get_anim().resumeCurrentAnim();
-            this.spr.get_anim().play("TentacleIn", null, null).setPlayRatio(1.0 - this.chain.ratio).setSpeed(cast((cinf.props.speed : Null<Float>), Float)).onEnd(() -> this.spr.set_visible(false));
+            this.owner.spr.anim.resumeCurrentAnim();
+            this.spr.anim.play("TentacleIn", null, null).setPlayRatio(1.0 - this.chain.ratio).setSpeed(cast((cinf.props.speed : Null<Float>), Float)).onEnd(() -> this.spr.visible = false);
             var chain: tool.HookChain = this.chain;
-            this.pullOwnerTo(Std.int((chain.owner.get_shootX() + chain.dir * chain.maxChainLength * chain.ratio) / 24.0), false);
+            this.pullOwnerTo(Std.int((chain.owner.shootX + chain.dir * chain.maxChainLength * chain.ratio) / 24.0), false);
             this.playHitSfx(null, null, (null : Null<Bool>), null, null);
             this.anticipateNext = false;
             if (this.chain != null) {
@@ -222,8 +222,8 @@ class TentacleWhip extends tool.Weapon {
             if (this.chain == null) {
                 return;
             }
-            this.owner.spr.get_anim().resumeCurrentAnim();
-            this.spr.get_anim().play("TentacleIn", null, null).setSpeed(cast((cinf.props.speed : Null<Float>), Float)).onEnd(() -> this.spr.set_visible(false));
+            this.owner.spr.anim.resumeCurrentAnim();
+            this.spr.anim.play("TentacleIn", null, null).setSpeed(cast((cinf.props.speed : Null<Float>), Float)).onEnd(() -> this.spr.visible = false);
             this.anticipateNext = false;
             this.chain.destroyed = true;
             this.chain = null;
@@ -241,7 +241,7 @@ class TentacleWhip extends tool.Weapon {
         }
     };
         var chain: tool.HookChain = this.chain;
-        this.lastGrapX = chain.owner.get_shootX() + chain.dir * chain.maxChainLength * chain.ratio;
+        this.lastGrapX = chain.owner.shootX + chain.dir * chain.maxChainLength * chain.ratio;
         var owner2: en.Hero = this.owner;
         var flag7: Bool = (owner2._level != null)
             && (owner2.getLevelMap() != null)
@@ -309,7 +309,7 @@ class TentacleWhip extends tool.Weapon {
             super.set_cycle(0);
         } else {
             var weapon = this;
-            weapon.set_cycle(weapon.get_cycle() + 1);
+            weapon.cycle = weapon.cycle + 1;
         }
     }
 
@@ -610,15 +610,15 @@ class TentacleWhip extends tool.Weapon {
                             var n: Int = (value17 > 0.0 ? 1 : -1);
                             var value18: Float = 0.5 + (owner3.dx + owner3.bdx + (value17 < 0.0 ? -value17 : value17)) * 5.0;
                             var absDiff: Float;
-                            if (owner3.get_pf() == null) {
+                            if (owner3.pf == null) {
                                 absDiff = 0.0;
                             } else {
                                 var ownerCellX: Float = owner3.cx + owner3.xr;
                                 var left: Int;
                                 if (n == -1) {
-                                    left = owner3.get_pf().left;
+                                    left = owner3.pf.left;
                                 } else {
-                                    var pf: Platform = owner3.get_pf();
+                                    var pf: Platform = owner3.pf;
                                     left = pf.left + pf.wid - 1 + 1;
                                 }
                                 var diff: Float = ownerCellX - left;
@@ -645,29 +645,29 @@ class TentacleWhip extends tool.Weapon {
         }
         var otherPlaying: Bool = false;
         for (weapon in this.owner.weaponsManager.mainWeapons) {
-            var otherPlaying: Bool = weapon != null && weapon != this && weapon.get_curSkill().chargeF > 0.0;
+            var otherPlaying: Bool = weapon != null && weapon != this && weapon.curSkill.chargeF > 0.0;
         }
         if (this.spr.visible) {
             var flag: Bool;
             if (this.cinf != null && !otherPlaying) {
-                var anim: AnimManager = this.owner.spr.get_anim();
+                var anim: AnimManager = this.owner.spr.anim;
                 var anim2: AnimManager;
                 if (!anim.destroyed && anim.stack.length > 0) {
                     if (anim.stack[0].group != this.cinf.animId) {
-                        anim2 = this.owner.spr.get_anim();
+                        anim2 = this.owner.spr.anim;
                         flag = !(!anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "PullTentacleWhip");
                     } else {
                         flag = false;
                     }
                 } else {
-                    anim2 = this.owner.spr.get_anim();
+                    anim2 = this.owner.spr.anim;
                     flag = !(!anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "PullTentacleWhip");
                 }
             } else {
                 flag = true;
             }
             if (flag) {
-                this.spr.set_visible(false);
+                this.spr.visible = false;
             } else {
                 if (this.cinf != null) {
                     var spr2: HSprite = this.spr;
@@ -719,7 +719,7 @@ class TentacleWhip extends tool.Weapon {
         }
         this.hookX = null;
         this.owner.removeAllAffects(4);
-        this.owner.spr.get_anim().stopWithStateAnims();
+        this.owner.spr.anim.stopWithStateAnims();
         this.owner.cd.unset("tentacleWhipPulling" + this.item.permanentId);
         if (super.get_cycle() != 2) {
             this.owner.cd.setF("canPunch" + this.item.permanentId, cast(this.wInfos.strikeChain[2].props.duration2, Float) * this.owner.cd.baseFps, false);
@@ -735,7 +735,7 @@ class TentacleWhip extends tool.Weapon {
             this.owner.setAffectS(4, t);
         }
         this.owner.setAffectS(5, t);
-        var anim: AnimManager = this.owner.spr.get_anim();
+        var anim: AnimManager = this.owner.spr.anim;
         if (60.0 * t > 0.0) {
             anim.play("PullTentacleWhip", null, null).loop(null);
             if (!anim.destroyed && anim.stack.length > 0) {

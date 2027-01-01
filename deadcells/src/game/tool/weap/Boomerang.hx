@@ -43,7 +43,7 @@ class Boomerang extends tool.Weapon {
         var b: en.Boomerang = new en.Boomerang(this.owner, this.item, ang);
         b.init();
         b.onTouchTarget = (e) -> {
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this.owner, this.item, this.get_curSkillInf().power);
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this.owner, this.item, this.curSkillInf.power);
         a.addTag(1);
         a.addTag(14);
         a.addTag(17);
@@ -66,8 +66,8 @@ class Boomerang extends tool.Weapon {
         }
         return;
     };
-        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, c2);
-        FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), c2, 48.0, 0.8, null, null);
+        this.owner._level.fx.shoot(super.get_shootX(), this.shootY, ang, c2);
+        FlashLight.create(this.owner._level, super.get_shootX(), this.shootY, c2, 48.0, 0.8, null, null);
         return false;
     }
 }

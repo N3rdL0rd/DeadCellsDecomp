@@ -75,9 +75,9 @@ class KnivesCircle extends Power {
         }
         return;
     };
-            this.owner._level.fx.shoot(owner.get_shootX(), owner.get_shootY(), ang, b.getTailColor());
+            this.owner._level.fx.shoot(owner.shootX, owner.shootY, ang, b.getTailColor());
         }
-        FlashLight.create(owner._level, owner.get_shootX(), owner.get_shootY(), 16711680, 48.0, 0.8, null, null);
+        FlashLight.create(owner._level, owner.shootX, owner.shootY, 16711680, 48.0, 0.8, null, null);
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_knives, null, null, null);
     }
 }

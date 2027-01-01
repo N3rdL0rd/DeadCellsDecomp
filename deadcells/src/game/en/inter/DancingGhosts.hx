@@ -31,7 +31,7 @@ class DancingGhosts extends en.Interactive {
         super.initGfx();
         super.initSprite(this._level.lDisp.level.slib, "dancingGhosts", 0.5, 0.5, null, null, null, null);
         this.spr.blendMode = h2d.BlendMode.Alpha;
-        this.spr.get_anim().play("dancingGhosts", null, null).loop(null).setSpeed(0.1);
+        this.spr.anim.play("dancingGhosts", null, null).loop(null).setSpeed(0.1);
     }
 
     public override function postUpdate(): Void {
@@ -69,12 +69,12 @@ class DancingGhosts extends en.Interactive {
             end("walk");
             by.lookAt(this);
             500;
-            by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);
+            by.spr.anim.play("idleRemain", null, null).play("remain", 99999, true);
             2500;
-            by.spr.get_anim().play("remainIdle", null, null);
+            by.spr.anim.play("remainIdle", null, null);
             500;
             Audio.ME.overrideMusic(tool.MusicManager.get("ghost_dance", null), null, 1.5);
-            by.spr.get_anim().play("sit", null, null).stopOnLastFrame();
+            by.spr.anim.play("sit", null, null).stopOnLastFrame();
             2000;
             this.tw.create_(function(): Dynamic { return this.getFootY(); }, function(_setV: Dynamic): Void { var rtValue: Float = cast(_setV, Float); this.setPosPixel(this.getFootX(), rtValue); }, null, this.baseY - this.yOffsetToRoomCenter, TType.TEase, cast 3000);
             this._level.fx.surprise(by, null);
@@ -83,10 +83,10 @@ class DancingGhosts extends en.Interactive {
             2500;
             end;
             250;
-            by.spr.get_anim().play("sit", null, null).reverse();
+            by.spr.anim.play("sit", null, null).reverse();
             this._level.viewport.track(by, null);
             1000;
-            by.spr.get_anim().stopWithStateAnims();
+            by.spr.anim.stopWithStateAnims();
             this.onEndCinematic(gc);
         });
         gc.onSkip = () -> this.onEndCinematic(gc);
@@ -96,7 +96,7 @@ class DancingGhosts extends en.Interactive {
         Audio.ME.stopOverrideMusic(1.5);
         super.setPosPixel(this.getFootX(), this.baseY - this.yOffsetToRoomCenter);
         this.mobius = true;
-        this.hero.spr.get_anim().stopWithStateAnims();
+        this.hero.spr.anim.stopWithStateAnims();
         this._level.viewport.track(this.hero, null);
         gc.destroyed = true;
     }

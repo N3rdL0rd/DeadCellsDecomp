@@ -55,12 +55,12 @@ class LightningWhip extends tool.Weapon {
                 if (d < cast(range, Float)) {
                     var levelMap: LevelMap = this.owner._level.map;
                     var n: Int = this.owner.cx + this.owner.dir * d;
-                    var shootCy: Int = Std.int(this.get_shootY() / 24.0);
+                    var shootCy: Int = Std.int(this.shootY / 24.0);
                     if (n >= 0 && n < levelMap.wid && shootCy >= 0 && shootCy < levelMap.hei ? levelMap.collisions[n + shootCy * levelMap.wid] & 1 != 0 : true) {
                         var levelMap: LevelMap = this.owner._level.map;
                         var idx: Int;
                         var spotBit: Int = 30;
-                        idx = this.owner.cx + this.owner.dir * d + Std.int(this.get_shootY() / 24.0) * levelMap.wid;
+                        idx = this.owner.cx + this.owner.dir * d + Std.int(this.shootY / 24.0) * levelMap.wid;
                         if (idx >= levelMap.fastSpots.length) {
                             flag = false;
                         } else {
@@ -79,13 +79,13 @@ class LightningWhip extends tool.Weapon {
                 d++;
             }
             var tx: Float = (this.owner.cx + 0.5) * 24.0 + this.owner.dir * d * 24;
-            var ty: Float = this.get_shootY() + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
-            this.owner._level.fx.lightningBoltWhip(this.get_shootX(), this.get_shootY(), tx, ty, 8.0 + Math.random() * 7.0, 14886952, 16755035, false);
+            var ty: Float = this.shootY + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
+            this.owner._level.fx.lightningBoltWhip(this.shootX, this.shootY, tx, ty, 8.0 + Math.random() * 7.0, 14886952, 16755035, false);
             if (super.isLastCycle()) {
-                this.owner._level.fx.lightningBoltWhip(this.get_shootX(), this.get_shootY() + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1), tx, ty + (10.0 + Math.random() * 5.0) * (Std.random(2) * 2 - 1), 8.0 + Math.random() * 7.0, 16363027, 16755035, false);
+                this.owner._level.fx.lightningBoltWhip(this.shootX, this.shootY + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1), tx, ty + (10.0 + Math.random() * 5.0) * (Std.random(2) * 2 - 1), 8.0 + Math.random() * 7.0, 16363027, 16755035, false);
             }
-            this.owner._level.addTickLineAreaAffectS(this.get_shootX(), this.get_shootY(), tx, ty, 93, cast(inf.props.duration, Float), cast(inf.props.dps, Float));
-            this.checkForQuadTreeElementsOnWay(this.get_shootX(), this.get_shootY(), tx, ty);
+            this.owner._level.addTickLineAreaAffectS(this.shootX, this.shootY, tx, ty, 93, cast(inf.props.duration, Float), cast(inf.props.dps, Float));
+            this.checkForQuadTreeElementsOnWay(this.shootX, this.shootY, tx, ty);
             return false;
         }
         var owner3: en.Hero = this.owner;
@@ -110,24 +110,24 @@ class LightningWhip extends tool.Weapon {
             var owner5: en.Hero = this.owner;
             var a: Float = (e == null ? 0.0 : Math.atan2(e.getCenterY() - owner5.getCenterY(), e.getFootX() - owner5.getFootX()));
             var r: Float = cast(range, Float) - 1.5;
-            var tx: Float = this.get_shootX() + Math.cos(a) * r * 24.0;
-            var ty: Float = this.get_shootY() + Math.sin(a) * r * 24.0;
-            this.owner._level.fx.lightningBoltWhip(this.get_shootX(), this.get_shootY(), tx, ty, 8.0 + Math.random() * 7.0, 14886952, 16755035, false);
+            var tx: Float = this.shootX + Math.cos(a) * r * 24.0;
+            var ty: Float = this.shootY + Math.sin(a) * r * 24.0;
+            this.owner._level.fx.lightningBoltWhip(this.shootX, this.shootY, tx, ty, 8.0 + Math.random() * 7.0, 14886952, 16755035, false);
             if (super.isLastCycle()) {
-                this.owner._level.fx.lightningBoltWhip(this.get_shootX(), this.get_shootY() + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1), tx, ty + (10.0 + Math.random() * 5.0) * (Std.random(2) * 2 - 1), 8.0 + Math.random() * 7.0, 16036631, 16755035, false);
+                this.owner._level.fx.lightningBoltWhip(this.shootX, this.shootY + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1), tx, ty + (10.0 + Math.random() * 5.0) * (Std.random(2) * 2 - 1), 8.0 + Math.random() * 7.0, 16036631, 16755035, false);
             }
-            this.owner._level.addTickLineAreaAffectS(this.get_shootX(), this.get_shootY(), tx, ty, 93, cast(inf.props.duration, Float), cast(inf.props.dps, Float));
-            this.checkForQuadTreeElementsOnWay(this.get_shootX(), this.get_shootY(), tx, ty);
+            this.owner._level.addTickLineAreaAffectS(this.shootX, this.shootY, tx, ty, 93, cast(inf.props.duration, Float), cast(inf.props.dps, Float));
+            this.checkForQuadTreeElementsOnWay(this.shootX, this.shootY, tx, ty);
             return false;
         }
         if (super.isLastCycle()) {
-            this.owner._level.fx.lightningBoltWhip(this.get_shootX(), this.get_shootY(), e.getFootX(), e.getCenterY(), 8.0 + Math.random() * 7.0, 14165865, 8240895, true);
-            this.owner._level.fx.lightningBoltWhip(this.get_shootX(), this.get_shootY() + (3.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1), e.getFootX(), e.getCenterY() + (10.0 + Math.random() * 5.0) * (Std.random(2) * 2 - 1), 8.0 + Math.random() * 7.0, 14165865, 8240895, true);
+            this.owner._level.fx.lightningBoltWhip(this.shootX, this.shootY, e.getFootX(), e.getCenterY(), 8.0 + Math.random() * 7.0, 14165865, 8240895, true);
+            this.owner._level.fx.lightningBoltWhip(this.shootX, this.shootY + (3.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1), e.getFootX(), e.getCenterY() + (10.0 + Math.random() * 5.0) * (Std.random(2) * 2 - 1), 8.0 + Math.random() * 7.0, 14165865, 8240895, true);
         } else {
-            this.owner._level.fx.lightningBoltWhip(this.get_shootX(), this.get_shootY(), e.getFootX(), e.getCenterY(), 8.0 + Math.random() * 7.0, 16691261, 16777153, true);
+            this.owner._level.fx.lightningBoltWhip(this.shootX, this.shootY, e.getFootX(), e.getCenterY(), 8.0 + Math.random() * 7.0, 16691261, 16777153, true);
         }
-        this.checkForQuadTreeElementsOnWay(this.get_shootX(), this.get_shootY(), e.getFootX(), e.getCenterY());
-        this.owner._level.addTickLineAreaAffectS(this.get_shootX(), this.get_shootY(), e.getFootX(), e.getCenterY(), 93, cast(inf.props.duration, Float), cast(inf.props.dps, Float));
+        this.checkForQuadTreeElementsOnWay(this.shootX, this.shootY, e.getFootX(), e.getCenterY());
+        this.owner._level.addTickLineAreaAffectS(this.shootX, this.shootY, e.getFootX(), e.getCenterY(), 93, cast(inf.props.duration, Float), cast(inf.props.dps, Float));
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         a.dmgType = DamageType.Electricity;
         a.addTag(7);

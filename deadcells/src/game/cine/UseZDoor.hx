@@ -12,7 +12,7 @@ class UseZDoor extends GameCinematic {
             this.heroWalkUntil(hero, door.getFootX(), hero.dir, (null : (Void -> Void)));
             end;
             hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
-            hero.spr.get_anim().play("walkOut", null, null).setSpeed(1.5);
+            hero.spr.anim.play("walkOut", null, null).setSpeed(1.5);
             100;
             this.tw.createMs(hero.sprAlpha, 1>0.0, 200);
             100;

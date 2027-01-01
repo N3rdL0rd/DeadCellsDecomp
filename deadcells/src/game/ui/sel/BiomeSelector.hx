@@ -28,6 +28,7 @@ class BiomeSelector extends GridSelector {
         super();
     }
 
+    public var curBiome(get, never): BiomePreset;
     public function get_curBiome(): BiomePreset {
         return this.levels[super.getEntryAt(this.curX, this.curY).i];
     }
@@ -51,7 +52,7 @@ class BiomeSelector extends GridSelector {
         for (level in dataLevels) {
             if (this.levelIsFiltered(level)) {
                 tile = Assets.levelLogos.getLevelLogo(level.id.toString());
-                tile.scaleToSize(this.get_entryWid(), this.get_entryHei());
+                tile.scaleToSize(this.entryWid, this.entryHei);
                 this.levels.push({ level: level, id: level.id.toString(), name: Lang.t.get(level.name, null), bitmap: new h2d.Bitmap(tile, null), mobTier: Cdb.getMobTier(level.id.toString(), pr.Game.ME.user.br_numActivated()), scrollUps: tool.DebugInventoryGen.getEstimatedScrollUps(pr.Game.ME.user, level.id.toString()) + 3, gearLevel: level.baseLootLevel + pr.Game.ME.user.br_getExtraLootLevel() });
             }
         }
@@ -119,11 +120,11 @@ class BiomeSelector extends GridSelector {
     public override function initRightFlow(): Void {
         var noBg: Null<Bool> = null;
         this.rightFlow = FlowBox.createBoxValidation(null, cast 5, cast 5, noBg, null);
-        this.rightFlow.set_multiline(true);
-        this.rightFlow.set_verticalAlign(this.rightFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle));
+        this.rightFlow.multiline = true;
+        this.rightFlow.verticalAlign = this.rightFlow.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.mainFlow.addChild(this.rightFlow);
         this.nameText = Assets.makeText(Lang.t.untranslated(""), null, true, null);
-        this.nameText.set_textAlign(h2d.Text.Align.MultilineCenter);
+        this.nameText.textAlign = h2d.Text.Align.MultilineCenter;
         this.root.addChild(this.nameText);
     }
 
@@ -146,33 +147,36 @@ class BiomeSelector extends GridSelector {
     }
 
     public override function updateRightFlow(): Void {
-        this.nameText.set_text(this.isEntryLocked(super.getEntryAt(this.curX, this.curY).i)
+        this.nameText.text = this.isEntryLocked(super.getEntryAt(this.curX, this.curY).i)
             ? Lang.t._("VERROUILLÉ")
-            : this.get_curBiome().name);
+            : this.curBiome.name;
         this.updateTextsPosition();
     }
 
+    public var globalRightFlow(get, never): h2d.col.Point;
     public function get_globalRightFlow(): h2d.col.Point {
         return Main.ME.localToGlobal(this.rightFlow);
     }
 
+    public var globalRightFlowCenterX(get, never): Float;
     public function get_globalRightFlowCenterX(): Float {
-        return this.get_globalRightFlow().x + this.rightFlow.get_outerWidth() / 2.0;
+        return this.globalRightFlow.x + this.rightFlow.outerWidth / 2.0;
     }
 
+    public var globalRightFlowCenterY(get, never): Float;
     public function get_globalRightFlowCenterY(): Float {
-        return this.get_globalRightFlow().y + this.rightFlow.get_outerHeight() / 2.0;
+        return this.globalRightFlow.y + this.rightFlow.outerHeight / 2.0;
     }
 
     public function resizeText(t: Text): Void {
         t.onResize();
-        t.maxWidthWanted = this.rightFlow.get_innerWidth() - Std.int(this.get_pixelScale() * 10.0);
+        t.maxWidthWanted = this.rightFlow.innerWidth - Std.int(this.pixelScale * 10.0);
         t.onResize();
     }
 
     public function centerText(t: Text, yOffset: Float): Void {
-        var x: Float = this.get_globalRightFlowCenterX() - Std.int(t.get_textWidth() * t.scaleX) / 2.0;
-        var y: Float = this.get_globalRightFlow().y + Std.int(this.get_pixelScale() * yOffset);
+        var x: Float = this.globalRightFlowCenterX - Std.int(t.textWidth * t.scaleX) / 2.0;
+        var y: Float = this.globalRightFlow.y + Std.int(this.pixelScale * yOffset);
         t.x = x;
         t.y = y;
     }
@@ -191,16 +195,16 @@ class BiomeSelector extends GridSelector {
     public override function onResize(): Void {
         super.onResize();
         var rightFlowWid: Float = this.rightFlowWid;
-        this.rightFlow.set_minWidth(this.rightFlow.set_maxWidth(Std.int(this.get_pixelScale() * rightFlowWid)));
+        this.rightFlow.minWidth = this.rightFlow.maxWidth = Std.int(this.pixelScale * rightFlowWid);
         var rightFlowHei: Float = this.rightFlowHei;
-        this.rightFlow.set_minHeight(this.rightFlow.set_maxHeight(Std.int(this.get_pixelScale() * rightFlowHei)));
+        this.rightFlow.minHeight = this.rightFlow.maxHeight = Std.int(this.pixelScale * rightFlowHei);
         this.rightFlow.reflow();
         this.mainFlow.reflow();
         var mainFlow: h2d.Flow = this.mainFlow;
-        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var x: Float = customStageWidth / 2.0 - this.mainFlow.get_outerWidth() / 2.0;
-        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var y: Float = customStageHeight / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
+        var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().width);
+        var x: Float = customStageWidth / 2.0 - this.mainFlow.outerWidth / 2.0;
+        var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().height);
+        var y: Float = customStageHeight / 2.0 - this.mainFlow.outerHeight / 2.0;
         mainFlow.x = x;
         mainFlow.y = y;
         this.updateTextsPosition(true);
@@ -208,7 +212,7 @@ class BiomeSelector extends GridSelector {
 
     public override function onValidate(): Void {
         if (!super.getEntryAt(this.curX, this.curY).isLocked) {
-            this.validateCb(this.get_curBiome());
+            this.validateCb(this.curBiome);
         }
         super.onValidate();
     }

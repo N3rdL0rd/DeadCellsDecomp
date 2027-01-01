@@ -16,7 +16,7 @@ class SnakeFang extends tool.Weapon {
     }
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
-        this.owner.spr.get_anim().unsuspend();
+        this.owner.spr.anim.unsuspend();
         super.dynOnAttackAnim(s, cinf);
     }
 
@@ -33,14 +33,14 @@ class SnakeFang extends tool.Weapon {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value3: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
             var absDiff: Float;
-            if (owner2.get_pf() == null) {
+            if (owner2.pf == null) {
                 absDiff = 0.0;
             } else {
                 var ownerCellX: Float = owner2.cx + owner2.xr;
                 if (n == -1) {
-                    left = owner2.get_pf().left;
+                    left = owner2.pf.left;
                 } else {
-                    var pf: Platform = owner2.get_pf();
+                    var pf: Platform = owner2.pf;
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 var diff: Float = ownerCellX - left;
@@ -63,7 +63,7 @@ class SnakeFang extends tool.Weapon {
         var value8: Float;
 
         for (item in reset.toArray()) {
-            var area: tool.Area = (rtThis.areas != null ? rtThis.areas[rtThis.get_cycle()] : null);
+            var area: tool.Area = (rtThis.areas != null ? rtThis.areas[rtThis.cycle] : null);
             var flag: Bool;
             if (item.life <= 0 || item.destroyed) { flag = false; } else {
                 if (item.useRectHitbox) {
@@ -552,7 +552,7 @@ class SnakeFang extends tool.Weapon {
         }
         if (anyHit) {
             var durationFrame: Float = 60.0 * cast(this.itemInf.props.duration2, Float);
-            this.owner.spr.get_anim().suspendForF(durationFrame);
+            this.owner.spr.anim.suspendForF(durationFrame);
         }
         return anyHit;
     }
@@ -603,12 +603,12 @@ class SnakeFang extends tool.Weapon {
         s.dx = this.owner.dir * 1.2;
         s.ds = 0.0;
         s.frict = 0.87;
-        var previousEyeX: Float = this.owner.get_headX() + this.owner.dir * 24 * 1.0;
-        var previousEyeY: Float = this.owner.get_headY();
+        var previousEyeX: Float = this.owner.headX + this.owner.dir * 24 * 1.0;
+        var previousEyeY: Float = this.owner.headY;
         this.owner.safeTpTo(tcx, tcy, txr, tyr, true);
         Boot.ME.slowMo(0.1, 0.2, null, null);
         this.owner._level.fx.dash(this.owner, -this.owner.dir, cast(super.get_curSkillInf().props.color2, Int));
-        this.owner._level.fx.entityTeleport(previousEyeX, previousEyeY, this.owner.get_headX(), this.owner.get_headY(), cast(super.get_curSkillInf().props.color2, Int), false, true, true);
+        this.owner._level.fx.entityTeleport(previousEyeX, previousEyeY, this.owner.headX, this.owner.headY, cast(super.get_curSkillInf().props.color2, Int), false, true, true);
         this.owner._level.lAudio.playEventOn(this.tpSfx, this.owner, 1.0, 1.0, null);
     }
 }

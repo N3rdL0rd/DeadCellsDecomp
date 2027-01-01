@@ -34,9 +34,9 @@ class GodAxeWeapon extends tool.Weapon {
                     if (propsDuration > 0.0) {
                         this.owner.lookAt(e);
                         this.owner.lockControlsS(cast(super.get_curSkillInf().props.duration, Float));
-                        this.owner.spr.get_anim().play("atkPunchA", null, null).reverse();
+                        this.owner.spr.anim.play("atkPunchA", null, null).reverse();
                     }
-                    this.owner._level.fx.axeRecalled(e.getFootX(), e.getCenterY(), this.owner.get_shootX(), this.owner.get_shootY(), 4678079);
+                    this.owner._level.fx.axeRecalled(e.getFootX(), e.getCenterY(), this.owner.shootX, this.owner.shootY, 4678079);
                     super.get_curSkill().startCooldown(this.itemInf.props.castTime);
                 }
                 recalled = true;
@@ -82,12 +82,12 @@ class GodAxeWeapon extends tool.Weapon {
         b.createLight(cast(c, Int), 1.2 * cast(value, Float), 5.0 * rand, 0.35);
         b.onBulletHit = (e2, a) -> {
         if (a.isSuccess()) {
-            e2.bump(b.dir * cast(this.get_curSkillInf().props.bump, Float), 0.0, null);
+            e2.bump(b.dir * cast(this.curSkillInf.props.bump, Float), 0.0, null);
         }
         return;
     };
-        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, (cast b : en.Bullet).getTailColor());
-        FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(c, Int), 48.0, 0.8, null, null);
+        this.owner._level.fx.shoot(super.get_shootX(), this.shootY, ang, (cast b : en.Bullet).getTailColor());
+        FlashLight.create(this.owner._level, super.get_shootX(), this.shootY, cast(c, Int), 48.0, 0.8, null, null);
         return false;
     }
 }

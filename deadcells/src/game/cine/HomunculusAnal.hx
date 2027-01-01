@@ -342,7 +342,7 @@ class HomunculusAnal extends GameCinematic {
                 var heroCd: tool.Cooldown = this.hero.cd;
                 heroCd.setF("hDrip", 2.0 * this.hero.cd.baseFps, false);
             };
-            this.hero.spr.get_anim().play("rebirth", null, null).setSpeed(1.25).onEnd(this.cm.signal.bind("anim"));
+            this.hero.spr.anim.play("rebirth", null, null).setSpeed(1.25).onEnd(this.cm.signal.bind("anim"));
             400 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_alive, 1.0, 1.0, null);
             end("anim");
             200;
@@ -351,7 +351,7 @@ class HomunculusAnal extends GameCinematic {
                 arg0Hero.dir = 1;
             };
             200;
-            this.hero.spr.get_anim().play("headPopStart", null, null).setSpeed(animSpd).play("headPopLoop", 99999, true);
+            this.hero.spr.anim.play("headPopStart", null, null).setSpeed(animSpd).play("headPopLoop", 99999, true);
             @:step {
                 var this2: HomunculusAnal = this;
                 var startDurationF: Int = startDurationF;
@@ -378,7 +378,7 @@ class HomunculusAnal extends GameCinematic {
             this.hero.heroHead.cineHeadMode = null;
             this.hero.setHeadMode(tool.HeadMode.Electric(16742656, 15213312), 1.5, null);
             800;
-            this.hero.spr.get_anim().play("headPopEnd", null, null);
+            this.hero.spr.anim.play("headPopEnd", null, null);
             @:step {
                 var heroCd: tool.Cooldown = this.hero.cd;
                 heroCd.setF("recentStart", 0.5 * this.hero.cd.baseFps, false);
@@ -423,7 +423,7 @@ class HomunculusAnal extends GameCinematic {
         if (!this.hasSpawn) {
             this.spawnHero();
         }
-        this.hero.spr.get_anim().stopWithStateAnims();
+        this.hero.spr.anim.stopWithStateAnims();
         var hero: en.Hero = this.hero;
         hero.dir = 1;
         pr.Game.ME.curLevel.viewport.track(this.hero, null);
@@ -506,14 +506,14 @@ class HomunculusAnal extends GameCinematic {
         pr.Game.ME.curLevel.fx.flashMask(this.baseColor, 0.05, 0.03);
         var level2: pr.Level = this.hero._level;
         var x: Float = this.hero.getFootX() + (10.0 + Math.random() * 90.0) * (Std.random(2) * 2 - 1);
-        FlashLight.create(level2, x, this.hero.getFootY() - (this.hero.getFootY() - this.hero.get_headY()) * r, this.baseColor, 144.0, 0.35, 0.2, null);
+        FlashLight.create(level2, x, this.hero.getFootY() - (this.hero.getFootY() - this.hero.headY) * r, this.baseColor, 144.0, 0.35, 0.2, null);
         var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
         var hero8: en.Hero = this.hero;
         var fx: Float = this.hero.getFootX() + (40.0 + Math.random() * (40.0 + 150.0 * (1.0 - r) - 40.0)) * (Std.random(2) * 2 - 1);
         var hero5: en.Hero = this.hero;
         var heroCellY: Float = hero5.cy + hero5.yr;
-        var headX: Float = this.hero.get_headX();
-        curLevelFx.heroHeadLightnings(hero8, fx, heroCellY * 24.0, headX, this.hero.getFootY() - (this.hero.getFootY() - this.hero.get_headY()) * r, this.baseColor);
+        var headX: Float = this.hero.headX;
+        curLevelFx.heroHeadLightnings(hero8, fx, heroCellY * 24.0, headX, this.hero.getFootY() - (this.hero.getFootY() - this.hero.headY) * r, this.baseColor);
     }
 
     public override function onDispose(): Void {

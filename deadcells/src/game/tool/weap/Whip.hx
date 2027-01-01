@@ -249,7 +249,7 @@ class Whip extends tool.Weapon {
             animId = cinf.props.altAnim;
         }
         if (animId != null) {
-            var a: AnimManager = this.owner.spr.get_anim().play(animId, null, null).stopOnLastFrame();
+            var a: AnimManager = this.owner.spr.anim.play(animId, null, null).stopOnLastFrame();
             var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
                 var cinfAnimSpd: Float = cast(cinf.animSpd, Float);

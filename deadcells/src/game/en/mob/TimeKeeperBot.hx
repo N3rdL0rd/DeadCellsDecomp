@@ -50,22 +50,22 @@ class TimeKeeperBot extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/TimeKeeperBot.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.TimeKeeperBot0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 
     public override function initSkills(): Void {
@@ -79,12 +79,12 @@ class TimeKeeperBot extends en.Mob {
         this.dash.useSoundsFromMob(this.dashInf);
         this.dash.hitFrame = this.dashInf.hitFrame;
         this.dash.dynOnChargeStart = function(): Void {
-            if (this.get_pf() == null || this.getRoom() == null) {
+            if (this.pf == null || this.getRoom() == null) {
             this.dash.interrupt();
             return;
         }
         distance = 0.0;
-                    var pf2: Platform = this.get_pf();
+                    var pf2: Platform = this.pf;
                     var roomAt: Room;
                     if (this._level == null) {
                         roomAt = null;
@@ -110,7 +110,7 @@ class TimeKeeperBot extends en.Mob {
                     }
                     if (!flag) {
                         while (distance < cast(this.dashInf.props.distance, Float)) {
-                            var pfRoom: Room = this._level.map.getRoomAt(this.cx + this.dir * Std.int(distance + 1.0), this.get_pf().walkY);
+                            var pfRoom: Room = this._level.map.getRoomAt(this.cx + this.dir * Std.int(distance + 1.0), this.pf.walkY);
                             if (pfRoom == null) break;
                     var pfRoomId: Int = pfRoom.id;
                                 var roomAt2: Room;
@@ -126,11 +126,11 @@ class TimeKeeperBot extends en.Mob {
                     distance += 1.0;
                         }
                     } else {
-                        var pf3: Platform = this.get_pf();
+                        var pf3: Platform = this.pf;
                         var cx2: Int = this.cx;
                         var dir2: Int = this.dir;
                         var n2: Int = (dir2 == -1 ? cx2 - pf3.left : pf3.left + pf3.wid - 1 - cx2);
-                        var pf: Platform = this.get_pf();
+                        var pf: Platform = this.pf;
                         var dir3: Int = this.dir;
                         var hasColl: Bool;
                         if (dir3 == -1) {
@@ -168,8 +168,8 @@ class TimeKeeperBot extends en.Mob {
         var centerY: Float = this.getCenterY();
         var distance3: Float = distance;
         var hasColl2: Bool;
-        if (this.get_pf() != null) {
-            var pf: Platform = this.get_pf();
+        if (this.pf != null) {
+            var pf: Platform = this.pf;
             var dir2: Int = this.dir;
             hasColl2 = dir2 == -1 ? pf.lMap.hasColl(pf.left - 1, pf.walkY) : pf.lMap.hasColl(pf.left + pf.wid - 1 + 1, pf.walkY);
         } else {
@@ -181,8 +181,8 @@ class TimeKeeperBot extends en.Mob {
         this.dash.dynOnChargeComplete = function(): Void { this.dash.playReleaseSfx(null, null); };
         this.dash.dynOnExecute = function(rtLiftedArg: Float): Void {
             this.isDashing = true;
-            this.get_mvWalk().hJump(this.dir * distance, 0.0, cast(this.dashInf.props.speed, Float), false);
-            this.spr.get_anim().play("slash", null, null).loop(null);
+            this.mvWalk.hJump(this.dir * distance, 0.0, cast(this.dashInf.props.speed, Float), false);
+            this.spr.anim.play("slash", null, null).loop(null);
             this._level.fx.playTimeKeeperAttack(this, "kingsBladeFxDash", 1, 16773535, 16530435);
         };
         this.dash.dynOnInterrupt = function(_arg): Void { this.endDash(true); };
@@ -192,7 +192,7 @@ class TimeKeeperBot extends en.Mob {
         this.smokebomb.useSoundsFromMob(this.smokebombInf);
         this.smokebomb.dynOnChargeStart = function() {
         var group: String = (this.wasStunned ? "riseVanish" : "slashStartVanish");
-        this.spr.get_anim().play(group, null, null).setSpeed(0.8).stopOnLastFrame();
+        this.spr.anim.play(group, null, null).setSpeed(0.8).stopOnLastFrame();
     };
         this.smokebomb.dynOnExecute = function(_arg: Float) {
         this._level.fx.smokeBombOpaque(this.getFootX(), this.getFootY(), 96.0, 15132390, null);
@@ -229,7 +229,7 @@ class TimeKeeperBot extends en.Mob {
             var dy: Float = this.cy - element3.walkY;
             return dy < 0.0 ? -dy : dy;
         });
-        dh.score(function(element4) return this.aTarget != null && this.aTarget.get_pf() != null && element4.walkY == this.aTarget.get_pf().walkY ? -20.0 : 0.0);
+        dh.score(function(element4) return this.aTarget != null && this.aTarget.pf != null && element4.walkY == this.aTarget.pf.walkY ? -20.0 : 0.0);
         dh.score(function(element5) return element5.wid - 10);
         dh.score(function(element6) {
             return ((this.aTarget != null ? (element6.walkY < this.aTarget.cy ? 5.0 : 0.0) : 0.0));
@@ -513,7 +513,7 @@ class TimeKeeperBot extends en.Mob {
         if (!forceEnd && this.dashCount != 0) {
             this.dir = -this.dir;
             this.dash.prepare(null);
-            this.spr.get_anim().play("slashStart", null, null).setPlayRatio(1.0).stopOnLastFrame();
+            this.spr.anim.play("slashStart", null, null).setPlayRatio(1.0).stopOnLastFrame();
         } else {
             super.unlockAi();
             this.move.stop();
@@ -597,7 +597,7 @@ class TimeKeeperBot extends en.Mob {
     public override function reveal(): Void {
         super.reveal();
         if (!super.isUnconscious()) {
-            this.spr.get_anim().play("slashStart", null, null).stopOnLastFrame();
+            this.spr.anim.play("slashStart", null, null).stopOnLastFrame();
             this._level.fx.smokeBombOpaque(this.getFootX(), this.getFootY(), 96.0, 15132390, null);
             this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_flash, this.getFootX(), this.getCenterY(), null, null, "enm_rise");
         }
@@ -640,7 +640,7 @@ class TimeKeeperBot extends en.Mob {
     public override function inDetectArea(e: Entity): Bool {
         var d: Float = (super.isFacing(e) ? this.dashInf.radius : 0.0);
         var flag: Bool;
-        if (e.get_pf() == super.get_pf()) {
+        if (e.pf == super.get_pf()) {
             var dx: Float = e.cx + e.xr - (this.cx + this.xr);
             flag = (dx < 0.0 ? -dx : dx) <= d;
         } else {
@@ -657,7 +657,7 @@ class TimeKeeperBot extends en.Mob {
 
     public override function canBeRevealedBy(h: en.Hero): Bool {
         var absDx: Float;
-        if (super.isFacing(h) && h.canBeDetected() && h.get_pf() == super.get_pf()) {
+        if (super.isFacing(h) && h.canBeDetected() && h.pf == super.get_pf()) {
             var dx: Float = h.cx + h.xr - (this.cx + this.xr);
             absDx = (dx < 0.0 ? -dx : dx);
         } else {

@@ -12,7 +12,7 @@ class UseRunicZDoor extends GameCinematic {
             if (!door.isOpen) {
                 this.heroWalkUntil(hero, door.getFootX() - 24.0, 1, (null : (Void -> Void)));
                 end;
-                hero.spr.get_anim().play("kickChest", null, null);
+                hero.spr.anim.play("kickChest", null, null);
                 625;
                 hero._level.viewport.shakeS(0.75, 0.0, 0.5);
                 pr.Game.ME.curLevel.viewport.bumpDir(hero.dir, cast 2);
@@ -26,7 +26,7 @@ class UseRunicZDoor extends GameCinematic {
             this.heroWalkUntil(hero, door.getFootX(), hero.dir, (null : (Void -> Void)));
             end;
             hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
-            hero.spr.get_anim().play("walkOut", null, null).setSpeed(1.5);
+            hero.spr.anim.play("walkOut", null, null).setSpeed(1.5);
             100;
             this.tw.createMs(hero.sprAlpha, 1>0.0, 250);
             150;

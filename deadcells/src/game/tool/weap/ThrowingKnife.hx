@@ -50,7 +50,7 @@ class ThrowingKnife extends tool.Weapon {
             ang = (this.owner.dir == 1 ? 0.0 : 3.14);
         } else {
             var owner3: en.Hero = this.owner;
-            var ang2: Float = (t == null ? 0.0 : Math.atan2(t.getCenterY() - owner3.get_shootY(), t.getFootX() - owner3.get_shootX()));
+            var ang2: Float = (t == null ? 0.0 : Math.atan2(t.getCenterY() - owner3.shootY, t.getFootX() - owner3.shootX));
             ang = ang2;
         }
         var owner4: en.Hero = this.owner;
@@ -76,8 +76,8 @@ class ThrowingKnife extends tool.Weapon {
             e.setAffectS(89, cast(this.itemInf.props.duration, Float), dotDmg, null);
         }
     };
-        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, b.getTailColor());
-        FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(c, Int), 48.0, 0.8, null, null);
+        this.owner._level.fx.shoot(super.get_shootX(), this.shootY, ang, b.getTailColor());
+        FlashLight.create(this.owner._level, super.get_shootX(), this.shootY, cast(c, Int), 48.0, 0.8, null, null);
         return false;
     }
 }

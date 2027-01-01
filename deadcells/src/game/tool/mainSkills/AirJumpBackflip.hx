@@ -107,7 +107,7 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
         this.hero.tempFrict = 1.0;
         this.hero.cd.setF("dirLocked", 0.6 * this.hero.cd.baseFps, false);
         this.hero.cd.setF("moveLock", 0.6 * this.hero.cd.baseFps, false);
-        this.hero.spr.get_anim().play("richterMode_backflip", null, null);
+        this.hero.spr.anim.play("richterMode_backflip", null, null);
         this.hero.ignoreGround = null;
         this.hero.fallStartY = this.hero.getFootY();
         if (this.hero.bdy < 0.0) {
@@ -161,13 +161,13 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
             var flag: Bool = this.hero.isOnGround();
             var flag2: Bool;
             if (flag) {
-                var anim: AnimManager = this.hero.spr.get_anim();
+                var anim: AnimManager = this.hero.spr.anim;
                 flag2 = !anim.destroyed && anim.stack.length > 0 && anim.stack[0].group == "richterMode_backflip";
             } else {
                 flag2 = false;
             }
             if (flag2) {
-                this.hero.spr.get_anim().play("richterMode_backflip_end", null, null);
+                this.hero.spr.anim.play("richterMode_backflip_end", null, null);
                 this.hero.cd.setF("moveLock", 0.2 * this.hero.cd.baseFps, false);
             }
         }

@@ -282,8 +282,8 @@ class DookuMagmaBall extends Entity {
                 tool.atk.AttackUtils.hit(atk, e2);
             }
         }
-        var leftX: Float = this.dooku.floatingPlatforms[1].get_leftX();
-        var floorY: Float = this.dooku.floatingPlatforms[1].get_floorY();
+        var leftX: Float = this.dooku.floatingPlatforms[1].leftX;
+        var floorY: Float = this.dooku.floatingPlatforms[1].floorY;
         var cellX: Float = this.cx + this.xr;
         var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
         var value19: Float = leftX + 0.5;

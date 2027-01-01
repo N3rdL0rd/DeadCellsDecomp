@@ -168,7 +168,7 @@ class NecromantForceField extends en.Interactive {
                 p.rotation = (Math.atan2(p.dy, p.dx) : Float);
                 p.scaleX = p.scaleY = rnd(1.0, 3.0);
                 p.scaleMul = rnd(0.8, 0.95);
-                p.set_lifeS(rnd(0.5, 1.0));
+                p.lifeS = rnd(0.5, 1.0);
                 p.frictX = p.frictY = rnd(0.7, 0.9);
             }
             var n: Int = 30;
@@ -189,7 +189,7 @@ class NecromantForceField extends en.Interactive {
                 p.dy = -(Math.sin(ang2) : Float) * rnd3;
                 p.frictX = p.frictY = rnd(0.88, 0.98);
                 p.setFadeS(0.6, 0.0, 0.5);
-                p.set_lifeS(rnd(0.25, 0.5));
+                p.lifeS = rnd(0.25, 0.5);
             }
             this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_necromant_break_barrier, this.hitbox.getFootX(), this.hitbox.getCenterY(), null, null, null);
             this.open();
@@ -220,7 +220,7 @@ class NecromantForceField extends en.Interactive {
         }
     }
 
-    public function open(): Void { if (!this.closed) return; this.closed = false; this.applyCollisions(); this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy)); var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap; var sqrt: ((Float) -> Float) = Math.sqrt; var sin: ((Float) -> Float) = Math.sin; var signMod: ((Float, Float) -> Float) = MLib.hMod; var sign: ((Float) -> Int) = MLib.sign; var round: ((Float) -> Int) = MLib.round; var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd; var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange; var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand; var rad: ((Float) -> Float) = MLib.toRad; var pow: ((Float, Float) -> Float) = Math.pow; var mod: ((Float, Float) -> Float) = MLib.sMod; var min: ((Float, Float) -> Float) = MLib.fmin; var max: ((Float, Float) -> Float) = MLib.fmax; var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt; var lerp: ((Float, Float, Float) -> Float) = MLib.lerp; var isNaN: ((Float) -> Bool) = Math.isNaN; var isEven: ((Int) -> Bool) = MLib.isEven; var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd; var int: ((Int) -> Int) = (v) -> v; var imin: ((Int, Int) -> Int) = MLib.min; var floor: ((Float) -> Int) = MLib.floor; var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist; var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance; var dist: ((Float, Float) -> Float) = MLib.dist2Sq; var deg: ((Float) -> Float) = MLib.toDeg; var cos: ((Float) -> Float) = Math.cos; var fx2: Fx = this._level.fx; var colorMain0: Int = 54783; var colorUnused: Int = 6306536; var assetsFxTile: tool.FxTileCache = Assets.fxTile; var ftime: Float = pr.Game.ME.ftime; var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp; var ceil: ((Float) -> Int) = MLib.ceil; var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt; var atan2: ((Float, Float) -> Float) = Math.atan2; var abs: ((Float) -> Float) = MLib.fabs; var PIHALF: Float = 1.5707963267948966; var PI2: Float = 6.283185307179586; var PI: Float = 3.141592653589793; var GRID: Int = 24; var fx: Fx = fx2; var colorMain: Int = colorMain0; var _assetsTile: tool.FxTileCache = assetsFxTile; var ConstGRID: Int = 24; var barrier: en.inter.NecromantForceField = this; var hei: Int = barrier.cHei * ConstGRID; var w: Float = 0.3 * ConstGRID; var x: Float = barrier.getFootX(); var y: Float = barrier.getFootY(); var topY: Float = y - hei; for (i in 0...floor(hei / ConstGRID)) { for (teta in 0...6) { var tile: tool.FxTileCache.FxTile = (irnd(0, 4) == 0 ? _assetsTile._fxHollowFace[Std.random(_assetsTile._fxHollowFace.length)] : _assetsTile._fxFace[Std.random(_assetsTile._fxFace.length)]); var p: HParticle = fx.allocMid(tile, x, y - i * ConstGRID + rnd(0.0, 0.3 * ConstGRID, true), (null : AllocPos)); p.setFadeS(rnd(0.3, 0.5), 0.0, rnd(0.5, 0.8)); p.colorAnimS(colorMain, 1118481, rnd(0.2, 0.3)); p.rotation = 1.57; p.dx = (teta % 2 == 0 ? -1 : 1) * 7; p.frictX = p.frictY = rnd(0.5, 0.8); p.scaleMul = rnd(0.94, 0.96); p.scaleX = p.scaleY = rnd(0.3, 0.5); p.ds = rnd(0.01, 0.02); p.dsFrict = 0.8; p.set_lifeS(rnd(0.4, 1.0)); } } }
+    public function open(): Void { if (!this.closed) return; this.closed = false; this.applyCollisions(); this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy)); var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap; var sqrt: ((Float) -> Float) = Math.sqrt; var sin: ((Float) -> Float) = Math.sin; var signMod: ((Float, Float) -> Float) = MLib.hMod; var sign: ((Float) -> Int) = MLib.sign; var round: ((Float) -> Int) = MLib.round; var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd; var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange; var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand; var rad: ((Float) -> Float) = MLib.toRad; var pow: ((Float, Float) -> Float) = Math.pow; var mod: ((Float, Float) -> Float) = MLib.sMod; var min: ((Float, Float) -> Float) = MLib.fmin; var max: ((Float, Float) -> Float) = MLib.fmax; var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt; var lerp: ((Float, Float, Float) -> Float) = MLib.lerp; var isNaN: ((Float) -> Bool) = Math.isNaN; var isEven: ((Int) -> Bool) = MLib.isEven; var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd; var int: ((Int) -> Int) = (v) -> v; var imin: ((Int, Int) -> Int) = MLib.min; var floor: ((Float) -> Int) = MLib.floor; var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist; var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance; var dist: ((Float, Float) -> Float) = MLib.dist2Sq; var deg: ((Float) -> Float) = MLib.toDeg; var cos: ((Float) -> Float) = Math.cos; var fx2: Fx = this._level.fx; var colorMain0: Int = 54783; var colorUnused: Int = 6306536; var assetsFxTile: tool.FxTileCache = Assets.fxTile; var ftime: Float = pr.Game.ME.ftime; var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp; var ceil: ((Float) -> Int) = MLib.ceil; var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt; var atan2: ((Float, Float) -> Float) = Math.atan2; var abs: ((Float) -> Float) = MLib.fabs; var PIHALF: Float = 1.5707963267948966; var PI2: Float = 6.283185307179586; var PI: Float = 3.141592653589793; var GRID: Int = 24; var fx: Fx = fx2; var colorMain: Int = colorMain0; var _assetsTile: tool.FxTileCache = assetsFxTile; var ConstGRID: Int = 24; var barrier: en.inter.NecromantForceField = this; var hei: Int = barrier.cHei * ConstGRID; var w: Float = 0.3 * ConstGRID; var x: Float = barrier.getFootX(); var y: Float = barrier.getFootY(); var topY: Float = y - hei; for (i in 0...floor(hei / ConstGRID)) { for (teta in 0...6) { var tile: tool.FxTileCache.FxTile = (irnd(0, 4) == 0 ? _assetsTile._fxHollowFace[Std.random(_assetsTile._fxHollowFace.length)] : _assetsTile._fxFace[Std.random(_assetsTile._fxFace.length)]); var p: HParticle = fx.allocMid(tile, x, y - i * ConstGRID + rnd(0.0, 0.3 * ConstGRID, true), (null : AllocPos)); p.setFadeS(rnd(0.3, 0.5), 0.0, rnd(0.5, 0.8)); p.colorAnimS(colorMain, 1118481, rnd(0.2, 0.3)); p.rotation = 1.57; p.dx = (teta % 2 == 0 ? -1 : 1) * 7; p.frictX = p.frictY = rnd(0.5, 0.8); p.scaleMul = rnd(0.94, 0.96); p.scaleX = p.scaleY = rnd(0.3, 0.5); p.ds = rnd(0.01, 0.02); p.dsFrict = 0.8; p.lifeS = rnd(0.4, 1.0); } } }
 
     public function close(feedbacks: Null<Bool> = true): Void {
         if (this.closed) {
@@ -295,12 +295,13 @@ class NecromantForceField extends en.Interactive {
                     p.scaleX = p.scaleY = rnd(0.6, 1.0);
                     p.ds = -0.02;
                     p.dsFrict = 0.7;
-                    p.set_lifeS(rnd(0.4, 1.0));
+                    p.lifeS = rnd(0.4, 1.0);
                 }
             }
         }
     }
 
+    public var hero(get, never): en.Hero;
     public function get_hero(): en.Hero {
         if (pr.Game.ME != null) {
             return pr.Game.ME.hero;
@@ -314,21 +315,21 @@ class NecromantForceField extends en.Interactive {
         }
         super.fixedUpdate();
         var flag: Bool;
-        if (this.get_hero() != null) {
-            var hero: en.Hero = this.get_hero();
+        if (this.hero != null) {
+            var hero: en.Hero = this.hero;
             flag = hero.getFootY() <= this.getFootY();
         } else {
             flag = false;
         }
         var flag2: Bool;
         if (flag) {
-            var hero2: en.Hero = this.get_hero();
+            var hero2: en.Hero = this.hero;
             flag2 = hero2.getFootY() >= super.get_headY() + this.hitbox.hei;
         } else {
             flag2 = false;
         }
         if (flag2) {
-            this.hitbox.setPosPixel(this.getFootX(), ({ var hero3: en.Hero = this.get_hero(); hero3.getFootY(); }));
+            this.hitbox.setPosPixel(this.getFootX(), ({ var hero3: en.Hero = this.hero; hero3.getFootY(); }));
         }
         var flag3: Bool;
         if (this.parent != null) {
@@ -412,7 +413,7 @@ class NecromantForceField extends en.Interactive {
                 p.scaleX = h / p.t.width;
                 p.scaleX *= irnd(1, 1, true);
                 p.scaleY = rnd(1.0, 2.5);
-                p.set_lifeS(rnd(0.03, 0.06));
+                p.lifeS = rnd(0.03, 0.06);
             }
             for (j in 0...n) {
                 var p: HParticle = barrier2.allocTop(fxLongChargeLine, x + w, y - h * 0.5 - j * h, (null : AllocPos));
@@ -422,7 +423,7 @@ class NecromantForceField extends en.Interactive {
                 p.scaleX = h / p.t.width;
                 p.scaleX *= irnd(1, 1, true);
                 p.scaleY = rnd(1.0, 2.5);
-                p.set_lifeS(rnd(0.03, 0.06));
+                p.lifeS = rnd(0.03, 0.06);
             }
             for (j in 0...n) {
                 var p: HParticle = barrier2.allocTop(fxLongChargeLine, x + 6.0, y - h * 0.5 - j * h, (null : AllocPos));
@@ -432,7 +433,7 @@ class NecromantForceField extends en.Interactive {
                 p.scaleX = h / p.t.width;
                 p.scaleX *= irnd(1, 1, true);
                 p.scaleY = w / p.t.height * 6.0;
-                p.set_lifeS(rnd(0.03, 0.06));
+                p.lifeS = rnd(0.03, 0.06);
             }
             var rx: Float = w - 2.0;
             var i: Int;
@@ -460,7 +461,7 @@ class NecromantForceField extends en.Interactive {
                     p.rotation = rnd(0.0, 6.28);
                     p.scaleY = rnd(0.5, 0.8) * (0.7 + 0.3 * sin(time));
                     p.scaleX = rnd(0.3, 0.5);
-                    p.set_lifeS(rnd(0.1, 0.2));
+                    p.lifeS = rnd(0.1, 0.2);
                 }
             }
             i = 0;
@@ -470,7 +471,7 @@ class NecromantForceField extends en.Interactive {
                 colorizeWhite(p, colorMain);
                 p.dy = -rnd(0.0, 4.0);
                 p.frictX = p.frictY = rnd(0.85, 0.9);
-                p.set_lifeS(rnd(0.03, 0.1));
+                p.lifeS = rnd(0.03, 0.1);
             }
             var p: HParticle = barrier2.allocTop(fxLightning, x + rnd(0.0, 10.0, true), y, (null : AllocPos));
             colorizeWhite(p, colorMain);
@@ -480,7 +481,7 @@ class NecromantForceField extends en.Interactive {
             p.scaleX = rnd(0.6, 0.8, true);
             p.scaleY = rnd(0.3, 0.5, true);
             p.scaleMul = rnd(0.94, 0.97);
-            p.set_lifeS(rnd(0.03, 0.06));
+            p.lifeS = rnd(0.03, 0.06);
             var p2: HParticle = barrier2.allocTop(fxLightning, x + rnd(0.0, 10.0, true), y, (null : AllocPos));
             colorizeWhite(p2, colorMain);
             var rnd3: Float = rnd(0.6, 0.9);
@@ -489,7 +490,7 @@ class NecromantForceField extends en.Interactive {
             p2.scaleX = rnd(0.6, 0.8, true);
             p2.scaleY = rnd(0.3, 0.5, true);
             p2.scaleMul = rnd(0.94, 0.97);
-            p2.set_lifeS(rnd(0.03, 0.06));
+            p2.lifeS = rnd(0.03, 0.06);
             i = 0;
             while (i < 4) {
                 i++;
@@ -505,7 +506,7 @@ class NecromantForceField extends en.Interactive {
                 var s: Float = rnd(0.15, 0.3) * (1.0 - d);
                 p.gy = sin(a) * s;
                 p.frictX = p.frictY = rnd(0.8, 0.9);
-                p.set_lifeS(rnd(0.4, 1.0));
+                p.lifeS = rnd(0.4, 1.0);
             }
             var p3: HParticle = barrier2.allocTop(fxLightning, x + rnd(0.0, 10.0, true), topY, (null : AllocPos));
             colorizeWhite(p3, colorMain);
@@ -515,7 +516,7 @@ class NecromantForceField extends en.Interactive {
             p3.scaleX = rnd(0.6, 0.8, true);
             p3.scaleY = rnd(0.3, 0.5, true);
             p3.scaleMul = rnd(0.94, 0.97);
-            p3.set_lifeS(rnd(0.03, 0.06));
+            p3.lifeS = rnd(0.03, 0.06);
             var p4: HParticle = barrier2.allocTop(fxLightning, x + rnd(0.0, 10.0, true), topY, (null : AllocPos));
             colorizeWhite(p4, colorMain);
             var rnd5: Float = rnd(0.6, 0.9);
@@ -524,7 +525,7 @@ class NecromantForceField extends en.Interactive {
             p4.scaleX = rnd(0.6, 0.8, true);
             p4.scaleY = rnd(0.3, 0.5, true);
             p4.scaleMul = rnd(0.94, 0.97);
-            p4.set_lifeS(rnd(0.03, 0.06));
+            p4.lifeS = rnd(0.03, 0.06);
             i = 0;
             while (i < 4) {
                 i++;
@@ -540,7 +541,7 @@ class NecromantForceField extends en.Interactive {
                 var s: Float = rnd(0.15, 0.3) * (1.0 - d);
                 p.gy = -sin(a) * s;
                 p.frictX = p.frictY = rnd(0.8, 0.9);
-                p.set_lifeS(rnd(0.4, 1.0));
+                p.lifeS = rnd(0.4, 1.0);
             }
         }
     }

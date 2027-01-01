@@ -109,8 +109,8 @@ class LevelCard {
             m._42 += 0.1411764705882353;
             m._43 += 0.38823529411764707;
             var blueFilter: h2d.filter.ColorMatrix = new h2d.filter.ColorMatrix(m);
-            frame.set_filter(greyFilter);
-            this.levelLogoBitmap.set_filter(blueFilter);
+            frame.filter = greyFilter;
+            this.levelLogoBitmap.filter = blueFilter;
         } else {
             if (showTitle) {
                 var n2: Null<Int> = 0;
@@ -132,16 +132,16 @@ class LevelCard {
                 nameBg.y = height * 0.5;
                 levelCard.addChild(nameBg);
                 var levelName: Text = Assets.makeText(Lang.t.get(this.name, null), null, null, null);
-                levelName.set_textAlign(h2d.Text.Align.MultilineCenter);
+                levelName.textAlign = h2d.Text.Align.MultilineCenter;
                 levelName.maxWidthWanted = width * 0.7;
                 levelName.onResize();
-                if (Std.int(levelName.get_textWidth() * levelName.scaleX) > width * 0.9) {
-                    var scaleX2: Float = levelName.scaleX * (width * 0.9 / Std.int((levelName.get_textWidth() * levelName.scaleX)));
+                if (Std.int(levelName.textWidth * levelName.scaleX) > width * 0.9) {
+                    var scaleX2: Float = levelName.scaleX * (width * 0.9 / Std.int((levelName.textWidth * levelName.scaleX)));
                     levelName.scaleX = scaleX2;
                     levelName.scaleY = scaleX2;
                 }
-                setX(levelName, width * 0.5 - Std.int((levelName.get_textWidth() * levelName.scaleX)) * 0.5);
-                setY(levelName, height * 0.75 - Std.int((levelName.get_textHeight() * levelName.scaleY)) * 0.5);
+                setX(levelName, width * 0.5 - Std.int((levelName.textWidth * levelName.scaleX)) * 0.5);
+                setY(levelName, height * 0.75 - Std.int((levelName.textHeight * levelName.scaleY)) * 0.5);
                 levelCard.addChild(levelName);
             }
         }
@@ -158,7 +158,7 @@ class LevelCard {
         tile.dx = -Std.int(0.5 * tile.width);
         tile.dy = -Std.int(0.5 * tile.height);
         var bmp: h2d.Bitmap = new h2d.Bitmap(tile, null);
-        bmp.set_filter(new h2d.filter.Shader(new ExtractWhite(), "texture"));
+        bmp.filter = new h2d.filter.Shader(new ExtractWhite(), "texture");
         return bmp;
     }
 }

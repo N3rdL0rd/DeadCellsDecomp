@@ -110,7 +110,7 @@ class SecretLever extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.rune != null) {
-            this.rune.set_visible(!this.isUsed && !this.isOutOfGame && this.visible);
+            this.rune.visible = !this.isUsed && !this.isOutOfGame && this.visible;
         }
     }
 
@@ -155,7 +155,7 @@ class SecretLever extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        this.rune.set_visible(!this.isUsed);
+        this.rune.visible = !this.isUsed;
         var rune2: HSprite = this.rune;
         var runeScale: Float = this.runeScale;
         rune2.scaleX = runeScale;

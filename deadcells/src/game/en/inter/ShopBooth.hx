@@ -33,6 +33,7 @@ class ShopBooth extends en.Interactive {
         this.checkForMimic();
     }
 
+    public var isMimic(get, never): Bool;
     public function get_isMimic(): Bool {
         return this.mimicManager != null;
     }
@@ -90,7 +91,7 @@ class ShopBooth extends en.Interactive {
         icon.y = this.spr.y - this.hei * 0.5;
         if (this.oldMoney != this._level.game.data.money) {
             this.oldMoney = this._level.game.data.money;
-            this.pText.set_textColor((this._level.game.data.money >= this.price ? cast Text.COLORS.get("GO") : cast Text.COLORS.get("LO")));
+            this.pText.textColor = (this._level.game.data.money >= this.price ? cast Text.COLORS.get("GO") : cast Text.COLORS.get("LO"));
         }
         if (!this.cd.hasSetS("shine", 0.1, false)) {
             this._level.fx.itemTierAura(this.spr.x, this.spr.y - this.hei * 0.5, this.item);
@@ -118,7 +119,7 @@ class ShopBooth extends en.Interactive {
 
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
-        this.icon.set_visible(this.isOnScreen);
+        this.icon.visible = this.isOnScreen;
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
@@ -127,10 +128,10 @@ class ShopBooth extends en.Interactive {
             super.popError(Lang.t._("Pas utile pour l'instant"), null);
         } else {
             if (this._level.game.data.money >= this.price) {
-                if (!this.get_isMimic()) {
+                if (!this.isMimic) {
                     this.checkForMimic();
                 }
-                if (this.get_isMimic()) {
+                if (this.isMimic) {
                     var itemDrop: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, this.item, false, false);
                     itemDrop.init();
                     itemDrop.cd.setF("useLocked", 99999.0 * itemDrop.cd.baseFps, false);

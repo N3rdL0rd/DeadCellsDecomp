@@ -20,9 +20,9 @@ class SmokeBomb extends Power {
             itemData = (this.item.getItemData());
         }
         var castTime: Null<Float> = itemData.props.castTime;
-        this.owner.spr.get_anim().play("smokeBombAtk", null, null).stopOnLastFrame();
-        var anim: AnimManager = this.owner.spr.get_anim();
-        var speed: Float = this.owner.spr.get_anim().getDurationS(60.0) / cast(castTime, Float);
+        this.owner.spr.anim.play("smokeBombAtk", null, null).stopOnLastFrame();
+        var anim: AnimManager = this.owner.spr.anim;
+        var speed: Float = this.owner.spr.anim.getDurationS(60.0) / cast(castTime, Float);
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = speed;
         }
@@ -93,7 +93,7 @@ class SmokeBomb extends Power {
             itemData = (item3._itemData);
         }
         var area: tool.Area = new tool.Area(cast(itemData.props.width, Float) * 24.0, null);
-        area.setAbsolutePos(this.owner.get_headX(), this.owner.get_headY());
+        area.setAbsolutePos(this.owner.headX, this.owner.headY);
         var owner9: Entity = this.owner;
         var e: tool.Team.TeamIterator;
         if (owner9._team == null) {

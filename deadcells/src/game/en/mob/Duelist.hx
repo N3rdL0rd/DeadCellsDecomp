@@ -39,25 +39,25 @@ class Duelist extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/Duelist.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Duelist0_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, 1.4, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("atkB", "idle", "loadIdleAtkA", 2.5, null, null);
-        var anim: AnimManager = this.spr.get_anim();
+        this.spr.anim.registerStateAnim("walk", 1, 1.4, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("atkB", "idle", "loadIdleAtkA", 2.5, null, null);
+        var anim: AnimManager = this.spr.anim;
         var value = ["idle", "walk"];
         var list: Array<String> = ["loadAtkA"];
         var spd: Null<Float> = 1.0;
@@ -99,7 +99,7 @@ class Duelist extends en.Mob {
             this.setAffectS(5, cast(this.backDashInf.props.duration, Float));
             this._level.fx.entityHorizontalTeleport(this, this.getFootX(), this.getCenterY(), this.getFootX() + dx, this.getCenterY(), 2654423);
             this.backDash.playReleaseSfx(null, null);
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             var playDuration: Float = 30.0 * (cast(this.backDashInf.props.duration, Float) + this.backDashInf.lockAiAfter);
             if (playDuration > 0.0) {
                 anim.play(this.backDashInf.execAnim, null, null).loop(null);
@@ -128,12 +128,12 @@ class Duelist extends en.Mob {
         var n: Int;
         var levelMap: LevelMap;
         var n2: Int;
-        if (this.aTarget == null || this.get_pf() == null) return false;
+        if (this.aTarget == null || this.pf == null) return false;
         {
             var aTarget2: Entity = this.aTarget;
             var dirTo: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget2.getFootX() ? -1 : 1));
             var flag: Bool;
-            if (!this.moveBlocked() && this.aTarget.get_pf() == this.get_pf()) {
+            if (!this.moveBlocked() && this.aTarget.pf == this.pf) {
                 var aTarget3: Entity = this.aTarget;
                 flag = this.aTarget.dir == (this == null ? aTarget3.dir : ((aTarget3.cx + aTarget3.xr : Float) * 24.0 > this.getFootX() ? -1 : 1));
             } else {
@@ -141,7 +141,7 @@ class Duelist extends en.Mob {
             }
             var flag2: Bool;
             if (flag) {
-                var pf: Platform = this.get_pf();
+                var pf: Platform = this.pf;
                 var cx2: Int = this.cx;
                 var n3: Int = (dirTo == -1 ? cx2 - pf.left : pf.left + pf.wid - 1 - cx2);
                 var aTarget4: Entity = this.aTarget;
@@ -166,7 +166,7 @@ class Duelist extends en.Mob {
             if (flag2) {
                 var levelMap2: LevelMap = this.getLevelMap();
                 var spotK: Int = 17;
-                var idx: Int = this.aTarget.cx + dirTo * distBehind + this.get_pf().walkY * levelMap2.wid;
+                var idx: Int = this.aTarget.cx + dirTo * distBehind + this.pf.walkY * levelMap2.wid;
                 if (idx >= levelMap2.fastSpots.length) {
                     rtMotionDefault2 = false;
                 } else {
@@ -184,7 +184,7 @@ class Duelist extends en.Mob {
                 return false;
             }
             var spotK2: Int = 17;
-            var idx: Int = this.aTarget.cx + dirTo * distBehind + (this.get_pf().walkY - 1) * levelMap.wid;
+            var idx: Int = this.aTarget.cx + dirTo * distBehind + (this.pf.walkY - 1) * levelMap.wid;
             var flag4: Bool;
             if (idx >= levelMap.fastSpots.length) {
                 flag4 = false;
@@ -203,7 +203,7 @@ class Duelist extends en.Mob {
                 var startY: Float = this.getCenterY();
                 var aTarget2: Entity = this.aTarget;
                 var targetCX: Int = this.aTarget.cx + (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget2.getFootX() ? -1 : 1)) * distBehind;
-                var targetCY: Int = this.get_pf().walkY;
+                var targetCY: Int = this.pf.walkY;
                 var aTarget4: Entity = this.aTarget;
                 this.setPosCase(targetCX, targetCY, 0.5 + 0.4 * (aTarget4 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > aTarget4.getFootX() ? -1 : 1)), 1.0);
                 var aTarget3: Entity = this.aTarget;
@@ -226,15 +226,15 @@ class Duelist extends en.Mob {
                 var atk: tool.skill.OldMobSkill = this.createOldMobSkill(inf);
                 atk.addFrontRect(inf.radius, 2.0, null, null, null);
                 atk.dynOnChargeStart = () -> {
-                this.spr.get_anim().play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float));
+                this.spr.anim.play(inf.chargeAnim, null, null).setSpeed(cast(inf.chargeAnimSpd, Float));
                 atk.playChargeSfx(null, null);
                 this.cancelVelocities();
                 return;
             };
                 atk.dynOnAttackAnim = () -> {
-                this.spr.get_anim().play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
+                this.spr.anim.play(inf.execAnim, null, null).setSpeed(cast(inf.execAnimSpd, Float));
                 if (followUp != null) {
-                    this.spr.get_anim().stopOnLastFrame();
+                    this.spr.anim.stopOnLastFrame();
                 }
                 atk.playReleaseSfx(null, null);
                 var p: HParticle = this._level.fx.playEnmAnim(fxs.get(value5), this.getFootX() + this.dir * cast(inf.props.x, Float), this.getCenterY() + cast(inf.props.y, Float), this.dir, 1.0, atk.getCastSpeed(), null);
@@ -254,14 +254,14 @@ class Duelist extends en.Mob {
                 if (this.life > 0 && !this.destroyed) {
                     var signBump: Int = (bump > 0.0 ? 1 : -1);
                     var value13: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
-                    if (this.get_pf() == null) {
+                    if (this.pf == null) {
                         absDiff = 0.0;
                     } else {
                         var cellX: Float = this.cx + this.xr;
                         if (signBump == -1) {
-                            left = this.get_pf().left;
+                            left = this.pf.left;
                         } else {
-                            var pf: Platform = this.get_pf();
+                            var pf: Platform = this.pf;
                             left = pf.left + pf.wid - 1 + 1;
                         }
                         var diff: Float = cellX - left;
@@ -285,7 +285,7 @@ class Duelist extends en.Mob {
                     }
                 };
                 var dynOnInterrupt: ((Float) -> Void) = function(value5: Float) {
-                this.spr.get_anim().stopWithStateAnims();
+                this.spr.anim.stopWithStateAnims();
                 this.resetQueuedOldSkill();
             };
                 atk.dynOnInterrupt = dynOnInterrupt;
@@ -312,9 +312,9 @@ class Duelist extends en.Mob {
         var x2: Float = spr.x;
         var dir: Int = this.dir;
         var curFrameCpt: Float;
-        if (this.spr.get_anim() != null) {
-            if (this.spr.get_anim().stack[0] != null) {
-                curFrameCpt = this.spr.get_anim().stack[0].curFrameCpt;
+        if (this.spr.anim != null) {
+            if (this.spr.anim.stack[0] != null) {
+                curFrameCpt = this.spr.anim.stack[0].curFrameCpt;
             } else {
                 curFrameCpt = 0.0;
             }
@@ -358,8 +358,8 @@ class Duelist extends en.Mob {
             this.delayedVolte = null;
         }
         super.resetQueuedOldSkill();
-        this.spr.get_anim().stopWithStateAnims();
-        this.spr.get_anim().clearOverlapAnim();
+        this.spr.anim.stopWithStateAnims();
+        this.spr.anim.clearOverlapAnim();
     }
 
     public override function fixedUpdate(): Void {

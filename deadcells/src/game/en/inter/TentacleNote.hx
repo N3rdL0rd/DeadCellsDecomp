@@ -17,7 +17,7 @@ class TentacleNote extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "letterFisherMan", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.set_visible(false);
+        this.spr.visible = false;
     }
 
     public override function onFocus(): Void {
@@ -48,7 +48,7 @@ class TentacleNote extends en.Interactive {
             200;
             this._level.viewport.goTo(this.getFootX(), this.getCenterY(), null);
             by.lookAt(this);
-            by.spr.get_anim().play("crouchInteract", null, null).loop(null);
+            by.spr.anim.play("crouchInteract", null, null).loop(null);
             by.say(Lang.t._("Dear prisonner, || Fisherman's Letter"), null, null, null);
             end;
             by.say(Lang.t._("Tired of killing the same monsters over and over?"), null, null, null);
@@ -74,7 +74,7 @@ class TentacleNote extends en.Interactive {
     public function onCompleteCine(): Void {
         this.closeAllSays();
         var hero: en.Hero = pr.Game.ME.hero;
-        hero.spr.get_anim().stopWithStateAnims();
+        hero.spr.anim.stopWithStateAnims();
         this._level.viewport.track(hero, null);
     }
 

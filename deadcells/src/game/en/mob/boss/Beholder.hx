@@ -221,7 +221,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function setReady(): Void {
         super.setReady();
         this.onBossLevelUp();
-        var play: AnimManager = this.eyelid.get_anim().play("peaupiere", null, null);
+        var play: AnimManager = this.eyelid.anim.play("peaupiere", null, null);
         var rseed: Rand = this.rseed;
         var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
         rseed.seed = seed;
@@ -330,7 +330,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }, true, 0.25, function(chan: hxd.snd.Channel) {
         var sqSpeed: Float = this.dx * this.dx + this.dy * this.dy;
         var target: Float = (sqSpeed > 0.0 ? 1.0 : 0.0);
-        chan.set_volume(chan.volume + (target - chan.volume) * 0.1);
+        chan.volume = chan.volume + (target - chan.volume) * 0.1;
     });
         this.rseed = new Rand(this._level.map.seed);
         this.hasSpikesOut = false;
@@ -379,14 +379,14 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var mandible: HSprite = lib2.h_get("giggle", 0.5, 0, this.contMandible);
         (cast mandible.addShader(new DirLighted()) : DirLighted);
         (cast mandible.addShader(new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n))) : NormalMap);
-        mandible.get_anim().unsync();
+        mandible.anim.unsync();
         mandible.scaleX = 0.8;
         mandible.scaleY = 0.8;
         mandible.x = x;
         mandible.y = y;
         this.arMandible.push(mandible);
-        mandible.get_anim().play("giggle", null, null).loop(null).onEachLoop(() -> {
-        var anim: AnimManager = mandible.get_anim();
+        mandible.anim.play("giggle", null, null).loop(null).onEachLoop(() -> {
+        var anim: AnimManager = mandible.anim;
         var rseed: Rand = rpOwner.rseed;
         var centerFactorY: Float = (rseed.seed * 16807.0) % 2147483647.0;
         rseed.seed = centerFactorY;
@@ -403,14 +403,14 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var mandible2: HSprite = lib3.h_get("giggle", 0.5, 0, this.contMandible);
         (cast mandible2.addShader(new DirLighted()) : DirLighted);
         (cast mandible2.addShader(new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n))) : NormalMap);
-        mandible2.get_anim().unsync();
+        mandible2.anim.unsync();
         mandible2.scaleX = 1.0;
         mandible2.scaleY = 1.0;
         mandible2.x = x2;
         mandible2.y = y2;
         this.arMandible.push(mandible2);
-        mandible2.get_anim().play("giggle", null, null).loop(null).onEachLoop(() -> {
-        var anim: AnimManager = mandible2.get_anim();
+        mandible2.anim.play("giggle", null, null).loop(null).onEachLoop(() -> {
+        var anim: AnimManager = mandible2.anim;
         var rseed: Rand = rpOwner.rseed;
         var centerFactorY: Float = (rseed.seed * 16807.0) % 2147483647.0;
         rseed.seed = centerFactorY;
@@ -427,14 +427,14 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var mandible3: HSprite = lib4.h_get("giggle", 0.5, 0, this.contMandible);
         (cast mandible3.addShader(new DirLighted()) : DirLighted);
         (cast mandible3.addShader(new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n))) : NormalMap);
-        mandible3.get_anim().unsync();
+        mandible3.anim.unsync();
         mandible3.scaleX = 0.6;
         mandible3.scaleY = 0.6;
         mandible3.x = x3;
         mandible3.y = y3;
         this.arMandible.push(mandible3);
-        mandible3.get_anim().play("giggle", null, null).loop(null).onEachLoop(() -> {
-        var anim: AnimManager = mandible3.get_anim();
+        mandible3.anim.play("giggle", null, null).loop(null).onEachLoop(() -> {
+        var anim: AnimManager = mandible3.anim;
         var rseed: Rand = rpOwner.rseed;
         var centerFactorY: Float = (rseed.seed * 16807.0) % 2147483647.0;
         rseed.seed = centerFactorY;
@@ -452,7 +452,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (cast mandible4.addShader(new DirLighted()) : DirLighted);
         var normalMap: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
         (cast mandible4.addShader(normalMap) : NormalMap);
-        mandible4.get_anim().unsync();
+        mandible4.anim.unsync();
         mandible4.scaleX = 0.8;
         mandible4.scaleY = 0.8;
         mandible4.x = x4;
@@ -461,8 +461,8 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var scaleX: Float = -mandible4.scaleX;
         mandible4.scaleX = scaleX;
         normalMap.scale.set(-1.0, 1.0, 1.0);
-        mandible4.get_anim().play("giggle", null, null).loop(null).onEachLoop(() -> {
-        var anim: AnimManager = mandible4.get_anim();
+        mandible4.anim.play("giggle", null, null).loop(null).onEachLoop(() -> {
+        var anim: AnimManager = mandible4.anim;
         var rseed: Rand = rpOwner.rseed;
         var centerFactorY: Float = (rseed.seed * 16807.0) % 2147483647.0;
         rseed.seed = centerFactorY;
@@ -480,7 +480,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (cast hSprite5.addShader(new DirLighted()) : DirLighted);
         var normalMap2: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
         (cast hSprite5.addShader(normalMap2) : NormalMap);
-        hSprite5.get_anim().unsync();
+        hSprite5.anim.unsync();
         hSprite5.scaleX = 1.0;
         hSprite5.scaleY = 1.0;
         hSprite5.x = x5;
@@ -489,8 +489,8 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var scaleX2: Float = -hSprite5.scaleX;
         hSprite5.scaleX = scaleX2;
         normalMap2.scale.set(-1.0, 1.0, 1.0);
-        hSprite5.get_anim().play("giggle", null, null).loop(null).onEachLoop(() -> {
-        var anim: AnimManager = hSprite5.get_anim();
+        hSprite5.anim.play("giggle", null, null).loop(null).onEachLoop(() -> {
+        var anim: AnimManager = hSprite5.anim;
         var rseed: Rand = rpOwner.rseed;
         var centerFactorY: Float = (rseed.seed * 16807.0) % 2147483647.0;
         rseed.seed = centerFactorY;
@@ -508,7 +508,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (cast hSprite6.addShader(new DirLighted()) : DirLighted);
         var normalMap3: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
         (cast hSprite6.addShader(normalMap3) : NormalMap);
-        hSprite6.get_anim().unsync();
+        hSprite6.anim.unsync();
         hSprite6.scaleX = 0.6;
         hSprite6.scaleY = 0.6;
         hSprite6.x = x6;
@@ -517,8 +517,8 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var scaleX3: Float = -hSprite6.scaleX;
         hSprite6.scaleX = scaleX3;
         normalMap3.scale.set(-1.0, 1.0, 1.0);
-        hSprite6.get_anim().play("giggle", null, null).loop(null).onEachLoop(() -> {
-        var anim: AnimManager = hSprite6.get_anim();
+        hSprite6.anim.play("giggle", null, null).loop(null).onEachLoop(() -> {
+        var anim: AnimManager = hSprite6.anim;
         var rseed: Rand = rpOwner.rseed;
         var centerFactorY: Float = (rseed.seed * 16807.0) % 2147483647.0;
         rseed.seed = centerFactorY;
@@ -589,7 +589,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.onAffectChange(x, isActive);
         if (x == 24) {
             for (m in this.arMandible) {
-                var anim: AnimManager = m.get_anim();
+                var anim: AnimManager = m.anim;
                 var rseed: Rand;
                 rseed = this.rseed;
                 var seed: Float;
@@ -611,7 +611,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.setAffectS(x, sec, val, ignoreResist);
         if (x == 133) {
             for (m in this.arMandible) {
-                var anim: AnimManager = m.get_anim();
+                var anim: AnimManager = m.anim;
                 var rseed: Rand;
                 rseed = this.rseed;
                 var seed: Float;
@@ -1261,7 +1261,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
         if (a.isSuccess()) {
-            var play: AnimManager = this.eyelid.get_anim().play("peaupiere", null, null);
+            var play: AnimManager = this.eyelid.anim.play("peaupiere", null, null);
             var rseed: Rand = this.rseed;
             var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
             rseed.seed = seed;
@@ -1730,9 +1730,9 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var shell: HSprite = this.shell;
         shell.posChanged = true;
         @:bypassAccessor shell.y = -60.0 - (this.sprScaleY - 1.0) * 100.0;
-        this.eyelid.set_colorMatrix(this.spr.get_colorMatrix());
-        this.mouth.set_colorMatrix(this.spr.get_colorMatrix());
-        this.shell.set_colorMatrix(this.spr.get_colorMatrix());
+        this.eyelid.colorMatrix = this.spr.colorMatrix;
+        this.mouth.colorMatrix = this.spr.colorMatrix;
+        this.shell.colorMatrix = this.spr.colorMatrix;
         if (this.bHidden) {
             this._level.fx.shieldBeholder(this);
         }
@@ -1953,7 +1953,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var seed: Float = (rseed2.seed * 16807.0) % 2147483647.0;
         rseed2.seed = seed;
         if (!cd2.hasSetF("blink", (2.0 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 2.0) * cd3.baseFps, false)) {
-            var play: AnimManager = this.eyelid.get_anim().play("peaupiere", null, null);
+            var play: AnimManager = this.eyelid.anim.play("peaupiere", null, null);
             var rseed3: Rand = this.rseed;
             var seed2: Float = (rseed3.seed * 16807.0) % 2147483647.0;
             rseed3.seed = seed2;
@@ -2124,7 +2124,7 @@ private class Anchor {
         var lib: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
         var hSprite: HSprite = lib.h_get("chainAnchor", 0, 0.5, 0.5, __dcNs, __dcNp);
         this.spr = hSprite;
-        this.spr.get_anim().play("chainAnchor", null, null).loop(null);
+        this.spr.anim.play("chainAnchor", null, null).loop(null);
         b._level.scroller.addChildAt(this.spr, Const.DP_FOREGROUND);
         switch (pos) {
             case Up:
@@ -2257,12 +2257,12 @@ private class Anchor {
             this.dy = 0.0;
         }
         var spr2: HSprite = this.spr;
-        var x: Float = spr2.x + this.dx * this.b.get_tmod();
+        var x: Float = spr2.x + this.dx * this.b.tmod;
         spr2.x = x;
         var spr3: HSprite = this.spr;
-        var y: Float = spr3.y + this.dy * this.b.get_tmod();
+        var y: Float = spr3.y + this.dy * this.b.tmod;
         spr3.y = y;
-        var anim: AnimManager = this.spr.get_anim();
+        var anim: AnimManager = this.spr.anim;
         var dx3_2: Float;
         if (this.pos == Direction.Up) {
             var dx3: Float = this.dx;

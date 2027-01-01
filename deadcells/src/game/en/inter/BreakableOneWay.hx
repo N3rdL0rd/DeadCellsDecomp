@@ -248,7 +248,7 @@ class BreakableOneWay extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.cornerSprite != null) {
-            this.cornerSprite.set_visible(!this.isOutOfGame && this.visible);
+            this.cornerSprite.visible = !this.isOutOfGame && this.visible;
         }
     }
 

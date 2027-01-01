@@ -156,7 +156,7 @@ class HolyWater extends en.gr.GrenadeSkill {
             this.visible = false;
             (cast this.parent : en.Hero).lockControlsS(0.8);
             this.parent.setAffectS(28, 1.0);
-            this.parent.spr.get_anim().play("carryItem", null, null).setSpeed(1.0);
+            this.parent.spr.anim.play("carryItem", null, null).setSpeed(1.0);
             this.cd.setS("prepare", 0.4, true);
         } else {
             this.explodeSound = hxd.Res.sfx.weapon.purpleDLC_HolyWater;
@@ -224,7 +224,7 @@ class HolyWater extends en.gr.GrenadeSkill {
                     var create: en.mob.S_HeroChicken;
                     create = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                     hero.addSideKick(create);
-                    create.set_team(hero._team);
+                    create.team = hero._team;
                     create.parent = hero;
                     create.dx = 0.2 * hero.dir;
                     create.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);
@@ -652,7 +652,7 @@ class HolyFire extends Entity {
         var item: tool.InventItem = this.item;
         var itemInf: Data.Item = (item.getItemData());
         super.initSprite(Assets.fx, "fxHolyWaterFireStart", 0.5, 0.75, null, null, null, null);
-        this.spr.get_anim().play("fxHolyWaterFireStart", null, null).play("fxHolyWaterFireLoop", 99999, true);
+        this.spr.anim.play("fxHolyWaterFireStart", null, null).play("fxHolyWaterFireLoop", 99999, true);
         this.spr.blendMode = h2d.BlendMode.Add;
         super.set_sprAlpha(0.5);
         var endDuration: Float = (this.spr.lib.groups.get("fxHolyWaterFireEnd") : LibGroup).anim.length / 30.0;
@@ -662,7 +662,7 @@ class HolyFire extends Entity {
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         super.onCooldownEnd(k, subIndex);
         if (k == "endAnim") {
-            this.spr.get_anim().play("fxHolyWaterFireEnd", null, null);
+            this.spr.anim.play("fxHolyWaterFireEnd", null, null);
             this.tickRate = 99999.0;
         } else {
             if (k == "destroy") {

@@ -99,7 +99,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
         this.state = 1;
         this._level.fx.challengeDoorBraseroChange(this.getFootX(), this.getFootY() - 84.0, 979350);
         FlashLight.create(this._level, this.getFootX(), this.getFootY() - 84.0, 979350, 120.0, 1.5, null, null);
-        this.pText.set_textColor(en.inter.zdoor.ChallengeZDoor.DEF_TEXT_COLOR);
+        this.pText.textColor = en.inter.zdoor.ChallengeZDoor.DEF_TEXT_COLOR;
         this.frozenLabelValue = this.pText.text;
     }
 
@@ -123,7 +123,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
         this._level.scroller.addChildAt(this.hsDoor, this.curLayer);
         var hSprite2: HSprite = Assets.common.h_get("smallDoorMetaGradient", 0, 1, 1);
         this.hsDarkDoor = hSprite2;
-        this.hsDarkDoor.set_visible(false);
+        this.hsDarkDoor.visible = false;
         var hsDarkDoor: HSprite = this.hsDarkDoor;
         hsDarkDoor.x = -1.0;
         this.hsDarkDoor.blendMode = h2d.BlendMode.None;
@@ -150,18 +150,18 @@ class ChallengeZDoor extends en.inter.ZDoor {
                 if (n > 0) {
                     var spriteTextTarget = this.pText;
                     var spriteTextValue = Std.string(Std.string(n));
-                    spriteTextTarget.set_text(spriteTextValue);
-                    this.pText.set_textColor(en.inter.zdoor.ChallengeZDoor.DEF_TEXT_COLOR);
+                    spriteTextTarget.text = spriteTextValue;
+                    this.pText.textColor = en.inter.zdoor.ChallengeZDoor.DEF_TEXT_COLOR;
                 }
             case Timed(_):
                 this.updateTimer();
             case Conditional, TumulusAntichamber, CliffEnigma, TrainingArena, PurpleTeleport, BossRushTeleport:
         }
         if (this.frozenLabelValue != null) {
-            this.pText.set_text(this.frozenLabelValue);
+            this.pText.text = this.frozenLabelValue;
         }
         if (this.isOpen) {
-            this.hsDarkDoor.set_visible(true);
+            this.hsDarkDoor.visible = true;
             var hsDoor: HSprite = this.hsDoor;
             hsDoor.scaleX = 0.25 * (this.isArrival ? -1 : 1);
         }
@@ -209,16 +209,16 @@ class ChallengeZDoor extends en.inter.ZDoor {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.hsFront != null) {
-            this.hsFront.set_visible(!this.isOutOfGame && this.visible);
+            this.hsFront.visible = !this.isOutOfGame && this.visible;
         }
         if (this.hsDoor != null) {
-            this.hsDoor.set_visible(!this.isOutOfGame && this.visible);
+            this.hsDoor.visible = !this.isOutOfGame && this.visible;
         }
         if (this.hsDarkDoor != null) {
-            this.hsDarkDoor.set_visible(this.isOpen && !this.isOutOfGame && this.visible);
+            this.hsDarkDoor.visible = this.isOpen && !this.isOutOfGame && this.visible;
         }
         if (this.hsIndicator != null) {
-            this.hsIndicator.set_visible(this.state != 2 && !this.isOutOfGame && this.visible);
+            this.hsIndicator.visible = this.state != 2 && !this.isOutOfGame && this.visible;
         }
         if (this.cachedLights.length > 0) {
             this.cachedLights[0].globalAlpha = (this.state == 2 ? 0.0 : 1.0);
@@ -265,7 +265,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
     public function open(): Void {
         this.isOpen = true;
         this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_iron2, this.getFootX(), this.getCenterY(), null, null, null);
-        this.hsDarkDoor.set_visible(true);
+        this.hsDarkDoor.visible = true;
         this.tw.createMs(this.hsDoor.scaleX, 0.2 * (this.isArrival ? -1 : 1), TType.TEaseIn, 400.0).end(function() {
 
         this.tw.createMs(this.hsDoor.scaleX, 0.3 * (this.isArrival ? -1 : 1), TType.TEaseOut, 1700.0);
@@ -285,7 +285,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
         hsIndicator.y = (this.spr != null ? this.spr.y : this.getFootY()) - 85.0;
         var value: Float = 0.2 * Math.cos(pr.Game.ME.ftime * 0.1);
         this.hsIndicator.alpha = 0.8 + value;
-        this.hsIndicator.set_visible(false);
+        this.hsIndicator.visible = false;
         var hsFront2: HSprite = this.hsFront;
         hsFront2.x = (this.spr != null ? this.spr.x : this.getFootX());
         hsFront2.y = (this.spr != null ? this.spr.y : this.getFootY());
@@ -317,8 +317,8 @@ class ChallengeZDoor extends en.inter.ZDoor {
         var type: ZDoorType = this.type;
         switch (type) {
             case Timed(mins):
-                this.pText.set_text(Lang.ftime(mins * 60.0, null, null));
-                this.pText.set_textColor(en.inter.zdoor.ChallengeZDoor.DEF_TEXT_COLOR);
+                this.pText.text = Lang.ftime(mins * 60.0, null, null);
+                this.pText.textColor = en.inter.zdoor.ChallengeZDoor.DEF_TEXT_COLOR;
             default:
         }
     }

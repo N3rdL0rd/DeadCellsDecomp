@@ -29,6 +29,7 @@ class DookuHead extends Entity {
         this.targetPos = new tool.CPoint(this.hero.cx, this.hero.cy);
     }
 
+    public var shouldOpen(get, never): Bool;
     public function get_shouldOpen(): Bool {
         return this.dooku.isLasering();
     }
@@ -68,7 +69,7 @@ class DookuHead extends Entity {
         if (this.cd.has("lock")) {
             return;
         }
-        if (!this.get_shouldOpen() && !this.dooku.cd.has("headPreview")) {
+        if (!this.shouldOpen && !this.dooku.cd.has("headPreview")) {
             var targetPos3: tool.CPoint = this.targetPos;
             targetPos3.cx = this.hero.cx;
             targetPos3.cy = this.hero.cy;
@@ -101,7 +102,7 @@ class DookuHead extends Entity {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.get_shouldOpen()) {
+        if (this.shouldOpen) {
             if (this.lastHeadFx != null && this.lastHeadFx.killed == false) {
                 this.lastHeadFx.x = this.getFootX();
                 this.lastHeadFx.y = this.getFootY();
@@ -167,7 +168,7 @@ class DookuHead extends Entity {
 
     public function changeSpr(openMouthSpr: String, newSpr: String): Void {
         var lastSpr: String = this.spr.groupName;
-        if (this.get_shouldOpen()) {
+        if (this.shouldOpen) {
             this.spr.set(null, openMouthSpr);
         } else {
             this.spr.set(null, newSpr);
@@ -201,7 +202,7 @@ class DookuHead extends Entity {
 
     public function onChangeSpr(): Void {
         this.cd.setF("justChangeSpr", 0.7 * this.cd.baseFps, false);
-        if (this.get_shouldOpen()) {
+        if (this.shouldOpen) {
             if (this.lastHeadFx != null) {
                 this.lastHeadFx.kill();
                 this.lastHeadFx = null;

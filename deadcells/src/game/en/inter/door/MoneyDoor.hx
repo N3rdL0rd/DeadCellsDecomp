@@ -25,8 +25,8 @@ class MoneyDoor extends en.inter.Door {
             super.initLife(Const.scaleMobLifeToTier((cast Const.value0("MoneyDoorLife") : Float), this._level.map.mobDmgTier), null);
         }
         super.set_closed(true);
-        super.set_breakable(cast(this.get_curse(), Int) > 0);
-        this.locked = cast(this.get_curse(), Int) <= 0;
+        super.set_breakable(cast(this.curse, Int) > 0);
+        this.locked = cast(this.curse, Int) <= 0;
         this.autoClose = false;
     }
 
@@ -35,6 +35,7 @@ class MoneyDoor extends en.inter.Door {
         this.openSfx = hxd.Res.sfx.inter.door_gold;
     }
 
+    public var price(get, never): Null<Int>;
     public function get_price(): Null<Int> {
         var roomAt: Room;
         if (this._level == null) {
@@ -46,6 +47,7 @@ class MoneyDoor extends en.inter.Door {
         return roomAt.genData.doorCost;
     }
 
+    public var curse(get, never): Null<Int>;
     public function get_curse(): Null<Int> {
         var roomAt: Room;
         if (this._level == null) {
@@ -65,7 +67,7 @@ class MoneyDoor extends en.inter.Door {
             super.initDoorSkin((this.broken ? "goldDoorBroken" : "goldDoor"), "goldDoorSide", "hingeBigDoors", null, 7, null);
             this.openSideId = "goldDoorSideOpen";
         }
-        super.setPermanentLightTip(Lang.t.untranslated(cast(this.get_price(), Int) + "{iconCoin@img}"), null, null);
+        super.setPermanentLightTip(Lang.t.untranslated(cast(this.price, Int) + "{iconCoin@img}"), null, null);
         if (this._breakable) {
             super.enableBar(13336905, true);
         }
@@ -73,27 +75,27 @@ class MoneyDoor extends en.inter.Door {
 
     public override function updateDoorSkin(): Void {
         super.updateDoorSkin();
-        this.gradient.set_visible(this.side.set_visible(this.spr.visible && this.life > 0));
-        this.face.set_colorMatrix(this.hinge.set_colorMatrix(this.side.set_colorMatrix(null)));
+        this.gradient.visible = this.side.visible = this.spr.visible && this.life > 0;
+        this.face.colorMatrix = this.hinge.colorMatrix = this.side.colorMatrix = null;
     }
 
     public override function onDie(): Void {
         super.onDie();
         var face: HSprite = this.face;
                 face.set(null, "goldDoorBroken");
-        this._level.game.hero.curse(cast(this.get_curse(), Int), null);
+        this._level.game.hero.curse(cast(this.curse, Int), null);
         this._level.game.addScore(this, Std.int(cast Const.value0("ScoreGoldDoor")));
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        if (this._level.game.data.money < cast(this.get_price(), Int)) {
+        if (this._level.game.data.money < cast(this.price, Int)) {
             this._level.fx.refusal(this.getFootX(), this.getCenterY(), null);
             this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, this.getFootX(), this.getCenterY(), null, null, null);
             return;
         }
         this.locked = false;
-        by.substractMoney(cast(this.get_price(), Int));
-        var price: Int = cast(this.get_price(), Int);
+        by.substractMoney(cast(this.price, Int));
+        var price: Int = cast(this.price, Int);
         by.popText(Lang.t.get("-::n:: {iconCoin@img}", { _n: price }), 16744448);
         this._level.fx.flashMask(15979416, 0.2, 0.3);
         super.open((this.getFootX() < by.getFootX() ? -1 : 1), 400, 0.8);
@@ -114,12 +116,12 @@ class MoneyDoor extends en.inter.Door {
         super.postUpdate();
         this.gradient.alpha = 0.93;
         if (!this.cd.hasSetF("priceUpdate", 0.5 * this.cd.baseFps, false)) {
-            this.pText.set_textColor((cast(this.get_price(), Int) <= this._level.game.data.money ? 16777100 : 16730152));
+            this.pText.textColor = (cast(this.price, Int) <= this._level.game.data.money ? 16777100 : 16730152);
         }
-        if (this._closed && cast(this.get_price(), Int) > 0 && !this.permanentLT.visible) {
+        if (this._closed && cast(this.price, Int) > 0 && !this.permanentLT.visible) {
             this.permanentLT.show();
         } else {
-            if ((!this._closed || cast(this.get_price(), Int) <= 0) && this.permanentLT.visible) {
+            if ((!this._closed || cast(this.price, Int) <= 0) && this.permanentLT.visible) {
                 this.permanentLT.hide();
             }
         }

@@ -75,7 +75,7 @@ class CrossBow extends tool.weap.BaseBow {
         if (dist3 >= 3.0) {
             var arg0Owner2: en.Hero = this.owner;
             dir = (arg0Owner2 == null ? e.dir : (arg0Owner2.getFootX() < e.getFootX() ? -1 : 1));
-            var propsBump: Float = cast(this.get_curSkillInf().props.bump, Float);
+            var propsBump: Float = cast(this.curSkillInf.props.bump, Float);
             var value12: Float = dir * propsBump;
             var arg0Owner5: en.Hero = this.owner;
             if (e == null) {
@@ -90,17 +90,17 @@ class CrossBow extends tool.weap.BaseBow {
                 }
                 value6 = Math.sqrt(distSq2);
             }
-            var value13: Float = value12 * value6 / cast(this.get_curSkillInf().props.range, Float);
+            var value13: Float = value12 * value6 / cast(this.curSkillInf.props.range, Float);
             e.bump(value13, 0.0, null);
         }
-        var sec: Float = cast(this.get_curSkillInf().props.duration, Float) * (0.2 + 0.8 * e.getDiminishingFactor(24, 5, 15, null));
+        var sec: Float = cast(this.curSkillInf.props.duration, Float) * (0.2 + 0.8 * e.getDiminishingFactor(24, 5, 15, null));
         e.setAffectS(9, sec);
-        var sec2: Float = cast(this.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(25, 1, 5, null);
+        var sec2: Float = cast(this.curSkillInf.props.duration, Float) * e.getDiminishingFactor(25, 1, 5, null);
         e.setAffectS(15, sec2);
-        e.disableRepellingForS(this.get_curSkillInf().charge, true);
+        e.disableRepellingForS(this.curSkillInf.charge, true);
         this.owner._level.fx.hookGrab(e, 3247327);
         var fx2: Fx = this.owner._level.fx;
-        var shootX: Float = this.get_shootX();
+        var shootX: Float = this.shootX;
         var arg0Owner6: en.Hero = this.owner;
         dir2 = (e == null ? arg0Owner6.dir : (e.getFootX() < arg0Owner6.getFootX() ? -1 : 1));
         var arg0Owner3: en.Hero = this.owner;
@@ -113,7 +113,7 @@ class CrossBow extends tool.weap.BaseBow {
             var eCenterY: Float = e.getCenterY();
             dist = Math.sqrt((arg0OwnerX - eX) * (arg0OwnerX - eX) + (arg0OwnerCenterY - eCenterY) * (arg0OwnerCenterY - eCenterY));
         }
-        var shootY: Float = this.get_shootY();
+        var shootY: Float = this.shootY;
         var arg0Owner4: en.Hero = this.owner;
         if (e == null) {
             dist2 = 99999.0;
@@ -161,7 +161,7 @@ class CrossBow extends tool.weap.BaseBow {
                         bSpr.set(rtLib, "smallBolt", (((rtRandom == null ? Std.random : rtRandom))(lib.groups.get("smallBolt").frames.length)));
             b.createBulletLight(16719904, 2);
             b.hitLightIntensity = 1.0 / n;
-            this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, b.getTailColor());
+            this.owner._level.fx.shoot(super.get_shootX(), this.shootY, ang, b.getTailColor());
             b.beforeHit = function(e: Entity, atk: tool.atk.AttackData) {
         if (volleyDmg.exists(e)) {
             atk.volleyDmg = cast(volleyDmg.get(e), Int);
@@ -184,7 +184,7 @@ class CrossBow extends tool.weap.BaseBow {
             }
             i++;
         }
-        FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), (atk.hasTag(2) ? 16755200 : 33023), 48.0, 0.8, null, null);
+        FlashLight.create(this.owner._level, super.get_shootX(), this.shootY, (atk.hasTag(2) ? 16755200 : 33023), 48.0, 0.8, null, null);
     }
 }
 

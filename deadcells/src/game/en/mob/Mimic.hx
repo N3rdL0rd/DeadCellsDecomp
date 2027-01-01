@@ -70,14 +70,14 @@ class Mimic extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/Mimic.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Mimic0_n));
-        this.spr.get_anim().registerStateAnim("jumpLoop", 20, null, function(): Bool {
+        this.spr.anim.registerStateAnim("jumpLoop", 20, null, function(): Bool {
             if (!this.cd.has("teleJumping")) {
                 return false;
             }
             var frames: Float = this.cd.getF("teleJumping");
             return frames / this.cd.baseFps >= 0.1;
         });
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
             var levelMap4: LevelMap;
             var levelMap: LevelMap;
             var arg0Yr: Float;
@@ -125,8 +125,8 @@ class Mimic extends en.Mob {
             }
             return !flag2;
         });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
             var levelMap4: LevelMap;
             var levelMap: LevelMap;
             var arg0Yr: Float;
@@ -171,11 +171,11 @@ class Mimic extends en.Mob {
             }
             return false;
         });
-        this.spr.get_anim().registerStateAnim("run", 5, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        this.spr.get_anim().registerTransition("idle", "jumpLoad", "idleLoadJump", cast 1, null, null);
+        this.spr.anim.registerStateAnim("run", 5, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerTransition("idle", "jumpLoad", "idleLoadJump", cast 1, null, null);
         if (this.hidden) {
             var hSprite: HSprite = Assets.gameElements.h_get("mimic_hidden", 0.5, 1.0);
             this.hideSpr = hSprite;
@@ -195,7 +195,7 @@ class Mimic extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.dynOnChargeStart = () -> {
         atk.playChargeSfx(null, null);
-        var play: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
+        var play: AnimManager = this.spr.anim.play(inf.chargeAnim, null, null);
         play.setSpeed(cast(inf.chargeAnimSpd, Float));
         return play;
     };
@@ -496,13 +496,13 @@ class Mimic extends en.Mob {
     };
         var dynOnChargeStart: (Void -> AnimManager) = () -> {
         atk2.playChargeSfx(null, null);
-        var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
+        var loop: AnimManager = this.spr.anim.play(inf2.chargeAnim, null, null).loop(null);
         loop.setSpeed(cast(inf2.chargeAnimSpd, Float));
         return loop;
     };
         atk2.dynOnChargeStart = dynOnChargeStart;
         var dynOnAttackAnim: (Void -> AnimManager) = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
+        var play: AnimManager = this.spr.anim.play(inf2.execAnim, null, null);
         play.setSpeed(cast(inf2.execAnimSpd, Float));
         return play;
     };
@@ -536,12 +536,12 @@ class Mimic extends en.Mob {
         }
         this.visible = true;
         super.lockAiS(this.revealDurationS);
-        this.spr.get_anim().play("appear", null, null);
+        this.spr.anim.play("appear", null, null);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         var frames: Float = this.cd.getF("rising");
         cd2.setF("risingImmunity", frames / this.cd.baseFps * 0.75 * cd3.baseFps, false);
-        this.hideSpr.set_visible(false);
+        this.hideSpr.visible = false;
         this.hideSpr = null;
         this._level.fx.radiusExplosion(this.getFootX(), this.getCenterY(), 24.0 * cast(this.spikesInf.props.distance, Float), 16711680);
         this._level.lAudio.playEventOn(this.sfxAppear, this, null, null, null);
@@ -639,7 +639,7 @@ class Mimic extends en.Mob {
 
     public override function canBeRevealedBy(h: en.Hero): Bool {
         var distSq: Float;
-        if (h.canBeDetected() && h.get_pf() == super.get_pf()) {
+        if (h.canBeDetected() && h.pf == super.get_pf()) {
             if (h == null) {
                 distSq = 99999.0;
             } else {
@@ -749,7 +749,7 @@ class Mimic extends en.Mob {
         } else {
             flag2 = false;
         }
-        if (flag2 && this.aTarget.get_pf() != super.get_pf()) {
+        if (flag2 && this.aTarget.pf != super.get_pf()) {
             this.teleJump.prepare(null);
         }
     }

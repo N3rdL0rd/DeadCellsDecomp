@@ -84,10 +84,12 @@ class HandBase extends en.Mob {
         tool.EntityHelper.EntityInit.spawn(e);
     }
 
+    public var idleX(get, never): Float;
     public function get_idleX(): Float {
         return -1.0;
     }
 
+    public var idleY(get, never): Float;
     public function get_idleY(): Float {
         return -1.0;
     }
@@ -113,7 +115,7 @@ class HandBase extends en.Mob {
 
     public override function canApplyColorSwap(): Bool {
         if (this._level.game != null && this._level.game.isBossRush()) {
-            return this._level.game.bossRush.get_isActualBossModified();
+            return this._level.game.bossRush.isActualBossModified;
         }
         return false;
     }
@@ -147,7 +149,7 @@ class HandBase extends en.Mob {
         this.glowFx = hSprite2;
         (cast this.glowFx.addShader(glowShader) : GlowKey);
         var t: h3d.mat.Texture = hxd.Res.textures.impulseH.toTexture();
-        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        t.wrap = h3d.mat.Data.Wrap.Repeat;
         this.maskShader = new h3d.shader.AlphaMap(t);
         var maskShaderUvScale__: h3d.Vector = this.maskShader.uvScale;
         var spr: HSprite = this.spr;
@@ -193,26 +195,26 @@ class HandBase extends en.Mob {
         maskShaderUvScale__.set(spr.rawTile.width / t.width * 2.0, 1.0);
         (cast this.glowFx.addShader(this.maskShader) : h3d.shader.AlphaMap);
         var group: String = (this.right ? "rightHandOpened" : "leftHandOpened");
-        this.spr.get_anim().registerStateAnim(group, 0, null, null);
+        this.spr.anim.registerStateAnim(group, 0, null, null);
         var group2: String = (this.right ? "rightHandSpell" : "leftHandSpell");
-        this.spr.get_anim().registerStateAnim(group2, 1, null, () -> this.curAction == en.mob.boss.giant.GHAction.GH_ShootGrid);
+        this.spr.anim.registerStateAnim(group2, 1, null, () -> this.curAction == en.mob.boss.giant.GHAction.GH_ShootGrid);
         var group3: String = (this.right ? "rightHandClosed" : "leftHandClosed");
-        this.spr.get_anim().registerStateAnim(group3, 2, null, function(): Bool {
+        this.spr.anim.registerStateAnim(group3, 2, null, function(): Bool {
         if (this.curAction != en.mob.boss.giant.GHAction.GH_Stomp && this.curAction != en.mob.boss.giant.GHAction.GH_Grounded && this.curAction != en.mob.boss.giant.GHAction.GH_DoubleStomp && this.curAction != en.mob.boss.giant.GHAction.GH_StompHell && !this.cd.has("swiping") && !this.isChargingSkill("swipe") && !this.isChargingSkill("chargeSuper") && !this.cd.has("superCharged") && this.moveTargetSkill != "bulletHell" && this.moveTargetSkill != "stompHell" && !this.isChargingSkill("bulletHell")) {
             return this.forceClosed;
         }
         return true;
     });
         if (this.right) {
-            this.spr.get_anim().registerTransition("rightHandSpell", "rightHandClosed", "rightSpellClose", 0.5, null, null);
-            this.spr.get_anim().registerTransition("rightHandOpened", "rightHandClosed", "rightOpenToClose", 0.5, null, null);
-            this.spr.get_anim().registerTransition("rightHandClosed", "rightHandSpell", "rightSpellClose", 0.5, true, null);
-            this.spr.get_anim().registerTransition("rightHandClosed", "rightHandOpened", "rightSpellClose", 0.5, true, null);
+            this.spr.anim.registerTransition("rightHandSpell", "rightHandClosed", "rightSpellClose", 0.5, null, null);
+            this.spr.anim.registerTransition("rightHandOpened", "rightHandClosed", "rightOpenToClose", 0.5, null, null);
+            this.spr.anim.registerTransition("rightHandClosed", "rightHandSpell", "rightSpellClose", 0.5, true, null);
+            this.spr.anim.registerTransition("rightHandClosed", "rightHandOpened", "rightSpellClose", 0.5, true, null);
         } else {
-            this.spr.get_anim().registerTransition("leftHandSpell", "leftHandClosed", "leftSpellClose", 0.5, null, null);
-            this.spr.get_anim().registerTransition("leftHandOpened", "leftHandClosed", "leftOpenToClose", 0.5, null, null);
-            this.spr.get_anim().registerTransition("leftHandClosed", "leftHandSpell", "leftSpellClose", 0.5, true, null);
-            this.spr.get_anim().registerTransition("leftHandClosed", "leftHandOpened", "leftSpellClose", 0.5, true, null);
+            this.spr.anim.registerTransition("leftHandSpell", "leftHandClosed", "leftSpellClose", 0.5, null, null);
+            this.spr.anim.registerTransition("leftHandOpened", "leftHandClosed", "leftOpenToClose", 0.5, null, null);
+            this.spr.anim.registerTransition("leftHandClosed", "leftHandSpell", "leftSpellClose", 0.5, true, null);
+            this.spr.anim.registerTransition("leftHandClosed", "leftHandOpened", "leftSpellClose", 0.5, true, null);
         }
         this.arm = new en.mob.boss.giant.Arm(this.giant, this);
         this.setGlowAlpha(0.0, 1);
@@ -298,7 +300,7 @@ class HandBase extends en.Mob {
     public override function onReload(): Void {
         super.onReload();
         this.resetAction();
-        super.setPosPixel(this.get_idleX(), this.get_idleY());
+        super.setPosPixel(this.idleX, this.idleY);
     }
 
     public override function interruptSkills(): Void {
@@ -612,7 +614,7 @@ class HandBase extends en.Mob {
 
     public function doIdle(): Void {
         this.hasGravity = false;
-        this.moveTo(this.get_idleX(), this.get_idleY(), 0.25, null);
+        this.moveTo(this.idleX, this.idleY, 0.25, null);
     }
 
     public function isSwiping(): Bool {
@@ -849,14 +851,14 @@ class HandBase extends en.Mob {
             }
         }
     }
-    var anim: AnimManager = this.spr.get_anim();
+    var anim: AnimManager = this.spr.anim;
     var curAnim: String;
     if (!anim.destroyed && anim.stack.length > 0) {
         curAnim = anim.stack[0].group;
     } else {
         curAnim = null;
     }
-    this.glowFx.set_visible(curAnim == "leftHandClosed" || curAnim == "rightHandClosed");
+    this.glowFx.visible = curAnim == "leftHandClosed" || curAnim == "rightHandClosed";
     if ((this.curAction == en.mob.boss.giant.GHAction.GH_Stomp || this.curAction == en.mob.boss.giant.GHAction.GH_StompHell || this.curAction == en.mob.boss.giant.GHAction.GH_DoubleStomp) && (this.cd.has("stomping") || super.isChargingSkill("stomp") || this.cd.has("doubleStomping") || super.isChargingSkill("doubleStomp"))) {
         if (!this.cd.hasSetS("otGiant", 0.03, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
@@ -886,7 +888,7 @@ class HandBase extends en.Mob {
         }
     }
     this.dir = this.right ? -1 : 1;
-    var anim2: AnimManager = this.spr.get_anim();
+    var anim2: AnimManager = this.spr.anim;
     var group: String;
     if (!anim2.destroyed && anim2.stack.length > 0) {
         group = anim2.stack[0].group;
@@ -899,9 +901,9 @@ class HandBase extends en.Mob {
         overFx2.y = this.spr.y;
         var overFx3: HSprite = this.overFx;
         overFx3.rotation = this.spr.rotation;
-        this.overFx.set_visible(true);
+        this.overFx.visible = true;
     } else {
-        this.overFx.set_visible(false);
+        this.overFx.visible = false;
     }
     var glowFx2: HSprite = this.glowFx;
     glowFx2.x = this.spr.x;
@@ -967,9 +969,9 @@ class HandBase extends en.Mob {
                     this.moveTo(target, this.getShootY(), 0.25, "shootGrid");
                 }
             case GH_ChargeSuper:
-                this.moveTo(this.get_idleX(), this.get_idleY(), 0.25, "chargeSuper");
+                this.moveTo(this.idleX, this.idleY, 0.25, "chargeSuper");
             case GH_BulletHell:
-                this.moveTo(this.get_idleX(), (this.giant.combatZoneCYMax - 1 - 5) * 24, 0.25, "bulletHell");
+                this.moveTo(this.idleX, (this.giant.combatZoneCYMax - 1 - 5) * 24, 0.25, "bulletHell");
             case GH_StompHell:
                 if (this.right) {
                     targetX = (this.giant.combatZoneCXMax - 2) * 24;

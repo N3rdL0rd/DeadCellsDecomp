@@ -42,15 +42,15 @@ class Tombstone extends tool.Weapon {
                 var n: Int = (value > 0.0 ? 1 : -1);
                 var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                 var absDiff: Float;
-                if (owner2.get_pf() == null) {
+                if (owner2.pf == null) {
                     absDiff = 0.0;
                 } else {
                     var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
-                        left = owner2.get_pf().left;
+                        left = owner2.pf.left;
                     } else {
-                        var pf: Platform = owner2.get_pf();
+                        var pf: Platform = owner2.pf;
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = ownerCellX - left;
@@ -228,13 +228,13 @@ class Tombstone extends tool.Weapon {
         if (flag && !this.owner.cd.hasSetF("placedTombstone", 1.0, false)) {
             var tombstone: en.TombstoneEntity = new en.TombstoneEntity(this.owner._level, e.cx, e.cy, this.item, this.owner, this.modelNum, this.owner.dir, null, 0.0, -1, null);
             tombstone.init();
-            var ratio: Float = this.owner.spr.get_anim().getPlayRatio();
-            var play: AnimManager = this.owner.spr.get_anim().play(super.get_curSkillInf().animId + "without", null, null);
+            var ratio: Float = this.owner.spr.anim.getPlayRatio();
+            var play: AnimManager = this.owner.spr.anim.play(super.get_curSkillInf().animId + "without", null, null);
             var animSpd: Float = cast(super.get_curSkillInf().animSpd, Float);
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = animSpd;
             }
-            this.owner.spr.get_anim().setPlayRatio(ratio);
+            this.owner.spr.anim.setPlayRatio(ratio);
             this.owner._level.fx.radiusExplosion(e.getFootX(), e.getCenterY(), cast(super.get_curSkillInf().props.range, Float) - 0.5, 5587165);
             var targets: Array<en.Mob> = ([] : Array<en.Mob>);
             var owner: en.Hero = this.owner;
@@ -285,7 +285,7 @@ class Tombstone extends tool.Weapon {
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.animId != null) {
-            var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId + this.modelNum, null, null).stopOnLastFrame();
+            var a: AnimManager = this.owner.spr.anim.play(cinf.animId + this.modelNum, null, null).stopOnLastFrame();
             var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
                 var cinfAnimSpd: Float = cast(cinf.animSpd, Float);

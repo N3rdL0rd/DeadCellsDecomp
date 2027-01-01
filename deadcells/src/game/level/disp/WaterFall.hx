@@ -38,7 +38,7 @@ class WaterFall extends Process {
         this.color = this.lDisp.level.map.biome.water;
         tileWater.setSize(tileWater.width, Std.int(((ymax - ymin) * 24 : Int) / sY));
         this.water = new h2d.Bitmap(tileWater, null);
-        this.water.set_tileWrap(true);
+        this.water.tileWrap = true;
         if (alpha < 0.0) {
             var alpha2: Float = 0.1 + Math.random() * 0.1;
             this.water.alpha = alpha2;
@@ -160,13 +160,13 @@ class WaterFall extends Process {
 
     public function onVisibleChanged(): Void {
         if (this.water != null) {
-            this.water.set_visible(this.visible);
+            this.water.visible = this.visible;
         }
         if (this.displaceSb != null) {
-            this.displaceSb.set_visible(this.visible);
+            this.displaceSb.visible = this.visible;
         }
         if (this.addSb != null) {
-            this.addSb.set_visible(this.visible);
+            this.addSb.visible = this.visible;
         }
     }
 }

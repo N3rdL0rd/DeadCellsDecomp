@@ -130,7 +130,7 @@ class Portal extends en.Interactive {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.root != null) {
-            this.root.set_visible(!this.isOutOfGame && this.visible);
+            this.root.visible = !this.isOutOfGame && this.visible;
         }
     }
 
@@ -196,7 +196,7 @@ class Portal extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        this.root.set_visible(this.visible);
+        this.root.visible = this.visible;
         if (this.visible) {
             this.floatingY = Math.cos(Std.int(pr.Game.ME.ftime) / 30.0) * 5.0;
             if (!this.cd.hasSetS("portalFx", 0.03, false)) {

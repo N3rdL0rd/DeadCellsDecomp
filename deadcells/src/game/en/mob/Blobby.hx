@@ -39,28 +39,28 @@ class Blobby extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/blobby.atlas"), null, 0.55, 0.5, null, true, null, null);
-        this.spr.get_anim().registerStateAnim("fall", 11, 0.5, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, 0.5, function(): Bool {
         if (this.isOnGround()) {
             return false;
         }
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, 0.5, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, 0.5, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, 0.5, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, 0.5, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, 0.5, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, 0.5, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", 0.5, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", 0.5, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, 0.5, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, 0.5, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", 0.5, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", 0.5, null, null);
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
         super.setElite(disableEliteSkill);
-        this.spr.get_anim().setStateAnimSpeed("walk", 2.0);
+        this.spr.anim.setStateAnimSpeed("walk", 2.0);
     }
 
     public override function initSkills(): Void {
@@ -86,7 +86,7 @@ class Blobby extends en.Mob {
             }
             var propsDistance: Float = cast(inf.props.distance, Float);
             if (!(dist >= propsDistance)) {
-                return this.aTarget.get_pf() != null && this.aTarget.get_pf() != this.get_pf();
+                return this.aTarget.pf != null && this.aTarget.pf != this.pf;
             }
             return true;
         };
@@ -113,7 +113,7 @@ class Blobby extends en.Mob {
                 }
                 fx2.dirtExplosion(cellX * 24.0, fastSpot * 24.0, radius, cast(flesh, Int), cast(this._infos.flesh2, Int), true);
             }, cast(inf.props.delay, Float));
-            this.spr.get_anim().play("stunIdle", null, null).stopOnLastFrame().reverse();
+            this.spr.anim.play("stunIdle", null, null).stopOnLastFrame().reverse();
             atk.playChargeSfx(null, null);
         };
         atk.dynOnChargeComplete = function():Void {
@@ -563,7 +563,7 @@ class Blobby extends en.Mob {
             var fn4: (Void -> Float) = function(): Float {return this.sprScaleX=2.0-this.sprScaleY;};
             var fn3: (Void -> Void) = fn4;
             _tween.update(fn3);
-            this.spr.get_anim().play("stun", null, null);
+            this.spr.anim.play("stun", null, null);
             atk.playReleaseSfx(null, null);
         };
         var inf3: Data.Mob_skill = super.getOldSkillInfos("bodySlam");
@@ -571,7 +571,7 @@ class Blobby extends en.Mob {
         var offset: Float = -18.0;
         atk3.addSurroundingCircle(inf3.radius, offset);
         atk3.dynOnChargeStart = () -> {
-            this.spr.get_anim().play(inf3.chargeAnim, null, null).setSpeed(cast(inf3.chargeAnimSpd, Float)).stopOnLastFrame();
+            this.spr.anim.play(inf3.chargeAnim, null, null).setSpeed(cast(inf3.chargeAnimSpd, Float)).stopOnLastFrame();
             atk3.playChargeSfx(null, null);
             return;
         };
@@ -584,7 +584,7 @@ class Blobby extends en.Mob {
             var mobData: Data.Mob;
             var mob: Data.Mob;
             var mobData2: Data.Mob;
-            this.spr.get_anim().play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
+            this.spr.anim.play(inf3.execAnim, null, null).setSpeed(cast(inf3.execAnimSpd, Float));
             atk3.playReleaseSfx(null, null);
             var start: Int = -3;
             var stop: Int = 6;
@@ -639,7 +639,7 @@ class Blobby extends en.Mob {
             }
             return;
         };
-        atk3.dynOnAnnounce = function(): Void { this._level.fx.attackAnnounceFree(this.get_headX() + this.dir * offset, this.get_headY(), null); };
+        atk3.dynOnAnnounce = function(): Void { this._level.fx.attackAnnounceFree(this.headX + this.dir * offset, this.headY, null); };
         var inf2: Data.Mob_skill = super.getOldSkillInfos("spit");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(inf2.radius, 3.0, inf2.props.triggerDistance, null, null);
@@ -648,7 +648,7 @@ class Blobby extends en.Mob {
             return flag32 && this.aTarget != null;
         };
         atk2.dynOnChargeStart = () -> {
-            this.spr.get_anim().play(inf2.chargeAnim, null, null).setSpeed(cast(inf2.chargeAnimSpd, Float)).stopOnLastFrame();
+            this.spr.anim.play(inf2.chargeAnim, null, null).setSpeed(cast(inf2.chargeAnimSpd, Float)).stopOnLastFrame();
             atk2.playChargeSfx(null, null);
             return;
         };
@@ -656,7 +656,7 @@ class Blobby extends en.Mob {
             var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
         };
         atk2.dynOnAttackAnim = () -> {
-            this.spr.get_anim().play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
+            this.spr.anim.play(inf2.execAnim, null, null).setSpeed(cast(inf2.execAnimSpd, Float));
             atk2.playReleaseSfx(null, null);
             return;
         };
@@ -666,7 +666,7 @@ class Blobby extends en.Mob {
             var ang: Float = (dir == 1 ? -cast(inf2.props.ang, Float) : 3.14 + cast(inf2.props.ang, Float));
             var b: en.bu.BlobbySpit = new en.bu.BlobbySpit(this, a, ang, cast(inf2.props.speed, Float), inf2.sfxHit);
             b.init();
-            b.setPosPixel(this.get_shootX(), this.get_shootY());
+            b.setPosPixel(this.shootX, this.shootY);
             b.createBulletLight(16758801, 2.0);
             b.enableDefaultGravity(null);
             b.maxDist = cast(inf2.props.distance, Float) * 24.0;
@@ -709,7 +709,7 @@ class Blobby extends en.Mob {
         super.postUpdate();
         var flag: Bool;
         if (!super.isWalking()) {
-            var anim: AnimManager = this.spr.get_anim();
+            var anim: AnimManager = this.spr.anim;
             flag = !anim.destroyed && anim.stack.length > 0 && anim.stack[0].group == "idle";
         } else {
             flag = true;
@@ -781,10 +781,10 @@ if (levelMap2.collisions[caseX + belowCy * levelMap2.wid] & 8 != 0) {
                 x += (0.75 + Math.random() * 0.25) * 24.0;
             }
         }
-        if (this.isOnGround() && super.isWalking() && this.spr != null && this.spr.get_anim() != null) {
-            var stack: AnimInstance = this.spr.get_anim().stack[0];
+        if (this.isOnGround() && super.isWalking() && this.spr != null && this.spr.anim != null) {
+            var stack: AnimInstance = this.spr.anim.stack[0];
             if (stack != null) {
-                var t: Float = 1.0 - Math.cos((this.spr.frame + this.spr.get_anim().stack[0].curFrameCpt) / 4.0 * Math.PI);
+                var t: Float = 1.0 - Math.cos((this.spr.frame + this.spr.anim.stack[0].curFrameCpt) / 4.0 * Math.PI);
                 var spr2: HSprite = this.spr;
                 spr2.scaleX = this.dir * (1.0 + t * 0.1);
                 var spr3: HSprite = this.spr;

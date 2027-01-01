@@ -20,18 +20,22 @@ class BonePillar extends en.Mob {
         tool.EntityHelper.EntityInit.spawn(e);
     }
 
+    public var frontShootX(get, never): Float;
     public function get_frontShootX(): Float {
         return this.getFootX() + this.dir * 30;
     }
 
+    public var frontShootY(get, never): Float;
     public function get_frontShootY(): Float {
         return this.getFootY() - 54.0;
     }
 
+    public var backShootX(get, never): Float;
     public function get_backShootX(): Float {
         return this.getFootX() - this.dir * 30;
     }
 
+    public var backShootY(get, never): Float;
     public function get_backShootY(): Float {
         return this.getFootY() - 28.0;
     }
@@ -39,7 +43,7 @@ class BonePillar extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/bonePillar.atlas"), "bonePillarIdle", 0.5, 1.0, null, true, null, null);
-        this.spr.get_anim().registerStateAnim("bonePillarIdle", 0, 0.5, null);
+        this.spr.anim.registerStateAnim("bonePillarIdle", 0, 0.5, null);
     }
 
     public override function behaviourAi(): Void {
@@ -62,7 +66,7 @@ class BonePillar extends en.Mob {
         } else {
             animStr = StringTools.replace(inf.chargeAnim, "Right", "Left");
         }
-        var play: libs.heaps.slib.AnimManager = this.spr.get_anim().play(animStr, null, null);
+        var play: libs.heaps.slib.AnimManager = this.spr.anim.play(animStr, null, null);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
@@ -71,7 +75,7 @@ class BonePillar extends en.Mob {
     };
         atk.dynOnAttackAnim = () -> {
         var animStr: String = (this.atkDir == this.dir ? inf.execAnim : StringTools.replace(inf.execAnim, "Right", "Left"));
-        var play: libs.heaps.slib.AnimManager = this.spr.get_anim().play(animStr, null, null);
+        var play: libs.heaps.slib.AnimManager = this.spr.anim.play(animStr, null, null);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
@@ -84,8 +88,8 @@ class BonePillar extends en.Mob {
             t.cd.setF("arrowHit" + this.__uid, t.cd.baseFps, false);
         };
         var ang: Float = (this.atkDir == 1 ? 0.0 : Math.PI);
-        var startX: Float = (this.atkDir == this.dir ? this.get_frontShootX() : this.get_backShootX());
-        var startY: Float = (this.atkDir == this.dir ? this.get_frontShootY() : this.get_backShootY());
+        var startX: Float = (this.atkDir == this.dir ? this.frontShootX : this.backShootX);
+        var startY: Float = (this.atkDir == this.dir ? this.frontShootY : this.backShootY);
         var b: en.bu.FireBall = new en.bu.FireBall(this, a, ang, 0.5);
         b.init();
         b.initOrigin(startX, startY);

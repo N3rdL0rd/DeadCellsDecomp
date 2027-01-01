@@ -276,7 +276,7 @@ class Save {
         user.mainGameData.sUser = u2;
         hxbit.Serializer.resetCounters();
         s = new hxbit.Serializer();
-        s.set_remapIds(true);
+        s.remapIds = true;
         s.beginSave();
         s.addKnownRef(user);
         s.addKnownRef(game);

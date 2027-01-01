@@ -14,7 +14,7 @@ class LeaveCollector extends GameCinematic {
         this.coll = coll;
         HUD.ME.hide(null);
         this.cm.create({
-            hero.spr.get_anim().stopWithStateAnims();
+            hero.spr.anim.stopWithStateAnims();
             this.heroWalkUntil(hero, coll.getFootX() - 48.0, 1, () -> this.cm.signal("walk"));
             end("walk");
             hero.lookAt(coll);

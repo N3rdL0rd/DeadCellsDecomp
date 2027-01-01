@@ -53,9 +53,9 @@ class CryptDemon extends en.inter.Npc {
             (cast this.spr.addShader(glowShader) : GlowKey);
         }
         glowShader.setGlowDatas(colorsData2);
-        this.spr.get_anim().registerStateAnim("cryptDemonFlip", 1, spd, () -> this.headFlip);
-        this.spr.get_anim().registerStateAnim("cryptDemon", 0, spd, null);
-        this.spr.get_anim().onEnterFrame = function(f: Int) {
+        this.spr.anim.registerStateAnim("cryptDemonFlip", 1, spd, () -> this.headFlip);
+        this.spr.anim.registerStateAnim("cryptDemon", 0, spd, null);
+        this.spr.anim.onEnterFrame = function(f: Int) {
             this.rimLight.set(null, this.headFlip ? "cryptDemonRimLightFlip" : "cryptDemonRimLight", f);
         };
         var __dcNp: Null<h2d.Object> = null;
@@ -68,10 +68,10 @@ class CryptDemon extends en.inter.Npc {
         if (__dcNs != null) {
             flame.smooth = __dcNs;
         }
-        flame.get_anim().play("cryptDemonWillo", 99999, null);
+        flame.anim.play("cryptDemonWillo", 99999, null);
         this.flame = flame;
         this._level.scroller.addChildAt(this.flame, Const.DP_ROOM_MAIN);
-        this.flame.get_anim().genSpeed = spd * 2.0;
+        this.flame.anim.genSpeed = spd * 2.0;
         this.flame.setCenterRatio(0.5, 1.0);
         this.flame.blendMode = h2d.BlendMode.Add;
         var rimLight: HSprite = Assets.lib.get("atlas/cryptDemon.atlas").h_get("cryptDemonRimLight", __dcNs, __dcNp);
@@ -84,10 +84,10 @@ class CryptDemon extends en.inter.Npc {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         if (this.rimLight != null) {
-            this.rimLight.set_visible(!this.isOutOfGame && this.visible);
+            this.rimLight.visible = !this.isOutOfGame && this.visible;
         }
         if (this.flame != null) {
-            this.flame.set_visible(!this.isOutOfGame && this.visible);
+            this.flame.visible = !this.isOutOfGame && this.visible;
         }
     }
 
@@ -111,7 +111,7 @@ class CryptDemon extends en.inter.Npc {
                 self.say(Lang.t._("Voici donc l'anomalie qu'elle recherche..."), null, null, null);
                 end;
                 self.closeAllSays();
-                self.h.spr.get_anim().play("me", null, null).stopOnLastFrame();
+                self.h.spr.anim.play("me", null, null).stopOnLastFrame();
                 500;
                 self.say(Lang.t._("Vous vous êtes aventuré bien loin sous la surface, Déchu."), null, null, null);
                 end;
@@ -125,29 +125,29 @@ class CryptDemon extends en.inter.Npc {
                 end;
                 self.closeSay();
                 500;
-                self.h.spr.get_anim().play("remain", null, null);
+                self.h.spr.anim.play("remain", null, null);
                 1200;
-                self.h.spr.get_anim().play("what", null, null).stopOnLastFrame();
+                self.h.spr.anim.play("what", null, null).stopOnLastFrame();
                 1250;
-                self.h.spr.get_anim().stopWithStateAnims();
+                self.h.spr.anim.stopWithStateAnims();
                 500;
                 self._level.viewport.shakeS(0.3, 0.3, 0.6);
                 self.say(Lang.t._("Derrière vous, la grosse LUMIERE, juste là !"), 9175040, null, null);
                 end;
                 self.closeAllSays();
-                self.h.spr.get_anim().play("me", null, null).stopOnLastFrame();
+                self.h.spr.anim.play("me", null, null).stopOnLastFrame();
                 900;
-                self.h.spr.get_anim().stopWithStateAnims();
+                self.h.spr.anim.stopWithStateAnims();
                 200;
                 @:step {
                     var arg0H: en.Hero = self.h;
                     arg0H.dir = arg0H.dir * -1;
                 };
                 200;
-                self.h.spr.get_anim().play("remain", null, null);
+                self.h.spr.anim.play("remain", null, null);
                 600;
                 self._level.fx.surprise(self.h, null);
-                self.h.spr.get_anim().stopWithStateAnims();
+                self.h.spr.anim.stopWithStateAnims();
                 self.h.bump(-self.h.dir * 0.05, -0.2, null);
                 1000;
                 @:step {
@@ -155,18 +155,18 @@ class CryptDemon extends en.inter.Npc {
                     gc.heroWalkUntil(self.h, h2.getFootX() + self.h.dir * 24, self.h.dir, (null : Null<Float>), null);
                 };
                 end;
-                self.h.spr.get_anim().play("show", null, null).stopOnLastFrame();
+                self.h.spr.anim.play("show", null, null).stopOnLastFrame();
                 1500;
                 @:step {
                     var arg0H: en.Hero = self.h;
                     arg0H.dir = arg0H.dir * -1;
                 };
-                self.h.spr.get_anim().play("yes", null, null);
+                self.h.spr.anim.play("yes", null, null);
                 1200;
                 self.say(Lang.t._("..."), null, null, null);
                 end;
-                self.h.spr.get_anim().play("what", null, null).reverse();
-                self.h.spr.get_anim().stopWithStateAnims();
+                self.h.spr.anim.play("what", null, null).reverse();
+                self.h.spr.anim.stopWithStateAnims();
                 @:step {
                     var user: User = self.getUser();
                     user.story.incNpcProgress(self.npcId);
@@ -177,7 +177,7 @@ class CryptDemon extends en.inter.Npc {
             });
             gc.onSkip = () -> {
         var user2: User;
-        self.h.spr.get_anim().stopWithStateAnims();
+        self.h.spr.anim.stopWithStateAnims();
         user2 = self.getUser();
         user2.story.incNpcProgress(self.npcId);
         self.closeAllSays();

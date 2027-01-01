@@ -28,15 +28,15 @@ class Shovel extends tool.Weapon {
                     var n: Int = (value > 0.0 ? 1 : -1);
                     var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
                     var absDiff: Float;
-                    if (owner2.get_pf() == null) {
+                    if (owner2.pf == null) {
                         absDiff = 0.0;
                     } else {
                         var ownerCellX: Float = owner2.cx + owner2.xr;
                         var left: Int;
                         if (n == -1) {
-                            left = owner2.get_pf().left;
+                            left = owner2.pf.left;
                         } else {
-                            var pf: Platform = owner2.get_pf();
+                            var pf: Platform = owner2.pf;
                             left = pf.left + pf.wid - 1 + 1;
                         }
                         var diff: Float = ownerCellX - left;
@@ -53,15 +53,15 @@ class Shovel extends tool.Weapon {
                     var n2: Int = (value6 > 0.0 ? 1 : -1);
                     var value7: Float = 0.5 + (owner3.dx + owner3.bdx + (value6 < 0.0 ? -value6 : value6)) * 5.0;
                     var absDiff: Float;
-                    if (owner3.get_pf() == null) {
+                    if (owner3.pf == null) {
                         absDiff = 0.0;
                     } else {
                         var ownerCellX: Float = owner3.cx + owner3.xr;
                         var left2: Int;
                         if (n2 == -1) {
-                            left2 = owner3.get_pf().left;
+                            left2 = owner3.pf.left;
                         } else {
-                            var pf2: Platform = owner3.get_pf();
+                            var pf2: Platform = owner3.pf;
                             left2 = pf2.left + pf2.wid - 1 + 1;
                         }
                         var diff: Float = ownerCellX - left2;
@@ -78,15 +78,15 @@ class Shovel extends tool.Weapon {
                     var n3: Int = (value11 > 0.0 ? 1 : -1);
                     var value12: Float = 0.5 + (owner4.dx + owner4.bdx + (value11 < 0.0 ? -value11 : value11)) * 5.0;
                     var absDiff: Float;
-                    if (owner4.get_pf() == null) {
+                    if (owner4.pf == null) {
                         absDiff = 0.0;
                     } else {
                         var ownerCellX: Float = owner4.cx + owner4.xr;
                         var left3: Int;
                         if (n3 == -1) {
-                            left3 = owner4.get_pf().left;
+                            left3 = owner4.pf.left;
                         } else {
-                            var pf3: Platform = owner4.get_pf();
+                            var pf3: Platform = owner4.pf;
                             left3 = pf3.left + pf3.wid - 1 + 1;
                         }
                         var diff: Float = ownerCellX - left3;

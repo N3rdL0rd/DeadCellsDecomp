@@ -30,7 +30,7 @@ class OrbLauncher extends en.Mob {
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/rockLauncher.atlas");
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.rockLauncher_n));
-        this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        this.spr.anim.registerStateAnim("fall", 11, null, function(): Bool {
         var grounded: Bool = this.isOnGround();
         var flag: Bool;
         if (!grounded) {
@@ -40,17 +40,17 @@ class OrbLauncher extends en.Mob {
         }
         return !flag;
     });
-        this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        this.spr.anim.registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+        this.spr.anim.registerStateAnim("land", 9, null, function(): Bool {
         if (this.isOnGround()) {
             return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+        this.spr.anim.registerStateAnim("walk", 1, null, this.isWalking);
+        this.spr.anim.registerStateAnim("idle", 0, null, null);
+        this.spr.anim.registerTransition("land", "idle", "rise", null, null, null);
+        this.spr.anim.registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 
     public override function getMoveSpeedMul(): Float {
@@ -63,13 +63,13 @@ class OrbLauncher extends en.Mob {
         this.launchAtk = super.createOldMobSkill(inf);
         this.launchAtk.addFrontRect(cast(super.getOldSkillInfos("launch").props.range, Int), 3.0, cast 5, null, null);
         this.launchAtk.dynOnChargeStart = function() {
-        this.spr.get_anim().play("atkLoad", null, null).loop(null);
+        this.spr.anim.play("atkLoad", null, null).loop(null);
         var flail: en.bu.Flail = new en.bu.Flail(this);
         flail.init();
         this.flail = flail;
         this.launchAtk.playChargeSfx(null, null);
     };
-        this.launchAtk.dynOnAttackAnim = function(): Void { this.spr.get_anim().play("atk", null, null); };
+        this.launchAtk.dynOnAttackAnim = function(): Void { this.spr.anim.play("atk", null, null); };
         this.launchAtk.dynOnExecute = function(r: Float) {
         this.launchAtk.playReleaseSfx(null, null);
         this.flail.launch();
@@ -87,8 +87,8 @@ class OrbLauncher extends en.Mob {
         this.smokeBombAttk.dynOnCharging = function(r): Void { this._level.fx.chargeCircle(this.getFootX(), this.getCenterY(), 72.0, r, 1370595); };
         this.smokeBombAttk.dynOnAttackAnim = () -> {};
         this.smokeBombAttk.dynOnExecute = function(r: Float) {
-        if (this.get_pf() != null && this.aTarget != null) {
-            var pf: Platform = this.get_pf();
+        if (this.pf != null && this.aTarget != null) {
+            var pf: Platform = this.pf;
             var list: Array<Int> = ([] : Array<Int>);
             var intIterator: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (intIterator.hasNext()) {
@@ -101,7 +101,7 @@ class OrbLauncher extends en.Mob {
                 if (!dh.all[i].out) {
                     var item: Int = cast(dh.all[i].item, Int);
                     var viewport: Viewport = this._level.viewport;
-                    var walkY: Float = this.get_pf().walkY * 24;
+                    var walkY: Float = this.pf.walkY * 24;
                     var pad: Int = this.onScreenPadding;
                     var value2: Float = item * 24 - viewport.x;
                     var onScreen: Bool;
@@ -126,10 +126,10 @@ class OrbLauncher extends en.Mob {
                 }
             }
             var nextX: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
-            this._level.fx.entityTeleport(this.getFootX(), this.getCenterY(), cast(nextX, Int) * 24, this.get_pf().walkY * 24, 8627132);
-            this.setPosCase(cast(nextX, Int), this.get_pf().walkY, null, null);
+            this._level.fx.entityTeleport(this.getFootX(), this.getCenterY(), cast(nextX, Int) * 24, this.pf.walkY * 24, 8627132);
+            this.setPosCase(cast(nextX, Int), this.pf.walkY, null, null);
             this.smokeBombAttk.playReleaseSfx(null, null);
-            this.spr.get_anim().stopWithStateAnims();
+            this.spr.anim.stopWithStateAnims();
         }
     };
     }
