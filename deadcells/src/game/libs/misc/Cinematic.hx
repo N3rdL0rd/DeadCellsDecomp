@@ -31,6 +31,12 @@ import haxe.macro.Expr;
 		// appel immédiat :
 		method();
 
+		// plusieurs instructions exécutées en une seule étape
+		@:step { var x = compute(); method(x); };
+
+		// pause dont la durée n'est pas un littéral
+		@:pause delayMs;
+
 		// appel suivi d'une pause de 500ms :
 		method() > 500;
 
@@ -205,6 +211,11 @@ class Cinematic {
 		return r;
 	}
 
+	/** Adds steps to the queue opened by the last `create`. **/
+	macro public function chain(ethis:Expr, block:Expr) : Expr {
+		return __rchain(ethis, block);
+	}
+
 	static function __rchain(ethis:Expr, block:Expr) {
 		if( block==null )
 			return macro { }
@@ -254,7 +265,15 @@ class Cinematic {
 
 				function parseChainedMethod(ce:Expr, ?level=0) {
 					switch(ce.expr) {
-						case ECall(_), EConst(_) :
+						case ECall(_), EConst(_), ENew(_, _) :
+
+						case EMeta(meta, inner) :
+							if( meta.name==":step" )
+								return inner; // one step, whatever it contains
+							if( meta.name==":pause" ) {
+								postDelay = inner; // pause whose duration is not a literal
+								return macro null;
+							}
 
 						case EBlock(list) :
 							ce = __rchain(ethis, ce);
@@ -314,7 +333,7 @@ class Cinematic {
 							if( op == OpShr ) { // opérateur ">>"
 								preDelay = e1;
 								switch(e2.expr) {
-									case ECall(_) :
+									case ECall(_), EMeta({name: ":step"}, _) :
 									default : error("Only function calls are supported here", e2.pos);
 								}
 								return parseChainedMethod(e2);

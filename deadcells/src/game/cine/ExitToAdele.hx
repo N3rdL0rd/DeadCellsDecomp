@@ -55,73 +55,43 @@ class ExitToAdele extends GameCinematic {
             500;
             hero.dir = -exit.dir;
             1000;
+            @:step {
+                var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                pr.Game.ME.curLevel.fx.deathTransitionExplosion((hero.cx + hero.xr) * 24.0, curLevelViewport.realY + curLevelViewport.hei * 0.5 + 24.0, 72.0, 7143676);
+            };
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_DeathChain_Grab, null, null, null);
+            end("heroCaught");
+            hero.setDepth(Const.DP_FOREGROUND);
+            hero.spr.get_anim().play("Choke", null, null).loop(null);
+            1500;
+            hero.collisionMode = CollisionMode.None;
+            diveSkill.prepare();
+            pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.env.purpleDLC_DeathChain_LoopChain, chain, null, null, null).holdWhile(() -> sfxChainLoop, true, 0.1, null);
+            500;
+            sfxShakeLoop = false;
+            1000;
+            this.tw.createMs(this.blackScreen.alpha, 0>1.0, TType.TEaseIn, 500.0).end(() -> this.cm.signal("fadeToBlack"));
+            end("fadeToBlack");
+            sfxChainLoop = false;
+            1000;
+            this.resetHeroBeforeTransition();
+            if (to != null) {
+                cine.LevelTransition.goto(to);
+            }
+            @:step {
+                var arg0BlackScreen: h2d.Bitmap = this.blackScreen;
+                if (arg0BlackScreen != null && arg0BlackScreen.parent != null) {
+                    arg0BlackScreen.parent.removeChild(arg0BlackScreen);
+                }
+            };
+            @:step {
+                var arg0Gradient: HSprite = this.gradient;
+                if (arg0Gradient != null && arg0Gradient.parent != null) {
+                    arg0Gradient.parent.removeChild(arg0Gradient);
+                }
+            };
+            this.destroyed = true;
         });
-        this.cm.__add(function() {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        pr.Game.ME.curLevel.fx.deathTransitionExplosion((hero.cx + hero.xr) * 24.0, curLevelViewport.realY + curLevelViewport.hei * 0.5 + 24.0, 72.0, 7143676);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_DeathChain_Grab, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "heroCaught");
-        this.cm.__add(function(): Void {
-        hero.setDepth(Const.DP_FOREGROUND);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("Choke", null, null).loop(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1500, null);
-        this.cm.__add(function(): Void {
-        hero.collisionMode = CollisionMode.None;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        diveSkill.prepare();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.env.purpleDLC_DeathChain_LoopChain, chain, null, null, null).holdWhile(() -> sfxChainLoop, true, 0.1, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        sfxShakeLoop = false;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.tw.createMs(this.blackScreen.alpha, 0>1.0, TType.TEaseIn, 500.0).end(() -> this.cm.signal("fadeToBlack"));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "fadeToBlack");
-        this.cm.__add(function(): Void {
-        sfxChainLoop = false;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.resetHeroBeforeTransition();
-    }, 0, null);
-        if (to != null) {
-            this.cm.__add(function(): Void {
-        cine.LevelTransition.goto(to);
-    }, 0, null);
-        }
-        this.cm.__add(function() {
-        var arg0BlackScreen: h2d.Bitmap = this.blackScreen;
-        if (arg0BlackScreen != null && arg0BlackScreen.parent != null) {
-            arg0BlackScreen.parent.removeChild(arg0BlackScreen);
-        }
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Gradient: HSprite = this.gradient;
-        if (arg0Gradient != null && arg0Gradient.parent != null) {
-            arg0Gradient.parent.removeChild(arg0Gradient);
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public function resetHeroBeforeTransition(): Void {

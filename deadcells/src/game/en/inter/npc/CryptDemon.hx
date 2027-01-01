@@ -139,43 +139,42 @@ class CryptDemon extends en.inter.Npc {
                 900;
                 self.h.spr.get_anim().stopWithStateAnims();
                 200;
+                @:step {
+                    var arg0H: en.Hero = self.h;
+                    arg0H.dir = arg0H.dir * -1;
+                };
+                200;
+                self.h.spr.get_anim().play("remain", null, null);
+                600;
+                self._level.fx.surprise(self.h, null);
+                self.h.spr.get_anim().stopWithStateAnims();
+                self.h.bump(-self.h.dir * 0.05, -0.2, null);
+                1000;
+                @:step {
+                    var h2: en.Hero = self.h;
+                    gc.heroWalkUntil(self.h, (h2.cx + h2.xr) * 24.0 + self.h.dir * 24, self.h.dir, (null : Null<Float>), null);
+                };
+                end;
+                self.h.spr.get_anim().play("show", null, null).stopOnLastFrame();
+                1500;
+                @:step {
+                    var arg0H: en.Hero = self.h;
+                    arg0H.dir = arg0H.dir * -1;
+                };
+                self.h.spr.get_anim().play("yes", null, null);
+                1200;
+                self.say(Lang.t._("..."), null, null, null);
+                end;
+                self.h.spr.get_anim().play("what", null, null).reverse();
+                self.h.spr.get_anim().stopWithStateAnims();
+                @:step {
+                    var user: User = self.getUser();
+                    user.story.incNpcProgress(self.npcId);
+                };
+                self.closeAllSays();
+                self._level.viewport.track(self.h, null);
+                gc.destroyed = true;
             });
-            gc.cm.__add(function() {
-        var arg0H: en.Hero = self.h;
-        arg0H.dir = arg0H.dir * -1;
-    }, 0, null);
-            gc.cm.__add(function() {}, 200, null);
-            gc.cm.__add(function() { self.h.spr.get_anim().play("remain", null, null); }, 0, null);
-            gc.cm.__add(function() {}, 600, null);
-            gc.cm.__add(() -> self._level.fx.surprise(self.h, null), 0, null);
-            gc.cm.__add(() -> self.h.spr.get_anim().stopWithStateAnims(), 0, null);
-            gc.cm.__add(() -> self.h.bump(-self.h.dir * 0.05, -0.2, null), 0, null);
-            gc.cm.__add(function() {}, 1000, null);
-            gc.cm.__add(() -> {
-        var h2: en.Hero = self.h;
-        gc.heroWalkUntil(self.h, (h2.cx + h2.xr) * 24.0 + self.h.dir * 24, self.h.dir, (null : Null<Float>), null);
-        return;
-    }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { self.h.spr.get_anim().play("show", null, null).stopOnLastFrame(); }, 0, null);
-            gc.cm.__add(function() {}, 1500, null);
-            gc.cm.__add(function() {
-        var arg0H: en.Hero = self.h;
-        arg0H.dir = arg0H.dir * -1;
-    }, 0, null);
-            gc.cm.__add(function() { self.h.spr.get_anim().play("yes", null, null); }, 0, null);
-            gc.cm.__add(function() {}, 1200, null);
-            gc.cm.__add(() -> self.say(Lang.t._("..."), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { self.h.spr.get_anim().play("what", null, null).reverse(); }, 0, null);
-            gc.cm.__add(() -> self.h.spr.get_anim().stopWithStateAnims(), 0, null);
-            gc.cm.__add(function(): Void {
-        var user: User = self.getUser();
-        user.story.incNpcProgress(self.npcId);
-    }, 0, null);
-            gc.cm.__add(() -> self.closeAllSays(), 0, null);
-            gc.cm.__add(() -> self._level.viewport.track(self.h, null), 0, null);
-            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
             gc.onSkip = () -> {
         var user2: User;
         self.h.spr.get_anim().stopWithStateAnims();

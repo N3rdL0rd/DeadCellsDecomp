@@ -29,65 +29,31 @@ class SecretExitOpening extends GameCinematic {
         var i: Int = 0;
         while (i < 20) {
             i++;
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.electricGround((lever.cx + lever.xr) * 24.0 + Math.random() * 15.0 * (Std.random(2) * 2 - 1), (lever.cy + lever.yr) * 24.0, 2399195);
-    }, 0, null);
+            this.cm.chain({
+                pr.Game.ME.curLevel.fx.electricGround((lever.cx + lever.xr) * 24.0 + Math.random() * 15.0 * (Std.random(2) * 2 - 1), (lever.cy + lever.yr) * 24.0, 2399195);
+            });
         }
-        this.cm.__add(function(): Void {
-        }, 600, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.7, 1.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.secretLeverActivated((lever.cx + lever.xr) * 24.0, (lever.cy + lever.yr) * 24.0, c);
-    }, 0, null);
-        this.cm.__add(() -> {
-        pr.Game.ME.curLevel.fx.flashMask(c, 0.25, 0.2);
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        lever.isUsed = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        lever.runeShake = 0.0;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        FlashLight.create(pr.Game.ME.curLevel, (lever.cx + lever.xr) * 24.0, (lever.cy + lever.yr) * 24.0 - 30.0, 33023, 144.0, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.lightningBolt((lever.cx + lever.xr) * 24.0, (lever.cy + lever.yr) * 24.0 - 96.0, (portal.cx + portal.xr) * 24.0, (portal.cy + portal.yr) * 24.0 - portal.hei * 0.5, Math.random() * 15.0 * (Std.random(2) * 2 - 1), c, 12526114, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.viewport.track(portal, null), 150, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.portalStart((portal.cx + portal.xr) * 24.0, (portal.cy + portal.yr) * 24.0 - portal.hei * 0.5, c, oc);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        portal.lightVisible = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(() -> {
-        pr.Game.ME.curLevel.fx.flashMask(c, 0.25, 0.5);
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.portalEnd((portal.cx + portal.xr) * 24.0, (portal.cy + portal.yr) * 24.0 - portal.hei * 0.5, c);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.dispShockWave((portal.cx + portal.xr) * 24.0, (portal.cy + portal.yr) * 24.0 - portal.hei * 0.5, 96.0, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.3, 0.3, 1.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.log.text(Lang.t.get("Faille de défi découverte", null), 16777215, null, 0.6);
-    }, 0, null);
+        this.cm.chain({
+            600;
+            pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.7, 1.0);
+            pr.Game.ME.curLevel.fx.secretLeverActivated((lever.cx + lever.xr) * 24.0, (lever.cy + lever.yr) * 24.0, c);
+            pr.Game.ME.curLevel.fx.flashMask(c, 0.25, 0.2);
+            lever.isUsed = true;
+            lever.runeShake = 0.0;
+            FlashLight.create(pr.Game.ME.curLevel, (lever.cx + lever.xr) * 24.0, (lever.cy + lever.yr) * 24.0 - 30.0, 33023, 144.0, null, null, null);
+            500;
+            pr.Game.ME.curLevel.fx.lightningBolt((lever.cx + lever.xr) * 24.0, (lever.cy + lever.yr) * 24.0 - 96.0, (portal.cx + portal.xr) * 24.0, (portal.cy + portal.yr) * 24.0 - portal.hei * 0.5, Math.random() * 15.0 * (Std.random(2) * 2 - 1), c, 12526114, null, null, null);
+            150 >> pr.Game.ME.curLevel.viewport.track(portal, null);
+            100;
+            pr.Game.ME.curLevel.fx.portalStart((portal.cx + portal.xr) * 24.0, (portal.cy + portal.yr) * 24.0 - portal.hei * 0.5, c, oc);
+            portal.lightVisible = true;
+            1000;
+            pr.Game.ME.curLevel.fx.flashMask(c, 0.25, 0.5);
+            pr.Game.ME.curLevel.fx.portalEnd((portal.cx + portal.xr) * 24.0, (portal.cy + portal.yr) * 24.0 - portal.hei * 0.5, c);
+            pr.Game.ME.curLevel.fx.dispShockWave((portal.cx + portal.xr) * 24.0, (portal.cy + portal.yr) * 24.0 - portal.hei * 0.5, 96.0, null, null);
+            pr.Game.ME.curLevel.viewport.shakeS(0.3, 0.3, 1.0);
+            pr.Game.ME.log.text(Lang.t.get("Faille de défi découverte", null), 16777215, null, 0.6);
+        });
         var curLevelMap: LevelMap = pr.Game.ME.curLevel.map;
         var rtGen: Null<Int> = null;
         var rtLoot: Null<Int> = null;
@@ -97,33 +63,18 @@ class SecretExitOpening extends GameCinematic {
         var infosFlagsProps: Data.Level_flagsProps = curLevelMap.infos.flagsProps;
         var hasFlag: Bool = rtGen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(rtGen, Int) != 0 : rtLoot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(rtLoot, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : rtMeta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(rtMeta, Int) != 0 : rtVisual == null
             || infosFlagsProps.visualFlags.toInt() & 1 << cast(rtVisual, Int) != 0;
-        if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && curLevelMap.infos.group != Data.Level_group.Challenge && curLevelMap.infos.group != Data.Level_group.Transition) {
-            this.cm.__add(function() {
-        en.inter.DarknessRemover.spawn(pr.Game.ME.curLevel, lever.cx, lever.cy, cast 5, true);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("rise", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        portal.show();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        lever.destroy();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        var fn: ((Float) -> Void);
-        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+        this.cm.chain({
+            if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && curLevelMap.infos.group != Data.Level_group.Challenge && curLevelMap.infos.group != Data.Level_group.Transition) {
+                en.inter.DarknessRemover.spawn(pr.Game.ME.curLevel, lever.cx, lever.cy, cast 5, true);
+            }
+            100;
+            hero.spr.get_anim().play("rise", null, null);
+            portal.show();
+            lever.destroy();
+            1000;
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
+            pr.Game.ME.curLevel.viewport.track(hero, null);
+            this.destroyed = true;
+        });
     }
 }

@@ -1381,18 +1381,14 @@ class AmazonBrutal extends en.mob.AmazonBase {
             if (this.manager.activeAmazon.length == 1) {
                 this.spr.get_anim().play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
                 end("deathAnim");
-                gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
-                gc.cm.__addParallel(function() {
-                    this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-                }, 1600, null);
+                1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
+                1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             } else {
                 this.checkForBossRushEnrage();
                 this.spr.get_anim().play("death", null, null).stopOnLastFrame();
                 1300;
-                gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
-                gc.cm.__addParallel(function() {
-                    this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-                }, 1600, null);
+                1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
+                1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
             350;
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_die, null, null, null);

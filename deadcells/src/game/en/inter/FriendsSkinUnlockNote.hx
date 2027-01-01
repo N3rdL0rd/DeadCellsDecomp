@@ -62,124 +62,124 @@ class FriendsSkinUnlockNote extends en.Interactive {
                 this.onCompleteCine();
                 gc.destroyed = true;
             }
+            if (!this._level.game.user.itemMeta.hasRevealedItem("Blasphemous") && !this._level.game.hero.hasBlueprint("Blasphemous")) {
+                by.say(Lang.t._("U26_BLASPHEMOUS_SKINUNLOCK"), null, null, null);
+                end;
+                @:step {
+                    var play: AnimManager = by.spr.get_anim().play("what", null, null);
+                    play.chain("idleThink");
+                    play.play("think", 99999, true);
+                };
+                by.say(Lang.t._("U26_BLASPHEMOUS_SKINUNLOCK_REACT"), null, null, null);
+                end;
+            }
+            if (!this._level.game.user.itemMeta.hasRevealedItem("HyperLightDrifter") && !this._level.game.hero.hasBlueprint("HyperLightDrifter")) {
+                by.say(Lang.t._("U26_HLD_SKINUNLOCK"), null, null, null);
+                end;
+                @:step {
+                    var play: AnimManager = by.spr.get_anim().play("yes", null, null);
+                    play.chain("idleThink");
+                    play.play("think", 99999, true);
+                };
+                by.say(Lang.t._("U26_HLD_SKINUNLOCK_REACT"), null, null, null);
+                end;
+            }
+            if (!this._level.game.user.itemMeta.hasRevealedItem("HollowKnight") && !this._level.game.hero.hasBlueprint("HollowKnight")) {
+                by.say(Lang.t._("U26_HK_SKINUNLOCK"), null, null, null);
+                end;
+                @:step {
+                    var play: AnimManager = by.spr.get_anim().play("travolta", null, null);
+                    play.chain("travoltaIdle");
+                    play.chain("idleThink");
+                    play.play("think", 99999, true);
+                };
+                by.say(Lang.t._("U26_HK_SKINUNLOCK_REACT"), null, null, null);
+                end;
+            }
+            if (!this._level.game.user.itemMeta.hasRevealedItem("Guacamelee") && !this._level.game.hero.hasBlueprint("Guacamelee")) {
+                by.say(Lang.t._("U26_GUACAMELEE_SKINUNLOCK"), null, null, null);
+                end;
+                by.spr.get_anim().play("idleFight", null, null).play("fightStance", 99999, true);
+                by.say(Lang.t._("U26_GUACAMELEE_SKINUNLOCK_REACT"), null, null, null);
+                end;
+                @:step {
+                    var play: AnimManager = by.spr.get_anim().play("fightIdle", null, null);
+                    play.chain("idleThink");
+                    play.play("think", 99999, true);
+                };
+            }
+            if (!this._level.game.user.itemMeta.hasRevealedItem("CurseofTheDeadGods") && !this._level.game.hero.hasBlueprint("CurseofTheDeadGods")) {
+                by.say(Lang.t._("U26_COTDG_SKINUNLOCK"), null, null, null);
+                end;
+                @:step {
+                    var play: AnimManager = by.spr.get_anim().play("AtkBlasphemousFlask", null, null);
+                    play.chain("idleThink");
+                    play.play("think", 99999, true);
+                };
+                by.say(Lang.t._("U26_COTDG_SKINUNLOCK_REACT"), null, null, null);
+                end;
+            }
+            if (!this._level.game.user.itemMeta.hasRevealedItem("Skul") && !this._level.game.hero.hasBlueprint("Skul")) {
+                by.say(Lang.t._("U26_SKUL_SKINUNLOCK"), null, null, null);
+                end;
+                by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);
+                by.say(Lang.t._("U26_SKUL_SKINUNLOCK_REACT"), null, null, null);
+                end;
+                by.spr.get_anim().play("remainIdle", null, null);
+            }
+            by.say(Lang.t._("U32_START_BIS_SKINUNLOCK"), null, null, null);
+            end;
+            if (!this._level.game.user.itemMeta.hasRevealedItem("ShovelKnight") && !this._level.game.hero.hasBlueprint("ShovelKnight")) {
+                by.say(Lang.t._("U32_SHOVELKNIGHT_SKINUNLOCK"), null, null, null);
+                end;
+                by.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
+                by.say(Lang.t._("U32_SHOVELKNIGHT_SKINUNLOCK_REACT"), null, null, null);
+                end;
+                by.spr.get_anim().play("remainIdle", null, null);
+            }
+            if (!this._level.game.user.itemMeta.hasRevealedItem("HotlineMiamiChicken") && !this._level.game.hero.hasBlueprint("HotlineMiamiChicken")) {
+                by.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
+                by.say(Lang.t._("U32_HOTLINEMIAMI_SKINUNLOCK"), null, null, null);
+                end;
+                by.spr.get_anim().play("what", null, null);
+                by.say(Lang.t._("U32_HOTLINEMIAMI_SKINUNLOCK_REACT"), null, null, null);
+                end;
+            }
+            if (!this._level.game.user.itemMeta.hasRevealedItem("KatanaZero") && !this._level.game.hero.hasBlueprint("KatanaZero")) {
+                by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);
+                by.say(Lang.t._("U32_KATANAZERO_SKINUNLOCK"), null, null, null);
+                end;
+                by.spr.get_anim().play("remainIdle", null, null).chain("yes");
+                by.say(Lang.t._("U32_KATANAZERO_SKINUNLOCK_REACT"), null, null, null);
+                end;
+            }
+            if (!this._level.game.user.itemMeta.hasRevealedItem("RiskOfRain") && !this._level.game.hero.hasBlueprint("RiskOfRain")) {
+                by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);
+                by.say(Lang.t._("U32_RISKOFRAIN_SKINUNLOCK"), null, null, null);
+                end;
+                by.spr.get_anim().play("remainIdle", null, null).chain("determined");
+                by.say(Lang.t._("U32_RISKOFRAIN_SKINUNLOCK_REACT"), null, null, null);
+                end;
+            }
+            if (!this._level.game.user.itemMeta.hasRevealedItem("Terraria") && !this._level.game.hero.hasBlueprint("Terraria")) {
+                by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);
+                by.say(Lang.t._("U32_TERRARIA_SKINUNLOCK"), null, null, null);
+                end;
+                by.spr.get_anim().play("remainIdle", null, null).chain("no");
+                by.say(Lang.t._("U32_TERRARIA_SKINUNLOCK_REACT"), null, null, null);
+                end;
+            }
+            if (!this._level.game.user.itemMeta.hasRevealedItem("SlayTheSpire") && !this._level.game.hero.hasBlueprint("SlayTheSpire")) {
+                by.say(Lang.t._("U32_SLAYTHESPIRE_SKINUNLOCK"), null, null, null);
+                end;
+                by.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
+                by.say(Lang.t._("U32_SLAYTHESPIRE_SKINUNLOCK_REACT"), null, null, null);
+                end;
+                by.spr.get_anim().play("thinkIdle", null, null);
+            }
+            this.onCompleteCine();
+            gc.destroyed = true;
         });
-        if (!this._level.game.user.itemMeta.hasRevealedItem("Blasphemous") && !this._level.game.hero.hasBlueprint("Blasphemous")) {
-            gc.cm.__add(() -> by.say(Lang.t._("U26_BLASPHEMOUS_SKINUNLOCK"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() {
-        var play: AnimManager = by.spr.get_anim().play("what", null, null);
-        play.chain("idleThink");
-        play.play("think", 99999, true);
-    }, 0, null);
-            gc.cm.__add(() -> by.say(Lang.t._("U26_BLASPHEMOUS_SKINUNLOCK_REACT"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-        }
-        if (!this._level.game.user.itemMeta.hasRevealedItem("HyperLightDrifter") && !this._level.game.hero.hasBlueprint("HyperLightDrifter")) {
-            gc.cm.__add(() -> by.say(Lang.t._("U26_HLD_SKINUNLOCK"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() {
-        var play: AnimManager = by.spr.get_anim().play("yes", null, null);
-        play.chain("idleThink");
-        play.play("think", 99999, true);
-    }, 0, null);
-            gc.cm.__add(() -> by.say(Lang.t._("U26_HLD_SKINUNLOCK_REACT"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-        }
-        if (!this._level.game.user.itemMeta.hasRevealedItem("HollowKnight") && !this._level.game.hero.hasBlueprint("HollowKnight")) {
-            gc.cm.__add(() -> by.say(Lang.t._("U26_HK_SKINUNLOCK"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() {
-        var play: AnimManager = by.spr.get_anim().play("travolta", null, null);
-        play.chain("travoltaIdle");
-        play.chain("idleThink");
-        play.play("think", 99999, true);
-    }, 0, null);
-            gc.cm.__add(() -> by.say(Lang.t._("U26_HK_SKINUNLOCK_REACT"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-        }
-        if (!this._level.game.user.itemMeta.hasRevealedItem("Guacamelee") && !this._level.game.hero.hasBlueprint("Guacamelee")) {
-            gc.cm.__add(() -> by.say(Lang.t._("U26_GUACAMELEE_SKINUNLOCK"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { by.spr.get_anim().play("idleFight", null, null).play("fightStance", 99999, true); }, 0, null);
-            gc.cm.__add(() -> by.say(Lang.t._("U26_GUACAMELEE_SKINUNLOCK_REACT"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() {
-        var play: AnimManager = by.spr.get_anim().play("fightIdle", null, null);
-        play.chain("idleThink");
-        play.play("think", 99999, true);
-    }, 0, null);
-        }
-        if (!this._level.game.user.itemMeta.hasRevealedItem("CurseofTheDeadGods") && !this._level.game.hero.hasBlueprint("CurseofTheDeadGods")) {
-            gc.cm.__add(() -> by.say(Lang.t._("U26_COTDG_SKINUNLOCK"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() {
-        var play: AnimManager = by.spr.get_anim().play("AtkBlasphemousFlask", null, null);
-        play.chain("idleThink");
-        play.play("think", 99999, true);
-    }, 0, null);
-            gc.cm.__add(() -> by.say(Lang.t._("U26_COTDG_SKINUNLOCK_REACT"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-        }
-        if (!this._level.game.user.itemMeta.hasRevealedItem("Skul") && !this._level.game.hero.hasBlueprint("Skul")) {
-            gc.cm.__add(() -> by.say(Lang.t._("U26_SKUL_SKINUNLOCK"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true); }, 0, null);
-            gc.cm.__add(() -> by.say(Lang.t._("U26_SKUL_SKINUNLOCK_REACT"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { by.spr.get_anim().play("remainIdle", null, null); }, 0, null);
-        }
-        gc.cm.__add(() -> by.say(Lang.t._("U32_START_BIS_SKINUNLOCK"), null, null, null), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        if (!this._level.game.user.itemMeta.hasRevealedItem("ShovelKnight") && !this._level.game.hero.hasBlueprint("ShovelKnight")) {
-            gc.cm.__add(() -> by.say(Lang.t._("U32_SHOVELKNIGHT_SKINUNLOCK"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { by.spr.get_anim().play("idleThink", null, null).play("think", 99999, true); }, 0, null);
-            gc.cm.__add(() -> by.say(Lang.t._("U32_SHOVELKNIGHT_SKINUNLOCK_REACT"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { by.spr.get_anim().play("remainIdle", null, null); }, 0, null);
-        }
-        if (!this._level.game.user.itemMeta.hasRevealedItem("HotlineMiamiChicken") && !this._level.game.hero.hasBlueprint("HotlineMiamiChicken")) {
-            gc.cm.__add(function() { by.spr.get_anim().play("idleThink", null, null).play("think", 99999, true); }, 0, null);
-            gc.cm.__add(() -> by.say(Lang.t._("U32_HOTLINEMIAMI_SKINUNLOCK"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { by.spr.get_anim().play("what", null, null); }, 0, null);
-            gc.cm.__add(() -> by.say(Lang.t._("U32_HOTLINEMIAMI_SKINUNLOCK_REACT"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-        }
-        if (!this._level.game.user.itemMeta.hasRevealedItem("KatanaZero") && !this._level.game.hero.hasBlueprint("KatanaZero")) {
-            gc.cm.__add(function() { by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true); }, 0, null);
-            gc.cm.__add(() -> by.say(Lang.t._("U32_KATANAZERO_SKINUNLOCK"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { by.spr.get_anim().play("remainIdle", null, null).chain("yes"); }, 0, null);
-            gc.cm.__add(() -> by.say(Lang.t._("U32_KATANAZERO_SKINUNLOCK_REACT"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-        }
-        if (!this._level.game.user.itemMeta.hasRevealedItem("RiskOfRain") && !this._level.game.hero.hasBlueprint("RiskOfRain")) {
-            gc.cm.__add(function() { by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true); }, 0, null);
-            gc.cm.__add(() -> by.say(Lang.t._("U32_RISKOFRAIN_SKINUNLOCK"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { by.spr.get_anim().play("remainIdle", null, null).chain("determined"); }, 0, null);
-            gc.cm.__add(() -> by.say(Lang.t._("U32_RISKOFRAIN_SKINUNLOCK_REACT"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-        }
-        if (!this._level.game.user.itemMeta.hasRevealedItem("Terraria") && !this._level.game.hero.hasBlueprint("Terraria")) {
-            gc.cm.__add(function() { by.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true); }, 0, null);
-            gc.cm.__add(() -> by.say(Lang.t._("U32_TERRARIA_SKINUNLOCK"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { by.spr.get_anim().play("remainIdle", null, null).chain("no"); }, 0, null);
-            gc.cm.__add(() -> by.say(Lang.t._("U32_TERRARIA_SKINUNLOCK_REACT"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-        }
-        if (!this._level.game.user.itemMeta.hasRevealedItem("SlayTheSpire") && !this._level.game.hero.hasBlueprint("SlayTheSpire")) {
-            gc.cm.__add(() -> by.say(Lang.t._("U32_SLAYTHESPIRE_SKINUNLOCK"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { by.spr.get_anim().play("idleThink", null, null).play("think", 99999, true); }, 0, null);
-            gc.cm.__add(() -> by.say(Lang.t._("U32_SLAYTHESPIRE_SKINUNLOCK_REACT"), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { by.spr.get_anim().play("thinkIdle", null, null); }, 0, null);
-        }
-        gc.cm.__add(() -> this.onCompleteCine(), 0, null);
-        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
         gc.onSkip = this.onCompleteCine;
     }
 

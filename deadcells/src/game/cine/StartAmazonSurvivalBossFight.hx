@@ -82,24 +82,17 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         nameBossTxt.y = moved5432;
         nameBossTxt.alpha = 0.0;
         nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
-        this.cm.__beginNewQueue();
+        this.cm.create({});
         var servante13: en.mob.AmazonSurvival = this.servante;
-        if (servante13.life <= 0 || servante13.destroyed) {
-            this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 600, null);
-        this.cm.__add(function() {
-        this.servante._level.viewport.tweenZoom(1.3, 300.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-        }, 0, null);
+        this.cm.chain({
+            if (servante13.life <= 0 || servante13.destroyed) {
+                this.destroyed = true;
+            }
+            HUD.ME.hide(null);
+            600;
+            this.servante._level.viewport.tweenZoom(1.3, 300.0);
+            this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
+        });
         var servanteAlive: Bool;
         if (bossDoors.length > 0) {
             var servante6: en.mob.AmazonSurvival = this.servante;
@@ -111,163 +104,97 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
             for (e in bossDoors) {
                 var roomAt: Room = e.getRoom();
                 var servante14: en.mob.AmazonSurvival = this.servante;
-                if (roomAt == servante14.getRoom()) {
-                    this.cm.__add(function(): Void {
-        e.closeAndLock(function() {
-        if (e.isMain) {
-            hero.lookAt(e);
-            pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-        }
-    });
-        }, 0, null);
-                }
+                this.cm.chain({
+                    if (roomAt == servante14.getRoom()) {
+                        e.closeAndLock(function() {
+                            if (e.isMain) {
+                                hero.lookAt(e);
+                                pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+                            }
+                        });
+                    }
+                });
             }
-            this.cm.__add(() -> {
-        this.servante.addAfterImage(((hero.getRoom().x + tpSpot.cx + 4 * this.servante.dir * -1) * 24), (hero.getRoom().y + tpSpot.cy - 4) * 24, this.servante.dir);
-        return;
-    }, 0, null);
-            this.cm.__add(() -> {
-        pr.Game.ME.curLevel.fx.teleportArrival((hero.getRoom().x + tpSpot.cx), hero.getRoom().y + tpSpot.cy, 1.0, 15286550);
-        return;
-    }, 0, null);
-            this.cm.__add(() -> {
-        pr.Game.ME.curLevel.fx.aggressiveTeleport((hero.getRoom().x + spot.cx : Float), (hero.getRoom().x + spot.cy : Float), (hero.getRoom().x + tpSpot.cx), hero.getRoom().y + tpSpot.cy, 15286550, 0.0, 0.3);
-        return;
-    }, 0, null);
-            this.cm.__add(() -> {
-        this.servante.setPosCase((hero.getRoom().x + tpSpot.cx), hero.getRoom().y + tpSpot.cy, null, null);
-        return;
-    }, 0, null);
-            this.cm.__add(function() {
-        var arg0Servante: en.mob.AmazonSurvival = this.servante;
-        var arg0Servante2: en.mob.AmazonSurvival = this.servante;
-        pr.Game.ME.curLevel.fx.dust_effect((arg0Servante.cx + arg0Servante.xr) * 24.0, (arg0Servante2.cy + arg0Servante2.yr) * 24.0 - arg0Servante2.hei * 0.5 - 15.0, 1.0, 12299659);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        var servante2: en.mob.AmazonSurvival = this.servante;
-        var servante3: en.mob.AmazonSurvival = this.servante;
-        pr.Game.ME.curLevel.fx.entityTeleport(((servante2.cx + servante2.xr) * 24.0 : Float), ((servante3.cy + servante3.yr) * 24.0 - servante3.hei * 0.5 : Float), (hero.getRoom().x + tpSpot.cx * 24), (hero.getRoom().y + tpSpot.cy + 1) * 24 * 0.5, 16612096, false, true, true);
-    }, 0, null);
-            this.cm.__add(function() {
-        var arg0Servante: en.mob.AmazonSurvival = this.servante;
-        var arg0Servante2: en.mob.AmazonSurvival = this.servante;
-        pr.Game.ME.curLevel.lAudio.playEventAt(this.tpSpellSound, (arg0Servante.cx + arg0Servante.xr) * 24.0, (arg0Servante2.cy + arg0Servante2.yr) * 24.0 - arg0Servante2.hei * 0.5, null, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 750, null);
+            this.cm.chain({
+                this.servante.addAfterImage(((hero.getRoom().x + tpSpot.cx + 4 * this.servante.dir * -1) * 24), (hero.getRoom().y + tpSpot.cy - 4) * 24, this.servante.dir);
+                pr.Game.ME.curLevel.fx.teleportArrival((hero.getRoom().x + tpSpot.cx), hero.getRoom().y + tpSpot.cy, 1.0, 15286550);
+                pr.Game.ME.curLevel.fx.aggressiveTeleport((hero.getRoom().x + spot.cx : Float), (hero.getRoom().x + spot.cy : Float), (hero.getRoom().x + tpSpot.cx), hero.getRoom().y + tpSpot.cy, 15286550, 0.0, 0.3);
+                this.servante.setPosCase((hero.getRoom().x + tpSpot.cx), hero.getRoom().y + tpSpot.cy, null, null);
+                @:step {
+                    var arg0Servante: en.mob.AmazonSurvival = this.servante;
+                    var arg0Servante2: en.mob.AmazonSurvival = this.servante;
+                    pr.Game.ME.curLevel.fx.dust_effect((arg0Servante.cx + arg0Servante.xr) * 24.0, (arg0Servante2.cy + arg0Servante2.yr) * 24.0 - arg0Servante2.hei * 0.5 - 15.0, 1.0, 12299659);
+                };
+                @:step {
+                    var servante2: en.mob.AmazonSurvival = this.servante;
+                    var servante3: en.mob.AmazonSurvival = this.servante;
+                    pr.Game.ME.curLevel.fx.entityTeleport(((servante2.cx + servante2.xr) * 24.0 : Float), ((servante3.cy + servante3.yr) * 24.0 - servante3.hei * 0.5 : Float), (hero.getRoom().x + tpSpot.cx * 24), (hero.getRoom().y + tpSpot.cy + 1) * 24 * 0.5, 16612096, false, true, true);
+                };
+                @:step {
+                    var arg0Servante: en.mob.AmazonSurvival = this.servante;
+                    var arg0Servante2: en.mob.AmazonSurvival = this.servante;
+                    pr.Game.ME.curLevel.lAudio.playEventAt(this.tpSpellSound, (arg0Servante.cx + arg0Servante.xr) * 24.0, (arg0Servante2.cy + arg0Servante2.yr) * 24.0 - arg0Servante2.hei * 0.5, null, null, null);
+                };
+                750;
+            });
         } else {
-            if (Std.downcast(hero._level.lDisp, Lighthouse) != null) {
-                this.cm.__add(function() {
-        Std.downcast(hero._level.lDisp, Lighthouse).manager.openedDoors = true;
-    }, 0, null);
+            this.cm.chain({
+                if (Std.downcast(hero._level.lDisp, Lighthouse) != null) {
+                    Std.downcast(hero._level.lDisp, Lighthouse).manager.openedDoors = true;
+                }
+                hero._level.viewport.tweenZoom(1.0, 500.0);
+                this.destroyed = true;
+            });
+        }
+        this.cm.chain({
+            1000;
+            pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
+            pr.Game.ME.curLevel.viewport.track(this.servante, false);
+            hero.lookAt(this.servante);
+            pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+            this.servante.spr.get_anim().play("atkE", null, null);
+            500;
+            @:step {
+                var arg0Servante: en.mob.AmazonSurvival = this.servante;
+                var arg0Servante2: en.mob.AmazonSurvival = this.servante;
+                pr.Game.ME.curLevel.lAudio.playEventAt(this.spellSound, (arg0Servante.cx + arg0Servante.xr) * 24.0, (arg0Servante2.cy + arg0Servante2.yr) * 24.0 - arg0Servante2.hei * 0.5, null, null, null);
+            };
+            @:step {
+                var arg0Servante: en.mob.AmazonSurvival = this.servante;
+                var arg0Servante2: en.mob.AmazonSurvival = this.servante;
+                pr.Game.ME.curLevel.fx.radiusExplosion((arg0Servante.cx + arg0Servante.xr) * 24.0 + 60.0 * this.servante.dir, (arg0Servante2.cy + arg0Servante2.yr) * 24.0, 3.5, 16776960, 0.7);
+            };
+            @:step {
+                var arg0Servante: en.mob.AmazonSurvival = this.servante;
+                var arg0Servante2: en.mob.AmazonSurvival = this.servante;
+                pr.Game.ME.curLevel.fx.dispLine((arg0Servante.cx + arg0Servante.xr) * 24.0, (arg0Servante2.cy + arg0Servante2.yr) * 24.0 - arg0Servante2.hei * 0.5, (this.servante.dir == 1 ? 0.85 : 2.29), 96.0);
+            };
+            pr.Game.ME.curLevel.viewport.shakeS(1.0, 1.0, 0.5);
+            450;
+            pr.Game.ME.curLevel.viewport.track(this.servante, false);
+            500;
+            @:step {
+                (game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0)).end(nameBossTxt.remove);
+            };
+            if (this.servante != null) {
+                this.servante.cd.setF("tickAmazonSwitch", 2.5 * this.servante.cd.baseFps, false);
             }
-            this.cm.__add(function() {
-        hero._level.viewport.tweenZoom(1.0, 500.0);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.servante, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.lookAt(this.servante);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.servante.spr.get_anim().play("atkE", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function() {
-        var arg0Servante: en.mob.AmazonSurvival = this.servante;
-        var arg0Servante2: en.mob.AmazonSurvival = this.servante;
-        pr.Game.ME.curLevel.lAudio.playEventAt(this.spellSound, (arg0Servante.cx + arg0Servante.xr) * 24.0, (arg0Servante2.cy + arg0Servante2.yr) * 24.0 - arg0Servante2.hei * 0.5, null, null, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Servante: en.mob.AmazonSurvival = this.servante;
-        var arg0Servante2: en.mob.AmazonSurvival = this.servante;
-        pr.Game.ME.curLevel.fx.radiusExplosion((arg0Servante.cx + arg0Servante.xr) * 24.0 + 60.0 * this.servante.dir, (arg0Servante2.cy + arg0Servante2.yr) * 24.0, 3.5, 16776960, 0.7);
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Servante: en.mob.AmazonSurvival = this.servante;
-        var arg0Servante2: en.mob.AmazonSurvival = this.servante;
-        pr.Game.ME.curLevel.fx.dispLine((arg0Servante.cx + arg0Servante.xr) * 24.0, (arg0Servante2.cy + arg0Servante2.yr) * 24.0 - arg0Servante2.hei * 0.5, (this.servante.dir == 1 ? 0.85 : 2.29), 96.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(1.0, 1.0, 0.5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 450, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.servante, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        (game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0)).end(nameBossTxt.remove);
-        }, 0, null);
-        if (this.servante != null) {
-            this.cm.__add(function(): Void {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        this.servante.cd.setF("tickAmazonSwitch", 2.5 * this.servante.cd.baseFps, false);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        hero.lookAt(this.servante);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.servante.removeAllAffects(27);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.servante.removeAllAffects(25);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.servante.removeAllAffects(5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.servante.setNemesisTarget(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.servante.setDotsResistance(false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.servante.inFirstBossFight = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.initBossBar(this.servante, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.showBossBar();
-    }, 0, null);
-        this.cm.__add(function() {
-        this.servante.cd.unset("deactivated");
-    }, 0, null);
-        this.cm.__add(function() {
-        hero._level.viewport.tweenZoom(1.0, 500.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.manager.resetBossFightData();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.manager.fightAmazonIndex = 0;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+            hero.lookAt(this.servante);
+            pr.Game.ME.curLevel.viewport.track(hero, false);
+            HUD.ME.show(null);
+            this.servante.removeAllAffects(27);
+            this.servante.removeAllAffects(25);
+            this.servante.removeAllAffects(5);
+            this.servante.setNemesisTarget(hero);
+            this.servante.setDotsResistance(false);
+            this.servante.inFirstBossFight = true;
+            HUD.ME.initBossBar(this.servante, null);
+            HUD.ME.showBossBar();
+            this.servante.cd.unset("deactivated");
+            hero._level.viewport.tweenZoom(1.0, 500.0);
+            this.manager.resetBossFightData();
+            this.manager.fightAmazonIndex = 0;
+            this.destroyed = true;
+        });
     }
 }

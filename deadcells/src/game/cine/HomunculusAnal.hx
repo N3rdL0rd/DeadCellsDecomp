@@ -49,402 +49,345 @@ class HomunculusAnal extends GameCinematic {
             }
             hom.hasGravity = false;
             pr.Game.ME.curLevel.viewport.track(hom, !fromExistingBody);
+            @:step {
+                var me: pr.Game = pr.Game.ME;
+                var n: Null<Int> = 0;
+                if (n == null) {
+                    n = 16711680;
+                }
+                if (ui.Console.ME.flags.exists("noVignette")) {
+                    var outlineColor2: h3d.Vector = me.outlineColor;
+                    outlineColor2.setColor(libs.misc.Color.addAlphaF(0, 0));
+                } else {
+                    var outlineColor3: h3d.Vector = me.outlineColor;
+                    outlineColor3.setColor(libs.misc.Color.addAlphaF(cast(n, Int), 0.85));
+                }
+            };
+            500;
+            if (!fromExistingBody) {
+                hom.visible = true;
+                hom.hasGravity = true;
+                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move3, null, null, null);
+                @:step {
+                    var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                    var cd2: Cooldown = curLevelViewport.cd;
+                    cd2.setF("turbo", curLevelViewport.cd.baseFps, true, null);
+                };
+                2000;
+            }
+            @:step {
+                var body: en.UsableBody = this.body;
+                this.walkUntil(hom, (body.cx + body.xr) * 24.0 + this.body.dir * 25, -this.body.dir, 0.21, false, () -> this.cm.signal("move"));
+            };
+            end("move");
+            hom.cancelVelocities();
+            hom.disableAllPhysics();
+            this.tw.createMs(hom.xr, (this.body.dir == 1 ? 0.1 : 0.9), TType.TEaseIn, 1500.0);
+            this.tw.createMs(hom.rotation, hom.rotation + hom.dir * 0.5, TType.TEaseIn, 1500.0);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_penetration, 1.0, 1.0, null);
+            1000 >> @:step {
+                var me: pr.Game = pr.Game.ME;
+                var n: Null<Int> = 0;
+                if (n == null) {
+                    n = 16711680;
+                }
+                if (ui.Console.ME.flags.exists("noVignette")) {
+                    var outlineColor2: h3d.Vector = me.outlineColor;
+                    outlineColor2.setColor(libs.misc.Color.addAlphaF(0, 0));
+                } else {
+                    var outlineColor3: h3d.Vector = me.outlineColor;
+                    outlineColor3.setColor(libs.misc.Color.addAlphaF(cast(n, Int), 0));
+                }
+            };
+            this.body.setDepth(Const.DP_ROOM_MAIN);
+            this.tw.createMs(hom.bodyScale, 0.0, TType.TEaseIn, 1500.0).updateT(function(this_: Float) {
+                var value4: Float = 0.03 * Math.sin(this.ftime * (0.5 - this_ * 0.3));
+                this.body.sprScaleX = 1.0 + value4;
+                var value5: Float = 0.06 * Math.cos(this.ftime * (0.5 - this_ * 0.3));
+                this.body.sprScaleY = 1.0 + value5;
+                FlashLight.create(hom._level, (hom.cx + hom.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), (hom.cy + hom.yr) * 24.0 - hom.hei * 0.5 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), hom.color, 72.0 * (1.0 - this_), 0.05, null, null);
+                var cd2: Cooldown = this.cd;
+                var value6: Float = 0.05 * this.cd.baseFps;
+                var flag: Bool;
+                if (cd2.has("introspect")) {
+                    flag = true;
+                } else {
+                    cd2.setF("introspect", value6, true, null);
+                    flag = false;
+                }
+                if (!flag) {
+                    var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
+                    var sprX: Float = hom.spr.x;
+                    var sprY: Float = hom.spr.y;
+                    var bodyDir: Int = -this.body.dir;
+                    var color2: Int = hom.color;
+                    var rpR = color2 >> 16 & 255;
+                    var rpG = color2 >> 8 & 255;
+                    var rpB = color2 & 255;
+                    var value8: Float = rpR / 255.0;
+                    var value9: Float = rpG / 255.0;
+                    var value10: Float = rpB / 255.0;
+                    var value11: Float;
+                    if (value9 >= value8 && value10 >= value8) {
+                        value11 = value8;
+                    } else {
+                        if (value10 >= value9) {
+                            value11 = value9;
+                        } else {
+                            value11 = value10;
+                        }
+                    }
+                    var value12: Float;
+                    if (value8 >= value9 && value8 >= value10) {
+                        value12 = value8;
+                    } else {
+                        if (value9 >= value10) {
+                            value12 = value9;
+                        } else {
+                            value12 = value10;
+                        }
+                    }
+                    var diff: Float = value12 - value11;
+                    var value14: Float = 0.0;
+                    var value15: Float = 0.0;
+                    if (diff != 0.0) {
+                        value15 = diff / value12;
+                        var value16: Float = ((value12 - value8) / 6.0 + diff / 2.0) / diff;
+                        var value17: Float = ((value12 - value9) / 6.0 + diff / 2.0) / diff;
+                        var value18: Float = ((value12 - value10) / 6.0 + diff / 2.0) / diff;
+                        if (value8 == value12) {
+                            value14 = value18 - value17;
+                        } else {
+                            if (value9 == value12) {
+                                value14 = 0.3333333333333333 + value16 - value18;
+                            } else {
+                                if (value10 == value12) {
+                                    value14 = 0.6666666666666666 + value17 - value16;
+                                }
+                            }
+                        }
+                        if (value14 < 0.0) {
+                            value14 += 1.0;
+                        }
+                        if (value14 > 1.0) {
+                            value14 -= 1.0;
+                        }
+                    }
+                    var rpValue = 0.4;
+                    var value19 = 0;
+                    var value20 = 0;
+                    var value21 = 0;
+                    var rpValue2 = 0.0;
+                    var rpValue3 = 0.0;
+                    var rpValue4 = 0.0;
+                    if (value15 == 0.0) {
+                        var value22 = Math.round(rpValue * 255.0);
+                        value21 = value22;
+                        value20 = value22;
+                        value19 = value22;
+                    } else {
+                        var value23 = value14 * 6.0;
+                        var value24 = Math.floor(value23);
+                        var value25: Float = rpValue * (1.0 - value15);
+                        var value26: Float = rpValue * (1.0 - value15 * (value23 - value24));
+                        var value27: Float = rpValue * (1.0 - value15 * (1.0 - (value23 - value24)));
+                        if (value24 == 0 || value24 == 6) {
+                            rpValue2 = rpValue;
+                            rpValue3 = value27;
+                            rpValue4 = value25;
+                        } else if (value24 == 1) {
+                            rpValue2 = value26;
+                            rpValue3 = rpValue;
+                            rpValue4 = value25;
+                        } else if (value24 == 2) {
+                            rpValue2 = value25;
+                            rpValue3 = rpValue;
+                            rpValue4 = value27;
+                        } else if (value24 == 3) {
+                            rpValue2 = value25;
+                            rpValue3 = value26;
+                            rpValue4 = rpValue;
+                        } else if (value24 == 4) {
+                            rpValue2 = value27;
+                            rpValue3 = value25;
+                            rpValue4 = rpValue;
+                        } else {
+                            rpValue2 = rpValue;
+                            rpValue3 = value25;
+                            rpValue4 = value26;
+                        }
+                        value19 = Math.round(rpValue2 * 255.0);
+                        value20 = Math.round(rpValue3 * 255.0);
+                        value21 = Math.round(rpValue4 * 255.0);
+                    }
+                    curLevelFx.homunculusIntrospect(sprX, sprY, bodyDir, value19 << 16 | value20 << 8 | value21);
+                }
+                var cd3: Cooldown = this.cd;
+                var value28: Float = 0.05 * this.cd.baseFps;
+                var flag2: Bool;
+                if (cd3.has("entrance")) {
+                    flag2 = true;
+                } else {
+                    cd3.setF("entrance", value28, true, null);
+                    flag2 = false;
+                }
+                if (!flag2) {
+                    var curLevelFx2: Fx = pr.Game.ME.curLevel.fx;
+                    var sprX2: Float = hom.spr.x;
+                    var sprY2: Float = hom.spr.y;
+                    var color3: Int = hom.color;
+                    var rpR = color3 >> 16 & 255;
+                    var rpG = color3 >> 8 & 255;
+                    var rpB = color3 & 255;
+                    var value29: Float = rpR / 255.0;
+                    var value30: Float = rpG / 255.0;
+                    var value31: Float = rpB / 255.0;
+                    var value32: Float;
+                    if (value30 >= value29 && value31 >= value29) {
+                        value32 = value29;
+                    } else {
+                        if (value31 >= value30) {
+                            value32 = value30;
+                        } else {
+                            value32 = value31;
+                        }
+                    }
+                    var value33: Float;
+                    if (value29 >= value30 && value29 >= value31) {
+                        value33 = value29;
+                    } else {
+                        if (value30 >= value31) {
+                            value33 = value30;
+                        } else {
+                            value33 = value31;
+                        }
+                    }
+                    var diff: Float = value33 - value32;
+                    var value35: Float = 0.0;
+                    var value36: Float = 0.0;
+                    if (diff != 0.0) {
+                        value36 = diff / value33;
+                        var value37: Float = ((value33 - value29) / 6.0 + diff / 2.0) / diff;
+                        var value38: Float = ((value33 - value30) / 6.0 + diff / 2.0) / diff;
+                        var value39: Float = ((value33 - value31) / 6.0 + diff / 2.0) / diff;
+                        if (value29 == value33) {
+                            value35 = value39 - value38;
+                        } else {
+                            if (value30 == value33) {
+                                value35 = 0.3333333333333333 + value37 - value39;
+                            } else {
+                                if (value31 == value33) {
+                                    value35 = 0.6666666666666666 + value38 - value37;
+                                }
+                            }
+                        }
+                        if (value35 < 0.0) {
+                            value35 += 1.0;
+                        }
+                        if (value35 > 1.0) {
+                            value35 -= 1.0;
+                        }
+                    }
+                    var rpValue = 0.4;
+                    var value40 = 0;
+                    var value41 = 0;
+                    var value42 = 0;
+                    var rpValue5 = 0.0;
+                    var rpValue6 = 0.0;
+                    var rpValue7 = 0.0;
+                    if (value36 == 0.0) {
+                        var value43 = Math.round(rpValue * 255.0);
+                        value42 = value43;
+                        value41 = value43;
+                        value40 = value43;
+                    } else {
+                        var value44 = value35 * 6.0;
+                        var value45 = Math.floor(value44);
+                        var value46: Float = rpValue * (1.0 - value36);
+                        var value47: Float = rpValue * (1.0 - value36 * (value44 - value45));
+                        var value48: Float = rpValue * (1.0 - value36 * (1.0 - (value44 - value45)));
+                        if (value45 == 0 || value45 == 6) {
+                            rpValue5 = rpValue;
+                            rpValue6 = value48;
+                            rpValue7 = value46;
+                        } else if (value45 == 1) {
+                            rpValue5 = value47;
+                            rpValue6 = rpValue;
+                            rpValue7 = value46;
+                        } else if (value45 == 2) {
+                            rpValue5 = value46;
+                            rpValue6 = rpValue;
+                            rpValue7 = value48;
+                        } else if (value45 == 3) {
+                            rpValue5 = value46;
+                            rpValue6 = value47;
+                            rpValue7 = rpValue;
+                        } else if (value45 == 4) {
+                            rpValue5 = value48;
+                            rpValue6 = value46;
+                            rpValue7 = rpValue;
+                        } else {
+                            rpValue5 = rpValue;
+                            rpValue6 = value46;
+                            rpValue7 = value47;
+                        }
+                        value40 = Math.round(rpValue5 * 255.0);
+                        value41 = Math.round(rpValue6 * 255.0);
+                        value42 = Math.round(rpValue7 * 255.0);
+                    }
+                    curLevelFx2.homunculusEntrance(sprX2, sprY2, value40 << 16 | value41 << 8 | value42);
+                }
+            }).end(this.spawnHero);
+            end("spawn");
+            @:step {
+                var heroCd: tool.Cooldown = this.hero.cd;
+                heroCd.setF("hDrip", 2.0 * this.hero.cd.baseFps, false);
+            };
+            this.hero.spr.get_anim().play("rebirth", null, null).setSpeed(1.25).onEnd(this.cm.signal.bind("anim"));
+            400 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_alive, 1.0, 1.0, null);
+            end("anim");
+            200;
+            @:step {
+                var arg0Hero: en.Hero = this.hero;
+                arg0Hero.dir = 1;
+            };
+            200;
+            this.hero.spr.get_anim().play("headPopStart", null, null).setSpeed(animSpd).play("headPopLoop", 99999, true);
+            @:step {
+                var this2: HomunculusAnal = this;
+                var startDurationF: Int = startDurationF;
+                var value49: Float = 1.0 / animSpd;
+                var framesToSec: Float = this2.framesToSec(2 * startDurationF * value49);
+                this.repeat(this.headCharge, framesToSec, 0.03);
+            };
+            @:step {
+                var delayer: Delayer = this.delayer;
+                var signal: (Void -> Void) = () -> this.cm.signal("pop");
+                var this3: HomunculusAnal = this;
+                var startDurationF2: Int = startDurationF;
+                var value7: Float = 1.0 / animSpd;
+                delayer.addS(null, signal, this3.framesToSec(2 * startDurationF2 * value7));
+            };
+            end("pop");
+            this.hero.pushScarf(2.0);
+            @:step {
+                var arg0Hero: en.Hero = this.hero;
+                var arg0Hero2: en.Hero = this.hero;
+                FlashLight.create(this.hero._level, (arg0Hero.cx + arg0Hero.xr) * 24.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5, this.furyColor, 240.0, cast 2, 0.5, null);
+            };
+            pr.Game.ME.curLevel.fx.heroHeadPopFinal(this.hero, this.furyColor, null, null);
+            pr.Game.ME.curLevel.viewport.shakeS(0.3, 1.0, 1.0);
+            this.hero.heroHead.cineHeadMode = null;
+            this.hero.setHeadMode(tool.HeadMode.Electric(16742656, 15213312), 1.5, null);
+            800;
+            this.hero.spr.get_anim().play("headPopEnd", null, null);
+            @:step {
+                var heroCd: tool.Cooldown = this.hero.cd;
+                heroCd.setF("recentStart", 0.5 * this.hero.cd.baseFps, false);
+            };
+            pr.Game.ME.curLevel.viewport.track(this.hero, null);
+            400;
         });
-        this.cm.__add(function(): Void {
-        var me: pr.Game = pr.Game.ME;
-        var n: Null<Int> = 0;
-        if (n == null) {
-            n = 16711680;
-        }
-        if (ui.Console.ME.flags.exists("noVignette")) {
-            var outlineColor2: h3d.Vector = me.outlineColor;
-            outlineColor2.setColor(libs.misc.Color.addAlphaF(0, 0));
-        } else {
-            var outlineColor3: h3d.Vector = me.outlineColor;
-            outlineColor3.setColor(libs.misc.Color.addAlphaF(cast(n, Int), 0.85));
-        }
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        if (!fromExistingBody) {
-            this.cm.__add(function(): Void {
-        hom.visible = true;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        hom.hasGravity = true;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move3, null, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2.setF("turbo", curLevelViewport.cd.baseFps, true, null);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 2000, null);
-        }
-        this.cm.__add(function(): Void {
-        var body: en.UsableBody = this.body;
-        this.walkUntil(hom, (body.cx + body.xr) * 24.0 + this.body.dir * 25, -this.body.dir, 0.21, false, () -> this.cm.signal("move"));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "move");
-        this.cm.__add(function(): Void {
-        hom.cancelVelocities();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hom.disableAllPhysics();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var fn: ((Float) -> Void);
-        this.tw.createMs(hom.xr, (this.body.dir == 1 ? 0.1 : 0.9), TType.TEaseIn, 1500.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        var fn: ((Float) -> Void);
-        this.tw.createMs(hom.rotation, hom.rotation + hom.dir * 0.5, TType.TEaseIn, 1500.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_penetration, 1.0, 1.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void {
-        var me: pr.Game = pr.Game.ME;
-        var n: Null<Int> = 0;
-        if (n == null) {
-            n = 16711680;
-        }
-        if (ui.Console.ME.flags.exists("noVignette")) {
-            var outlineColor2: h3d.Vector = me.outlineColor;
-            outlineColor2.setColor(libs.misc.Color.addAlphaF(0, 0));
-        } else {
-            var outlineColor3: h3d.Vector = me.outlineColor;
-            outlineColor3.setColor(libs.misc.Color.addAlphaF(cast(n, Int), 0));
-        }
-        }, 1000, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.body.setDepth(Const.DP_ROOM_MAIN);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var fn: ((Float) -> Void);
-        this.tw.createMs(hom.bodyScale, 0.0, TType.TEaseIn, 1500.0).updateT(function(this_: Float) {
-        var value4: Float = 0.03 * Math.sin(this.ftime * (0.5 - this_ * 0.3));
-        this.body.sprScaleX = 1.0 + value4;
-        var value5: Float = 0.06 * Math.cos(this.ftime * (0.5 - this_ * 0.3));
-        this.body.sprScaleY = 1.0 + value5;
-        FlashLight.create(hom._level, (hom.cx + hom.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), (hom.cy + hom.yr) * 24.0 - hom.hei * 0.5 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), hom.color, 72.0 * (1.0 - this_), 0.05, null, null);
-        var cd2: Cooldown = this.cd;
-        var value6: Float = 0.05 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.has("introspect")) {
-            flag = true;
-        } else {
-            cd2.setF("introspect", value6, true, null);
-            flag = false;
-        }
-        if (!flag) {
-            var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
-            var sprX: Float = hom.spr.x;
-            var sprY: Float = hom.spr.y;
-            var bodyDir: Int = -this.body.dir;
-            var color2: Int = hom.color;
-            var rpR = color2 >> 16 & 255;
-            var rpG = color2 >> 8 & 255;
-            var rpB = color2 & 255;
-            var value8: Float = rpR / 255.0;
-            var value9: Float = rpG / 255.0;
-            var value10: Float = rpB / 255.0;
-            var value11: Float;
-            if (value9 >= value8 && value10 >= value8) {
-                value11 = value8;
-            } else {
-                if (value10 >= value9) {
-                    value11 = value9;
-                } else {
-                    value11 = value10;
-                }
-            }
-            var value12: Float;
-            if (value8 >= value9 && value8 >= value10) {
-                value12 = value8;
-            } else {
-                if (value9 >= value10) {
-                    value12 = value9;
-                } else {
-                    value12 = value10;
-                }
-            }
-            var diff: Float = value12 - value11;
-            var value14: Float = 0.0;
-            var value15: Float = 0.0;
-            if (diff != 0.0) {
-                value15 = diff / value12;
-                var value16: Float = ((value12 - value8) / 6.0 + diff / 2.0) / diff;
-                var value17: Float = ((value12 - value9) / 6.0 + diff / 2.0) / diff;
-                var value18: Float = ((value12 - value10) / 6.0 + diff / 2.0) / diff;
-                if (value8 == value12) {
-                    value14 = value18 - value17;
-                } else {
-                    if (value9 == value12) {
-                        value14 = 0.3333333333333333 + value16 - value18;
-                    } else {
-                        if (value10 == value12) {
-                            value14 = 0.6666666666666666 + value17 - value16;
-                        }
-                    }
-                }
-                if (value14 < 0.0) {
-                    value14 += 1.0;
-                }
-                if (value14 > 1.0) {
-                    value14 -= 1.0;
-                }
-            }
-            var rpValue = 0.4;
-            var value19 = 0;
-            var value20 = 0;
-            var value21 = 0;
-            var rpValue2 = 0.0;
-            var rpValue3 = 0.0;
-            var rpValue4 = 0.0;
-            if (value15 == 0.0) {
-                var value22 = Math.round(rpValue * 255.0);
-                value21 = value22;
-                value20 = value22;
-                value19 = value22;
-            } else {
-                var value23 = value14 * 6.0;
-                var value24 = Math.floor(value23);
-                var value25: Float = rpValue * (1.0 - value15);
-                var value26: Float = rpValue * (1.0 - value15 * (value23 - value24));
-                var value27: Float = rpValue * (1.0 - value15 * (1.0 - (value23 - value24)));
-                if (value24 == 0 || value24 == 6) {
-                    rpValue2 = rpValue;
-                    rpValue3 = value27;
-                    rpValue4 = value25;
-                } else if (value24 == 1) {
-                    rpValue2 = value26;
-                    rpValue3 = rpValue;
-                    rpValue4 = value25;
-                } else if (value24 == 2) {
-                    rpValue2 = value25;
-                    rpValue3 = rpValue;
-                    rpValue4 = value27;
-                } else if (value24 == 3) {
-                    rpValue2 = value25;
-                    rpValue3 = value26;
-                    rpValue4 = rpValue;
-                } else if (value24 == 4) {
-                    rpValue2 = value27;
-                    rpValue3 = value25;
-                    rpValue4 = rpValue;
-                } else {
-                    rpValue2 = rpValue;
-                    rpValue3 = value25;
-                    rpValue4 = value26;
-                }
-                value19 = Math.round(rpValue2 * 255.0);
-                value20 = Math.round(rpValue3 * 255.0);
-                value21 = Math.round(rpValue4 * 255.0);
-            }
-            curLevelFx.homunculusIntrospect(sprX, sprY, bodyDir, value19 << 16 | value20 << 8 | value21);
-        }
-        var cd3: Cooldown = this.cd;
-        var value28: Float = 0.05 * this.cd.baseFps;
-        var flag2: Bool;
-        if (cd3.has("entrance")) {
-            flag2 = true;
-        } else {
-            cd3.setF("entrance", value28, true, null);
-            flag2 = false;
-        }
-        if (!flag2) {
-            var curLevelFx2: Fx = pr.Game.ME.curLevel.fx;
-            var sprX2: Float = hom.spr.x;
-            var sprY2: Float = hom.spr.y;
-            var color3: Int = hom.color;
-            var rpR = color3 >> 16 & 255;
-            var rpG = color3 >> 8 & 255;
-            var rpB = color3 & 255;
-            var value29: Float = rpR / 255.0;
-            var value30: Float = rpG / 255.0;
-            var value31: Float = rpB / 255.0;
-            var value32: Float;
-            if (value30 >= value29 && value31 >= value29) {
-                value32 = value29;
-            } else {
-                if (value31 >= value30) {
-                    value32 = value30;
-                } else {
-                    value32 = value31;
-                }
-            }
-            var value33: Float;
-            if (value29 >= value30 && value29 >= value31) {
-                value33 = value29;
-            } else {
-                if (value30 >= value31) {
-                    value33 = value30;
-                } else {
-                    value33 = value31;
-                }
-            }
-            var diff: Float = value33 - value32;
-            var value35: Float = 0.0;
-            var value36: Float = 0.0;
-            if (diff != 0.0) {
-                value36 = diff / value33;
-                var value37: Float = ((value33 - value29) / 6.0 + diff / 2.0) / diff;
-                var value38: Float = ((value33 - value30) / 6.0 + diff / 2.0) / diff;
-                var value39: Float = ((value33 - value31) / 6.0 + diff / 2.0) / diff;
-                if (value29 == value33) {
-                    value35 = value39 - value38;
-                } else {
-                    if (value30 == value33) {
-                        value35 = 0.3333333333333333 + value37 - value39;
-                    } else {
-                        if (value31 == value33) {
-                            value35 = 0.6666666666666666 + value38 - value37;
-                        }
-                    }
-                }
-                if (value35 < 0.0) {
-                    value35 += 1.0;
-                }
-                if (value35 > 1.0) {
-                    value35 -= 1.0;
-                }
-            }
-            var rpValue = 0.4;
-            var value40 = 0;
-            var value41 = 0;
-            var value42 = 0;
-            var rpValue5 = 0.0;
-            var rpValue6 = 0.0;
-            var rpValue7 = 0.0;
-            if (value36 == 0.0) {
-                var value43 = Math.round(rpValue * 255.0);
-                value42 = value43;
-                value41 = value43;
-                value40 = value43;
-            } else {
-                var value44 = value35 * 6.0;
-                var value45 = Math.floor(value44);
-                var value46: Float = rpValue * (1.0 - value36);
-                var value47: Float = rpValue * (1.0 - value36 * (value44 - value45));
-                var value48: Float = rpValue * (1.0 - value36 * (1.0 - (value44 - value45)));
-                if (value45 == 0 || value45 == 6) {
-                    rpValue5 = rpValue;
-                    rpValue6 = value48;
-                    rpValue7 = value46;
-                } else if (value45 == 1) {
-                    rpValue5 = value47;
-                    rpValue6 = rpValue;
-                    rpValue7 = value46;
-                } else if (value45 == 2) {
-                    rpValue5 = value46;
-                    rpValue6 = rpValue;
-                    rpValue7 = value48;
-                } else if (value45 == 3) {
-                    rpValue5 = value46;
-                    rpValue6 = value47;
-                    rpValue7 = rpValue;
-                } else if (value45 == 4) {
-                    rpValue5 = value48;
-                    rpValue6 = value46;
-                    rpValue7 = rpValue;
-                } else {
-                    rpValue5 = rpValue;
-                    rpValue6 = value46;
-                    rpValue7 = value47;
-                }
-                value40 = Math.round(rpValue5 * 255.0);
-                value41 = Math.round(rpValue6 * 255.0);
-                value42 = Math.round(rpValue7 * 255.0);
-            }
-            curLevelFx2.homunculusEntrance(sprX2, sprY2, value40 << 16 | value41 << 8 | value42);
-        }
-    }).end(this.spawnHero);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "spawn");
-        this.cm.__add(function() {
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.setF("hDrip", 2.0 * this.hero.cd.baseFps, false);
-    }, 0, null);
-        this.cm.__add(function() {
-        this.hero.spr.get_anim().play("rebirth", null, null).setSpeed(1.25).onEnd(this.cm.signal.bind("anim"));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_alive, 1.0, 1.0, null); }, 400, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function() {
-        var arg0Hero: en.Hero = this.hero;
-        arg0Hero.dir = 1;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(() -> {
-        this.hero.spr.get_anim().play("headPopStart", null, null).setSpeed(animSpd).play("headPopLoop", 99999, true);
-        return;
-    }, 0, null);
-        this.cm.__add(() -> {
-        var this2: HomunculusAnal = this;
-        var startDurationF: Int = startDurationF;
-        var value49: Float = 1.0 / animSpd;
-        var framesToSec: Float = this2.framesToSec(2 * startDurationF * value49);
-        this.repeat(this.headCharge, framesToSec, 0.03);
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var delayer: Delayer = this.delayer;
-        var signal: (Void -> Void) = () -> this.cm.signal("pop");
-        var this3: HomunculusAnal = this;
-        var startDurationF2: Int = startDurationF;
-        var value7: Float = 1.0 / animSpd;
-        delayer.addS(null, signal, this3.framesToSec(2 * startDurationF2 * value7));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "pop");
-        this.cm.__add(function(): Void {
-        this.hero.pushScarf(2.0);
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Hero: en.Hero = this.hero;
-        var arg0Hero2: en.Hero = this.hero;
-        FlashLight.create(this.hero._level, (arg0Hero.cx + arg0Hero.xr) * 24.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5, this.furyColor, 240.0, cast 2, 0.5, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.heroHeadPopFinal(this.hero, this.furyColor, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.3, 1.0, 1.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.heroHead.cineHeadMode = null;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.setHeadMode(tool.HeadMode.Electric(16742656, 15213312), 1.5, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 800, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("headPopEnd", null, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.setF("recentStart", 0.5 * this.hero.cd.baseFps, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hero, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 400, null);
         var flag3: Bool;
         if (deathItemKind != null) {
             var itemData = Data.item.byId.get(deathItemKind);
@@ -452,53 +395,32 @@ class HomunculusAnal extends GameCinematic {
         } else {
             flag3 = false;
         }
-        if (flag3 && !this.itemDrop) {
-            this.cm.__add(function(): Void {
-        this.itemDrop = true;
-    }, 0, null);
-            this.cm.__add(() -> {
-        var bossCell: en.loot.BossCell = new en.loot.BossCell(pr.Game.ME.curLevel, Std.int(this.pipePos.x / 24.0) + 1, Std.int(this.pipePos.y / 24.0) + 8, deathItemKind);
-        bossCell.init();
-        bossCellEntity = bossCell;
-        return;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        bossCellEntity.hasGravity = false;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        bossCellEntity.hasGravity = true;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 950, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.3, 0.5, 0.4);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.homunculusLand((bossCellEntity.cx + bossCellEntity.xr) * 24.0, (bossCellEntity.cy + bossCellEntity.yr) * 24.0, 4473924);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.landDirt((bossCellEntity.cx + bossCellEntity.xr) * 24.0, (bossCellEntity.cy + bossCellEntity.yr) * 24.0);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 50, null);
-            this.cm.__add(function() {
-        var arg0Hero: en.Hero = this.hero;
-        arg0Hero.dir = arg0Hero.dir * -1;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 200, null);
-            this.cm.__add(function(): Void {
-        this.heroWalkUntilEntity(this.hero, bossCellEntity, cast 40, () -> this.cm.signal("pick"));
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "pick");
-            this.cm.__add(function(): Void {
-        this.activateSwitchBossRune();
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+        this.cm.chain({
+            if (flag3 && !this.itemDrop) {
+                this.itemDrop = true;
+                @:step {
+                    var bossCell: en.loot.BossCell = new en.loot.BossCell(pr.Game.ME.curLevel, Std.int(this.pipePos.x / 24.0) + 1, Std.int(this.pipePos.y / 24.0) + 8, deathItemKind);
+                    bossCell.init();
+                    bossCellEntity = bossCell;
+                };
+                bossCellEntity.hasGravity = false;
+                bossCellEntity.hasGravity = true;
+                950;
+                pr.Game.ME.curLevel.viewport.shakeS(0.3, 0.5, 0.4);
+                pr.Game.ME.curLevel.fx.homunculusLand((bossCellEntity.cx + bossCellEntity.xr) * 24.0, (bossCellEntity.cy + bossCellEntity.yr) * 24.0, 4473924);
+                pr.Game.ME.curLevel.fx.landDirt((bossCellEntity.cx + bossCellEntity.xr) * 24.0, (bossCellEntity.cy + bossCellEntity.yr) * 24.0);
+                50;
+                @:step {
+                    var arg0Hero: en.Hero = this.hero;
+                    arg0Hero.dir = arg0Hero.dir * -1;
+                };
+                200;
+                this.heroWalkUntilEntity(this.hero, bossCellEntity, cast 40, () -> this.cm.signal("pick"));
+                end("pick");
+                this.activateSwitchBossRune();
+            }
+            this.destroyed = true;
+        });
         this.onSkip = () -> {
         if (!this.hasSpawn) {
             this.spawnHero();

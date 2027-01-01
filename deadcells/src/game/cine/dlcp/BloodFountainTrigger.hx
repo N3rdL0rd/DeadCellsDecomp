@@ -40,21 +40,18 @@ class BloodFountainTrigger extends GameCinematic {
             500;
             this.heroPlayAnim(hero, "what");
             end("heroAnim");
+            @:step {
+                var dir: Int;
+                if (fountain == null) {
+                    dir = hero.dir;
+                } else {
+                    var heroCellX: Float = hero.cx + hero.xr;
+                    dir = ((fountain.cx + fountain.xr) * 24.0 < heroCellX * 24.0 ? -1 : 1);
+                }
+                hero.dir = -dir;
+            };
+            this.destroyed = true;
         });
-        this.cm.__add(() -> {
-        var dir: Int;
-        if (fountain == null) {
-            dir = hero.dir;
-        } else {
-            var heroCellX: Float = hero.cx + hero.xr;
-            dir = ((fountain.cx + fountain.xr) * 24.0 < heroCellX * 24.0 ? -1 : 1);
-        }
-        hero.dir = -dir;
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
         this.onSkip = () -> {
         fountain.beginFlow();
         hero.spr.get_anim().stopWithStateAnims();

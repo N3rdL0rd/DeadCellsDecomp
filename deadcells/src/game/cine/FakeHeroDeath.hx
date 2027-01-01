@@ -137,48 +137,33 @@ class FakeHeroDeath extends GameCinematic {
         }
         var startDurationF: Int = 19;
         Audio.ME.fadeMusicToVolume(0.0, cast 4, this.pauseMusic);
-        this.cm.__beginNewQueue();
+        this.cm.create({});
         if (lostBody) {
-            this.cm.__add(function() {
-        var fn: ((Float) -> Void);
-        this.tw.createMs(this.mask.alpha, 0>1.0, 2000);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 500, null);
-            this.cm.__add(function(): Void {
-        this.gameOverScreen = this.gameOverTitle();
-    }, 0, null);
+            this.cm.chain({
+                this.tw.createMs(this.mask.alpha, 0>1.0, 2000);
+                500;
+                this.gameOverScreen = this.gameOverTitle();
+            });
         } else {
-            this.cm.__add(function() {
-        var fn: ((Float) -> Void);
-        this.tw.createMs(this.mask.alpha, 0>0.6, 500.0);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        Boot.ME.slowMo(0.8, 0.25, true, false);
-    }, 0, null);
-            this.cm.__add(function() {
-        var arg0Corpse: en.HeroDeadCorpse = this.corpse;
-        var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
-        pr.Game.ME.curLevel.fx.dispShockWave((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, 10.0, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.flashMask(12976128);
-    }, 0, null);
-            this.cm.__add(function() {
-        var arg0Corpse: en.HeroDeadCorpse = this.corpse;
-        var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
-        pr.Game.ME.curLevel.fx.bleeding((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, this.corpse.dir);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.corpse.startLethalFall();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 1000, null);
-            this.cm.__add(function(): Void {
-        this.gameOverScreen = this.gameOverTitle();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "corpseStabilized");
+            this.cm.chain({
+                this.tw.createMs(this.mask.alpha, 0>0.6, 500.0);
+                Boot.ME.slowMo(0.8, 0.25, true, false);
+                @:step {
+                    var arg0Corpse: en.HeroDeadCorpse = this.corpse;
+                    var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
+                    pr.Game.ME.curLevel.fx.dispShockWave((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, 10.0, null, null);
+                };
+                pr.Game.ME.curLevel.fx.flashMask(12976128);
+                @:step {
+                    var arg0Corpse: en.HeroDeadCorpse = this.corpse;
+                    var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
+                    pr.Game.ME.curLevel.fx.bleeding((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, this.corpse.dir);
+                };
+                this.corpse.startLethalFall();
+                1000;
+                this.gameOverScreen = this.gameOverTitle();
+                end("corpseStabilized");
+            });
             var corpse3: en.HeroDeadCorpse = this.corpse;
             var flag: Bool;
             if (corpse3._level != null) {
@@ -208,257 +193,152 @@ class FakeHeroDeath extends GameCinematic {
             } else {
                 flag = false;
             }
-            if (!flag || this.corpse.cd.has("fatalFalling")) {
-                this.cm.__add(function(): Void {
-        this.lostBody = true;
-    }, 0, null);
+            this.cm.chain({
+                if (!flag || this.corpse.cd.has("fatalFalling")) {
+                    this.lostBody = true;
+                }
+                this.delayer.cancelById("inCaseOfLongFall");
+                this.tw.createMs(this.mask.alpha, 1.0, 500.0);
+                if (this.queen != null && !this.queen.destroyed) {
+                    this.tw.createMs(this.queen.sprAlpha, 0.0, 700);
+                }
+                this.homunculusExit();
+                500;
+            });
+        }
+        this.cm.chain({
+            1700;
+            heroDeathChannel.stop();
+            pr.Game.ME.curLevel.viewport.track(this.queen, null);
+            this.tw.createMs(this.mask.alpha, 0.0, 200.0);
+            this.tw.createMs(this.queen.sprAlpha, 1.0, 200.0);
+            500;
+            this.gameOverScreen.dispose();
+            this.queen.say(Lang.t._("Oh no you don't! || Queen reacting to first hero death before reviving him."), null, null, null);
+            this.queen.spr.get_anim().unsuspend();
+            this.hero.visible = true;
+            @:step {
+                var arg0Corpse: en.HeroDeadCorpse = this.corpse;
+                var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
+                this.hero.setPosPixel((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0);
+            };
+            @:step {
+                var arg0Hero: en.Hero = this.hero;
+                var arg0Hero2: en.Hero = this.hero;
+                var arg0Queen: en.mob.boss.Queen = this.queen;
+                var dir3: Int = arg0Hero2.dirTo(arg0Queen);
+                arg0Hero.dir = dir3;
+            };
+            this.hero.spr.get_anim().play("Choke", null, null).loop(null).setSpeed(0.5);
+            this.hero.setDepth(Const.DP_ROOM_MAIN);
+            this.queen.setDepth(Const.DP_ROOM_MAIN);
+            this.hom.kill();
+            pr.Game.ME.curLevel.viewport.track(this.queen, null);
+            this.corpse.destroy();
+            this.repeat(this.holdHeroFx, this.moveTimeS, 0.04);
+            this.queen.spr.get_anim().play("bulletStop", null, null).setPlayRatio(0.66);
+            this.recalHeroToQueen();
+            this.queen.spr.get_anim().play("idleBulletStop", null, null).play("bulletStop", 99999, true);
+            end("heroBack");
+            this.hero.spr.get_anim().setSpeed(1.0);
+            this.queen.handGlintFx();
+            this.queen.grabbedHero = this.hero;
+            this.queen.spr.get_anim().play("grab", null, null).setPlayRatio(0.66).setSpeed(0.5).stopOnLastFrame().onEnd(() -> this.cm.signal("beheadedRisen"));
+            end("beheadedRisen");
+            this.queen.say(Lang.t._("I'm not done with you. || After Queen recovered beheaded's corpse and is about to revive him."), null, null, null);
+            this.hideBars(function(): Void {
+            var arg0TopBar: h2d.Bitmap = (this).topBar;
+            if (arg0TopBar != null && arg0TopBar.parent != null) {
+                arg0TopBar.parent.removeChild(arg0TopBar);
             }
-            this.cm.__add(function(): Void {
-        this.delayer.cancelById("inCaseOfLongFall");
-    }, 0, null);
-            this.cm.__add(function() {
-        var fn: ((Float) -> Void);
-        this.tw.createMs(this.mask.alpha, 1.0, 500.0);
-    }, 0, null);
-            if (this.queen != null && !this.queen.destroyed) {
-                this.cm.__add(function() {
-        var fn: ((Float) -> Void);
-        this.tw.createMs(this.queen.sprAlpha, 0.0, 700);
-    }, 0, null);
+            var arg0BottomBar: h2d.Bitmap = (this).bottomBar;
+            if (arg0BottomBar != null && arg0BottomBar.parent != null) {
+                arg0BottomBar.parent.removeChild(arg0BottomBar);
             }
-            this.cm.__add(function(): Void {
-        this.homunculusExit();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 500, null);
-        }
-        this.cm.__add(function(): Void {
-        }, 1700, null);
-        this.cm.__add(function(): Void {
-        heroDeathChannel.stop();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.queen, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        var fn: ((Float) -> Void);
-        this.tw.createMs(this.mask.alpha, 0.0, 200.0);
-    }, 0, null);
-        this.cm.__add(function() {
-        var fn: ((Float) -> Void);
-        this.tw.createMs(this.queen.sprAlpha, 1.0, 200.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.gameOverScreen.dispose();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.queen.say(Lang.t._("Oh no you don't! || Queen reacting to first hero death before reviving him."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.queen.spr.get_anim().unsuspend();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.visible = true;
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Corpse: en.HeroDeadCorpse = this.corpse;
-        var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
-        this.hero.setPosPixel((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0);
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Hero: en.Hero = this.hero;
-        var arg0Hero2: en.Hero = this.hero;
-        var arg0Queen: en.mob.boss.Queen = this.queen;
-        var dir3: Int = arg0Hero2.dirTo(arg0Queen);
-        arg0Hero.dir = dir3;
-    }, 0, null);
-        this.cm.__add(function() {
-        this.hero.spr.get_anim().play("Choke", null, null).loop(null).setSpeed(0.5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.setDepth(Const.DP_ROOM_MAIN);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.queen.setDepth(Const.DP_ROOM_MAIN);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hom.kill();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.queen, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.corpse.destroy();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.repeat(this.holdHeroFx, this.moveTimeS, 0.04);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.queen.spr.get_anim().play("bulletStop", null, null).setPlayRatio(0.66);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.recalHeroToQueen();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.queen.spr.get_anim().play("idleBulletStop", null, null).play("bulletStop", 99999, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "heroBack");
-        this.cm.__add(function() {
-        this.hero.spr.get_anim().setSpeed(1.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.queen.handGlintFx();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.queen.grabbedHero = this.hero;
-    }, 0, null);
-        this.cm.__add(function() {
-        this.queen.spr.get_anim().play("grab", null, null).setPlayRatio(0.66).setSpeed(0.5).stopOnLastFrame().onEnd(() -> this.cm.signal("beheadedRisen"));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "beheadedRisen");
-        this.cm.__add(function(): Void {
-        this.queen.say(Lang.t._("I'm not done with you. || After Queen recovered beheaded's corpse and is about to revive him."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hideBars(function(): Void {
-        var arg0TopBar: h2d.Bitmap = (this).topBar;
-        if (arg0TopBar != null && arg0TopBar.parent != null) {
-            arg0TopBar.parent.removeChild(arg0TopBar);
-        }
-        var arg0BottomBar: h2d.Bitmap = (this).bottomBar;
-        if (arg0BottomBar != null && arg0BottomBar.parent != null) {
-            arg0BottomBar.parent.removeChild(arg0BottomBar);
-        }
-        if (pr.Game.ME != null) {
-            pr.Game.ME.hud.show(null);
-        }
+            if (pr.Game.ME != null) {
+                pr.Game.ME.hud.show(null);
+            }
+            });
+            @:step {
+                var heroCd: tool.Cooldown = this.hero.cd;
+                heroCd.setF("hDrip", 2.0 * this.hero.cd.baseFps, false);
+            };
+            400;
+            @:step {
+                var framesToSec: Float = this.framesToSec(2 * startDurationF);
+                this.repeat(this.headCharge, framesToSec, 0.03);
+            };
+            this.delayer.addS(null, () -> this.cm.signal("pop"), this.framesToSec(2 * startDurationF));
+            end("pop");
+            this.hero.pushScarf(2.0);
+            @:step {
+                var arg0Hero: en.Hero = this.hero;
+                var arg0Hero2: en.Hero = this.hero;
+                FlashLight.create(this.hero._level, (arg0Hero.cx + arg0Hero.xr) * 24.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5, this.furyColor, 240.0, cast 2, 0.5, null);
+            };
+            pr.Game.ME.curLevel.fx.heroHeadPopFinal(this.hero, this.furyColor, null, null);
+            pr.Game.ME.curLevel.viewport.shakeS(0.3, 1.0, 1.0);
+            this.hero.heroHead.cineHeadMode = null;
+            this.hero.setHeadMode(tool.HeadMode.Electric(16742656, 15213312), 1.5, null);
+            this.hero.spr.get_anim().setSpeed(0.0);
+            pr.Game.ME.curLevel.fx.flaskHeal(this.hero, 2337619);
+            this.hero.heal(heroHealAmount);
+            this.hitQueenFor(queenDmgAmount);
+            200;
+            this.hero.heal(heroHealAmount);
+            this.hitQueenFor(queenDmgAmount);
+            200;
+            this.hero.heal(heroHealAmount);
+            this.hitQueenFor(queenDmgAmount);
+            200;
+            this.hero.heal(heroHealAmount);
+            this.hitQueenFor(queenDmgAmount);
+            200;
+            this.hero.heal(heroHealAmount);
+            this.hitQueenFor(queenDmgAmount);
+            500;
+            @:step {
+                var heroCd: tool.Cooldown = this.hero.cd;
+                heroCd.unset("bloodDrop");
+            };
+            @:step {
+                var heroCd: tool.Cooldown = this.hero.cd;
+                heroCd.unset("ignoreFatalFalls");
+            };
+            @:step {
+                var heroCd: tool.Cooldown = this.hero.cd;
+                heroCd.unset("inWallTolerance");
+            };
+            @:step {
+                var heroCd: tool.Cooldown = this.hero.cd;
+                heroCd.unset("fatalFalling");
+            };
+            @:step {
+                var heroCd: tool.Cooldown = this.hero.cd;
+                heroCd.unset("climbLock");
+            };
+            @:step {
+                var heroCd: tool.Cooldown = this.hero.cd;
+                heroCd.unset("wallGrabLock" + 2097151);
+            };
+            @:step {
+                var heroCd: tool.Cooldown = this.hero.cd;
+                heroCd.unset("wallGrabLock" + 1);
+            };
+            this.hero.removeAllAffects(13);
+            this.hero.spr.get_anim().setSpeed(2.0);
+            this.queen.say(Lang.t._("Now fight. For real, this time. || After Queen revived the beheaded."), null, null, null);
+            this.queen.unlockAi();
+            @:step {
+                var queenCd: tool.Cooldown = this.queen.cd;
+                queenCd.setF("noThrowDmgOnce", 3.0 * this.queen.cd.baseFps, false);
+            };
+            pr.Game.ME.curLevel.viewport.track(this.hero, null);
+            this.hero.hasGravity = true;
+            this.prepareForThrow();
+            this.restartMusic();
+            this.destroyed = true;
         });
-    }, 0, null);
-        this.cm.__add(function() {
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.setF("hDrip", 2.0 * this.hero.cd.baseFps, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 400, null);
-        this.cm.__add(() -> {
-        var framesToSec: Float = this.framesToSec(2 * startDurationF);
-        this.repeat(this.headCharge, framesToSec, 0.03);
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.delayer.addS(null, () -> this.cm.signal("pop"), this.framesToSec(2 * startDurationF));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "pop");
-        this.cm.__add(function(): Void {
-        this.hero.pushScarf(2.0);
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Hero: en.Hero = this.hero;
-        var arg0Hero2: en.Hero = this.hero;
-        FlashLight.create(this.hero._level, (arg0Hero.cx + arg0Hero.xr) * 24.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5, this.furyColor, 240.0, cast 2, 0.5, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.heroHeadPopFinal(this.hero, this.furyColor, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.3, 1.0, 1.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.heroHead.cineHeadMode = null;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.setHeadMode(tool.HeadMode.Electric(16742656, 15213312), 1.5, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        this.hero.spr.get_anim().setSpeed(0.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.flaskHeal(this.hero, 2337619);
-    }, 0, null);
-        this.cm.__add(function(): Void { this.hero.heal(heroHealAmount); }, 0, null);
-        this.cm.__add(function(): Void { this.hitQueenFor(queenDmgAmount); }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void { this.hero.heal(heroHealAmount); }, 0, null);
-        this.cm.__add(function(): Void { this.hitQueenFor(queenDmgAmount); }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void { this.hero.heal(heroHealAmount); }, 0, null);
-        this.cm.__add(function(): Void { this.hitQueenFor(queenDmgAmount); }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void { this.hero.heal(heroHealAmount); }, 0, null);
-        this.cm.__add(function(): Void { this.hitQueenFor(queenDmgAmount); }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void { this.hero.heal(heroHealAmount); }, 0, null);
-        this.cm.__add(function(): Void { this.hitQueenFor(queenDmgAmount); }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function() {
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.unset("bloodDrop");
-    }, 0, null);
-        this.cm.__add(function() {
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.unset("ignoreFatalFalls");
-    }, 0, null);
-        this.cm.__add(function() {
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.unset("inWallTolerance");
-    }, 0, null);
-        this.cm.__add(function() {
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.unset("fatalFalling");
-    }, 0, null);
-        this.cm.__add(function() {
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.unset("climbLock");
-    }, 0, null);
-        this.cm.__add(function() {
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.unset("wallGrabLock" + 2097151);
-    }, 0, null);
-        this.cm.__add(function() {
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd.unset("wallGrabLock" + 1);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.removeAllAffects(13);
-    }, 0, null);
-        this.cm.__add(function() {
-        this.hero.spr.get_anim().setSpeed(2.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.queen.say(Lang.t._("Now fight. For real, this time. || After Queen revived the beheaded."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.queen.unlockAi();
-    }, 0, null);
-        this.cm.__add(function() {
-        var queenCd: tool.Cooldown = this.queen.cd;
-        queenCd.setF("noThrowDmgOnce", 3.0 * this.queen.cd.baseFps, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hero, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.hasGravity = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.prepareForThrow();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.restartMusic();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
         this.delayer.addS("inCaseOfLongFall", function() {
         if (this.corpse.hasGravity) {
             this.cm.signal("corpseStabilized");

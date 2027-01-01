@@ -81,226 +81,140 @@ class TierItemFoundScoring extends GameCinematic {
         if (!fromShrine) {
             e.visible = false;
         }
-        this.cm.__beginNewQueue();
-        if (fromShrine) {
-            this.cm.__add(function(): Void {
-        this.heroWalkUntilEntity(hero, e, 26.400000000000002, 2.0, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "walk");
-            this.cm.__add(function() {
-        hero.spr.get_anim().play("throw", null, null).setSpeed(2.0);
-    }, 0, null);
-            this.cm.__add(function() {
-        var absDiff: Float;
-        var left: Int;
-        var value3: Float = hero.dir * 0.1;
-        if (hero.life > 0 && !hero.destroyed) {
-            var n: Int = (value3 > 0.0 ? 1 : -1);
-            var value4: Float = 0.5 + (hero.dx + hero.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
-            if (hero.get_pf() == null) {
-                absDiff = 0.0;
+        this.cm.create({
+            if (fromShrine) {
+                this.heroWalkUntilEntity(hero, e, 26.400000000000002, 2.0, null);
+                end("walk");
+                hero.spr.get_anim().play("throw", null, null).setSpeed(2.0);
+                @:step {
+                    var absDiff: Float;
+                    var left: Int;
+                    var value3: Float = hero.dir * 0.1;
+                    if (hero.life > 0 && !hero.destroyed) {
+                        var n: Int = (value3 > 0.0 ? 1 : -1);
+                        var value4: Float = 0.5 + (hero.dx + hero.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
+                        if (hero.get_pf() == null) {
+                            absDiff = 0.0;
+                        } else {
+                            var heroCellX: Float = hero.cx + hero.xr;
+                            if (n == -1) {
+                                left = hero.get_pf().left;
+                            } else {
+                                var pf: Platform = hero.get_pf();
+                                left = pf.left + pf.wid - 1 + 1;
+                            }
+                            var diff: Float = heroCellX - left;
+                            absDiff = (diff < 0.0 ? -diff : diff);
+                        }
+                        if (value4 < absDiff) {
+                            hero.bump(value3, 0.0, true);
+                        }
+                    }
+                };
+                100 >> @:step {
+                    (cast (e) : en.inter.UpgradeShrine).breakIt();
+                };
+                100;
+                pr.Game.ME.curLevel.viewport.bumpDir(hero.dir, cast 2);
+                pr.Game.ME.curLevel.viewport.shakeS(0.5, 0.5, 0.1);
+                this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, TType.TEaseIn, 60.0);
+                this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - 10.0 - ih * 0.5, TType.TEaseIn, 60.0);
+                this.tw.createMs(this.icon.rotation, hero.dir * 0.6>hero.dir * 0.3, TType.TEaseIn, 150.0);
+                125;
+                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.pick_power, 1.0, 1.0, null);
+                pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, c, 0.7);
             } else {
-                var heroCellX: Float = hero.cx + hero.xr;
-                if (n == -1) {
-                    left = hero.get_pf().left;
-                } else {
-                    var pf: Platform = hero.get_pf();
-                    left = pf.left + pf.wid - 1 + 1;
+                e.destroy();
+                this.heroWalkUntilEntity(hero, e, 26.400000000000002, 2.0, null);
+                end("walk");
+                hero.spr.get_anim().play("rise", null, null).setSpeed(1.5);
+                this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 25>(hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 250.0);
+                this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 + 9.0 - ih * 0.5>(hero.cy + hero.yr) * 24.0 - 20.0 - ih * 0.5, TType.TEaseIn, 250.0);
+                this.tw.createMs(this.icon.rotation, hero.dir * 0.6>hero.dir * 0.3, TType.TEaseIn, 250.0);
+                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
+                400 >> pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, c, 0.7);
+                400 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_shield_charge, 0.5, null, null);
+                100;
+            }
+            @:step {
+                var absDiff: Float;
+                var left: Int;
+                var value3: Float = hero.dir * 0.1;
+                if (hero.life > 0 && !hero.destroyed) {
+                    var n: Int = (value3 > 0.0 ? 1 : -1);
+                    var value4: Float = 0.5 + (hero.dx + hero.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
+                    if (hero.get_pf() == null) {
+                        absDiff = 0.0;
+                    } else {
+                        var heroCellX: Float = hero.cx + hero.xr;
+                        if (n == -1) {
+                            left = hero.get_pf().left;
+                        } else {
+                            var pf: Platform = hero.get_pf();
+                            left = pf.left + pf.wid - 1 + 1;
+                        }
+                        var diff: Float = heroCellX - left;
+                        absDiff = (diff < 0.0 ? -diff : diff);
+                    }
+                    if (value4 < absDiff) {
+                        hero.bump(value3, 0.0, true);
+                    }
                 }
-                var diff: Float = heroCellX - left;
-                absDiff = (diff < 0.0 ? -diff : diff);
-            }
-            if (value4 < absDiff) {
-                hero.bump(value3, 0.0, true);
-            }
-        }
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> (cast (e) : en.inter.UpgradeShrine).breakIt(), 100, null);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 100, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.bumpDir(hero.dir, cast 2);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.5, 0.5, 0.1);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-
-        this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, TType.TEaseIn, 60.0);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-
-        this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - 10.0 - ih * 0.5, TType.TEaseIn, 60.0);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-
-        this.tw.createMs(this.icon.rotation, hero.dir * 0.6>hero.dir * 0.3, TType.TEaseIn, 150.0);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 125, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.pick_power, 1.0, 1.0, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, c, 0.7);
-        }, 0, null);
-        } else {
-            this.cm.__add(function(): Void {
-        e.destroy();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.heroWalkUntilEntity(hero, e, 26.400000000000002, 2.0, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "walk");
-            this.cm.__add(function() {
-        hero.spr.get_anim().play("rise", null, null).setSpeed(1.5);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-
-        this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 25>(hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 250.0);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-
-        this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 + 9.0 - ih * 0.5>(hero.cy + hero.yr) * 24.0 - 20.0 - ih * 0.5, TType.TEaseIn, 250.0);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-
-        this.tw.createMs(this.icon.rotation, hero.dir * 0.6>hero.dir * 0.3, TType.TEaseIn, 250.0);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, c, 0.7), 400, null);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void {
-            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_shield_charge, 0.5, null, null);
-        }, 400, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 100, null);
-        }
-        this.cm.__add(function() {
-        var absDiff: Float;
-        var left: Int;
-        var value3: Float = hero.dir * 0.1;
-        if (hero.life > 0 && !hero.destroyed) {
-            var n: Int = (value3 > 0.0 ? 1 : -1);
-            var value4: Float = 0.5 + (hero.dx + hero.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
-            if (hero.get_pf() == null) {
-                absDiff = 0.0;
-            } else {
-                var heroCellX: Float = hero.cx + hero.xr;
-                if (n == -1) {
-                    left = hero.get_pf().left;
-                } else {
-                    var pf: Platform = hero.get_pf();
-                    left = pf.left + pf.wid - 1 + 1;
+            };
+            100 >> @:step {
+                var absDiff: Float;
+                var left2: Int;
+                var n: Float = -hero.dir * 0.05;
+                var life: Int = hero.life;
+                if (life > 0 && !hero.destroyed) {
+                    var n2: Int = (n > 0.0 ? 1 : -1);
+                    var value5: Float = 0.5 + (hero.dx + hero.bdx + (n < 0.0 ? -n : n)) * 5.0;
+                    if (hero.get_pf() == null) {
+                        absDiff = 0.0;
+                    } else {
+                        var heroCellX: Float = hero.cx + hero.xr;
+                        if (n2 == -1) {
+                            left2 = hero.get_pf().left;
+                        } else {
+                            var pf: Platform = hero.get_pf();
+                            left2 = pf.left + pf.wid - 1 + 1;
+                        }
+                        var diff: Float = heroCellX - left2;
+                        absDiff = (diff < 0.0 ? -diff : diff);
+                    }
+                    if (value5 < absDiff) {
+                        hero.bump(n, 0.0, true);
+                    }
                 }
-                var diff: Float = heroCellX - left;
-                absDiff = (diff < 0.0 ? -diff : diff);
+            };
+            this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0, TType.TEaseIn, 100.0);
+            this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - hero.hei - 16.0 - ih * 0.5, TType.TEaseIn, 100.0);
+            this.tw.createMs(this.icon.rotation, 0.0, TType.TEaseOut, 100.0);
+            hero.spr.get_anim().play("carryItem", null, null).setSpeed(4.0).stopOnLastFrame();
+            150;
+            pr.Game.ME.curLevel.fx.majorItemShine(this.icon.x, this.icon.y, c);
+            100;
+            pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y, c);
+            hero.setHeadMode(tool.HeadMode.Electric(c, c), 0.7, null);
+            this.icon.set_visible(false);
+            50;
+            HUD.ME.show(null);
+            this.hideBars(null);
+            50;
+            hero.applyItemPickEffect(e, item);
+            if (onComplete != null) {
+                onComplete(true);
             }
-            if (value4 < absDiff) {
-                hero.bump(value3, 0.0, true);
-            }
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function() {
-        var absDiff: Float;
-        var left2: Int;
-        var n: Float = -hero.dir * 0.05;
-        var life: Int = hero.life;
-        if (life > 0 && !hero.destroyed) {
-            var n2: Int = (n > 0.0 ? 1 : -1);
-            var value5: Float = 0.5 + (hero.dx + hero.bdx + (n < 0.0 ? -n : n)) * 5.0;
-            if (hero.get_pf() == null) {
-                absDiff = 0.0;
-            } else {
-                var heroCellX: Float = hero.cx + hero.xr;
-                if (n2 == -1) {
-                    left2 = hero.get_pf().left;
-                } else {
-                    var pf: Platform = hero.get_pf();
-                    left2 = pf.left + pf.wid - 1 + 1;
-                }
-                var diff: Float = heroCellX - left2;
-                absDiff = (diff < 0.0 ? -diff : diff);
-            }
-            if (value5 < absDiff) {
-                hero.bump(n, 0.0, true);
-            }
-        }
-    }, 100, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-
-        this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0, TType.TEaseIn, 100.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-
-        this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - hero.hei - 16.0 - ih * 0.5, TType.TEaseIn, 100.0);
-        }, 0, null);
-        this.cm.__add(function() {
-
-        this.tw.createMs(this.icon.rotation, 0.0, TType.TEaseOut, 100.0);
-    }, 0, null);
-        this.cm.__add(function() {
-        hero.spr.get_anim().play("carryItem", null, null).setSpeed(4.0).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 150, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.majorItemShine(this.icon.x, this.icon.y, c);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y, c);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.setHeadMode(tool.HeadMode.Electric(c, c), 0.7, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        this.icon.set_visible(false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 50, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hideBars(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 50, null);
-        this.cm.__add(function(): Void {
-        hero.applyItemPickEffect(e, item);
-    }, 0, null);
-        if (onComplete != null) {
-            this.cm.__add(function(): Void {
-        onComplete(true);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        }, 25, null);
-        this.cm.__add(() -> {
-        var play: AnimManager = hero.spr.get_anim().play("carryItem", null, null);
-        play.setSpeed(2.0);
-        var bind: (Void -> Void) = this.cm.signal.bind("anim");
-        play.reverse().onEnd(bind);
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+            25;
+            @:step {
+                var play: AnimManager = hero.spr.get_anim().play("carryItem", null, null);
+                play.setSpeed(2.0);
+                var bind: (Void -> Void) = this.cm.signal.bind("anim");
+                play.reverse().onEnd(bind);
+            };
+            end("anim");
+            this.destroyed = true;
+        });
     }
 
     public override function onDispose(): Void {

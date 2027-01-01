@@ -265,18 +265,18 @@ class ATStatue extends Entity {
             this._level.viewport.shakeS(0.0, 0.5, 0.3);
             this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, null);
             this.tw.createMs(this.sprAlpha, 0.0, 200.0);
+            @:step {
+                this.isReleased = true;
+                var arg0Cd: tool.Cooldown = this.cd;
+                arg0Cd.setF("destroy", 0.2 * this.cd.baseFps, false);
+                var attachMob: en.Mob = this._level.attachMob(this.lMob);
+                attachMob.setPosCase(this.cx, this.cy, null, null);
+                attachMob.dir = this.dir;
+                attachMob.hidden = false;
+                attachMob.enableRepelling();
+                attachMob.visible = true;
+            };
         });
-        this._level.cm.__add(function() {
-        this.isReleased = true;
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd.setF("destroy", 0.2 * this.cd.baseFps, false);
-        var attachMob: en.Mob = this._level.attachMob(this.lMob);
-        attachMob.setPosCase(this.cx, this.cy, null, null);
-        attachMob.dir = this.dir;
-        attachMob.hidden = false;
-        attachMob.enableRepelling();
-        attachMob.visible = true;
-    }, 0, null);
     }
 
     public override function fixedUpdate(): Void {

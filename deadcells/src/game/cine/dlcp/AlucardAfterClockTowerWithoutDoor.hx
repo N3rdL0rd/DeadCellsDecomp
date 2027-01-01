@@ -35,45 +35,29 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
             npc.dir = 1;
             100;
             pr.Game.ME.curLevel.viewport.track(this.hero, null);
+            @:step {
+                var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
+                var _tween: Tween = curLevelTw.create_(function(): Dynamic { return (npc.cx + npc.xr) * 24.0; }, function(basePosX_cap: Dynamic) {
+                    var curLevelTw: Float = cast(basePosX_cap, Float);
+                    npc.setPosPixel(curLevelTw, (npc.cy + npc.yr) * 24.0);
+                }, basePosX, (npc.cx + npc.xr) * 24.0 + 700.0, TType.TBurnIn, 6500.0);
+            };
+            @:step {
+                var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
+                var _tween: Tween = curLevelTw.create_(function(): Dynamic { return (npc.cy + npc.yr) * 24.0; }, function(basePosY_cap: Dynamic) {
+                    var curLevelTw: Float = cast(basePosY_cap, Float);
+                    npc.setPosPixel((npc.cx + npc.xr) * 24.0, curLevelTw);
+                }, basePosY, (npc.cy + npc.yr) * 24.0 - 500.0, TType.TBurnIn, 6500.0);
+            };
+            npc.setDepth(Const.DP_FOREGROUND);
+            this.closeAllSays();
+            1000;
+            this.hero.spr.get_anim().play("what", null, null).onEnd(() -> this.cm.signal("next1"));
+            end("next1");
+            story.counters.set("alucardInClockTowerWithoutDoor", 1);
+            this.closeAllSays();
+            this.destroyed = true;
         });
-        this.cm.__add(function(): Void {
-        var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-
-        var _tween: Tween = curLevelTw.create_(function(): Dynamic { return (npc.cx + npc.xr) * 24.0; }, function(basePosX_cap: Dynamic) {
-        var curLevelTw: Float = cast(basePosX_cap, Float);
-        npc.setPosPixel(curLevelTw, (npc.cy + npc.yr) * 24.0);
-    }, basePosX, (npc.cx + npc.xr) * 24.0 + 700.0, TType.TBurnIn, 6500.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-
-        var _tween: Tween = curLevelTw.create_(function(): Dynamic { return (npc.cy + npc.yr) * 24.0; }, function(basePosY_cap: Dynamic) {
-        var curLevelTw: Float = cast(basePosY_cap, Float);
-        npc.setPosPixel((npc.cx + npc.xr) * 24.0, curLevelTw);
-    }, basePosY, (npc.cy + npc.yr) * 24.0 - 500.0, TType.TBurnIn, 6500.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        npc.setDepth(Const.DP_FOREGROUND);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("what", null, null).onEnd(() -> this.cm.signal("next1"));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "next1");
-        this.cm.__add(function(): Void {
-        story.counters.set("alucardInClockTowerWithoutDoor", 1);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public override function onDispose(): Void {

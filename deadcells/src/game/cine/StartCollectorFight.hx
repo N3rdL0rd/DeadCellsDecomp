@@ -65,118 +65,88 @@ class StartCollectorFight extends GameCinematic {
                     2000;
                     this.cd.unset("collectorElectric");
                     this.boss.cd.unset("flyTeleport");
+                    @:step {
+                        var roomAt3: Room;
+                        var levelMap3: LevelMap;
+                        var roomAt: Room;
+                        var levelMap: LevelMap;
+                        var roomAt2: Room;
+                        var levelMap2: LevelMap;
+                        var arg0Boss: en.mob.boss.Collector = this.boss;
+                        if (arg0Boss._level == null) {
+                            roomAt3 = null;
+                        } else {
+                            levelMap3 = arg0Boss.getLevelMap();
+                            roomAt3 = levelMap3.getRoomAt(arg0Boss.cx, arg0Boss.cy);
+                        }
+                        var marker: Marker = roomAt3.getMarker("CustomSpot", "spawnBoss" + arg0Boss.phase);
+                        if (arg0Boss._level == null) {
+                            roomAt = null;
+                        } else {
+                            levelMap = arg0Boss.getLevelMap();
+                            roomAt = levelMap.getRoomAt(arg0Boss.cx, arg0Boss.cy);
+                        }
+                        var marker2: Marker = roomAt.getMarker("CustomSpot", "spawnHero" + arg0Boss.phase);
+                        arg0Boss._level.viewport.stopTracking();
+                        arg0Boss._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_golem_tprelease, null, null, null);
+                        {
+                        var gameHero: en.Hero = arg0Boss._level.game.hero;
+                        gameHero.setPosCase(arg0Boss.getRoom().x + marker2.cx, arg0Boss.getRoom().y + marker2.cy, null, null);
+                        if (arg0Boss._level == null) {
+                            roomAt2 = null;
+                        } else {
+                            levelMap2 = arg0Boss.getLevelMap();
+                            roomAt2 = levelMap2.getRoomAt(arg0Boss.cx, arg0Boss.cy);
+                        }
+                        arg0Boss.setPosCase(roomAt2.x + marker.cx, arg0Boss.getRoom().y + marker.cy, null, null);
+                        }
+                        for (entitiesByCla in arg0Boss._level.getEntities(en.inter.ItemDrop)) {
+                            entitiesByCla.setPosCase(arg0Boss.getRoom().x + marker2.cx, arg0Boss.getRoom().y + marker2.cy, null, null);
+                        }
+                        arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
+                        arg0Boss._level.delayer.addS(null, function(): Void {
+                        (arg0Boss).set_sprAlpha(1.0);
+                        (arg0Boss)._level.game.hero.set_sprAlpha(1.0);
+                        }, 0.1);
+                        arg0Boss._level.delayer.addS(null, function(): Void {
+                        var arg0Phase: Int = (arg0Boss).phase;
+                        switch (arg0Phase) {
+                            case 1:
+                                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom1"));
+                            case 2:
+                                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom2"));
+                            case 3:
+                                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom3"));
+                            case 4:
+                                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("Observatory"));
+                            default:
+                                throw "There is no phase " + (arg0Boss).phase + " during Collector Fight";
+                        }
+                        }, 0.25);
+                    };
+                    400 >> this.boss.spr.get_anim().stopWithStateAnims();
+                    @:step {
+                        var arg0Boss: en.mob.boss.Collector = this.boss;
+                        var arg0Boss2: en.mob.boss.Collector = this.boss;
+                        pr.Game.ME.curLevel.viewport.goTo((arg0Boss.cx + arg0Boss.xr) * 24.0 - 144.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5, null);
+                    };
+                    1000;
+                    this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
+                    2000;
+                    pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, pr.Game.ME.curLevel.viewport.y, true);
+                    pr.Game.ME.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
+                    600;
+                    this.boss.say(Lang.t._("C’est l’heure de la piqûre !"), null, null, null);
+                    end;
+                    this.closeAllSays();
+                    HUD.ME.show(null);
+                    this.boss.setNemesisTarget(hero);
+                    this.boss.unlockAi();
+                    pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
+                    pr.Game.ME.curLevel.viewport.track(hero, null);
+                    this.boss.setReady();
+                    this.destroyed = true;
                 });
-                this.cm.__add(function() {
-        var roomAt3: Room;
-        var levelMap3: LevelMap;
-        var roomAt: Room;
-        var levelMap: LevelMap;
-        var roomAt2: Room;
-        var levelMap2: LevelMap;
-        var arg0Boss: en.mob.boss.Collector = this.boss;
-        if (arg0Boss._level == null) {
-            roomAt3 = null;
-        } else {
-            levelMap3 = arg0Boss.getLevelMap();
-            roomAt3 = levelMap3.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-        }
-        var marker: Marker = roomAt3.getMarker("CustomSpot", "spawnBoss" + arg0Boss.phase);
-        if (arg0Boss._level == null) {
-            roomAt = null;
-        } else {
-            levelMap = arg0Boss.getLevelMap();
-            roomAt = levelMap.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-        }
-        var marker2: Marker = roomAt.getMarker("CustomSpot", "spawnHero" + arg0Boss.phase);
-        arg0Boss._level.viewport.stopTracking();
-        arg0Boss._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_golem_tprelease, null, null, null);
-        {
-        var gameHero: en.Hero = arg0Boss._level.game.hero;
-        gameHero.setPosCase(arg0Boss.getRoom().x + marker2.cx, arg0Boss.getRoom().y + marker2.cy, null, null);
-        if (arg0Boss._level == null) {
-            roomAt2 = null;
-        } else {
-            levelMap2 = arg0Boss.getLevelMap();
-            roomAt2 = levelMap2.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-        }
-        arg0Boss.setPosCase(roomAt2.x + marker.cx, arg0Boss.getRoom().y + marker.cy, null, null);
-        }
-        for (entitiesByCla in arg0Boss._level.getEntities(en.inter.ItemDrop)) {
-            entitiesByCla.setPosCase(arg0Boss.getRoom().x + marker2.cx, arg0Boss.getRoom().y + marker2.cy, null, null);
-        }
-        arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
-        arg0Boss._level.delayer.addS(null, function(): Void {
-        (arg0Boss).set_sprAlpha(1.0);
-        (arg0Boss)._level.game.hero.set_sprAlpha(1.0);
-        }, 0.1);
-        arg0Boss._level.delayer.addS(null, function(): Void {
-        var arg0Phase: Int = (arg0Boss).phase;
-        switch (arg0Phase) {
-            case 1:
-                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom1"));
-            case 2:
-                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom2"));
-            case 3:
-                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom3"));
-            case 4:
-                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("Observatory"));
-            default:
-                throw "There is no phase " + (arg0Boss).phase + " during Collector Fight";
-        }
-        }, 0.25);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> this.boss.spr.get_anim().stopWithStateAnims(), 400, null);
-    }, 0, null);
-                this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.Collector = this.boss;
-        var arg0Boss2: en.mob.boss.Collector = this.boss;
-        pr.Game.ME.curLevel.viewport.goTo((arg0Boss.cx + arg0Boss.xr) * 24.0 - 144.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1000, null);
-                this.cm.__add(function(): Void {
-        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 2000, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, pr.Game.ME.curLevel.viewport.y, true);
-    }, 0, null);
-                this.cm.__add(function() {
-        pr.Game.ME.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 600, null);
-                this.cm.__add(function(): Void {
-        this.boss.say(Lang.t._("C’est l’heure de la piqûre !"), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.setNemesisTarget(hero);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.unlockAi();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.setReady();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
             } else {
                 this.cm.create({
                     this.cd.setS("collectorElectric", 5.0, true, null);
@@ -192,110 +162,85 @@ class StartCollectorFight extends GameCinematic {
                     2000;
                     this.cd.unset("collectorElectric");
                     this.boss.cd.unset("flyTeleport");
+                    @:step {
+                        var roomAt3: Room;
+                        var levelMap3: LevelMap;
+                        var roomAt: Room;
+                        var levelMap: LevelMap;
+                        var roomAt2: Room;
+                        var levelMap2: LevelMap;
+                        var arg0Boss: en.mob.boss.Collector = this.boss;
+                        if (arg0Boss._level == null) {
+                            roomAt3 = null;
+                        } else {
+                            levelMap3 = arg0Boss.getLevelMap();
+                            roomAt3 = levelMap3.getRoomAt(arg0Boss.cx, arg0Boss.cy);
+                        }
+                        var marker: Marker = roomAt3.getMarker("CustomSpot", "spawnBoss" + arg0Boss.phase);
+                        if (arg0Boss._level == null) {
+                            roomAt = null;
+                        } else {
+                            levelMap = arg0Boss.getLevelMap();
+                            roomAt = levelMap.getRoomAt(arg0Boss.cx, arg0Boss.cy);
+                        }
+                        var marker2: Marker = roomAt.getMarker("CustomSpot", "spawnHero" + arg0Boss.phase);
+                        arg0Boss._level.viewport.stopTracking();
+                        arg0Boss._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_golem_tprelease, null, null, null);
+                        {
+                        var gameHero: en.Hero = arg0Boss._level.game.hero;
+                        gameHero.setPosCase(arg0Boss.getRoom().x + marker2.cx, arg0Boss.getRoom().y + marker2.cy, null, null);
+                        if (arg0Boss._level == null) {
+                            roomAt2 = null;
+                        } else {
+                            levelMap2 = arg0Boss.getLevelMap();
+                            roomAt2 = levelMap2.getRoomAt(arg0Boss.cx, arg0Boss.cy);
+                        }
+                        arg0Boss.setPosCase(roomAt2.x + marker.cx, arg0Boss.getRoom().y + marker.cy, null, null);
+                        }
+                        for (entitiesByCla in arg0Boss._level.getEntities(en.inter.ItemDrop)) {
+                            entitiesByCla.setPosCase(arg0Boss.getRoom().x + marker2.cx, arg0Boss.getRoom().y + marker2.cy, null, null);
+                        }
+                        arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
+                        arg0Boss._level.delayer.addS(null, function(): Void {
+                        (arg0Boss).set_sprAlpha(1.0);
+                        (arg0Boss)._level.game.hero.set_sprAlpha(1.0);
+                        }, 0.1);
+                        arg0Boss._level.delayer.addS(null, function(): Void {
+                        var arg0Phase: Int = (arg0Boss).phase;
+                        switch (arg0Phase) {
+                            case 1:
+                                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom1"));
+                            case 2:
+                                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom2"));
+                            case 3:
+                                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom3"));
+                            case 4:
+                                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("Observatory"));
+                            default:
+                                throw "There is no phase " + (arg0Boss).phase + " during Collector Fight";
+                        }
+                        }, 0.25);
+                    };
+                    400 >> this.boss.spr.get_anim().stopWithStateAnims();
+                    @:step {
+                        var arg0Boss: en.mob.boss.Collector = this.boss;
+                        var arg0Boss2: en.mob.boss.Collector = this.boss;
+                        pr.Game.ME.curLevel.viewport.goTo((arg0Boss.cx + arg0Boss.xr) * 24.0 - 144.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5, null);
+                    };
+                    1000;
+                    this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
+                    2000;
+                    pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, pr.Game.ME.curLevel.viewport.y, true);
+                    pr.Game.ME.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
+                    600;
+                    HUD.ME.show(null);
+                    this.boss.setNemesisTarget(hero);
+                    this.boss.unlockAi();
+                    pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
+                    pr.Game.ME.curLevel.viewport.track(hero, null);
+                    this.boss.setReady();
+                    this.destroyed = true;
                 });
-                this.cm.__add(function() {
-        var roomAt3: Room;
-        var levelMap3: LevelMap;
-        var roomAt: Room;
-        var levelMap: LevelMap;
-        var roomAt2: Room;
-        var levelMap2: LevelMap;
-        var arg0Boss: en.mob.boss.Collector = this.boss;
-        if (arg0Boss._level == null) {
-            roomAt3 = null;
-        } else {
-            levelMap3 = arg0Boss.getLevelMap();
-            roomAt3 = levelMap3.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-        }
-        var marker: Marker = roomAt3.getMarker("CustomSpot", "spawnBoss" + arg0Boss.phase);
-        if (arg0Boss._level == null) {
-            roomAt = null;
-        } else {
-            levelMap = arg0Boss.getLevelMap();
-            roomAt = levelMap.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-        }
-        var marker2: Marker = roomAt.getMarker("CustomSpot", "spawnHero" + arg0Boss.phase);
-        arg0Boss._level.viewport.stopTracking();
-        arg0Boss._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_golem_tprelease, null, null, null);
-        {
-        var gameHero: en.Hero = arg0Boss._level.game.hero;
-        gameHero.setPosCase(arg0Boss.getRoom().x + marker2.cx, arg0Boss.getRoom().y + marker2.cy, null, null);
-        if (arg0Boss._level == null) {
-            roomAt2 = null;
-        } else {
-            levelMap2 = arg0Boss.getLevelMap();
-            roomAt2 = levelMap2.getRoomAt(arg0Boss.cx, arg0Boss.cy);
-        }
-        arg0Boss.setPosCase(roomAt2.x + marker.cx, arg0Boss.getRoom().y + marker.cy, null, null);
-        }
-        for (entitiesByCla in arg0Boss._level.getEntities(en.inter.ItemDrop)) {
-            entitiesByCla.setPosCase(arg0Boss.getRoom().x + marker2.cx, arg0Boss.getRoom().y + marker2.cy, null, null);
-        }
-        arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
-        arg0Boss._level.delayer.addS(null, function(): Void {
-        (arg0Boss).set_sprAlpha(1.0);
-        (arg0Boss)._level.game.hero.set_sprAlpha(1.0);
-        }, 0.1);
-        arg0Boss._level.delayer.addS(null, function(): Void {
-        var arg0Phase: Int = (arg0Boss).phase;
-        switch (arg0Phase) {
-            case 1:
-                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom1"));
-            case 2:
-                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom2"));
-            case 3:
-                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom3"));
-            case 4:
-                (arg0Boss)._level.lDisp.loadRenderConf(Data.biome.byId.get("Observatory"));
-            default:
-                throw "There is no phase " + (arg0Boss).phase + " during Collector Fight";
-        }
-        }, 0.25);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> this.boss.spr.get_anim().stopWithStateAnims(), 400, null);
-    }, 0, null);
-                this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.Collector = this.boss;
-        var arg0Boss2: en.mob.boss.Collector = this.boss;
-        pr.Game.ME.curLevel.viewport.goTo((arg0Boss.cx + arg0Boss.xr) * 24.0 - 144.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1000, null);
-                this.cm.__add(function(): Void {
-        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 2000, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, pr.Game.ME.curLevel.viewport.y, true);
-    }, 0, null);
-                this.cm.__add(function() {
-        pr.Game.ME.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 600, null);
-                this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.setNemesisTarget(hero);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.unlockAi();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.setReady();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
             }
         }
     }

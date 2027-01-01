@@ -922,127 +922,132 @@ class LoreManager implements hxbit.Serializable {
             }
         });
         for (event in events) {
-            this.gc.cm.__add(function(): Void { e.closeAllTexts(); }, 0, null);
+            this.gc.cm.chain({
+                e.closeAllTexts();
+            });
             switch (event) {
                 case LE_CdbLineStart:
                 case LE_ChangeLabel(l):
-                    this.gc.cm.__add(function(): Void { e.setTip(l); }, 0, null);
+                this.gc.cm.chain({
+                    e.setTip(l);
+                });
                 case LE_Look(at, opp):
+                this.gc.cm.chain({
                     if (at != null) {
                         if (at == "right") {
-                            this.gc.cm.__add(function() {
-                        by.dir = 1;
-    }, 0, null);
+                            by.dir = 1;
                         } else {
                             if (at == "left") {
-                                this.gc.cm.__add(function() {
-                        by.dir = -1;
-    }, 0, null);
+                                by.dir = -1;
                             } else {
-                                this.gc.cm.__add(() -> {
-        var n3: Int = (opp ? -1 : 1);
-        var examinable: en.inter.Examinable = this.getExaminable(at);
-        var dir = examinable == null ? by.dir : ((by.cx + by.xr) * 24.0 > (examinable.cx + examinable.xr) * 24.0 ? -1 : 1);
-        by.dir = n3 * dir;
-        return;
-    }, 0, null);
+                                @:step {
+                                    var n3: Int = (opp ? -1 : 1);
+                                    var examinable: en.inter.Examinable = this.getExaminable(at);
+                                    var dir = examinable == null ? by.dir : ((by.cx + by.xr) * 24.0 > (examinable.cx + examinable.xr) * 24.0 ? -1 : 1);
+                                    by.dir = n3 * dir;
+                                };
                             }
                         }
                     } else {
-                        this.gc.cm.__add(() -> {
-        var n3: Int = (opp ? -1 : 1);
-        var dir2 = e == null ? by.dir : ((by.cx + by.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
-        by.dir = n3 * dir2;
-        return;
-    }, 0, null);
+                        @:step {
+                            var n3: Int = (opp ? -1 : 1);
+                            var dir2 = e == null ? by.dir : ((by.cx + by.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
+                            by.dir = n3 * dir2;
+                        };
                     }
+                });
                 case LE_Text(s, c, speech):
+                this.gc.cm.chain({
                     if (speech) {
-                        this.gc.cm.__add(function(): Void { this.get_fx().speech(e); }, 0, null);
-                        this.gc.cm.__add(() -> {
-        var label: String = Lang.t.get(s, null);
-        e.sayAside(label);
-        return;
-    }, 0, null);
+                        this.get_fx().speech(e);
+                        @:step {
+                            var label: String = Lang.t.get(s, null);
+                            e.sayAside(label);
+                        };
                     } else {
-                        this.gc.cm.__add(() -> {
-        var label: String = Lang.t.get(s, null);
-        e.narrate(by, label, c);
-        return;
-    }, 0, null);
+                        @:step {
+                            var label: String = Lang.t.get(s, null);
+                            e.narrate(by, label, c);
+                        };
                     }
-                    this.gc.cm.__add(function(): Void {
-                    }, 0, "");
+                    end;
+                });
                 case LE_InvItem(i):
-                    this.gc.cm.__add(() -> {
-        var itemDrop: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this.level, by.cx, by.cy, i, true);
-        itemDrop.dx = 0.0;
-        return;
-    }, 0, null);
-                    this.gc.cm.__add(function(): Void { events.remove(event); }, 0, null);
+                this.gc.cm.chain({
+                    @:step {
+                        var itemDrop: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this.level, by.cx, by.cy, i, true);
+                        itemDrop.dx = 0.0;
+                    };
+                    events.remove(event);
+                });
                 case LE_Gold(v):
-                    this.gc.cm.__add(function(): Void { this.onDropGold(e, v); }, 0, null);
-                    this.gc.cm.__add(function(): Void { events.remove(event); }, 0, null);
+                this.gc.cm.chain({
+                    this.onDropGold(e, v);
+                    events.remove(event);
+                });
                 case LE_GlobalRoomLoot:
-                    this.gc.cm.__add(function(): Void { this.onDropLoot(e, by, null); }, 0, null);
-                    this.gc.cm.__add(function(): Void { events.remove(event); }, 0, null);
+                this.gc.cm.chain({
+                    this.onDropLoot(e, by, null);
+                    events.remove(event);
+                });
                 case LE_ExaminableLoot(eid):
-                    this.gc.cm.__add(function(): Void { this.onDropLoot(e, by, eid); }, 0, null);
-                    this.gc.cm.__add(function(): Void { events.remove(event); }, 0, null);
+                this.gc.cm.chain({
+                    this.onDropLoot(e, by, eid);
+                    events.remove(event);
+                });
                 case LE_Anim(id, spd, loop, stop):
+                this.gc.cm.chain({
                     if (loop) {
-                        this.gc.cm.__add(() -> {
-        by.spr.get_anim().play(id, null, null).loop(null).setSpeed(spd);
-        return;
-    }, 0, null);
+                        by.spr.get_anim().play(id, null, null).loop(null).setSpeed(spd);
                     } else {
                         if (stop) {
-                            this.gc.cm.__add(() -> {
-        by.spr.get_anim().play(id, null, null).setSpeed(spd).stopOnLastFrame();
-        return;
-    }, 0, null);
+                            by.spr.get_anim().play(id, null, null).setSpeed(spd).stopOnLastFrame();
                         } else {
-                            this.gc.cm.__add(() -> {
-        by.spr.get_anim().play(id, null, null).setSpeed(spd);
-        return;
-    }, 0, null);
+                            by.spr.get_anim().play(id, null, null).setSpeed(spd);
                         }
                     }
                     if (id == "knocking") {
-                    this.gc.cm.__add(function(): Void { this.gc.cm.__addParallel(function(): Void { this.level.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.8, null, null); }, 600, null); }, 0, null);
-                    this.gc.cm.__add(function(): Void { this.gc.cm.__addParallel(() -> this.get_viewport().shakeS(0.0, 0.5, 0.25), 600, null); }, 0, null);
-                    this.gc.cm.__add((function(): Void { this.gc.cm.__addParallel(() -> this.get_fx().knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir), 600, null); }), 0, null);
-                    this.gc.cm.__add(function(): Void { this.gc.cm.__addParallel(function(): Void { this.level.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.6, null, null); }, 850, null); }, 0, null);
-                    this.gc.cm.__add(function(): Void { this.gc.cm.__addParallel(() -> this.get_viewport().shakeS(0.0, 0.5, 0.25), 850, null); }, 0, null);
-                    this.gc.cm.__add((function(): Void { this.gc.cm.__addParallel(() -> this.get_fx().knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir), 850, null); }), 0, null);
+                        600 >> this.level.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.8, null, null);
+                        600 >> this.get_viewport().shakeS(0.0, 0.5, 0.25);
+                        600 >> this.get_fx().knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir);
+                        850 >> this.level.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.6, null, null);
+                        850 >> this.get_viewport().shakeS(0.0, 0.5, 0.25);
+                        850 >> this.get_fx().knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir);
                     }
+                });
                 case LE_DisableCdbLine:
-                    this.gc.cm.__add(function(): Void { this.removeEventLine(eid, event); }, 0, null);
+                this.gc.cm.chain({
+                    this.removeEventLine(eid, event);
+                });
                 case LE_DestroyExaminable:
-                    this.gc.cm.__add(function(): Void { e.destroy(); }, 0, null);
-                    this.gc.cm.__add(function(): Void { events.remove(event); }, 0, null);
+                this.gc.cm.chain({
+                    e.destroy();
+                    events.remove(event);
+                });
                 case LE_Pause(t):
-                    this.gc.cm.__add(() -> {
+                this.gc.cm.chain({
+                    @:step {
                         var f = this.gc.signal;
                         var rpSignal2: (Void -> Void) = () -> f("pause");
-        this.level.delayer.addS(null, rpSignal2, t);
-        return;
-    }, 0, null);
-                    this.gc.cm.__add(function(): Void {
-                    }, 0, "pause");
+                        this.level.delayer.addS(null, rpSignal2, t);
+                    };
+                    end("pause");
+                });
                 case LE_CustomLoreEvent(id):
-                    this.gc.cm.__add(function(): Void { this.onCustomEvent(id, e); }, 0, null);
+                this.gc.cm.chain({
+                    this.onCustomEvent(id, e);
+                });
             }
         }
-        this.gc.cm.__add(function(): Void { e.closeAllTexts(); }, 0, null);
-        this.gc.cm.__add(function(): Void { this.get_viewport().track(by, null); }, 0, null);
-        this.gc.cm.__add(function(): Void { this.gc.destroyed = true; }, 0, null);
-        this.gc.cm.__add(function(): Void { by.cancelVelocities(); }, 0, null);
-        this.gc.cm.__add(function(): Void { by.spr.get_anim().stopWithStateAnims(); }, 0, null);
-        this.gc.cm.__add(function() {
-        by.cd.setS("jumpLock", 0.15, false);
-    }, 0, null);
-        this.gc.cm.__add(function(): Void { by.lookAt(e); }, 0, null);
+        this.gc.cm.chain({
+            e.closeAllTexts();
+            this.get_viewport().track(by, null);
+            this.gc.destroyed = true;
+            by.cancelVelocities();
+            by.spr.get_anim().stopWithStateAnims();
+            by.cd.setS("jumpLock", 0.15, false);
+            by.lookAt(e);
+        });
     }
 
     public function onCustomEvent(id: String, e: en.inter.Examinable): Void {

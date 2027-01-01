@@ -2507,64 +2507,53 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             dist2 = Math.sqrt(distSq);
         }
-        if (dist2 < 8.0) {
-            gc.cm.__add(() -> this._level.fx.smokeBombOpaque((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, 15132390, null), 0, null);
-            gc.cm.__add(function(): Void {
+        gc.cm.chain({
+            if (dist2 < 8.0) {
+                this._level.fx.smokeBombOpaque((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, 15132390, null);
                 this.setPosCase(nextX, tpf.walkY, null, null);
-            }, 0, null);
-            gc.cm.__add(() -> this.nemesisTarget.lookAt(this), 0, null);
-            gc.cm.__add(() -> this._level.fx.berserkEndSmokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, 15457044), 0, null);
-            gc.cm.__add(function(): Void {
-            }, 500, null);
-        }
-        gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-        gc.cm.__add(() -> this.lookAt(this.nemesisTarget), 0, null);
-        gc.cm.__add(() -> this.say(Lang.t._("Ca va mal finir..."), null, null, null), 0, null);
-        gc.cm.__add(function(): Void {
-        }, 0, "");
-        gc.cm.__add(() -> this.closeSay(), 0, null);
-        gc.cm.__add(() -> {
-        var portal2: en.inter.Portal = new en.inter.Portal(this._level, this.cx, this.cy + 1, null, false);
-        portal2.init();
-        var portal3: Array<en.inter.Portal> = portal;
-        portal3[0] = portal2;
-        return;
-    }, 0, null);
-        gc.cm.__add(() -> portal[0].setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 + 14.0), 0, null);
-        gc.cm.__add(() -> this._level.fx.portalStart((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041, 16301458), 0, null);
-        gc.cm.__add(function(): Void { portal[0].lightVisible = true; }, 0, null);
-        gc.cm.__add(function(): Void { this.spr.get_anim().play("idleCast", null, null).stopOnLastFrame().onEnd(function(): Void {
-            var arg0Cd: tool.Cooldown = this.cd;
-            arg0Cd.setF("beatenLightning", 99999.0 * this.cd.baseFps, false);
-        }); }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 1100, null);
-        gc.cm.__add(() -> portal[0].show(), 0, null);
-        gc.cm.__add(function(): Void {
-        }, 800, null);
-        gc.cm.__add(function() {
-        this._level.fx.flashMask(16777215, 0.6, 0.4);
-    }, 0, null);
-        gc.cm.__add(function(): Void { this.set_sprAlpha(0.0); }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 600, null);
-        gc.cm.__add(function() {
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd.unset("beatenLightning");
-    }, 0, null);
-        gc.cm.__add(function(): Void { this.cameraTrackingDisabled = true; }, 0, null);
-        gc.cm.__add(() -> portal[0].close(), 0, null);
-        gc.cm.__add(() -> this._level.fx.portalEnd((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041), 0, null);
-        gc.cm.__add(function(): Void {
-        }, 800, null);
-        gc.cm.__add(() -> this._level.viewport.track(this.nemesisTarget, null), 0, null);
-        gc.cm.__add(function(): Void {
-        }, 500, null);
-        gc.cm.__add(function(): Void { this.nemesisTarget.spr.get_anim().play("what", null, null).stopOnLastFrame(); }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 1500, null);
-        gc.cm.__add(() -> this.kill(), 0, null);
-        gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
+                this.nemesisTarget.lookAt(this);
+                this._level.fx.berserkEndSmokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, 15457044);
+                500;
+            }
+            this._level.viewport.track(this, null);
+            this.lookAt(this.nemesisTarget);
+            this.say(Lang.t._("Ca va mal finir..."), null, null, null);
+            end;
+            this.closeSay();
+            @:step {
+                var portal2: en.inter.Portal = new en.inter.Portal(this._level, this.cx, this.cy + 1, null, false);
+                portal2.init();
+                var portal3: Array<en.inter.Portal> = portal;
+                portal3[0] = portal2;
+            };
+            portal[0].setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 + 14.0);
+            this._level.fx.portalStart((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041, 16301458);
+            portal[0].lightVisible = true;
+            this.spr.get_anim().play("idleCast", null, null).stopOnLastFrame().onEnd(function(): Void {
+                var arg0Cd: tool.Cooldown = this.cd;
+                arg0Cd.setF("beatenLightning", 99999.0 * this.cd.baseFps, false);
+            });
+            1100;
+            portal[0].show();
+            800;
+            this._level.fx.flashMask(16777215, 0.6, 0.4);
+            this.set_sprAlpha(0.0);
+            600;
+            @:step {
+                var arg0Cd: tool.Cooldown = this.cd;
+                arg0Cd.unset("beatenLightning");
+            };
+            this.cameraTrackingDisabled = true;
+            portal[0].close();
+            this._level.fx.portalEnd((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041);
+            800;
+            this._level.viewport.track(this.nemesisTarget, null);
+            500;
+            this.nemesisTarget.spr.get_anim().play("what", null, null).stopOnLastFrame();
+            1500;
+            this.kill();
+            gc.destroyed = true;
+        });
         super.notifyHeroOfDeath();
         return true;
     }

@@ -163,7 +163,7 @@ class SewerCreature extends en.inter.Npc {
                     end("walk");
                     this.h.spr.get_anim().play("interact", null, null).loop(null);
                     if (this.willShow) {
-                        gc.cm.__addParallel(() -> this._level.fx.attackAnnounce(this.h), 1800, null);
+                        1800 >> this._level.fx.attackAnnounce(this.h);
                     }
                     2000;
                     this.h.spr.get_anim().stopWithStateAnims();
@@ -253,7 +253,10 @@ class SewerCreature extends en.inter.Npc {
                     h.cancelVelocities();
                     this._level.viewport.track(this, null);
                     gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 - this.dir * 24 * 8, this.dir, (null : (Void -> Void)));
-                    gc.cm.__addParallel(function(){var text=Lang.t._("HEY TOI !"); this.say(text, 12589080, null, null);},1500,null);
+                    1500 >> @:step {
+                        var text=Lang.t._("HEY TOI !");
+                        this.say(text, 12589080, null, null);
+                    };
                     end("walk");
                     this._level.fx.attackAnnounce(h);
                     200;

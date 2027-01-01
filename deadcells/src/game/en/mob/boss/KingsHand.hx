@@ -1546,65 +1546,52 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gc.cm.create({
             Boot.ME.slowMo(1.5, 0.6, true, null);
             this.spr.get_anim().play("lethalHit", null, null).stopOnLastFrame();
+            @:step {
+                var gameHero: en.Hero = this._level.game.hero;
+                var fx2: Fx = this._level.fx;
+                var x: Float = (this.cx + this.xr) * 24.0 + this.dir * 3;
+                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                fx2.bloodHitFree(x, centerY, -this.dirTo(gameHero));
+            };
+            @:step {
+                var fx2: Fx = this._level.fx;
+                var headX: Float = this.get_headX();
+                var headY: Float = this.get_headY();
+                var gameHero: en.Hero = this._level.game.hero;
+                fx2.bloodHitFree(headX, headY, -this.dirTo(gameHero));
+            };
+            this._level.fx.flashMask(11865614, 0.35, 0.6);
+            1500 >> this._level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_stunmace_release3, 0.35, null, null);
+            2900;
+            this._level.viewport.bumpAng(-1.57, cast 2);
+            this._level.lAudio.playEvent(hxd.Res.sfx.enm.stomp_char2, null, null, null);
+            this._level.fx.khDeathLand((this.cx + this.xr) * 24.0 + this.dir * 12, (this.cy + this.yr) * 24.0);
+            this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_bigjump, 0.7, null, null);
+            100;
+            this._level.viewport.tweenZoom(1.4, 3000);
+            this._level.viewport.bumpAng(-1.57, cast 1);
+            this._level.fx.khDeathCharge((this.cx + this.xr) * 24.0 + this.dir * 12, (this.cy + this.yr) * 24.0, 3.0);
+            this._level.viewport.shakeS(0.2, 0.2, 7.0);
+            3000;
+            this._level.game.hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
+            this._level.game.delayer.addS(null, () -> this._level.game.hero.spr.get_anim().stopWithStateAnims(), 0.75);
+            this._level.game.hero.lockControlsS(1.0);
+            @:step {
+                var gameHero: Entity = this._level.game.hero;
+                var gameHero2: en.Hero = this._level.game.hero;
+                gameHero2.bump(this.dirTo(gameHero) * 0.7, 0.0, null);
+            };
+            this._level.viewport.tweenZoom(1.0, 60.0);
+            this._level.lAudio.playEvent(hxd.Res.sfx.cine.king_shield_off, null, null, null);
+            Boot.ME.slowMo(1.3, 0.6, true, null);
+            this._level.fx.flashMask(15053824, 0.4, 0.6);
+            this._level.fx.khDeathExplosion((this.cx + this.xr) * 24.0 + this.dir * 12, (this.cy + this.yr) * 24.0);
+            this._level.viewport.shakeS(1.0, 1.0, 2.0);
+            this._level.viewport.track(this._level.game.hero, null);
+            this.kill();
+            unlockHeadItems();
+            gc.destroyed = true;
         });
-        gc.cm.__add(function() {
-        var gameHero: en.Hero = this._level.game.hero;
-        var fx2: Fx = this._level.fx;
-        var x: Float = (this.cx + this.xr) * 24.0 + this.dir * 3;
-        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        fx2.bloodHitFree(x, centerY, -this.dirTo(gameHero));
-    }, 0, null);
-        gc.cm.__add(function() {
-        var fx2: Fx = this._level.fx;
-        var headX: Float = this.get_headX();
-        var headY: Float = this.get_headY();
-        var gameHero: en.Hero = this._level.game.hero;
-        fx2.bloodHitFree(headX, headY, -this.dirTo(gameHero));
-    }, 0, null);
-        gc.cm.__add(function() {
-        this._level.fx.flashMask(11865614, 0.35, 0.6);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-            gc.cm.__addParallel(function(): Void { this._level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_stunmace_release3, 0.35, null, null); }, 1500, null);
-        }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 2900, null);
-        gc.cm.__add(function(): Void { this._level.viewport.bumpAng(-1.57, cast 2); }, 0, null);
-        gc.cm.__add(function(): Void { this._level.lAudio.playEvent(hxd.Res.sfx.enm.stomp_char2, null, null, null); }, 0, null);
-        gc.cm.__add(function(): Void { this._level.fx.khDeathLand((this.cx + this.xr) * 24.0 + this.dir * 12, (this.cy + this.yr) * 24.0); }, 0, null);
-        gc.cm.__add(function(): Void { this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_bigjump, 0.7, null, null); }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 100, null);
-        gc.cm.__add(function() {
-        this._level.viewport.tweenZoom(1.4, 3000);
-    }, 0, null);
-        gc.cm.__add(function(): Void { this._level.viewport.bumpAng(-1.57, cast 1); }, 0, null);
-        gc.cm.__add(function(): Void { this._level.fx.khDeathCharge((this.cx + this.xr) * 24.0 + this.dir * 12, (this.cy + this.yr) * 24.0, 3.0); }, 0, null);
-        gc.cm.__add(function(): Void { this._level.viewport.shakeS(0.2, 0.2, 7.0); }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 3000, null);
-        gc.cm.__add(function(): Void { this._level.game.hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame(); }, 0, null);
-        gc.cm.__add(function(): Void { this._level.game.delayer.addS(null, () -> this._level.game.hero.spr.get_anim().stopWithStateAnims(), 0.75); }, 0, null);
-        gc.cm.__add(function(): Void { this._level.game.hero.lockControlsS(1.0); }, 0, null);
-        gc.cm.__add(function() {
-        var gameHero: Entity = this._level.game.hero;
-        var gameHero2: en.Hero = this._level.game.hero;
-        gameHero2.bump(this.dirTo(gameHero) * 0.7, 0.0, null);
-    }, 0, null);
-        gc.cm.__add(function() {
-        this._level.viewport.tweenZoom(1.0, 60.0);
-    }, 0, null);
-        gc.cm.__add(function(): Void { this._level.lAudio.playEvent(hxd.Res.sfx.cine.king_shield_off, null, null, null); }, 0, null);
-        gc.cm.__add(function(): Void { Boot.ME.slowMo(1.3, 0.6, true, null); }, 0, null);
-        gc.cm.__add(function() {
-        this._level.fx.flashMask(15053824, 0.4, 0.6);
-    }, 0, null);
-        gc.cm.__add(function(): Void { this._level.fx.khDeathExplosion((this.cx + this.xr) * 24.0 + this.dir * 12, (this.cy + this.yr) * 24.0); }, 0, null);
-        gc.cm.__add(function(): Void { this._level.viewport.shakeS(1.0, 1.0, 2.0); }, 0, null);
-        gc.cm.__add(function(): Void { this._level.viewport.track(this._level.game.hero, null); }, 0, null);
-        gc.cm.__add(function(): Void { this.kill(); }, 0, null);
-        gc.cm.__add(function(): Void { unlockHeadItems(); }, 0, null);
-        gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
         super.notifyHeroOfDeath();
         return true;
     }

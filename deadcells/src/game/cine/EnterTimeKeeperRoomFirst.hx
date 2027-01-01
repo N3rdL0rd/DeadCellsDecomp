@@ -66,125 +66,72 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
             this.boss.say(Lang.t._("Je n'ai plus le choix, je vais devoir faire quelques changements..."), null, null, null);
             3000;
             this.boss.closeSay();
+            @:step {
+                var reverse: AnimManager = this.boss.spr.get_anim().play("castIdle", null, null).reverse();
+                reverse.chain("cast");
+                reverse.loop(null);
+            };
+            pr.Game.ME.curLevel.fx.flashMask(16777215, 0.75, 0.5);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_clock_start, null, null, null);
+            Audio.ME.overrideMusic(hxd.Res.sfx.cine.rtc_assassin_clock_loop, null, null);
+            topClockDisp.speedMult = -200.0;
+            600;
+            @:step {
+                var portal2: en.inter.Portal = new en.inter.Portal(this.hero._level, this.hero.cx - 2, this.hero.cy, null, false);
+                portal2.init();
+                var portal3: Array<en.inter.Portal> = portal;
+                portal3[0] = portal2;
+            };
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_portal_open, null, null, null);
+            pr.Game.ME.curLevel.fx.portalStart((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041, 16301458);
+            portal[0].lightVisible = true;
+            1100;
+            portal[0].show();
+            800;
+            this.boss.spr.get_anim().play("castIdle", null, null).onEnd(() -> this.cm.signal("anim"));
+            end("anim");
+            @:step {
+                var arg0Cd: Cooldown = this.cd;
+                arg0Cd.setF("bossRunning", this.cd.baseFps, true, null);
+            };
+            this.boss.spr.get_anim().play("run", null, null);
+            1000;
+            this.boss.spr.get_anim().play("spartanKick", null, null);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_kick, null, null, null);
+            200;
+            @:step {
+                var play: AnimManager = this.hero.spr.get_anim().play("lethalHit", null, null);
+                play.chain("lethalFall");
+                play.loop(null);
+            };
+            this.hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
+            @:step {
+                var targetCellX: Float = (portal[0].cx + portal[0].xr) * 24.0 / 24.0;
+                var heroCx: Int = this.hero.cx;
+                var heroXr: Float = this.hero.xr;
+                var timeToFly2: Float = Math.abs((targetCellX - (heroCx + heroXr - 0.5)) / 18.0);
+                timeToFly = timeToFly2;
+            };
+            @:step {
+                var cd2: Cooldown = this.cd;
+                cd2.setF("takePortal", timeToFly * this.cd.baseFps, true, null);
+            };
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_teleport, null, null, null);
+            100;
+            this.hero.hasGravity = false;
+            @:step {
+                var arg0Cd: Cooldown = this.cd;
+                arg0Cd.setF("fadeOut", 0.5 * this.cd.baseFps, true, null);
+            };
+            1200;
+            portal[0].close();
+            pr.Game.ME.curLevel.fx.portalEnd((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041);
+            800;
+            this.boss.say(Lang.t._("Non mais ho !"), null, null, null);
+            2000;
+            this.boss.closeSay();
+            this.destroyed = true;
         });
-        this.cm.__add(function() {
-        var reverse: AnimManager = this.boss.spr.get_anim().play("castIdle", null, null).reverse();
-        reverse.chain("cast");
-        reverse.loop(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.flashMask(16777215, 0.75, 0.5);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_clock_start, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        Audio.ME.overrideMusic(hxd.Res.sfx.cine.rtc_assassin_clock_loop, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        topClockDisp.speedMult = -200.0;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 600, null);
-        this.cm.__add(() -> {
-        var portal2: en.inter.Portal = new en.inter.Portal(this.hero._level, this.hero.cx - 2, this.hero.cy, null, false);
-        portal2.init();
-        var portal3: Array<en.inter.Portal> = portal;
-        portal3[0] = portal2;
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_portal_open, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.portalStart((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041, 16301458);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        portal[0].lightVisible = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1100, null);
-        this.cm.__add(function(): Void {
-        portal[0].show();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 800, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("castIdle", null, null).onEnd(() -> this.cm.signal("anim"));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function() {
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd.setF("bossRunning", this.cd.baseFps, true, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("run", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("spartanKick", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_kick, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function() {
-        var play: AnimManager = this.hero.spr.get_anim().play("lethalHit", null, null);
-        play.chain("lethalFall");
-        play.loop(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
-    }, 0, null);
-        this.cm.__add(() -> {
-        var targetCellX: Float = (portal[0].cx + portal[0].xr) * 24.0 / 24.0;
-        var heroCx: Int = this.hero.cx;
-        var heroXr: Float = this.hero.xr;
-        var timeToFly2: Float = Math.abs((targetCellX - (heroCx + heroXr - 0.5)) / 18.0);
-        timeToFly = timeToFly2;
-        return;
-    }, 0, null);
-        this.cm.__add(() -> {
-        var cd2: Cooldown = this.cd;
-        cd2.setF("takePortal", timeToFly * this.cd.baseFps, true, null);
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_teleport, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        this.hero.hasGravity = false;
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd.setF("fadeOut", 0.5 * this.cd.baseFps, true, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1200, null);
-        this.cm.__add(function(): Void {
-        portal[0].close();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.portalEnd((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 800, null);
-        this.cm.__add(function(): Void {
-        this.boss.say(Lang.t._("Non mais ho !"), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 2000, null);
-        this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
         this.onDisposeCb = function(): Void {
         this.checkForSpeedrun(function() {
         game.user.endMainGame();

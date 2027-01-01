@@ -257,14 +257,14 @@ class CemeteryGraveCave extends en.Interactive {
                 gc.destroyed = true;
                 by.cancelVelocities();
                 by.spr.get_anim().stopWithStateAnims();
+                @:step {
+                    var cdInst: tool.Cooldown.ToolCdInst;
+                    var cdInst: tool.Cooldown.ToolCdInst;
+                    var byCd: tool.Cooldown = by.cd;
+                    byCd.setF("jumpLock", 0.15 * by.cd.baseFps, false);
+                };
+                by.lookAt(this);
             });
-            gc.cm.__add(function() {
-                var cdInst: tool.Cooldown.ToolCdInst;
-                var cdInst: tool.Cooldown.ToolCdInst;
-                var byCd: tool.Cooldown = by.cd;
-                byCd.setF("jumpLock", 0.15 * by.cd.baseFps, false);
-            }, 0, null);
-            gc.cm.__add(() -> by.lookAt(this), 0, null);
         }
     }
 

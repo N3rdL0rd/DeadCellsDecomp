@@ -17,55 +17,30 @@ class GotoClockTower extends GameCinematic {
             300 >> pr.Game.ME.curLevel.fx.attackAnnounce(hero);
             600 >> hero.spr.get_anim().play("what", null, null);
             1000;
+            @:step {
+                var portal_: en.inter.Portal = new en.inter.Portal(hero._level, hero.cx, hero.cy, null, false);
+                portal_.init();
+                portal[0] = portal_;
+            };
+            portal[0].setPosPixel((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 + 10.0);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_portal_open, null, null, null);
+            pr.Game.ME.curLevel.fx.portalStart((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041, 16301458);
+            portal[0].lightVisible = true;
+            1100;
+            hero.spr.get_anim().play("travolta", null, null);
+            portal[0].show();
+            800;
+            @:step {
+                var arg0Cd: Cooldown = this.cd;
+                arg0Cd.setF("fadeOut", 0.5 * this.cd.baseFps, true, null);
+            };
+            hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
+            800;
+            portal[0].close();
+            pr.Game.ME.curLevel.fx.portalEnd((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041);
+            2000;
+            this.destroyed = true;
         });
-        this.cm.__add(function(): Void {
-        var portal_: en.inter.Portal = new en.inter.Portal(hero._level, hero.cx, hero.cy, null, false);
-        portal_.init();
-        portal[0] = portal_;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        portal[0].setPosPixel((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 + 10.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_portal_open, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.portalStart((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041, 16301458);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        portal[0].lightVisible = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1100, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("travolta", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        portal[0].show();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 800, null);
-        this.cm.__add(function() {
-        var cdInst: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd.setF("fadeOut", 0.5 * this.cd.baseFps, true, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 800, null);
-        this.cm.__add(function(): Void {
-        portal[0].close();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.portalEnd((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 2000, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public override function onDispose(): Void {

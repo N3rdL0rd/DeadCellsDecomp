@@ -122,192 +122,105 @@ class StartAmazonTacticBossFight extends GameCinematic {
             HUD.ME.hide(null);
             500;
             servante._level.viewport.tweenZoom(1.0, 300.0);
-        });
-        if (bossDoors.length > 0 && servante.life > 0 && !servante.destroyed) {
-            for (e in bossDoors) {
-                if (e.getRoom() == servante.getRoom()) {
-                    this.cm.__add(function(): Void {
-        e.closeAndLock(function() {
-        if (e.isMain) {
-            hero.lookAt(e);
+            if (bossDoors.length > 0 && servante.life > 0 && !servante.destroyed) {
+                for (e in bossDoors) {
+                    if (e.getRoom() == servante.getRoom()) {
+                        e.closeAndLock(function() {
+                            if (e.isMain) {
+                                hero.lookAt(e);
+                                pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+                            }
+                        });
+                    }
+                }
+                750;
+                servante.teleJump.setTeleJumpData(jumpData);
+                servante.teleJump.forceSetPoint(hero.getRoom().x + spotTacEnd.cx, hero.getRoom().y + spotTacEnd.cy);
+                servante.teleJump.dynOnExecute(0.0);
+                @:step {
+                    var servanteCd: tool.Cooldown = servante.cd;
+                    var frames: Float = 99999.0 * servante.cd.baseFps;
+                    if (!servanteCd.has("forceTelejump")) {
+                        servanteCd.setF("forceTelejump", frames, false);
+                    }
+                };
+            } else {
+                if (Std.downcast(hero._level.lDisp, Lighthouse) != null) {
+                    Std.downcast(hero._level.lDisp, Lighthouse).manager.openedDoors = true;
+                }
+                hero._level.viewport.tweenZoom(1.0, 500.0);
+                this.destroyed = true;
+            }
+            pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
+            pr.Game.ME.curLevel.viewport.track(servante, false);
+            hero.lookAt(servante);
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-        }
-    });
-        }, 0, null);
+            750;
+            if (this.servanteSurvival != null) {
+                this.servanteSurvival.spr.get_anim().play("atkA", null, null);
+            }
+            pr.Game.ME.curLevel.viewport.track(servante, false);
+            500;
+            if (this.servanteSurvival != null) {
+                @:step {
+                    var arg0ServanteSurvival: en.mob.AmazonSurvival = this.servanteSurvival;
+                    var arg0ServanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
+                    pr.Game.ME.curLevel.lAudio.playEventAt(this.spellSound, (arg0ServanteSurvival.cx + arg0ServanteSurvival.xr) * 24.0, (arg0ServanteSurvival2.cy + arg0ServanteSurvival2.yr) * 24.0 - arg0ServanteSurvival2.hei * 0.5, null, null, null);
+                };
+                @:step {
+                    var arg0ServanteSurvival: en.mob.AmazonSurvival = this.servanteSurvival;
+                    var arg0ServanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
+                    pr.Game.ME.curLevel.fx.radiusExplosion((arg0ServanteSurvival.cx + arg0ServanteSurvival.xr) * 24.0 + 60.0 * this.servanteSurvival.dir, (arg0ServanteSurvival2.cy + arg0ServanteSurvival2.yr) * 24.0, 3.5, 16776960, 0.7);
+                };
+                @:step {
+                    var arg0ServanteSurvival: en.mob.AmazonSurvival = this.servanteSurvival;
+                    var arg0ServanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
+                    pr.Game.ME.curLevel.fx.dispLine((arg0ServanteSurvival.cx + arg0ServanteSurvival.xr) * 24.0, (arg0ServanteSurvival2.cy + arg0ServanteSurvival2.yr) * 24.0 - arg0ServanteSurvival2.hei * 0.5, (this.servanteSurvival.dir == 1 ? 0.85 : 2.29), 96.0);
+                };
+                pr.Game.ME.curLevel.viewport.shakeS(1.0, 1.0, 0.5);
+            }
+            500;
+            hero.lookAt(servante);
+            pr.Game.ME.curLevel.viewport.track(hero, false);
+            HUD.ME.show(null);
+            servante.setNemesisTarget(hero);
+            servante.inSecondBossFight = true;
+            servante.lockAiS(0.3);
+            if (servante != null) {
+                servante.removeAllAffects(27);
+                servante.removeAllAffects(25);
+                servante.removeAllAffects(5);
+                servante.cd.unset("forceTelejump");
+                servante.cd.unset("tickAmazonSwitchdeactivated");
+                servante.setDotsResistance(false);
+                @:step {
+                    var cdRecv: tool.Cooldown = servante.cd;
+                    var cdFps: tool.Cooldown = servante.cd;
+                    cdRecv.setF("tickAmazonSwitch", (this.manager.get_currentTimeInBossRoom() + 0.3) * cdFps.baseFps, false);
+                };
+                servante.tpAwayFromHeroBool = false;
+                servante.cd.unset("deactivated");
+                servante.hasFight = true;
+                servante.tpInsideBossRoom(0.1);
+            }
+            HUD.ME.initBossBar(servante, [this.servanteSurvival]);
+            HUD.ME.showBossBar();
+            if (this.servanteSurvival != null) {
+                this.servanteSurvival.removeAllAffects(27);
+                this.servanteSurvival.removeAllAffects(25);
+                this.servanteSurvival.removeAllAffects(5);
+                this.servanteSurvival.inSecondBossFight = true;
+                this.servanteSurvival.setNemesisTarget(hero);
+                this.servanteSurvival.lockAiS(0.3);
+                if (servante != null && servante.life > 0 && !servante.destroyed) {
+                    this.servanteSurvival.cd.setF("deactivated", 99999.0 * this.servanteSurvival.cd.baseFps, false);
+                    this.servanteSurvival.cd.unset("tickAmazonSwitch");
+                    this.servanteSurvival.tpAwayFromHero(0.3, true, false);
                 }
             }
-            this.cm.__add(function(): Void {
-        }, 750, null);
-            this.cm.__add(function(): Void { servante.teleJump.setTeleJumpData(jumpData); }, 0, null);
-            this.cm.__add(function(): Void {
-        servante.teleJump.forceSetPoint(hero.getRoom().x + spotTacEnd.cx, hero.getRoom().y + spotTacEnd.cy);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        servante.teleJump.dynOnExecute(0.0);
-    }, 0, null);
-            this.cm.__add(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var servanteCd: tool.Cooldown = servante.cd;
-        var frames: Float = 99999.0 * servante.cd.baseFps;
-        if (!servanteCd.has("forceTelejump")) {
-            servanteCd.setF("forceTelejump", frames, false);
-        }
-    }, 0, null);
-        } else {
-            if (Std.downcast(hero._level.lDisp, Lighthouse) != null) {
-                this.cm.__add(function() {
-        Std.downcast(hero._level.lDisp, Lighthouse).manager.openedDoors = true;
-    }, 0, null);
-            }
-            this.cm.__add(function() {
-        hero._level.viewport.tweenZoom(1.0, 500.0);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(servante, false);
-    }, 0, null);
-        this.cm.__add(function(): Void { hero.lookAt(servante); }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 750, null);
-        if (this.servanteSurvival != null) {
-            this.cm.__add(function(): Void {
-        this.servanteSurvival.spr.get_anim().play("atkA", null, null);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(servante, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        if (this.servanteSurvival != null) {
-            this.cm.__add(function() {
-        var arg0ServanteSurvival: en.mob.AmazonSurvival = this.servanteSurvival;
-        var arg0ServanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
-        pr.Game.ME.curLevel.lAudio.playEventAt(this.spellSound, (arg0ServanteSurvival.cx + arg0ServanteSurvival.xr) * 24.0, (arg0ServanteSurvival2.cy + arg0ServanteSurvival2.yr) * 24.0 - arg0ServanteSurvival2.hei * 0.5, null, null, null);
-    }, 0, null);
-            this.cm.__add(function() {
-        var arg0ServanteSurvival: en.mob.AmazonSurvival = this.servanteSurvival;
-        var arg0ServanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
-        pr.Game.ME.curLevel.fx.radiusExplosion((arg0ServanteSurvival.cx + arg0ServanteSurvival.xr) * 24.0 + 60.0 * this.servanteSurvival.dir, (arg0ServanteSurvival2.cy + arg0ServanteSurvival2.yr) * 24.0, 3.5, 16776960, 0.7);
-    }, 0, null);
-            this.cm.__add(function() {
-        var arg0ServanteSurvival: en.mob.AmazonSurvival = this.servanteSurvival;
-        var arg0ServanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
-        pr.Game.ME.curLevel.fx.dispLine((arg0ServanteSurvival.cx + arg0ServanteSurvival.xr) * 24.0, (arg0ServanteSurvival2.cy + arg0ServanteSurvival2.yr) * 24.0 - arg0ServanteSurvival2.hei * 0.5, (this.servanteSurvival.dir == 1 ? 0.85 : 2.29), 96.0);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(1.0, 1.0, 0.5);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void { hero.lookAt(servante); }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-        this.cm.__add(function(): Void { servante.setNemesisTarget(hero); }, 0, null);
-        this.cm.__add(function(): Void {
-        servante.inSecondBossFight = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        servante.lockAiS(0.3);
-    }, 0, null);
-        if (servante != null) {
-            this.cm.__add(function(): Void {
-        servante.removeAllAffects(27);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        servante.removeAllAffects(25);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        servante.removeAllAffects(5);
-    }, 0, null);
-            this.cm.__add(function() {
-        servante.cd.unset("forceTelejump");
-    }, 0, null);
-            this.cm.__add(function() {
-        servante.cd.unset("tickAmazonSwitchdeactivated");
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        servante.setDotsResistance(false);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var cdRecv: tool.Cooldown = servante.cd;
-        var cdFps: tool.Cooldown = servante.cd;
-        cdRecv.setF("tickAmazonSwitch", (this.manager.get_currentTimeInBossRoom() + 0.3) * cdFps.baseFps, false);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        servante.tpAwayFromHeroBool = false;
-    }, 0, null);
-            this.cm.__add(function() {
-        servante.cd.unset("deactivated");
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        servante.hasFight = true;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        servante.tpInsideBossRoom(0.1);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        HUD.ME.initBossBar(servante, [this.servanteSurvival]);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.showBossBar();
-    }, 0, null);
-        if (this.servanteSurvival != null) {
-            this.cm.__add(function(): Void {
-        this.servanteSurvival.removeAllAffects(27);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servanteSurvival.removeAllAffects(25);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servanteSurvival.removeAllAffects(5);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servanteSurvival.inSecondBossFight = true;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servanteSurvival.setNemesisTarget(hero);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servanteSurvival.lockAiS(0.3);
-    }, 0, null);
-            if (servante != null && servante.life > 0 && !servante.destroyed) {
-                this.cm.__add(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        this.servanteSurvival.cd.setF("deactivated", 99999.0 * this.servanteSurvival.cd.baseFps, false);
-    }, 0, null);
-                this.cm.__add(function() {
-        this.servanteSurvival.cd.unset("tickAmazonSwitch");
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.servanteSurvival.tpAwayFromHero(0.3, true, false);
-    }, 0, null);
-            }
-        }
-        this.cm.__add(function(): Void {
-        this.manager.resetBossFightData();
-    }, 0, null);
-        this.cm.__add(function() {
-        hero._level.viewport.tweenZoom(1.0, 500.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+            this.manager.resetBossFightData();
+            hero._level.viewport.tweenZoom(1.0, 500.0);
+            this.destroyed = true;
+        });
     }
 }

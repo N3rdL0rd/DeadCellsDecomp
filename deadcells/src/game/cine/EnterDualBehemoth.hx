@@ -54,184 +54,127 @@ class EnterDualBehemoth extends GameCinematic {
                 500;
             });
             if (skipCine) {
-                for (e in forceFields) {
-                    this.cm.__add(function(): Void {
-        e.close(null);
-    }, 0, null);
-                }
-                this.cm.__add(() -> {
-        var roomAt: Room;
-        var levelMap: LevelMap;
-        var boss2: en.mob.boss.Behemoth = this.boss;
-        if (boss2._level == null) {
-            roomAt = null;
-        } else {
-            levelMap = boss2.getLevelMap();
-            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
-        }
-        var value: Float = this.boss.battleZone.width / 2.0;
-        var x: Int = roomAt.x + this.boss.battleZone.cx + Std.int(value);
-        hero.setPosCase(x, hero.cy, null, null);
-        return;
-    }, 0, null);
-                this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.Behemoth = this.boss;
-        var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
-        arg0SecondBoss.setPosCase(arg0Boss.getRoom().x + this.boss.battleZone.cx + 1, this.secondBoss.cy, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.secondBoss.visible = true;
-    }, 0, null);
+                this.cm.chain({
+                    for (e in forceFields) {
+                        e.close(null);
+                    }
+                    @:step {
+                        var roomAt: Room;
+                        var levelMap: LevelMap;
+                        var boss2: en.mob.boss.Behemoth = this.boss;
+                        if (boss2._level == null) {
+                            roomAt = null;
+                        } else {
+                            levelMap = boss2.getLevelMap();
+                            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
+                        }
+                        var value: Float = this.boss.battleZone.width / 2.0;
+                        var x: Int = roomAt.x + this.boss.battleZone.cx + Std.int(value);
+                        hero.setPosCase(x, hero.cy, null, null);
+                    };
+                    @:step {
+                        var arg0Boss: en.mob.boss.Behemoth = this.boss;
+                        var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
+                        arg0SecondBoss.setPosCase(arg0Boss.getRoom().x + this.boss.battleZone.cx + 1, this.secondBoss.cy, null, null);
+                    };
+                    this.secondBoss.visible = true;
+                });
             } else {
-                this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.customSlowSpeed = -1.0;
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2.setF("slow", 8.0 * curLevelViewport.cd.baseFps, true, null);
-        }, 0, null);
-                this.cm.__add(() -> {
-        var roomAt: Room;
-        var levelMap: LevelMap;
-        var boss2: en.mob.boss.Behemoth = this.boss;
-        if (boss2._level == null) {
-            roomAt = null;
-        } else {
-            levelMap = boss2.getLevelMap();
-            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
-        }
-        this.heroWalkUntil(hero, (roomAt.x + this.boss.battleZone.cx + this.boss.battleZone.width / 3.0) * 24.0, 1, (null : (Void -> Void)));
-        return;
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "walk");
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.boss, false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1500, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.tweenZoom(0.8, 300.0);
-        }, 0, null);
-                this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.Behemoth = this.boss;
-        var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
-        arg0SecondBoss.setPosCase(arg0Boss.getRoom().x + this.boss.battleZone.cx + 1, this.secondBoss.cy - 9, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.secondBoss.dy = -3.0;
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.secondBoss.visible = true;
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.secondBoss.setAffectS(63, 10.0);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.secondBoss.lookAt(hero);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.secondBoss.onLandCb = () -> this.cm.signal("bossLand");
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "bossLand");
-                this.cm.__add(function(): Void {
-        this.secondBoss.onLandCb = null;
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.secondBoss.spr.get_anim().play("behemothLand", null, null).loop(null);
-    }, 0, null);
-                this.cm.__add(function() {
-        var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
-        var arg0SecondBoss2: en.mob.boss.Behemoth = this.secondBoss;
-        pr.Game.ME.curLevel.fx.landHeavy((arg0SecondBoss.cx + arg0SecondBoss.xr) * 24.0, (arg0SecondBoss2.cy + arg0SecondBoss2.yr) * 24.0, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        hero.bump(0.5, -0.2, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        hero.lookAt(this.secondBoss);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        this.secondBoss.spr.get_anim().play("behemothRise", null, null).chain("behemothWalkIdleB");
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1000, null);
-                this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("travolta", null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1000, null);
-                this.cm.__add(function(): Void {
-        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.Behemoth = this.boss;
-        if (arg0Boss.life > 0 && !arg0Boss.destroyed) {
-            arg0Boss.onScream();
-        }
-    }, 0, null);
-                this.cm.__add(function() {
-        var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
-        if (arg0SecondBoss.life > 0 && !arg0SecondBoss.destroyed) {
-            arg0SecondBoss.onScream();
-        }
-    }, 0, null);
-                if (game.isScoring()) {
-                    this.cm.__add(function(): Void {
-        }, 500, null);
-                    this.cm.__add(function(): Void {
-        this.triggerEliteScoring();
-    }, 0, null);
-                }
-                this.cm.__add(function(): Void {
-        }, 2000, null);
+                this.cm.chain({
+                    @:step {
+                        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                        curLevelViewport.customSlowSpeed = -1.0;
+                        var cd2: Cooldown = curLevelViewport.cd;
+                        cd2.setF("slow", 8.0 * curLevelViewport.cd.baseFps, true, null);
+                    };
+                    @:step {
+                        var roomAt: Room;
+                        var levelMap: LevelMap;
+                        var boss2: en.mob.boss.Behemoth = this.boss;
+                        if (boss2._level == null) {
+                            roomAt = null;
+                        } else {
+                            levelMap = boss2.getLevelMap();
+                            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
+                        }
+                        this.heroWalkUntil(hero, (roomAt.x + this.boss.battleZone.cx + this.boss.battleZone.width / 3.0) * 24.0, 1, (null : (Void -> Void)));
+                    };
+                    end("walk");
+                    500;
+                    pr.Game.ME.curLevel.viewport.track(this.boss, false);
+                    1500;
+                    pr.Game.ME.curLevel.viewport.track(hero, false);
+                    pr.Game.ME.curLevel.viewport.tweenZoom(0.8, 300.0);
+                    @:step {
+                        var arg0Boss: en.mob.boss.Behemoth = this.boss;
+                        var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
+                        arg0SecondBoss.setPosCase(arg0Boss.getRoom().x + this.boss.battleZone.cx + 1, this.secondBoss.cy - 9, null, null);
+                    };
+                    this.secondBoss.dy = -3.0;
+                    this.secondBoss.visible = true;
+                    this.secondBoss.setAffectS(63, 10.0);
+                    this.secondBoss.lookAt(hero);
+                    @:step {
+                        this.secondBoss.onLandCb = () -> this.cm.signal("bossLand");
+                    };
+                    end("bossLand");
+                    this.secondBoss.onLandCb = null;
+                    this.secondBoss.spr.get_anim().play("behemothLand", null, null).loop(null);
+                    @:step {
+                        var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
+                        var arg0SecondBoss2: en.mob.boss.Behemoth = this.secondBoss;
+                        pr.Game.ME.curLevel.fx.landHeavy((arg0SecondBoss.cx + arg0SecondBoss.xr) * 24.0, (arg0SecondBoss2.cy + arg0SecondBoss2.yr) * 24.0, null, null);
+                    };
+                    hero.bump(0.5, -0.2, null);
+                    hero.lookAt(this.secondBoss);
+                    pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+                    500;
+                    pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
+                    this.secondBoss.spr.get_anim().play("behemothRise", null, null).chain("behemothWalkIdleB");
+                    1000;
+                    hero.spr.get_anim().play("travolta", null, null);
+                    1000;
+                    this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
+                    500;
+                    @:step {
+                        var arg0Boss: en.mob.boss.Behemoth = this.boss;
+                        if (arg0Boss.life > 0 && !arg0Boss.destroyed) {
+                            arg0Boss.onScream();
+                        }
+                    };
+                    @:step {
+                        var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
+                        if (arg0SecondBoss.life > 0 && !arg0SecondBoss.destroyed) {
+                            arg0SecondBoss.onScream();
+                        }
+                    };
+                    if (game.isScoring()) {
+                        500;
+                        this.triggerEliteScoring();
+                    }
+                    2000;
+                });
                 var i: Int = 0;
                 while (i < forceFields.length) {
                     var e: en.inter.ForceField = forceFields[i];
                     i++;
-                    this.cm.__add(function(): Void {
-        e.close(null);
-    }, 0, null);
+                    this.cm.chain({
+                        e.close(null);
+                    });
                 }
-                this.cm.__add(function(): Void {
-        }, 500, null);
+                this.cm.chain({
+                    500;
+                });
             }
-            this.cm.__add(function(): Void {
-        hero.lookAt(this.boss);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.boss.setNemesisTarget(hero);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.boss.unlockAi();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.boss.setReady();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+            this.cm.chain({
+                hero.lookAt(this.boss);
+                game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
+                HUD.ME.show(null);
+                this.boss.setNemesisTarget(hero);
+                this.boss.unlockAi();
+                this.boss.setReady();
+                this.destroyed = true;
+            });
         }
     }
 

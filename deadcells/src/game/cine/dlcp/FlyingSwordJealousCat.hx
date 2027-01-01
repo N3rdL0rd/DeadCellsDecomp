@@ -38,73 +38,49 @@ class FlyingSwordJealousCat extends GameCinematic {
             200;
             sword.depop();
             pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
-        });
-        this.cm.__add(function() {
-        var absDiff: Float;
-        var arg0HeroCellX: Float;
-        var left: Int;
-        var pf: Platform;
-        var arg0Hero: en.Hero = this.hero;
-        var value3: Float = -this.hero.dir * 0.15;
-        if (arg0Hero.life > 0 && !arg0Hero.destroyed) {
-            var n: Int = (value3 > 0.0 ? 1 : -1);
-            var value4: Float = 0.5 + (arg0Hero.dx + arg0Hero.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
-            if (arg0Hero.get_pf() == null) {
-                absDiff = 0.0;
-            } else {
-                arg0HeroCellX = arg0Hero.cx + arg0Hero.xr;
-                if (n == -1) {
-                    left = arg0Hero.get_pf().left;
-                } else {
-                    pf = arg0Hero.get_pf();
-                    left = pf.left + pf.wid - 1 + 1;
+            @:step {
+                var absDiff: Float;
+                var arg0HeroCellX: Float;
+                var left: Int;
+                var pf: Platform;
+                var arg0Hero: en.Hero = this.hero;
+                var value3: Float = -this.hero.dir * 0.15;
+                if (arg0Hero.life > 0 && !arg0Hero.destroyed) {
+                    var n: Int = (value3 > 0.0 ? 1 : -1);
+                    var value4: Float = 0.5 + (arg0Hero.dx + arg0Hero.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
+                    if (arg0Hero.get_pf() == null) {
+                        absDiff = 0.0;
+                    } else {
+                        arg0HeroCellX = arg0Hero.cx + arg0Hero.xr;
+                        if (n == -1) {
+                            left = arg0Hero.get_pf().left;
+                        } else {
+                            pf = arg0Hero.get_pf();
+                            left = pf.left + pf.wid - 1 + 1;
+                        }
+                        var diff: Float = arg0HeroCellX - left;
+                        absDiff = (diff < 0.0 ? -diff : diff);
+                    }
+                    if (value4 < absDiff) {
+                        (arg0Hero : Entity).bump(value3, -0.1, true);
+                    }
                 }
-                var diff: Float = arg0HeroCellX - left;
-                absDiff = (diff < 0.0 ? -diff : diff);
-            }
-            if (value4 < absDiff) {
-                (arg0Hero : Entity).bump(value3, -0.1, true);
-            }
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1500, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(this.hero, (cat.cx + cat.xr) * 24.0 - this.hero.dir * 0.8 * 24.0, this.hero.dir, (null : (Void -> Void)));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "walk");
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("Petting", null, null).loop(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        cat.spr.get_anim().play("Petting", null, null).loop(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_cat_pet, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 3000, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        cat.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        Achievements.setAchievement(EAchievement.FEAT_FLYINGSWORD_JEALOUSY);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+            };
+            1500;
+            this.hero.spr.get_anim().stopWithStateAnims();
+            this.heroWalkUntil(this.hero, (cat.cx + cat.xr) * 24.0 - this.hero.dir * 0.8 * 24.0, this.hero.dir, (null : (Void -> Void)));
+            end("walk");
+            300;
+            this.hero.spr.get_anim().play("Petting", null, null).loop(null);
+            cat.spr.get_anim().play("Petting", null, null).loop(null);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_cat_pet, null, null, null);
+            3000;
+            this.hero.spr.get_anim().stopWithStateAnims();
+            cat.spr.get_anim().stopWithStateAnims();
+            this.closeAllSays();
+            Achievements.setAchievement(EAchievement.FEAT_FLYINGSWORD_JEALOUSY);
+            this.destroyed = true;
+        });
     }
 
     public function catTp(): Void {

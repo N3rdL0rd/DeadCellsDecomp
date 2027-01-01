@@ -55,231 +55,117 @@ class EnterThroneRoom extends GameCinematic {
             900;
             this.boss.spr.get_anim().stopWithStateAnims();
             600;
-        });
-        if (this.throne != null) {
-            if (this.throne.kingIsDead()) {
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("idleCastBombLoad", null, null).play("castBombLoad", 99999, true);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 400, null);
-                this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("castBomb", null, null).stopOnLastFrame();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 200, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.explo_stereo, null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_hit_floor, 0.6, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.flashMask(16762368, 0.25, 1.5);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.2, 0.5, 3.0);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1000, null);
-            } else {
-                this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("shieldKing", null, null).onEnd(() -> this.cm.signal("anim"));
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void {
-        var arg0Boss: en.mob.boss.KingsHand = (this).boss;
-        var arg0Boss2: en.mob.boss.KingsHand = (this).boss;
-        var arg0Throne: en.inter.Throne = (this).throne;
-        var arg0Throne2: en.inter.Throne = (this).throne;
-        pr.Game.ME.curLevel.fx.throneShieldStartCharge(0.3, (arg0Boss.cx + arg0Boss.xr) * 24.0 + 72 * (this).boss.dir, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5 - 48.0, (arg0Throne.cx + arg0Throne.xr) * 24.0, (arg0Throne2.cy + arg0Throne2.yr) * 24.0 - arg0Throne2.hei * 0.5 - 15.0);
-        }, 200, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_hit_floor, 0.6, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_shieldTheKing, null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.flashMask(16762368, 0.4, 0.5);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void {
-        pr.Game.ME.curLevel.fx.flashMask(16762368, 0.25, 1.5);
-        }, 400, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.2, 0.5, 3.0);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 300, null);
-                this.cm.__add(function() {
-        var arg0Throne: en.inter.Throne = this.throne;
-        var arg0Throne2: en.inter.Throne = this.throne;
-        pr.Game.ME.curLevel.fx.throneShieldStart((arg0Throne.cx + arg0Throne.xr) * 24.0, (arg0Throne2.cy + arg0Throne2.yr) * 24.0 - arg0Throne2.hei * 0.5 - 15.0, 50.0, 70.0);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.throne.setAffectS(28, 99999.0);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1100, null);
+            if (this.throne != null) {
+                if (this.throne.kingIsDead()) {
+                    500;
+                    this.boss.spr.get_anim().play("idleCastBombLoad", null, null).play("castBombLoad", 99999, true);
+                    400;
+                    this.boss.spr.get_anim().play("castBomb", null, null).stopOnLastFrame();
+                    200;
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.explo_stereo, null, null, null);
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_hit_floor, 0.6, null, null);
+                    pr.Game.ME.curLevel.fx.flashMask(16762368, 0.25, 1.5);
+                    pr.Game.ME.curLevel.viewport.shakeS(0.2, 0.5, 3.0);
+                    1000;
+                } else {
+                    this.boss.spr.get_anim().play("shieldKing", null, null).onEnd(() -> this.cm.signal("anim"));
+                    200 >> @:step {
+                        var arg0Boss: en.mob.boss.KingsHand = (this).boss;
+                        var arg0Boss2: en.mob.boss.KingsHand = (this).boss;
+                        var arg0Throne: en.inter.Throne = (this).throne;
+                        var arg0Throne2: en.inter.Throne = (this).throne;
+                        pr.Game.ME.curLevel.fx.throneShieldStartCharge(0.3, (arg0Boss.cx + arg0Boss.xr) * 24.0 + 72 * (this).boss.dir, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5 - 48.0, (arg0Throne.cx + arg0Throne.xr) * 24.0, (arg0Throne2.cy + arg0Throne2.yr) * 24.0 - arg0Throne2.hei * 0.5 - 15.0);
+                    };
+                    500;
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_hit_floor, 0.6, null, null);
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_shieldTheKing, null, null, null);
+                    pr.Game.ME.curLevel.fx.flashMask(16762368, 0.4, 0.5);
+                    400 >> pr.Game.ME.curLevel.fx.flashMask(16762368, 0.25, 1.5);
+                    pr.Game.ME.curLevel.viewport.shakeS(0.2, 0.5, 3.0);
+                    300;
+                    @:step {
+                        var arg0Throne: en.inter.Throne = this.throne;
+                        var arg0Throne2: en.inter.Throne = this.throne;
+                        pr.Game.ME.curLevel.fx.throneShieldStart((arg0Throne.cx + arg0Throne.xr) * 24.0, (arg0Throne2.cy + arg0Throne2.yr) * 24.0 - arg0Throne2.hei * 0.5 - 15.0, 50.0, 70.0);
+                    };
+                    this.throne.setAffectS(28, 99999.0);
+                    1100;
+                }
             }
-        }
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("volte", null, null).stopOnLastFrame().onEnd(() -> this.cm.signal("anim"));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("volteCrouch", null, null).stopOnLastFrame().onEnd(() -> this.cm.signal("anim"));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        this.boss.lookAt(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.goTo((this.boss.playZone.left + this.boss.playZone.wid * 0.5) * 24.0, this.boss.playZone.walkY * 24 - 30, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        this.boss.spr.get_anim().play("stomp", null, null).setSpeed(2.1).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_jump, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 50, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.flashMask(7308232, 0.15, 0.3);
-        }, 0, null);
-        this.cm.__add(function() {
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd.setF("jumping", 0.72 * this.cd.baseFps, true, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 620, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.tweenZoom(1.2, 100.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.explo_stereo, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.stomp_floorbreak, 0.7, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.flashMask(5561314, 0.28, 1);
-        }, 0, null);
-        this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.KingsHand = this.boss;
-        var arg0Boss2: en.mob.boss.KingsHand = this.boss;
-        pr.Game.ME.curLevel.fx.khStompCore((arg0Boss.cx + arg0Boss.xr) * 24.0 + this.boss.dir * 15, (arg0Boss2.cy + arg0Boss2.yr) * 24.0, 11446152, 3670010);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void {
-        var arg0Boss: en.mob.boss.KingsHand = (this).boss;
-        var arg0Boss2: en.mob.boss.KingsHand = (this).boss;
-        pr.Game.ME.curLevel.fx.khStompCore((arg0Boss.cx + arg0Boss.xr) * 24.0 + (this).boss.dir * 50, (arg0Boss2.cy + arg0Boss2.yr) * 24.0, 11446152, 3670010);
-        }, 200, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.stomp_floorbreak, 0.7, null, null); }, 200, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.KingsHand = this.boss;
-        var arg0Boss2: en.mob.boss.KingsHand = this.boss;
-        pr.Game.ME.curLevel.fx.khIntroJump((arg0Boss.cx + arg0Boss.xr) * 24.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - 10.0, this.boss.dir);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.2, 2.5, 3.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.bumpAng(-1.57, cast 3);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.setSideFloorState(false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 400, null);
-        for (e in forceFields) {
-            this.cm.__add(function(): Void {
-        e.close(null);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function() {
-        this.boss.spr.get_anim().play("stompIdle", null, null).setSpeed(0.66).onEnd(() -> this.cm.signal("anim"));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        }, 350, null);
-        this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.KingsHand = this.boss;
-        var arg0Boss2: en.mob.boss.KingsHand = this.boss;
-        pr.Game.ME.curLevel.viewport.goTo((arg0Boss.cx + arg0Boss.xr) * 24.0 - 50.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5 - 15.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        this.boss.lookAt(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("taunt", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.tw.createMs(nameBossTxt.alpha, 1.0, 200.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_introTaunt, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.flashMask(16762368, 0.15, 1.5);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.3, 0.3, 3.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1400, null);
-        this.cm.__add(function(): Void {
-        game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.setNemesisTarget(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.unlockAi();
-    }, 0, null);
-        this.cm.__add(function() {
-        this.boss._level.viewport.tweenZoom(1.0, 500.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.setReady();
-    }, 0, null);
-        this.cm.__add(function() {
-        var bossCd: tool.Cooldown = this.boss.cd;
-        bossCd.unset("introWait");
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+            this.boss.spr.get_anim().play("volte", null, null).stopOnLastFrame().onEnd(() -> this.cm.signal("anim"));
+            end("anim");
+            this.boss.spr.get_anim().play("volteCrouch", null, null).stopOnLastFrame().onEnd(() -> this.cm.signal("anim"));
+            end("anim");
+            this.boss.lookAt(hero);
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
+            pr.Game.ME.curLevel.viewport.goTo((this.boss.playZone.left + this.boss.playZone.wid * 0.5) * 24.0, this.boss.playZone.walkY * 24 - 30, null);
+            this.boss.spr.get_anim().play("stomp", null, null).setSpeed(2.1).stopOnLastFrame();
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_jump, null, null, null);
+            50;
+            pr.Game.ME.curLevel.fx.flashMask(7308232, 0.15, 0.3);
+            @:step {
+                var arg0Cd: Cooldown = this.cd;
+                arg0Cd.setF("jumping", 0.72 * this.cd.baseFps, true, null);
+            };
+            620;
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.2, 100.0);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.explo_stereo, null, null, null);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.stomp_floorbreak, 0.7, null, null);
+            pr.Game.ME.curLevel.fx.flashMask(5561314, 0.28, 1);
+            @:step {
+                var arg0Boss: en.mob.boss.KingsHand = this.boss;
+                var arg0Boss2: en.mob.boss.KingsHand = this.boss;
+                pr.Game.ME.curLevel.fx.khStompCore((arg0Boss.cx + arg0Boss.xr) * 24.0 + this.boss.dir * 15, (arg0Boss2.cy + arg0Boss2.yr) * 24.0, 11446152, 3670010);
+            };
+            200 >> @:step {
+                var arg0Boss: en.mob.boss.KingsHand = (this).boss;
+                var arg0Boss2: en.mob.boss.KingsHand = (this).boss;
+                pr.Game.ME.curLevel.fx.khStompCore((arg0Boss.cx + arg0Boss.xr) * 24.0 + (this).boss.dir * 50, (arg0Boss2.cy + arg0Boss2.yr) * 24.0, 11446152, 3670010);
+            };
+            200 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.stomp_floorbreak, 0.7, null, null);
+            @:step {
+                var arg0Boss: en.mob.boss.KingsHand = this.boss;
+                var arg0Boss2: en.mob.boss.KingsHand = this.boss;
+                pr.Game.ME.curLevel.fx.khIntroJump((arg0Boss.cx + arg0Boss.xr) * 24.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - 10.0, this.boss.dir);
+            };
+            pr.Game.ME.curLevel.viewport.shakeS(0.2, 2.5, 3.0);
+            pr.Game.ME.curLevel.viewport.bumpAng(-1.57, cast 3);
+            this.boss.setSideFloorState(false);
+            400;
+            for (e in forceFields) {
+                e.close(null);
+            }
+            1000;
+            this.boss.spr.get_anim().play("stompIdle", null, null).setSpeed(0.66).onEnd(() -> this.cm.signal("anim"));
+            end("anim");
+            350;
+            @:step {
+                var arg0Boss: en.mob.boss.KingsHand = this.boss;
+                var arg0Boss2: en.mob.boss.KingsHand = this.boss;
+                pr.Game.ME.curLevel.viewport.goTo((arg0Boss.cx + arg0Boss.xr) * 24.0 - 50.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5 - 15.0, null);
+            };
+            200;
+            this.boss.lookAt(hero);
+            this.boss.spr.get_anim().play("taunt", null, null);
+            500;
+            this.tw.createMs(nameBossTxt.alpha, 1.0, 200.0);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_introTaunt, null, null, null);
+            pr.Game.ME.curLevel.fx.flashMask(16762368, 0.15, 1.5);
+            pr.Game.ME.curLevel.viewport.shakeS(0.3, 0.3, 3.0);
+            1400;
+            game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
+            pr.Game.ME.curLevel.viewport.track(hero, false);
+            HUD.ME.show(null);
+            this.boss.setNemesisTarget(hero);
+            this.boss.unlockAi();
+            this.boss._level.viewport.tweenZoom(1.0, 500.0);
+            this.boss.setReady();
+            @:step {
+                var bossCd: tool.Cooldown = this.boss.cd;
+                bossCd.unset("introWait");
+            };
+            this.destroyed = true;
+        });
     }
 
     public override function update(): Void {

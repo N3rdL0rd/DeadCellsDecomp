@@ -129,72 +129,67 @@ class BridgeLever extends en.Interactive {
             by.spr.get_anim().play("activationLevier", null, null);
             865;
             this._level.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_leverBridge, null, null, null);
+            @:step {
+                var play: AnimManager = this.spr.get_anim().play("Activation", null, null);
+                play.chain("End");
+                play.stopOnLastFrame();
+            };
+            3000;
+            @:step {
+                var arg0Bridge: en.inter.PurpleBridge = this.bridge;
+                var arg0Bridge2: en.inter.PurpleBridge = this.bridge;
+                this._level.viewport.goTo((arg0Bridge.cx + arg0Bridge.xr) * 24.0 + this.bridge.dir * 6 * 24, (arg0Bridge2.cy + arg0Bridge2.yr) * 24.0 - arg0Bridge2.hei * 0.5 - 48.0, null);
+            };
+            this._level.viewport.tweenZoom(0.7, 500.0);
+            @:step {
+                var viewport: Viewport = this._level.viewport;
+                viewport.customSlowSpeed = -1.0;
+                viewport.cd.setS("slow", 4.0, true, null);
+            };
+            @:step {
+                var bridge: en.inter.PurpleBridge = this.bridge;
+                var enumIndex: Int = Type.enumIndex(bridge.triggerability);
+                switch (enumIndex) {
+                    case 0:
+                    case 1:
+                        bridge.triggerability = Triggerability.Never;
+                        var this2: BridgeLever = this;
+                        var by2: en.Hero = by;
+                        bridge.onDistantTrigger(this2, by2);
+                    case 2:
+                        var this3: BridgeLever = this;
+                        var by3: en.Hero = by;
+                        bridge.onDistantTrigger(this3, by3);
+                }
+            };
+            4000;
+            @:step {
+                var roomAt: Room;
+                var levelMap: LevelMap;
+                var roomAt2: Room;
+                var levelMap2: LevelMap;
+                for (this3 in this._level.getEntities(en.FocusEntity)) {
+                    if (this3._level == null) {
+                        roomAt = null;
+                    } else {
+                        levelMap = this3.getLevelMap();
+                        roomAt = levelMap.getRoomAt(this3.cx, this3.cy);
+                    }
+                    if (this._level == null) {
+                        roomAt2 = null;
+                    } else {
+                        levelMap2 = this.getLevelMap();
+                        roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
+                    }
+                    if (roomAt == roomAt2) {
+                        this3.isActive = false;
+                    }
+                }
+            };
+            this._level.viewport.track(this._level.game.hero, null);
+            this._level.viewport.tweenZoom(1.0, 500.0);
+            gc.destroyed = true;
         });
-        gc.cm.__add(function() {
-        var play: AnimManager = this.spr.get_anim().play("Activation", null, null);
-        play.chain("End");
-        play.stopOnLastFrame();
-    }, 0, null);
-        gc.cm.__add(function() {}, 3000, null);
-        gc.cm.__add(function() {
-        var arg0Bridge: en.inter.PurpleBridge = this.bridge;
-        var arg0Bridge2: en.inter.PurpleBridge = this.bridge;
-        this._level.viewport.goTo((arg0Bridge.cx + arg0Bridge.xr) * 24.0 + this.bridge.dir * 6 * 24, (arg0Bridge2.cy + arg0Bridge2.yr) * 24.0 - arg0Bridge2.hei * 0.5 - 48.0, null);
-    }, 0, null);
-        gc.cm.__add(function() {
-        this._level.viewport.tweenZoom(0.7, 500.0);
-    }, 0, null);
-        gc.cm.__add(function() {
-        var viewport: Viewport = this._level.viewport;
-        viewport.customSlowSpeed = -1.0;
-        viewport.cd.setS("slow", 4.0, true, null);
-    }, 0, null);
-        gc.cm.__add(() -> {
-        var bridge: en.inter.PurpleBridge = this.bridge;
-        var enumIndex: Int = Type.enumIndex(bridge.triggerability);
-        switch (enumIndex) {
-            case 0:
-            case 1:
-                bridge.triggerability = Triggerability.Never;
-                var this2: BridgeLever = this;
-                var by2: en.Hero = by;
-                bridge.onDistantTrigger(this2, by2);
-            case 2:
-                var this3: BridgeLever = this;
-                var by3: en.Hero = by;
-                bridge.onDistantTrigger(this3, by3);
-        }
-        return;
-    }, 0, null);
-        gc.cm.__add(function() {}, 4000, null);
-        gc.cm.__add(function() {
-        var roomAt: Room;
-        var levelMap: LevelMap;
-        var roomAt2: Room;
-        var levelMap2: LevelMap;
-        for (this3 in this._level.getEntities(en.FocusEntity)) {
-            if (this3._level == null) {
-                roomAt = null;
-            } else {
-                levelMap = this3.getLevelMap();
-                roomAt = levelMap.getRoomAt(this3.cx, this3.cy);
-            }
-            if (this._level == null) {
-                roomAt2 = null;
-            } else {
-                levelMap2 = this.getLevelMap();
-                roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
-            }
-            if (roomAt == roomAt2) {
-                this3.isActive = false;
-            }
-        }
-    }, 0, null);
-        gc.cm.__add(() -> this._level.viewport.track(this._level.game.hero, null), 0, null);
-        gc.cm.__add(function() {
-        this._level.viewport.tweenZoom(1.0, 500.0);
-    }, 0, null);
-        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

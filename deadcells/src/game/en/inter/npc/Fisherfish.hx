@@ -82,129 +82,104 @@ class Fisherfish extends en.inter.Npc {
         var user: User = this.getUser();
         var npcProgress: Int = cast(user.story.getNpcProgress(fisher.npcId), Int);
         if (npcProgress < 2) {
-            gc.cm.__add(() -> {
-        var user2: User = this.getUser();
-        user2.story.setNpcProgress(fisher.npcId, 2);
-        return;
-    }, 0, null);
+            gc.cm.chain({
+                @:step {
+                    var user2: User = this.getUser();
+                    user2.story.setNpcProgress(fisher.npcId, 2);
+                };
+            });
             var user3: User = this.getUser();
-            if (user3.userStats.getReachedBiomeCount("BoatDock") <= 0) {
-                gc.cm.__add(() -> gc.heroWalkUntil(hero, (fisher.cx - 6 * fisher.dir) * 24, hero.dirTo(fisher), (null : Null<Float>), null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(function() {}, 100, null);
-                gc.cm.__add(function() { hero.spr.get_anim().play("hey", null, null).loop(null); }, 0, null);
-                gc.cm.__add(function() {}, 500, null);
-                gc.cm.__add(function() { hero.spr.get_anim().play("heyIdle", null, null); }, 0, null);
-                gc.cm.__add(function() {
-        this.say(Lang.t._("Hello! || Fisherman first encounter dialog"), null, null, null);
-    }, 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(function() {
-        this.say(Lang.t._("I heard tales about a dubious yet capable being roaming around the island... I guess you’re the one?"), null, null, null);
-    }, 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(function() { hero.spr.get_anim().play("me", null, null); }, 0, null);
-                gc.cm.__add(function() {}, 700, null);
-                gc.cm.__add(function() { hero.spr.get_anim().play("ohYes", null, null); }, 0, null);
-                gc.cm.__add(function() {}, 1000, null);
-                gc.cm.__add(function() {
-        this.say(Lang.t._("Well no matter what or who you are, you’re stuck in here too, right?"), null, null, null);
-    }, 0, null);
-                gc.cm.__add(function() {}, 0, "");
-            } else {
-                gc.cm.__add(function() { hero.spr.get_anim().play("hey", null, null).loop(null); }, 0, null);
-                gc.cm.__add(function() {}, 500, null);
-                gc.cm.__add(function() { hero.spr.get_anim().play("heyIdle", null, null); }, 0, null);
-                gc.cm.__add(function() {
-        this.say(Lang.t._("Hey, I know you! || Fisherman first encounter dialog, if the player has seen him in BoatDock"), null, null, null);
-    }, 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(function() { hero.spr.get_anim().play("me", null, null); }, 0, null);
-                gc.cm.__add(function() {}, 700, null);
-                gc.cm.__add(function() { hero.spr.get_anim().play("ohYes", null, null); }, 0, null);
-                gc.cm.__add(function() {}, 1000, null);
-                gc.cm.__add(function() {
-        this.say(Lang.t._("We met on the docks and I..."), null, null, null);
-    }, 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(function() {
-        this.say(Lang.t._("Yeah, sorry about all that impaling, I was only doing my job."), null, null, null);
-    }, 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(function() {
-        this.say(Lang.t._("Anyhow, you’re stuck in here too, right?"), null, null, null);
-    }, 0, null);
-                gc.cm.__add(function() {}, 0, "");
-            }
-            gc.cm.__add(function() { hero.spr.get_anim().play("yes", null, null); }, 0, null);
-            gc.cm.__add(function() {}, 500, null);
-            gc.cm.__add(function() {
-        this.say(Lang.t._("I may have an idea to get us out, but I need your help."), null, null, null);
-    }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() {
-        this.say(Lang.t._("While I was roaming around the island, looking for a ship decent enough to go across the sea, I discovered an old extinguished lighthouse at the extreme north of the Island."), null, null, null);
-    }, 0, null);
-            gc.cm.__add(function() {}, 300, null);
-            gc.cm.__add(function() { hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true); }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() {
-        this.say(Lang.t._("It's probably not much, but at least, that’s our best chance."), null, null, null);
-    }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { hero.spr.get_anim().play("determined", null, null); }, 0, null);
-            gc.cm.__add(function() {
-        this.say(Lang.t._("I will be waiting for you near the Castle, to bring you as close as I can... Unfortunately, the abominations hanging around mean I can’t go very close."), null, null, null);
-    }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> {
-        var dir: Int;
-        if (this == null) {
-            dir = hero.dir;
+            gc.cm.chain({
+                if (user3.userStats.getReachedBiomeCount("BoatDock") <= 0) {
+                    gc.heroWalkUntil(hero, (fisher.cx - 6 * fisher.dir) * 24, hero.dirTo(fisher), (null : Null<Float>), null);
+                    end;
+                    100;
+                    hero.spr.get_anim().play("hey", null, null).loop(null);
+                    500;
+                    hero.spr.get_anim().play("heyIdle", null, null);
+                    this.say(Lang.t._("Hello! || Fisherman first encounter dialog"), null, null, null);
+                    end;
+                    this.say(Lang.t._("I heard tales about a dubious yet capable being roaming around the island... I guess you’re the one?"), null, null, null);
+                    end;
+                    hero.spr.get_anim().play("me", null, null);
+                    700;
+                    hero.spr.get_anim().play("ohYes", null, null);
+                    1000;
+                    this.say(Lang.t._("Well no matter what or who you are, you’re stuck in here too, right?"), null, null, null);
+                    end;
+                } else {
+                    hero.spr.get_anim().play("hey", null, null).loop(null);
+                    500;
+                    hero.spr.get_anim().play("heyIdle", null, null);
+                    this.say(Lang.t._("Hey, I know you! || Fisherman first encounter dialog, if the player has seen him in BoatDock"), null, null, null);
+                    end;
+                    hero.spr.get_anim().play("me", null, null);
+                    700;
+                    hero.spr.get_anim().play("ohYes", null, null);
+                    1000;
+                    this.say(Lang.t._("We met on the docks and I..."), null, null, null);
+                    end;
+                    this.say(Lang.t._("Yeah, sorry about all that impaling, I was only doing my job."), null, null, null);
+                    end;
+                    this.say(Lang.t._("Anyhow, you’re stuck in here too, right?"), null, null, null);
+                    end;
+                }
+                hero.spr.get_anim().play("yes", null, null);
+                500;
+                this.say(Lang.t._("I may have an idea to get us out, but I need your help."), null, null, null);
+                end;
+                this.say(Lang.t._("While I was roaming around the island, looking for a ship decent enough to go across the sea, I discovered an old extinguished lighthouse at the extreme north of the Island."), null, null, null);
+                300;
+                hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
+                end;
+                this.say(Lang.t._("It's probably not much, but at least, that’s our best chance."), null, null, null);
+                end;
+                hero.spr.get_anim().play("determined", null, null);
+                this.say(Lang.t._("I will be waiting for you near the Castle, to bring you as close as I can... Unfortunately, the abominations hanging around mean I can’t go very close."), null, null, null);
+                end;
+                @:step {
+                    var dir: Int;
+                    if (this == null) {
+                        dir = hero.dir;
+                    } else {
+                        var heroCellX: Float = hero.cx + hero.xr;
+                        dir = ((this.cx + this.xr) * 24.0 < heroCellX * 24.0 ? -1 : 1);
+                    }
+                    hero.dir = -dir;
+                };
+                gc.heroWalkUntil(hero, (hero.cx + hero.xr) * 24.0 + hero.dir * 1.4 * 24.0, hero.dir, (null : Null<Float>), null);
+                end("walk");
+                this.say(Lang.t._("Oh, one last thing!"), null, null, null);
+                this._level.fx.attackAnnounce(hero);
+                150;
+                @:step {
+                    var dir: Int;
+                    if (this == null) {
+                        dir = hero.dir;
+                    } else {
+                        var heroCellX: Float = hero.cx + hero.xr;
+                        dir = ((this.cx + this.xr) * 24.0 < heroCellX * 24.0 ? -1 : 1);
+                    }
+                    hero.dir = dir;
+                };
+                end;
+                this.say(Lang.t._("Michel, one of the old keepers, used to live in the stilt village... Maybe you should pay a visit to his house?"), null, null, null);
+                end;
+                hero.spr.get_anim().play("yes", null, null).stopOnLastFrame();
+                end;
+            });
         } else {
-            var heroCellX: Float = hero.cx + hero.xr;
-            dir = ((this.cx + this.xr) * 24.0 < heroCellX * 24.0 ? -1 : 1);
+            gc.cm.chain({
+                this.say(Lang.t._("I will be waiting for you near the Castle, to bring you as close as I can... Unfortunately, the abominations hanging around mean I can’t go very close."), null, null, null);
+                end;
+                this.say(Lang.t._("Michel, one of the old keepers, used to live in the stilt village... Maybe you should pay a visit to his house?"), null, null, null);
+                end;
+            });
         }
-        hero.dir = -dir;
-        return;
-    }, 0, null);
-            gc.cm.__add(() -> gc.heroWalkUntil(hero, (hero.cx + hero.xr) * 24.0 + hero.dir * 1.4 * 24.0, hero.dir, (null : Null<Float>), null), 0, null);
-            gc.cm.__add(function() {}, 0, "walk");
-            gc.cm.__add(function() {
-        this.say(Lang.t._("Oh, one last thing!"), null, null, null);
-    }, 0, null);
-            gc.cm.__add(() -> this._level.fx.attackAnnounce(hero), 0, null);
-            gc.cm.__add(function() {}, 150, null);
-            gc.cm.__add(() -> {
-        var dir: Int;
-        if (this == null) {
-            dir = hero.dir;
-        } else {
-            var heroCellX: Float = hero.cx + hero.xr;
-            dir = ((this.cx + this.xr) * 24.0 < heroCellX * 24.0 ? -1 : 1);
-        }
-        hero.dir = dir;
-        return;
-    }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() {
-        this.say(Lang.t._("Michel, one of the old keepers, used to live in the stilt village... Maybe you should pay a visit to his house?"), null, null, null);
-    }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() { hero.spr.get_anim().play("yes", null, null).stopOnLastFrame(); }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-        } else {
-            gc.cm.__add(function() {
-        this.say(Lang.t._("I will be waiting for you near the Castle, to bring you as close as I can... Unfortunately, the abominations hanging around mean I can’t go very close."), null, null, null);
-    }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() {
-        this.say(Lang.t._("Michel, one of the old keepers, used to live in the stilt village... Maybe you should pay a visit to his house?"), null, null, null);
-    }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-        }
-        gc.cm.__add(() -> onComplete(), 0, null);
-        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+        gc.cm.chain({
+            onComplete();
+            gc.destroyed = true;
+        });
         gc.onSkip = onComplete;
     }
 

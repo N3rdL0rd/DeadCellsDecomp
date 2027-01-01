@@ -73,100 +73,55 @@ class EnterThroneBossRush extends GameCinematic {
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.stomp_floorbreak, 0.7, null, null);
             pr.Game.ME.curLevel.fx.flashMask(5561314, 0.28, 1);
             pr.Game.ME.curLevel.fx.khStompCore(this.boss.getFootX() + this.boss.dir * 15, this.boss.getFootY(), 11446152, 3670010);
-            this.cm.__addParallel(function(): Void {
-            var arg0Boss: en.mob.boss.KingsHand = (this).boss;
-            var arg0Boss2: en.mob.boss.KingsHand = (this).boss;
-            pr.Game.ME.curLevel.fx.khStompCore((arg0Boss.cx + arg0Boss.xr) * 24.0 + (this).boss.dir * 50, (arg0Boss2.cy + arg0Boss2.yr) * 24.0, 11446152, 3670010);
-            }, 200, null);
-            this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.stomp_floorbreak, 0.7, null, null); }, 200, null);
+            200 >> @:step {
+                var arg0Boss: en.mob.boss.KingsHand = (this).boss;
+                var arg0Boss2: en.mob.boss.KingsHand = (this).boss;
+                pr.Game.ME.curLevel.fx.khStompCore((arg0Boss.cx + arg0Boss.xr) * 24.0 + (this).boss.dir * 50, (arg0Boss2.cy + arg0Boss2.yr) * 24.0, 11446152, 3670010);
+            };
+            200 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.stomp_floorbreak, 0.7, null, null);
+            @:step {
+                var arg0Boss: en.mob.boss.KingsHand = this.boss;
+                var arg0Boss2: en.mob.boss.KingsHand = this.boss;
+                pr.Game.ME.curLevel.fx.khIntroJump((arg0Boss.cx + arg0Boss.xr) * 24.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - 10.0, this.boss.dir);
+            };
+            pr.Game.ME.curLevel.viewport.shakeS(0.2, 2.5, 3.0);
+            pr.Game.ME.curLevel.viewport.bumpAng(-1.57, cast 3);
+            this.boss.setSideFloorState(false);
+            400;
+            for (e in forceFields) {
+                e.close(null);
+            }
+            1000;
+            this.boss.spr.get_anim().play("stompIdle", null, null).setSpeed(0.66).onEnd(() -> this.cm.signal("anim"));
+            end("anim");
+            350;
+            @:step {
+                var arg0Boss: en.mob.boss.KingsHand = this.boss;
+                var arg0Boss2: en.mob.boss.KingsHand = this.boss;
+                pr.Game.ME.curLevel.viewport.goTo((arg0Boss.cx + arg0Boss.xr) * 24.0 - 50.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5 - 15.0, null);
+            };
+            200;
+            this.boss.lookAt(hero);
+            this.boss.spr.get_anim().play("taunt", null, null);
+            500;
+            this.tw.createMs(nameBossTxt.alpha, 1.0, 200.0);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_introTaunt, null, null, null);
+            pr.Game.ME.curLevel.fx.flashMask(16762368, 0.15, 1.5);
+            pr.Game.ME.curLevel.viewport.shakeS(0.3, 0.3, 3.0);
+            1400;
+            game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
+            pr.Game.ME.curLevel.viewport.track(hero, false);
+            HUD.ME.show(null);
+            this.boss.setNemesisTarget(hero);
+            this.boss.unlockAi();
+            this.boss._level.viewport.tweenZoom(1.0, 500.0);
+            this.boss.setReady();
+            @:step {
+                var bossCd: tool.Cooldown = this.boss.cd;
+                bossCd.unset("introWait");
+            };
+            this.destroyed = true;
         });
-        this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.KingsHand = this.boss;
-        var arg0Boss2: en.mob.boss.KingsHand = this.boss;
-        pr.Game.ME.curLevel.fx.khIntroJump((arg0Boss.cx + arg0Boss.xr) * 24.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - 10.0, this.boss.dir);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.2, 2.5, 3.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.bumpAng(-1.57, cast 3);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.setSideFloorState(false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 400, null);
-        for (e in forceFields) {
-            this.cm.__add(function(): Void {
-        e.close(null);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function() {
-        this.boss.spr.get_anim().play("stompIdle", null, null).setSpeed(0.66).onEnd(() -> this.cm.signal("anim"));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        }, 350, null);
-        this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.KingsHand = this.boss;
-        var arg0Boss2: en.mob.boss.KingsHand = this.boss;
-        pr.Game.ME.curLevel.viewport.goTo((arg0Boss.cx + arg0Boss.xr) * 24.0 - 50.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5 - 15.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        this.boss.lookAt(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("taunt", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.tw.createMs(nameBossTxt.alpha, 1.0, 200.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_introTaunt, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.flashMask(16762368, 0.15, 1.5);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.3, 0.3, 3.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1400, null);
-        this.cm.__add(function(): Void {
-        game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.setNemesisTarget(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.unlockAi();
-    }, 0, null);
-        this.cm.__add(function() {
-        this.boss._level.viewport.tweenZoom(1.0, 500.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.setReady();
-    }, 0, null);
-        this.cm.__add(function() {
-        var bossCd: tool.Cooldown = this.boss.cd;
-        bossCd.unset("introWait");
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public override function update(): Void {

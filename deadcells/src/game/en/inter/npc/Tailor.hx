@@ -131,24 +131,25 @@ class Tailor extends en.inter.Npc {
                             this._level.viewport.track(this, null);
                             gc.heroWalkUntil(by, (this.cx - 3) * 24, 1, (null : Void -> Void));
                             end;
+                            @:step {
+                                var direction=1;
+                                var arg0Daughter: en.inter.npc.TailorDaughter = this.daughter;
+                                if (arg0Daughter.onDirChange != null && arg0Daughter.dir != direction) {
+                                    arg0Daughter.onDirChange(1);
+                                }
+                                @:bypassAccessor arg0Daughter.dir = 1;
+                            };
+                            this.closeAllSays();
+                            this.daughter.say(Lang.t._("U34_UNLOCK_COMB_CINE_1"), null, null, null);
+                            end;
+                            this.daughter.say(Lang.t._("U34_UNLOCK_COMB_CINE_2"), null, null, null);
+                            end;
+                            this.daughter.say(Lang.t._("U34_UNLOCK_COMB_CINE_3"), null, null, null);
+                            end;
+                            this.closeAllSays();
+                            this.onComplete();
+                            gc.destroyed = true;
                         });
-                        gc.cm.__add(function() {
-                            var direction=1;    var arg0Daughter: en.inter.npc.TailorDaughter = this.daughter;
-                            if (arg0Daughter.onDirChange != null && arg0Daughter.dir != direction) {
-                                arg0Daughter.onDirChange(1);
-                            }
-                            @:bypassAccessor arg0Daughter.dir = 1;
-                        }, 0, null);
-                        gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                        gc.cm.__add(() -> this.daughter.say(Lang.t._("U34_UNLOCK_COMB_CINE_1"), null, null, null), 0, null);
-                        gc.cm.__add(function() {}, 0, "");
-                        gc.cm.__add(() -> this.daughter.say(Lang.t._("U34_UNLOCK_COMB_CINE_2"), null, null, null), 0, null);
-                        gc.cm.__add(function() {}, 0, "");
-                        gc.cm.__add(() -> this.daughter.say(Lang.t._("U34_UNLOCK_COMB_CINE_3"), null, null, null), 0, null);
-                        gc.cm.__add(function() {}, 0, "");
-                        gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                        gc.cm.__add(() -> this.onComplete(), 0, null);
-                        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
                         gc.onSkip = this.onComplete;
                     }
                 }

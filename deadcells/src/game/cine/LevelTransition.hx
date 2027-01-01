@@ -153,76 +153,37 @@ class LevelTransition extends GameCinematic {
                 this.cm.create({
                     hero2.heroHead.cineHeadMode = tool.HeadMode.Normal;
                     pr.Game.ME.curLevel.viewport.stopTracking();
-                });
-                this.cm.__add(function(): Void {
-                    var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-                    curLevelViewport.x = curLevelViewport.tx = 758.0;
-                    curLevelViewport.y = curLevelViewport.ty = 570.0;
-                    curLevelViewport.dx = curLevelViewport.dy = 0.0;
-                    curLevelViewport.updateRealPos();
-                    curLevelViewport.oldRealX = curLevelViewport.realX;
-                    curLevelViewport.oldRealY = curLevelViewport.realY;
-                }, 0, null);
-                this.cm.__add(function(): Void {
+                    @:step {
+                        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                        curLevelViewport.x = curLevelViewport.tx = 758.0;
+                        curLevelViewport.y = curLevelViewport.ty = 570.0;
+                        curLevelViewport.dx = curLevelViewport.dy = 0.0;
+                        curLevelViewport.updateRealPos();
+                        curLevelViewport.oldRealX = curLevelViewport.realX;
+                        curLevelViewport.oldRealY = curLevelViewport.realY;
+                    };
                     hero2.hasGravity = false;
-                }, 0, null);
-                this.cm.__add(function(): Void {
                     setIsAlwaysUpdated(true);
-                }, 0, null);
-                this.cm.__add(function(): Void {
                     hero2.setPosCase(this.jump.startCx, this.jump.startCy, null, null);
-                }, 0, null);
-                this.cm.__add(function(): Void {
                     Main.ME.fadeOut(this.multFade);
-                }, 0, null);
-                this.cm.__add(function(): Void {
                     pr.Game.ME.hud.hide(true);
-                }, 0, null);
-                this.cm.__add(function(): Void {
                     this.topBar.set_visible(this.bottomBar.set_visible(true));
-                }, 0, null);
-                this.cm.__add(function() {
-                    var fn: ((Float) -> Void);
                     this.tw.createMs(this.bars, 0>1.0, TType.TEaseOut, 400.0);
-                }, 0, null);
-                this.cm.__add(function(): Void {
-                }, 500, null);
-                if (this.jump.delay != null) {
-                    this.cm.__add(function(): Void {
+                    500;
+                    if (this.jump.delay != null) {
                         this.delayer.addS(null, () -> this.cm.signal("beginDelay"), cast(this.jump.delay, Int));
-                    }, 0, null);
-                    this.cm.__add(function(): Void {
-                    }, 0, "beginDelay");
-                }
-                if (moonwalkEasterEgg) {
-                    this.cm.__add(function(): Void {
+                        end("beginDelay");
+                    }
+                    if (moonwalkEasterEgg) {
                         hero2.spr.get_anim().playOverlap("moonwalk", 1.0);
-                    }, 0, null);
-                }
-                this.cm.__add(function(): Void {
+                    }
                     hero2.collisionMode = CollisionMode.Normal;
-                }, 0, null);
-                this.cm.__add(function(): Void {
                     hero2.hasGravity = true;
-                }, 0, null);
-                this.cm.__add(function(): Void {
                     hero2.dy = -2.0;
-                }, 0, null);
-                this.cm.__add(function(): Void {
-                    var fn2: ((Float) -> Void);
                     this.tw.createMs(hero2.gravity, 0.0, TType.TLoop, 750);
-                }, 0, null);
-                this.cm.__add(function(): Void {
-                    var fn2: ((Float) -> Void);
                     this.tw.createMs(hero2.dx, 0>0.35, TType.TEase, 500);
-                }, 0, null);
-                this.cm.__add(function(): Void {
-                }, 500, null);
-                this.cm.__add(function(): Void {
-                    var fn2: ((Float) -> Void);
+                    500;
                     lastTw[0] = this.tw.createMs(hero2.dx, 0.35>0.0, TType.TEase, 1500);
-                }, 0, null);
-                this.cm.__add(function(): Void {
                     lastTw[0].update(function() {
                         var flag: Bool;
                         if (hero2._level != null) {
@@ -261,18 +222,12 @@ class LevelTransition extends GameCinematic {
                             this.cm.signal("touchGround");
                         }
                     });
-                }, 0, null);
-                this.cm.__add(function(): Void {
-                }, 0, "touchGround");
-                this.cm.__add(function(): Void {
-                }, 500, null);
-                this.cm.__add(function(): Void {
-                    (hero2).spr.get_anim().play("rise", null, null).setSpeed(0.75);
-                }, 0, null);
-                this.cm.__add(function(): Void {
+                    end("touchGround");
+                    500;
+                    @:step {
+                        (hero2).spr.get_anim().play("rise", null, null).setSpeed(0.75);
+                    };
                     setIsAlwaysUpdated(false);
-                }, 0, null);
-                this.cm.__add(function(): Void {
                     this.hideBars(function() {
                         var cd2: tool.Cooldown = hero2.cd;
                         cd2.unset("ignoreFatalFalls");
@@ -283,7 +238,7 @@ class LevelTransition extends GameCinematic {
                         }
                         this.destroyed = true;
                     });
-                }, 0, null);
+                });
             } else {
                 if (this.climb != null) {
                     var hero2: en.Hero = pr.Game.ME.hero;
@@ -295,45 +250,33 @@ class LevelTransition extends GameCinematic {
                         Main.ME.fadeOut(this.multFade);
                         1000;
                         hero2.setPosCase(this.climb.cx, this.climb.cy, null, null);
-                    });
-                    this.cm.__add(() -> {
-                        var play: AnimManager = hero2.spr.get_anim().play("endClimb", null, null);
-                        play.setSpeed(0.5);
-                        var f = this.cm.signal;
-                        play.onEnd(function(): Void {
-                            f("climb");
-                        });
-                        return;
-                    }, 0, null);
-                    this.cm.__add(function(): Void {
-                    }, 0, "climb");
-                    this.cm.__add(() -> {
-                        var play: AnimManager = hero2.spr.get_anim().play("rise", null, null);
-                        play.setSpeed(0.5);
-                        var f = this.cm.signal;
-                        play.onEnd(function(): Void {
-                            f("rise");
-                        });
-                        return;
-                    }, 0, null);
-                    this.cm.__add(function(): Void {
-                    }, 0, "rise");
-                    if (this.climb.exit != null) {
-                        this.cm.__add(function(): Void {
+                        @:step {
+                            var play: AnimManager = hero2.spr.get_anim().play("endClimb", null, null);
+                            play.setSpeed(0.5);
+                            var f = this.cm.signal;
+                            play.onEnd(function(): Void {
+                                f("climb");
+                            });
+                        };
+                        end("climb");
+                        @:step {
+                            var play: AnimManager = hero2.spr.get_anim().play("rise", null, null);
+                            play.setSpeed(0.5);
+                            var f = this.cm.signal;
+                            play.onEnd(function(): Void {
+                                f("rise");
+                            });
+                        };
+                        end("rise");
+                        if (this.climb.exit != null) {
                             this.climb.exit.close();
-                        }, 0, null);
-                    }
-                    this.cm.__add(function(): Void {
+                        }
                         hero2.collisionMode = CollisionMode.Normal;
-                    }, 0, null);
-                    if (this.onEnteredLevel != null) {
-                        this.cm.__add(function(): Void {
+                        if (this.onEnteredLevel != null) {
                             this.onEnteredLevel();
-                        }, 0, null);
-                    }
-                    this.cm.__add(function(): Void {
+                        }
                         this.destroyed = true;
-                    }, 0, null);
+                    });
                 } else {
                     this.destroyed = true;
                 }

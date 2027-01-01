@@ -380,70 +380,63 @@ class AxeStatue extends en.Mob {
             this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_statue_wake, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
             this.changeStatueGlowColor(cast(this.infos.glowInnerColor, Int), cast(this.infos.glowOuterColor, Int));
             this._level.viewport.shakeS(1.2, 1.2, 2.0);
+            @:step {
+                var fx2: Fx = this._level.fx;
+                var cellX: Float = this.cx + this.xr;
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var ceilY: Int = levelMap.getCeilY(this.cx, this.cy, null, null) * 24;
+                var value2: Float = this.radius / 2.0;
+                fx2.lightningBolt(cellX * 24.0, ceilY, (this.cx + this.xr) * 24.0 + Math.random() * value2 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+            };
+            this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 50);
+            400;
+            @:step {
+                var fx2: Fx = this._level.fx;
+                var cellX: Float = this.cx + this.xr;
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var ceilY: Int = levelMap.getCeilY(this.cx, this.cy, null, null) * 24;
+                var value2: Float = this.radius / 2.0;
+                fx2.lightningBolt(cellX * 24.0, ceilY, (this.cx + this.xr) * 24.0 + Math.random() * value2 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+            };
+            this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 50);
+            400;
+            @:step {
+                var fx2: Fx = this._level.fx;
+                var cellX: Float = this.cx + this.xr;
+                var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                var ceilY: Int = levelMap.getCeilY(this.cx, this.cy, null, null) * 24;
+                var value2: Float = this.radius / 2.0;
+                fx2.lightningBolt(cellX * 24.0, ceilY, (this.cx + this.xr) * 24.0 + Math.random() * value2 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+            };
+            this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 50);
+            400;
+            this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 200);
+            this.tw.createMs(this.hideSpr.alpha, 0.0, 400.0);
+            200;
+            this.hidden = false;
+            this.enableRepelling();
+            if (this.revealer != null) {
+                @:step {
+                    var arg0Revealer: Entity = this.revealer;
+                    var dir: Int = this.dirTo(arg0Revealer);
+                    var dir2: Int = (dir >= 0 ? 1 : -1);
+                    if (this.onDirChange != null && this.dir != dir2) {
+                        this.onDirChange(dir2);
+                    }
+                    @:bypassAccessor this.dir = dir2;
+                };
+                this.addThreat(this.revealer, 100.0);
+            }
+            this.visible = true;
+            this.lockAiS(this.revealDurationS);
+            @:step {
+                var arg0Cd: tool.Cooldown = this.cd;
+                var arg0Cd2: tool.Cooldown = this.cd;
+                arg0Cd.setF("risingImmunity", (this.cd.getF("rising")) / this.cd.baseFps * 0.75 * arg0Cd2.baseFps, false);
+            };
+            this.isAwake = true;
+            this.enablePhysics();
         });
-        this._level.cm.__add(function() {
-        var fx2: Fx = this._level.fx;
-        var cellX: Float = this.cx + this.xr;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-        var ceilY: Int = levelMap.getCeilY(this.cx, this.cy, null, null) * 24;
-        var value2: Float = this.radius / 2.0;
-        fx2.lightningBolt(cellX * 24.0, ceilY, (this.cx + this.xr) * 24.0 + Math.random() * value2 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
-    }, 0, null);
-        this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 50), 0, null);
-        this._level.cm.__add(function(): Void {
-        }, 400, null);
-        this._level.cm.__add(function() {
-        var fx2: Fx = this._level.fx;
-        var cellX: Float = this.cx + this.xr;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-        var ceilY: Int = levelMap.getCeilY(this.cx, this.cy, null, null) * 24;
-        var value2: Float = this.radius / 2.0;
-        fx2.lightningBolt(cellX * 24.0, ceilY, (this.cx + this.xr) * 24.0 + Math.random() * value2 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
-    }, 0, null);
-        this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 50), 0, null);
-        this._level.cm.__add(function(): Void {
-        }, 400, null);
-        this._level.cm.__add(function() {
-        var fx2: Fx = this._level.fx;
-        var cellX: Float = this.cx + this.xr;
-        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-        var ceilY: Int = levelMap.getCeilY(this.cx, this.cy, null, null) * 24;
-        var value2: Float = this.radius / 2.0;
-        fx2.lightningBolt(cellX * 24.0, ceilY, (this.cx + this.xr) * 24.0 + Math.random() * value2 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
-    }, 0, null);
-        this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 50), 0, null);
-        this._level.cm.__add(function(): Void {
-        }, 400, null);
-        this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 200), 0, null);
-        this._level.cm.__add(function(): Void {
-        var fn: ((Float) -> Void);
-        this.tw.createMs(this.hideSpr.alpha, 0.0, 400.0);
-    }, 0, null);
-        this._level.cm.__add(function(): Void {
-        }, 200, null);
-        this._level.cm.__add(function(): Void { this.hidden = false; }, 0, null);
-        this._level.cm.__add(() -> this.enableRepelling(), 0, null);
-        if (this.revealer != null) {
-            this._level.cm.__add(function() {
-        var arg0Revealer: Entity = this.revealer;
-        var dir: Int = this.dirTo(arg0Revealer);
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != dir2) {
-            this.onDirChange(dir2);
-        }
-        @:bypassAccessor this.dir = dir2;
-    }, 0, null);
-            this._level.cm.__add(() -> this.addThreat(this.revealer, 100.0), 0, null);
-        }
-        this._level.cm.__add(function(): Void { this.visible = true; }, 0, null);
-        this._level.cm.__add(() -> this.lockAiS(this.revealDurationS), 0, null);
-        this._level.cm.__add(function() {
-        var arg0Cd: tool.Cooldown = this.cd;
-        var arg0Cd2: tool.Cooldown = this.cd;
-        arg0Cd.setF("risingImmunity", (this.cd.getF("rising")) / this.cd.baseFps * 0.75 * arg0Cd2.baseFps, false);
-    }, 0, null);
-        this._level.cm.__add(function(): Void { this.isAwake = true; }, 0, null);
-        this._level.cm.__add(() -> this.enablePhysics(), 0, null);
     }
 
     public override function fixedUpdate(): Void {

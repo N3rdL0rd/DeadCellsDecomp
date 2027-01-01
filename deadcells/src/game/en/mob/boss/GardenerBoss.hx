@@ -3216,7 +3216,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (!this._level.game.isTraining()) {
             var gc: GameCinematic = new GameCinematic();
-            gc.cm.__beginNewQueue();
+            gc.cm.create({});
             var flag3: Bool;
             if ((this._level != null) && ((this.getLevelMap()) != null)) {
                 var levelMap2: LevelMap;
@@ -3239,23 +3239,24 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 flag4 = false;
             }
             if (flag4) {
-                gc.cm.__add(function(): Void { this.spr.get_anim().play("fall", null, null).loop(null); }, 0, null);
+                gc.cm.chain({
+                    this.spr.get_anim().play("fall", null, null).loop(null);
+                });
             } else {
                 var anim2: AnimManager = this.spr.get_anim();
-                if (((!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[0].group : null)) != "death") {
-                    gc.cm.__add(function(): Void { this.spr.get_anim().play("death", null, null).stopOnLastFrame(); }, 0, null);
-                }
+                gc.cm.chain({
+                    if (((!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[0].group : null)) != "death") {
+                        this.spr.get_anim().play("death", null, null).stopOnLastFrame();
+                    }
+                });
             }
-            gc.cm.__add(function(): Void {
-                gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
-            }, 0, null);
-            gc.cm.__add(function(): Void {
-                gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_die, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
-            }, 0, null);
-            gc.cm.__add(function(): Void {
-            }, 2000, null);
-            gc.cm.__add(() -> this.kill(), 0, null);
-            gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
+            gc.cm.chain({
+                1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
+                1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_die, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                2000;
+                this.kill();
+                gc.destroyed = true;
+            });
         } else {
             this.onDie();
         }

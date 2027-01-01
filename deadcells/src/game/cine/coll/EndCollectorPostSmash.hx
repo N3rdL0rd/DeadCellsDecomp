@@ -103,155 +103,103 @@ class EndCollectorPostSmash extends GameCinematic {
             pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x + this.hero.dir * 30, pr.Game.ME.curLevel.viewport.y - 60.0, null);
             this.hero.spr.get_anim().play("idleKnee", null, null).play("knee", 99999, true);
             350 >> pr.Game.ME.curLevel.viewport.bumpAng(Math.PI / 2.0, 0.5);
+            @:step {
+                var arg0RayOfLight: HSprite = this.rayOfLight;
+                var arg0Hero: en.Hero = this.hero;
+                var hSprite: Float = (arg0Hero.cx + arg0Hero.xr) * 24.0 + this.hero.dir * 10;
+                var arg0Hero2: en.Hero = this.hero;
+                arg0RayOfLight.posChanged = true;
+                @:bypassAccessor arg0RayOfLight.x = hSprite;
+                arg0RayOfLight.posChanged = true;
+                @:bypassAccessor arg0RayOfLight.y = (arg0Hero2.cy + arg0Hero2.yr) * 24.0;
+            };
+            350 >> @:step {
+                var fn2: ((Float) -> Void);
+                pr.Game.ME.curLevel.tw.createMs(this.rayOfLight.alpha, 0.75, 1000);
+            };
+            350 >> @:step {
+                var fn2: ((Float) -> Void);
+                pr.Game.ME.curLevel.tw.createMs(this.blackBg.alpha, 1.0, 1000);
+            };
+            1500;
+            this.dissolutionLevel = 25;
+            this.hero.say(Lang.t._("Ce Royaume est peut-être perdu à jamais... mais au moins, je vais enfin trouver la paix."), null, null, null);
+            end;
+            this.closeAllSays();
+            this.dissolutionLevel = 100;
+            @:step {
+                var customSlowSpeed: Float;
+                var y: Float;
+                this.hero.visible = false;
+                this.deadHero.set_visible(true);
+                var arg0DeadHero: HSprite = this.deadHero;
+                var arg0Hero2: en.Hero = this.hero;
+                var arg0Hero: en.Hero = this.hero;
+                arg0DeadHero.posChanged = true;
+                if (arg0Hero2.spr != null) {
+                    customSlowSpeed = arg0Hero2.spr.x;
+                } else {
+                    customSlowSpeed = (arg0Hero2.cx + arg0Hero2.xr) * 24.0;
+                }
+                @:bypassAccessor arg0DeadHero.x = customSlowSpeed;
+                arg0DeadHero.posChanged = true;
+                if (arg0Hero.spr != null) {
+                    y = arg0Hero.spr.y;
+                } else {
+                    y = (arg0Hero.cy + arg0Hero.yr) * 24.0;
+                }
+                @:bypassAccessor arg0DeadHero.y = y;
+                var play: AnimManager = this.deadHero.get_anim().play("knee", null, null);
+                if (!play.destroyed && play.stack.length > 0) {
+                    play.stack[play.stack.length - 1].speed = 0.1;
+                }
+                play.stopOnLastFrame();
+                this.consumeFx = new Consume(this.deadHero, false);
+                this.consumeFx.consume(tool.ConsumeDir.Down, 12, 1.5, 4.0);
+            };
+            500 >> @:step {
+                var homunculus: en.Homunculus = new en.Homunculus(pr.Game.ME.curLevel, (this).hero.cx, (this).hero.cy, true, false, null);
+                homunculus.init();
+                (this).hom = homunculus;
+                var arg0Hero2: en.Hero = (this).hero;
+                var arg0Hero: en.Hero = (this).hero;
+                (this).hom.setPosPixel((arg0Hero2.cx + arg0Hero2.xr) * 24.0, (arg0Hero.cy + arg0Hero.yr) * 24.0 - 1.0);
+                var arg0Hom: en.Homunculus = (this).hom;
+                var dir: Int = ((this).hero.dir >= 0 ? 1 : -1);
+                if (arg0Hom.onDirChange != null && arg0Hom.dir != dir) {
+                    arg0Hom.onDirChange(dir);
+                }
+                @:bypassAccessor arg0Hom.dir = dir;
+            };
+            1500;
+            this.hero.say(Lang.t._("Adieu !"), null, null, null);
+            1500;
+            this.closeAllSays();
+            this.dissolutionLevel = 0;
+            3000;
+            this.hom.say(Lang.t._("..."), null, null, null);
+            end;
+            pr.Game.ME.curLevel.viewport.track(this.hom, null);
+            pr.Game.ME.curLevel.tw.createMs(this.rayOfLight.alpha, 0.0, 300.0);
+            pr.Game.ME.curLevel.tw.createMs(this.blackBg.alpha, 0.0, 300.0);
+            this.hom.say(Lang.t._("...Et bien quoi ??? Ça ne marche pas ?!"), null, null, null);
+            Audio.ME.stopMusic(null);
+            end;
+            this.closeAllSays();
+            @:step {
+                var arg0Hom: en.Homunculus = this.hom;
+                this.walkUntil(this.hom, (arg0Hom.cx + arg0Hom.xr) * 24.0 + 120.0, null, 0.1, true, 2.0, null);
+            };
+            500 >> @:step {
+                var customSlowSpeed: ((Float) -> Void);
+                var arg0Tw: Tweenie = (this).tw;
+                arg0Tw.createMs(this.endMask.alpha, 1.0, 3000);
+            };
+            pr.Game.ME.curLevel.viewport.slowDown(99999.0, 0.1);
+            pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x - 500.0, pr.Game.ME.curLevel.viewport.y - 500.0, null);
+            4000;
+            this.destroyed = true;
         });
-        this.cm.__add(function() {
-        var arg0RayOfLight: HSprite = this.rayOfLight;
-        var arg0Hero: en.Hero = this.hero;
-        var hSprite: Float = (arg0Hero.cx + arg0Hero.xr) * 24.0 + this.hero.dir * 10;
-        var arg0Hero2: en.Hero = this.hero;
-        arg0RayOfLight.posChanged = true;
-        @:bypassAccessor arg0RayOfLight.x = hSprite;
-        arg0RayOfLight.posChanged = true;
-        @:bypassAccessor arg0RayOfLight.y = (arg0Hero2.cy + arg0Hero2.yr) * 24.0;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void {
-        var fn2: ((Float) -> Void);
-        pr.Game.ME.curLevel.tw.createMs(this.rayOfLight.alpha, 0.75, 1000);
-        }, 350, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void {
-        var fn2: ((Float) -> Void);
-        pr.Game.ME.curLevel.tw.createMs(this.blackBg.alpha, 1.0, 1000);
-        }, 350, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1500, null);
-        this.cm.__add(function(): Void {
-        this.dissolutionLevel = 25;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t._("Ce Royaume est peut-être perdu à jamais... mais au moins, je vais enfin trouver la paix."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.dissolutionLevel = 100;
-    }, 0, null);
-        this.cm.__add(function() {
-        var customSlowSpeed: Float;
-        var y: Float;
-        this.hero.visible = false;
-        this.deadHero.set_visible(true);
-        var arg0DeadHero: HSprite = this.deadHero;
-        var arg0Hero2: en.Hero = this.hero;
-        var arg0Hero: en.Hero = this.hero;
-        arg0DeadHero.posChanged = true;
-        if (arg0Hero2.spr != null) {
-            customSlowSpeed = arg0Hero2.spr.x;
-        } else {
-            customSlowSpeed = (arg0Hero2.cx + arg0Hero2.xr) * 24.0;
-        }
-        @:bypassAccessor arg0DeadHero.x = customSlowSpeed;
-        arg0DeadHero.posChanged = true;
-        if (arg0Hero.spr != null) {
-            y = arg0Hero.spr.y;
-        } else {
-            y = (arg0Hero.cy + arg0Hero.yr) * 24.0;
-        }
-        @:bypassAccessor arg0DeadHero.y = y;
-        var play: AnimManager = this.deadHero.get_anim().play("knee", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.1;
-        }
-        play.stopOnLastFrame();
-        this.consumeFx = new Consume(this.deadHero, false);
-        this.consumeFx.consume(tool.ConsumeDir.Down, 12, 1.5, 4.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void {
-        var homunculus: en.Homunculus = new en.Homunculus(pr.Game.ME.curLevel, (this).hero.cx, (this).hero.cy, true, false, null);
-        homunculus.init();
-        (this).hom = homunculus;
-        var arg0Hero2: en.Hero = (this).hero;
-        var arg0Hero: en.Hero = (this).hero;
-        (this).hom.setPosPixel((arg0Hero2.cx + arg0Hero2.xr) * 24.0, (arg0Hero.cy + arg0Hero.yr) * 24.0 - 1.0);
-        var arg0Hom: en.Homunculus = (this).hom;
-        var dir: Int = ((this).hero.dir >= 0 ? 1 : -1);
-        if (arg0Hom.onDirChange != null && arg0Hom.dir != dir) {
-            arg0Hom.onDirChange(dir);
-        }
-        @:bypassAccessor arg0Hom.dir = dir;
-        }, 500, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1500, null);
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t._("Adieu !"), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1500, null);
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.dissolutionLevel = 0;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 3000, null);
-        this.cm.__add(function(): Void {
-        this.hom.say(Lang.t._("..."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hom, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        var fn2: ((Float) -> Void);
-        pr.Game.ME.curLevel.tw.createMs(this.rayOfLight.alpha, 0.0, 300.0);
-    }, 0, null);
-        this.cm.__add(function() {
-        var fn2: ((Float) -> Void);
-        pr.Game.ME.curLevel.tw.createMs(this.blackBg.alpha, 0.0, 300.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hom.say(Lang.t._("...Et bien quoi ??? Ça ne marche pas ?!"), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        Audio.ME.stopMusic(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Hom: en.Homunculus = this.hom;
-        this.walkUntil(this.hom, (arg0Hom.cx + arg0Hom.xr) * 24.0 + 120.0, null, 0.1, true, 2.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void {
-        var customSlowSpeed: ((Float) -> Void);
-        var arg0Tw: Tweenie = (this).tw;
-        arg0Tw.createMs(this.endMask.alpha, 1.0, 3000);
-        }, 500, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.slowDown(99999.0, 0.1);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x - 500.0, pr.Game.ME.curLevel.viewport.y - 500.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 4000, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
         this.onDisposeCb = function() {
         pr.Game.ME.curLevel.viewport.cancelSlowDown();
         var arg0EndMask: h2d.Graphics = this.endMask;

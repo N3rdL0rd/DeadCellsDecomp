@@ -89,142 +89,82 @@ class EnterRoomDeathBoss extends GameCinematic {
                     }
                 }
                 1500;
+                @:step {
+                    var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                    shadowSprBack.x = curLevelViewport.realX + curLevelViewport.wid * 0.5 + 360.0;
+                    shadowSprBack.y = (moveDestY - 1.5) * 24.0;
+                };
+                shadowSprBack.set_visible(true);
+                @:step {
+                    var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                    this.tw.createMs(shadowSprBack.x, curLevelViewport.realX - curLevelViewport.wid * 0.5 - 240.0, 600.0);
+                };
+                300;
+                pr.Game.ME.curLevel.viewport.shakeS(0.7, 0.7, 1.0);
+                1000;
+                @:step {
+                    if (shadowSprBack != null && shadowSprBack.parent != null) {
+                        shadowSprBack.parent.removeChild(shadowSprBack);
+                    }
+                };
+                @:step {
+                    var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                    shadowSprFront.x = curLevelViewport.realX - curLevelViewport.wid * 0.5 - 360.0;
+                    shadowSprFront.y = moveDestY * 24;
+                };
+                shadowSprFront.set_visible(true);
+                @:step {
+                    var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                    this.tw.createMs(shadowSprFront.x, curLevelViewport.realX + curLevelViewport.wid * 0.5 + 240.0, 750.0);
+                };
+                300;
+                pr.Game.ME.curLevel.viewport.shakeS(1.5, 1.5, 0.7);
+                1000;
+                @:step {
+                    if (shadowSprFront != null && shadowSprFront.parent != null) {
+                        shadowSprFront.parent.removeChild(shadowSprFront);
+                    }
+                };
+                boss.get_mvFly().onTargetReached = function() {
+                    boss.setPosPixel(moveDestX * 24, (boss.cy + boss.yr) * 24.0);
+                    boss.resetMove();
+                    this.cm.signal("targetReached");
+                };
+                boss.move.goto(moveDestX, boss.cy);
+                boss.move.speed = 7.0;
+                boss.spr.get_anim().play("walk", null, null).loop(null);
+                end("targetReached");
+                100;
+                boss.spr.get_anim().play("taunt_start", null, null).play("taunt_loop", 99999, true);
+                this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
+                if (boss.infos.props.combatMusic != null) {
+                    @:step {
+                        var me: Audio = Audio.ME;
+                        var loop: hxd.res.Sound = tool.MusicManager.get(boss.infos.props.combatMusic, null);
+                        me.overrideMusic(loop, tool.MusicManager.get(boss.infos.props.combatMusicIntro, null), null);
+                    };
+                }
+                500;
+                if (game.isScoring()) {
+                    500;
+                    this.triggerEliteScoring();
+                }
+                1500;
+                for (e in forceFields) {
+                    e.close(null);
+                }
+                500;
+                hero.lookAt(boss);
+                boss.spr.get_anim().stopWithStateAnims();
+                game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
+                pr.Game.ME.curLevel.viewport.track(hero, false);
+                HUD.ME.show(null);
+                boss.setNemesisTarget(hero);
+                boss.unlockAi();
+                boss._level.viewport.tweenZoom(1.0, 500.0);
+                boss.setReady();
+                this.destroyed = true;
             });
-            this.cm.__add(() -> {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        shadowSprBack.x = curLevelViewport.realX + curLevelViewport.wid * 0.5 + 360.0;
-        shadowSprBack.y = (moveDestY - 1.5) * 24.0;
-        return;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        shadowSprBack.set_visible(true);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-
-        this.tw.createMs(shadowSprBack.x, curLevelViewport.realX - curLevelViewport.wid * 0.5 - 240.0, 600.0);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 300, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.7, 0.7, 1.0);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 1000, null);
-            this.cm.__add(function() {
-        if (shadowSprBack != null && shadowSprBack.parent != null) {
-            shadowSprBack.parent.removeChild(shadowSprBack);
-        }
-    }, 0, null);
-            this.cm.__add(() -> {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        shadowSprFront.x = curLevelViewport.realX - curLevelViewport.wid * 0.5 - 360.0;
-        shadowSprFront.y = moveDestY * 24;
-        return;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        shadowSprFront.set_visible(true);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-
-        this.tw.createMs(shadowSprFront.x, curLevelViewport.realX + curLevelViewport.wid * 0.5 + 240.0, 750.0);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 300, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(1.5, 1.5, 0.7);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 1000, null);
-            this.cm.__add(function() {
-        if (shadowSprFront != null && shadowSprFront.parent != null) {
-            shadowSprFront.parent.removeChild(shadowSprFront);
-        }
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        boss.get_mvFly().onTargetReached = function() {
-        boss.setPosPixel(moveDestX * 24, (boss.cy + boss.yr) * 24.0);
-        boss.resetMove();
-        this.cm.signal("targetReached");
-    };
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        boss.move.goto(moveDestX, boss.cy);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        boss.move.speed = 7.0;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        boss.spr.get_anim().play("walk", null, null).loop(null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "targetReached");
-            this.cm.__add(function(): Void {
-        }, 100, null);
-            this.cm.__add(function(): Void {
-        boss.spr.get_anim().play("taunt_start", null, null).play("taunt_loop", 99999, true);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-
-        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-        }, 0, null);
-            if (boss.infos.props.combatMusic != null) {
-                this.cm.__add(function() {
-        var me: Audio = Audio.ME;
-        var loop: hxd.res.Sound = tool.MusicManager.get(boss.infos.props.combatMusic, null);
-        me.overrideMusic(loop, tool.MusicManager.get(boss.infos.props.combatMusicIntro, null), null);
-    }, 0, null);
-            }
-            this.cm.__add(function(): Void {
-        }, 500, null);
-            if (game.isScoring()) {
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-        this.triggerEliteScoring();
-    }, 0, null);
-            }
-            this.cm.__add(function(): Void {
-        }, 1500, null);
-            for (e in forceFields) {
-                this.cm.__add(function(): Void {
-        e.close(null);
-    }, 0, null);
-            }
-            this.cm.__add(function(): Void {
-        }, 500, null);
-            this.cm.__add(function(): Void {
-        hero.lookAt(boss);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        boss.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-
-        game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, false);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        boss.setNemesisTarget(hero);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        boss.unlockAi();
-    }, 0, null);
-            this.cm.__add(function() {
-        boss._level.viewport.tweenZoom(1.0, 500.0);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        boss.setReady();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
         }
     }
 

@@ -114,52 +114,40 @@ class EndScoreMode extends Process {
         }
         this.stepChrono.flow.alpha = 0.0;
         this.saveScore();
-        this.cm.__beginNewQueue();
-        this.cm.__add(function() {
-        var fb: FlowBox = this.fb;
-        setY(fb, fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())));
-    }, 0, null);
-        this.cm.__add(function() {
-        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 300.0).end(() -> this.cm.signal(null));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        if (this.stepBonus != null) {
-            this.cm.__add(function() {
-        (this.tw.createMs(this.stepBonus.flow.alpha, 1.0, 300.0)).end(() -> this.cm.signal(null));
-    }, 0, null);
-            this.cm.__add(function(): Void {
-            }, 0, "");
-            this.cm.__add(function(): Void {
-            }, 300, null);
-        }
-        this.cm.__add(function() {
-        (this.tw.createMs(this.stepChrono.flow.alpha, 1.0, 300.0)).end(() -> this.cm.signal(null));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function() {
-        (this.tw.createMs(this.stepTotal.flow.alpha, 1.0, 300.0)).end(() -> this.cm.signal(null));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(() -> this.growTotalScore(pr.Game.ME.scoring.exploScore.get()), 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "growScore");
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function() {
-        (this.tw.createMs(this.sendText.alpha, 1.0, 200.0)).end(() -> this.cm.signal(null));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(() -> this.onResize(), 0, null);
+        this.cm.create({
+            @:step {
+                var fb: FlowBox = this.fb;
+                setY(fb, fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())));
+            };
+            this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 300.0).end(() -> this.cm.signal(null));
+            end;
+            1000;
+            if (this.stepBonus != null) {
+                @:step {
+                    (this.tw.createMs(this.stepBonus.flow.alpha, 1.0, 300.0)).end(() -> this.cm.signal(null));
+                };
+                end;
+                300;
+            }
+            @:step {
+                (this.tw.createMs(this.stepChrono.flow.alpha, 1.0, 300.0)).end(() -> this.cm.signal(null));
+            };
+            end;
+            300;
+            @:step {
+                (this.tw.createMs(this.stepTotal.flow.alpha, 1.0, 300.0)).end(() -> this.cm.signal(null));
+            };
+            end;
+            300;
+            this.growTotalScore(pr.Game.ME.scoring.exploScore.get());
+            end("growScore");
+            300;
+            @:step {
+                (this.tw.createMs(this.sendText.alpha, 1.0, 200.0)).end(() -> this.cm.signal(null));
+            };
+            end;
+            this.onResize();
+        });
         this.onResize();
     }
 

@@ -108,128 +108,71 @@ class EnterThroneRoomAsKing extends GameCinematic {
             this.cd.setF("walking", 0.7 * this.cd.baseFps, true, null);
             700;
             this.boss.spr.get_anim().play("runShield", null, null).loop(null);
+            @:step {
+                var heroCx: Int = this.hero.cx;
+                var heroXr: Float = this.hero.xr;
+                var value: Float = heroCx + heroXr + 1.0;
+                var bossCx: Int = this.boss.cx;
+                var bossXr: Float = this.boss.xr;
+                var timeToRun2: Float = Math.abs((value - (bossCx + bossXr - 0.75)) / 18.0);
+                timeToRun = timeToRun2;
+            };
+            this.cd.setS("runningShield", timeToRun, () -> this.cm.signal("running"));
+            end("running");
+            this.impactX = (this.hero.cx - 1.0) * 24.0;
+            this.impactY = (this.hero.cy + this.hero.yr - 1.5) * 24.0;
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_hit_hero, null, null, null);
+            pr.Game.ME.curLevel.fx.impact(this.impactX, this.impactY, 50, -1, 0.8);
+            if (Main.ME != null && Main.ME.options.noBlood == false) {
+                pr.Game.ME.curLevel.fx.playAnimOld("fx_bloodA/bloodA", this.impactX, this.impactY, -1, 3.0, null, false);
+            }
+            this.boss.spr.get_anim().play("idle", null, null).loop(null);
+            pr.Game.ME.curLevel.viewport.shakeS(2.5, 0.6, 0.3);
+            if (this.boss.infos.props.combatMusic != null) {
+                @:step {
+                    var me: Audio = Audio.ME;
+                    var loop: hxd.res.Sound = tool.MusicManager.get(this.boss.infos.props.combatMusic, null);
+                    me.overrideMusic(loop, tool.MusicManager.get(this.boss.infos.props.combatMusicIntro, null), null);
+                };
+            }
+            @:step {
+                var arg0Cd: Cooldown = this.cd;
+                arg0Cd.setF("heroRolling", 0.4 * this.cd.baseFps, true, null);
+            };
+            this.hero.spr.get_anim().play("rolling", null, null).reverse().setSpeed(2.0).loop(null);
+            pr.Game.ME.curLevel.viewport.track(this.hero, false);
+            400;
+            this.hero.spr.get_anim().play("land", null, null).loop(null);
+            @:step {
+                var arg0Cd: Cooldown = this.cd;
+                arg0Cd.setF("heroSliding", 0.5 * this.cd.baseFps, true, null);
+            };
+            1000;
+            this.hero.spr.get_anim().play("idle", null, null).loop(null);
+            500;
+            this.hero.spr.get_anim().play("runB", null, null).loop(null);
+            @:step {
+                var arg0Cd: Cooldown = this.cd;
+                arg0Cd.setF("comingBack", this.cd.baseFps, true, null);
+            };
+            700;
+            500;
+            this.hero.spr.get_anim().play("idle", null, null).loop(null);
+            500;
+            this.hero.spr.get_anim().play("no", null, null);
+            500;
+            this.boss.spr.get_anim().stopWithStateAnims();
+            this.hero.spr.get_anim().stopWithStateAnims();
+            HUD.ME.show(null);
+            this.boss.setNemesisTarget(this.hero);
+            this.boss.unlockAi();
+            this.boss.setReady();
+            @:step {
+                var bossCd: tool.Cooldown = this.boss.cd;
+                bossCd.unset("introWait");
+            };
+            this.destroyed = true;
         });
-        this.cm.__add(() -> {
-        var heroCx: Int = this.hero.cx;
-        var heroXr: Float = this.hero.xr;
-        var value: Float = heroCx + heroXr + 1.0;
-        var bossCx: Int = this.boss.cx;
-        var bossXr: Float = this.boss.xr;
-        var timeToRun2: Float = Math.abs((value - (bossCx + bossXr - 0.75)) / 18.0);
-        timeToRun = timeToRun2;
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var getCdObject: CdInst;
-        this.cd.setS("runningShield", timeToRun, () -> this.cm.signal("running"));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "running");
-        this.cm.__add(function(): Void {
-        this.impactX = (this.hero.cx - 1.0) * 24.0;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.impactY = (this.hero.cy + this.hero.yr - 1.5) * 24.0;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_hit_hero, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.impact(this.impactX, this.impactY, 50, -1, 0.8);
-    }, 0, null);
-        if (Main.ME != null && Main.ME.options.noBlood == false) {
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.playAnimOld("fx_bloodA/bloodA", this.impactX, this.impactY, -1, 3.0, null, false);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("idle", null, null).loop(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(2.5, 0.6, 0.3);
-    }, 0, null);
-        if (this.boss.infos.props.combatMusic != null) {
-            this.cm.__add(function() {
-        var me: Audio = Audio.ME;
-        var loop: hxd.res.Sound = tool.MusicManager.get(this.boss.infos.props.combatMusic, null);
-        me.overrideMusic(loop, tool.MusicManager.get(this.boss.infos.props.combatMusicIntro, null), null);
-    }, 0, null);
-        }
-        this.cm.__add(function() {
-        var cdInst: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd.setF("heroRolling", 0.4 * this.cd.baseFps, true, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        this.hero.spr.get_anim().play("rolling", null, null).reverse().setSpeed(2.0).loop(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hero, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 400, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("land", null, null).loop(null);
-    }, 0, null);
-        this.cm.__add(function() {
-        var cdInst: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd.setF("heroSliding", 0.5 * this.cd.baseFps, true, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("idle", null, null).loop(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("runB", null, null).loop(null);
-    }, 0, null);
-        this.cm.__add(function() {
-        var cdInst2: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd.setF("comingBack", this.cd.baseFps, true, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 700, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("idle", null, null).loop(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("no", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.setNemesisTarget(this.hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.unlockAi();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.setReady();
-    }, 0, null);
-        this.cm.__add(function() {
-        var bossCd: tool.Cooldown = this.boss.cd;
-        bossCd.unset("introWait");
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public override function update(): Void {

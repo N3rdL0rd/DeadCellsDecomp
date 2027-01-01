@@ -111,697 +111,463 @@ class MeetCollectorEnd extends GameCinematic {
         } else {
             flag = false;
         }
-        if (!flag) {
-            this.cm.__add(function(): Void {
-        this.cd.setF("waitForGround", 99999.0 * this.cd.baseFps, true, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "onGround");
-            this.cm.__add(function(): Void {
-        }, 300, null);
-        }
-        this.cm.__add(function(): Void {
-        this.heroWalkUntilEntity(this.hero, this.collector, cast 192, 2.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "walk");
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(this.collector);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.collector.lookAt(this.hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        if (this.hero.hasSkin("king", null)) {
-            this.cm.__add(function(): Void {
-        this.collector.say(Lang.t._("Oh... Je vois que vous avez retrouvé votre enveloppe originelle."), null, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "");
-            this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("ohYes", null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 1000, null);
-        } else {
-            this.cm.__add(function(): Void {
-        this.collector.say(Lang.t._("Bienvenue mon lugubre ami !"), null, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "");
-            this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("heyIdle", null, null).reverse().play("hey", 99999, true);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 1000, null);
-            this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("heyIdle", null, null);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        this.collector.lookAt(this.cureMachine);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function(): Void {
-        this.collector.say(Lang.t._("Voici le Catalyseur, mon... je veux dire, notre dernier espoir."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.slowDown(99999.0, 0.25);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.customMask(16777215, 1.0, 0.4, 0.1, 0.5, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        var cureMachineFocusTop: en.FocusEntity = this.cureMachine.focusTop;
-        var cureMachineFocusTop2: en.FocusEntity = this.cureMachine.focusTop;
-        pr.Game.ME.curLevel.viewport.goTo((cureMachineFocusTop.cx + cureMachineFocusTop.xr) * 24.0, (cureMachineFocusTop2.cy + cureMachineFocusTop2.yr) * 24.0 - cureMachineFocusTop2.hei * 0.5, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 400, null);
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.slowDown(99999.0, 0.15);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.setZoom(1.5);
-        }, 0, null);
-        this.cm.__add(function() {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var cureMachineFocusTop: en.FocusEntity = this.cureMachine.focusTop;
-        var cureMachineFocusTop2: en.FocusEntity = this.cureMachine.focusTop;
-        curLevelViewport.x = curLevelViewport.tx = (cureMachineFocusTop.cx + cureMachineFocusTop.xr) * 24.0;
-        curLevelViewport.y = curLevelViewport.ty = (cureMachineFocusTop2.cy + cureMachineFocusTop2.yr) * 24.0 - (cureMachineFocusTop2.hei * 0.5);
-        curLevelViewport.dx = curLevelViewport.dy = 0.0;
-        curLevelViewport.updateRealPos();
-        curLevelViewport.oldRealX = curLevelViewport.realX;
-        curLevelViewport.oldRealY = curLevelViewport.realY;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var viewportX: Float = pr.Game.ME.curLevel.viewport.x;
-        var cureMachineFocusBot: en.FocusEntity = this.cureMachine.focusBot;
-        var cureMachineFocusBotCenterY: Float = (cureMachineFocusBot.cy + cureMachineFocusBot.yr) * 24.0 - cureMachineFocusBot.hei * 0.5;
+        this.cm.chain({
+            if (!flag) {
+                this.cd.setF("waitForGround", 99999.0 * this.cd.baseFps, true, null);
+                end("onGround");
+                300;
+            }
+            this.heroWalkUntilEntity(this.hero, this.collector, cast 192, 2.0, null);
+            end("walk");
+            pr.Game.ME.curLevel.fx.attackAnnounce(this.collector);
+            this.collector.lookAt(this.hero);
+            500;
+            if (this.hero.hasSkin("king", null)) {
+                this.collector.say(Lang.t._("Oh... Je vois que vous avez retrouvé votre enveloppe originelle."), null, null, null);
+                end;
+                this.closeAllSays();
+                this.hero.spr.get_anim().play("ohYes", null, null);
+                1000;
+            } else {
+                this.collector.say(Lang.t._("Bienvenue mon lugubre ami !"), null, null, null);
+                end;
+                this.closeAllSays();
+                this.hero.spr.get_anim().play("heyIdle", null, null).reverse().play("hey", 99999, true);
+                1000;
+                this.hero.spr.get_anim().play("heyIdle", null, null);
+            }
+            this.collector.lookAt(this.cureMachine);
+            300;
+            this.collector.say(Lang.t._("Voici le Catalyseur, mon... je veux dire, notre dernier espoir."), null, null, null);
+            end;
+            this.closeAllSays();
+            @:step {
+                var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                curLevelViewport.slowDown(99999.0, 0.25);
+            };
+            pr.Game.ME.curLevel.fx.customMask(16777215, 1.0, 0.4, 0.1, 0.5, null);
+            @:step {
+                var cureMachineFocusTop: en.FocusEntity = this.cureMachine.focusTop;
+                var cureMachineFocusTop2: en.FocusEntity = this.cureMachine.focusTop;
+                pr.Game.ME.curLevel.viewport.goTo((cureMachineFocusTop.cx + cureMachineFocusTop.xr) * 24.0, (cureMachineFocusTop2.cy + cureMachineFocusTop2.yr) * 24.0 - cureMachineFocusTop2.hei * 0.5, null);
+            };
+            400;
+            @:step {
+                var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                curLevelViewport.slowDown(99999.0, 0.15);
+            };
+            pr.Game.ME.curLevel.viewport.setZoom(1.5);
+            @:step {
+                var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                var cureMachineFocusTop: en.FocusEntity = this.cureMachine.focusTop;
+                var cureMachineFocusTop2: en.FocusEntity = this.cureMachine.focusTop;
+                curLevelViewport.x = curLevelViewport.tx = (cureMachineFocusTop.cx + cureMachineFocusTop.xr) * 24.0;
+                curLevelViewport.y = curLevelViewport.ty = (cureMachineFocusTop2.cy + cureMachineFocusTop2.yr) * 24.0 - (cureMachineFocusTop2.hei * 0.5);
+                curLevelViewport.dx = curLevelViewport.dy = 0.0;
+                curLevelViewport.updateRealPos();
+                curLevelViewport.oldRealX = curLevelViewport.realX;
+                curLevelViewport.oldRealY = curLevelViewport.realY;
+            };
+            300;
+            @:step {
+                var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                var viewportX: Float = pr.Game.ME.curLevel.viewport.x;
+                var cureMachineFocusBot: en.FocusEntity = this.cureMachine.focusBot;
+                var cureMachineFocusBotCenterY: Float = (cureMachineFocusBot.cy + cureMachineFocusBot.yr) * 24.0 - cureMachineFocusBot.hei * 0.5;
+                curLevelViewport.tw.createMs(curLevelViewport.realX, viewportX, 3000);
+                curLevelViewport.tw.createMs(curLevelViewport.realY, cureMachineFocusBotCenterY, 3000);
+                curLevelViewport.cd.setF("linearMovement", 3.0 * curLevelViewport.cd.baseFps, true, null);
+                curLevelViewport.goTo(viewportX, cureMachineFocusBotCenterY, true);
+            };
+            3000;
+            @:step {
+                var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                curLevelViewport.slowDown(99999.0, 0.5);
+            };
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 1500.0);
+            @:step {
+                var arg0Hero: en.Hero = this.hero;
+                var arg0Hero2: en.Hero = this.hero;
+                pr.Game.ME.curLevel.viewport.goTo((arg0Hero.cx + arg0Hero.xr) * 24.0 + 100.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5 - 50.0, null);
+            };
+            this.collector.lookAt(this.hero);
+            2500;
+            pr.Game.ME.curLevel.viewport.cancelSlowDown();
+            this.collector.say(Lang.t._("Combien d'aberrations avez-vous fait disparaître cette fois ? Combien de Cellules m’avez-vous amenées ?"), null, null, null);
+            end;
+            this.closeAllSays();
+            this.hero.spr.get_anim().play("what", null, null);
+            1000;
+            this.collector.lookAt(this.cureMachine);
+            500;
+            this.collector.say(Lang.t._("Auriez-vous l’amabilité de les déposer dans le Catalyseur, s’il vous plaît ?"), null, null, null);
+            end;
+            this.closeAllSays();
+            this.heroWalkUntilEntity(this.hero, this.collector, cast 120, 2.0, null);
+            @:step {
+                var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                curLevelViewport.customSlowSpeed = -1.0;
+                curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
+            };
+            pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x + 50.0, pr.Game.ME.curLevel.viewport.y - 40.0, null);
+            end("walk");
+            500;
+            pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_cells_load, this.hero.get_headX(), this.hero.get_headY() - 48.0, null, null, null);
+            this.hero.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
+            this.cd.setF("chargeCell", 0.5 * this.cd.baseFps, true, null);
+            pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.5, 5.0);
+            500;
+            for (c in cells) {
+                @:step {
+                    var moved20283: Float = this.hero.get_headX();
+                    var moved20349: Float = (this.hero.get_headY() - 48.0);
+                    c.x = moved20283;
+                    c.y = moved20349;
+                };
+                this.tw.createMs(c.cellScale, 1.0, 200.0).end(function(): Void {
+                    pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.upgrade_invest, c.x, c.y, null, null, null);
+                    this.tw.createS(c.x, posCureMachineHole.x, 0.1 + Math.random() * 0.1);
 
-        curLevelViewport.tw.createMs(curLevelViewport.realX, viewportX, 3000);
-        curLevelViewport.tw.createMs(curLevelViewport.realY, cureMachineFocusBotCenterY, 3000);
-        curLevelViewport.cd.setF("linearMovement", 3.0 * curLevelViewport.cd.baseFps, true, null);
-        curLevelViewport.goTo(viewportX, cureMachineFocusBotCenterY, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 3000, null);
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.slowDown(99999.0, 0.5);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 1500.0);
-        }, 0, null);
-        this.cm.__add(function() {
-        var arg0Hero: en.Hero = this.hero;
-        var arg0Hero2: en.Hero = this.hero;
-        pr.Game.ME.curLevel.viewport.goTo((arg0Hero.cx + arg0Hero.xr) * 24.0 + 100.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5 - 50.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.collector.lookAt(this.hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 2500, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.cancelSlowDown();
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        this.collector.say(Lang.t._("Combien d'aberrations avez-vous fait disparaître cette fois ? Combien de Cellules m’avez-vous amenées ?"), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("what", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.collector.lookAt(this.cureMachine);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.collector.say(Lang.t._("Auriez-vous l’amabilité de les déposer dans le Catalyseur, s’il vous plaît ?"), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.heroWalkUntilEntity(this.hero, this.collector, cast 120, 2.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.customSlowSpeed = -1.0;
-        curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x + 50.0, pr.Game.ME.curLevel.viewport.y - 40.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "walk");
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_cells_load, this.hero.get_headX(), this.hero.get_headY() - 48.0, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cd.setF("chargeCell", 0.5 * this.cd.baseFps, true, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.5, 5.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        for (c in cells) {
-            this.cm.__add(function(): Void {
-        var moved20283: Float = this.hero.get_headX();
-        var moved20349: Float = (this.hero.get_headY() - 48.0);
-        c.x = moved20283;
-        c.y = moved20349;
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        this.tw.createMs(c.cellScale, 1.0, 200.0).end(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.upgrade_invest, c.x, c.y, null, null, null);
-        this.tw.createS(c.x, posCureMachineHole.x, 0.1 + Math.random() * 0.1);
-
-        this.tw.createS(c.y, posCureMachineHole.y, 0.1 + Math.random() * 0.1).end(function() {
-        (this.tw.createMs(c.cellScale, 0.0, 200.0)).end(function() {
-        if (c != null && c.parent != null) {
-            c.parent.removeChild(c);
-        }
+                    this.tw.createS(c.y, posCureMachineHole.y, 0.1 + Math.random() * 0.1).end(function() {
+                    (this.tw.createMs(c.cellScale, 0.0, 200.0)).end(function() {
+                    if (c != null && c.parent != null) {
+                        c.parent.removeChild(c);
+                    }
+                    });
+                    });
+                });
+                20;
+            }
+            700;
+            pr.Game.ME.curLevel.viewport.cancelSlowDown();
+            this.hero.spr.get_anim().stopWithStateAnims();
+            pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 0.3);
+            @:step {
+                var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
+                var lockHole: en.inter.CMState = en.inter.CMState.LockHole;
+                arg0CureMachine.state = lockHole;
+                if (lockHole == en.inter.CMState.LockHole) {
+                    arg0CureMachine.hole.setFrame(0);
+                    arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+                } else {
+                    if (lockHole == en.inter.CMState.EmptyBigTank) {
+                        arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
+                        arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
+                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                    } else {
+                        if (lockHole == en.inter.CMState.EmptyLittleTank) {
+                            arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
+                            arg0CureMachine.tw.createMs(arg0CureMachine.smallTankFill.scaleY, 0.0, 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
+                            var cd2: tool.Cooldown = arg0CureMachine.cd;
+                            cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
+                            arg0CureMachine.delayer.addS(null, function(): Void {
+                var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
+                play.genSpeed = 0.1;
+                play.stopOnLastFrame();
+                (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
+                }, 0.35);
+                        } else {
+                            if (lockHole == en.inter.CMState.WaitFinal) {
+                                arg0CureMachine.onSkip();
+                            }
+                        }
+                    }
+                }
+            };
+            1000;
+            @:step {
+                var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
+                var lockHole: en.inter.CMState = en.inter.CMState.ShakeSteam;
+                arg0CureMachine.state = lockHole;
+                if (lockHole == en.inter.CMState.LockHole) {
+                    arg0CureMachine.hole.setFrame(0);
+                    arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+                } else {
+                    if (lockHole == en.inter.CMState.EmptyBigTank) {
+                        arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
+                        arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
+                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                    } else {
+                        if (lockHole == en.inter.CMState.EmptyLittleTank) {
+                            arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
+                            arg0CureMachine.tw.createMs(arg0CureMachine.smallTankFill.scaleY, 0.0, 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
+                            var cd2: tool.Cooldown = arg0CureMachine.cd;
+                            cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
+                            arg0CureMachine.delayer.addS(null, function(): Void {
+                var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
+                play.genSpeed = 0.1;
+                play.stopOnLastFrame();
+                (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
+                }, 0.35);
+                        } else {
+                            if (lockHole == en.inter.CMState.WaitFinal) {
+                                arg0CureMachine.onSkip();
+                            }
+                        }
+                    }
+                }
+            };
+            @:step {
+                var cureMachineFocusHole: en.FocusEntity = this.cureMachine.focusHole;
+                var cureMachineFocusHole2: en.FocusEntity = this.cureMachine.focusHole;
+                pr.Game.ME.curLevel.viewport.goTo((cureMachineFocusHole.cx + cureMachineFocusHole.xr) * 24.0, (cureMachineFocusHole2.cy + cureMachineFocusHole2.yr) * 24.0 - cureMachineFocusHole2.hei * 0.5, null);
+            };
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 1000);
+            pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 4.0);
+            3000;
+            @:step {
+                var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                curLevelViewport.slowDown(99999.0, 0.5);
+            };
+            pr.Game.ME.curLevel.viewport.track(this.hero, null);
+            500;
+            this.collector.say(Lang.t._("Tout repose sur cette machine, celle qui devrait élaborer... La Panacée."), null, null, null);
+            end;
+            this.closeAllSays();
+            pr.Game.ME.curLevel.viewport.cancelSlowDown();
+            this.collector.lookAt(this.hero);
+            500;
+            this.collector.say(Lang.t._("Avez-vous déjà entendu parler de ce mythe ? Le remède à tout les maux..."), null, null, null);
+            end;
+            this.collector.say(Lang.t._("...distillé à partir de l’essence même de la vie."), null, null, null);
+            end;
+            this.closeAllSays();
+            this.hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
+            1000;
+            this.hero.spr.get_anim().play("idleThink", null, null).reverse().onEnd(() -> this.cm.signal("anim"));
+            end("anim");
+            this.hero.spr.get_anim().play("no", null, null);
+            1000;
+            this.collector.lookAt(this.cureMachine);
+            500;
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.5, 3000);
+            @:step {
+                var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                curLevelViewport.slowDown(99999.0, 0.2);
+            };
+            @:step {
+                var arg0Collector: en.inter.npc.Collector = this.collector;
+                var arg0Collector2: en.inter.npc.Collector = this.collector;
+                pr.Game.ME.curLevel.viewport.goTo((arg0Collector.cx + arg0Collector.xr) * 24.0, (arg0Collector2.cy + arg0Collector2.yr) * 24.0 - arg0Collector2.hei * 0.5, null);
+            };
+            @:step {
+                var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
+                var lockHole: en.inter.CMState = en.inter.CMState.EmptyBigTank;
+                arg0CureMachine.state = lockHole;
+                if (lockHole == en.inter.CMState.LockHole) {
+                    arg0CureMachine.hole.setFrame(0);
+                    arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+                } else {
+                    if (lockHole == en.inter.CMState.EmptyBigTank) {
+                        arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
+                        arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
+                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                    } else {
+                        if (lockHole == en.inter.CMState.EmptyLittleTank) {
+                            arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
+                            arg0CureMachine.tw.createMs(arg0CureMachine.smallTankFill.scaleY, 0.0, 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
+                            var cd2: tool.Cooldown = arg0CureMachine.cd;
+                            cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
+                            arg0CureMachine.delayer.addS(null, function(): Void {
+                var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
+                play.genSpeed = 0.1;
+                play.stopOnLastFrame();
+                (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
+                }, 0.35);
+                        } else {
+                            if (lockHole == en.inter.CMState.WaitFinal) {
+                                arg0CureMachine.onSkip();
+                            }
+                        }
+                    }
+                }
+            };
+            pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 3.0);
+            end("endCellsTransfert");
+            pr.Game.ME.curLevel.viewport.cancelSlowDown();
+            @:step {
+                var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
+                var lockHole: en.inter.CMState = en.inter.CMState.Wait1;
+                arg0CureMachine.state = lockHole;
+                if (lockHole == en.inter.CMState.LockHole) {
+                    arg0CureMachine.hole.setFrame(0);
+                    arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+                } else {
+                    if (lockHole == en.inter.CMState.EmptyBigTank) {
+                        arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
+                        arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
+                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                    } else {
+                        if (lockHole == en.inter.CMState.EmptyLittleTank) {
+                            arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
+                            arg0CureMachine.tw.createMs(arg0CureMachine.smallTankFill.scaleY, 0.0, 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
+                            var cd2: tool.Cooldown = arg0CureMachine.cd;
+                            cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
+                            arg0CureMachine.delayer.addS(null, function(): Void {
+                var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
+                play.genSpeed = 0.1;
+                play.stopOnLastFrame();
+                (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
+                }, 0.35);
+                        } else {
+                            if (lockHole == en.inter.CMState.WaitFinal) {
+                                arg0CureMachine.onSkip();
+                            }
+                        }
+                    }
+                }
+            };
+            1000;
+            this.collector.lookAt(this.hero);
+            500;
+            this.collector.say(Lang.t._("Enfin, à en croire les écrits des Premiers Alchimistes."), null, null, null);
+            end;
+            this.collector.say(Lang.t._("Des histoires absurdes imaginées par de vieux séniles. Des contes pour enfant crédules..."), null, null, null);
+            end;
+            this.collector.say(Lang.t._("Dépendance. Perte d’empathie. Soif de violence. Folie. Destruction."), null, null, null);
+            end;
+            this.collector.say(Lang.t._("Jouer avec l’essence vitale n’a jamais rien apporté de bénéfique."), null, null, null);
+            end;
+            this.closeAllSays();
+            this.collector.lookAt(this.cureMachine);
+            500;
+            @:step {
+                var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
+                var lockHole: en.inter.CMState = en.inter.CMState.EmptyLittleTank;
+                arg0CureMachine.state = lockHole;
+                if (lockHole == en.inter.CMState.LockHole) {
+                    arg0CureMachine.hole.setFrame(0);
+                    arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+                } else {
+                    if (lockHole == en.inter.CMState.EmptyBigTank) {
+                        arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
+                        arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
+                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                    } else {
+                        if (lockHole == en.inter.CMState.EmptyLittleTank) {
+                            arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
+                            arg0CureMachine.tw.createMs(arg0CureMachine.smallTankFill.scaleY, 0.0, 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
+                            var cd2: tool.Cooldown = arg0CureMachine.cd;
+                            cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
+                            arg0CureMachine.delayer.addS(null, function(): Void {
+                var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
+                play.genSpeed = 0.1;
+                play.stopOnLastFrame();
+                (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
+                }, 0.35);
+                        } else {
+                            if (lockHole == en.inter.CMState.WaitFinal) {
+                                arg0CureMachine.onSkip();
+                            }
+                        }
+                    }
+                }
+            };
+            pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.5, 0.5);
+            end("potionFill");
+            500;
+            this.cureMachine.cd.setF("emptyLittleTank", 0.01 * this.cureMachine.cd.baseFps, false);
+            300 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_ping, null, null, null);
+            700;
+            @:step {
+                var potionAudio = pr.Game.ME.curLevel.lAudio;
+                var potionSound = hxd.Res.sfx.cine.rtc_collector_potion_loop;
+                var potionA = this.collector;
+                var potionB = this.collector;
+                potionAudio.playEventAt(potionSound, (potionA.cx + potionA.xr) * 24.0, (potionB.cy + potionB.yr) * 24.0 - potionB.hei * 0.5, null, null, null).holdWhile(() -> !this.destroyed, true, (null : (hxd.snd.Channel -> Void)));
+            };
+            this.collector.spr.get_anim().play("npcCollectorTake", null, null).setSpeed(0.25).onEnd(() -> this.cm.signal("anim"));
+            end("anim");
+            @:step {
+                var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
+                var lockHole: en.inter.CMState = en.inter.CMState.WaitFinal;
+                arg0CureMachine.state = lockHole;
+                if (lockHole == en.inter.CMState.LockHole) {
+                    arg0CureMachine.hole.setFrame(0);
+                    arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+                } else {
+                    if (lockHole == en.inter.CMState.EmptyBigTank) {
+                        arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
+                        arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
+                        arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                    } else {
+                        if (lockHole == en.inter.CMState.EmptyLittleTank) {
+                            arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
+                            arg0CureMachine.tw.createMs(arg0CureMachine.smallTankFill.scaleY, 0.0, 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
+                            var cd2: tool.Cooldown = arg0CureMachine.cd;
+                            cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
+                            arg0CureMachine.delayer.addS(null, function(): Void {
+                var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
+                play.genSpeed = 0.1;
+                play.stopOnLastFrame();
+                (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
+                }, 0.35);
+                        } else {
+                            if (lockHole == en.inter.CMState.WaitFinal) {
+                                arg0CureMachine.onSkip();
+                            }
+                        }
+                    }
+                }
+            };
+            this.collector.spr.get_anim().play("npcCollectorIdlePotion", null, null).loop(null).setSpeed(0.25);
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 500.0);
+            this.collector.lookAt(this.hero);
+            @:step {
+                var arg0Hero: en.Hero = this.hero;
+                var arg0Hero2: en.Hero = this.hero;
+                pr.Game.ME.curLevel.viewport.goTo((arg0Hero.cx + arg0Hero.xr) * 24.0 + 75.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5 - 50.0, null);
+            };
+            500;
+            this.collector.say(Lang.t._("Seulement... J’ai déjà écumé chaque recoin de l’île, plongé mes mains dans les entrailles des morts..."), null, null, null);
+            end;
+            this.collector.say(Lang.t._("...et disséqué les vivants. Peu furent volontaires, tous m'ont supplié d'arrêter."), null, null, null);
+            end;
+            this.closeAllSays();
+            this.collector.spr.get_anim().play("npcCollectorIdlePotionUp", null, null).loop(null).setSpeed(0.25);
+            1000;
+            this.collector.say(Lang.t._("Est-ce là le seul espoir qu'il me reste ? De vieux contes et légendes ?"), null, null, null);
+            end;
+            this.collector.say(Lang.t._("..."), null, null, null);
+            end;
+            this.collector.say(Lang.t._("Pathétique..."), null, null, null);
+            end;
+            this.closeAllSays();
+            this.hero.spr.get_anim().play("what", null, null);
+            this.collector.spr.get_anim().play("npcCollectorDrink", null, null).setSpeed(0.25).stopOnLastFrame().onEnd(() -> this.cm.signal("anim"));
+            pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_drink, this.collector.get_headX(), this.collector.get_headY(), null, null, null);
+            2000 >> pr.Game.ME.curLevel.fx.flashMask(16777215);
+            2000 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_white_screen, null, null, null);
+            end("anim");
+            pr.Game.ME.curLevel.fx.flashMask(16777215);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_white_screen, null, null, null);
+            @:step {
+                var play: AnimManager = this.collector.spr.get_anim().play("npcCollectorFall", null, null);
+                play.setSpeed(0.25);
+                play.play("npcCollectorFallIdle", 99999, true);
+                if (!play.destroyed && play.stack.length > 0) {
+                    play.stack[play.stack.length - 1].speed = 0.15;
+                }
+            };
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_fall2, null, null, null);
+            300 >> pr.Game.ME.curLevel.viewport.bumpAng(Math.PI / 2.0, 0.5);
+            300 >> pr.Game.ME.curLevel.fx.flashMask(16777215);
+            300 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_white_screen, null, null, null);
+            300 >> @:step {
+                var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
+                var loadCache: hxd.res.Sound = hxd.Res.sfx.cine.rtc_collector_fall;
+                var arg0Collector: en.inter.npc.Collector = (this).collector;
+                var arg0Collector2: en.inter.npc.Collector = (this).collector;
+                curLevelLAudio.playEventAt(loadCache, (arg0Collector.cx + arg0Collector.xr) * 24.0, (arg0Collector2.cy + arg0Collector2.yr) * 24.0, null, null, null);
+            };
+            1500;
+            pr.Game.ME.curLevel.viewport.stopTracking();
+            if (this.boss != null) {
+                this.boss.setPosCase(this.collector.cx, this.collector.cy - 1, null, null);
+            }
+            this.collector.destroy();
+            this.destroyed = true;
         });
-        });
-    });
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 20, null);
-        }
-        this.cm.__add(function(): Void {
-        }, 700, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.cancelSlowDown();
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 0.3);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
-        var lockHole: en.inter.CMState = en.inter.CMState.LockHole;
-        arg0CureMachine.state = lockHole;
-        if (lockHole == en.inter.CMState.LockHole) {
-            arg0CureMachine.hole.setFrame(0);
-            arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
-        } else {
-            if (lockHole == en.inter.CMState.EmptyBigTank) {
-                arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
-                arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
-                arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
-            } else {
-                if (lockHole == en.inter.CMState.EmptyLittleTank) {
-                    arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
-                    arg0CureMachine.tw.createMs(arg0CureMachine.smallTankFill.scaleY, 0.0, 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
-                    var cd2: tool.Cooldown = arg0CureMachine.cd;
-                    cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
-                    arg0CureMachine.delayer.addS(null, function(): Void {
-        var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
-        play.genSpeed = 0.1;
-        play.stopOnLastFrame();
-        (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
-        }, 0.35);
-                } else {
-                    if (lockHole == en.inter.CMState.WaitFinal) {
-                        arg0CureMachine.onSkip();
-                    }
-                }
-            }
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
-        var lockHole: en.inter.CMState = en.inter.CMState.ShakeSteam;
-        arg0CureMachine.state = lockHole;
-        if (lockHole == en.inter.CMState.LockHole) {
-            arg0CureMachine.hole.setFrame(0);
-            arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
-        } else {
-            if (lockHole == en.inter.CMState.EmptyBigTank) {
-                arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
-                arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
-                arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
-            } else {
-                if (lockHole == en.inter.CMState.EmptyLittleTank) {
-                    arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
-                    arg0CureMachine.tw.createMs(arg0CureMachine.smallTankFill.scaleY, 0.0, 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
-                    var cd2: tool.Cooldown = arg0CureMachine.cd;
-                    cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
-                    arg0CureMachine.delayer.addS(null, function(): Void {
-        var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
-        play.genSpeed = 0.1;
-        play.stopOnLastFrame();
-        (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
-        }, 0.35);
-                } else {
-                    if (lockHole == en.inter.CMState.WaitFinal) {
-                        arg0CureMachine.onSkip();
-                    }
-                }
-            }
-        }
-    }, 0, null);
-        this.cm.__add(function() {
-        var cureMachineFocusHole: en.FocusEntity = this.cureMachine.focusHole;
-        var cureMachineFocusHole2: en.FocusEntity = this.cureMachine.focusHole;
-        pr.Game.ME.curLevel.viewport.goTo((cureMachineFocusHole.cx + cureMachineFocusHole.xr) * 24.0, (cureMachineFocusHole2.cy + cureMachineFocusHole2.yr) * 24.0 - cureMachineFocusHole2.hei * 0.5, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 1000);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 4.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 3000, null);
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.slowDown(99999.0, 0.5);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hero, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.collector.say(Lang.t._("Tout repose sur cette machine, celle qui devrait élaborer... La Panacée."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.cancelSlowDown();
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        this.collector.lookAt(this.hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.collector.say(Lang.t._("Avez-vous déjà entendu parler de ce mythe ? Le remède à tout les maux..."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.collector.say(Lang.t._("...distillé à partir de l’essence même de la vie."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("idleThink", null, null).reverse().onEnd(() -> this.cm.signal("anim"));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("no", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.collector.lookAt(this.cureMachine);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.tweenZoom(1.5, 3000);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.slowDown(99999.0, 0.2);
-        }, 0, null);
-        this.cm.__add(function() {
-        var arg0Collector: en.inter.npc.Collector = this.collector;
-        var arg0Collector2: en.inter.npc.Collector = this.collector;
-        pr.Game.ME.curLevel.viewport.goTo((arg0Collector.cx + arg0Collector.xr) * 24.0, (arg0Collector2.cy + arg0Collector2.yr) * 24.0 - arg0Collector2.hei * 0.5, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
-        var lockHole: en.inter.CMState = en.inter.CMState.EmptyBigTank;
-        arg0CureMachine.state = lockHole;
-        if (lockHole == en.inter.CMState.LockHole) {
-            arg0CureMachine.hole.setFrame(0);
-            arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
-        } else {
-            if (lockHole == en.inter.CMState.EmptyBigTank) {
-                arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
-                arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
-                arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
-            } else {
-                if (lockHole == en.inter.CMState.EmptyLittleTank) {
-                    arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
-                    arg0CureMachine.tw.createMs(arg0CureMachine.smallTankFill.scaleY, 0.0, 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
-                    var cd2: tool.Cooldown = arg0CureMachine.cd;
-                    cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
-                    arg0CureMachine.delayer.addS(null, function(): Void {
-        var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
-        play.genSpeed = 0.1;
-        play.stopOnLastFrame();
-        (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
-        }, 0.35);
-                } else {
-                    if (lockHole == en.inter.CMState.WaitFinal) {
-                        arg0CureMachine.onSkip();
-                    }
-                }
-            }
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 3.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "endCellsTransfert");
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.cancelSlowDown();
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
-        var lockHole: en.inter.CMState = en.inter.CMState.Wait1;
-        arg0CureMachine.state = lockHole;
-        if (lockHole == en.inter.CMState.LockHole) {
-            arg0CureMachine.hole.setFrame(0);
-            arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
-        } else {
-            if (lockHole == en.inter.CMState.EmptyBigTank) {
-                arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
-                arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
-                arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
-            } else {
-                if (lockHole == en.inter.CMState.EmptyLittleTank) {
-                    arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
-                    arg0CureMachine.tw.createMs(arg0CureMachine.smallTankFill.scaleY, 0.0, 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
-                    var cd2: tool.Cooldown = arg0CureMachine.cd;
-                    cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
-                    arg0CureMachine.delayer.addS(null, function(): Void {
-        var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
-        play.genSpeed = 0.1;
-        play.stopOnLastFrame();
-        (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
-        }, 0.35);
-                } else {
-                    if (lockHole == en.inter.CMState.WaitFinal) {
-                        arg0CureMachine.onSkip();
-                    }
-                }
-            }
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.collector.lookAt(this.hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.collector.say(Lang.t._("Enfin, à en croire les écrits des Premiers Alchimistes."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.collector.say(Lang.t._("Des histoires absurdes imaginées par de vieux séniles. Des contes pour enfant crédules..."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.collector.say(Lang.t._("Dépendance. Perte d’empathie. Soif de violence. Folie. Destruction."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.collector.say(Lang.t._("Jouer avec l’essence vitale n’a jamais rien apporté de bénéfique."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.collector.lookAt(this.cureMachine);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
-        var lockHole: en.inter.CMState = en.inter.CMState.EmptyLittleTank;
-        arg0CureMachine.state = lockHole;
-        if (lockHole == en.inter.CMState.LockHole) {
-            arg0CureMachine.hole.setFrame(0);
-            arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
-        } else {
-            if (lockHole == en.inter.CMState.EmptyBigTank) {
-                arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
-                arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
-                arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
-            } else {
-                if (lockHole == en.inter.CMState.EmptyLittleTank) {
-                    arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
-                    arg0CureMachine.tw.createMs(arg0CureMachine.smallTankFill.scaleY, 0.0, 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
-                    var cd2: tool.Cooldown = arg0CureMachine.cd;
-                    cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
-                    arg0CureMachine.delayer.addS(null, function(): Void {
-        var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
-        play.genSpeed = 0.1;
-        play.stopOnLastFrame();
-        (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
-        }, 0.35);
-                } else {
-                    if (lockHole == en.inter.CMState.WaitFinal) {
-                        arg0CureMachine.onSkip();
-                    }
-                }
-            }
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.5, 0.5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "potionFill");
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.cureMachine.cd.setF("emptyLittleTank", 0.01 * this.cureMachine.cd.baseFps, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_ping, null, null, null); }, 300, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 700, null);
-        this.cm.__add(function(): Void {
-        var potionAudio = pr.Game.ME.curLevel.lAudio;
-        var potionSound = hxd.Res.sfx.cine.rtc_collector_potion_loop;
-        var potionA = this.collector;
-        var potionB = this.collector;
-        potionAudio.playEventAt(potionSound, (potionA.cx + potionA.xr) * 24.0, (potionB.cy + potionB.yr) * 24.0 - potionB.hei * 0.5, null, null, null).holdWhile(() -> !this.destroyed, true, (null : (hxd.snd.Channel -> Void)));
-    }, 0, null);
-        this.cm.__add(function() {
-        this.collector.spr.get_anim().play("npcCollectorTake", null, null).setSpeed(0.25).onEnd(() -> this.cm.signal("anim"));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
-        var lockHole: en.inter.CMState = en.inter.CMState.WaitFinal;
-        arg0CureMachine.state = lockHole;
-        if (lockHole == en.inter.CMState.LockHole) {
-            arg0CureMachine.hole.setFrame(0);
-            arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
-        } else {
-            if (lockHole == en.inter.CMState.EmptyBigTank) {
-                arg0CureMachine.tw.createMs(arg0CureMachine.frontBlue.alpha, 0.0, 4000);
-                arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 1.0, 4000);
-                arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
-            } else {
-                if (lockHole == en.inter.CMState.EmptyLittleTank) {
-                    arg0CureMachine.tw.createMs(arg0CureMachine.frontSmallBlue.alpha, 0.0, 1000);
-                    arg0CureMachine.tw.createMs(arg0CureMachine.smallTankFill.scaleY, 0.0, 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
-                    var cd2: tool.Cooldown = arg0CureMachine.cd;
-                    cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
-                    arg0CureMachine.delayer.addS(null, function(): Void {
-        var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
-        play.genSpeed = 0.1;
-        play.stopOnLastFrame();
-        (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
-        }, 0.35);
-                } else {
-                    if (lockHole == en.inter.CMState.WaitFinal) {
-                        arg0CureMachine.onSkip();
-                    }
-                }
-            }
-        }
-    }, 0, null);
-        this.cm.__add(function() {
-        this.collector.spr.get_anim().play("npcCollectorIdlePotion", null, null).loop(null).setSpeed(0.25);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 500.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        this.collector.lookAt(this.hero);
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Hero: en.Hero = this.hero;
-        var arg0Hero2: en.Hero = this.hero;
-        pr.Game.ME.curLevel.viewport.goTo((arg0Hero.cx + arg0Hero.xr) * 24.0 + 75.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5 - 50.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.collector.say(Lang.t._("Seulement... J’ai déjà écumé chaque recoin de l’île, plongé mes mains dans les entrailles des morts..."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.collector.say(Lang.t._("...et disséqué les vivants. Peu furent volontaires, tous m'ont supplié d'arrêter."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function() {
-        this.collector.spr.get_anim().play("npcCollectorIdlePotionUp", null, null).loop(null).setSpeed(0.25);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.collector.say(Lang.t._("Est-ce là le seul espoir qu'il me reste ? De vieux contes et légendes ?"), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.collector.say(Lang.t._("..."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.collector.say(Lang.t._("Pathétique..."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("what", null, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        this.collector.spr.get_anim().play("npcCollectorDrink", null, null).setSpeed(0.25).stopOnLastFrame().onEnd(() -> this.cm.signal("anim"));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_drink, this.collector.get_headX(), this.collector.get_headY(), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.flashMask(16777215), 2000, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_white_screen, null, null, null); }, 2000, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.flashMask(16777215);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_white_screen, null, null, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        var play: AnimManager = this.collector.spr.get_anim().play("npcCollectorFall", null, null);
-        play.setSpeed(0.25);
-        play.play("npcCollectorFallIdle", 99999, true);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.15;
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_fall2, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.viewport.bumpAng(Math.PI / 2.0, 0.5), 300, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.flashMask(16777215), 300, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_white_screen, null, null, null); }, 300, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void {
-        var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
-        var loadCache: hxd.res.Sound = hxd.Res.sfx.cine.rtc_collector_fall;
-        var arg0Collector: en.inter.npc.Collector = (this).collector;
-        var arg0Collector2: en.inter.npc.Collector = (this).collector;
-        curLevelLAudio.playEventAt(loadCache, (arg0Collector.cx + arg0Collector.xr) * 24.0, (arg0Collector2.cy + arg0Collector2.yr) * 24.0, null, null, null);
-        }, 300, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1500, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.stopTracking();
-    }, 0, null);
-        if (this.boss != null) {
-            this.cm.__add(function(): Void {
-        this.boss.setPosCase(this.collector.cx, this.collector.cy - 1, null, null);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        this.collector.destroy();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
         this.onDisposeCb = function(): Void {
         this.disableBars();
         new CollectorTransform(function() {

@@ -73,49 +73,42 @@ class CarmillaMask extends en.Interactive {
             blood.get_anim().play(blood.groupName, 1, null).setSpeed(0.2);
             blood.setCenterRatio(0.5, 1.0);
             blood.get_anim().stack[0].onEnd = () -> this.startBloodLoop(loreAtlas);
-        });
-        gc.cm.__add(function(): Void {
-            var x: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            var y: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            blood.x = x;
-            blood.y = y;
-        }, 0, null);
-        gc.cm.__add(function(): Void {
+            @:step {
+                var x: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+                var y: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+                blood.x = x;
+                blood.y = y;
+            };
             this._level.scroller.addChildAt(blood, Const.DP_ROOM_BACK_DECO);
-        }, 0, null);
-        gc.cm.__add(function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.inter.purpleDLC_bloodFountain_active, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 0, null);
-        gc.cm.__add(function() {}, 300, null);
-        gc.cm.__add(function(): Void { this._level.lAudio.addAmbientPoint(hxd.Res.sfx.inter.purpleDLC_bloodFountain_loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null); }, 0, null);
-        gc.cm.__add(function(): Void {
-            var play: AnimManager = h.spr.get_anim().play("idleHoulala", null, null);
-            var plays: Null<Int> = 2;
-            if (plays == null) {
-                plays = 1;
-            }
-            play.play("houlala", plays, true);
-            play.chain("houlalaIdle");
-            play.onEnd(() -> gc.cm.signal("anim"));
-        }, 0, null);
-        gc.cm.__add(() -> this._level.fx.attackAnnounce(h), 0, null);
-        gc.cm.__add(() -> {
-        h.bump(this.dirTo(h) * 0.5, -0.3, null);
-        return;
-    }, 0, null);
-        gc.cm.__add(function() {}, 0, "anim");
-        gc.cm.__add(function(): Void {
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.purpleDLC_bloodFountain_active, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            300;
+            this._level.lAudio.addAmbientPoint(hxd.Res.sfx.inter.purpleDLC_bloodFountain_loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+            @:step {
+                var play: AnimManager = h.spr.get_anim().play("idleHoulala", null, null);
+                var plays: Null<Int> = 2;
+                if (plays == null) {
+                    plays = 1;
+                }
+                play.play("houlala", plays, true);
+                play.chain("houlalaIdle");
+                play.onEnd(() -> gc.cm.signal("anim"));
+            };
+            this._level.fx.attackAnnounce(h);
+            h.bump(this.dirTo(h) * 0.5, -0.3, null);
+            end("anim");
             h.spr.get_anim().play("lookAtHimself", null, null).onEnd(() -> gc.cm.signal("anim1"));
-        }, 0, null);
-        gc.cm.__add(function() {}, 0, "anim1");
-        if (!((this.getUser()).itemMeta.hasRevealedItem("Simon"))) {
-            if (!(this.getUser()).itemMeta.hasUnlockedItem("Simon")) {
-                gc.cm.__add(function() {
-        (this.getUser()).itemMeta.revealItem("Simon", true);
-    }, 0, null);
-                gc.cm.__add(() -> this._level.game.log.blueprint("Simon", "Always", true, false), 0, null);
+            end("anim1");
+            if (!((this.getUser()).itemMeta.hasRevealedItem("Simon"))) {
+                if (!(this.getUser()).itemMeta.hasUnlockedItem("Simon")) {
+                    @:step {
+                        (this.getUser()).itemMeta.revealItem("Simon", true);
+                    };
+                    this._level.game.log.blueprint("Simon", "Always", true, false);
+                }
             }
-        }
-        gc.cm.__add(() -> this._level.viewport.track(h, null), 0, null);
-        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+            this._level.viewport.track(h, null);
+            gc.destroyed = true;
+        });
         gc.disableBars();
         this.activated = true;
     }

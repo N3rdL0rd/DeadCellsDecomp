@@ -169,27 +169,25 @@ class Knight extends en.inter.Npc {
                 this.say(Lang.t._("Vous avez remarqué que tout semble différent à chaque fois ?"), null, null, null);
                 end;
                 this.closeAllSays();
-            });
-            gc1.cm.__add(function() {
-                var arg0H: Entity = this.h;
-                arg0H.dir = arg0H.dir * -1;
-            }, 0, null);
-            gc1.cm.__add(function() {}, 700, null);
-            gc1.cm.__add(function() {
-                var arg0H: Entity = this.h;
-                arg0H.dir = arg0H.dir * -1;
-            }, 0, null);
-            gc1.cm.__add(function() {}, 500, null);
-            gc1.cm.__add(function() {
+                @:step {
+                    var arg0H: Entity = this.h;
+                    arg0H.dir = arg0H.dir * -1;
+                };
+                700;
+                @:step {
+                    var arg0H: Entity = this.h;
+                    arg0H.dir = arg0H.dir * -1;
+                };
+                500;
                 this.h.spr.get_anim().play("what", null, null).setSpeed(1.5);
-            }, 0, null);
-            gc1.cm.__add(function() {}, 600, null);
-            gc1.cm.__add(() -> this.say(Lang.t._("On croirait presque que cette île est vivante."), 12589080, null, null), 0, null);
-            gc1.cm.__add(function() {}, 0, "");
-            gc1.cm.__add(() -> this.say(Lang.t._("C'est ridicule, n'est-ce pas ?"), null, null, null), 0, null);
-            gc1.cm.__add(function() {}, 0, "");
-            gc1.cm.__add(() -> onComplete(), 0, null);
-            gc1.cm.__add(function() { gc1.destroyed = true; }, 0, null);
+                600;
+                this.say(Lang.t._("On croirait presque que cette île est vivante."), 12589080, null, null);
+                end;
+                this.say(Lang.t._("C'est ridicule, n'est-ce pas ?"), null, null, null);
+                end;
+                onComplete();
+                gc1.destroyed = true;
+            });
             gc1.onSkip = onComplete;
             case 2:
             var gc2: GameCinematic = new GameCinematic();
@@ -246,47 +244,45 @@ class Knight extends en.inter.Npc {
                 this.closeAllSays();
                 this.h.removeAllAffects(0);
                 600;
-            });
-            gc3.cm.__add(function() {
-                var arg0H: Entity = this.h;
-                arg0H.dir = arg0H.dir * -1;
-            }, 0, null);
-            gc3.cm.__add(function() {}, 500, null);
-            gc3.cm.__add(function() {
-                var arg0H: Entity = this.h;
-                arg0H.sayAside(Lang.t._("Et c'est récent..."));
-            }, 0, null);
-            gc3.cm.__add(function() {}, 0, "");
-            gc3.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc3.cm.__add(function() {
-                var arg0H: Entity = this.h;
-                arg0H.dir = arg0H.dir * -1;
-            }, 0, null);
-            gc3.cm.__add(function() {}, 700, null);
-            gc3.cm.__add(function() { this.h.spr.get_anim().play("what", null, null); }, 0, null);
-            gc3.cm.__add(function() {}, 1500, null);
-            gc3.cm.__add(() -> gc3.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24, -this.dir, (null : (Void -> Void))), 0, null);
-            gc3.cm.__add(function() {}, 0, "");
-            gc3.cm.__add(function() { this.h.spr.get_anim().play("kickChest", null, null); }, 0, null);
-            gc3.cm.__add(function() {}, 600, null);
-            gc3.cm.__add(function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_flesh, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null); }, 0, null);
-            gc3.cm.__add(() -> this._level.fx.footKick(this.h), 0, null);
-            gc3.cm.__add(() -> this.h.bump(this.dir * 0.1, 0.0, null), 0, null);
-            gc3.cm.__add(() -> this.bump(-this.dir * 0.1, 0.0, null), 0, null);
-            gc3.cm.__add(() -> this.shake(), 0, null);
-            gc3.cm.__add(function() {
+                @:step {
+                    var arg0H: Entity = this.h;
+                    arg0H.dir = arg0H.dir * -1;
+                };
+                500;
+                @:step {
+                    var arg0H: Entity = this.h;
+                    arg0H.sayAside(Lang.t._("Et c'est récent..."));
+                };
+                end;
+                this.closeAllSays();
+                @:step {
+                    var arg0H: Entity = this.h;
+                    arg0H.dir = arg0H.dir * -1;
+                };
+                700;
+                this.h.spr.get_anim().play("what", null, null);
+                1500;
+                gc3.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24, -this.dir, (null : (Void -> Void)));
+                end;
+                this.h.spr.get_anim().play("kickChest", null, null);
+                600;
+                this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_flesh, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
+                this._level.fx.footKick(this.h);
+                this.h.bump(this.dir * 0.1, 0.0, null);
+                this.bump(-this.dir * 0.1, 0.0, null);
+                this.shake();
                 this._level.fx.flashMask(7628340, 0.2, 0.2);
-            }, 0, null);
-            gc3.cm.__add(() -> this.dropLoot(), 0, null);
-            gc3.cm.__add(function() {}, 800, null);
-            gc3.cm.__add(function() {
-                var arg0H: Entity = this.h;
-                arg0H.sayAside(Lang.t._("Oh... Intéressant !"));
-            }, 0, null);
-            gc3.cm.__add(function() {}, 0, "");
-            gc3.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc3.cm.__add(() -> onComplete(), 0, null);
-            gc3.cm.__add(function() { gc3.destroyed = true; }, 0, null);
+                this.dropLoot();
+                800;
+                @:step {
+                    var arg0H: Entity = this.h;
+                    arg0H.sayAside(Lang.t._("Oh... Intéressant !"));
+                };
+                end;
+                this.closeAllSays();
+                onComplete();
+                gc3.destroyed = true;
+            });
             var self = this;
             gc3.onSkip = () -> {
                 self.dropLoot();

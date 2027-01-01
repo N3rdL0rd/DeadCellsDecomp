@@ -43,194 +43,170 @@ class TwitchUpItemFound extends GameCinematic {
                 e.destroy();
             }
             100;
+            @:step {
+                var str: String;
+                var item2: h2d.Tile;
+                var log: LogManager = pr.Game.ME.log;
+                var noColor: Bool = false;
+                switch (item.kind) {
+                    case Weapon(_):
+                        var onlyName: String = item.getOnlyName(noColor);
+                        var suffix: String;
+                        if (item.hasLevels()) {
+                            suffix = (" " : LocaleString).add(item.getNameSuffix());
+                        } else {
+                            suffix = "";
+                        }
+                        str = (onlyName : LocaleString).add(suffix);
+                    case Active(_):
+                        var onlyName: String = item.getOnlyName(noColor);
+                        var suffix: String;
+                        if (item.hasLevels()) {
+                            suffix = (" " : LocaleString).add(item.getNameSuffix());
+                        } else {
+                            suffix = "";
+                        }
+                        str = (onlyName : LocaleString).add(suffix);
+                    case Talisman(_):
+                        var onlyName: String = item.getOnlyName(noColor);
+                        var suffix: String;
+                        if (item.hasLevels()) {
+                            suffix = (" " : LocaleString).add(item.getNameSuffix());
+                        } else {
+                            suffix = "";
+                        }
+                        str = (onlyName : LocaleString).add(suffix);
+                    case BagItem(_):
+                        var onlyName: String = item.getOnlyName(noColor);
+                        var suffix: String;
+                        if (item.hasLevels()) {
+                            suffix = (" " : LocaleString).add(item.getNameSuffix());
+                        } else {
+                            suffix = "";
+                        }
+                        str = (onlyName : LocaleString).add(suffix);
+                    case __D_Passive:
+                        str = "";
+                    case Consumable(_):
+                        var onlyName: String = item.getOnlyName(noColor);
+                        var suffix: String;
+                        if (item.hasLevels()) {
+                            suffix = (" " : LocaleString).add(item.getNameSuffix());
+                        } else {
+                            suffix = "";
+                        }
+                        str = (onlyName : LocaleString).add(suffix);
+                    case PreciousLoot(_):
+                        var onlyName: String = item.getOnlyName(noColor);
+                        var suffix: String;
+                        if (item.hasLevels()) {
+                            suffix = (" " : LocaleString).add(item.getNameSuffix());
+                        } else {
+                            suffix = "";
+                        }
+                        str = (onlyName : LocaleString).add(suffix);
+                    case Meta(_):
+                        var onlyName: String = item.getOnlyName(noColor);
+                        var suffix: String;
+                        if (item.hasLevels()) {
+                            suffix = (" " : LocaleString).add(item.getNameSuffix());
+                        } else {
+                            suffix = "";
+                        }
+                        str = (onlyName : LocaleString).add(suffix);
+                    case Perk(_):
+                        var onlyName: String = item.getOnlyName(noColor);
+                        var suffix: String;
+                        if (item.hasLevels()) {
+                            suffix = (" " : LocaleString).add(item.getNameSuffix());
+                        } else {
+                            suffix = "";
+                        }
+                        str = (onlyName : LocaleString).add(suffix);
+                    case Skin(_):
+                        var onlyName: String = item.getOnlyName(noColor);
+                        var suffix: String;
+                        if (item.hasLevels()) {
+                            suffix = (" " : LocaleString).add(item.getNameSuffix());
+                        } else {
+                            suffix = "";
+                        }
+                        str = (onlyName : LocaleString).add(suffix);
+                    case Head(_):
+                        var onlyName: String = item.getOnlyName(noColor);
+                        var suffix: String;
+                        if (item.hasLevels()) {
+                            suffix = (" " : LocaleString).add(item.getNameSuffix());
+                        } else {
+                            suffix = "";
+                        }
+                        str = (onlyName : LocaleString).add(suffix);
+                    case Aspect(_):
+                        var onlyName: String = item.getOnlyName(noColor);
+                        var suffix: String;
+                        if (item.hasLevels()) {
+                            suffix = (" " : LocaleString).add(item.getNameSuffix());
+                        } else {
+                            suffix = "";
+                        }
+                        str = (onlyName : LocaleString).add(suffix);
+                    case BossRushStatueUnlock(_):
+                        var onlyName: String = item.getOnlyName(noColor);
+                        var suffix: String;
+                        if (item.hasLevels()) {
+                            suffix = (" " : LocaleString).add(item.getNameSuffix());
+                        } else {
+                            suffix = "";
+                        }
+                        str = (onlyName : LocaleString).add(suffix);
+                }
+                switch (item.kind) {
+                    case Weapon(id):
+                        item2 = Assets.getItem(id);
+                    case Active(id):
+                        item2 = Assets.getItem(id);
+                    case Talisman(id):
+                        item2 = Assets.getItem(id);
+                    case BagItem(id):
+                        item2 = Assets.getItem(id);
+                    case __D_Passive:
+                        item2 = null;
+                    case Consumable(id):
+                        item2 = Assets.getItem(id);
+                    case PreciousLoot(id):
+                        item2 = Assets.getItem(id);
+                    case Meta(id):
+                        item2 = Assets.getItem(id);
+                    case Perk(id):
+                        item2 = Assets.getItem(id);
+                    case Skin(id):
+                        item2 = Assets.getItem(id);
+                    case Head(id):
+                        item2 = Assets.getItem(id);
+                    case Aspect(id):
+                        item2 = Assets.getItem(id);
+                    case BossRushStatueUnlock(id):
+                        item2 = Assets.getItem(id);
+                }
+                log.twitch(str, null, null, item2);
+            };
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.pick_power, 1.0, 1.0, null);
+            pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y, c);
+            this.icon.set_visible(false);
+            100;
+            pr.Game.ME.curLevel.viewport.bumpDir(hero.dir, cast 2);
+            pr.Game.ME.curLevel.viewport.shakeS(0.5, 0.5, 0.1);
+            100;
+            HUD.ME.show(null);
+            this.hideBars(null);
+            250;
+            hero.applyItemPickEffect(e, item);
+            if (onComplete != null) {
+                onComplete(true);
+            }
+            150;
+            this.destroyed = true;
         });
-        this.cm.__add(function() {
-        var str: String;
-        var item2: h2d.Tile;
-        var log: LogManager = pr.Game.ME.log;
-        var noColor: Bool = false;
-        switch (item.kind) {
-            case Weapon(_):
-                var onlyName: String = item.getOnlyName(noColor);
-                var suffix: String;
-                if (item.hasLevels()) {
-                    suffix = (" " : LocaleString).add(item.getNameSuffix());
-                } else {
-                    suffix = "";
-                }
-                str = (onlyName : LocaleString).add(suffix);
-            case Active(_):
-                var onlyName: String = item.getOnlyName(noColor);
-                var suffix: String;
-                if (item.hasLevels()) {
-                    suffix = (" " : LocaleString).add(item.getNameSuffix());
-                } else {
-                    suffix = "";
-                }
-                str = (onlyName : LocaleString).add(suffix);
-            case Talisman(_):
-                var onlyName: String = item.getOnlyName(noColor);
-                var suffix: String;
-                if (item.hasLevels()) {
-                    suffix = (" " : LocaleString).add(item.getNameSuffix());
-                } else {
-                    suffix = "";
-                }
-                str = (onlyName : LocaleString).add(suffix);
-            case BagItem(_):
-                var onlyName: String = item.getOnlyName(noColor);
-                var suffix: String;
-                if (item.hasLevels()) {
-                    suffix = (" " : LocaleString).add(item.getNameSuffix());
-                } else {
-                    suffix = "";
-                }
-                str = (onlyName : LocaleString).add(suffix);
-            case __D_Passive:
-                str = "";
-            case Consumable(_):
-                var onlyName: String = item.getOnlyName(noColor);
-                var suffix: String;
-                if (item.hasLevels()) {
-                    suffix = (" " : LocaleString).add(item.getNameSuffix());
-                } else {
-                    suffix = "";
-                }
-                str = (onlyName : LocaleString).add(suffix);
-            case PreciousLoot(_):
-                var onlyName: String = item.getOnlyName(noColor);
-                var suffix: String;
-                if (item.hasLevels()) {
-                    suffix = (" " : LocaleString).add(item.getNameSuffix());
-                } else {
-                    suffix = "";
-                }
-                str = (onlyName : LocaleString).add(suffix);
-            case Meta(_):
-                var onlyName: String = item.getOnlyName(noColor);
-                var suffix: String;
-                if (item.hasLevels()) {
-                    suffix = (" " : LocaleString).add(item.getNameSuffix());
-                } else {
-                    suffix = "";
-                }
-                str = (onlyName : LocaleString).add(suffix);
-            case Perk(_):
-                var onlyName: String = item.getOnlyName(noColor);
-                var suffix: String;
-                if (item.hasLevels()) {
-                    suffix = (" " : LocaleString).add(item.getNameSuffix());
-                } else {
-                    suffix = "";
-                }
-                str = (onlyName : LocaleString).add(suffix);
-            case Skin(_):
-                var onlyName: String = item.getOnlyName(noColor);
-                var suffix: String;
-                if (item.hasLevels()) {
-                    suffix = (" " : LocaleString).add(item.getNameSuffix());
-                } else {
-                    suffix = "";
-                }
-                str = (onlyName : LocaleString).add(suffix);
-            case Head(_):
-                var onlyName: String = item.getOnlyName(noColor);
-                var suffix: String;
-                if (item.hasLevels()) {
-                    suffix = (" " : LocaleString).add(item.getNameSuffix());
-                } else {
-                    suffix = "";
-                }
-                str = (onlyName : LocaleString).add(suffix);
-            case Aspect(_):
-                var onlyName: String = item.getOnlyName(noColor);
-                var suffix: String;
-                if (item.hasLevels()) {
-                    suffix = (" " : LocaleString).add(item.getNameSuffix());
-                } else {
-                    suffix = "";
-                }
-                str = (onlyName : LocaleString).add(suffix);
-            case BossRushStatueUnlock(_):
-                var onlyName: String = item.getOnlyName(noColor);
-                var suffix: String;
-                if (item.hasLevels()) {
-                    suffix = (" " : LocaleString).add(item.getNameSuffix());
-                } else {
-                    suffix = "";
-                }
-                str = (onlyName : LocaleString).add(suffix);
-        }
-        switch (item.kind) {
-            case Weapon(id):
-                item2 = Assets.getItem(id);
-            case Active(id):
-                item2 = Assets.getItem(id);
-            case Talisman(id):
-                item2 = Assets.getItem(id);
-            case BagItem(id):
-                item2 = Assets.getItem(id);
-            case __D_Passive:
-                item2 = null;
-            case Consumable(id):
-                item2 = Assets.getItem(id);
-            case PreciousLoot(id):
-                item2 = Assets.getItem(id);
-            case Meta(id):
-                item2 = Assets.getItem(id);
-            case Perk(id):
-                item2 = Assets.getItem(id);
-            case Skin(id):
-                item2 = Assets.getItem(id);
-            case Head(id):
-                item2 = Assets.getItem(id);
-            case Aspect(id):
-                item2 = Assets.getItem(id);
-            case BossRushStatueUnlock(id):
-                item2 = Assets.getItem(id);
-        }
-        log.twitch(str, null, null, item2);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.pick_power, 1.0, 1.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y, c);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.icon.set_visible(false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.bumpDir(hero.dir, cast 2);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.5, 0.5, 0.1);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hideBars(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 250, null);
-        this.cm.__add(function(): Void {
-        hero.applyItemPickEffect(e, item);
-    }, 0, null);
-        if (onComplete != null) {
-            this.cm.__add(function(): Void {
-        onComplete(true);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        }, 150, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public override function onDispose(): Void {

@@ -184,7 +184,7 @@ class ScoringDoor extends en.Interactive {
                 500;
                 by.heroHead.cineHeadMode = tool.HeadMode.None;
                 100;
-                gc.cm.__addParallel(function() { Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.daily_doorclose, null); }, 300, null);
+                300 >> Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.daily_doorclose, null);
                 this.tw.createMs(this.leftTriangle.scaleY, 0.0, TType.TBurnOut, 500.0);
                 this.tw.createMs(this.rightTriangle.scaleY, 0.0, TType.TBurnOut, 500.0);
                 this.tw.createMs(this.rightDoor.scaleX, 1.0, TType.TBurnOut, 500.0);

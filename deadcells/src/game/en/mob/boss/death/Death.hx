@@ -1317,77 +1317,44 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     var gc: GameCinematic = new GameCinematic();
     gc.cm.create({
         this._level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_death_die1, cast 1, null, null);
-    });
-    gc.cm.__add(function() {
-        var play: AnimManager = this.spr.get_anim().play("implosion", null, null);
-        play.play("implosion_loop", 99999, true);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.5;
-        }
-    }, 0, null);
-    gc.cm.__add(function() {
-        var cx2: Int = this.cx;
-        var n: Int = (moveDestX < cx2 ? -1 : 1);
-        this.dir = n;
-    }, 0, null);
-    gc.cm.__add(function() {
+        @:step {
+            var play: AnimManager = this.spr.get_anim().play("implosion", null, null);
+            play.play("implosion_loop", 99999, true);
+            if (!play.destroyed && play.stack.length > 0) {
+                play.stack[play.stack.length - 1].speed = 0.5;
+            }
+        };
+        @:step {
+            var cx2: Int = this.cx;
+            var n: Int = (moveDestX < cx2 ? -1 : 1);
+            this.dir = n;
+        };
         this.cd.setS("dyingMove", 99999.0, false);
-    }, 0, null);
-    gc.cm.__add(function() {
         this.get_mvFly().onTargetReached = function() {
             gc.cm.signal("targetReached");
             this.cd.unset("dyingMove");
         };
-    }, 0, null);
-    gc.cm.__add(function() {
         this.move.gotoPixel(moveDestX * 24, moveDestY * 24, true);
-    }, 0, null);
-    gc.cm.__add(function() {
         this.move.speed = 0.17;
-    }, 0, null);
-    gc.cm.__add(function() {
-    }, 0, "targetReached");
-    gc.cm.__add(function() {
-    }, 500, null);
-    gc.cm.__add(function() {
+        end("targetReached");
+        500;
         destroyForceFields();
-    }, 0, null);
-    gc.cm.__add(function() {
         this.dir = 1;
-    }, 0, null);
-    gc.cm.__add(function() {
         this.spr.get_anim().play("death_start", null, null).play("death_loop", 99999, true);
-    }, 0, null);
-    gc.cm.__add(function() {
         this._level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_death_die2, cast 1, null, null);
-    }, 0, null);
-    gc.cm.__add(function() {
         this._level.viewport.tweenZoom(0.85, 4000.0);
-    }, 0, null);
-    gc.cm.__add(function() {
-    }, 4000, null);
-    gc.cm.__add(function() {
+        4000;
         this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "fx_adeleDeath", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
-    }, 0, null);
-    gc.cm.__add(function() {
-    }, 1000, null);
-    gc.cm.__add(function() {
+        1000;
         this._level.scroller.lightningPos = this._level.viewport.getNormalizeScreenPos((this.cx + this.xr) * 24.0 + 96.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 192.0);
-    }, 0, null);
-    gc.cm.__add(function() {
         this._level.tw.createMs(this._level.scroller.lightningAmount, 1>0.0, TType.TEaseIn, 1000.0);
-    }, 0, null);
-    gc.cm.__add(function() {
         this.kill();
-    }, 0, null);
-    gc.cm.__add(function() {
-    }, 500, null);
-    gc.cm.__add(function() {
+        500;
         gc.destroyed = true;
-    }, 0, null);
+    });
     super.notifyHeroOfDeath();
     return true;
-}
+    }
 
     public override function onDie(): Void {
         if (this._level.game.isBossRush()) {

@@ -121,130 +121,67 @@ class GiantDeath4 extends GameCinematic {
             100;
             this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, groundY + 144.0, 0.5, null);
             1000;
-        });
-        this.cm.__add(() -> {
-        var bossCell: en.loot.BossCell = new en.loot.BossCell(pr.Game.ME.curLevel, this.boss.rightHand.cx, Std.int(groundY / 24.0) + 2, "BossRune5");
-        bossCell.init();
-        this.bossCell = bossCell;
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.bossCell.disableAllPhysics();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.rightHand.spr.get_anim().play("handReward", null, null).loop(null);
-    }, 0, null);
-        this.cm.__add(function() {
-        this.boss.rightHand.spr.setCenterRatio(0.85, 0.5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, groundY, 0.5, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() - 48.0, groundY, 0.5, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.boss.say(Lang.t._("Faites un voeux..."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("think", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1900, null);
-        this.cm.__add(function() {
-        var bossSpr: HSprite = this.boss.spr;
+            @:step {
+                var bossCell: en.loot.BossCell = new en.loot.BossCell(pr.Game.ME.curLevel, this.boss.rightHand.cx, Std.int(groundY / 24.0) + 2, "BossRune5");
+                bossCell.init();
+                this.bossCell = bossCell;
+            };
+            this.bossCell.disableAllPhysics();
+            this.boss.rightHand.spr.get_anim().play("handReward", null, null).loop(null);
+            this.boss.rightHand.spr.setCenterRatio(0.85, 0.5);
+            this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, groundY, 0.5, null);
+            1000;
+            this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() - 48.0, groundY, 0.5, null);
+            1000;
+            this.boss.say(Lang.t._("Faites un voeux..."), null, null, null);
+            end;
+            this.boss.closeSay();
+            100;
+            hero.spr.get_anim().play("think", null, null);
+            1900;
+            @:step {
+                var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "suspiciousBroken", 0, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        this.boss.setHeadOffset(-19.200000000000003, 28.799999999999997, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.say(Lang.t._("Je plaisante... Décidemment vous êtes vraiment..."), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        this.releaseBossCell();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, groundY, 0.5, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function(): Void {
-        this.boss.rightHand.spr.get_anim().play("rightHandClosed", null, null).loop(null);
-    }, 0, null);
-        this.cm.__add(function() {
-        this.boss.rightHand.spr.setCenterRatio(0.5, 0.5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function() {
-        var bossSpr: HSprite = this.boss.spr;
+            };
+            100;
+            this.boss.setHeadOffset(-19.200000000000003, 28.799999999999997, null, null);
+            this.boss.say(Lang.t._("Je plaisante... Décidemment vous êtes vraiment..."), null, null, null);
+            100;
+            this.releaseBossCell();
+            this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, groundY, 0.5, null);
+            300;
+            this.boss.rightHand.spr.get_anim().play("rightHandClosed", null, null).loop(null);
+            this.boss.rightHand.spr.setCenterRatio(0.5, 0.5);
+            end;
+            this.boss.closeSay();
+            1000;
+            @:step {
+                var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "coughStart", 0, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.screamFx = false;
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.Giant = this.boss;
-        if (arg0Boss.life > 0 && !arg0Boss.destroyed) {
-            arg0Boss.onScream();
-        }
-    }, 0, null);
-        this.cm.__add(function() {
-        this.tw.createMs(this.bossHeadFx.alpha, 1.0, 200.0);
-    }, 0, null);
-        this.cm.__add(function() {
-        this.tw.createMs(this.bossJawsFx.alpha, 1.0, 200.0);
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd.setF("chargeExplosion", 1.5 * this.cd.baseFps, true, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        this.tw.createMs(this.bossGlobalFx.alpha, 1.0, 1500.0);
-    }, 0, null);
-        this.cm.__add(function() {
-        this.tw.createMs(this.bossGlobalFx.scaleX, 4.0, 1500.0);
-    }, 0, null);
-        this.cm.__add(function() {
-        this.tw.createMs(this.bossGlobalFx.scaleY, 4.0, 1500.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1500, null);
-        this.cm.__add(function(): Void {
-        this.boss.kill();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.flashMask(16777215, 1.0, 0.5);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+            };
+            this.boss.screamFx = false;
+            @:step {
+                var arg0Boss: en.mob.boss.Giant = this.boss;
+                if (arg0Boss.life > 0 && !arg0Boss.destroyed) {
+                    arg0Boss.onScream();
+                }
+            };
+            this.tw.createMs(this.bossHeadFx.alpha, 1.0, 200.0);
+            this.tw.createMs(this.bossJawsFx.alpha, 1.0, 200.0);
+            @:step {
+                var arg0Cd: Cooldown = this.cd;
+                arg0Cd.setF("chargeExplosion", 1.5 * this.cd.baseFps, true, null);
+            };
+            this.tw.createMs(this.bossGlobalFx.alpha, 1.0, 1500.0);
+            this.tw.createMs(this.bossGlobalFx.scaleX, 4.0, 1500.0);
+            this.tw.createMs(this.bossGlobalFx.scaleY, 4.0, 1500.0);
+            1500;
+            this.boss.kill();
+            pr.Game.ME.curLevel.fx.flashMask(16777215, 1.0, 0.5);
+            1000;
+            pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
+            this.destroyed = true;
+        });
     }
 
     public override function onDispose(): Void {

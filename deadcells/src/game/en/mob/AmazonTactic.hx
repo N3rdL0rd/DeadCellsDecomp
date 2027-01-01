@@ -2337,132 +2337,122 @@ class AmazonTactic extends en.mob.AmazonBase {
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_defeat, null, null, null);
         });
         if (this.inSecondBossFight) {
-            gc.cm.__add(function() {
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd.setF("outOfBossRoomWait", 99999.0 * this.cd.baseFps, false);
-    }, 0, null);
-            gc.cm.__add(function(): Void { this.tpAwayFromHeroBool = false; }, 0, null);
-            if (this.manager.activeAmazon.length == 1) {
-                if (Std.is(this.manager.activeAmazon[0].amazon, en.mob.AmazonTactic)) {
-                    gc.cm.__add(function(): Void { this.spr.get_anim().play("death", null, null); }, 0, null);
-                    gc.cm.__add(function(): Void { this.startPotionAnim(); }, 0, null);
-                    gc.cm.__add(function(): Void { this.gravity = Const.value0("Gravity"); }, 0, null);
-                    gc.cm.__add(function(): Void {
-                    }, 800, null);
-                }
-            }
-            gc.cm.__add(function(): Void { this.drinkPotion(cast 0); }, 0, null);
-            gc.cm.__add(function(): Void {
-            }, 400, null);
-            if (this.inSecondBossFight) {
-                gc.cm.__add(function(): Void { this.inSecondBossFight = false; }, 0, null);
-                gc.cm.__add(function(): Void { this.secondBossFightPotionTaken = true; }, 0, null);
-            }
-            if (this.manager.amazonSurvival != null && this.manager.amazonSurvival.cd != null) {
-                if (this.manager.amazonSurvival.cd.has("behindDoor")) {
-                    gc.cm.__add(function(): Void { this.manager.amazonSurvival.drinkPotion(); }, 0, null);
-                    if (this.inSecondBossFight) {
-                        gc.cm.__add(function(): Void { this.manager.amazonSurvival.secondBossFightPotionTaken = true; }, 0, null);
-                        gc.cm.__add(function(): Void { this.manager.amazonSurvival.inSecondBossFight = false; }, 0, null);
-                        gc.cm.__add(function(): Void { this.manager.amazonSurvival.tpAwayFromHeroBool = false; }, 0, null);
+            gc.cm.chain({
+                @:step {
+                    var arg0Cd: tool.Cooldown = this.cd;
+                    arg0Cd.setF("outOfBossRoomWait", 99999.0 * this.cd.baseFps, false);
+                };
+                this.tpAwayFromHeroBool = false;
+                if (this.manager.activeAmazon.length == 1) {
+                    if (Std.is(this.manager.activeAmazon[0].amazon, en.mob.AmazonTactic)) {
+                        this.spr.get_anim().play("death", null, null);
+                        this.startPotionAnim();
+                        this.gravity = Const.value0("Gravity");
+                        800;
                     }
                 }
+                this.drinkPotion(cast 0);
+                400;
+                if (this.inSecondBossFight) {
+                    this.inSecondBossFight = false;
+                    this.secondBossFightPotionTaken = true;
+                }
+            });
+            if (this.manager.amazonSurvival != null && this.manager.amazonSurvival.cd != null) {
+                gc.cm.chain({
+                    if (this.manager.amazonSurvival.cd.has("behindDoor")) {
+                        this.manager.amazonSurvival.drinkPotion();
+                        if (this.inSecondBossFight) {
+                            this.manager.amazonSurvival.secondBossFightPotionTaken = true;
+                            this.manager.amazonSurvival.inSecondBossFight = false;
+                            this.manager.amazonSurvival.tpAwayFromHeroBool = false;
+                        }
+                    }
+                });
                 var amazonSurvivalCx: Float = this.manager.amazonSurvival.cx;
                 var amazonSurvivalCy: Float = this.manager.amazonSurvival.cy;
                 var cx2: Float = this.cx;
                 var cy2: Float = this.cy;
-                if (Math.sqrt((amazonSurvivalCx - cx2) * (amazonSurvivalCx - cx2) + (amazonSurvivalCy - cy2) * (amazonSurvivalCy - cy2)) > 16.0) {
-                    gc.cm.__add(function(): Void { this._level.viewport.goTo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null); }, 0, null);
-                } else {
-                    gc.cm.__add(function() {
-        var managerAmazonSurvival: en.mob.AmazonSurvival = this.manager.amazonSurvival;
-        var managerAmazonSurvival2: en.mob.AmazonSurvival = this.manager.amazonSurvival;
-        this._level.viewport.goTo(((managerAmazonSurvival.cx + managerAmazonSurvival.xr) * 24.0 + (this.cx + this.xr) * 24.0) / 2.0, ((managerAmazonSurvival2.cy + managerAmazonSurvival2.yr) * 24.0 - managerAmazonSurvival2.hei * 0.5 + ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) / 2.0, null);
-    }, 0, null);
+                gc.cm.chain({
+                    if (Math.sqrt((amazonSurvivalCx - cx2) * (amazonSurvivalCx - cx2) + (amazonSurvivalCy - cy2) * (amazonSurvivalCy - cy2)) > 16.0) {
+                        this._level.viewport.goTo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+                    } else {
+                        @:step {
+                            var managerAmazonSurvival: en.mob.AmazonSurvival = this.manager.amazonSurvival;
+                            var managerAmazonSurvival2: en.mob.AmazonSurvival = this.manager.amazonSurvival;
+                            this._level.viewport.goTo(((managerAmazonSurvival.cx + managerAmazonSurvival.xr) * 24.0 + (this.cx + this.xr) * 24.0) / 2.0, ((managerAmazonSurvival2.cy + managerAmazonSurvival2.yr) * 24.0 - managerAmazonSurvival2.hei * 0.5 + ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) / 2.0, null);
+                        };
+                    }
+                });
+            }
+            gc.cm.chain({
+                if (this.inSecondBossFight) {
+                    500;
                 }
-            }
-            if (this.inSecondBossFight) {
-                gc.cm.__add(function(): Void {
-                }, 500, null);
-            }
-            gc.cm.__add(function(): Void {
-            }, 1000, null);
-            if (this.inSecondBossFight) {
-                gc.cm.__add(function(): Void { this.endBossFight(0.1); }, 0, null);
-                gc.cm.__add(function(): Void { this.inFirstBossFight = false; }, 0, null);
-                if (this.manager.amazonSurvival != null && this.manager.amazonSurvival.cd != null && this.manager.amazonSurvival.cd.has("behindDoor")) {
-                    gc.cm.__add(function(): Void { this.manager.amazonSurvival.interruptSkills(); }, 0, null);
-                    gc.cm.__add(function(): Void { this.manager.amazonSurvival.unlockAi(); }, 0, null);
-                    gc.cm.__add(function() {
-        var amazonSurvivalCd: tool.Cooldown = this.manager.amazonSurvival.cd;
-        amazonSurvivalCd.unset("behindDoor");
-    }, 0, null);
-                    gc.cm.__add(function(): Void { this.manager.amazonSurvival.endBossFight(0.1); }, 0, null);
+                1000;
+                if (this.inSecondBossFight) {
+                    this.endBossFight(0.1);
+                    this.inFirstBossFight = false;
+                    if (this.manager.amazonSurvival != null && this.manager.amazonSurvival.cd != null && this.manager.amazonSurvival.cd.has("behindDoor")) {
+                        this.manager.amazonSurvival.interruptSkills();
+                        this.manager.amazonSurvival.unlockAi();
+                        @:step {
+                            var amazonSurvivalCd: tool.Cooldown = this.manager.amazonSurvival.cd;
+                            amazonSurvivalCd.unset("behindDoor");
+                        };
+                        this.manager.amazonSurvival.endBossFight(0.1);
+                    }
                 }
-            }
-            gc.cm.__add(function(): Void { this.manager.fireScroll = false; }, 0, null);
-            gc.cm.__add(function() {
-        var managerCd: tool.Cooldown = this.manager.cd;
-        managerCd.setF("fireRestart", 3.0 * this.manager.cd.baseFps, false);
-    }, 0, null);
-            if (this.inSecondBossFight) {
-                gc.cm.__add(function(): Void { this.secondBossFightPotionTaken = true; }, 0, null);
-            }
-            gc.cm.__add(function(): Void {
-            }, 500, null);
-            if (this.inSecondBossFight) {
-                gc.cm.__add(function(): Void { this.inSecondBossFight = false; }, 0, null);
-            }
-            gc.cm.__add(function(): Void { this._level.viewport.track(this._level.game.hero, null); }, 0, null);
-            gc.cm.__add(function() {
-        this._level.viewport.tweenZoom(1.0, 500.0);
-    }, 0, null);
-            gc.cm.__add(function(): Void { this.tryToPreventDeathBool = false; }, 0, null);
-            gc.cm.__add(function(): Void { this.unlockAi(); }, 0, null);
-            gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
-            gc.cm.__add(function(): Void { this.endPotionAnim(); }, 0, null);
+                this.manager.fireScroll = false;
+                @:step {
+                    var managerCd: tool.Cooldown = this.manager.cd;
+                    managerCd.setF("fireRestart", 3.0 * this.manager.cd.baseFps, false);
+                };
+                if (this.inSecondBossFight) {
+                    this.secondBossFightPotionTaken = true;
+                }
+                500;
+                if (this.inSecondBossFight) {
+                    this.inSecondBossFight = false;
+                }
+                this._level.viewport.track(this._level.game.hero, null);
+                this._level.viewport.tweenZoom(1.0, 500.0);
+                this.tryToPreventDeathBool = false;
+                this.unlockAi();
+                gc.destroyed = true;
+                this.endPotionAnim();
+            });
         } else {
-            gc.cm.__add(function(): Void { this.startDeathAnim(); }, 0, null);
-            gc.cm.__add(function(): Void { this.gravity = Const.value0("Gravity"); }, 0, null);
-            gc.cm.__add(function() {
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd.unset("stompAttack");
-    }, 0, null);
-            gc.cm.__add(function() {
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd.unset("bumpDown");
-    }, 0, null);
-            if (this.manager.activeAmazon.length == 1) {
-                gc.cm.__add(function(): Void {
+            gc.cm.chain({
+                this.startDeathAnim();
+                this.gravity = Const.value0("Gravity");
+                @:step {
+                    var arg0Cd: tool.Cooldown = this.cd;
+                    arg0Cd.unset("stompAttack");
+                };
+                @:step {
+                    var arg0Cd: tool.Cooldown = this.cd;
+                    arg0Cd.unset("bumpDown");
+                };
+                if (this.manager.activeAmazon.length == 1) {
                     this.spr.get_anim().play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
-                }, 0, null);
-                gc.cm.__add(function(): Void {
-                }, 0, "deathAnim");
-                gc.cm.__add(function(): Void {
-                    gc.cm.__addParallel(function(): Void { this._level.viewport.shakeS(0.1, 1.1, 3.0); }, 1600, null);
-                }, 0, null);
-                gc.cm.__add(function(): Void {
-                    gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
-                }, 0, null);
-            } else {
-                gc.cm.__add(function(): Void { this.checkForBossRushEnrage(); }, 0, null);
-                gc.cm.__add(function(): Void { this.spr.get_anim().play("death", null, null).stopOnLastFrame(); }, 0, null);
-                gc.cm.__add(function(): Void {
-                }, 1300, null);
-                gc.cm.__add(function(): Void {
-                    gc.cm.__addParallel(function(): Void { this._level.viewport.shakeS(0.1, 1.1, 3.0); }, 1600, null);
-                }, 0, null);
-                gc.cm.__add(function(): Void {
-                    gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
-                }, 0, null);
-            }
-            gc.cm.__add(function(): Void {
-            }, 350, null);
-            gc.cm.__add(function(): Void { this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_die, null, null, null); }, 0, null);
-            gc.cm.__add(function(): Void { this.kill(); }, 0, null);
-            gc.cm.__add(function(): Void { this._level.viewport.track(this._level.game.hero, null); }, 0, null);
-            gc.cm.__add(function(): Void { this.tryToPreventDeathBool = false; }, 0, null);
-            gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
+                    end("deathAnim");
+                    1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
+                    1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                } else {
+                    this.checkForBossRushEnrage();
+                    this.spr.get_anim().play("death", null, null).stopOnLastFrame();
+                    1300;
+                    1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
+                    1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                }
+                350;
+                this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_die, null, null, null);
+                this.kill();
+                this._level.viewport.track(this._level.game.hero, null);
+                this.tryToPreventDeathBool = false;
+                gc.destroyed = true;
+            });
         }
         return false;
     }

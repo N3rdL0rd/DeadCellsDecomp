@@ -45,93 +45,47 @@ class EncounterAlucard extends GameCinematic {
             200;
             this.closeAllSays();
             npc.spr.get_anim().play("alucardCoffinTPStart", null, null).setSpeed(0.25).onEnd(() -> this.cm.signal("next1"));
-        });
-        this.cm.__add(function(): Void {
-        var dir: Int;
-        var hero: en.Hero = this.hero;
-        if (hero == null) {
-            dir = npc.dir;
-        } else {
-            var npcCellX: Float = npc.cx + npc.xr;
-            dir = ((hero.cx + hero.xr) * 24.0 < npcCellX * 24.0 ? -1 : 1);
-        }
-        npc.dir = dir;
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        npc.cy += 3;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "next1");
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_alucard_coffin_close, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        npc.spr.get_anim().play("alucardCoffinTP", null, null).setSpeed(0.4).onEnd(() -> this.cm.signal("next2"));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 0.1);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.landHeavy((npc.cx + npc.xr) * 24.0, (npc.cy + npc.yr) * 24.0, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "next2");
-        this.cm.__add(function(): Void {
-        npc.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        npc.hei = 72.0;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        npc.coffin.startDisappearing();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 4500, null);
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_2", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_3", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_4", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_5", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_6", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.mechanism1, null, null, null);
-    }, 0, null);
-        if (elevator != null) {
-            this.cm.__add(function(): Void {
+            @:step {
+                var dir: Int;
+                var hero: en.Hero = this.hero;
+                if (hero == null) {
+                    dir = npc.dir;
+                } else {
+                    var npcCellX: Float = npc.cx + npc.xr;
+                    dir = ((hero.cx + hero.xr) * 24.0 < npcCellX * 24.0 ? -1 : 1);
+                }
+                npc.dir = dir;
+            };
+            npc.cy += 3;
+            end("next1");
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_alucard_coffin_close, null, null, null);
+            npc.spr.get_anim().play("alucardCoffinTP", null, null).setSpeed(0.4).onEnd(() -> this.cm.signal("next2"));
+            pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 0.1);
+            pr.Game.ME.curLevel.fx.landHeavy((npc.cx + npc.xr) * 24.0, (npc.cy + npc.yr) * 24.0, null, null);
+            end("next2");
+            npc.spr.get_anim().stopWithStateAnims();
+            npc.hei = 72.0;
+            npc.coffin.startDisappearing();
+            4500;
+            npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_2", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_3", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_4", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_5", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_6", null), null, null, null);
+            end;
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.mechanism1, null, null, null);
+            if (elevator != null) {
                 this.createElevatorPointer(elevator);
-            }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hero, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        npc.onEndCine();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+            }
+            pr.Game.ME.curLevel.viewport.track(this.hero, null);
+            this.closeAllSays();
+            npc.onEndCine();
+            this.destroyed = true;
+        });
     }
 
     public function createElevatorPointer(elevator: en.inter.elevator.PurpleElevator): Void {

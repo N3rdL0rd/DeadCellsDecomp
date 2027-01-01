@@ -63,55 +63,31 @@ class LighthousePipeExit extends GameCinematic {
             pr.Game.ME.curLevel.viewport.cancelSlowDown();
             this.moveViewport(0.0, 100.0);
             400;
-        });
-        this.cm.__add(function(): Void {
-            var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-            curLevelViewport.customSlowSpeed = -1.0;
-            curLevelViewport.cd.setS("slow", 99999.0, true, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
+            @:step {
+                var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                curLevelViewport.customSlowSpeed = -1.0;
+                curLevelViewport.cd.setS("slow", 99999.0, true, null);
+            };
             pr.Game.ME.curLevel.viewport.bumpAng(0.7, 0.7);
-        }, 0, null);
-        this.cm.__add(function(): Void {
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_hit_floor, insideVol, null, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 600, null);
-        this.cm.__add(function(): Void {
+            600;
             this.moveViewport(0.0, 50.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
+            1000;
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move2, insideVol * 0.5, null, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
             this.moveViewport(0.0, 130.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
             pr.Game.ME.curLevel.viewport.cancelSlowDown();
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 400, null);
-        this.cm.__add(function(): Void {
-            var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-            curLevelViewport.customSlowSpeed = -1.0;
-            curLevelViewport.cd.setS("slow", 99999.0, true, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
+            400;
+            @:step {
+                var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                curLevelViewport.customSlowSpeed = -1.0;
+                curLevelViewport.cd.setS("slow", 99999.0, true, null);
+            };
             pr.Game.ME.curLevel.viewport.bumpAng(-1.57, cast 1);
-        }, 0, null);
-        this.cm.__add(function(): Void {
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.forge_piston_hit, insideVol * 0.5, null, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
+            500;
             this.moveViewport(0.0, 100.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
             this.destroyed = true;
-        }, 0, null);
+        });
         super.showGameTime();
         if (pr.Game.ME.cd.has("creditsAlreadySeen")) {
             this.onDisposeCb = function(): Void {

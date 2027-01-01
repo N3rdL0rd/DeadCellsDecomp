@@ -82,90 +82,59 @@ class TierItemFound extends GameCinematic {
             e.visible = false;
         }
         if (!Main.ME.options.speedrunMode) {
-            this.cm.__beginNewQueue();
+            this.cm.create({});
             if (fromShrine) {
-                this.cm.__add(function(): Void {
-        this.heroWalkUntilEntity(hero, e, 26.400000000000002, 2.0, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "walk");
-                this.cm.__add(function(): Void {
-        hero.hasGravity = false;
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("throw", null, null);
-    }, 0, null);
-                this.cm.__add(function() {
-        var value2: Float;
-        var heroCellX: Float;
-        var left: Int;
-        var pf: Platform;
-        var diff: Float;
-        var value5: Float = hero.dir * 0.1;
-        if (hero.life > 0 && !hero.destroyed) {
-            var n: Int = (value5 > 0.0 ? 1 : -1);
-            var value6: Float = 0.5 + (hero.dx + hero.bdx + (value5 < 0.0 ? -value5 : value5)) * 5.0;
-            if (hero.get_pf() == null) {
-                value2 = 0.0;
+                this.cm.chain({
+                    this.heroWalkUntilEntity(hero, e, 26.400000000000002, 2.0, null);
+                    end("walk");
+                    hero.hasGravity = false;
+                    hero.spr.get_anim().play("throw", null, null);
+                    @:step {
+                        var value2: Float;
+                        var heroCellX: Float;
+                        var left: Int;
+                        var pf: Platform;
+                        var diff: Float;
+                        var value5: Float = hero.dir * 0.1;
+                        if (hero.life > 0 && !hero.destroyed) {
+                            var n: Int = (value5 > 0.0 ? 1 : -1);
+                            var value6: Float = 0.5 + (hero.dx + hero.bdx + (value5 < 0.0 ? -value5 : value5)) * 5.0;
+                            if (hero.get_pf() == null) {
+                                value2 = 0.0;
+                            } else {
+                                heroCellX = hero.cx + hero.xr;
+                                if (n == -1) {
+                                    left = hero.get_pf().left;
+                                } else {
+                                    pf = hero.get_pf();
+                                    left = pf.left + pf.wid - 1 + 1;
+                                }
+                                diff = heroCellX - left;
+                                value2 = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                            }
+                            if (value6 < value2) {
+                                hero.bump(value5, 0.0, true);
+                            }
+                        }
+                    };
+                    100;
+                    this.destroyItem(fromShrine, e);
+                    pr.Game.ME.curLevel.scroller.addChildAt(this.icon, Const.DP_FOREGROUND);
+                    100;
+                    pr.Game.ME.curLevel.viewport.bumpDir(hero.dir, cast 2);
+                    pr.Game.ME.curLevel.viewport.shakeS(0.5, 0.5, 0.1);
+                    this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, TType.TEaseIn, 60.0);
+                    this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - 10.0 - ih * 0.5, TType.TEaseIn, 60.0);
+                    this.tw.createMs(this.icon.rotation, hero.dir * 0.6>hero.dir * 0.3, TType.TEaseIn, 150.0);
+                    250;
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.pick_power, 1.0, 1.0, null);
+                    pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, c, 0.7);
+                });
             } else {
-                heroCellX = hero.cx + hero.xr;
-                if (n == -1) {
-                    left = hero.get_pf().left;
-                } else {
-                    pf = hero.get_pf();
-                    left = pf.left + pf.wid - 1 + 1;
-                }
-                diff = heroCellX - left;
-                value2 = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
-            }
-            if (value6 < value2) {
-                hero.bump(value5, 0.0, true);
-            }
-        }
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 100, null);
-                this.cm.__add(function(): Void {
-        this.destroyItem(fromShrine, e);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.scroller.addChildAt(this.icon, Const.DP_FOREGROUND);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 100, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.bumpDir(hero.dir, cast 2);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.5, 0.5, 0.1);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        var fn2: ((Float) -> Void);
-        this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, TType.TEaseIn, 60.0);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        var fn2: ((Float) -> Void);
-        this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - 10.0 - ih * 0.5, TType.TEaseIn, 60.0);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        var fn2: ((Float) -> Void);
-        this.tw.createMs(this.icon.rotation, hero.dir * 0.6>hero.dir * 0.3, TType.TEaseIn, 150.0);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 250, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.pick_power, 1.0, 1.0, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, c, 0.7);
-        }, 0, null);
-            } else {
-                this.cm.__add(function(): Void {
-        this.destroyItem(fromShrine, e);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.scroller.addChildAt(this.icon, Const.DP_FOREGROUND);
-    }, 0, null);
+                this.cm.chain({
+                    this.destroyItem(fromShrine, e);
+                    pr.Game.ME.curLevel.scroller.addChildAt(this.icon, Const.DP_FOREGROUND);
+                });
                 var flag: Bool;
                 if (hero._level != null) {
                     var levelMap: LevelMap = hero.getLevelMap();
@@ -194,166 +163,108 @@ class TierItemFound extends GameCinematic {
                 } else {
                     flag = false;
                 }
-                if (flag) {
-                    this.cm.__add(function(): Void {
-        this.heroWalkUntilEntity(hero, e, 26.400000000000002, 2.0, null);
-    }, 0, null);
-                    this.cm.__add(function(): Void {
-        }, 0, "walk");
+                this.cm.chain({
+                    if (flag) {
+                        this.heroWalkUntilEntity(hero, e, 26.400000000000002, 2.0, null);
+                        end("walk");
+                    }
+                    hero.hasGravity = false;
+                    hero.spr.get_anim().play("rise", null, null).setSpeed(1.5);
+                    this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 25>(hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 250.0);
+                    this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 + 9.0 - ih * 0.5>(hero.cy + hero.yr) * 24.0 - 20.0 - ih * 0.5, TType.TEaseIn, 250.0);
+                    this.tw.createMs(this.icon.rotation, hero.dir * 0.6>hero.dir * 0.3, TType.TEaseIn, 250.0);
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
+                    400 >> pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, c, 0.7);
+                    400 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_shield_charge, 0.5, null, null);
+                    250;
+                });
+            }
+            this.cm.chain({
+                @:step {
+                    var value2: Float;
+                    var heroCellX: Float;
+                    var left: Int;
+                    var pf: Platform;
+                    var diff: Float;
+                    var value5: Float = hero.dir * 0.1;
+                    if (hero.life > 0 && !hero.destroyed) {
+                        var n: Int = (value5 > 0.0 ? 1 : -1);
+                        var value6: Float = 0.5 + (hero.dx + hero.bdx + (value5 < 0.0 ? -value5 : value5)) * 5.0;
+                        if (hero.get_pf() == null) {
+                            value2 = 0.0;
+                        } else {
+                            heroCellX = hero.cx + hero.xr;
+                            if (n == -1) {
+                                left = hero.get_pf().left;
+                            } else {
+                                pf = hero.get_pf();
+                                left = pf.left + pf.wid - 1 + 1;
+                            }
+                            diff = heroCellX - left;
+                            value2 = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                        }
+                        if (value6 < value2) {
+                            hero.bump(value5, 0.0, true);
+                        }
+                    }
+                };
+                100 >> @:step {
+                    var heroCellX: Float;
+                    var pf: Platform;
+                    var diff: Float;
+                    var n: Float = -hero.dir * 0.05;
+                    var life: Int = hero.life;
+                    if (life > 0 && !hero.destroyed) {
+                        var n3: Int = (n > 0.0 ? 1 : -1);
+                        var value3: Float = 0.5 + (hero.dx + hero.bdx + (n < 0.0 ? -n : n)) * 5.0;
+                        var value7: Float;
+                        if (hero.get_pf() == null) {
+                            value7 = 0.0;
+                        } else {
+                            heroCellX = hero.cx + hero.xr;
+                            var left2: Int;
+                            if (n3 == -1) {
+                                left2 = hero.get_pf().left;
+                            } else {
+                                pf = hero.get_pf();
+                                left2 = pf.left + pf.wid - 1 + 1;
+                            }
+                            diff = heroCellX - left2;
+                            value7 = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                        }
+                        if (value3 < value7) {
+                            hero.bump(n, 0.0, true);
+                        }
+                    }
+                };
+                this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0, TType.TEaseIn, 200.0);
+                this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - hero.hei - 16.0 - ih * 0.5, TType.TEaseIn, 200.0);
+                this.tw.createMs(this.icon.rotation, 0.0, TType.TEaseOut, 250.0);
+                hero.spr.get_anim().play("carryItem", null, null).setSpeed(2.0).stopOnLastFrame();
+                350;
+                pr.Game.ME.curLevel.fx.majorItemShine(this.icon.x, this.icon.y, c);
+                300;
+                pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y, c);
+                hero.setHeadMode(tool.HeadMode.Electric(c, c), 0.7, null);
+                this.icon.set_visible(false);
+                250;
+                HUD.ME.show(null);
+                this.hideBars(null);
+                250;
+                hero.applyItemPickEffect(e, item);
+                if (onComplete != null) {
+                    onComplete(true);
                 }
-                this.cm.__add(function(): Void {
-        hero.hasGravity = false;
-    }, 0, null);
-                this.cm.__add(function() {
-        hero.spr.get_anim().play("rise", null, null).setSpeed(1.5);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        var fn2: ((Float) -> Void);
-        this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 25>(hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 250.0);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        var fn2: ((Float) -> Void);
-        this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 + 9.0 - ih * 0.5>(hero.cy + hero.yr) * 24.0 - 20.0 - ih * 0.5, TType.TEaseIn, 250.0);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        var fn2: ((Float) -> Void);
-        this.tw.createMs(this.icon.rotation, hero.dir * 0.6>hero.dir * 0.3, TType.TEaseIn, 250.0);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, c, 0.7); }, 400, null);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_shield_charge, 0.5, null, null); }, 400, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 250, null);
-            }
-            this.cm.__add(function() {
-        var value2: Float;
-        var heroCellX: Float;
-        var left: Int;
-        var pf: Platform;
-        var diff: Float;
-        var value5: Float = hero.dir * 0.1;
-        if (hero.life > 0 && !hero.destroyed) {
-            var n: Int = (value5 > 0.0 ? 1 : -1);
-            var value6: Float = 0.5 + (hero.dx + hero.bdx + (value5 < 0.0 ? -value5 : value5)) * 5.0;
-            if (hero.get_pf() == null) {
-                value2 = 0.0;
-            } else {
-                heroCellX = hero.cx + hero.xr;
-                if (n == -1) {
-                    left = hero.get_pf().left;
-                } else {
-                    pf = hero.get_pf();
-                    left = pf.left + pf.wid - 1 + 1;
-                }
-                diff = heroCellX - left;
-                value2 = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
-            }
-            if (value6 < value2) {
-                hero.bump(value5, 0.0, true);
-            }
-        }
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.cm.__addParallel(function() {
-        var heroCellX: Float;
-        var pf: Platform;
-        var diff: Float;
-        var n: Float = -hero.dir * 0.05;
-        var life: Int = hero.life;
-        if (life > 0 && !hero.destroyed) {
-            var n3: Int = (n > 0.0 ? 1 : -1);
-            var value3: Float = 0.5 + (hero.dx + hero.bdx + (n < 0.0 ? -n : n)) * 5.0;
-            var value7: Float;
-            if (hero.get_pf() == null) {
-                value7 = 0.0;
-            } else {
-                heroCellX = hero.cx + hero.xr;
-                var left2: Int;
-                if (n3 == -1) {
-                    left2 = hero.get_pf().left;
-                } else {
-                    pf = hero.get_pf();
-                    left2 = pf.left + pf.wid - 1 + 1;
-                }
-                diff = heroCellX - left2;
-                value7 = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
-            }
-            if (value3 < value7) {
-                hero.bump(n, 0.0, true);
-            }
-        }
-    }, 100, null);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        var fn2: ((Float) -> Void);
-        this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0, TType.TEaseIn, 200.0);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        var fn2: ((Float) -> Void);
-        this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - hero.hei - 16.0 - ih * 0.5, TType.TEaseIn, 200.0);
-        }, 0, null);
-            this.cm.__add(function() {
-        this.tw.createMs(this.icon.rotation, 0.0, TType.TEaseOut, 250.0);
-    }, 0, null);
-            this.cm.__add(function() {
-        hero.spr.get_anim().play("carryItem", null, null).setSpeed(2.0).stopOnLastFrame();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 350, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.majorItemShine(this.icon.x, this.icon.y, c);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 300, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y, c);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        hero.setHeadMode(tool.HeadMode.Electric(c, c), 0.7, null);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        this.icon.set_visible(false);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 250, null);
-            this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.hideBars(null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 250, null);
-            this.cm.__add(function(): Void {
-        hero.applyItemPickEffect(e, item);
-    }, 0, null);
-            if (onComplete != null) {
-                this.cm.__add(function(): Void {
-        onComplete(true);
-    }, 0, null);
-            }
-            this.cm.__add(function(): Void {
-        }, 150, null);
-            this.cm.__add(() -> {
-        var f = this.cm.signal;
-            var cb = function(): Void { f("anim"); };
-        hero.spr.get_anim().play("carryItem", null, null).reverse().onEnd(cb);
-        return;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "anim");
-            this.cm.__add(function(): Void {
-        hero.setAffectS(5, 0.3);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+                150;
+                @:step {
+                    var f = this.cm.signal;
+                    var cb = function(): Void { f("anim"); };
+                    hero.spr.get_anim().play("carryItem", null, null).reverse().onEnd(cb);
+                };
+                end("anim");
+                hero.setAffectS(5, 0.3);
+                this.destroyed = true;
+            });
         } else {
             this.destroyItem(fromShrine, e);
             pr.Game.ME.curLevel.scroller.addChildAt(this.icon, Const.DP_FOREGROUND);

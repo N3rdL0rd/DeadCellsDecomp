@@ -99,92 +99,53 @@ class SpawnTheBeast extends Entity {
             hero.spr.get_anim().play("what", 1, null);
             500;
             this.boss.sprite.anim.blendMode = h2d.BlendMode.Alpha;
+            @:step {
+                var bossSprite: en.mob.boss.DookuBeastSpr = this.boss.sprite;
+                if (bossSprite.dooku.cd == null || !bossSprite.dooku.cd.has("dead")) {
+                    bossSprite.anim.state.setAnimationByName(0, "introduction", false);
+                }
+            };
+            this.boss.sprite.setVisible(true);
+            1700;
+            hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
+            2400;
+            this.boss.sprite.anim.blendMode = h2d.BlendMode.None;
+            this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_purpleDLC_dookuBeast_platform_stomp, cast 1, null, null);
+            this._level.fx.flashMask(10092544, 0.35, 0.4);
+            this._level.viewport.shakeS(2.0, 2.0, 2.0);
+            this._level.viewport.tweenZoom(0.76, 150.0);
+            hero.dir = -1;
+            @:step {
+                var play: AnimManager = hero.spr.get_anim().play("idleHoulala", null, null);
+                play.chain("houlala");
+                play.chain("houlalaIdle");
+                play.play("crouch", 99999, true);
+            };
+            1550;
+            this.boss.lookAt(hero);
+            this._level.viewport.track(this.boss, false);
+            this._level.tw.createMs(nameBossTxt.alpha, 1.0, 300.0);
+            if (this.boss.infos.props.combatMusic != null) {
+                @:step {
+                    var me: Audio = Audio.ME;
+                    var loop: hxd.res.Sound = tool.MusicManager.get(this.boss.infos.props.combatMusic, null);
+                    me.overrideMusic(loop, tool.MusicManager.get(this.boss.infos.props.combatMusicIntro, null), null);
+                };
+            }
+            @:step {
+                var arg0Boss: en.mob.boss.DookuBeast = this.boss;
+                if (arg0Boss.life > 0 && !arg0Boss.destroyed) {
+                    arg0Boss.onScream();
+                }
+            };
+            this._level.viewport.shakeS(1.0, 1.0, 3.0);
+            this._level.fx.behemothScream(this.boss.get_headX(), this.boss.get_headY(), this.boss.dir, 0.5, (this.boss.get_hardMode() ? 16711680 : 16777215));
+            hero.lookAt(this.boss);
+            hero.spr.get_anim().stopWithStateAnims();
+            2100;
+            this.boss.head.visible = true;
+            1000;
         });
-        gc.cm.__add(function() {
-        var bossSprite: en.mob.boss.DookuBeastSpr = this.boss.sprite;
-        if (bossSprite.dooku.cd == null || !bossSprite.dooku.cd.has("dead")) {
-            bossSprite.anim.state.setAnimationByName(0, "introduction", false);
-        }
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        this.boss.sprite.setVisible(true);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 1700, null);
-        gc.cm.__add(function(): Void {
-        hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 2400, null);
-        gc.cm.__add(function(): Void {
-        this.boss.sprite.anim.blendMode = h2d.BlendMode.None;
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_purpleDLC_dookuBeast_platform_stomp, cast 1, null, null);
-    }, 0, null);
-        gc.cm.__add(function() {
-        this._level.fx.flashMask(10092544, 0.35, 0.4);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        this._level.viewport.shakeS(2.0, 2.0, 2.0);
-    }, 0, null);
-        gc.cm.__add(function() {
-        var fn3: ((Float) -> Void);
-        this._level.viewport.tweenZoom(0.76, 150.0);
-    }, 0, null);
-        gc.cm.__add(function() {
-        hero.dir = -1;
-    }, 0, null);
-        gc.cm.__add(function() {
-        var play: AnimManager = hero.spr.get_anim().play("idleHoulala", null, null);
-        play.chain("houlala");
-        play.chain("houlalaIdle");
-        play.play("crouch", 99999, true);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 1550, null);
-        gc.cm.__add(function(): Void {
-        this.boss.lookAt(hero);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        this._level.viewport.track(this.boss, false);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        var fn2: ((Float) -> Void);
-        this._level.tw.createMs(nameBossTxt.alpha, 1.0, 300.0);
-        }, 0, null);
-        if (this.boss.infos.props.combatMusic != null) {
-            gc.cm.__add(function() {
-        var me: Audio = Audio.ME;
-        var loop: hxd.res.Sound = tool.MusicManager.get(this.boss.infos.props.combatMusic, null);
-        me.overrideMusic(loop, tool.MusicManager.get(this.boss.infos.props.combatMusicIntro, null), null);
-    }, 0, null);
-        }
-        gc.cm.__add(function() {
-        var arg0Boss: en.mob.boss.DookuBeast = this.boss;
-        if (arg0Boss.life > 0 && !arg0Boss.destroyed) {
-            arg0Boss.onScream();
-        }
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        this._level.viewport.shakeS(1.0, 1.0, 3.0);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        this._level.fx.behemothScream(this.boss.get_headX(), this.boss.get_headY(), this.boss.dir, 0.5, (this.boss.get_hardMode() ? 16711680 : 16777215));
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        hero.lookAt(this.boss);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 2100, null);
-        gc.cm.__add(function(): Void {
-        this.boss.head.visible = true;
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 1000, null);
         var boss3: en.mob.boss.DookuBeast = this.boss;
         var roomAt2: Room;
         if (boss3._level == null) {
@@ -193,103 +154,80 @@ class SpawnTheBeast extends Entity {
             var levelMap: LevelMap = boss3.getLevelMap();
             roomAt2 = levelMap.getRoomAt(boss3.cx, boss3.cy);
         }
-        for (m in roomAt2.markers) {
-            if (m.kind == "CustomSpot" && m.customId == "viewportLimitXMax") {
-                gc.cm.__add(() -> {
-        var roomAt: Room;
-        var levelMap: LevelMap;
-        var boss2: en.mob.boss.DookuBeast = this.boss;
-        if (boss2._level == null) {
-            roomAt = null;
-        } else {
-            levelMap = boss2.getLevelMap();
-            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
-        }
-        this.boss._level.map.viewportRect.xMax = roomAt.x + m.cx;
-        return;
-    }, 0, null);
+        gc.cm.chain({
+            for (m in roomAt2.markers) {
+                if (m.kind == "CustomSpot" && m.customId == "viewportLimitXMax") {
+                    @:step {
+                        var roomAt: Room;
+                        var levelMap: LevelMap;
+                        var boss2: en.mob.boss.DookuBeast = this.boss;
+                        if (boss2._level == null) {
+                            roomAt = null;
+                        } else {
+                            levelMap = boss2.getLevelMap();
+                            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
+                        }
+                        this.boss._level.map.viewportRect.xMax = roomAt.x + m.cx;
+                    };
+                }
+                if (m.kind == "CustomSpot" && m.customId == "viewportLimitXMin") {
+                    @:step {
+                        var roomAt: Room;
+                        var levelMap: LevelMap;
+                        var boss2: en.mob.boss.DookuBeast = this.boss;
+                        if (boss2._level == null) {
+                            roomAt = null;
+                        } else {
+                            levelMap = boss2.getLevelMap();
+                            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
+                        }
+                        this.boss._level.map.viewportRect.xMin = roomAt.x + m.cx;
+                    };
+                }
+                if (m.kind == "CustomSpot" && m.customId == "viewportLimitYMin") {
+                    @:step {
+                        var roomAt: Room;
+                        var levelMap: LevelMap;
+                        var boss2: en.mob.boss.DookuBeast = this.boss;
+                        if (boss2._level == null) {
+                            roomAt = null;
+                        } else {
+                            levelMap = boss2.getLevelMap();
+                            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
+                        }
+                        this.boss._level.map.viewportRect.yMax = roomAt.y + m.cy;
+                    };
+                }
+                if (m.kind == "CustomSpot" && m.customId == "viewportLimitYMax") {
+                    @:step {
+                        var roomAt: Room;
+                        var levelMap: LevelMap;
+                        var boss2: en.mob.boss.DookuBeast = this.boss;
+                        if (boss2._level == null) {
+                            roomAt = null;
+                        } else {
+                            levelMap = boss2.getLevelMap();
+                            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
+                        }
+                        this.boss._level.map.viewportRect.yMin = roomAt.y + m.cy;
+                    };
+                }
             }
-            if (m.kind == "CustomSpot" && m.customId == "viewportLimitXMin") {
-                gc.cm.__add(() -> {
-        var roomAt: Room;
-        var levelMap: LevelMap;
-        var boss2: en.mob.boss.DookuBeast = this.boss;
-        if (boss2._level == null) {
-            roomAt = null;
-        } else {
-            levelMap = boss2.getLevelMap();
-            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
-        }
-        this.boss._level.map.viewportRect.xMin = roomAt.x + m.cx;
-        return;
-    }, 0, null);
-            }
-            if (m.kind == "CustomSpot" && m.customId == "viewportLimitYMin") {
-                gc.cm.__add(() -> {
-        var roomAt: Room;
-        var levelMap: LevelMap;
-        var boss2: en.mob.boss.DookuBeast = this.boss;
-        if (boss2._level == null) {
-            roomAt = null;
-        } else {
-            levelMap = boss2.getLevelMap();
-            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
-        }
-        this.boss._level.map.viewportRect.yMax = roomAt.y + m.cy;
-        return;
-    }, 0, null);
-            }
-            if (m.kind == "CustomSpot" && m.customId == "viewportLimitYMax") {
-                gc.cm.__add(() -> {
-        var roomAt: Room;
-        var levelMap: LevelMap;
-        var boss2: en.mob.boss.DookuBeast = this.boss;
-        if (boss2._level == null) {
-            roomAt = null;
-        } else {
-            levelMap = boss2.getLevelMap();
-            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
-        }
-        this.boss._level.map.viewportRect.yMin = roomAt.y + m.cy;
-        return;
-    }, 0, null);
-            }
-        }
-        gc.cm.__add(function(): Void {
-        var fn2: ((Float) -> Void);
-        this._level.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
-        }, 0, null);
-        gc.cm.__add(function(): Void {
-        this._level.viewport.track(hero, false);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        this.boss.setNemesisTarget(hero);
-    }, 0, null);
-        gc.cm.__add(function() {
-        var bossCd: tool.Cooldown = this.boss.cd;
-        bossCd.setF("waitTime", 2.0 * this.boss.cd.baseFps, false);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        this.boss.unlockAi();
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        this.boss.setReady();
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        hero.unlockControls();
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        mainCine.destroyed = true;
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        gc.destroyed = true;
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        this.destroy();
-    }, 0, null);
+            this._level.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
+            this._level.viewport.track(hero, false);
+            HUD.ME.show(null);
+            this.boss.setNemesisTarget(hero);
+            @:step {
+                var bossCd: tool.Cooldown = this.boss.cd;
+                bossCd.setF("waitTime", 2.0 * this.boss.cd.baseFps, false);
+            };
+            this.boss.unlockAi();
+            this.boss.setReady();
+            hero.unlockControls();
+            mainCine.destroyed = true;
+            gc.destroyed = true;
+            this.destroy();
+        });
     }
 
     public override function destroy(): Void {
@@ -361,30 +299,18 @@ class FakeKillDooku extends GameCinematic {
                 } else {
                     flag = false;
                 }
-                if (flag) {
-                    this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.fallingRocks(manager.roomMiddle.cx * 24, manager.roomMiddle.cy * 24, 2.5);
-    }, 0, null);
-                }
-                this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(3.0, 3.0, 99999.0);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-        }, 1500, null);
-                this.cm.__add(function(): Void {
-
-        this.tw.createMs(spawnCine.mask.alpha, 0>1.0, 1000);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 2500, null);
-                this.cm.__add(function(): Void {
-        spawnCine.spawn(hero, this);
-    }, 0, null);
+                this.cm.chain({
+                    if (flag) {
+                        pr.Game.ME.curLevel.fx.fallingRocks(manager.roomMiddle.cx * 24, manager.roomMiddle.cy * 24, 2.5);
+                    }
+                    HUD.ME.hide(null);
+                    pr.Game.ME.curLevel.viewport.shakeS(3.0, 3.0, 99999.0);
+                    500;
+                    1500;
+                    this.tw.createMs(spawnCine.mask.alpha, 0>1.0, 1000);
+                    2500;
+                    spawnCine.spawn(hero, this);
+                });
             }
         }
     }

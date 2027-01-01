@@ -49,183 +49,125 @@ class StaphyRoomCine extends GameCinematic {
             pr.Game.ME.curLevel.fx.gibExplosion(x, y);
             pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.env.hit_blood_stack, x, y, cast 1, null, null);
             this.dropKey(manager.cx, manager.cy);
+            @:step {
+                var s_LilStaphy: en.mob.S_LilStaphy = new en.mob.S_LilStaphy(this.hero._level, manager.cx, manager.cy, 1, 1, this.hero, tool.InventItem.fromItem("SpawnLilStaphy", null), 0);
+                s_LilStaphy.init();
+                this.lilStaphy = s_LilStaphy;
+            };
+            pr.Game.ME.curLevel.viewport.track(this.lilStaphy, null);
+            this.lilStaphy.cd.setF("forceExistence", 99999.0 * this.lilStaphy.cd.baseFps, false);
+            this.lilStaphy.cd.setF("tpToHero", 99999.0 * this.lilStaphy.cd.baseFps, false);
+            this.lilStaphy.setAffectS(15, 99999.0);
+            @:step {
+                var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
+                var arg0Hero: en.Hero = this.hero;
+                var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
+                arg0LilStaphy.dir = arg0Hero.dirTo(arg0LilStaphy2);
+            };
+            this.hero.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);
+            1200;
+            @:step {
+                var play: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
+                var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
+                if (arg0LilStaphy2._infos == null) {
+                    arg0LilStaphy2._infos = Data.mob.byId.get(arg0LilStaphy2.type);
+                }
+                if (!play.destroyed && play.stack.length > 0) {
+                    play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy2._infos.props.idleAnimSpeed, Float);
+                }
+                play.play("staphy_1_idleA", 99999, true);
+                var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
+                if (arg0LilStaphy._infos == null) {
+                    arg0LilStaphy._infos = Data.mob.byId.get(arg0LilStaphy.type);
+                }
+                if (!play.destroyed && play.stack.length > 0) {
+                    play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy._infos.props.idleAnimSpeed, Float);
+                }
+            };
+            500;
+            @:step {
+                var play: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
+                var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
+                if (arg0LilStaphy2._infos == null) {
+                    arg0LilStaphy2._infos = Data.mob.byId.get(arg0LilStaphy2.type);
+                }
+                if (!play.destroyed && play.stack.length > 0) {
+                    play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy2._infos.props.idleAnimSpeed, Float);
+                }
+                play.play("staphy_1_idleA", 99999, true);
+                var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
+                if (arg0LilStaphy._infos == null) {
+                    arg0LilStaphy._infos = Data.mob.byId.get(arg0LilStaphy.type);
+                }
+                if (!play.destroyed && play.stack.length > 0) {
+                    play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy._infos.props.idleAnimSpeed, Float);
+                }
+            };
+            200;
+            this.lilStaphy.lookAt(this.hero);
+            @:step {
+                var lAudio = pr.Game.ME.curLevel.lAudio;
+                var snd: hxd.res.Sound = hxd.Res.sfx.active.active_mushroom_land;
+                var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
+                var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
+                lAudio.playEventAt(snd, (arg0LilStaphy.cx + arg0LilStaphy.xr) * 24.0, (arg0LilStaphy2.cy + arg0LilStaphy2.yr) * 24.0 - arg0LilStaphy2.hei * 0.5, null, null, null);
+            };
+            500;
+            @:step {
+                var play: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
+                var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
+                if (arg0LilStaphy2._infos == null) {
+                    arg0LilStaphy2._infos = Data.mob.byId.get(arg0LilStaphy2.type);
+                }
+                if (!play.destroyed && play.stack.length > 0) {
+                    play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy2._infos.props.idleAnimSpeed, Float);
+                }
+                play.play("staphy_1_idleA", 99999, true);
+                var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
+                if (arg0LilStaphy._infos == null) {
+                    arg0LilStaphy._infos = Data.mob.byId.get(arg0LilStaphy.type);
+                }
+                if (!play.destroyed && play.stack.length > 0) {
+                    play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy._infos.props.idleAnimSpeed, Float);
+                }
+            };
+            250;
+            @:step {
+                var lAudio = pr.Game.ME.curLevel.lAudio;
+                var snd: hxd.res.Sound = hxd.Res.sfx.active.active_mushroom_jump;
+                var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
+                var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
+                lAudio.playEventAt(snd, (arg0LilStaphy.cx + arg0LilStaphy.xr) * 24.0, (arg0LilStaphy2.cy + arg0LilStaphy2.yr) * 24.0 - arg0LilStaphy2.hei * 0.5, null, null, null);
+            };
+            pr.Game.ME.curLevel.fx.surprise(this.lilStaphy, null);
+            heart.alpha = 1.0;
+            @:step {
+                var lilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
+                var moved: Float = ((lilStaphy2.cx + lilStaphy2.xr) * 24.0 + 20 * this.lilStaphy.dir);
+                var lilStaphy3: en.mob.S_LilStaphy = this.lilStaphy;
+                heart.x = moved;
+                heart.y = (lilStaphy3.cy + lilStaphy3.yr) * 24.0 - lilStaphy3.hei * 0.5 - 20.0;
+            };
+            this.tw.createMs(heart.scaleX, 0>1.0, TType.TEaseOut, 100.0);
+            this.tw.createMs(heart.scaleY, 0>1.0, TType.TEaseOut, 100.0);
+            this.tw.createMs(heart.y, heart.y>heart.y - 20.0, TType.TEaseOut, 800.0);
+            700;
+            this.tw.createMs(heart.scaleX, 1.0>0.0, TType.TEaseIn, 100.0);
+            this.tw.createMs(heart.scaleY, 1.0>0.0, TType.TEaseIn, 100.0);
+            200;
+            this.lilStaphy.removeAllAffects(15);
+            pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+            this.hero.spr.get_anim().play("idle", null, null).loop(null);
+            700;
+            this.disableBars();
+            this.dropLilStaphy(this.lilStaphy.cx, this.lilStaphy.cy);
+            this.lilStaphy.destroy();
+            400;
+            this.hero.spr.get_anim().play("what", null, null);
+            700;
+            this.hero.spr.get_anim().stopWithStateAnims();
+            this.destroyed = true;
         });
-        this.cm.__add(() -> {
-        var s_LilStaphy: en.mob.S_LilStaphy = new en.mob.S_LilStaphy(this.hero._level, manager.cx, manager.cy, 1, 1, this.hero, tool.InventItem.fromItem("SpawnLilStaphy", null), 0);
-        s_LilStaphy.init();
-        this.lilStaphy = s_LilStaphy;
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.lilStaphy, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        this.lilStaphy.cd.setF("forceExistence", 99999.0 * this.lilStaphy.cd.baseFps, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        this.lilStaphy.cd.setF("tpToHero", 99999.0 * this.lilStaphy.cd.baseFps, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.lilStaphy.setAffectS(15, 99999.0);
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
-        var arg0Hero: en.Hero = this.hero;
-        var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
-        arg0LilStaphy.dir = arg0Hero.dirTo(arg0LilStaphy2);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1200, null);
-        this.cm.__add(function() {
-        var play: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
-        var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
-        if (arg0LilStaphy2._infos == null) {
-            arg0LilStaphy2._infos = Data.mob.byId.get(arg0LilStaphy2.type);
-        }
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy2._infos.props.idleAnimSpeed, Float);
-        }
-        play.play("staphy_1_idleA", 99999, true);
-        var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
-        if (arg0LilStaphy._infos == null) {
-            arg0LilStaphy._infos = Data.mob.byId.get(arg0LilStaphy.type);
-        }
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy._infos.props.idleAnimSpeed, Float);
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function() {
-        var play: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
-        var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
-        if (arg0LilStaphy2._infos == null) {
-            arg0LilStaphy2._infos = Data.mob.byId.get(arg0LilStaphy2.type);
-        }
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy2._infos.props.idleAnimSpeed, Float);
-        }
-        play.play("staphy_1_idleA", 99999, true);
-        var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
-        if (arg0LilStaphy._infos == null) {
-            arg0LilStaphy._infos = Data.mob.byId.get(arg0LilStaphy.type);
-        }
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy._infos.props.idleAnimSpeed, Float);
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        this.lilStaphy.lookAt(this.hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var lAudio = pr.Game.ME.curLevel.lAudio;
-        var snd: hxd.res.Sound = hxd.Res.sfx.active.active_mushroom_land;
-        var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
-        var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
-        lAudio.playEventAt(snd, (arg0LilStaphy.cx + arg0LilStaphy.xr) * 24.0, (arg0LilStaphy2.cy + arg0LilStaphy2.yr) * 24.0 - arg0LilStaphy2.hei * 0.5, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function() {
-        var play: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
-        var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
-        if (arg0LilStaphy2._infos == null) {
-            arg0LilStaphy2._infos = Data.mob.byId.get(arg0LilStaphy2.type);
-        }
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy2._infos.props.idleAnimSpeed, Float);
-        }
-        play.play("staphy_1_idleA", 99999, true);
-        var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
-        if (arg0LilStaphy._infos == null) {
-            arg0LilStaphy._infos = Data.mob.byId.get(arg0LilStaphy.type);
-        }
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(arg0LilStaphy._infos.props.idleAnimSpeed, Float);
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 250, null);
-        this.cm.__add(function(): Void {
-        var lAudio = pr.Game.ME.curLevel.lAudio;
-        var snd: hxd.res.Sound = hxd.Res.sfx.active.active_mushroom_jump;
-        var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
-        var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
-        lAudio.playEventAt(snd, (arg0LilStaphy.cx + arg0LilStaphy.xr) * 24.0, (arg0LilStaphy2.cy + arg0LilStaphy2.yr) * 24.0 - arg0LilStaphy2.hei * 0.5, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.surprise(this.lilStaphy, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        heart.alpha = 1.0;
-    }, 0, null);
-        this.cm.__add(() -> {
-        var lilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
-        var moved: Float = ((lilStaphy2.cx + lilStaphy2.xr) * 24.0 + 20 * this.lilStaphy.dir);
-        var lilStaphy3: en.mob.S_LilStaphy = this.lilStaphy;
-        heart.x = moved;
-        heart.y = (lilStaphy3.cy + lilStaphy3.yr) * 24.0 - lilStaphy3.hei * 0.5 - 20.0;
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.tw.createMs(heart.scaleX, 0>1.0, TType.TEaseOut, 100.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        this.tw.createMs(heart.scaleY, 0>1.0, TType.TEaseOut, 100.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        this.tw.createMs(heart.y, heart.y>heart.y - 20.0, TType.TEaseOut, 800.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 700, null);
-        this.cm.__add(function(): Void {
-        this.tw.createMs(heart.scaleX, 1.0>0.0, TType.TEaseIn, 100.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        this.tw.createMs(heart.scaleY, 1.0>0.0, TType.TEaseIn, 100.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        this.lilStaphy.removeAllAffects(15);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("idle", null, null).loop(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 700, null);
-        this.cm.__add(function(): Void {
-        this.disableBars();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.dropLilStaphy(this.lilStaphy.cx, this.lilStaphy.cy);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.lilStaphy.destroy();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 400, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("what", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 700, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public override function postUpdate(): Void {

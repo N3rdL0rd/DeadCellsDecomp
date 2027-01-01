@@ -62,44 +62,35 @@ class EndCollectorPostSmashKS extends GameCinematic {
             end;
             this.closeAllSays();
             this.hero.spr.get_anim().stopWithStateAnims();
+            @:step {
+                var absDiff: Float;
+                var left: Int;
+                var pf: Platform;
+                var arg0Hero: en.Hero = this.hero;
+                var arg0Hero2: en.Hero = this.hero;
+                var arg0HeroX: Float = (arg0Hero2.cx + arg0Hero2.xr) * 24.0;
+                var arg0Hero3: en.Hero = this.hero;
+                var dirToExit: Int = this.exitDir;
+                if (arg0Hero3.get_pf() == null) {
+                    absDiff = 0.0;
+                } else {
+                    var arg0HeroCellX: Float = arg0Hero3.cx + arg0Hero3.xr;
+                    if (dirToExit == -1) {
+                        left = arg0Hero3.get_pf().left;
+                    } else {
+                        pf = arg0Hero3.get_pf();
+                        left = pf.left + pf.wid - 1 + 1;
+                    }
+                    var diff: Float = arg0HeroCellX - left;
+                    absDiff = diff < 0.0 ? -diff : diff;
+                }
+                this.walkUntil(arg0Hero, arg0HeroX + (absDiff - 1.0) * this.exitDir * 24.0, null, 0.1, true, cast 99999, null);
+            };
+            500 >> this.tw.createMs(this.endMask.alpha, 1.0, 2000);
+            500 >> Audio.ME.stopMusic(2.4);
+            3000;
+            this.destroyed = true;
         });
-        this.cm.__add(function() {
-        var absDiff: Float;
-        var left: Int;
-        var pf: Platform;
-        var arg0Hero: en.Hero = this.hero;
-        var arg0Hero2: en.Hero = this.hero;
-        var arg0HeroX: Float = (arg0Hero2.cx + arg0Hero2.xr) * 24.0;
-        var arg0Hero3: en.Hero = this.hero;
-        var dirToExit: Int = this.exitDir;
-        if (arg0Hero3.get_pf() == null) {
-            absDiff = 0.0;
-        } else {
-            var arg0HeroCellX: Float = arg0Hero3.cx + arg0Hero3.xr;
-            if (dirToExit == -1) {
-                left = arg0Hero3.get_pf().left;
-            } else {
-                pf = arg0Hero3.get_pf();
-                left = pf.left + pf.wid - 1 + 1;
-            }
-            var diff: Float = arg0HeroCellX - left;
-            absDiff = diff < 0.0 ? -diff : diff;
-        }
-        this.walkUntil(arg0Hero, arg0HeroX + (absDiff - 1.0) * this.exitDir * 24.0, null, 0.1, true, cast 99999, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void {
-        this.tw.createMs(this.endMask.alpha, 1.0, 2000);
-        }, 500, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> Audio.ME.stopMusic(2.4), 500, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 3000, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
         this.onDisposeCb = function() {
         pr.Game.ME.user.itemMeta.unlockItem("KingDefault");
         pr.Game.ME.user.story.counters.set("kickedBackByBerserk", 0);

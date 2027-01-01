@@ -108,145 +108,89 @@ class EnterRoomQueenBoss extends GameCinematic {
                 500;
             });
             if (!skipCine) {
-                this.cm.__add(function() {
-        var arg0Queen: en.mob.boss.Queen = this.queen;
-        arg0Queen.dir = -1;
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingUpRight, 0.0);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.goTo(queenCineMarker.cx * 24, queenCineMarker.cy * 24, false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1000, null);
-                this.cm.__add(function(): Void {
-        this.queen.say(dialogIntro1, 16715828, EnterRoomQueenBoss.textboxXOffset, 10);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.queen.closeSay();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.queen.spr.get_anim().play("introLoop0toLoop1", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop1", 99999, true);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingUpLeft, 0.5);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_queen_cutscene1, null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "anim");
-                this.cm.__add(function(): Void {
-        }, 1500, null);
-                this.cm.__add(function(): Void {
-        this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingDownLeft, 0.5);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 2000, null);
-                this.cm.__add(function(): Void {
-        this.queen.spr.get_anim().play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_queen_cutscene2, null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "anim");
-                this.cm.__add(function(): Void {
-        this.queen.say(dialogIntro2, 16715828, EnterRoomQueenBoss.textboxXOffset, 10);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.queen.closeSay();
-    }, 0, null);
+                this.cm.chain({
+                    @:step {
+                        var arg0Queen: en.mob.boss.Queen = this.queen;
+                        arg0Queen.dir = -1;
+                    };
+                    this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingUpRight, 0.0);
+                    pr.Game.ME.curLevel.viewport.goTo(queenCineMarker.cx * 24, queenCineMarker.cy * 24, false);
+                    1000;
+                    this.queen.say(dialogIntro1, 16715828, EnterRoomQueenBoss.textboxXOffset, 10);
+                    end;
+                    this.queen.closeSay();
+                    this.queen.spr.get_anim().play("introLoop0toLoop1", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop1", 99999, true);
+                    this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingUpLeft, 0.5);
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_queen_cutscene1, null, null, null);
+                    end("anim");
+                    1500;
+                    this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingDownLeft, 0.5);
+                    2000;
+                    this.queen.spr.get_anim().play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true);
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_queen_cutscene2, null, null, null);
+                    end("anim");
+                    this.queen.say(dialogIntro2, 16715828, EnterRoomQueenBoss.textboxXOffset, 10);
+                    end;
+                    this.queen.closeSay();
+                });
                 var queen5: en.mob.boss.Queen = this.queen;
-                if (queen5.infos.props.combatMusic != null) {
-                    this.cm.__add(function() {
-        var me2: Audio = Audio.ME;
-        var loop: hxd.res.Sound = tool.MusicManager.get(this.queen.infos.props.combatMusic, null);
-        me2.overrideMusic(loop, tool.MusicManager.get(this.queen.infos.props.combatMusicIntro, null), null);
-    }, 0, null);
-                    this.cm.__add(function(): Void {
-        musicChanged = true;
-    }, 0, null);
-                }
-                this.cm.__add(function(): Void {
-        }, 2000, null);
-                this.cm.__add(function(): Void {
-        var fn: ((Float) -> Void);
-        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        this.queen.setHeadPosition(en.mob.boss.HeadPosition.Normal, 0.5);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_queen_cutscene3, null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.queen.spr.get_anim().play("introLoop2toIdle", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 3.0);
-    }, 0, null);
+                this.cm.chain({
+                    if (queen5.infos.props.combatMusic != null) {
+                        @:step {
+                            var me2: Audio = Audio.ME;
+                            var loop: hxd.res.Sound = tool.MusicManager.get(this.queen.infos.props.combatMusic, null);
+                            me2.overrideMusic(loop, tool.MusicManager.get(this.queen.infos.props.combatMusicIntro, null), null);
+                        };
+                        musicChanged = true;
+                    }
+                    2000;
+                    this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
+                    this.queen.setHeadPosition(en.mob.boss.HeadPosition.Normal, 0.5);
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_queen_cutscene3, null, null, null);
+                    this.queen.spr.get_anim().play("introLoop2toIdle", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
+                    pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 3.0);
+                });
                 i = 0;
                 while (i < 100) {
                     i++;
-                    this.cm.__add(function() {
-        var arg0Queen: en.mob.boss.Queen = this.queen;
-        pr.Game.ME.curLevel.fx.khRaiseStones(this.queen, (arg0Queen.cx + arg0Queen.xr) * 24.0, (this.queen._level.map.getGroundY(this.queen.cx, this.queen.cy) + 1) * 24, 100.0, 10197186);
-    }, 0, null);
-                    this.cm.__add(function(): Void {
-        }, 12, null);
+                    this.cm.chain({
+                        @:step {
+                            var arg0Queen: en.mob.boss.Queen = this.queen;
+                            pr.Game.ME.curLevel.fx.khRaiseStones(this.queen, (arg0Queen.cx + arg0Queen.xr) * 24.0, (this.queen._level.map.getGroundY(this.queen.cx, this.queen.cy) + 1) * 24, 100.0, 10197186);
+                        };
+                        12;
+                    });
                 }
-                this.cm.__add(function(): Void {
-        var fn: ((Float) -> Void);
-        this.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "anim");
-                this.cm.__add(function(): Void {
-        }, 200, null);
-                if (pr.Game.ME.isScoring()) {
-                    this.cm.__add(function(): Void {
-        }, 500, null);
-                    this.cm.__add(function(): Void {
-        this.triggerEliteScoring();
-    }, 0, null);
-                }
+                this.cm.chain({
+                    this.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
+                    end("anim");
+                    200;
+                    if (pr.Game.ME.isScoring()) {
+                        500;
+                        this.triggerEliteScoring();
+                    }
+                });
             } else {
                 var queen7: en.mob.boss.Queen = this.queen;
-                if (queen7.infos.props.combatMusic != null) {
-                    this.cm.__add(function() {
-        var me2: Audio = Audio.ME;
-        var loop: hxd.res.Sound = tool.MusicManager.get(this.queen.infos.props.combatMusic, null);
-        me2.overrideMusic(loop, tool.MusicManager.get(this.queen.infos.props.combatMusicIntro, null), null);
-    }, 0, null);
-                    this.cm.__add(function(): Void {
-        musicChanged = true;
-    }, 0, null);
-                }
+                this.cm.chain({
+                    if (queen7.infos.props.combatMusic != null) {
+                        @:step {
+                            var me2: Audio = Audio.ME;
+                            var loop: hxd.res.Sound = tool.MusicManager.get(this.queen.infos.props.combatMusic, null);
+                            me2.overrideMusic(loop, tool.MusicManager.get(this.queen.infos.props.combatMusicIntro, null), null);
+                        };
+                        musicChanged = true;
+                    }
+                });
             }
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hero, false);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.queen.setNemesisTarget(this.hero);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.queen.unlockAi();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.queen.setReady();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+            this.cm.chain({
+                pr.Game.ME.curLevel.viewport.track(this.hero, false);
+                HUD.ME.show(null);
+                this.queen.setNemesisTarget(this.hero);
+                this.queen.unlockAi();
+                this.queen.setReady();
+                this.destroyed = true;
+            });
         } else {
             this.cm.create({
                 this.queen.dir = 1;
@@ -270,39 +214,25 @@ class EnterRoomQueenBoss extends GameCinematic {
             i = 0;
             while (i < 100) {
                 i++;
-                this.cm.__add(function() {
-        var arg0Queen: en.mob.boss.Queen = this.queen;
-        pr.Game.ME.curLevel.fx.khRaiseStones(this.queen, (arg0Queen.cx + arg0Queen.xr) * 24.0, (this.queen._level.map.getGroundY(this.queen.cx, this.queen.cy) + 1) * 24, 100.0, 10197186);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 12, null);
+                this.cm.chain({
+                    @:step {
+                        var arg0Queen: en.mob.boss.Queen = this.queen;
+                        pr.Game.ME.curLevel.fx.khRaiseStones(this.queen, (arg0Queen.cx + arg0Queen.xr) * 24.0, (this.queen._level.map.getGroundY(this.queen.cx, this.queen.cy) + 1) * 24, 100.0, 10197186);
+                    };
+                    12;
+                });
             }
-            this.cm.__add(function(): Void {
-        var fn: ((Float) -> Void);
-        this.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "anim");
-            this.cm.__add(function(): Void {
-        }, 200, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hero, false);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.queen.setNemesisTarget(this.hero);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.queen.unlockAi();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.queen.setReady();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+            this.cm.chain({
+                this.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
+                end("anim");
+                200;
+                pr.Game.ME.curLevel.viewport.track(this.hero, false);
+                HUD.ME.show(null);
+                this.queen.setNemesisTarget(this.hero);
+                this.queen.unlockAi();
+                this.queen.setReady();
+                this.destroyed = true;
+            });
         }
     }
 

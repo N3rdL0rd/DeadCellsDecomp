@@ -22,60 +22,36 @@ class NunchuckPanIntro extends GameCinematic {
             800;
             hero.spr.get_anim().play("headPopStart", null, null).play("headPopLoop", 99999, true);
             1000;
+            @:step {
+                var dir: Int;
+                var smallShroom2: en.mob.ThrowableMushroom.NunchuckThrowableMushroom = this.smallShroom;
+                var smallShroom3: en.mob.ThrowableMushroom.NunchuckThrowableMushroom = this.smallShroom;
+                if (hero == null) {
+                    dir = smallShroom3.dir;
+                } else {
+                    var smallShroomCellX: Float = smallShroom3.cx + smallShroom3.xr;
+                    dir = ((hero.cx + hero.xr) * 24.0 < smallShroomCellX * 24.0 ? -1 : 1);
+                }
+                smallShroom2.dir = dir;
+            };
+            pr.Game.ME.curLevel.fx.attackAnnounce(this.smallShroom);
+            500;
+            this.bigShroom.forceReveal();
+            1000;
+            @:step {
+                var arg0BigShroom: en.mob.Pitcher.NunchuckPitcher = this.bigShroom;
+                this.walkUntil(this.smallShroom, (arg0BigShroom.cx + arg0BigShroom.xr) * 24.0 - this.bigShroom.dir * 1.5 * 24.0, this.bigShroom.dir, 0.5, false, 2.0, null);
+            };
+            end("walk");
+            300;
+            hero.spr.get_anim().play("headPopEnd", null, null);
+            800;
+            this.bigShroom.unlockAi();
+            this.smallShroom.unlockAi();
+            this.bigShroom.setAttackTarget(hero);
+            this.bigShroom.onCineEnd();
+            this.smallShroom.onCineEnd();
+            this.destroyed = true;
         });
-        this.cm.__add(() -> {
-        var dir: Int;
-        var smallShroom2: en.mob.ThrowableMushroom.NunchuckThrowableMushroom = this.smallShroom;
-        var smallShroom3: en.mob.ThrowableMushroom.NunchuckThrowableMushroom = this.smallShroom;
-        if (hero == null) {
-            dir = smallShroom3.dir;
-        } else {
-            var smallShroomCellX: Float = smallShroom3.cx + smallShroom3.xr;
-            dir = ((hero.cx + hero.xr) * 24.0 < smallShroomCellX * 24.0 ? -1 : 1);
-        }
-        smallShroom2.dir = dir;
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(this.smallShroom);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.bigShroom.forceReveal();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function() {
-        var arg0BigShroom: en.mob.Pitcher.NunchuckPitcher = this.bigShroom;
-        this.walkUntil(this.smallShroom, (arg0BigShroom.cx + arg0BigShroom.xr) * 24.0 - this.bigShroom.dir * 1.5 * 24.0, this.bigShroom.dir, 0.5, false, 2.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "walk");
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("headPopEnd", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 800, null);
-        this.cm.__add(function(): Void {
-        this.bigShroom.unlockAi();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.smallShroom.unlockAi();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.bigShroom.setAttackTarget(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.bigShroom.onCineEnd();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.smallShroom.onCineEnd();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 }

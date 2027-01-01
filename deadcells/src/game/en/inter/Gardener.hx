@@ -54,87 +54,71 @@ class Gardener extends en.Interactive {
         var gc: GameCinematic = new GameCinematic();
         gc.cm.create({
             this._level.viewport.track(this, null);
+            if (!reachedGH) {
+                by.spr.get_anim().play("remain", null, null).stopOnLastFrame();
+                500;
+                by.sayAside(Lang.t._("Tiens, un nouveau venu."));
+                end;
+                this.closeAllSays();
+                500;
+                by.spr.get_anim().stopWithStateAnims();
+                200;
+                by.sayAside(Lang.t._("Les rats n'y ont pas encore touché..."));
+                end;
+                this.closeAllSays();
+                by.sayAside(Lang.t._("...Peut-être reste-t-il quelque chose à récupérer!"));
+                end;
+                this.closeAllSays();
+                200;
+                by.spr.get_anim().play("crouchInteract", null, null).loop(null);
+                400;
+                by.sayAside(Lang.t._("Juste une vieille clef..."));
+                this.dropKey();
+                end;
+                this.closeAllSays();
+                200;
+                by.sayAside(Lang.t._("...et une lettre déchirée."));
+                end;
+                this.closeAllSays();
+                200;
+                400;
+                @:step {
+                    var text: String = Lang.t._("\"Monsieur le Jardinier Royal, avec tout le respect que je vous dois... OBÉISSEZ AUX ORDRES ou vous finirez dans le ventre des tiques.\"");
+                    by.sayAside(text, 16773299);
+                };
+                end;
+                this.closeAllSays();
+                200;
+                @:step {
+                    var text: String = Lang.t._("\"Pour notre salut à tous, ceci est votre dernier avertissement.\"");
+                    by.sayAside(text, 16773299);
+                };
+                end;
+                this.closeAllSays();
+                200;
+                by.sayAside(Lang.t._("\"Signé: Commandant Castaing.\""), 16773299);
+                end;
+            }
+            this.closeAllSays();
+            500;
+            by.spr.get_anim().play("idle", null, null).stopOnLastFrame();
+            200;
+            by.sayAside(Lang.t._("Non rien, définitivement rien d'intéressant..."));
+            end;
+            if (!hasBP) {
+                this.closeAllSays();
+                200;
+                by.spr.get_anim().play("idle", null, null).stopOnLastFrame();
+                200;
+                by.sayAside(Lang.t._("A part le manteau."));
+                this.dropSkin();
+                end;
+            }
+            this.closeAllSays();
+            by.spr.get_anim().stopWithStateAnims();
+            this._level.viewport.track(by, null);
+            gc.destroyed = true;
         });
-        if (!reachedGH) {
-            gc.cm.__add(function() { by.spr.get_anim().play("remain", null, null).stopOnLastFrame(); }, 0, null);
-            gc.cm.__add(function() {}, 500, null);
-            gc.cm.__add(function() {
-        by.sayAside(Lang.t._("Tiens, un nouveau venu."));
-    }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(function() {}, 500, null);
-            gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
-            gc.cm.__add(function() {}, 200, null);
-            gc.cm.__add(function() {
-        by.sayAside(Lang.t._("Les rats n'y ont pas encore touché..."));
-    }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(function() {
-        by.sayAside(Lang.t._("...Peut-être reste-t-il quelque chose à récupérer!"));
-    }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(function() {}, 200, null);
-            gc.cm.__add(function() { by.spr.get_anim().play("crouchInteract", null, null).loop(null); }, 0, null);
-            gc.cm.__add(function() {}, 400, null);
-            gc.cm.__add(function() {
-        by.sayAside(Lang.t._("Juste une vieille clef..."));
-    }, 0, null);
-            gc.cm.__add(() -> this.dropKey(), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(function() {}, 200, null);
-            gc.cm.__add(function() {
-        by.sayAside(Lang.t._("...et une lettre déchirée."));
-    }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(function() {}, 200, null);
-            gc.cm.__add(function() {}, 400, null);
-            gc.cm.__add(function() {
-        var text: String = Lang.t._("\"Monsieur le Jardinier Royal, avec tout le respect que je vous dois... OBÉISSEZ AUX ORDRES ou vous finirez dans le ventre des tiques.\"");
-        by.sayAside(text, 16773299);
-    }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(function() {}, 200, null);
-            gc.cm.__add(function() {
-        var text: String = Lang.t._("\"Pour notre salut à tous, ceci est votre dernier avertissement.\"");
-        by.sayAside(text, 16773299);
-    }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(function() {}, 200, null);
-            gc.cm.__add(function() {
-        by.sayAside(Lang.t._("\"Signé: Commandant Castaing.\""), 16773299);
-    }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-        }
-        gc.cm.__add(() -> this.closeAllSays(), 0, null);
-        gc.cm.__add(function() {}, 500, null);
-        gc.cm.__add(function() { by.spr.get_anim().play("idle", null, null).stopOnLastFrame(); }, 0, null);
-        gc.cm.__add(function() {}, 200, null);
-        gc.cm.__add(function() {
-        by.sayAside(Lang.t._("Non rien, définitivement rien d'intéressant..."));
-    }, 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        if (!hasBP) {
-            gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(function() {}, 200, null);
-            gc.cm.__add(function() { by.spr.get_anim().play("idle", null, null).stopOnLastFrame(); }, 0, null);
-            gc.cm.__add(function() {}, 200, null);
-            gc.cm.__add(function() {
-        by.sayAside(Lang.t._("A part le manteau."));
-    }, 0, null);
-            gc.cm.__add(() -> this.dropSkin(), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-        }
-        gc.cm.__add(() -> this.closeAllSays(), 0, null);
-        gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
-        gc.cm.__add(() -> this._level.viewport.track(by, null), 0, null);
-        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
     }
 
     public override function minimapTracking(): Void {
