@@ -85,6 +85,18 @@ uv run tools/diff_report.py --game-only --output function-diffs.html
 
 The report is filterable by function name and status. Each entry shows the raw opcode match score, original and recompiled instruction counts, and a unified diff using resolved operands. Clicking a row expands its diff.
 
+### `tools/inline_report.py`
+
+Lists the inline calls of the original that the rebuild still writes out by hand. Code expanded from an `inline` function or a macro keeps that file and line in the debug info, so for each game function the copies attributed to each source file in `hlboot.dat` are compared with those in the rebuilt image. Build first. The compiler keeps the callee's position for macro-generated expressions and default-argument values; the rest of an inlined body takes the caller's.
+
+```bash
+uv run tools/inline_report.py --summary              # counts per inline source file
+uv run tools/inline_report.py --at Cooldown.hx:225   # the functions behind one file or line
+uv run tools/inline_report.py --function en.Hero.    # everything missing from some functions
+```
+
+Line numbers are those of the original. The last line counts the game functions that lack an inline source file the original has.
+
 ### `tools/build_site.py`
 
 Install [the CI scorer](gettingstarted.md#reports) for both HTML reports. To generate the [Linux](https://n3rdl0rd.github.io/DeadCellsDecomp/) or [Windows](https://n3rdl0rd.github.io/DeadCellsDecomp/windows/) progress page, run the command for the corresponding build:
