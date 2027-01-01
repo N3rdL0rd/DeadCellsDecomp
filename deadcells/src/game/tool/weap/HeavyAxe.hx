@@ -3,7 +3,7 @@ package tool.weap;
 
 import level.LevelMap;
 
-class HeavyAxe extends tool.Cooldown.Weapon {
+class HeavyAxe extends tool.Weapon {
     public var shouldCrit: Bool;
     public var touchGroundSfx: hxd.res.Sound;
 

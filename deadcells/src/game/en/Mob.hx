@@ -4738,7 +4738,7 @@ class Mob extends Entity {
             return;
         }
         super.minimapTracking();
-        if (Std.is(this, en.mob.BootlegBase)) {
+        if (Std.is(this, en.mob.BootlegRandom.BootlegBase)) {
             if (this.affects[79].length <= 0) {
                 return;
             }

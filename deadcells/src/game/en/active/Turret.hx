@@ -2,7 +2,7 @@
 package en.active;
 
 import light.PointLight;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class Turret extends en.Active {

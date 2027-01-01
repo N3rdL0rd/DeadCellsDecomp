@@ -13,7 +13,7 @@ import libs.heaps.slib.SpritePivot;
 import ui.Tooltip;
 import ui.hud.MiniMap;
 import ui.icon.Icon;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class RunicShrine extends en.Interactive {

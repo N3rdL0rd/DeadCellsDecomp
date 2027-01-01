@@ -3,7 +3,7 @@ package tool.weap.sh;
 
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class ThunderShield extends tool.weap.BaseShield {

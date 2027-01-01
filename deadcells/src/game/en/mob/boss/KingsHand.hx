@@ -343,7 +343,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.scarf = tool.ScarfSegment.ScarfManager.create(this, "KingsHandBoss");
         for (s in this.scarf.scarfs) {
-            for (seg in (cast s.segs : Array<tool.Cooldown.ScarfSegment>)) {
+            for (seg in (cast s.segs : Array<tool.ScarfSegment>)) {
                 var segSpr: HSpriteBE;
                 segSpr = seg.spr;
                 var pivot: SpritePivot;
@@ -3025,7 +3025,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.fixedUpdate();
         if (this._level.game.hasCinematic()) {
             for (s in this.scarf.scarfs) {
-                for (seg in (cast s.segs : Array<tool.Cooldown.ScarfSegment>)) {
+                for (seg in (cast s.segs : Array<tool.ScarfSegment>)) {
                 seg.push(Math.cos(pr.Game.ME.ftime * 0.02 + seg.infos.cosOffset * 2.3) * 0.25 * (0.6 + 0.4 * Math.cos(pr.Game.ME.ftime * 0.02)));
                 }
             }
@@ -3033,7 +3033,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.inCombat()) {
             if (this.action == en.mob.boss.KHAction.KH_OutOfCombat || this.action == en.mob.boss.KHAction.KH_NextPhase) {
                 for (s in this.scarf.scarfs) {
-                    for (seg in (cast s.segs : Array<tool.Cooldown.ScarfSegment>)) {
+                    for (seg in (cast s.segs : Array<tool.ScarfSegment>)) {
                 seg.push(Math.cos(pr.Game.ME.ftime * 0.02 + seg.infos.cosOffset * 2.3) * 0.25 * (0.6 + 0.4 * Math.cos(pr.Game.ME.ftime * 0.02)));
                     }
                 }

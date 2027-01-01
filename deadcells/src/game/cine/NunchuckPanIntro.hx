@@ -3,13 +3,13 @@ package cine;
 
 class NunchuckPanIntro extends GameCinematic {
     public var hero: en.Hero;
-    public var bigShroom: en.mob.NunchuckPitcher;
+    public var bigShroom: en.mob.Pitcher.NunchuckPitcher;
     public var smallShroom: en.mob.ThrowableMushroom.NunchuckThrowableMushroom;
 
     public function new(hero: en.Hero) {
         super();
         this.hero = hero;
-        this.bigShroom = cast((cast pr.Game.ME.curLevel.entitiesByClass.get(33887) : Array<en.mob.Pitcher>)[0], en.mob.NunchuckPitcher);
+        this.bigShroom = cast((cast pr.Game.ME.curLevel.entitiesByClass.get(33887) : Array<en.mob.Pitcher>)[0], en.mob.Pitcher.NunchuckPitcher);
         this.smallShroom = cast((cast pr.Game.ME.curLevel.entitiesByClass.get(55332) : Array<en.mob.ThrowableMushroom>)[0], en.mob.ThrowableMushroom.NunchuckThrowableMushroom);
         this.bigShroom.lockAiS(99999.0);
         this.smallShroom.lockAiS(99999.0);
@@ -51,7 +51,7 @@ class NunchuckPanIntro extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function() {
-        var arg0BigShroom: en.mob.NunchuckPitcher = this.bigShroom;
+        var arg0BigShroom: en.mob.Pitcher.NunchuckPitcher = this.bigShroom;
         this.walkUntil(this.smallShroom, (arg0BigShroom.cx + arg0BigShroom.xr) * 24.0 - this.bigShroom.dir * 1.5 * 24.0, this.bigShroom.dir, 0.5, false, 2.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {

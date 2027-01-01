@@ -8,7 +8,7 @@ import libs.Cooldown.CdInst;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.HSprite;
 
-class Katana extends tool.Cooldown.Weapon {
+class Katana extends tool.Weapon {
     public var currentStart: Int;
     public var currentEnd: Int;
     public var katanaChargeF: Int;

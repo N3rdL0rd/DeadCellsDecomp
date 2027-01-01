@@ -17,17 +17,17 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
     }
 
     public override function initWeapons(): Void {
-        var mainWeapons: Array<tool.Cooldown.Weapon> = ([] : Array<tool.Cooldown.Weapon>);
+        var mainWeapons: Array<tool.Weapon> = ([] : Array<tool.Weapon>);
         mainWeapons[0] = cast null;
         this.mainWeapons = mainWeapons;
-        this.backpackWeapons = ([] : Array<tool.Cooldown.Weapon>);
+        this.backpackWeapons = ([] : Array<tool.Weapon>);
         var weaponInputs: Array<Int> = ([] : Array<Int>);
         weaponInputs[0] = cast(null, Int);
         this.weaponInputs = weaponInputs;
         this.weaponInputs[0] = 2;
     }
 
-    public override function onWeaponUse(w: tool.Cooldown.Weapon, slot: Int): Void {
+    public override function onWeaponUse(w: tool.Weapon, slot: Int): Void {
         super.onWeaponUse(w, slot);
         if (slot == 0) {
             var hero2: en.Hero = this.hero;

@@ -14,7 +14,7 @@ class PassivePower extends Power {
             case "DiverseDeckCatalyst":
                 return new pow.DiverseDeck.DiverseDeckCatalyst(o, i);
             case "DiverseDeckElectro":
-                return new pow.DiverseDeckElectro(o, i);
+                return new pow.DiverseDeck.DiverseDeckElectro(o, i);
             case "DiverseDeckJuggernaut":
                 return new pow.DiverseDeck.DiverseDeckJuggernaut(o, i);
             case "DiverseDeckWatcher":

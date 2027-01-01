@@ -5,7 +5,7 @@ import level.LevelAudio;
 import libs.heaps.slib.AnimManager;
 import libs.misc.Bresenham;
 import Power;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class IceArmor extends Power {

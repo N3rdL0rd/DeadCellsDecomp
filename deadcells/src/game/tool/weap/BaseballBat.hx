@@ -5,7 +5,7 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import level.Platform;
 
-class BaseballBat extends tool.Cooldown.Weapon {
+class BaseballBat extends tool.Weapon {
     public var legStun: Float;
     public var legRadius: Float;
 

@@ -11,7 +11,7 @@ import libs.heaps.slib.SpriteLib;
 import ui.Tooltip;
 import ui.hud.MiniMap;
 import ui.icon.Icon;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class LegendaryAltar extends en.Interactive {

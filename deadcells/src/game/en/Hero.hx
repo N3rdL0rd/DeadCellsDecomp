@@ -45,7 +45,7 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
 import light.DarknessRemover;
 import light.Light;
-import light.LightedLayers.DeferredSprite;
+import light.DeferredSprite;
 import light.PointLight;
 import shader.ColorMap;
 import ui.LogManager;
@@ -11983,7 +11983,7 @@ class Hero extends Entity {
         super.disableRepellingForS(1.0, true);
     }
 
-    public function getDoTValue(item: tool.InventItem, baseValue: Dynamic, target: Entity, weapon: tool.Cooldown.Weapon): Float {
+    public function getDoTValue(item: tool.InventItem, baseValue: Dynamic, target: Entity, weapon: tool.Weapon): Float {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this, item, 0);
         atk.addTag(12);
         atk.addTag(4);

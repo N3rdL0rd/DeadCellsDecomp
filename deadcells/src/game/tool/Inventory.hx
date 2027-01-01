@@ -1,6 +1,8 @@
 // This file has been completely decompiled.
 package tool;
 
+import tool.Weapon;
+
 class Inventory implements hxbit.Serializable {
     @:s public var items: Array<tool.InventItem>;
     public var nbWeapons: Int = 99999;

@@ -8,7 +8,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 
 class Bullet extends Entity {
     @:generated public static var __eclids: Array<Int> = [1428, 38538];
@@ -225,7 +225,7 @@ class Bullet extends Entity {
         a.ang = a.baseAng + (0.05 + Math.random() * 0.09999999999999999) * (Std.random(2) * 2 - 1);
     }
 
-    public function shootFromWeapon(w: tool.Cooldown.Weapon, useAmmo: Bool = true, xOff: Float = 0.0, yOff: Float = 0.0): Void {
+    public function shootFromWeapon(w: tool.Weapon, useAmmo: Bool = true, xOff: Float = 0.0, yOff: Float = 0.0): Void {
         var ang: Float = Math.atan2(this.dy, this.dx);
         var x: Float = w.get_shootX() + Math.cos(ang) * 15.0 + xOff;
         var y: Float = w.get_shootY() + Math.sin(ang) * 15.0 + yOff;

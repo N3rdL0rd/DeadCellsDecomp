@@ -1,6 +1,6 @@
 // This file has been completely decompiled.
 package tool.atk.atkTargets;
-class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
+class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
     public var extraTargetAffixes: haxe.ds.IntMap<Array<String>>;
 
     public function new(parent: en.Mob) {

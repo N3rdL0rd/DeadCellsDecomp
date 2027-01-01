@@ -3,7 +3,7 @@ package tool.weap;
 
 import en.bu.BleedAxeBullet;
 
-class BleedAxeWeapon extends tool.Cooldown.Weapon {
+class BleedAxeWeapon extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
     }

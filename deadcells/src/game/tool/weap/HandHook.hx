@@ -2,10 +2,10 @@
 package tool.weap;
 
 import level.Platform;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
-class HandHook extends tool.Cooldown.Weapon {
+class HandHook extends tool.Weapon {
     public var shouldDrag: Bool;
     public var enemiesToDrag: Array<Entity>;
 

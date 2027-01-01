@@ -3,9 +3,7 @@ package tool.weap.bow;
 
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
-import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
-import libs.heaps.slib.SpritePivot;
 
 class CrossBow extends tool.weap.BaseBow {
     public var angs: Array<Float>;
@@ -259,5 +257,43 @@ class CrossBow extends tool.weap.BaseBow {
             i++;
         }
         FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), (atk.hasTag(2) ? 16755200 : 33023), 48.0, 0.8, null, null);
+    }
+}
+
+class CrossBowOffHand extends tool.Weapon {
+    public function new(o: en.Hero, i: tool.InventItem) {
+        super(o, i);
+    }
+
+    public override function playReleaseSfx(volume: Null<Float>, holdCond: (Void -> Bool), loop: Bool = false, fadeOutTime: Null<Float> = null, pitch: Null<Float> = null): Void {
+        if (!this.owner.cd.has("crossBowCrit")) {
+            super.customPlaySfx("Release", null, volume, holdCond, loop, fadeOutTime, pitch);
+        }
+    }
+
+    public override function onExecute(): Bool {
+        var hasSetF: Bool;
+        super.onExecute();
+        var crossBowWeapon: tool.Weapon = null;
+        for (weapon in this.owner.weaponsManager.mainWeapons) {
+            if (weapon.wInfos.item == "CrossBow") {
+                crossBowWeapon = weapon;
+                break;
+            }
+        }
+        if (crossBowWeapon != null) {
+            var ownerCd: tool.Cooldown = this.owner.cd;
+            hasSetF = ownerCd.hasSetF("crossBowCrit", 99999.0 * this.owner.cd.baseFps, false);
+            if (!hasSetF) {
+                crossBowWeapon.setCritFeedback(null);
+            }
+            for (ammo in (cast this.owner._level.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
+                if (ammo.item == crossBowWeapon.item) {
+                    ammo.fallFromEntity(true);
+                }
+            }
+            crossBowWeapon.item.refillAmmo();
+        }
+        return false;
     }
 }

@@ -13,7 +13,7 @@ import shader.DefLighted;
 import shader.DirLighted;
 import shader.NormalMap;
 
-class TentacleWhip extends tool.Cooldown.Weapon {
+class TentacleWhip extends tool.Weapon {
     public var hookX: Null<Float>;
     public var spr: HSprite;
     public var cinf: Rows.StrikeRow;

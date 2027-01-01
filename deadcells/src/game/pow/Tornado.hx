@@ -185,7 +185,7 @@ class Tornado extends Power {
             if (flag5) {
                 var hero: en.Hero;
                 hero = (cast this.owner : en.Hero);
-                var sharkW: tool.Cooldown.Weapon;
+                var sharkW: tool.Weapon;
                 sharkW = hero.weaponsManager.findInMain(tool.weap.Shark);
                 if (sharkW != null) {
                     var i: Int;
@@ -649,7 +649,7 @@ class Tornado extends Power {
                 var shark: en.bu.Shark;
                 shark = (cast e : en.bu.Shark);
                 shark.sharknadoed = true;
-                var sharkW: tool.Cooldown.Weapon;
+                var sharkW: tool.Weapon;
                 sharkW = hero.weaponsManager.findInMain(tool.weap.Shark);
                 if (sharkW != null) {
                     var cd2 = this.cd;
@@ -1509,7 +1509,7 @@ class Tornado extends Power {
         }
     }
 
-    public function spawnShark(sharkW: tool.Cooldown.Weapon): en.bu.Shark {
+    public function spawnShark(sharkW: tool.Weapon): en.bu.Shark {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(sharkW, null);
         var sharkWItem: tool.InventItem = sharkW.item;
         var inf: Rows.ItemRow2 = (cast sharkWItem.getItemData());

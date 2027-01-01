@@ -9,7 +9,7 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 
-class WiggleWhip extends tool.Cooldown.Weapon {
+class WiggleWhip extends tool.Weapon {
     public var initWhipDone: Bool;
     public var wigglingChain: tool.Chain;
     public var range: Float;

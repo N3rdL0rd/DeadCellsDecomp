@@ -8,7 +8,7 @@ import en.inter.Skinner;
 import libs.RandDeck;
 import libs.data.GetText;
 import libs.heaps.slib.AnimManager;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class Tailor extends en.inter.Npc {

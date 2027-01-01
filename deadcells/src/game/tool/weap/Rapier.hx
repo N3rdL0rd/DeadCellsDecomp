@@ -3,7 +3,7 @@ package tool.weap;
 
 import level.Platform;
 
-class Rapier extends tool.Cooldown.Weapon {
+class Rapier extends tool.Weapon {
     public var canCrit: Bool;
 
     public function new(o: en.Hero, i: tool.InventItem) {

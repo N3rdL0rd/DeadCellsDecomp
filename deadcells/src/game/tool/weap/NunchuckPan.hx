@@ -6,7 +6,7 @@ import level.LevelTypes.SpotFlags;
 import level.Platform;
 import libs.Delayer;
 
-class NunchuckPan extends tool.Cooldown.Weapon {
+class NunchuckPan extends tool.Weapon {
     public var oneCrit: Bool;
     public var areaBis: Array<tool.Area>;
     public var areaBisMulthit: Array<tool.Area>;

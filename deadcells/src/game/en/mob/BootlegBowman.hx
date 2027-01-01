@@ -9,7 +9,7 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib;
 import libs.misc.Bresenham;
 
-class BootlegBowman extends en.mob.BootlegBase {
+class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
     @:generated public static var __eclids: Array<Int> = [14634, 16926, 32068, 38538];
 
     @:s public var fleeDestination: { @:optional var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; } = null;

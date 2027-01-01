@@ -5,7 +5,7 @@ import libs.data.GetText;
 import libs.data.GetText.LocaleString;
 import libs.heaps.slib.HSprite;
 import ui.Text;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class Scarecrow extends en.Mob {

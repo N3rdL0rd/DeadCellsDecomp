@@ -8,7 +8,7 @@ import libs.StdUtils.ArrayStd;
 import libs.data.GetText;
 import libs.heaps.slib.AnimManager;
 import Power;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class Taunt extends Power {

@@ -332,7 +332,7 @@ class TombstoneEntity extends Entity {
         }
         var pHero: en.Hero = (cast this.parent : en.Hero);
         var parentItem: tool.InventItem = pHero.inventory.getByPermanentId(this.weaponItem.permanentId);
-        var parentWeapon: tool.Cooldown.Weapon = pHero.weaponsManager.findItemInMain(parentItem);
+        var parentWeapon: tool.Weapon = pHero.weaponsManager.findItemInMain(parentItem);
         if (parentWeapon == null) {
             parentWeapon = pHero.weaponsManager.findItemInBackpack(parentItem);
         }

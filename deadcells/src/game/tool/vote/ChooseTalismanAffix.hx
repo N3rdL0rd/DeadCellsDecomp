@@ -3,7 +3,7 @@ package tool.vote;
 
 import libs.data.GetText;
 
-class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
+class ChooseTalismanAffix extends tool.TwitchVote {
     @:s public var affixes: Array<{ var allowStacking: Bool; var bonusItem: Array<{ var item: String; }>; var chance: Int; var color: Null<Int>; var commonProps: { var isBadAffix: Null<Bool>; var isDmgAffix: Null<Bool>; var notInScoring: Null<Bool>; var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; var desc: String; var forbiddenAffixes: Array<{ var affix: String; }>; var forbiddenItem: Array<{ var item: String; }>; var forbiddenTags: Array<{ var tag: String; }>; var group: Int; var icon: { var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; var props: { var aoeDuration: Null<Float>; var coolDown: Null<Float>; var count: Null<Int>; var dps: Null<Int>; var duration: Null<Float>; var duration2: Null<Float>; var item: String; var multiplier: Null<Float>; var power: Dynamic; var power2: Dynamic; var prct: Null<Float>; var prct2: Null<Float>; var radius: Null<Float>; }; var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; var synergy: Array<{ var tag: String; var trigger: Bool; }>; }>;
     @:s public var type: tool.vote.VoteAffixType;
 

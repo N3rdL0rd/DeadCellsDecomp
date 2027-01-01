@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package tool.vote;
 
-class DeathTaunt extends tool.Cooldown.TwitchVote {
+class DeathTaunt extends tool.TwitchVote {
     @:s public var words: haxe.ds.StringMap<{ var c: Int; var s: String; }>;
     @:s public var reason: String;
 

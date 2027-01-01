@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package tool.weap;
 
-class Shark extends tool.Cooldown.Weapon {
+class Shark extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         Assets.lib.get("atlas/Shark_Weapon_Thrown.atlas");

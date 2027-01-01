@@ -2,7 +2,7 @@
 package light;
 
 import light.LightGraphics;
-import light.LightedLayers.DeferredSprite;
+import light.DeferredSprite;
 
 class Light extends DeferredSprite {
     public static var GROUP: Int = 1;

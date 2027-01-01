@@ -3,7 +3,7 @@ package tool.weap;
 
 import level.Platform;
 
-class BleedCrit extends tool.Cooldown.Weapon {
+class BleedCrit extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
     }

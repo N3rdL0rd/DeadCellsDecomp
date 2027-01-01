@@ -5,7 +5,7 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class Decoy extends en.Mob {

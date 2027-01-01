@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package light;
 
-import light.LightedLayers.DeferredSprite;
+import light.DeferredSprite;
 
 class SplatterCont extends DeferredSprite {
     public static var GROUP: Int = 32;

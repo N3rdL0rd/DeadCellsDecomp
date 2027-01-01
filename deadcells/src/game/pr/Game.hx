@@ -61,7 +61,7 @@ class Game extends Process implements hxbit.Serializable {
     public var hud: HUD;
     public var log: LogManager;
     public var twitch: tool.TwitchIrc;
-    @:s public var twitchVotes: Array<tool.Cooldown.TwitchVote>;
+    @:s public var twitchVotes: Array<tool.TwitchVote>;
     @:s public var twitchParallelSubscribers: Int = 0;
     public var voteWinMan: ui.VoteWindowManager;
     public var twitchServerSocket: tool.twitch.CustomSocketConnection;
@@ -116,7 +116,7 @@ class Game extends Process implements hxbit.Serializable {
                 }
             }
         }
-        this.twitchVotes = ([] : Array<tool.Cooldown.TwitchVote>);
+        this.twitchVotes = ([] : Array<tool.TwitchVote>);
         if (this.data.cgData != null) {
             this.gameplayMods = this.data.cgData.getGameplayMods();
         }
@@ -523,7 +523,7 @@ class Game extends Process implements hxbit.Serializable {
     public function refuseChatMessage(m: tool.TwitchMessage): Void {
         var isCommand: Bool;
         if (m.cmdId == null) {
-            var twitchVotes: Array<tool.Cooldown.TwitchVote> = ([] : Array<tool.Cooldown.TwitchVote>);
+            var twitchVotes: Array<tool.TwitchVote> = ([] : Array<tool.TwitchVote>);
             for (twitchVote in this.twitchVotes) {
                 if (twitchVote.isValidVote(m)) {
                     twitchVotes.push(twitchVote);
@@ -3170,7 +3170,7 @@ class Game extends Process implements hxbit.Serializable {
             return;
         }
         var payload: Array<{ var destroyed: Bool; var id: Int; var oncePerUser: Bool; var suspended: Bool; var title: String; var votes: Array<DynElem>; }> = ([] : Array<{ var destroyed: Bool; var id: Int; var oncePerUser: Bool; var suspended: Bool; var title: String; var votes: Array<DynElem>; }>);
-        var twitchVotes: Array<tool.Cooldown.TwitchVote> = cast this.twitchVotes;
+        var twitchVotes: Array<tool.TwitchVote> = cast this.twitchVotes;
         for (e in twitchVotes) {
             payload.push(cast e.makeJsonObject());
         }
@@ -3231,7 +3231,7 @@ class Game extends Process implements hxbit.Serializable {
         }
         if (this.twitch != null) {
             this.twitch.sync();
-            var e: tool.Cooldown.TwitchVote;
+            var e: tool.TwitchVote;
             for (e2 in this.twitchVotes) {
                 e = e2;
                 if (!e.isSuspended()) {
@@ -3589,7 +3589,7 @@ class Game extends Process implements hxbit.Serializable {
         }
         var i = 0;
         while (i < this.twitchVotes.length) {
-            var twitchVote: tool.Cooldown.TwitchVote;
+            var twitchVote: tool.TwitchVote;
             twitchVote = this.twitchVotes[i];
             if (twitchVote.destroyed) {
                 this.twitchVotes[i].dispose();

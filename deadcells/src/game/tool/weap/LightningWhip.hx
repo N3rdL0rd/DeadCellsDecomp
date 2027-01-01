@@ -5,7 +5,7 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import libs.misc.Bresenham;
 
-class LightningWhip extends tool.Cooldown.Weapon {
+class LightningWhip extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
     }

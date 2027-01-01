@@ -3,7 +3,7 @@ package tool.weap;
 
 import level.Platform;
 
-class BackStabber extends tool.Cooldown.Weapon {
+class BackStabber extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
     }

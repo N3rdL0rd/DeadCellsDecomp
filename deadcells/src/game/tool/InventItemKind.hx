@@ -1,6 +1,8 @@
 // This file has been completely decompiled.
 package tool;
 
+import tool.Weapon;
+
 enum InventItemKind {
     Weapon(arg0: String);
     Active(arg0: String);

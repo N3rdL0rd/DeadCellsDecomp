@@ -8,7 +8,7 @@ import libs.Delayer;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib.LibGroup;
 
-class DiveAttack extends tool.Cooldown.HeroMainSkill {
+class DiveAttack extends tool.HeroMainSkill {
     public static var DEFAULT_HEIGHT_IGNORED: Int = 2;
 
     public var heightIgnored: Int;
@@ -1486,7 +1486,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
         this.heightIgnored = val;
     }
 
-    public override function canBeInterruptedBy(heroSkill: tool.Cooldown.HeroMainSkill): Bool {
+    public override function canBeInterruptedBy(heroSkill: tool.HeroMainSkill): Bool {
         return Std.is(heroSkill, tool.mainSkills.Dodge);
     }
 

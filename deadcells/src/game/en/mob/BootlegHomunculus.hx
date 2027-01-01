@@ -6,7 +6,7 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib;
 
-class BootlegHomunculus extends en.mob.BootlegBase {
+class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool): en.mob.BootlegHomunculus {
         var e: en.mob.BootlegHomunculus = new en.mob.BootlegHomunculus(lvl, x, y, dmgTier, lifeTier, reveal);
         e.init();

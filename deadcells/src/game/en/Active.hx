@@ -7,7 +7,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 
 class DeltaCell implements hxbit.Serializable {
     @:s public var e: Entity;

@@ -8,7 +8,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
-class BulletBlade extends tool.Cooldown.Weapon {
+class BulletBlade extends tool.Weapon {
     public var castBullets: Bool;
 
     public function new(o: en.Hero, i: tool.InventItem) {

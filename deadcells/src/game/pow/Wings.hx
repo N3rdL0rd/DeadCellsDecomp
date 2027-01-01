@@ -5,7 +5,7 @@ import level.LevelAudio;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import Power;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class Wings extends Power {

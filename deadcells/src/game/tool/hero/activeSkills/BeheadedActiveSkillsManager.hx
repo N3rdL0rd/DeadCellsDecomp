@@ -9,7 +9,7 @@ import libs.misc.Bresenham;
 import ui.LogManager;
 import ui.hud.Skill;
 import Power;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {

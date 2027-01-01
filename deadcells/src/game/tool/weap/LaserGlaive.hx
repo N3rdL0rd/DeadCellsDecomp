@@ -4,7 +4,7 @@ package tool.weap;
 import level.Platform;
 import libs.heaps.slib.AnimManager;
 
-class LaserGlaive extends tool.Cooldown.Weapon {
+class LaserGlaive extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
     }

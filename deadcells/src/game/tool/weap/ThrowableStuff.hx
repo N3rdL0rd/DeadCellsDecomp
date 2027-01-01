@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package tool.weap;
 
-class ThrowableStuff extends tool.Cooldown.Weapon {
+class ThrowableStuff extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         this.owner.heroSignals.attackDealtSignal.add(this.onOwnerAttackResultDealt, null, null, null);

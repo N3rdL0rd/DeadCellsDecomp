@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package tool.weap.sh;
 
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class Rampart extends tool.weap.BaseShield {

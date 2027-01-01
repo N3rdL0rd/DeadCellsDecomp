@@ -5,7 +5,7 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import level.Platform;
 import Power;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class Dash extends Power {

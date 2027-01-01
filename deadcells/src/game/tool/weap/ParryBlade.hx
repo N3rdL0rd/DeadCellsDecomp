@@ -2,10 +2,10 @@
 package tool.weap;
 
 import level.Platform;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
-class ParryBlade extends tool.Cooldown.Weapon {
+class ParryBlade extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
     }

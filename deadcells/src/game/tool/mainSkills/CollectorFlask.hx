@@ -4,7 +4,7 @@ package tool.mainSkills;
 import ui.HUD;
 import libs.data.GetText;
 import libs.heaps.slib.AnimManager;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class CollectorFlask extends tool.mainSkills.Heal {

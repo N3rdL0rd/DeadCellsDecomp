@@ -8,7 +8,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class Ammo extends en.Loot {

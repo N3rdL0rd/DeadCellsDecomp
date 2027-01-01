@@ -2,7 +2,7 @@
 package en.gr;
 
 import libs.data.GetText;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class Pokebomb extends en.gr.GrenadeSkill {

@@ -2,7 +2,7 @@
 package tool.weap.dual;
 
 import ui.HUD;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class OffHandRanged extends tool.weap.BaseBow {
@@ -10,7 +10,7 @@ class OffHandRanged extends tool.weap.BaseBow {
         super(owner, item);
     }
 
-    public function getMainWeapon(): tool.Cooldown.Weapon {
+    public function getMainWeapon(): tool.Weapon {
         var item: tool.InventItem = this.item;
         var k: String = item.getItemData().commonProps.item;
         for (weapon in this.owner.weaponsManager.mainWeapons) {

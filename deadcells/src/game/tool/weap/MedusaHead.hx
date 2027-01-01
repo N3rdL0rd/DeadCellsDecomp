@@ -4,10 +4,10 @@ package tool.weap;
 import en.bu.MedusaHeadBullet;
 import level.LevelMap;
 import libs.heaps.slib.AnimManager;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
-class MedusaHead extends tool.Cooldown.Weapon {
+class MedusaHead extends tool.Weapon {
     public var spawnedBullet: MedusaHeadBullet;
 
     public function new(owner: en.Hero, i: tool.InventItem) {

@@ -7,7 +7,7 @@ import libs.data.GetText;
 import libs.heaps.GamePad;
 import shader.ColorBlend;
 import shader.ColorMap;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class RichterDodge extends tool.mainSkills.Dodge {
@@ -373,7 +373,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
         onionSkin.addAdditionnalShader(new ColorBlend(0, 0.5));
     }
 
-    public function onBackpackWeaponHit(weapon: tool.Cooldown.Weapon, target: Entity): Void {
+    public function onBackpackWeaponHit(weapon: tool.Weapon, target: Entity): Void {
         var targetCd: tool.Cooldown = target.cd;
         targetCd.setF("backpackHitCD", this.cooldown * target.cd.baseFps, false);
     }

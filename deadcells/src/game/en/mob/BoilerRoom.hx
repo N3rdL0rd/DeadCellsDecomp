@@ -23,7 +23,7 @@ class BoilerRoom extends en.Mob {
 
     public var areaVertUp: tool.Area;
     public var areaVertBot: tool.Area;
-    public var tentacles: Array<en.mob.AnimatedPaw>;
+    public var tentacles: Array<en.mob.Paw.AnimatedPaw>;
     public var tentacleCount: Int = 10;
     public var hitPosition: tool.FPoint;
     public var chargePosition: tool.FPoint;
@@ -253,10 +253,10 @@ class BoilerRoom extends en.Mob {
     }
 
     public function initPaws(): Void {
-	this.tentacles = ([] : Array<en.mob.AnimatedPaw>);
+	this.tentacles = ([] : Array<en.mob.Paw.AnimatedPaw>);
 	var stepAng: Float = 2.0 * Math.PI / this.tentacleCount;
 	for (i in 0...(this.tentacleCount)) {
-		this.tentacles[i] = new en.mob.AnimatedPaw(this, (this.black ? Assets.lib.get("atlas/blackboilerroom.atlas") : Assets.lib.get("atlas/boilerroom.atlas")), null, true);
+		this.tentacles[i] = new en.mob.Paw.AnimatedPaw(this, (this.black ? Assets.lib.get("atlas/blackboilerroom.atlas") : Assets.lib.get("atlas/boilerroom.atlas")), null, true);
 		var mode: en.mob.PawMode = (i < this.tentacleCount / 2.0 ? en.mob.PawMode.Ground : en.mob.PawMode.Ceiling);
 		if (this._infos == null) {
 			this._infos = Data.mob.byId.get(this.type);
@@ -280,7 +280,7 @@ class BoilerRoom extends en.Mob {
 		}
 		this.tentacles[i].yStepOffset = cast(this._infos.props.yStepOffset, Float);
 		this.tentacles[i].set_hasClaw(true);
-		var paw: en.mob.AnimatedPaw = this.tentacles[i];
+		var paw: en.mob.Paw.AnimatedPaw = this.tentacles[i];
 		if (this._infos == null) {
 			this._infos = Data.mob.byId.get(this.type);
 		}
@@ -4654,7 +4654,7 @@ class BoilerRoom extends en.Mob {
 
     public function updatePaws(): Void {
         var runFactor: Null<Float>;
-        var tentacle: en.mob.AnimatedPaw;
+        var tentacle: en.mob.Paw.AnimatedPaw;
         var pt: tool.FPoint;
         var tentacleCd: tool.Cooldown;
         if (super.canMovePaws()) {
@@ -4741,7 +4741,7 @@ class BoilerRoom extends en.Mob {
             }
             super.setGlowColor(cast(propsColor2, Int), this._infos.props.color2, null, null);
             for (i in 0...(this.tentacleCount)) {
-                var tentacle: en.mob.AnimatedPaw;
+                var tentacle: en.mob.Paw.AnimatedPaw;
                 tentacle = this.tentacles[i];
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
@@ -4780,7 +4780,7 @@ class BoilerRoom extends en.Mob {
             }
             super.setGlowColor(cast(glowInnerColor3, Int), this._infos.glowOuterColor, null, null);
             for (i in 0...(this.tentacleCount)) {
-                var tentacle2: en.mob.AnimatedPaw;
+                var tentacle2: en.mob.Paw.AnimatedPaw;
                 tentacle2 = this.tentacles[i];
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);

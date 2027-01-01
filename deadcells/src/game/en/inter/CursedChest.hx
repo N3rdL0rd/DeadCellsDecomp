@@ -16,7 +16,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import shader.NormalMap;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 import UserStats;
 

@@ -9,7 +9,7 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class S_Cat extends en.pet.PetMob {

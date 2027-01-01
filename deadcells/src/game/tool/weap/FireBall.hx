@@ -5,7 +5,7 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import libs.misc.Bresenham;
 
-class FireBall extends tool.Cooldown.Weapon {
+class FireBall extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
     }

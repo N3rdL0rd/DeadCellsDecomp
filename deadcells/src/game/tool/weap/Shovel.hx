@@ -4,7 +4,7 @@ package tool.weap;
 import level.Platform;
 import ui.HUD;
 
-class Shovel extends tool.Cooldown.Weapon {
+class Shovel extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         if ((pr.Game.ME != null || pr.Game.ME.hero != null) && this.owner.hasSkin(null, "ShovelKnight")) {

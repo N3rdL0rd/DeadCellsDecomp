@@ -3,7 +3,7 @@ package tool.vote;
 
 import libs.data.GetText;
 
-class NextLevel extends tool.Cooldown.TwitchVote {
+class NextLevel extends tool.TwitchVote {
     public function new() {
         super();
         this.showPct = true;
@@ -41,7 +41,7 @@ class NextLevel extends tool.Cooldown.TwitchVote {
         if (pr.Game.ME == null || pr.Game.ME.destroyed) {
             return false;
         }
-        var twitchVotes: Array<tool.Cooldown.TwitchVote> = cast pr.Game.ME.twitchVotes;
+        var twitchVotes: Array<tool.TwitchVote> = cast pr.Game.ME.twitchVotes;
         for (v in twitchVotes) {
             if (!v.isSuspended() && Std.is(v, tool.vote.NextLevel)) {
                 for (best in v.getBests()) {
@@ -58,7 +58,7 @@ class NextLevel extends tool.Cooldown.TwitchVote {
         if (pr.Game.ME == null || pr.Game.ME.destroyed) {
             return false;
         }
-        var twitchVotes: Array<tool.Cooldown.TwitchVote> = cast pr.Game.ME.twitchVotes;
+        var twitchVotes: Array<tool.TwitchVote> = cast pr.Game.ME.twitchVotes;
         for (v in twitchVotes) {
             if (!v.isSuspended() && Std.is(v, tool.vote.NextLevel)) {
                 return true;

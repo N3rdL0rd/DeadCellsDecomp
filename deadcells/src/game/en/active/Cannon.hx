@@ -3,7 +3,7 @@ package en.active;
 
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class Cannon extends en.active.Turret {

@@ -111,7 +111,7 @@ class AttackUtils {
         return a;
     }
 
-    public static function createFromHeroWeapon(w: tool.Cooldown.Weapon, forcedSkillInf: Rows.StrikeRow): tool.atk.AttackData {
+    public static function createFromHeroWeapon(w: tool.Weapon, forcedSkillInf: Rows.StrikeRow): tool.atk.AttackData {
         var skillInf: Rows.StrikeRow = (forcedSkillInf == null ? w.get_curSkillInf() : forcedSkillInf);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(w.owner, skillInf.power, w.owner.getRelevantTierFor(w.item));
         a.breachBonus = skillInf.breachBonus;

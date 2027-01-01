@@ -4,7 +4,7 @@ package tool.weap;
 import level.LevelMap;
 import level.Platform;
 
-class GiantStaff extends tool.Cooldown.Weapon {
+class GiantStaff extends tool.Weapon {
     public var shouldCrit: Bool;
 
     public function new(o: en.Hero, i: tool.InventItem) {

@@ -8,7 +8,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
-class Dodge extends tool.Cooldown.HeroMainSkill {
+class Dodge extends tool.HeroMainSkill {
     public var dodgeHold: Bool = false;
 
     public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {

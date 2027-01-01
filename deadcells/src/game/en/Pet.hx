@@ -6,7 +6,7 @@ import tool.skill.OldSkill;
 import ui.LightTip;
 import libs.data.GetText;
 import libs.heaps.slib.SpriteLib;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 
 class Pet extends Entity {
     public static function find(e: Entity, i: tool.InventItem): en.Pet {

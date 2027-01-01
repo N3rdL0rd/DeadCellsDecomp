@@ -3,7 +3,7 @@ package pow;
 
 import libs.heaps.slib.AnimManager;
 import Power;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class DamageBuff extends Power {

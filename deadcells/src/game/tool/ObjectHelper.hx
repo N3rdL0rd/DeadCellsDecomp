@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package tool;
 
-import light.LightedLayers.DeferredSprite;
+import light.DeferredSprite;
 
 class ObjectHelper {
     public static function getChildOfType(t: Class<Dynamic>, it: hxd.impl.ArrayIterator<h2d.Object>): h2d.Object {

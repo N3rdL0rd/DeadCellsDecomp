@@ -1,8 +1,8 @@
 // This file has been completely decompiled.
 package tool.weap.dual;
-class SharedComboWeapon extends tool.Cooldown.Weapon {
+class SharedComboWeapon extends tool.Weapon {
     public static var sharedCycle: Int = 0;
-    public static var sharedCombo: Array<tool.Cooldown.Weapon> = [];
+    public static var sharedCombo: Array<tool.Weapon> = [];
 
     public var share: Bool;
 
@@ -40,7 +40,7 @@ class SharedComboWeapon extends tool.Cooldown.Weapon {
             }
         }
         super.cancelChain();
-        tool.weap.dual.SharedComboWeapon.sharedCombo = ([] : Array<tool.Cooldown.Weapon>);
+        tool.weap.dual.SharedComboWeapon.sharedCombo = ([] : Array<tool.Weapon>);
     }
 
     public override function incrementCycle(): Void {
@@ -48,7 +48,7 @@ class SharedComboWeapon extends tool.Cooldown.Weapon {
         if (this.share) {
             if (super.isLastCycle()) {
                 this.set_cycle(0);
-                tool.weap.dual.SharedComboWeapon.sharedCombo = ([] : Array<tool.Cooldown.Weapon>);
+                tool.weap.dual.SharedComboWeapon.sharedCombo = ([] : Array<tool.Weapon>);
             } else {
                 self.set_cycle(self.get_cycle() + 1);
                 tool.weap.dual.SharedComboWeapon.sharedCombo.push(this);

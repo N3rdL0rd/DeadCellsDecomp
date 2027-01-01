@@ -8,7 +8,7 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
 
-class BootlegSwordsman extends en.mob.BootlegBase {
+class BootlegSwordsman extends en.mob.BootlegRandom.BootlegBase {
     @:generated public static var __eclids: Array<Int> = [25270, 16926, 32068, 38538];
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool) {

@@ -531,7 +531,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         heroCd2.unset("BackPack_Shield_Active");
     }
 
-    public override function onCancelOtherSkill(heroSkill: tool.Cooldown.HeroMainSkill): Void {
+    public override function onCancelOtherSkill(heroSkill: tool.HeroMainSkill): Void {
         super.onCancelOtherSkill(heroSkill);
         if (Std.is(heroSkill, tool.mainSkills.DiveAttack)) {
             this.hero.setAffectS(63, this.duration);
@@ -610,7 +610,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         this.hero.disableRepellingForS(sec, null);
     }
 
-    public function onBackpackWeaponHit(weapon: tool.Cooldown.Weapon, target: Entity): Void {
+    public function onBackpackWeaponHit(weapon: tool.Weapon, target: Entity): Void {
         var targetCd: tool.Cooldown = target.cd;
         targetCd.setF("backpackHitCD", this.cooldown * target.cd.baseFps, false);
     }

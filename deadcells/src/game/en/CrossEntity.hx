@@ -6,7 +6,7 @@ import libs.heaps.slib.SpritePivot;
 
 import ui.HUD;
 import libs.heaps.slib.SpriteLib;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 
 class CrossFake extends HSprite {
     public var parentCross: en.CrossEntity;

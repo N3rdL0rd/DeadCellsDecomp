@@ -5,7 +5,7 @@ import achievements.EAchievement;
 import level.LevelMap;
 import libs.heaps.slib.AnimManager;
 
-class WreckingBall extends tool.Cooldown.Weapon {
+class WreckingBall extends tool.Weapon {
     public var chain: tool.Chain;
     public var touchGroundSfx: hxd.res.Sound;
     public var animationTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>;

@@ -4,16 +4,16 @@ package tool.hero;
 import level.LevelMap;
 import ui.HUD;
 import libs.heaps.GamePad;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class HeroWeaponsManager extends tool.HeroManager {
     public static var defSword: tool.weap.StartSword = null;
 
-    public var mainWeapons: Array<tool.Cooldown.Weapon>;
-    public var backpackWeapons: Array<tool.Cooldown.Weapon>;
+    public var mainWeapons: Array<tool.Weapon>;
+    public var backpackWeapons: Array<tool.Weapon>;
     public var weaponInputs: Array<Int>;
-    public var lastWeaponUsed: tool.Cooldown.Weapon;
+    public var lastWeaponUsed: tool.Weapon;
     @:s public var weaponControlLocks: haxe.ds.IntMap<Array<String>> = [0 => ([] : Array<String>), 1 => ([] : Array<String>)];
 
     public function new(h: en.Hero) {
@@ -25,7 +25,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         this.hero.inventory.nbWeapons = this.mainWeapons.length;
     }
 
-    public function findInMain(t: Class<Dynamic>): tool.Cooldown.Weapon {
+    public function findInMain(t: Class<Dynamic>): tool.Weapon {
         for (weapon in this.mainWeapons) {
             if (weapon != null && Std.is(weapon, t)) {
                 return weapon;
@@ -34,7 +34,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         return null;
     }
 
-    public function findInBackpack(t: Class<Dynamic>): tool.Cooldown.Weapon {
+    public function findInBackpack(t: Class<Dynamic>): tool.Weapon {
         for (weapon in this.backpackWeapons) {
             if (weapon != null && Std.is(weapon, t)) {
                 return weapon;
@@ -43,7 +43,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         return null;
     }
 
-    public function findItemInMain(item: tool.InventItem): tool.Cooldown.Weapon {
+    public function findItemInMain(item: tool.InventItem): tool.Weapon {
         for (weapon in this.mainWeapons) {
             if (weapon != null && weapon.item == item) {
                 return weapon;
@@ -52,7 +52,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         return null;
     }
 
-    public function findItemInBackpack(item: tool.InventItem): tool.Cooldown.Weapon {
+    public function findItemInBackpack(item: tool.InventItem): tool.Weapon {
         for (weapon in this.backpackWeapons) {
             if (weapon != null && weapon.item == item) {
                 return weapon;
@@ -61,7 +61,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         return null;
     }
 
-    public function findItemKindInMain(id: String): tool.Cooldown.Weapon {
+    public function findItemKindInMain(id: String): tool.Weapon {
         for (weapon in this.mainWeapons) {
             if (weapon != null && weapon.wInfos.item == id) {
                 return weapon;
@@ -70,7 +70,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         return null;
     }
 
-    public function findItemKindInBackpack(id: String): tool.Cooldown.Weapon {
+    public function findItemKindInBackpack(id: String): tool.Weapon {
         for (weapon in this.backpackWeapons) {
             if (weapon != null && weapon.wInfos.item == id) {
                 return weapon;
@@ -79,7 +79,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         return null;
     }
 
-    public function findChargingWeapon(): tool.Cooldown.Weapon {
+    public function findChargingWeapon(): tool.Weapon {
         for (weapon in this.mainWeapons) {
             if (weapon != null && weapon.isCharging()) {
                 return weapon;
@@ -88,7 +88,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         return null;
     }
 
-    public function findFirstMeleeWeapon(): tool.Cooldown.Weapon {
+    public function findFirstMeleeWeapon(): tool.Weapon {
         for (weapon in this.mainWeapons) {
             if (weapon != null && weapon.item.isGroup(4)) {
                 return weapon;
@@ -98,9 +98,9 @@ class HeroWeaponsManager extends tool.HeroManager {
     }
 
     public function disposeBackpackWeapon(id: Int = 0): Bool {
-        var backpackWeapon: tool.Cooldown.Weapon = this.backpackWeapons[id];
-        var backpackWeapons: Array<tool.Cooldown.Weapon>;
-        var weapon: tool.Cooldown.Weapon;
+        var backpackWeapon: tool.Weapon = this.backpackWeapons[id];
+        var backpackWeapons: Array<tool.Weapon>;
+        var weapon: tool.Weapon;
         if (backpackWeapon != null) {
             backpackWeapon.dispose();
             backpackWeapons = cast this.backpackWeapons;
@@ -134,14 +134,14 @@ class HeroWeaponsManager extends tool.HeroManager {
     }
 
     public function hasChargingUninterruptibleWeapon(): Bool {
-        var weapon: tool.Cooldown.Weapon = this.findChargingWeapon();
+        var weapon: tool.Weapon = this.findChargingWeapon();
         if (weapon != null) {
             return weapon.item.hasAffix("CannotInterrupt");
         }
         return false;
     }
 
-    public function hasButtonDownForWeapon(weap: tool.Cooldown.Weapon): Bool {
+    public function hasButtonDownForWeapon(weap: tool.Weapon): Bool {
         if (pr.Game.ME.hasCinematic()) {
             return false;
         }
@@ -192,7 +192,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         return false;
     }
 
-    public function hasButtonPressedForWeapon(weap: tool.Cooldown.Weapon): Bool {
+    public function hasButtonPressedForWeapon(weap: tool.Weapon): Bool {
         if (pr.Game.ME.hasCinematic()) {
             return false;
         }
@@ -243,7 +243,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         return false;
     }
 
-    public function getWeaponDamageMultiplier(weapon: tool.Cooldown.Weapon): Float {
+    public function getWeaponDamageMultiplier(weapon: tool.Weapon): Float {
         return 1.0;
     }
 
@@ -462,7 +462,7 @@ class HeroWeaponsManager extends tool.HeroManager {
     }
 
     public function updateWeapon(slot: Int): Void {
-        var w: tool.Cooldown.Weapon = this.mainWeapons[slot];
+        var w: tool.Weapon = this.mainWeapons[slot];
         var key: Int = this.weaponInputs[slot];
         var autoHit: Bool = Main.ME.options.assistMode.modeAuto && this.canPerformAutoHit(w);
         if (w == null || this.hero.isUnconscious()) {
@@ -794,7 +794,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         }
     }
 
-    public function canUseWeapon(w: tool.Cooldown.Weapon, hero: en.Hero, posId: Int, ctrlOk: Bool = true, key: Null<Int>): Bool {
+    public function canUseWeapon(w: tool.Weapon, hero: en.Hero, posId: Int, ctrlOk: Bool = true, key: Null<Int>): Bool {
         var rapidFireOk: Bool;
         if (!ctrlOk && (w.item.hasTag("RapidFire") || Main.ME.options.holdToAttack) && !this.hero.cd.has("rapidFireDeadZone") && !this.hero.cd.has("lockHoldToAttack")) {
             if (key != null) {
@@ -848,7 +848,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         return w.isReady() && (!Std.is(w, tool.weap.BaseShield) || !this.hero.cd.has("shieldLockPenalty")) && (ctrlOk || rapidFireOk || w.anticipateNext) && ((w.canStartChargeEarly() || !hero.controlsLocked()) && !hero.isChargingSkill() || w.canCancel() && this.tryToCancelCharge(true)) && (this.weaponControlLocks.get(posId)).length == 0;
     }
 
-    public function onWeaponExecute(weapon: tool.Cooldown.Weapon): Void {
+    public function onWeaponExecute(weapon: tool.Weapon): Void {
     }
 
     public function startBackpackEffects(duration: Float): Void {
@@ -866,7 +866,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         if (this.mainWeapons == null) {
             return;
         }
-        var javelinWeapon: tool.Cooldown.Weapon = this.findInMain(tool.weap.ThrowingSpearWeapon);
+        var javelinWeapon: tool.Weapon = this.findInMain(tool.weap.ThrowingSpearWeapon);
         if (javelinWeapon != null) {
             var javelin: tool.weap.ThrowingSpearWeapon = (cast javelinWeapon : tool.weap.ThrowingSpearWeapon);
             javelin.resetAmmo();
@@ -877,7 +877,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         if (this.mainWeapons == null) {
             return;
         }
-        var katanaWeapon: tool.Cooldown.Weapon = this.findInMain(tool.weap.Katana);
+        var katanaWeapon: tool.Weapon = this.findInMain(tool.weap.Katana);
         if (katanaWeapon != null) {
             var katana: tool.weap.Katana = (cast katanaWeapon : tool.weap.Katana);
             katana.cancelDashCharge();
@@ -895,7 +895,7 @@ class HeroWeaponsManager extends tool.HeroManager {
 
     public override function preUpdate(): Void {
         super.preUpdate();
-        var weapon: tool.Cooldown.Weapon = null;
+        var weapon: tool.Weapon = null;
         for (weapon2 in this.mainWeapons) {
             weapon = weapon2;
             if (weapon != null) {
@@ -917,7 +917,7 @@ class HeroWeaponsManager extends tool.HeroManager {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var weapon: tool.Cooldown.Weapon = null;
+        var weapon: tool.Weapon = null;
         for (weapon2 in this.mainWeapons) {
             weapon = weapon2;
             if (weapon != null && !weapon.destroyed) {
@@ -941,7 +941,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         }
     }
 
-    public function getWeaponAttackSpeed(w: tool.Cooldown.Weapon): Float {
+    public function getWeaponAttackSpeed(w: tool.Weapon): Float {
         var attackSpeed: Float = 1.0;
         if (this.hero.inventory.hasItem("P_AttackSpeed_Combo") && this.hero.cd.has("attackSpeedCombo") && this.lastWeaponUsed != null && this.lastWeaponUsed != w) {
             var inf: Rows.ItemRow2 = Data.item.byId.get("P_AttackSpeed_Combo");
@@ -950,7 +950,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         return attackSpeed;
     }
 
-    public function onWeaponUse(w: tool.Cooldown.Weapon, slot: Int): Void {
+    public function onWeaponUse(w: tool.Weapon, slot: Int): Void {
         this.cancelWeaponsAnticipation();
         this.hero.cancelMainSkills(null);
         this.lastWeaponUsed = w;
@@ -978,7 +978,7 @@ class HeroWeaponsManager extends tool.HeroManager {
     public function updateTutorials(): Void {
     }
 
-    public function canPerformAutoHit(weapon: tool.Cooldown.Weapon): Bool {
+    public function canPerformAutoHit(weapon: tool.Weapon): Bool {
         if (weapon == null) {
             return false;
         }
@@ -1016,7 +1016,7 @@ class HeroWeaponsManager extends tool.HeroManager {
     public function autoBreakDoors(): Void {
         if (!this.hero.controlsLocked() && this.hero.life > 0) {
             if (this.hero.affects[3].length <= 0) {
-                var meleeWeapon: tool.Cooldown.Weapon;
+                var meleeWeapon: tool.Weapon;
                 meleeWeapon = this.findFirstMeleeWeapon();
                 if (meleeWeapon != null) {
                     meleeWeapon.autoAimSpecialModeAuto(true);

@@ -2,7 +2,7 @@
 package pow;
 
 import Power;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class TimeDistorsion extends Power {

@@ -2,7 +2,7 @@
 package en.gr;
 
 import level.LevelMap;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class SideBomb extends en.gr.GrenadeSkill {

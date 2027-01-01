@@ -5,7 +5,7 @@ import ui.HUD;
 import libs.Delayer;
 import libs.heaps.slib.AnimManager;
 import Power;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class GardenerSicklesPower extends Power {

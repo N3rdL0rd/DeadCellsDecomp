@@ -5,7 +5,7 @@ import level.Platform;
 import libs.heaps.slib.AnimManager;
 import ui.hud.Skill;
 
-class GoldDigger extends tool.Cooldown.Weapon {
+class GoldDigger extends tool.Weapon {
     public var evolved: Bool;
 
     public function new(o: en.Hero, i: tool.InventItem, _evolved: Bool) {

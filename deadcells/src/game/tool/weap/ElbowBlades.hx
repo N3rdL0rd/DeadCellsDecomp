@@ -3,7 +3,7 @@ package tool.weap;
 
 import level.Platform;
 
-class ElbowBlades extends tool.Cooldown.Weapon {
+class ElbowBlades extends tool.Weapon {
     public var firstHitSuccess: Bool;
 
     public function new(o: en.Hero, i: tool.InventItem) {

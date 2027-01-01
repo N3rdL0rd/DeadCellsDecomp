@@ -3,7 +3,7 @@ package tool.weap;
 
 import level.Platform;
 
-class Crowbar extends tool.Cooldown.Weapon {
+class Crowbar extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         this.owner.heroSignals.attackDealtSignal.add(this.onOwnerAttackResultDealt, null, null, null);

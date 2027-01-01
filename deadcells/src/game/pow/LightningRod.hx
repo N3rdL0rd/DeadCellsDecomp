@@ -11,7 +11,7 @@ import libs.misc.Bresenham;
 import libs.misc.Color;
 import libs.misc.Lib;
 import Power;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class LightningRod extends Power {

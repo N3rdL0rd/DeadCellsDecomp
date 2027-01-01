@@ -4,7 +4,7 @@ package tool.vote;
 import libs.data.GetText;
 import ui.LogManager;
 
-class Encourage extends tool.Cooldown.TwitchVote {
+class Encourage extends tool.TwitchVote {
     @:s public var words: haxe.ds.StringMap<String>;
     @:s public var reason: String;
 

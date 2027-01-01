@@ -6,7 +6,7 @@ import level.Platform;
 import libs.heaps.HParticle;
 import libs.heaps.slib.AnimManager;
 
-class Trident extends tool.Cooldown.Weapon {
+class Trident extends tool.Weapon {
     public var hasBegunCharge: Bool;
     public var isDoingCharge: Bool;
     public var isCrit: Bool;

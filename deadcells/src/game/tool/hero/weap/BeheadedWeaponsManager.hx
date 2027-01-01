@@ -5,11 +5,11 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
-    public var heldChargeBackpackWeapon: tool.Cooldown.Weapon;
+    public var heldChargeBackpackWeapon: tool.Weapon;
     public var backpackRollParryArea: tool.Area;
     public var backpackRollAttackArea: tool.Area;
     public var bulletsFired: Array<en.Bullet> = ([] : Array<en.Bullet>);
@@ -24,10 +24,10 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
     }
 
     public function initWeapons(): Void {
-        var mainWeapons: Array<tool.Cooldown.Weapon> = ([] : Array<tool.Cooldown.Weapon>);
+        var mainWeapons: Array<tool.Weapon> = ([] : Array<tool.Weapon>);
         mainWeapons[1] = cast null;
         this.mainWeapons = mainWeapons;
-        var backpackWeapons: Array<tool.Cooldown.Weapon> = ([] : Array<tool.Cooldown.Weapon>);
+        var backpackWeapons: Array<tool.Weapon> = ([] : Array<tool.Weapon>);
         backpackWeapons[0] = cast null;
         this.backpackWeapons = backpackWeapons;
         var weaponInputs: Array<Int> = ([] : Array<Int>);
@@ -37,7 +37,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         this.weaponInputs[1] = 3;
     }
 
-    public override function getWeaponDamageMultiplier(weapon: tool.Cooldown.Weapon): Float {
+    public override function getWeaponDamageMultiplier(weapon: tool.Weapon): Float {
         if (weapon.item != this.hero.inventory.getBackpackWeapon()) {
             return super.getWeaponDamageMultiplier(weapon);
         }
@@ -86,7 +86,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
     public override function onAffectChange(x: Int, isActive: Bool): Void {
         super.onAffectChange(x, isActive);
         if (x == 72 || x == 69 || x == 71 || x == 70 && isActive) {
-            var speedBlade: tool.Cooldown.Weapon = super.findItemKindInMain("SpeedBlade");
+            var speedBlade: tool.Weapon = super.findItemKindInMain("SpeedBlade");
             if (speedBlade != null) {
                 var item = speedBlade.item;
                 this.hero.setHeadMode(tool.HeadMode.Fire(8785673, 8785673), this.hero.getHighestAffectDurationS(x), item.permanentId);
@@ -98,7 +98,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         super.onEquippedItemsUpdated(duringHeroInit);
         var previousWeapons: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
         var mainWeaponsLength: Int = this.mainWeapons.length;
-        var weapon: tool.Cooldown.Weapon;
+        var weapon: tool.Weapon;
         for (id in 0...mainWeaponsLength) {
             weapon = this.mainWeapons[id];
             if (weapon != null) {
@@ -110,8 +110,8 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         for (id in 0...mainWeaponsLength2) {
             weapon = null;
             if (this.hero.inventory.getEquippedWeaponOn(id) != null) {
-                var create: tool.Cooldown.Weapon;
-                create = tool.Cooldown.Weapon.create(this.hero, this.hero.inventory.getEquippedWeaponOn(id));
+                var create: tool.Weapon;
+                create = tool.Weapon.create(this.hero, this.hero.inventory.getEquippedWeaponOn(id));
                 weapon = create;
                 weapon.item.removeAllAffixes("ShopRerolled");
                 if (duringHeroInit) {
@@ -161,7 +161,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
             if (this.hero._level.game.user.tutorial.tryToStart("dropBackpack")) {
                 this.hero.createTutoControlTip(6, Lang.t.get("Appuyer longtemps pour vider le sac",null));
             }
-            var backpackWeapon: tool.Cooldown.Weapon = tool.Cooldown.Weapon.create(this.hero, this.hero.inventory.getBackpackWeapon());
+            var backpackWeapon: tool.Weapon = tool.Weapon.create(this.hero, this.hero.inventory.getBackpackWeapon());
             backpackWeapon.item.removeAllAffixes("ShopRerolled");
             if (duringHeroInit) {
                 backpackWeapon.item.restoreAmmoOnReload(this.hero._level);
@@ -208,7 +208,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
 
     public override function onDropAndUpdateItem(item: tool.InventItem): Void {
         super.onDropAndUpdateItem(item);
-        var backpackWeapon: tool.Cooldown.Weapon = this.backpackWeapons[0];
+        var backpackWeapon: tool.Weapon = this.backpackWeapons[0];
         if (backpackWeapon != null) {
             if (!this.hero.inventory.hasWeaponInBackpack()) {
                 super.disposeBackpackWeapon(0);
@@ -235,14 +235,14 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
             var value2: Float = propsSpeedComboDecayTime * cast(count, Int);
             var count2: Null<Int> = (this.hero.inventory.hasItem("ASP_GottaGoFast") ? (cast Data.item.byId.get("ASP_GottaGoFast") : Rows.ItemRow2).props.count : 1);
             var duration: Float = value2 * cast(count2, Int);
-            var speedBlade: tool.Cooldown.Weapon = super.findItemKindInMain("SpeedBlade");
+            var speedBlade: tool.Weapon = super.findItemKindInMain("SpeedBlade");
             if (speedBlade != null) {
                 this.hero.setHeadMode(tool.HeadMode.Fire(8785673, 8785673), duration, speedBlade.item.permanentId);
             }
         }
     }
 
-    public override function onWeaponExecute(weapon: tool.Cooldown.Weapon): Void {
+    public override function onWeaponExecute(weapon: tool.Weapon): Void {
         super.onWeaponExecute(weapon);
         if (this.hero.cd.has("recentBackpackRoll") && weapon.item.isGroup(5) && this.hero.inventory.hasItem("P_Backpack_Ranged") && this.hero.inventory.hasWeaponInBackpack() && this.hero.inventory.getBackpackWeapon().isGroup(5)) {
             var heroCd: tool.Cooldown = this.hero.cd;
@@ -327,7 +327,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
     }
 
     public function fireBackpackWeapon(): Void {
-        var backpackWeapon: tool.Cooldown.Weapon = this.backpackWeapons[0];
+        var backpackWeapon: tool.Weapon = this.backpackWeapons[0];
         if (backpackWeapon == null) {
             return;
         }
@@ -363,14 +363,14 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
     }
 
     public function backpackDoAreaEffect(area: tool.Area): Void {
-        var backpackWeapon: tool.Cooldown.Weapon = this.backpackWeapons[0];
+        var backpackWeapon: tool.Weapon = this.backpackWeapons[0];
         if (backpackWeapon != null) {
             backpackWeapon.doAreaEffect(area);
         }
     }
 
     public function backpackParryInArea(area: tool.Area, fullParry: Bool): Void {
-        var backpackWeapon: tool.Cooldown.Weapon = this.backpackWeapons[0];
+        var backpackWeapon: tool.Weapon = this.backpackWeapons[0];
         if (backpackWeapon != null) {
             backpackWeapon.asShield().parryInArea(area, true);
         }
@@ -1033,7 +1033,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
     }
 
     public function backpackHit(e: Entity): Void {
-        var backpackWeapon: tool.Cooldown.Weapon = this.backpackWeapons[0];
+        var backpackWeapon: tool.Weapon = this.backpackWeapons[0];
         if (backpackWeapon != null && !backpackWeapon.destroyed) {
             backpackWeapon.cancelChain();
             backpackWeapon.set_attackSpeed(1.0);
@@ -1045,7 +1045,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
 
     public override function onOwnerCooldownEnd(k: String, subIndex: Int): Void {
         super.onOwnerCooldownEnd(k, subIndex);
-        var backpackWeapon: tool.Cooldown.Weapon = this.backpackWeapons[0];
+        var backpackWeapon: tool.Weapon = this.backpackWeapons[0];
         if (k == "backpackHoldedRangedExecute" && this.heldChargeBackpackWeapon != null) {
             this.heldChargeBackpackWeapon.interrupt();
             this.heldChargeBackpackWeapon = null;
@@ -1059,7 +1059,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         }
     }
 
-    public override function onWeaponUse(w: tool.Cooldown.Weapon, slot: Int): Void {
+    public override function onWeaponUse(w: tool.Weapon, slot: Int): Void {
         super.onWeaponUse(w, slot);
         if (slot == 0) {
             var hero2: en.Hero = this.hero;

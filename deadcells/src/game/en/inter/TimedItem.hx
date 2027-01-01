@@ -10,7 +10,7 @@ import libs.data.GetText.LocaleString;
 import ui.Tooltip;
 import ui.hud.MiniMap;
 import ui.icon.Icon;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class TimedItem extends en.Interactive {

@@ -5,7 +5,7 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import libs.data.GetText;
 
-class Jump extends tool.Cooldown.HeroMainSkill {
+class Jump extends tool.HeroMainSkill {
     public var holdNormalJumpLock: Float;
     public var blackboard: tool.mainSkills.blackboards.JumpBlackBoard;
 

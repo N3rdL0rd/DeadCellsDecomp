@@ -29,7 +29,7 @@ class FlyingSword extends en.Pet {
     public var nextAttackId: Int;
     public var compositeAreas: Array<Array<Dynamic>>;
     @:s public var replacedWeaponItem: tool.InventItem;
-    public var replacedWeapon: tool.Cooldown.Weapon;
+    public var replacedWeapon: tool.Weapon;
     @:s public var weaponItem: tool.InventItem;
     public var appearDeck: Array<String>;
     public var killedPetDeck: Array<String>;
@@ -2281,7 +2281,7 @@ class FlyingSword extends en.Pet {
     }
 
     public function overrideEquipedWeapon(withFeedbacks: Bool): Void {
-        var chosenWeapon: tool.Cooldown.Weapon = this.chooseWeaponToReplace();
+        var chosenWeapon: tool.Weapon = this.chooseWeaponToReplace();
         if (chosenWeapon != null && chosenWeapon.wInfos.item != "NotFlyingSword") {
             this.replacedWeaponItem = chosenWeapon.item;
             (cast this.parent : en.Hero).inventory.remove(chosenWeapon.item);
@@ -2314,7 +2314,7 @@ class FlyingSword extends en.Pet {
             }
             return;
         }
-        this.replacedWeapon = tool.Cooldown.Weapon.create((cast this.parent : en.Hero), this.replacedWeaponItem);
+        this.replacedWeapon = tool.Weapon.create((cast this.parent : en.Hero), this.replacedWeaponItem);
         this.replacedWeaponItem.removeAllAffixes("ShopRerolled");
         this.replacedWeaponItem.restoreAmmoOnReload(this._level);
         var replacedWeaponItem: tool.InventItem = this.replacedWeaponItem;
@@ -2389,8 +2389,8 @@ class FlyingSword extends en.Pet {
         }
     }
 
-    public function chooseWeaponToReplace(): tool.Cooldown.Weapon {
-        var weapon: tool.Cooldown.Weapon = null;
+    public function chooseWeaponToReplace(): tool.Weapon {
+        var weapon: tool.Weapon = null;
         for (weapon in (cast this.parent : en.Hero).weaponsManager.mainWeapons) {
             if (weapon == null) {
                 return null;
@@ -2440,7 +2440,7 @@ class FlyingSword extends en.Pet {
         }
         (cast this.parent : en.Hero).inventory.add(this.weaponItem);
         (cast this.parent : en.Hero).onEquipedItemsChange(true, false, true);
-        var notFlyingSwordWeapon: tool.Cooldown.Weapon = null;
+        var notFlyingSwordWeapon: tool.Weapon = null;
         for (weapon in cast(this.parent, en.Hero).weaponsManager.mainWeapons) {
             if (weapon != null && weapon.item == this.weaponItem) {
                 notFlyingSwordWeapon = weapon;

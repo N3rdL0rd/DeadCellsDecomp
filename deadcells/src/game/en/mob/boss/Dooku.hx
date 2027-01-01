@@ -286,7 +286,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.scarf = tool.ScarfSegment.ScarfManager.create(this, "DookuScarf");
         for (s in this.scarf.scarfs) {
-            for (seg in (cast s.segs : Array<tool.Cooldown.ScarfSegment>)) {
+            for (seg in (cast s.segs : Array<tool.ScarfSegment>)) {
                 var segSpr: HSpriteBE;
                 segSpr = seg.spr;
                 var pivot: SpritePivot;

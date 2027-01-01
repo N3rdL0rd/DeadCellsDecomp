@@ -5,7 +5,7 @@ import libs.data.GetText;
 import libs.data.GetText.LocaleString;
 import ui.LogManager;
 
-class ChooseScroll extends tool.Cooldown.TwitchVote {
+class ChooseScroll extends tool.TwitchVote {
     public var brut: Bool;
     public var tact: Bool;
     public var surv: Bool;

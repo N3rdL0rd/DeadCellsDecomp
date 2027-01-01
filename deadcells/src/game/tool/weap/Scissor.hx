@@ -9,7 +9,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
-class Scissor extends tool.Cooldown.Weapon {
+class Scissor extends tool.Weapon {
     public var delayer: Delayer;
     public var mobDead: Bool;
     public var lastRndFrame: Int;

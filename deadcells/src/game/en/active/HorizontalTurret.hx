@@ -4,7 +4,7 @@ package en.active;
 import libs.Delayer;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class HorizontalTurret extends en.active.Turret {

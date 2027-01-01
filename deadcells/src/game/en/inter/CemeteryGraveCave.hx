@@ -10,7 +10,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.GlowKey;
 import ui.icon.Icon;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class CemeteryGraveCave extends en.Interactive {

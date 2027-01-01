@@ -6,12 +6,12 @@ import level.LevelTypes.SpotFlags;
 import libs.data.GetAudio;
 import libs.data.SoundType;
 import libs.heaps.slib.HSprite;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 
 class AnathemaProjectile extends Entity {
     @:generated public static var __eclids: Array<Int> = [25512, 38538];
 
-    public var weapon: tool.Cooldown.Weapon;
+    public var weapon: tool.Weapon;
     public var infos: Rows.ItemRow2;
     public var attackData: tool.atk.AttackData;
     public var originCx: Int;
@@ -22,7 +22,7 @@ class AnathemaProjectile extends Entity {
     public var appliedCurse: Bool = false;
     public var canTouch: Bool;
 
-    public function new(from: en.Hero, w: tool.Cooldown.Weapon, angle: Float) {
+    public function new(from: en.Hero, w: tool.Weapon, angle: Float) {
         super(from._level, from.cx, from.cy);
         this.parent = from;
         this.weapon = w;

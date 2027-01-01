@@ -4,11 +4,11 @@ package tool.weap;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import libs.misc.Bresenham;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 import UserStats;
 
-class Lightning extends tool.Cooldown.Weapon {
+class Lightning extends tool.Weapon {
     public var ticks: Int;
     public var curveDir: Int;
     public var active: Bool;

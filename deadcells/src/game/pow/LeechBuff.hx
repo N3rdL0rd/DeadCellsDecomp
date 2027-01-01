@@ -2,7 +2,7 @@
 package pow;
 
 import libs.heaps.slib.AnimManager;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class LeechBuff extends PassivePower {

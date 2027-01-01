@@ -4,10 +4,10 @@ package tool.weap;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
-class BaseBow extends tool.Cooldown.Weapon {
+class BaseBow extends tool.Weapon {
     public var chargeAnims: Array<String>;
     public var shootAnims: Array<String>;
     public var autoFireTickS: Float;

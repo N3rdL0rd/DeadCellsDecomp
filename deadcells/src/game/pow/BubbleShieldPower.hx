@@ -8,7 +8,7 @@ import libs.heaps.HParticle;
 import libs.misc.Color;
 import libs.misc.Lib;
 import Power;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class BubbleShieldPower extends Power {

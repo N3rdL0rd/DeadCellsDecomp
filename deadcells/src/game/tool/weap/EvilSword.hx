@@ -3,7 +3,7 @@ package tool.weap;
 
 import level.Platform;
 
-class EvilSword extends tool.Cooldown.Weapon {
+class EvilSword extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         if (this.item.hasAffix("TrueEvil") && i != this.owner.inventory.getBackpackWeapon()) {

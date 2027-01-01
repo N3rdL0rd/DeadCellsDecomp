@@ -4,6 +4,7 @@ package tool;
 import ui.HUD;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;
+import tool.Weapon;
 
 class InventItem implements hxbit.Serializable {
     public static var DEFAULT_TIER_IF_NULL: Int = 1;

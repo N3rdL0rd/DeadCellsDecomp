@@ -4,7 +4,7 @@ package pow;
 import ui.HUD;
 import ui.hud.Skill;
 import Power;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class BouncingStone extends Power {

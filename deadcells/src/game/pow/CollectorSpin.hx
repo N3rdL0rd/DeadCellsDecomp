@@ -75,7 +75,7 @@ class CollectorSpin extends Power {
             return { i: timeLeft2, max: null };
         };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = (cast this.owner : en.Hero).getGlowColorsData();
-        var weaponGlowKey: Null<Int> = tool.Cooldown.Weapon.WEAPON_GLOW_KEY;
+        var weaponGlowKey: Null<Int> = tool.Weapon.WEAPON_GLOW_KEY;
         var itemData: Rows.ItemRow2;
         if (this.item == null) {
             itemData = null;

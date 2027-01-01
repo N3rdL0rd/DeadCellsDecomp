@@ -4,7 +4,7 @@ package tool.mainSkills;
 import libs.data.GetText;
 import libs.heaps.slib.AnimManager;
 
-class Homunculus extends tool.Cooldown.HeroMainSkill {
+class Homunculus extends tool.HeroMainSkill {
     public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
         super(hero, game, skillInfos);
     }

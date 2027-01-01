@@ -5,7 +5,7 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import libs.heaps.slib.AnimManager;
 
-class Whip extends tool.Cooldown.Weapon {
+class Whip extends tool.Weapon {
     public var r: Float;
     public var perfectArea: tool.Area;
 

@@ -22,7 +22,7 @@ class VoteWindowManager extends Process {
         if (game == null || game.destroyed || this.destroyed) {
             return;
         }
-        var gameTwitchVotes: Array<tool.Cooldown.TwitchVote> = cast game.twitchVotes;
+        var gameTwitchVotes: Array<tool.TwitchVote> = cast game.twitchVotes;
         for (v in gameTwitchVotes) {
             if (!v.isClosing) {
                 v.window.alpha = 0.5;
@@ -36,7 +36,7 @@ class VoteWindowManager extends Process {
         if (game == null || game.destroyed || this.destroyed) {
             return;
         }
-        var gameTwitchVotes: Array<tool.Cooldown.TwitchVote> = cast game.twitchVotes;
+        var gameTwitchVotes: Array<tool.TwitchVote> = cast game.twitchVotes;
         for (v in gameTwitchVotes) {
             if (!v.isClosing) {
                 v.window.alpha = 1.0;

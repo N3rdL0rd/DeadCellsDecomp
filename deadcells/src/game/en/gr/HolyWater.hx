@@ -7,13 +7,13 @@ import libs.heaps.slib.HSpriteBatch;
 import libs.misc.Bresenham;
 import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
-import libs.misc.Tweenie.Tween;
 
 import level.LevelMap;
 import level.Platform;
 import libs.heaps.slib.AnimManager;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
+import libs.heaps.slib.SpriteLib.LibGroup;
 
 class HolyRain extends Entity {
     @:generated public static var __eclids: Array<Int> = [47622, 38538];
@@ -547,7 +547,7 @@ class HolyWater extends en.gr.GrenadeSkill {
         if (pf != null && Math.abs(pf.collY - this.cy) <= 6.0) {
             holyWaterY = pf.collY * 24 - 2;
         }
-        (new en.gr.HolyFire(this.parent, this.item, this._level, (this.cx + this.xr) * 24.0, holyWaterY)).init();
+        (new en.gr.HolyWater.HolyFire(this.parent, this.item, this._level, (this.cx + this.xr) * 24.0, holyWaterY)).init();
         var cx3: Int = this.cx;
         var cy2: Int = this.cy;
         var item6: tool.InventItem = this.item;
@@ -695,5 +695,112 @@ class HolyWater extends en.gr.GrenadeSkill {
             level2.addAreaAffectS(x, y, cast(propsDuration, Float), 88, cast(propsDuration2, Float), Const.scaleHeroValueToTier(arg0Item3._itemData.props.dps, this.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), cast this.item.affixes);
         }
     });
+    }
+}
+
+class HolyFire extends Entity {
+    @:generated public static var __eclids: Array<Int> = [50492, 38538];
+
+    @:s public var item: tool.InventItem;
+    public var tickRate: Float;
+
+    public function new(parent: Entity, item: tool.InventItem, lvl: pr.Level, px: Float, py: Float) {
+        super(lvl, Std.int(px * 0.041666666666666664), Std.int(py * 0.041666666666666664));
+        this.item = item;
+        this.parent = parent;
+        var itemInf: Rows.ItemRow2 = (cast item.getItemData());
+        this.hei = cast(itemInf.props.height, Float) * 24.0;
+        this.radius = cast(itemInf.props.width, Float) * 24.0;
+        super.setPosPixel(px, py);
+        super.set_team(parent._team);
+        var cd2: tool.Cooldown = this.cd;
+        cd2.setF("destroy", cast(itemInf.props.duration, Float) * this.cd.baseFps, false);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.purpleDLC_HolyWater_Loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null).holdWhile(() -> this.destroyed == false, true, (null : Null<(hxd.snd.Channel) -> Void>));
+        super.disableAllPhysics();
+    }
+
+    public override function init(): Void {
+        super.init();
+        var item: tool.InventItem = this.item;
+        var itemInf: Rows.ItemRow2 = (cast item.getItemData());
+        this.tickRate = cast(itemInf.props.tick, Float);
+        super.createLight(1129841, 2.0, cast(itemInf.props.height, Float) * 1.5, 0.75);
+    }
+
+    public override function initGfx(): Void {
+        super.initGfx();
+        var item: tool.InventItem = this.item;
+        var itemInf: Rows.ItemRow2 = (cast item.getItemData());
+        super.initSprite(Assets.fx, "fxHolyWaterFireStart", 0.5, 0.75, null, null, null, null);
+        this.spr.get_anim().play("fxHolyWaterFireStart", null, null).play("fxHolyWaterFireLoop", 99999, true);
+        this.spr.blendMode = h2d.BlendMode.Add;
+        super.set_sprAlpha(0.5);
+        var endDuration: Float = (this.spr.lib.groups.get("fxHolyWaterFireEnd") : LibGroup).anim.length / 30.0;
+        var cd2: tool.Cooldown = this.cd;
+        cd2.setF("endAnim", (cast(itemInf.props.duration, Float) - endDuration) * this.cd.baseFps, false);
+    }
+
+    public override function onCooldownEnd(k: String, subIndex: Int): Void {
+        super.onCooldownEnd(k, subIndex);
+        if (k == "endAnim") {
+            this.spr.get_anim().play("fxHolyWaterFireEnd", null, null);
+            this.tickRate = 99999.0;
+        } else {
+            if (k == "destroy") {
+                super.destroy();
+            }
+        }
+    }
+
+    public override function fixedUpdate(): Void {
+        var eCd: tool.Cooldown;
+        var frames: Float;
+        var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
+        var flag: Bool;
+        var dotDmg: Float;
+        super.fixedUpdate();
+        var item: tool.InventItem = this.item;
+        var itemInf: Rows.ItemRow2 = (cast item.getItemData());
+        var area: tool.Area = new tool.Area(this.radius, this.hei);
+        area.setRelativePos(this, 0.0, 0.0);
+        if (area != null && ui.Console.ME.flags.exists("area")) {
+            this._level.fx.debugArea(area, null);
+        }
+        var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
+        th.filterUntargetables();
+        th.filterByArea(area);
+        var entitys: Array<Entity> = ([] : Array<Entity>);
+        for (current in th.currents) {
+            if (!current.out) {
+                entitys.push(current.e);
+            }
+        }
+        var targets: Array<Entity> = entitys;
+        for (e in targets) {
+            eCd = e.cd;
+            frames = cast(itemInf.props.duration2, Float) * e.cd.baseFps;
+            fastCheck = eCd.fastCheck;
+            if (eCd.has("holyDot")) {
+                flag = true;
+            } else {
+                eCd.setF("holyDot", frames, false);
+                flag = false;
+            }
+            if (!flag) {
+                dotDmg = (cast this.parent : en.Hero).getDoTValue(this.item, itemInf.props.dps2, e, null);
+                e.setAffectS(88, cast(itemInf.props.duration2, Float), dotDmg, null);
+            }
+        }
+    }
+
+    public override function postUpdate(): Void {
+        super.postUpdate();
+        if (!this.cd.hasSetF("fxHolyFire", this.tickRate * this.cd.baseFps, false)) {
+            this._level.fx.holyFire((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.hei);
+        }
+    }
+
+    public override function getEntityCLIDS(): Array<Int> {
+        return en.gr.HolyWater.HolyFire.__eclids;
     }
 }

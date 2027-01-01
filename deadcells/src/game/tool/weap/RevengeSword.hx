@@ -2,10 +2,10 @@
 package tool.weap;
 
 import level.Platform;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
-class RevengeSword extends tool.Cooldown.Weapon {
+class RevengeSword extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         this.owner.heroSignals.damagedSignal.add(this.onOwnerDamaged, null, null, null);
@@ -133,7 +133,7 @@ class RevengeSword extends tool.Cooldown.Weapon {
     public override function setWeaponGlow(): Void {
         if (this.cd.has("recentRevengeHit")) {
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = this.owner.getGlowColorsData();
-            colorsData.push({ key: tool.Cooldown.Weapon.WEAPON_GLOW_KEY, inner: 16731392 });
+            colorsData.push({ key: tool.Weapon.WEAPON_GLOW_KEY, inner: 16731392 });
             this.owner.setGlowDatas(colorsData, null);
         } else {
             super.setWeaponGlow();

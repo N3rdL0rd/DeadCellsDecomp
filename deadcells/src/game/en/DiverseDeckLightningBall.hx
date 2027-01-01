@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package en;
 
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 
 class DiverseDeckLightningBall extends Entity {
     @:generated public static var __eclids: Array<Int> = [16202, 38538];

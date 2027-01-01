@@ -8,12 +8,12 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 
 class ThrowingAxeEntity extends Entity {
     @:generated public static var __eclids: Array<Int> = [37622, 38538];
 
-    public var weapon: tool.Cooldown.Weapon;
+    public var weapon: tool.Weapon;
     public var infos: Rows.ItemRow2;
     public var attackData: tool.atk.AttackData;
     public var originCx: Int;
@@ -23,7 +23,7 @@ class ThrowingAxeEntity extends Entity {
     public var isGoingDown: Bool;
     public var canTouch: Bool;
 
-    public function new(from: Entity, w: tool.Cooldown.Weapon, angle: Float) {
+    public function new(from: Entity, w: tool.Weapon, angle: Float) {
         super(from._level, from.cx, from.cy);
         this.parent = from;
         this.weapon = w;

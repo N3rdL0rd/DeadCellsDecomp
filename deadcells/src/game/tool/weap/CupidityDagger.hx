@@ -3,7 +3,7 @@ package tool.weap;
 
 import level.Platform;
 
-class CupidityDagger extends tool.Cooldown.Weapon {
+class CupidityDagger extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         this.owner.heroSignals.moneyGainedSignal.add(this.onOwnerGainedMoney, null, null, null);

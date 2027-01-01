@@ -12,10 +12,10 @@ import libs.heaps.slib.HSpriteBatch;
 import libs.misc.Color;
 import libs.misc.Lib;
 import light.LightedLayers;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
-class QueenRapier extends tool.Cooldown.Weapon {
+class QueenRapier extends tool.Weapon {
     public var sbGroupQueenRapierFx: SpriteBatchGroup;
     public var currentFxScroller: LightedLayers;
 

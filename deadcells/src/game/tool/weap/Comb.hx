@@ -3,7 +3,7 @@ package tool.weap;
 
 import level.LevelMap;
 
-class Comb extends tool.Cooldown.Weapon {
+class Comb extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
     }

@@ -19,7 +19,7 @@ class S_LilStaphy extends en.pet.PetMob {
     @:generated public static var __eclids: Array<Int> = [8645, 35936, 32068, 38538];
 
     @:s public var tJumpTarget: Entity;
-    public var paws: Array<en.mob.AnimatedPaw>;
+    public var paws: Array<en.mob.Paw.AnimatedPaw>;
     public var attackFxSpriteBatchGroup: SpriteBatchGroup;
     public var t: Float;
     public var superbite1: OldSkill;
@@ -200,7 +200,7 @@ class S_LilStaphy extends en.pet.PetMob {
 
     public function initPaws(withClaw: Bool): Void {
         var n: Int = (this.get_isGrownUp() ? 8 : 4);
-        var paws: Array<en.mob.AnimatedPaw> = ([] : Array<en.mob.AnimatedPaw>);
+        var paws: Array<en.mob.Paw.AnimatedPaw> = ([] : Array<en.mob.Paw.AnimatedPaw>);
         if (n > 0) {
             paws[n - 1] = cast null;
         }
@@ -209,7 +209,7 @@ class S_LilStaphy extends en.pet.PetMob {
         var stepAng: Float = angRange / ((this.get_isGrownUp() ? 8 : 4) + 1);
         var offset: Float = (Math.PI - angRange) / 2.0;
         for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
-            this.paws[i] = new en.mob.AnimatedPaw(this, Assets.lib.get("atlas/staphy.atlas"), ImageExtender.toNormalMap(hxd.Res.atlas.staphy_n));
+            this.paws[i] = new en.mob.Paw.AnimatedPaw(this, Assets.lib.get("atlas/staphy.atlas"), ImageExtender.toNormalMap(hxd.Res.atlas.staphy_n));
             this.paws[i].set_segmentLength((this.get_isGrownUp() ? 12 : 8));
             var mode: en.mob.PawMode = en.mob.PawMode.Ground;
             if (this._infos == null) {
@@ -1877,7 +1877,7 @@ class S_LilStaphy extends en.pet.PetMob {
 
     public function setPawsForJumping(): Void {
         for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
-            var paw: en.mob.AnimatedPaw;
+            var paw: en.mob.Paw.AnimatedPaw;
             paw = this.paws[i];
             paw.setRelativeToParent();
         }
@@ -1885,7 +1885,7 @@ class S_LilStaphy extends en.pet.PetMob {
 
     public function setPawsForWalking(): Void {
         for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
-            var paw: en.mob.AnimatedPaw;
+            var paw: en.mob.Paw.AnimatedPaw;
             paw = this.paws[i];
             paw.unsetRelativeToParent();
             paw.moveTo = super.chooseAnchoredPoint((this.get_isGrownUp() ? 4 : 2), null, null);
@@ -2513,7 +2513,7 @@ class S_LilStaphy extends en.pet.PetMob {
         if (flag && !super.hasSkillCharging() && !super.aiLocked()) {
             var offset: tool.FPoint = new tool.FPoint((this.cx + this.xr) * 24.0 + (this.get_isGrownUp() ? 4 : 2) * 24 * (this.dx + this.bdx), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (this.get_isGrownUp() ? 4 : 2) * 24 * (this.dy + this.bdy));
             for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
-                var paw: en.mob.AnimatedPaw;
+                var paw: en.mob.Paw.AnimatedPaw;
                 paw = this.paws[i];
                 if (paw != null) {
                     var pt: tool.FPoint;
@@ -2587,7 +2587,7 @@ class S_LilStaphy extends en.pet.PetMob {
     public override function onHeroTeleport(): Void {
         super.onHeroTeleport();
         for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
-            var paw: en.mob.AnimatedPaw;
+            var paw: en.mob.Paw.AnimatedPaw;
             paw = this.paws[i];
             paw.anchoredPoint = super.chooseAnchoredPoint((this.get_isGrownUp() ? 4 : 2), null, null);
             var pawAnchoredPoint: tool.FPoint;
@@ -2618,9 +2618,9 @@ class S_LilStaphy extends en.pet.PetMob {
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("evolving", animLengthS * this.cd.baseFps, false);
         var i: Int = 0;
-        var paws: Array<en.mob.AnimatedPaw> = cast this.paws;
+        var paws: Array<en.mob.Paw.AnimatedPaw> = cast this.paws;
         while (i < paws.length) {
-            var paw: en.mob.AnimatedPaw = paws[i];
+            var paw: en.mob.Paw.AnimatedPaw = paws[i];
             i++;
             paw.dispose();
             paw = null;

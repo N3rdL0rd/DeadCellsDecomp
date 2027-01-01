@@ -9,7 +9,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
-class MoneyShooter extends tool.Cooldown.Weapon {
+class MoneyShooter extends tool.Weapon {
     public var hasEnoughGold: Bool;
 
     public function new(o: en.Hero, i: tool.InventItem) {

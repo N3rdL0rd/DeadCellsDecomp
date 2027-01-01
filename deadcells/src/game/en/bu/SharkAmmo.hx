@@ -6,7 +6,7 @@ import level.LevelTypes.SpotFlags;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.SpritePivot;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class SharkAmmo extends en.loot.Ammo {

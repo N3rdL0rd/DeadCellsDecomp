@@ -4,7 +4,7 @@ package tool.vote;
 import libs.data.GetText;
 import ui.LogManager;
 
-class FallTaunt extends tool.Cooldown.TwitchVote {
+class FallTaunt extends tool.TwitchVote {
     @:s public var words: haxe.ds.StringMap<String>;
 
     public function new() {

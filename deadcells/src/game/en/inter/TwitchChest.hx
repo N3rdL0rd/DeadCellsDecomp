@@ -15,7 +15,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import shader.NormalMap;
 import ui.LogManager;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class TwitchChest extends en.Interactive {

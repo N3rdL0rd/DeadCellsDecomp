@@ -3,7 +3,7 @@ package tool.vote;
 
 import libs.data.GetText;
 
-class BecomeChicken extends tool.Cooldown.TwitchVote {
+class BecomeChicken extends tool.TwitchVote {
     public var prevNumVoter: Int = 0;
 
     public function new() {

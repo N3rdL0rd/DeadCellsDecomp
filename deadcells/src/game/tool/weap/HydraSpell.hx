@@ -8,7 +8,7 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-class HydraSpell extends tool.Cooldown.Weapon {
+class HydraSpell extends tool.Weapon {
     public var fxCircle: HSprite;
     public var lastFxCircle: HSprite;
 

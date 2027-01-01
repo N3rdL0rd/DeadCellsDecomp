@@ -2,10 +2,10 @@
 package tool.weap;
 
 import level.Platform;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
-class KingsSpear extends tool.Cooldown.Weapon {
+class KingsSpear extends tool.Weapon {
     public var recentDeaths: Int;
 
     public function new(o: en.Hero, i: tool.InventItem) {
@@ -110,7 +110,7 @@ class KingsSpear extends tool.Cooldown.Weapon {
     public override function setWeaponGlow(): Void {
         if (this.owner.cd.has("spearForceCrit")) {
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = this.owner.getGlowColorsData();
-            colorsData.push({ key: tool.Cooldown.Weapon.WEAPON_GLOW_KEY, inner: 16665857 });
+            colorsData.push({ key: tool.Weapon.WEAPON_GLOW_KEY, inner: 16665857 });
             this.owner.setGlowDatas(colorsData, null);
         } else {
             super.setWeaponGlow();

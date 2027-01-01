@@ -3,7 +3,7 @@ package tool.weap;
 
 import level.Platform;
 
-class GiantKiller extends tool.Cooldown.Weapon {
+class GiantKiller extends tool.Weapon {
     public var godSlayerBuff: Float;
 
     public function new(o: en.Hero, i: tool.InventItem) {

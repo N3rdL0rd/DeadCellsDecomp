@@ -14,7 +14,7 @@ import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
 import shader.Outline;
 
-class TPSword extends tool.Cooldown.Weapon {
+class TPSword extends tool.Weapon {
     public var tpArea: tool.Area;
     public var tpAreaUp: tool.Area;
     public var isCrit: Bool;
@@ -54,7 +54,7 @@ class TPSword extends tool.Cooldown.Weapon {
             }
         }
         if (HUD.ME != null) {
-            var alucardShield: tool.Cooldown.Weapon = owner.weaponsManager.findItemKindInMain("AlucardShield");
+            var alucardShield: tool.Weapon = owner.weaponsManager.findItemKindInMain("AlucardShield");
             if (this.owner.inventory.getBackpackWeapon() != this.item && alucardShield != null) {
                 var tile: h2d.Tile;
                 tile = Assets.ui.getTile("skillSlotAlucard");
@@ -70,7 +70,7 @@ class TPSword extends tool.Cooldown.Weapon {
     }
 
     public function get_shouldDoSpecialAtk(): Bool {
-        var aShield: tool.Cooldown.Weapon = this.owner.weaponsManager.findInMain(tool.weap.AlucardShield);
+        var aShield: tool.Weapon = this.owner.weaponsManager.findInMain(tool.weap.AlucardShield);
         if (aShield != null) {
             return aShield.cd.has("specialAtk");
         }

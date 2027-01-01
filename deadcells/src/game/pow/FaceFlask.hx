@@ -3,7 +3,7 @@ package pow;
 
 import level.LevelAudio;
 import Power;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class FaceFlask extends Power {

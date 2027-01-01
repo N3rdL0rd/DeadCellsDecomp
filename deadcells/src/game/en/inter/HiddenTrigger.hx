@@ -3,7 +3,7 @@ package en.inter;
 
 import achievements.EAchievement;
 import cine.BankEntrance as Pkg_cine_BankEntrance;
-import cine.Cinematic.EnterGiantRoom;
+import cine.EnterGiantRoom;
 import cine.EnterModifiedGiantRoom;
 import cine.EnterRoomBoss;
 import cine.EnterRoomDeathBoss;

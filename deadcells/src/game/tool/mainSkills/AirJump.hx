@@ -4,7 +4,7 @@ package tool.mainSkills;
 import level.GameplayMod;
 import level.LevelMap;
 
-class AirJump extends tool.Cooldown.HeroMainSkill {
+class AirJump extends tool.HeroMainSkill {
     public var blackboard: tool.mainSkills.blackboards.JumpBlackBoard;
     public var holdDoubleJumpLock: Float;
 

@@ -3,7 +3,7 @@ package tool.weap;
 
 import level.Platform;
 
-class NotFlyingSword extends tool.Cooldown.Weapon {
+class NotFlyingSword extends tool.Weapon {
     public var swordPet: en.pet.FlyingSword;
 
     public function new(o: en.Hero, i: tool.InventItem) {

@@ -1970,7 +1970,7 @@ class Options extends OptionsBase {
         if (pr.Game.ME == null || pr.Game.ME.destroyed) {
             return;
         }
-        var twitchVotes: Array<tool.Cooldown.TwitchVote> = cast pr.Game.ME.twitchVotes;
+        var twitchVotes: Array<tool.TwitchVote> = cast pr.Game.ME.twitchVotes;
         for (tv in twitchVotes) {
             if (Std.is(tv, c)) {
                 tv.dispose();

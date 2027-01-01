@@ -15,7 +15,7 @@ import level.LevelAudio.Event;
 class MedusaHeadBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [42607, 1428, 38538];
 
-    public var weapon: tool.Cooldown.Weapon;
+    public var weapon: tool.Weapon;
     public var weaponMedusaHead: tool.weap.MedusaHead;
     public var atkAoe: tool.atk.AttackData;
     public var owner: Entity;
@@ -33,7 +33,7 @@ class MedusaHeadBullet extends en.Bullet {
     public var DEATH_FX_COLOR_1: Int = 16777215;
     public var DEATH_FX_COLOR_2: Int = 16723712;
 
-    public function new(weapon: tool.Cooldown.Weapon, atkRoll: tool.atk.AttackData, atkAoe: tool.atk.AttackData) {
+    public function new(weapon: tool.Weapon, atkRoll: tool.atk.AttackData, atkAoe: tool.atk.AttackData) {
         this.weapon = weapon;
         this.weaponMedusaHead = Std.downcast(weapon, tool.weap.MedusaHead);
         this.atkAoe = atkAoe;

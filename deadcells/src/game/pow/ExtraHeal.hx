@@ -6,7 +6,7 @@ import ui.HUD;
 import libs.heaps.slib.AnimManager;
 import ui.hud.Skill;
 import Power;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class ExtraHeal extends Power {

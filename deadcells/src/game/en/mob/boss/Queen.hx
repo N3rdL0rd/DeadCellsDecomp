@@ -6264,14 +6264,14 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!(this.attackReceivedMemory.melee > cast(this.parrySkillInf.props.count, Int) && this._level.game.hero.weaponsManager.hasChargingWeapon() && this._level.game.hero.weaponsManager.findChargingWeapon().item.isGroup(4) && this._level.game.hero.weaponsManager.findChargingWeapon().isPlayingAttackAnim() && this.parrySkill.isReady())) {
             hits = false;
         } else {
-            var findChargingWeapon3: tool.Cooldown.Weapon = this._level.game.hero.weaponsManager.findChargingWeapon();
+            var findChargingWeapon3: tool.Weapon = this._level.game.hero.weaponsManager.findChargingWeapon();
             if (findChargingWeapon3.areas != null) {
                 area = findChargingWeapon3.areas[findChargingWeapon3.get_cycle()];
             } else {
                 area = null;
             }
             if (area != null) {
-                var findChargingWeapon2: tool.Cooldown.Weapon = this._level.game.hero.weaponsManager.findChargingWeapon();
+                var findChargingWeapon2: tool.Weapon = this._level.game.hero.weaponsManager.findChargingWeapon();
                 if (findChargingWeapon2.areas != null) {
                     area2 = findChargingWeapon2.areas[findChargingWeapon2.get_cycle()];
                 } else {

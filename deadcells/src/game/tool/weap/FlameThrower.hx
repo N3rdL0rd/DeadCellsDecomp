@@ -5,10 +5,10 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import light.PointLight;
 import shader.PointLight as Pkg_shader_PointLight;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
-class FlameThrower extends tool.Cooldown.Weapon {
+class FlameThrower extends tool.Weapon {
     public var l: PointLight;
     public var firing: Bool = false;
 

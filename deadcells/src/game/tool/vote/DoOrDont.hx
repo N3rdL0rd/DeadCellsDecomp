@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package tool.vote;
 
-class DoOrDont extends tool.Cooldown.TwitchVote {
+class DoOrDont extends tool.TwitchVote {
     @:s public var words: haxe.ds.StringMap<{ var c: Int; var t: String; }>;
     @:s public var reason: String;
 

@@ -5,7 +5,7 @@ import tool.skill.OldSkill;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import level.Platform;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class Chicken extends en.Pet {

@@ -6,7 +6,7 @@ import level.LevelTypes.SpotFlags;
 import libs.heaps.GamePad;
 import libs.heaps.slib.AnimManager;
 
-class PureNail extends tool.Cooldown.Weapon {
+class PureNail extends tool.Weapon {
     public var currentNailAttackType: tool.weap.PureNailAttackType;
     public var anyRecoilHit: Bool;
     public var hitObjectSounds: Array<hxd.res.Sound>;

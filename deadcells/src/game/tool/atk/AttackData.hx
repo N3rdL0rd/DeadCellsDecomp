@@ -13,7 +13,7 @@ class AttackData {
     public var dmgMultiplier: Float;
     public var finalMissedDmg: Float;
     public var source: Entity;
-    public var sourceWeapon: tool.Cooldown.Weapon;
+    public var sourceWeapon: tool.Weapon;
     public var sourceItem: tool.InventItem;
     public var carrier: Entity;
     public var targetFreezeCast: Float;

@@ -3,7 +3,7 @@ package tool.weap;
 
 import level.Platform;
 
-class QuickSword extends tool.Cooldown.Weapon {
+class QuickSword extends tool.Weapon {
     public var chainHits: Int;
 
     public function new(o: en.Hero, i: tool.InventItem) {

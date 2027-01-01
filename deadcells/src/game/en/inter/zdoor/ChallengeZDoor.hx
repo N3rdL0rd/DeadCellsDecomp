@@ -2,7 +2,7 @@
 package en.inter.zdoor;
 
 import achievements.EAchievement;
-import cine.Cinematic.UseChallengeZDoor;
+import cine.UseChallengeZDoor;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import level.ZDoorType;

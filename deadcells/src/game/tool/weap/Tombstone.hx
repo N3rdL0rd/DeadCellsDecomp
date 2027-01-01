@@ -6,7 +6,7 @@ import level.Platform;
 import libs.RandDeck;
 import libs.heaps.slib.AnimManager;
 
-class Tombstone extends tool.Cooldown.Weapon {
+class Tombstone extends tool.Weapon {
     public var modelNum: Int;
     public var modelNumRandDeck: RandDeck<Int>;
     public var doomSfx: hxd.res.Sound;

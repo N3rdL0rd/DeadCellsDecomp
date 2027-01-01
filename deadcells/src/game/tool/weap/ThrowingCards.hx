@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package tool.weap;
 
-class ThrowingCards extends tool.Cooldown.Weapon {
+class ThrowingCards extends tool.Weapon {
     public var cardAmmoList: Array<en.bu.CardAmmo>;
 
     public function new(o: en.Hero, i: tool.InventItem) {

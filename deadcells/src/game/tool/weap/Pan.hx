@@ -4,7 +4,7 @@ package tool.weap;
 import level.Platform;
 import libs.heaps.slib.AnimManager;
 
-class Pan extends tool.Cooldown.Weapon {
+class Pan extends tool.Weapon {
     public var oneCrit: Bool;
 
     public function new(o: en.Hero, i: tool.InventItem) {

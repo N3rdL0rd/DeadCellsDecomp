@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package en.inter.zdoor;
 
-import cine.Cinematic.UseChallengeZDoor;
+import cine.UseChallengeZDoor;
 import level.LevelMap;
 import level.ZDoorType;
 import libs.heaps.slib.HSprite;

@@ -4,7 +4,7 @@ package pow;
 import level.LevelMap;
 import libs.heaps.HParticle;
 import Power;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class SeismicStomp extends Power {

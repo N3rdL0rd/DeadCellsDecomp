@@ -5,7 +5,7 @@ import level.LevelMap;
 import libs.Cooldown as Pkg_libs_Cooldown;
 import libs.Cooldown.CdInst;
 
-class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
+class ThrowingSpearWeapon extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         var item: tool.InventItem = this.item;

@@ -51,7 +51,7 @@ class Card extends en.Bullet {
         return ammo;
     }
 
-    public override function shootFromWeapon(w: tool.Cooldown.Weapon, useAmmo: Bool = true, xOff: Float = 0.0, yOff: Float = 0.0): Void {
+    public override function shootFromWeapon(w: tool.Weapon, useAmmo: Bool = true, xOff: Float = 0.0, yOff: Float = 0.0): Void {
         super.shootFromWeapon(w, useAmmo, xOff, yOff);
         this.fromWeapon = (cast w : tool.weap.ThrowingCards);
     }

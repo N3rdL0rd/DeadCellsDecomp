@@ -3,7 +3,7 @@ package tool.vote;
 
 import libs.data.GetText;
 
-class OpenChest extends tool.Cooldown.TwitchVote {
+class OpenChest extends tool.TwitchVote {
     @:s public var chest: en.inter.TwitchChest;
 
     public function new(e: en.inter.TwitchChest) {

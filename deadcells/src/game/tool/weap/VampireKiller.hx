@@ -5,7 +5,7 @@ import level.LevelMap;
 import level.Platform;
 import libs.misc.Bresenham;
 
-class VampireKiller extends tool.Cooldown.Weapon {
+class VampireKiller extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         this.owner.heroSignals.attackDealtSignal.add(this.onOwnerAttackDealt, null, null, null);

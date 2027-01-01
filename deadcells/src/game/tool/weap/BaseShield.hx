@@ -5,10 +5,10 @@ import libs.data.GetText;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
-class BaseShield extends tool.Cooldown.Weapon {
+class BaseShield extends tool.Weapon {
     public var holdAnimId: String;
     public var parryAnimId: String;
     public var canBeHeld: Bool;

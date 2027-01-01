@@ -4241,7 +4241,7 @@ import ui.hud.MiniMap;
                 case "nunchuckShrooms":
                     dmgTier = this.map.mobDmgTier;
                     lifeTier = this.map.mobLifeTier;
-                    (new en.mob.NunchuckPitcher(this, cx - 1, cy, dmgTier, lifeTier)).init();
+                    (new en.mob.Pitcher.NunchuckPitcher(this, cx - 1, cy, dmgTier, lifeTier)).init();
                     (new en.mob.ThrowableMushroom.NunchuckThrowableMushroom(this, cx + 1, cy, dmgTier, lifeTier)).init();
                 case "pileOfGold":
                     (new en.inter.PileOfGold(this, cx, cy)).init();

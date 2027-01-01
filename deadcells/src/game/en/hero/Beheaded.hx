@@ -7,7 +7,7 @@ import libs.heaps.GamePad;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class Beheaded extends en.Hero {
@@ -473,7 +473,7 @@ class Beheaded extends en.Hero {
 
     public override function hasWeaponEquipped(id: String): Bool {
         var flag: Bool;
-        var notFlyingSwordWeapon: tool.Cooldown.Weapon = this.weaponsManager.findInMain(tool.weap.NotFlyingSword);
+        var notFlyingSwordWeapon: tool.Weapon = this.weaponsManager.findInMain(tool.weap.NotFlyingSword);
         if (notFlyingSwordWeapon != null) {
             var notFlyingSword: tool.weap.NotFlyingSword = (cast notFlyingSwordWeapon : tool.weap.NotFlyingSword);
             if (notFlyingSword != null && notFlyingSword.swordPet != null) {

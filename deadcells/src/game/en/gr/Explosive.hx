@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package en.gr;
 
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class Explosive extends en.gr.GrenadeSkill {

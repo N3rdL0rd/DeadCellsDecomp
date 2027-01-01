@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package tool.weap;
 
-class AdminWeapon extends tool.Cooldown.Weapon {
+class AdminWeapon extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
     }

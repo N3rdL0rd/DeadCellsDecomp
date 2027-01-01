@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package tool.weap;
 
-class Boomerang extends tool.Cooldown.Weapon {
+class Boomerang extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         var item: tool.InventItem = this.item;

@@ -3,7 +3,7 @@ package tool.vote;
 
 import ui.LogManager;
 
-class Praise extends tool.Cooldown.TwitchVote {
+class Praise extends tool.TwitchVote {
     @:s public var words: haxe.ds.StringMap<String>;
     @:s public var reason: String;
 

@@ -3,7 +3,7 @@ package tool.weap.dual;
 
 import level.Platform;
 
-class HardLightSword extends tool.Cooldown.Weapon {
+class HardLightSword extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         if (this.owner.hasSkin(null, "PrisonerHyperlight") && !this.owner._level.game.user.itemMeta.hasRevealedItem("HyperLightDrifter") && !this.owner._level.game.hero.hasBlueprint("HyperLightDrifter")) {
@@ -27,7 +27,7 @@ class HardLightSword extends tool.Cooldown.Weapon {
     }
 
     public function gainAmmo(): Void {
-        var gunWeapon: tool.Cooldown.Weapon = this.owner.weaponsManager.findInMain(tool.weap.dual.HardLight.HardLightGun);
+        var gunWeapon: tool.Weapon = this.owner.weaponsManager.findInMain(tool.weap.dual.HardLight.HardLightGun);
         if (gunWeapon != null) {
             (cast gunWeapon : tool.weap.dual.HardLight.HardLightGun).gainAmmo();
         }
@@ -127,7 +127,7 @@ class HardLightSword extends tool.Cooldown.Weapon {
     }
 }
 
-class HardLightGun extends tool.Cooldown.Weapon {
+class HardLightGun extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         var item: tool.InventItem = this.item;
@@ -234,7 +234,7 @@ class HardLightGun extends tool.Cooldown.Weapon {
         b.blockSound = hxd.Res.sfx.weapon.weapon_hyperlight_sword_hit;
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
         if (a.isSuccess() && Std.is(e, en.Mob)) {
-            var swordWeapon: tool.Cooldown.Weapon = this.owner.weaponsManager.findInMain(tool.weap.dual.HardLight.HardLightSword);
+            var swordWeapon: tool.Weapon = this.owner.weaponsManager.findInMain(tool.weap.dual.HardLight.HardLightSword);
             if (swordWeapon != null) {
                 (cast swordWeapon : tool.weap.dual.HardLight.HardLightSword).tryAddMark(e);
             }

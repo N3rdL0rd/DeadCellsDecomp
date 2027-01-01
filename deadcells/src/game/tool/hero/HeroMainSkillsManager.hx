@@ -2,18 +2,18 @@
 package tool.hero;
 
 class HeroMainSkillsManager extends tool.HeroManager {
-    @:s public var skills: Array<tool.Cooldown.HeroMainSkill>;
+    @:s public var skills: Array<tool.HeroMainSkill>;
     @:s public var blackBoards: Array<tool.mainSkills.blackboards.MainSkillBlackBoard>;
 
     public function new(h: en.Hero, game: pr.Game) {
         super(h);
-        this.skills = ([] : Array<tool.Cooldown.HeroMainSkill>);
+        this.skills = ([] : Array<tool.HeroMainSkill>);
         this.blackBoards = ([] : Array<tool.mainSkills.blackboards.MainSkillBlackBoard>);
         var skills: Array<Data.Hero_skills> = cast this.hero.get_infos().skills;
         var i: Int = 0;
         while (i < skills.length) {
             var skillData: Data.Hero_skills = skills[i++];
-            var skill: tool.Cooldown.HeroMainSkill = tool.Cooldown.HeroMainSkill.create(h, game, skillData);
+            var skill: tool.HeroMainSkill = tool.HeroMainSkill.create(h, game, skillData);
             this.skills.push(skill);
         }
     }
@@ -37,7 +37,7 @@ class HeroMainSkillsManager extends tool.HeroManager {
     }
 
     public override function preUpdate(): Void {
-        var skill: tool.Cooldown.HeroMainSkill = null;
+        var skill: tool.HeroMainSkill = null;
         for (skill2 in this.skills) {
             skill = skill2;
             skill.preUpdate();
@@ -62,7 +62,7 @@ class HeroMainSkillsManager extends tool.HeroManager {
     }
 
     public override function dispose(): Void {
-        var skills: Array<tool.Cooldown.HeroMainSkill> = cast this.skills;
+        var skills: Array<tool.HeroMainSkill> = cast this.skills;
         skills.splice(0, skills.length);
     }
 
@@ -73,12 +73,12 @@ class HeroMainSkillsManager extends tool.HeroManager {
         }
     }
 
-    public function registerCustomSkill(skill: tool.Cooldown.HeroMainSkill): Void {
+    public function registerCustomSkill(skill: tool.HeroMainSkill): Void {
         this.skills.push(skill);
         skill.init();
     }
 
-    public function unregisterSkill(skill: tool.Cooldown.HeroMainSkill): Void {
+    public function unregisterSkill(skill: tool.HeroMainSkill): Void {
         this.skills.remove(skill);
     }
 
@@ -118,7 +118,7 @@ class HeroMainSkillsManager extends tool.HeroManager {
         }
     }
 
-    public function getMainSkill<T:tool.Cooldown.HeroMainSkill>(type: Class<T>): T {
+    public function getMainSkill<T:tool.HeroMainSkill>(type: Class<T>): T {
         for (skill in this.skills) {
             if (Std.is(skill, type)) {
                 return (cast skill : T);
@@ -127,7 +127,7 @@ class HeroMainSkillsManager extends tool.HeroManager {
         return null;
     }
 
-    public function getEnabledMainSkill<T:tool.Cooldown.HeroMainSkill>(type: Class<T>): T {
+    public function getEnabledMainSkill<T:tool.HeroMainSkill>(type: Class<T>): T {
         for (skill in this.skills) {
             if (Std.is(skill, type) && skill.isEnabled()) {
                 return (cast skill : T);
@@ -145,7 +145,7 @@ class HeroMainSkillsManager extends tool.HeroManager {
         }
     }
 
-    public function tryInterruptBy(heroSkill: tool.Cooldown.HeroMainSkill): Bool {
+    public function tryInterruptBy(heroSkill: tool.HeroMainSkill): Bool {
         for (skill in this.skills) {
             if (skill.isActive()) {
                 return skill.tryInterruptBy(heroSkill);

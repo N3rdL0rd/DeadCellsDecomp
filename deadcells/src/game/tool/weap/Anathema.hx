@@ -4,7 +4,7 @@ package tool.weap;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.HSprite;
 
-class Anathema extends tool.Cooldown.Weapon {
+class Anathema extends tool.Weapon {
     public function new(owner: en.Hero, i: tool.InventItem) {
         super(owner, i);
     }

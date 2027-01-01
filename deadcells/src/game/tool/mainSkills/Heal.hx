@@ -5,7 +5,7 @@ import level.LevelMap;
 import ui.HUD;
 import libs.data.GetText;
 
-class Heal extends tool.Cooldown.HeroMainSkill {
+class Heal extends tool.HeroMainSkill {
     public var blackboard: tool.mainSkills.blackboards.HealBlackBoard;
 
     public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {

@@ -14,7 +14,7 @@ import steam.Api;
 import steam.UID.UID;
 import steam.User as Pkg_steam_User;
 import ui.Process;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class Console extends h2d.Console {

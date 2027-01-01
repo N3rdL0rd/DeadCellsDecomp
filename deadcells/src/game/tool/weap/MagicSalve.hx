@@ -1,10 +1,10 @@
 // This file has been completely decompiled.
 package tool.weap;
 
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
-class MagicSalve extends tool.Cooldown.Weapon {
+class MagicSalve extends tool.Weapon {
     public var recentAng: Float;
 
     public function new(o: en.Hero, i: tool.InventItem) {

@@ -13,7 +13,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import light.Visibility.Wall;
 import ui.LogManager;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class HiddenBlock extends en.Interactive {

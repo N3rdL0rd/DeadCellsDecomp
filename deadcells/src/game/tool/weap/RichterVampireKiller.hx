@@ -3,7 +3,7 @@ package tool.weap;
 
 import libs.heaps.slib.AnimManager;
 
-class RichterVampireKiller extends tool.Cooldown.Weapon {
+class RichterVampireKiller extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
     }

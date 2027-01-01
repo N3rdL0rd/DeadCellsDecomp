@@ -3,7 +3,7 @@ package tool.weap;
 
 import level.Platform;
 
-class SnakeFang extends tool.Cooldown.Weapon {
+class SnakeFang extends tool.Weapon {
     public var tpArea: tool.Area;
     public var tpSfx: hxd.res.Sound;
 

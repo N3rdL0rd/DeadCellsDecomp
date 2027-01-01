@@ -535,7 +535,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function createAttackTarget(): Void {
-        this.attackTarget = new tool.atk.AttackTargetImpl(this);
+        this.attackTarget = new tool.atk.AttackTarget.AttackTargetImpl(this);
     }
 
     public function canUpdate(): Bool {

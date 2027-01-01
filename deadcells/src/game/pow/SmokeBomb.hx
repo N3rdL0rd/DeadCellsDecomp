@@ -6,7 +6,7 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import libs.heaps.slib.AnimManager;
 import Power;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class SmokeBomb extends Power {

@@ -5,7 +5,7 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import level.Platform;
 
-class Starfury extends tool.Cooldown.Weapon {
+class Starfury extends tool.Weapon {
     public var hitEntities: Array<Entity>;
 
     public function new(o: en.Hero, i: tool.InventItem) {
@@ -77,7 +77,7 @@ class Starfury extends tool.Cooldown.Weapon {
         }
     }
 
-    public function onHitFromBackpack(weapon: tool.Cooldown.Weapon, target: Entity): Void {
+    public function onHitFromBackpack(weapon: tool.Weapon, target: Entity): Void {
         this.shootStars(2);
     }
 

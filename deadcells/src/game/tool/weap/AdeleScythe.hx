@@ -6,13 +6,13 @@ import level.LevelTypes.SpotFlags;
 import level.Platform;
 import libs.Delayer;
 import libs.heaps.slib.AnimManager;
-import tool.weap.SprData;
+import tool.weap.AdeleScythe.SprData;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.Tweenie;
-import libs.misc.Tweenie.Tween;
+import libs.heaps.slib.AnimManager.StateAnim;
+import libs.heaps.slib.SpriteLib;
 
-class AdeleScythe extends tool.Cooldown.Weapon {
+class AdeleScythe extends tool.Weapon {
     public var delayer: Delayer;
 
     public function new(o: en.Hero, i: tool.InventItem) {
@@ -942,5 +942,16 @@ class AdeleScythe extends tool.Cooldown.Weapon {
         if (cinf.fxId != null) {
             this.lastFx = this.owner._level.fx.playWeaponAnim(this.owner, cinf, super.get_curSkill().getCastSpeed(), null, null, null);
         }
+    }
+}
+
+class SprData {
+    public var lib: SpriteLib;
+    public var mob: en.Mob;
+    public var pivotY: Float;
+    public var stateAnims: Array<StateAnim>;
+
+    public function new() {
+        this.stateAnims = ([] : Array<StateAnim>);
     }
 }

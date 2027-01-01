@@ -3,7 +3,7 @@ package tool.vote;
 
 import libs.data.GetText;
 
-class BecomeBoss extends tool.Cooldown.TwitchVote {
+class BecomeBoss extends tool.TwitchVote {
     public static var ALL_COMMANDS: Array<String> = ["zombies", "flies", "bombs", "rain"];
 
     public var prevNumVoter: Int = 0;

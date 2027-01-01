@@ -2,7 +2,7 @@
 package tool.weap.sh;
 
 import ui.HUD;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class HoldShield extends tool.weap.BaseShield {

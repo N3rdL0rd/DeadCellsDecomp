@@ -9,7 +9,7 @@ import libs.heaps.slib.HSprite;
 import ui.Text;
 import ui.Tooltip;
 import ui.icon.Icon;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class ShopBooth extends en.Interactive {

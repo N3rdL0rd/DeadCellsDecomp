@@ -3,7 +3,7 @@ package tool.vote;
 
 import libs.data.GetText;
 
-class SecretTip extends tool.Cooldown.TwitchVote {
+class SecretTip extends tool.TwitchVote {
     public static var USER_LOCK_S: Int = 10;
     public static var GC_S: Int = 10;
 
@@ -11,7 +11,7 @@ class SecretTip extends tool.Cooldown.TwitchVote {
         if (pr.Game.ME == null || pr.Game.ME.destroyed) {
             return;
         }
-        var twitchVotes: Array<tool.Cooldown.TwitchVote> = cast pr.Game.ME.twitchVotes;
+        var twitchVotes: Array<tool.TwitchVote> = cast pr.Game.ME.twitchVotes;
         for (v in twitchVotes) {
             if (Std.is(v, tool.vote.SecretTip) && !v.isSuspended()) {
                 v.userVotes = new haxe.ds.StringMap<Bool>();

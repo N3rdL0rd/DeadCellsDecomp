@@ -4,7 +4,7 @@ package tool.weap;
 import level.LevelMap;
 import level.Platform;
 
-class SismicBlade extends tool.Cooldown.Weapon {
+class SismicBlade extends tool.Weapon {
     public var pt: tool.CPoint;
     public var countPerTick: Int;
     public var dir: Int;

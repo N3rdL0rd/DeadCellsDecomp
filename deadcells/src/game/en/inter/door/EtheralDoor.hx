@@ -14,7 +14,7 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class EtheralDoor extends en.inter.Door {

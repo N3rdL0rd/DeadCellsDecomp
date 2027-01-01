@@ -4,7 +4,7 @@ package tool.weap;
 import level.Platform;
 import libs.heaps.slib.AnimManager;
 
-class SkulBone extends tool.Cooldown.Weapon {
+class SkulBone extends tool.Weapon {
     public var secondAttackHit: Bool;
     public var curWhirlwindAttackCounter: Int;
     public var whirlwindDelayBetweenAttacks: Float;

@@ -4,7 +4,7 @@ package en.pet;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import libs.heaps.slib.AnimManager;
-import tool.weap.SprData;
+import tool.weap.AdeleScythe.SprData;
 import libs.heaps.slib.AnimManager.StateAnim;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;

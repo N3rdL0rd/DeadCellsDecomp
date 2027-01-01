@@ -44,7 +44,7 @@ class AlucardShield extends tool.weap.BaseShield {
             }
         }
         if (HUD.ME != null) {
-            var tpSword: tool.Cooldown.Weapon = this.owner.weaponsManager.findItemKindInMain("TPSword");
+            var tpSword: tool.Weapon = this.owner.weaponsManager.findItemKindInMain("TPSword");
             if (this.owner.inventory.getBackpackWeapon() != this.item && tpSword != null) {
                 var tile: h2d.Tile;
                 tile = Assets.ui.getTile("skillSlotAlucard");
@@ -281,7 +281,7 @@ class AlucardShield extends tool.weap.BaseShield {
         if (this.owner.inventory.getBackpackWeapon() == this.item || super.hasCycleLossCD() || super.get_cycle() > 0) {
             return;
         }
-        var tpSword: tool.Cooldown.Weapon = this.owner.weaponsManager.findInMain(tool.weap.TPSword);
+        var tpSword: tool.Weapon = this.owner.weaponsManager.findInMain(tool.weap.TPSword);
         if (tpSword != null && tpSword.cd.has("specialAtk")) {
             super.set_cycle(3);
             super.setCycleLossCD();

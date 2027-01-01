@@ -5,7 +5,7 @@ import level.GameplayMod;
 import libs.data.GetText;
 import libs.misc.Lib;
 
-class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
+class ChooseNextGameplay extends tool.TwitchVote {
     @:s public var mods: haxe.ds.StringMap<GameplayMod>;
 
     public function new() {

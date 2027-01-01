@@ -4,10 +4,10 @@ package tool.weap;
 import en.bu.MiniGrenade;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
-class IceShards extends tool.Cooldown.Weapon {
+class IceShards extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
     }

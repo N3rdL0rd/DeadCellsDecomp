@@ -3,7 +3,7 @@ package tool.weap;
 
 import level.LevelAudio;
 
-class GodAxeWeapon extends tool.Cooldown.Weapon {
+class GodAxeWeapon extends tool.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
     }

@@ -9,7 +9,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import shader.GradientHiLo;
 
-class BehemothHammer extends tool.Cooldown.Weapon {
+class BehemothHammer extends tool.Weapon {
     public var animations: Array<{ var animSpd: Float; var atkAnim: String; var atkFx: String; var loadAnim: String; var loadFx: String; var preloadFrames: Int; var preloadFx: String; var preloadTing: Int; }>;
     public var animIndex: Int;
     public var hammerChargeF: Int;

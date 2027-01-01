@@ -2,7 +2,7 @@
 package en.gr;
 
 import libs.misc.Bresenham;
-import tool.Cooldown.Weapon;
+import tool.Weapon;
 import en.Active;
 
 class OilBomb extends en.gr.GrenadeSkill {

@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package tool.weap;
 
-class Cross extends tool.Cooldown.Weapon {
+class Cross extends tool.Weapon {
     public var throwHeight: Float;
     public var putain: Array<hxd.res.Sound>;
 
