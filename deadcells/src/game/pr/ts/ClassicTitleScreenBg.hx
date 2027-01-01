@@ -22,33 +22,9 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
 
     public function new(wrapper: h2d.Object, titleLib: SpriteLib) {
         super(wrapper, titleLib);
-        var smooth1: Null<Bool> = null;
-        var hSprite: HSprite = new HSprite(titleLib, "titleScreen", 0, null);
-        if (wrapper != null) {
-            wrapper.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (smooth1 != null) {
-            hSprite.smooth = smooth1;
-        }
+        var hSprite: HSprite = titleLib.h_get("titleScreen", wrapper);
         this.bg = hSprite;
-        var smooth2: Null<Bool> = null;
-        var hSprite2: HSprite = new HSprite(titleLib, "titleFrontLand", 0, null);
-        if (wrapper != null) {
-            wrapper.addChild(hSprite2);
-        }
-        var pivot2: SpritePivot = hSprite2.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (smooth2 != null) {
-            hSprite2.smooth = smooth2;
-        }
+        var hSprite2: HSprite = titleLib.h_get("titleFrontLand", wrapper);
         this.front = hSprite2;
         var frontPivot: SpritePivot = this.front.pivot;
         frontPivot.centerFactorX = 0.0;
@@ -151,23 +127,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             if (rpFrame < 0 || !titleLib.groups.exists("titleFrontGrass") || (titleLib.groups.get("titleFrontGrass") : LibGroup).frames.length <= rpFrame) {
                 throw "Unknown group " + "titleFrontGrass";
             }
-            var n4: Null<Int> = (rpRandom == null ? Std.random : rpRandom)((titleLib.groups.get("titleFrontGrass") : LibGroup).frames.length);
-            var rpFiltere: Null<Bool> = null;
-            if (n4 == null) {
-                n4 = 0;
-            }
-            e = new HSprite(titleLib, "titleFrontGrass", n4, null);
-            if (wrapper6 != null) {
-                wrapper6.addChild(e);
-            }
-            var ePivot4: SpritePivot = e.pivot;
-            ePivot4.centerFactorX = 0.0;
-            ePivot4.centerFactorY = 0.0;
-            ePivot4.usingFactor = true;
-            ePivot4.isUndefined = false;
-            if (rpFiltere != null) {
-                e.smooth = rpFiltere;
-            }
+            e = titleLib.h_get("titleFrontGrass", (rpRandom == null ? Std.random : rpRandom)((titleLib.groups.get("titleFrontGrass") : LibGroup).frames.length), wrapper6);
             var ePivot5: SpritePivot = e.pivot;
             ePivot5.centerFactorX = 0.5;
             ePivot5.centerFactorY = 0.5;

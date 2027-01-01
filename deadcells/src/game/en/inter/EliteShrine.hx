@@ -64,57 +64,9 @@ class EliteShrine extends en.Interactive {
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.common, "EliteTombstone", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 1.0;
-        var spr2: h2d.Object = this.spr;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.common, "EliteTombstoneLight", n);
-        if (spr2 != null) {
-            spr2.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = Assets.common.h_get("EliteTombstoneLight", 0, 0.5, 1.0, __dcNs, this.spr);
         this.sprAdd = hSprite;
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        var spr3: h2d.Object = this.spr;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.fx, "fxGlowRed", n2);
-        if (spr3 != null) {
-            spr3.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite2.smooth = __dcNs;
-        }
+        var hSprite2: HSprite = Assets.fx.h_get("fxGlowRed", 0, 0.5, 0.5, __dcNs, this.spr);
         this.glowAdd = hSprite2;
         var glowAdd2: HSprite = this.glowAdd;
         glowAdd2.scaleX = 2.0;

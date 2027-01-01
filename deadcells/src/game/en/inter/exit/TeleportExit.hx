@@ -41,26 +41,7 @@ class TeleportExit extends en.inter.Exit {
         this.lightTip = null;
         var cont: h2d.Object = new h2d.Object(null);
         var bgLib: SpriteLib = Assets.common;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(bgLib, "PortalBackIn", 0, null);
-        if (cont != null) {
-            cont.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = bgLib.h_get("PortalBackIn", 0.5, 0.5, __dcNs, cont);
         this.bg = hSprite;
         var assetsFx4: SpriteLib = Assets.fx;
         if (assetsFx4.pages.length > 1) {
@@ -75,92 +56,16 @@ class TeleportExit extends en.inter.Exit {
         cont.x = wid >> 1;
         cont.y = hei >> 1;
         this.root.addChild(cont);
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        var hSprite3: HSprite = new HSprite(Assets.fx, "portalEnterRing", 0, null);
-        if (cont != null) {
-            cont.addChild(hSprite3);
-        }
-        var pivot3: SpritePivot = hSprite3.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite3.smooth = __dcNs;
-        }
+        var hSprite3: HSprite = Assets.fx.h_get("portalEnterRing", 0.5, 0.5, __dcNs, cont);
         this.ring = hSprite3;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = 0.5;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.fx, "portalEnterAdd", 0, null);
-        if (cont != null) {
-            cont.addChild(hSprite2);
-        }
-        var pivot4: SpritePivot = hSprite2.pivot;
-        pivot4.centerFactorX = cast(centerFactorX3, Float);
-        pivot4.centerFactorY = cast(centerFactorY3, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite2.smooth = __dcNs;
-        }
+        var hSprite2: HSprite = Assets.fx.h_get("portalEnterAdd", 0.5, 0.5, __dcNs, cont);
         this.add = hSprite2;
         this.add.blendMode = h2d.BlendMode.Add;
-        var centerFactorX4: Null<Float> = 0.5;
-        var centerFactorY4: Null<Float> = 0.5;
-        if (centerFactorY4 == null) {
-            centerFactorY4 = 0.0;
-        }
-        if (centerFactorX4 == null) {
-            centerFactorX4 = 0.0;
-        }
-        var hSprite4: HSprite = new HSprite(Assets.fxDisplace, "dispFire", 0, null);
-        if (cont != null) {
-            cont.addChild(hSprite4);
-        }
-        var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = cast(centerFactorX4, Float);
-        pivot5.centerFactorY = cast(centerFactorY4, Float);
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite4.smooth = __dcNs;
-        }
+        var hSprite4: HSprite = Assets.fxDisplace.h_get("dispFire", 0.5, 0.5, __dcNs, cont);
         this.displace1 = hSprite4;
         this.displace1.smooth = true;
         (cast this.displace1.addShader(new RedirectToDisplace()) : RedirectToDisplace);
-        var centerFactorX5: Null<Float> = 0.5;
-        var centerFactorY5: Null<Float> = 0.5;
-        if (centerFactorY5 == null) {
-            centerFactorY5 = 0.0;
-        }
-        if (centerFactorX5 == null) {
-            centerFactorX5 = 0.0;
-        }
-        var hSprite5: HSprite = new HSprite(Assets.fxDisplace, "dispFire", 0, null);
-        if (cont != null) {
-            cont.addChild(hSprite5);
-        }
-        var pivot6: SpritePivot = hSprite5.pivot;
-        pivot6.centerFactorX = cast(centerFactorX5, Float);
-        pivot6.centerFactorY = cast(centerFactorY5, Float);
-        pivot6.usingFactor = true;
-        pivot6.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite5.smooth = __dcNs;
-        }
+        var hSprite5: HSprite = Assets.fxDisplace.h_get("dispFire", 0.5, 0.5, __dcNs, cont);
         this.displace2 = hSprite5;
         this.displace2.smooth = true;
         (cast this.displace2.addShader(new RedirectToDisplace()) : RedirectToDisplace);

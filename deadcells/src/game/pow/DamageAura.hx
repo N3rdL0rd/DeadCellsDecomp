@@ -137,23 +137,7 @@ class DamageAura extends Power {
                 var rtSpriteRandom2: ((Int) -> Int) = (rtSpriteRandom == null ? Std.random : rtSpriteRandom);
                 n = (assetsGameElements.groups.get("auraShard") : LibGroup).frames.length;
                 n = rtSpriteRandom2(n);
-                var n2: Null<Int> = n;
-                var rtSpriteSmooth: Null<Bool> = null;
-                if (n2 == null) {
-                    n2 = 0;
-                }
-                var hSprite: HSprite = new HSprite(assetsGameElements, "auraShard", n2);
-                if (rtSpriteParent != null) {
-                    rtSpriteParent.addChild(hSprite);
-                }
-                var pivot: SpritePivot = hSprite.pivot;
-                pivot.centerFactorX = 0.0;
-                pivot.centerFactorY = 0.0;
-                pivot.usingFactor = true;
-                pivot.isUndefined = false;
-                if (rtSpriteSmooth != null) {
-                    hSprite.smooth = rtSpriteSmooth;
-                }
+                var hSprite: HSprite = assetsGameElements.h_get("auraShard", n, rtSpriteParent);
                 e = hSprite;
                 var ePivot: SpritePivot = e.pivot;
                 ePivot.centerFactorX = 0.5;

@@ -939,32 +939,7 @@ class Castle extends BiomeDisp {
                     }
                     super.addDecoLight(px + tile.width * 0.5, floorY - 24, "CastleAlcoveLight");
                 }
-                var frame2: Null<Int> = frame;
-                var centerFactorX: Null<Float> = 0.0;
-                var centerFactorY: Null<Float> = cast 1;
-                var rtSpriteSmooth: Null<Bool> = null;
-                var rtSpriteParent: h2d.Object = null;
-                if (centerFactorY == null) {
-                    centerFactorY = 0.0;
-                }
-                if (centerFactorX == null) {
-                    centerFactorX = 0.0;
-                }
-                if (frame2 == null) {
-                    frame2 = 0;
-                }
-                var glow: HSprite = new HSprite(this.level.slib, "alcoveGlow" + _postFix, frame2);
-                if (rtSpriteParent != null) {
-                    rtSpriteParent.addChild(glow);
-                }
-                var glowPivot: SpritePivot = glow.pivot;
-                glowPivot.centerFactorX = cast(centerFactorX, Float);
-                glowPivot.centerFactorY = cast(centerFactorY, Float);
-                glowPivot.usingFactor = true;
-                glowPivot.isUndefined = false;
-                if (rtSpriteSmooth != null) {
-                    glow.smooth = rtSpriteSmooth;
-                }
+                var glow: HSprite = this.level.slib.h_get("alcoveGlow" + _postFix, frame, 0.0, 1);
                 glow.x = px;
                 glow.y = floorY;
                 glow.blendMode = h2d.BlendMode.Add;

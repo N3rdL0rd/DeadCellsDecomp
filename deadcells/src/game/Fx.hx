@@ -8634,19 +8634,7 @@ class Fx extends Process {
         if (plays == null) {
             plays = 99999;
         }
-        var smoothVar: Null<Bool> = null;
-        var p: HSprite = new HSprite(Assets.fxWeapon, fxId, 0, null);
-        if (obj != null) {
-            obj.addChild(p);
-        }
-        var pPivot: SpritePivot = p.pivot;
-        pPivot.centerFactorX = 0.0;
-        pPivot.centerFactorY = 0.0;
-        pPivot.usingFactor = true;
-        pPivot.isUndefined = false;
-        if (smoothVar != null) {
-            p.smooth = smoothVar;
-        }
+        var p: HSprite = Assets.fxWeapon.h_get(fxId, obj);
         p.get_anim().play(fxId, plays, null);
         if (cast(flag, Bool)) {
             p.get_anim().killAfterPlay();
@@ -8703,19 +8691,7 @@ class Fx extends Process {
         if (plays == null) {
             plays = 99999;
         }
-        var smoothVar: Null<Bool> = null;
-        var p: HSprite = new HSprite(Assets.fxWeapon, id, 0, null);
-        if (eSpr != null) {
-            eSpr.addChild(p);
-        }
-        var pPivot: SpritePivot = p.pivot;
-        pPivot.centerFactorX = 0.0;
-        pPivot.centerFactorY = 0.0;
-        pPivot.usingFactor = true;
-        pPivot.isUndefined = false;
-        if (smoothVar != null) {
-            p.smooth = smoothVar;
-        }
+        var p: HSprite = Assets.fxWeapon.h_get(id, eSpr);
         p.get_anim().play(id, plays, null);
         if (cast(flag, Bool)) {
             p.get_anim().killAfterPlay();
@@ -8758,19 +8734,7 @@ class Fx extends Process {
             if (play2 == null) {
                 play2 = 99999;
             }
-            var smoothVar: Null<Bool> = null;
-            var hSprite: HSprite = new HSprite(fxTimeKeeper, id, 0);
-            if (eSpr != null) {
-                eSpr.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (smoothVar != null) {
-                hSprite.smooth = smoothVar;
-            }
+            var hSprite: HSprite = fxTimeKeeper.h_get(id, eSpr);
             hSprite.get_anim().play(id, play2, null);
             if (cast(flag, Bool)) {
                 hSprite.get_anim().killAfterPlay();

@@ -80,31 +80,7 @@ class LogManager extends Process {
         if (bmp != null) {
             fb.addChild(bmp);
         }
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth: Null<Bool> = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var box: HSprite = new HSprite(Assets.ui, "boxEvent", n);
-        if (fb != null) {
-            fb.addChild(box);
-        }
-        var boxPivot: SpritePivot = box.pivot;
-        boxPivot.centerFactorX = cast(centerFactorX, Float);
-        boxPivot.centerFactorY = cast(centerFactorY, Float);
-        boxPivot.usingFactor = true;
-        boxPivot.isUndefined = false;
-        if (zzSmooth != null) {
-            box.smooth = zzSmooth;
-        }
+        var box: HSprite = Assets.ui.h_get("boxEvent", 0, 0.5, 0.5, fb);
         fb.getProperties(box).set_isAbsolute(true);
         var tf: Text = new Text(fb, true, null);
         tf.name = "text";
@@ -281,31 +257,7 @@ class LogManager extends Process {
         fb.set_isVertical(true);
         fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 4.0));
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth: Null<Bool> = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.ui, "boxEventBig", n);
-        if (fb != null) {
-            fb.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("boxEventBig", 0, 0.5, 0.5, fb);
         var box: HSprite = hSprite;
         fb.getProperties(box).set_isAbsolute(true);
         var line: h2d.Flow = new h2d.Flow(fb);
@@ -533,31 +485,7 @@ class LogManager extends Process {
     public function twitch(str: String, title: String, c: Null<Int> = 12179450, icon: h2d.Tile): Void {
         var fb: h2d.Flow = new h2d.Flow(this.root);
         fb.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth: Null<Bool> = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var box: HSprite = new HSprite(Assets.ui, "boxEvent", n);
-        if (fb != null) {
-            fb.addChild(box);
-        }
-        var boxPivot: SpritePivot = box.pivot;
-        boxPivot.centerFactorX = cast(centerFactorX, Float);
-        boxPivot.centerFactorY = cast(centerFactorY, Float);
-        boxPivot.usingFactor = true;
-        boxPivot.isUndefined = false;
-        if (zzSmooth != null) {
-            box.smooth = zzSmooth;
-        }
+        var box: HSprite = Assets.ui.h_get("boxEvent", 0, 0.5, 0.5, fb);
         fb.getProperties(box).set_isAbsolute(true);
         var bmp: h2d.Bitmap = (icon != null ? new h2d.Bitmap(icon, fb) : null);
         var fDesc: h2d.Flow = new h2d.Flow(fb);
@@ -728,31 +656,7 @@ class LogManager extends Process {
         var fb: h2d.Flow = new h2d.Flow(this.root);
         fb.set_isVertical(true);
         fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth: Null<Bool> = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var box: HSprite = new HSprite(Assets.ui, "boxEventBig", n);
-        if (fb != null) {
-            fb.addChild(box);
-        }
-        var boxPivot: SpritePivot = box.pivot;
-        boxPivot.centerFactorX = cast(centerFactorX, Float);
-        boxPivot.centerFactorY = cast(centerFactorY, Float);
-        boxPivot.usingFactor = true;
-        boxPivot.isUndefined = false;
-        if (zzSmooth != null) {
-            box.smooth = zzSmooth;
-        }
+        var box: HSprite = Assets.ui.h_get("boxEventBig", 0, 0.5, 0.5, fb);
         fb.getProperties(box).set_isAbsolute(true);
         var line: h2d.Flow = new h2d.Flow(fb);
         line.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
@@ -1192,31 +1096,7 @@ class LogManager extends Process {
         var fb: h2d.Flow = new h2d.Flow(this.root);
         fb.set_isVertical(true);
         fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        var n2: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth: Null<Bool> = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var box: HSprite = new HSprite(Assets.ui, "boxEventBig", n2);
-        if (fb != null) {
-            fb.addChild(box);
-        }
-        var boxPivot: SpritePivot = box.pivot;
-        boxPivot.centerFactorX = cast(centerFactorX, Float);
-        boxPivot.centerFactorY = cast(centerFactorY, Float);
-        boxPivot.usingFactor = true;
-        boxPivot.isUndefined = false;
-        if (zzSmooth != null) {
-            box.smooth = zzSmooth;
-        }
+        var box: HSprite = Assets.ui.h_get("boxEventBig", 0, 0.5, 0.5, fb);
         fb.getProperties(box).set_isAbsolute(true);
         var title: Text = new Text(fb, true, null);
         title.set_textColor(16767232);
@@ -1441,31 +1321,7 @@ class LogManager extends Process {
         fb.set_isVertical(true);
         fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         var rarity: String = (baseRarity == null ? "Always" : baseRarity);
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth: Null<Bool> = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.ui, "boxEventBig", n);
-        if (fb != null) {
-            fb.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("boxEventBig", 0, 0.5, 0.5, fb);
         var box: HSprite = hSprite;
         fb.getProperties(box).set_isAbsolute(true);
         var title: Text = new Text(fb, true, null);

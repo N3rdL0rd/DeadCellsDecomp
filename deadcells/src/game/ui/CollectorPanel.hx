@@ -389,19 +389,7 @@ class CollectorPanel extends Process {
             }
         }
         var title: Text = Assets.makeText(str, null, true, fTitle);
-        var zzSmooth1: Null<Bool> = null;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (flow != null) {
-            flow.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (zzSmooth1 != null) {
-            hSprite.smooth = zzSmooth1;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite", flow);
         var line1: HSprite = hSprite;
         var rpGuiKey = "co_alphaLine";
         var v02: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -418,19 +406,7 @@ class CollectorPanel extends Process {
             str2 = Lang.t.untranslated("");
         }
         var lore: Text = Assets.makeText(str2, Text.COLORS.get("ST"), true, fLore);
-        var zzSmooth2: Null<Bool> = null;
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (flow != null) {
-            flow.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (zzSmooth2 != null) {
-            hSprite2.smooth = zzSmooth2;
-        }
+        var hSprite2: HSprite = Assets.ui.h_get("walterWhite", flow);
         var line2: HSprite = hSprite2;
         var rpGuiKey2 = "co_alphaLine";
         var v03: Null<Float> = (cast Data.gui.byId.get(rpGuiKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;

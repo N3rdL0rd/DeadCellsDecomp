@@ -85,18 +85,7 @@ class CryptDemon extends en.inter.Npc {
         flamePivot.usingFactor = true;
         flamePivot.isUndefined = false;
         this.flame.blendMode = h2d.BlendMode.Add;
-        var rimLight: HSprite = new HSprite(Assets.lib.get("atlas/cryptDemon.atlas"), "cryptDemonRimLight", 0, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(rimLight);
-        }
-        var pivot4: SpritePivot = rimLight.pivot;
-        pivot4.centerFactorX = 0.0;
-        pivot4.centerFactorY = 0.0;
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (__dcNs != null) {
-            rimLight.smooth = __dcNs;
-        }
+        var rimLight: HSprite = Assets.lib.get("atlas/cryptDemon.atlas").h_get("cryptDemonRimLight", __dcNs, __dcNp);
         this.rimLight = rimLight;
         this._level.scroller.addChildAt(this.rimLight, Const.DP_ROOM_MAIN);
         var rimLightPivot: SpritePivot = this.rimLight.pivot;

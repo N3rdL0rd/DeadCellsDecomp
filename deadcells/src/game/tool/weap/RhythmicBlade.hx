@@ -75,20 +75,7 @@ class RhythmicBlade extends tool.Weapon {
                 if (plays == null) {
                     plays = 99999;
                 }
-                var p: HSprite;
-                p = new HSprite(Assets.fxWeapon, group, 0);
-                if (ownerSpr != null) {
-                    ownerSpr.addChild(p);
-                }
-                var pPivot: SpritePivot;
-                pPivot = p.pivot;
-                pPivot.centerFactorX = 0.0;
-                pPivot.centerFactorY = 0.0;
-                pPivot.usingFactor = true;
-                pPivot.isUndefined = false;
-                if (smooth != null) {
-                    p.smooth = smooth;
-                }
+                var p: HSprite = Assets.fxWeapon.h_get(group, smooth, ownerSpr);
                 p.get_anim().play(group, plays, null);
                 if (cast(flag, Bool)) {
                     p.get_anim().killAfterPlay();

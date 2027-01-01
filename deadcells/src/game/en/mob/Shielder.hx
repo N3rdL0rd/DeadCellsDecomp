@@ -43,26 +43,7 @@ class Shielder extends en.Mob {
         super.initGfx();
         super.initSprite(Assets.gameElements, "shielder", 0.5, 0.95, null, true, null, null);
         this.spr.get_anim().registerStateAnim("shielder", 0, null, null);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.95;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "shielderAdd", 0, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("shielderAdd", 0.5, 0.95, __dcNs, __dcNp);
         this.addHS = hSprite;
         this.addHS.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(this.addHS, this.curLayer);

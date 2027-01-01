@@ -588,31 +588,7 @@ class Bridge extends BiomeDisp {
         var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
         p.x = (lmapBounds3.xMax - lmapBounds3.xMin) * 0.5;
         p.y = moonY;
-        var n2: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var rtSmooth: Null<Bool> = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.fx, "fxMoonHalo", n2);
-        if (p != null) {
-            p.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (rtSmooth != null) {
-            hSprite.smooth = rtSmooth;
-        }
+        var hSprite: HSprite = Assets.fx.h_get("fxMoonHalo", 0, 0.5, 0.5, p);
         this.moonGlow = hSprite;
         var moonGlow: HSprite = this.moonGlow;
         moonGlow.scaleX = 1.0;

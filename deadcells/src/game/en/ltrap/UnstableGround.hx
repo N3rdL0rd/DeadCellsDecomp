@@ -57,27 +57,7 @@ class UnstableGround extends en.LevelTrap {
                     }
                 }
             }
-            tname2 = 0.5;
-            centerFactorY = 0.0;
-            spr2 = this.spr;
-            if (centerFactorY == null) {
-                centerFactorY = 0.0;
-            }
-            if (tname2 == null) {
-                tname2 = 0.0;
-            }
-            spr = new HSprite(Assets.gameElements, tname, 0, null);
-            if (spr2 != null) {
-                spr2.addChild(spr);
-            }
-            sprPivot = spr.pivot;
-            sprPivot.centerFactorX = cast(tname2, Float);
-            sprPivot.centerFactorY = cast(centerFactorY, Float);
-            sprPivot.usingFactor = true;
-            sprPivot.isUndefined = false;
-            if (__dcNs != null) {
-                spr.smooth = __dcNs;
-            }
+            spr = Assets.gameElements.h_get(tname, 0.5, 0.0, __dcNs, this.spr);
             spr.x = i * 24;
         }
         this.sprOffsetY = 0.0;

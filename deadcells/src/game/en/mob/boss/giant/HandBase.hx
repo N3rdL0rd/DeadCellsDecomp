@@ -139,50 +139,12 @@ class HandBase extends en.Mob {
             this.sprScaleX = -1.0;
         }
         var lib: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(lib, (this.right ? "rightHandSpellFront" : "leftHandSpellFront"), 0, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = lib.h_get((this.right ? "rightHandSpellFront" : "leftHandSpellFront"), 0.5, 0.5, __dcNs, __dcNp);
         this.overFx = hSprite;
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 15554833, outer: 15026451 }];
         var glowShader: GlowKey = new GlowKey(colorsData);
         var lib2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        var hSprite2: HSprite = new HSprite(lib2, (this.right ? "rightHandGlow" : "leftHandGlow"), 0, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite2.smooth = __dcNs;
-        }
+        var hSprite2: HSprite = lib2.h_get((this.right ? "rightHandGlow" : "leftHandGlow"), 0.5, 0.5, __dcNs, __dcNp);
         this.glowFx = hSprite2;
         (cast this.glowFx.addShader(glowShader) : GlowKey);
         var t: h3d.mat.Texture = hxd.Res.textures.impulseH.toTexture();

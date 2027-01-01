@@ -47,23 +47,7 @@ class BlobbySpit extends en.Bullet {
             if (frameZero < 0 || !assetsGameElements2.groups.exists("bodyPart") || frameZero >= (assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length) {
                 throw "Unknown group " + "bodyPart";
             }
-            var n: Null<Int> = (rtSpriteRandom10 == null ? Std.random : rtSpriteRandom10)((assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length);
-            var rtSpriteSmooth20: Null<Bool> = null;
-            if (n == null) {
-                n = 0;
-            }
-            var sub: HSprite = new HSprite(assetsGameElements2, "bodyPart", n);
-            if (rtSpriteParent20 != null) {
-                rtSpriteParent20.addChild(sub);
-            }
-            var subPivot: SpritePivot = sub.pivot;
-            subPivot.centerFactorX = 0.0;
-            subPivot.centerFactorY = 0.0;
-            subPivot.usingFactor = true;
-            subPivot.isUndefined = false;
-            if (rtSpriteSmooth20 != null) {
-                sub.smooth = rtSpriteSmooth20;
-            }
+            var sub: HSprite = assetsGameElements2.h_get("bodyPart", (rtSpriteRandom10 == null ? Std.random : rtSpriteRandom10)((assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length), rtSpriteParent20);
             this._level.scroller.addChildAt(sub, Const.DP_ROOM_BACK);
             var subPivot2: SpritePivot = sub.pivot;
             subPivot2.centerFactorX = 0.5;
@@ -86,23 +70,7 @@ class BlobbySpit extends en.Bullet {
             if (rtSpriteZero < 0 || !assetsGameElements3.groups.exists("bodyPart") || rtSpriteZero >= (assetsGameElements3.groups.get("bodyPart") : LibGroup).frames.length) {
                 throw "Unknown group " + "bodyPart";
             }
-            var n3: Null<Int> = (rtSpriteRandom58 == null ? Std.random : rtSpriteRandom58)((assetsGameElements3.groups.get("bodyPart") : LibGroup).frames.length);
-            var rtSpriteSmooth68: Null<Bool> = null;
-            if (n3 == null) {
-                n3 = 0;
-            }
-            var sub1: HSprite = new HSprite(assetsGameElements3, "bodyPart", n3);
-            if (rtSpriteParent68 != null) {
-                rtSpriteParent68.addChild(sub1);
-            }
-            var sub1Pivot: SpritePivot = sub1.pivot;
-            sub1Pivot.centerFactorX = 0.0;
-            sub1Pivot.centerFactorY = 0.0;
-            sub1Pivot.usingFactor = true;
-            sub1Pivot.isUndefined = false;
-            if (rtSpriteSmooth68 != null) {
-                sub1.smooth = rtSpriteSmooth68;
-            }
+            var sub1: HSprite = assetsGameElements3.h_get("bodyPart", (rtSpriteRandom58 == null ? Std.random : rtSpriteRandom58)((assetsGameElements3.groups.get("bodyPart") : LibGroup).frames.length), rtSpriteParent68);
             this._level.scroller.addChildAt(sub1, Const.DP_ROOM_BACK);
             var sub1Pivot2: SpritePivot = sub1.pivot;
             sub1Pivot2.centerFactorX = 0.5;

@@ -28,58 +28,12 @@ class CollectorAddDoor extends en.Deco {
         super.initSprite(Assets.common, "smallDoorMetaBack", 0.5, cast 1, Const.DP_ROOM_WALLS, true, 0.85, Assets.common.getNormalMapFromGroup("smallDoorMetaBack"));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.common, "smallDoorMetaGradient", n);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = Assets.common.h_get("smallDoorMetaGradient", 0, 0.5, 1, __dcNs, __dcNp);
         this.hsDarkDoor = hSprite;
         this.hsDarkDoor.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.hsDarkDoor, "MainBackWalls");
         this._level.scroller.addChildAt(this.hsDarkDoor, this.curLayer);
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = cast 1;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(this._level.slib, "smallDoorMetaFront", n2);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite2.smooth = __dcNs;
-        }
+        var hSprite2: HSprite = this._level.slib.h_get("smallDoorMetaFront", 0, 0.5, 1, __dcNs, __dcNp);
         this.hsFront = hSprite2;
         this.hsFront.blendMode = h2d.BlendMode.None;
         (cast this.hsFront.addShader(new DefLighted(0.85)) : DefLighted);

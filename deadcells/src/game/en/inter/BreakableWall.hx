@@ -116,24 +116,7 @@ class BreakableWall extends en.Interactive {
                     if (rtSpriteZero < 0 || !slib.groups.exists("stoneWall") || (slib.groups.get("stoneWall") : LibGroup).frames.length <= rtSpriteZero) {
                         throw "Unknown group " + "stoneWall";
                     }
-                    var n3: Null<Int> = (rtSpriteRandom == null ? Std.random : rtSpriteRandom)((slib.groups.get("stoneWall") : LibGroup).frames.length);
-                    var rtSpriteSmooth75: Null<Bool> = null;
-                    if (n3 == null) {
-                        n3 = 0;
-                    }
-                    tile = new HSprite(slib, "stoneWall", n3);
-                    if (root3 != null) {
-                        root3.addChild(tile);
-                    }
-                    var tilePivot: SpritePivot;
-                    tilePivot = tile.pivot;
-                    tilePivot.centerFactorX = 0.0;
-                    tilePivot.centerFactorY = 0.0;
-                    tilePivot.usingFactor = true;
-                    tilePivot.isUndefined = false;
-                    if (rtSpriteSmooth75 != null) {
-                        tile.smooth = rtSpriteSmooth75;
-                    }
+                    tile = slib.h_get("stoneWall", (rtSpriteRandom == null ? Std.random : rtSpriteRandom)((slib.groups.get("stoneWall") : LibGroup).frames.length), root3);
                 } else {
                     tile = this._level.slib.h_get("dirt", this.root);
                 }

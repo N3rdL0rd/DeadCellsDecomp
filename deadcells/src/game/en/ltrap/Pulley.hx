@@ -357,55 +357,9 @@ class Pulley extends en.LevelTrap {
         this.chainRight.getStartY = () -> this.get_chainRightStartPointY();
         this.chainRight.getEndX = () -> this.get_chainRightEndPointX();
         this.chainRight.getEndY = () -> this.get_chainRightEndPointY();
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "gear", n);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("gear", 0, 0.5, 0.5, __dcNs, __dcNp);
         this.gearLeft = hSprite;
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = 0.5;
-        var centerFactorY2: Null<Float> = 0.5;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.gameElements, "gear", n2);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite2.smooth = __dcNs;
-        }
+        var hSprite2: HSprite = Assets.gameElements.h_get("gear", 0, 0.5, 0.5, __dcNs, __dcNp);
         this.gearRight = hSprite2;
         var room: Room = this._level.map.getRoomAt(this.cx, this.cy);
         var markersOfType: Array<Marker> = this._level.map.getRoomAt(this.cx, this.cy).getMarkersOfType("BgWall");
@@ -420,56 +374,10 @@ class Pulley extends en.LevelTrap {
         }
         if (flag) {
             if (this.directionPlacement < 0) {
-                var n3: Null<Int> = 0;
-                var centerFactorX3: Null<Float> = 0.5;
-                var centerFactorY3: Null<Float> = 0.5;
-                if (centerFactorY3 == null) {
-                    centerFactorY3 = 0.0;
-                }
-                if (centerFactorX3 == null) {
-                    centerFactorX3 = 0.0;
-                }
-                if (n3 == null) {
-                    n3 = 0;
-                }
-                var hSprite3: HSprite = new HSprite(Assets.gameElements, "pulleyInteriorLeft", n3);
-                if (__dcNp != null) {
-                    __dcNp.addChild(hSprite3);
-                }
-                var pivot4: SpritePivot = hSprite3.pivot;
-                pivot4.centerFactorX = cast(centerFactorX3, Float);
-                pivot4.centerFactorY = cast(centerFactorY3, Float);
-                pivot4.usingFactor = true;
-                pivot4.isUndefined = false;
-                if (__dcNs != null) {
-                    hSprite3.smooth = __dcNs;
-                }
+                var hSprite3: HSprite = Assets.gameElements.h_get("pulleyInteriorLeft", 0, 0.5, 0.5, __dcNs, __dcNp);
                 this.wood = hSprite3;
             } else {
-                var n4: Null<Int> = 0;
-                var centerFactorX4: Null<Float> = 0.5;
-                var centerFactorY4: Null<Float> = 0.5;
-                if (centerFactorY4 == null) {
-                    centerFactorY4 = 0.0;
-                }
-                if (centerFactorX4 == null) {
-                    centerFactorX4 = 0.0;
-                }
-                if (n4 == null) {
-                    n4 = 0;
-                }
-                var hSprite4: HSprite = new HSprite(Assets.gameElements, "pulleyInteriorRight", n4);
-                if (__dcNp != null) {
-                    __dcNp.addChild(hSprite4);
-                }
-                var pivot5: SpritePivot = hSprite4.pivot;
-                pivot5.centerFactorX = cast(centerFactorX4, Float);
-                pivot5.centerFactorY = cast(centerFactorY4, Float);
-                pivot5.usingFactor = true;
-                pivot5.isUndefined = false;
-                if (__dcNs != null) {
-                    hSprite4.smooth = __dcNs;
-                }
+                var hSprite4: HSprite = Assets.gameElements.h_get("pulleyInteriorRight", 0, 0.5, 0.5, __dcNs, __dcNp);
                 this.wood = hSprite4;
             }
         }

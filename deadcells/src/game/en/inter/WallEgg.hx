@@ -194,23 +194,7 @@ class WallEgg extends en.Interactive {
                 throw "Unknown group " + str;
             }
             var currentGroup: LibGroup = (str == null ? assetsGameElements2.currentGroup : assetsGameElements2.groups.get(str));
-            var n2: Null<Int> = (picker == null ? Std.random : picker)(currentGroup.frames.length);
-            var rpSmooth8: Null<Bool> = null;
-            if (n2 == null) {
-                n2 = 0;
-            }
-            var hSprite: HSprite = new HSprite(assetsGameElements2, str, n2);
-            if (rpParent8 != null) {
-                rpParent8.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (rpSmooth8 != null) {
-                hSprite.smooth = rpSmooth8;
-            }
+            var hSprite: HSprite = assetsGameElements2.h_get(str, (picker == null ? Std.random : picker)(currentGroup.frames.length), rpParent8);
             this.core2 = hSprite;
             var core2Pivot: SpritePivot = this.core2.pivot;
             core2Pivot.centerFactorX = 0.5;
@@ -292,23 +276,7 @@ class WallEgg extends en.Interactive {
                         throw "Unknown group " + "eggLink";
                     }
                     var picker2: ((Int) -> Int) = (picker == null ? Std.random : picker);
-                    var n4:Null<Int>=picker2((assetsGameElements.groups.get("eggLink"):LibGroup).frames.length);
-                    var rpSmooth7: Null<Bool> = null;
-                    if (n4 == null) {
-                        n4 = 0;
-                    }
-                    e = new HSprite(assetsGameElements, "eggLink", n4);
-                    if (rpParent7 != null) {
-                        rpParent7.addChild(e);
-                    }
-                    var ePivot3: SpritePivot = e.pivot;
-                    ePivot3.centerFactorX = 0.0;
-                    ePivot3.centerFactorY = 0.0;
-                    ePivot3.usingFactor = true;
-                    ePivot3.isUndefined = false;
-                    if (rpSmooth7 != null) {
-                        e.smooth = rpSmooth7;
-                    }
+                    e = assetsGameElements.h_get("eggLink", picker2((assetsGameElements.groups.get("eggLink"):LibGroup).frames.length), rpParent7);
                     this._level.scroller.addChildAt(e,Const.DP_FOREGROUND); e.blendMode=h2d.BlendMode.None; this._level.lDisp.applyLayerConf(e,"MainFrontWalls");
                     var ePivot4: SpritePivot = e.pivot;
                     ePivot4.centerFactorX = 0.05;
@@ -424,23 +392,7 @@ class WallEgg extends en.Interactive {
                 throw "Unknown group " + "wallEggVein";
             }
             var picker3: ((Int) -> Int) = (picker == null ? Std.random : picker);
-            var n5: Null<Int> = picker3((assetsGameElements3.groups.get("wallEggVein") : LibGroup).frames.length);
-            var rpSmooth6: Null<Bool> = null;
-            if (n5 == null) {
-                n5 = 0;
-            }
-            var e = new HSprite(assetsGameElements3, "wallEggVein", n5);
-            if (rpParent6 != null) {
-                rpParent6.addChild(e);
-            }
-            var ePivot11: SpritePivot = e.pivot;
-            ePivot11.centerFactorX = 0.0;
-            ePivot11.centerFactorY = 0.0;
-            ePivot11.usingFactor = true;
-            ePivot11.isUndefined = false;
-            if (rpSmooth6 != null) {
-                e.smooth = rpSmooth6;
-            }
+            var e = assetsGameElements3.h_get("wallEggVein", picker3((assetsGameElements3.groups.get("wallEggVein") : LibGroup).frames.length), rpParent6);
             this.veins.push(e);
             var ePivot12: SpritePivot = e.pivot;
             ePivot12.centerFactorX = 0.5;
@@ -482,23 +434,7 @@ class WallEgg extends en.Interactive {
                 throw "Unknown group " + "wallEggVein";
             }
             var picker4: ((Int) -> Int) = (picker == null ? Std.random : picker);
-            var n6: Null<Int> = picker4((assetsGameElements4.groups.get("wallEggVein") : LibGroup).frames.length);
-            var rpSmooth5: Null<Bool> = null;
-            if (n6 == null) {
-                n6 = 0;
-            }
-            var e1: HSprite = new HSprite(assetsGameElements4, "wallEggVein", n6);
-            if (rpParent5 != null) {
-                rpParent5.addChild(e1);
-            }
-            var e1Pivot: SpritePivot = e1.pivot;
-            e1Pivot.centerFactorX = 0.0;
-            e1Pivot.centerFactorY = 0.0;
-            e1Pivot.usingFactor = true;
-            e1Pivot.isUndefined = false;
-            if (rpSmooth5 != null) {
-                e1.smooth = rpSmooth5;
-            }
+            var e1: HSprite = assetsGameElements4.h_get("wallEggVein", picker4((assetsGameElements4.groups.get("wallEggVein") : LibGroup).frames.length), rpParent5);
             this.veins.push(e1);
             var e1Pivot2: SpritePivot = e1.pivot;
             e1Pivot2.centerFactorX = 0.5;
@@ -540,23 +476,7 @@ class WallEgg extends en.Interactive {
                 throw "Unknown group " + "wallEggVein";
             }
             var picker5: ((Int) -> Int) = (picker == null ? Std.random : picker);
-            var n7: Null<Int> = picker5((assetsGameElements5.groups.get("wallEggVein") : LibGroup).frames.length);
-            var rpSmooth4: Null<Bool> = null;
-            if (n7 == null) {
-                n7 = 0;
-            }
-            var e11: HSprite = new HSprite(assetsGameElements5, "wallEggVein", n7);
-            if (rpParent4 != null) {
-                rpParent4.addChild(e11);
-            }
-            var e11Pivot: SpritePivot = e11.pivot;
-            e11Pivot.centerFactorX = 0.0;
-            e11Pivot.centerFactorY = 0.0;
-            e11Pivot.usingFactor = true;
-            e11Pivot.isUndefined = false;
-            if (rpSmooth4 != null) {
-                e11.smooth = rpSmooth4;
-            }
+            var e11: HSprite = assetsGameElements5.h_get("wallEggVein", picker5((assetsGameElements5.groups.get("wallEggVein") : LibGroup).frames.length), rpParent4);
             this.veins.push(e11);
             var e11Pivot2: SpritePivot = e11.pivot;
             e11Pivot2.centerFactorX = 0.5;
@@ -591,23 +511,7 @@ class WallEgg extends en.Interactive {
                 throw "Unknown group " + "wallEggGib";
             }
             var picker6: ((Int) -> Int) = (picker == null ? Std.random : picker);
-            var n9: Null<Int> = picker6((assetsGameElements6.groups.get("wallEggGib") : LibGroup).frames.length);
-            var rpSmooth3: Null<Bool> = null;
-            if (n9 == null) {
-                n9 = 0;
-            }
-            var e = new HSprite(assetsGameElements6, "wallEggGib", n9);
-            if (rpParent3 != null) {
-                rpParent3.addChild(e);
-            }
-            var ePivot13: SpritePivot = e.pivot;
-            ePivot13.centerFactorX = 0.0;
-            ePivot13.centerFactorY = 0.0;
-            ePivot13.usingFactor = true;
-            ePivot13.isUndefined = false;
-            if (rpSmooth3 != null) {
-                e.smooth = rpSmooth3;
-            }
+            var e = assetsGameElements6.h_get("wallEggGib", picker6((assetsGameElements6.groups.get("wallEggGib") : LibGroup).frames.length), rpParent3);
             e.blendMode = h2d.BlendMode.None;
             this._level.lDisp.applyLayerConf(e, "MainFrontWalls");
             var ePivot14: SpritePivot = e.pivot;
@@ -646,23 +550,7 @@ class WallEgg extends en.Interactive {
                 throw "Unknown group " + "wallEggGib";
             }
             var picker7: ((Int) -> Int) = (picker == null ? Std.random : picker);
-            var n10: Null<Int> = picker7((assetsGameElements7.groups.get("wallEggGib") : LibGroup).frames.length);
-            var rpSmooth2: Null<Bool> = null;
-            if (n10 == null) {
-                n10 = 0;
-            }
-            var e1 = new HSprite(assetsGameElements7, "wallEggGib", n10);
-            if (rpParent2 != null) {
-                rpParent2.addChild(e1);
-            }
-            var e1Pivot3: SpritePivot = e1.pivot;
-            e1Pivot3.centerFactorX = 0.0;
-            e1Pivot3.centerFactorY = 0.0;
-            e1Pivot3.usingFactor = true;
-            e1Pivot3.isUndefined = false;
-            if (rpSmooth2 != null) {
-                e1.smooth = rpSmooth2;
-            }
+            var e1 = assetsGameElements7.h_get("wallEggGib", picker7((assetsGameElements7.groups.get("wallEggGib") : LibGroup).frames.length), rpParent2);
             e1.blendMode = h2d.BlendMode.None;
             this._level.lDisp.applyLayerConf(e1, "MainFrontWalls");
             var e1Pivot4: SpritePivot = e1.pivot;
@@ -701,23 +589,7 @@ class WallEgg extends en.Interactive {
                 throw "Unknown group " + "wallEggGib";
             }
             var picker8: ((Int) -> Int) = (picker == null ? Std.random : picker);
-            var n11: Null<Int> = picker8((assetsGameElements8.groups.get("wallEggGib") : LibGroup).frames.length);
-            var rpSmooth: Null<Bool> = null;
-            if (n11 == null) {
-                n11 = 0;
-            }
-            var e11 = new HSprite(assetsGameElements8, "wallEggGib", n11);
-            if (rpParent != null) {
-                rpParent.addChild(e11);
-            }
-            var e11Pivot3: SpritePivot = e11.pivot;
-            e11Pivot3.centerFactorX = 0.0;
-            e11Pivot3.centerFactorY = 0.0;
-            e11Pivot3.usingFactor = true;
-            e11Pivot3.isUndefined = false;
-            if (rpSmooth != null) {
-                e11.smooth = rpSmooth;
-            }
+            var e11 = assetsGameElements8.h_get("wallEggGib", picker8((assetsGameElements8.groups.get("wallEggGib") : LibGroup).frames.length), rpParent);
             e11.blendMode = h2d.BlendMode.None;
             this._level.lDisp.applyLayerConf(e11, "MainFrontWalls");
             var e11Pivot4: SpritePivot = e11.pivot;

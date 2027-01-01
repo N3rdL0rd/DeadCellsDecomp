@@ -34,19 +34,7 @@ class GiantDeath4 extends GameCinematic {
         var heroTarget: Float = (this.boss.combatZoneCXMin + 4.25) * 24.0;
         var groundY: Float = (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24;
         var lib: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var bossSpr2: h2d.Object = this.boss.spr;
-        var hSprite: HSprite = new HSprite(lib, "explosionHead", 0);
-        if (bossSpr2 != null) {
-            bossSpr2.addChild(hSprite);
-        }
-        var pivot3: SpritePivot = hSprite.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = lib.h_get("explosionHead", __dcNs, this.boss.spr);
         this.bossHeadFx = hSprite;
         this.bossHeadFx.blendMode = h2d.BlendMode.Add;
         var bossHeadFxPivot: SpritePivot = this.bossHeadFx.pivot;
@@ -55,19 +43,7 @@ class GiantDeath4 extends GameCinematic {
         bossHeadFxPivot.usingFactor = true;
         bossHeadFxPivot.isUndefined = false;
         var lib2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var bossJaws: h2d.Object = this.boss.jaws;
-        var hSprite2: HSprite = new HSprite(lib2, "explosionMouth", 0);
-        if (bossJaws != null) {
-            bossJaws.addChild(hSprite2);
-        }
-        var pivot4: SpritePivot = hSprite2.pivot;
-        pivot4.centerFactorX = 0.0;
-        pivot4.centerFactorY = 0.0;
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite2.smooth = __dcNs;
-        }
+        var hSprite2: HSprite = lib2.h_get("explosionMouth", __dcNs, this.boss.jaws);
         this.bossJawsFx = hSprite2;
         this.bossJawsFx.blendMode = h2d.BlendMode.Add;
         var bossJawsFxPivot: SpritePivot = this.bossJawsFx.pivot;
@@ -75,19 +51,7 @@ class GiantDeath4 extends GameCinematic {
         bossJawsFxPivot.centerFactorY = this.boss.jaws.pivot.centerFactorY;
         bossJawsFxPivot.usingFactor = true;
         bossJawsFxPivot.isUndefined = false;
-        var bossSpr3: h2d.Object = this.boss.spr;
-        var hSprite3: HSprite = new HSprite(Assets.fx, "fxGlowWhite", 0);
-        if (bossSpr3 != null) {
-            bossSpr3.addChild(hSprite3);
-        }
-        var pivot5: SpritePivot = hSprite3.pivot;
-        pivot5.centerFactorX = 0.0;
-        pivot5.centerFactorY = 0.0;
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite3.smooth = __dcNs;
-        }
+        var hSprite3: HSprite = Assets.fx.h_get("fxGlowWhite", __dcNs, this.boss.spr);
         this.bossGlobalFx = hSprite3;
         var bossGlobalFxPivot: SpritePivot = this.bossGlobalFx.pivot;
         bossGlobalFxPivot.centerFactorX = 0.5;

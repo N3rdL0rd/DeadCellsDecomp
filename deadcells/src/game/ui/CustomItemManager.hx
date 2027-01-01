@@ -113,19 +113,7 @@ class CustomItemManager extends Process {
             f.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
             switch (i) {
                 case 0:
-                    var zzSmooth2: Null<Bool> = null;
-                    statusIcon = new HSprite(Assets.ui, "locked", 0);
-                    if (f != null) {
-                        f.addChild(statusIcon);
-                    }
-                    statusIconPivot = statusIcon.pivot;
-                    statusIconPivot.centerFactorX = 0.0;
-                    statusIconPivot.centerFactorY = 0.0;
-                    statusIconPivot.usingFactor = true;
-                    statusIconPivot.isUndefined = false;
-                    if (zzSmooth2 != null) {
-                        statusIcon.smooth = zzSmooth2;
-                    }
+                    statusIcon = Assets.ui.h_get("locked", f);
                     pixelScale = this.get_pixelScale();
                     statusIcon.scaleX = pixelScale;
                     statusIcon.scaleY = pixelScale;
@@ -191,19 +179,7 @@ class CustomItemManager extends Process {
             f = new h2d.Flow(this.wrapperItem);
             var bmp: h2d.Drawable;
             if (isLocked) {
-                var zzSmooth: Null<Bool> = null;
-                hSprite = new HSprite(Assets.ui, "locked", 0, null);
-                if (f != null) {
-                    f.addChild(hSprite);
-                }
-                pivot = hSprite.pivot;
-                pivot.centerFactorX = 0.0;
-                pivot.centerFactorY = 0.0;
-                pivot.usingFactor = true;
-                pivot.isUndefined = false;
-                if (zzSmooth != null) {
-                    hSprite.smooth = zzSmooth;
-                }
+                hSprite = Assets.ui.h_get("locked", f);
                 bmp = hSprite;
             } else {
                 bmp = Icon.createItemIcon(id, f);

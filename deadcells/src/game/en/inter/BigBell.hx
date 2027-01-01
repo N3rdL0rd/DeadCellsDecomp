@@ -116,30 +116,7 @@ class BigBell extends en.Interactive {
         var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(this._level.slib, "trackBall", n);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = this._level.slib.h_get("trackBall", 0, 0.5, 0.5, __dcNs, __dcNp);
         this.ball = hSprite;
         this._level.scroller.addChildAt(this.ball, Const.DP_ROOM_BACK);
         this.ball.blendMode = h2d.BlendMode.None;

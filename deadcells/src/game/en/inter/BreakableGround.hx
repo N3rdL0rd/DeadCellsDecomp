@@ -93,52 +93,12 @@ class BreakableGround extends en.Interactive {
                 this._level.lDisp.applyLayerConf(b, "MainFrontWalls");
                 this.blocks[y * this.cwid + x] = b;
                 if (upper) {
-                    var centerFactorX2: Null<Float> = 0.0;
-                    var centerFactorY2: Null<Float> = 1.0;
-                    var smoothE: Null<Bool> = null;
-                    if (centerFactorY2 == null) {
-                        centerFactorY2 = 0.0;
-                    }
-                    if (centerFactorX2 == null) {
-                        centerFactorX2 = 0.0;
-                    }
-                    var e: HSprite = new HSprite(this._level.slib, "ground", 0, null);
-                    if (b != null) {
-                        b.addChild(e);
-                    }
-                    var ePivot: SpritePivot = e.pivot;
-                    ePivot.centerFactorX = cast(centerFactorX2, Float);
-                    ePivot.centerFactorY = cast(centerFactorY2, Float);
-                    ePivot.usingFactor = true;
-                    ePivot.isUndefined = false;
-                    if (smoothE != null) {
-                        e.smooth = smoothE;
-                    }
+                    var e: HSprite = this._level.slib.h_get("ground", 0.0, 1.0, b);
                     e.blendMode = h2d.BlendMode.None;
                     this._level.lDisp.applyLayerConf(e, "MainFrontWalls");
                 }
                 if (lower) {
-                    var centerFactorX3: Null<Float> = 0.0;
-                    var centerFactorY3: Null<Float> = -1.0;
-                    var smoothE1: Null<Bool> = null;
-                    if (centerFactorY3 == null) {
-                        centerFactorY3 = 0.0;
-                    }
-                    if (centerFactorX3 == null) {
-                        centerFactorX3 = 0.0;
-                    }
-                    var e: HSprite = new HSprite(this._level.slib, "ceiling", 0, null);
-                    if (b != null) {
-                        b.addChild(e);
-                    }
-                    var e1Pivot: SpritePivot = e.pivot;
-                    e1Pivot.centerFactorX = cast(centerFactorX3, Float);
-                    e1Pivot.centerFactorY = cast(centerFactorY3, Float);
-                    e1Pivot.usingFactor = true;
-                    e1Pivot.isUndefined = false;
-                    if (smoothE1 != null) {
-                        e.smooth = smoothE1;
-                    }
+                    var e: HSprite = this._level.slib.h_get("ceiling", 0.0, -1.0, b);
                     e.blendMode = h2d.BlendMode.None;
                     this._level.lDisp.applyLayerConf(e, "MainFrontWalls");
                 }

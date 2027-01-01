@@ -28,26 +28,7 @@ class TimeKeeperShuriken extends en.Bullet {
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "shuriken", 0.5, 0.5, null, null, null, null);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.fx, "fxGlowYellow", 0, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = Assets.fx.h_get("fxGlowYellow", 0.5, 0.5, __dcNs, __dcNp);
         this.glow = hSprite;
         this.glow.blendMode = h2d.BlendMode.Add;
         this.glow.alpha = 0.1;

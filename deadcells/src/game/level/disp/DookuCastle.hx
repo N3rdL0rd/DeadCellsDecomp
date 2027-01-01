@@ -1419,23 +1419,7 @@ class DookuCastle extends BiomeDisp {
             throw "Unknown group " + name;
         }
         var currentGroup: LibGroup = (name == null ? levelSlib.currentGroup : levelSlib.groups.get(name));
-        var n: Null<Int> = (rtChooser == null ? Std.random : rtChooser)(currentGroup.frames.length);
-        var rtSmooth:Null<Bool> = null;
-        if (n == null) {
-            n = 0;
-        }
-        var sprite: HSprite = new HSprite(levelSlib, name, n);
-        if (rtParent != null) {
-            rtParent.addChild(sprite);
-        }
-        var spritePivot: SpritePivot = sprite.pivot;
-        spritePivot.centerFactorX = 0.0;
-        spritePivot.centerFactorY = 0.0;
-        spritePivot.usingFactor = true;
-        spritePivot.isUndefined = false;
-        if (rtSmooth != null) {
-            sprite.smooth = rtSmooth;
-        }
+        var sprite: HSprite = levelSlib.h_get(name, (rtChooser == null ? Std.random : rtChooser)(currentGroup.frames.length), rtParent);
         sprite.x = posX;
         sprite.y = posY;
         var element: { var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; } = { sprite: sprite, posX: posX, posY: posY, speedX: speedX, speedY: speedY };

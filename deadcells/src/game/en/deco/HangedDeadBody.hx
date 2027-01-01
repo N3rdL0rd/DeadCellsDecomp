@@ -30,23 +30,7 @@ class HangedDeadBody extends en.deco.Pendulum {
             throw "Unknown group " + "cadavre";
         }
         var rtChooser2: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
-        var n: Null<Int> = rtChooser2((slib.groups.get("cadavre") : LibGroup).frames.length);
-        var rtSmooth:Null<Bool> = null;
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(slib, "cadavre", n);
-        if (rtParent != null) {
-            rtParent.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (rtSmooth != null) {
-            hSprite.smooth = rtSmooth;
-        }
+        var hSprite: HSprite = slib.h_get("cadavre", rtChooser2((slib.groups.get("cadavre") : LibGroup).frames.length), rtParent);
         this.dc = hSprite;
         var dcPivot: SpritePivot = this.dc.pivot;
         dcPivot.centerFactorX = 0.5;

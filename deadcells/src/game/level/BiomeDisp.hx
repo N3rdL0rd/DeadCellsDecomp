@@ -4219,23 +4219,7 @@ class BiomeDisp extends LevelDisp {
                                         throw "Unknown group " + "foundryJunk";
                                     }
                                     var randomFn2 = randomFn == null ? Std.random : randomFn;
-                                    var n:Null<Int> = randomFn2(assetsCommon.groups.get("foundryJunk").frames.length);
-                                    var defaultSmoothing:Null<Bool> = null;
-                                    if (n == null) {
-                                        n = 0;
-                                    }
-                                    var junk: HSprite = new HSprite(assetsCommon, "foundryJunk", n);
-                                    if (spriteParent != null) {
-                                        spriteParent.addChild(junk);
-                                    }
-                                    var junkPivot: SpritePivot = junk.pivot;
-                                    junkPivot.centerFactorX = 0.0;
-                                    junkPivot.centerFactorY = 0.0;
-                                    junkPivot.usingFactor = true;
-                                    junkPivot.isUndefined = false;
-                                    if (defaultSmoothing != null) {
-                                        junk.smooth = defaultSmoothing;
-                                    }
+                                    var junk: HSprite = assetsCommon.h_get("foundryJunk", randomFn2(assetsCommon.groups.get("foundryJunk").frames.length), spriteParent);
                                     var junkPivot2: SpritePivot = junk.pivot;
                                     junkPivot2.centerFactorX = 0.5;
                                     junkPivot2.centerFactorY = 1.0;
@@ -4276,23 +4260,7 @@ class BiomeDisp extends LevelDisp {
                                             currentGroup = groups3.get(str);
                                         }
                                         var randomFn3 = randomFn == null ? Std.random : randomFn;
-                                        var n2:Null<Int> = randomFn3(currentGroup.frames.length);
-                                        var defaultSmoothing:Null<Bool> = null;
-                                        if (n2 == null) {
-                                            n2 = 0;
-                                        }
-                                        var junk1: HSprite = new HSprite(assetsCommon2, str, n2);
-                                        if (spriteParent != null) {
-                                            spriteParent.addChild(junk1);
-                                        }
-                                        var junk1Pivot: SpritePivot = junk1.pivot;
-                                        junk1Pivot.centerFactorX = 0.0;
-                                        junk1Pivot.centerFactorY = 0.0;
-                                        junk1Pivot.usingFactor = true;
-                                        junk1Pivot.isUndefined = false;
-                                        if (defaultSmoothing != null) {
-                                            junk1.smooth = defaultSmoothing;
-                                        }
+                                        var junk1: HSprite = assetsCommon2.h_get(str, randomFn3(currentGroup.frames.length), spriteParent);
                                         var junk1Pivot2: SpritePivot = junk1.pivot;
                                         junk1Pivot2.centerFactorX = 0.5;
                                         junk1Pivot2.centerFactorY = 1.0;
@@ -4689,28 +4657,7 @@ class BiomeDisp extends LevelDisp {
                                         }), null, null);
                                     }
                                 }
-                                var centerFactorX4: Null<Float> = 0.5;
-                                var centerFactorY4: Null<Float> = cast 1;
-                                var defaultSmoothing:Null<Bool> = null;
-                                var spriteParent:Null<h2d.Object> = null;
-                                if (centerFactorY4 == null) {
-                                    centerFactorY4 = 0.0;
-                                }
-                                if (centerFactorX4 == null) {
-                                    centerFactorX4 = 0.0;
-                                }
-                                var sprLight2: HSprite = new HSprite(Assets.common, "foundryLight1", 0);
-                                if (spriteParent != null) {
-                                    spriteParent.addChild(sprLight2);
-                                }
-                                var pivot2: SpritePivot = sprLight2.pivot;
-                                pivot2.centerFactorX = cast(centerFactorX4, Float);
-                                pivot2.centerFactorY = cast(centerFactorY4, Float);
-                                pivot2.usingFactor = true;
-                                pivot2.isUndefined = false;
-                                if (defaultSmoothing != null) {
-                                    sprLight2.smooth = defaultSmoothing;
-                                }
+                                var sprLight2: HSprite = Assets.common.h_get("foundryLight1", 0.5, 1);
                                 var sprLight: HSprite = sprLight2;
                                 sprLight.alpha = 0.5;
                                 sprLight.x = px;

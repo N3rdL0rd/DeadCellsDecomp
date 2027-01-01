@@ -45,26 +45,7 @@ class Mirror extends en.Interactive {
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var dpRoomBack: Int = Const.DP_ROOM_BACK;
         super.initSprite(assetsGameElements, "miroir", 0.5, cast 1, dpRoomBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "miroir_off", 0, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("miroir_off", 0.5, 1, __dcNs, __dcNp);
         this.mirrorOff = hSprite;
         this._level.scroller.addChildAt(this.mirrorOff, this.curLayer - 1);
         this.root = new h2d.Object(null);

@@ -120,59 +120,13 @@ class CursedChest extends en.Interactive {
         var langT12: GetText = Lang.t;
         nativeArray2[2] = langT12._("DLCP_CURSEDCHEST_REACT_CAT_3");
         this.catReacts = cast hl.types.ArrayObj.alloc(nativeArray2);
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.common, "chestRockBack", n);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(centerFactorX, Float);
-        pivot2.centerFactorY = cast(centerFactorY, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = Assets.common.h_get("chestRockBack", 0, 0.5, 1, __dcNs, __dcNp);
         this.rockBack = hSprite;
         this._level.scroller.addChildAt(this.rockBack, Const.DP_ROOM_BACK);
         this.rockBack.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.rockBack, "MainBackWalls");
         (cast this.rockBack.addShader(new NormalMap(this.rockBack.lib.getNormalMapFromSprite(this.rockBack))) : NormalMap);
-        var n2: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = cast 0;
-        var centerFactorY2: Null<Float> = cast 1;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.common, "chestChainLeft", n2);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = cast(centerFactorY2, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite2.smooth = __dcNs;
-        }
+        var hSprite2: HSprite = Assets.common.h_get("chestChainLeft", 0, 0, 1, __dcNs, __dcNp);
         this.chainLeft = hSprite2;
         this._level.scroller.addChildAt(this.chainLeft, Const.DP_ROOM_BACK);
         var chainLeft: HSprite = this.chainLeft;
@@ -180,164 +134,26 @@ class CursedChest extends en.Interactive {
         chainLeft.y = (this.cy + this.yr) * 24.0;
         super.initSprite(Assets.common, "chestBot", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         this.spr.blendMode = h2d.BlendMode.None;
-        var n3: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = 0.5;
-        var centerFactorY3: Null<Float> = cast 1;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var hSprite3: HSprite = new HSprite(Assets.common, "chestTop", n3);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(centerFactorX3, Float);
-        pivot4.centerFactorY = cast(centerFactorY3, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite3.smooth = __dcNs;
-        }
+        var hSprite3: HSprite = Assets.common.h_get("chestTop", 0, 0.5, 1, __dcNs, __dcNp);
         this.top = hSprite3;
         this._level.scroller.addChildAt(this.top, Const.DP_ROOM_BACK);
-        var n4: Null<Int> = 0;
-        var centerFactorX4: Null<Float> = cast 1;
-        var centerFactorY4: Null<Float> = cast 1;
-        if (centerFactorY4 == null) {
-            centerFactorY4 = 0.0;
-        }
-        if (centerFactorX4 == null) {
-            centerFactorX4 = 0.0;
-        }
-        if (n4 == null) {
-            n4 = 0;
-        }
-        var hSprite4: HSprite = new HSprite(Assets.common, "chestChainRight", n4);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite4);
-        }
-        var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = cast(centerFactorX4, Float);
-        pivot5.centerFactorY = cast(centerFactorY4, Float);
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite4.smooth = __dcNs;
-        }
+        var hSprite4: HSprite = Assets.common.h_get("chestChainRight", 0, 1, 1, __dcNs, __dcNp);
         this.chainRight = hSprite4;
         this._level.scroller.addChildAt(this.chainRight, Const.DP_ROOM_BACK);
         var chainRight: HSprite = this.chainRight;
         chainRight.x = (this.cx + this.xr) * 24.0 + 80.0;
         chainRight.y = (this.cy + this.yr) * 24.0;
-        var n5: Null<Int> = 0;
-        var centerFactorX5: Null<Float> = 0.5;
-        var centerFactorY5: Null<Float> = cast 0;
-        if (centerFactorY5 == null) {
-            centerFactorY5 = 0.0;
-        }
-        if (centerFactorX5 == null) {
-            centerFactorX5 = 0.0;
-        }
-        if (n5 == null) {
-            n5 = 0;
-        }
-        var hSprite5: HSprite = new HSprite(Assets.common, "chestHeadBot", n5);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite5);
-        }
-        var pivot6: SpritePivot = hSprite5.pivot;
-        pivot6.centerFactorX = cast(centerFactorX5, Float);
-        pivot6.centerFactorY = cast(centerFactorY5, Float);
-        pivot6.usingFactor = true;
-        pivot6.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite5.smooth = __dcNs;
-        }
+        var hSprite5: HSprite = Assets.common.h_get("chestHeadBot", 0, 0.5, 0, __dcNs, __dcNp);
         this.headBot = hSprite5;
         this._level.scroller.addChildAt(this.headBot, Const.DP_ROOM_BACK);
-        var n6: Null<Int> = 0;
-        var centerFactorX6: Null<Float> = 0.5;
-        var centerFactorY6: Null<Float> = cast 1;
-        if (centerFactorY6 == null) {
-            centerFactorY6 = 0.0;
-        }
-        if (centerFactorX6 == null) {
-            centerFactorX6 = 0.0;
-        }
-        if (n6 == null) {
-            n6 = 0;
-        }
-        var hSprite6: HSprite = new HSprite(Assets.common, "chestHeadTop", n6);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite6);
-        }
-        var pivot7: SpritePivot = hSprite6.pivot;
-        pivot7.centerFactorX = cast(centerFactorX6, Float);
-        pivot7.centerFactorY = cast(centerFactorY6, Float);
-        pivot7.usingFactor = true;
-        pivot7.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite6.smooth = __dcNs;
-        }
+        var hSprite6: HSprite = Assets.common.h_get("chestHeadTop", 0, 0.5, 1, __dcNs, __dcNp);
         this.headTop = hSprite6;
         this._level.scroller.addChildAt(this.headTop, Const.DP_ROOM_BACK);
-        var n7: Null<Int> = 0;
-        var centerFactorX7: Null<Float> = 0.5;
-        var centerFactorY7: Null<Float> = 0.5;
-        if (centerFactorY7 == null) {
-            centerFactorY7 = 0.0;
-        }
-        if (centerFactorX7 == null) {
-            centerFactorX7 = 0.0;
-        }
-        if (n7 == null) {
-            n7 = 0;
-        }
-        var hSprite7: HSprite = new HSprite(Assets.common, "chestHeadSurprised", n7);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite7);
-        }
-        var pivot8: SpritePivot = hSprite7.pivot;
-        pivot8.centerFactorX = cast(centerFactorX7, Float);
-        pivot8.centerFactorY = cast(centerFactorY7, Float);
-        pivot8.usingFactor = true;
-        pivot8.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite7.smooth = __dcNs;
-        }
+        var hSprite7: HSprite = Assets.common.h_get("chestHeadSurprised", 0, 0.5, 0.5, __dcNs, __dcNp);
         this.headSurprise = hSprite7;
         this._level.scroller.addChildAt(this.headSurprise, Const.DP_ROOM_BACK);
         this.headSurprise.set_visible(false);
-        var n8: Null<Int> = 0;
-        var centerFactorX8: Null<Float> = 0.5;
-        var centerFactorY8: Null<Float> = 0.5;
-        if (centerFactorY8 == null) {
-            centerFactorY8 = 0.0;
-        }
-        if (centerFactorX8 == null) {
-            centerFactorX8 = 0.0;
-        }
-        if (n8 == null) {
-            n8 = 0;
-        }
-        var hSprite8: HSprite = new HSprite(Assets.common, "chestHeadEye", n8);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite8);
-        }
-        var pivot9: SpritePivot = hSprite8.pivot;
-        pivot9.centerFactorX = cast(centerFactorX8, Float);
-        pivot9.centerFactorY = cast(centerFactorY8, Float);
-        pivot9.usingFactor = true;
-        pivot9.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite8.smooth = __dcNs;
-        }
+        var hSprite8: HSprite = Assets.common.h_get("chestHeadEye", 0, 0.5, 0.5, __dcNs, __dcNp);
         this.eye0 = hSprite8;
         this.eye0.set_colorAdd(new h3d.Vector(153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 255.0 * 0.00392156862745098));
         var eye02: HSprite = this.eye0;
@@ -346,30 +162,7 @@ class CursedChest extends en.Interactive {
         eye02.x = headX;
         eye02.y = headY;
         this._level.scroller.addChildAt(this.eye0, Const.DP_ROOM_BACK);
-        var n9: Null<Int> = 0;
-        var centerFactorX9: Null<Float> = 0.5;
-        var centerFactorY9: Null<Float> = 0.5;
-        if (centerFactorY9 == null) {
-            centerFactorY9 = 0.0;
-        }
-        if (centerFactorX9 == null) {
-            centerFactorX9 = 0.0;
-        }
-        if (n9 == null) {
-            n9 = 0;
-        }
-        var hSprite9: HSprite = new HSprite(Assets.common, "chestHeadEye", n9);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite9);
-        }
-        var pivot10: SpritePivot = hSprite9.pivot;
-        pivot10.centerFactorX = cast(centerFactorX9, Float);
-        pivot10.centerFactorY = cast(centerFactorY9, Float);
-        pivot10.usingFactor = true;
-        pivot10.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite9.smooth = __dcNs;
-        }
+        var hSprite9: HSprite = Assets.common.h_get("chestHeadEye", 0, 0.5, 0.5, __dcNs, __dcNp);
         this.eye1 = hSprite9;
         this.eye1.set_colorAdd(new h3d.Vector(153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 255.0 * 0.00392156862745098));
         var eye12: HSprite = this.eye1;
@@ -378,30 +171,7 @@ class CursedChest extends en.Interactive {
         eye12.x = headX2;
         eye12.y = headY2;
         this._level.scroller.addChildAt(this.eye1, Const.DP_ROOM_BACK);
-        var n10: Null<Int> = 0;
-        var centerFactorX10: Null<Float> = 0.5;
-        var centerFactorY10: Null<Float> = cast 1;
-        if (centerFactorY10 == null) {
-            centerFactorY10 = 0.0;
-        }
-        if (centerFactorX10 == null) {
-            centerFactorX10 = 0.0;
-        }
-        if (n10 == null) {
-            n10 = 0;
-        }
-        var hSprite10: HSprite = new HSprite(Assets.common, "chestRockFront", n10);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite10);
-        }
-        var pivot11: SpritePivot = hSprite10.pivot;
-        pivot11.centerFactorX = cast(centerFactorX10, Float);
-        pivot11.centerFactorY = cast(centerFactorY10, Float);
-        pivot11.usingFactor = true;
-        pivot11.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite10.smooth = __dcNs;
-        }
+        var hSprite10: HSprite = Assets.common.h_get("chestRockFront", 0, 0.5, 1, __dcNs, __dcNp);
         this.rockFront = hSprite10;
         this._level.scroller.addChildAt(this.rockFront, Const.DP_ROOM_BACK);
         this.rockFront.blendMode = h2d.BlendMode.None;

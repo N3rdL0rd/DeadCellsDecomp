@@ -86,23 +86,7 @@ class DeathArenaWall extends en.inter.ForceField {
             if (spriteFrame < 0 || !assetsGameElements.groups.exists("WallCorps") || (assetsGameElements.groups.get("WallCorps") : LibGroup).frames.length <= spriteFrame) {
                 throw "Unknown group " + "WallCorps";
             }
-            var n2: Null<Int> = (rndFunc == null ? Std.random : rndFunc)((assetsGameElements.groups.get("WallCorps") : LibGroup).frames.length);
-            var rtSpriteSmooth25: Null<Bool> = null;
-            if (n2 == null) {
-                n2 = 0;
-            }
-            var spr: HSprite = new HSprite(assetsGameElements, "WallCorps", n2, null);
-            if (rtSpriteParent25 != null) {
-                rtSpriteParent25.addChild(spr);
-            }
-            var sprPivot: SpritePivot = spr.pivot;
-            sprPivot.centerFactorX = 0.0;
-            sprPivot.centerFactorY = 0.0;
-            sprPivot.usingFactor = true;
-            sprPivot.isUndefined = false;
-            if (rtSpriteSmooth25 != null) {
-                spr.smooth = rtSpriteSmooth25;
-            }
+            var spr: HSprite = assetsGameElements.h_get("WallCorps", (rndFunc == null ? Std.random : rndFunc)((assetsGameElements.groups.get("WallCorps") : LibGroup).frames.length), rtSpriteParent25);
             lastFrame = spr.frame;
             var sprPivot2: SpritePivot = spr.pivot;
             sprPivot2.centerFactorX = 0.5;

@@ -80,23 +80,7 @@ class HookChain extends Process {
                 throw "Unknown group " + k;
             }
             var currentGroup: LibGroup = (k == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(k));
-            var n: Null<Int> = (rnd == null ? Std.random : rnd)(currentGroup.frames.length);
-            var smooth: Null<Bool> = null;
-            if (n == null) {
-                n = 0;
-            }
-            var e1: HSprite = new HSprite(assetsGameElements, k, n);
-            if (wrapper2 != null) {
-                wrapper2.addChild(e1);
-            }
-            var e1Pivot: SpritePivot = e1.pivot;
-            e1Pivot.centerFactorX = 0.0;
-            e1Pivot.centerFactorY = 0.0;
-            e1Pivot.usingFactor = true;
-            e1Pivot.isUndefined = false;
-            if (smooth != null) {
-                e1.smooth = smooth;
-            }
+            var e1: HSprite = assetsGameElements.h_get(k, (rnd == null ? Std.random : rnd)(currentGroup.frames.length), wrapper2);
             var e1Pivot2: SpritePivot = e1.pivot;
             e1Pivot2.centerFactorX = 1.0;
             e1Pivot2.centerFactorY = 0.5;

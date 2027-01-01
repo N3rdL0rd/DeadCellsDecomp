@@ -153,30 +153,7 @@ class LightningWall extends en.LevelTrap {
         super.initSprite(assetsGameElements, group, xr, 0.5, Const.DP_FOREGROUND, null, null, null);
         var spr: HSprite = this.spr;
         spr.rotation = ang;
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = (invert ? 1.0 : 0.0);
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, (invert ? "trapWall_Left" : "trapWall_Right"), n);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get((invert ? "trapWall_Left" : "trapWall_Right"), 0, (invert ? 1.0 : 0.0), 0.5, __dcNs, __dcNp);
         this.endBall = hSprite;
         var endBall: HSprite = this.endBall;
         endBall.rotation = ang;

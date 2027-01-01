@@ -124,26 +124,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             }
             var rtSpriteRandom2: ((Int) -> Int);
             rtSpriteRandom2 = (rtSpriteRandom == null ? Std.random : rtSpriteRandom);
-            var n4: Null<Int>;
-            n4 = rtSpriteRandom2((assetsGameElements.groups.get("chainBank") : LibGroup).frames.length);
-            var rtSpriteSmooth: Null<Bool> = null;
-            if (n4 == null) {
-                n4 = 0;
-            }
-            var e: HSprite;
-            e = new HSprite(assetsGameElements, "chainBank", n4);
-            if (rtSpriteParent != null) {
-                rtSpriteParent.addChild(e);
-            }
-            var ePivot: SpritePivot;
-            ePivot = e.pivot;
-            ePivot.centerFactorX = 0.0;
-            ePivot.centerFactorY = 0.0;
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            if (rtSpriteSmooth != null) {
-                e.smooth = rtSpriteSmooth;
-            }
+            var e: HSprite = assetsGameElements.h_get("chainBank", rtSpriteRandom2((assetsGameElements.groups.get("chainBank") : LibGroup).frames.length), rtSpriteParent);
             var px: Float = (this.cx + (this.rot == 0 || this.rot == 2 ? 1 : 0)) * 24 + Assets.gameElements.getTile("chainBank").width * i * dirX;
             var py: Float = this.cy * 24 + Assets.gameElements.getTile("chainBank").width * i * dirY;
             e.x = px;

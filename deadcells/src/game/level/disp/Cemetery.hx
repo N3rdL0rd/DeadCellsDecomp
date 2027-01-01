@@ -445,19 +445,7 @@ class Cemetery extends BiomeDisp {
                 p.x = x;
                 p.y = rpYP;
                 if (fxLevelFire != null) {
-                    var __dcNs: Null<Bool> = null;
-                    var e: HSprite = new HSprite(fxLevelFire, "fxWillo/fxWillo", 0);
-                    if (p != null) {
-                        p.addChild(e);
-                    }
-                    var ePivot: SpritePivot = e.pivot;
-                    ePivot.centerFactorX = 0.0;
-                    ePivot.centerFactorY = 0.0;
-                    ePivot.usingFactor = true;
-                    ePivot.isUndefined = false;
-                    if (__dcNs != null) {
-                        e.smooth = __dcNs;
-                    }
+                    var e: HSprite = fxLevelFire.h_get("fxWillo/fxWillo", p);
                     e.get_anim().play("fxWillo/fxWillo", 99999, null);
                     var ePivot2: SpritePivot = e.pivot;
                     ePivot2.centerFactorX = 0.5;

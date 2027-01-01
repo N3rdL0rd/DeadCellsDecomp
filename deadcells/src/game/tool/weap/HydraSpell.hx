@@ -110,18 +110,7 @@ class HydraSpell extends tool.Weapon {
         if (plays == null) {
             plays = 99999;
         }
-        var hSprite: HSprite = new HSprite(assetsFxWeapon, propsHitFx, 0);
-        if (ownerSpr != null) {
-            ownerSpr.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (rtSmooth != null) {
-            hSprite.smooth = rtSmooth;
-        }
+        var hSprite: HSprite = assetsFxWeapon.h_get(propsHitFx, rtSmooth, ownerSpr);
         hSprite.get_anim().play(propsHitFx, plays, null);
         if (cast(isLastCycle, Bool)) {
             hSprite.get_anim().killAfterPlay();

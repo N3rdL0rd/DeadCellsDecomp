@@ -284,27 +284,7 @@ class LeaderboardPanel extends Process {
         var scrollerHei: Float = customStageHeight * 0.55;
         this.scrollerCont = UIBox.drawBoxMain(n, Std.int(scrollerHei), 0, 0, 856613, null);
         cont.addChild(this.scrollerCont);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth: Null<Bool> = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
-        if (cont != null) {
-            cont.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("sliderButtonOff", 0.5, 0.5, cont);
         this.scrollerHnd = hSprite;
         var scrollerHnd: HSprite = this.scrollerHnd;
         var pixelScale: Float = this.get_pixelScale();

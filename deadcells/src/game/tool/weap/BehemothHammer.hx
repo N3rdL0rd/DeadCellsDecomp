@@ -220,19 +220,7 @@ class BehemothHammer extends tool.Weapon {
             if (plays == null) {
                 plays = 99999;
             }
-            var rpSoftp: Null<Bool> = null;
-            var p: HSprite = new HSprite(Assets.fxWeapon, atkFx, 0);
-            if (ownerSpr != null) {
-                ownerSpr.addChild(p);
-            }
-            var pPivot: SpritePivot = p.pivot;
-            pPivot.centerFactorX = 0.0;
-            pPivot.centerFactorY = 0.0;
-            pPivot.usingFactor = true;
-            pPivot.isUndefined = false;
-            if (rpSoftp != null) {
-                p.smooth = rpSoftp;
-            }
+            var p: HSprite = Assets.fxWeapon.h_get(atkFx, ownerSpr);
             p.get_anim().play(atkFx, plays, null);
             if (cast(flag, Bool)) {
                 p.get_anim().killAfterPlay();

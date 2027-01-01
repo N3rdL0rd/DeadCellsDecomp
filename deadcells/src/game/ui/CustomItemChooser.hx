@@ -3496,19 +3496,7 @@ class CustomItemChooser extends Process {
             var f: h2d.Flow = new h2d.Flow(this.flowHelp);
             f.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
             f.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
-            var zzSmooth4: Null<Bool> = null;
-            var statusIcon: HSprite = new HSprite(Assets.ui, "locked", 0);
-            if (f != null) {
-                f.addChild(statusIcon);
-            }
-            var statusIconPivot: SpritePivot = statusIcon.pivot;
-            statusIconPivot.centerFactorX = 0.0;
-            statusIconPivot.centerFactorY = 0.0;
-            statusIconPivot.usingFactor = true;
-            statusIconPivot.isUndefined = false;
-            if (zzSmooth4 != null) {
-                statusIcon.smooth = zzSmooth4;
-            }
+            var statusIcon: HSprite = Assets.ui.h_get("locked", f);
             var pixelScale: Float = this.get_pixelScale();
             statusIcon.scaleX = pixelScale;
             statusIcon.scaleY = pixelScale;
@@ -3548,19 +3536,7 @@ class CustomItemChooser extends Process {
                 f = new h2d.Flow(this.wrapperItem);
                 var bmp: h2d.Drawable;
                 if (isLocked) {
-                    var zzSmooth: Null<Bool> = null;
-                    var hSprite: HSprite = new HSprite(Assets.ui, "locked", 0, null);
-                    if (f != null) {
-                        f.addChild(hSprite);
-                    }
-                    var pivot: SpritePivot = hSprite.pivot;
-                    pivot.centerFactorX = 0.0;
-                    pivot.centerFactorY = 0.0;
-                    pivot.usingFactor = true;
-                    pivot.isUndefined = false;
-                    if (zzSmooth != null) {
-                        hSprite.smooth = zzSmooth;
-                    }
+                    var hSprite: HSprite = Assets.ui.h_get("locked", f);
                     bmp = hSprite;
                 } else {
                     bmp = Icon.createItemIcon(s.id, f);

@@ -331,92 +331,14 @@ class Elevator extends en.Interactive {
     public function renderPlatform(): Void {
         var __dcNs: Null<Bool> = null;
         var off: Float = this.cWid * 0.5 * 24.0;
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = cast 0;
-        var centerFactorY: Null<Float> = 0.5;
-        var spr2: h2d.Object = this.spr;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var left: HSprite = new HSprite(Assets.common, "elevatorSide", n);
-        if (spr2 != null) {
-            spr2.addChild(left);
-        }
-        var leftPivot: SpritePivot = left.pivot;
-        leftPivot.centerFactorX = cast(centerFactorX, Float);
-        leftPivot.centerFactorY = cast(centerFactorY, Float);
-        leftPivot.usingFactor = true;
-        leftPivot.isUndefined = false;
-        if (__dcNs != null) {
-            left.smooth = __dcNs;
-        }
+        var left: HSprite = Assets.common.h_get("elevatorSide", 0, 0, 0.5, __dcNs, this.spr);
         left.x = -off;
         var n2: Int = this.cWid - 2;
         for (i in 0...n2) {
-            var n3: Null<Int>;
-            n3 = 0;
-            var centerFactorX2: Null<Float>;
-            centerFactorX2 = cast 0;
-            var centerFactorY2: Null<Float>;
-            centerFactorY2 = 0.5;
-            var spr3: h2d.Object;
-            spr3 = this.spr;
-            if (centerFactorY2 == null) {
-                centerFactorY2 = 0.0;
-            }
-            if (centerFactorX2 == null) {
-                centerFactorX2 = 0.0;
-            }
-            if (n3 == null) {
-                n3 = 0;
-            }
-            var e: HSprite;
-            e = new HSprite(Assets.common, "elevatorMid", n3);
-            if (spr3 != null) {
-                spr3.addChild(e);
-            }
-            var ePivot: SpritePivot;
-            ePivot = e.pivot;
-            ePivot.centerFactorX = cast(centerFactorX2, Float);
-            ePivot.centerFactorY = cast(centerFactorY2, Float);
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            if (__dcNs != null) {
-                e.smooth = __dcNs;
-            }
+            var e: HSprite = Assets.common.h_get("elevatorMid", 0, 0, 0.5, __dcNs, this.spr);
             e.x = (i + 1) * 24 - off;
         }
-        var n4: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = cast 1;
-        var centerFactorY3: Null<Float> = 0.5;
-        var spr4: h2d.Object = this.spr;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n4 == null) {
-            n4 = 0;
-        }
-        var right: HSprite = new HSprite(Assets.common, "elevatorSide", n4);
-        if (spr4 != null) {
-            spr4.addChild(right);
-        }
-        var rightPivot: SpritePivot = right.pivot;
-        rightPivot.centerFactorX = cast(centerFactorX3, Float);
-        rightPivot.centerFactorY = cast(centerFactorY3, Float);
-        rightPivot.usingFactor = true;
-        rightPivot.isUndefined = false;
-        if (__dcNs != null) {
-            right.smooth = __dcNs;
-        }
+        var right: HSprite = Assets.common.h_get("elevatorSide", 0, 1, 0.5, __dcNs, this.spr);
         right.scaleX = -1.0;
         right.x = (this.cWid - 1) * 24 - off;
     }

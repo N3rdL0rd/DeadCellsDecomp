@@ -124,19 +124,7 @@ class GameInfos extends Process {
         var icons: Array<HSprite> = ([] : Array<HSprite>);
         var icon: Icon;
         for (bp in pr.Game.ME.hero.blueprints) {
-            var zzSmooth3: Null<Bool> = null;
-            var scroll: HSprite = new HSprite(Assets.gameElements, "scroll", 0);
-            if (fBp != null) {
-                fBp.addChild(scroll);
-            }
-            var scrollPivot: SpritePivot = scroll.pivot;
-            scrollPivot.centerFactorX = 0.0;
-            scrollPivot.centerFactorY = 0.0;
-            scrollPivot.usingFactor = true;
-            scrollPivot.isUndefined = false;
-            if (zzSmooth3 != null) {
-                scroll.smooth = zzSmooth3;
-            }
+            var scroll: HSprite = Assets.gameElements.h_get("scroll", fBp);
             icon = Icon.createItemIcon(bp, scroll);
             var iPoint: h2d.col.IPoint;
             if (!scroll.destroyed && scroll.lib != null && scroll.groupName != null && scroll.frameData != null) {

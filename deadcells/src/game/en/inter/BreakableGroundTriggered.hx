@@ -75,69 +75,19 @@ class BreakableGroundTriggered extends en.Interactive {
             for (x in 0...this.cwid) {
                 var upper: Bool = y == 0;
                 var lower: Bool = y == this.chei - 1;
-                var root3: h2d.Object = this.root;
-                var b: HSprite = new HSprite(this._level.slib, "dirt", 0, null);
-                if (root3 != null) {
-                    root3.addChild(b);
-                }
-                var bPivot: SpritePivot = b.pivot;
-                bPivot.centerFactorX = 0.0;
-                bPivot.centerFactorY = 0.0;
-                bPivot.usingFactor = true;
-                bPivot.isUndefined = false;
-                if (__dcNs != null) {
-                    b.smooth = __dcNs;
-                }
+                var b: HSprite = this._level.slib.h_get("dirt", __dcNs, this.root);
                 b.x = x * 24;
                 b.y = y * 24;
                 b.blendMode = h2d.BlendMode.None;
                 this._level.lDisp.applyLayerConf(b, "MainFrontWalls");
                 this.blocks[y * this.cwid + x] = b;
                 if (upper) {
-                    var centerFactorX: Null<Float> = 0.0;
-                    var centerFactorY: Null<Float> = 1.0;
-                    if (centerFactorY == null) {
-                        centerFactorY = 0.0;
-                    }
-                    if (centerFactorX == null) {
-                        centerFactorX = 0.0;
-                    }
-                    var e: HSprite = new HSprite(this._level.slib, "ground", 0, null);
-                    if (b != null) {
-                        b.addChild(e);
-                    }
-                    var ePivot: SpritePivot = e.pivot;
-                    ePivot.centerFactorX = cast(centerFactorX, Float);
-                    ePivot.centerFactorY = cast(centerFactorY, Float);
-                    ePivot.usingFactor = true;
-                    ePivot.isUndefined = false;
-                    if (__dcNs != null) {
-                        e.smooth = __dcNs;
-                    }
+                    var e: HSprite = this._level.slib.h_get("ground", 0.0, 1.0, __dcNs, b);
                     e.blendMode = h2d.BlendMode.None;
                     this._level.lDisp.applyLayerConf(e, "MainFrontWalls");
                 }
                 if (lower) {
-                    var centerFactorX2: Null<Float> = 0.0;
-                    var centerFactorY2: Null<Float> = -1.0;
-                    if (centerFactorY2 == null) {
-                        centerFactorY2 = 0.0;
-                    }
-                    if (centerFactorX2 == null) {
-                        centerFactorX2 = 0.0;
-                    }
-                    var e: HSprite = new HSprite(this._level.slib, "ceiling", 0, null);
-                    if (b != null) {
-                        b.addChild(e);
-                    }
-                    var e1Pivot: SpritePivot = e.pivot;
-                    e1Pivot.centerFactorX = cast(centerFactorX2, Float);
-                    e1Pivot.centerFactorY = cast(centerFactorY2, Float);
-                    e1Pivot.usingFactor = true;
-                    e1Pivot.isUndefined = false;
-                    if (__dcNs != null) {
-                        e.smooth = __dcNs;
-                    }
+                    var e: HSprite = this._level.slib.h_get("ceiling", 0.0, -1.0, __dcNs, b);
                     e.blendMode = h2d.BlendMode.None;
                     this._level.lDisp.applyLayerConf(e, "MainFrontWalls");
                 }

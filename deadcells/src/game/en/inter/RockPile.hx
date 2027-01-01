@@ -43,24 +43,7 @@ class RockPile extends en.Interactive {
             if (rtSpriteZero < 0 || !slib.groups.exists("gravatsParticle") || (slib.groups.get("gravatsParticle") : LibGroup).frames.length <= rtSpriteZero) {
                 throw "Unknown group " + "gravatsParticle";
             }
-            var n2: Null<Int> = (rtSpriteRandom == null ? Std.random : rtSpriteRandom)((slib.groups.get("gravatsParticle") : LibGroup).frames.length);
-            var rtSpriteSmooth: Null<Bool> = null;
-            if (n2 == null) {
-                n2 = 0;
-            }
-            e = new HSprite(slib, "gravatsParticle", n2);
-            if (rtSpriteParent != null) {
-                rtSpriteParent.addChild(e);
-            }
-            var ePivot: SpritePivot;
-            ePivot = e.pivot;
-            ePivot.centerFactorX = 0.0;
-            ePivot.centerFactorY = 0.0;
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            if (rtSpriteSmooth != null) {
-                e.smooth = rtSpriteSmooth;
-            }
+            e = slib.h_get("gravatsParticle", (rtSpriteRandom == null ? Std.random : rtSpriteRandom)((slib.groups.get("gravatsParticle") : LibGroup).frames.length), rtSpriteParent);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK_FX);
             var value: Float;
             value = Math.random() * 0.3;

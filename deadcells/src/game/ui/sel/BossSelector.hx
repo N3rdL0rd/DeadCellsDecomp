@@ -73,19 +73,7 @@ class BossSelector extends GridSelector {
         var text: Text = Assets.makeText(sectionName, 9147597, true, f);
         f.set_isVertical(true);
         f.set_verticalAlign(h2d.Flow.FlowAlign.Top);
-        var smooth: Null<Bool> = null;
-        var separator: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        if (f != null) {
-            f.addChild(separator);
-        }
-        var separatorPivot: SpritePivot = separator.pivot;
-        separatorPivot.centerFactorX = 0.0;
-        separatorPivot.centerFactorY = 0.0;
-        separatorPivot.usingFactor = true;
-        separatorPivot.isUndefined = false;
-        if (smooth != null) {
-            separator.smooth = smooth;
-        }
+        var separator: HSprite = Assets.ui.h_get("walterWhite", f);
         var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_alphaLine";

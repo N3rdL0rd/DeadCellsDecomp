@@ -497,94 +497,19 @@ class HeroHead implements hxbit.Serializable {
             var colorLight: Null<Int> = props.colorLight;
             switch ((part : SwitchCases.PartCase)) {
                 case 0:
-                    var n2: Null<Int> = 0;
-                    var centerFactorX: Null<Float> = 0.5;
-                    centerFactorY = 0.5;
-                    var rtSpriteSmooth243: Null<Bool> = null;
-                    var parent2: h2d.Object = this.parent;
-                    if (centerFactorY == null) {
-                        centerFactorY = 0.0;
-                    }
-                    if (centerFactorX == null) {
-                        centerFactorX = 0.0;
-                    }
-                    if (n2 == null) {
-                        n2 = 0;
-                    }
-                    var hSprite: HSprite = new HSprite(atlas, baseSpr, n2);
-                    if (parent2 != null) {
-                        parent2.addChild(hSprite);
-                    }
-                    var pivot2: SpritePivot = hSprite.pivot;
-                    pivot2.centerFactorX = cast(centerFactorX, Float);
-                    pivot2.centerFactorY = cast(centerFactorY, Float);
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                    if (rtSpriteSmooth243 != null) {
-                        hSprite.smooth = rtSpriteSmooth243;
-                    }
+                    var hSprite: HSprite = atlas.h_get(baseSpr, 0, 0.5, 0.5, this.parent);
                     this.customHeadSpr = hSprite;
                     spr = this.customHeadSpr;
                     this.customHeadInf = props;
                     this.alwaysShowHead = props.alwaysShow;
                 case 1:
-                    var n3: Null<Int> = 0;
-                    var centerFactorX2: Null<Float> = 0.5;
-                    var centerFactorY2: Null<Float> = 0.5;
-                    var rtSpriteSmooth273: Null<Bool> = null;
-                    var parent3: h2d.Object = this.parent;
-                    if (centerFactorY2 == null) {
-                        centerFactorY2 = 0.0;
-                    }
-                    if (centerFactorX2 == null) {
-                        centerFactorX2 = 0.0;
-                    }
-                    if (n3 == null) {
-                        n3 = 0;
-                    }
-                    var hSprite2: HSprite = new HSprite(atlas, baseSpr, n3);
-                    if (parent3 != null) {
-                        parent3.addChild(hSprite2);
-                    }
-                    var pivot3: SpritePivot = hSprite2.pivot;
-                    pivot3.centerFactorX = cast(centerFactorX2, Float);
-                    pivot3.centerFactorY = cast(centerFactorY2, Float);
-                    pivot3.usingFactor = true;
-                    pivot3.isUndefined = false;
-                    if (rtSpriteSmooth273 != null) {
-                        hSprite2.smooth = rtSpriteSmooth273;
-                    }
+                    var hSprite2: HSprite = atlas.h_get(baseSpr, 0, 0.5, 0.5, this.parent);
                     this.eye = hSprite2;
                     spr = this.eye;
                     this.customEyeInf = props;
                     this.alwaysShowEye = props.alwaysShow;
                 case 2:
-                    var n4: Null<Int> = 0;
-                    var centerFactorX3: Null<Float> = 0.5;
-                    var centerFactorY3: Null<Float> = 0.5;
-                    var rtSpriteSmooth303: Null<Bool> = null;
-                    var parent4: h2d.Object = this.parent;
-                    if (centerFactorY3 == null) {
-                        centerFactorY3 = 0.0;
-                    }
-                    if (centerFactorX3 == null) {
-                        centerFactorX3 = 0.0;
-                    }
-                    if (n4 == null) {
-                        n4 = 0;
-                    }
-                    var hSprite3: HSprite = new HSprite(atlas, baseSpr, n4);
-                    if (parent4 != null) {
-                        parent4.addChild(hSprite3);
-                    }
-                    var pivot4: SpritePivot = hSprite3.pivot;
-                    pivot4.centerFactorX = cast(centerFactorX3, Float);
-                    pivot4.centerFactorY = cast(centerFactorY3, Float);
-                    pivot4.usingFactor = true;
-                    pivot4.isUndefined = false;
-                    if (rtSpriteSmooth303 != null) {
-                        hSprite3.smooth = rtSpriteSmooth303;
-                    }
+                    var hSprite3: HSprite = atlas.h_get(baseSpr, 0, 0.5, 0.5, this.parent);
                     this.customBackSpr = hSprite3;
                     spr = this.customBackSpr;
                     this.customBackInf = props;

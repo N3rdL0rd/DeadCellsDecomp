@@ -663,19 +663,7 @@ class OptionsBase extends Process {
             customStageWidth = Std.int(this.get_pixelScale() * 10.0);
             parentFlow.getProperties(text).paddingTop = customStageWidth;
         }
-        var zzSmooth: Null<Bool> = null;
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        if (parentFlow != null) {
-            parentFlow.addChild(line);
-        }
-        var linePivot: SpritePivot = line.pivot;
-        linePivot.centerFactorX = 0.0;
-        linePivot.centerFactorY = 0.0;
-        linePivot.usingFactor = true;
-        linePivot.isUndefined = false;
-        if (zzSmooth != null) {
-            line.smooth = zzSmooth;
-        }
+        var line: HSprite = Assets.ui.h_get("walterWhite", parentFlow);
         var id: String = "co_alphaLine";
         var v02: Null<Float> = (cast Data.gui.byId.get(id) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
@@ -739,19 +727,7 @@ class OptionsBase extends Process {
         var ow = new Pkg_ui_OptionsBase_OptionWidget(this, parentFlow == null ? this.mainFlow : parentFlow);
         ow.isInScroller = parentFlow != null;
         this.widgets.push(ow);
-        var zzSmooth: Null<Bool> = null;
-        var bmp: HSprite = new HSprite(Assets.ui, (defaultValue ? "checkOn" : "checkOff"), 0, null);
-        if (ow != null) {
-            ow.addChild(bmp);
-        }
-        var bmpPivot: SpritePivot = bmp.pivot;
-        bmpPivot.centerFactorX = 0.0;
-        bmpPivot.centerFactorY = 0.0;
-        bmpPivot.usingFactor = true;
-        bmpPivot.isUndefined = false;
-        if (zzSmooth != null) {
-            bmp.smooth = zzSmooth;
-        }
+        var bmp: HSprite = Assets.ui.h_get((defaultValue ? "checkOn" : "checkOff"), ow);
         var pixelScale: Float = this.get_pixelScale();
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
@@ -1353,27 +1329,7 @@ class OptionsBase extends Process {
         var col: Null<Int> = 2372199;
         var box: UIBox = UIBox.drawBoxMain(value, value2, padH, padV, col, null);
         subFlow.addChild(box);
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth: Null<Bool> = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var slider: HSprite = new HSprite(Assets.ui, buttonOff, 0);
-        if (subFlow != null) {
-            subFlow.addChild(slider);
-        }
-        var sliderPivot: SpritePivot = slider.pivot;
-        sliderPivot.centerFactorX = cast(centerFactorX, Float);
-        sliderPivot.centerFactorY = cast(centerFactorY, Float);
-        sliderPivot.usingFactor = true;
-        sliderPivot.isUndefined = false;
-        if (zzSmooth != null) {
-            slider.smooth = zzSmooth;
-        }
+        var slider: HSprite = Assets.ui.h_get(buttonOff, 0.5, 0.5, subFlow);
         var pixelScale: Float = this.get_pixelScale();
         slider.scaleX = pixelScale;
         slider.scaleY = pixelScale;
@@ -1701,19 +1657,7 @@ class OptionsBase extends Process {
         var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, flow);
         ow.isInScroller = parentFlow != null;
         this.widgets.push(ow);
-        var zzSmooth: Null<Bool> = null;
-        var bmp: HSprite = new HSprite(Assets.ui, (enabled ? "checkOn" : "checkOff"), 0);
-        if (ow != null) {
-            ow.addChild(bmp);
-        }
-        var bmpPivot: SpritePivot = bmp.pivot;
-        bmpPivot.centerFactorX = 0.0;
-        bmpPivot.centerFactorY = 0.0;
-        bmpPivot.usingFactor = true;
-        bmpPivot.isUndefined = false;
-        if (zzSmooth != null) {
-            bmp.smooth = zzSmooth;
-        }
+        var bmp: HSprite = Assets.ui.h_get((enabled ? "checkOn" : "checkOff"), ow);
         var pixelScale: Float = this.get_pixelScale();
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
@@ -1841,27 +1785,7 @@ class OptionsBase extends Process {
         var rpMaxstateText: Float = Std.int(this.get_pixelScale() * (cast(v011, Float) * 2.0 - cast(v07, Float) * 2.0));
         stateText.maxWidthWanted = rpMaxstateText;
         stateText.onResize();
-        var centerFactorX2: Null<Float> = 0.0;
-        var centerFactorY2: Null<Float> = 0.5;
-        var zzSmooth9: Null<Bool> = null;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        var arrowR: HSprite = new HSprite(Assets.ui, "listArrowROff", 0, null);
-        if (flowState != null) {
-            flowState.addChild(arrowR);
-        }
-        var arrowRPivot: SpritePivot = arrowR.pivot;
-        arrowRPivot.centerFactorX = cast(centerFactorX2, Float);
-        arrowRPivot.centerFactorY = cast(centerFactorY2, Float);
-        arrowRPivot.usingFactor = true;
-        arrowRPivot.isUndefined = false;
-        if (zzSmooth9 != null) {
-            arrowR.smooth = zzSmooth9;
-        }
+        var arrowR: HSprite = Assets.ui.h_get("listArrowROff", 0.0, 0.5, flowState);
         var pixelScale2: Float = this.get_pixelScale();
         arrowR.scaleX = pixelScale2;
         arrowR.scaleY = pixelScale2;

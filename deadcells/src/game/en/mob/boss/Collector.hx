@@ -1980,25 +1980,7 @@ class Collector extends en.mob.Boss {
             }
             var rtChooser2: ((Int) -> Int);
             rtChooser2 = (rtChooser == null ? Std.random : rtChooser);
-            var n2: Null<Int> = rtChooser2((assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length);
-            var rtSmooth:Null<Bool> = null;
-            if (n2 == null) {
-                n2 = 0;
-            }
-            var e: HSprite;
-            e = new HSprite(assetsFxEnemy, "golemOrgue", n2);
-            if (rtParent != null) {
-                rtParent.addChild(e);
-            }
-            var ePivot: SpritePivot;
-            ePivot = e.pivot;
-            ePivot.centerFactorX = 0.0;
-            ePivot.centerFactorY = 0.0;
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            if (rtSmooth != null) {
-                e.smooth = rtSmooth;
-            }
+            var e: HSprite = assetsFxEnemy.h_get("golemOrgue", rtChooser2((assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length), rtParent);
             var ePivot2: SpritePivot;
             ePivot2 = e.pivot;
             ePivot2.centerFactorX = 0.5;

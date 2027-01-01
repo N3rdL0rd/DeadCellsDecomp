@@ -119,34 +119,10 @@ class UpdatePopUp extends Process {
         this.leftCorner = hSprite3;
         this.root.addChildAt(this.leftCorner, 2);
         var zzSmooth4: Null<Bool> = null;
-        var zzParent2: h2d.Object = null;
-        var hSprite4: HSprite = new HSprite(Assets.ui, "rightCorner", 0);
-        if (zzParent2 != null) {
-            zzParent2.addChild(hSprite4);
-        }
-        var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = 0.0;
-        pivot5.centerFactorY = 0.0;
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (zzSmooth3 != null) {
-            hSprite4.smooth = zzSmooth3;
-        }
+        var hSprite4: HSprite = Assets.ui.h_get("rightCorner", zzSmooth3);
         this.rightCornerTop = hSprite4;
         this.root.addChildAt(this.rightCornerTop, 2);
-        var zzParent3: h2d.Object = null;
-        var hSprite5: HSprite = new HSprite(Assets.ui, "rightCorner_bot", 0);
-        if (zzParent3 != null) {
-            zzParent3.addChild(hSprite5);
-        }
-        var pivot6: SpritePivot = hSprite5.pivot;
-        pivot6.centerFactorX = 0.0;
-        pivot6.centerFactorY = 0.0;
-        pivot6.usingFactor = true;
-        pivot6.isUndefined = false;
-        if (zzSmooth4 != null) {
-            hSprite5.smooth = zzSmooth4;
-        }
+        var hSprite5: HSprite = Assets.ui.h_get("rightCorner_bot", zzSmooth4);
         this.rightCornerBot = hSprite5;
         this.root.addChildAt(this.rightCornerBot, 2);
         this.rightMidSprites = ([] : Array<HSprite>);
@@ -700,19 +676,7 @@ class UpdatePopUp extends Process {
                 throw "Unknown group " + random3;
             }
             var currentGroup: LibGroup = (random3 == null ? assetsUi.currentGroup : assetsUi.groups.get(random3));
-            var n: Null<Int> = (rnd == null ? Std.random : rnd)(currentGroup.frames.length);
-            var spr1: HSprite = new HSprite(assetsUi, random3, n);
-            if (zzParent5 != null) {
-                zzParent5.addChild(spr1);
-            }
-            var spr1Pivot: SpritePivot = spr1.pivot;
-            spr1Pivot.centerFactorX = 0.0;
-            spr1Pivot.centerFactorY = 0.0;
-            spr1Pivot.usingFactor = true;
-            spr1Pivot.isUndefined = false;
-            if (zzSmooth6 != null) {
-                spr1.smooth = zzSmooth6;
-            }
+            var spr1: HSprite = assetsUi.h_get(random3, (rnd == null ? Std.random : rnd)(currentGroup.frames.length), zzSmooth6, zzParent5);
             spr1.scaleX = scale;
             spr1.scaleY = scale;
             spr1.x = posX;

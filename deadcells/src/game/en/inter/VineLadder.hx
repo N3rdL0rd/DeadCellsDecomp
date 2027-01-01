@@ -634,24 +634,7 @@ class VineLadder extends en.Interactive {
                 var currentGroup: LibGroup = (str == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(str));
                 var rpRng3: ((Int) -> Int);
                 rpRng3 = (rpRng2 == null ? Std.random : rpRng2);
-                var n2: Null<Int> = rpRng3(currentGroup.frames.length);
-                var rpSmooth2: Null<Bool> = null;
-                if (n2 == null) {
-                    n2 = 0;
-                }
-                e = new HSprite(assetsGameElements, str, n2);
-                if (rpParent2 != null) {
-                    rpParent2.addChild(e);
-                }
-                var ePivot: SpritePivot;
-                ePivot = e.pivot;
-                ePivot.centerFactorX = 0.0;
-                ePivot.centerFactorY = 0.0;
-                ePivot.usingFactor = true;
-                ePivot.isUndefined = false;
-                if (rpSmooth2 != null) {
-                    e.smooth = rpSmooth2;
-                }
+                e = assetsGameElements.h_get(str, rpRng3(currentGroup.frames.length), rpParent2);
                 e.blendMode = h2d.BlendMode.None;
                 this._level.lDisp.applyLayerConf(e, "MainProps");
                 var addShader2: hxsl.Shader;
@@ -702,24 +685,7 @@ class VineLadder extends en.Interactive {
                 var currentGroup2: LibGroup = (str2 == null ? assetsGameElements2.currentGroup : assetsGameElements2.groups.get(str2));
                 var rpRng4: ((Int) -> Int);
                 rpRng4 = (rpRng == null ? Std.random : rpRng);
-                var n3: Null<Int> = rpRng4(currentGroup2.frames.length);
-                var rpSmooth: Null<Bool> = null;
-                if (n3 == null) {
-                    n3 = 0;
-                }
-                e = new HSprite(assetsGameElements2, str2, n3);
-                if (rpParent != null) {
-                    rpParent.addChild(e);
-                }
-                var ePivot3: SpritePivot;
-                ePivot3 = e.pivot;
-                ePivot3.centerFactorX = 0.0;
-                ePivot3.centerFactorY = 0.0;
-                ePivot3.usingFactor = true;
-                ePivot3.isUndefined = false;
-                if (rpSmooth != null) {
-                    e.smooth = rpSmooth;
-                }
+                e = assetsGameElements2.h_get(str2, rpRng4(currentGroup2.frames.length), rpParent);
                 first = false;
                 e.blendMode = h2d.BlendMode.None;
                 this._level.lDisp.applyLayerConf(e, "MainProps");

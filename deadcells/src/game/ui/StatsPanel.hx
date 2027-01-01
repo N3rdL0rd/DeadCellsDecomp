@@ -728,20 +728,7 @@ class StatsPanel extends Process {
         makeText3.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(weaponsUnlocked) + "@PE}"), null, true, flow2);
         }
-        var zzSmooth: Null<Bool> = null;
-        var fContent: h2d.Object = this.fContent;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (fContent != null) {
-            fContent.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale: Float = this.get_pixelScale();
         hSprite.scaleY = pixelScale;
@@ -843,20 +830,7 @@ class StatsPanel extends Process {
         makeText3.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(activesUnlocked) + "@PE}"), null, true, flow2);
         }
-        var zzSmooth: Null<Bool> = null;
-        var fContent: h2d.Object = this.fContent;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (fContent != null) {
-            fContent.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale: Float = this.get_pixelScale();
         hSprite.scaleY = pixelScale;
@@ -958,20 +932,7 @@ class StatsPanel extends Process {
         makeText3.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(perksUnlocked) + "@PE}"), null, true, flow2);
         }
-        var zzSmooth: Null<Bool> = null;
-        var fContent: h2d.Object = this.fContent;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        if (fContent != null) {
-            fContent.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale: Float = this.get_pixelScale();
         hSprite.scaleY = pixelScale;

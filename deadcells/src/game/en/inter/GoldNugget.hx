@@ -61,26 +61,7 @@ class GoldNugget extends en.Interactive {
             }
             var rtSpriteRandom2: ((Int) -> Int);
             rtSpriteRandom2 = (rtSpriteRandom == null ? Std.random : rtSpriteRandom);
-            var n: Null<Int>;
-            n = rtSpriteRandom2((assetsCommon.groups.get("goldNugget") : LibGroup).frames.length);
-            var rtSpriteSmooth: Null<Bool> = null;
-            if (n == null) {
-                n = 0;
-            }
-            var s: HSprite;
-            s = new HSprite(assetsCommon, "goldNugget", n);
-            if (rtSpriteParent != null) {
-                rtSpriteParent.addChild(s);
-            }
-            var sPivot: SpritePivot;
-            sPivot = s.pivot;
-            sPivot.centerFactorX = 0.0;
-            sPivot.centerFactorY = 0.0;
-            sPivot.usingFactor = true;
-            sPivot.isUndefined = false;
-            if (rtSpriteSmooth != null) {
-                s.smooth = rtSpriteSmooth;
-            }
+            var s: HSprite = assetsCommon.h_get("goldNugget", rtSpriteRandom2((assetsCommon.groups.get("goldNugget") : LibGroup).frames.length), rtSpriteParent);
             var sPivot2: SpritePivot;
             sPivot2 = s.pivot;
             sPivot2.centerFactorX = 0.5;

@@ -27,23 +27,7 @@ class TrainingPuppet extends en.deco.Pendulum {
             throw "Unknown group " + "puppet";
         }
         var rtChooser2: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
-        var n: Null<Int> = rtChooser2((slib.groups.get("puppet") : LibGroup).frames.length);
-        var rtSmooth:Null<Bool> = null;
-        if (n == null) {
-            n = 0;
-        }
-        var dc: HSprite = new HSprite(slib, "puppet", n);
-        if (rtParent != null) {
-            rtParent.addChild(dc);
-        }
-        var dcPivot: SpritePivot = dc.pivot;
-        dcPivot.centerFactorX = 0.0;
-        dcPivot.centerFactorY = 0.0;
-        dcPivot.usingFactor = true;
-        dcPivot.isUndefined = false;
-        if (rtSmooth != null) {
-            dc.smooth = rtSmooth;
-        }
+        var dc: HSprite = slib.h_get("puppet", rtChooser2((slib.groups.get("puppet") : LibGroup).frames.length), rtParent);
         var dcPivot2: SpritePivot = dc.pivot;
         dcPivot2.centerFactorX = 0.5;
         dcPivot2.centerFactorY = 0.5;

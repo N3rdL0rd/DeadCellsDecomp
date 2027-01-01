@@ -63,23 +63,7 @@ class Torch extends en.Bullet {
             if (rtSpriteZero < 0 || !assetsGameElements2.groups.exists("torchBullet") || rtSpriteZero >= (assetsGameElements2.groups.get("torchBullet") : LibGroup).frames.length) {
                 throw "Unknown group " + "torchBullet";
             }
-            var n2: Null<Int> = (rtSpriteRandom == null ? Std.random : rtSpriteRandom)((assetsGameElements2.groups.get("torchBullet") : LibGroup).frames.length);
-            var rtSpriteSmooth: Null<Bool> = null;
-            if (n2 == null) {
-                n2 = 0;
-            }
-            var hSprite: HSprite = new HSprite(assetsGameElements2, "torchBullet", n2);
-            if (rtSpriteParent != null) {
-                rtSpriteParent.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (rtSpriteSmooth != null) {
-                hSprite.smooth = rtSpriteSmooth;
-            }
+            var hSprite: HSprite = assetsGameElements2.h_get("torchBullet", (rtSpriteRandom == null ? Std.random : rtSpriteRandom)((assetsGameElements2.groups.get("torchBullet") : LibGroup).frames.length), rtSpriteParent);
             this.sec = hSprite;
         }
         this._level.scroller.addChildAt(this.sec, Const.DP_ROOM_BACK);

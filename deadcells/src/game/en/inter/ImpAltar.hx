@@ -33,19 +33,7 @@ class ImpAltar extends en.Interactive {
     public function activateLight(): Void {
         var __dcNs: Null<Bool> = null;
         var loreAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
-        var spr: h2d.Object = this.spr;
-        var lightSpr: HSprite = new HSprite(loreAtlas, "RoR_impAltar_light", 0, null);
-        if (spr != null) {
-            spr.addChild(lightSpr);
-        }
-        var lightSprPivot: SpritePivot = lightSpr.pivot;
-        lightSprPivot.centerFactorX = 0.0;
-        lightSprPivot.centerFactorY = 0.0;
-        lightSprPivot.usingFactor = true;
-        lightSprPivot.isUndefined = false;
-        if (__dcNs != null) {
-            lightSpr.smooth = __dcNs;
-        }
+        var lightSpr: HSprite = loreAtlas.h_get("RoR_impAltar_light", __dcNs, this.spr);
         var lightSprPivot2: SpritePivot = lightSpr.pivot;
         lightSprPivot2.centerFactorX = 0.5;
         lightSprPivot2.centerFactorY = 1.0;

@@ -65,26 +65,7 @@ class ScoringDoor extends en.Interactive {
         }
         this.glowDoor = hSprite;
         this._level.scroller.addChildAt(this.glowDoor, this.curLayer);
-        var n: Null<Int> = 0;
-        var centerFactorX2: Null<Float> = cast 0;
-        if (centerFactorX2 == null) {
-            centerFactorX2 = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.common, "dailyRunDoorBack", n, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(centerFactorX2, Float);
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite2.smooth = __dcNs;
-        }
+        var hSprite2: HSprite = Assets.common.h_get("dailyRunDoorBack", 0, 0, __dcNs, __dcNp);
         this.bg = hSprite2;
         super.setGlowColor(296110, null, null, this.bg);
         this._level.scroller.addChildAt(this.bg, this.curLayer - 1);
@@ -92,82 +73,13 @@ class ScoringDoor extends en.Interactive {
         bg2.scaleX = 4.5;
         var bg3: HSprite = this.bg;
         bg3.scaleY = 4.6;
-        var n2: Null<Int> = 0;
-        var centerFactorX3: Null<Float> = cast 0;
-        var centerFactorY2: Null<Float> = cast 1;
-        if (centerFactorY2 == null) {
-            centerFactorY2 = 0.0;
-        }
-        if (centerFactorX3 == null) {
-            centerFactorX3 = 0.0;
-        }
-        if (n2 == null) {
-            n2 = 0;
-        }
-        var hSprite3: HSprite = new HSprite(Assets.common, "dailyRunDoorLeft", n2, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(centerFactorX3, Float);
-        pivot4.centerFactorY = cast(centerFactorY2, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite3.smooth = __dcNs;
-        }
+        var hSprite3: HSprite = Assets.common.h_get("dailyRunDoorLeft", 0, 0, 1, __dcNs, __dcNp);
         this.leftDoor = hSprite3;
         this._level.scroller.addChildAt(this.leftDoor, this.curLayer - 1);
-        var n3: Null<Int> = 0;
-        var centerFactorX4: Null<Float> = cast 1;
-        var centerFactorY3: Null<Float> = cast 1;
-        if (centerFactorY3 == null) {
-            centerFactorY3 = 0.0;
-        }
-        if (centerFactorX4 == null) {
-            centerFactorX4 = 0.0;
-        }
-        if (n3 == null) {
-            n3 = 0;
-        }
-        var hSprite4: HSprite = new HSprite(Assets.common, "dailyRunDoorRight", n3, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite4);
-        }
-        var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = cast(centerFactorX4, Float);
-        pivot5.centerFactorY = cast(centerFactorY3, Float);
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite4.smooth = __dcNs;
-        }
+        var hSprite4: HSprite = Assets.common.h_get("dailyRunDoorRight", 0, 1, 1, __dcNs, __dcNp);
         this.rightDoor = hSprite4;
         this._level.scroller.addChildAt(this.rightDoor, this.curLayer - 1);
-        var n4: Null<Int> = 0;
-        var centerFactorX5: Null<Float> = cast 0;
-        var centerFactorY4: Null<Float> = cast 0;
-        if (centerFactorY4 == null) {
-            centerFactorY4 = 0.0;
-        }
-        if (centerFactorX5 == null) {
-            centerFactorX5 = 0.0;
-        }
-        if (n4 == null) {
-            n4 = 0;
-        }
-        var hSprite5: HSprite = new HSprite(Assets.common, "dailyRunDoorBackTriangle", n4, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite5);
-        }
-        var pivot6: SpritePivot = hSprite5.pivot;
-        pivot6.centerFactorX = cast(centerFactorX5, Float);
-        pivot6.centerFactorY = cast(centerFactorY4, Float);
-        pivot6.usingFactor = true;
-        pivot6.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite5.smooth = __dcNs;
-        }
+        var hSprite5: HSprite = Assets.common.h_get("dailyRunDoorBackTriangle", 0, 0, 0, __dcNs, __dcNp);
         this.leftTriangle = hSprite5;
         var leftTriangle2: HSprite = this.leftTriangle;
         leftTriangle2.scaleX = 2.0;
@@ -175,30 +87,7 @@ class ScoringDoor extends en.Interactive {
         leftTriangle3.scaleY = 0.0;
         super.setGlowColor(296110, null, null, this.leftTriangle);
         this.rightDoor.addChild(this.leftTriangle);
-        var n5: Null<Int> = 0;
-        var centerFactorX6: Null<Float> = cast 0;
-        var centerFactorY5: Null<Float> = cast 0;
-        if (centerFactorY5 == null) {
-            centerFactorY5 = 0.0;
-        }
-        if (centerFactorX6 == null) {
-            centerFactorX6 = 0.0;
-        }
-        if (n5 == null) {
-            n5 = 0;
-        }
-        var hSprite6: HSprite = new HSprite(Assets.common, "dailyRunDoorBackTriangle", n5, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite6);
-        }
-        var pivot7: SpritePivot = hSprite6.pivot;
-        pivot7.centerFactorX = cast(centerFactorX6, Float);
-        pivot7.centerFactorY = cast(centerFactorY5, Float);
-        pivot7.usingFactor = true;
-        pivot7.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite6.smooth = __dcNs;
-        }
+        var hSprite6: HSprite = Assets.common.h_get("dailyRunDoorBackTriangle", 0, 0, 0, __dcNs, __dcNp);
         this.rightTriangle = hSprite6;
         var rightTriangle2: HSprite = this.rightTriangle;
         rightTriangle2.scaleX = -2.0;
@@ -206,70 +95,13 @@ class ScoringDoor extends en.Interactive {
         rightTriangle3.scaleY = 0.0;
         super.setGlowColor(296110, null, null, this.rightTriangle);
         this.leftDoor.addChild(this.rightTriangle);
-        var centerFactorX7: Null<Float> = 0.5;
-        var centerFactorY6: Null<Float> = 0.5;
-        if (centerFactorY6 == null) {
-            centerFactorY6 = 0.0;
-        }
-        if (centerFactorX7 == null) {
-            centerFactorX7 = 0.0;
-        }
-        var hSprite7: HSprite = new HSprite(Assets.common, "dailyRunDoorClock", 0, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite7);
-        }
-        var pivot8: SpritePivot = hSprite7.pivot;
-        pivot8.centerFactorX = cast(centerFactorX7, Float);
-        pivot8.centerFactorY = cast(centerFactorY6, Float);
-        pivot8.usingFactor = true;
-        pivot8.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite7.smooth = __dcNs;
-        }
+        var hSprite7: HSprite = Assets.common.h_get("dailyRunDoorClock", 0.5, 0.5, __dcNs, __dcNp);
         this.circleClock = hSprite7;
         this._level.scroller.addChildAt(this.circleClock, this.curLayer - 1);
-        var centerFactorX8: Null<Float> = 0.5;
-        var centerFactorY7: Null<Float> = cast 1;
-        if (centerFactorY7 == null) {
-            centerFactorY7 = 0.0;
-        }
-        if (centerFactorX8 == null) {
-            centerFactorX8 = 0.0;
-        }
-        var hSprite8: HSprite = new HSprite(Assets.common, "dailyRunDoorHandSmall", 0, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite8);
-        }
-        var pivot9: SpritePivot = hSprite8.pivot;
-        pivot9.centerFactorX = cast(centerFactorX8, Float);
-        pivot9.centerFactorY = cast(centerFactorY7, Float);
-        pivot9.usingFactor = true;
-        pivot9.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite8.smooth = __dcNs;
-        }
+        var hSprite8: HSprite = Assets.common.h_get("dailyRunDoorHandSmall", 0.5, 1, __dcNs, __dcNp);
         this.minutesClock = hSprite8;
         this._level.scroller.addChildAt(this.minutesClock, this.curLayer - 1);
-        var centerFactorX9: Null<Float> = 0.5;
-        var centerFactorY8: Null<Float> = cast 1;
-        if (centerFactorY8 == null) {
-            centerFactorY8 = 0.0;
-        }
-        if (centerFactorX9 == null) {
-            centerFactorX9 = 0.0;
-        }
-        var hSprite9: HSprite = new HSprite(Assets.common, "dailyRunDoorHandBig", 0, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite9);
-        }
-        var pivot10: SpritePivot = hSprite9.pivot;
-        pivot10.centerFactorX = cast(centerFactorX9, Float);
-        pivot10.centerFactorY = cast(centerFactorY8, Float);
-        pivot10.usingFactor = true;
-        pivot10.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite9.smooth = __dcNs;
-        }
+        var hSprite9: HSprite = Assets.common.h_get("dailyRunDoorHandBig", 0.5, 1, __dcNs, __dcNp);
         this.hourClock = hSprite9;
         this._level.scroller.addChildAt(this.hourClock, this.curLayer - 1);
     }

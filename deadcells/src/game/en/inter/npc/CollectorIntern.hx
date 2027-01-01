@@ -88,31 +88,7 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
     }
 
     public override function getIdleAnimForPanel(listMask: h2d.Mask): HSprite {
-        var __dcNs: Null<Bool> = null;
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = cast 0;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(this.spr.lib, "Idle", n);
-        if (listMask != null) {
-            listMask.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = this.spr.lib.h_get("Idle", 0, 0, 0.5, listMask);
         return hSprite;
     }
 

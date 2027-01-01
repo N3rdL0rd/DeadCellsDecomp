@@ -878,18 +878,7 @@ class NewItemDesc extends h2d.Layers {
             flowCD.set_isVertical(true);
             flowCD.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             if (pr.Game.ME != null && pr.Game.ME.hero != null && Std.is(pr.Game.ME.hero, en.hero.Richter)) {
-                var zzSmooth1: Null<Bool> = null;             hSprite2 = new HSprite(Assets.gameElements, "RichterHeart",0);
-                if (flow != null) {
-                    flow.addChild(hSprite2);
-                }
-                pivot5 = hSprite2.pivot;
-                pivot5.centerFactorX = 0.0;
-                pivot5.centerFactorY = 0.0;
-                pivot5.usingFactor = true;
-                pivot5.isUndefined = false;
-                if (zzSmooth1 != null) {
-                    hSprite2.smooth = zzSmooth1;
-                }
+                hSprite2 = Assets.gameElements.h_get("RichterHeart", flow);
                 { var realX = this.get_pixelScale() * 0.5;
                     var rpPos6: Float = realX;
                     hSprite2.posChanged = true;
@@ -903,18 +892,7 @@ class NewItemDesc extends h2d.Layers {
                 var value22: Float = heartsCost * value21;
                 Assets.makeText(langT.untranslated(Std.int((value22 > 0.0 ? value22 + 0.5 : (value22 < 0.0 ? value22 - 0.5 : 0.0))) / value21), null, null, flow);
             } else {
-                var zzSmooth2: Null<Bool> = null;             hSprite3 = new HSprite(Assets.ui, "hourglass",0);
-                if (flow != null) {
-                    flow.addChild(hSprite3);
-                }
-                pivot6 = hSprite3.pivot;
-                pivot6.centerFactorX = 0.0;
-                pivot6.centerFactorY = 0.0;
-                pivot6.usingFactor = true;
-                pivot6.isUndefined = false;
-                if (zzSmooth2 != null) {
-                    hSprite3.smooth = zzSmooth2;
-                }
+                hSprite3 = Assets.ui.h_get("hourglass", flow);
                 { var realX = this.get_pixelScale();
                     var rpPos8: Float = realX;
                     hSprite3.posChanged = true;

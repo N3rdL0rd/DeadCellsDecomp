@@ -1483,19 +1483,7 @@ class CustomGame extends Process {
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
         this.widgets.push(cgw);
         if (pr != null) {
-            var zzSmooth: Null<Bool> = null;
-            var bmp: HSprite = new HSprite(Assets.ui, (this.cgData.getPreset() == pr ? "radioButtonOn" : "radioButtonOff"), 0, null);
-            if (cgw != null) {
-                cgw.addChild(bmp);
-            }
-            var bmpPivot: SpritePivot = bmp.pivot;
-            bmpPivot.centerFactorX = 0.0;
-            bmpPivot.centerFactorY = 0.0;
-            bmpPivot.usingFactor = true;
-            bmpPivot.isUndefined = false;
-            if (zzSmooth != null) {
-                bmp.smooth = zzSmooth;
-            }
+            var bmp: HSprite = Assets.ui.h_get((this.cgData.getPreset() == pr ? "radioButtonOn" : "radioButtonOff"), cgw);
             var pixelScale: Float = this.get_pixelScale();
             bmp.scaleX = pixelScale;
             bmp.scaleY = pixelScale;
@@ -1681,19 +1669,7 @@ class CustomGame extends Process {
         cgw.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         cgw.set_minHeight(Std.int(this.get_pixelScale() * 24.0));
         this.widgets.push(cgw);
-        var zzSmooth4: Null<Bool> = null;
-        var hSprite: HSprite = new HSprite(Assets.ui, (isEnable ? "checkOn" : "checkOff"), 0);
-        if (cgw != null) {
-            cgw.addChild(hSprite);
-        }
-        var pivot4: SpritePivot = hSprite.pivot;
-        pivot4.centerFactorX = 0.0;
-        pivot4.centerFactorY = 0.0;
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (zzSmooth4 != null) {
-            hSprite.smooth = zzSmooth4;
-        }
+        var hSprite: HSprite = Assets.ui.h_get((isEnable ? "checkOn" : "checkOff"), cgw);
         var bmp: HSprite = hSprite;
         var pixelScale: Float = this.get_pixelScale();
         bmp.scaleX = pixelScale;
@@ -1771,19 +1747,7 @@ class CustomGame extends Process {
                 nums[i].alpha = i <= curNum ? 1.0 : 0.25;
             }
             if (userMetaValue < i && i > 0) {
-                var zzSmooth7: Null<Bool> = null;
-                var statusIcon: HSprite = new HSprite(Assets.ui, "locked", 0);
-                if (iconFlow != null) {
-                    iconFlow.addChild(statusIcon);
-                }
-                statusIconPivot = statusIcon.pivot;
-                statusIconPivot.centerFactorX = 0.0;
-                statusIconPivot.centerFactorY = 0.0;
-                statusIconPivot.usingFactor = true;
-                statusIconPivot.isUndefined = false;
-                if (zzSmooth7 != null) {
-                    statusIcon.smooth = zzSmooth7;
-                }
+                var statusIcon: HSprite = Assets.ui.h_get("locked", iconFlow);
                 var pixelScale5: Float = this.get_pixelScale();
                 statusIcon.scaleX = pixelScale5;
                 statusIcon.scaleY = pixelScale5;
@@ -2067,19 +2031,7 @@ class CustomGame extends Process {
     public function createRadioWidget(str: String, subStr: String, onValidate: (Void -> Void), isEnable: Bool): Pkg_ui_CustomGame_CGWidget {
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
         this.widgets.push(cgw);
-        var zzSmooth: Null<Bool> = null;
-        var bmp: HSprite = new HSprite(Assets.ui, (isEnable ? "radioButtonOn" : "radioButtonOff"), 0);
-        if (cgw != null) {
-            cgw.addChild(bmp);
-        }
-        var bmpPivot: SpritePivot = bmp.pivot;
-        bmpPivot.centerFactorX = 0.0;
-        bmpPivot.centerFactorY = 0.0;
-        bmpPivot.usingFactor = true;
-        bmpPivot.isUndefined = false;
-        if (zzSmooth != null) {
-            bmp.smooth = zzSmooth;
-        }
+        var bmp: HSprite = Assets.ui.h_get((isEnable ? "radioButtonOn" : "radioButtonOff"), cgw);
         var pixelScale: Float = this.get_pixelScale();
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
@@ -2144,31 +2096,7 @@ class CustomGame extends Process {
         cgw.addSpacing(Std.int(this.get_pixelScale() * 20.0));
         var box: UIBox = UIBox.drawBoxMain(50.0 * this.get_pixelScale(), 10.0 * this.get_pixelScale(), 0, 0, 856613, null);
         cgw.addChild(box);
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        var zzSmooth11: Null<Bool> = null;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-            var slider: HSprite = new HSprite(Assets.ui, "sliderButtonOff", n, null);
-        if (cgw != null) {
-            cgw.addChild(slider);
-        }
-        var sliderPivot: SpritePivot = slider.pivot;
-        sliderPivot.centerFactorX = cast(centerFactorX, Float);
-        sliderPivot.centerFactorY = cast(centerFactorY, Float);
-        sliderPivot.usingFactor = true;
-        sliderPivot.isUndefined = false;
-        if (zzSmooth11 != null) {
-            slider.smooth = zzSmooth11;
-        }
+        var slider: HSprite = Assets.ui.h_get("sliderButtonOff", 0, 0.5, 0.5, cgw);
         var pixelScale2: Float = this.get_pixelScale();
         slider.scaleX = pixelScale2;
         slider.scaleY = pixelScale2;
@@ -2541,19 +2469,7 @@ class CustomGame extends Process {
         var isLocked: Bool = !this.user.itemMeta.hasUnlockedItem(id);
         var bmp: h2d.Drawable;
         if (isLocked) {
-            var zzSmooth: Null<Bool> = null;
-            var hSprite: HSprite = new HSprite(Assets.ui, "locked", 0, null);
-            if (cgw != null) {
-                cgw.addChild(hSprite);
-            }
-            var pivot: SpritePivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
-            if (zzSmooth != null) {
-                hSprite.smooth = zzSmooth;
-            }
+            var hSprite: HSprite = Assets.ui.h_get("locked", cgw);
             bmp = hSprite;
         } else {
             bmp = Icon.createItemIcon(id, cgw);
@@ -2577,19 +2493,7 @@ class CustomGame extends Process {
         cgw.set_verticalAlign(h2d.Flow.FlowAlign.Top);
         cgw.hasAlt = true;
         this.widgets.push(cgw);
-        var zzSmooth13: Null<Bool> = null;
-        var hSprite: HSprite = new HSprite(Assets.ui, (isEnable ? "checkOn" : "checkOff"), 0);
-        if (cgw != null) {
-            cgw.addChild(hSprite);
-        }
-        var pivot4: SpritePivot = hSprite.pivot;
-        pivot4.centerFactorX = 0.0;
-        pivot4.centerFactorY = 0.0;
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        if (zzSmooth13 != null) {
-            hSprite.smooth = zzSmooth13;
-        }
+        var hSprite: HSprite = Assets.ui.h_get((isEnable ? "checkOn" : "checkOff"), cgw);
         var bmp: HSprite = hSprite;
         var pixelScale: Float = this.get_pixelScale();
         bmp.scaleX = pixelScale;

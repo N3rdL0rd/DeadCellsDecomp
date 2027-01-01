@@ -55,19 +55,7 @@ class DarknessRemover extends en.Interactive {
         this.deferred = new Pkg_light_DarknessRemover(null);
         this._level.scroller.addChildAt(this.deferred, Const.DP_FOREGROUND);
         this.holes = ([] : Array<{ var dr: Float; var s: HSprite; var scale: Float; }>);
-        var deferred2: Pkg_light_DarknessRemover = this.deferred;
-        var s: HSprite = new HSprite(Assets.fx, "fxDarknessHalo", 0, null);
-        if (deferred2 != null) {
-            deferred2.addChild(s);
-        }
-        var sPivot: SpritePivot = s.pivot;
-        sPivot.centerFactorX = 0.0;
-        sPivot.centerFactorY = 0.0;
-        sPivot.usingFactor = true;
-        sPivot.isUndefined = false;
-        if (__dcNs != null) {
-            s.smooth = __dcNs;
-        }
+        var s: HSprite = Assets.fx.h_get("fxDarknessHalo", __dcNs, this.deferred);
         var sPivot2: SpritePivot = s.pivot;
         sPivot2.centerFactorX = 0.5;
         sPivot2.centerFactorY = 0.5;
@@ -77,19 +65,7 @@ class DarknessRemover extends en.Interactive {
         s.rotation = rotation;
         s.alpha = 0.6;
         this.holes.push(cast { s: s, dr: 0.004 + Math.random() * 0.001, scale: 1.0 });
-        var deferred3: Pkg_light_DarknessRemover = this.deferred;
-        var s2: HSprite = new HSprite(Assets.fx, "fxDarknessHalo", 0, null);
-        if (deferred3 != null) {
-            deferred3.addChild(s2);
-        }
-        var s1Pivot: SpritePivot = s2.pivot;
-        s1Pivot.centerFactorX = 0.0;
-        s1Pivot.centerFactorY = 0.0;
-        s1Pivot.usingFactor = true;
-        s1Pivot.isUndefined = false;
-        if (__dcNs != null) {
-            s2.smooth = __dcNs;
-        }
+        var s2: HSprite = Assets.fx.h_get("fxDarknessHalo", __dcNs, this.deferred);
         var s1Pivot2: SpritePivot = s2.pivot;
         s1Pivot2.centerFactorX = 0.5;
         s1Pivot2.centerFactorY = 0.5;
@@ -99,19 +75,7 @@ class DarknessRemover extends en.Interactive {
         s2.rotation = rotation2;
         s2.alpha = 0.6;
         this.holes.push(cast { s: s2, dr: (0.004 + Math.random() * 0.001) * 2.0, scale: 0.85 });
-        var deferred4: Pkg_light_DarknessRemover = this.deferred;
-        var s3: HSprite = new HSprite(Assets.fx, "fxDarknessHalo", 0, null);
-        if (deferred4 != null) {
-            deferred4.addChild(s3);
-        }
-        var s11Pivot: SpritePivot = s3.pivot;
-        s11Pivot.centerFactorX = 0.0;
-        s11Pivot.centerFactorY = 0.0;
-        s11Pivot.usingFactor = true;
-        s11Pivot.isUndefined = false;
-        if (__dcNs != null) {
-            s3.smooth = __dcNs;
-        }
+        var s3: HSprite = Assets.fx.h_get("fxDarknessHalo", __dcNs, this.deferred);
         var s11Pivot2: SpritePivot = s3.pivot;
         s11Pivot2.centerFactorX = 0.5;
         s11Pivot2.centerFactorY = 0.5;
@@ -121,19 +85,7 @@ class DarknessRemover extends en.Interactive {
         s3.rotation = rotation3;
         s3.alpha = 0.6;
         this.holes.push(cast { s: s3, dr: (0.004 + Math.random() * 0.001) * 3.0, scale: 0.7 });
-        var deferred5: Pkg_light_DarknessRemover = this.deferred;
-        s = new HSprite(Assets.fx, "fxDarknessHalo", 0, null);
-        if (deferred5 != null) {
-            deferred5.addChild(s);
-        }
-        var sPivot3: SpritePivot = s.pivot;
-        sPivot3.centerFactorX = 0.0;
-        sPivot3.centerFactorY = 0.0;
-        sPivot3.usingFactor = true;
-        sPivot3.isUndefined = false;
-        if (__dcNs != null) {
-            s.smooth = __dcNs;
-        }
+        s = Assets.fx.h_get("fxDarknessHalo", __dcNs, this.deferred);
         var sPivot4: SpritePivot = s.pivot;
         sPivot4.centerFactorX = 0.5;
         sPivot4.centerFactorY = 0.5;
@@ -143,30 +95,7 @@ class DarknessRemover extends en.Interactive {
         s.rotation = rotation4;
         s.alpha = 0.6;
         this.holes.push(cast { s: s, dr: (0.004 + Math.random() * 0.001) * 4.0, scale: 0.55 });
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, (this.permanent ? "steleCurseBigSpec" : "steleCurseSmallSpec"), n, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get((this.permanent ? "steleCurseBigSpec" : "steleCurseSmallSpec"), 0, 0.5, 1, __dcNs, __dcNp);
         this.specular = hSprite;
         this._level.scroller.addChildAt(this.specular, Const.DP_ROOM_BACK);
         this.initLight();

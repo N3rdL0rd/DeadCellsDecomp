@@ -91,26 +91,7 @@ class SewerCreature extends en.inter.Npc {
         this.spr.get_anim().registerStateAnim("gollumOff", 99, 0.2, () -> !this.isPresent);
         this.spr.get_anim().registerTransition("idle", "gollumGrabStart", "gollumGrab", null, null, null);
         var lib: SpriteLib = Assets.lib.get("atlas/gollum.atlas");
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = cast 1;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(lib, "gollumWall", 0, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = lib.h_get("gollumWall", 0.5, 1, __dcNs, __dcNp);
         this.wall = hSprite;
         this.wall.blendMode = h2d.BlendMode.None;
         this._level.scroller.addChildAt(this.wall, Const.DP_ROOM_BACK);

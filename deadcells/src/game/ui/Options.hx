@@ -1586,19 +1586,7 @@ class Options extends OptionsBase {
         f2.set_paddingRight(Std.int(value4 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.5));
         f2.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
         Assets.makeText(Lang.t._("Remerciements"), null, true, f2);
-        var zzSmooth0: Null<Bool> = null;
-        var cncLogo: HSprite = new HSprite(Assets.ui, "logoCNC", 0);
-        if (f2 != null) {
-            f2.addChild(cncLogo);
-        }
-        var cncLogoPivot: SpritePivot = cncLogo.pivot;
-        cncLogoPivot.centerFactorX = 0.0;
-        cncLogoPivot.centerFactorY = 0.0;
-        cncLogoPivot.usingFactor = true;
-        cncLogoPivot.isUndefined = false;
-        if (zzSmooth0 != null) {
-            cncLogo.smooth = zzSmooth0;
-        }
+        var cncLogo: HSprite = Assets.ui.h_get("logoCNC", f2);
         cncLogo.smooth = true;
         var scaleX: Float = this.get_pixelScale() * 0.4;
         cncLogo.scaleX = scaleX;
@@ -1620,19 +1608,7 @@ class Options extends OptionsBase {
                 var ow: OptionWidget = new OptionWidget(this, f);
                 ow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                 this.widgets.push(ow);
-                var zzSmooth2: Null<Bool> = null;
-                var fbLogo: HSprite = new HSprite(Assets.ui, idImg2, 0);
-                if (ow != null) {
-                    ow.addChild(fbLogo);
-                }
-                var fbLogoPivot: SpritePivot = fbLogo.pivot;
-                fbLogoPivot.centerFactorX = 0.0;
-                fbLogoPivot.centerFactorY = 0.0;
-                fbLogoPivot.usingFactor = true;
-                fbLogoPivot.isUndefined = false;
-                if (zzSmooth2 != null) {
-                    fbLogo.smooth = zzSmooth2;
-                }
+                var fbLogo: HSprite = Assets.ui.h_get(idImg2, ow);
                 var pixelScale: Float = this.get_pixelScale();
                 fbLogo.scaleX = pixelScale;
                 fbLogo.scaleY = pixelScale;

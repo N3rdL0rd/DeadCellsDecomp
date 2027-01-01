@@ -42,19 +42,7 @@ class Heart extends en.Loot {
         this.sprScaleY = sprScaleY;
         this.sprScaleX = sprScaleY;
         super.setDepth(Const.DP_FOREGROUND);
-        var spr: h2d.Object = this.spr;
-        var hSprite: HSprite = new HSprite(Assets.fx, "forbidden", 0, null);
-        if (spr != null) {
-            spr.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = Assets.fx.h_get("forbidden", __dcNs, this.spr);
         this.forbiddenFx = hSprite;
         var forbiddenFxPivot: SpritePivot = this.forbiddenFx.pivot;
         forbiddenFxPivot.centerFactorX = 0.5;

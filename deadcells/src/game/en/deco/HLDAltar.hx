@@ -42,31 +42,7 @@ class HLDAltar extends en.Deco {
                 }
             }
         }
-        var n: Null<Int> = 0;
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 1.0;
-        var spr: h2d.Object = this.spr;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        if (n == null) {
-            n = 0;
-        }
-        var hSprite: HSprite = new HSprite(friendAtlas, "hyperLightDrifterRoomLight", n);
-        if (spr != null) {
-            spr.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = friendAtlas.h_get("hyperLightDrifterRoomLight", 0, 0.5, 1.0, __dcNs, this.spr);
         this.glow = hSprite;
         this._level.scroller.addChildAt(this.glow, Const.DP_ROOM_BACK_FX);
         this.glow.blendMode = h2d.BlendMode.Add;

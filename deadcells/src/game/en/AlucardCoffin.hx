@@ -46,14 +46,7 @@ class AlucardCoffin extends Entity {
         var baseY: Float = (this.cy + this.yr) * 24.0;
         {
             var smooth: Null<Bool> = null;
-            var parent: h2d.Object = null;
-            var hSprite = new HSprite(atlas, "ukood_coffin_glowWireframe", 0, null);
-            if (parent != null) parent.addChild(hSprite);
-            var pivot = hSprite.pivot;
-            pivot.centerFactorX = 0.0;
-            pivot.centerFactorY = 0.0;
-            pivot.usingFactor = true;
-            pivot.isUndefined = false;
+            var hSprite = atlas.h_get("ukood_coffin_glowWireframe");
             if (smooth != null) hSprite.smooth = smooth;
             this.glow_wireframe = hSprite;
         }
@@ -90,18 +83,7 @@ class AlucardCoffin extends Entity {
         var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         var atlas: SpriteLib = this._level.lDisp.level.slib;
-        var hSprite: HSprite = new HSprite(atlas, "ukood_coffin_glow", 0, null);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = atlas.h_get("ukood_coffin_glow", __dcNs, __dcNp);
         this.glow = hSprite;
         var glowPivot: SpritePivot = this.glow.pivot;
         glowPivot.centerFactorX = 0.5;

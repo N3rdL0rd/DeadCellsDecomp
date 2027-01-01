@@ -890,26 +890,7 @@ class U28_VacuumCleaner extends en.Mob {
                 if (frame < 0 || !fxGoldGorger.groups.exists("goldGorgerOrgue") || (fxGoldGorger.groups.get("goldGorgerOrgue") : LibGroup).frames.length <= 0) {
                     throw "Unknown group " + "goldGorgerOrgue";
                 }
-                var n3: Null<Int>;
-                n3 = (__dcRandom == null ? Std.random : __dcRandom)((fxGoldGorger.groups.get("goldGorgerOrgue") : LibGroup).frames.length);
-                var __dcNs: Null<Bool> = null;
-                if (n3 == null) {
-                    n3 = 0;
-                }
-                var e: HSprite;
-                e = new HSprite(fxGoldGorger, "goldGorgerOrgue", n3);
-                if (__dcNp != null) {
-                    __dcNp.addChild(e);
-                }
-                var ePivot: SpritePivot;
-                ePivot = e.pivot;
-                ePivot.centerFactorX = 0.0;
-                ePivot.centerFactorY = 0.0;
-                ePivot.usingFactor = true;
-                ePivot.isUndefined = false;
-                if (__dcNs != null) {
-                    e.smooth = __dcNs;
-                }
+                var e: HSprite = fxGoldGorger.h_get("goldGorgerOrgue", (__dcRandom == null ? Std.random : __dcRandom)((fxGoldGorger.groups.get("goldGorgerOrgue") : LibGroup).frames.length), __dcNp);
                 var ePivot2: SpritePivot;
                 ePivot2 = e.pivot;
                 ePivot2.centerFactorX = 0.5;

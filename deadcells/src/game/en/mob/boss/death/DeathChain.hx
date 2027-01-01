@@ -15,18 +15,7 @@ class DeathCustomChain extends tool.Chain {
         var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super(Assets.gameElements, "RottingCorps", false, null, 1);
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "RottingCorps", 0);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = Assets.gameElements.h_get("RottingCorps", __dcNs, __dcNp);
         var iPoint: h2d.col.IPoint;
         if (!hSprite.destroyed && hSprite.lib != null && hSprite.groupName != null && hSprite.frameData != null) {
             var frameData: FrameData = hSprite.frameData;

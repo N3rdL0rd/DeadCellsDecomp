@@ -1006,76 +1006,13 @@ class Assets {
                 spr = hSprite9;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.axeKnight_n);
             case "BatDasher":
-                var centerFactorX10: Null<Float> = 0.5;
-                var centerFactorY10: Null<Float> = cast 0;
-                var rpSmooth96: Null<Bool> = null;
-                var rpParent96: h2d.Object = null;
-                if (centerFactorY10 == null) {
-                    centerFactorY10 = 0.0;
-                }
-                if (centerFactorX10 == null) {
-                    centerFactorX10 = 0.0;
-                }
-                var hSprite10: HSprite = new HSprite(Assets.gameElements, "brigitte", 0, null);
-                if (rpParent96 != null) {
-                    rpParent96.addChild(hSprite10);
-                }
-                var pivot11: SpritePivot = hSprite10.pivot;
-                pivot11.centerFactorX = cast(centerFactorX10, Float);
-                pivot11.centerFactorY = cast(centerFactorY10, Float);
-                pivot11.usingFactor = true;
-                pivot11.isUndefined = false;
-                if (rpSmooth96 != null) {
-                    hSprite10.smooth = rpSmooth96;
-                }
+                var hSprite10: HSprite = Assets.gameElements.h_get("brigitte", 0.5, 0);
                 spr = hSprite10;
             case "BatDasherPurple":
-                var centerFactorX11: Null<Float> = 0.5;
-                var centerFactorY11: Null<Float> = cast 0;
-                var rpSmooth95: Null<Bool> = null;
-                var rpParent95: h2d.Object = null;
-                if (centerFactorY11 == null) {
-                    centerFactorY11 = 0.0;
-                }
-                if (centerFactorX11 == null) {
-                    centerFactorX11 = 0.0;
-                }
-                var hSprite11: HSprite = new HSprite(Assets.gameElements, "brigittePurple", 0, null);
-                if (rpParent95 != null) {
-                    rpParent95.addChild(hSprite11);
-                }
-                var pivot12: SpritePivot = hSprite11.pivot;
-                pivot12.centerFactorX = cast(centerFactorX11, Float);
-                pivot12.centerFactorY = cast(centerFactorY11, Float);
-                pivot12.usingFactor = true;
-                pivot12.isUndefined = false;
-                if (rpSmooth95 != null) {
-                    hSprite11.smooth = rpSmooth95;
-                }
+                var hSprite11: HSprite = Assets.gameElements.h_get("brigittePurple", 0.5, 0);
                 spr = hSprite11;
             case "BatKamikaze":
-                var centerFactorX12: Null<Float> = 0.5;
-                var centerFactorY12: Null<Float> = cast 0;
-                var rpSmooth94: Null<Bool> = null;
-                var rpParent94: h2d.Object = null;
-                if (centerFactorY12 == null) {
-                    centerFactorY12 = 0.0;
-                }
-                if (centerFactorX12 == null) {
-                    centerFactorX12 = 0.0;
-                }
-                var hSprite12: HSprite = new HSprite(Assets.gameElements, "doorBreaker", 0, null);
-                if (rpParent94 != null) {
-                    rpParent94.addChild(hSprite12);
-                }
-                var pivot13: SpritePivot = hSprite12.pivot;
-                pivot13.centerFactorX = cast(centerFactorX12, Float);
-                pivot13.centerFactorY = cast(centerFactorY12, Float);
-                pivot13.usingFactor = true;
-                pivot13.isUndefined = false;
-                if (rpSmooth94 != null) {
-                    hSprite12.smooth = rpSmooth94;
-                }
+                var hSprite12: HSprite = Assets.gameElements.h_get("doorBreaker", 0.5, 0);
                 spr = hSprite12;
             case "Behemoth":
                 var lib10: SpriteLib = Assets.lib.get("atlas/behemoth.atlas");
@@ -1244,28 +1181,7 @@ class Assets {
             case "Beholder", "BeholderTtcl", "GenericEliteInfos", "SewerTtcl":
             case "Giant":
             case "GoldenBatKamikaze":
-                var centerFactorX46: Null<Float> = 0.5;
-                var centerFactorY46: Null<Float> = cast 0;
-                var rpSmooth60: Null<Bool> = null;
-                var rpParent60: h2d.Object = null;
-                if (centerFactorY46 == null) {
-                    centerFactorY46 = 0.0;
-                }
-                if (centerFactorX46 == null) {
-                    centerFactorX46 = 0.0;
-                }
-                var hSprite46: HSprite = new HSprite(Assets.gameElements, "doorBreakerGolden", 0, null);
-                if (rpParent60 != null) {
-                    rpParent60.addChild(hSprite46);
-                }
-                var pivot47: SpritePivot = hSprite46.pivot;
-                pivot47.centerFactorX = cast(centerFactorX46, Float);
-                pivot47.centerFactorY = cast(centerFactorY46, Float);
-                pivot47.usingFactor = true;
-                pivot47.isUndefined = false;
-                if (rpSmooth60 != null) {
-                    hSprite46.smooth = rpSmooth60;
-                }
+                var hSprite46: HSprite = Assets.gameElements.h_get("doorBreakerGolden", 0.5, 0);
                 spr = hSprite46;
             case "Golem":
                 var lib43: SpriteLib = Assets.lib.get("atlas/golem.atlas");
@@ -1452,52 +1368,10 @@ class Assets {
                 spr = hSprite77;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Hardypet0_n);
             case "S_WallEggWorm":
-                var centerFactorX78: Null<Float> = 0.5;
-                var centerFactorY78: Null<Float> = cast 0;
-                var rpSmooth28: Null<Bool> = null;
-                var rpParent28: h2d.Object = null;
-                if (centerFactorY78 == null) {
-                    centerFactorY78 = 0.0;
-                }
-                if (centerFactorX78 == null) {
-                    centerFactorX78 = 0.0;
-                }
-                var hSprite78: HSprite = new HSprite(Assets.gameElements, "redWorm", 0, null);
-                if (rpParent28 != null) {
-                    rpParent28.addChild(hSprite78);
-                }
-                var pivot79: SpritePivot = hSprite78.pivot;
-                pivot79.centerFactorX = cast(centerFactorX78, Float);
-                pivot79.centerFactorY = cast(centerFactorY78, Float);
-                pivot79.usingFactor = true;
-                pivot79.isUndefined = false;
-                if (rpSmooth28 != null) {
-                    hSprite78.smooth = rpSmooth28;
-                }
+                var hSprite78: HSprite = Assets.gameElements.h_get("redWorm", 0.5, 0);
                 spr = hSprite78;
             case "S_Worm":
-                var centerFactorX79: Null<Float> = 0.5;
-                var centerFactorY79: Null<Float> = cast 0;
-                var rpSmooth27: Null<Bool> = null;
-                var rpParent27: h2d.Object = null;
-                if (centerFactorY79 == null) {
-                    centerFactorY79 = 0.0;
-                }
-                if (centerFactorX79 == null) {
-                    centerFactorX79 = 0.0;
-                }
-                var hSprite79: HSprite = new HSprite(Assets.gameElements, "worm", 0, null);
-                if (rpParent27 != null) {
-                    rpParent27.addChild(hSprite79);
-                }
-                var pivot80: SpritePivot = hSprite79.pivot;
-                pivot80.centerFactorX = cast(centerFactorX79, Float);
-                pivot80.centerFactorY = cast(centerFactorY79, Float);
-                pivot80.usingFactor = true;
-                pivot80.isUndefined = false;
-                if (rpSmooth27 != null) {
-                    hSprite79.smooth = rpSmooth27;
-                }
+                var hSprite79: HSprite = Assets.gameElements.h_get("worm", 0.5, 0);
                 spr = hSprite79;
             case "S_ZombieFly":
                 var lib74: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
@@ -1539,28 +1413,7 @@ class Assets {
                 spr = hSprite81;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Samurai0_n);
             case "Scarecrow":
-                var centerFactorX82: Null<Float> = 0.5;
-                var centerFactorY82: Null<Float> = cast 0;
-                var rpSmooth24: Null<Bool> = null;
-                var rpParent24: h2d.Object = null;
-                if (centerFactorY82 == null) {
-                    centerFactorY82 = 0.0;
-                }
-                if (centerFactorX82 == null) {
-                    centerFactorX82 = 0.0;
-                }
-                var hSprite82: HSprite = new HSprite(Assets.gameElements, "scareCrow", 0, null);
-                if (rpParent24 != null) {
-                    rpParent24.addChild(hSprite82);
-                }
-                var pivot83: SpritePivot = hSprite82.pivot;
-                pivot83.centerFactorX = cast(centerFactorX82, Float);
-                pivot83.centerFactorY = cast(centerFactorY82, Float);
-                pivot83.usingFactor = true;
-                pivot83.isUndefined = false;
-                if (rpSmooth24 != null) {
-                    hSprite82.smooth = rpSmooth24;
-                }
+                var hSprite82: HSprite = Assets.gameElements.h_get("scareCrow", 0.5, 0);
                 spr = hSprite82;
             case "Scorpio":
                 var lib76: SpriteLib = Assets.lib.get("atlas/spitter.atlas");
@@ -1573,28 +1426,7 @@ class Assets {
                 spr = hSprite84;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.zombieShield_n);
             case "Shielder":
-                var centerFactorX85: Null<Float> = 0.5;
-                var centerFactorY85: Null<Float> = cast 0;
-                var rpSmooth21: Null<Bool> = null;
-                var rpParent21: h2d.Object = null;
-                if (centerFactorY85 == null) {
-                    centerFactorY85 = 0.0;
-                }
-                if (centerFactorX85 == null) {
-                    centerFactorX85 = 0.0;
-                }
-                var hSprite85: HSprite = new HSprite(Assets.gameElements, "shielder", 0, null);
-                if (rpParent21 != null) {
-                    rpParent21.addChild(hSprite85);
-                }
-                var pivot86: SpritePivot = hSprite85.pivot;
-                pivot86.centerFactorX = cast(centerFactorX85, Float);
-                pivot86.centerFactorY = cast(centerFactorY85, Float);
-                pivot86.usingFactor = true;
-                pivot86.isUndefined = false;
-                if (rpSmooth21 != null) {
-                    hSprite85.smooth = rpSmooth21;
-                }
+                var hSprite85: HSprite = Assets.gameElements.h_get("shielder", 0.5, 0);
                 spr = hSprite85;
             case "Shocker":
                 var lib78: SpriteLib = Assets.lib.get("atlas/shocker.atlas");
@@ -1612,28 +1444,7 @@ class Assets {
                 spr = hSprite88;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.soreLooser0_n);
             case "Spawner":
-                var centerFactorX89: Null<Float> = 0.5;
-                var centerFactorY89: Null<Float> = cast 0;
-                var rpSmooth17: Null<Bool> = null;
-                var rpParent17: h2d.Object = null;
-                if (centerFactorY89 == null) {
-                    centerFactorY89 = 0.0;
-                }
-                if (centerFactorX89 == null) {
-                    centerFactorX89 = 0.0;
-                }
-                var hSprite89: HSprite = new HSprite(Assets.gameElements, "spawnerCenter", 0, null);
-                if (rpParent17 != null) {
-                    rpParent17.addChild(hSprite89);
-                }
-                var pivot90: SpritePivot = hSprite89.pivot;
-                pivot90.centerFactorX = cast(centerFactorX89, Float);
-                pivot90.centerFactorY = cast(centerFactorY89, Float);
-                pivot90.usingFactor = true;
-                pivot90.isUndefined = false;
-                if (rpSmooth17 != null) {
-                    hSprite89.smooth = rpSmooth17;
-                }
+                var hSprite89: HSprite = Assets.gameElements.h_get("spawnerCenter", 0.5, 0);
                 spr = hSprite89;
             case "Spawnling":
                 var lib81: SpriteLib = Assets.lib.get("atlas/limon.atlas");

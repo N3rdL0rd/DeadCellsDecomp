@@ -405,19 +405,7 @@ class LoreManager implements hxbit.Serializable {
                 if (plays == null) {
                     plays = 99999;
                 }
-                var rpSmooth:Null<Bool> = null;
-                s = new HSprite(atlas, "fxCandleLoreA", 0);
-                if (rpParent != null) {
-                    rpParent.addChild(s);
-                }
-                var sPivot: SpritePivot = s.pivot;
-                sPivot.centerFactorX = 0.0;
-                sPivot.centerFactorY = 0.0;
-                sPivot.usingFactor = true;
-                sPivot.isUndefined = false;
-                if (rpSmooth != null) {
-                    s.smooth = rpSmooth;
-                }
+                s = atlas.h_get("fxCandleLoreA", rpParent);
                 s.get_anim().play("fxCandleLoreA", plays, null);
                 s.get_anim().genSpeed = 0.25;
                 this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN);
@@ -436,19 +424,7 @@ class LoreManager implements hxbit.Serializable {
                 if (plays2 == null) {
                     plays2 = 99999;
                 }
-                var rpSmooth:Null<Bool> = null;
-                s = new HSprite(atlas, "fxCandleLoreB", 0);
-                if (rpParent != null) {
-                    rpParent.addChild(s);
-                }
-                var sPivot2: SpritePivot = s.pivot;
-                sPivot2.centerFactorX = 0.0;
-                sPivot2.centerFactorY = 0.0;
-                sPivot2.usingFactor = true;
-                sPivot2.isUndefined = false;
-                if (rpSmooth != null) {
-                    s.smooth = rpSmooth;
-                }
+                s = atlas.h_get("fxCandleLoreB", rpParent);
                 s.get_anim().play("fxCandleLoreB", plays2, null);
                 s.get_anim().genSpeed = 0.25;
                 this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN);

@@ -137,19 +137,7 @@ class GridSelector extends Process {
     }
 
     public function getLockSprite(p: h2d.Object, i: Null<Int>): h2d.Object {
-        var zzSmooth: Null<Bool> = null;
-        var hSprite: HSprite = new HSprite(Assets.ui, "locked", 0, null);
-        if (p != null) {
-            p.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = 0.0;
-        pivot.centerFactorY = 0.0;
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (zzSmooth != null) {
-            hSprite.smooth = zzSmooth;
-        }
+        var hSprite: HSprite = Assets.ui.h_get("locked", p);
         return hSprite;
     }
 

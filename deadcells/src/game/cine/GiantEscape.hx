@@ -27,26 +27,7 @@ class GiantEscape extends GameCinematic {
         this.hero = h;
         this.rng = new Rand(0);
         this.diveZone = new h2d.col.Bounds();
-        var centerFactorX: Null<Float> = 0.5;
-        var centerFactorY: Null<Float> = 0.5;
-        if (centerFactorY == null) {
-            centerFactorY = 0.0;
-        }
-        if (centerFactorX == null) {
-            centerFactorX = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(this.hero._level.slib, "rightHeadSide", 0);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
-        var pivot: SpritePivot = hSprite.pivot;
-        pivot.centerFactorX = cast(centerFactorX, Float);
-        pivot.centerFactorY = cast(centerFactorY, Float);
-        pivot.usingFactor = true;
-        pivot.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
+        var hSprite: HSprite = this.hero._level.slib.h_get("rightHeadSide", 0.5, 0.5, __dcNs, __dcNp);
         this.head = hSprite;
         var hero4: en.Hero = this.hero;
         var roomAt: Room;
