@@ -1,0 +1,8 @@
+# Settings of the Linux OpenGL build, shared by the scored and debug builds.
+_base.hxml
+-D windowSize=1280x720
+-lib hlsdl
+-lib hlopenal
+-dce full
+--macro GameSetup.run(['src/game'])
+--macro include('', true, null, ['src/game'])
