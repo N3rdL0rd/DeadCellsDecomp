@@ -21,8 +21,7 @@ class Comboter extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Comboter {
         var e: en.mob.Comboter = new en.mob.Comboter(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function initGfx(): Void {

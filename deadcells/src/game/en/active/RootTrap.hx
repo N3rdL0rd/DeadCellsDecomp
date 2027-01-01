@@ -13,8 +13,7 @@ import en.Active;
 class RootTrap extends en.Active {
     public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.RootTrap {
         var e: en.active.RootTrap = new en.active.RootTrap(h, cx, cy, i);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [37695, 30318, 38538];

@@ -11,8 +11,7 @@ import libs.heaps.slib.HSprite;
 class BackShield extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.BackShield {
         var e: en.mob.BackShield = new en.mob.BackShield(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [7178, 32068, 38538];

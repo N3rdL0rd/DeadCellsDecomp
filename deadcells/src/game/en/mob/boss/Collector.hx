@@ -117,8 +117,7 @@ class Collector extends en.mob.Boss {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, forRTC: Bool = false): en.mob.boss.Collector {
         var e: en.mob.boss.Collector = new en.mob.boss.Collector(lvl, x, y, dmgTier, lifeTier, forRTC);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function initLife(v: Float, max: Null<Int>): Void {

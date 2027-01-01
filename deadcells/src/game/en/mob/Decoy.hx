@@ -11,8 +11,7 @@ import en.Active;
 class Decoy extends en.Mob {
     public static function create(owner: Entity, g: en.Grenade, i: tool.InventItem): en.mob.Decoy {
         var e: en.mob.Decoy = new en.mob.Decoy(owner, g, i);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [7928, 32068, 38538];

@@ -13,8 +13,7 @@ import libs.heaps.slib.SpriteLib;
 class Samurai extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Samurai {
         var e: en.mob.Samurai = new en.mob.Samurai(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [18133, 32068, 38538];
@@ -587,7 +586,7 @@ class Samurai extends en.Mob {
                             inRange2 = false;
                         }
                         if (inRange2) {
-                            if (chargingSkill == null || (chargingSkill.chargeF > 0.0 ? chargingSkill.framesToSec(chargingSkill.chargeF) : 0.0) > 0.32) {
+                            if (chargingSkill == null || (chargingSkill.chargeF > 0.0 ? chargingSkill.framesToSec(chargingSkill.chargeF) : 0.0) > Const.value0("MobAttackAnnounce")) {
                                 if (chargingSkill != null) {
                                     chargingSkill.interrupt();
                                 }

@@ -93,8 +93,7 @@ class Ammo extends en.Loot {
 
     public static function create(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, team: tool.Team): en.loot.Ammo {
         var e: en.loot.Ammo = new en.loot.Ammo(lvl, x, y, i, team);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [60619, 35645, 38538];

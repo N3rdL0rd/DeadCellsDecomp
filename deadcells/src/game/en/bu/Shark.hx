@@ -17,7 +17,7 @@ class Shark extends en.Bullet {
         super(from, atk, ang, spd, null);
         this.radius = 6.0;
         this.hasGravity = true;
-        this.gravity = 0.065 * 0.85;
+        this.gravity = Const.value0("Gravity") * 0.85;
         this.endGravity = this.gravity * 1.3;
         this.hasPierced = false;
     }

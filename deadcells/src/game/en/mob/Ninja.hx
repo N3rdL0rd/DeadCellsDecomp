@@ -26,8 +26,7 @@ class Ninja extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Ninja {
         var e: en.mob.Ninja = new en.mob.Ninja(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function initGfx(): Void {

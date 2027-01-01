@@ -266,7 +266,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             }
         }
         if (k == "charging") {
-            this.cd.setS("active", (cast 99999), false);
+            this.cd.setS("active", (cast Const.value0("LightningWallTiming")), false);
         }
     }
 

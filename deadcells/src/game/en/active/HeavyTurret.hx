@@ -12,8 +12,7 @@ import en.Active;
 class HeavyTurret extends en.active.Turret {
     @:generated public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.HeavyTurret {
         var e: en.active.HeavyTurret = new en.active.HeavyTurret(h, cx, cy, i);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     @:s public var rangeCase: Int;

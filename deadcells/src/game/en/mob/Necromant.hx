@@ -29,8 +29,7 @@ class Necromant extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Necromant {
         var e: en.mob.Necromant = new en.mob.Necromant(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function initGfx(): Void {

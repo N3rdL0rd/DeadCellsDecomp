@@ -13,8 +13,7 @@ class EliteSideKick extends en.Mob {
 
     public static function create(lvl: pr.Level, x: Int, y: Int, e: en.Mob): en.mob.EliteSideKick {
         var e2: en.mob.EliteSideKick = new en.mob.EliteSideKick(lvl, x, y, e);
-        e2.init();
-        return e2;
+        tool.EntityHelper.EntityInit.spawn(e2);
     }
 
     @:s public var lostParentCpt: Int;

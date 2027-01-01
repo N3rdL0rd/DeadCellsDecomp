@@ -8,8 +8,7 @@ import level.LevelTypes.SpotFlags;
 class Crusher extends en.Active {
     public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.Crusher {
         var e: en.active.Crusher = new en.active.Crusher(h, cx, cy, i);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [63447, 30318, 38538];

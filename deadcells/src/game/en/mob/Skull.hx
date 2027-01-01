@@ -9,8 +9,7 @@ import libs.heaps.slib.HSprite;
 class Skull extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Skull {
         var e: en.mob.Skull = new en.mob.Skull(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [46437, 32068, 38538];

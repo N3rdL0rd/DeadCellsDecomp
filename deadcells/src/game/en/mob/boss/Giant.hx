@@ -135,8 +135,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.Giant {
         var e: en.mob.boss.Giant = new en.mob.boss.Giant(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public function get_idleX(): Int {

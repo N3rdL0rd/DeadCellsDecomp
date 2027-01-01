@@ -9,8 +9,7 @@ import en.Active;
 class Cannon extends en.active.Turret {
     @:generated public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.Cannon {
         var e: en.active.Cannon = new en.active.Cannon(h, cx, cy, i);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     @:s public var rangeCase: Int;

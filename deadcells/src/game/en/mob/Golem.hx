@@ -34,8 +34,7 @@ class Golem extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Golem {
         var e: en.mob.Golem = new en.mob.Golem(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public function setAngry(): Void {

@@ -11,8 +11,7 @@ class FlyingCrow extends en.Mob {
 
     public static function create(level: pr.Level, cx: Int, cy: Int, dmgTier: Int, lifeTier: Int, dx: Float, hero: en.Hero, crowManager: en.CrowManager): en.mob.FlyingCrow {
         var e: en.mob.FlyingCrow = new en.mob.FlyingCrow(level, cx, cy, dmgTier, lifeTier, dx, hero, crowManager);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [50959, 32068, 38538];
@@ -48,7 +47,7 @@ class FlyingCrow extends en.Mob {
 
     public override function init(): Void {
         super.init();
-        var innerColor: Int = 16711932;
+        var innerColor: Int = Const.color("TrapFlyingCrowInnerGlowColor");
         var outerColor: Int = 16580863;
         super.setGlowColor(innerColor, outerColor, null, null);
         var fadeOutTime: Null<Float> = null;

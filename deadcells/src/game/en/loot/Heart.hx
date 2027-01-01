@@ -10,8 +10,7 @@ import libs.heaps.slib.SpritePivot;
 class Heart extends en.Loot {
     public static function create(lvl: pr.Level, x: Int, y: Int, big: Bool = false): en.loot.Heart {
         var e: en.loot.Heart = new en.loot.Heart(lvl, x, y, big);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [35536, 35645, 38538];

@@ -9,8 +9,7 @@ import ui.icon.Icon;
 class PreciousItem extends en.Loot {
     public static function create(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem): en.loot.PreciousItem {
         var e: en.loot.PreciousItem = new en.loot.PreciousItem(lvl, x, y, i);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [16024, 35645, 38538];

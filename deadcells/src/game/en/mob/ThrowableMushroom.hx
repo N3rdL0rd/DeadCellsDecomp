@@ -58,8 +58,7 @@ class NunchuckThrowableMushroom extends en.mob.ThrowableMushroom {
 class ThrowableMushroom extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.ThrowableMushroom {
         var e: en.mob.ThrowableMushroom = new en.mob.ThrowableMushroom(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [55332, 32068, 38538];

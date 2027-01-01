@@ -267,7 +267,7 @@ class DarknessRemover extends en.Interactive {
 
     public function getLightColor(): Int {
         if (this.permanent) {
-            return 16351007;
+            return Const.color("PermaDR_Light");
         }
         var value: Float = 1.0 - this.cd.getRatio("alive");
         var red: Float = 5950668 >>> 16;
@@ -281,7 +281,7 @@ class DarknessRemover extends en.Interactive {
 
     public function getParticuleColor(): Int {
         if (this.permanent) {
-            return 15524451;
+            return Const.color("PermaDR_Parts");
         }
         var value: Float = 1.0 - this.cd.getRatio("alive");
         var red: Float = 6716912 >>> 16;

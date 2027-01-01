@@ -202,7 +202,7 @@ class Hero extends Entity {
         this.sideKicks = ([] : Array<Entity>);
         this.runSpd = this.get_infos().props.runSpd;
         this.baseWeight = 1.0;
-        this.gravity = 0.065 * this.get_infos().props.gravityFactor;
+        this.gravity = Const.value0("Gravity") * this.get_infos().props.gravityFactor;
         this.noDamageDuringBossBattle = null;
         this.setBrutalityTier(game.data.brutalityTier);
         this.setSurvivalTier(game.data.survivalTier);
@@ -5113,7 +5113,7 @@ class Hero extends Entity {
     public function checkCursedWeaponHit(a: tool.atk.AttackData): Void {
         if (a.isSuccess() && a.dmgType != DamageType.DarkMatter && !a.hasTag(11)) {
             if (this.affects[32].length > 0 || this.hasWeaponEquipped("EvilSword") || this.hasWeaponEquippedInBackpack("EvilSword")) {
-                if (this._level.game.data.cgData != null && this._level.game.data.cgData.curseHitOnePercent && this.oldLife >= this.maxLife * 0.25 && !this.cd.hasSetS("suddenDeath", (cast 45), false)) {
+                if (this._level.game.data.cgData != null && this._level.game.data.cgData.curseHitOnePercent && this.oldLife >= this.maxLife * 0.25 && !this.cd.hasSetS("suddenDeath", (cast Const.value1("SuddenDeathPrevention")), false)) {
                     this.life = 1;
                     this.oneHitProtectionTrigger();
                     return;
@@ -5481,7 +5481,7 @@ class Hero extends Entity {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 var frames: Float;
-                frames = 45 * this.cd.baseFps;
+                frames = Const.value1("SuddenDeathPrevention") * this.cd.baseFps;
                 var flag2: Bool;
                 if (cd2.has("suddenDeath")) {
                     flag2 = true;

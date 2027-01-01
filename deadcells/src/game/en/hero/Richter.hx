@@ -16,8 +16,7 @@ import UserStats;
 class Richter extends en.Hero {
     public static function create(game: pr.Game): en.hero.Richter {
         var e: en.hero.Richter = new en.hero.Richter(game);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [47917, 60929, 38538];

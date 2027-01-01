@@ -43,8 +43,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool): en.mob.AmazonBrutal {
         var e: en.mob.AmazonBrutal = new en.mob.AmazonBrutal(lvl, x, y, dmgTier, lifeTier, reveal);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function init(): Void {

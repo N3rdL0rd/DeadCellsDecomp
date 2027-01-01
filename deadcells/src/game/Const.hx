@@ -1,7 +1,13 @@
 // This file has been completely decompiled.
+import haxe.macro.Expr;
+#if macro
+import haxe.macro.Context;
+#else
 import libs.Rand;
+#end
 
 class Const {
+#if !macro
     public static var CDB_PATH: String = "data.cdb";
     public static var GLOBAL_FPS: Int = 60;
     public static var FIXED_FPS: Int = 30;
@@ -586,4 +592,47 @@ class Const {
             return Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) * 100;
         }
     }
+#end
+
+    #if macro
+    static var truelle:Map<String, Dynamic>;
+
+    static function constant(id:Expr, field:String):Expr {
+        var name = switch (id.expr) {
+            case EConst(CString(s)): s;
+            default: Context.error("Expected a constant's id", id.pos);
+        }
+        if (truelle == null) {
+            var path = Context.definedValue("resourcesPath") + "/data.cdb";
+            Context.registerModuleDependency("Const", path);
+            var sheets:Array<Dynamic> = haxe.Json.parse(sys.io.File.getContent(path)).sheets;
+            truelle = new Map();
+            for (sheet in sheets)
+                if (sheet.name == "truelle")
+                    for (line in (sheet.lines : Array<Dynamic>))
+                        truelle.set(line.id, line);
+        }
+        var value:Dynamic = truelle.exists(name) ? Reflect.field(truelle.get(name), field) : null;
+        if (value == null)
+            Context.error('No $field for "$name" in the truelle sheet of data.cdb', id.pos);
+        var literal = macro 0;
+        literal.expr = EConst(Std.is(value, Int) ? CInt(Std.string(value)) : CFloat(Std.string(value)));
+        return literal;
+    }
+    #end
+
+    /* Constants of the `truelle` sheet of data.cdb, fixed when the game is compiled. */
+
+    public static macro function value0(id:Expr):Expr {
+        return constant(id, "value0");
+    }
+
+    public static macro function value1(id:Expr):Expr {
+        return constant(id, "value1");
+    }
+
+    public static macro function color(id:Expr):Expr {
+        return constant(id, "color");
+    }
 }
+

@@ -31,8 +31,7 @@ class HauntedArmor extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, canWakeUp: Bool): en.mob.HauntedArmor {
         var e: en.mob.HauntedArmor = new en.mob.HauntedArmor(lvl, x, y, dmgTier, lifeTier, canWakeUp);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function setPosPixel(x: Float, y: Float): Void {

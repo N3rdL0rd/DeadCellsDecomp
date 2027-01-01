@@ -9,8 +9,7 @@ import libs.heaps.slib.SpritePivot;
 class GroundSaw extends en.Active {
     public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.GroundSaw {
         var e: en.active.GroundSaw = new en.active.GroundSaw(h, cx, cy, i);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [44837, 30318, 38538];

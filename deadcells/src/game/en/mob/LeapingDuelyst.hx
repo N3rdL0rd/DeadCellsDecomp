@@ -32,8 +32,7 @@ class LeapingDuelyst extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.LeapingDuelyst {
         var e: en.mob.LeapingDuelyst = new en.mob.LeapingDuelyst(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function initGfx(): Void {

@@ -103,19 +103,19 @@ class BossRushDoor extends en.Interactive {
         var bossRushType3: String = this.bossRushType;
         switch (bossRushType3) {
             case "custom":
-                this.glowColor = 11908533;
+                this.glowColor = Const.color("BossRushDoorCustom");
                 this.typeIdx = tool.bossRush.BossRushData.CUSTOM_BR_IDX;
             case "longHard":
-                this.glowColor = 3522116;
+                this.glowColor = Const.color("BossRushDoorLongHard");
                 this.typeIdx = 3;
             case "longSimple":
-                this.glowColor = 9844513;
+                this.glowColor = Const.color("BossRushDoorLongSimple");
                 this.typeIdx = 2;
             case "shortHard":
-                this.glowColor = 6991698;
+                this.glowColor = Const.color("BossRushDoorShortHard");
                 this.typeIdx = 1;
             case "shortSimple":
-                this.glowColor = 10124144;
+                this.glowColor = Const.color("BossRushDoorShortSimple");
                 this.typeIdx = 0;
             default:
                 this.glowColor = 0;

@@ -47,8 +47,7 @@ class BossCell extends en.Loot {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, k: String): en.loot.BossCell {
         var e: en.loot.BossCell = new en.loot.BossCell(lvl, x, y, k);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function onTouchGround(): Void {

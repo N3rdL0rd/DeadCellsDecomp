@@ -27,8 +27,7 @@ class CrossbowMan extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.CrossbowMan {
         var e: en.mob.CrossbowMan = new en.mob.CrossbowMan(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public function get_arrowTipTracks(): Array<Int> {

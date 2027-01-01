@@ -6,8 +6,7 @@ import libs.heaps.slib.HSprite;
 class EtheralDoorSocle extends en.Active {
     public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem, door: en.inter.door.EtheralDoor): en.active.EtheralDoorSocle {
         var e: en.active.EtheralDoorSocle = new en.active.EtheralDoorSocle(h, cx, cy, i, door);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [58953, 30318, 38538];

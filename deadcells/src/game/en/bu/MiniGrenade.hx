@@ -24,7 +24,7 @@ class MiniGrenade extends en.Bullet {
         this.radius = 14.399999999999999;
         this.maxDist = (cast 11) * 24.0;
         this.hasGravity = true;
-        this.gravity = (cast 0.065 : Float) * 0.85;
+        this.gravity = (cast Const.value0("Gravity") : Float) * 0.85;
         this.endGravity = this.gravity * 1.3;
     }
 

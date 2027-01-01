@@ -52,8 +52,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.Behemoth {
         var e: en.mob.boss.Behemoth = new en.mob.boss.Behemoth(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function initBossBar(): Void {

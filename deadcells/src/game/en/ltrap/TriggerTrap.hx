@@ -206,7 +206,7 @@ class TriggerTrap extends en.LevelTrap {
     public function trigger(): Void {
         this.triggered = true;
         var cd2: tool.Cooldown = this.cd;
-        cd2.setF("triggerCD", 0.32 * this.cd.baseFps, false);
+        cd2.setF("triggerCD", Const.value0("MobAttackAnnounce") * this.cd.baseFps, false);
         this._level.fx.triggerTrapSparks((this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius);
         this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, null);
         this._level.lAudio.playEvent(hxd.Res.sfx.env.trap_log, null, null, null);

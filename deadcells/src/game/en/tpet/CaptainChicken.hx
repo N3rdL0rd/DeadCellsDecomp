@@ -375,9 +375,9 @@ class CaptainChicken extends en.TwitchPet {
                         this.dx *= 0.3;
                         this.dy *= 0.3;
                         if (this.ty > (this.cy+this.yr)*24.) {
-                            super.bump(0.0, ({var magnitude:Float=0.09; -magnitude;}) * (0.9 + Math.random() * 0.20000000000000007), null);
+                            super.bump(0.0, ({var magnitude:Float=Const.value0("TwitchChickenVBump"); -magnitude;}) * (0.9 + Math.random() * 0.20000000000000007), null);
                         } else {
-                            super.bump(0.0, 0.09 * (0.9 + Math.random() * 0.20000000000000007), null);
+                            super.bump(0.0, Const.value0("TwitchChickenVBump") * (0.9 + Math.random() * 0.20000000000000007), null);
                         }
                         var parent4: Entity = this.parent;
                         var x: Float = (parent4.cx + parent4.xr) * 24.0 + Math.random() * 15.0 * (Std.random(2) * 2 - 1);

@@ -10,8 +10,7 @@ import libs.heaps.slib.SpriteLib;
 class WormZombie extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.WormZombie {
         var e: en.mob.WormZombie = new en.mob.WormZombie(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [1243, 32068, 38538];

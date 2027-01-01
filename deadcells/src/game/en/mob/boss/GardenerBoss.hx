@@ -134,8 +134,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.GardenerBoss {
         var e: en.mob.boss.GardenerBoss = new en.mob.boss.GardenerBoss(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function get_shootX(): Float {
@@ -2217,9 +2216,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             flag = false;
         }
         if (!flag && !this.isBeaten) {
-            this._level.game.hero.gravity = 0.065 / cast(this.infos.props.reducedGravityFactor, Float);
+            this._level.game.hero.gravity = Const.value0("Gravity") / cast(this.infos.props.reducedGravityFactor, Float);
         } else {
-            this._level.game.hero.gravity = 0.065;
+            this._level.game.hero.gravity = Const.value0("Gravity");
         }
         if (this.isWateringIntroAnim) {
             this._level.fx.waterSpout((this.cx + this.xr) * 24.0 + this.dir * 60 + 2.0, (this.cy + this.yr) * 24.0 - 25.0, 1, this.waterColorLight);
@@ -3291,7 +3290,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var sickle: en.mob.boss.gardener.Sickle = new en.mob.boss.gardener.Sickle(this, atkData, angle, speed);
         sickle.init();
         sickle.setDepth(Const.DP_FOREGROUND);
-        sickle.maxDist = (cast 11) * 1.5 * 24.0;
+        sickle.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
         return sickle;
     }
 
@@ -3989,7 +3988,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd12: tool.Cooldown = this.cd;
         cd12.unset("shovelDelay");
         Boot.ME.slowMo(1.5, 0.35, true, false);
-        this._level.game.hero.gravity = 0.065;
+        this._level.game.hero.gravity = Const.value0("Gravity");
         var heroCd: tool.Cooldown = this._level.game.hero.cd;
         heroCd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
         if (!this._level.game.isTraining()) {

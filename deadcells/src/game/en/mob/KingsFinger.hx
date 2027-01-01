@@ -13,8 +13,7 @@ import libs.heaps.slib.SpriteLib;
 class KingsFinger extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.KingsFinger {
         var e: en.mob.KingsFinger = new en.mob.KingsFinger(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [6347, 32068, 38538];

@@ -85,8 +85,7 @@ class BeholderTtcl extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.BeholderTtcl {
         var e: en.mob.boss.BeholderTtcl = new en.mob.boss.BeholderTtcl(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {

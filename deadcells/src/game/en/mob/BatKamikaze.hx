@@ -16,8 +16,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.BatKamikaze {
         var e: en.mob.BatKamikaze = new en.mob.BatKamikaze(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     @:generated public static function explode(source: Entity, inf: Rows.MobSkillRow): Void {

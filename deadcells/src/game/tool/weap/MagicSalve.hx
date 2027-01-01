@@ -38,7 +38,7 @@ class MagicSalve extends tool.Weapon {
         item3.getItemData();
         var ang: Float;
         var inf: Rows.ItemRow2 = item3._itemData;
-        var range: Float = (cast 11) * cast(inf.props.range, Float);
+        var range: Float = (cast Const.value0("ShootRange")) * cast(inf.props.range, Float);
         super.consumeAmmo();
         var owner2: en.Hero = this.owner;
         var th: tool.TargetHelper = owner2._team.get_targetHelper().init(owner2);
@@ -57,7 +57,7 @@ class MagicSalve extends tool.Weapon {
             var owner3: en.Hero = this.owner;
             ang = e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner3.cx + owner3.xr) * 24.0);
         } else {
-            ang = super.getBowTargetAng(cast 11, 0.4, null);
+            ang = super.getBowTargetAng(cast Const.value0("ShootRange"), 0.4, null);
         }
         if (e == null && this.owner.cd.has("magicSalveRecentTarget")) {
             ang = this.recentAng + (0.03 + Math.random() * 0.07) * (Std.random(2) * 2 - 1);

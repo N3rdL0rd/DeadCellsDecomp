@@ -76,7 +76,7 @@ class Chain {
         this.offsetX = _offsetX;
         this.chainSpriteBatch.hasRotationScale = true;
         this.mode = tool.ChainMode.InverseKinematic;
-        this.gravity = 0.065;
+        this.gravity = Const.value0("Gravity");
     }
 
     public function init(level: pr.Level, nbInitSegments: Int = 30, _attachedEntity: Entity, layer: Null<Int>): Void {
@@ -364,7 +364,7 @@ class ChainSegment {
         this.angle = 0.0;
         this.dx = 0.0;
         this.dy = 0.0;
-        this.gravity = 0.065;
+        this.gravity = Const.value0("Gravity");
         this.flipX = false;
         this.flipY = false;
         this.length = length;

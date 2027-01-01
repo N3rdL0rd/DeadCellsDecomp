@@ -7,8 +7,7 @@ import libs.heaps.slib.SpriteLib;
 class LancerPurple extends en.mob.Lancer {
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.LancerPurple {
         var e: en.mob.LancerPurple = new en.mob.LancerPurple(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {

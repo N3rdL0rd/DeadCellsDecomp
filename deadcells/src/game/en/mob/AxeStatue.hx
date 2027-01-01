@@ -37,8 +37,7 @@ class AxeStatue extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.AxeStatue {
         var e: en.mob.AxeStatue = new en.mob.AxeStatue(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function init(): Void {

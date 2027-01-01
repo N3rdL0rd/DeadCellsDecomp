@@ -53,7 +53,7 @@ class PurpleBridge extends en.Interactive {
         this.chainEndPoint = new tool.CPoint((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + chainEndPointMarker.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + chainEndPointMarker.cy);
         this.chain = new tool.Chain(null, "chainSegment", (null : Null<h3d.mat.Texture>));
         this.chain.canCollide = false;
-        this.chain.gravity = 0.065 * 0.4;
+        this.chain.gravity = Const.value0("Gravity") * 0.4;
         this.chain.mode = tool.ChainMode.InverseKinematic;
         this.chain.init(this._level, 1, null, null);
         this.chain.getStartX = () -> (this.chainEndPoint.cx + 0.5) * 24.0;

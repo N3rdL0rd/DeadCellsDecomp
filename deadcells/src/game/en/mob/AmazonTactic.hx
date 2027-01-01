@@ -84,8 +84,7 @@ class AmazonTactic extends en.mob.AmazonBase {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool): en.mob.AmazonTactic {
         var e: en.mob.AmazonTactic = new en.mob.AmazonTactic(lvl, x, y, dmgTier, lifeTier, reveal);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public function get_avoidLookTowardHero(): Bool {
@@ -1546,7 +1545,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             super.lockAiS(0.5);
             this.hasGravity = true;
-            this.gravity = 0.065;
+            this.gravity = Const.value0("Gravity");
             this.baseWeight = 1.0;
             this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, super.getOldSkillInfos("topDownShoot").fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, 1.0);
             this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null);
@@ -3051,7 +3050,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 if (Std.is(this.manager.activeAmazon[0].amazon, en.mob.AmazonTactic)) {
                     gc.cm.__add(function(): Void { this.spr.get_anim().play("death", null, null); }, 0, null);
                     gc.cm.__add(function(): Void { this.startPotionAnim(); }, 0, null);
-                    gc.cm.__add(function(): Void { this.gravity = 0.065; }, 0, null);
+                    gc.cm.__add(function(): Void { this.gravity = Const.value0("Gravity"); }, 0, null);
                     gc.cm.__add(function(): Void {
                     }, 800, null);
                 }
@@ -3129,7 +3128,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             gc.cm.__add(function(): Void { this.endPotionAnim(); }, 0, null);
         } else {
             gc.cm.__add(function(): Void { this.startDeathAnim(); }, 0, null);
-            gc.cm.__add(function(): Void { this.gravity = 0.065; }, 0, null);
+            gc.cm.__add(function(): Void { this.gravity = Const.value0("Gravity"); }, 0, null);
             gc.cm.__add(function() {
         var arg0Cd: tool.Cooldown = this.cd;
         arg0Cd.unset("stompAttack");

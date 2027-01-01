@@ -687,7 +687,7 @@ class PullBomb extends en.LevelTrap {
         }
         if (this.skill.chargeF > 0.0) {
             for (e2 in this._level.getEntities(Entity)) {
-                this.tryToApplyForce(e2, 0.13);
+                this.tryToApplyForce(e2, Const.value0("PullBombPhysics"));
             }
         }
     }

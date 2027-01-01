@@ -215,7 +215,7 @@ class CrossBow extends tool.weap.BaseBow {
             var b: en.Bullet = new en.Bullet(this.owner, atk, ang, spd, "smallArrow");
             b.init();
             b.shootFromWeapon(this);
-            b.maxDist = (cast 11) * 0.8 * 24.0;
+            b.maxDist = (cast Const.value0("ShootRange")) * 0.8 * 24.0;
             b.tail = en.BulletTail.Line(16744448, 0.3, null);
             var bSpr: HSprite = b.spr;
             var rtLib:SpriteLib = null;

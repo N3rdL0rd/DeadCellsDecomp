@@ -83,8 +83,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.death.Death {
         var e: en.mob.boss.death.Death = new en.mob.boss.death.Death(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public function get_coreTracks(): Array<Int> {

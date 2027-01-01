@@ -14,8 +14,7 @@ import libs.misc.Bresenham;
 class MariaCat extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.MariaCat {
         var e: en.mob.MariaCat = new en.mob.MariaCat(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [64573, 32068, 38538];

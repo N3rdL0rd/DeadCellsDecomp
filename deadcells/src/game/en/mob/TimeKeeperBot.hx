@@ -37,8 +37,7 @@ class TimeKeeperBot extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.TimeKeeperBot {
         var e: en.mob.TimeKeeperBot = new en.mob.TimeKeeperBot(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function init(): Void {

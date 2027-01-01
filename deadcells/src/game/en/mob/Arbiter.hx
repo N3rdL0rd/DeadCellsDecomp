@@ -24,8 +24,7 @@ class Arbiter extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Arbiter {
         var e: en.mob.Arbiter = new en.mob.Arbiter(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function init(): Void {
@@ -529,7 +528,7 @@ class Arbiter extends en.Mob {
             this._level.fx.sonicShootStart(this.get_shootX(), this.get_shootY(), baseAng, c);
         }
         this._level.fx.sonicShoot(this.get_shootX(), this.get_shootY(), ang, c);
-        b.maxDist = (cast 11) * 1.5 * 24.0;
+        b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
         b.tail = en.BulletTail.Line(c, 1.0, null);
         var bSpr: HSprite = b.spr;
         bSpr.scaleX = 1.0;

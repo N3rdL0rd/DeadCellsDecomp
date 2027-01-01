@@ -4958,7 +4958,7 @@ class LootGen {
         var rseed: Rand = this.rseed;
         var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
         rseed.seed = seed;
-        if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 >= 0.002) {
+        if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 >= Const.value0("LegendaryGemDrop")) {
             return;
         }
         var legendMobs: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);

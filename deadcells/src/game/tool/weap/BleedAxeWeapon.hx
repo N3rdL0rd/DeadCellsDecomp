@@ -16,7 +16,7 @@ class BleedAxeWeapon extends tool.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         super.consumeAmmo();
-        var range: Float = (cast 11) * 0.66;
+        var range: Float = (cast Const.value0("ShootRange")) * 0.66;
         var item: tool.InventItem = this.item;
         var inf: Rows.ItemRow2 = item.getItemData();
         var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);

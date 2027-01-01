@@ -17,8 +17,7 @@ class BonePillar extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.BonePillar {
         var e: en.mob.BonePillar = new en.mob.BonePillar(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public function get_frontShootX(): Float {

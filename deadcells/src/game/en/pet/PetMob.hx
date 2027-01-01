@@ -85,8 +85,7 @@ class PetMob extends en.Mob {
 
     public static function create(lvl: pr.Level, x: Int, y: Int, kind: String, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem, maxDuplicates: Int = 0): en.pet.PetMob {
         var e: en.pet.PetMob = new en.pet.PetMob(lvl, x, y, kind, dmgTier, lifeTier, parent, item, maxDuplicates);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [35936, 32068, 38538];

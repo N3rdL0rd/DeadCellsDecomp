@@ -665,12 +665,12 @@ class MobSkill extends tool.skill.Skill {
         }
         if (!this.announced) {
             var framesToSec: Float = (this.chargeF > 0.0 ? super.framesToSec(this.chargeF) : 0.0);
-            if (0.32 * super.getCastSpeed() >= framesToSec) {
+            if (Const.value0("MobAttackAnnounce") * super.getCastSpeed() >= framesToSec) {
                 this.announce();
             }
         }
         var framesToSec2: Float = (this.chargeF > 0.0 ? super.framesToSec(this.chargeF) : 0.0);
-        if (0.32 + 0.2 >= framesToSec2) {
+        if (Const.value0("MobAttackAnnounce") + 0.2 >= framesToSec2) {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var framesToSec3: Float = (this.chargeF > 0.0 ? super.framesToSec(this.chargeF) : 0.0);

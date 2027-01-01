@@ -63,8 +63,7 @@ class BoilerRoom extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, _black: Bool): en.mob.BoilerRoom {
         var e: en.mob.BoilerRoom = new en.mob.BoilerRoom(lvl, x, y, dmgTier, lifeTier, _black);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public function get_eyePosX(): Float {
@@ -614,7 +613,7 @@ class BoilerRoom extends en.Mob {
             if (!announced3) {
                 var chargeF2: Float = atk.chargeF;
                 var framesToSec2: Float = (chargeF2 > 0.0 ? atk.framesToSec(atk.chargeF) : 0.0);
-                if (framesToSec2 <= 0.32) {
+                if (framesToSec2 <= Const.value0("MobAttackAnnounce")) {
                     announced= true;
                     this._level.fx.attackAnnounceFree(this.get_targetSprPosX(), this.get_targetSprPosY() - 10.0, null);
                 }
@@ -1155,7 +1154,7 @@ class BoilerRoom extends en.Mob {
             if (!announced3) {
                 var chargeF2: Float = atk2.chargeF;
                 var framesToSec3: Float = (chargeF2 > 0.0 ? atk2.framesToSec(atk2.chargeF) : 0.0);
-                if (framesToSec3 <= 0.32) {
+                if (framesToSec3 <= Const.value0("MobAttackAnnounce")) {
                     announced4= true;
                     this._level.fx.attackAnnounceFree(this.get_targetSprPosX(), this.get_targetSprPosY() - 10.0, null);
                 }
@@ -1261,7 +1260,7 @@ class BoilerRoom extends en.Mob {
             if (!announced3) {
                 var chargeF2: Float = atk3.chargeF;
                 var framesToSec: Float = (chargeF2 > 0.0 ? atk3.framesToSec(atk3.chargeF) : 0.0);
-                if (framesToSec <= 0.32) {
+                if (framesToSec <= Const.value0("MobAttackAnnounce")) {
                     announced2= true;
                     this._level.fx.attackAnnounceFree(this.get_targetSprPosX(), this.get_targetSprPosY() - 10.0, null);
                 }

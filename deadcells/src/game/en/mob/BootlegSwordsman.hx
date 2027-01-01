@@ -17,8 +17,7 @@ class BootlegSwordsman extends en.mob.BootlegRandom.BootlegBase {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool): en.mob.BootlegSwordsman {
         var e: en.mob.BootlegSwordsman = new en.mob.BootlegSwordsman(lvl, x, y, dmgTier, lifeTier, reveal);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public function get_isRunning(): Bool {

@@ -42,7 +42,7 @@ class ThrowingCards extends tool.Weapon {
                 var ang: Float;
         switch (cycle) {
             case 0:
-                ang2 = super.getBowTargetAng(cast 11, 0.2, null);
+                ang2 = super.getBowTargetAng(cast Const.value0("ShootRange"), 0.2, null);
                 b = this.createCardBullet(ang2);
                 var glowColor3: Int = cast(super.get_curSkillInf().glowColor, Int);
                 var value: Null<Float> = cast 2;
@@ -52,7 +52,7 @@ class ThrowingCards extends tool.Weapon {
                 b.removeAllLights(true);
                 b.createLight(glowColor3, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
             case 1:
-                ang2 = super.getBowTargetAng(cast 11, 0.2, null);
+                ang2 = super.getBowTargetAng(cast Const.value0("ShootRange"), 0.2, null);
                 var frontCard: en.bu.Card = this.createCardBullet(ang2);
                 var behindCard: en.bu.Card = this.createCardBullet(ang2 + Math.PI);
                 frontCard.shootFromWeapon(this, this.owner.dir * 15);
@@ -111,7 +111,7 @@ class ThrowingCards extends tool.Weapon {
                     b = new en.bu.Card(this.owner, atk, ang, 1.2 + Math.random() * 0.10000000000000009, true);
                     b.init();
                     b.initOrigin((ammo.cx + ammo.xr) * 24.0 + 12.0 * Math.cos(ang), (ammo.cy + ammo.yr) * 24.0 - ammo.hei * 0.5 + 12.0 * Math.sin(ang));
-                    b.maxDist = (cast 11) * 1.25 * 24.0;
+                    b.maxDist = (cast Const.value0("ShootRange")) * 1.25 * 24.0;
                     b.enableHeroFalling(null);
                     var curSkillInf3: Rows.StrikeRow;
                     curSkillInf3 = super.get_curSkillInf();
@@ -166,7 +166,7 @@ class ThrowingCards extends tool.Weapon {
         b.init();
         b.shootFromWeapon(this);
         b.enableHeroFalling(null);
-        b.maxDist = (cast 11) * 1.25 * 24.0;
+        b.maxDist = (cast Const.value0("ShootRange")) * 1.25 * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         var c: Int = super.get_cycle();
         this.owner._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, b.getTailColor());

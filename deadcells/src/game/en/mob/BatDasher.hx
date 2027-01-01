@@ -7,8 +7,7 @@ import level.LevelMap;
 class BatDasher extends en.mob.Bat {
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.BatDasher {
         var e: en.mob.BatDasher = new en.mob.BatDasher(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     @:s public var chargeAng: Float;

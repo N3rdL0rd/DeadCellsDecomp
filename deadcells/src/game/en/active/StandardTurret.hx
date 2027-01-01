@@ -12,8 +12,7 @@ import en.Active;
 class StandardTurret extends en.active.Turret {
     @:generated public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.StandardTurret {
         var e: en.active.StandardTurret = new en.active.StandardTurret(h, cx, cy, i);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     @:s public var rangeCase: Int;

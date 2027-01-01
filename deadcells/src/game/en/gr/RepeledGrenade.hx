@@ -21,7 +21,7 @@ class RepeledGrenade extends en.Grenade {
         this.triggerOnTouchOpponent = false;
         this.dx = (0.95 + Math.random() * 0.10000000000000009) * 0.55 * h.dir;
         this.dy -= (0.95 + Math.random() * 0.10000000000000009) * 0.3;
-        this.gravity = 0.065 * 0.6;
+        this.gravity = Const.value0("Gravity") * 0.6;
         this.frict = 0.99;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("gTimer", 0.5 * this.cd.baseFps, false);

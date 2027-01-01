@@ -7711,7 +7711,7 @@ class Mob extends Entity {
             this._level.addTickAreaAffectS(x, y, 92, cast 1, 0.0);
         }
     });
-        this._level.fx.smallIceExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 8747717);
+        this._level.fx.smallIceExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, Const.color("IceColor"));
         this.setAffectS(23, (cast 1) * this.getDiminishingFactor(76, 1, 3, null));
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 7625956, range * 24.0 * 1.3, cast 1, 1.5, null);
         this._level.viewport.shakeS(0.2, 0.2, 0.2);

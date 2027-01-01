@@ -16,8 +16,7 @@ import shader.NormalMap;
 class AdeleScytheGhost extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem, sprData: SprData): en.pet.AdeleScytheGhost {
         var e: en.pet.AdeleScytheGhost = new en.pet.AdeleScytheGhost(lvl, x, y, dmgTier, lifeTier, parent, item, sprData);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [62401, 32068, 38538];

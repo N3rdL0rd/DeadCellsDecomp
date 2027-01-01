@@ -169,8 +169,7 @@ class CeilTurret extends en.active.Turret {
 
     @:generated public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.CeilTurret {
         var e: en.active.CeilTurret = new en.active.CeilTurret(h, cx, cy, i);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function initGfx(): Void {

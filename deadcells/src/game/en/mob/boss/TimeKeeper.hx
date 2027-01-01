@@ -93,8 +93,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.TimeKeeper {
         var e: en.mob.boss.TimeKeeper = new en.mob.boss.TimeKeeper(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function init(): Void {

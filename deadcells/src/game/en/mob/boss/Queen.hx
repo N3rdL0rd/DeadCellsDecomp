@@ -129,8 +129,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.Queen {
         var e: en.mob.boss.Queen = new en.mob.boss.Queen(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public function get_isInCutScreenPhase(): Bool {
@@ -3242,7 +3241,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.disableGrenadeSkill.dynOnInterrupt = function(_arg: Float) {
                 if (this.focusedGrenade != null) {
                     this.focusedGrenade.enableAllPhysics();
-                    this.focusedGrenade.gravity = 0.065;
+                    this.focusedGrenade.gravity = Const.value0("Gravity");
                     var arg0FocusedGrenade: Entity = this.focusedGrenade;
                     this.focusedGrenade.throwFree(-(arg0FocusedGrenade==null?this.dir:((this.cx+this.xr)*24.0>(arg0FocusedGrenade.cx+arg0FocusedGrenade.xr)*24.0?-1:1))*0.2,-0.2);
                     this.focusedGrenade = null;
@@ -8004,13 +8003,13 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (value5 == null) {
             value5 = 1.0;
         }
-        var n: Int = Std.int(cast(value5, Float) * 255.0) << 24 | 11838936;
+        var n: Int = Std.int(cast(value5, Float) * 255.0) << 24 | Const.color("QueenEyeDot");
         eyeColor2.x = (n >> 16 & 255) / 255.0;
         eyeColor2.y = (n >> 8 & 255) / 255.0;
         eyeColor2.z = (n & 255) / 255.0;
         eyeColor2.w = (n >>> 24) / 255.0;
         var eye5: HSprite = this.eye;
-        eye5.scaleX = 1.2;
+        eye5.scaleX = Const.value0("QueenEyeScale");
         var eye6: HSprite = this.eye;
         eye6.scaleY = 1.0;
         if (this.eye.visible && !this.cd.has("eyeShine")) {
@@ -8026,7 +8025,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (value6 == null) {
             value6 = 1.0;
         }
-        var n2: Int = Std.int(cast(value6, Float) * 255.0) << 24 | 11838936;
+        var n2: Int = Std.int(cast(value6, Float) * 255.0) << 24 | Const.color("QueenEyeDot");
         eyeLeftColor.x = (n2 >> 16 & 255) / 255.0;
         eyeLeftColor.y = (n2 >> 8 & 255) / 255.0;
         eyeLeftColor.z = (n2 & 255) / 255.0;
@@ -8044,7 +8043,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (value7 == null) {
             value7 = 1.0;
         }
-        var n3: Int = Std.int(cast(value7, Float) * 255.0) << 24 | 11838936;
+        var n3: Int = Std.int(cast(value7, Float) * 255.0) << 24 | Const.color("QueenEyeDot");
         eyeRightColor.x = (n3 >> 16 & 255) / 255.0;
         eyeRightColor.y = (n3 >> 8 & 255) / 255.0;
         eyeRightColor.z = (n3 & 255) / 255.0;
@@ -8453,7 +8452,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var fy = this.lastHeadPos.y;
                     var tx = this.headNormalSb.x;
                     var ty = this.headNormalSb.y;
-                    var c = 11838936;
+                    var c = Const.color("QueenEyeDot");
                     var fxClass = this._level.fx;
                     var clamp = MLib.fclamp;
                     ceil = MLib.ceil;

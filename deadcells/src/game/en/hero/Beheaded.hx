@@ -13,8 +13,7 @@ import en.Active;
 class Beheaded extends en.Hero {
     public static function create(game: pr.Game): en.hero.Beheaded {
         var e: en.hero.Beheaded = new en.hero.Beheaded(game);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [65095, 60929, 38538];

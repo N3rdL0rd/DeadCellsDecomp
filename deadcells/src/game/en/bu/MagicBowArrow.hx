@@ -656,6 +656,6 @@ class MagicBowArrow extends en.Bullet {
 
     public override dynamic function onReachMaxDist(): Void {
         this.hasGravity = true;
-        this.endGravity = 0.065 * 0.85;
+        this.endGravity = Const.value0("Gravity") * 0.85;
     }
 }

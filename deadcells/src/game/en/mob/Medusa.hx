@@ -74,8 +74,7 @@ class Medusa extends en.mob.Boss {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Medusa {
         var e: en.mob.Medusa = new en.mob.Medusa(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function get_headX(): Float {

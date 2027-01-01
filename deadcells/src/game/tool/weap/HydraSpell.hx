@@ -50,7 +50,7 @@ class HydraSpell extends tool.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, null);
-        var ang: Float = super.getBowTargetAng(cast 11, 0.2, null);
+        var ang: Float = super.getBowTargetAng(cast Const.value0("ShootRange"), 0.2, null);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, super.get_curSkillInf().canCrit);
         var owner: en.Hero = this.owner;
@@ -73,7 +73,7 @@ class HydraSpell extends tool.Weapon {
             }
         }
         b.shootFromWeapon(this);
-        b.maxDist = (cast 11) * 1.25 * 24.0;
+        b.maxDist = (cast Const.value0("ShootRange")) * 1.25 * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
         var value2: Null<Float> = cast 2;

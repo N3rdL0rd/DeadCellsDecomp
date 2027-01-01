@@ -92,7 +92,7 @@ class MoneyShooter extends tool.Weapon {
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_moneyshot_release, null, null, null);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.addTag(2);
-        var ang: Float = super.getBowTargetAng(cast 11, null, null);
+        var ang: Float = super.getBowTargetAng(cast Const.value0("ShootRange"), null, null);
         var owner4: en.Hero = this.owner;
         var speed: Null<Float> = super.get_curSkillInf().props.speed;
         if (speed == null) {

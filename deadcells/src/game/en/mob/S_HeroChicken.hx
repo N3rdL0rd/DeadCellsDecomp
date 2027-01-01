@@ -8,8 +8,7 @@ import libs.heaps.HParticle;
 class S_HeroChicken extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.S_HeroChicken {
         var e: en.mob.S_HeroChicken = new en.mob.S_HeroChicken(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [64761, 32068, 38538];

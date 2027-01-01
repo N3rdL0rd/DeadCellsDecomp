@@ -34,8 +34,7 @@ class Fly extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Fly {
         var e: en.mob.Fly = new en.mob.Fly(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     @:generated public static function preloadGfx(): SpriteLib {

@@ -14,8 +14,7 @@ class Zombie extends en.Mob {
 
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Zombie {
         var e: en.mob.Zombie = new en.mob.Zombie(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public var jumpHit: tool.Area;

@@ -1060,7 +1060,7 @@ class CarnivorousPlant extends en.LevelTrap {
         }
         e.cancelVelocities();
         var vx: Float = 0.0;
-        var vy: Float = -1.5;
+        var vy: Float = Const.value0("CarnivorousPlantBump");
         e.bump(vx, vy, null);
         if (Std.is(e, en.Hero)) {
             var hero: en.Hero = (cast e : en.Hero);

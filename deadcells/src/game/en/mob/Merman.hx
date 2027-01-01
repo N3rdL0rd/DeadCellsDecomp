@@ -14,8 +14,7 @@ class Merman extends en.mob.Archer {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Merman {
         var e: en.mob.Merman = new en.mob.Merman(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function getKind(): String {

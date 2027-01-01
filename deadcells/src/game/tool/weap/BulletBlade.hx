@@ -374,7 +374,7 @@ class BulletBlade extends tool.Weapon {
                 } else {
                     bSpr.setEmptyTexture();
                 }
-                b.maxDist = (cast 11) * 1.5 * 24.0;
+                b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
                 if (cast(n, Int) > 1) {
                     b.offsetOrigin(0.0, 2 * cast(n, Int) * (-0.5 + i / (cast(n, Int) - 1)));
                     var value6: Float;

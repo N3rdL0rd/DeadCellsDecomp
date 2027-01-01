@@ -210,7 +210,7 @@ class HardLightGun extends tool.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         super.consumeAmmo();
-        var rcase: Float = (cast 11) * 1.5;
+        var rcase: Float = (cast Const.value0("ShootRange")) * 1.5;
         var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
         var owner: en.Hero = this.owner;
         var createFromHeroWeapon: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);

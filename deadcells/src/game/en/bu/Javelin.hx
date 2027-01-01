@@ -133,7 +133,7 @@ class Javelin extends en.Bullet {
         this.frict = 0.85;
         this.hasGravity = true;
         this.collisionMode = CollisionMode.Normal;
-        this.gravity = 0.065 * 0.8;
+        this.gravity = Const.value0("Gravity") * 0.8;
     }
 
     public function getProgress(): Float {

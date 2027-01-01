@@ -142,7 +142,7 @@ class Shark extends tool.Weapon {
     }
 
     public function throwShark(): Void {
-        var ang: Float = this.getTargetAng((cast 11) * 0.4, 0.2, null);
+        var ang: Float = this.getTargetAng((cast Const.value0("ShootRange")) * 0.4, 0.2, null);
         var item: tool.InventItem = this.item;
         var inf: Rows.ItemRow2 = item.getItemData();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);

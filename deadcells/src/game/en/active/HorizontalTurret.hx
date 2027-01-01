@@ -10,8 +10,7 @@ import en.Active;
 class HorizontalTurret extends en.active.Turret {
     @:generated public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.HorizontalTurret {
         var e: en.active.HorizontalTurret = new en.active.HorizontalTurret(h, cx, cy, i);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     @:s public var rangeCase: Int;

@@ -179,7 +179,7 @@ class LaserGlaive extends tool.Weapon {
         b.shootFromWeapon(this);
         b.canStickInWall = false;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
-        b.maxDist = (cast 11) * 1.5 * 24.0;
+        b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
         return false;
     }
 

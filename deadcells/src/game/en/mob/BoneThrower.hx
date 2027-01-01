@@ -23,8 +23,7 @@ class BoneThrower extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.BoneThrower {
         var e: en.mob.BoneThrower = new en.mob.BoneThrower(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function seeThroughOneWays(e: Entity): Bool {

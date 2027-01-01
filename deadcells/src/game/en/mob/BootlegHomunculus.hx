@@ -9,8 +9,7 @@ import libs.heaps.slib.SpriteLib;
 class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool): en.mob.BootlegHomunculus {
         var e: en.mob.BootlegHomunculus = new en.mob.BootlegHomunculus(lvl, x, y, dmgTier, lifeTier, reveal);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public var homunculusOut: Bool;
@@ -185,7 +184,7 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
         super.initSkills();
         this.throwHeadInf = super.getOldSkillInfos("throwHead");
         this.throwHead = super.createOldMobSkill(this.throwHeadInf);
-        this.throwHead.addFrontRect((11 : Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
+        this.throwHead.addFrontRect((Const.value0("ShootRange") : Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
         this.throwHead.canUse = () -> !this.homunculusOut;
         this.throwHead.dynOnAttackAnim = function() {
         this.lookAt(this.aTarget);

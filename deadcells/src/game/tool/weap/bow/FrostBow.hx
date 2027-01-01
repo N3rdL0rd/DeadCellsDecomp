@@ -19,14 +19,14 @@ class FrostBow extends tool.weap.BaseBow {
         if (this.destroyed) {
             return;
         }
-        this.owner._level.fx.tailFrost(b, 8747717);
+        this.owner._level.fx.tailFrost(b, Const.color("IceColor"));
         var bSpr: HSprite = b.spr;
         bSpr.scaleY *= -1.0;
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
         super.shoot(bulletsOut);
-        var c: Int = 8747717;
+        var c: Int = Const.color("IceColor");
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var ang: Float = super.getBowTargetAng(cast 11, null, null);
         var spd: Null<Float> = 1.2;

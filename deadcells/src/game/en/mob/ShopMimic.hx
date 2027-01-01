@@ -91,8 +91,7 @@ class ShopMimic extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, merchantType: MerchantType, bonusAttack: en.mob.BonusAttackType, itemToEat: en.inter.ItemDrop): en.mob.ShopMimic {
         var e: en.mob.ShopMimic = new en.mob.ShopMimic(lvl, x, y, dmgTier, lifeTier, merchantType, bonusAttack, itemToEat);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function init(): Void {

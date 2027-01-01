@@ -12,8 +12,7 @@ import libs.heaps.slib.SpritePivot;
 class GoldOre extends en.Loot {
     public static function create(lvl: pr.Level, x: Int, y: Int, val: Null<Int> = 1, combo: Bool = false): en.loot.GoldOre {
         var e: en.loot.GoldOre = new en.loot.GoldOre(lvl, x, y, val, combo);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [19532, 35645, 38538];

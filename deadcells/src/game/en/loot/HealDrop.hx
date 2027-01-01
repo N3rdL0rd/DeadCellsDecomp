@@ -10,8 +10,7 @@ import libs.heaps.slib.SpritePivot;
 class HealDrop extends en.Loot {
     public static function create(lvl: pr.Level, x: Int, y: Int, healPct: Float): en.loot.HealDrop {
         var e: en.loot.HealDrop = new en.loot.HealDrop(lvl, x, y, healPct);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [53189, 35645, 38538];

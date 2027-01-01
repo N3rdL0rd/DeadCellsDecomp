@@ -34,14 +34,14 @@ class FireBall extends tool.Weapon {
         this.owner._level.viewport.bumpDir(this.owner.dir, null);
         var rx: Int = 96;
         var ry: Int = 72;
-        var ang: Float = super.getBowTargetAng(cast 11, 0.2, null);
+        var ang: Float = super.getBowTargetAng(cast Const.value0("ShootRange"), 0.2, null);
         var item: tool.InventItem = this.item;
         var inf: Rows.ItemRow2 = item.getItemData();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var b: en.bu.FireBall = new en.bu.FireBall(this.owner, atk, ang, 0.8 + Math.random() * 0.09999999999999998);
         b.init();
         b.shootFromWeapon(this);
-        b.maxDist = (cast 11) * 1.25 * 24.0;
+        b.maxDist = (cast Const.value0("ShootRange")) * 1.25 * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
         var value: Null<Float> = cast 2;

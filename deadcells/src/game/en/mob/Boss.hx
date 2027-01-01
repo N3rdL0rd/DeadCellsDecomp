@@ -10,8 +10,7 @@ import ui.HUD;
 class Boss extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, k: String, dmgTier: Int, lifeTier: Int): en.mob.Boss {
         var e: en.mob.Boss = new en.mob.Boss(lvl, x, y, k, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [44161, 32068, 38538];

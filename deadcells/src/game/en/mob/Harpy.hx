@@ -13,8 +13,7 @@ import libs.misc.Bresenham;
 class Harpy extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Harpy {
         var e: en.mob.Harpy = new en.mob.Harpy(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [35335, 32068, 38538];

@@ -841,7 +841,7 @@ class LegendaryAltar extends en.Interactive {
         var noSetS: Bool = this.item != null && !this.cd.hasSetS("lockCheck", 0.12, false);
         if (noSetS) {
             this.locked = false;
-            var d2: Float = cast 14;
+            var d2: Float = cast Const.value0("LegendaryAltarRange");
             d2 *= d2;
             for (e in this._level.getEntities(en.Mob)) {
                 var flag2: Bool;

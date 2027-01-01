@@ -35,8 +35,7 @@ class Blowgunner extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Blowgunner {
         var e: en.mob.Blowgunner = new en.mob.Blowgunner(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public function get_blowgunTracks(): Array<Int> {
@@ -342,7 +341,7 @@ class Blowgunner extends en.Mob {
         this.shoot = super.createOldMobSkill(inf);
         var announced: Bool = false;
         var lastAngle: Float = 0.0;
-        var totalTimeBeforeAnnouce: Float = inf.charge - 0.32 - 0.2;
+        var totalTimeBeforeAnnouce: Float = inf.charge - Const.value0("MobAttackAnnounce") - 0.2;
         this.shootOffsetDist = cast(inf.props.distance, Float);
         this.shootOffsetX = cast(inf.props.x, Float);
         this.shootOffsetY = cast(inf.props.y, Float);
@@ -457,7 +456,7 @@ class Blowgunner extends en.Mob {
                 this.shootAng = (ang != null ? ang : this.shootAng);
                 var shoot: tool.skill.OldMobSkill = this.shoot;
                 var framesToSec: Float = (shoot.chargeF > 0.0 ? shoot.framesToSec(shoot.chargeF) : 0.0);
-                var timeBeforeAnnouce: Float = framesToSec - 0.32;
+                var timeBeforeAnnouce: Float = framesToSec - Const.value0("MobAttackAnnounce");
                 var ratio: Float = 1.0 - timeBeforeAnnouce / totalTimeBeforeAnnouce;
                 var shootAng: Float = cast(this.shootAng, Float);
                 lastAngle = shootAng + (lastAngle - shootAng) * ratio;

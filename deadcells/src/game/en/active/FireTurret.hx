@@ -13,8 +13,7 @@ import libs.heaps.slib.SpritePivot;
 class FireTurret extends en.active.Turret {
     @:generated public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.FireTurret {
         var e: en.active.FireTurret = new en.active.FireTurret(h, cx, cy, i);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     @:s public var rangeCase: Int;
@@ -44,7 +43,7 @@ class FireTurret extends en.active.Turret {
 
     public override function initStats(): Void {
         super.initStats();
-        this.rangeCase = Std.int((cast 11) * 0.5);
+        this.rangeCase = Std.int((cast Const.value0("ShootRange")) * 0.5);
         super.clearActiveCells();
         var nextRangeCase: Int = this.rangeCase + 1;
         for (x in -this.rangeCase...nextRangeCase) {

@@ -321,7 +321,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         this.fallStartY = 99999.0;
         this.dx = this.dy = this.bdx = this.bdy = 0.0;
         this.hasGravity = true;
-        this.gravity = 0.065;
+        this.gravity = Const.value0("Gravity");
         if (this.onDirChange != null && this.dir != 1) {
             this.onDirChange(1);
         }
@@ -2460,12 +2460,12 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 for (c in this.iceClones) {
                     c.e.set_visible(true);
                 }
-                this._level.fx.freeze(this, 8747717);
+                this._level.fx.freeze(this, Const.color("IceColor"));
             } else {
                 for (c in this.iceClones) {
                     c.e.set_visible(false);
                 }
-                this._level.fx.unfreeze(this, 8747717);
+                this._level.fx.unfreeze(this, Const.color("IceColor"));
             }
             if (this.spr._animManager != null) {
                 if (this.affects[23].length > 0) {

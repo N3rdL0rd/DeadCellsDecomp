@@ -23,8 +23,7 @@ class Hand extends en.mob.boss.giant.HandBase {
 
     @:generated public static function create(giant: en.mob.boss.Giant, right: Bool, damageTier: Int, lifeTier: Int): en.mob.boss.giant.Hand {
         var e: en.mob.boss.giant.Hand = new en.mob.boss.giant.Hand(giant, right, damageTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function get_idleX(): Float {

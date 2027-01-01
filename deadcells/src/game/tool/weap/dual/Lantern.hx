@@ -467,7 +467,7 @@ class LanternRanged extends tool.weap.BaseBow {
         item3.getItemData();
         var ang: Float;
         var inf: Rows.ItemRow2 = item3._itemData;
-        var range: Float = (cast 11) * cast(inf.props.range, Float);
+        var range: Float = (cast Const.value0("ShootRange")) * cast(inf.props.range, Float);
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.8);
         this.bulletSoul = this.consumeSoul();
         var bulletSoulCd: tool.Cooldown = this.bulletSoul.cd;

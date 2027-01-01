@@ -25,8 +25,7 @@ class Blobby extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Blobby {
         var e: en.mob.Blobby = new en.mob.Blobby(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function get_shootX(): Float {
@@ -763,7 +762,7 @@ class Blobby extends en.Mob {
             return;
         };
         atk3.dynOnCharging = (inf) -> {
-            var f=0.32;var announce=1.0-f;
+            var f=Const.value0("MobAttackAnnounce");var announce=1.0-f;
             this._level.fx.chargeSemiCircle((this.cx + this.xr) * 24.0 + this.dir * offset, (this.cy + this.yr) * 24.0 - this.hei * 0.5, inf3.radius * 24.0, Math.min(1.0, inf / announce), 30952);
             return;
         };

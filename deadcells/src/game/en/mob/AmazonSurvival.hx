@@ -59,8 +59,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool): en.mob.AmazonSurvival {
         var e: en.mob.AmazonSurvival = new en.mob.AmazonSurvival(lvl, x, y, dmgTier, lifeTier, reveal);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function get_shootX(): Float {
@@ -1642,8 +1641,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
             if (this.chainHookRight.isBack) {
                 this.chainLeft.updateNbSegments(Std.int(Math.max(5.0, Std.int(distHandToBallLeft / this.chainLeft.segmentLength) + 1)));
                 this.chainRight.updateNbSegments(Std.int(Math.max(5.0, Std.int(distHandToBallRight / this.chainRight.segmentLength) + 1)));
-                this.chainLeft.gravity = 0.065;
-                this.chainRight.gravity = 0.065;
+                this.chainLeft.gravity = Const.value0("Gravity");
+                this.chainRight.gravity = Const.value0("Gravity");
             }
             this.chainLeft.update();
             this.chainRight.update();

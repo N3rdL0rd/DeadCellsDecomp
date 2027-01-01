@@ -4,8 +4,7 @@ package en.mob;
 class S_WallEggWorm extends en.mob.S_Worm {
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.S_WallEggWorm {
         var e: en.mob.S_WallEggWorm = new en.mob.S_WallEggWorm(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {

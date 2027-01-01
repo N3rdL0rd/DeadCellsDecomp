@@ -472,7 +472,7 @@ class WreckingBall extends tool.Weapon {
             if (super.get_cycle() == 3 && super.isCharging()) {
                 this.chain.gravity = 0.0;
             } else {
-                this.chain.gravity = 0.065;
+                this.chain.gravity = Const.value0("Gravity");
             }
             this.chain.update();
         } else {

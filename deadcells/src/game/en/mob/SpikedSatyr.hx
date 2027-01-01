@@ -23,8 +23,7 @@ class SpikedSatyr extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.SpikedSatyr {
         var e: en.mob.SpikedSatyr = new en.mob.SpikedSatyr(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function initGfx(): Void {
@@ -284,7 +283,7 @@ class SpikedSatyr extends en.Mob {
             }
             var chargeF2: Float = s.chargeF;
             var framesToSec: Float = (chargeF2 > 0.0 ? s.framesToSec(s.chargeF) : 0.0);
-            if (framesToSec <= 0.32 && !this.cd.hasSetF("turnAnnounce", this.cd.baseFps, false)) {
+            if (framesToSec <= Const.value0("MobAttackAnnounce") && !this.cd.hasSetF("turnAnnounce", this.cd.baseFps, false)) {
                 this._level.fx.attackAnnounce(this);
             }
         };

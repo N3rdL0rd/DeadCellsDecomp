@@ -24,8 +24,7 @@ class Morpher extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Morpher {
         var e: en.mob.Morpher = new en.mob.Morpher(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public function willMorph(): Bool {
@@ -157,7 +156,7 @@ class Morpher extends en.Mob {
             var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
             var b: en.bu.MagicBall = new en.bu.MagicBall(this, atk, ang, cast(propsSpeed, Float) * rand, 10771309);
             b.init();
-            b.maxDist = (cast 11) * 1.5 * 24.0;
+            b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
             b.ignoreWalls = true;
         }
         var this4: en.mob.Morpher = this;

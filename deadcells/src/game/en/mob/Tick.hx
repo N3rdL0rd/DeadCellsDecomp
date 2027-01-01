@@ -12,8 +12,7 @@ import libs.heaps.slib.HSpriteBatch;
 class Tick extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Tick {
         var e: en.mob.Tick = new en.mob.Tick(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [10536, 32068, 38538];
@@ -317,7 +316,7 @@ class Tick extends en.Mob {
         bullet.init();
         var loadCache: hxd.res.Resource = hxd.Res.sfx.weapon.hit_blood;
         bullet.hitSound = bullet.blockSound = (cast loadCache : hxd.res.Sound);
-        bullet.maxDist = (cast 11) * 1.5 * 24.0;
+        bullet.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
         this._level.fx.playAnimOld("shot", (bullet.cx + bullet.xr) * 24.0, (bullet.cy + bullet.yr) * 24.0 - bullet.hei * 0.5, this.dir, null, null, null);
         this._level.fx.shoot(super.get_shootX(), super.get_shootY(), ang, 7819992);
     }

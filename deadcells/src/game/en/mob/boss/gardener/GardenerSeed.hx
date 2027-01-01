@@ -23,7 +23,7 @@ class GardenerSeed extends en.Interactive {
         this.inf = coll.getOldSkillInfos("seed");
         this.baseWeight = 0.0;
         super.set_targetable(true);
-        this.gravity = 0.065;
+        this.gravity = Const.value0("Gravity");
         this.radius = this.inf.radius * 24.0;
         this.hei = this.radius * 2.0;
         this.frict = 1.0;

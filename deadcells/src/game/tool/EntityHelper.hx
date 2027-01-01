@@ -3,8 +3,8 @@ package tool;
 
 #if macro
 import haxe.macro.Context;
-import haxe.macro.Expr;
 #end
+import haxe.macro.Expr;
 
 #if !macro
 @:autoBuild(tool.EntityHelper.EntityHelperMacro.build())
@@ -23,3 +23,10 @@ class EntityHelperMacro {
     }
 }
 #end
+
+class EntityInit {
+    /** The end of every entity's `create`: initialises `e` and returns it. **/
+    public static macro function spawn(e:Expr):Expr {
+        return macro { $e.init(); return $e; };
+    }
+}

@@ -10,8 +10,7 @@ import libs.heaps.slib.SpritePivot;
 class Shielder extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Shielder {
         var e: en.mob.Shielder = new en.mob.Shielder(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [39426, 32068, 38538];

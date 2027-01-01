@@ -72,7 +72,7 @@ class ThrowableStuff extends tool.Weapon {
         super.onExecute();
         super.consumeAmmo();
         var c: Null<Int> = super.get_curSkillInf().glowColor;
-        var rcase: Float = cast 11;
+        var rcase: Float = cast Const.value0("ShootRange");
         var owner2: en.Hero = this.owner;
         var th: tool.TargetHelper = owner2._team.get_targetHelper().init(owner2);
         th.removeIf(function(e: Entity): Bool {

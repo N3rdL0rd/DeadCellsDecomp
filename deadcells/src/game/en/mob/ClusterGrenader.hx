@@ -21,8 +21,7 @@ class ClusterGrenader extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.ClusterGrenader {
         var e: en.mob.ClusterGrenader = new en.mob.ClusterGrenader(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function initGfx(): Void {

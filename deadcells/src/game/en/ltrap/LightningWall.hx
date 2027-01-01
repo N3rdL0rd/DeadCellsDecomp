@@ -359,7 +359,7 @@ class LightningWall extends en.LevelTrap {
         super.onCooldownEnd(k, subIndex);
         if (k == "charging") {
             var cd2: tool.Cooldown = this.cd;
-            cd2.setF("active", (cast 99999) * this.cd.baseFps, false);
+            cd2.setF("active", (cast Const.value0("LightningWallTiming")) * this.cd.baseFps, false);
         }
     }
 
@@ -468,9 +468,9 @@ class LightningWall extends en.LevelTrap {
                         var from: tool.FPoint;
                         switch (rot3) {
                             case 0, 2:
-                                e.bump(0.45 * ((e.cx + e.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? 1 : -1), 0.0, null);
+                                e.bump(Const.value0("LightningWallBump") * ((e.cx + e.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? 1 : -1), 0.0, null);
                             default:
-                                e.bump(0.0, 0.45 * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 > (this.cy + this.yr) * 24.0 - this.hei * 0.5 ? 1 : -1), null);
+                                e.bump(0.0, Const.value0("LightningWallBump") * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 > (this.cy + this.yr) * 24.0 - this.hei * 0.5 ? 1 : -1), null);
                         }
                         cd = e.cd;
                         cd.setF("lWallHit", 0.1 * e.cd.baseFps, false);

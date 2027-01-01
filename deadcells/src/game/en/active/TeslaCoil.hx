@@ -14,8 +14,7 @@ import libs.misc.Bresenham;
 class TeslaCoil extends en.active.Turret {
     @:generated public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.TeslaCoil {
         var e: en.active.TeslaCoil = new en.active.TeslaCoil(h, cx, cy, i);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public var rangeCase: Int;

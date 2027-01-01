@@ -40,8 +40,7 @@ class U28_VacuumCleaner extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.U28_VacuumCleaner {
         var e: en.mob.U28_VacuumCleaner = new en.mob.U28_VacuumCleaner(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     @:generated public static function preloadGfx(): SpriteLib {

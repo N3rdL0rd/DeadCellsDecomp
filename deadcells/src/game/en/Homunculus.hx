@@ -89,7 +89,7 @@ class Homunculus extends Entity {
         this.attachedToHero = attachedToHero;
         this.forCinematic = forCinematic;
         this.xr = 0.5;
-        this.color = 7519055;
+        this.color = Const.color("HomunculusColor1");
         this.hei = 15.84;
         super.set_targetable(false);
         super.set_team(this._level.teamHero);
@@ -188,7 +188,7 @@ class Homunculus extends Entity {
             var n3: Int;
             n3 = Std.int(cast(value, Float) * 255.0);
             n3 = n3 << 24;
-            n3 = n3 | 5189122;
+            n3 = n3 | Const.color("HomunculusColor2");
             e1Color.x = (n3 >> 16 & 255) / 255.0;
             e1Color.y = (n3 >> 8 & 255) / 255.0;
             e1Color.z = (n3 & 255) / 255.0;
@@ -228,7 +228,7 @@ class Homunculus extends Entity {
             if (rtSpriteSmooth86 != null) {
                 e11.smooth = rtSpriteSmooth86;
             }
-            var color: Int = (i % 3 == 0 ? 5189122 : this.color);
+            var color: Int = (i % 3 == 0 ? Const.color("HomunculusColor2") : this.color);
             var e11Color: h3d.Vector;
             e11Color = e11.color;
             var value2: Null<Float>;
@@ -1807,13 +1807,13 @@ class Homunculus extends Entity {
             var p: HParticle = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite"), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : { var __alloc: Int; }), null);
             var rtChannelWeight1374: Float = 1.0;
             var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var mixedRed: Float = red + ((((13049661 : UInt) >>> 16) : UInt) - red) * rtChannelWeight1374;
+            var mixedRed: Float = red + ((((Const.color("HeroEyeHalo") : UInt) >>> 16) : UInt) - red) * rtChannelWeight1374;
             p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
             var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var mixedGreen: Float = green + ((((13049661 : UInt) >>> 8 & 255) : UInt) - green) * rtChannelWeight1374;
+            var mixedGreen: Float = green + ((((Const.color("HeroEyeHalo") : UInt) >>> 8 & 255) : UInt) - green) * rtChannelWeight1374;
             p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
             var blue: Float = (((16777215 : UInt) & 255) : UInt);
-            var mixedBlue: Float = blue + ((((13049661 : UInt) & 255) : UInt) - blue) * rtChannelWeight1374;
+            var mixedBlue: Float = blue + ((((Const.color("HeroEyeHalo") : UInt) & 255) : UInt) - blue) * rtChannelWeight1374;
             p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
             @:bypassAccessor p.scaleX=@:bypassAccessor p.scaleY=1.0+Math.random();
@@ -1826,13 +1826,13 @@ class Homunculus extends Entity {
             p = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite"), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : { var __alloc: Int; }), null);
             var rtChannelWeight1393: Float = 1.0;
             var red2: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var mixedRed2: Float = red2 + ((((13049661 : UInt) >>> 16) : UInt) - red2) * rtChannelWeight1393;
+            var mixedRed2: Float = red2 + ((((Const.color("HeroEyeHalo") : UInt) >>> 16) : UInt) - red2) * rtChannelWeight1393;
             p.r = Std.int((mixedRed2 > 0.0 ? mixedRed2 + 0.5 : (mixedRed2 < 0.0 ? mixedRed2 - 0.5 : 0.0))) / 255.0;
             var green2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var mixedGreen2: Float = green2 + ((((13049661 : UInt) >>> 8 & 255) : UInt) - green2) * rtChannelWeight1393;
+            var mixedGreen2: Float = green2 + ((((Const.color("HeroEyeHalo") : UInt) >>> 8 & 255) : UInt) - green2) * rtChannelWeight1393;
             p.g = Std.int((mixedGreen2 > 0.0 ? mixedGreen2 + 0.5 : (mixedGreen2 < 0.0 ? mixedGreen2 - 0.5 : 0.0))) / 255.0;
             var blue2: Float = (((16777215 : UInt) & 255) : UInt);
-            var value52: Float = blue2 + ((((13049661 : UInt) & 255) : UInt) - blue2) * rtChannelWeight1393;
+            var value52: Float = blue2 + ((((Const.color("HeroEyeHalo") : UInt) & 255) : UInt) - blue2) * rtChannelWeight1393;
             p.b = Std.int((value52 > 0.0 ? value52 + 0.5 : (value52 < 0.0 ? value52 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
             @:bypassAccessor p.scaleX=@:bypassAccessor p.scaleY=1.0+Math.random();

@@ -4,8 +4,7 @@ package en.bu;
 class WreckingBallHeroAmmo extends en.loot.Ammo {
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, w: tool.weap.WreckingBall, innerColor: Int, outerColor: Int): en.bu.WreckingBallHeroAmmo {
         var e: en.bu.WreckingBallHeroAmmo = new en.bu.WreckingBallHeroAmmo(lvl, x, y, i, w, innerColor, outerColor);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public var fromWeapon: tool.weap.WreckingBall;

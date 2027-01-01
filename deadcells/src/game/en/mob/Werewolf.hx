@@ -10,8 +10,7 @@ import libs.heaps.slib.SpriteLib;
 class Werewolf extends en.mob.Rampager {
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, mini: Bool): en.mob.Werewolf {
         var e: en.mob.Werewolf = new en.mob.Werewolf(lvl, x, y, dmgTier, lifeTier, mini);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     @:s public var mini: Bool;

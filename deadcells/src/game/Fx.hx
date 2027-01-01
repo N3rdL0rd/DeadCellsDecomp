@@ -34522,7 +34522,7 @@ class Fx extends Process {
         p.scaleMul = 0.97 + Math.random() * 0.010000000000000009;
         p.alphaFlicker = 0.5;
         p.set_lifeS(0.1 + Math.random() * 0.1);
-        var delayF2: Float = (totalDurationS - 0.32) * p.fps;
+        var delayF2: Float = (totalDurationS - Const.value0("MobAttackAnnounce")) * p.fps;
         p.delayF = delayF2;
         p.onUpdate = this._lightningFlicker;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
@@ -34535,7 +34535,7 @@ class Fx extends Process {
         p.scaleMul = 0.97 + Math.random() * 0.010000000000000009;
         p.alphaFlicker = 0.5;
         p.set_lifeS(0.1 + Math.random() * 0.1);
-        var delayF3: Float = (totalDurationS - 0.32) * p.fps;
+        var delayF3: Float = (totalDurationS - Const.value0("MobAttackAnnounce")) * p.fps;
         p.delayF = delayF3;
         p.onUpdate = this._lightningFlicker;
     }
@@ -36800,7 +36800,7 @@ class Fx extends Process {
         var fxLightning: Float = _power;
         var c: Float = _ratio;
         var power: Float = _totalDurationS;
-        var mobAttackAnnounce: Float = 0.32;
+        var mobAttackAnnounce: Float = Const.value0("MobAttackAnnounce");
         var lightningFlicker: ((HParticle) -> Void) = this._lightningFlicker;
         var a: Float = -1.57;
         var n: Int = 7;

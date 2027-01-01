@@ -327,13 +327,13 @@ class Bullet extends Entity {
 
     public function enableHeroFalling(endGravMul: Null<Float> = 1.0): Void {
         this.hasGravity = true;
-        this.gravity = 0.065 * 0.1;
-        this.endGravity = 0.065 * 0.78 * cast(endGravMul, Float);
+        this.gravity = Const.value0("Gravity") * 0.1;
+        this.endGravity = Const.value0("Gravity") * 0.78 * cast(endGravMul, Float);
     }
 
     public function enableDefaultGravity(intensity: Null<Float> = 1.0): Void {
         this.hasGravity = true;
-        this.gravity = 0.065 * cast(intensity, Float);
+        this.gravity = Const.value0("Gravity") * cast(intensity, Float);
         this.endGravity = this.gravity;
     }
 

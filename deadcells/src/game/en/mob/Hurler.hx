@@ -25,8 +25,7 @@ class Hurler extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Hurler {
         var e: en.mob.Hurler = new en.mob.Hurler(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public function get_handTracks(): Array<Int> {

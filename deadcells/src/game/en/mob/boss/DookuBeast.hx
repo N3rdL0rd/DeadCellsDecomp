@@ -127,8 +127,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.DookuBeast {
         var e: en.mob.boss.DookuBeast = new en.mob.boss.DookuBeast(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public function get_wallDir(): Int {
@@ -956,7 +955,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (!announced5) {
                 var chargeF2: Float = atk.chargeF;
                 var framesToSec: Float = (chargeF2 > 0.0 ? atk.framesToSec(atk.chargeF) : 0.0);
-                if (framesToSec <= 0.32) {
+                if (framesToSec <= Const.value0("MobAttackAnnounce")) {
                     this._level.fx.attackAnnounceFree(this.get_headX(), this.get_headY(), null);
                     announced = true;
                 }
@@ -1026,7 +1025,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     framesToSec = 0.0;
                 }
-                if (framesToSec <= 0.32) {
+                if (framesToSec <= Const.value0("MobAttackAnnounce")) {
                     this._level.fx.attackAnnounceFree(this.get_headX(), this.get_headY(), null);
                     announced1 = true;
                 }
@@ -1145,7 +1144,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     framesToSec = 0.0;
                 }
-                if (framesToSec <= 0.32) {
+                if (framesToSec <= Const.value0("MobAttackAnnounce")) {
                     this._level.fx.attackAnnounceFree(this.get_headX(), this.get_headY(), null);
                     announced2 = true;
                 }
@@ -2005,7 +2004,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     } else {
                         framesToSec2 = 0.0;
                     }
-                    if (framesToSec2 <= 0.32) {
+                    if (framesToSec2 <= Const.value0("MobAttackAnnounce")) {
                         this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 48.0, null);
                         announced3 = true;
                     }
@@ -2686,7 +2685,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     framesToSec3 = 0.0;
                 }
-                if (framesToSec3 <= 0.32) {
+                if (framesToSec3 <= Const.value0("MobAttackAnnounce")) {
                     this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 48.0, null);
                     announced4 = true;
                 }

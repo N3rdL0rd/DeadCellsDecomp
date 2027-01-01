@@ -47,7 +47,7 @@ class KnivesCircle extends Power {
             var b: en.Bullet;
             b = new en.Bullet(owner, a, ang, spd, "smallArrow");
             b.init();
-            b.maxDist = (cast 11) * 0.8 * 24.0;
+            b.maxDist = (cast Const.value0("ShootRange")) * 0.8 * 24.0;
             b.canStickInWall = true;
             b.tail = en.BulletTail.Line(16711680, 0.3, null);
             b.spr.set(null, "kunai");

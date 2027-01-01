@@ -2637,7 +2637,7 @@ class Weapon {
             var bullet: en.Bullet = new en.Bullet(this.owner, a, ang, 1.0, "smallArrow");
             bullet.init();
             b = bullet;
-            b.maxDist = (cast 11) * 1.5 * 24.0;
+            b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
             bullet.shootFromWeapon(this, false);
             var offsetX: Float = this.owner.get_shootX() + Math.cos(ang) * 15.0;
             var shootY: Float = this.owner.get_shootY();
@@ -3128,7 +3128,7 @@ class Weapon {
             var shootY2: Float = this.owner.get_shootY();
             var value4: Float = Math.sin(ang) * 15.0;
             bullet2.initOrigin(offsetX, shootY2 + value4);
-            b.maxDist = (cast 11) * 1.5 * 24.0;
+            b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
             var bSpr2: HSprite = b.spr;
             var rtVisualLibrary662:SpriteLib = null;
             var rtVisualFrame662:Int = 0;

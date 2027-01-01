@@ -3,8 +3,7 @@ package en.bu;
 class CardAmmo extends en.loot.Ammo {
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, w: tool.weap.ThrowingCards): en.bu.CardAmmo {
         var e: en.bu.CardAmmo = new en.bu.CardAmmo(lvl, x, y, i, w);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public var fromWeapon: tool.weap.ThrowingCards;

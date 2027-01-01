@@ -10,8 +10,7 @@ import libs.misc.Bresenham;
 class Imp extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Imp {
         var e: en.mob.Imp = new en.mob.Imp(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [31246, 32068, 38538];

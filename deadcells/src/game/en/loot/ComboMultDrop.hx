@@ -9,8 +9,7 @@ import ui.icon.Icon;
 class ComboMultDrop extends en.Loot {
     public static function create(lvl: pr.Level, x: Int, y: Int): en.loot.ComboMultDrop {
         var e: en.loot.ComboMultDrop = new en.loot.ComboMultDrop(lvl, x, y);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [46918, 35645, 38538];

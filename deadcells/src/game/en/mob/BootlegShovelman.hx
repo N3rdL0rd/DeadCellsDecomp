@@ -11,8 +11,7 @@ import libs.heaps.slib.HSprite;
 class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool): en.mob.BootlegShovelman {
         var e: en.mob.BootlegShovelman = new en.mob.BootlegShovelman(lvl, x, y, dmgTier, lifeTier, reveal);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public var repelSkill: OldSkill;

@@ -38,7 +38,7 @@ class ScoreTip extends Process {
         this.offY = 40.0;
         this.text = new Text(this.f, true);
         this.text.set_text(cast(isTop, Bool) ? Lang.t.get("Bonus +::num:: points !",{ _num: Std.int(cast 5) }) : (cast(v, Int) <= 1 ? Lang.t._("::n:: pt",{ n: v }) : Lang.t._("::n:: pts",{ n: v })));
-        this.text.set_textColor(cast(isTop, Bool) ? 11459583 : 8770815);
+        this.text.set_textColor(cast(isTop, Bool) ? 11459583 : Const.color("ScoreColor"));
         if (!cast(isTop, Bool) && cast(stepExtra, Int) > 0) {
             var t: String;
             if (stepExtra == null) {

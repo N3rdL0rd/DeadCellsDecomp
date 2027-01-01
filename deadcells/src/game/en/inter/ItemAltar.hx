@@ -268,7 +268,7 @@ class ItemAltar extends en.Interactive {
         }
         a.linkGlow = hSprite2;
         this._level.scroller.addChildAt(a.linkGlow, a.curLayer);
-        super.setGlowColor(895743, null, null, a.linkGlow);
+        super.setGlowColor(Const.color("ScoreColorDark"), null, null, a.linkGlow);
         var aLinkGlow: HSprite = a.linkGlow;
         var aLink: HSprite = a.link;
         aLink.posChanged = true;

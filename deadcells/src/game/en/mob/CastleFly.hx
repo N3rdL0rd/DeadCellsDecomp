@@ -14,8 +14,7 @@ class CastleFly extends en.mob.Fly {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, master: en.mob.Screamer): en.mob.CastleFly {
         var e: en.mob.CastleFly = new en.mob.CastleFly(lvl, x, y, master);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     @:generated public static var __eclids: Array<Int> = [9867, 12691, 32068, 38538];

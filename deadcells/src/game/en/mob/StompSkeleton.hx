@@ -39,8 +39,7 @@ class StompSkeleton extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.StompSkeleton {
         var e: en.mob.StompSkeleton = new en.mob.StompSkeleton(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function init(): Void {

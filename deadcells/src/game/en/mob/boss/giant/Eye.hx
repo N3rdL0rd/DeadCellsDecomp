@@ -12,8 +12,7 @@ import ui.LifeBar;
 class Eye extends en.Mob {
     public static function create(giant: en.mob.boss.Giant, damageTier: Int, lifeTier: Int): en.mob.boss.giant.Eye {
         var e: en.mob.boss.giant.Eye = new en.mob.boss.giant.Eye(giant, damageTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [35089, 32068, 38538];
@@ -36,7 +35,7 @@ class Eye extends en.Mob {
         super.disableAllPhysics(true);
         super.setAffectS(5, 99999.0);
         this.hasGravity = true;
-        this.gravity = 0.065 * 2.0;
+        this.gravity = Const.value0("Gravity") * 2.0;
         this.frict = 0.85;
         this.stableTime = 99999.0;
         this.poppedOut = false;

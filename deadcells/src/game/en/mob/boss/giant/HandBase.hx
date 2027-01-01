@@ -81,8 +81,7 @@ class HandBase extends en.Mob {
 
     @:generated public static function create(giant: en.mob.boss.Giant, right: Bool, damageTier: Int, lifeTier: Int): en.mob.boss.giant.HandBase {
         var e: en.mob.boss.giant.HandBase = new en.mob.boss.giant.HandBase(giant, right, damageTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public function get_idleX(): Float {

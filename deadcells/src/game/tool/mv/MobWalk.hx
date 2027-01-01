@@ -20,7 +20,7 @@ class MobWalk extends tool.mv.MvWalk {
         var value2: Float;
         var n: Int;
         if (this.mob.setDirDelayed((dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0)))) {
-            value2 = 0.07 * this.mob.getMoveSpeedMul();
+            value2 = Const.value0("MobMoveSpeed") * this.mob.getMoveSpeedMul();
             n = (this.reverseWalk ? -1 : 1);
         } else {
             return 0.0;

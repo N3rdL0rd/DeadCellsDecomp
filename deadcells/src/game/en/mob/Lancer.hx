@@ -29,8 +29,7 @@ class Lancer extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Lancer {
         var e: en.mob.Lancer = new en.mob.Lancer(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public function getKind(): String {
@@ -173,7 +172,7 @@ class Lancer extends en.Mob {
             if (!announced3) {
                 var chargeF2: Float = atk.chargeF;
                 var framesToSec: Float = (chargeF2 > 0.0 ? atk.framesToSec(atk.chargeF) : 0.0);
-                if (framesToSec <= 0.32) {
+                if (framesToSec <= Const.value0("MobAttackAnnounce")) {
                     announced = true;
                     this._level.fx.attackAnnounce(this);
                 }
@@ -1228,7 +1227,7 @@ class Lancer extends en.Mob {
             } else {
                 framesToSec2 = 0.0;
             }
-            if (framesToSec2 <= 0.32) {
+            if (framesToSec2 <= Const.value0("MobAttackAnnounce")) {
                 announced4 = true;
                 this._level.fx.attackAnnounce(this);
             }
@@ -1571,7 +1570,7 @@ class Lancer extends en.Mob {
             } else {
                 framesToSec2 = 0.0;
             }
-            if (framesToSec2 <= 0.32) {
+            if (framesToSec2 <= Const.value0("MobAttackAnnounce")) {
                 announced2 = true;
                 this._level.fx.attackAnnounce(this);
             }

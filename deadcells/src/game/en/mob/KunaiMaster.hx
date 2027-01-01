@@ -34,8 +34,7 @@ class KunaiMaster extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.KunaiMaster {
         var e: en.mob.KunaiMaster = new en.mob.KunaiMaster(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function get_shootY(): Float {
@@ -263,7 +262,7 @@ class KunaiMaster extends en.Mob {
         }
         return true;
     };
-        a.addSurroundingCircle((cast 11) * 0.8);
+        a.addSurroundingCircle((cast Const.value0("ShootRange")) * 0.8);
         a.dynOnChargeStart = () -> {
         var value5: Float;
         aiming[0] = true;

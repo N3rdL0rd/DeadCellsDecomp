@@ -146,7 +146,7 @@ class FireflyElite extends en.Interactive {
             var b: en.bu.MagicMissile = new en.bu.MagicMissile(this, atk, this.shootAng, 0.7, 15418388, true);
             b.init();
             b.setDepth(Const.DP_FOREGROUND);
-            b.maxDist = (cast 11) * 1.5 * 24.0;
+            b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
             b.onScreenPadding = 150;
             b.ignoreWalls = true;
             this.shootCount--;

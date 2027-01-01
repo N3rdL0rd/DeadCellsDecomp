@@ -4,8 +4,7 @@ package en.loot;
 class BrBlueprint extends en.loot.Blueprint {
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, k: String, rarity: Int, flawless: Bool = false): en.loot.BrBlueprint {
         var e: en.loot.BrBlueprint = new en.loot.BrBlueprint(lvl, x, y, k, rarity, flawless);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public var partRarity: Int;

@@ -66,10 +66,10 @@ class ScoringInfo extends Process {
         }
         this.comboBG = hSprite;
         this.textComboNum = new h2d.Text(Assets.fontOnlyNum16, this.leftPart);
-        this.textComboNum.set_textColor(8770815);
+        this.textComboNum.set_textColor(Const.color("ScoreColor"));
         this.textCombo = Assets.makeText(null, null, true, this.leftPart);
         this.textCombo.set_text(Lang.t._("Bonus"));
-        this.textCombo.set_textColor(895743);
+        this.textCombo.set_textColor(Const.color("ScoreColorDark"));
         this.rightPart = new h2d.Object(this.wrapper);
         var zzSmooth1: Null<Bool> = null;
         var rightPart: h2d.Object = this.rightPart;
@@ -87,7 +87,7 @@ class ScoringInfo extends Process {
         }
         this.scoreBG = hSprite2;
         this.textScore = new h2d.Text(Assets.fontOnlyNum16, this.rightPart);
-        this.textScore.set_textColor(8770815);
+        this.textScore.set_textColor(Const.color("ScoreColor"));
         var zzSmooth2: Null<Bool> = null;
         var wrapper2: h2d.Object = this.wrapper;
         var hSprite3: HSprite = new HSprite(Assets.fx, "fxStrongGlow", 0);
@@ -114,7 +114,7 @@ class ScoringInfo extends Process {
         if (value == null) {
             value = 1.0;
         }
-        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 8770815;
+        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | Const.color("ScoreColor");
         fxNovaComboColor.x = (color >> 16 & 255) / 255.0;
         fxNovaComboColor.y = (color >> 8 & 255) / 255.0;
         fxNovaComboColor.z = (color & 255) / 255.0;

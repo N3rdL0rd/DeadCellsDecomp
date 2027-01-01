@@ -13,8 +13,7 @@ import libs.heaps.slib.SpritePivot;
 class Gem extends en.Loot {
     public static function create(lvl: pr.Level, x: Int, y: Int, val: Int, combo: Bool = false): en.loot.Gem {
         var e: en.loot.Gem = new en.loot.Gem(lvl, x, y, val, combo);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [17924, 35645, 38538];

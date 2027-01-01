@@ -44,7 +44,7 @@ class RollingBomb extends en.Grenade {
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("explode", triggerDelay * this.cd.baseFps, false);
         this.offTailY = 12;
-        this.announcedTime = 0.32;
+        this.announcedTime = Const.value0("MobAttackAnnounce");
     }
 
     public override function get_targetSprPosY(): Float {

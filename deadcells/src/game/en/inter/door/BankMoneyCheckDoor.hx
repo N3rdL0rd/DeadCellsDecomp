@@ -24,7 +24,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
         super(lvl, x, y);
         this.hei = 96.0;
         this.radius = 24.0;
-        super.initLife(Const.scaleMobLifeToTier((cast 290) * 1.5, this._level.map.mobDmgTier), null);
+        super.initLife(Const.scaleMobLifeToTier((cast Const.value0("MoneyDoorLife")) * 1.5, this._level.map.mobDmgTier), null);
         super.set_closed(true);
         super.set_breakable(true);
         this.autoClose = false;

@@ -15,8 +15,7 @@ import libs.heaps.slib.SpritePivot;
 class SoreLooser extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.SoreLooser {
         var e: en.mob.SoreLooser = new en.mob.SoreLooser(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [8735, 32068, 38538];

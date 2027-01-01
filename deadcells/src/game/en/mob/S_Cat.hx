@@ -44,8 +44,7 @@ class S_Cat extends en.pet.PetMob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem): en.mob.S_Cat {
         var e: en.mob.S_Cat = new en.mob.S_Cat(lvl, x, y, dmgTier, lifeTier, parent, item);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public override function aiLocked(): Bool {

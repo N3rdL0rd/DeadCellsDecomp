@@ -16,8 +16,7 @@ import ui.icon.Icon;
 class Blueprint extends en.Loot {
     public static function create(lvl: pr.Level, x: Int, y: Int, k: String): en.loot.Blueprint {
         var e: en.loot.Blueprint = new en.loot.Blueprint(lvl, x, y, k);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [60887, 35645, 38538];

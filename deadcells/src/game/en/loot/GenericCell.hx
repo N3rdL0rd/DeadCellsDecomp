@@ -11,8 +11,7 @@ import ui.UpgradeCell;
 class GenericCell extends en.Loot {
     public static function create(lvl: pr.Level, x: Int, y: Int, hasLight: Bool = true, scale: Float = 1.0, colorOverride: Null<Int>): en.loot.GenericCell {
         var e: en.loot.GenericCell = new en.loot.GenericCell(lvl, x, y, hasLight, scale, colorOverride);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     public static var __eclids: Array<Int> = [58390, 35645, 38538];
@@ -49,7 +48,7 @@ class GenericCell extends en.Loot {
         @:bypassAccessor this.floating = false;
         this.activationPriority = 10.0;
         this.magnetMaxDurationS = 1.0;
-        this.gravity = 0.065 * (0.8 + Math.random() * 0.3999999999999999);
+        this.gravity = Const.value0("Gravity") * (0.8 + Math.random() * 0.3999999999999999);
         super.lockFor(0.7);
         this.disableStats = false;
         this.value = 1;

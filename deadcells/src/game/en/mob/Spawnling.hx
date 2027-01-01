@@ -26,8 +26,7 @@ class Spawnling extends en.Mob {
 
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Spawnling {
         var e: en.mob.Spawnling = new en.mob.Spawnling(lvl, x, y, dmgTier, lifeTier);
-        e.init();
-        return e;
+        tool.EntityHelper.EntityInit.spawn(e);
     }
 
     @:generated public static function preloadGfx(): SpriteLib {

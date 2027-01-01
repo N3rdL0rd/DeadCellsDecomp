@@ -233,13 +233,13 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                     return 0;
                                 }
                             }
-                            return 9053710;
+                            return Const.color("AntichamberZDoorFlyingSword");
                         }
                     }
                 }
             }
         }
-        return 16529682;
+        return Const.color("AntichamberZDoorTresor");
     }
 
     public override function onOutOfGameChange(): Void {

@@ -17,7 +17,7 @@ class CounteredBullet extends en.Bullet {
         super.initOrigin((bullet.cx + bullet.xr) * 24.0, (bullet.cy + bullet.yr) * 24.0 - bullet.hei * 0.5);
         this.color = c;
         this.radius = 6.0;
-        this.maxDist = (cast 11) * 1.5 * 24.0;
+        this.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
     }
 
     public override function initGfx(): Void {
