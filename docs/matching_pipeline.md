@@ -14,7 +14,7 @@ Register allocation, instruction order, constant materialisation, dead code, and
 
 ### `tools/check.py`
 
-Run this after any change that should not alter behaviour, such as a rename or a refactor. It builds the game and lists the functions that stopped being equivalent or byte-identical since the saved baseline.
+Run this after any change that should not alter behaviour, such as a rename or a refactor. It builds the game and lists the functions that stopped being equivalent or byte-identical since the saved baseline, and the [static data](#toolsstatic_diffpy) that differs from the original.
 
 ```bash
 uv run tools/check.py --save      # record the current tree as the baseline
@@ -23,6 +23,16 @@ uv run tools/check.py --windows   # also check the Windows flavour
 ```
 
 Linux is scored against `hlboot.dat`. Without `hlboot-windows.dat`, the Windows image is compared with the baseline's image, so any change in its opcodes is reported. It needs [`hlbc-score`](gettingstarted.md#reports).
+
+### `tools/static_diff.py`
+
+Function scores compare function bodies only. Static variables, class metadata such as the cooldown name tables, and shader sources are built at startup, outside any scored function. A change to them can break the game while every function still matches: a shader whose source differs, for example, is rejected by the game's shader cache. This tool compares them with the original.
+
+```bash
+uv run tools/static_diff.py
+```
+
+`check.py` and CI run it. It uses crashlink and does not need `hlbc-score`.
 
 ### `tools/diff_opcodes.py`
 

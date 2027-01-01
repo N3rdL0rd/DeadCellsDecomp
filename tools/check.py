@@ -9,7 +9,11 @@ Linux is scored against ./hlboot.dat. The Windows flavour is scored against
 ./hlboot-windows.dat when present; without it, the new image is compared with
 the baseline's image, which catches any change in behaviour or opcodes.
 
-Exits 1 on a build failure, or when a function that was equivalent no longer is.
+Where there is an original, static fields and shaders are compared with it too
+(see static_diff.py).
+
+Exits 1 on a build failure, when a function that was equivalent no longer is, or
+when a static field or shader differs from the original.
 Needs hlbc-score (see rust_compare.py).
 """
 
@@ -21,6 +25,7 @@ import subprocess
 import sys
 
 from rust_compare import ORIGINAL_HL, ROOT, compare
+from static_diff import compare as compare_statics
 
 DEADCELLS = ROOT / "deadcells"
 BASELINE = DEADCELLS / "bin" / "check"
@@ -85,6 +90,10 @@ def check(target: str, save: bool, limit: int, defines: list[str]) -> bool:
     if scored:
         listing("newly equivalent", sorted(n for n, s in statuses.items() if s in OK and before.get(n) not in OK), limit)
         listing("newly byte-identical", sorted(n for n, s in statuses.items() if s == "matched" and before.get(n) == "equivalent"), limit)
+        fields, shaders = compare_statics(original, image, windows=target == "windows")
+        listing("static fields differing from the original", [key for key, _, _ in fields], limit)
+        listing("shaders differing from the original", shaders, limit)
+        return not (broken or fields or shaders)
     return not broken
 
 

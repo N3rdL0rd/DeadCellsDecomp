@@ -122,6 +122,9 @@ jobs:
             echo "::warning::HLBOOT_WINDOWS_DAT_URL secret is not configured; skipping the Windows accuracy site."
           fi
 
+      - uses: astral-sh/setup-uv@v5
+        if: steps.fetch.outputs.have == 'true' || steps.fetch.outputs.have_windows == 'true'
+
       - name: Generate per-function diff report
         if: steps.fetch.outputs.have == 'true'
         run: python3 tools/diff_report.py --game-only --output function-diffs.html
@@ -155,6 +158,19 @@ jobs:
           name: function-diffs
           path: function-diffs.html
           retention-days: 30
+
+      # The function scores do not cover values built at startup, so static fields
+      # and shader sources are compared separately.
+      - name: Check static data (Linux)
+        if: steps.fetch.outputs.have == 'true'
+        run: uv run tools/static_diff.py
+
+      - name: Check static data (Windows)
+        if: steps.fetch.outputs.have_windows == 'true'
+        run: >-
+          uv run tools/static_diff.py --windows
+          --original hlboot-windows.dat
+          --recompiled deadcells/bin/windows/hlboot.dat
 
   deploy-pages:
     needs: build
