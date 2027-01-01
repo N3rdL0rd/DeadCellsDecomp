@@ -5,12 +5,13 @@
 #
 # Usage: bash tools/prepare_run.sh [haxe arguments]
 # Extra arguments go to the compiler, e.g. -D deadcells_no_steam.
-# Set DEADCELLS_DIR if the game is not in the default Steam library.
+# Set DEADCELLS_DIR if the game is not in the default Steam library, and
+# DEADCELLS_RUN to assemble the directory somewhere else.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GAME="${DEADCELLS_DIR:-$HOME/.local/share/Steam/steamapps/common/Dead Cells}"
-RUN="$ROOT/deadcells/bin/run"
+RUN="${DEADCELLS_RUN:-$ROOT/deadcells/bin/run}"
 HL_VERSION=1.16.0
 HL_DIR="$ROOT/.hashlink-$HL_VERSION"
 
@@ -47,4 +48,4 @@ EOF
 chmod +x "$RUN/run.sh"
 
 cd "$ROOT/deadcells"
-"$ROOT/.haxe-4.0.5/haxe" build.debug.hxml "$@"
+"$ROOT/.haxe-4.0.5/haxe" build.debug.hxml -hl "$RUN/hlboot.dat" "$@"

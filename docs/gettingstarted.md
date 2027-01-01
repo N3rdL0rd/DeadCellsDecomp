@@ -68,6 +68,14 @@ These commands use the Linux images by default:
 cargo install --locked --git https://github.com/N3rdL0rd/hlbc --rev "$HLBC_REV" hlbc-equiv --bin hlbc-score
 ```
 
+### Smoke test
+
+```bash
+python3 tools/smoke_test.py
+```
+
+This boots every level of a debug build on a virtual display, gives it some input, and reports crashes and exceptions. It needs an installed copy of the game, Xvfb and xdotool. Pass level ids to run only those. `DebugThomas` and `PrisonRoofCorrupt`, which the game never loads, fail to start.
+
 ## Working on a function
 
 Choose a function in the diff report: a partial or missing one, or one that is proven equivalent but not yet byte-matching. Edit its source under `deadcells/src/game`, rebuild, and score it again with `--function Class.method`. A match requires identical opcodes or a finding of behavioural equivalence; byte-matching requires identical opcodes. See [how matching works](matching_pipeline.md) and [common bytecode differences](systemic_issues.md). Before committing, run [`tools/check.py`](matching_pipeline.md#toolscheckpy) to confirm nothing else changed.

@@ -1,11 +1,10 @@
-# The Linux build with debug information, written into the run directory that
-# tools/prepare_run.sh assembles. bin/hlboot.dat, which the matching tools
+# The Linux build with debug information. tools/prepare_run.sh writes it into
+# the run directory it assembles. bin/hlboot.dat, which the matching tools
 # score, is left alone.
 _base.hxml
 -D windowSize=1280x720
 -lib hlsdl
 -lib hlopenal
--hl bin/run/hlboot.dat
 -debug
 -dce full
 --macro GameSetup.run(['src/game'])
