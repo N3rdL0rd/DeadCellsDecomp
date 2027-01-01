@@ -132,7 +132,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
     public override function update(): Void {
         super.update();
         var flag: Bool;
-        if (this.cd.fastCheck.exists(#if deadcells_windows 849346560 #else 847249408 #end)) {
+        if (this.cd.fastCheck.exists(847249408)) {
             var cd2: Cooldown = this.cd;
             var rand: Float = (1.0 + Math.random() * 0.5) * cd2.baseFps;
             var flag2: Bool;

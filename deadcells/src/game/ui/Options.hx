@@ -467,7 +467,19 @@ class Options extends OptionsBase {
     }, Main.ME.options.offScreenAnnounceOff, this.scrollerFlow);
         super.addSliderWidget(Lang.t._("U29_ATTACK_ANNOUNCE_SCALE"), function(v: Float): Void {
         Main.ME.options.attackAnnounceScale = v;
-    }, Main.ME.options.attackAnnounceScale, 0.1, this.scrollerFlow, true, false, 1.0, 2.0, null);
+    }, Main.ME.options.attackAnnounceScale, 0.1, this.scrollerFlow, true, #if !deadcells_windows false, #end 1.0, 2.0, null);
+#if deadcells_windows
+        super.addToggleWidget(Lang.t._("Activer les effets chroma"), Lang.t._("Permet d'activer les effets lumineux Chroma sur vos matériels Razer."), function(): Bool {
+        Main.ME.options.enableChroma = !Main.ME.options.enableChroma;
+        if (!Main.ME.options.enableChroma) {
+            pr.ChromaEffectPlayer.instance().stop();
+            chroma.Api.release();
+        } else {
+            chroma.Api.init();
+        }
+        return Main.ME.options.enableChroma;
+    }, Main.ME.options.enableChroma, this.scrollerFlow);
+#end
         super.addSeparator(Lang.t._("U29_GAMEPLAY_SEPARATOR_MISC"), this.scrollerFlow);
         if (Main.ME.options.speedrunMode) {
             this.addForbiddenAlertText(Lang.t._("U34_OPTIONS_BLOCKED_SPEEDRUN_MODE"));
@@ -522,7 +534,7 @@ class Options extends OptionsBase {
         this.title.set_text(Lang.t._("VIDÉO"));
         super.addRadioWidget(Lang.t._("Plein écran"), null, function(): Void { Main.ME.options.displayMode = 1; }, Main.ME.options.displayMode == 1, this.scrollerFlow);
 #if deadcells_windows
-        super.addRadioWidget(Lang.t.get("Plein écran fenêtré",null), null, () -> { Main.ME.options.displayMode = 2; }, Main.ME.options.displayMode == 2, this.scrollerFlow);
+        super.addRadioWidget(Lang.t._("Plein écran fenêtré"), null, function(): Void { Main.ME.options.displayMode = 2; }, Main.ME.options.displayMode == 2, this.scrollerFlow);
 #end
         super.addRadioWidget(Lang.t._("Fenêtré"), null, function(): Void { Main.ME.options.displayMode = 0; }, Main.ME.options.displayMode == 0, this.scrollerFlow);
         super.addToggleWidget(Lang.t._("Activer VSync"), null, function(): Bool {

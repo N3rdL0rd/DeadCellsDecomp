@@ -74,6 +74,9 @@ class Heal extends tool.HeroMainSkill {
             this.cd.setS("quickHealShieldCd", (cast(shieldDuration, Float) + cast((cast Data.item.byId.get("P_QuickHeal") : Rows.ItemRow2).props.limit, Float)), false);
         }
         this.hero.cd.unset("suddenDeath");
+#if deadcells_windows
+        pr.ChromaEffectPlayer.instance().play(chroma.effects.ChromaEffectList.healEffect);
+#end
     }
 
     public override function isUsingInputs(): Bool {
