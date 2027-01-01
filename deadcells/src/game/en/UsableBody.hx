@@ -9,7 +9,7 @@ import ui.Tooltip;
 
 class UsableBody extends en.Interactive {
     public static function createFromExistingHero(h: en.Hero): en.UsableBody {
-        var e: en.UsableBody = new en.UsableBody(h._level, h.cx, h.cy, h.dir, (h.getUser() : User).heroSkin);
+        var e: en.UsableBody = new en.UsableBody(h._level, h.cx, h.cy, h.dir, (h.getUser() : User).heroSkin.toString());
         e.init();
         e.xr = h.xr;
         e.yr = h.yr;

@@ -15,22 +15,22 @@ class User implements hxbit.Serializable {
     @:s public var itemMeta: tool.ItemMetaManager;
     @:s public var userStats: UserStats;
     @:s public var activeMods: Array<haxe.Int64>;
-    @:s public var heroSkin(default, set): String;
+    @:s public var heroSkin(default, set): Data.ItemKind;
 
-    @:extern inline function set_heroSkin(v: String): String {
-        var heroSkin: String = v;
+    @:extern inline function set_heroSkin(v: Data.ItemKind): Data.ItemKind {
+        var heroSkin: Data.ItemKind = v;
                 if (v == null) {
-                    heroSkin = "PrisonerDefault";
+                    heroSkin = Data.ItemKind.PrisonerDefault;
                 }
                 try {
-                    var row: Data.Item = Data.item.byId.get(heroSkin);
+                    var row: Data.Item = Data.item.byId.get(heroSkin.toString());
                     if (row == null) {
-                        heroSkin = "PrisonerDefault";
+                        heroSkin = Data.ItemKind.PrisonerDefault;
                     }
                 } catch (var13:Dynamic) {
-                    heroSkin = "PrisonerDefault";
+                    heroSkin = Data.ItemKind.PrisonerDefault;
                 }
-                                if (Data.item.byId.get(heroSkin).group != Data.Item_group.Skin) {
+                                if (Data.item.byId.get(heroSkin.toString()).group != Data.Item_group.Skin) {
                     throw heroSkin + " is not a Skin ID !";
                 }
         return this.heroSkin = heroSkin;
@@ -44,23 +44,23 @@ class User implements hxbit.Serializable {
     @:s public var metaItems: Array<String>;
     @:s public var npcs: Map<NpcId, Int>;
     @:s public var achievements: Array<Achievement_ID>;
-    @:s public var deathItem: String;
-    @:s public var heroHeadSkin(default, set): String;
+    @:s public var deathItem: Data.ItemKind;
+    @:s public var heroHeadSkin(default, set): Data.ItemKind;
 
-    @:extern inline function set_heroHeadSkin(v: String): String {
-        var heroHeadSkin: String = v;
+    @:extern inline function set_heroHeadSkin(v: Data.ItemKind): Data.ItemKind {
+        var heroHeadSkin: Data.ItemKind = v;
                 if (v == null) {
-                    heroHeadSkin = "BaseFlame";
+                    heroHeadSkin = Data.ItemKind.BaseFlame;
                 }
                 try {
-                    var row: Data.Item = Data.item.byId.get(heroHeadSkin);
+                    var row: Data.Item = Data.item.byId.get(heroHeadSkin.toString());
                     if (row == null) {
-                        heroHeadSkin = "BaseFlame";
+                        heroHeadSkin = Data.ItemKind.BaseFlame;
                     }
                 } catch (var13:Dynamic) {
-                    heroHeadSkin = "BaseFlame";
+                    heroHeadSkin = Data.ItemKind.BaseFlame;
                 }
-                                if (Data.item.byId.get(heroHeadSkin).group != Data.Item_group.Head) {
+                                if (Data.item.byId.get(heroHeadSkin.toString()).group != Data.Item_group.Head) {
                     throw heroHeadSkin + " is not a Skin ID !";
                 }
         return this.heroHeadSkin = heroHeadSkin;
@@ -77,49 +77,13 @@ class User implements hxbit.Serializable {
         this.deathItem = null;
         this.story = new tool.StoryManager();
         this.itemMeta = new tool.ItemMetaManager(this);
-        {
-            var heroSkin: String = cast "PrisonerDefault";
-            if (heroSkin == null) {
-                heroSkin = "PrisonerDefault";
-            }
-            try {
-                var item: Data.Item = Data.item.byId.get(heroSkin);
-                if (item == null) {
-                    heroSkin = "PrisonerDefault";
-                }
-            } catch (item:Dynamic) {
-                heroSkin = "PrisonerDefault";
-            }
-            var group2: Int = Data.item.byId.get(heroSkin).group.toInt();
-            if (group2 != 13) {
-                throw heroSkin + " is not a Skin ID !";
-            }
-            @:bypassAccessor this.heroSkin = heroSkin;
-        }
+        this.heroSkin = Data.ItemKind.PrisonerDefault;
         this.flags = new hxbit.EnumFlagsProxy(0);
         this.userStats = new UserStats();
         this.consecutiveCompletedRuns = 0;
         this.localAchievements = ([] : Array<EAchievement>);
         this.bossRuneActivated = 0;
-        {
-            var heroHeadSkin: String = cast null;
-            if (heroHeadSkin == null) {
-                heroHeadSkin = "BaseFlame";
-            }
-            try {
-                var item: Data.Item = Data.item.byId.get(heroHeadSkin);
-                if (item == null) {
-                    heroHeadSkin = "BaseFlame";
-                }
-            } catch (item:Dynamic) {
-                heroHeadSkin = "BaseFlame";
-            }
-            var group3: Int = Data.item.byId.get(heroHeadSkin).group.toInt();
-            if (group3 != 14) {
-                throw heroHeadSkin + " is not a Skin ID !";
-            }
-            @:bypassAccessor this.heroHeadSkin = heroHeadSkin;
-        }
+        this.heroHeadSkin = null;
         this.itemMeta.revealAllBaseItems();
         this.init();
     }
@@ -130,7 +94,7 @@ class User implements hxbit.Serializable {
         while (true) {
             if (varI0_92 >= varArr0_92.length) break;
             var s = varArr0_92[varI0_92++];
-            if (s.group == Data.Skin_group.PlayableCharacters && s.itemId.toString() == this.heroSkin) {
+            if (s.group == Data.Skin_group.PlayableCharacters && s.itemId.toString() == this.heroSkin.toString()) {
                 return s;
             }
         }
@@ -143,7 +107,7 @@ class User implements hxbit.Serializable {
         while (true) {
             if (varI1_101 >= varArr1_101.length) break;
             var head = varArr1_101[varI1_101++];
-            if (head.itemId.toString() == this.heroHeadSkin) {
+            if (head.itemId.toString() == this.heroHeadSkin.toString()) {
                 return head;
             }
         }
@@ -192,7 +156,7 @@ class User implements hxbit.Serializable {
     }
 
     public function pickDeathItem(): String {
-        var v: String = this.deathItem;
+        var v: String = this.deathItem.toString();
         this.deathItem = null;
         return v;
     }
@@ -526,24 +490,8 @@ class User implements hxbit.Serializable {
                     userStats3.set_runs(userStats3.runs + 1);
                 }
         }
-        if (this.heroSkin == "KingDefault" && !this.itemMeta.hasUnlockedItem("KingDefault")) {
-            var heroSkin: String = "PrisonerDefault";
-            if (heroSkin == null) {
-                heroSkin = "PrisonerDefault";
-            }
-            try {
-                var ctlSkin = Data.item.byId.get(heroSkin);
-                if (ctlSkin == null) {
-                    heroSkin = "PrisonerDefault";
-                }
-            } catch (isCustom2:Dynamic) {
-                heroSkin = "PrisonerDefault";
-            }
-            var group: Int = Data.item.byId.get(heroSkin).group.toInt();
-            if (group != 13) {
-                throw heroSkin + " is not a Skin ID !";
-            }
-            @:bypassAccessor this.heroSkin = heroSkin;
+        if (this.heroSkin == Data.ItemKind.KingDefault && !this.itemMeta.hasUnlockedItem("KingDefault")) {
+            this.heroSkin = Data.ItemKind.PrisonerDefault;
         }
         var gdata: tool.GameData = new tool.GameData(this, seed, lvl, isTwitch, isCustom);
         var flag4: Bool;
@@ -721,22 +669,7 @@ class User implements hxbit.Serializable {
         }
     }
     if (this.heroSkin == null) {
-        var heroSkin: String = "PrisonerDefault";
-        if (heroSkin == null) {
-            heroSkin = "PrisonerDefault";
-        }
-        try {
-            if (Data.item.byId.get(heroSkin) == null) {
-                heroSkin = "PrisonerDefault";
-            }
-        } catch (var7: Dynamic) {
-            heroSkin = "PrisonerDefault";
-        }
-        var group: Int = Data.item.byId.get(heroSkin).group.toInt();
-        if (group != 13) {
-            throw heroSkin + " is not a Skin ID !";
-        }
-        @:bypassAccessor this.heroSkin = heroSkin;
+        this.heroSkin = Data.ItemKind.PrisonerDefault;
     }
     if (this.story == null) {
         this.story = new tool.StoryManager();

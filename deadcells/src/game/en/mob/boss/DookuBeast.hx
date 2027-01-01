@@ -677,7 +677,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                     case BossRushStatueUnlock(id):
                                                         enumParam = id;
                                                 }
-                                                Main.ME.user.deathItem = enumParam;
+                                                Main.ME.user.deathItem = cast enumParam;
                                             }
                                             this.loots.remove(loot);
                                             break;
@@ -713,7 +713,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 case BossRushStatueUnlock(id):
                                                     enumParam = id;
                                             }
-                                            Main.ME.user.deathItem = enumParam;
+                                            Main.ME.user.deathItem = cast enumParam;
                                         }
                                         this.loots.remove(loot);
                                         break;
@@ -749,7 +749,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             case BossRushStatueUnlock(id):
                                                 enumParam = id;
                                         }
-                                        Main.ME.user.deathItem = enumParam;
+                                        Main.ME.user.deathItem = cast enumParam;
                                     }
                                     this.loots.remove(loot);
                                     break;
@@ -785,7 +785,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         case BossRushStatueUnlock(id):
                                             enumParam = id;
                                     }
-                                    Main.ME.user.deathItem = enumParam;
+                                    Main.ME.user.deathItem = cast enumParam;
                                 }
                                 this.loots.remove(loot);
                                 break;
@@ -821,7 +821,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     case BossRushStatueUnlock(id):
                                         enumParam = id;
                                 }
-                                Main.ME.user.deathItem = enumParam;
+                                Main.ME.user.deathItem = cast enumParam;
                             }
                             this.loots.remove(loot);
                             break;

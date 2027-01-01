@@ -37,8 +37,8 @@ class HeadSelector extends GridSelector {
     public function new() {
         this.rightFlowWid = 192;
         this.rightFlowHei = 192;
-        this.userSkin = pr.Game.ME.user.heroSkin;
-        this.userHead = pr.Game.ME.user.heroHeadSkin;
+        this.userSkin = pr.Game.ME.user.heroSkin.toString();
+        this.userHead = pr.Game.ME.user.heroHeadSkin.toString();
         super();
     }
 
@@ -3545,7 +3545,7 @@ class HeadSelector extends GridSelector {
     }
 
     public override function close(): Void {
-        if (this.userHead != pr.Game.ME.user.heroHeadSkin) {
+        if (this.userHead != pr.Game.ME.user.heroHeadSkin.toString()) {
             pr.Game.ME.hero.heroHead.dispose();
             var user: User = Main.ME.user;
             var userHead: String = this.userHead;
@@ -3563,7 +3563,7 @@ class HeadSelector extends GridSelector {
             if (group != 14) {
                 throw userHead + " is not a Skin ID !";
             }
-            @:bypassAccessor user.heroHeadSkin = userHead;
+            @:bypassAccessor user.heroHeadSkin = cast userHead;
             pr.Game.ME.hero.heroHead = pr.Game.ME.hero.createHead();
             pr.Game.ME.hero.heroHead.init(pr.Game.ME.curLevel, null);
             var heroSkin: Data.Skin = (Main.ME.user.getHeroSkinInfos());

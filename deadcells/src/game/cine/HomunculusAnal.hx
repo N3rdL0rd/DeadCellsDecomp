@@ -587,7 +587,7 @@ class HomunculusAnal extends GameCinematic {
         if (group != 13) {
             throw skin + " is not a Skin ID !";
         }
-        @:bypassAccessor user.heroSkin = skin;
+        @:bypassAccessor user.heroSkin = cast skin;
         pr.Game.ME.hero.clean();
         this.hero = pr.Game.ME.initHero(this.hom._level, 0, 0, this.body, true, null);
         this.hero.heroHead.cineHeadMode = tool.HeadMode.None;

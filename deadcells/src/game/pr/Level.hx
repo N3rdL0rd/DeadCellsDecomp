@@ -5494,7 +5494,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 var m = r.getMarker("TubeSpawn", null);
                 if (!this.game.hero.awake) {
                     var bm: Marker = r.getMarker("UsableBody", "main");
-                    var mainBody: en.UsableBody = new en.UsableBody(this, r.x + bm.cx, r.y + bm.cy, 1, this.game.user.heroSkin);
+                    var mainBody: en.UsableBody = new en.UsableBody(this, r.x + bm.cx, r.y + bm.cy, 1, this.game.user.heroSkin.toString());
                     mainBody.init();
                     var flush: en.deco.HomunculusFlush = new en.deco.HomunculusFlush(this, r.x + m.cx, this.map.getCeilY(r.x + m.cx, r.y + m.cy, null, null) - 1);
                     flush.init();
@@ -5528,7 +5528,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     }
                     var hom: en.Homunculus = new en.Homunculus(this, r.x + m.cx, this.map.getCeilY(r.x + m.cx, r.y + m.cy, null, null), true, false, null);
                     hom.init();
-                    new HomunculusAnal(hom, mainBody, false, this.game.user.heroSkin);
+                    new HomunculusAnal(hom, mainBody, false, this.game.user.heroSkin.toString());
                     m = r.getMarker("PreviousMoney", null);
                     if (this.game.user.deathMoney > 0) {
                         en.inter.ItemDrop.spawn(this, r.x + m.cx, r.y + m.cy, tool.InventItem.fromItem("DeathMoney", null), true);

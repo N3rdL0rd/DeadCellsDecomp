@@ -46,7 +46,7 @@ class SkinSelector extends GridSelector {
         this.heroHead = null;
         this.group = group;
         this.skinner = skinner;
-        this.userSkin = pr.Game.ME.user.heroSkin;
+        this.userSkin = pr.Game.ME.user.heroSkin.toString();
         super();
     }
 
@@ -219,7 +219,7 @@ class SkinSelector extends GridSelector {
     }
 
     public function isEntryIncompatible(i: Int): Bool {
-        var heroHeadSkin: String = Main.ME.user.heroHeadSkin;
+        var heroHeadSkin: String = Main.ME.user.heroHeadSkin.toString();
         if (heroHeadSkin == null) {
             return false;
         }
@@ -3600,7 +3600,7 @@ class SkinSelector extends GridSelector {
     }
 
     public override function close(): Void {
-        if (this.userSkin != pr.Game.ME.user.heroSkin) {
+        if (this.userSkin != pr.Game.ME.user.heroSkin.toString()) {
             pr.Game.ME.hero.applySkin(this.userSkin);
         }
         if (this.skinner != null) {

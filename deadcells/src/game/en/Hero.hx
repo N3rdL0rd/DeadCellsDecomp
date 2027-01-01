@@ -1245,7 +1245,7 @@ class Hero extends Entity {
         if (group != 13) {
             throw skinId2 + " is not a Skin ID !";
         }
-        @:bypassAccessor user.heroSkin = skinId2;
+        @:bypassAccessor user.heroSkin = cast skinId2;
         oldLib = this.spr == null ? null : this.spr.lib;
         this.disposeGfx();
         this.initGfx();

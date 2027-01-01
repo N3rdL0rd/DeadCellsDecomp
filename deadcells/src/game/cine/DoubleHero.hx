@@ -34,7 +34,7 @@ class DoubleHero extends GameCinematic {
         this.root = new h2d.Layers(null);
         pr.Game.ME.root.addChildAt(this.root, Const.ROOT_DP_MENU);
         this.hero = pr.Game.ME.hero;
-        this.previousSkin = pr.Game.ME.user.heroSkin;
+        this.previousSkin = pr.Game.ME.user.heroSkin.toString();
         var throne: en.inter.Throne = pr.Game.ME.curLevel.getEntities(en.inter.Throne)[0];
         throne.setEndingRTCState();
         for (hotk in pr.Game.ME.curLevel.getEntities(en.mob.boss.KingsHand)) {

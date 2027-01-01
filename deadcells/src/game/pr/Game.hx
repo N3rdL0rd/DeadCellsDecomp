@@ -1019,7 +1019,7 @@ class Game extends Process implements hxbit.Serializable {
                         if (Data.item.byId.get(newSkin2).group != Data.Item_group.Skin) {
                             throw newSkin2 + " is not a Skin ID !";
                         }
-                        @:privateAccess @:bypassAccessor user3.heroSkin=newSkin2;
+                        @:privateAccess @:bypassAccessor user3.heroSkin=cast newSkin2;
                     } else {
                         this.hero.applySkin(newSkin);
                     }
@@ -1047,7 +1047,7 @@ class Game extends Process implements hxbit.Serializable {
                     if (Data.item.byId.get(item2).group != Data.Item_group.Skin) {
                         throw item2 + " is not a Skin ID !";
                     }
-                    @:bypassAccessor user4.heroSkin = item2;
+                    @:bypassAccessor user4.heroSkin = cast item2;
                 }
             }
             if (this.data.cgData != null && this.data.cgData.randomHead && (id == "PrisonStart" || this.data.cgData.randomHeadEveryLevel && levelInfos.group == Data.Level_group.MainLevels)) {
@@ -1068,7 +1068,7 @@ class Game extends Process implements hxbit.Serializable {
                     if (Data.item.byId.get(availableHead).group != Data.Item_group.Head) {
                         throw availableHead + " is not a Skin ID !";
                     }
-                    @:bypassAccessor user5.heroHeadSkin = availableHead;
+                    @:bypassAccessor user5.heroHeadSkin = cast availableHead;
                 }
             }
             if (this.serverStats != null) {
