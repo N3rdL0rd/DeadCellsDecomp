@@ -1368,6 +1368,387 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         return result;
     }
 
+    /** Whether `e` can be seen from here, along a line of cells from this entity to it. A door closed on `e`'s cell
+        is looked around. `throughOneWay` lets the line cross one-way platforms, `ignoreSpotType` cells with that spot. **/
+    extern public inline function sightCheck(e: Entity, throughOneWay: Bool = false, ?ignoreSpotType: Null<Int>): Bool {
+        var spotType: Null<Int> = ignoreSpotType;
+        var self: Entity = this;
+        var hasColl: Bool;
+        if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
+            var levelMap: level.LevelMap;
+            if (this._level == null) {
+                levelMap = null;
+            } else {
+                levelMap = this._level.map;
+            }
+            var targetCx: Int = e.cx;
+            var targetCy: Int = e.cy;
+            hasColl = levelMap.hasColl(targetCx, targetCy);
+        } else {
+            hasColl = false;
+        }
+        if (hasColl) {
+            return this.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || this.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
+        } else {
+            var gCx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+            var gCenterCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+            var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+            var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+            if (spotType != null) {
+                var x1: Int = gCx;
+                var y1: Int = gCenterCy;
+                var x2: Int = eCx;
+                var y2: Int = eCenterCy;
+                var levelMap: level.LevelMap;
+                if (self._level == null) {
+                    levelMap = null;
+                } else {
+                    levelMap = self._level.map;
+                }
+                var startBlocked: Bool;
+                if (!(gCx >= 0 && gCx < levelMap.wid && gCenterCy >= 0 && gCenterCy < levelMap.hei) || levelMap.hasColl(gCx, gCenterCy) && levelMap.collisions[gCx + gCenterCy * levelMap.wid] & 4 == 0) {
+                    if (throughOneWay) {
+                        var levelMap: level.LevelMap;
+                        if (self._level == null) {
+                            levelMap = null;
+                        } else {
+                            levelMap = self._level.map;
+                        }
+                        if (gCx >= 0 && gCx < levelMap.wid && gCenterCy >= 0 && gCenterCy < levelMap.hei) {
+                            if (levelMap.collisions[gCx + gCenterCy * levelMap.wid] & 8 != 0) {
+                                if (levelMap.hasColl(gCx, gCenterCy + 1)) {
+                                    var aboveY = gCenterCy - 1;
+                                    startBlocked = gCx >= 0 && gCx < levelMap.wid && aboveY >= 0 && aboveY < levelMap.hei && levelMap.collisions[gCx + (aboveY) * levelMap.wid] & 512 != 0;
+                                } else {
+                                    startBlocked = true;
+                                }
+                            } else {
+                                startBlocked = false;
+                            }
+                        } else {
+                            startBlocked = false;
+                        }
+                    } else {
+                        startBlocked = false;
+                    }
+                } else {
+                    startBlocked = true;
+                }
+                var startAllowed: Bool;
+                if (!startBlocked) {
+                    var levelMap: level.LevelMap;
+                    if (self._level == null) {
+                        levelMap = null;
+                    } else {
+                        levelMap = self._level.map;
+                    }
+                    var spot: Int = cast(spotType, Int);
+                    var cellIdx: Int = gCx + gCenterCy * levelMap.wid;
+                    if (cellIdx >= levelMap.fastSpots.length) {
+                        startAllowed = false;
+                    } else {
+                        var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                        if (fastSpot != null && (spot > 31 ? fastSpot.high : fastSpot.low) & 1 << spot != 0) { startAllowed = true; } else { startAllowed = false; }
+                    }
+                } else {
+                    startAllowed = true;
+                }
+                var blocked: Bool;
+                if (startAllowed) {
+                    var levelMap: level.LevelMap;
+                    if (self._level == null) {
+                        levelMap = null;
+                    } else {
+                        levelMap = self._level.map;
+                    }
+                    var endBlocked: Bool;
+                    if (!(eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) || levelMap.hasColl(eCx, eCenterCy) && levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 4 == 0) {
+                        if (throughOneWay) {
+                            var levelMap: level.LevelMap;
+                            if (self._level == null) {
+                                levelMap = null;
+                            } else {
+                                levelMap = self._level.map;
+                            }
+                            if (eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) {
+                                if (levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 8 != 0) {
+                                    if (levelMap.hasColl(eCx, eCenterCy + 1)) {
+                                        var aboveY = eCenterCy - 1;
+                                        endBlocked = eCx >= 0 && eCx < levelMap.wid && aboveY >= 0 && aboveY < levelMap.hei && levelMap.collisions[eCx + (aboveY) * levelMap.wid] & 512 != 0;
+                                    } else {
+                                        endBlocked = true;
+                                    }
+                                } else {
+                                    endBlocked = false;
+                                }
+                            } else {
+                                endBlocked = false;
+                            }
+                        } else {
+                            endBlocked = false;
+                        }
+                    } else {
+                        endBlocked = true;
+                    }
+                    var endAllowed: Bool;
+                    if (!endBlocked) {
+                        var levelMap: level.LevelMap;
+                        if (self._level == null) {
+                            levelMap = null;
+                        } else {
+                            levelMap = self._level.map;
+                        }
+                        var spot: Int = cast(spotType, Int);
+                        var cellIdx: Int = eCx + eCenterCy * levelMap.wid;
+                        if (cellIdx >= levelMap.fastSpots.length) {
+                            endAllowed = false;
+                        } else {
+                            var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                            if (fastSpot != null && (spot > 31 ? fastSpot.high : fastSpot.low) & 1 << spot != 0) { endAllowed = true; } else { endAllowed = false; }
+                        }
+                    } else {
+                        endAllowed = true;
+                    }
+                    blocked = !endAllowed;
+                } else {
+                    blocked = true;
+                }
+                if (blocked) {
+                    return false;
+                } else {
+                    var diff: Int = eCenterCy - gCenterCy;
+                    var diff2: Int = eCx - gCx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var steep: Bool = absDiff > absDiff2;
+                    if (steep) {
+                        x1 = gCenterCy;
+                        y1 = gCx;
+                        x2 = eCenterCy;
+                        y2 = eCx;
+                    }
+                    if (x2 < x1) {
+                        var swapX: Int = x1;
+                        x1 = x2;
+                        x2 = swapX;
+                        var swapY: Int = y1;
+                        y1 = y2;
+                        y2 = swapY;
+                    }
+                    var dx: Int = x2 - x1;
+                    var dy: Int = y2 - y1;
+                    var absDy: Int = (dy < 0 ? -dy : dy);
+                    var absDy2: Int = Math.floor(absDy);
+                    var error: Int = Math.floor(dx / 2.0);
+                    var y: Int = y1;
+                    var step: Int = (y1 < y2 ? 1 : -1);
+                    var clear: Bool = true;
+                    if (steep) {
+                        for (i in x1...(x2 + 1)) {
+                            var levelMap: level.LevelMap;
+                            if (self._level == null) {
+                                levelMap = null;
+                            } else {
+                                levelMap = self._level.map;
+                            }
+                            var cellBlocked: Bool;
+                            if (!(y >= 0 && y < levelMap.wid && i >= 0 && i < levelMap.hei) || (y >= 0 && y < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[y + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[y + i * levelMap.wid] & 4 == 0) {
+                                if (throughOneWay) {
+                                    var levelMap: level.LevelMap;
+                                    if (self._level == null) {
+                                        levelMap = null;
+                                    } else {
+                                        levelMap = self._level.map;
+                                    }
+                                    if (y >= 0 && y < levelMap.wid && i >= 0 && i < levelMap.hei) {
+                                        if (levelMap.collisions[y + i * levelMap.wid] & 8 != 0) {
+                                            if (levelMap.hasColl(y, i + 1)) {
+                                                var aboveY = i - 1;
+                                                cellBlocked = y >= 0 && y < levelMap.wid && aboveY >= 0 && aboveY < levelMap.hei && levelMap.collisions[y + (aboveY) * levelMap.wid] & 512 != 0;
+                                            } else {
+                                                cellBlocked = true;
+                                            }
+                                        } else {
+                                            cellBlocked = false;
+                                        }
+                                    } else {
+                                        cellBlocked = false;
+                                    }
+                                } else {
+                                    cellBlocked = false;
+                                }
+                            } else {
+                                cellBlocked = true;
+                            }
+                            var cellAllowed: Bool;
+                            if (!cellBlocked) {
+                                var levelMap: level.LevelMap;
+                                if (self._level == null) {
+                                    levelMap = null;
+                                } else {
+                                    levelMap = self._level.map;
+                                }
+                                var spot: Int = cast(spotType, Int);
+                                var cellIdx: Int = y + i * levelMap.wid;
+                                if (cellIdx >= levelMap.fastSpots.length) {
+                                    cellAllowed = false;
+                                } else {
+                                    var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                    if (fastSpot != null && (spot > 31 ? fastSpot.high : fastSpot.low) & 1 << spot != 0) { cellAllowed = true; } else { cellAllowed = false; }
+                                }
+                            } else {
+                                cellAllowed = true;
+                            }
+                            if (!cellAllowed) {
+                                clear = false;
+                                break;
+                            }
+                            var diff: Int = error - absDy2;
+                            error = diff;
+                            if (diff < 0) {
+                                y += step;
+                                error += dx;
+                            }
+                        }
+                    } else {
+                        for (i in x1...(x2 + 1)) {
+                            var levelMap: level.LevelMap;
+                            if (self._level == null) {
+                                levelMap = null;
+                            } else {
+                                levelMap = self._level.map;
+                            }
+                            var cellBlocked: Bool;
+                            if (!(i >= 0 && i < levelMap.wid && y >= 0 && y < levelMap.hei) || (i >= 0 && i < levelMap.wid && y >= 0 && y < levelMap.hei ? levelMap.collisions[i + y * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + y * levelMap.wid] & 4 == 0) {
+                                if (throughOneWay) {
+                                    var levelMap: level.LevelMap;
+                                    if (self._level == null) {
+                                        levelMap = null;
+                                    } else {
+                                        levelMap = self._level.map;
+                                    }
+                                    if (i >= 0 && i < levelMap.wid && y >= 0 && y < levelMap.hei) {
+                                        if (levelMap.collisions[i + y * levelMap.wid] & 8 != 0) {
+                                            if (levelMap.hasColl(i, y + 1)) {
+                                                var aboveY = y - 1;
+                                                cellBlocked = i >= 0 && i < levelMap.wid && aboveY >= 0 && aboveY < levelMap.hei && levelMap.collisions[i + (aboveY) * levelMap.wid] & 512 != 0;
+                                            } else {
+                                                cellBlocked = true;
+                                            }
+                                        } else {
+                                            cellBlocked = false;
+                                        }
+                                    } else {
+                                        cellBlocked = false;
+                                    }
+                                } else {
+                                    cellBlocked = false;
+                                }
+                            } else {
+                                cellBlocked = true;
+                            }
+                            var cellAllowed: Bool;
+                            if (!cellBlocked) {
+                                var levelMap: level.LevelMap;
+                                if (self._level == null) {
+                                    levelMap = null;
+                                } else {
+                                    levelMap = self._level.map;
+                                }
+                                var spot: Int = cast(spotType, Int);
+                                var cellIdx: Int = i + y * levelMap.wid;
+                                if (cellIdx >= levelMap.fastSpots.length) {
+                                    cellAllowed = false;
+                                } else {
+                                    var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                    if (fastSpot != null && (spot > 31 ? fastSpot.high : fastSpot.low) & 1 << spot != 0) { cellAllowed = true; } else { cellAllowed = false; }
+                                }
+                            } else {
+                                cellAllowed = true;
+                            }
+                            if (!cellAllowed) {
+                                clear = false;
+                                break;
+                            }
+                            var diff: Int = error - absDy2;
+                            error = diff;
+                            if (diff < 0) {
+                                y += step;
+                                error += dx;
+                            }
+                        }
+                    }
+                    return clear;
+                }
+            } else {
+                var x1: Int = gCx;
+                var y1: Int = gCenterCy;
+                var x2: Int = eCx;
+                var y2: Int = eCenterCy;
+                var isEmpty: ((Int, Int) -> Bool) = (throughOneWay ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
+                if (!(isEmpty(gCx, gCenterCy) && isEmpty(eCx, eCenterCy))) {
+                    return false;
+                } else {
+                    var diff: Int = eCenterCy - gCenterCy;
+                    var diff2: Int = eCx - gCx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var steep: Bool = absDiff > absDiff2;
+                    if (steep) {
+                        x1 = gCenterCy;
+                        y1 = gCx;
+                        x2 = eCenterCy;
+                        y2 = eCx;
+                    }
+                    if (x2 < x1) {
+                        var swapX: Int = x1;
+                        x1 = x2;
+                        x2 = swapX;
+                        var swapY: Int = y1;
+                        y1 = y2;
+                        y2 = swapY;
+                    }
+                    var dx: Int = x2 - x1;
+                    var dy: Int = y2 - y1;
+                    var absDy: Int = (dy < 0 ? -dy : dy);
+                    var absDy2: Int = Math.floor(absDy);
+                    var error: Int = Math.floor(dx / 2.0);
+                    var y: Int = y1;
+                    var step: Int = (y1 < y2 ? 1 : -1);
+                    var clear: Bool = true;
+                    if (steep) {
+                        for (i in x1...(x2 + 1)) {
+                            if (!isEmpty(y, i)) {
+                                clear = false;
+                                break;
+                            }
+                            var diff: Int = error - absDy2;
+                            error = diff;
+                            if (diff < 0) {
+                                y += step;
+                                error += dx;
+                            }
+                        }
+                    } else {
+                        for (i in x1...(x2 + 1)) {
+                            if (!isEmpty(i, y)) {
+                                clear = false;
+                                break;
+                            }
+                            var diff: Int = error - absDy2;
+                            error = diff;
+                            if (diff < 0) {
+                                y += step;
+                                error += dx;
+                            }
+                        }
+                    }
+                    return clear;
+                }
+            }
+        }
+    }
+
     public function isPositionEmpty(x: Int, y: Int): Bool {
         var levelMap: LevelMap = this.getLevelMap();
         var hasColl: Bool;

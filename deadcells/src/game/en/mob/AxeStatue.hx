@@ -86,14 +86,6 @@ class AxeStatue extends en.Mob {
         return false;
     });
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var arg0Cx: Int;
-        var n: Int;
-        var arg0Yr: Float;
-        var levelMap3: LevelMap;
-        var groundYr: Float;
-        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
@@ -112,14 +104,6 @@ class AxeStatue extends en.Mob {
         return !flag3;
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var levelMap: LevelMap;
-        var levelMap4: LevelMap;
-        var arg0Cx: Int;
-        var n2: Int;
-        var arg0Yr: Float;
-        var levelMap3: LevelMap;
-        var groundYr: Float;
-        var levelMap2: LevelMap;
         var cx2: Int;
         var cx: Int;
         var flag: Bool;
@@ -134,14 +118,6 @@ class AxeStatue extends en.Mob {
         return false;
     });
         this.spr.get_anim().registerStateAnim("walk", 2, null, function(): Bool {
-        var levelMap: LevelMap;
-        var levelMap4: LevelMap;
-        var arg0Cx: Int;
-        var n2: Int;
-        var arg0Yr: Float;
-        var levelMap3: LevelMap;
-        var groundYr: Float;
-        var levelMap2: LevelMap;
         var cx2: Int;
         var cx: Int;
         var flag: Bool;
@@ -260,8 +236,6 @@ class AxeStatue extends en.Mob {
     };
         stomp.applyOnTouchOtherMobsMethod = true;
         stomp.dynOnTouchOtherMobs = (e) -> {
-        var n: Int;
-        var value: Float;
         var mob: en.mob.AxeStatue = Std.downcast(e, en.mob.AxeStatue);
         if (mob == null) {
             e.bump((e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float), 0.1, null);
@@ -295,253 +269,9 @@ class AxeStatue extends en.Mob {
         return;
     };
         slash.dynOnTouchEntity = (inf) -> {
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var levelMap3: LevelMap;
-        var levelMap4: LevelMap;
-        var n2: Int;
-        var levelMap5: LevelMap;
-        var levelMap6: LevelMap;
-        var levelMap7: LevelMap;
-        var n3: Int;
-        var levelMap8: LevelMap;
-        var flag6: Bool;
-        var levelMap9: LevelMap;
-        var levelMap10: LevelMap;
-        var n4: Int;
-        var levelMap11: LevelMap;
-        var flag8: Bool;
-        var levelMap12: LevelMap;
-        var levelMap13: LevelMap;
-        var n5: Int;
         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
-        var n6: Int;
-        var value2: Float;
-        var noOneWay: Bool = false;
-        var omitted: Null<Int> = null;
-        var this2: Entity = this;
-        var hasColl: Bool;
-        if (Std.is(inf, en.inter.Door) || Std.is(inf, en.active.EtheralDoorSocle)) {
-            levelMap = this.getLevelMap();
-            var infCx: Int = inf.cx;
-            var infCy: Int = inf.cy;
-            hasColl = levelMap.hasColl(infCx, infCy);
-        } else {
-            hasColl = false;
-        }
         var flag: Bool;
-        if (hasColl) {
-            flag = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
-        } else {
-            var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-            var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-            var infCx: Int = Std.int((inf.cx + inf.xr) * 24.0 / 24.0);
-            var infCenterCy: Int = Std.int(((inf.cy + inf.yr) * 24.0 - inf.hei * 0.5) / 24.0);
-            if (omitted != null) {
-                var n11: Int = cx;
-                var n12: Int = centerCy;
-                var n13: Int = infCx;
-                var n14: Int = infCenterCy;
-                levelMap2 = this2.getLevelMap();
-                var tileTest: Bool = cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei && (!levelMap2.hasColl(cx, centerCy) || levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 != 0);
-                var flag2: Bool;
-                if (!tileTest) {
-                    levelMap4 = this2.getLevelMap();
-                    var n15: Int = cast(null, Int);
-                    var cellIdx: Int = cx + centerCy * levelMap4.wid;
-                    if (cellIdx >= levelMap4.fastSpots.length) {
-                        flag2 = false;
-                    } else {
-                        var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
-                        flag2 = fastSpot != null && (n15 > 31 ? fastSpot.high : fastSpot.low) & 1 << n15 != 0;
-                    }
-                } else {
-                    flag2 = true;
-                }
-                var flag4: Bool;
-                if (flag2) {
-                    levelMap5 = this2.getLevelMap();
-                    var tileTest: Bool = infCx >= 0 && infCx < levelMap5.wid && infCenterCy >= 0 && infCenterCy < levelMap5.hei && (!levelMap5.hasColl(infCx, infCenterCy) || levelMap5.collisions[infCx + infCenterCy * levelMap5.wid] & 4 != 0);
-                    var flag3: Bool;
-                    if (!tileTest) {
-                        levelMap7 = this2.getLevelMap();
-                        var n17: Int = cast(null, Int);
-                        var cellIdx: Int = infCx + infCenterCy * levelMap7.wid;
-                        if (cellIdx >= levelMap7.fastSpots.length) {
-                            flag3 = false;
-                        } else {
-                            var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
-                            flag3 = fastSpot2 != null && (n17 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n17 != 0;
-                        }
-                    } else {
-                        flag3 = true;
-                    }
-                    flag4 = !flag3;
-                } else {
-                    flag4 = true;
-                }
-                if (flag4) {
-                    flag = false;
-                } else {
-                    var diff: Int = infCenterCy - centerCy;
-                    var diff2: Int = infCx - cx;
-                    var absDiff: Int = (diff < 0 ? -diff : diff);
-                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
-                    var flag12: Bool = absDiff > absDiff2;
-                    if (flag12) {
-                        n11 = centerCy;
-                        n12 = cx;
-                        n13 = infCenterCy;
-                        n14 = infCx;
-                    }
-                    if (n13 < n11) {
-                        var n23: Int = n11;
-                        n11 = n13;
-                        n13 = n23;
-                        var n24: Int = n12;
-                        n12 = n14;
-                        n14 = n24;
-                    }
-                    var diff3: Int = n13 - n11;
-                    var diff4: Int = n14 - n12;
-                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
-                    var absDiff4: Int = Math.floor(absDiff3);
-                    var n29: Int = Math.floor(diff3 / 2.0);
-                    var n30: Int = n12;
-                    var n31: Int = (n12 < n14 ? 1 : -1);
-                    var flag13: Bool = true;
-                    if (flag12) {
-                        for (i in n11...n13 + 1) {
-                            levelMap8 = this2.getLevelMap();
-                            var tileTest: Bool = n30 >= 0 && n30 < levelMap8.wid && i >= 0 && i < levelMap8.hei && (!levelMap8.hasColl(n30, i) || levelMap8.collisions[n30 + i * levelMap8.wid] & 4 != 0);
-                            var flag7: Bool;
-                            if (!tileTest) {
-                                levelMap10 = this2.getLevelMap();
-                                var n32: Int = cast(null, Int);
-                                var cellIdx: Int = n30 + i * levelMap10.wid;
-                                if (cellIdx >= levelMap10.fastSpots.length) {
-                                    flag7 = false;
-                                } else {
-                                    var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
-                                    flag7 = fastSpot3 != null && (n32 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n32 != 0;
-                                }
-                            } else {
-                                flag7 = true;
-                            }
-                            if (!flag7) {
-                                flag13 = false;
-                                break;
-                            }
-                            var diff: Int = n29 - absDiff4;
-                            n29 = diff;
-                            if (diff < 0) {
-                                n30 += n31;
-                                n29 += diff3;
-                            }
-                        }
-                    } else {
-                        for (i2 in n11...n13 + 1) {
-                            levelMap11 = this2.getLevelMap();
-                            var tileTest: Bool = i2 >= 0 && i2 < levelMap11.wid && n30 >= 0 && n30 < levelMap11.hei && (!levelMap11.hasColl(i2, n30) || levelMap11.collisions[i2 + n30 * levelMap11.wid] & 4 != 0);
-                            var flag10: Bool;
-                            if (!tileTest) {
-                                levelMap13 = this2.getLevelMap();
-                                var n35: Int = cast(null, Int);
-                                var cellIdx: Int = i2 + n30 * levelMap13.wid;
-                                if (cellIdx >= levelMap13.fastSpots.length) {
-                                    flag10 = false;
-                                } else {
-                                    var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
-                                    flag10 = fastSpot4 != null && (n35 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n35 != 0;
-                                }
-                            } else {
-                                flag10 = true;
-                            }
-                            if (!flag10) {
-                                flag13 = false;
-                                break;
-                            }
-                            var diff: Int = n29 - absDiff4;
-                            n29 = diff;
-                            if (diff < 0) {
-                                n30 += n31;
-                                n29 += diff3;
-                            }
-                        }
-                    }
-                    flag = flag13;
-                }
-            } else {
-                var n38: Int = cx;
-                var n39: Int = centerCy;
-                var n40: Int = infCx;
-                var n41: Int = infCenterCy;
-                if (noOneWay) {
-                    isPositionEmptyWithoutOneWay = this.isPositionEmptyWithoutOneWay;
-                } else {
-                    isPositionEmptyWithoutOneWay = this.isPositionEmpty;
-                }
-                if (isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(infCx, infCenterCy)) {
-                    var diff: Int = infCenterCy - centerCy;
-                    var diff2: Int = infCx - cx;
-                    var absDiff: Int = (diff < 0 ? -diff : diff);
-                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
-                    var flag15: Bool = absDiff > absDiff2;
-                    if (flag15) {
-                        n38 = centerCy;
-                        n39 = cx;
-                        n40 = infCenterCy;
-                        n41 = infCx;
-                    }
-                    if (n40 < n38) {
-                        var n46: Int = n38;
-                        n38 = n40;
-                        n40 = n46;
-                        var n47: Int = n39;
-                        n39 = n41;
-                        n41 = n47;
-                    }
-                    var diff3: Int = n40 - n38;
-                    var diff4: Int = n41 - n39;
-                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
-                    var absDiff4: Int = Math.floor(absDiff3);
-                    var n52: Int = Math.floor(diff3 / 2.0);
-                    var n53: Int = n39;
-                    var n54: Int = (n39 < n41 ? 1 : -1);
-                    var flag16: Bool = true;
-                    if (flag15) {
-                        for (i3 in n38...n40 + 1) {
-                            if (!isPositionEmptyWithoutOneWay(n53, i3)) {
-                                flag16 = false;
-                                break;
-                            }
-                            var diff: Int = n52 - absDiff4;
-                            n52 = diff;
-                            if (diff < 0) {
-                                n53 += n54;
-                                n52 += diff3;
-                            }
-                        }
-                    } else {
-                        for (i4 in n38...n40 + 1) {
-                            if (!isPositionEmptyWithoutOneWay(i4, n53)) {
-                                flag16 = false;
-                                break;
-                            }
-                            var diff: Int = n52 - absDiff4;
-                            n52 = diff;
-                            if (diff < 0) {
-                                n53 += n54;
-                                n52 += diff3;
-                            }
-                        }
-                    }
-                    flag = flag16;
-                } else {
-                    flag = false;
-                }
-            }
-        }
+        flag = this.sightCheck(inf);
         if (!flag || inf.cd.has("slashHit" + this.__uid)) {
             return;
         }

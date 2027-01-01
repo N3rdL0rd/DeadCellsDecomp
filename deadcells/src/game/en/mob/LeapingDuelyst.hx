@@ -41,16 +41,8 @@ class LeapingDuelyst extends en.Mob {
         super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.leapingDuelyst_n));
         this.spr.get_anim().registerStateAnim("jumpAtk", 11, null, () -> this.cd.has("jumping"));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var levelMap3: LevelMap;
-        var levelMap: LevelMap;
-        var arg0Cx: Int;
-        var arg0Yr: Float;
-        var levelMap2: LevelMap;
-        var groundYr: Float;
-        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
-        var flag2: Bool;
         var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
             return false;
@@ -59,13 +51,6 @@ class LeapingDuelyst extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var levelMap3: LevelMap;
-        var levelMap: LevelMap;
-        var arg0Cx: Int;
-        var arg0Yr: Float;
-        var levelMap2: LevelMap;
-        var groundYr: Float;
-        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = this.getLevelMap(); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
@@ -190,7 +175,6 @@ class LeapingDuelyst extends en.Mob {
     };
         atk3.dynOnExecute = (inf) -> {
         var e: tool.Team.TeamIterator;
-        var cdInst: tool.Cooldown.ToolCdInst;
         if (ui.Console.ME.flags.exists("area")) {
             var flag3: Null<Bool> = true;
             if (flag3 == null) {
@@ -360,7 +344,6 @@ class LeapingDuelyst extends en.Mob {
         this.dodge.setTimers(inf3.charge, inf3.coolDown, null);
         this.dodge.useSoundsFromMob(inf3);
         this.dodge.dynOnExecute = function(_arg: Float) {
-        var cdInst: tool.Cooldown.ToolCdInst;
         if (!this.moveBlocked()) {
             this.dir = -cast(this.dodge.data, Int);
         }
@@ -379,40 +362,12 @@ class LeapingDuelyst extends en.Mob {
         var g: en.gr.EnemyGrenade = new en.gr.EnemyGrenade(this);
         g.init();
         var gSpr: HSprite = g.spr;
-        var pivot: SpritePivot;
                 gSpr.set(null, "duelystBomb");
         g.cd.setF("gTimer", cast(inf.props.triggerDelay, Float) * g.cd.baseFps, false);
         g.throwFree(this.dir * 0.1, -0.3);
         this._level.lAudio.playEventAt(hxd.Res.load(inf.sfxRelease).toSound(), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         g.onTrigger = () -> {
         var e: tool.Team.TeamIterator;
-        var flag: Bool;
-        var levelMap: LevelMap;
-        var flag2: Bool;
-        var levelMap2: LevelMap;
-        var flag4: Bool;
-        var levelMap3: LevelMap;
-        var levelMap4: LevelMap;
-        var flag5: Bool;
-        var levelMap5: LevelMap;
-        var flag6: Bool;
-        var fastSpot: LevelMap;
-        var levelMap6: LevelMap;
-        var flag8: Bool;
-        var n3: Int;
-        var flag9: Bool;
-        var levelMap7: LevelMap;
-        var flag10: Bool;
-        var fastSpot2: LevelMap;
-        var levelMap8: LevelMap;
-        var lib3: Bool;
-        var n4: Int;
-        var levelMap9: LevelMap;
-        var flag12: Bool;
-        var levelMap10: LevelMap;
-        var levelMap11: LevelMap;
-        var flag13: Bool;
-        var n5: Int;
         var groupName: ((Int, Int) -> Bool);
         var dist: Float;
         var inf2: Data.Mob_skill;
@@ -420,7 +375,6 @@ class LeapingDuelyst extends en.Mob {
         var inf3: Data.Mob_skill;
         var props3: Data.Mob_skill_props;
         var power2: Float;
-        var value2: Float;
         var dist2: Float;
         var distSq: Float;
         this._level.fx.deflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, inf.radius * 24.0, 16711680, 2154421);
@@ -434,272 +388,7 @@ class LeapingDuelyst extends en.Mob {
             var e: Entity = e.next();
             var flag3: Bool;
             if (e.canBeHitBy(g)) {
-        var sightOneWay: Bool = false;
-        var sightSpot: Null<Int> = null;
-        var lib2: Entity = g;
-        var doorBlocked: Bool;
-        if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-            var doorMap: LevelMap = g.getLevelMap();
-            var doorCx: Int = e.cx;
-            var doorCy: Int = e.cy;
-            doorBlocked = doorMap.hasColl(doorCx, doorCy);
-        } else {
-            doorBlocked = false;
-        }
-        if (doorBlocked) {
-            flag3 = g.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || g.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
-        } else {
-        var gCx: Int = Std.int((g.cx + g.xr) * 24.0 / 24.0);
-        var gCenterCy: Int = Std.int(((g.cy + g.yr) * 24.0 - g.hei * 0.5) / 24.0);
-        var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-        var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
-        if (sightSpot != null) {
-            var n10: Int = gCx;
-            var n11: Int = gCenterCy;
-            var n2: Int = eCx;
-            var n12: Int = eCenterCy;
-            var levelMap12: LevelMap = lib2.getLevelMap();
-            var levelMap13: LevelMap;
-            var flag7: Bool;
-            if (!(gCx >= 0 && gCx < levelMap12.wid && gCenterCy >= 0 && gCenterCy < levelMap12.hei) || levelMap12.hasColl(gCx, gCenterCy) && levelMap12.collisions[gCx + gCenterCy * levelMap12.wid] & 4 == 0) {
-                if (sightOneWay) {
-                    levelMap13 = lib2.getLevelMap();
-                    flag7 = gCx >= 0 && gCx < levelMap13.wid && gCenterCy >= 0 && gCenterCy < levelMap13.hei && (levelMap13.collisions[gCx + gCenterCy * levelMap13.wid] & 8 != 0 && (!(levelMap13.hasColl(gCx, gCenterCy + 1)) || ({ var rtIndex = gCenterCy - 1; gCx >= 0 && gCx < levelMap13.wid && rtIndex >= 0 && rtIndex < levelMap13.hei && levelMap13.collisions[gCx + (rtIndex) * levelMap13.wid] & 512 != 0; })));
-                } else {
-                    flag7 = false;
-                }
-            } else {
-                flag7 = true;
-            }
-            var flag15: Bool;
-            if (!flag7) {
-                var levelMap14: LevelMap = lib2.getLevelMap();
-                var sightSpot2: Int = cast(sightSpot, Int);
-                var cellIdx: Int = gCx + gCenterCy * levelMap14.wid;
-                if (cellIdx >= levelMap14.fastSpots.length) {
-                    flag15 = false;
-                } else {
-                    var fastSpot: SpotFlags = levelMap14.fastSpots[cellIdx];
-                    flag15 = fastSpot != null && (sightSpot2 > 31 ? fastSpot.high : fastSpot.low) & 1 << sightSpot2 != 0;
-                }
-            } else {
-                flag15 = true;
-            }
-            var flag16: Bool;
-            if (flag15) {
-                var levelMap15: LevelMap = lib2.getLevelMap();
-                var levelMap16: LevelMap;
-                var flag11: Bool;
-                if (!(eCx >= 0 && eCx < levelMap15.wid && eCenterCy >= 0 && eCenterCy < levelMap15.hei) || levelMap15.hasColl(eCx, eCenterCy) && levelMap15.collisions[eCx + eCenterCy * levelMap15.wid] & 4 == 0) {
-                    if (sightOneWay) {
-                        levelMap16 = lib2.getLevelMap();
-                        flag11 = eCx >= 0 && eCx < levelMap16.wid && eCenterCy >= 0 && eCenterCy < levelMap16.hei && (levelMap16.collisions[eCx + eCenterCy * levelMap16.wid] & 8 != 0 && (!(levelMap16.hasColl(eCx, eCenterCy + 1)) || ({ var rtIndex = eCenterCy - 1; eCx >= 0 && eCx < levelMap16.wid && rtIndex >= 0 && rtIndex < levelMap16.hei && levelMap16.collisions[eCx + (rtIndex) * levelMap16.wid] & 512 != 0; })));
-                    } else {
-                        flag11 = false;
-                    }
-                } else {
-                    flag11 = true;
-                }
-                var flag17: Bool;
-                if (!flag11) {
-                    var levelMap17: LevelMap = lib2.getLevelMap();
-                    var sightSpot3: Int = cast(sightSpot, Int);
-                    var cellIdx: Int = eCx + eCenterCy * levelMap17.wid;
-                    if (cellIdx >= levelMap17.fastSpots.length) {
-                        flag17 = false;
-                    } else {
-                        var fastSpot3: SpotFlags = levelMap17.fastSpots[cellIdx];
-                        flag17 = fastSpot3 != null && (sightSpot3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << sightSpot3 != 0;
-                    }
-                } else {
-                    flag17 = true;
-                }
-                flag16 = !flag17;
-            } else {
-                flag16 = true;
-            }
-            if (flag16) {
-                flag3 = false;
-            } else {
-            var diff: Int = eCenterCy - gCenterCy;
-            var diff2: Int = eCx - gCx;
-            var absDiff: Int = (diff < 0 ? -diff : diff);
-            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
-            var flag18: Bool = absDiff > absDiff2;
-            if (flag18) {
-                n10 = gCenterCy;
-                n11 = gCx;
-                n2 = eCenterCy;
-                n12 = eCx;
-            }
-            if (n2 < n10) {
-                var n19: Int = n10;
-                n10 = n2;
-                n2 = n19;
-                var n20: Int = n11;
-                n11 = n12;
-                n12 = n20;
-            }
-            var diff3: Int = n2 - n10;
-            var diff4: Int = n12 - n11;
-            var absDiff3: Int = Math.floor(((diff4 < 0 ? -diff4 : diff4) : Int));
-            var n24: Int = Math.floor(diff3 / 2.0);
-            var n25: Int = n11;
-            var n26: Int = (n11 < n12 ? 1 : -1);
-            var flag19: Bool = true;
-            if (flag18) {
-                for (i in n10...n2 + 1) {
-                    var levelMap18: LevelMap = lib2.getLevelMap();
-                    var levelMap19: LevelMap;
-                    var flag20: Bool;
-                    if (!(n25 >= 0 && n25 < levelMap18.wid && i >= 0 && i < levelMap18.hei) || (n25 >= 0 && n25 < levelMap18.wid && i >= 0 && i < levelMap18.hei ? levelMap18.collisions[n25 + i * levelMap18.wid] & 1 != 0 : true) && levelMap18.collisions[n25 + i * levelMap18.wid] & 4 == 0) {
-                        if (sightOneWay) {
-                            levelMap19 = lib2.getLevelMap();
-                            flag20 = n25 >= 0 && n25 < levelMap19.wid && i >= 0 && i < levelMap19.hei && (levelMap19.collisions[n25 + i * levelMap19.wid] & 8 != 0 && (!(levelMap19.hasColl(n25, i + 1)) || ({ var rtIndex = i - 1; n25 >= 0 && n25 < levelMap19.wid && rtIndex >= 0 && rtIndex < levelMap19.hei && levelMap19.collisions[n25 + (rtIndex) * levelMap19.wid] & 512 != 0; })));
-                        } else {
-                            flag20 = false;
-                        }
-                    } else {
-                        flag20 = true;
-                    }
-                    var flag21: Bool;
-                    if (!flag20) {
-                        var levelMap20: LevelMap = lib2.getLevelMap();
-                        var sightSpot4: Int = cast(sightSpot, Int);
-                        var wid4: Int;
-                        var cellIdx: Int = n25 + i * levelMap20.wid;
-                        if (cellIdx >= levelMap20.fastSpots.length) {
-                            flag21 = false;
-                        } else {
-                            var fastSpot2: SpotFlags = levelMap20.fastSpots[cellIdx];
-                            flag21 = fastSpot2 != null
-                                && (sightSpot4 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << sightSpot4 != 0;
-                        }
-                    } else {
-                        flag21 = true;
-                    }
-                    if (!flag21) {
-                        flag19 = false;
-                        break;
-                    }
-                    var diff: Int = n24 - absDiff3;
-                    n24 = diff;
-                    if (diff < 0) {
-                        n25 += n26;
-                        n24 += diff3;
-                    }
-                }
-            } else {
-                for (i2 in n10...n2 + 1) {
-                    var levelMap21: LevelMap = lib2.getLevelMap();
-                    var levelMap22: LevelMap;
-                    var flag22: Bool;
-                    if (!(i2 >= 0 && i2 < levelMap21.wid && n25 >= 0 && n25 < levelMap21.hei) || (i2 >= 0 && i2 < levelMap21.wid && n25 >= 0 && n25 < levelMap21.hei ? levelMap21.collisions[i2 + n25 * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[i2 + n25 * levelMap21.wid] & 4 == 0) {
-                        if (sightOneWay) {
-                            levelMap22 = lib2.getLevelMap();
-                            flag22 = i2 >= 0 && i2 < levelMap22.wid && n25 >= 0 && n25 < levelMap22.hei && (levelMap22.collisions[i2 + n25 * levelMap22.wid] & 8 != 0 && (!(levelMap22.hasColl(i2, n25 + 1)) || ({ var rtIndex = n25 - 1; i2 >= 0 && i2 < levelMap22.wid && rtIndex >= 0 && rtIndex < levelMap22.hei && levelMap22.collisions[i2 + (rtIndex) * levelMap22.wid] & 512 != 0; })));
-                        } else {
-                            flag22 = false;
-                        }
-                    } else {
-                        flag22 = true;
-                    }
-                    var flag23: Bool;
-                    if (!flag22) {
-                        var levelMap23: LevelMap = lib2.getLevelMap();
-                        var sightSpot5: Int = cast(sightSpot, Int);
-                        var wid7: Int;
-                        var cellIdx: Int = i2 + n25 * levelMap23.wid;
-                        if (cellIdx >= levelMap23.fastSpots.length) {
-                            flag23 = false;
-                        } else {
-                            var fastSpot4: SpotFlags = levelMap23.fastSpots[cellIdx];
-                            flag23 = fastSpot4 != null
-                                && (sightSpot5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << sightSpot5 != 0;
-                        }
-                    } else {
-                        flag23 = true;
-                    }
-                    if (!flag23) {
-                        flag19 = false;
-                        break;
-                    }
-                    var diff: Int = n24 - absDiff3;
-                    n24 = diff;
-                    if (diff < 0) {
-                        n25 += n26;
-                        n24 += diff3;
-                    }
-                }
-            }
-            flag3 = flag19;
-            }
-        } else {
-        var n31: Int = gCx;
-        var n32: Int = gCenterCy;
-        var n33: Int = eCx;
-        var n34: Int = eCenterCy;
-        var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (sightOneWay ? g.isPositionEmptyWithoutOneWay : g.isPositionEmpty);
-        if (!(isPositionEmptyWithoutOneWay(gCx, gCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
-            flag3 = false;
-        } else {
-        var diff: Int = eCenterCy - gCenterCy;
-        var diff2: Int = eCx - gCx;
-        var absDiff: Int = (diff < 0 ? -diff : diff);
-        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
-        var flag24: Bool = absDiff > absDiff2;
-        if (flag24) {
-            n31 = gCenterCy;
-            n32 = gCx;
-            n33 = eCenterCy;
-            n34 = eCx;
-        }
-        if (n33 < n31) {
-            var n39: Int = n31;
-            n31 = n33;
-            n33 = n39;
-            var n40: Int = n32;
-            n32 = n34;
-            n34 = n40;
-        }
-        var diff3: Int = n33 - n31;
-        var diff4: Int = n34 - n32;
-        var absDiff3: Int = Math.floor(((diff4 < 0 ? -diff4 : diff4) : Int));
-        var n44: Int = Math.floor(diff3 / 2.0);
-        var n45: Int = n32;
-        var n46: Int = (n32 < n34 ? 1 : -1);
-        var flag25: Bool = true;
-        if (flag24) {
-            for (i3 in n31...n33 + 1) {
-                if (!isPositionEmptyWithoutOneWay(n45, i3)) {
-                    flag25 = false;
-                    break;
-                }
-                var diff: Int = n44 - absDiff3;
-                n44 = diff;
-                if (diff < 0) {
-                    n45 += n46;
-                    n44 += diff3;
-                }
-            }
-        } else {
-            for (i4 in n31...n33 + 1) {
-                if (!isPositionEmptyWithoutOneWay(i4, n45)) {
-                    flag25 = false;
-                    break;
-                }
-                var diff: Int = n44 - absDiff3;
-                n44 = diff;
-                if (diff < 0) {
-                    n45 += n46;
-                    n44 += diff3;
-                }
-            }
-        }
-        flag3 = flag25;
-        }
-        }
-        }
+        flag3 = g.sightCheck(e);
             } else {
                 flag3 = false;
             }
