@@ -74,12 +74,7 @@ class MagicSalve extends tool.Weapon {
         b.shootFromWeapon(this);
         b.maxDist = range * 24.0;
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
-        var value: Null<Float> = cast 2;
-        if (value == null) {
-            value = 1.0;
-        }
-        b.removeAllLights(true);
-        b.createLight(glowColor, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createBulletLight(glowColor, 2);
         b.sprScaleX = b.sprScaleY = cast(super.get_curSkillInf().props.scale, Float);
         this.owner._level.fx.sonicShoot(this.get_shootX(), this.get_shootY(), ang, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
         this.owner._level.viewport.bumpDir(this.owner.dir, null);

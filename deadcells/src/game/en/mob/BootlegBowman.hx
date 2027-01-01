@@ -168,12 +168,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
             };
                 var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
                 for (i in 0...(this.elite ? 2 : 1)) {
-                    var spd: Null<Float> = 0.5;
-                    if (spd == null) {
-                        spd = 1.0;
-                    }
-                    var b: en.Bullet = new en.Bullet(this, a, ang, spd, "smallArrow");
-                    b.init();
+                    var b: en.Bullet = en.Bullet.shoot(this, a, ang, 0.5);
                     b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + i * 22);
                     this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
                     b.maxDist = (cast Const.value0("ShootRange")) * 2.0 * 24.0;

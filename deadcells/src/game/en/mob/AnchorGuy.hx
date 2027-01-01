@@ -254,12 +254,7 @@ class AnchorGuy extends en.Mob {
                 anchor.init();
                 this.anchorBullet = anchor;
                 var anchorBullet: en.bu.Anchor = this.anchorBullet;
-                var value: Null<Float> = 2.0;
-                if (value == null) {
-                    value = 1.0;
-                }
-                anchorBullet.removeAllLights(true);
-                anchorBullet.createLight(16758801, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+                anchorBullet.createBulletLight(16758801, 2.0);
                 this.anchorBullet.maxDist = cast(inf.props.distance, Float) * 24.0;
                 if (this._infos == null) {
                     var mobData = Data.mob.byId.get(this.type);

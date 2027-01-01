@@ -1154,7 +1154,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                             var levelMap3: Float = shootStartX - this3.airShootTargetX;
                             this.angle = Math.atan2(dy, levelMap3);
                         }
-                        var b: en.Bullet = en.Bullet.shoot(this, a, this.angle + 3.141592653589793, 0.5, "smallArrow");
+                        var b: en.Bullet = en.Bullet.shoot(this, a, this.angle + 3.141592653589793, 0.5);
                         var diffHeight: Float = 5.0;
                         b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight);
                         b.maxDist = (cast Const.value0("ShootRange")) * 2.0 * 24.0;
@@ -1162,12 +1162,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                         var bSpr: HSprite = b.spr;
                         bSpr.set(null, "amazonArrow");
                         b.ammoSkin = "brokenAmazonArrow";
-                        var value39: Null<Float> = cast 2;
-                        if (value39 == null) {
-                            value39 = 1.0;
-                        }
-                        b.removeAllLights(true);
-                        b.createLight(16772710, 1.2 * cast(value39, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+                        b.createBulletLight(16772710, 2);
                         b.sprScaleX = b.sprScaleY = 1.0;
                         b.radius = 24.0 * cast(inf3.props.width, Float);
                         b.canHit = (inf) -> !inf.cd.has("arrowHit" + this.__uid);

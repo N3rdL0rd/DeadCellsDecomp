@@ -58,7 +58,7 @@ class MultiCrossBow extends tool.weap.BaseBow {
         var angDir: Int = this.angDir;
         var propsBump2: Float = cast(super.get_curSkillInf().props.bump, Float);
         var a: Float = value + angDir * (Math.random() * propsBump2);
-        var b: en.Bullet = en.Bullet.shoot(this.owner, atk, a, 1, "smallArrow");
+        var b: en.Bullet = en.Bullet.shoot(this.owner, atk, a);
         b.shootFromWeapon(this, 0, -2);
         b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), 0.1 + Math.random() * 0.30000000000000004, null);
@@ -73,12 +73,7 @@ class MultiCrossBow extends tool.weap.BaseBow {
         var n4: Int = (ctlRandom == null ? Std.random : ctlRandom)((lib.groups.get("smallBolt") : LibGroup).frames.length);
                 bSpr.set(ctlGroup, "smallBolt", n4);
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
-        var value6: Null<Float> = 1.5;
-        if (value6 == null) {
-            value6 = 1.0;
-        }
-        b.removeAllLights(true);
-        b.createLight(glowColor, 1.2 * cast(value6, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createBulletLight(glowColor, 1.5);
         b.beforeHit = (e, a) -> a.setTag(2, e.affects[15].length > 0);
         this.owner.onInvisibilityBreakingAction();
         this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), a, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
@@ -147,7 +142,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         while (i < cast(n, Int) && super.consumeAmmo()) {
             var speed = cast(baseSpeed, Float) + cast(this.itemInf.props.buff, Float) * i;
             var a: Float = (this.owner.dir == 1 ? 0.0 : 3.14) - this.owner.dir * (minAng + i * (diffAngMin + Math.random() * (diffAngMax - diffAngMin)));
-            var b: en.Bullet = en.Bullet.shoot(this.owner, atk, a, speed, "smallArrow");
+            var b: en.Bullet = en.Bullet.shoot(this.owner, atk, a, speed);
             b.enableDefaultGravity(speed);
             b.shootFromWeapon(this, 3.0 - i * (1.0 + Math.random()));
             var mainWeapon: tool.Weapon = super.getMainWeapon();
@@ -174,12 +169,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             var curSkillInf2: Data.Weapon_strikeChain = super.get_curSkillInf();
             var glowColor2: Null<Int> = curSkillInf2.glowColor;
             var glowColor3: Int = cast(glowColor2, Int);
-            var value2: Null<Float> = cast 1;
-            if (value2 == null) {
-                value2 = 1.0;
-            }
-            b.removeAllLights(true);
-            b.createLight(glowColor3, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            b.createBulletLight(glowColor3);
             if (bulletsOut != null) {
                 bulletsOut.push(b);
             }

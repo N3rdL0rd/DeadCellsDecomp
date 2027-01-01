@@ -715,13 +715,7 @@ class Blobby extends en.Mob {
             var b: en.bu.BlobbySpit = new en.bu.BlobbySpit(this, a, ang, cast(inf2.props.speed, Float), inf2.sfxHit);
             b.init();
             b.setPosPixel(this.get_shootX(), this.get_shootY());
-            var value24: Null<Float> = 2.0;
-            if (value24 == null) {
-                value24 = 1.0;
-            }
-            b.removeAllLights(true);
-            var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
-            b.createLight(16758801, 1.2 * cast(value24, Float), 5.0 * rand, 0.35);
+            b.createBulletLight(16758801, 2.0);
             b.enableDefaultGravity(null);
             b.maxDist = cast(inf2.props.distance, Float) * 24.0;
             if (this._infos == null) {

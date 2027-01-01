@@ -180,12 +180,7 @@ class MeetCollectorEnd extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var customSlowSpeed: Null<Float> = 0.25;
-        if (customSlowSpeed == null) {
-            customSlowSpeed = cast -1;
-        }
-        curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        curLevelViewport.slowDown(99999.0, 0.25);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.customMask(16777215, 1.0, 0.4, 0.1, 0.5, null);
@@ -199,12 +194,7 @@ class MeetCollectorEnd extends GameCinematic {
         }, 400, null);
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var customSlowSpeed: Null<Float> = 0.15;
-        if (customSlowSpeed == null) {
-            customSlowSpeed = cast -1;
-        }
-        curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        curLevelViewport.slowDown(99999.0, 0.15);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.setZoom(1.5);
@@ -237,12 +227,7 @@ class MeetCollectorEnd extends GameCinematic {
         }, 3000, null);
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var customSlowSpeed: Null<Float> = 0.5;
-        if (customSlowSpeed == null) {
-            customSlowSpeed = cast -1;
-        }
-        curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        curLevelViewport.slowDown(99999.0, 0.5);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 1500.0);
@@ -431,12 +416,7 @@ class MeetCollectorEnd extends GameCinematic {
         }, 3000, null);
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var customSlowSpeed: Null<Float> = 0.5;
-        if (customSlowSpeed == null) {
-            customSlowSpeed = cast -1;
-        }
-        curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        curLevelViewport.slowDown(99999.0, 0.5);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, null);
@@ -497,12 +477,7 @@ class MeetCollectorEnd extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var customSlowSpeed: Null<Float> = 0.2;
-        if (customSlowSpeed == null) {
-            customSlowSpeed = cast -1;
-        }
-        curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        curLevelViewport.slowDown(99999.0, 0.2);
         }, 0, null);
         this.cm.__add(function() {
         var arg0Collector: en.inter.npc.Collector = this.collector;

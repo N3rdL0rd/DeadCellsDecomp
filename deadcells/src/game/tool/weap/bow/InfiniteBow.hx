@@ -18,7 +18,7 @@ class InfiniteBow extends tool.weap.BaseBow {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, super.get_curSkillInf().canCrit);
         var ang: Float = super.getBowTargetAng(cast Const.value0("ShootRange"), null, null);
-        var b: en.Bullet = en.Bullet.shoot(this.owner, atk, ang, 1.2, "smallArrow");
+        var b: en.Bullet = en.Bullet.shoot(this.owner, atk, ang, 1.2);
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
         b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
@@ -29,8 +29,7 @@ class InfiniteBow extends tool.weap.BaseBow {
         bSpr.scaleX *= value2;
         bSpr.scaleY *= value2;
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
-        b.removeAllLights(true);
-        b.createLight(glowColor, 1.2, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createBulletLight(glowColor);
         if (bulletsOut != null) {
             bulletsOut.push(b);
         }

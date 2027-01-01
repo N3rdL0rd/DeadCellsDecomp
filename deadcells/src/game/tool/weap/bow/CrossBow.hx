@@ -34,7 +34,7 @@ class CrossBow extends tool.weap.BaseBow {
             atk.addTag(12);
             var owner: Entity = this.owner;
             var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
-            var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, super.get_curSkillInf().props.speed, "smallArrow");
+            var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, super.get_curSkillInf().props.speed);
             b.shootFromWeapon(this);
             b.pierceCount += -99;
             b.hasGravity = false;
@@ -199,7 +199,7 @@ class CrossBow extends tool.weap.BaseBow {
                 break;
             }
             var ang: Float = (this.owner.dir == 1 ? this.angs[i] : 3.14 - this.angs[i]);
-            var b: en.Bullet = en.Bullet.shoot(this.owner, atk, ang, 1.2, "smallArrow");
+            var b: en.Bullet = en.Bullet.shoot(this.owner, atk, ang, 1.2);
             b.shootFromWeapon(this);
             b.maxDist = (cast Const.value0("ShootRange")) * 0.8 * 24.0;
             b.tail = en.BulletTail.Line(16744448, 0.3, null);
@@ -212,12 +212,7 @@ class CrossBow extends tool.weap.BaseBow {
                 throw "Unknown group " + "smallBolt";
             }
                         bSpr.set(rtLib, "smallBolt", (((rtRandom == null ? Std.random : rtRandom))(lib.groups.get("smallBolt").frames.length)));
-            var value4: Null<Float> = cast 2;
-            if (value4 == null) {
-                value4 = 1.0;
-            }
-            b.removeAllLights(true);
-            b.createLight(16719904, 1.2 * cast(value4, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            b.createBulletLight(16719904, 2);
             b.hitLightIntensity = 1.0 / n;
             this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, b.getTailColor());
             b.beforeHit = function(e: Entity, atk: tool.atk.AttackData) {

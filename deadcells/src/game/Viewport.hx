@@ -346,10 +346,7 @@ class Viewport extends Process implements hxbit.Serializable {
         this.cd.unset("slow");
     }
 
-    extern public inline function slowDown(seconds: Float, ?speed: Float): Void {
-        if (speed == null) {
-            speed = -1;
-        }
+    extern public inline function slowDown(seconds: Float, ?speed: Float = -1): Void {
         this.customSlowSpeed = speed;
         this.cd.setS("slow", seconds);
     }

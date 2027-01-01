@@ -29,7 +29,7 @@ class FrostBow extends tool.weap.BaseBow {
         var c: Int = Const.color("IceColor");
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var ang: Float = super.getBowTargetAng(cast Const.value0("ShootRange"), null, null);
-        var b: en.Bullet = en.Bullet.shoot(this.owner, atk, ang, 1.2, "smallArrow");
+        var b: en.Bullet = en.Bullet.shoot(this.owner, atk, ang, 1.2);
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
         b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
@@ -39,13 +39,7 @@ class FrostBow extends tool.weap.BaseBow {
         b.sprScaleY = 0.4;
         b.spr.colorize(c);
         b.spr.blendMode = h2d.BlendMode.Add;
-        var value3: Null<Float> = cast 2;
-        if (value3 == null) {
-            value3 = 1.0;
-        }
-        b.removeAllLights(true);
-        var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(c, 1.2 * cast(value3, Float), 5.0 * rand, 0.35);
+        b.createBulletLight(c, 2);
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData): Void {
     var pickLimit: Null<Int> = null;
                 this.owner._level.fx.bulletHit((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), b.getTailColor(), null);

@@ -104,7 +104,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
         var ang: Float = super.getBowTargetAng(cast Const.value0("ShootRange"), null, false);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.overrideBaseDamage(0);
-        var b: en.Bullet = en.Bullet.shoot(this.owner, atk, ang, 1, "smallArrow");
+        var b: en.Bullet = en.Bullet.shoot(this.owner, atk, ang);
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
         b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
@@ -113,13 +113,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
         bSpr.set(null, "explosiveArrow");
         b.ammoSkin = "brokenExplosiveArrow";
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
-        var value2: Null<Float> = cast 2;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        b.removeAllLights(true);
-        var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(glowColor, 1.2 * cast(value2, Float), 5.0 * rand, 0.35);
+        b.createBulletLight(glowColor, 2);
         b.onBulletHit = (e2, a) -> {
             if (!e2.dontStopBullets) {
                 this.explode(b, e2);

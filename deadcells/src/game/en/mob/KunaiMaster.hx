@@ -444,7 +444,7 @@ class KunaiMaster extends en.Mob {
 
     public function shoot(inf: Data.Mob_skill, ang: Float): Void {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
-        var b: en.Bullet = en.Bullet.shoot(this, atk, ang, inf.props.speed, "smallArrow");
+        var b: en.Bullet = en.Bullet.shoot(this, atk, ang, inf.props.speed);
         var p: HParticle = this._level.fx.playAnimOld("shot", super.get_shootX() + Math.cos(ang) * 30.0, this.get_shootY() + Math.sin(ang) * 30.0, this.dir, null, null, null);
         p.scaleX = 1.0;
         p.rotation = ang;

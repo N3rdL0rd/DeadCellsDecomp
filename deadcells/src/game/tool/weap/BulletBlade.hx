@@ -219,12 +219,7 @@ class BulletBlade extends tool.Weapon {
                 atk.breachBonus = (super.isLastCycle() ? 0.5 : -0.8);
                 var ang: Float = (((this.owner.dir == 1 ? 0.0 : 3.14)) + ((n == 1 ? 0.0 : this.owner.dir * cast(super.get_curSkillInf().props.range, Float) * (-0.5 + i / (cast(n, Int) - 1)))));
                 var shooter: en.Hero = this.owner;
-                var rand: Null<Float> = (0.9 + Math.random() * 0.20000000000000007) * cast(spd, Float);
-                if (rand == null) {
-                    rand = 1.0;
-                }
-                var b: en.Bullet = new en.Bullet(shooter, atk, ang, rand, "smallArrow");
-                b.init();
+                var b: en.Bullet = en.Bullet.shoot(shooter, atk, ang, (0.9 + Math.random() * 0.20000000000000007) * cast(spd, Float));
                 b.shootFromWeapon(this);
                 var item3: tool.InventItem = this.item;
                 var flag4: Bool;

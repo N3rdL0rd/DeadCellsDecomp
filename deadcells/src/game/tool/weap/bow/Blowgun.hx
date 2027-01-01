@@ -103,18 +103,13 @@ class Blowgun extends tool.Weapon {
         }
         var owner4: en.Hero = this.owner;
         var createFromHeroWeapon: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var b: en.Bullet = en.Bullet.shoot(owner4, createFromHeroWeapon, ang, this.itemInf.props.speed, "smallArrow");
+        var b: en.Bullet = en.Bullet.shoot(owner4, createFromHeroWeapon, ang, this.itemInf.props.speed);
         b.shootFromWeapon(this);
         b.maxDist = rcase * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().props.color, Int), 0.8, null);
         b.spr.set(null, "blowdart");
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
-        var value2: Null<Float> = cast 2;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        b.removeAllLights(true);
-        b.createLight(glowColor, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createBulletLight(glowColor, 2);
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
             if (a.isSuccess()) {
                 var dotDmg: Float = this.owner.getDoTValue(this.item, this.itemInf.props.dps, e, this);

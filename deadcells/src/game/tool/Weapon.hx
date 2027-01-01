@@ -2032,8 +2032,7 @@ class Weapon {
             a.breachBonus = -1.0;
             a.addTag(12);
             ang = (this.owner.dir == 1 ? -0.5183627878423159 : -2.623229865747477);
-            var bullet: en.Bullet = new en.Bullet(this.owner, a, ang, 1.0, "smallArrow");
-            bullet.init();
+            var bullet: en.Bullet = en.Bullet.shoot(this.owner, a, ang);
             b = bullet;
             b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
             bullet.shootFromWeapon(this, false);
@@ -2108,8 +2107,7 @@ class Weapon {
             a.breachBonus = -1.0;
             a.addTag(12);
             ang = (this.owner.dir == 1 ? 0.0 : 3.14) + Math.PI;
-            var bullet2: en.Bullet = new en.Bullet(this.owner, a, ang, 1.0, "smallArrow");
-            bullet2.init();
+            var bullet2: en.Bullet = en.Bullet.shoot(this.owner, a, ang);
             b = bullet2;
             bullet2.shootFromWeapon(this, false);
             var offsetX: Float = this.owner.get_shootX() + Math.cos(ang) * 15.0;
@@ -2186,8 +2184,7 @@ class Weapon {
             a.breachBonus = -1.0;
             a.addTag(12);
             ang = (this.owner.dir == 1 ? 0.0 : 3.14);
-            var bullet3: en.Bullet = new en.Bullet(this.owner, a, ang, 1.0, "smallArrow");
-            bullet3.init();
+            var bullet3: en.Bullet = en.Bullet.shoot(this.owner, a, ang);
             b = bullet3;
             bullet3.shootFromWeapon(this, false);
             var offsetX: Float = this.owner.get_shootX() + Math.cos(ang) * 15.0;

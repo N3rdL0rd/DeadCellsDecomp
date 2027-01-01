@@ -682,14 +682,12 @@ class Mimic extends en.Mob {
         for (i in 0...cast(n, Int)) {
             var ang: Float = 6.28 * i / cast(n, Int);
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, this.spikesInf.power, null);
-            var b: en.Bullet = new en.Bullet(this, a, ang, 0.8, "smallArrow");
-            b.init();
+            var b: en.Bullet = en.Bullet.shoot(this, a, ang, 0.8);
             b.maxDist = cast(this.spikesInf.props.distance, Float) * 0.8 * 24.0;
             b.canStickInWall = true;
             b.tail = en.BulletTail.Line(10370559, 0.3, null);
             b.spr.set(null, "mimicSpike");
-            b.removeAllLights(true);
-            b.createLight(10370559, 1.2 * 0.7, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            b.createBulletLight(10370559, 0.7);
             b.canHit = (e) -> !hitLimit.exists(e.__uid) || hitLimit.get(e.__uid) < 3;
             b.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
                 if (a.isSuccess()) {

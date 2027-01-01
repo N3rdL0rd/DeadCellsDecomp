@@ -56,7 +56,7 @@ class ThrowingKnife extends tool.Weapon {
         }
         var owner4: en.Hero = this.owner;
         var createFromHeroWeapon: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var b: en.Bullet = en.Bullet.shoot(owner4, createFromHeroWeapon, ang, 1.2, "smallArrow");
+        var b: en.Bullet = en.Bullet.shoot(owner4, createFromHeroWeapon, ang, 1.2);
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
         b.maxDist = rcase * 24.0;

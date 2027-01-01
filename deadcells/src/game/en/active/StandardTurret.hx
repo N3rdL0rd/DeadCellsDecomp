@@ -279,8 +279,7 @@ class StandardTurret extends en.active.Turret {
         atk.breachBonus = -1.0;
         dir = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
         var value6: Float = Math.random() * 0.05;
-        var b: en.Bullet = new en.Bullet(this, atk, (dir == 1 ? 0.0 : 3.14) + value6 * (Std.random(2) * 2 - 1), 1.0, "smallArrow");
-        b.init();
+        var b: en.Bullet = en.Bullet.shoot(this, atk, (dir == 1 ? 0.0 : 3.14) + value6 * (Std.random(2) * 2 - 1));
         var bSpr: HSprite = b.spr;
                 var groupName: String = bSpr.groupName;
         bSpr.set(null, "flyingSaw");

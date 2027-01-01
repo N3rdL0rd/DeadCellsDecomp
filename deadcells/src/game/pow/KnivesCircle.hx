@@ -39,25 +39,13 @@ class KnivesCircle extends Power {
             var a: tool.atk.AttackData;
             a = tool.atk.AttackUtils.createFromHero(owner, itemData2.props.power, owner.getRelevantTierFor(this.item));
             a.useItemAffixes(this.item);
-            var spd: Null<Float>;
-            spd = 0.8;
-            if (spd == null) {
-                spd = 1.0;
-            }
             var b: en.Bullet;
-            b = new en.Bullet(owner, a, ang, spd, "smallArrow");
-            b.init();
+            b = en.Bullet.shoot(owner, a, ang, 0.8);
             b.maxDist = (cast Const.value0("ShootRange")) * 0.8 * 24.0;
             b.canStickInWall = true;
             b.tail = en.BulletTail.Line(16711680, 0.3, null);
             b.spr.set(null, "kunai");
-            var value2: Null<Float>;
-            value2 = 0.7;
-            if (value2 == null) {
-                value2 = 1.0;
-            }
-            b.removeAllLights(true);
-            b.createLight(16719904, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            b.createBulletLight(16719904, 0.7);
             b.canHit = (e) -> !hitLimit.exists(e.__uid) || cast(hitLimit.get(e.__uid), Int) < 3;
             b.onBulletHit = (e2, e) -> {
         var itemData3: Data.Item;

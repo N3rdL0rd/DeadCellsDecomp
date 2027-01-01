@@ -376,7 +376,7 @@ class Active extends Entity {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this.parent, this.item, inf.props.power);
                 a.breachBonus = -1.0;
                 a.addTag(12);
-                var b: en.Bullet = en.Bullet.shoot(this, a, curAng, 1.2 + Math.random() * 0.30000000000000004, "smallArrow");
+                var b: en.Bullet = en.Bullet.shoot(this, a, curAng, 1.2 + Math.random() * 0.30000000000000004);
                 var bSpr: HSprite = b.spr;
                 bSpr.set(null, "magicArrow");
                 b.offsetOrigin(Math.random()*8.0*(Std.random(2)*2-1),h*(Math.random()*0.5)*(i%2==0?-1:1));

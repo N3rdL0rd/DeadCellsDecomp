@@ -17,7 +17,7 @@ class CloseCombatBow extends tool.weap.BaseBow {
         super.shoot(bulletsOut);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var ang: Float = super.getBowTargetAng(cast Const.value0("ShootRange"), null, null);
-        var b: en.Bullet = en.Bullet.shoot(this.owner, atk, ang, 1.2, "smallArrow");
+        var b: en.Bullet = en.Bullet.shoot(this.owner, atk, ang, 1.2);
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
         b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
@@ -28,9 +28,7 @@ class CloseCombatBow extends tool.weap.BaseBow {
         bSpr2.scaleX *= 0.5;
         bSpr2.scaleY *= 0.5;
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
-        b.removeAllLights(true);
-        var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(glowColor, 1.2, 5.0 * rand, 0.35);
+        b.createBulletLight(glowColor);
         var atk2 = atk;
         var b2 = b;
         b.beforeHit = (e: Entity, a: tool.atk.AttackData) -> {

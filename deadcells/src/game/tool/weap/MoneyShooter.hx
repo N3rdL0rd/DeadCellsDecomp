@@ -91,7 +91,7 @@ class MoneyShooter extends tool.Weapon {
         atk.addTag(2);
         var ang: Float = super.getBowTargetAng(cast Const.value0("ShootRange"), null, null);
         var owner4: en.Hero = this.owner;
-        var b: en.Bullet = en.Bullet.shoot(owner4, atk, ang, super.get_curSkillInf().props.speed, "smallArrow");
+        var b: en.Bullet = en.Bullet.shoot(owner4, atk, ang, super.get_curSkillInf().props.speed);
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
         b.maxDist = cast(super.get_curSkillInf().props.range, Float) * 24.0;
@@ -100,8 +100,7 @@ class MoneyShooter extends tool.Weapon {
         var rand: Int = 1 + Std.random(3);
                 bSpr.set(null, "goldNugget", rand);
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
-        b.removeAllLights(true);
-        b.createLight(glowColor, 1.2, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createBulletLight(glowColor);
         if (this.item.hasAffix("PayToWin")) {
             b.pierceCount += 99;
             b.onBulletHit = function(e: Entity, atk: tool.atk.AttackData) {

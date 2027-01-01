@@ -31,7 +31,7 @@ class FrostCrossBow extends tool.weap.BaseBow {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var owner: Entity = this.owner;
         var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
-        var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, super.get_curSkillInf().props.speed, "smallArrow");
+        var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, super.get_curSkillInf().props.speed);
         b.shootFromWeapon(this);
         b.maxDist = super.get_curSkillInf().area.width * 24.0;
         b.tail = en.BulletTail.Line(767893, 0.1 + Math.random() * 0.30000000000000004, null);
@@ -45,13 +45,7 @@ class FrostCrossBow extends tool.weap.BaseBow {
         }
         var n: Int = (rtRandom == null ? Std.random : rtRandom)((lib.groups.get("iceArrow") : LibGroup).frames.length);
                 bSpr.set(rtLib, "iceArrow", n);
-        var value2: Null<Float> = cast 2;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        b.removeAllLights(true);
-        var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(65497, 1.2 * cast(value2, Float), 5.0 * rand, 0.35);
+        b.createBulletLight(65497, 2);
         b.onFixedUpdate = function() {
         b._level.addTickAreaAffectS(b.cx, b.cy + -1, 92, 4.0, 0.0);
         b._level.addTickAreaAffectS(b.cx, b.cy, 92, 4.0, 0.0);
@@ -185,17 +179,12 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         var curPx: Float = (curCx + 0.5 - 0.4 * this.owner.dir) * 24.0;
         var emptyAtk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         emptyAtk.overrideBaseDamage(0);
-        var b: en.Bullet = en.Bullet.shoot(this.owner, emptyAtk, ang, 1.0, "smallArrow");
+        var b: en.Bullet = en.Bullet.shoot(this.owner, emptyAtk, ang);
         b.maxDist = 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), 0.3 + Math.random() * 0.3, null);
         {
         var glow: Int = cast(super.get_curSkillInf().glowColor, Int);
-        var value2: Null<Float> = cast 2;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        b.removeAllLights(true);
-        b.createLight(glow, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createBulletLight(glow, 2);
         }
         var bSpr: HSprite = b.spr;
         var rtLib:SpriteLib = null;

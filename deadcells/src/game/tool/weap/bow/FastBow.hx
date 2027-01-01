@@ -29,7 +29,7 @@ class FastBow extends tool.weap.BaseBow {
         super.consumeAmmo();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var ang: Float = super.getBowTargetAng(cast(this.itemInf.props.range, Float), null, null) + Math.random() * 0.08 * (Std.random(2) * 2 - 1);
-        var b: en.Bullet = en.Bullet.shoot(this.owner, atk, ang, this.itemInf.props.speed, "smallArrow");
+        var b: en.Bullet = en.Bullet.shoot(this.owner, atk, ang, this.itemInf.props.speed);
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
         b.maxDist = cast(this.itemInf.props.range, Float) * 24.0;
@@ -90,8 +90,7 @@ class FastBow extends tool.weap.BaseBow {
         bSpr2.scaleX *= 0.5;
         bSpr2.scaleY *= 0.5;
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
-        b.removeAllLights(true);
-        b.createLight(glowColor, 1.2, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createBulletLight(glowColor);
         b.beforeHit = (e2, a) -> {
         var countOnEntity: Int = en.loot.Ammo.countOnEntity(e2);
         var item: tool.InventItem = this.item;

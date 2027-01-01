@@ -45,12 +45,7 @@ class ThrowingCards extends tool.Weapon {
                 ang2 = super.getBowTargetAng(cast Const.value0("ShootRange"), 0.2, null);
                 b = this.createCardBullet(ang2);
                 var glowColor3: Int = cast(super.get_curSkillInf().glowColor, Int);
-                var value: Null<Float> = cast 2;
-                if (value == null) {
-                    value = 1.0;
-                }
-                b.removeAllLights(true);
-                b.createLight(glowColor3, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+                b.createBulletLight(glowColor3, 2);
             case 1:
                 ang2 = super.getBowTargetAng(cast Const.value0("ShootRange"), 0.2, null);
                 var frontCard: en.bu.Card = this.createCardBullet(ang2);
@@ -68,12 +63,7 @@ class ThrowingCards extends tool.Weapon {
                     b = this.createCardBullet(ang);
                     var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
                     var glowColor4: Int = cast(curSkillInf.glowColor, Int);
-                    var value3: Null<Float> = cast 2;
-                    if (value3 == null) {
-                        value3 = 1.0;
-                    }
-                    b.removeAllLights(true);
-                    b.createLight(glowColor4, 1.2 * cast(value3, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+                    b.createBulletLight(glowColor4, 2);
                     b.hitLightIntensity = 1.0 / cast(super.get_curSkillInf().props.count, Int);
                 }
             case 3:
@@ -105,12 +95,7 @@ class ThrowingCards extends tool.Weapon {
                     b.enableHeroFalling(null);
                     var curSkillInf3: Data.Weapon_strikeChain = super.get_curSkillInf();
                     var glowColor6: Int = cast(curSkillInf3.glowColor, Int);
-                    var value6: Null<Float> = cast 2;
-                    if (value6 == null) {
-                        value6 = 1.0;
-                    }
-                    b.removeAllLights(true);
-                    b.createLight(glowColor6, 1.2 * cast(value6, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+                    b.createBulletLight(glowColor6, 2);
                     b.hitLightIntensity = 1.0 / n;
                     b.ignoreWalls = true;
                     var curSkillInf4: Data.Weapon_strikeChain = super.get_curSkillInf();

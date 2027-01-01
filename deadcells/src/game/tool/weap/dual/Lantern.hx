@@ -489,12 +489,7 @@ class LanternRanged extends tool.weap.BaseBow {
         b.shootFromWeapon(this, false);
         b.maxDist = range * 24.0;
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
-        var value5: Null<Float> = cast 2;
-        if (value5 == null) {
-            value5 = 1.0;
-        }
-        b.removeAllLights(true);
-        b.createLight(glowColor, 1.2 * cast(value5, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createBulletLight(glowColor, 2);
         var propsScale: Null<Float> = super.get_curSkillInf().props.scale;
         b.sprScaleX = b.sprScaleY = cast(propsScale, Float);
         this.owner._level.fx.sonicShoot(this.get_shootX(), this.get_shootY(), ang, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));

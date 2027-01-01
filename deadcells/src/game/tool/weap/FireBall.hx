@@ -44,13 +44,7 @@ class FireBall extends tool.Weapon {
         b.maxDist = (cast Const.value0("ShootRange")) * 1.25 * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
-        var value: Null<Float> = cast 2;
-        if (value == null) {
-            value = 1.0;
-        }
-        b.removeAllLights(true);
-        var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(glowColor, 1.2 * cast(value, Float), 5.0 * rand, 0.35);
+        b.createBulletLight(glowColor, 2);
         var c: Int = super.get_cycle();
         b.beforeHit = (e, a) -> {
             if (e != null) {

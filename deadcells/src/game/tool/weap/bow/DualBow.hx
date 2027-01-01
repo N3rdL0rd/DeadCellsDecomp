@@ -149,7 +149,7 @@ class DualBow extends tool.weap.BaseBow {
             }
             var owner: Entity = this.owner;
             var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
-            var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, 1.0 + 0.1 * i / (n - 1) + Math.random() * 0.06, "smallArrow");
+            var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, 1.0 + 0.1 * i / (n - 1) + Math.random() * 0.06);
             b.enableHeroFalling(null);
             b.shootFromWeapon(this, 0, 5.0 - cast(dist, Float) * 0.5 + cast(dist, Float) * i / (n - 1));
             b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
@@ -225,12 +225,7 @@ class DualBow extends tool.weap.BaseBow {
             }
             var curSkillInf2: Data.Weapon_strikeChain = super.get_curSkillInf();
             var glowColor5: Int = cast(curSkillInf2.glowColor, Int);
-            var value2: Null<Float> = cast 2;
-            if (value2 == null) {
-                value2 = 1.0;
-            }
-            b.removeAllLights(true);
-            b.createLight(glowColor5, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            b.createBulletLight(glowColor5, 2);
             b.hitLightIntensity = 1.0 / n;
             if (bulletsOut != null) {
                 bulletsOut.push(b);

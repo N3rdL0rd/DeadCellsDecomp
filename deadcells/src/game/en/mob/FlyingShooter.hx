@@ -101,13 +101,7 @@ class FlyingShooter extends en.Mob {
                     var off: Float = value7 + dist * i / ((cast(inf3.props.count, Int) : Int) - 1);
                     var inf4: Data.Mob_skill = inf;
                     var props3: Data.Mob_skill_props = inf4.props;
-                    var speed: Null<Float>;
-                    speed = inf4.props.speed;
-                    if (speed == null) {
-                        speed = 1.0;
-                    }
-                    var b: en.Bullet = new en.Bullet(this, atk, a, speed, "smallArrow");
-                    b.init();
+                    var b: en.Bullet = en.Bullet.shoot(this, atk, a, inf4.props.speed);
                     b.offsetOrigin(Math.cos(a + 1.57) * off, Math.sin(a + 1.57) * off);
                     b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
                     b.tail = en.BulletTail.Line(16722731, 0.7, null);

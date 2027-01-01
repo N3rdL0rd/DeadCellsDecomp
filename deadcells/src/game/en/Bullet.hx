@@ -44,7 +44,7 @@ class Bullet extends Entity {
     @:s public var spriteName: String;
 
     /** A new bullet, initialised. **/
-    extern public static inline function shoot(from: Entity, a: tool.atk.AttackData, ang: Float, ?spd: Float = 1.0, spriteName: String): en.Bullet {
+    extern public static inline function shoot(from: Entity, a: tool.atk.AttackData, ang: Float, ?spd: Float = 1.0, ?spriteName: String = "smallArrow"): en.Bullet {
         var b: en.Bullet = new en.Bullet(from, a, ang, spd, spriteName);
         b.init();
         return b;

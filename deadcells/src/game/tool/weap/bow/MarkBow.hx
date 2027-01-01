@@ -18,7 +18,7 @@ class MarkBow extends tool.weap.BaseBow {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var ang: Float = super.getBowTargetAng(cast Const.value0("ShootRange"), null, null);
         var owner: en.Hero = this.owner;
-        var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, super.get_curSkillInf().props.speed, "smallArrow");
+        var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, super.get_curSkillInf().props.speed);
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
         b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
@@ -29,8 +29,7 @@ class MarkBow extends tool.weap.BaseBow {
         bSpr2.scaleX *= 0.5;
         bSpr2.scaleY *= 0.5;
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
-        b.removeAllLights(true);
-        b.createLight(glowColor, 1.2, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createBulletLight(glowColor);
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
         var propsPower2: Float;
         var typeof: Type.ValueType;

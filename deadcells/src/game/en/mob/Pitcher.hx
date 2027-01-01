@@ -650,13 +650,7 @@ class Pitcher extends en.Mob {
         var bSpr: HSprite = b.spr;
 
                 bSpr.set(null, this.rockSprite.group.id);
-        var value17: Null<Float> = 2.0;
-        if (value17 == null) {
-            value17 = 1.0;
-        }
-        b.removeAllLights(true);
-        var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(16758801, 1.2 * cast(value17, Float), 5.0 * rand, 0.35);
+        b.createBulletLight(16758801, 2.0);
         b.enableDefaultGravity(null);
         b.maxDist = cast(inf2.props.distance, Float) * 24.0;
         b.tail = en.BulletTail.Line(16758801, 0.4, null);

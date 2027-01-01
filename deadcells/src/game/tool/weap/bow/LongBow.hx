@@ -17,7 +17,7 @@ class LongBow extends tool.weap.BaseBow {
         var ang: Float = super.getBowTargetAng(cast Const.value0("ShootRange"), null, false);
         var owner: en.Hero = this.owner;
         var createFromHeroWeapon: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var b: en.Bullet = en.Bullet.shoot(owner, createFromHeroWeapon, ang, 1, "smallArrow");
+        var b: en.Bullet = en.Bullet.shoot(owner, createFromHeroWeapon, ang);
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
         b.maxDist = (cast Const.value0("ShootRange")) * 24.0;
@@ -25,13 +25,7 @@ class LongBow extends tool.weap.BaseBow {
         var bSpr: HSprite = b.spr;
                 bSpr.set(null, "bumperArrow");
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
-        var value2: Null<Float> = cast 2;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        b.removeAllLights(true);
-        var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(glowColor, 1.2 * cast(value2, Float), 5.0 * rand, 0.35);
+        b.createBulletLight(glowColor, 2);
         b.beforeHit = (e2, a) -> a.setTag(2, b.getElapsedDistCase() >= cast(this.get_curSkillInf().props.range, Float));
         if (bulletsOut != null) {
             bulletsOut.push(b);

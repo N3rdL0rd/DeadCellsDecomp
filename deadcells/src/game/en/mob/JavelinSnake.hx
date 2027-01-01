@@ -505,12 +505,7 @@ class JavelinSnake extends en.Mob {
         this.currentJavelinBullet = javelin;
         this.javelinAndTeleportPhase = true;
         var currentJavelinBullet: en.bu.Javelin = this.currentJavelinBullet;
-        var value4: Null<Float> = 2.0;
-        if (value4 == null) {
-            value4 = 1.0;
-        }
-        currentJavelinBullet.removeAllLights(true);
-        currentJavelinBullet.createLight(16758801, 1.2 * cast(value4, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        currentJavelinBullet.createBulletLight(16758801, 2.0);
         this.currentJavelinBullet.maxDist = cast(inf.props.distance, Float) * 24.0;
         if (this._infos == null) {
             var mobData = Data.mob.byId.get(this.type);

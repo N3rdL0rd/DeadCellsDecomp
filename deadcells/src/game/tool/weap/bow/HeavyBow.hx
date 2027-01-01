@@ -50,7 +50,7 @@ class HeavyBow extends tool.weap.BaseBow {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
         var owner: en.Hero = this.owner;
-        var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, super.get_curSkillInf().props.speed, "smallArrow");
+        var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, super.get_curSkillInf().props.speed);
         b.enableHeroFalling(cast 10);
         b.shootFromWeapon(this);
         b.maxDist = cast(this.itemInf.props.range, Float) * 24.0;
@@ -111,9 +111,7 @@ class HeavyBow extends tool.weap.BaseBow {
         bSpr2.scaleX *= 0.5;
         bSpr2.scaleY *= 0.5;
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
-        b.removeAllLights(true);
-        var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(glowColor, 1.2, 5.0 * rand, 0.35);
+        b.createBulletLight(glowColor);
         var attachedEntity:en.Mob = null;
         function onSecondHit(target:Entity, shareDamage:Bool=false):Void {
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);

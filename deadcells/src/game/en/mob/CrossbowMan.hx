@@ -320,7 +320,6 @@ class CrossbowMan extends en.Mob {
         var speed: Null<Float>;
         var b: en.Bullet;
         var diffHeight: Float;
-        var value: Null<Float>;
         var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
         for (i in 0...nbArrows) {
             if (isCritical) {
@@ -328,11 +327,7 @@ class CrossbowMan extends en.Mob {
             } else {
                 speed = super.getOldSkillInfos("shoot").props.speed;
             }
-            if (speed == null) {
-                speed = 1.0;
-            }
-            b = new en.Bullet(this, a, ang, speed, "smallArrow");
-            b.init();
+            b = en.Bullet.shoot(this, a, ang, speed);
             diffHeight = i * 22 - (nbArrows == 2 ? 8.0 * (1.0 + (this.sprScaleY - 1.0) * 4.0) : 0.0);
             b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight);
             b.noCounterBullet = true;
@@ -342,9 +337,7 @@ class CrossbowMan extends en.Mob {
             b.tail = en.BulletTail.Line(16711680, 1.0, null);
             b.spr.set(null, "explosiveArrow");
             b.ammoSkin = "brokenExplosiveArrow";
-            value = cast 2;
-            b.removeAllLights(true);
-            b.createLight(16711680, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            b.createBulletLight(16711680, 2);
             b.onFixedUpdate = () -> this._level.fx.candleFire(b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0, b.spr != null ? b.spr.y : (b.cy + b.yr) * 24.0);
             b.beforeHit = function(e: Entity, a: tool.atk.AttackData) {
                 if (e.life > 0 && !e.destroyed && Std.is(e, en.Hero) && e.affects[124].length > 0 && this.life > 0 && !this.destroyed && this.cd != null) {

@@ -454,7 +454,7 @@ class Blowgunner extends en.Mob {
         this.shoot.dynOnExecute = (this_) -> {
             this.shoot.playReleaseSfx(null, null);
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
-            var b: en.Bullet = en.Bullet.shoot(this, a, cast(this.shootAng, Float), inf.props.speed, "smallArrow");
+            var b: en.Bullet = en.Bullet.shoot(this, a, cast(this.shootAng, Float), inf.props.speed);
             var color: Int = 2489600;
             var bSpr: HSprite = b.spr;
             bSpr.set(null, "blowdart");
@@ -464,12 +464,7 @@ class Blowgunner extends en.Mob {
             this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
             b.maxDist = (cast Const.value0("ShootRange")) * 1.5 * 24.0;
             b.tail = en.BulletTail.Line(color, 1.0, null);
-            var value18: Null<Float> = cast 2;
-            if (value18 == null) {
-                value18 = 1.0;
-            }
-            b.removeAllLights(true);
-            b.createLight(color, 1.2 * cast(value18, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            b.createBulletLight(color, 2);
             var bSpr3: HSprite = b.spr;
             bSpr3.scaleX = 1.0;
             bSpr3.scaleY = 1.0;

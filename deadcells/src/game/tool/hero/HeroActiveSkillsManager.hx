@@ -779,8 +779,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 if (rand2 == null) {
                     rand2 = 1.0;
                 }
-                var b: en.Bullet = new en.Bullet(hero, a, ang, rand2, "smallArrow");
-                b.init();
+                var b: en.Bullet = en.Bullet.shoot(hero, a, ang, rand2);
         {
                     var bSpr: HSprite = b.spr;
                     var rpPage: SpriteLib = null;

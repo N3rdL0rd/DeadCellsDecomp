@@ -180,18 +180,13 @@ class HardLightGun extends tool.Weapon {
         var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
         var owner: en.Hero = this.owner;
         var createFromHeroWeapon: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var b: en.Bullet = en.Bullet.shoot(owner, createFromHeroWeapon, ang, this.itemInf.props.speed, "smallArrow");
+        var b: en.Bullet = en.Bullet.shoot(owner, createFromHeroWeapon, ang, this.itemInf.props.speed);
         b.shootFromWeapon(this);
         b.maxDist = rcase * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().props.color, Int), 0.8, null);
         b.spr.get_anim().play("SolidLightGunBullet", null, null).loop(null);
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
-        var value: Null<Float> = cast 2;
-        if (value == null) {
-            value = 1.0;
-        }
-        b.removeAllLights(true);
-        b.createLight(glowColor, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        b.createBulletLight(glowColor, 2);
         b.blockSound = hxd.Res.sfx.weapon.weapon_hyperlight_sword_hit;
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
         if (a.isSuccess() && Std.is(e, en.Mob)) {

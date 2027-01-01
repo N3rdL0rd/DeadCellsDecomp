@@ -54,7 +54,7 @@ class HydraSpell extends tool.Weapon {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, super.get_curSkillInf().canCrit);
         var owner: en.Hero = this.owner;
-        var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, 0.8 + Math.random() * 0.09999999999999998, "smallArrow");
+        var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, 0.8 + Math.random() * 0.09999999999999998);
         if (super.get_cycle() == 6) {
             b.spr.get_anim().play("shamanicIncenseProjectileEnd", null, null).loop(null);
             b.doExtraTail = this.doTail.bind(b, 2.0, 13369344);
@@ -71,13 +71,7 @@ class HydraSpell extends tool.Weapon {
         b.maxDist = (cast Const.value0("ShootRange")) * 1.25 * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
-        var value2: Null<Float> = cast 2;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        b.removeAllLights(true);
-        var rand2: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(glowColor, 1.2 * cast(value2, Float), 5.0 * rand2, 0.35);
+        b.createBulletLight(glowColor, 2);
         b.removeAmmoDrop();
         b.canStickInWall = false;
         b.onBlock = (e) -> b.destroy();
