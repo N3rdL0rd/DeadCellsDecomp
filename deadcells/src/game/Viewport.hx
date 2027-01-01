@@ -303,16 +303,8 @@ class Viewport extends Process implements hxbit.Serializable {
     }
 
     public function cancelShake(): Void {
-        this.tw.terminate_(function(): Dynamic {
-            return this.shakeX;
-        }, function(_setV: Dynamic): Void {
-            this.shakeX = cast(_setV, Float);
-        }, false);
-        this.tw.terminate_(function(): Dynamic {
-            return this.shakeY;
-        }, function(_setV: Dynamic): Void {
-            this.shakeY = cast(_setV, Float);
-        }, false);
+        this.tw.terminateWithoutCallbacks(this.shakeX);
+        this.tw.terminateWithoutCallbacks(this.shakeY);
         this.shakeX = this.shakeY = 0.0;
     }
 

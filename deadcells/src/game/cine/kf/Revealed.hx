@@ -20,7 +20,7 @@ class Revealed extends GameCinematic {
         var hero: en.Hero = this.hero;
         hero.dir = 1;
         var tw2: Tweenie = this.tw;
-        tw2.terminate_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, false);
+        tw2.terminateWithoutCallbacks(this.bars);
         this.bars = 1.0;
         pr.Game.ME.curLevel.viewport.setZoom(1.3);
         pr.Game.ME.curLevel.viewport.track(this.hero, true);

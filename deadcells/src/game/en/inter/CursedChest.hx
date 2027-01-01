@@ -326,11 +326,7 @@ class CursedChest extends en.Interactive {
         var hasFlag: Bool = null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null
             || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
         if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
-            var perma: Null<Bool> = true;
-            if (perma == null) {
-                perma = false;
-            }
-            (new en.inter.DarknessRemover(this._level, this.cx - 5, this.cy, cast 9, perma)).init();
+            en.inter.DarknessRemover.spawn(this._level, this.cx - 5, this.cy, cast 9, true);
         }
     }
 

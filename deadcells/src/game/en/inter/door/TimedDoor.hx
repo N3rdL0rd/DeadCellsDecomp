@@ -48,11 +48,7 @@ class TimedDoor extends en.inter.Door {
                 var value2: Float = this.cx + this.xr - super.get_pf().left;
                 value = (value2 < 0.0 ? -value2 : value2);
             }
-            var perma: Null<Bool> = true;
-            if (perma == null) {
-                perma = false;
-            }
-            (new en.inter.DarknessRemover(level2, cx2 + (value >= 4.0 ? -3 : 3), this.cy, null, perma)).init();
+            en.inter.DarknessRemover.spawn(level2, cx2 + (value >= 4.0 ? -3 : 3), this.cy, null, true);
         }
     }
 

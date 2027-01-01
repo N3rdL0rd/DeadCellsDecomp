@@ -63,11 +63,7 @@ class RedTeleporter extends en.Interactive {
                         var value5: Float = this.cx + this.xr - super.get_pf().left;
                         value2 = (value5 < 0.0 ? -value5 : value5);
                     }
-                    var perma: Null<Bool> = true;
-                    if (perma == null) {
-                        perma = false;
-                    }
-                    (new en.inter.DarknessRemover(level2, cx + 2 * (value2 < value ? 1 : -1), this.cy, cast 3, perma)).init();
+                    en.inter.DarknessRemover.spawn(level2, cx + 2 * (value2 < value ? 1 : -1), this.cy, cast 3, true);
                 }
             }
         }

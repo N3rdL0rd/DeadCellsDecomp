@@ -74,9 +74,9 @@ class LineSelector extends Process {
         cd2.setF("lockControl", this.cd.baseFps, true, null);
         this.onResize();
         var tw3: Tweenie = this.tw;
-        tw3.terminate_(function(): Dynamic { return this.currentText.alpha; }, function(_setV: Dynamic): Void { this.currentText.alpha = cast(_setV, Float); }, false);
+        tw3.terminateWithoutCallbacks(this.currentText.alpha);
         var tw4: Tweenie = this.tw;
-        tw4.terminate_(function(): Dynamic { return this.nameText.alpha; }, function(_setV: Dynamic): Void { this.nameText.alpha = cast(_setV, Float); }, false);
+        tw4.terminateWithoutCallbacks(this.nameText.alpha);
         this.leftArrow.alpha = 0.0;
         this.rightArrow.alpha = 0.0;
         this.currentText.alpha = 0.0;

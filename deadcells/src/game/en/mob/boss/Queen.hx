@@ -4343,7 +4343,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var hoverRatio: Float = 0.0;
                 this.tw.createS(hoverRatio, 1.0, TType.TEaseOut, loadDuration).onUpdate = function(): Void {
                     if (this.life <= 0 || this.destroyed) {
-                        this.tw.terminate_(function(): Dynamic { return hoverRatio; }, function(v: Dynamic): Void { hoverRatio = cast(v, Float); }, false);
+                        this.tw.terminateWithoutCallbacks(hoverRatio);
                     } else {
                         this.colorize(1118481, hoverRatio * 0.5);
                         this.dy = 0.3 * (this.middlePoint.cy - 4.5 - this.cy) / 24.0;

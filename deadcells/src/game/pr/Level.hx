@@ -5317,11 +5317,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 var gen:Null<Int>=null;var loot:Null<Int>=null;var gameplay:Null<Int>=3;var meta:Null<Int>=null;var visual:Null<Int>=null;
                 var fp=levelMap.infos.flagsProps;
                 if (((if(gen!=null)fp.genFlags.toInt() & 1 << cast(gen,Int)!=0 else if(loot!=null)fp.lootFlags.toInt() & 1 << cast(loot,Int)!=0 else if(gameplay!=null)fp.gameplayFlags.toInt() & 1 << cast(gameplay,Int)!=0 else if(meta!=null)fp.metaFlags.toInt() & 1 << cast(meta,Int)!=0 else if(visual!=null)fp.visualFlags.toInt() & 1 << cast(visual,Int)!=0 else true) || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) && this.map.id != "Crypt") {
-                    var perma: Null<Bool> = true;
-                    if (perma == null) {
-                        perma = false;
-                    }
-                    (new en.inter.DarknessRemover(this, this.lastHeroCX + 3, this.lastHeroCY, cast 5, perma)).init();
+                    en.inter.DarknessRemover.spawn(this, this.lastHeroCX + 3, this.lastHeroCY, cast 5, true);
                 }
             case "EntranceTeleport":
                 var pt = r.getMarkerCenterByType("SpecialEquipment", null);
@@ -5436,16 +5432,8 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     (new en.inter.SwitchBossRune(this, r.x + m.cx, r.y + m.cy)).init();
                 }
                 if(m!=null && {                var levelMap: LevelMap = this.map;var gen:Null<Int>=null;var loot:Null<Int>=null;var gameplay:Null<Int>=3;var meta:Null<Int>=null;var visual:Null<Int>=null; var fp=levelMap.infos.flagsProps;                (if(gen!=null)fp.genFlags.toInt() & 1 << cast(gen,Int)!=0 else if(loot!=null)fp.lootFlags.toInt() & 1 << cast(loot,Int)!=0 else if(gameplay!=null)fp.gameplayFlags.toInt() & 1 << cast(gameplay,Int)!=0 else if(meta!=null)fp.metaFlags.toInt() & 1 << cast(meta,Int)!=0 else if(visual!=null)fp.visualFlags.toInt() & 1 << cast(visual,Int)!=0 else true) || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition;}){
-                    var perma: Null<Bool> = true;
-                    if (perma == null) {
-                        perma = false;
-                    }
-                    (new en.inter.DarknessRemover(this, r.x + m.cx - 13, r.y + m.cy, cast 20, perma)).init();
-                    var perma2: Null<Bool> = true;
-                    if (perma2 == null) {
-                        perma2 = false;
-                    }
-                    (new en.inter.DarknessRemover(this, r.x + m.cx + 13, r.y + m.cy, cast 20, perma2)).init();
+                    en.inter.DarknessRemover.spawn(this, r.x + m.cx - 13, r.y + m.cy, cast 20, true);
+                    en.inter.DarknessRemover.spawn(this, r.x + m.cx + 13, r.y + m.cy, cast 20, true);
                 }
             case "GenericZDoor": case "HealPotion":        case "Healing":
                 var p = r.getMarker("SpecialEquipment", null);

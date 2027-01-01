@@ -236,11 +236,7 @@ class ItemAltar extends en.Interactive {
         if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
             var level2: pr.Level = this._level;
             var x: Int = Std.int(0.5 * (a.cx + b.cx));
-            var perma: Null<Bool> = true;
-            if (perma == null) {
-                perma = false;
-            }
-            (new en.inter.DarknessRemover(level2, x, a.cy, cast 6, perma)).init();
+            en.inter.DarknessRemover.spawn(level2, x, a.cy, cast 6, true);
         }
     }
 

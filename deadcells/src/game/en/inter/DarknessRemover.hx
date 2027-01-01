@@ -42,6 +42,11 @@ class DarknessRemover extends en.Interactive {
         this.onScreenPadding = 300;
     }
 
+    /** Adds a remover of darkness at (`x`, `y`), lighting `r` cells around it. **/
+    extern public static inline function spawn(lvl: pr.Level, x: Int, y: Int, r: Null<Float>, ?perma: Null<Bool> = false): Void {
+        (new DarknessRemover(lvl, x, y, r, perma)).init();
+    }
+
     public override function initGfx(): Void {
         var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;

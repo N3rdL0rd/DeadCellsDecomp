@@ -93,7 +93,7 @@ class GameCinematic extends Process {
     public function disableBars(): Void {
         var tw2: Tweenie = this.tw;
 
-        tw2.terminate_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, false);
+        tw2.terminateWithoutCallbacks(this.bars);
         this.topBar.set_visible(this.bottomBar.set_visible(false));
         if (this.timeText != null) {
             this.tw.createMs(this.timeText.alpha, 0.0, 200.0);

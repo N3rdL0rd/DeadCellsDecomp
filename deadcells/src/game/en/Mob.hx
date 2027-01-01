@@ -3683,11 +3683,7 @@ class Mob extends Entity {
             var levelMap2: LevelMap = this.getLevelMap();
             var groundY: Int = levelMap2.getGroundY(this.cx, this.cy);
             var rand: Null<Float> = 8.0 + Math.random();
-            var perma: Null<Bool> = true;
-            if (perma == null) {
-                perma = false;
-            }
-            (new en.inter.DarknessRemover(level4, cx4, groundY, rand, perma)).init();
+            en.inter.DarknessRemover.spawn(level4, cx4, groundY, rand, true);
         }
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);

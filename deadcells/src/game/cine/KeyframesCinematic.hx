@@ -89,11 +89,7 @@ class KeyframesCinematic extends GameCinematic {
         this.zoomPt.xr = 0.5;
         this.zoomPt.yr = 0.5;
         this.shake = 0.0;
-        this.tw.terminate_(function(): Dynamic {
-            return this.shake;
-        }, function(_setV: Dynamic): Void {
-            this.shake = cast(_setV, Float);
-        }, false);
+        this.tw.terminateWithoutCallbacks(this.shake);
         this.cur++;
         if (this.repeatId >= 0) {
             this.cur = this.repeatId;
@@ -119,11 +115,7 @@ class KeyframesCinematic extends GameCinematic {
 
     public function setZoom(z: Float): Void {
         this.zoom = z;
-        this.tw.terminate_(function(): Dynamic {
-            return this.zoom;
-        }, function(_setV: Dynamic): Void {
-            this.zoom = cast(_setV, Float);
-        }, false);
+        this.tw.terminateWithoutCallbacks(this.zoom);
         this.onResize();
     }
 

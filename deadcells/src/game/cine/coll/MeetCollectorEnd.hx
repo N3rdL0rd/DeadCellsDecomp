@@ -64,8 +64,8 @@ class MeetCollectorEnd extends GameCinematic {
         pr.Game.ME.curLevel.viewport.stopTracking();
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
 
-        curLevelViewport.tw.terminate_(function(): Dynamic { return curLevelViewport.realX; }, function(realX: Dynamic): Void { curLevelViewport.realX = cast(realX, Float); }, false);
-        curLevelViewport.tw.terminate_(function(): Dynamic { return curLevelViewport.realY; }, function(realX: Dynamic): Void { curLevelViewport.realY = cast(realX, Float); }, false);
+        curLevelViewport.tw.terminateWithoutCallbacks(curLevelViewport.realX);
+        curLevelViewport.tw.terminateWithoutCallbacks(curLevelViewport.realY);
         curLevelViewport.cd.unset("linearMovement");
         pr.Game.ME.curLevel.viewport.cancelSlowDown();
         pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 0);

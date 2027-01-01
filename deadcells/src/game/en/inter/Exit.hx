@@ -54,11 +54,7 @@ class Exit extends en.Interactive {
                 flag2 = true;
             }
             var lDir: Int = (flag2 ? 1 : -1);
-            var perma: Null<Bool> = true;
-            if (perma == null) {
-                perma = false;
-            }
-            (new en.inter.DarknessRemover(lvl, this.cx + 3 * lDir, this.cy, cast 5, perma)).init();
+            en.inter.DarknessRemover.spawn(lvl, this.cx + 3 * lDir, this.cy, cast 5, true);
         }
     }
 

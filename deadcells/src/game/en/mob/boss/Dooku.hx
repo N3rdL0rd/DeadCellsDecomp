@@ -349,11 +349,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("dead", 99999.0 * this.cd.baseFps, false);
         super.tryToPreventDeath(a, prevLife);
-        this.tw.terminate_(function(): Dynamic {
-            return this.spr.alpha;
-        }, function(_setV: Dynamic): Void {
-            this.spr.alpha = cast(_setV, Float);
-        }, false);
+        this.tw.terminateWithoutCallbacks(this.spr.alpha);
         this.life = 1;
         this._level.viewport.track(this, null);
         if (this.manager != null) {
@@ -1412,11 +1408,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.grabbedHero.setDepth(Const.DP_ROOM_MAIN_HERO);
                 this.grabbedHero = null;
             }
-            this.tw.terminate_(function(): Dynamic {
-                return this.spr.alpha;
-            }, function(_setV: Dynamic): Void {
-                this.spr.alpha = cast(_setV, Float);
-            }, false);
+            this.tw.terminateWithoutCallbacks(this.spr.alpha);
             var waitTime: Float = 0.5;
             if (this.bossLevel >= 3) {
                 waitTime *= 0.8;
@@ -1857,11 +1849,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function destroy(): Void {
-        this.tw.terminate_(function(): Dynamic {
-            return this.spr.alpha;
-        }, function(_setV: Dynamic): Void {
-            this.spr.alpha = cast(_setV, Float);
-        }, false);
+        this.tw.terminateWithoutCallbacks(this.spr.alpha);
         if (this.grabFxAlpha != null) {
             this.grabFxAlpha.endWithoutCallbacks();
         }

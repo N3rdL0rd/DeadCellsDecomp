@@ -99,11 +99,7 @@ class SecretExitOpening extends GameCinematic {
             || infosFlagsProps.visualFlags.toInt() & 1 << cast(rtVisual, Int) != 0;
         if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && curLevelMap.infos.group != Data.Level_group.Challenge && curLevelMap.infos.group != Data.Level_group.Transition) {
             this.cm.__add(function() {
-        var perma: Null<Bool> = true;
-        if (perma == null) {
-            perma = false;
-        }
-        (new en.inter.DarknessRemover(pr.Game.ME.curLevel, lever.cx, lever.cy, cast 5, perma)).init();
+        en.inter.DarknessRemover.spawn(pr.Game.ME.curLevel, lever.cx, lever.cy, cast 5, true);
     }, 0, null);
         }
         this.cm.__add(function(): Void {
