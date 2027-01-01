@@ -49,12 +49,7 @@ class MiniGrenade extends en.Bullet {
         var n: Int = (random == null ? Std.random : random)((lib.groups.get("miniGrenade") : LibGroup).frames.length);
         spr.set(assetsGameElements, "miniGrenade", n);
         this.tail = en.BulletTail.Line(3318733, 1.0, cast 2);
-        var value: Null<Float> = cast 2;
-        if (value == null) {
-            value = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(3836613, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(3836613, 2);
     }
 
     public override function blockOnCollision(): Void {

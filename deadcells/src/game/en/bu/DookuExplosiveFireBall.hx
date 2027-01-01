@@ -37,12 +37,7 @@ class DookuExplosiveFireBall extends en.Bullet {
         var color2: Int = this.color;
         this.spr.colorize(color2);
         var color3: Int = this.color;
-        var value2: Null<Float> = cast 2;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(color3, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(color3, 2);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {

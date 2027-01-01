@@ -34,12 +34,7 @@ class CrossBow extends tool.weap.BaseBow {
             atk.addTag(12);
             var owner: Entity = this.owner;
             var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
-            var speed: Null<Float> = super.get_curSkillInf().props.speed;
-            if (speed == null) {
-                speed = 1.0;
-            }
-            var b: en.Bullet = new en.Bullet(owner, atk, ang, speed, "smallArrow");
-            b.init();
+            var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, super.get_curSkillInf().props.speed, "smallArrow");
             b.shootFromWeapon(this);
             b.pierceCount += -99;
             b.hasGravity = false;
@@ -208,12 +203,7 @@ class CrossBow extends tool.weap.BaseBow {
                 break;
             }
             var ang: Float = (this.owner.dir == 1 ? this.angs[i] : 3.14 - this.angs[i]);
-            var spd: Null<Float> = 1.2;
-            if (spd == null) {
-                spd = 1.0;
-            }
-            var b: en.Bullet = new en.Bullet(this.owner, atk, ang, spd, "smallArrow");
-            b.init();
+            var b: en.Bullet = en.Bullet.shoot(this.owner, atk, ang, 1.2, "smallArrow");
             b.shootFromWeapon(this);
             b.maxDist = (cast Const.value0("ShootRange")) * 0.8 * 24.0;
             b.tail = en.BulletTail.Line(16744448, 0.3, null);

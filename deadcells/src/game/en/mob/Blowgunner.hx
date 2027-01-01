@@ -551,12 +551,7 @@ class Blowgunner extends en.Mob {
             var frameData: FrameData;
             this.shoot.playReleaseSfx(null, null);
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
-            var speed: Null<Float> = inf.props.speed;
-            if (speed == null) {
-                speed = 1.0;
-            }
-            var b: en.Bullet = new en.Bullet(this, a, cast(this.shootAng, Float), speed, "smallArrow");
-            b.init();
+            var b: en.Bullet = en.Bullet.shoot(this, a, cast(this.shootAng, Float), inf.props.speed, "smallArrow");
             var color: Int = 2489600;
             var bSpr: HSprite = b.spr;
             bSpr.set(null, "blowdart");

@@ -801,12 +801,7 @@ class Owl extends en.Pet {
             var this3: en.pet.Owl = this;
             var item18: tool.InventItem = this3.item;
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this2, item18, dps * t);
-            var spd: Null<Float> = 0.9;
-            if (spd == null) {
-                spd = 1.0;
-            }
-            var b: en.Bullet = new en.Bullet(this.parent, atk, shootAng, spd, "smallArrow");
-            b.init();
+            var b: en.Bullet = en.Bullet.shoot(this.parent, atk, shootAng, 0.9, "smallArrow");
             if (n == 1) {
                 var shootX: Float = this.get_shootX();
                 var shootY: Float = this.get_shootY();

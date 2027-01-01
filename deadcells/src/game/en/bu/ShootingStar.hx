@@ -21,12 +21,7 @@ class ShootingStar extends en.bu.Homing {
         super.initSprite(Assets.gameElements, "starfuryMeteor", 0.5, 0.5, null, null, null, null);
         this.spr.get_anim().play("starfuryMeteor", null, null).loop(null);
         this.bulletRotation = -Math.PI / 2.0;
-        var value: Null<Float> = cast 2;
-        if (value == null) {
-            value = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(16733850, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(16733850, 2);
     }
 
     public override function doTail(): Void {

@@ -94,12 +94,7 @@ class MoneyShooter extends tool.Weapon {
         atk.addTag(2);
         var ang: Float = super.getBowTargetAng(cast Const.value0("ShootRange"), null, null);
         var owner4: en.Hero = this.owner;
-        var speed: Null<Float> = super.get_curSkillInf().props.speed;
-        if (speed == null) {
-            speed = 1.0;
-        }
-        var b: en.Bullet = new en.Bullet(owner4, atk, ang, speed, "smallArrow");
-        b.init();
+        var b: en.Bullet = en.Bullet.shoot(owner4, atk, ang, super.get_curSkillInf().props.speed, "smallArrow");
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
         b.maxDist = cast(super.get_curSkillInf().props.range, Float) * 24.0;

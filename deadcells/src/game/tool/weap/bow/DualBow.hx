@@ -152,12 +152,7 @@ class DualBow extends tool.weap.BaseBow {
             }
             var owner: Entity = this.owner;
             var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
-            var speed: Null<Float> = 1.0 + 0.1 * i / (n - 1) + Math.random() * 0.06;
-            if (speed == null) {
-                speed = 1.0;
-            }
-            var b: en.Bullet = new en.Bullet(owner, atk, ang, speed, "smallArrow");
-            b.init();
+            var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, 1.0 + 0.1 * i / (n - 1) + Math.random() * 0.06, "smallArrow");
             b.enableHeroFalling(null);
             b.shootFromWeapon(this, 0, 5.0 - cast(dist, Float) * 0.5 + cast(dist, Float) * i / (n - 1));
             b.maxDist = (cast 11) * 24.0;

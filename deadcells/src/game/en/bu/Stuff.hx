@@ -66,12 +66,7 @@ class Stuff extends en.Bullet {
         }
     }
     var color: Int = this.color;
-    var value: Null<Float> = cast 2;
-    if (value == null) {
-        value = 1.0;
-    }
-    super.removeAllLights(true);
-    super.createLight(color, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+    this.createBulletLight(color, 2);
 }
 
     public function generateOnionSkinBetween(e: Entity, ox: Float, tx: Float, onionDist: Float): Void {

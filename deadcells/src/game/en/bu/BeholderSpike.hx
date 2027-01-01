@@ -26,12 +26,7 @@ class BeholderSpike extends en.Bullet {
         this.spr.blendMode = h2d.BlendMode.Add;
         this.spr.get_anim().genSpeed = 2.0;
         this.spr.colorize(1826069);
-        var value2: Null<Float> = cast 1;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(1826069, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(1826069, 1);
         super.disableOutline();
         this.tail = en.BulletTail.Dots(1826069);
     }

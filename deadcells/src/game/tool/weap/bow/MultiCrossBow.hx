@@ -59,12 +59,7 @@ class MultiCrossBow extends tool.weap.BaseBow {
         var angDir: Int = this.angDir;
         var propsBump2: Float = cast(super.get_curSkillInf().props.bump, Float);
         var a: Float = value + angDir * (Math.random() * propsBump2);
-        var spd: Null<Float> = cast 1;
-        if (spd == null) {
-            spd = 1.0;
-        }
-        var b: en.Bullet = new en.Bullet(this.owner, atk, a, spd, "smallArrow");
-        b.init();
+        var b: en.Bullet = en.Bullet.shoot(this.owner, atk, a, 1, "smallArrow");
         b.shootFromWeapon(this, 0, -2);
         b.maxDist = (cast 11) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), 0.1 + Math.random() * 0.30000000000000004, null);
@@ -153,12 +148,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         while (i < cast(n, Int) && super.consumeAmmo()) {
             var speed = cast(baseSpeed, Float) + cast(this.itemInf.props.buff, Float) * i;
             var a: Float = (this.owner.dir == 1 ? 0.0 : 3.14) - this.owner.dir * (minAng + i * (diffAngMin + Math.random() * (diffAngMax - diffAngMin)));
-            var speed2: Null<Float> = speed;
-            if (speed2 == null) {
-                speed2 = 1.0;
-            }
-            var b: en.Bullet = new en.Bullet(this.owner, atk, a, speed2, "smallArrow");
-            b.init();
+            var b: en.Bullet = en.Bullet.shoot(this.owner, atk, a, speed, "smallArrow");
             b.enableDefaultGravity(speed);
             b.shootFromWeapon(this, 3.0 - i * (1.0 + Math.random()));
             var mainWeapon: tool.Weapon = super.getMainWeapon();

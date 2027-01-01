@@ -30,12 +30,7 @@ class Saw extends en.Bullet {
         var spr: HSprite = this.spr;
                 spr.set(null, "saw");
         this.rot = this.spr.rotation;
-        var lightPow: Null<Float> = this.lightPow;
-        if (lightPow == null) {
-            lightPow = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(9237234, 1.2 * cast(lightPow, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(9237234, this.lightPow);
     }
 
     public override function onStep(): Void {

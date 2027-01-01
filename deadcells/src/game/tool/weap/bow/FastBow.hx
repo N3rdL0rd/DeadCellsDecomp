@@ -29,12 +29,7 @@ class FastBow extends tool.weap.BaseBow {
         super.consumeAmmo();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var ang: Float = super.getBowTargetAng(cast(this.itemInf.props.range, Float), null, null) + Math.random() * 0.08 * (Std.random(2) * 2 - 1);
-        var speed: Null<Float> = this.itemInf.props.speed;
-        if (speed == null) {
-            speed = 1.0;
-        }
-        var b: en.Bullet = new en.Bullet(this.owner, atk, ang, speed, "smallArrow");
-        b.init();
+        var b: en.Bullet = en.Bullet.shoot(this.owner, atk, ang, this.itemInf.props.speed, "smallArrow");
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
         b.maxDist = cast(this.itemInf.props.range, Float) * 24.0;

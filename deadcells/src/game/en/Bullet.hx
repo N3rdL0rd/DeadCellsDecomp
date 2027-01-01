@@ -43,6 +43,19 @@ class Bullet extends Entity {
     @:s public var tailDuration: Float = 0.5;
     @:s public var spriteName: String;
 
+    /** A new bullet, initialised. **/
+    extern public static inline function shoot(from: Entity, a: tool.atk.AttackData, ang: Float, ?spd: Float = 1.0, spriteName: String): en.Bullet {
+        var b: en.Bullet = new en.Bullet(from, a, ang, spd, spriteName);
+        b.init();
+        return b;
+    }
+
+    /** Replaces the bullet's lights with a glow of `color`, `size` times the usual radius. **/
+    extern public inline function createBulletLight(color: Int, ?size: Float = 1.0): Void {
+        this.removeAllLights(true);
+        this.createLight(color, 1.2 * size, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+    }
+
     public function new(from: Entity, a: tool.atk.AttackData, ang: Float, spd: Null<Float> = 1.0, spriteName: String = "smallArrow") {
         super(from._level, 0, 0);
         this.spriteName = spriteName;

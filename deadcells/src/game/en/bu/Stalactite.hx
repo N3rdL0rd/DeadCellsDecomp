@@ -40,12 +40,7 @@ class Stalactite extends en.Bullet {
         }
         var n: Int = (rtRandom == null ? Std.random : rtRandom)((lib.groups.get("stalactite") : LibGroup).frames.length);
                 spr.set(rtLib, "stalactite", n);
-        var value: Null<Float> = 0.5;
-        if (value == null) {
-            value = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(9237234, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(9237234, 0.5);
 
         this.tw.createMs(this.sprAlpha, 0>1.0, 250.0);
     }

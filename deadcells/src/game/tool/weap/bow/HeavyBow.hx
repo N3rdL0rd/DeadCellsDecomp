@@ -52,12 +52,7 @@ class HeavyBow extends tool.weap.BaseBow {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
         var owner: en.Hero = this.owner;
-        var speed: Null<Float> = super.get_curSkillInf().props.speed;
-        if (speed == null) {
-            speed = 1.0;
-        }
-        var b: en.Bullet = new en.Bullet(owner, atk, ang, speed, "smallArrow");
-        b.init();
+        var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, super.get_curSkillInf().props.speed, "smallArrow");
         b.enableHeroFalling(cast 10);
         b.shootFromWeapon(this);
         b.maxDist = cast(this.itemInf.props.range, Float) * 24.0;

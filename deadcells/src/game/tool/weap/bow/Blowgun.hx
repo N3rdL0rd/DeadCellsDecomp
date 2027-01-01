@@ -104,12 +104,7 @@ class Blowgun extends tool.Weapon {
         }
         var owner4: en.Hero = this.owner;
         var createFromHeroWeapon: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var speed: Null<Float> = this.itemInf.props.speed;
-        if (speed == null) {
-            speed = 1.0;
-        }
-        var b: en.Bullet = new en.Bullet(owner4, createFromHeroWeapon, ang, speed, "smallArrow");
-        b.init();
+        var b: en.Bullet = en.Bullet.shoot(owner4, createFromHeroWeapon, ang, this.itemInf.props.speed, "smallArrow");
         b.shootFromWeapon(this);
         b.maxDist = rcase * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().props.color, Int), 0.8, null);

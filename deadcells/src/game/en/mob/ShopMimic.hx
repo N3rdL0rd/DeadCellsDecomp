@@ -1578,12 +1578,7 @@ class ShopMimic extends en.Mob {
                     }
                     @:bypassAccessor this.dir = dir5;
                     var trueAng: Float = ang - cast(this.bAtkRangedInf.props.ang, Float) * 0.017453292519943295 * i * this.dir;
-                    var speed2: Null<Float> = this.bAtkRangedInf.props.speed;
-                    if (speed2 == null) {
-                        speed2 = 1.0;
-                    }
-                    var b: en.Bullet = new en.Bullet(this, a, trueAng, speed2, "smallArrow");
-                    b.init();
+                    var b: en.Bullet = en.Bullet.shoot(this, a, trueAng, this.bAtkRangedInf.props.speed, "smallArrow");
                     var sprGroup: String = (this.merchantType == MerchantType.Heals ? "shopMimicProjectilesHeal" : "shopMimicProjectiles");
                     var bSpr: HSprite = b.spr;
                     var src:SpriteLib=null;var random=Std.random;        var lib: SpriteLib = bSpr.lib;var frame=0;

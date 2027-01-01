@@ -1283,12 +1283,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                             levelMap3 = shootStartX - this3.airShootTargetX;
                             this.angle = Math.atan2(dy, levelMap3);
                         }
-                        var spd: Null<Float> = 0.5;
-                        if (spd == null) {
-                            spd = 1.0;
-                        }
-                        var b: en.Bullet = new en.Bullet(this, a, this.angle + 3.141592653589793, spd, "smallArrow");
-                        b.init();
+                        var b: en.Bullet = en.Bullet.shoot(this, a, this.angle + 3.141592653589793, 0.5, "smallArrow");
                         var diffHeight: Float = 5.0;
                         b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight);
                         b.maxDist = (cast 11) * 2.0 * 24.0;

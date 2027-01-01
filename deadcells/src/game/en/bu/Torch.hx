@@ -74,12 +74,7 @@ class Torch extends en.Bullet {
         secPivot.isUndefined = false;
         this.sec.alpha = 0.3;
         this.sec.blendMode = h2d.BlendMode.Add;
-        var value: Null<Float> = cast 2;
-        if (value == null) {
-            value = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(16724736, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(16724736, 2);
     }
 
     public override function onOutOfGameChange(): Void {

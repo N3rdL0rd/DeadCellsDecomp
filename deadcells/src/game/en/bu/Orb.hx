@@ -54,12 +54,7 @@ class Orb extends en.Bullet {
         super.initGfx();
         var spr: HSprite = this.spr;
                 spr.set(null, "empty");
-        var value: Null<Float> = cast 2;
-        if (value == null) {
-            value = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(10207982, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(10207982, 2);
         this.startColor = 7819992;
         this.endColor = 12455956;
     }

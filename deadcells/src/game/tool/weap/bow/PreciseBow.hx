@@ -33,12 +33,7 @@ class PreciseBow extends tool.weap.BaseBow {
         c = (super.getFullChargeRatio() >= (cast(super.get_curSkillInf().props.scale, Float)) - (cast(super.get_curSkillInf().props.range, Float)) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) ? super.get_curSkillInf().fxProps.fxOuterColor : super.get_curSkillInf().fxProps.fxInnerColor);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, (super.getFullChargeRatio() >= (cast(super.get_curSkillInf().props.scale, Float)) - (cast(super.get_curSkillInf().props.range, Float)) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float)));
-        var spd: Null<Float> = 1.1;
-        if (spd == null) {
-            spd = 1.0;
-        }
-        var b: en.Bullet = new en.Bullet(this.owner, atk, (this.owner.dir == 1 ? 0.0 : 3.14), spd, "smallArrow");
-        b.init();
+        var b: en.Bullet = en.Bullet.shoot(this.owner, atk, (this.owner.dir == 1 ? 0.0 : 3.14), 1.1, "smallArrow");
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
         b.maxDist = (cast 11) * 24.0;

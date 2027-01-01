@@ -26,12 +26,7 @@ class FireBall extends en.Bullet {
         super.initGfx();
         super.initSprite(Assets.gameElements, "bodyPart", 0.5, 0.5, Const.DP_ROOM_MAIN, null, null, null);
         this.spr.colorize(4133906);
-        var value2: Null<Float> = cast 4;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(14097169, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(14097169, 4);
     }
 
     public override function dispose(): Void {

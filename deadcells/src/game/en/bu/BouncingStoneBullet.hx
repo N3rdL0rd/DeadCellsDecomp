@@ -128,12 +128,7 @@ class BouncingStoneBullet extends en.Bullet {
         } else {
             spr2.setEmptyTexture();
         }
-        var value: Null<Float> = 0.7;
-        if (value == null) {
-            value = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(13369344, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(13369344, 0.7);
         var spr3: HSprite = this.spr;
         var rotation: Float = Math.atan2(this.dy, this.dx) + this.bulletRotation;
         spr3.rotation = rotation;

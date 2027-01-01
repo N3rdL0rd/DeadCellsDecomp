@@ -227,12 +227,7 @@ class GardenerSickleBullet extends en.Bullet {
         var col: Int = this.getAppropriateGlowColor();
         this.setGlowColor(col, null, null, null);
         this.tail = en.BulletTail.Line(col, 0.7, null);
-        var value: Null<Float> = cast 2;
-        if (value == null) {
-            value = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(col, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(col, 2);
     }
 
     public function getHitRatio(): Float {

@@ -61,12 +61,7 @@ class WreckingBallHero extends en.Bullet {
         var assetsGameElements: SpriteLib = Assets.gameElements;
                 spr.set(assetsGameElements, "ServanteBall");
         super.setGlowColor(this.glowInnerColor, this.glowOuterColor, null, null);
-        var value: Null<Float> = 2.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(1161471, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(1161471, 2.0);
     }
 
     public override function hasAmmoToRetrieve(): Bool {

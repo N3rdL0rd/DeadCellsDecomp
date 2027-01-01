@@ -20,12 +20,7 @@ class LanternSoulBullet extends en.Bullet {
     public override function initGfx(): Void {
         super.initGfx();
         var colorLight: Int = this.colorLight;
-        var value: Null<Float> = cast 4;
-        if (value == null) {
-            value = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(colorLight, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(colorLight, 4);
         this.tail = en.BulletTail.Custom("fxDirt", this.colorTail, 1.0, 0.75);
     }
 

@@ -70,12 +70,7 @@ class BatVolleyBullet extends en.Bullet {
     public override function onTouchValidTarget(e: Entity): Void {
         this.atk.setTag(2, this.hasHit);
         super.onTouchValidTarget(e);
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(8388608, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(8388608, 1.0);
         this.hasHit = true;
     }
 

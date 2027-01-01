@@ -54,12 +54,7 @@ class HydraSpell extends tool.Weapon {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, super.get_curSkillInf().canCrit);
         var owner: en.Hero = this.owner;
-        var rand: Null<Float> = 0.8 + Math.random() * 0.09999999999999998;
-        if (rand == null) {
-            rand = 1.0;
-        }
-        var b: en.Bullet = new en.Bullet(owner, atk, ang, rand, "smallArrow");
-        b.init();
+        var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, 0.8 + Math.random() * 0.09999999999999998, "smallArrow");
         if (super.get_cycle() == 6) {
             b.spr.get_anim().play("shamanicIncenseProjectileEnd", null, null).loop(null);
             b.doExtraTail = this.doTail.bind(b, 2.0, 13369344);

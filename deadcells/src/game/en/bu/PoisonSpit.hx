@@ -74,12 +74,7 @@ class PoisonSpit extends en.Bullet {
         sec.scaleY = 1.5;
         this.sec.alpha = 0.66;
         secondaryColor = this.lightColor;
-        var lightPow: Null<Float> = this.lightPow;
-        if (lightPow == null) {
-            lightPow = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(secondaryColor, 1.2 * cast(lightPow, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(secondaryColor, this.lightPow);
     }
 
     public override function onOutOfGameChange(): Void {

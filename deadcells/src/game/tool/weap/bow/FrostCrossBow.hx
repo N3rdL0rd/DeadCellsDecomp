@@ -31,12 +31,7 @@ class FrostCrossBow extends tool.weap.BaseBow {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var owner: Entity = this.owner;
         var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
-        var speed: Null<Float> = super.get_curSkillInf().props.speed;
-        if (speed == null) {
-            speed = 1.0;
-        }
-        var b: en.Bullet = new en.Bullet(owner, atk, ang, speed, "smallArrow");
-        b.init();
+        var b: en.Bullet = en.Bullet.shoot(owner, atk, ang, super.get_curSkillInf().props.speed, "smallArrow");
         b.shootFromWeapon(this);
         b.maxDist = super.get_curSkillInf().area.width * 24.0;
         b.tail = en.BulletTail.Line(767893, 0.1 + Math.random() * 0.30000000000000004, null);
@@ -195,12 +190,7 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         var curPx: Float = (curCx + 0.5 - 0.4 * this.owner.dir) * 24.0;
         var emptyAtk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         emptyAtk.overrideBaseDamage(0);
-        var spd: Null<Float> = 1.0;
-        if (spd == null) {
-            spd = 1.0;
-        }
-        var b: en.Bullet = new en.Bullet(this.owner, emptyAtk, ang, spd, "smallArrow");
-        b.init();
+        var b: en.Bullet = en.Bullet.shoot(this.owner, emptyAtk, ang, 1.0, "smallArrow");
         b.maxDist = 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), 0.3 + Math.random() * 0.3, null);
         {

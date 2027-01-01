@@ -33,12 +33,7 @@ class DookuFireBall extends en.Bullet {
         var color2: Int = this.color;
         this.spr.colorize(color2);
         var color3: Int = this.color;
-        var value2: Null<Float> = 2.5;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(color3, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(color3, 2.5);
     }
 
     public override function vanish(): Void {
@@ -49,12 +44,7 @@ class DookuFireBall extends en.Bullet {
     public override function onTouchValidTarget(e: Entity): Void {
         super.onTouchValidTarget(e);
         if (this.atk != null && this.atk.isSuccess()) {
-            var value: Null<Float> = cast 4;
-            if (value == null) {
-                value = 1.0;
-            }
-            super.removeAllLights(true);
-            super.createLight(8388608, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            this.createBulletLight(8388608, 4);
         }
     }
 

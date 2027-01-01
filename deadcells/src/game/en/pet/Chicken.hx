@@ -822,12 +822,7 @@ class Chicken extends en.Pet {
             }
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(parent, item14, propsDps3 * t * (1.0 + this.item.getDamageBonus()));
-        var spd: Null<Float> = 0.8;
-        if (spd == null) {
-            spd = 1.0;
-        }
-        var b: en.Bullet = new en.Bullet(this.parent, atk, shootAng, spd, "smallArrow");
-        b.init();
+        var b: en.Bullet = en.Bullet.shoot(this.parent, atk, shootAng, 0.8, "smallArrow");
         var shootX: Float = this.get_shootX();
         var shootY: Float = this.get_shootY();
         b.initOrigin(shootX, shootY);

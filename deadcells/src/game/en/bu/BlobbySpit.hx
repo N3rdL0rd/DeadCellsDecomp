@@ -85,12 +85,7 @@ class BlobbySpit extends en.Bullet {
             sub1.alpha = 1.0;
             this.subSpr.push(sub1);
         }
-        var value3: Null<Float> = 2.0;
-        if (value3 == null) {
-            value3 = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(1161471, 1.2 * cast(value3, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(1161471, 2.0);
     }
 
     public override function onOutOfGameChange(): Void {

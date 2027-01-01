@@ -17,12 +17,7 @@ class LongBow extends tool.weap.BaseBow {
         var ang: Float = super.getBowTargetAng(cast 11, null, false);
         var owner: en.Hero = this.owner;
         var createFromHeroWeapon: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var spd: Null<Float> = cast 1;
-        if (spd == null) {
-            spd = 1.0;
-        }
-        var b: en.Bullet = new en.Bullet(owner, createFromHeroWeapon, ang, spd, "smallArrow");
-        b.init();
+        var b: en.Bullet = en.Bullet.shoot(owner, createFromHeroWeapon, ang, 1, "smallArrow");
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
         b.maxDist = (cast 11) * 24.0;

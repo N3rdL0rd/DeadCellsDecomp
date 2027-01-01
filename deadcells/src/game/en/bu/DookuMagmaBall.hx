@@ -34,12 +34,7 @@ class DookuMagmaBall extends en.Bullet {
         this.sprScaleX = this.sprScaleY = 1.0;
         this.alphaTween = this.tw.createMs(this.spr.alpha, 0>1.0, 250.0);
         var color: Int = this.color;
-        var value: Null<Float> = cast 5;
-        if (value == null) {
-            value = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(color, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+        this.createBulletLight(color, 5);
         super.disableOutline();
     }
 
@@ -54,12 +49,7 @@ class DookuMagmaBall extends en.Bullet {
         }
         super.onTouchValidTarget(e);
         if (this.atk.isSuccess()) {
-            var value: Null<Float> = cast 8;
-            if (value == null) {
-                value = 1.0;
-            }
-            super.removeAllLights(true);
-            super.createLight(8388608, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            this.createBulletLight(8388608, 8);
             var la: level.LevelAudio = this._level.lAudio;
             la.playEventAt(hxd.Res.sfx.enm.purpleDLC_dookuBeast_phaseAttack_hit, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
         }

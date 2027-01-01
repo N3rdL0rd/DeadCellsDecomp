@@ -40,12 +40,7 @@ class MagicMissile extends en.Bullet {
         this.spr.colorize(color);
         if (this.hasLight) {
             var color3: Int = this.color;
-            var value8: Null<Float> = cast 2;
-            if (value8 == null) {
-                value8 = 1.0;
-            }
-            super.removeAllLights(true);
-            super.createLight(color3, 1.2 * cast(value8, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            this.createBulletLight(color3, 2);
         }
     }
 
