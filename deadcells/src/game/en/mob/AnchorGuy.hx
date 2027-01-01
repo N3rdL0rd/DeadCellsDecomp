@@ -131,14 +131,7 @@ class AnchorGuy extends en.Mob {
         this.spr.get_anim().registerStateAnim("walk", 4, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, () -> this.isAnchorMode());
         this.spr.get_anim().registerStateAnim("idleNoAnchor", 0, null, () -> !this.isAnchorMode());
-        var anim: AnimManager = this.spr.get_anim();
-        var value = ["land"];
-        var list: Array<String> = ["idle"];
-        for (item in value) {
-            for (item2 in list) {
-                anim.registerTransition(item, item2, "rise", 1.0, false, null);
-            }
-        }
+        this.spr.get_anim().registerTransitions(["land"], ["idle"], "rise");
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.sprScaleX = this.sprScaleY = 0.9 + Math.random() * 0.09999999999999998;
     }

@@ -430,16 +430,7 @@ class HiddenBlock extends en.Interactive {
             var value15: Float = 16711680 & 255;
             var value16: Float = value15 + ((39929 & 255) - value15) * int;
             var color: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0)));
-            var runeColor: h3d.Vector = this.rune.color;
-            var value17: Null<Float> = 1.0;
-            if (value17 == null) {
-                value17 = 1.0;
-            }
-            var color2: Int = Std.int(cast(value17, Float) * 255.0) << 24 | color;
-            runeColor.x = (color2 >> 16 & 255) / 255.0;
-            runeColor.y = (color2 >> 8 & 255) / 255.0;
-            runeColor.z = (color2 & 255) / 255.0;
-            runeColor.w = (color2 >>> 24) / 255.0;
+            this.rune.colorize(color);
             if (this.outlineShader != null) {
                 this.outlineShader.color.w = int;
             }

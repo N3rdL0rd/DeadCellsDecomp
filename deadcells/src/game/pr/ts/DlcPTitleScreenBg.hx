@@ -426,16 +426,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = speed;
         }
-        var eColor: h3d.Vector = e.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | c;
-        eColor.x = (color >> 16 & 255) / 255.0;
-        eColor.y = (color >> 8 & 255) / 255.0;
-        eColor.z = (color & 255) / 255.0;
-        eColor.w = (color >>> 24) / 255.0;
+        e.colorize(c);
         return e;
     }
 
@@ -1435,16 +1426,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         ePivot2.centerFactorY = 0.5;
         ePivot2.usingFactor = true;
         ePivot2.isUndefined = false;
-        var eColor: h3d.Vector = e.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | col;
-        eColor.x = (color >> 16 & 255) / 255.0;
-        eColor.y = (color >> 8 & 255) / 255.0;
-        eColor.z = (color & 255) / 255.0;
-        eColor.w = (color >>> 24) / 255.0;
+        e.colorize(col);
         var scaleX: Float = (0.7 + Math.random() * 0.30000000000000004) * z;
         e.scaleX = scaleX;
         e.scaleY = scaleX;

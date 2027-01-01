@@ -129,60 +129,21 @@ class Enforcer extends en.Mob {
         this.spr.get_anim().registerStateAnim("run", 2, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         {
-            var anim: AnimManager = this.spr.get_anim();
-            var value = ["landSHIELD"];
-            var list: Array<String> = ["idleSHIELD", "walkSHIELD"];
-            for (item in value) {
-                for (item2 in list) {
-                    anim.registerTransition(item, item2, "riseSHIELD", 1.0, false, null);
-                }
-            }
+            this.spr.get_anim().registerTransitions(["landSHIELD"], ["idleSHIELD", "walkSHIELD"], "riseSHIELD");
         }
         this.spr.get_anim().registerTransition("stunSHIELD", "idleSHIELD", "stunIdleSHIELD", null, null, null);
         {
-            var anim2: AnimManager = this.spr.get_anim();
-            var value2 = ["land"];
-            var list2: Array<String> = ["idle", "walk"];
-            for (item3 in value2) {
-                for (item4 in list2) {
-                    anim2.registerTransition(item3, item4, "rise", 1.0, false, null);
-                }
-            }
+            this.spr.get_anim().registerTransitions(["land"], ["idle", "walk"], "rise");
         }
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         {
-            var anim3: AnimManager = this.spr.get_anim();
-            var value3 = ["idleSHIELD", "walkSHIELD"];
-            var list3: Array<String> = ["loadAtkASHIELD"];
-            for (item5 in value3) {
-                for (item6 in list3) {
-                    anim3.registerTransition(item5, item6, "idleLoadAtkASHIELD", 1.0, false, null);
-                }
-            }
+            this.spr.get_anim().registerTransitions(["idleSHIELD", "walkSHIELD"], ["loadAtkASHIELD"], "idleLoadAtkASHIELD");
         }
         {
-            var anim4: AnimManager = this.spr.get_anim();
-            var value4 = ["idleSHIELD", "walkSHIELD"];
-            var list4: Array<String> = ["loadAtkB"];
-            for (item7 in value4) {
-                for (item8 in list4) {
-                    anim4.registerTransition(item7, item8, "idleLoadAtkB", 1.0, false, null);
-                }
-            }
+            this.spr.get_anim().registerTransitions(["idleSHIELD", "walkSHIELD"], ["loadAtkB"], "idleLoadAtkB");
         }
         {
-            var anim5: AnimManager = this.spr.get_anim();
-            var value5 = ["idle", "run"];
-            var list5: Array<String> = ["loadAtkC1"];
-            var spd: Null<Float> = cast 2;
-            if (spd == null) {
-                spd = 1.0;
-            }
-            for (item9 in value5) {
-                for (item10 in list5) {
-                    anim5.registerTransition(item9, item10, "idleLoadAtkC1", spd, false, null);
-                }
-            }
+            this.spr.get_anim().registerTransitions(["idle", "run"], ["loadAtkC1"], "idleLoadAtkC1", 2);
         }
         this.spr.get_anim().registerTransition("atkC1", "loadAtkC2", "atkC1LoadAtkC2", null, null, null);
         this.spr.get_anim().registerTransition("atkB", "idle", "atkBIdle", null, null, null);

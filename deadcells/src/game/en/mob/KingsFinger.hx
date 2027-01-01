@@ -90,44 +90,16 @@ class KingsFinger extends en.Mob {
         this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         {
-            var anim: AnimManager = this.spr.get_anim();
-            var list: Array<String> = ["stomp"];
-            var list2: Array<String> = ["idle", "walk"];
-            for (item in list) {
-                for (item2 in list2) {
-                    anim.registerTransition(item, item2, "stompIdle", 1.0, false, null);
-                }
-            }
+            this.spr.get_anim().registerTransitions(["stomp"], ["idle", "walk"], "stompIdle");
         }
         {
-            var anim: AnimManager = this.spr.get_anim();
-            var list3: Array<String> = ["runShield"];
-            var list4: Array<String> = ["idle", "walk"];
-            for (item3 in list3) {
-                for (item4 in list4) {
-                    anim.registerTransition(item3, item4, "runShieldIdle", 1.0, false, null);
-                }
-            }
+            this.spr.get_anim().registerTransitions(["runShield"], ["idle", "walk"], "runShieldIdle");
         }
         {
-            var anim: AnimManager = this.spr.get_anim();
-            var list5: Array<String> = ["jump"];
-            var list6: Array<String> = ["idle", "walk"];
-            for (item5 in list5) {
-                for (item6 in list6) {
-                    anim.registerTransition(item5, item6, "jumpIdle", 1.0, false, null);
-                }
-            }
+            this.spr.get_anim().registerTransitions(["jump"], ["idle", "walk"], "jumpIdle");
         }
         {
-            var anim: AnimManager = this.spr.get_anim();
-            var list7: Array<String> = ["stun"];
-            var list8: Array<String> = ["idle", "walk"];
-            for (item7 in list7) {
-                for (item8 in list8) {
-                    anim.registerTransition(item7, item8, "stunIdle", 1.0, false, null);
-                }
-            }
+            this.spr.get_anim().registerTransitions(["stun"], ["idle", "walk"], "stunIdle");
         }
     }
 

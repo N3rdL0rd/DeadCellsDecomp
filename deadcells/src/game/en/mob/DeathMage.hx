@@ -216,14 +216,7 @@ class DeathMage extends en.Mob {
         this.spr.get_anim().registerTransition("*", "atkLoad", "idleAtkLoad", null, null, null);
         this.spr.get_anim().registerTransition("atk", "*", "atkIdle", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        var anim: AnimManager = this.spr.get_anim();
-        var value2 = ["land"];
-        var list: Array<String> = ["idle", "walk"];
-        for (item in value2) {
-            for (item2 in list) {
-                anim.registerTransition(item, item2, "rise", 1.0, false, null);
-            }
-        }
+        this.spr.get_anim().registerTransitions(["land"], ["idle", "walk"], "rise");
         var lib2: SpriteLib = Assets.lib.get("atlas/deathMageBook.atlas");
         var hSprite: HSprite = lib2.h_get("idle", 0, 0.5, 0.5);
         this.book = hSprite;

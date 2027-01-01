@@ -89,14 +89,7 @@ class Ninja extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("run", 4, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        var anim5: AnimManager = this.spr.get_anim();
-        var value = ["land"];
-        var list: Array<String> = ["idle"];
-        for (item in value) {
-            for (item2 in list) {
-                anim5.registerTransition(item, item2, "rise", 1.0, false, null);
-            }
-        }
+        this.spr.get_anim().registerTransitions(["land"], ["idle"], "rise");
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().onEnterFrame = function(f: Int) {
         var anim: AnimManager = this.spr.get_anim();

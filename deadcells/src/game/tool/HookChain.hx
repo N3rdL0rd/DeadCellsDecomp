@@ -164,16 +164,7 @@ class HookChain extends Process {
             eColor.z = (color & 255) / 255.0;
             eColor.w = (color >>> 24) / 255.0;
         }
-        var grapplingColor: h3d.Vector = this.grappling.color;
-        var value2: Null<Float> = 1.0;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        var color: Int = Std.int(cast(value2, Float) * 255.0) << 24 | c;
-        grapplingColor.x = (color >> 16 & 255) / 255.0;
-        grapplingColor.y = (color >> 8 & 255) / 255.0;
-        grapplingColor.z = (color & 255) / 255.0;
-        grapplingColor.w = (color >>> 24) / 255.0;
+        this.grappling.colorize(c);
     }
 
     public override function onDispose(): Void {

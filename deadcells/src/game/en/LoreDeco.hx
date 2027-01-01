@@ -452,16 +452,7 @@ class LoreDeco {
     public function colorizeSprite(): Void {
         var sprite: HSprite = this.sprite;
         var parseInt: Int = cast(Std.parseInt("0x" + this.m.color.substr(1, 999)), Int);
-        var color: h3d.Vector = sprite.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color2: Int = Std.int(cast(value, Float) * 255.0) << 24 | parseInt;
-        color.x = (color2 >> 16 & 255) / 255.0;
-        color.y = (color2 >> 8 & 255) / 255.0;
-        color.z = (color2 & 255) / 255.0;
-        color.w = (color2 >>> 24) / 255.0;
+        sprite.colorize(parseInt);
     }
 
     public function addNormalMap(): Void {

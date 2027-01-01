@@ -61,16 +61,7 @@ class LavaGiant extends en.LevelTrap {
         } else {
             lavaBg = 9115141;
         }
-        var sprColor: h3d.Vector = this.spr.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | cast(lavaBg, Int);
-        sprColor.x = (color >> 16 & 255) / 255.0;
-        sprColor.y = (color >> 8 & 255) / 255.0;
-        sprColor.z = (color & 255) / 255.0;
-        sprColor.w = (color >>> 24) / 255.0;
+        this.spr.colorize(lavaBg);
         var hSprite: HSprite = Assets.gameElements.h_get("lavaSurface");
         this.surface = hSprite;
         this._level.scroller.addChildAt(this.surface, Const.DP_FOREGROUND);
@@ -92,16 +83,7 @@ class LavaGiant extends en.LevelTrap {
         } else {
             lavaSurface = 16567075;
         }
-        var surfaceColor: h3d.Vector = this.surface.color;
-        var value2: Null<Float> = 1.0;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | cast(lavaSurface, Int);
-        surfaceColor.x = (color2 >> 16 & 255) / 255.0;
-        surfaceColor.y = (color2 >> 8 & 255) / 255.0;
-        surfaceColor.z = (color2 & 255) / 255.0;
-        surfaceColor.w = (color2 >>> 24) / 255.0;
+        this.surface.colorize(lavaSurface);
         this.surface.blendMode = h2d.BlendMode.Add;
     }
 

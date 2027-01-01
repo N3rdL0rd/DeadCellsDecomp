@@ -84,16 +84,7 @@ class LevelCard {
             bgPivot2.centerFactorY = 0.5;
             bgPivot2.usingFactor = true;
             bgPivot2.isUndefined = false;
-            var bgColor: h3d.Vector = bg.color;
-            var value: Null<Float> = 1.0;
-            if (value == null) {
-                value = 1.0;
-            }
-            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-            bgColor.x = (color >> 16 & 255) / 255.0;
-            bgColor.y = (color >> 8 & 255) / 255.0;
-            bgColor.z = (color & 255) / 255.0;
-            bgColor.w = (color >>> 24) / 255.0;
+            bg.colorize(0);
             bg.alpha = 0.5;
             bg.scaleX = width;
             bg.scaleY = height;

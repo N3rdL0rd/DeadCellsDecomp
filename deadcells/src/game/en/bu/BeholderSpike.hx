@@ -25,16 +25,7 @@ class BeholderSpike extends en.Bullet {
         this.spr.get_anim().play("fxBeholderBullet", null, null).loop(null);
         this.spr.blendMode = h2d.BlendMode.Add;
         this.spr.get_anim().genSpeed = 2.0;
-        var sprColor: h3d.Vector = this.spr.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 1826069;
-        sprColor.x = (color >> 16 & 255) / 255.0;
-        sprColor.y = (color >> 8 & 255) / 255.0;
-        sprColor.z = (color & 255) / 255.0;
-        sprColor.w = (color >>> 24) / 255.0;
+        this.spr.colorize(1826069);
         var value2: Null<Float> = cast 1;
         if (value2 == null) {
             value2 = 1.0;

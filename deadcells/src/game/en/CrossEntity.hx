@@ -215,16 +215,7 @@ class CrossEntity extends Entity {
             default:
                 throw "error";
         }
-        var fakeCrossColor: h3d.Vector = fakeCross.color;
-        var value9: Null<Float> = 1.0;
-        if (value9 == null) {
-            value9 = 1.0;
-        }
-        var color2: Int = Std.int(cast(value9, Float) * 255.0) << 24 | color;
-        fakeCrossColor.x = (color2 >> 16 & 255) / 255.0;
-        fakeCrossColor.y = (color2 >> 8 & 255) / 255.0;
-        fakeCrossColor.z = (color2 & 255) / 255.0;
-        fakeCrossColor.w = (color2 >>> 24) / 255.0;
+        fakeCross.colorize(color);
         this.fakeCrosses[i] = fakeCross;
     }
 

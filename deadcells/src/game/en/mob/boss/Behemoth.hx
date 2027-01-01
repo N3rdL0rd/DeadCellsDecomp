@@ -198,34 +198,9 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     });
         this.spr.get_anim().registerStateAnim("behemothWalkIdleA", 0, null, () -> this.walkPhase);
         this.spr.get_anim().registerStateAnim("behemothWalkIdleB", 0, null, () -> !this.walkPhase);
-        var anim: AnimManager = this.spr.get_anim();
-        var value = ["behemothLand"];
-        var list: Array<String> = ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"];
-        var spd: Null<Float> = 0.5;
-        if (spd == null) {
-            spd = 1.0;
-        }
-        for (item in value) {
-            for (item2 in list) {
-                anim.registerTransition(item, item2, "behemothRise", spd, false, null);
-            }
-        }
-        var anim2: AnimManager = this.spr.get_anim();
-        var value3 = ["behemothEndClimb"];
-        var list2: Array<String> = ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"];
-        for (item3 in value3) {
-            for (item4 in list2) {
-                anim2.registerTransition(item3, item4, "behemothRise", 1.0, false, null);
-            }
-        }
-        var anim3: AnimManager = this.spr.get_anim();
-        var value4 = ["behemothShout"];
-        var list3: Array<String> = ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"];
-        for (item5 in value4) {
-            for (item6 in list3) {
-                anim3.registerTransition(item5, item6, "behemothWalkIdleB", 1.0, false, null);
-            }
-        }
+        this.spr.get_anim().registerTransitions(["behemothLand"], ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"], "behemothRise", 0.5);
+        this.spr.get_anim().registerTransitions(["behemothEndClimb"], ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"], "behemothRise");
+        this.spr.get_anim().registerTransitions(["behemothShout"], ["behemothWalkIdleA", "behemothWalkIdleB", "behemothWalkA", "behemothWalkB"], "behemothWalkIdleB");
     }
 
     public function isLast(): Bool {

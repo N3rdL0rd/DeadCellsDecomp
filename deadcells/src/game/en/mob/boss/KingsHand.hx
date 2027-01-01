@@ -289,22 +289,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().registerStateAnim("runShieldLoad", 2, null, () -> this.cd.has("chargePause"));
         this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        var anim: AnimManager = this.spr.get_anim();
-        var value = ["land"];
-        var list: Array<String> = ["idle"];
-        for (item in value) {
-            for (item2 in list) {
-                anim.registerTransition(item, item2, "rise", 1.0, false, null);
-            }
-        }
-        var anim2: AnimManager = this.spr.get_anim();
-        var value2 = ["stomp"];
-        var list2: Array<String> = ["idle", "walk"];
-        for (item3 in value2) {
-            for (item4 in list2) {
-                anim2.registerTransition(item3, item4, "stompIdle", 1.0, false, null);
-            }
-        }
+        this.spr.get_anim().registerTransitions(["land"], ["idle"], "rise");
+        this.spr.get_anim().registerTransitions(["stomp"], ["idle", "walk"], "stompIdle");
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().registerTransition("idle", "throwLoad", "idleThrowLoad", null, null, null);
         this.spr.get_anim().registerTransition("atkA", "idle", "atkAIdle", null, null, null);

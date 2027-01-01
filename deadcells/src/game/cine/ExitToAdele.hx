@@ -134,16 +134,7 @@ class ExitToAdele extends GameCinematic {
         var hSprite: libs.heaps.slib.HSprite = Assets.gameElements.h_get("whiteGradient", 0, 1, 0.5);
         this.gradient = hSprite;
         pr.Game.ME.curLevel.scroller.addChildAt(this.gradient, Const.DP_FOREGROUND);
-        var gradientColor: h3d.Vector = this.gradient.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 65348;
-        gradientColor.x = (color >> 16 & 255) / 255.0;
-        gradientColor.y = (color >> 8 & 255) / 255.0;
-        gradientColor.z = (color & 255) / 255.0;
-        gradientColor.w = (color >>> 24) / 255.0;
+        this.gradient.colorize(65348);
         var gradient3: libs.heaps.slib.HSprite = this.gradient;
         var customStageWidth: Int;
         if (libs.Process.CUSTOM_STAGE_WIDTH > 0) {

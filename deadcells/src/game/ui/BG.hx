@@ -133,16 +133,7 @@ class BG extends h2d.Layers {
         this.botGradient = hSprite3;
         var botGradient: HSprite = this.botGradient;
         botGradient.rotation = -Math.PI / 2.0;
-        var botGradientColor: h3d.Vector = this.botGradient.color;
-        var value2: Null<Float> = 1.0;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 0;
-        botGradientColor.x = (color2 >> 16 & 255) / 255.0;
-        botGradientColor.y = (color2 >> 8 & 255) / 255.0;
-        botGradientColor.z = (color2 & 255) / 255.0;
-        botGradientColor.w = (color2 >>> 24) / 255.0;
+        this.botGradient.colorize(0);
         this.botGradient.alpha = ((biome != null ? biome.uiProps.alphaGradientBot : 0.2));
         super.addChildAt(this.botGradient, 0);
         if (lines) {

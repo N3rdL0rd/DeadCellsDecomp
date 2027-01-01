@@ -84,16 +84,7 @@ class PoisonSpit extends en.Bullet {
         secPivot.isUndefined = false;
         this._level.scroller.addChildAt(this.sec, Const.DP_ROOM_BACK);
         var secondaryColor: Int = this.secondaryColor;
-        var secColor: h3d.Vector = this.sec.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | secondaryColor;
-        secColor.x = (color >> 16 & 255) / 255.0;
-        secColor.y = (color >> 8 & 255) / 255.0;
-        secColor.z = (color & 255) / 255.0;
-        secColor.w = (color >>> 24) / 255.0;
+        this.sec.colorize(secondaryColor);
         var sec: HSprite = this.sec;
         sec.scaleX = 1.5;
         sec.scaleY = 1.5;

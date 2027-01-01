@@ -167,14 +167,7 @@ class Shield extends en.Mob {
         return false;
     });
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        var anim: AnimManager = this.spr.get_anim();
-        var value = ["land"];
-        var list: Array<String> = ["idle", "walk"];
-        for (item in value) {
-            for (item2 in list) {
-                anim.registerTransition(item, item2, "rise", 1.0, false, null);
-            }
-        }
+        this.spr.get_anim().registerTransitions(["land"], ["idle", "walk"], "rise");
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
     }
 

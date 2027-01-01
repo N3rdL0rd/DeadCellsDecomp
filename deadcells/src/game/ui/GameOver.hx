@@ -31,16 +31,7 @@ class GameOver extends Process {
         this.f.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         var hSprite: HSprite = Assets.gameElements.h_get("levelNameLine", this.f);
         this.topLine = hSprite;
-        var topLineColor: h3d.Vector = this.topLine.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | 8593714;
-        topLineColor.x = (n2 >> 16 & 255) / 255.0;
-        topLineColor.y = (n2 >> 8 & 255) / 255.0;
-        topLineColor.z = (n2 & 255) / 255.0;
-        topLineColor.w = (n2 >>> 24) / 255.0;
+        this.topLine.colorize(8593714);
         this.mainText = Assets.makeMedievalText(str2, true, this.f, customFont);
         this.mainText.set_textColor(12070470);
         var n: Int = pr.Game.ME.hero.cells;
@@ -58,16 +49,7 @@ class GameOver extends Process {
         }
         var hSprite2: HSprite = Assets.gameElements.h_get("levelNameLine", 0, 0, 1, this.f);
         this.botLine = hSprite2;
-        var botLineColor: h3d.Vector = this.botLine.color;
-        var value2: Null<Float> = 1.0;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        var n4: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 8593714;
-        botLineColor.x = (n4 >> 16 & 255) / 255.0;
-        botLineColor.y = (n4 >> 8 & 255) / 255.0;
-        botLineColor.z = (n4 & 255) / 255.0;
-        botLineColor.w = (n4 >>> 24) / 255.0;
+        this.botLine.colorize(8593714);
         this.onResize();
     }
 

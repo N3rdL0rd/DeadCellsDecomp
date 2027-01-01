@@ -316,26 +316,8 @@ class Runner extends en.Mob {
         return false;
     });
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        var anim: AnimManager = this.spr.get_anim();
-        var value = ["land"];
-        var list: Array<String> = ["idle", "walk"];
-        var spd: Null<Float> = 0.5;
-        if (spd == null) {
-            spd = 1.0;
-        }
-        for (item in value) {
-            for (item2 in list) {
-                anim.registerTransition(item, item2, "rise", spd, false, null);
-            }
-        }
-        var anim2: AnimManager = this.spr.get_anim();
-        var value3 = ["stun"];
-        var list2: Array<String> = ["idle", "run"];
-        for (item3 in value3) {
-            for (item4 in list2) {
-                anim2.registerTransition(item3, item4, "stunIdle", 1.0, false, null);
-            }
-        }
+        this.spr.get_anim().registerTransitions(["land"], ["idle", "walk"], "rise", 0.5);
+        this.spr.get_anim().registerTransitions(["stun"], ["idle", "run"], "stunIdle");
     }
 
     public override function initSkills(): Void {

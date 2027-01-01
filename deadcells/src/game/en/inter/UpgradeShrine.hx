@@ -142,32 +142,14 @@ class UpgradeShrine extends en.Interactive {
         e11.blendMode = h2d.BlendMode.Add;
         e11.alpha = 0.35;
         color4 = this.getColor();
-        var e11Color: h3d.Vector = e11.color;
-        var value3: Null<Float> = 1.0;
-        if (value3 == null) {
-            value3 = 1.0;
-        }
-        var color5: Int = Std.int(cast(value3, Float) * 255.0) << 24 | color4;
-        e11Color.x = (color5 >> 16 & 255) / 255.0;
-        e11Color.y = (color5 >> 8 & 255) / 255.0;
-        e11Color.z = (color5 & 255) / 255.0;
-        e11Color.w = (color5 >>> 24) / 255.0;
+        e11.colorize(color4);
         this.glows.push(e11);
         e = Assets.gameElements.h_get("steleGlow", 0, 0.5, 1);
         this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK);
         e.blendMode = h2d.BlendMode.Add;
         e.alpha = 0.35;
         var color3: Int = this.getColor();
-        var eColor2: h3d.Vector = e.color;
-        var value4: Null<Float> = 1.0;
-        if (value4 == null) {
-            value4 = 1.0;
-        }
-        var color6: Int = Std.int(cast(value4, Float) * 255.0) << 24 | color3;
-        eColor2.x = (color6 >> 16 & 255) / 255.0;
-        eColor2.y = (color6 >> 8 & 255) / 255.0;
-        eColor2.z = (color6 & 255) / 255.0;
-        eColor2.w = (color6 >>> 24) / 255.0;
+        e.colorize(color3);
         this.glows.push(e);
         if (this.item != null) {
             var itemKind2: tool.InventItemKind = this.item.kind;

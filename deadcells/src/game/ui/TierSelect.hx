@@ -2036,16 +2036,7 @@ class TierInfo {
         var scroll4: HSprite = this.scroll;
         {
             var tierColor = Main.ME.options.getTierColor(this.tier);
-            var color: h3d.Vector = scroll4.color;
-            var value7: Null<Float> = 1.0;
-            if (value7 == null) {
-                value7 = 1.0;
-            }
-            var color2: Int = Std.int(cast(value7, Float) * 255.0) << 24 | tierColor;
-            color.x = (color2 >> 16 & 255) / 255.0;
-            color.y = (color2 >> 8 & 255) / 255.0;
-            color.z = (color2 & 255) / 255.0;
-            color.w = (color2 >>> 24) / 255.0;
+            scroll4.colorize(tierColor);
         }
         {
             var mainInfo4: Text = this.mainInfo;

@@ -184,30 +184,12 @@ class StatsPanel extends Process {
         this.gb = hSprite2;
         var gb7: HSprite = this.gb;
         gb7.rotation = -Math.PI / 2.0;
-        var gbColor: h3d.Vector = this.gb.color;
-        var value8: Null<Float> = 1.0;
-        if (value8 == null) {
-            value8 = 1.0;
-        }
-        var color: Int = Std.int(cast(value8, Float) * 255.0) << 24 | 1383997;
-        gbColor.x = (color >> 16 & 255) / 255.0;
-        gbColor.y = (color >> 8 & 255) / 255.0;
-        gbColor.z = (color & 255) / 255.0;
-        gbColor.w = (color >>> 24) / 255.0;
+        this.gb.colorize(1383997);
         var hSprite5: HSprite = Assets.ui.h_get("gradientTop", 0, 0, 0);
         this.gt = hSprite5;
         var gt5: HSprite = this.gt;
         gt5.rotation = Math.PI / 2.0;
-        var gtColor: h3d.Vector = this.gt.color;
-        var value9: Null<Float> = 1.0;
-        if (value9 == null) {
-            value9 = 1.0;
-        }
-        var color2: Int = Std.int(cast(value9, Float) * 255.0) << 24 | 1383997;
-        gtColor.x = (color2 >> 16 & 255) / 255.0;
-        gtColor.y = (color2 >> 8 & 255) / 255.0;
-        gtColor.z = (color2 & 255) / 255.0;
-        gtColor.w = (color2 >>> 24) / 255.0;
+        this.gt.colorize(1383997);
         this.fContent = new h2d.Flow(this.contentMask);
         this.fContent.set_isVertical(true);
         this.fContent.onBeforeReflow = () -> {

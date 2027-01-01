@@ -4437,16 +4437,7 @@ class NewItemDesc extends h2d.Layers {
 
     public function colorize(spr: HSprite, colLegend: Int, defCol: Int, colorless: Int): Void {
         if (this.ii.hasAffix("Legendary")) {
-            var sprColor: h3d.Vector = spr.color;
-            var value: Null<Float> = 1.0;
-            if (value == null) {
-                value = 1.0;
-            }
-            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | colLegend;
-            sprColor.x = (color >> 16 & 255) / 255.0;
-            sprColor.y = (color >> 8 & 255) / 255.0;
-            sprColor.z = (color & 255) / 255.0;
-            sprColor.w = (color >>> 24) / 255.0;
+            spr.colorize(colLegend);
         } else {
             if (this.ii.hasAffix("Colorless")) {
                 var sprColor2: h3d.Vector;

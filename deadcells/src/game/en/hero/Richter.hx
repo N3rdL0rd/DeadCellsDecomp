@@ -266,144 +266,23 @@ class Richter extends en.Hero {
         this.spr.get_anim().registerTransition("idle", "castA", "idleCastA", 1.5, null, null);
         this.spr.get_anim().registerTransition("castA", "idle", "castAIdle", 1.5, null, null);
         for (id in this.runAnims) {
-            var anim2: AnimManager = this.spr.get_anim();
-            var value5 = ["castA"];
-            var list: Array<String> = ["idle", id];
-            var spd: Null<Float> = 1.5;
-            if (spd == null) {
-                spd = 1.0;
-            }
-            for (item in value5) {
-                for (item2 in list) {
-                    anim2.registerTransition(item, item2, "castAIdle", spd, false, null);
-                }
-            }
-            var anim3: AnimManager = this.spr.get_anim();
-            var value7 = ["land"];
-            var list2: Array<String> = ["idle", id];
-            var spd2: Null<Float> = 1.5;
-            if (spd2 == null) {
-                spd2 = 1.0;
-            }
-            for (item3 in value7) {
-                for (item4 in list2) {
-                    anim3.registerTransition(item3, item4, "rise", spd2, false, null);
-                }
-            }
-            var anim4: AnimManager = this.spr.get_anim();
-            var value9 = ["crouch"];
-            var list3: Array<String> = ["idle", id];
-            var spd3: Null<Float> = 1.5;
-            if (spd3 == null) {
-                spd3 = 1.0;
-            }
-            for (item5 in value9) {
-                for (item6 in list3) {
-                    anim4.registerTransition(item5, item6, "rise", spd3, false, null);
-                }
-            }
-            var anim5: AnimManager = this.spr.get_anim();
-            var value11 = ["endClimb"];
-            var list4: Array<String> = ["idle", id];
-            var spd4: Null<Float> = 1.25;
-            if (spd4 == null) {
-                spd4 = 1.0;
-            }
-            for (item7 in value11) {
-                for (item8 in list4) {
-                    anim5.registerTransition(item7, item8, "rise", spd4, false, null);
-                }
-            }
+            this.spr.get_anim().registerTransitions(["castA"], ["idle", id], "castAIdle", 1.5);
+            this.spr.get_anim().registerTransitions(["land"], ["idle", id], "rise", 1.5);
+            this.spr.get_anim().registerTransitions(["crouch"], ["idle", id], "rise", 1.5);
+            this.spr.get_anim().registerTransitions(["endClimb"], ["idle", id], "rise", 1.25);
             this.spr.get_anim().registerTransition("dash", id, "endDashRun", null, null, null);
             this.spr.get_anim().registerTransition(id, "jumpDown", "jumpTransition", null, null, null);
             this.spr.get_anim().registerTransition(id, "idle", "runIdle", 1.25, null, () -> this.runFrames >= 15.0);
             this.spr.get_anim().registerTransition("idle", id, "idleRun", null, null, null);
             this.spr.get_anim().registerTransition("runIdle", id, "idleRun", null, null, null);
             this.spr.get_anim().registerTransition("rollEnd", id, "rollRun", 0.75, null, null);
-            var anim6: AnimManager = this.spr.get_anim();
-            var value13 = ["blockDashShield"];
-            var list5: Array<String> = ["idle", id];
-            var spd5: Null<Float> = cast 2;
-            if (spd5 == null) {
-                spd5 = 1.0;
-            }
-            for (item9 in value13) {
-                for (flag5 in list5) {
-                    anim6.registerTransition(item9, flag5, "blockEndDashShield", spd5, false, null);
-                }
-            }
-            var anim7: AnimManager = this.spr.get_anim();
-            var value15 = ["atkPunchA"];
-            var list6: Array<String> = ["idle", id];
-            var spd6: Null<Float> = cast 2;
-            if (spd6 == null) {
-                spd6 = 1.0;
-            }
-            for (item10 in value15) {
-                for (item11 in list6) {
-                    anim7.registerTransition(item10, item11, "fightIdle", spd6, false, null);
-                }
-            }
-            var anim8: AnimManager = this.spr.get_anim();
-            var value17 = ["atkPunchB"];
-            var list7: Array<String> = ["idle", id];
-            var spd7: Null<Float> = cast 2;
-            if (spd7 == null) {
-                spd7 = 1.0;
-            }
-            for (item12 in value17) {
-                for (item13 in list7) {
-                    anim8.registerTransition(item12, item13, "fightIdle", spd7, false, null);
-                }
-            }
-            var anim9: AnimManager = this.spr.get_anim();
-            var value19 = ["atkPunchC"];
-            var list8: Array<String> = ["idle", id];
-            var spd8: Null<Float> = cast 2;
-            if (spd8 == null) {
-                spd8 = 1.0;
-            }
-            for (item14 in value19) {
-                for (item15 in list8) {
-                    anim9.registerTransition(item14, item15, "fightIdle", spd8, false, null);
-                }
-            }
-            var anim10: AnimManager = this.spr.get_anim();
-            var value21 = ["comboKickA"];
-            var list9: Array<String> = ["idle", id];
-            var spd9: Null<Float> = cast 2;
-            if (spd9 == null) {
-                spd9 = 1.0;
-            }
-            for (item16 in value21) {
-                for (item17 in list9) {
-                    anim10.registerTransition(item16, item17, "fightIdle", spd9, false, null);
-                }
-            }
-            var anim11: AnimManager = this.spr.get_anim();
-            var value23 = ["comboKickB"];
-            var list10: Array<String> = ["idle", id];
-            var spd10: Null<Float> = cast 2;
-            if (spd10 == null) {
-                spd10 = 1.0;
-            }
-            for (item18 in value23) {
-                for (item19 in list10) {
-                    anim11.registerTransition(item18, item19, "fightIdle", spd10, false, null);
-                }
-            }
-            var anim12: AnimManager = this.spr.get_anim();
-            var value25 = ["comboKickC"];
-            var list11: Array<String> = ["idle", id];
-            var spd11: Null<Float> = cast 2;
-            if (spd11 == null) {
-                spd11 = 1.0;
-            }
-            for (item20 in value25) {
-                for (item21 in list11) {
-                    anim12.registerTransition(item20, item21, "fightIdle", spd11, false, null);
-                }
-            }
+            this.spr.get_anim().registerTransitions(["blockDashShield"], ["idle", id], "blockEndDashShield", 2);
+            this.spr.get_anim().registerTransitions(["atkPunchA"], ["idle", id], "fightIdle", 2);
+            this.spr.get_anim().registerTransitions(["atkPunchB"], ["idle", id], "fightIdle", 2);
+            this.spr.get_anim().registerTransitions(["atkPunchC"], ["idle", id], "fightIdle", 2);
+            this.spr.get_anim().registerTransitions(["comboKickA"], ["idle", id], "fightIdle", 2);
+            this.spr.get_anim().registerTransitions(["comboKickB"], ["idle", id], "fightIdle", 2);
+            this.spr.get_anim().registerTransitions(["comboKickC"], ["idle", id], "fightIdle", 2);
         }
     }
 

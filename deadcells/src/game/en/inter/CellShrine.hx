@@ -106,16 +106,7 @@ class CellShrine extends en.Interactive {
         this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
         e.blendMode = h2d.BlendMode.Add;
         e.alpha = 0.2;
-        var eColor: h3d.Vector = e.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 969457;
-        eColor.x = (color >> 16 & 255) / 255.0;
-        eColor.y = (color >> 8 & 255) / 255.0;
-        eColor.z = (color & 255) / 255.0;
-        eColor.w = (color >>> 24) / 255.0;
+        e.colorize(969457);
         e.x = (this.cx + this.xr) * 24.0;
         e.y = (this.cy + this.yr) * 24.0 - 23.0;
         this.glows.push(e);
@@ -146,16 +137,7 @@ class CellShrine extends en.Interactive {
         this._level.scroller.addChildAt(e1, Const.DP_ROOM_MAIN);
         e1.blendMode = h2d.BlendMode.Add;
         e1.alpha = 0.2;
-        var e1Color: h3d.Vector = e1.color;
-        var value2: Null<Float> = 1.0;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 969457;
-        e1Color.x = (color2 >> 16 & 255) / 255.0;
-        e1Color.y = (color2 >> 8 & 255) / 255.0;
-        e1Color.z = (color2 & 255) / 255.0;
-        e1Color.w = (color2 >>> 24) / 255.0;
+        e1.colorize(969457);
         e1.x = (this.cx + this.xr) * 24.0;
         e1.y = (this.cy + this.yr) * 24.0 - 23.0;
         this.glows.push(e1);
@@ -186,16 +168,7 @@ class CellShrine extends en.Interactive {
         this._level.scroller.addChildAt(e11, Const.DP_ROOM_MAIN);
         e11.blendMode = h2d.BlendMode.Add;
         e11.alpha = 0.2;
-        var e11Color: h3d.Vector = e11.color;
-        var value3: Null<Float> = 1.0;
-        if (value3 == null) {
-            value3 = 1.0;
-        }
-        var color3: Int = Std.int(cast(value3, Float) * 255.0) << 24 | 969457;
-        e11Color.x = (color3 >> 16 & 255) / 255.0;
-        e11Color.y = (color3 >> 8 & 255) / 255.0;
-        e11Color.z = (color3 & 255) / 255.0;
-        e11Color.w = (color3 >>> 24) / 255.0;
+        e11.colorize(969457);
         e11.x = (this.cx + this.xr) * 24.0;
         e11.y = (this.cy + this.yr) * 24.0 - 23.0;
         this.glows.push(e11);
@@ -226,16 +199,7 @@ class CellShrine extends en.Interactive {
         this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
         e.blendMode = h2d.BlendMode.Add;
         e.alpha = 0.2;
-        var eColor2: h3d.Vector = e.color;
-        var value4: Null<Float> = 1.0;
-        if (value4 == null) {
-            value4 = 1.0;
-        }
-        var color4: Int = Std.int(cast(value4, Float) * 255.0) << 24 | 969457;
-        eColor2.x = (color4 >> 16 & 255) / 255.0;
-        eColor2.y = (color4 >> 8 & 255) / 255.0;
-        eColor2.z = (color4 & 255) / 255.0;
-        eColor2.w = (color4 >>> 24) / 255.0;
+        e.colorize(969457);
         e.x = (this.cx + this.xr) * 24.0;
         e.y = (this.cy + this.yr) * 24.0 - 23.0;
         this.glows.push(e);

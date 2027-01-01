@@ -23,16 +23,7 @@ class SpacerLine extends WindowElement {
             throw "Castle - GUI : there is no float value for " + id;
         }
         this.line.alpha = cast(v02, Float);
-        var lineColor2: h3d.Vector = this.line.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | lineColor;
-        lineColor2.x = (color >> 16 & 255) / 255.0;
-        lineColor2.y = (color >> 8 & 255) / 255.0;
-        lineColor2.z = (color & 255) / 255.0;
-        lineColor2.w = (color >>> 24) / 255.0;
+        this.line.colorize(lineColor);
     }
 
     public override function beforeReflow(): Void {

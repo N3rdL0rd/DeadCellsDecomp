@@ -265,16 +265,7 @@ class SecretLever extends en.Interactive {
             var value17: Float = 16711680 & 255;
             var value18: Float = value17 + ((3458418 & 255) - value17) * int3;
             var color: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value18 > 0.0 ? value18 + 0.5 : (value18 < 0.0 ? value18 - 0.5 : 0.0)));
-            var runeColor: h3d.Vector = this.rune.color;
-            var value19: Null<Float> = 1.0;
-            if (value19 == null) {
-                value19 = 1.0;
-            }
-            var color2: Int = Std.int(cast(value19, Float) * 255.0) << 24 | color;
-            runeColor.x = (color2 >> 16 & 255) / 255.0;
-            runeColor.y = (color2 >> 8 & 255) / 255.0;
-            runeColor.z = (color2 & 255) / 255.0;
-            runeColor.w = (color2 >>> 24) / 255.0;
+            this.rune.colorize(color);
             var flag: Bool;
             if (this._level.game.hero != null) {
                 var gameHero: en.Hero;

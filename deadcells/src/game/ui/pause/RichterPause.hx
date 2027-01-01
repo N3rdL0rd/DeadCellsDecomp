@@ -135,29 +135,11 @@ class RichterPause extends Pause {
             var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
             var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
             if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t._("U29_ASSIST_MODE")) {
-                var selectionColor: h3d.Vector = this.selection.color;
-                var value: Null<Float> = 1.0;
-                if (value == null) {
-                    value = 1.0;
-                }
-                var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (color >> 16 & 255) / 255.0;
-                selectionColor.y = (color >> 8 & 255) / 255.0;
-                selectionColor.z = (color & 255) / 255.0;
-                selectionColor.w = (color >>> 24) / 255.0;
+                this.selection.colorize(10060031);
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var color: h3d.Vector = this.selection.color;
-                var value2: Null<Float> = 1.0;
-                if (value2 == null) {
-                    value2 = 1.0;
-                }
-                var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                color.x = (color2 >> 16 & 255) / 255.0;
-                color.y = (color2 >> 8 & 255) / 255.0;
-                color.z = (color2 & 255) / 255.0;
-                color.w = (color2 >>> 24) / 255.0;
+                this.selection.colorize(16777215);
             }
             var selection2: HSprite = this.selection;
             selection2.x = x;
@@ -195,29 +177,11 @@ class RichterPause extends Pause {
             var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
             var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
             if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
-                var selectionColor: h3d.Vector = this.selection.color;
-                var value: Null<Float> = 1.0;
-                if (value == null) {
-                    value = 1.0;
-                }
-                var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (color >> 16 & 255) / 255.0;
-                selectionColor.y = (color >> 8 & 255) / 255.0;
-                selectionColor.z = (color & 255) / 255.0;
-                selectionColor.w = (color >>> 24) / 255.0;
+                this.selection.colorize(10060031);
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var color: h3d.Vector = this.selection.color;
-                var value2: Null<Float> = 1.0;
-                if (value2 == null) {
-                    value2 = 1.0;
-                }
-                var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                color.x = (color2 >> 16 & 255) / 255.0;
-                color.y = (color2 >> 8 & 255) / 255.0;
-                color.z = (color2 & 255) / 255.0;
-                color.w = (color2 >>> 24) / 255.0;
+                this.selection.colorize(16777215);
             }
             var selection2: HSprite = this.selection;
             selection2.x = x;
@@ -255,29 +219,11 @@ class RichterPause extends Pause {
             var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
             var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
             if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
-                var selectionColor: h3d.Vector = this.selection.color;
-                var value: Null<Float> = 1.0;
-                if (value == null) {
-                    value = 1.0;
-                }
-                var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (color >> 16 & 255) / 255.0;
-                selectionColor.y = (color >> 8 & 255) / 255.0;
-                selectionColor.z = (color & 255) / 255.0;
-                selectionColor.w = (color >>> 24) / 255.0;
+                this.selection.colorize(10060031);
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var color: h3d.Vector = this.selection.color;
-                var value2: Null<Float> = 1.0;
-                if (value2 == null) {
-                    value2 = 1.0;
-                }
-                var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                color.x = (color2 >> 16 & 255) / 255.0;
-                color.y = (color2 >> 8 & 255) / 255.0;
-                color.z = (color2 & 255) / 255.0;
-                color.w = (color2 >>> 24) / 255.0;
+                this.selection.colorize(16777215);
             }
             var selection2: HSprite = this.selection;
             selection2.x = x;
@@ -316,29 +262,11 @@ class RichterPause extends Pause {
                 var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
                 var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
                 if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
-                    var selectionColor: h3d.Vector = this.selection.color;
-                    var value: Null<Float> = 1.0;
-                    if (value == null) {
-                        value = 1.0;
-                    }
-                    var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                    selectionColor.x = (color >> 16 & 255) / 255.0;
-                    selectionColor.y = (color >> 8 & 255) / 255.0;
-                    selectionColor.z = (color & 255) / 255.0;
-                    selectionColor.w = (color >>> 24) / 255.0;
+                    this.selection.colorize(10060031);
                     this.options[this.curOptionId].t.set_textColor(10060031);
                 } else {
                     this.options[this.curOptionId].t.set_textColor(16777215);
-                    var color: h3d.Vector = this.selection.color;
-                    var value2: Null<Float> = 1.0;
-                    if (value2 == null) {
-                        value2 = 1.0;
-                    }
-                    var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                    color.x = (color2 >> 16 & 255) / 255.0;
-                    color.y = (color2 >> 8 & 255) / 255.0;
-                    color.z = (color2 & 255) / 255.0;
-                    color.w = (color2 >>> 24) / 255.0;
+                    this.selection.colorize(16777215);
                 }
                 var selection2: HSprite = this.selection;
                 selection2.x = x;
@@ -397,29 +325,11 @@ class RichterPause extends Pause {
             var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
             var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
             if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
-                var selectionColor: h3d.Vector = this.selection.color;
-                var value: Null<Float> = 1.0;
-                if (value == null) {
-                    value = 1.0;
-                }
-                var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (color >> 16 & 255) / 255.0;
-                selectionColor.y = (color >> 8 & 255) / 255.0;
-                selectionColor.z = (color & 255) / 255.0;
-                selectionColor.w = (color >>> 24) / 255.0;
+                this.selection.colorize(10060031);
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var color: h3d.Vector = this.selection.color;
-                var value2: Null<Float> = 1.0;
-                if (value2 == null) {
-                    value2 = 1.0;
-                }
-                var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                color.x = (color2 >> 16 & 255) / 255.0;
-                color.y = (color2 >> 8 & 255) / 255.0;
-                color.z = (color2 & 255) / 255.0;
-                color.w = (color2 >>> 24) / 255.0;
+                this.selection.colorize(16777215);
             }
             var selection2: HSprite = this.selection;
             selection2.x = x;
@@ -464,29 +374,11 @@ class RichterPause extends Pause {
             var x: Float = globalToLocal.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
             var y: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
             if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
-                var selectionColor: h3d.Vector = this.selection.color;
-                var value: Null<Float> = 1.0;
-                if (value == null) {
-                    value = 1.0;
-                }
-                var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (color >> 16 & 255) / 255.0;
-                selectionColor.y = (color >> 8 & 255) / 255.0;
-                selectionColor.z = (color & 255) / 255.0;
-                selectionColor.w = (color >>> 24) / 255.0;
+                this.selection.colorize(10060031);
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var color: h3d.Vector = this.selection.color;
-                var value2: Null<Float> = 1.0;
-                if (value2 == null) {
-                    value2 = 1.0;
-                }
-                var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                color.x = (color2 >> 16 & 255) / 255.0;
-                color.y = (color2 >> 8 & 255) / 255.0;
-                color.z = (color2 & 255) / 255.0;
-                color.w = (color2 >>> 24) / 255.0;
+                this.selection.colorize(16777215);
             }
             var selection2: HSprite = this.selection;
             selection2.x = x;
@@ -688,16 +580,7 @@ class RichterPause extends Pause {
         var value5: Null<Float>;
         var color: Int;
         if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
-            var selectionColor: h3d.Vector = this.selection.color;
-            var value6: Null<Float> = 1.0;
-            if (value6 == null) {
-                value6 = 1.0;
-            }
-            var color: Int = Std.int(cast(value6, Float) * 255.0) << 24 | 10060031;
-            selectionColor.x = (color >> 16 & 255) / 255.0;
-            selectionColor.y = (color >> 8 & 255) / 255.0;
-            selectionColor.z = (color & 255) / 255.0;
-            selectionColor.w = (color >>> 24) / 255.0;
+            this.selection.colorize(10060031);
             this.options[this.curOptionId].t.set_textColor(10060031);
         } else {
             this.options[this.curOptionId].t.set_textColor(16777215);
@@ -759,29 +642,11 @@ class RichterPause extends Pause {
                 var x: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
                 var y: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
                 if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
-                    var selectionColor: h3d.Vector = this.selection.color;
-                    var value: Null<Float> = 1.0;
-                    if (value == null) {
-                        value = 1.0;
-                    }
-                    var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                    selectionColor.x = (color >> 16 & 255) / 255.0;
-                    selectionColor.y = (color >> 8 & 255) / 255.0;
-                    selectionColor.z = (color & 255) / 255.0;
-                    selectionColor.w = (color >>> 24) / 255.0;
+                    this.selection.colorize(10060031);
                     this.options[this.curOptionId].t.set_textColor(10060031);
                 } else {
                     this.options[this.curOptionId].t.set_textColor(16777215);
-                    var color: h3d.Vector = this.selection.color;
-                    var value2: Null<Float> = 1.0;
-                    if (value2 == null) {
-                        value2 = 1.0;
-                    }
-                    var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                    color.x = (color2 >> 16 & 255) / 255.0;
-                    color.y = (color2 >> 8 & 255) / 255.0;
-                    color.z = (color2 & 255) / 255.0;
-                    color.w = (color2 >>> 24) / 255.0;
+                    this.selection.colorize(16777215);
                 }
                 var selection2: HSprite = this.selection;
                 selection2.x = x;
@@ -819,29 +684,11 @@ class RichterPause extends Pause {
                 var x2: Float = globalToLocal3.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
                 var y2: Float = globalToLocal3.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
                 if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
-                    var selectionColor2: h3d.Vector = this.selection.color;
-                    var value3: Null<Float> = 1.0;
-                    if (value3 == null) {
-                        value3 = 1.0;
-                    }
-                    var color: Int = Std.int(cast(value3, Float) * 255.0) << 24 | 10060031;
-                    selectionColor2.x = (color >> 16 & 255) / 255.0;
-                    selectionColor2.y = (color >> 8 & 255) / 255.0;
-                    selectionColor2.z = (color & 255) / 255.0;
-                    selectionColor2.w = (color >>> 24) / 255.0;
+                    this.selection.colorize(10060031);
                     this.options[this.curOptionId].t.set_textColor(10060031);
                 } else {
                     this.options[this.curOptionId].t.set_textColor(16777215);
-                    var color2: h3d.Vector = this.selection.color;
-                    var value4: Null<Float> = 1.0;
-                    if (value4 == null) {
-                        value4 = 1.0;
-                    }
-                    var color: Int = Std.int(cast(value4, Float) * 255.0) << 24 | 16777215;
-                    color2.x = (color >> 16 & 255) / 255.0;
-                    color2.y = (color >> 8 & 255) / 255.0;
-                    color2.z = (color & 255) / 255.0;
-                    color2.w = (color >>> 24) / 255.0;
+                    this.selection.colorize(16777215);
                 }
                 var selection4: HSprite = this.selection;
                 selection4.x = x2;

@@ -90,16 +90,7 @@ class GreenhouseFountain extends en.Deco {
         spec2.y = this.cont.y + 7.0;
         var spec3: HSprite = this.spec;
         spec3.scaleX = this.cont.scaleX + 0.1;
-        var specColor: h3d.Vector = this.spec.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color3: Int = Std.int(cast(value, Float) * 255.0) << 24 | color;
-        specColor.x = (color3 >> 16 & 255) / 255.0;
-        specColor.y = (color3 >> 8 & 255) / 255.0;
-        specColor.z = (color3 & 255) / 255.0;
-        specColor.w = (color3 >>> 24) / 255.0;
+        this.spec.colorize(color);
         this._level.scroller.addChildAt(this.spec, Const.DP_ROOM_BACK_DECO);
         this.speedWater = 3.0 + Math.random() * 2.0;
     }

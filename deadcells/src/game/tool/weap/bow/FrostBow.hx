@@ -42,16 +42,7 @@ class FrostBow extends tool.weap.BaseBow {
         var bSpr: HSprite = b.spr;
                 bSpr.set(null, "ballArrow");
         b.sprScaleY = 0.4;
-        var sprColor: h3d.Vector = b.spr.color;
-        var value2: Null<Float> = 1.0;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        var color: Int = Std.int(cast(value2, Float) * 255.0) << 24 | c;
-        sprColor.x = (color >> 16 & 255) / 255.0;
-        sprColor.y = (color >> 8 & 255) / 255.0;
-        sprColor.z = (color & 255) / 255.0;
-        sprColor.w = (color >>> 24) / 255.0;
+        b.spr.colorize(c);
         b.spr.blendMode = h2d.BlendMode.Add;
         var value3: Null<Float> = cast 2;
         if (value3 == null) {

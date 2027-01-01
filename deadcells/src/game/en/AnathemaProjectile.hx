@@ -652,16 +652,7 @@ class AnathemaProjectile extends Entity {
         super.initSprite(Assets.gameElements, "skullArrow", 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
         this.spr.blendMode = h2d.BlendMode.Add;
         var propsColor: Int = cast(this.infos.props.color, Int);
-        var sprColor: h3d.Vector = this.spr.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | propsColor;
-        sprColor.x = (color >> 16 & 255) / 255.0;
-        sprColor.y = (color >> 8 & 255) / 255.0;
-        sprColor.z = (color & 255) / 255.0;
-        sprColor.w = (color >>> 24) / 255.0;
+        this.spr.colorize(propsColor);
         super.removeAllLights(true);
         super.createLight(cast(this.infos.props.color, Int), 2.5, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
     }

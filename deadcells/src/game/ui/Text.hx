@@ -178,16 +178,7 @@ class Text extends h2d.HtmlText {
             hSprite.smooth = zzSmooth;
         }
         this.background = hSprite;
-        var backgroundColor: h3d.Vector = this.background.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-        backgroundColor.x = (color >> 16 & 255) / 255.0;
-        backgroundColor.y = (color >> 8 & 255) / 255.0;
-        backgroundColor.z = (color & 255) / 255.0;
-        backgroundColor.w = (color >>> 24) / 255.0;
+        this.background.colorize(0);
         this.background.set_visible(false);
         super.addChildAt(this.background, 0);
     }
@@ -428,16 +419,7 @@ class Text extends h2d.HtmlText {
             var textHeight: Int = super.get_textHeight();
             background3.scaleY = textHeight;
             var optionsTextBackgroundColor: Int = Main.ME.options.textBackgroundColor;
-            var backgroundColor: h3d.Vector = this.background.color;
-            var value: Null<Float> = 1.0;
-            if (value == null) {
-                value = 1.0;
-            }
-            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | optionsTextBackgroundColor;
-            backgroundColor.x = (color >> 16 & 255) / 255.0;
-            backgroundColor.y = (color >> 8 & 255) / 255.0;
-            backgroundColor.z = (color & 255) / 255.0;
-            backgroundColor.w = (color >>> 24) / 255.0;
+            this.background.colorize(optionsTextBackgroundColor);
             this.background.alpha = Main.ME.options.textBackgroundAlpha;
             var background4: HSprite = this.background;
             var xMax: Int = this.xMax;

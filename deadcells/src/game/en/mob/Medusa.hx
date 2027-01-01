@@ -316,18 +316,7 @@ class Medusa extends en.mob.Boss {
         this.spr.get_anim().registerStateAnim("Walk", 1, 1.0, () -> this.isWalking());
         this.spr.get_anim().registerStateAnim("Idle", 0, 1.0, null);
         this.spr.get_anim().registerTransition("Land", "Idle", "Rise", 1.0, null, null);
-        var anim: AnimManager = this.spr.get_anim();
-        var value = ["Idle", "IdleLeftToRight"];
-        var list: Array<String> = ["Walk"];
-        var spd: Null<Float> = 1.5;
-        if (spd == null) {
-            spd = 1.0;
-        }
-        for (item in value) {
-            for (item2 in list) {
-                anim.registerTransition(item, item2, "IdleToWalk", spd, false, null);
-            }
-        }
+        this.spr.get_anim().registerTransitions(["Idle", "IdleLeftToRight"], ["Walk"], "IdleToWalk", 1.5);
         this.spr.get_anim().registerTransition("Walk", "Idle", "WalkToIdle", 1.5, null, null);
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.Medusa_tracks);
     }

@@ -70,16 +70,7 @@ class ScoringInfo extends Process {
         fxNovaComboPivot.centerFactorY = 0.5;
         fxNovaComboPivot.usingFactor = true;
         fxNovaComboPivot.isUndefined = false;
-        var fxNovaComboColor: h3d.Vector = this.fxNovaCombo.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | Const.color("ScoreColor");
-        fxNovaComboColor.x = (color >> 16 & 255) / 255.0;
-        fxNovaComboColor.y = (color >> 8 & 255) / 255.0;
-        fxNovaComboColor.z = (color & 255) / 255.0;
-        fxNovaComboColor.w = (color >>> 24) / 255.0;
+        this.fxNovaCombo.colorize(Const.color("ScoreColor"));
         var fxNovaCombo: HSprite = this.fxNovaCombo;
         fxNovaCombo.scaleX = 0.0;
         fxNovaCombo.scaleY = 0.0;
@@ -91,16 +82,7 @@ class ScoringInfo extends Process {
         fxNovaTimePivot.centerFactorY = 0.5;
         fxNovaTimePivot.usingFactor = true;
         fxNovaTimePivot.isUndefined = false;
-        var fxNovaTimeColor: h3d.Vector = this.fxNovaTime.color;
-        var value2: Null<Float> = 1.0;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 15863053;
-        fxNovaTimeColor.x = (color2 >> 16 & 255) / 255.0;
-        fxNovaTimeColor.y = (color2 >> 8 & 255) / 255.0;
-        fxNovaTimeColor.z = (color2 & 255) / 255.0;
-        fxNovaTimeColor.w = (color2 >>> 24) / 255.0;
+        this.fxNovaTime.colorize(15863053);
         var fxNovaTime: HSprite = this.fxNovaTime;
         fxNovaTime.scaleX = 0.0;
         fxNovaTime.scaleY = 0.0;

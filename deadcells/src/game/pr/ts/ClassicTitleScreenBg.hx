@@ -84,16 +84,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = speed;
         }
-        var eColor: h3d.Vector = e.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var n3: Int = Std.int(cast(value, Float) * 255.0) << 24 | c;
-        eColor.x = (n3 >> 16 & 255) / 255.0;
-        eColor.y = (n3 >> 8 & 255) / 255.0;
-        eColor.z = (n3 & 255) / 255.0;
-        eColor.w = (n3 >>> 24) / 255.0;
+        e.colorize(c);
         return e;
     };
         this.birds.push({ e: makeBird("smallBird", 8988716), x: (726 : Float), y: (312 : Float), ox: Math.random() * 10.0 * (Std.random(2) * 2 - 1), oy: Math.random() * 10.0 * (Std.random(2) * 2 - 1) });
@@ -444,16 +435,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         ePivot2.centerFactorY = 0.5;
         ePivot2.usingFactor = true;
         ePivot2.isUndefined = false;
-        var eColor: h3d.Vector = e.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | col;
-        eColor.x = (color >> 16 & 255) / 255.0;
-        eColor.y = (color >> 8 & 255) / 255.0;
-        eColor.z = (color & 255) / 255.0;
-        eColor.w = (color >>> 24) / 255.0;
+        e.colorize(col);
         var scaleX: Float = (0.5 + Math.random() * 0.19999999999999996) * (1.0 - z);
         e.scaleX = scaleX;
         e.scaleY = scaleX;

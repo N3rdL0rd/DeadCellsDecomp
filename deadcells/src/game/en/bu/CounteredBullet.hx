@@ -29,16 +29,7 @@ class CounteredBullet extends en.Bullet {
         spr3.scaleY = 1.5;
         this.spr.blendMode = h2d.BlendMode.Add;
         var color2: Int = this.color;
-        var sprColor: h3d.Vector = this.spr.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | color2;
-        sprColor.x = (color >> 16 & 255) / 255.0;
-        sprColor.y = (color >> 8 & 255) / 255.0;
-        sprColor.z = (color & 255) / 255.0;
-        sprColor.w = (color >>> 24) / 255.0;
+        this.spr.colorize(color2);
         this.tail = en.BulletTail.Line(this.color, 1.0, cast 1);
         var color3: Int = this.color;
         var value2: Null<Float> = cast 2;

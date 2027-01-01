@@ -43,16 +43,7 @@ class PrisonBatCine extends Entity {
         var lerp: Float = (prevSpeed < 0.0 ? 0.0 : (prevSpeed > 1.0 ? 1.0 : prevSpeed));
         var spr: HSprite = this.spr;
         var brightnessInt: Int = Color.brightnessInt(16777215, -lerp * 2.0);
-        var color: h3d.Vector = spr.color;
-        var value4: Null<Float> = 1.0;
-        if (value4 == null) {
-            value4 = 1.0;
-        }
-        var color2: Int = Std.int(cast(value4, Float) * 255.0) << 24 | brightnessInt;
-        color.x = (color2 >> 16 & 255) / 255.0;
-        color.y = (color2 >> 8 & 255) / 255.0;
-        color.z = (color2 & 255) / 255.0;
-        color.w = (color2 >>> 24) / 255.0;
+        spr.colorize(brightnessInt);
     }
 
     public override function postUpdate(): Void {

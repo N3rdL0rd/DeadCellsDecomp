@@ -224,16 +224,7 @@ class WallEgg extends en.Interactive {
             core.posChanged = true;
             @:bypassAccessor core.rotation = rotation2;
             this._level.lDisp.applyLayerConf(this.core2, "MainFrontWalls");
-            var core2Color: h3d.Vector = this.core2.color;
-            var value: Null<Float> = 1.0;
-            if (value == null) {
-                value = 1.0;
-            }
-            var n3: Int = Std.int(cast(value, Float) * 255.0) << 24 | c;
-            @:bypassAccessor core2Color.x = (n3 >> 16 & 255) / 255.0;
-            @:bypassAccessor core2Color.y = (n3 >> 8 & 255) / 255.0;
-            core2Color.z = (n3 & 255) / 255.0;
-            core2Color.w = (n3 >>> 24) / 255.0;}
+            this.core2.colorize(c);}
         this.links = ([] : Array<HSprite>);
         var pts: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         var marks: haxe.ds.IntMap<Dynamic> = new haxe.ds.IntMap<Dynamic>();
@@ -572,16 +563,7 @@ class WallEgg extends en.Interactive {
             e11Pivot2.centerFactorY = 0.5;
             e11Pivot2.usingFactor = true;
             e11Pivot2.isUndefined = false;
-            var e11Color: h3d.Vector = e11.color;
-            var value10: Null<Float> = 1.0;
-            if (value10 == null) {
-                value10 = 1.0;
-            }
-            var n8: Int = Std.int(cast(value10, Float) * 255.0) << 24 | 14100572;
-            @:bypassAccessor e11Color.x = (n8 >> 16 & 255) / 255.0;
-            @:bypassAccessor e11Color.y = (n8 >> 8 & 255) / 255.0;
-            e11Color.z = (n8 & 255) / 255.0;
-            e11Color.w = (n8 >>> 24) / 255.0;
+            e11.colorize(14100572);
             var x4: Float = (this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
             var y4: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
             e11.posChanged = true;
@@ -754,16 +736,7 @@ class WallEgg extends en.Interactive {
             e11.posChanged = true;
             @:bypassAccessor e11.scaleX = scaleX6;
             e11.set_visible(false);
-            var e11Color2: h3d.Vector = e11.color;
-            var value19: Null<Float> = 1.0;
-            if (value19 == null) {
-                value19 = 1.0;
-            }
-            var n12: Int = Std.int(cast(value19, Float) * 255.0) << 24 | c;
-            @:bypassAccessor e11Color2.x = (n12 >> 16 & 255) / 255.0;
-            @:bypassAccessor e11Color2.y = (n12 >> 8 & 255) / 255.0;
-            e11Color2.z = (n12 & 255) / 255.0;
-            e11Color2.w = (n12 >>> 24) / 255.0;
+            e11.colorize(c);
             this._level.scroller.addChildAt(e11, Const.DP_FOREGROUND);
             this.gibs.push({ sy: 0.8 + Math.random() * 0.8, e: e11 });}
     }

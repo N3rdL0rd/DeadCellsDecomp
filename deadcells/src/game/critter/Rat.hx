@@ -95,14 +95,7 @@ class Rat extends Critter {
                 spr6.onAnimManAlloc(spr6._animManager);
             }
         }
-        var animManager: AnimManager = spr6._animManager;
-        var value = ["critterRatRun"];
-        var list: Array<String> = ["critterRatSit", "critterRatSitBack"];
-        for (item in value) {
-            for (item2 in list) {
-                animManager.registerTransition(item, item2, "critterRatTransition", 1.0, false, null);
-            }
-        }
+        spr6._animManager.registerTransitions(["critterRatRun"], ["critterRatSit", "critterRatSitBack"], "critterRatTransition");
         var spr10: HSpriteBE = this.spr;
         if (spr10._animManager == null) {
             spr10._animManager = new AnimManager(spr10);

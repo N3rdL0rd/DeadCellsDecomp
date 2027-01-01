@@ -409,16 +409,7 @@ class BreakableGround extends en.Interactive {
             var y2: Float = rune4.y + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * r;
             rune4.y = y2;
             this.rune.alpha = 0.7;
-            var runeColor: h3d.Vector = this.rune.color;
-            var value: Null<Float> = 1.0;
-            if (value == null) {
-                value = 1.0;
-            }
-            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 16711680;
-            runeColor.x = (color >> 16 & 255) / 255.0;
-            runeColor.y = (color >> 8 & 255) / 255.0;
-            runeColor.z = (color & 255) / 255.0;
-            runeColor.w = (color >>> 24) / 255.0;
+            this.rune.colorize(16711680);
         }
         if (!this.cd.has("refusal") && !this.cd.hasSetS("runeUpdate", 0.1, false)) {
             var max: Int = 9;
@@ -476,16 +467,7 @@ class BreakableGround extends en.Interactive {
             var value15: Float = 16711680 & 255;
             var value16: Float = value15 + ((16754176 & 255) - value15) * int3;
             var color: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0)));
-            var runeColor2: h3d.Vector = this.rune.color;
-            var value17: Null<Float> = 1.0;
-            if (value17 == null) {
-                value17 = 1.0;
-            }
-            var color2: Int = Std.int(cast(value17, Float) * 255.0) << 24 | color;
-            runeColor2.x = (color2 >> 16 & 255) / 255.0;
-            runeColor2.y = (color2 >> 8 & 255) / 255.0;
-            runeColor2.z = (color2 & 255) / 255.0;
-            runeColor2.w = (color2 >>> 24) / 255.0;
+            this.rune.colorize(color);
             if (this.outlineShader != null) {
                 this.outlineShader.color.w = this.int;
             }

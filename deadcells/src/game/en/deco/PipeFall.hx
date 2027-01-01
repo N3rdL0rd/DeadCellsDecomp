@@ -75,16 +75,7 @@ class PipeFall extends en.Deco {
         var top3: HSprite = this.top;
         top3.scaleX = this.cont.scaleX;
         this.top.alpha = this.water.alpha;
-        var topColor: h3d.Vector = this.top.color;
-        var value3: Null<Float> = 1.0;
-        if (value3 == null) {
-            value3 = 1.0;
-        }
-        var color3: Int = Std.int(cast(value3, Float) * 255.0) << 24 | color;
-        topColor.x = (color3 >> 16 & 255) / 255.0;
-        topColor.y = (color3 >> 8 & 255) / 255.0;
-        topColor.z = (color3 & 255) / 255.0;
-        topColor.w = (color3 >>> 24) / 255.0;
+        this.top.colorize(color);
         this._level.scroller.addChildAt(this.top, Const.DP_ROOM_BACK_DECO);
         var hSprite2: HSprite = Assets.fx.h_get("pipeWaterSpec", 0.5, 0.5);
         this.spec = hSprite2;
@@ -95,16 +86,7 @@ class PipeFall extends en.Deco {
         spec2.y = this.cont.y + 8.0;
         var spec3: HSprite = this.spec;
         spec3.scaleX = this.cont.scaleX;
-        var specColor: h3d.Vector = this.spec.color;
-        var value4: Null<Float> = 1.0;
-        if (value4 == null) {
-            value4 = 1.0;
-        }
-        var color4: Int = Std.int(cast(value4, Float) * 255.0) << 24 | color;
-        specColor.x = (color4 >> 16 & 255) / 255.0;
-        specColor.y = (color4 >> 8 & 255) / 255.0;
-        specColor.z = (color4 & 255) / 255.0;
-        specColor.w = (color4 >>> 24) / 255.0;
+        this.spec.colorize(color);
         this._level.scroller.addChildAt(this.spec, Const.DP_ROOM_BACK_DECO);
         this.speedWater = 3.0 + Math.random() * 2.0;
     }

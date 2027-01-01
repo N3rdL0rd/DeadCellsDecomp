@@ -176,26 +176,8 @@ class KunaiMaster extends en.Mob {
         anim.registerTransition("atkDown", "*", "atkDownIdle", null, null, null);
         anim = this.spr.get_anim();
         anim.registerTransition("*", "atkLoad", "idleAtkLoad", null, null, null);
-        var animLoop: AnimManager = this.spr.get_anim();
-        var value = ["land"];
-        var list: Array<String> = ["idle"];
-        for (item in value) {
-            for (item2 in list) {
-                animLoop.registerTransition(item, item2, "rise", 1.0, false, null);
-            }
-        }
-        var animLoop2: AnimManager = this.spr.get_anim();
-        var value2 = ["stun"];
-        var list2: Array<String> = ["idle", "walk"];
-        var spd: Null<Float> = 1.75;
-        if (spd == null) {
-            spd = 1.0;
-        }
-        for (item3 in value2) {
-            for (item4 in list2) {
-                animLoop2.registerTransition(item3, item4, "rise", spd, false, null);
-            }
-        }
+        this.spr.get_anim().registerTransitions(["land"], ["idle"], "rise");
+        this.spr.get_anim().registerTransitions(["stun"], ["idle", "walk"], "rise", 1.75);
         this.sprScaleX = this.sprScaleY = 0.66;
     }
 

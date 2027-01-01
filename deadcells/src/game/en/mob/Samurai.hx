@@ -76,14 +76,7 @@ class Samurai extends en.Mob {
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().registerTransition("atkA", "idle", "atkAIdle", null, null, null);
-        var anim: AnimManager = this.spr.get_anim();
-        var value2 = ["idle", "walk", "atkA"];
-        var list: Array<String> = ["loadAtkA"];
-        for (item in value2) {
-            for (item2 in list) {
-                anim.registerTransition(item, item2, "idleLoadAtkA", 1.0, false, null);
-            }
-        }
+        this.spr.get_anim().registerTransitions(["idle", "walk", "atkA"], ["loadAtkA"], "idleLoadAtkA");
     }
 
     public override function initSkills(): Void {

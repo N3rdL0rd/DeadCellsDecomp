@@ -85,24 +85,10 @@ class Hooker extends en.Mob {
         this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         {
-            var anim: AnimManager = this.spr.get_anim();
-            var value = ["land"];
-            var list: Array<String> = ["idle", "run"];
-            for (item in value) {
-                for (item2 in list) {
-                    anim.registerTransition(item, item2, "rise", 1.0, false, null);
-                }
-            }
+            this.spr.get_anim().registerTransitions(["land"], ["idle", "run"], "rise");
         }
         {
-            var anim2: AnimManager = this.spr.get_anim();
-            var value2 = ["hookBack"];
-            var list2: Array<String> = ["idle", "walk"];
-            for (item3 in value2) {
-                for (item4 in list2) {
-                    anim2.registerTransition(item3, item4, "hookBackIdle", 1.0, false, null);
-                }
-            }
+            this.spr.get_anim().registerTransitions(["hookBack"], ["idle", "walk"], "hookBackIdle");
         }
         this.spr.get_anim().registerTransition("idle", "atkLoad", "idleAtkLoad", null, null, null);
         this.spr.get_anim().registerTransition("idle", "kickLoad", "idleKickLoad", null, null, null);

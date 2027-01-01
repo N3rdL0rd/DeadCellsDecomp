@@ -151,16 +151,7 @@ class WeakHomunculusHead extends Entity {
         this.eye = hSprite;
         var eye2: HSprite = this.eye;
         eye2.rotation = 1.57;
-        var eyeColor: h3d.Vector = this.eye.color;
-        var value3: Null<Float> = 1.0;
-        if (value3 == null) {
-            value3 = 1.0;
-        }
-        var n7: Int = Std.int(cast(value3, Float) * 255.0) << 24 | 54783;
-        eyeColor.x = (n7 >> 16 & 255) / 255.0;
-        eyeColor.y = (n7 >> 8 & 255) / 255.0;
-        eyeColor.z = (n7 & 255) / 255.0;
-        eyeColor.w = (n7 >>> 24) / 255.0;
+        this.eye.colorize(54783);
         var eye3: HSprite = this.eye;
         eye3.x = (this.cx + this.xr) * 24.0;
         eye3.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;

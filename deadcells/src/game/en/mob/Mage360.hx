@@ -209,14 +209,7 @@ class Mage360 extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        var anim: AnimManager = this.spr.get_anim();
-        var value3 = ["land"];
-        var list: Array<String> = ["idle", "walk"];
-        for (item in value3) {
-            for (item2 in list) {
-                anim.registerTransition(item, item2, "rise", 1.0, false, null);
-            }
-        }
+        this.spr.get_anim().registerTransitions(["land"], ["idle", "walk"], "rise");
         var assetsFx: SpriteLib = Assets.fx;
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
         var hSpriteBE: HSpriteBE = assetsFx.hbe_get(fxMidAddSb, "fxMagicOrb");

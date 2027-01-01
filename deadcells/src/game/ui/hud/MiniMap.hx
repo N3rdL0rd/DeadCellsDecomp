@@ -534,16 +534,7 @@ class MiniMap extends Process {
             this.bgBorders.alpha = this.level.map.biome.uiProps.alphaBlue;
             var hSprite: HSprite = Assets.ui.h_get("walterWhite");
             this.blackBG = hSprite;
-            var blackBGColor: h3d.Vector = this.blackBG.color;
-            var value: Null<Float> = 1.0;
-            if (value == null) {
-                value = 1.0;
-            }
-            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-            @:bypassAccessor blackBGColor.x = (color >> 16 & 255) / 255.0;
-            @:bypassAccessor blackBGColor.y = (color >> 8 & 255) / 255.0;
-            blackBGColor.z = (color & 255) / 255.0;
-            blackBGColor.w = (color >>> 24) / 255.0;
+            this.blackBG.colorize(0);
             var blackBG3: HSprite = this.blackBG;
             var bgBorders3: UIBox = this.bgBorders;
             setScaleX(blackBG3, bgBorders3.wid + Std.int(bgBorders3.padH * bgBorders3.get_pixelScale()) * 2 - Std.int(this.get_pixelScale() * 2.0) * 2);

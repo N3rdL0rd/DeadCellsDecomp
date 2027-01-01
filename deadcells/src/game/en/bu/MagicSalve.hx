@@ -37,16 +37,7 @@ class MagicSalve extends en.Bullet {
         var blue: Float = (colorIn & 255 : UInt);
         var mixedBlue: Float = blue + ((16777215 & 255) - blue) * 0.7;
         var color: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0)));
-        var sprColor: h3d.Vector = this.spr.color;
-        var value7: Null<Float> = 1.0;
-        if (value7 == null) {
-            value7 = 1.0;
-        }
-        var color2: Int = Std.int(cast(value7, Float) * 255.0) << 24 | color;
-        sprColor.x = (color2 >> 16 & 255) / 255.0;
-        sprColor.y = (color2 >> 8 & 255) / 255.0;
-        sprColor.z = (color2 & 255) / 255.0;
-        sprColor.w = (color2 >>> 24) / 255.0;
+        this.spr.colorize(color);
     }
 
     public override function doTail(): Void {

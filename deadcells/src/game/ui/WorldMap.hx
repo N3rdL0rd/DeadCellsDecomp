@@ -496,16 +496,7 @@ class WorldMap {
         line.scaleY = 5.0;
         var rotation: Float = Math.atan2(y2 - y1, x2 - x1);
         line.rotation = rotation;
-        var lineColor: h3d.Vector = line.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color2: Int = Std.int(cast(value, Float) * 255.0) << 24 | color;
-        lineColor.x = (color2 >> 16 & 255) / 255.0;
-        lineColor.y = (color2 >> 8 & 255) / 255.0;
-        lineColor.z = (color2 & 255) / 255.0;
-        lineColor.w = (color2 >>> 24) / 255.0;
+        line.colorize(color);
         line.alpha = alpha;
         container.addChild(line);
     }

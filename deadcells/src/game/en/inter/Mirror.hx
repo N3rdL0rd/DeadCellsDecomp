@@ -92,16 +92,7 @@ class Mirror extends en.Interactive {
             }
             this.alphaMap = new h3d.shader.AlphaMap(assetsGameElements.pages[0].innerTex);
             (cast this.mobSprite.addShader(this.alphaMap) : h3d.shader.AlphaMap);
-            var mobSpriteColor: h3d.Vector = this.mobSprite.color;
-            var value: Null<Float> = 1.0;
-            if (value == null) {
-                value = 1.0;
-            }
-            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 8702694;
-            mobSpriteColor.x = (color >> 16 & 255) / 255.0;
-            mobSpriteColor.y = (color >> 8 & 255) / 255.0;
-            mobSpriteColor.z = (color & 255) / 255.0;
-            mobSpriteColor.w = (color >>> 24) / 255.0;
+            this.mobSprite.colorize(8702694);
             if (instant) {
                 this.mobSprite.alpha = 1.0;
             } else {

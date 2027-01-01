@@ -8557,16 +8557,7 @@ class Hero extends Entity {
             this.curTrail = 0;
         }
         this.copyTrail(this.spr, t);
-        var tColor: h3d.Vector = t.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | col;
-        tColor.x = (color >> 16 & 255) / 255.0;
-        tColor.y = (color >> 8 & 255) / 255.0;
-        tColor.z = (color & 255) / 255.0;
-        tColor.w = (color >>> 24) / 255.0;
+        t.colorize(col);
         var add2: h2d.BlendMode = (cast(add, Bool) ? h2d.BlendMode.Add : h2d.BlendMode.Alpha);
         t.blendMode = add2;
         t.set_visible(true);

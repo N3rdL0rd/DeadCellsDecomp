@@ -86,16 +86,7 @@ class Tooltip extends Window {
         this.pointer = hSprite;
         if (this.bgColor != null) {
             var bgColor: Int = cast(this.bgColor, Int);
-            var pointerColor: h3d.Vector = this.pointer.color;
-            var value: Null<Float> = 1.0;
-            if (value == null) {
-                value = 1.0;
-            }
-            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | bgColor;
-            pointerColor.x = (color >> 16 & 255) / 255.0;
-            pointerColor.y = (color >> 8 & 255) / 255.0;
-            pointerColor.z = (color & 255) / 255.0;
-            pointerColor.w = (color >>> 24) / 255.0;
+            this.pointer.colorize(bgColor);
         }
         this.invalidated = true;
     }

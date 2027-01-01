@@ -648,16 +648,7 @@ class LifeBar extends h2d.Object {
                     this.fInfection.addChild(activeBatchStep);
                 } else {
                     var step: HSprite = Assets.ui.h_get("walterWhite", this.fInfection);
-                    var stepColor: h3d.Vector = step.color;
-                    var value12: Null<Float> = 1.0;
-                    if (value12 == null) {
-                        value12 = 1.0;
-                    }
-                    var color: Int = Std.int(cast(value12, Float) * 255.0) << 24 | (i < fullStep ? 16744448 : 3487029);
-                    stepColor.x = (color >> 16 & 255) / 255.0;
-                    stepColor.y = (color >> 8 & 255) / 255.0;
-                    stepColor.z = (color & 255) / 255.0;
-                    stepColor.w = (color >>> 24) / 255.0;
+                    step.colorize((i < fullStep ? 16744448 : 3487029));
                     steps.push(step);
                 }
             }

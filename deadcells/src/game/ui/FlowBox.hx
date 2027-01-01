@@ -73,16 +73,7 @@ class FlowBox extends h2d.Flow {
                 hSprite.smooth = zzSmooth;
             }
             fb.blackBG = hSprite;
-            var blackBGColor: h3d.Vector = fb.blackBG.color;
-            var value: Null<Float> = 1.0;
-            if (value == null) {
-                value = 1.0;
-            }
-            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-            blackBGColor.x = (color >> 16 & 255) / 255.0;
-            blackBGColor.y = (color >> 8 & 255) / 255.0;
-            blackBGColor.z = (color & 255) / 255.0;
-            blackBGColor.w = (color >>> 24) / 255.0;
+            fb.blackBG.colorize(0);
             fb.addChild(fb.blackBG);
             fb.getProperties(fb.blackBG).set_isAbsolute(true);
         }

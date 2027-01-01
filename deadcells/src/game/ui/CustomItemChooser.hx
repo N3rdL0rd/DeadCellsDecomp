@@ -59,16 +59,7 @@ class CustomItemChooser extends Process {
         }
         var hSprite: HSprite = Assets.ui.h_get("walterWhite");
         this.blackBG = hSprite;
-        var blackBGColor: h3d.Vector = this.blackBG.color;
-        var rWeapon: Null<Float> = 1.0;
-        if (rWeapon == null) {
-            rWeapon = 1.0;
-        }
-        var color: Int = Std.int(cast(rWeapon, Float) * 255.0) << 24 | 0;
-        blackBGColor.x = (color >> 16 & 255) / 255.0;
-        blackBGColor.y = (color >> 8 & 255) / 255.0;
-        blackBGColor.z = (color & 255) / 255.0;
-        blackBGColor.w = (color >>> 24) / 255.0;
+        this.blackBG.colorize(0);
         this.root.addChildAt(this.blackBG, 0);
         this.blackBG.alpha = 0.85;
         this.title = new Text(null, false, true);

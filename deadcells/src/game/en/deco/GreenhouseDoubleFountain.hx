@@ -219,16 +219,7 @@ class GreenhouseDoubleFountain extends en.Deco {
         wSpec.rawTile.dx = iPoint3.x;
         wSpec.rawTile.dy = iPoint3.y;
         wSpec3.scaleX = value3 / wSpec.rawTile.width;
-        var specColor: h3d.Vector = w.spec.color;
-        var value4: Null<Float> = 1.0;
-        if (value4 == null) {
-            value4 = 1.0;
-        }
-        var color3: Int = Std.int(cast(value4, Float) * 255.0) << 24 | color;
-        specColor.x = (color3 >> 16 & 255) / 255.0;
-        specColor.y = (color3 >> 8 & 255) / 255.0;
-        specColor.z = (color3 & 255) / 255.0;
-        specColor.w = (color3 >>> 24) / 255.0;
+        w.spec.colorize(color);
         this._level.scroller.addChildAt(w.spec, Const.DP_ROOM_MAIN_BACK);
         this.waterfalls.push(w);
     }

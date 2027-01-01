@@ -7923,16 +7923,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         eye4.rotation = 1.57 + value3;
         this.eye.set_visible(this.visible);
-        var eyeColor2: h3d.Vector = this.eye.color;
-        var value5: Null<Float> = 1.0;
-        if (value5 == null) {
-            value5 = 1.0;
-        }
-        var n: Int = Std.int(cast(value5, Float) * 255.0) << 24 | Const.color("QueenEyeDot");
-        eyeColor2.x = (n >> 16 & 255) / 255.0;
-        eyeColor2.y = (n >> 8 & 255) / 255.0;
-        eyeColor2.z = (n & 255) / 255.0;
-        eyeColor2.w = (n >>> 24) / 255.0;
+        this.eye.colorize(Const.color("QueenEyeDot"));
         var eye5: HSprite = this.eye;
         eye5.scaleX = Const.value0("QueenEyeScale");
         var eye6: HSprite = this.eye;
@@ -7945,16 +7936,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         eyeLeft2.x = this.eye.x - (this.eyeDir > 0.0 ? 3 : 2);
         var eyeLeft3: HSprite = this.eyeLeft;
         eyeLeft3.y = this.eye.y;
-        var eyeLeftColor: h3d.Vector = this.eyeLeft.color;
-        var value6: Null<Float> = 1.0;
-        if (value6 == null) {
-            value6 = 1.0;
-        }
-        var n2: Int = Std.int(cast(value6, Float) * 255.0) << 24 | Const.color("QueenEyeDot");
-        eyeLeftColor.x = (n2 >> 16 & 255) / 255.0;
-        eyeLeftColor.y = (n2 >> 8 & 255) / 255.0;
-        eyeLeftColor.z = (n2 & 255) / 255.0;
-        eyeLeftColor.w = (n2 >>> 24) / 255.0;
+        this.eyeLeft.colorize(Const.color("QueenEyeDot"));
         var eyeLeft4: HSprite = this.eyeLeft;
         eyeLeft4.scaleX = cast 1;
         var eyeLeft5: HSprite = this.eyeLeft;
@@ -7963,16 +7945,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         eyeRight2.x = this.eye.x + (this.eyeDir < 0.0 ? 3 : 2);
         var eyeRight3: HSprite = this.eyeRight;
         eyeRight3.y = this.eye.y;
-        var eyeRightColor: h3d.Vector = this.eyeRight.color;
-        var value7: Null<Float> = 1.0;
-        if (value7 == null) {
-            value7 = 1.0;
-        }
-        var n3: Int = Std.int(cast(value7, Float) * 255.0) << 24 | Const.color("QueenEyeDot");
-        eyeRightColor.x = (n3 >> 16 & 255) / 255.0;
-        eyeRightColor.y = (n3 >> 8 & 255) / 255.0;
-        eyeRightColor.z = (n3 & 255) / 255.0;
-        eyeRightColor.w = (n3 >>> 24) / 255.0;
+        this.eyeRight.colorize(Const.color("QueenEyeDot"));
         var eyeRight4: HSprite = this.eyeRight;
         eyeRight4.scaleX = cast 1;
         var eyeRight5: HSprite = this.eyeRight;

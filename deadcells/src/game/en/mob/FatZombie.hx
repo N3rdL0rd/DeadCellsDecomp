@@ -175,30 +175,9 @@ class FatZombie extends en.Mob {
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        var anim: AnimManager = this.spr.get_anim();
-        var value = ["idle", "walk"];
-        var list: Array<String> = ["atkA"];
-        for (item in value) {
-            for (item2 in list) {
-                anim.registerTransition(item, item2, "idleLoadAtkA", 1.0, false, null);
-            }
-        }
-        var anim2: AnimManager = this.spr.get_anim();
-        var value2 = ["atkB", "loadAtkB", "atkAStomp"];
-        var list2: Array<String> = ["idle", "walk"];
-        for (item3 in value2) {
-            for (item4 in list2) {
-                anim2.registerTransition(item3, item4, "atkBIdle", 1.0, false, null);
-            }
-        }
-        var anim3: AnimManager = this.spr.get_anim();
-        var value3 = ["stun", "atkAStomp"];
-        var list3: Array<String> = ["loadAtkB"];
-        for (item5 in value3) {
-            for (item6 in list3) {
-                anim3.registerTransition(item5, item6, "stunLoadAtkB", 1.0, false, null);
-            }
-        }
+        this.spr.get_anim().registerTransitions(["idle", "walk"], ["atkA"], "idleLoadAtkA");
+        this.spr.get_anim().registerTransitions(["atkB", "loadAtkB", "atkAStomp"], ["idle", "walk"], "atkBIdle");
+        this.spr.get_anim().registerTransitions(["stun", "atkAStomp"], ["loadAtkB"], "stunLoadAtkB");
     }
 
     public override function initSkills(): Void {

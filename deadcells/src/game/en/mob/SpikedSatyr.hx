@@ -75,14 +75,7 @@ class SpikedSatyr extends en.Mob {
         this.spr.get_anim().registerStateAnim("defend", 2, null, () -> this.cd.has("defending") && this.delayedVolte == null);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         {
-            var groupAnim: AnimManager = this.spr.get_anim();
-            var value = ["land"];
-            var list: Array<String> = ["idle"];
-            for (item in value) {
-                for (item2 in list) {
-                    groupAnim.registerTransition(item, item2, "rise", 1.0, false, null);
-                }
-            }
+            this.spr.get_anim().registerTransitions(["land"], ["idle"], "rise");
         }
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         this.spr.get_anim().registerTransition("idle", "chill", "idleChill", null, null, null);
@@ -95,16 +88,7 @@ class SpikedSatyr extends en.Mob {
             this._infos = Data.mob.byId.get(this.type);
         }
         var glowOuterColor: Int = cast(this._infos.glowOuterColor, Int);
-        var color: h3d.Vector = spin.color;
-        var value2: Null<Float> = 1.0;
-        if (value2 == null) {
-            value2 = 1.0;
-        }
-        var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | glowOuterColor;
-        color.x = (color2 >> 16 & 255) / 255.0;
-        color.y = (color2 >> 8 & 255) / 255.0;
-        color.z = (color2 & 255) / 255.0;
-        color.w = (color2 >>> 24) / 255.0;
+        spin.colorize(glowOuterColor);
         var value3: Float = Math.random() * 0.09999999999999998;
         this.sprScaleX = this.sprScaleY = 0.9 + value3;
     }

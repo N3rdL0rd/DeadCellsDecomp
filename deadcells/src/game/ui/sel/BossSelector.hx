@@ -323,16 +323,7 @@ class BossSelector extends GridSelector {
     public override function getLockSprite(p: h2d.Object, i: Null<Int>): h2d.Object {
         var layer: h2d.Layers = new h2d.Layers(p);
         var boss: HSprite = this.getBossSpr(cast(i, Int));
-        var bossColor: h3d.Vector = boss.color;
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
-        }
-        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-        bossColor.x = (color >> 16 & 255) / 255.0;
-        bossColor.y = (color >> 8 & 255) / 255.0;
-        bossColor.z = (color & 255) / 255.0;
-        bossColor.w = (color >>> 24) / 255.0;
+        boss.colorize(0);
         layer.addChildAt(boss, 1);
         var lock: HSprite = new HSprite(Assets.ui, "locked", 0, null);
         var zzParent: h2d.Object = null;

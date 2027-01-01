@@ -162,14 +162,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         return false;
     });
         this.spr.get_anim().registerStateAnim("idle", 0, null, () -> !this.dashPhase);
-        var spr: libs.heaps.slib.AnimManager = this.spr.get_anim();
-        var value = ["land"];
-        var list: Array<String> = ["idle"];
-        for (item in value) {
-            for (item2 in list) {
-                spr.registerTransition(item, item2, "rise", 1.0, false, null);
-            }
-        }
+        this.spr.get_anim().registerTransitions(["land"], ["idle"], "rise");
         this.spr.get_anim().registerTransition("stun", "idle", "rise", null, null, null);
         this.spr.get_anim().play("sit", null, null).loop(null);
     }

@@ -473,16 +473,7 @@ class Door extends en.Interactive {
                 n8 = Math.round(value17 * 255.0);
                 n7 = Math.round(value18 * 255.0);
             }
-            var color: h3d.Vector = gradient.color;
-            var value19: Null<Float> = 1.0;
-            if (value19 == null) {
-                value19 = 1.0;
-            }
-            var color3: Int = Std.int(cast(value19, Float) * 255.0) << 24 | (n9 << 16 | n8 << 8 | n7);
-            color.x = (color3 >> 16 & 255) / 255.0;
-            color.y = (color3 >> 8 & 255) / 255.0;
-            color.z = (color3 & 255) / 255.0;
-            color.w = (color3 >>> 24) / 255.0;
+            gradient.colorize((n9 << 16 | n8 << 8 | n7));
         }
         this._level.scroller.addChildAt(this.gradient, Const.DP_ROOM_BACK);
         this.closedSideId = sideId;

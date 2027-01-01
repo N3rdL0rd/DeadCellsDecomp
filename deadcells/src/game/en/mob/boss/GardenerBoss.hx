@@ -359,22 +359,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return false;
     });
-        var anim: AnimManager = this.spr.get_anim();
-        var value = ["standUp"];
-        var list: Array<String> = ["idle"];
-        for (item in value) {
-            for (item2 in list) {
-                anim.registerTransition(item, item2, "standUpIdle", 1.0, false, null);
-            }
-        }
-        var anim2: AnimManager = this.spr.get_anim();
-        var value2 = ["standUp"];
-        var list2: Array<String> = ["walk"];
-        for (item3 in value2) {
-            for (item4 in list2) {
-                anim2.registerTransition(item3, item4, "standUpWalk", 1.0, false, null);
-            }
-        }
+        this.spr.get_anim().registerTransitions(["standUp"], ["idle"], "standUpIdle");
+        this.spr.get_anim().registerTransitions(["standUp"], ["walk"], "standUpWalk");
         this.butterflyColors = [16686643, 13901342, 1993428, 13291839, 15430786, 11756999];
         var killedByThisMobNb: Int = pr.Game.ME.user.userStats.getKilledMobCount("GardenerBoss");
         if (this._level.game.isBossRush()) {

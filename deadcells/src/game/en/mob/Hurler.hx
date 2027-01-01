@@ -153,22 +153,8 @@ class Hurler extends en.Mob {
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-        var anim: AnimManager = this.spr.get_anim();
-        var value = ["walk", "idle"];
-        var list: Array<String> = ["loadAtkA"];
-        for (item in value) {
-            for (item2 in list) {
-                anim.registerTransition(item, item2, "idleLoadAtkA", 1.0, false, null);
-            }
-        }
-        var anim2: AnimManager = this.spr.get_anim();
-        var value2 = ["walk", "idle"];
-        var list2: Array<String> = ["loadAtkB"];
-        for (item3 in value2) {
-            for (item4 in list2) {
-                anim2.registerTransition(item3, item4, "idleLoadAtkB", 1.0, false, null);
-            }
-        }
+        this.spr.get_anim().registerTransitions(["walk", "idle"], ["loadAtkA"], "idleLoadAtkA");
+        this.spr.get_anim().registerTransitions(["walk", "idle"], ["loadAtkB"], "idleLoadAtkB");
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.Hurler_tracks);
         var hSprite: HSprite = Assets.gameElements.h_get("explosiveBarrel", 0, 0.5, 0.5);
         this.barrelSpr = hSprite;

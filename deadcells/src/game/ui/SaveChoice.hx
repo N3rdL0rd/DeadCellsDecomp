@@ -686,16 +686,7 @@ class SaveWindow extends h2d.Layers {
                 gbBot.fitToBox(wid - pixel(1.0), (pixel(56.0) : Float), true);
                 gbBot.alpha = 0.15;
                 {
-                    var gbBotColor: h3d.Vector = gbBot.color;
-                    var value2: Null<Float> = 1.0;
-                    if (value2 == null) {
-                        value2 = 1.0;
-                    }
-                    var color: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 2075850;
-                    gbBotColor.x = (color >> 16 & 255) / 255.0;
-                    gbBotColor.y = (color >> 8 & 255) / 255.0;
-                    gbBotColor.z = (color & 255) / 255.0;
-                    gbBotColor.w = (color >>> 24) / 255.0;
+                    gbBot.colorize(2075850);
                 }
                 var x: Float = wid - pixel(1.0);
                 var botY:Float = hei - pixel(1.0);

@@ -590,16 +590,7 @@ class Skill extends h2d.Layers {
             }
             this.maxAmmoBox = hSprite;
             this.maxAmmoBox.alpha = 0.85;
-            var maxAmmoBoxColor: h3d.Vector = this.maxAmmoBox.color;
-            var value: Null<Float> = 1.0;
-            if (value == null) {
-                value = 1.0;
-            }
-            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-            maxAmmoBoxColor.x = (color >> 16 & 255) / 255.0;
-            maxAmmoBoxColor.y = (color >> 8 & 255) / 255.0;
-            maxAmmoBoxColor.z = (color & 255) / 255.0;
-            maxAmmoBoxColor.w = (color >>> 24) / 255.0;
+            this.maxAmmoBox.colorize(0);
             super.addChildAt(this.maxAmmoBox, Skill.DP_AMMO);
         }
         if (this.maxAmmoText == null) {

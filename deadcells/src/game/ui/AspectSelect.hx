@@ -174,30 +174,12 @@ class AspectSelect extends Process {
         this.gt = hSprite2;
         var gt2: HSprite = this.gt;
         gt2.rotation = Math.PI / 2.0;
-        var gtColor: h3d.Vector = this.gt.color;
-        var value11: Null<Float> = 1.0;
-        if (value11 == null) {
-            value11 = 1.0;
-        }
-        var color: Int = Std.int(cast(value11, Float) * 255.0) << 24 | 1383997;
-        gtColor.x = (color >> 16 & 255) / 255.0;
-        gtColor.y = (color >> 8 & 255) / 255.0;
-        gtColor.z = (color & 255) / 255.0;
-        gtColor.w = (color >>> 24) / 255.0;
+        this.gt.colorize(1383997);
         var hSprite4: HSprite = Assets.ui.h_get("gradientTop", 0, 0, 0);
         this.gb = hSprite4;
         var gb2: HSprite = this.gb;
         gb2.rotation = -Math.PI / 2.0;
-        var gbColor: h3d.Vector = this.gb.color;
-        var value12: Null<Float> = 1.0;
-        if (value12 == null) {
-            value12 = 1.0;
-        }
-        var color2: Int = Std.int(cast(value12, Float) * 255.0) << 24 | 1383997;
-        gbColor.x = (color2 >> 16 & 255) / 255.0;
-        gbColor.y = (color2 >> 8 & 255) / 255.0;
-        gbColor.z = (color2 & 255) / 255.0;
-        gbColor.w = (color2 >>> 24) / 255.0;
+        this.gb.colorize(1383997);
         this.warning = Assets.makeText(Lang.t._("U34_ASPECT_WARNING || Aspect warning"), 16711680, true, this.fbMain);
         this.curAspectId = 0;
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
