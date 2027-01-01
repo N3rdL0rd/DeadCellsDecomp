@@ -30,14 +30,14 @@ class NunchuckPan extends tool.Weapon {
         this.areaBisMulthit = [am1, am2, am3, am4];
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         super.dynOnAttackAnim(s, cinf);
         if (cinf.fxId != null) {
             this.lastFx = this.owner._level.fx.playWeaponAnim(this.owner, cinf, super.get_curSkill().getCastSpeed(), null, null, null);
         }
     }
 
-    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (!this.disableSounds && !this.customSoundManagement) {
             super.playReleaseSfx(null, null);
         }

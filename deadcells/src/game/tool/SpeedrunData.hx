@@ -185,7 +185,7 @@ class SpeedrunData implements hxbit.Serializable {
                 dataLevel = Data.level;
                 var byId: haxe.ds.StringMap<Dynamic>;
                 byId = dataLevel.byId;
-                if ((cast dataLevel.byId.get(item.id) : Rows.LevelRow2).group == 0) {
+                if ((cast dataLevel.byId.get(item.id) : Data.Level).group == Data.Level_group.MainLevels) {
                     list.push(item);
                 }
             }

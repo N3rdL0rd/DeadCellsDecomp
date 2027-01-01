@@ -17,7 +17,7 @@ class ExitLevelBarque extends GameCinematic {
         super();
         this.hero = hero;
         this.barque = barqueExit;
-        var nextMusic: String = (cast Data.level.byId.get(to) : Rows.LevelRow2).props.musicLoop;
+        var nextMusic: String = Data.level.byId.get(to).props.musicLoop;
         var vpRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; } = hero._level.map.viewportRect;
         this.cm.create({
             HUD.ME.hide(null);

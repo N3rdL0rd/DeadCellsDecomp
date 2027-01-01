@@ -94,12 +94,12 @@ class BubbleShieldPower extends Power {
 
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         var duration: Null<Float> = itemData.props.duration;
         (cast this.owner : en.Hero).cancelMainSkills(null);
@@ -140,12 +140,12 @@ class BubbleShieldPower extends Power {
         var ownerCenterY: Float = (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5;
         var rx: Float = this.owner.radius;
         var ry: Float = this.owner.hei;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         var color: Null<Int> = itemData2.props.color;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -193,12 +193,12 @@ class BubbleShieldPower extends Power {
             p.rotation = a - 1.57;
             p.onUpdate = _update;
         }
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData3 = (cast item5.getItemData());
+            itemData3 = (item5.getItemData());
         }
         this.repelGrenadeArea = new tool.Area(cast(itemData3.props.width, Float) * 24.0, null);
         this.repelGrenadeArea.setRelativePos(this.owner, 0.0, 0.0);
@@ -229,12 +229,12 @@ class BubbleShieldPower extends Power {
         (cast this.owner : en.Hero).removeAllAffects(4);
         (cast this.owner : en.Hero).removeAllAffects(29);
         var owner4: en.Hero = (cast this.owner : en.Hero);
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         owner4.setAffectS(28, cast(itemData.commonProps.deployTimer, Float));
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
@@ -269,21 +269,21 @@ class BubbleShieldPower extends Power {
         var ownerX: Float = (owner5.cx + owner5.xr) * 24.0;
         var owner3: Entity = this.owner;
         var ownerCenterY: Float = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         var rx: Float = cast(itemData2.props.range, Float) * 24.0;
         var ry: Float = this.owner.hei;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData3 = (cast item5.getItemData());
+            itemData3 = (item5.getItemData());
         }
         var color: Null<Int> = itemData3.props.color;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -371,12 +371,12 @@ class BubbleShieldPower extends Power {
             }
         }
         Boot.ME.slowMo(0.1, 0.5, null, null);
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         if (this.item == null) {
             itemData4 = null;
         } else {
             var item6: tool.InventItem = this.item;
-            itemData4 = (cast item6.getItemData());
+            itemData4 = (item6.getItemData());
         }
         var a: tool.Area = new tool.Area(cast(itemData4.props.range, Float) * 24.0, null);
         var owner6: Entity = this.owner;
@@ -619,7 +619,7 @@ class BubbleShieldPower extends Power {
             if (!visible) {
                 continue;
             }
-            var itemData5: Rows.ItemRow2;
+            var itemData5: Data.Item;
             if (this.item == null) {
                 itemData5 = null;
             } else {
@@ -659,11 +659,11 @@ class BubbleShieldPower extends Power {
                     var byId2: haxe.ds.StringMap<Dynamic> = dataItem5.byId;
                     item7._itemData = byId2.get(kindId);
                 }
-                itemData5 = (cast item7._itemData);
+                itemData5 = (item7._itemData);
             }
             e.setAffectS(8, cast(itemData5.props.duration2, Float));
             var owner9: Entity = this.owner;
-            var itemData6: Rows.ItemRow2;
+            var itemData6: Data.Item;
             if (this.item == null) {
                 itemData6 = null;
             } else {
@@ -703,7 +703,7 @@ class BubbleShieldPower extends Power {
                     var byId3: haxe.ds.StringMap<Dynamic> = dataItem6.byId;
                     item8._itemData = byId3.get(kindId);
                 }
-                itemData6 = (cast item8._itemData);
+                itemData6 = (item8._itemData);
             }
             e.bumpAwayFrom(owner9, itemData6.props.bump, null);
         }
@@ -1178,7 +1178,7 @@ class BubbleShieldPower extends Power {
                 var owner12: Entity = this.owner;
                 var ang = e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner12.cy + owner12.yr) * 24.0 - owner12.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner12.cx + owner12.xr) * 24.0);
                 var owner13: Entity = this.owner;
-                var itemData7: Rows.ItemRow2;
+                var itemData7: Data.Item;
                 if (this.item == null) {
                     itemData7 = null;
                 } else {
@@ -1218,9 +1218,9 @@ class BubbleShieldPower extends Power {
                         var byId4: haxe.ds.StringMap<Dynamic> = dataItem7.byId;
                         item11._itemData = byId4.get(kindId);
                     }
-                    itemData7 = (cast item11._itemData);
+                    itemData7 = (item11._itemData);
                 }
-                var props: Rows.ItemRowProps;
+                var props: Data.Item_props;
                 props = itemData7.props;
                 var propsPower: Dynamic = props.power3;
                 var tier: Int = this.tier;
@@ -1250,7 +1250,7 @@ class BubbleShieldPower extends Power {
                         parryStreak++;
                     }
                 }
-                var propsDuration: Dynamic = (cast Data.affix.byId.get("ParryStreak") : Rows.AffixRow).props.duration;
+                var propsDuration: Dynamic = Data.affix.byId.get("ParryStreak").props.duration;
                 var secPerStreak: Float;
                 var rand2: libs.Rand = null;
                 var flag: Bool = false;
@@ -1389,12 +1389,12 @@ class BubbleShieldPower extends Power {
             var ownerCenterY: Float = (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5;
             var rx: Float = this.owner.radius;
             var ownerHei: Float = this.owner.hei;
-            var itemData: Rows.ItemRow2;
+            var itemData: Data.Item;
             if (this.item == null) {
                 itemData = null;
             } else {
                 var item: tool.InventItem = this.item;
-                itemData = (cast item.getItemData());
+                itemData = (item.getItemData());
             }
             var propsColor: Null<Int> = itemData.props.color;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -1456,12 +1456,12 @@ class BubbleShieldPower extends Power {
         var frames: Float;
         frames = this.cd.getF("duration");
         var value: Float = frames / this.cd.baseFps;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         this.setDurationS(value + cast(itemData.props.bonus, Float));
         if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
@@ -1473,13 +1473,13 @@ class BubbleShieldPower extends Power {
             if (!a.hasTag(22)) {
                 var aSource4: Entity;
                 aSource4 = a.source;
-                var itemData2: Rows.ItemRow2;
+                var itemData2: Data.Item;
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
                     var item4: tool.InventItem;
                     item4 = this.item;
-                    itemData2 = (cast item4.getItemData());
+                    itemData2 = (item4.getItemData());
                 }
                 aSource4.setAffectS(8, cast(itemData2.props.duration2, Float));
             }
@@ -1540,25 +1540,25 @@ class BubbleShieldPower extends Power {
                 this.onEnd();
             }
         }
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item6: tool.InventItem = this.item;
-            itemData3 = (cast item6.getItemData());
+            itemData3 = (item6.getItemData());
         }
         if (cast(itemData3.props.lock, Float) <= 0.0) {
             (cast this.owner : en.Hero).resetCooldownForItem(this.item);
         } else {
             var owner6: en.Hero = (cast this.owner : en.Hero);
             var item7: tool.InventItem = this.item;
-            var itemData4: Rows.ItemRow2;
+            var itemData4: Data.Item;
             if (this.item == null) {
                 itemData4 = null;
             } else {
                 var item8: tool.InventItem;
                 item8 = this.item;
-                itemData4 = (cast item8.getItemData());
+                itemData4 = (item8.getItemData());
             }
             owner6.startCooldownForItem(item7, itemData4.props.lock);
         }

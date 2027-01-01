@@ -266,7 +266,7 @@ class CrossBowOffHand extends tool.Weapon {
         super.onExecute();
         var crossBowWeapon: tool.Weapon = null;
         for (weapon in this.owner.weaponsManager.mainWeapons) {
-            if (weapon.wInfos.item == "CrossBow") {
+            if (weapon.wInfos.itemId == Data.ItemKind.CrossBow) {
                 crossBowWeapon = weapon;
                 break;
             }

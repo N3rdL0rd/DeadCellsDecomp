@@ -232,15 +232,15 @@ class TailorDaughter extends en.inter.Npc {
         tool.HeadCheckHelper.checkBossCells(newHeads);
         tool.HeadCheckHelper.checkGlitch(newHeads);
         var unlockedHeadCount: Int = 0;
-        for (head in (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>).filter(item -> item.group == 14)) {
-            if ((this._level == null ? null : this._level.game.user).itemMeta.hasUnlockedItem(head.id)) {
+        for (head in Data.item.all.filter(item -> item.group == Data.Item_group.Head)) {
+            if ((this._level == null ? null : this._level.game.user).itemMeta.hasUnlockedItem(head.id.toString())) {
                 unlockedHeadCount++;
             }
         }
         var headsArray: Array<String> = ["BlackHoleRed", "VortexFoundry", "GlitchyHeadDeepSpace", "Pecheur"];
         for (headKind in headsArray) {
             if ((this._level == null ? null : this._level.game.user).itemMeta.hasUnlockedItem(headKind)) continue;
-            if (unlockedHeadCount >= cast((cast Data.item.byId.get(headKind) : Rows.ItemRow2).props.count, Int)) {
+            if (unlockedHeadCount >= cast(Data.item.byId.get(headKind).props.count, Int)) {
                 (this._level == null ? null : this._level.game.user).itemMeta.unlockItem(headKind);
                 newHeads.push(headKind);
             }

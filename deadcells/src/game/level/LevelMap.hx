@@ -27,11 +27,11 @@ class LevelMap implements hxbit.Serializable {
     @:s public var id: String;
     @:s public var viewportRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
     @:s public var dynamicViewportRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-    public var infos: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: Rows.ItemRowIcon; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Data.Level_mobs>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: Rows.LevelRowProps; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
+    public var infos: Data.Level;
     @:s public var mobDmgTier: Int;
     @:s public var mobLifeTier: Int;
     @:s public var lootLevel: Int;
-    public var biome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<{ @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; }>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; };
+    public var biome: Data.Biome;
     @:s public var forcedBiome: String;
     @:s public var seed: Int;
     public var decoGrid: Array<Int>;
@@ -44,11 +44,11 @@ class LevelMap implements hxbit.Serializable {
     public var initDone: Bool = false;
     public var blurredCols: Array<Float>;
 
-    public function new(user: User, ldat: Rows.LevelRow2, wid: Int, hei: Int) {
+    public function new(user: User, ldat: Data.Level, wid: Int, hei: Int) {
         this.set_infos(ldat);
-        var lootInf: Rows.LevelRow2 = (cast this.infos);
+        var lootInf: Data.Level = (this.infos);
         var bonusLootLevel: Int = 0;
-        if (ldat.id == "Bank") {
+        if (ldat.id == Data.LevelKind.Bank) {
             if (user.game.data.bankReplacedLevel == null) {
                 user.game.data.bankReplacedLevel = "SewerShort";
                 tool.log.LogUtils.logError("Bank replaced level couldn't be deserialized from save.", cast { fileName: "src/level/LevelMap.hx", lineNumber: 178, className: "level.LevelMap", methodName: "new" });
@@ -60,13 +60,13 @@ class LevelMap implements hxbit.Serializable {
         this.wid = wid;
         this.hei = hei;
         this.rooms = ([] : Array<Room>);
-        var tierInf: Rows.LevelRow2 = ldat;
-        if (ldat.id == "Bank") {
+        var tierInf: Data.Level = ldat;
+        if (ldat.id == Data.LevelKind.Bank) {
             tierInf = Data.level.byId.get(user.game.data.bankReplacedLevel);
         }
-        this.mobDmgTier = Cdb.getMobTier(tierInf.id, user.br_numActivated());
-        this.mobLifeTier = Cdb.getMobTier(tierInf.id, user.br_numActivated(), true);
-        if (ldat.id == "Bank" && user.game.data.bankReplacedLevel != "PrisonCorrupt" && user.game.data.bankReplacedLevel != "PrisonDepths") {
+        this.mobDmgTier = Cdb.getMobTier(tierInf.id.toString(), user.br_numActivated());
+        this.mobLifeTier = Cdb.getMobTier(tierInf.id.toString(), user.br_numActivated(), true);
+        if (ldat.id == Data.LevelKind.Bank && user.game.data.bankReplacedLevel != "PrisonCorrupt" && user.game.data.bankReplacedLevel != "PrisonDepths") {
             this.mobDmgTier += Cdb.getMobTier("Bank", user.br_numActivated());
             this.mobLifeTier += Cdb.getMobTier("Bank", user.br_numActivated(), true);
         }
@@ -101,9 +101,9 @@ class LevelMap implements hxbit.Serializable {
         }
     }
 
-    public function set_infos(ldat: Rows.LevelRow2): Rows.LevelRow2 {
-        this.id = ldat.id;
-        var customLevelInfo: Rows.LevelRow2 = tool.mod.script.ScriptManager.get_instance().getCustomLevelInfo(ldat);
+    public function set_infos(ldat: Data.Level): Data.Level {
+        this.id = ldat.id.toString();
+        var customLevelInfo: Data.Level = tool.mod.script.ScriptManager.get_instance().getCustomLevelInfo(ldat);
         untyped this.infos = customLevelInfo;
         return customLevelInfo;
     }
@@ -136,7 +136,7 @@ class LevelMap implements hxbit.Serializable {
         }
         this.initDone = true;
         this.set_infos(Data.level.byId.get(this.id));
-        var biome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<{ @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; }>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; } = (this.forcedBiome != null ? Data.biome.byId.get(this.forcedBiome) : (this.infos : Data.Level).biome);
+        var biome: Data.Biome = (this.forcedBiome != null ? Data.biome.byId.get(this.forcedBiome) : this.infos.biome);
         this.biome = biome;
         this.platforms = new Array();
         var n: Int = this.wid * this.hei;
@@ -1878,7 +1878,7 @@ class LevelMap implements hxbit.Serializable {
         var mobs: Array<Data.Level_mobs> = this.infos.mobs;
         var i: Int = 0;
         while (i < mobs.length) {
-            var m: Rows.LevelMobsRow = mobs[i++];
+            var m: Data.Level_mobs = mobs[i++];
             if (cast(m.props.inStone, Bool)) {
                 return true;
             }
@@ -2374,9 +2374,9 @@ class LevelMap implements hxbit.Serializable {
 				continue;
 			}
 			for (m in (cast r.markers : Array<Marker>)) {
-				if ((cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).pfOccupationDist != null) {
-					for (dx in -cast((cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).pfOccupationDist, Int)...m.width + cast((cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).pfOccupationDist, Int)) {
-						for (dy in -cast((cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).pfOccupationDist, Int)...m.height + cast((cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).pfOccupationDist, Int)) {
+				if (Data.roomMarker.byId.get(m.kind).pfOccupationDist != null) {
+					for (dx in -cast(Data.roomMarker.byId.get(m.kind).pfOccupationDist, Int)...m.width + cast(Data.roomMarker.byId.get(m.kind).pfOccupationDist, Int)) {
+						for (dy in -cast(Data.roomMarker.byId.get(m.kind).pfOccupationDist, Int)...m.height + cast(Data.roomMarker.byId.get(m.kind).pfOccupationDist, Int)) {
 							this.addPlatformOccupation(m.cx + r.x + dx, m.cy + r.y + dy, 0);
 						}
 					}

@@ -6,7 +6,7 @@ import level.struct.Transition;
 import libs.Rand;
 
 class T_TopClockTower extends Transition {
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
     }
 
@@ -20,7 +20,7 @@ class T_TopClockTower extends Transition {
         var createNode5: RoomNode = super.createNode("Healing", null, null, null);
         createNode5.set_parent(createNode4);
         {
-            var exitNode: RoomNode = super.createExit(this.lInfos.transitionTo, null, null, "exit");
+            var exitNode: RoomNode = super.createExit(this.lInfos.transitionToId.toString(), null, null, "exit");
             exitNode.set_parent(createNode5);
         }
         }

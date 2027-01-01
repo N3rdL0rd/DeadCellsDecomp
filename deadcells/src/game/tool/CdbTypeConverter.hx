@@ -2,7 +2,7 @@
 package tool;
 
 class CdbTypeConverter {
-    public static function getColorSwapData(mobInfo: Rows.MobRow): Array<{ var source: Int; var target: Int; @:optional var tolerance: Null<Float>; }> {
+    public static function getColorSwapData(mobInfo: Data.Mob): Array<{ var source: Int; var target: Int; @:optional var tolerance: Null<Float>; }> {
         var colorsData: Array<{ var source: Int; var target: Int; @:optional var tolerance: Null<Float>; }> = ([] : Array<{ var source: Int; var target: Int; @:optional var tolerance: Null<Float>; }>);
         if (mobInfo.colorSwaps != null) {
             for (i in 0...mobInfo.colorSwaps.length) {

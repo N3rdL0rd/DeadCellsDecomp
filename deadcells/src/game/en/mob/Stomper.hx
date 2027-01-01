@@ -14,7 +14,7 @@ class Stomper extends en.Mob {
 
     @:s public var stomp: tool.CPoint;
     @:s public var stompTcx: Int;
-    public var jumpInf: Rows.MobSkillRow;
+    public var jumpInf: Data.Mob_skill;
     public var teleJump: tool.skill.mobSkill.TeleJump;
     @:s public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
     @:s public var useIdleA: Bool = true;
@@ -193,7 +193,7 @@ class Stomper extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         var count: Int = 0;
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = function(): Bool {
         var levelMap: LevelMap;
@@ -238,9 +238,9 @@ class Stomper extends en.Mob {
             var n4: Int = this.cx + this.dir * Std.int(propsMove) - tcx;
             var dist: Int = (n4 < 0 ? -n4 : n4);
             for (dx in 0...dist) {
-                var inf2: Rows.MobSkillRow;
+                var inf2: Data.Mob_skill;
                 inf2 = inf;
-                var props: Rows.MobSkillRowProps;
+                var props: Data.Mob_skill_props;
                 props = inf2.props;
                 var propsMove2: Float;
                 propsMove2 = cast(props.move, Float);
@@ -313,7 +313,7 @@ class Stomper extends en.Mob {
                 this.queueAttack(downcast, false, 1);
             }
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("jump");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("jump");
         this.jumpInf = inf2;
         var s: OldSkill = super.createOldSkill(inf2.id, null);
         s.setTimers(inf2.charge, inf2.coolDown, null);
@@ -943,7 +943,7 @@ class Stomper extends en.Mob {
             this.useIdleA = Std.random(2) == 0;
         }
         if (this.stompTcx != -1) {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
             var oldSkill: OldSkill = super.getOldSkill("cc");
             var a: tool.atk.AttackData;
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {

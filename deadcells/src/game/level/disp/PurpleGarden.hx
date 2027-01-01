@@ -23,7 +23,7 @@ class PurpleGarden extends BiomeDisp {
     public var sbGodRays: HSpriteBatch;
 
     public function new(p: pr.Level, map: LevelMap) {
-        super(p, map, (cast Data.level.byId.get("PurpleGarden") : Rows.LevelRow2).parallax);
+        super(p, map, Data.level.byId.get("PurpleGarden").parallax);
         this.floorStampOffset = 5;
         this.junkMode = JunkMode.InsideOutside;
         this.fxTorch = "fxTorchDoubleBlue";
@@ -210,14 +210,14 @@ class PurpleGarden extends BiomeDisp {
         }
     }
 
-    public override function onAddParallax(inf: Rows.LevelParallaxRow, p: Parallax, pg: ParallaxGroup): Void {
-        if (inf.name == "PGarden_fogtest") {
+    public override function onAddParallax(inf: Data.Level_parallax, p: Parallax, pg: ParallaxGroup): Void {
+        if (inf.name == Data.Level_parallaxKind.PGarden_fogtest) {
             var tex: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
             tex.set_wrap(h3d.mat.Data.Wrap.Repeat);
             var smokeShader: Foggy = new Foggy(tex);
             (cast pg.addShader(smokeShader) : Foggy);
             if (this.lmap.biome.smokeShader != null) {
-                var sdat: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; };
+                var sdat: Data.Biome_smokeShader;
                 sdat = this.lmap.biome.smokeShader;
                 if (sdat.mode != null) {
                     smokeShader.mode = cast(sdat.mode, Int);
@@ -278,9 +278,9 @@ class PurpleGarden extends BiomeDisp {
         }
     }
 
-    public override function parallaxHFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Rows.LevelParallaxRow, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), y: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
+    public override function parallaxHFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Data.Level_parallax, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), y: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
         var newOnAdd: ((Float, Float, Int) -> Void) = onAdd;
-        if (inf.name == "PGarden_FrontTower") {
+        if (inf.name == Data.Level_parallaxKind.PGarden_FrontTower) {
             newOnAdd = (function(x: Float, y: Float, i: Int): Void {
                 if (onAdd != null) {
                     onAdd(x, y, i);
@@ -800,7 +800,7 @@ class PurpleGarden extends BiomeDisp {
     public override function decorateRoom(r: Room): Void {
         super.decorateRoom(r);
         this.addLights(r);
-        if (this.level.map.infos.group != 1) {
+        if (this.level.map.infos.group != Data.Level_group.Transition) {
             this.addColumns(r);
         }
     }

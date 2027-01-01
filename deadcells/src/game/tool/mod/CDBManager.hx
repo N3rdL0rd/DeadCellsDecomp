@@ -100,7 +100,7 @@ class CDBManager {
     @:analyzer(no_optimize)
     public function expand(_cdbJson: String, _filesContent: haxe.ds.StringMap<Dynamic>, _fileTree: haxe.ds.StringMap<Array<Dynamic>>): Void {
         var lineids: Array<String> = ["id", "item", "name", "room", "animId"];
-        var json: { var compress: Bool; var customTypes: Array<DynElem>; var format: String; var sheets: Array<{ var columns:Array<String>; var lines:Array<Dynamic>; var name:String; var props:{ var displayColumn:String; var displayIcon:String; var hasGroup:Null<Bool>; var hasIndex:Null<Bool>; var hide:Null<Bool>; var isProps:Null<Bool>; var level:{ var tileSets:Dynamic; }; var separatorTitles:Array<String>; }; var separators:Array<Int>; }>; } = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(_cdbJson)).doParse());
+        var json: { var compress: Bool; var customTypes: Array<cdb.Data.CustomType>; var format: String; var sheets: Array<{ var columns:Array<String>; var lines:Array<Dynamic>; var name:String; var props:{ var displayColumn:String; var displayIcon:String; var hasGroup:Null<Bool>; var hasIndex:Null<Bool>; var hide:Null<Bool>; var isProps:Null<Bool>; var level:{ var tileSets:Dynamic; }; var separatorTitles:Array<String>; }; var separators:Array<Int>; }>; } = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(_cdbJson)).doParse());
         var sheetIndex: Int = 0;
         for (sheet in json.sheets) {
             var columnNames: Array<String> = new Array();

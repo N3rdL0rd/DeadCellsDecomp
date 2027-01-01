@@ -8,7 +8,7 @@ import libs.data.GetText;
 class Heal extends tool.HeroMainSkill {
     public var blackboard: tool.mainSkills.blackboards.HealBlackBoard;
 
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Data.Hero_skills) {
         super(hero, game, skillInfos);
     }
 
@@ -42,7 +42,7 @@ class Heal extends tool.HeroMainSkill {
     }
 
     public override function onEnd(): Void {
-        var inf: Rows.ItemRow2;
+        var inf: Data.Item;
         var heroInventory: tool.Inventory;
         super.onEnd();
         this.hero.cd.setS("bloodThirstLock", 6, true);
@@ -60,7 +60,7 @@ class Heal extends tool.HeroMainSkill {
             if (i.hasTag("Depleted") && i.hasTag("RefillOnFlaskUse")) {
                 this.hero.inventory.remove(i);
                 heroInventory = this.hero.inventory;
-                heroInventory.add(i.clone(true, i.getItemData().commonProps.item));
+                heroInventory.add(i.clone(true, i.getItemData().commonProps.itemId.toString()));
                 changed = true;
             }
         }
@@ -69,9 +69,9 @@ class Heal extends tool.HeroMainSkill {
             this.hero.computeTiers();
         }
         if (this.hero.inventory.hasItem("P_QuickHeal") && !this.cd.has("quickHealShieldCd")) {
-            var shieldDuration: Null<Float> = (cast Data.item.byId.get("P_QuickHeal") : Rows.ItemRow2).props.duration;
+            var shieldDuration: Null<Float> = Data.item.byId.get("P_QuickHeal").props.duration;
             this.hero.setAffectS(28, cast(shieldDuration, Float));
-            this.cd.setS("quickHealShieldCd", (cast(shieldDuration, Float) + cast((cast Data.item.byId.get("P_QuickHeal") : Rows.ItemRow2).props.limit, Float)), false);
+            this.cd.setS("quickHealShieldCd", (cast(shieldDuration, Float) + cast(Data.item.byId.get("P_QuickHeal").props.limit, Float)), false);
         }
         this.hero.cd.unset("suddenDeath");
 #if deadcells_windows
@@ -208,11 +208,11 @@ class Heal extends tool.HeroMainSkill {
         }
         if (mob != null && !mob.isTrashMob() && mob.elite && this.get_healings() < this.get_maxHealings() && this.hero.inventory.hasItem("P_CorruptedHealing")) {
             var max: Int;
-            var inf: Rows.ItemRow2 = Data.item.byId.get("P_CorruptedHealing");
+            var inf = Data.item.byId.get("P_CorruptedHealing");
             var gameData: tool.GameData = this.hero._level.game.data;
             gameData.corruptedHealingKillCount++;
             var propsLimit: Float = cast(inf.props.limit, Float);
-            var value: Float = cast(inf.props.count, Int) * Math.pow(cast(inf.props.frict, Float), this.hero._level.game.hero.getRelevantPerkTier(inf.id) - 1);
+            var value: Float = cast(inf.props.count, Int) * Math.pow(cast(inf.props.frict, Float), this.hero._level.game.hero.getRelevantPerkTier(inf.id.toString()) - 1);
             var propsLimit2: Float = (value < propsLimit ? propsLimit : value);
             if (propsLimit2 > 0.0) {
                 var n: Int;
@@ -339,7 +339,7 @@ class Heal extends tool.HeroMainSkill {
 
     public function getHealingSpeedMul(): Float {
         if (this.hero.inventory.hasItem("P_QuickHeal")) {
-            return cast((cast Data.item.byId.get("P_QuickHeal") : Rows.ItemRow2).props.prct, Float);
+            return cast(Data.item.byId.get("P_QuickHeal").props.prct, Float);
         }
         return 1.0;
     }

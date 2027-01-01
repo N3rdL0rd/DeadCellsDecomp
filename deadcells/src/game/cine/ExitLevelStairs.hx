@@ -10,7 +10,7 @@ import libs.misc.Tweenie.Tween;
 class ExitLevelStairs extends GameCinematic {
     public function new(game: pr.Game, hero: en.Hero, exit: Entity, to: String) {
         super();
-        var nextMusic: String = (to != null ? (cast Data.level.byId.get(to) : Rows.LevelRow2).props.musicLoop : null);
+        var nextMusic: String = (to != null ? Data.level.byId.get(to).props.musicLoop : null);
         this.cm.create({
             this.heroWalkUntil(hero, (exit.cx + exit.xr) * 24.0 - 10.0, 1, (null : (Void -> Void)));
             HUD.ME.hide(null);

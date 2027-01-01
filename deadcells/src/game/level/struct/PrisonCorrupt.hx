@@ -7,7 +7,7 @@ import libs.Rand;
 import steam.Api;
 
 class PrisonCorrupt extends CursedLevel {
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
     }
 

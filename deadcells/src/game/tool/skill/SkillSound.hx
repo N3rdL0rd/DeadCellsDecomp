@@ -15,7 +15,7 @@ class SkillSound extends tool.skill.SkillEvent {
     public var loopWhileHeld: Bool;
     public var holdCond: (Void -> Bool);
 
-    public function new(path: String, skill: tool.skill.Skill, delay: Float, customId: String, trigger: { var desc: String; var icon: Rows.ItemRowIcon; var id: String; }, minMaxRatio: { var x: Float; var y: Float; }) {
+    public function new(path: String, skill: tool.skill.Skill, delay: Float, customId: String, trigger: Data.SkillTrigger, minMaxRatio: { var x: Float; var y: Float; }) {
         this.spatialized = true;
         this.volume = 1.0;
         super(skill, delay, customId, trigger, minMaxRatio);

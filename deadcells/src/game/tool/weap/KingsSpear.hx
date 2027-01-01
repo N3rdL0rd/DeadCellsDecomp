@@ -16,7 +16,7 @@ class KingsSpear extends tool.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
-        var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        var props: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
         if (props.bump != null) {
             var owner2: en.Hero = this.owner;
             var ownerDir: Int = this.owner.dir;
@@ -73,7 +73,7 @@ class KingsSpear extends tool.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
         var item: tool.InventItem = this.item;
-        var inf: Rows.ItemRow2 = item.getItemData();
+        var inf: Data.Item = item.getItemData();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, this.owner.cd.has("spearForceCrit"));
         tool.atk.AttackUtils.hit(atk, e);

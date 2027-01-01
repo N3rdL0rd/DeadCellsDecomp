@@ -14,7 +14,7 @@ class ThrowingAxeEntity extends Entity {
     @:generated public static var __eclids: Array<Int> = [37622, 38538];
 
     public var weapon: tool.Weapon;
-    public var infos: Rows.ItemRow2;
+    public var infos: Data.Item;
     public var attackData: tool.atk.AttackData;
     public var originCx: Int;
     public var originCy: Int;
@@ -29,7 +29,7 @@ class ThrowingAxeEntity extends Entity {
         this.weapon = w;
         this.onScreenPadding = 400;
         var weaponItem: tool.InventItem = this.weapon.item;
-        this.infos = (cast weaponItem.getItemData());
+        this.infos = (weaponItem.getItemData());
         this.radius = 0.5 * cast(this.infos.props.range, Float) * 24.0;
         this.hei = cast(this.infos.props.range, Float) * 24.0;
         super.setPosPixel(w.get_shootX(), w.get_shootY());

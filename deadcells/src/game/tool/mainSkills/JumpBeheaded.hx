@@ -7,7 +7,7 @@ import libs.heaps.GamePad;
 class JumpBeheaded extends tool.mainSkills.Jump {
     @:s public var jumpExtra: Int = 0;
 
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Data.Hero_skills) {
         super(hero, game, skillInfos);
     }
 
@@ -98,11 +98,11 @@ class JumpBeheaded extends tool.mainSkills.Jump {
         }
         this.hero.dy = -cast(this.skillInfos.props.power, Float);
         if (this.hero.affects[61].length > 0) {
-            var dy: Float = (this : JumpBeheaded).hero.dy - cast((cast Data.item.byId.get("Wings") : Rows.ItemRow2).props.bonus, Float);
+            var dy: Float = (this : JumpBeheaded).hero.dy - cast(Data.item.byId.get("Wings").props.bonus, Float);
             (this : JumpBeheaded).hero.dy = dy;
         }
         if (this.hero.affects[62].length > 0) {
-            var dy3: Float = (this : JumpBeheaded).hero.dy - cast((cast Data.item.byId.get("CollectorSpin") : Rows.ItemRow2).props.speed2, Float);
+            var dy3: Float = (this : JumpBeheaded).hero.dy - cast(Data.item.byId.get("CollectorSpin").props.speed2, Float);
             (this : JumpBeheaded).hero.dy = dy3;
         }
         for (e in this.hero._level.getEntities(en.inter.Elevator)) {

@@ -264,16 +264,16 @@ class BgDoor extends en.inter.Exit {
     public function getDoorName(): String {
         var tname: String = "exitDoor";
         if (this.destLevel != null) {
-            var dest: Rows.LevelRow2;
+            var dest: Data.Level;
             if (this.destLevel == null) {
                 dest = null;
             } else {
-                var levelData: Rows.LevelRow2;
+                var levelData: Data.Level;
                 levelData = Data.level.byId.get(this.destLevel);
-                var transitionTo: Rows.LevelRow2 = ((cast levelData : Data.Level).transitionTo != null ? (cast ((cast levelData : Data.Level).transitionTo)) : levelData);
+                var transitionTo: Data.Level = (levelData.transitionTo != null ? (cast (levelData.transitionTo)) : levelData);
                 dest = transitionTo;
             }
-            var tname2: String = tname + dest.id;
+            var tname2: String = tname + dest.id.toString();
             tname = tname2;
             var slib: SpriteLib = this.slib;
             var zero: Int = 0;
@@ -281,7 +281,7 @@ class BgDoor extends en.inter.Exit {
                 tname = "exitDoor";
             }
         } else {
-            if (this._level.map.infos.group == 1) {
+            if (this._level.map.infos.group == Data.Level_group.Transition) {
                 tname = "exitDoorCollector";
             }
         }

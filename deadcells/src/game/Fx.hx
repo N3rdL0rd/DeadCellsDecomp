@@ -8553,8 +8553,8 @@ class Fx extends Process {
         return p;
     }
 
-    public function playAnim(id: String, x: Float, y: Float, dir: Int, scaleX: Float = 1.0, scaleY: Float = 1.0, speed: Float = 1.0, allocMode: { var icon: Rows.ItemRowIcon; var id: String; }, alpha: Float = 1.0, loop: Bool = false, loopDur: Float = 0.0): HParticle {
-        var allocModeId: String = allocMode.id;
+    public function playAnim(id: String, x: Float, y: Float, dir: Int, scaleX: Float = 1.0, scaleY: Float = 1.0, speed: Float = 1.0, allocMode: Data.FxAllocMode, alpha: Float = 1.0, loop: Bool = false, loopDur: Float = 0.0): HParticle {
+        var allocModeId: String = allocMode.id.toString();
         var p: HParticle = switch (allocModeId) {
             case "Normal": this.allocBgNormal(this.getTile(id), x, y);
             case "Top": this.allocTopNormal(this.getTile(id), x, y);
@@ -8563,8 +8563,8 @@ class Fx extends Process {
         return this.playParticleAnim(p, Assets.fx, id, dir, scaleX, scaleY, speed, alpha, loop, loopDur);
     }
 
-    public function playMobAnim(id: String, x: Float, y: Float, dir: Int, scaleX: Float = 1.0, scaleY: Float = 1.0, speed: Float = 1.0, allocMode: { var icon: Rows.ItemRowIcon; var id: String; }, alpha: Float = 1.0, loop: Bool = false, loopDur: Float = 0.0, whiteColor: Null<Int>): HParticle {
-        var allocModeId: String = allocMode.id;
+    public function playMobAnim(id: String, x: Float, y: Float, dir: Int, scaleX: Float = 1.0, scaleY: Float = 1.0, speed: Float = 1.0, allocMode: Data.FxAllocMode, alpha: Float = 1.0, loop: Bool = false, loopDur: Float = 0.0, whiteColor: Null<Int>): HParticle {
+        var allocModeId: String = allocMode.id.toString();
         var p: HParticle = switch (allocModeId) {
             case "Normal": this.allocMobNormal(this.getEnemyTile(id), x, y);
             case "Top": this.allocMobTop(this.getEnemyTile(id), x, y);
@@ -8620,11 +8620,11 @@ class Fx extends Process {
         return p;
     }
 
-    public function playWeaponAnim(e: Entity, cinf: Rows.StrikeRow, attackSpeed: Float, customId: String, innerColorOverride: Null<Int>, outerColorOverride: Null<Int>): HSprite {
+    public function playWeaponAnim(e: Entity, cinf: Data.Weapon_strikeChain, attackSpeed: Float, customId: String, innerColorOverride: Null<Int>, outerColorOverride: Null<Int>): HSprite {
         return this.playWeaponAnimFromObject(e.spr, cinf, attackSpeed, null, null, customId, innerColorOverride, outerColorOverride);
     }
 
-    public function playWeaponAnimFromObject(obj: h2d.Object, cinf: Rows.StrikeRow, attackSpeed: Float, x: Null<Float>, y: Null<Float>, customId: String, innerColorOverride: Null<Int>, outerColorOverride: Null<Int>): HSprite {
+    public function playWeaponAnimFromObject(obj: h2d.Object, cinf: Data.Weapon_strikeChain, attackSpeed: Float, x: Null<Float>, y: Null<Float>, customId: String, innerColorOverride: Null<Int>, outerColorOverride: Null<Int>): HSprite {
         var fxId: String = (customId == null ? cinf.fxId : customId);
         var plays: Null<Int> = 1;
         var flag: Null<Bool> = true;
@@ -11090,8 +11090,8 @@ class Fx extends Process {
                 p.dy = sinVal * rand2;
                 var levelMap2: LevelMap;
                 levelMap2 = this.level.map;
-                var biome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<DynElem>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; };
-                biome = (cast levelMap2.biome);
+                var biome: Data.Biome;
+                biome = (levelMap2.biome);
                 var biomeFog: Int;
                 biomeFog = levelMap2.biome.fog;
                 p.colorize(biomeFog);
@@ -14020,11 +14020,11 @@ class Fx extends Process {
         var t: tool.FxTileCache.FxTile;
         var scaleX: Float;
         var c1: Int;
-        var tier13: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; };
+        var tier13: Data.Tier;
         var options: Options;
         var options2: Options;
         var c2: Int;
-        var tier22: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; };
+        var tier22: Data.Tier;
         var options3: Options;
         var options4: Options;
         var tierTile: tool.FxTileCache.FxTile;
@@ -14200,7 +14200,7 @@ class Fx extends Process {
                 var baseAng2: Float = this.ftime * 0.01;
                 n = 12;
                 d = 20;
-                if (i.getItemData().tier1 == null) {
+                if (i.getItemData().tier1Id == null) {
                     c1 = 11648214;
                 } else {
                     tier13 = (i.getItemData() : Data.Item).tier1;
@@ -14215,12 +14215,12 @@ class Fx extends Process {
                         } else {
                             options2 = Main.ME.options;
                         }
-                        c1 = options2.getTierColor(tier13.id);
+                        c1 = options2.getTierColor(tier13.id.toString());
                     } else {
                         c1 = tier13.color;
                     }
                 }
-                if (i.getItemData().tier2 == null) {
+                if (i.getItemData().tier2Id == null) {
                     c2 = 11648214;
                 } else {
                     tier22 = (i.getItemData() : Data.Item).tier2;
@@ -14235,13 +14235,13 @@ class Fx extends Process {
                         } else {
                             options4 = Main.ME.options;
                         }
-                        c2 = options4.getTierColor(tier22.id);
+                        c2 = options4.getTierColor(tier22.id.toString());
                     } else {
                         c2 = tier22.color;
                     }
                 }
-                var t1: tool.FxTileCache.FxTile = this.getFxTileFromTier(i.getItemData().tier1);
-                var t2: tool.FxTileCache.FxTile = this.getFxTileFromTier(i.getItemData().tier2);
+                var t1: tool.FxTileCache.FxTile = this.getFxTileFromTier(i.getItemData().tier1Id.toString());
+                var t2: tool.FxTileCache.FxTile = this.getFxTileFromTier(i.getItemData().tier2Id.toString());
                 if (t2 == null) {
                     tierTile = t1;
                 } else {
@@ -15120,11 +15120,11 @@ class Fx extends Process {
         var value19: Float;
         var dy: Float;
         var value20: Float;
-        if (item.getItemData().tier1 == null) {
+        if (item.getItemData().tier1Id == null) {
             c = 11648214;
         } else {
             item.getItemData();
-            var tier: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; } = (item._itemData : Data.Item).tier1;
+            var tier: Data.Tier = item._itemData.tier1;
             if (Main.ME == null) {
                 options = null;
             } else {
@@ -15136,7 +15136,7 @@ class Fx extends Process {
                 } else {
                     options2 = Main.ME.options;
                 }
-                c = options2.getTierColor(tier.id);
+                c = options2.getTierColor(tier.id.toString());
             } else {
                 c = tier.color;
             }
@@ -39062,7 +39062,7 @@ class Fx extends Process {
         }
     }
 
-    public function generateParticleFromConf(particleConf: { var alphaProps: { var alphaMax: Float; var alphaMin: Float; var fadeInDuration: Float; var fadeOutDuration: Float; }; var animProps: { @:optional var animSpeedMax: Null<Float>; @:optional var animSpeedMin: Null<Float>; var animated: Bool; @:optional var loop: Null<Bool>; }; var colorProps: { @:optional var colorAnimDurationMax: Null<Float>; @:optional var colorAnimDurationMin: Null<Float>; @:optional var colorEnd: Null<Int>; @:optional var colorStart: Null<Int>; }; var id: String; var lifeProps: { var lifeDurationMax: Float; var lifeDurationMin: Float; }; var physicsProps: { @:optional var awayFromMax: { var x: Float; var y: Float; }; @:optional var awayFromMin: { var x: Float; var y: Float; }; @:optional var awayFromXMirror: Null<Bool>; @:optional var awayFromYMirror: Null<Bool>; @:optional var destMax: { var x: Float; var y: Float; }; @:optional var destMin: { var x: Float; var y: Float; }; @:optional var destXMirror: Null<Bool>; @:optional var destYMirror: Null<Bool>; var frictMax: Float; var frictMin: Float; @:optional var frictMirror: Null<Bool>; @:optional var gravityMax: { var x: Float; var y: Float; }; @:optional var gravityMin: { var x: Float; var y: Float; }; @:optional var gravityXMirror: Null<Bool>; @:optional var gravityYMirror: Null<Bool>; @:optional var speedMax: { var x: Float; var y: Float; }; @:optional var speedMin: { var x: Float; var y: Float; }; @:optional var speedXMirror: Null<Bool>; @:optional var speedYMirror: Null<Bool>; }; var posProps: { @:optional var posMax: { var x: Float; var y: Float; }; @:optional var posMin: { var x: Float; var y: Float; }; @:optional var xMirror: Null<Bool>; @:optional var yMirror: Null<Bool>; }; var rotProps: { var rotMax: Float; var rotMin: Float; var rotSpeedMax: Float; var rotSpeedMin: Float; @:optional var rotSpeedMirror: Null<Bool>; }; var scaleProps: { @:optional var scaleAddSpeedMax: Null<Float>; @:optional var scaleAddSpeedMin: Null<Float>; @:optional var scaleMax: { var x: Float; var y: Float; }; @:optional var scaleMin: { var x: Float; var y: Float; }; @:optional var scaleMulSpeedMax: Null<Float>; @:optional var scaleMulSpeedMin: Null<Float>; @:optional var scaleXMirror: Null<Bool>; @:optional var scaleYMirror: Null<Bool>; var uniformScale: Bool; }; var sprName: String; }, pool: ParticlePool, batch: HSpriteBatch, offsetX: Float = 0.0, offsetY: Float = 0.0, dirMul: Float = 1.0, alphaMul: Float = 1.0): HParticle {
+    public function generateParticleFromConf(particleConf: Data.ParticleConf, pool: ParticlePool, batch: HSpriteBatch, offsetX: Float = 0.0, offsetY: Float = 0.0, dirMul: Float = 1.0, alphaMul: Float = 1.0): HParticle {
         var sprName: String = particleConf.sprName;
         var posMin: { var x: Float; var y: Float; } = particleConf.posProps.posMin;
         var posMax: { var x: Float; var y: Float; } = particleConf.posProps.posMax;

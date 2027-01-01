@@ -18,7 +18,7 @@ class RhythmicBlade extends tool.Weapon {
     public var shouldCrit: Bool;
     public var shouldCritNext: Bool;
     public var hasMashedButton: Bool;
-    public var prevSkillInf: Rows.StrikeRow;
+    public var prevSkillInf: Data.Weapon_strikeChain;
     public var beatFx: HSprite;
     public var currentFxScroller: LightedLayers;
     public var tw: Tweenie;
@@ -49,7 +49,7 @@ class RhythmicBlade extends tool.Weapon {
         this.tw.destroy();
     }
 
-    public override function dynOnFxFrame(cinf2: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(cinf2: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         var currentFxScroller: LightedLayers = this.currentFxScroller;
         if (currentFxScroller != this.owner._level.scroller) {
             this.currentFxScroller = this.owner._level.scroller;
@@ -135,7 +135,7 @@ class RhythmicBlade extends tool.Weapon {
             if (ctrlOk && !this.hasMashedButton) {
                 var chargeF2: Float;
                 chargeF2 = super.get_curSkill().chargeF;
-                var curSkillInf: Rows.StrikeRow = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
+                var curSkillInf: Data.Weapon_strikeChain = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
                 if (curSkillInf == null) {
                     shouldCrit = false;
                 } else {
@@ -173,7 +173,7 @@ class RhythmicBlade extends tool.Weapon {
         var shouldCritNext: Bool;
         if (!this.hasMashedButton) {
             var chargeF2: Float = super.get_curSkill().chargeF;
-            var curSkillInf: Rows.StrikeRow = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
+            var curSkillInf: Data.Weapon_strikeChain = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
             if (curSkillInf == null) {
                 shouldCritNext = false;
             } else {
@@ -390,7 +390,7 @@ class RhythmicBlade extends tool.Weapon {
             beatFx3.y = y;
         }
         var chargeF2: Float = super.get_curSkill().chargeF;
-        var curSkillInf: Rows.StrikeRow = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
+        var curSkillInf: Data.Weapon_strikeChain = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
         var flag: Bool;
         if (curSkillInf == null) {
             flag = false;
@@ -429,7 +429,7 @@ class RhythmicBlade extends tool.Weapon {
 
     public override function setWeaponGlow(): Void {
         var chargeF2: Float = super.get_curSkill().chargeF;
-        var curSkillInf: Rows.StrikeRow = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
+        var curSkillInf: Data.Weapon_strikeChain = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
         var flag: Bool;
         if (curSkillInf == null) {
             flag = false;

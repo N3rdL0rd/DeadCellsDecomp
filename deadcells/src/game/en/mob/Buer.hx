@@ -86,7 +86,7 @@ class Buer extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("superRush");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("superRush");
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.addFrontRect(cast(inf.props.distance, Float), 4.0, null, null, null);
             atk.canUse = () -> {
@@ -108,7 +108,7 @@ class Buer extends en.Mob {
         };
         }
         {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("rush");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("rush");
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.addFrontRect(cast(inf.props.distance, Float), 4.0, null, null, null);
             atk.canUse = () -> this.get_pf() != null && this.aTarget != null && this.aTarget.get_pf() == this.get_pf() && this.get_mvWalk().curJump == null;
@@ -186,7 +186,7 @@ class Buer extends en.Mob {
                 this.rushUpdate(true);
             }
         }
-        var sRushInf: Rows.MobSkillRow = super.getOldSkillInfos("superRush");
+        var sRushInf: Data.Mob_skill = super.getOldSkillInfos("superRush");
         var e: { function hasNext(): Bool; function next(): Entity; } = this.fireBuildUp.keys();
         while (e.hasNext()) {
             var e: Entity = e.next();
@@ -267,7 +267,7 @@ class Buer extends en.Mob {
                 flag = false;
             }
             if (flag) {
-                var inf: Rows.MobSkillRow;
+                var inf: Data.Mob_skill;
                 inf = super.getOldSkillInfos("superRush");
                 this._level.fx.buerFireTrail((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast(inf.props.duration2, Float), true);
             }
@@ -329,7 +329,7 @@ class Buer extends en.Mob {
             }
             return;
         }
-        var inf: Rows.MobSkillRow = (sRush ? super.getOldSkillInfos("superRush") : super.getOldSkillInfos("rush"));
+        var inf: Data.Mob_skill = (sRush ? super.getOldSkillInfos("superRush") : super.getOldSkillInfos("rush"));
         var flag2: Bool;
         if (this._level != null) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
@@ -528,7 +528,7 @@ class Buer extends en.Mob {
     public function stopRush(turnBack: Bool, bumpDir: Null<Int> = 0): Void {
         var cd2: tool.Cooldown = this.cd;
         cd2.unset("rushing");
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("rush");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("rush");
         if (bumpDir != 0) {
             this._level.viewport.shakeS(0.8, 0.4, 0.5);
             super.bump(cast(bumpDir, Int) * 0.3, -0.25, null);
@@ -549,7 +549,7 @@ class Buer extends en.Mob {
     public function stopSRush(turnBack: Bool, bumpDir: Null<Int> = 0): Void {
         var cd2: tool.Cooldown = this.cd;
         cd2.unset("sRushing");
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("superRush");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("superRush");
         if (bumpDir != 0) {
             this._level.viewport.shakeS(0.9, 0.6, 0.5);
             super.bump(cast(bumpDir, Int) * 0.9, -1.0, null);
@@ -570,7 +570,7 @@ class Buer extends en.Mob {
     }
 
     public function findJumpDestination(): { var x: Int; var y: Int; } {
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("teleportJump");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("teleportJump");
         var startCx: Int = Std.int(this.cx + this.dir * cast(inf.props.x, Float));
         var endCx: Int = Std.int(this.cx + this.dir * cast(inf.props.distance, Float));
         var startCy: Int = Std.int(this.cy - (cast(inf.props.max, Int) : Int));

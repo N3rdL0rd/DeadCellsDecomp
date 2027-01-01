@@ -108,7 +108,7 @@ class BehemothHammer extends tool.Weapon {
     }
 
     public override function interrupt(): Void {
-        var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge;
+        var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge.toInt();
         if (dynamicCharge == 3) {
             this.dynamicChargeExecute();
         }
@@ -189,7 +189,7 @@ class BehemothHammer extends tool.Weapon {
             this.owner._level.fx.groundStones((owner4.cx + owner4.xr) * 24.0 + this.owner.dir * 24 * 3.5, (owner5.cy + owner5.yr) * 24.0, null, null);
         }
         var item: tool.InventItem = this.item;
-        var inf: Rows.ItemRow2 = item.getItemData();
+        var inf: Data.Item = item.getItemData();
         var anyHit: Bool = false;
         var owner6: en.Hero = this.owner;
         var e: tool.Team.TeamIterator;
@@ -315,7 +315,7 @@ class BehemothHammer extends tool.Weapon {
                     break;
                 }
                 var value12: Float = d;
-                var curSkillInf: Rows.StrikeRow;
+                var curSkillInf: Data.Weapon_strikeChain;
                 curSkillInf = super.get_curSkillInf();
                 if (cast(curSkillInf.props.range, Float) < value12) {
                     var rpDelayer = this.owner.delayer;
@@ -332,6 +332,6 @@ class BehemothHammer extends tool.Weapon {
         return anyHit;
     }
 
-    public override function dynOnAttackAnim(cinf2: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(cinf2: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
     }
 }

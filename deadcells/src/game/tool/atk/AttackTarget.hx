@@ -196,21 +196,21 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         var dmgBonusMul: Float = 0.0;
         if (atk.hasAffix("IceDamage")) {
             if (this.parent.affects[23].length > 0) {
-                dmgBonusMul += cast((cast Data.affix.byId.get("IceDamage") : Rows.AffixRow).props.prct, Float);
+                dmgBonusMul += cast(Data.affix.byId.get("IceDamage").props.prct, Float);
             }
         }
         if (atk.hasAffix("SlowDamage")) {
             if (this.parent.affects[133].length <= 0) {
                 if (this.parent.affects[24].length > 0) {
-                    dmgBonusMul += cast((cast Data.affix.byId.get("SlowDamage") : Rows.AffixRow).props.prct, Float);
+                    dmgBonusMul += cast(Data.affix.byId.get("SlowDamage").props.prct, Float);
                 }
             } else {
-                dmgBonusMul += cast((cast Data.affix.byId.get("SlowDamage") : Rows.AffixRow).props.prct, Float);
+                dmgBonusMul += cast(Data.affix.byId.get("SlowDamage").props.prct, Float);
             }
         }
         if (atk.hasAffix("FireDamage")) {
             if (this.parent.affects[88].length > 0) {
-                dmgBonusMul += cast((cast Data.affix.byId.get("FireDamage") : Rows.AffixRow).props.prct, Float);
+                dmgBonusMul += cast(Data.affix.byId.get("FireDamage").props.prct, Float);
             }
         }
         if (atk.dmgType == DamageType.Fire) {
@@ -220,38 +220,38 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         }
         if (atk.hasAffix("PoisonDamageWeap")) {
             if (this.parent.affects[90].length > 0) {
-                dmgBonusMul += cast((cast Data.affix.byId.get("PoisonDamageWeap") : Rows.AffixRow).props.prct, Float);
+                dmgBonusMul += cast(Data.affix.byId.get("PoisonDamageWeap").props.prct, Float);
             }
         }
         if (atk.hasAffix("PoisonDamageAct")) {
             if (this.parent.affects[90].length > 0) {
-                dmgBonusMul += cast((cast Data.affix.byId.get("PoisonDamageAct") : Rows.AffixRow).props.prct, Float);
+                dmgBonusMul += cast(Data.affix.byId.get("PoisonDamageAct").props.prct, Float);
             }
         }
         if (atk.hasAffix("BleedDamage")) {
             if (this.parent.affects[89].length > 0) {
-                dmgBonusMul += cast((cast Data.affix.byId.get("BleedDamage") : Rows.AffixRow).props.prct, Float);
+                dmgBonusMul += cast(Data.affix.byId.get("BleedDamage").props.prct, Float);
             }
         }
         if (atk.hasAffix("ShockDamage")) {
             if (this.parent.affects[91].length > 0) {
-                dmgBonusMul += cast((cast Data.affix.byId.get("ShockDamage") : Rows.AffixRow).props.prct, Float);
+                dmgBonusMul += cast(Data.affix.byId.get("ShockDamage").props.prct, Float);
             }
         }
         if (atk.hasAffix("StunDamage")) {
             if (this.parent.affects[8].length > 0) {
-                dmgBonusMul += cast((cast Data.affix.byId.get("StunDamage") : Rows.AffixRow).props.prct, Float);
+                dmgBonusMul += cast(Data.affix.byId.get("StunDamage").props.prct, Float);
             }
         }
         if (atk.hasAffix("RootDamage")) {
             if (this.parent.affects[15].length > 0) {
-                dmgBonusMul += cast((cast Data.affix.byId.get("RootDamage") : Rows.AffixRow).props.prct, Float);
+                dmgBonusMul += cast(Data.affix.byId.get("RootDamage").props.prct, Float);
             }
         }
         if (atk.hasAffix("BlueFireDamage")) {
             if (this.parent.affects[88].length > 0) {
                 if (this.parent.affects[94].length > 0) {
-                    dmgBonusMul += cast((cast Data.affix.byId.get("BlueFireDamage") : Rows.AffixRow).props.prct, Float);
+                    dmgBonusMul += cast(Data.affix.byId.get("BlueFireDamage").props.prct, Float);
                 }
             }
         }
@@ -260,7 +260,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             n = atk.countAffix("QuadDamage");
             if (n > 0) {
                 var propsPrct: Null<Float>;
-                propsPrct = (cast Data.affix.byId.get("QuadDamage") : Rows.AffixRow).props.prct;
+                propsPrct = Data.affix.byId.get("QuadDamage").props.prct;
                 var propsPrct11: Float;
                 var rangeRng: libs.Rand = null;
                 var rangeDeterministic: Bool = false;
@@ -334,7 +334,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         }
         if (atk.hasAffix("MoreDamage")) {
             var countAffix2: Int = atk.countAffix("MoreDamage");
-            var propsPrct2: Null<Float> = (cast Data.affix.byId.get("MoreDamage") : Rows.AffixRow).props.prct;
+            var propsPrct2: Null<Float> = Data.affix.byId.get("MoreDamage").props.prct;
             var propsPrct17: Float;
             var rangeRng2: libs.Rand = null;
             var rangeDeterministic2: Bool = false;
@@ -409,7 +409,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             n = atk.countAffix("DoubleDamage");
             if (n > 0) {
                 var propsPrct3: Null<Float>;
-                propsPrct3 = (cast Data.affix.byId.get("DoubleDamage") : Rows.AffixRow).props.prct;
+                propsPrct3 = Data.affix.byId.get("DoubleDamage").props.prct;
                 var propsPrct23: Float;
                 var rangeRng3: libs.Rand = null;
                 var rangeDeterministic3: Bool = false;
@@ -485,7 +485,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             n = atk.countAffix("DoubleDamageFree");
             if (n > 0) {
                 var propsPrct4: Null<Float>;
-                propsPrct4 = (cast Data.affix.byId.get("DoubleDamageFree") : Rows.AffixRow).props.prct;
+                propsPrct4 = Data.affix.byId.get("DoubleDamageFree").props.prct;
                 var propsPrct29: Float;
                 var rangeRng4: libs.Rand = null;
                 var rangeDeterministic4: Bool = false;
@@ -561,7 +561,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             n = atk.countAffix("QuadDamageFree");
             if (n > 0) {
                 var propsPrct5: Null<Float>;
-                propsPrct5 = (cast Data.affix.byId.get("QuadDamageFree") : Rows.AffixRow).props.prct;
+                propsPrct5 = Data.affix.byId.get("QuadDamageFree").props.prct;
                 var propsPrct35: Float;
                 var rangeRng5: libs.Rand = null;
                 var rangeDeterministic5: Bool = false;
@@ -634,7 +634,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             }
         }
         if (atk.hasAffix("HeavyDamage")) {
-            var propsPrct6: Null<Float> = (cast Data.affix.byId.get("HeavyDamage") : Rows.AffixRow).props.prct;
+            var propsPrct6: Null<Float> = Data.affix.byId.get("HeavyDamage").props.prct;
             var propsPrct41: Float;
             var rangeRng6: libs.Rand = null;
             var rangeDeterministic6: Bool = false;
@@ -706,7 +706,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             dmgBonusMul += propsPrct41;
         }
         if (atk.hasAffix("HeavyDamageRare")) {
-            var propsPrct7: Null<Float> = (cast Data.affix.byId.get("HeavyDamageRare") : Rows.AffixRow).props.prct;
+            var propsPrct7: Null<Float> = Data.affix.byId.get("HeavyDamageRare").props.prct;
             var propsPrct47: Float;
             var rangeRng7: libs.Rand = null;
             var rangeDeterministic7: Bool = false;
@@ -779,17 +779,17 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         }
         if (atk.hitResult == HitResult.Critical && atk.hasAffix("SuperCrit")) {
             var countAffix3: Int = atk.countAffix("SuperCrit");
-            var propsPrct8: Float = cast((cast Data.affix.byId.get("SuperCrit") : Rows.AffixRow).props.prct, Float);
+            var propsPrct8: Float = cast(Data.affix.byId.get("SuperCrit").props.prct, Float);
             dmgBonusMul += countAffix3 * propsPrct8;
         }
         if (atk.hitResult == HitResult.Critical && atk.hasAffix("HeavyCrit")) {
             var countAffix4: Int = atk.countAffix("HeavyCrit");
-            var propsPrct9: Float = cast((cast Data.affix.byId.get("HeavyCrit") : Rows.AffixRow).props.prct, Float);
+            var propsPrct9: Float = cast(Data.affix.byId.get("HeavyCrit").props.prct, Float);
             dmgBonusMul += countAffix4 * propsPrct9;
         }
         if (atk.hitResult == HitResult.Critical && atk.hasAffix("MegaCrit")) {
             var countAffix5: Int = atk.countAffix("MegaCrit");
-            var propsPrct10: Float = cast((cast Data.affix.byId.get("MegaCrit") : Rows.AffixRow).props.prct, Float);
+            var propsPrct10: Float = cast(Data.affix.byId.get("MegaCrit").props.prct, Float);
             dmgBonusMul += countAffix5 * propsPrct10;
         }
         return dmgBonusMul;
@@ -851,7 +851,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             if (!atk.hasTag(27) && atk.hasAffix("PoisonOnHit")) {
                 var parentCd: tool.Cooldown = this.parent.cd;
                 var parentCd2: tool.Cooldown = this.parent.cd;
-                var value: Float = cast((cast Data.affix.byId.get("PoisonOnHit") : Rows.AffixRow).props.coolDown, Float) * parentCd2.baseFps;
+                var value: Float = cast(Data.affix.byId.get("PoisonOnHit").props.coolDown, Float) * parentCd2.baseFps;
                 var flag2: Bool;
                 if (parentCd.has("poisonAffixAdd")) {
                     flag2 = true;
@@ -866,13 +866,13 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             if (flag) {
                 var parent2: Entity = this.parent;
                 var propsDuration: Float;
-                parent2.setAffectS(90, cast((cast Data.affix.byId.get("PoisonOnHit") : Rows.AffixRow).props.duration, Float), Const.scaleHeroValueToTier((cast Data.affix.byId.get("PoisonOnHit") : Rows.AffixRow).props.dps, atk.sourceTier) * atk.dmgMultiplier, null);
+                parent2.setAffectS(90, cast(Data.affix.byId.get("PoisonOnHit").props.duration, Float), Const.scaleHeroValueToTier(Data.affix.byId.get("PoisonOnHit").props.dps, atk.sourceTier) * atk.dmgMultiplier, null);
             }
             var flag3: Bool;
             if (atk.hasAffix("BleedOnHit")) {
                 var parentCd3: tool.Cooldown = this.parent.cd;
                 var parentCd4: tool.Cooldown = this.parent.cd;
-                var value2: Float = cast((cast Data.affix.byId.get("BleedOnHit") : Rows.AffixRow).props.coolDown, Float) * parentCd4.baseFps;
+                var value2: Float = cast(Data.affix.byId.get("BleedOnHit").props.coolDown, Float) * parentCd4.baseFps;
                 var flag4: Bool;
                 if (parentCd3.has("bleedAffixAdd")) {
                     flag4 = true;
@@ -887,13 +887,13 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             if (flag3) {
                 var parent3: Entity = this.parent;
                 var propsDuration2: Float;
-                parent3.setAffectS(89, cast((cast Data.affix.byId.get("BleedOnHit") : Rows.AffixRow).props.duration, Float), Const.scaleHeroValueToTier((cast Data.affix.byId.get("BleedOnHit") : Rows.AffixRow).props.dps, atk.sourceTier) * atk.dmgMultiplier, null);
+                parent3.setAffectS(89, cast(Data.affix.byId.get("BleedOnHit").props.duration, Float), Const.scaleHeroValueToTier(Data.affix.byId.get("BleedOnHit").props.dps, atk.sourceTier) * atk.dmgMultiplier, null);
             }
             var flag5: Bool;
             if (atk.hasAffix("FireOnHit")) {
                 var parentCd5: tool.Cooldown = this.parent.cd;
                 var parentCd6: tool.Cooldown = this.parent.cd;
-                var value3: Float = cast((cast Data.affix.byId.get("FireOnHit") : Rows.AffixRow).props.coolDown, Float) * parentCd6.baseFps;
+                var value3: Float = cast(Data.affix.byId.get("FireOnHit").props.coolDown, Float) * parentCd6.baseFps;
                 var flag6: Bool;
                 if (parentCd5.has("fireAffixAdd")) {
                     flag6 = true;
@@ -908,13 +908,13 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             if (flag5) {
                 var parent4: Entity = this.parent;
                 var propsDuration3: Float;
-                parent4.setAffectS(88, cast((cast Data.affix.byId.get("FireOnHit") : Rows.AffixRow).props.duration, Float), Const.scaleHeroValueToTier((cast Data.affix.byId.get("FireOnHit") : Rows.AffixRow).props.dps, atk.sourceTier) * atk.dmgMultiplier, null);
+                parent4.setAffectS(88, cast(Data.affix.byId.get("FireOnHit").props.duration, Float), Const.scaleHeroValueToTier(Data.affix.byId.get("FireOnHit").props.dps, atk.sourceTier) * atk.dmgMultiplier, null);
             }
             var flag7: Bool;
             if (atk.hasAffix("SuperBleedOnCrit") && atk.hitResult == HitResult.Critical) {
                 var parentCd7: tool.Cooldown = this.parent.cd;
                 var parentCd8: tool.Cooldown = this.parent.cd;
-                var frames: Float = cast((cast Data.affix.byId.get("SuperBleedOnCrit") : Rows.AffixRow).props.coolDown, Float) * parentCd8.baseFps;
+                var frames: Float = cast(Data.affix.byId.get("SuperBleedOnCrit").props.coolDown, Float) * parentCd8.baseFps;
                 var flag8: Bool;
                 if (parentCd7.has("bleedAffixAdd")) {
                     flag8 = true;
@@ -929,10 +929,10 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             if (flag7) {
                 var parent5: Entity = this.parent;
                 var propsDuration4: Float;
-                parent5.setAffectS(130, cast((cast Data.affix.byId.get("SuperBleedOnCrit") : Rows.AffixRow).props.duration, Float), Const.scaleHeroValueToTier((cast Data.affix.byId.get("SuperBleedOnCrit") : Rows.AffixRow).props.dps, atk.sourceTier) * atk.dmgMultiplier, null);
+                parent5.setAffectS(130, cast(Data.affix.byId.get("SuperBleedOnCrit").props.duration, Float), Const.scaleHeroValueToTier(Data.affix.byId.get("SuperBleedOnCrit").props.dps, atk.sourceTier) * atk.dmgMultiplier, null);
             }
             if (atk.hasAffix("Oil")) {
-                this.parent.setAffectS(94, cast((cast Data.affix.byId.get("Oil") : Rows.AffixRow).props.duration, Float), cast 0, null);
+                this.parent.setAffectS(94, cast(Data.affix.byId.get("Oil").props.duration, Float), cast 0, null);
             }
             if (atk.hasAffix("RandomEffect")) {
                 var random: Int = Std.random(9);
@@ -944,32 +944,32 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 var propsDuration7: Null<Float>;
                 switch (random) {
                     case 0:
-                        this.parent.setAffectS(8, cast((cast Data.affix.byId.get("HeavyStun") : Rows.AffixRow).props.duration, Float) * this.parent.getDiminishingFactor(6, 5, 12, null));
+                        this.parent.setAffectS(8, cast(Data.affix.byId.get("HeavyStun").props.duration, Float) * this.parent.getDiminishingFactor(6, 5, 12, null));
                     case 1:
-                        this.parent.setAffectS(15, cast((cast Data.affix.byId.get("DeathRoot") : Rows.AffixRow).props.duration, Float));
+                        this.parent.setAffectS(15, cast(Data.affix.byId.get("DeathRoot").props.duration, Float));
                     case 2:
-                        this.parent.setAffectS(23, cast((cast Data.affix.byId.get("DeathFreeze") : Rows.AffixRow).props.duration, Float));
+                        this.parent.setAffectS(23, cast(Data.affix.byId.get("DeathFreeze").props.duration, Float));
                     case 3:
-                        this.parent.setAffectS(133, cast((cast Data.affix.byId.get("HeavyDeathThaw") : Rows.AffixRow).props.duration, Float), cast 1, null);
+                        this.parent.setAffectS(133, cast(Data.affix.byId.get("HeavyDeathThaw").props.duration, Float), cast 1, null);
                     case 4:
                         var parent6: Entity = this.parent;
-                        parent6.setAffectS(88, Const.scaleHeroValueToTier((cast Data.affix.byId.get("FireOnHit") : Rows.AffixRow).props.dps, atk.sourceTier) * atk.dmgMultiplier, (cast Data.affix.byId.get("FireOnHit") : Rows.AffixRow).props.duration, null);
+                        parent6.setAffectS(88, Const.scaleHeroValueToTier(Data.affix.byId.get("FireOnHit").props.dps, atk.sourceTier) * atk.dmgMultiplier, Data.affix.byId.get("FireOnHit").props.duration, null);
                     case 5:
-                        this.parent.setAffectS(94, cast((cast Data.affix.byId.get("Oil") : Rows.AffixRow).props.duration, Float), cast 0, null);
+                        this.parent.setAffectS(94, cast(Data.affix.byId.get("Oil").props.duration, Float), cast 0, null);
                     case 6:
                         var parent7: Entity = this.parent;
-                        parent7.setAffectS(90, Const.scaleHeroValueToTier((cast Data.affix.byId.get("PoisonOnHit") : Rows.AffixRow).props.dps, atk.sourceTier) * atk.dmgMultiplier, (cast Data.affix.byId.get("PoisonOnHit") : Rows.AffixRow).props.duration, null);
+                        parent7.setAffectS(90, Const.scaleHeroValueToTier(Data.affix.byId.get("PoisonOnHit").props.dps, atk.sourceTier) * atk.dmgMultiplier, Data.affix.byId.get("PoisonOnHit").props.duration, null);
                     case 7:
                         var parent8: Entity = this.parent;
-                        parent8.setAffectS(89, Const.scaleHeroValueToTier((cast Data.affix.byId.get("BleedOnHit") : Rows.AffixRow).props.dps, atk.sourceTier) * atk.dmgMultiplier, (cast Data.affix.byId.get("BleedOnHit") : Rows.AffixRow).props.duration, null);
+                        parent8.setAffectS(89, Const.scaleHeroValueToTier(Data.affix.byId.get("BleedOnHit").props.dps, atk.sourceTier) * atk.dmgMultiplier, Data.affix.byId.get("BleedOnHit").props.duration, null);
                     case 8:
-                        this.parent.setAffectS(91, Const.scaleHeroValueToTier((cast Data.affix.byId.get("RandomEffect") : Rows.AffixRow).props.power, atk.sourceTier) * atk.dmgMultiplier, cast 3, null);
+                        this.parent.setAffectS(91, Const.scaleHeroValueToTier(Data.affix.byId.get("RandomEffect").props.power, atk.sourceTier) * atk.dmgMultiplier, cast 3, null);
                     default:
                         tool.log.LogUtils.logError("Random effect length too large, pls change irnd range", cast { fileName: "src/tool/atk/AttackTarget.hx", lineNumber: 319, className: "tool.atk.AttackTargetImpl", methodName: "postHitResultUpdate" });
                 }
             }
             if (this.parent._level != null && atk.hasAffix("PoisonCloudOnHit")) {
-                var inf: Rows.AffixRow;
+                var inf: Data.Affix;
                 inf = Data.affix.byId.get("PoisonCloudOnHit");
                 Bresenham.iterateDisc(this.parent.cx, this.parent.cy, Std.int(cast(inf.props.radius, Float)), function(x: Int, y: Int): Void {
                     if (this.parent.sightCheckCase(x, y, false, null)) {

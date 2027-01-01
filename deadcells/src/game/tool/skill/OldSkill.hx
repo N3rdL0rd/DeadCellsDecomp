@@ -57,7 +57,7 @@ class OldSkill extends Process {
         }
     }
 
-    public function useSoundsFromMob(inf: Rows.MobSkillRow): Void {
+    public function useSoundsFromMob(inf: Data.Mob_skill): Void {
         if (inf.sfxCharge != null) {
             var load2: hxd.res.Any = hxd.Res.load(inf.sfxCharge);
             this.sfxCharge = load2.toSound();
@@ -72,7 +72,7 @@ class OldSkill extends Process {
         }
     }
 
-    public function useSoundsFromWeapon(inf: Rows.StrikeRow): Void {
+    public function useSoundsFromWeapon(inf: Data.Weapon_strikeChain): Void {
         if (inf.sfxCharge != null) {
             var load2: hxd.res.Any = hxd.Res.load(inf.sfxCharge);
             this.sfxCharge = load2.toSound();
@@ -118,7 +118,7 @@ class OldSkill extends Process {
         this.cooldownSpeedMul = mul;
     }
 
-    public function useWeaponSkillInfos(inf: Rows.StrikeRow): Void {
+    public function useWeaponSkillInfos(inf: Data.Weapon_strikeChain): Void {
         if (inf == null) {
             return;
         }
@@ -126,11 +126,11 @@ class OldSkill extends Process {
         this.hitFrame = inf.hitFrame * 2;
         var hitFrame: Null<Int> = (inf.fxProps != null && inf.fxProps.fxStartFrame != null ? (cast(inf.fxProps.fxStartFrame, Int) : Int) * 2 : this.hitFrame);
         this.fxStartFrame = hitFrame;
-        this.hasDynamicCharge = inf.dynamicCharge != 0;
+        this.hasDynamicCharge = inf.dynamicCharge != Data.Weapon_strikeChain_dynamicCharge.None;
         this.useSoundsFromWeapon(inf);
     }
 
-    public function useMobSkillInfos(inf: Rows.MobSkillRow, speedMul: Float): Void {
+    public function useMobSkillInfos(inf: Data.Mob_skill, speedMul: Float): Void {
         if (inf == null) {
             return;
         }
@@ -175,7 +175,7 @@ class OldSkill extends Process {
             }
             ii._itemData = dataItem.byId.get(kindId);
         }
-        var inf: Rows.ItemRow2 = ii._itemData;
+        var inf: Data.Item = ii._itemData;
         if ((cast this.owner : en.Hero) != null && Std.is((cast this.owner : en.Hero), en.hero.Richter)) {
             this.setTimers(0.0, 0.0, null);
         } else {
@@ -213,7 +213,7 @@ class OldSkill extends Process {
                     case BossRushStatueUnlock(id):
                         kindId = id;
                 }
-                flag = (cast dataItem2.byId.get(kindId) : Rows.ItemRow2).group == 0;
+                flag = (cast dataItem2.byId.get(kindId) : Data.Item).group == Data.Item_group.DeployedTrap;
             } else {
                 flag = false;
             }

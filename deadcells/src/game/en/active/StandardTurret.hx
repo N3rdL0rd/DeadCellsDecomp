@@ -24,12 +24,12 @@ class StandardTurret extends en.active.Turret {
         super(h, cx, cy, i);
         this.hei = 28.799999999999997;
         this.radius = 15.600000000000001;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         @:bypassAccessor this.ammo = cast(itemData.props.count, Int);
     }
@@ -37,7 +37,7 @@ class StandardTurret extends en.active.Turret {
     @:generated public static var __eclids: Array<Int> = [6999, 41031, 30318, 38538];
 
     public override function initGfx(): Void {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         super.initGfx();
         this.saws = ([] : Array<HSprite>);
         for (i in 0...({
@@ -170,16 +170,16 @@ class StandardTurret extends en.active.Turret {
     }
 
     public override function shoot(e: Entity): Void {
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
-        var itemData3: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
+        var itemData3: Data.Item;
         var propsDps2: Float;
         var value: Float;
         var propsDps4: Float;
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         var dir: Int;
-        var itemData5: Rows.ItemRow2;
-        var itemData6: Rows.ItemRow2;
+        var itemData5: Data.Item;
+        var itemData6: Data.Item;
         var frames: Float;
         super.shoot(e);
         var sdir: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
@@ -194,33 +194,33 @@ class StandardTurret extends en.active.Turret {
         bow3.scaleY += 0.5;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("shake", 0.2 * this.cd.baseFps, false);
-        var itemData7: Rows.ItemRow2;
+        var itemData7: Data.Item;
         if (this.item == null) {
             itemData7 = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData7 = (cast item3.getItemData());
+            itemData7 = (item3.getItemData());
         }
         var propsEffectCD: Null<Float> = itemData7.props.effectCD;
         if (this.item == null) {
             itemData = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData = (cast item4.getItemData());
+            itemData = (item4.getItemData());
         }
         var value4: Float = cast(propsEffectCD, Float) * ((cast(itemData.props.count, Int) : Int) - 1);
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData2 = (cast item5.getItemData());
+            itemData2 = (item5.getItemData());
         }
         var totalDuration: Float = value4 + cast(itemData2.props.effectCharge, Float);
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item6: tool.InventItem = this.item;
-            itemData3 = (cast item6.getItemData());
+            itemData3 = (item6.getItemData());
         }
         var propsDps: Dynamic = itemData3.props.dps;
         var rand: libs.Rand = null;
@@ -312,7 +312,7 @@ class StandardTurret extends en.active.Turret {
                 itemData5 = null;
             } else {
                 var item8: tool.InventItem = this.item;
-                itemData5 = (cast item8.getItemData());
+                itemData5 = (item8.getItemData());
             }
             @:bypassAccessor this.ammo = cast(itemData5.props.count, Int);
             var cd4: tool.Cooldown = this.cd;
@@ -321,7 +321,7 @@ class StandardTurret extends en.active.Turret {
                 itemData6 = null;
             } else {
                 var item9: tool.InventItem = this.item;
-                itemData6 = (cast item9.getItemData());
+                itemData6 = (item9.getItemData());
             }
             cd4.setF("shoot", cast(itemData6.props.effectCharge, Float) * cd5.baseFps, false);
             var cd6: tool.Cooldown = this.cd;
@@ -385,7 +385,7 @@ class StandardTurret extends en.active.Turret {
     }
 
     public override function fixedUpdate(): Void {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var item: tool.InventItem;
         var flag: Bool;
         super.fixedUpdate();
@@ -395,7 +395,7 @@ class StandardTurret extends en.active.Turret {
                 itemData = null;
             } else {
                 item = this.item;
-                itemData = (cast item.getItemData());
+                itemData = (item.getItemData());
             }
             flag = ammo < cast(itemData.props.count, Int);
         } else {

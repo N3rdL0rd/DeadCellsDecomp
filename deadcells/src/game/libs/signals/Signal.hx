@@ -1,6 +1,8 @@
 // This file has been completely decompiled.
 package libs.signals;
 
+typedef SignalListener = { var callCount: Int; var callback: Dynamic; var dispatchCheckMethod: ((Dynamic, SignalListener) -> Void); var dispatchMethod: ((Dynamic, SignalListener) -> Void); var params: Int; var priority: Int; var remove: Bool; var repeat: Int; };
+
 class Signal extends libs.signals.Signal.BaseSignal {
     public function new(fireOnAdd: Null<Bool> = false) {
         super(fireOnAdd);
@@ -16,7 +18,7 @@ class Signal extends libs.signals.Signal.BaseSignal {
         }
         var i: Int = 0;
         while (i < this.callbacks.length) {
-            var callback: CrashlinkStructs.Rec149 = this.callbacks[i];
+            var callback: SignalListener = this.callbacks[i];
             if (callback.repeat < 0 || callback.callCount <= callback.repeat) {
                 this.toTrigger.push(callback);
             } else {
@@ -37,22 +39,22 @@ class Signal extends libs.signals.Signal.BaseSignal {
                 this.toTrigger[i].dispatchMethod(this.toTrigger[i].callback, this.toTrigger[i]);
             }
         }
-        this.toTrigger = ([] : Array<CrashlinkStructs.Rec149>);
+        this.toTrigger = ([] : Array<SignalListener>);
     }
 
-    public override function dispatchCallback(callback: (Void -> Void), callbackData: CrashlinkStructs.Rec149): Void {
+    public override function dispatchCallback(callback: (Void -> Void), callbackData: SignalListener): Void {
         callback();
     }
 
-    public override function dispatchCallback1(callback: ((Dynamic) -> Void), callbackData: CrashlinkStructs.Rec149): Void {
+    public override function dispatchCallback1(callback: ((Dynamic) -> Void), callbackData: SignalListener): Void {
         throw "Use Signal 1";
     }
 
-    public override function dispatchCallback2(callback: ((Dynamic, Dynamic) -> Void), callbackData: CrashlinkStructs.Rec149): Void {
+    public override function dispatchCallback2(callback: ((Dynamic, Dynamic) -> Void), callbackData: SignalListener): Void {
         throw "Use Signal 2";
     }
 
-    public override function dispatchCallback3(callback: ((Dynamic, Dynamic, Dynamic) -> Void), callbackData: CrashlinkStructs.Rec149): Void {
+    public override function dispatchCallback3(callback: ((Dynamic, Dynamic, Dynamic) -> Void), callbackData: SignalListener): Void {
         throw "Use Signal 3";
     }
 }
@@ -62,17 +64,17 @@ class BaseSignal {
     public var hasListeners: Bool;
     public var _fireOnAdd: Bool;
     public var mute: Bool;
-    public var currentCallback: CrashlinkStructs.Rec149;
-    public var callbacks: Array<CrashlinkStructs.Rec149>;
-    public var toTrigger: Array<CrashlinkStructs.Rec149>;
+    public var currentCallback: SignalListener;
+    public var callbacks: Array<SignalListener>;
+    public var toTrigger: Array<SignalListener>;
     public var requiresSort: Bool;
     public var defaultCallbackProps: Int;
 
     public function new(fireOnAdd: Null<Bool> = false) {
         this.defaultCallbackProps = 0;
         this.requiresSort = false;
-        this.toTrigger = ([] : Array<CrashlinkStructs.Rec149>);
-        this.callbacks = ([] : Array<CrashlinkStructs.Rec149>);
+        this.toTrigger = ([] : Array<SignalListener>);
+        this.callbacks = ([] : Array<SignalListener>);
         this.mute = false;
         this._fireOnAdd = false;
         this._fireOnAdd = cast(fireOnAdd, Bool);
@@ -88,7 +90,7 @@ class BaseSignal {
     public function dispatchCallbacks(): Void {
         var i: Int = 0;
         while (i < this.callbacks.length) {
-            var callbackData: CrashlinkStructs.Rec149 = this.callbacks[i];
+            var callbackData: SignalListener = this.callbacks[i];
             if (callbackData.repeat < 0 || callbackData.callCount <= callbackData.repeat) {
                 this.toTrigger.push(callbackData);
             } else {
@@ -99,7 +101,7 @@ class BaseSignal {
         }
         var j: Int = this.callbacks.length - 1;
         while (j >= 0) {
-            var callbackData: CrashlinkStructs.Rec149 = this.callbacks[j];
+            var callbackData: SignalListener = this.callbacks[j];
             if (callbackData.remove == true) {
                 this.callbacks.splice(j, 1);
             }
@@ -110,26 +112,26 @@ class BaseSignal {
                 this.toTrigger[l].dispatchMethod(this.toTrigger[l].callback, this.toTrigger[l]);
             }
         }
-        this.toTrigger = ([] : Array<CrashlinkStructs.Rec149>);
+        this.toTrigger = ([] : Array<SignalListener>);
     }
 
-    public function dispatchCallback(callback: (Void -> Void), callbackData: CrashlinkStructs.Rec149): Void {
+    public function dispatchCallback(callback: (Void -> Void), callbackData: SignalListener): Void {
         throw "implement in override";
     }
 
-    public function dispatchCallback1(callback: ((Dynamic) -> Void), callbackData: CrashlinkStructs.Rec149): Void {
+    public function dispatchCallback1(callback: ((Dynamic) -> Void), callbackData: SignalListener): Void {
         throw "implement in override";
     }
 
-    public function dispatchCallback2(callback: ((Dynamic, Dynamic) -> Void), callbackData: CrashlinkStructs.Rec149): Void {
+    public function dispatchCallback2(callback: ((Dynamic, Dynamic) -> Void), callbackData: SignalListener): Void {
         throw "implement in override";
     }
 
-    public function dispatchCallback3(callback: ((Dynamic, Dynamic, Dynamic) -> Void), callbackData: CrashlinkStructs.Rec149): Void {
+    public function dispatchCallback3(callback: ((Dynamic, Dynamic, Dynamic) -> Void), callbackData: SignalListener): Void {
         throw "implement in override";
     }
 
-    public function dispatchCheck(callback: (Void -> Void), callbackData: CrashlinkStructs.Rec149): Void {
+    public function dispatchCheck(callback: (Void -> Void), callbackData: SignalListener): Void {
         try {
             this.dispatchCallback(callback, callbackData);
         } catch (var3:Dynamic) {
@@ -140,7 +142,7 @@ class BaseSignal {
         callbackData.dispatchMethod = this.dispatchCallback;
     }
 
-    public function dispatchCheck1(callback: ((Dynamic) -> Void), callbackData: CrashlinkStructs.Rec149): Void {
+    public function dispatchCheck1(callback: ((Dynamic) -> Void), callbackData: SignalListener): Void {
         try {
             this.dispatchCallback1(callback, callbackData);
         } catch (var3:Dynamic) {
@@ -151,7 +153,7 @@ class BaseSignal {
         callbackData.dispatchMethod = this.dispatchCallback1;
     }
 
-    public function dispatchCheck2(callback: ((Dynamic, Dynamic) -> Void), callbackData: CrashlinkStructs.Rec149): Void {
+    public function dispatchCheck2(callback: ((Dynamic, Dynamic) -> Void), callbackData: SignalListener): Void {
         try {
             this.dispatchCallback2(callback, callbackData);
         } catch (var3:Dynamic) {
@@ -162,7 +164,7 @@ class BaseSignal {
         callbackData.dispatchMethod = this.dispatchCallback2;
     }
 
-    public function dispatchCheck3(callback: ((Dynamic, Dynamic, Dynamic) -> Void), callbackData: CrashlinkStructs.Rec149): Void {
+    public function dispatchCheck3(callback: ((Dynamic, Dynamic, Dynamic) -> Void), callbackData: SignalListener): Void {
         try {
             this.dispatchCallback3(callback, callbackData);
         } catch (var3:Dynamic) {
@@ -173,7 +175,7 @@ class BaseSignal {
         callbackData.dispatchMethod = this.dispatchCallback3;
     }
 
-    public function sortCallbacks(s1: CrashlinkStructs.Rec149, s2: CrashlinkStructs.Rec149): Int {
+    public function sortCallbacks(s1: SignalListener, s2: SignalListener): Int {
         if (s1.priority > s2.priority) {
             return -1;
         }
@@ -245,11 +247,11 @@ class BaseSignal {
 
     public function remove(callback: Dynamic = false): Void {
         if (callback == true) {
-            this.callbacks = ([] : Array<CrashlinkStructs.Rec149>);
+            this.callbacks = ([] : Array<SignalListener>);
         } else {
             var j: Int = 0;
             while (j < this.callbacks.length) {
-                var callback2: CrashlinkStructs.Rec149;
+                var callback2: SignalListener;
                 callback2 = this.callbacks[j];
                 if (callback2.callback == callback) {
                     this.callbacks.splice(j, 1);

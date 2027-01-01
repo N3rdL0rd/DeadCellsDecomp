@@ -62,7 +62,7 @@ class DeathScythe extends Entity {
         var scytheFx: HSprite = this.scytheFx;
         scytheFx.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         scytheFx.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        var deathInf: Rows.MobRow = Data.mob.byId.get("Death");
+        var deathInf = Data.mob.byId.get("Death");
         super.setGlowColor(cast(deathInf.glowInnerColor, Int), deathInf.glowOuterColor, null, null);
     }
 

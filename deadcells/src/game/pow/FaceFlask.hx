@@ -22,31 +22,31 @@ class FaceFlask extends Power {
     }
 
     public function startPrepare(): Void {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         super.setDurationS(cast(itemData.props.duration, Float) + 0.1);
         var owner2: en.Hero = (cast this.owner : en.Hero);
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         owner2.lockControlsS(cast(itemData2.props.duration, Float));
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData3 = (cast item5.getItemData());
+            itemData3 = (item5.getItemData());
         }
         cd2.setF("prepare", cast(itemData3.props.duration, Float) * cd3.baseFps, true);
         (cast this.owner : en.Hero).spr.get_anim().play("AtkBlasphemousFlaskA", null, null).onEnd(function() {
@@ -56,32 +56,32 @@ class FaceFlask extends Power {
         (cast this.owner : en.Hero).spr.get_anim().play("AtkBlasphemousFlaskB", null, null);
     });
         var owner3: en.Hero = (cast this.owner : en.Hero);
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         if (this.item == null) {
             itemData4 = null;
         } else {
             var item6: tool.InventItem = this.item;
-            itemData4 = (cast item6.getItemData());
+            itemData4 = (item6.getItemData());
         }
         owner3.setGlowColor(cast(itemData4.props.color, Int), null, null, null);
     }
 
     public function playFlaskEffect(): Void {
         var owner2: Entity = this.owner;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         var flaskSelfAttack: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(owner2, itemData.props.power, 1);
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         if (!cast(itemData2.props.triggerOnHit, Bool)) {
             flaskSelfAttack.addTag(11);
@@ -93,12 +93,12 @@ class FaceFlask extends Power {
         flaskSelfAttack.addTag(10);
         flaskSelfAttack.addTag(27);
         var life: Int = (cast this.owner : en.Hero).life;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData3 = (cast item5.getItemData());
+            itemData3 = (item5.getItemData());
         }
         if (life - (cast(itemData3.props.power, Int) : Int) <= 0 && !this.owner._level.game.user.itemMeta.hasRevealedItem("Blasphemous") && !this.owner._level.game.hero.hasBlueprint("Blasphemous")) {
             this.owner._level.game.user.itemMeta.unlockItem("Blasphemous");
@@ -124,7 +124,7 @@ class FaceFlask extends Power {
             tool.atk.AttackUtils.hit(flaskSelfAttack, this.owner);
         }
         if (this.item.hasAffix("MegaShield")) {
-            var inf: Rows.AffixRow = Data.affix.byId.get("MegaShield");
+            var inf = Data.affix.byId.get("MegaShield");
             (cast this.owner : en.Hero).setAffectS(125, cast(inf.props.duration, Float), (cast this.owner : en.Hero).maxLife * cast(inf.props.prct, Float), null);
         }
         var lAudio: LevelAudio = this.owner._level.lAudio;

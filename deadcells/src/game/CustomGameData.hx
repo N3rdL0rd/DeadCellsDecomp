@@ -380,7 +380,7 @@ class CustomGameData implements hxbit.Serializable {
             this.affixesDisabled = false;
         }
         for (i in this.itemsLocked.copy()) {
-            if ((cast Data.item.byId.get(i) : Rows.ItemRow2) != null && user.itemMeta.hasUnlockedItem(i) && ((cast Data.item.byId.get(i) : Rows.ItemRow2).group == 9 || (cast Data.item.byId.get(i) : Rows.ItemRow2).droppable)) {
+            if (Data.item.byId.get(i) != null && user.itemMeta.hasUnlockedItem(i) && (Data.item.byId.get(i).group == Data.Item_group.Meta || Data.item.byId.get(i).droppable)) {
                 continue;
             }
             this.itemsLocked.remove(i);
@@ -396,57 +396,57 @@ class CustomGameData implements hxbit.Serializable {
         if (!weaponIsValid3) {
             this.forcedRightWeapon = null;
         }
-        if (this.forcedLeftSkill != null && ((cast Data.item.byId.get(this.forcedLeftSkill.id) : Rows.ItemRow2) == null || !user.itemMeta.hasUnlockedItem(this.forcedLeftSkill.id) || !(cast Data.item.byId.get(this.forcedLeftSkill.id) : Rows.ItemRow2).droppable)) {
+        if (this.forcedLeftSkill != null && (Data.item.byId.get(this.forcedLeftSkill.id) == null || !user.itemMeta.hasUnlockedItem(this.forcedLeftSkill.id) || !Data.item.byId.get(this.forcedLeftSkill.id).droppable)) {
             this.forcedLeftSkill = null;
         }
-        if (this.forcedRightSkill != null && ((cast Data.item.byId.get(this.forcedRightSkill.id) : Rows.ItemRow2) == null || !user.itemMeta.hasUnlockedItem(this.forcedRightSkill.id) || !(cast Data.item.byId.get(this.forcedRightSkill.id) : Rows.ItemRow2).droppable)) {
+        if (this.forcedRightSkill != null && (Data.item.byId.get(this.forcedRightSkill.id) == null || !user.itemMeta.hasUnlockedItem(this.forcedRightSkill.id) || !Data.item.byId.get(this.forcedRightSkill.id).droppable)) {
             this.forcedRightSkill = null;
         }
     }
 
     public function weaponIsValid(user: User, weapon: { var forgeLevel: Int; var id: String; }, otherWeapon: { var forgeLevel: Int; var id: String; }): Bool {
-    var isDual: ((Rows.ItemRow2) -> Bool) = function(i) {
-        var list: Array<{ var tag: String; }> = ([] : Array<{ var tag: String; }>);
-        for (tag2 in i.tags) {
-            if (tag2.tag == "DualWeaponBase" || tag2.tag == "DualWeaponOffhand") {
+    var isDual: ((Data.Item) -> Bool) = function(i) {
+        var list: Array<Data.Item_tags> = ([] : Array<Data.Item_tags>);
+        for (tag2 in i.tags.castArray()) {
+            if (tag2.tagId == Data.ItemTagKind.DualWeaponBase || tag2.tagId == Data.ItemTagKind.DualWeaponOffhand) {
                 list.push(tag2);
             }
         }
         return list.length > 0;
     };
-    var isMain: ((Rows.ItemRow2) -> Bool) = function(i) {
-        var list: Array<{ var tag: String; }> = ([] : Array<{ var tag: String; }>);
-        for (tag2 in i.tags) {
-            if (tag2.tag == "DualWeaponBase") {
+    var isMain: ((Data.Item) -> Bool) = function(i) {
+        var list: Array<Data.Item_tags> = ([] : Array<Data.Item_tags>);
+        for (tag2 in i.tags.castArray()) {
+            if (tag2.tagId == Data.ItemTagKind.DualWeaponBase) {
                 list.push(tag2);
             }
         }
         return list.length > 0;
     };
-    var isOffHand: ((Rows.ItemRow2) -> Bool) = function(i) {
-        var list: Array<{ var tag: String; }> = ([] : Array<{ var tag: String; }>);
-        for (tag2 in i.tags) {
-            if (tag2.tag == "DualWeaponOffhand") {
+    var isOffHand: ((Data.Item) -> Bool) = function(i) {
+        var list: Array<Data.Item_tags> = ([] : Array<Data.Item_tags>);
+        for (tag2 in i.tags.castArray()) {
+            if (tag2.tagId == Data.ItemTagKind.DualWeaponOffhand) {
                 list.push(tag2);
             }
         }
         return list.length > 0;
     };
-    if (weapon == null || (cast Data.item.byId.get(weapon.id) : Rows.ItemRow2) == null || !user.itemMeta.hasUnlockedItem(weapon.id)) {
+    if (weapon == null || Data.item.byId.get(weapon.id) == null || !user.itemMeta.hasUnlockedItem(weapon.id)) {
         return false;
     }
-    var inf: Rows.ItemRow2 = Data.item.byId.get(weapon.id);
-    if (!isOffHand(inf) && !(cast Data.item.byId.get(weapon.id) : Rows.ItemRow2).droppable) {
+    var inf = Data.item.byId.get(weapon.id);
+    if (!isOffHand(inf) && !Data.item.byId.get(weapon.id).droppable) {
         return false;
     }
     if (!isDual(inf)) {
         return true;
     }
-    if (otherWeapon == null || (cast Data.item.byId.get(otherWeapon.id) : Rows.ItemRow2) == null || !user.itemMeta.hasUnlockedItem(otherWeapon.id)) {
+    if (otherWeapon == null || Data.item.byId.get(otherWeapon.id) == null || !user.itemMeta.hasUnlockedItem(otherWeapon.id)) {
         return false;
     }
-    var otherInf: Rows.ItemRow2 = Data.item.byId.get(otherWeapon.id);
-    return isDual(otherInf) && (isMain(inf) && isOffHand(otherInf) || isMain(otherInf) && isOffHand(inf)) && inf.commonProps.item == otherWeapon.id && otherInf.commonProps.item == weapon.id;
+    var otherInf = Data.item.byId.get(otherWeapon.id);
+    return isDual(otherInf) && (isMain(inf) && isOffHand(otherInf) || isMain(otherInf) && isOffHand(inf)) && inf.commonProps.itemId.toString() == otherWeapon.id && otherInf.commonProps.itemId.toString() == weapon.id;
 }
 
     public function disablingFieldAchievements(): Array<String> {
@@ -475,13 +475,13 @@ class CustomGameData implements hxbit.Serializable {
         for (i in usr.itemMeta.getAllUnlockedSkills()) {
             unlockedItemKinds.push(i);
         }
-        var varArr: Array<Rows.ItemRow2> = cast (cast (Data.item.all));
+        var varArr: Array<Data.Item> = Data.item.all;
         var varI: Int = 0;
         while (true) {
             if (varI >= varArr.length) break;
             var i = varArr[varI++];
-            if (unlockedItemKinds.indexOf(i.id, null) != -1 && !i.droppable) {
-                unlockedItemKinds.splice(unlockedItemKinds.indexOf(i.id, null), 1);
+            if (unlockedItemKinds.indexOf(i.id.toString(), null) != -1 && !i.droppable) {
+                unlockedItemKinds.splice(unlockedItemKinds.indexOf(i.id.toString(), null), 1);
             }
         }
         var lockedItemsAndSkills: Array<String> = ([] : Array<String>);
@@ -586,11 +586,11 @@ class CustomGameData implements hxbit.Serializable {
     }
 
     public function unlockItem(id: String): Void {
-        var group2: Int = (cast Data.item.byId.get(id) : Rows.ItemRow2).group;
+        var group2: Int = Data.item.byId.get(id).group.toInt();
         if (group2 == 13) {
             this.skinsLocked.remove(id);
         } else {
-            var group3: Int = (cast Data.item.byId.get(id) : Rows.ItemRow2).group;
+            var group3: Int = Data.item.byId.get(id).group.toInt();
             if (group3 == 14) {
                 this.headsLocked.remove(id);
             } else {
@@ -603,11 +603,11 @@ class CustomGameData implements hxbit.Serializable {
         if (this.itemIsLocked(id)) {
             return;
         }
-        var group2: Int = (cast Data.item.byId.get(id) : Rows.ItemRow2).group;
+        var group2: Int = Data.item.byId.get(id).group.toInt();
         if (group2 == 13) {
             this.skinsLocked.push(id);
         } else {
-            var group3: Int = (cast Data.item.byId.get(id) : Rows.ItemRow2).group;
+            var group3: Int = Data.item.byId.get(id).group.toInt();
             if (group3 == 14) {
                 this.headsLocked.push(id);
             } else {
@@ -618,11 +618,11 @@ class CustomGameData implements hxbit.Serializable {
 
     public function itemIsLocked(id: String): Bool {
         var lockedArray: Array<String>;
-        var group2: Int = (cast Data.item.byId.get(id) : Rows.ItemRow2).group;
+        var group2: Int = Data.item.byId.get(id).group.toInt();
         if (group2 == 13) {
             lockedArray = this.skinsLocked;
         } else {
-            var group3: Int = (cast Data.item.byId.get(id) : Rows.ItemRow2).group;
+            var group3: Int = Data.item.byId.get(id).group.toInt();
             if (group3 == 14) {
                 lockedArray = this.headsLocked;
             } else {

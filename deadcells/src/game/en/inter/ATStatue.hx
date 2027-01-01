@@ -28,7 +28,7 @@ class ATStatue extends Entity {
         this.brig = 3.0;
         this.cont = 1.25;
         this.canBeReleased = true;
-        if ((cast Data.mob.byId.get(lMob.kind) : Rows.MobRow).genTags & 1 << (cast(1, Int)) != 0) {
+        if (Data.mob.byId.get(lMob.kind).genTags.toInt() & 1 << (cast(1, Int)) != 0) {
             super.disableAllPhysics();
         }
         this.colLayer = 0;

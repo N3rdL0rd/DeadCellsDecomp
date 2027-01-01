@@ -17,12 +17,12 @@ class Crusher extends en.Active {
 
     public function new(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem) {
         super(h, cx, cy, i);
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         this.maxUses = Std.int(cast(itemData.props.uses, Int));
     }
@@ -37,13 +37,13 @@ class Crusher extends en.Active {
     }
 
     public override function initStats(): Void {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         super.initStats();
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         var size: Int = Std.int(cast(itemData.props.range, Float));
         var nextSize: Int = size + 1;
@@ -82,12 +82,12 @@ class Crusher extends en.Active {
                 this._level.fx.crush((this.cx + this.xr) * 24.0 + c2.dx * 24, (this.cy + this.yr) * 24.0 + c2.dy * 24, 6439167, null);
             }
         }
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, itemData.props.power);
         a.addTag(7);
@@ -450,11 +450,11 @@ class Crusher extends en.Active {
 
     public override function fixedUpdate(): Void {
         var flag2: Bool;
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
-        var itemData3: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
+        var itemData3: Data.Item;
         var frames: Float;
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         var c: { function hasNext(): Bool; function next(): en.Active.DeltaCell; };
         var levelMap: LevelMap;
         var hasColl: Bool;
@@ -479,12 +479,12 @@ class Crusher extends en.Active {
             if (this.canAttack(e2)) {
                 var e1Cd2: tool.Cooldown = e2.cd;
                 var e1Cd: tool.Cooldown = e2.cd;
-                var itemData5: Rows.ItemRow2;
+                var itemData5: Data.Item;
                 if (this.item == null) {
                     itemData5 = null;
                 } else {
                     var item3: tool.InventItem = this.item;
-                    itemData5 = (cast item3.getItemData());
+                    itemData5 = (item3.getItemData());
                 }
                 flag2 = !e1Cd2.hasSetF("CrusherThawTick", cast(itemData5.props.duration, Float) * e1Cd.baseFps, false);
             } else {
@@ -495,14 +495,14 @@ class Crusher extends en.Active {
                     itemData = null;
                 } else {
                     var item4: tool.InventItem = this.item;
-                    itemData = (cast item4.getItemData());
+                    itemData = (item4.getItemData());
                 }
                 var propsDuration: Null<Float> = itemData.props.duration;
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
                     var item5: tool.InventItem = this.item;
-                    itemData2 = (cast item5.getItemData());
+                    itemData2 = (item5.getItemData());
                 }
                 e2.setAffectS(133, cast(propsDuration, Float), itemData2.props.count, null);
             }
@@ -525,7 +525,7 @@ class Crusher extends en.Active {
                             itemData3 = null;
                         } else {
                             var item6: tool.InventItem = this.item;
-                            itemData3 = (cast item6.getItemData());
+                            itemData3 = (item6.getItemData());
                         }
                         cd4.setF("charging", cast(itemData3.props.effectCharge, Float) * cd5.baseFps, false);
                         var cd6: tool.Cooldown = this.cd;
@@ -536,7 +536,7 @@ class Crusher extends en.Active {
                             itemData4 = null;
                         } else {
                             var item7: tool.InventItem = this.item;
-                            itemData4 = (cast item7.getItemData());
+                            itemData4 = (item7.getItemData());
                         }
                         cd6.setF("coolDown", (value2 + cast(itemData4.props.effectCD, Float)) * cd7.baseFps, false);
                         break;

@@ -248,7 +248,7 @@ class Spinner extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("spin");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("spin");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(9.0, 2.0, null, null, null);
         atk.dynOnChargeStart = () -> {
@@ -318,7 +318,7 @@ class Spinner extends en.Mob {
         var self: en.mob.Spinner = this;
         if (this.cd.has("attacking") && !this.cd.has("atkTick") && !super.isUnconscious()) {
             if (this.affects[23].length <= 0) {
-                var inf: Rows.MobSkillRow;
+                var inf: Data.Mob_skill;
                 inf = super.getOldSkillInfos("spin");
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;

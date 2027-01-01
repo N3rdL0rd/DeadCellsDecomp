@@ -50,7 +50,7 @@ class StunMace extends tool.Weapon {
             }
         }
         var item: tool.InventItem = this.item;
-        var inf: Rows.ItemRow2 = item.getItemData();
+        var inf: Data.Item = item.getItemData();
         var anyHit: Bool = false;
         var owner5: en.Hero = this.owner;
         var e: tool.Team.TeamIterator;

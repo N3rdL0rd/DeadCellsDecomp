@@ -191,7 +191,7 @@ class Earthquaker extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc1");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc1");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, 3.0, null, null, null);
         atk.dynOnChargeStart = () -> {
@@ -729,7 +729,7 @@ class Earthquaker extends en.Mob {
         }
         return;
     };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("cc2");
+        var inf1: Data.Mob_skill = super.getOldSkillInfos("cc2");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontRect(inf1.radius, 3.0, null, null, null);
         atk1.dynOnChargeStart = () -> {
@@ -1269,7 +1269,7 @@ class Earthquaker extends en.Mob {
         }
         return;
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("cc3");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("cc3");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(inf2.radius, 3.0, null, null, null);
         atk2.dynOnChargeStart = () -> {
@@ -1809,7 +1809,7 @@ class Earthquaker extends en.Mob {
         }
         return;
     };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("cc4");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("cc4");
         var bodyOff: Int = Std.int(cast(inf3.props.x, Float));
         var len: Float = cast(inf3.props.distance, Float) - bodyOff;
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
@@ -2404,7 +2404,7 @@ class Earthquaker extends en.Mob {
         }
         return;
     };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("earthquake");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("earthquake");
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         a = new tool.Area(inf4.radius * 2.0 * 24.0, cast 96);
         a.setRelativePos(this, 0.0, 0.0);
@@ -2465,8 +2465,8 @@ class Earthquaker extends en.Mob {
         var earthquaker: en.mob.Earthquaker;
         var fallCy: Int;
         var value11: Float;
-        var mobSkill: Rows.MobSkillRow;
-        var props: Rows.MobSkillRowProps;
+        var mobSkill: Data.Mob_skill;
+        var props: Data.Mob_skill_props;
         this.legHitAt((this.cx + this.xr) * 24.0 + 60.0 * this.dir, (this.cy + this.yr) * 24.0, true);
         atk4.playHitSfx(null, null);
         this._level.viewport.bumpAng(0.0, cast 3);
@@ -2519,7 +2519,7 @@ class Earthquaker extends en.Mob {
     }
 
     public function fallRocks(): Void {
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("earthquake");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("earthquake");
         for (x in this.fallCxs) {
             var atk: tool.atk.AttackData;
             atk = tool.atk.AttackUtils.createFromMob(this, inf.power, null);

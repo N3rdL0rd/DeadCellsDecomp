@@ -39,7 +39,7 @@ class UnstablePF extends en.LevelTrap {
     }
 
     public override function init(): Void {
-        var biomeId: String = this._level.map.biome.id;
+        var biomeId: String = this._level.map.biome.id.toString();
         switch (biomeId) {
             case "LighthouseBottom":
                 this.mode = en.ltrap.UnstablePFMode.WoodenTrap;
@@ -65,7 +65,7 @@ class UnstablePF extends en.LevelTrap {
 
     public override function initGfx(): Void {
         super.initGfx();
-        if (this._level.map.biome.id != "Astrolab") {
+        if (this._level.map.biome.id != Data.BiomeKind.Astrolab) {
             this.tIdle = "unstablePlatform";
             this.tDown = "unstablePlatformDown";
             this.tUp = "unstablePlatformUp";

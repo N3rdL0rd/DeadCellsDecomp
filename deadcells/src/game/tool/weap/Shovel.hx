@@ -10,7 +10,7 @@ class Shovel extends tool.Weapon {
         if ((pr.Game.ME != null || pr.Game.ME.hero != null) && this.owner.hasSkin(null, "ShovelKnight")) {
             var hud: HUD = pr.Game.ME.hud;
             var item: tool.InventItem = this.item;
-            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("ShovelKnight");
+            var truelleData = Data.truelle.byId.get("ShovelKnight");
             hud.updateIcon(item, Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size));
         }
     }

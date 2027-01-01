@@ -11,8 +11,8 @@ class BaseballBat extends tool.Weapon {
 
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
-        this.legStun = cast((cast Data.affix.byId.get("GraphicViolence") : Rows.AffixRow).props.duration, Float);
-        this.legRadius = cast((cast Data.affix.byId.get("GraphicViolence") : Rows.AffixRow).props.radius, Float);
+        this.legStun = cast(Data.affix.byId.get("GraphicViolence").props.duration, Float);
+        this.legRadius = cast(Data.affix.byId.get("GraphicViolence").props.radius, Float);
     }
 
     public override function onBeforeCurSkillPrepare(): Void {

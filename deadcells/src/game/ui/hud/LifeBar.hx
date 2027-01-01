@@ -81,7 +81,7 @@ class LifeBar extends h2d.Object {
         this.colorMode = colorMode;
         this.bg = new h2d.ScaleGrid(Assets.ui.getTile("boxHud"), 2, 2, this);
         var layoutKey: String = "hud_bgOpacity";
-        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey;
         }

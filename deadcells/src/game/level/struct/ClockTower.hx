@@ -10,7 +10,7 @@ class ClockTower extends level.LevelStruct {
     public var importants: Array<String>;
     public var crosses: Array<RoomNode>;
 
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
     }
 
@@ -40,7 +40,7 @@ class ClockTower extends level.LevelStruct {
         return this.nodes.get("start");
     }
 
-    public override function addLoreRoom(lore: Rows.LoreRoomRow, overrideStructMode: Null<Int>): Void {
+    public override function addLoreRoom(lore: Data.LoreRoom, overrideStructMode: Null<Int>): Void {
         super.addLoreRoom(lore, 2);
     }
 
@@ -86,7 +86,7 @@ class ClockTower extends level.LevelStruct {
         }
         var all: Array<RoomNode> = ([] : Array<RoomNode>);
         for (item2 in this.all) {
-            if (item2.parent != null && !item2.isInZBranch() && item2.calcDistanceCond((var0) -> var0.forcedTemplate != null && var0.forcedTemplate.id == "CT_VSpacer", true) > 3) {
+            if (item2.parent != null && !item2.isInZBranch() && item2.calcDistanceCond((var0) -> var0.forcedTemplate != null && var0.forcedTemplate.id == Data.RoomKind.CT_VSpacer, true) > 3) {
                 all.push(item2);
             }
         }
@@ -95,7 +95,7 @@ class ClockTower extends level.LevelStruct {
         }
         all = ([] : Array<RoomNode>);
         for (item3 in this.all) {
-            if (item3.parent != null && !item3.isInZBranch() && item3.calcDistanceCond((var0) -> var0.forcedTemplate != null && var0.forcedTemplate.id == "CT_VSpacer", true) > 3) {
+            if (item3.parent != null && !item3.isInZBranch() && item3.calcDistanceCond((var0) -> var0.forcedTemplate != null && var0.forcedTemplate.id == Data.RoomKind.CT_VSpacer, true) > 3) {
                 all.push(item3);
             }
         }

@@ -133,7 +133,7 @@ class HUD extends Process {
         var topRightFlow2: h2d.Flow = this.topRightFlow;
         var key0: String;
         key0 = "hud_ccPaddingTop";
-        var v02: Null<Float> = (cast Data.gui.byId.get(key0) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(key0).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + key0;
         }
@@ -141,7 +141,7 @@ class HUD extends Process {
         var topRightFlow3: h2d.Flow = this.topRightFlow;
         var key1: String;
         key1 = "hud_ccPaddingRight";
-        var v03: Null<Float> = (cast Data.gui.byId.get(key1) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v03: Null<Float> = Data.gui.byId.get(key1).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + key1;
         }
@@ -156,7 +156,7 @@ class HUD extends Process {
         var comboCount: ComboCount = this.comboCount;
         var key2: String;
         key2 = "hud_ccTextsOverlap";
-        var v04: Null<Float> = (cast Data.gui.byId.get(key2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v04: Null<Float> = Data.gui.byId.get(key2).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + key2;
         }
@@ -189,7 +189,7 @@ class HUD extends Process {
         {
         var key3: String;
         key3 = "hud_minimapOpacity";
-        var v05: Null<Float> = (cast Data.gui.byId.get(key3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v05: Null<Float> = Data.gui.byId.get(key3).v0;
         if (v05 == null) {
             throw "Castle - GUI : there is no float value for " + key3;
         }
@@ -201,11 +201,11 @@ class HUD extends Process {
         var flowBmp: h2d.Flow = new h2d.Flow(this.rightFlowR);
         flowBmp.set_isVertical(false);
         this.rightFlowR.getProperties(flowBmp).horizontalAlign = h2d.Flow.FlowAlign.Right;
-        var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("UseMod");
+        var truelleData = Data.truelle.byId.get("UseMod");
         this.bmpMod = new h2d.Bitmap(Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size), flowBmp);
-        var truelleData2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("UseCustomGame");
+        var truelleData2 = Data.truelle.byId.get("UseCustomGame");
         this.bmpCG = new h2d.Bitmap(Assets.truelleIcons.sub(truelleData2.tile.x * truelleData2.tile.size, truelleData2.tile.y * truelleData2.tile.size, truelleData2.tile.size, truelleData2.tile.size), flowBmp);
-        var truelleData3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("SpeedrunMode");
+        var truelleData3 = Data.truelle.byId.get("SpeedrunMode");
         this.bmpSM = new h2d.Bitmap(Assets.truelleIcons.sub(truelleData3.tile.x * truelleData3.tile.size, truelleData3.tile.y * truelleData3.tile.size, truelleData3.tile.size, truelleData3.tile.size), flowBmp);
         this.curSeed = new Text(this.rightFlowR, null, null);
         this.curSeed.set_textAlign(h2d.Text.Align.Right);
@@ -369,9 +369,9 @@ class HUD extends Process {
                 dataLevel = Data.level;
                 var byId2: haxe.ds.StringMap<Dynamic>;
                 byId2 = dataLevel.byId;
-                var lvl: Rows.LevelRow2;
+                var lvl: Data.Level;
                 lvl = byId2.get(time.id);
-                if (lvl.group == 0) {
+                if (lvl.group == Data.Level_group.MainLevels) {
                     var gameUser: User;
                     gameUser = this.game.user;
                     var userStats2: UserStats;
@@ -398,7 +398,7 @@ class HUD extends Process {
                     var get2: Dynamic;
                     get2 = byId3.get(ctlKey4736);
                     var v02: Null<Float>;
-                    v02 = (cast get2 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                    v02 = (cast get2 : Data.Gui).v0;
                     if (v02 == null) {
                         throw "Castle - GUI : there is no float value for " + ctlKey4736;
                     }
@@ -414,7 +414,7 @@ class HUD extends Process {
                         var get3: Dynamic;
                         get3 = byId4.get(ctlKey5606);
                         var v03: Null<Float>;
-                        v03 = (cast get3 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                        v03 = (cast get3 : Data.Gui).v0;
                         if (v03 == null) {
                             throw "Castle - GUI : there is no float value for " + ctlKey5606;
                         }
@@ -439,7 +439,7 @@ class HUD extends Process {
                         var get4: Dynamic;
                         get4 = byId5.get(ctlKey7074);
                         var v05: Null<Float>;
-                        v05 = (cast get4 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                        v05 = (cast get4 : Data.Gui).v0;
                         if (v05 == null) {
                             throw "Castle - GUI : there is no float value for " + ctlKey7074;
                         }
@@ -454,7 +454,7 @@ class HUD extends Process {
                         var get5: Dynamic;
                         get5 = byId6.get(ctlKey7962);
                         var v04: Null<Float>;
-                        v04 = (cast get5 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                        v04 = (cast get5 : Data.Gui).v0;
                         if (v04 == null) {
                             throw "Castle - GUI : there is no float value for " + ctlKey7962;
                         }
@@ -479,7 +479,7 @@ class HUD extends Process {
                         var get6: Dynamic;
                         get6 = byId7.get(ctlKey9506);
                         var v06: Null<Float>;
-                        v06 = (cast get6 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                        v06 = (cast get6 : Data.Gui).v0;
                         if (v06 == null) {
                             throw "Castle - GUI : there is no float value for " + ctlKey9506;
                         }
@@ -495,7 +495,7 @@ class HUD extends Process {
                         var get7: Dynamic;
                         get7 = byId8.get(ctlKey10438);
                         var v07: Null<Float>;
-                        v07 = (cast get7 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                        v07 = (cast get7 : Data.Gui).v0;
                         if (v07 == null) {
                             throw "Castle - GUI : there is no float value for " + ctlKey10438;
                         }
@@ -533,7 +533,7 @@ class HUD extends Process {
                     var get8: Dynamic;
                     get8 = byId9.get(ctlKey12681);
                     var v08: Null<Float>;
-                    v08 = (cast get8 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                    v08 = (cast get8 : Data.Gui).v0;
                     if (v08 == null) {
                         throw "Castle - GUI : there is no float value for " + ctlKey12681;
                     }
@@ -548,7 +548,7 @@ class HUD extends Process {
                     var get9: Dynamic;
                     get9 = byId10.get(ctlKey13569);
                     var v09: Null<Float>;
-                    v09 = (cast get9 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                    v09 = (cast get9 : Data.Gui).v0;
                     if (v09 == null) {
                         throw "Castle - GUI : there is no float value for " + ctlKey13569;
                     }
@@ -628,10 +628,10 @@ class HUD extends Process {
     }
 
     public function showCanBeEquippedHighlightFor(item: tool.InventItem): Void {
-        var itemData: Rows.ItemRow2 = (cast item.getItemData());
-        if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
-            var itemData2: Rows.ItemRow2 = (cast item.getItemData());
-            if (itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3) {
+        var itemData: Data.Item = (item.getItemData());
+        if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
+            var itemData2: Data.Item = (item.getItemData());
+            if (itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power) {
                 for (skill in this.skillPowers) {
                     skill.showCanBeEquippedHighlight();
                 }
@@ -1223,7 +1223,7 @@ class HUD extends Process {
                 }
                 item2._itemData = dataItem.byId.get(enumParam2);
             }
-            if (item2._itemData.group == 12) {
+            if (item2._itemData.group == Data.Item_group.Perk) {
                 kind6 = item2.kind;
                 switch (kind6) {
                     case Weapon(var251):
@@ -1341,7 +1341,7 @@ class HUD extends Process {
                 }
                 item3._itemData = dataItem2.byId.get(enumParam2);
             }
-            if (item3._itemData.group == 15) {
+            if (item3._itemData.group == Data.Item_group.Aspect) {
                 kind8 = item3.kind;
                 switch (kind8) {
                     case Weapon(id):
@@ -1592,7 +1592,7 @@ class HUD extends Process {
             var kindId: String;
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind3: tool.InventItemKind;
-            var item2: Rows.ItemRow2;
+            var item2: Data.Item;
             var flag: Bool;
             if (item._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -1625,11 +1625,11 @@ class HUD extends Process {
                     case BossRushStatueUnlock(id):
                         kindId = id;
                 }
-                var item2: Rows.ItemRow2 = dataItem.byId.get(kindId);
-                item._itemData = (cast item2);
+                var item2: Data.Item = dataItem.byId.get(kindId);
+                item._itemData = (item2);
             }
-            var itemData: Rows.ItemRow2 = (cast item._itemData);
-            if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
+            var itemData: Data.Item = (item._itemData);
+            if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
                 if (item._itemData == null) {
                     dataItem2 = Data.item;
                     kind3 = item.kind;
@@ -1662,10 +1662,10 @@ class HUD extends Process {
                             kindId = id;
                     }
                     item2 = dataItem2.byId.get(kindId);
-                    item._itemData = (cast item2);
+                    item._itemData = (item2);
                 }
-                var itemData2: Rows.ItemRow2 = (cast item._itemData);
-                flag = itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3;
+                var itemData2: Data.Item = (item._itemData);
+                flag = itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power;
             } else {
                 flag = true;
             }
@@ -1817,7 +1817,7 @@ class HUD extends Process {
                                 }
                                 inventoryItem2._itemData = dataItem.byId.get(enumParam4);
                             }
-                            if (inventoryItem2._itemData.group == 12) {
+                            if (inventoryItem2._itemData.group == Data.Item_group.Perk) {
                                 kind9 = inventoryItem2.kind;
                                 switch (kind9) {
                                     case Weapon(var258):
@@ -1881,7 +1881,7 @@ class HUD extends Process {
                             }
                             inventoryItem3 = inventoryItems4[n5];
                             n5++;
-                            if (inventoryItem3.getItemData().group == 15) {
+                            if (inventoryItem3.getItemData().group == Data.Item_group.Aspect) {
                                 Icon.createItemIcon(inventoryItem3.getKindId(), this.aspectStock);
                             }
                         }

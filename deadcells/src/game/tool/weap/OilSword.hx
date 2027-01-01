@@ -10,7 +10,7 @@ class OilSword extends tool.Weapon {
         super(o, i);
     }
 
-    public override function dynOnFxFrame(cinf2: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(cinf2: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (!this.disableSounds && !this.customSoundManagement) {
             super.playReleaseSfx(null, null);
         }

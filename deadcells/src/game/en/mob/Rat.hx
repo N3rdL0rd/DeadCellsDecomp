@@ -175,7 +175,7 @@ class Rat extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("nibble");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("nibble");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, 3.0, null, null, null);
         atk.canUseOn = function(e: Entity): Bool {

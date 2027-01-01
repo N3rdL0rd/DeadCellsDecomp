@@ -19,6 +19,8 @@ class GameSetup {
         if (!FileSystem.exists(data))
             Context.fatalError('$data not found. The build reads the game\'s resources: run tools/setup_res.py', Context.currentPos());
         Context.registerModuleDependency("GameSetup", data);
+        // cdb.Module.build("data.cdb") in Data.hx reads the sheets from there.
+        Compiler.addClassPath(Context.definedValue("resourcesPath"));
     }
 
     public static function run(sourceRoots:Array<String>):Void {
@@ -37,6 +39,9 @@ class GameSetup {
                 switch (type) {
                     case TInst(ref, _):
                         var cls = ref.get();
+                        // The generated sheet types are dead-code eliminated like library code.
+                        if (cls.module == "Data")
+                            continue;
                         var file = Context.getPosInfos(cls.pos).file;
                         if (Lambda.exists(sourceRoots, function(root) return file.indexOf(root) != -1))
                             cls.meta.add(":keep", [], cls.pos);

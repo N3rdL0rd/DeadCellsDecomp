@@ -10,7 +10,7 @@ import level.struct.T_Bank;
 import libs.Rand;
 
 class Transition extends level.LevelStruct {
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
     }
 
@@ -24,10 +24,10 @@ class Transition extends level.LevelStruct {
             var n: RoomNode = super.getId("Healing");
             var br_healFountainLockLevel: Int = this.user.br_healFountainLockLevel();
             var n2: Null<Int>;
-            var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+            var lInfosFlagsProps: Data.Level_flagsProps;
             var hasFlag: Bool;
             var n3: Null<Int>;
-            var lInfosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+            var lInfosFlagsProps2: Data.Level_flagsProps;
             var hasFlag2: Bool;
             switch (br_healFountainLockLevel) {
                 case 0:
@@ -35,18 +35,18 @@ class Transition extends level.LevelStruct {
                     n2 = 4;
                     lInfosFlagsProps = this.lInfos.flagsProps;
                     if (n2 != null) {
-                        hasFlag = lInfosFlagsProps.genFlags & 1 << cast(n2, Int) != 0;
+                        hasFlag = lInfosFlagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0;
                     } else {
                         if (null != null) {
-                            hasFlag = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = lInfosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                hasFlag = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                                hasFlag = lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
                             } else {
                                 if (null != null) {
-                                    hasFlag = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag = lInfosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                                 } else {
-                                    hasFlag = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag = null == null || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                                 }
                             }
                         }
@@ -63,18 +63,18 @@ class Transition extends level.LevelStruct {
                     n3 = 5;
                     lInfosFlagsProps2 = this.lInfos.flagsProps;
                     if (n3 != null) {
-                        hasFlag2 = lInfosFlagsProps2.genFlags & 1 << cast(n3, Int) != 0;
+                        hasFlag2 = lInfosFlagsProps2.genFlags.toInt() & 1 << cast(n3, Int) != 0;
                     } else {
                         if (null != null) {
-                            hasFlag2 = lInfosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
+                            hasFlag2 = lInfosFlagsProps2.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                hasFlag2 = lInfosFlagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
+                                hasFlag2 = lInfosFlagsProps2.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
                             } else {
                                 if (null != null) {
-                                    hasFlag2 = lInfosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag2 = lInfosFlagsProps2.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                                 } else {
-                                    hasFlag2 = null == null || lInfosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag2 = null == null || lInfosFlagsProps2.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                                 }
                             }
                         }
@@ -99,21 +99,21 @@ class Transition extends level.LevelStruct {
     public override function buildSecondaryRooms(): Void {
         super.buildSecondaryRooms();
         var n: Null<Int> = 6;
-        var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
+        var lInfosFlagsProps: Data.Level_flagsProps = this.lInfos.flagsProps;
         var hasFlag: Bool;
         if (n != null) {
-            hasFlag = lInfosFlagsProps.genFlags & 1 << cast(n, Int) != 0;
+            hasFlag = lInfosFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0;
         } else {
             if (null != null) {
-                hasFlag = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = lInfosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    hasFlag = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        hasFlag = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = lInfosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
-                        hasFlag = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                     }
                 }
             }
@@ -176,7 +176,7 @@ class Transition extends level.LevelStruct {
         var hasFlag: Bool;
         var dataLevel3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId3: haxe.ds.StringMap<Dynamic>;
-        var level: Rows.LevelRow2;
+        var level: Data.Level;
         if (!(1.0 < this.get_bankChance())) {
             var userStory: tool.StoryManager = pr.Game.ME.user.story;
             if (userStory.counters.exists("BankUnlockPopUp")) {
@@ -192,15 +192,15 @@ class Transition extends level.LevelStruct {
             return false;
         }
         var seenALevelFromNextDepth: Bool = false;
-        var nextLevel: { var gates: Int; var level: String; } = null;
-        for (nextLevel2 in this.lInfos.nextLevels) {
+        var nextLevel: Data.Level_nextLevels = null;
+        for (nextLevel2 in this.lInfos.nextLevels.castArray()) {
             nextLevel = nextLevel2;
             dataLevel = Data.level;
             all = dataLevel.all;
-            for (lvl in (cast (cast (dataLevel.all)) : Array<Rows.LevelRow2>)) {
+            for (lvl in (cast (cast (dataLevel.all)) : Array<Data.Level>)) {
                 dataLevel2 = Data.level;
                 byId2 = dataLevel2.byId;
-                if (lvl.worldDepth == (cast dataLevel2.byId.get(nextLevel.level) : Rows.LevelRow2).worldDepth && lvl.group == 0 && this.user.userStats.hasSeenLevel(lvl.id)) {
+                if (lvl.worldDepth == (cast dataLevel2.byId.get(nextLevel.levelId.toString()) : Data.Level).worldDepth && lvl.group == Data.Level_group.MainLevels && this.user.userStats.hasSeenLevel(lvl.id.toString())) {
                     seenALevelFromNextDepth = true;
                 }
             }
@@ -215,20 +215,20 @@ class Transition extends level.LevelStruct {
         rng.seed = seed;
         if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < (bankChance < 0.0 ? 0.0 : (bankChance > 1.0 ? 1.0 : bankChance)) && !this.user.game.data.hasBankAppeared) {
             var n: Null<Int> = 14;
-            var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
+            var lInfosFlagsProps: Data.Level_flagsProps = this.lInfos.flagsProps;
             if (n != null) {
-                hasFlag = lInfosFlagsProps.genFlags & 1 << cast(n, Int) != 0;
+                hasFlag = lInfosFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0;
             } else {
                 if (null != null) {
-                    hasFlag = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = lInfosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        hasFlag = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
                         if (null != null) {
-                            hasFlag = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = lInfosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                         } else {
-                            hasFlag = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = null == null || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
@@ -237,12 +237,12 @@ class Transition extends level.LevelStruct {
             hasFlag = false;
         }
         if (hasFlag) {
-            for (nextLevel in this.lInfos.nextLevels) {
+            for (nextLevel in this.lInfos.nextLevels.castArray()) {
                 dataLevel3 = Data.level;
                 byId3 = dataLevel3.byId;
-                level = dataLevel3.byId.get(nextLevel.level);
-                for (nextLevelTransition in level.nextLevels) {
-                    if (this.user.userStats.hasSeenLevel(nextLevelTransition.level)) {
+                level = dataLevel3.byId.get(nextLevel.levelId.toString());
+                for (nextLevelTransition in level.nextLevels.castArray()) {
+                    if (this.user.userStats.hasSeenLevel(nextLevelTransition.levelId.toString())) {
                         shouldSpawn = true;
                     }
                 }

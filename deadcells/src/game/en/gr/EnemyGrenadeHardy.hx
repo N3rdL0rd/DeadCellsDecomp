@@ -11,9 +11,9 @@ class EnemyGrenadeHardy extends en.Grenade {
     public static var __eclids: Array<Int> = [18843, 27931, 38538];
 
     public var tHardy: en.mob.ThrowableMushroom;
-    public var skillInf: Rows.MobSkillRow;
+    public var skillInf: Data.Mob_skill;
 
-    public function new(source: Entity, hardy: en.mob.ThrowableMushroom, target: Entity, skillInf: Rows.MobSkillRow) {
+    public function new(source: Entity, hardy: en.mob.ThrowableMushroom, target: Entity, skillInf: Data.Mob_skill) {
         super(source, null);
         this.tHardy = hardy;
         this.skillInf = skillInf;
@@ -39,8 +39,8 @@ class EnemyGrenadeHardy extends en.Grenade {
         var hero: en.Hero = pr.Game.ME.hero;
         this.tHardy.finishedLaunchAt(this.cx, this.cy, false, null);
         if (hero != null) {
-            var itemData: Rows.ItemRow2 = (cast item.getItemData());
-            flag = (itemData.group == 4 || itemData.group == 5 || itemData.group == 6) && item.hasTag("Shield");
+            var itemData: Data.Item = (item.getItemData());
+            flag = (itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) && item.hasTag("Shield");
         } else {
             flag = false;
         }
@@ -57,7 +57,7 @@ class EnemyGrenadeHardy extends en.Grenade {
                 this.tHardy.bump((tHardy3 == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (tHardy3.cx + tHardy3.xr) * 24.0 ? -1 : 1)) * 1.0, -0.2, null);
             } else {
                 if (item.getKindId() == "BubbleShieldPower") {
-                    atk = tool.atk.AttackUtils.createFromHeroItem(hero, item, (cast Data.item.byId.get("BubbleShieldPower") : Rows.ItemRow2).props.power);
+                    atk = tool.atk.AttackUtils.createFromHeroItem(hero, item, Data.item.byId.get("BubbleShieldPower").props.power);
                     tool.atk.AttackUtils.hit(atk, this.tHardy);
                 }
             }

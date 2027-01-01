@@ -83,7 +83,7 @@ class Console extends h2d.Console {
     });
         super.addCommand("inv", "Print inventory", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
         var tierColor: Int;
-        var tier: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; };
+        var tier: Data.Tier;
         var options: Options;
         var options2: Options;
         if (pr.Game.ME == null) {
@@ -92,7 +92,7 @@ class Console extends h2d.Console {
         this.log(pr.Game.ME.hero.inventory.items.length + " item(s)", null);
         for (i in pr.Game.ME.hero.inventory.items) {
             var logText: String = " -> " + Std.string(i);
-            if (i.getItemData().tier1 == null) {
+            if (i.getItemData().tier1Id == null) {
                 tierColor = 11648214;
             } else {
                 tier = (i.getItemData() : Data.Item).tier1;
@@ -107,7 +107,7 @@ class Console extends h2d.Console {
                     } else {
                         options2 = Main.ME.options;
                     }
-                    tierColor = options2.getTierColor(tier.id);
+                    tierColor = options2.getTierColor(tier.id.toString());
                 } else {
                     tierColor = tier.color;
                 }
@@ -160,9 +160,9 @@ class Console extends h2d.Console {
 #end
         super.addCommand("lockItem", "lock one item away", [{ name: "id", t: h2d.Console.ConsoleArg.AString, opt: false }], function(id: String) {
         var item: String = null;
-        for (i in (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>)) {
-            if (i.id == id) {
-                item = i.id;
+        for (i in Data.item.all.castArray()) {
+            if (i.id.toString() == id) {
+                item = i.id.toString();
                 break;
             }
         }
@@ -268,8 +268,8 @@ class Console extends h2d.Console {
             Main.ME.launchGame(LaunchMode.Debug(Main.ME.options.debug.resetUser == true, false, false), null, null);
         });
         super.addCommand("resetBuild", "Reset tiers/itemLevels/affixes", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
-            var itemData: Rows.ItemRow2;
-            var itemData2: Rows.ItemRow2;
+            var itemData: Data.Item;
+            var itemData2: Data.Item;
             if (pr.Game.ME == null) {
                 return;
             }
@@ -277,17 +277,17 @@ class Console extends h2d.Console {
             this.runCommand("/t 1");
             this.runCommand("/il 1");
             for (i in h.inventory.items) {
-                itemData = (cast i.getItemData());
+                itemData = (i.getItemData());
                 var flag: Bool;
-                if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
-                    itemData2 = (cast i.getItemData());
-                    flag = itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3;
+                if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
+                    itemData2 = (i.getItemData());
+                    flag = itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power;
                 } else {
                     flag = true;
                 }
                 var flag2: Bool;
                 if (!flag) {
-                    flag2 = i.getItemData().group == 7;
+                    flag2 = i.getItemData().group == Data.Item_group.Talisman;
                 } else {
                     flag2 = true;
                 }
@@ -355,7 +355,7 @@ class Console extends h2d.Console {
                         value = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) / value2;
                     }
                     var value4: Float = (Const.getLifeScalingFromTier(tid, t) - Const.getLifeScalingFromTier(tid, t - 1)) / Const.getLifeScalingFromTier(tid, t - 1) * 100.0;
-                    var msg = '->   T.$t => x$value / +${Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0)))}%'; var color = (cast Data.tier.byId.get(tid) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color; this.log(msg,color);
+                    var msg = '->   T.$t => x$value / +${Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0)))}%'; var color = Data.tier.byId.get(tid).color; this.log(msg,color);
                 }
             }
             var tid = "Tactic";
@@ -373,7 +373,7 @@ class Console extends h2d.Console {
                         value5 = Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) / value6;
                     }
                     var value8: Float = (Const.getLifeScalingFromTier(tid, t) - Const.getLifeScalingFromTier(tid, t - 1)) / Const.getLifeScalingFromTier(tid, t - 1) * 100.0;
-                    var msg = '->   T.$t => x$value5 / +${Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0)))}%'; var color = (cast Data.tier.byId.get(tid) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color; this.log(msg,color);
+                    var msg = '->   T.$t => x$value5 / +${Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0)))}%'; var color = Data.tier.byId.get(tid).color; this.log(msg,color);
                 }
             }
             var tid = "Survival";
@@ -391,20 +391,20 @@ class Console extends h2d.Console {
                         value9 = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) / value10;
                     }
                     var value12: Float = (Const.getLifeScalingFromTier(tid, t) - Const.getLifeScalingFromTier(tid, t - 1)) / Const.getLifeScalingFromTier(tid, t - 1) * 100.0;
-                    var msg = '->   T.$t => x$value9 / +${Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0)))}%'; var color = (cast Data.tier.byId.get(tid) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color; this.log(msg,color);
+                    var msg = '->   T.$t => x$value9 / +${Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0)))}%'; var color = Data.tier.byId.get(tid).color; this.log(msg,color);
                 }
             }
             var maxLife: Int = 100;
             var testTiers = function(best2: Int, mid2: Int, low: Int): Void {
                 this.log('T.$best2.$mid2.$low (ups=${(best2 + mid2 + low - 3)})', null);
                 var logText: String = "> B: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, best2, mid2, low) + Const.scaleHeroLifeToTier(maxLife, null, best2, low, mid2)) * 0.5) + " HP";
-                var color2: Int = (cast Data.tier.byId.get("Brutality") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
+                var color2: Int = Data.tier.byId.get("Brutality").color;
                 this.log(logText, color2);
                 var logText2: String = "> T: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, mid2, best2, low) + Const.scaleHeroLifeToTier(maxLife, null, low, best2, mid2)) * 0.5) + " HP";
-                var color3: Int = (cast Data.tier.byId.get("Tactic") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
+                var color3: Int = Data.tier.byId.get("Tactic").color;
                 this.log(logText2, color3);
                 var logText3: String = "> S: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, mid2, low, best2) + Const.scaleHeroLifeToTier(maxLife, null, low, mid2, best2)) * 0.5) + " HP";
-                var color4: Int = (cast Data.tier.byId.get("Survival") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
+                var color4: Int = Data.tier.byId.get("Survival").color;
                 this.log(logText3, color4);
             };
             testTiers(15, 9, 4);

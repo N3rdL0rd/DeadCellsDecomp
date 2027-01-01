@@ -24,7 +24,7 @@ class ExplosiveBarrel extends en.Interactive {
     public var rotationSpeed: Float;
     public var minTimeAfterHit: Float;
     public var minTimeAfterWallBounce: Float;
-    public var explosionInf: Rows.MobSkillRow;
+    public var explosionInf: Data.Mob_skill;
     public var sfx: hxd.res.Sound;
     public var outOfGameLifeDuration: Float = 3.0;
     public var lessBright: Bool;
@@ -76,9 +76,9 @@ class ExplosiveBarrel extends en.Interactive {
         var propsPower3: Float;
         var value2: Float;
         super.init();
-        var mobInfo: Rows.MobRow = Data.mob.byId.get("ExplosiveBarrel");
+        var mobInfo = Data.mob.byId.get("ExplosiveBarrel");
         this.explosionInf = null;
-        for (skill in mobInfo.skill) {
+        for (skill in mobInfo.skill.castArray()) {
             if (skill.id == this.getSkillId()) {
                 this.explosionInf = skill;
             }
@@ -222,7 +222,7 @@ class ExplosiveBarrel extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "explosiveBarrel", 0.5, 0.5, Const.DP_ROOM_FRONT, null, null, null);
-        var mobInfo: Rows.MobRow = Data.mob.byId.get("ExplosiveBarrel");
+        var mobInfo = Data.mob.byId.get("ExplosiveBarrel");
         super.setGlowColor(this.activatedByHero ? cast(mobInfo.flesh1, Int) : cast(mobInfo.glowInnerColor, Int), this.activatedByHero ? mobInfo.flesh2 : mobInfo.glowOuterColor, null, null);
     }
 
@@ -766,7 +766,7 @@ class ExplosiveBarrel extends en.Interactive {
             propsPower3 = 0.0;
         }
         this.mobDamage = propsPower3;
-        var mobInfo: Rows.MobRow = Data.mob.byId.get("ExplosiveBarrel");
+        var mobInfo = Data.mob.byId.get("ExplosiveBarrel");
         var flesh: Int;
         if (this.activatedByHero) {
             flesh = cast(mobInfo.flesh1, Int);

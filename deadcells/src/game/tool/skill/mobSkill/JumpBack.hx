@@ -8,7 +8,7 @@ class JumpBack extends tool.skill.OldMobSkill {
         super(id, from);
     }
 
-    public override function initWithInfo(inf: Rows.MobSkillRow): Void {
+    public override function initWithInfo(inf: Data.Mob_skill): Void {
         super.initWithInfo(inf);
         super.addSurroundingCircle(inf.radius);
     }

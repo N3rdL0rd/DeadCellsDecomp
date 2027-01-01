@@ -66,20 +66,20 @@ class ReplaceItem extends Process {
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.wrapper);
         this.line = hSprite;
         var layoutKey: String = "co_alphaLine";
-        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey;
         }
         this.line.alpha = cast(v02, Float);
-        var itemData: Rows.ItemRow2 = (cast item.getItemData());
-        if (itemData.group == 4 || itemData.group == 5 || itemData.group == 6) {
+        var itemData: Data.Item = (item.getItemData());
+        if (itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) {
             equippedWeaponOn = pr.Game.ME.hero.inventory.getEquippedWeaponOn(0);
         } else {
             equippedWeaponOn = pr.Game.ME.hero.inventory.getActiveOn(1);
         }
         this.iiLeft = equippedWeaponOn;
-        var itemData2: Rows.ItemRow2 = (cast item.getItemData());
-        if (itemData2.group == 4 || itemData2.group == 5 || itemData2.group == 6) {
+        var itemData2: Data.Item = (item.getItemData());
+        if (itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield) {
             equippedWeaponOn2 = pr.Game.ME.hero.inventory.getEquippedWeaponOn(1);
         } else {
             equippedWeaponOn2 = pr.Game.ME.hero.inventory.getActiveOn(0);
@@ -160,12 +160,12 @@ class ReplaceItem extends Process {
         return true;
     } };
         var info2: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); } = { acts: [21], label: Lang.t._("Garder en réserve"), cond: function(): Bool {
-        var itemData3: Rows.ItemRow2 = (cast item.getItemData());
-        return (itemData3.group == 4 || itemData3.group == 5 || itemData3.group == 6) && pr.Game.ME.hero.inventory.canPutInBackpack(item);
+        var itemData3: Data.Item = (item.getItemData());
+        return (itemData3.group == Data.Item_group.Melee || itemData3.group == Data.Item_group.Ranged || itemData3.group == Data.Item_group.Shield) && pr.Game.ME.hero.inventory.canPutInBackpack(item);
     }, onAdd: (cLbl) -> cLbl.addCustomIconAt(1, this.backpackIco) };
-        var itemData4: Rows.ItemRow2 = (cast item.getItemData());
+        var itemData4: Data.Item = (item.getItemData());
 
-        super.createControlLabel(cast ([(cast info : { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }), info2, { acts: [(itemData4.group != 4 && itemData4.group != 5 && itemData4.group != 6 ? 21 : 20)], label: Lang.t._("Inverser"), cond: (null : (Void -> Bool)) }, { acts: [14], label: Lang.t._("Valider"), cond: () -> this.curDesc != null }, { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
+        super.createControlLabel(cast ([(cast info : { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }), info2, { acts: [(itemData4.group != Data.Item_group.Melee && itemData4.group != Data.Item_group.Ranged && itemData4.group != Data.Item_group.Shield ? 21 : 20)], label: Lang.t._("Inverser"), cond: (null : (Void -> Bool)) }, { acts: [14], label: Lang.t._("Valider"), cond: () -> this.curDesc != null }, { acts: [16], label: Lang.t._("Retour"), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
         this.curDesc = null;
         this.onResize();
         var fb2: FlowBox = this.fb;
@@ -220,8 +220,8 @@ class ReplaceItem extends Process {
         this.tw.createMs(this.riDesc.x, xRight, 200.0);
         var heroInventory: tool.Inventory = pr.Game.ME.hero.inventory;
         var item: tool.InventItem = this.item;
-        var itemData: Rows.ItemRow2 = (cast item.getItemData());
-        heroInventory.swapItems(itemData.group == 4 || itemData.group == 5 || itemData.group == 6);
+        var itemData: Data.Item = (item.getItemData());
+        heroInventory.swapItems(itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield);
         pr.Game.ME.hero.onEquipedItemsChange(true);
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_switch_weapon, null);
         if (this.curDesc != null) {
@@ -234,7 +234,7 @@ class ReplaceItem extends Process {
             var tw4: Tweenie = this.tw;
             var value: Float = (this.liDesc == this.curDesc ? 0.5 : 1.0);
             layoutKey = "ts_speedCursor";
-            var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
@@ -242,7 +242,7 @@ class ReplaceItem extends Process {
             var tw5: Tweenie = this.tw;
             var value2: Float = (this.riDesc == this.curDesc ? 0.5 : 1.0);
             layoutKey = "ts_speedCursor";
-            var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v03: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
@@ -307,7 +307,7 @@ class ReplaceItem extends Process {
             var to1: Float = this.curDesc.x;
             var key: String;
             key = "ts_speedCursor";
-            var v1: Null<Float> = (cast Data.gui.byId.get(key) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v1: Null<Float> = Data.gui.byId.get(key).v0;
             if (v1 == null) {
                 throw "Castle - GUI : there is no float value for " + key;
             }
@@ -315,7 +315,7 @@ class ReplaceItem extends Process {
             var tw2 = this.tw;
             var to2: Float = (this.liDesc == this.curDesc ? 0.5 : 1.0);
             key = "ts_speedCursor";
-            var v2: Null<Float> = (cast Data.gui.byId.get(key) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v2: Null<Float> = Data.gui.byId.get(key).v0;
             if (v2 == null) {
                 throw "Castle - GUI : there is no float value for " + key;
             }
@@ -323,7 +323,7 @@ class ReplaceItem extends Process {
             var tw3 = this.tw;
             var to3: Float = (this.riDesc == this.curDesc ? 0.5 : 1.0);
             key = "ts_speedCursor";
-            var v3: Null<Float> = (cast Data.gui.byId.get(key) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v3: Null<Float> = Data.gui.byId.get(key).v0;
             if (v3 == null) {
                 throw "Castle - GUI : there is no float value for " + key;
             }
@@ -333,8 +333,8 @@ class ReplaceItem extends Process {
         redCross.x = this.curDesc.x + (this.curDesc.wid >> 1);
         redCross.y = this.curDesc.y + (this.curDesc.hei >> 1);
         var curDescIi: tool.InventItem = this.curDesc.ii;
-        var itemData: Rows.ItemRow2 = (cast curDescIi.getItemData());
-        if ((itemData.group == 4 || itemData.group == 5 || itemData.group == 6) && (curDescIi.hasTag("DualWeaponBase") || curDescIi.hasTag("DualWeaponOffhand"))) {
+        var itemData: Data.Item = (curDescIi.getItemData());
+        if ((itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) && (curDescIi.hasTag("DualWeaponBase") || curDescIi.hasTag("DualWeaponOffhand"))) {
             this.redCrossBis.set_visible(true);
             if (this.curDesc == this.liDesc) {
                 offDesc = this.riDesc;
@@ -616,8 +616,8 @@ class ReplaceItem extends Process {
     }
 
     public override function update(): Void {
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
         var fn: (Void -> Dynamic);
         var fn2: (Void -> Float);
         var fn3: ((Dynamic) -> Void);
@@ -853,8 +853,8 @@ class ReplaceItem extends Process {
                         }
                         item3._itemData = dataItem.byId.get(kindId);
                     }
-                    itemData = (cast item3._itemData);
-                    if (controller5.isPressed((itemData.group != 4 && itemData.group != 5 && itemData.group != 6 ? 21 : 20))) {
+                    itemData = (item3._itemData);
+                    if (controller5.isPressed((itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield ? 21 : 20))) {
                         this.onSwap();
                     } else {
                         var item4: tool.InventItem = this.item;
@@ -892,9 +892,9 @@ class ReplaceItem extends Process {
                             }
                             item4._itemData = dataItem2.byId.get(kindId);
                         }
-                        itemData2 = (cast item4._itemData);
+                        itemData2 = (item4._itemData);
                         var isPressed: Bool;
-                        if (itemData2.group == 4 || itemData2.group == 5 || itemData2.group == 6) {
+                        if (itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield) {
                             var controller6: tool.Controller.ControllerAccess = this.controller;
                             isPressed = controller6.isPressed(21);
                         } else {
@@ -953,7 +953,7 @@ class ReplaceItem extends Process {
     public override function postUpdate(): Void {
         super.postUpdate();
         var value: Float = this.ftime * 0.1;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("co_blinkCursorSpeed").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
         }

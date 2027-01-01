@@ -89,10 +89,10 @@ class RootTrap extends en.Active {
         var libPages2: Array<h2d.Tile>;
         var frameData3: FrameData;
         var frameData4: FrameData;
-        var itemData: Rows.ItemRow2;
-        var props: Rows.ItemRowProps;
-        var itemData2: Rows.ItemRow2;
-        var itemData3: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var props: Data.Item_props;
+        var itemData2: Data.Item;
+        var itemData3: Data.Item;
         super.fixedUpdate();
         if (this.victim != null) {
             var victim4: en.Mob = this.victim;
@@ -607,7 +607,7 @@ class RootTrap extends en.Active {
                                 }
                                 item3._itemData = dataItem.byId.get(enumParam);
                             }
-                            itemData = (cast item3._itemData);
+                            itemData = (item3._itemData);
                         }
                         props = itemData.props;
                         var propsDuration: Float = cast(itemData.props.duration, Float);
@@ -667,7 +667,7 @@ class RootTrap extends en.Active {
                     }
                     item4._itemData = dataItem2.byId.get(enumParam);
                 }
-                itemData2 = (cast item4._itemData);
+                itemData2 = (item4._itemData);
             }
             var propsDps: Dynamic = itemData2.props.dps;
             var propsDps2: Float;
@@ -733,7 +733,7 @@ class RootTrap extends en.Active {
                     }
                     item5._itemData = dataItem3.byId.get(enumParam);
                 }
-                itemData3 = (cast item5._itemData);
+                itemData3 = (item5._itemData);
             }
             var dmg: Float = Const.scaleHeroValueToTier(propsDps2 * cast(itemData3.props.effectCD, Float), Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) * (1.0 + this.item.getDamageBonus());
             this.victim.setAffectS(107, 0.4, dmg, null);

@@ -30,7 +30,7 @@ class Stunning extends en.gr.GrenadeSkill {
 
     public override dynamic function onTrigger(): Void {
         var enumParam: String;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var propsPower2: Float;
         var value: Float;
         var dist: Float;
@@ -39,7 +39,7 @@ class Stunning extends en.gr.GrenadeSkill {
         th.filterUntargetables();
         th.filterBySight(null, (null : Null<Int>));
         var item3: tool.InventItem = this.item;
-        th.filterByGrenadeDistance(cast(item3.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float), null);
+        th.filterByGrenadeDistance(cast(item3.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float), null);
         var value4: Null<Float> = 0.1;
         var value5: Null<Float> = 0.1;
         if (value5 == null) {
@@ -53,12 +53,12 @@ class Stunning extends en.gr.GrenadeSkill {
         var xPx: Float = (this.cx + this.xr) * 24.0;
         var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item5: tool.InventItem = this.item;
-        FlashLight.create(level2, xPx, centerY, 16773303, cast(item5.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float) * 24.0 * 1.3, 1.5, 1.5, null);
+        FlashLight.create(level2, xPx, centerY, 16773303, cast(item5.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float) * 24.0 * 1.3, 1.5, 1.5, null);
         var fx2: Fx = this._level.fx;
         var xPx2: Float = (this.cx + this.xr) * 24.0;
         var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item6: tool.InventItem = this.item;
-        fx2.deflagration(xPx2, centerY2, cast(item6.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float) * 24.0, 16777215, 14869218);
+        fx2.deflagration(xPx2, centerY2, cast(item6.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float) * 24.0, 16777215, 14869218);
         var entitys: Array<Entity> = ([] : Array<Entity>);
         for (current in th.currents) {
             if (!current.out) {
@@ -67,20 +67,20 @@ class Stunning extends en.gr.GrenadeSkill {
         }
         for (e in entitys) {
             var item7: tool.InventItem = this.item;
-            itemData = (cast item7.getItemData());
+            itemData = (item7.getItemData());
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroGrenade(this, item7._itemData.props.power);
             tool.atk.AttackUtils.hit(a, e);
             if (a.isSuccess()) {
                 var item4: tool.InventItem = this.item;
                 var t: Float = cast(item4.getItemData().props.duration, Float) * e.getDiminishingFactor(18, 10, 35, null);
                 if (this.item.hasAffix("LongStun")) {
-                    t *= 1.0 + cast((cast Data.affix.byId.get("LongStun") : Rows.AffixRow).props.prct, Float);
+                    t *= 1.0 + cast(Data.affix.byId.get("LongStun").props.prct, Float);
                 }
                 e.setAffectS(8, t);
             }
         }
         var item8: tool.InventItem = this.item;
-        var value10: Float = cast(item8.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float);
+        var value10: Float = cast(item8.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float);
         var item9: tool.InventItem = this.item;
         var propsPower: Dynamic = item9.getItemData().props.power;
         var valueRnd: libs.Rand = null;
@@ -137,8 +137,8 @@ class Stunning extends en.gr.GrenadeSkill {
             var n: Null<Int> = 5;
             var metaBit: Null<Int> = null;
             var visualBit: Null<Int> = null;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
-            var flag: Bool = (genBit != null ? infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? infosFlagsProps.visualFlags & 1 << cast(visualBit, Int) != 0 : true)))));
+            var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
+            var flag: Bool = (genBit != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true)))));
             if (flag) {
                 for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
                     if (listCurrentQuadElement == null) {

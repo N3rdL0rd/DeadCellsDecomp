@@ -124,20 +124,20 @@ class StructInterpreter extends tool.mod.script.ScriptInterpreter {
         return false;
     }
 
-    public function getCustomLevelInfo(_levelInfo: Rows.LevelRow2): Rows.LevelRow2 {
+    public function getCustomLevelInfo(_levelInfo: Data.Level): Data.Level {
         var modifiedInfo: tool.mod.script.LevelInfo = new tool.mod.script.LevelInfo(_levelInfo);
         this.entryPoint = "setLevelInfo";
         super.executeScriptImpl([modifiedInfo]);
         this.entryPoint = "setLevelProps";
         super.executeScriptImpl([modifiedInfo.props]);
         if (this.active && _levelInfo != null) {
-            return cast { id: _levelInfo.id, name: modifiedInfo.name, biome: modifiedInfo.biome, transitionTo: (cast _levelInfo : Data.Level).transitionTo, worldDepth: _levelInfo.worldDepth, mobs: this.getMobRoster(), props: modifiedInfo.props, specificSubBiome: _levelInfo.specificSubBiome, baseLootLevel: modifiedInfo.baseLootLevel, cellBonus: modifiedInfo.cellBonus, tripleUps: modifiedInfo.tripleUps, doubleUps: modifiedInfo.doubleUps, mobDensity: modifiedInfo.mobDensity, eliteWanderChance: modifiedInfo.eliteWanderChance, eliteRoomChance: modifiedInfo.eliteRoomChance, flags: modifiedInfo.flags, flagsProps: _levelInfo.flagsProps, lootFlags: _levelInfo.flagsProps.lootFlags, specificLoots: _levelInfo.specificLoots, goldBonus: modifiedInfo.gold, loreDescriptions: modifiedInfo.loreDescriptions };
+            return cast { id: _levelInfo.id.toString(), name: modifiedInfo.name, biome: modifiedInfo.biome, transitionTo: _levelInfo.transitionTo, worldDepth: _levelInfo.worldDepth, mobs: this.getMobRoster(), props: modifiedInfo.props, specificSubBiome: _levelInfo.specificSubBiome, baseLootLevel: modifiedInfo.baseLootLevel, cellBonus: modifiedInfo.cellBonus, tripleUps: modifiedInfo.tripleUps, doubleUps: modifiedInfo.doubleUps, mobDensity: modifiedInfo.mobDensity, eliteWanderChance: modifiedInfo.eliteWanderChance, eliteRoomChance: modifiedInfo.eliteRoomChance, flags: modifiedInfo.flags, flagsProps: _levelInfo.flagsProps, lootFlags: _levelInfo.flagsProps.lootFlags.toInt(), specificLoots: _levelInfo.specificLoots, goldBonus: modifiedInfo.gold, loreDescriptions: modifiedInfo.loreDescriptions };
         }
-        return cast Data.level.byId.get(modifiedInfo.id);
+        return Data.level.byId.get(modifiedInfo.id);
     }
 
-    public function getMobRoster(): Array<Rows.LevelMobsRow> {
-        var res: Array<Rows.LevelMobsRow> = ([] : Array<Rows.LevelMobsRow>);
+    public function getMobRoster(): Array<Data.Level_mobs> {
+        var res: Array<Data.Level_mobs> = ([] : Array<Data.Level_mobs>);
         if (this.active) {
             this.entryPoint = "buildMobRoster";
             var mobList: Array<tool.mod.script.LevelMob> = ([] : Array<tool.mod.script.LevelMob>);
@@ -168,7 +168,7 @@ class StructInterpreter extends tool.mod.script.ScriptInterpreter {
     }
 
     public function setLevelInfoFrom(_levelName: String, _levelInfo: tool.mod.script.LevelInfo): Void {
-        var level: Rows.LevelRow2 = Data.level.resolve(_levelName, true);
+        var level = Data.level.resolve(_levelName, true);
         if (level == null) {
             throw "setLevelInfoFrom : The level \"" + _levelName + "\" from which the mob roster should be pulled does not exist.";
         }
@@ -176,7 +176,7 @@ class StructInterpreter extends tool.mod.script.ScriptInterpreter {
     }
 
     public function setLevelPropsFrom(_levelName: String, _levelProps: tool.mod.script.LevelProps): Void {
-        var level: Rows.LevelRow2 = Data.level.resolve(_levelName, true);
+        var level = Data.level.resolve(_levelName, true);
         if (level == null) {
             throw "setLevelPropsFrom : The level \"" + _levelName + "\" from which the mob roster should be pulled does not exist.";
         }
@@ -184,7 +184,7 @@ class StructInterpreter extends tool.mod.script.ScriptInterpreter {
     }
 
     public function addMobRosterFrom(_levelName: String, _mobList: Array<tool.mod.script.LevelMob>): Void {
-        var level: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: Rows.ItemRowIcon; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Data.Level_mobs>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: Rows.LevelRowProps; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = Data.level.resolve(_levelName, true);
+        var level = Data.level.resolve(_levelName, true);
         if (level == null) {
             throw "addMobRosterFrom : The level \"" + _levelName + "\" from which the info should be pulled does not exist.";
         }

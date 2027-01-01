@@ -132,7 +132,7 @@ class Pitcher extends en.Mob {
     }
 
     public function chooseThrowingSpot(): tool.CPoint {
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("throw");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("throw");
         var hasSpikes: ((tool.CPoint) -> Bool) = function(pt: tool.CPoint): Bool {
         var flag: Bool;
         var n: Int;
@@ -364,7 +364,7 @@ class Pitcher extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("throw");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("throw");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, 3.0, null, null, null);
         atk.dynOnChargeStart = () -> {
@@ -443,7 +443,7 @@ class Pitcher extends en.Mob {
         }
         return;
     };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("grabHardy");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("grabHardy");
         this.grabHardyAtk = super.createOldMobSkill(inf3);
         this.grabHardyAtk.addSurroundingCircle(inf3.radius);
         this.grabHardyAtk.canUse = function(): Bool {
@@ -687,7 +687,7 @@ class Pitcher extends en.Mob {
         }
         return absDx >= 2.0;
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("throwRock");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("throwRock");
         this.throwRockAtk = super.createOldMobSkill(inf2);
         this.throwRockAtk.addFrontRect(inf2.radius, 3.0, inf2.props.triggerDistance, null, null);
         this.throwRockAtk.canUse = function(): Bool {

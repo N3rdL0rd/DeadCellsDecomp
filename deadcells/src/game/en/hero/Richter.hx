@@ -50,12 +50,12 @@ class Richter extends en.Hero {
         return (super.getLifeRatio() <= 0.33 ? "runInjured" : "run");
     }
 
-    public override function getSkinInfo(): Rows.SkinRow {
-        var all = (cast (cast (Data.skin.all)) : Array<Rows.SkinRow>);
+    public override function getSkinInfo(): Data.Skin {
+        var all = Data.skin.all;
         var i: Int = 0;
         while (i < all.length) {
             var s = all[i++];
-            if (s.item == "RichterROB") {
+            if (s.itemId == Data.ItemKind.RichterROB) {
                 return s;
             }
         }
@@ -476,7 +476,7 @@ class Richter extends en.Hero {
                 if (lastAtkDataSource._infos == null) {
                     lastAtkDataSource._infos = Data.mob.byId.get(lastAtkDataSource.type);
                 }
-                userUserStats.killedByMob(lastAtkDataSource._infos.id);
+                userUserStats.killedByMob(lastAtkDataSource._infos.id.toString());
             } else {
                 var atkData2: tool.atk.AttackData = this.lastAtkData;
                 if (atkData2.source != null && Std.is(atkData2.source, en.LevelTrap)) {

@@ -50,7 +50,7 @@ class BonePillar extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("shoot");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(cast 15, 10.0, null, null, true);
         atk.dynOnChargeStart = () -> {

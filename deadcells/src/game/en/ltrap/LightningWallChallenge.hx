@@ -65,11 +65,11 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         }
     };
         super(lvl, x, y, custId);
-        this.radius = 24 * (cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value1, Int) : Int);
+        this.radius = 24 * (cast(Data.truelle.byId.get("U28_LightningTrapRetractable").value1, Int) : Int);
         if (retractable) {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            cd2.setF("cycle", cast(((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0 + offset), Float) * cd3.baseFps, false);
+            cd2.setF("cycle", cast((Data.truelle.byId.get("U28_LightningTrapRetractable").value0 + offset), Float) * cd3.baseFps, false);
         }
     }
 
@@ -225,14 +225,14 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             var alive: Bool = this.alive;
             this.alive = !alive;
             if (!this.alive) {
-                this.cd.setS("startCyclePreview", (cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float) - this.previewTime), false);
+                this.cd.setS("startCyclePreview", (cast(Data.truelle.byId.get("U28_LightningTrapRetractable").value0, Float) - this.previewTime), false);
                 for (c in this.chains) {
                     c.alpha = 0.0;
                 }
             } else {
                 super.initSfx();
             }
-            this.cd.setS("cycle", cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float), false);
+            this.cd.setS("cycle", cast(Data.truelle.byId.get("U28_LightningTrapRetractable").value0, Float), false);
             var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
             nativeArray[0] = cast { inner: this.retractableBaseColor };
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);

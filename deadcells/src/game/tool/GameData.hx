@@ -54,9 +54,9 @@ class GameData implements hxbit.Serializable {
     @:s public var currentCursedLevel: String;
     public var sUser: User;
 
-    public function new(user: User, seed: Int, lvl: Rows.LevelRow2, isTwitch: Bool, isCustom: Bool) {
+    public function new(user: User, seed: Int, lvl: Data.Level, isTwitch: Bool, isCustom: Bool) {
         this.gameSeed = seed;
-        this.mainLevel = lvl.id;
+        this.mainLevel = lvl.id.toString();
         this.curRunId = user.userStats.runs;
         this.itemPermaId = 0;
         this.legendaryMobBonus = 0.0;
@@ -96,14 +96,14 @@ class GameData implements hxbit.Serializable {
         this.gameFlags = new haxe.ds.StringMap<Int>();
         this.inventory = new tool.Inventory();
         this.inventory.add(tool.InventItem.fromItem((this._twitchMode && Std.int(cast 0) > 0 && this.twitchTalismanAffix ? "TwitchTalisman" : "PrisonerCloth"), null).addAffix("StartItem"));
-        if (Main.ME.options.debug == null || lvl.group == 4 || this.cgData != null && this.cgData.hasCustomStartEquipment()) {
-            if (lvl.group == 4 || this.cgData == null && !user.itemMeta.hasUnlockedItem("RandomCC") || this.cgData != null && !this.cgData.hasCustomStartEquipment() && (!user.itemMeta.hasUnlockedItem("RandomCC") || this.cgData.itemIsLocked("RandomCC"))) {
+        if (Main.ME.options.debug == null || lvl.group == Data.Level_group.Scoring || this.cgData != null && this.cgData.hasCustomStartEquipment()) {
+            if (lvl.group == Data.Level_group.Scoring || this.cgData == null && !user.itemMeta.hasUnlockedItem("RandomCC") || this.cgData != null && !this.cgData.hasCustomStartEquipment() && (!user.itemMeta.hasUnlockedItem("RandomCC") || this.cgData.itemIsLocked("RandomCC"))) {
                 var ii: tool.InventItem;
                 ii = tool.InventItem.fromItem("StartSword", null);
                 ii.addAffix("StartItem");
                 this.inventory.add(ii);
             }
-            if (lvl.group == 4) {
+            if (lvl.group == Data.Level_group.Scoring) {
             }
         }
         for (k in user.itemMeta.permanentItems) {

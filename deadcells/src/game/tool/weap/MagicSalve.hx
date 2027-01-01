@@ -37,7 +37,7 @@ class MagicSalve extends tool.Weapon {
         var item3: tool.InventItem = this.item;
         item3.getItemData();
         var ang: Float;
-        var inf: Rows.ItemRow2 = item3._itemData;
+        var inf: Data.Item = item3._itemData;
         var range: Float = (cast Const.value0("ShootRange")) * cast(inf.props.range, Float);
         super.consumeAmmo();
         var owner2: en.Hero = this.owner;

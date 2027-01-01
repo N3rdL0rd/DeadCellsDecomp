@@ -6,7 +6,7 @@ import level.LevelTypes.SpotFlags;
 import level.Room;
 
 class MobSkill extends tool.skill.Skill {
-    public var infos: { var area: Array<Rows.MobRowNewSkillArea>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Rows.MobRowNewSkillCommonEffects>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Rows.MobNewSkillFxRow>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Rows.MobRowNewSkillProjectile>; var props: Rows.MobSkillRowProps; var sfx: Array<Rows.MobRowNewSkillSfx>; var triggerFlags: Int; };
+    public var infos: Data.Mob_newSkill;
     public var index: Int;
     public var hasAnnounceFx: Bool;
     public var announced: Bool;
@@ -74,15 +74,15 @@ class MobSkill extends tool.skill.Skill {
         return this.canUse();
     }
 
-    public override function useMobSkillInfos(inf: { var area: Array<Rows.MobRowNewSkillArea>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Rows.MobRowNewSkillCommonEffects>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Rows.MobNewSkillFxRow>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Rows.MobRowNewSkillProjectile>; var props: Rows.MobSkillRowProps; var sfx: Array<Rows.MobRowNewSkillSfx>; var triggerFlags: Int; }): Void {
+    public override function useMobSkillInfos(inf: Data.Mob_newSkill): Void {
         super.useMobSkillInfos(inf);
-        this.hasAnnounceFx = inf.triggerFlags & ((cast 1 : Int) << 0) == 0;
-        this.manual = inf.triggerFlags & ((cast 1 : Int) << 1) != 0;
-        this.allowInAir = inf.triggerFlags & ((cast 1 : Int) << 2) != 0;
-        this.allowSameSkillNearby = inf.triggerFlags & ((cast 1 : Int) << 3) != 0;
-        this.ignoreGlobalCD = inf.triggerFlags & ((cast 1 : Int) << 4) != 0;
-        this.canCancelOtherSkills = inf.triggerFlags & ((cast 1 : Int) << 5) != 0;
-        this.canTriggerThroughWalls = inf.triggerFlags & ((cast 1 : Int) << 6) != 0;
+        this.hasAnnounceFx = !inf.triggerFlags.has(Data.Mob_newSkill_triggerFlags.DisableAnnounce);
+        this.manual = inf.triggerFlags.has(Data.Mob_newSkill_triggerFlags.Manual);
+        this.allowInAir = inf.triggerFlags.has(Data.Mob_newSkill_triggerFlags.AllowInAir);
+        this.allowSameSkillNearby = inf.triggerFlags.has(Data.Mob_newSkill_triggerFlags.AllowSameSkillNearby);
+        this.ignoreGlobalCD = inf.triggerFlags.has(Data.Mob_newSkill_triggerFlags.IgnoreGlobalCD);
+        this.canCancelOtherSkills = inf.triggerFlags.has(Data.Mob_newSkill_triggerFlags.CanCancelOtherSkills);
+        this.canTriggerThroughWalls = inf.triggerFlags.has(Data.Mob_newSkill_triggerFlags.CanTriggerThroughWalls);
     }
 
     public function getTouchingAreaFor(e: Entity, ignoreNoTrigger: Bool = false): tool.skill.SkillArea {
@@ -429,7 +429,7 @@ class MobSkill extends tool.skill.Skill {
                             mobById = Data.mob.byId;
                             owner2._infos = mobById.get(owner2.type);
                         }
-                        flag17 = owner2._infos.genTags & 1 << (2 : Int) != 0;
+                        flag17 = owner2._infos.genTags.has(Data.Mob_genTags.WorldBoss);
                     } else {
                         flag17 = false;
                     }

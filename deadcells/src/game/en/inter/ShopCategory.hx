@@ -44,7 +44,7 @@ class ShopCategory extends en.Interactive {
                 case "Tactic":
                     cat = "ColorlessTactic";
             }
-            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get(cat);
+            var truelleData = Data.truelle.byId.get(cat);
             t = Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
         }
         this.icon = new h2d.Bitmap(t, null);

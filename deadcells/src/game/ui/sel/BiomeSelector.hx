@@ -11,14 +11,14 @@ import ui.Text;
 
 class BiomeSelector extends GridSelector {
     public var groups: Array<Int>;
-    public var levels: Array<{ var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Rows.LevelRow2; var mobTier: Int; var name: String; var scrollUps: Int; }>;
-    public var validateCb: (({ var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Rows.LevelRow2; var mobTier: Int; var name: String; var scrollUps: Int; }) -> Void);
+    public var levels: Array<{ var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; }>;
+    public var validateCb: (({ var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; }) -> Void);
     public var rightFlowHei: Int;
     public var rightFlowWid: Int;
     public var nameText: Text;
     public var preSelectedBiome: String;
 
-    public function new(groups: Array<Int>, validateCb: (({ var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Rows.LevelRow2; var mobTier: Int; var name: String; var scrollUps: Int; }) -> Void), preSelectedBiome: String) {
+    public function new(groups: Array<Int>, validateCb: (({ var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; }) -> Void), preSelectedBiome: String) {
         this.rightFlowWid = 192;
         this.rightFlowHei = 192;
         this.groups = groups;
@@ -27,7 +27,7 @@ class BiomeSelector extends GridSelector {
         super();
     }
 
-    public function get_curBiome(): { var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Rows.LevelRow2; var mobTier: Int; var name: String; var scrollUps: Int; } {
+    public function get_curBiome(): { var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; } {
         return this.levels[super.getEntryAt(this.curX, this.curY).i];
     }
 
@@ -45,13 +45,13 @@ class BiomeSelector extends GridSelector {
 
     public override function initGrid(): Void {
         var tile: h2d.Tile;
-        this.levels = ([] : Array<{ var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Rows.LevelRow2; var mobTier: Int; var name: String; var scrollUps: Int; }>);
-        var dataLevels: Array<Rows.LevelRow2> = (cast Data.level.all : Array<Rows.LevelRow2>).copy();
+        this.levels = ([] : Array<{ var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; }>);
+        var dataLevels: Array<Data.Level> = Data.level.all.toArrayCopy();
         for (level in dataLevels) {
             if (this.levelIsFiltered(level)) {
-                tile = Assets.levelLogos.getLevelLogo(level.id);
+                tile = Assets.levelLogos.getLevelLogo(level.id.toString());
                 tile.scaleToSize(this.get_entryWid(), this.get_entryHei());
-                this.levels.push({ level: level, id: level.id, name: Lang.t.get(level.name, null), bitmap: new h2d.Bitmap(tile, null), mobTier: Cdb.getMobTier(level.id, pr.Game.ME.user.br_numActivated()), scrollUps: tool.DebugInventoryGen.getEstimatedScrollUps(pr.Game.ME.user, level.id) + 3, gearLevel: level.baseLootLevel + pr.Game.ME.user.br_getExtraLootLevel() });
+                this.levels.push({ level: level, id: level.id.toString(), name: Lang.t.get(level.name, null), bitmap: new h2d.Bitmap(tile, null), mobTier: Cdb.getMobTier(level.id.toString(), pr.Game.ME.user.br_numActivated()), scrollUps: tool.DebugInventoryGen.getEstimatedScrollUps(pr.Game.ME.user, level.id.toString()) + 3, gearLevel: level.baseLootLevel + pr.Game.ME.user.br_getExtraLootLevel() });
             }
         }
         this.levels.sort((a, b) -> {
@@ -86,10 +86,10 @@ class BiomeSelector extends GridSelector {
         }
     }
 
-    public function levelIsFiltered(level: Rows.LevelRow2): Bool {
+    public function levelIsFiltered(level: Data.Level): Bool {
         var inGroup: Bool = false;
         for (group in this.groups) {
-            if (level.group == group) {
+            if (level.group.toInt() == group) {
                 inGroup = true;
                 break;
             }
@@ -97,25 +97,25 @@ class BiomeSelector extends GridSelector {
         var flag: Bool;
         if (inGroup) {
             var n: Null<Int> = 16;
-            var level_FlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = level.flagsProps;
+            var level_FlagsProps: Data.Level_flagsProps = level.flagsProps;
             var hasFlag: Bool;
             if (n != null) {
-                hasFlag = level_FlagsProps.genFlags & 1 << cast(n, Int) != 0;
+                hasFlag = level_FlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0;
             } else {
                 var zzShiftLoot: Null<Int> = null;
                 var zzShiftGameplay: Null<Int> = null;
                 var zzShiftMeta: Null<Int> = null;
                 var zzShiftVisual: Null<Int> = null;
                 if (zzShiftLoot != null) {
-                    hasFlag = level_FlagsProps.lootFlags & 1 << cast(zzShiftLoot, Int) != 0;
+                    hasFlag = level_FlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0;
                 } else {
                     if (zzShiftGameplay != null) {
-                        hasFlag = level_FlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay, Int) != 0;
+                        hasFlag = level_FlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0;
                     } else {
                         if (zzShiftMeta != null) {
-                            hasFlag = level_FlagsProps.metaFlags & 1 << cast(zzShiftMeta, Int) != 0;
+                            hasFlag = level_FlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta, Int) != 0;
                         } else {
-                            hasFlag = zzShiftVisual == null || level_FlagsProps.visualFlags & 1 << cast(zzShiftVisual, Int) != 0;
+                            hasFlag = zzShiftVisual == null || level_FlagsProps.visualFlags.toInt() & 1 << cast(zzShiftVisual, Int) != 0;
                         }
                     }
                 }
@@ -124,7 +124,7 @@ class BiomeSelector extends GridSelector {
         } else {
             flag = false;
         }
-        return flag && level.id != "Bank";
+        return flag && level.id != Data.LevelKind.Bank;
     }
 
     public override function initRightFlow(): Void {

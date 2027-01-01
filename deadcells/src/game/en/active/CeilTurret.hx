@@ -229,7 +229,7 @@ class CeilTurret extends en.active.Turret {
     }
 
     public override function initStats(): Void {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var item: tool.InventItem;
         super.initStats();
         if (this.floating) {
@@ -272,11 +272,11 @@ class CeilTurret extends en.active.Turret {
     }
 
     public override function shoot(e: Entity): Void {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var propsDps2: Float;
         var value: Float;
         var propsDps4: Float;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         var currentGroup: LibGroup;
         var currentGroup2: LibGroup;
         var frame: FrameData;
@@ -287,7 +287,7 @@ class CeilTurret extends en.active.Turret {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         var propsDps: Dynamic = itemData.props.dps;
         var rand: libs.Rand = null;
@@ -341,7 +341,7 @@ class CeilTurret extends en.active.Turret {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData2.props.effectCD, Float));
         atk.breachBonus = -1.0;
@@ -485,7 +485,7 @@ class CeilTurret extends en.active.Turret {
     }
 
     public function startFloating(): Void {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         super.cancelVelocities();
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("shake", 0.7 * this.cd.baseFps, false);
@@ -496,7 +496,7 @@ class CeilTurret extends en.active.Turret {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         cd3.setF("floatLimit", cast(itemData.props.duration, Float) * cd4.baseFps, false);
         for (e in this.balloons) {

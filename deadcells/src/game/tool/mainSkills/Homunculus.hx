@@ -5,7 +5,7 @@ import libs.data.GetText;
 import libs.heaps.slib.AnimManager;
 
 class Homunculus extends tool.HeroMainSkill {
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Data.Hero_skills) {
         super(hero, game, skillInfos);
     }
 
@@ -44,8 +44,8 @@ class Homunculus extends tool.HeroMainSkill {
                 var gameplayBit: Null<Int> = null;
                 var metaBit: Null<Int> = 0;
                 var visualBit: Null<Int> = null;
-                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.hero._level.map.infos.flagsProps;
-                !(genBit != null ? infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0 : (gameplayBit != null ? infosFlagsProps.gameplayFlags & 1 << cast(gameplayBit, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0 : visualBit == null || infosFlagsProps.visualFlags & 1 << cast(visualBit, Int) != 0)))) || this.hero._level.get_mobsLeftCount() / this.hero._level.get_totalMobCount() > 0.1;
+                var infosFlagsProps: Data.Level_flagsProps = this.hero._level.map.infos.flagsProps;
+                !(genBit != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (gameplayBit != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplayBit, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : visualBit == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0)))) || this.hero._level.get_mobsLeftCount() / this.hero._level.get_totalMobCount() > 0.1;
             }) : false)) {
                 this.hero._level.fx.refusal(this.hero.get_headX(), this.hero.get_headY(), 0.75);
                 return false;

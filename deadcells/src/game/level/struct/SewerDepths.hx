@@ -8,7 +8,7 @@ import libs.Rand;
 class SewerDepths extends level.LevelStruct {
     public var branches: Array<String>;
 
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
     }
 
@@ -113,7 +113,7 @@ class SewerDepths extends level.LevelStruct {
     }
 
     public override function allowLoreRoomBefore(r: RoomNode): Bool {
-        return (r.forcedTemplate == null || r.forcedTemplate.id != "SewerDepthsEndItems") && (r.forcedTemplate == null || r.forcedTemplate.id != "SewerDepthsEndSpecial") && super.allowLoreRoomBefore(r);
+        return (r.forcedTemplate == null || r.forcedTemplate.id != Data.RoomKind.SewerDepthsEndItems) && (r.forcedTemplate == null || r.forcedTemplate.id != Data.RoomKind.SewerDepthsEndSpecial) && super.allowLoreRoomBefore(r);
     }
 
     public override function finalize(): Void {
@@ -130,7 +130,7 @@ class SewerDepths extends level.LevelStruct {
         super.createNode(null, "SewerSecret", null, null).addBefore(t, null);
         super.createNode("Corridor", null, null, null).addBefore(t, null);
         var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast sTargets : Array<RoomNode>));
-        dh.score(function(element1) return element1.calcDistanceCond((roomNode) -> roomNode.forcedTemplate != null && roomNode.forcedTemplate.id == "SewerSecret", true) * 2);
+        dh.score(function(element1) return element1.calcDistanceCond((roomNode) -> roomNode.forcedTemplate != null && roomNode.forcedTemplate.id == Data.RoomKind.SewerSecret, true) * 2);
         dh.score(function(element2) {
             element2;
             var rng2: Rand = this.rng;
@@ -141,10 +141,10 @@ class SewerDepths extends level.LevelStruct {
         super.createNode(null, "SewerSecret2", null, null).addBefore(dh.getBest(), null);
         dh = new tool.DecisionHelper<RoomNode>((cast sTargets : Array<RoomNode>));
         dh.score(function(element3) return element3.calcDistanceCond(function(roomNode: RoomNode): Bool {
-            if (roomNode.forcedTemplate != null && roomNode.forcedTemplate.id == "SewerSecret") {
+            if (roomNode.forcedTemplate != null && roomNode.forcedTemplate.id == Data.RoomKind.SewerSecret) {
                 return true;
             }
-            return roomNode.forcedTemplate != null && roomNode.forcedTemplate.id == "SewerSecret2";
+            return roomNode.forcedTemplate != null && roomNode.forcedTemplate.id == Data.RoomKind.SewerSecret2;
         }, true) * 2);
         dh.score(function(element4) {
             element4;

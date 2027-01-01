@@ -21,7 +21,7 @@ class Blowgunner extends en.Mob {
     public var shootOffsetY: Float;
     public var shoot: tool.skill.OldMobSkill;
     public var teleJump: tool.skill.mobSkill.TeleJump;
-    public var teleJumpInf: Rows.MobSkillRow;
+    public var teleJumpInf: Data.Mob_skill;
     @:s public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
     @:s public var distAngMax: Float = 1.2566000000000002;
     public var shootAng: Null<Float> = 0.0;
@@ -337,7 +337,7 @@ class Blowgunner extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("shoot");
         this.shoot = super.createOldMobSkill(inf);
         var announced: Bool = false;
         var lastAngle: Float = 0.0;
@@ -2036,9 +2036,9 @@ class Blowgunner extends en.Mob {
             }
             if (flag2) {
                 if (e.affects[3].length <= 0) {
-                    var teleJumpInf: Rows.MobSkillRow;
+                    var teleJumpInf: Data.Mob_skill;
                     teleJumpInf = this.teleJumpInf;
-                    var teleJumpInfProps: Rows.MobSkillRowProps;
+                    var teleJumpInfProps: Data.Mob_skill_props;
                     teleJumpInfProps = this.teleJumpInf.props;
                     var bump2: Null<Float>;
                     bump2 = teleJumpInfProps.bump;

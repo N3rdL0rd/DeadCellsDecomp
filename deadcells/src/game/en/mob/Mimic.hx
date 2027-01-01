@@ -18,8 +18,8 @@ class Mimic extends en.Mob {
     @:s public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
     public var explode: tool.skill.OldMobSkill;
     public var hideSpr: HSprite;
-    public var spikesInf: Rows.MobSkillRow;
-    public var explodeInf: Rows.MobSkillRow;
+    public var spikesInf: Data.Mob_skill;
+    public var explodeInf: Data.Mob_skill;
     public var spikes: tool.skill.OldMobSkill;
     public var teleJump: tool.skill.mobSkill.TeleJump;
     public var sfxBip: hxd.res.Sound;
@@ -280,7 +280,7 @@ class Mimic extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("self-destroy");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("self-destroy");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.dynOnChargeStart = () -> {
         atk.playChargeSfx(null, null);
@@ -327,7 +327,7 @@ class Mimic extends en.Mob {
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    var inf2: Rows.MobSkillRow = inf;
+                    var inf2: Data.Mob_skill = inf;
                     flag = dist <= cast(inf2.props.distance, Float);
                 } else {
                     flag = false;
@@ -603,7 +603,7 @@ class Mimic extends en.Mob {
                     sightCheckCase = false;
                 }
                 if (sightCheckCase) {
-                    var inf3: Rows.MobSkillRow = inf;
+                    var inf3: Data.Mob_skill = inf;
                     var power: Dynamic = inf3.power;
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
                     a.addTag(9);
@@ -611,9 +611,9 @@ class Mimic extends en.Mob {
                     tool.atk.AttackUtils.hit(a, e);
                     e.bump((e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * (0.5 + Math.random() * 0.19999999999999996), (((this.cy + this.yr) * 24.0 - this.hei * 0.5) < (e.cy + e.yr) * 24.0 - e.hei * 0.5 ? 1 : -1) * (0.2 + Math.random() * 0.09999999999999998), null);
                     if (a.isSuccess()) {
-                        var inf4: Rows.MobSkillRow;
+                        var inf4: Data.Mob_skill;
                         inf4 = inf;
-                        var props: Rows.MobSkillRowProps;
+                        var props: Data.Mob_skill_props;
                         props = inf4.props;
                         e.setAffectS(8, cast(inf4.props.stunTime, Float));
                     }
@@ -623,7 +623,7 @@ class Mimic extends en.Mob {
         };
         this.explode = atk;
         this.explodeInf = inf;
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("spikes");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("spikes");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addSurroundingCircle(inf2.radius);
         atk2.canUse = function(): Bool {

@@ -164,10 +164,10 @@ class HiddenBlock extends en.Interactive {
         var frame: FrameData;
         var currentGroup3: LibGroup;
         var groupName: String;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = levelMap.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
         var flag3: Bool;
-        flag3 = (genFlag != null ? infosFlagsProps.genFlags & 1 << cast(genFlag, Int) != 0 : (lootFlag != null ? infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0 : (metaFlag != null ? infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0 : (visualFlag != null ? infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0 : true)))));
-        if (flag3 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) {
+        flag3 = (genFlag != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genFlag, Int) != 0 : (lootFlag != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (metaFlag != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0 : (visualFlag != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0 : true)))));
+        if (flag3 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
             var level2: pr.Level = this._level;
             var spawnCx: Int = this.cx + this.dir;
             var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
@@ -182,7 +182,7 @@ class HiddenBlock extends en.Interactive {
         }
         if (this._level.game.hero.inventory.hasEquipedAffix("BetterSecrets")) {
             var item: tool.InventItem = this.item;
-            flag = item.getItemData().group == 11 || this.item.isHealing();
+            flag = item.getItemData().group == Data.Item_group.PreciousLoot || this.item.isHealing();
         } else {
             flag = false;
         }

@@ -11,7 +11,7 @@ class Sickle extends en.Bullet {
     public static var __eclids: Array<Int> = [57926, 1428, 38538];
 
     public var from: en.mob.boss.GardenerBoss;
-    public var inf: Rows.MobSkillRow;
+    public var inf: Data.Mob_skill;
     public var sickleHitBox: tool.Area;
     public var animationTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>;
 

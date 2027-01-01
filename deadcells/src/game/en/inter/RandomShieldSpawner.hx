@@ -10,17 +10,17 @@ class RandomShieldSpawner extends en.inter.RandomWeaponSpawner {
 
     public override function getPossibleWeapons(): Dynamic {
         var self = this;
-        var allWeapons: Array<Rows.ItemRow2> = super.getPossibleWeapons();
-        var filteredWeapons: Array<Rows.ItemRow2> = ([] : Array<Rows.ItemRow2>);
+        var allWeapons: Array<Data.Item> = super.getPossibleWeapons();
+        var filteredWeapons: Array<Data.Item> = ([] : Array<Data.Item>);
         for (allWeapon in allWeapons) {
-            if (allWeapon.droppable && allWeapon.group == 6 && ((cast allWeapon : Data.Item).tier1 == super.getTargetTier(self.tier) || (cast allWeapon : Data.Item).tier2 == super.getTargetTier(self.tier))) {
+            if (allWeapon.droppable && allWeapon.group == Data.Item_group.Shield && (allWeapon.tier1 == super.getTargetTier(self.tier) || allWeapon.tier2 == super.getTargetTier(self.tier))) {
                 if ((self._level == null ? null : self._level.game.user) != null) {
-                    if (!((self._level == null ? null : self._level.game.user).itemMeta.hasUnlockedItem(allWeapon.id)) && !self._level.game.isScoring()) {
+                    if (!((self._level == null ? null : self._level.game.user).itemMeta.hasUnlockedItem(allWeapon.id.toString())) && !self._level.game.isScoring()) {
                         continue;
                     }
                 }
                 if (pr.Game.ME != null && pr.Game.ME.data.cgData != null) {
-                    if ((pr.Game.ME != null && pr.Game.ME.data.cgData != null ? pr.Game.ME.data.cgData : null).itemIsLocked(allWeapon.id)) {
+                    if ((pr.Game.ME != null && pr.Game.ME.data.cgData != null ? pr.Game.ME.data.cgData : null).itemIsLocked(allWeapon.id.toString())) {
                         continue;
                     }
                 }

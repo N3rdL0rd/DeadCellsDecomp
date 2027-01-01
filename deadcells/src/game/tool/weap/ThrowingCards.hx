@@ -66,7 +66,7 @@ class ThrowingCards extends tool.Weapon {
                 for (i in 0...super.get_curSkillInf().props.count) {
                     ang = startingAng + i * stepAng;
                     b = this.createCardBullet(ang);
-                    var curSkillInf: Rows.StrikeRow;
+                    var curSkillInf: Data.Weapon_strikeChain;
                     curSkillInf = super.get_curSkillInf();
                     var glowColor4: Int;
                     glowColor4 = cast(curSkillInf.glowColor, Int);
@@ -113,7 +113,7 @@ class ThrowingCards extends tool.Weapon {
                     b.initOrigin((ammo.cx + ammo.xr) * 24.0 + 12.0 * Math.cos(ang), (ammo.cy + ammo.yr) * 24.0 - ammo.hei * 0.5 + 12.0 * Math.sin(ang));
                     b.maxDist = (cast Const.value0("ShootRange")) * 1.25 * 24.0;
                     b.enableHeroFalling(null);
-                    var curSkillInf3: Rows.StrikeRow;
+                    var curSkillInf3: Data.Weapon_strikeChain;
                     curSkillInf3 = super.get_curSkillInf();
                     var glowColor6: Int;
                     glowColor6 = cast(curSkillInf3.glowColor, Int);
@@ -126,7 +126,7 @@ class ThrowingCards extends tool.Weapon {
                     b.createLight(glowColor6, 1.2 * cast(value6, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
                     b.hitLightIntensity = 1.0 / n;
                     b.ignoreWalls = true;
-                    var curSkillInf4: Rows.StrikeRow;
+                    var curSkillInf4: Data.Weapon_strikeChain;
                     curSkillInf4 = super.get_curSkillInf();
                     var glowColor8: Int;
                     glowColor8 = cast(curSkillInf4.glowColor, Int);
@@ -160,7 +160,7 @@ class ThrowingCards extends tool.Weapon {
 
     public function createCardBullet(ang: Float): en.bu.Card {
         var item: tool.InventItem = this.item;
-        var inf: Rows.ItemRow2 = item.getItemData();
+        var inf: Data.Item = item.getItemData();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var b: en.bu.Card = new en.bu.Card(this.owner, atk, ang, 1.2 + Math.random() * 0.10000000000000009, false);
         b.init();

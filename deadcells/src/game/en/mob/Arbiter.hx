@@ -120,7 +120,7 @@ class Arbiter extends en.Mob {
         var angDelta: Float = 0.0;
         var baseAng: Null<Float> = null;
         var baseDir: Int = this.dir;
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shoot0");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("shoot0");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(cast 11);
         atk.canUse = () -> !this.cd.has("shootLock");
@@ -294,11 +294,11 @@ class Arbiter extends en.Mob {
         var value17: Float;
         var flag: Bool;
         var value18: Null<Float>;
-        var oldSkillInfos: Rows.MobSkillRow;
-        var props2: Rows.MobSkillRowProps;
+        var oldSkillInfos: Data.Mob_skill;
+        var props2: Data.Mob_skill_props;
         var value3: Float;
-        var inf4: Rows.MobSkillRow;
-        var props3: Rows.MobSkillRowProps;
+        var inf4: Data.Mob_skill;
+        var props3: Data.Mob_skill_props;
         var ad: Float;
         var this2: en.mob.Arbiter;
         var level2: pr.Level;
@@ -417,7 +417,7 @@ class Arbiter extends en.Mob {
         }
         return (value25 < 0.0 ? -value25 : value25) < this.distAngMax * 3.0;
     };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("shoot1");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("shoot1");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk3.addSurroundingCircle(cast 11);
         atk3.dynOnChargeStart = () -> {
@@ -451,7 +451,7 @@ class Arbiter extends en.Mob {
                 this.queueAttack(downcast, false, null);
             }
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("shoot2");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("shoot2");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addSurroundingCircle(cast 11);
         atk2.dynOnChargeStart = () -> {
@@ -485,7 +485,7 @@ class Arbiter extends en.Mob {
                 this.queueAttack(downcast, false, null);
             }
         };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("dodge");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("dodge");
         this.dodge = new OldSkill(inf3.id, this, null);
         this.dodge.useSoundsFromMob(inf3);
         this.dodge.setTimers(inf3.charge, inf3.coolDown, null);
@@ -512,7 +512,7 @@ class Arbiter extends en.Mob {
         return (this.cy + this.yr) * 24.0 - this.hei * 0.5;
     }
 
-    public function shoot(inf: Rows.MobSkillRow, baseAng: Float, ang: Float): Void {
+    public function shoot(inf: Data.Mob_skill, baseAng: Float, ang: Float): Void {
         var c: Int = 6840522;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         var b: en.bu.MagicBall = new en.bu.MagicBall(this, atk, ang, cast(inf.props.speed, Float), c);
@@ -531,7 +531,7 @@ class Arbiter extends en.Mob {
 
     public override function onDie(): Void {
         super.onDie();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("deathGift");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("deathGift");
         var charge: Null<Float> = inf.charge;
         if (charge == null) {
             charge = 3.0;
@@ -607,13 +607,13 @@ class Arbiter extends en.Mob {
     };
         g.onTrigger = () -> {
         var this2: en.mob.Arbiter;
-        var inf2: Rows.MobSkillRow;
+        var inf2: Data.Mob_skill;
         var power: Dynamic;
         var a: tool.atk.AttackData;
         var ang: Float;
         var grenade7: en.Grenade;
-        var inf3: Rows.MobSkillRow;
-        var props: Rows.MobSkillRowProps;
+        var inf3: Data.Mob_skill;
+        var props: Data.Mob_skill_props;
         var b: en.bu.MagicBall;
         var bSpr: HSprite;
         var c: Int = 6840522;
@@ -815,7 +815,7 @@ class Arbiter extends en.Mob {
                     dodge2.prepare(-(aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1)));
                 }
                 this.move.stop();
-                var inf: Rows.MobSkillRow;
+                var inf: Data.Mob_skill;
                 inf = super.getOldSkillInfos("dodge");
                 var aTarget6: Entity;
                 aTarget6 = this.aTarget;

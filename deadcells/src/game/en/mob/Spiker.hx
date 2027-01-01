@@ -93,7 +93,7 @@ class Spiker extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         var ccDist: Int = 7;
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("spikes");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("spikes");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(inf.radius);
         atk.canUseOn = (e) -> {

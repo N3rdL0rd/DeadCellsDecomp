@@ -39,7 +39,7 @@ class MedusaHead extends tool.Weapon {
         return (owner.cy + owner.yr) * 24.0 + cast(this.itemInf.props.offsetY, Float);
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         super.dynOnAttackAnim(s, cinf);
         this.owner._level.viewport.bumpDir(-this.owner.dir, 0.45);
     }
@@ -56,7 +56,7 @@ class MedusaHead extends tool.Weapon {
         this.owner._level.lAudio.playEventAt(hxd.Res.sfx.weapon.purpleDLC_MedusaHead_Petrification, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
         return;
     };
-        var aoeSkillInf: Rows.StrikeRow = this.wInfos.strikeChain[1];
+        var aoeSkillInf: Data.Weapon_strikeChain = this.wInfos.strikeChain[1];
         var atkAoe: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, aoeSkillInf);
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.65);
         this.owner.tryToPlayAtkSound();

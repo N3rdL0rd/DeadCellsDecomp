@@ -26,7 +26,7 @@ class RandomWeaponSpawner extends Entity {
         this.tier = tier;
         this.baseSeed = seed;
         this.spawnDelayF = delayF;
-        if (en.inter.RandomWeaponSpawner.lootGen == null || this._level.map.infos.id != en.inter.RandomWeaponSpawner.lootGen.getLevelInfos().id || this._level.game.user != en.inter.RandomWeaponSpawner.lootGen.user) {
+        if (en.inter.RandomWeaponSpawner.lootGen == null || this._level.map.infos.id.toString() != en.inter.RandomWeaponSpawner.lootGen.getLevelInfos().id.toString() || this._level.game.user != en.inter.RandomWeaponSpawner.lootGen.user) {
             en.inter.RandomWeaponSpawner.lootGen = new level.LootGen(this._level.game.user, [this._level.map], this._level.map.seed, this._level.game.data.tierDistribution, this._level.game.hero, false, true);
         }
         this.allowSameItemKind = true;
@@ -79,8 +79,8 @@ class RandomWeaponSpawner extends Entity {
     public function spawnItem(inArmory: Bool): en.inter.ItemDrop {
         var rnd: Int = Std.random(999);
         this.rseed = new Rand(this.baseSeed + rnd);
-        var possibleWeapons: { var map: ({ id: String } -> tool.InventItem) -> Array<tool.InventItem>; } = this.getPossibleWeapons();
-        var decisionHelper: tool.DecisionHelper<tool.InventItem> = new tool.DecisionHelper<tool.InventItem>((possibleWeapons.map((i) -> tool.InventItem.fromItem(i.id, null))));
+        var possibleWeapons: { var map: ({ id: Data.ItemKind } -> tool.InventItem) -> Array<tool.InventItem>; } = this.getPossibleWeapons();
+        var decisionHelper: tool.DecisionHelper<tool.InventItem> = new tool.DecisionHelper<tool.InventItem>((possibleWeapons.map((i) -> tool.InventItem.fromItem(i.id.toString(), null))));
         decisionHelper.remove(function(element1) return !this.isUnique(element1));
         decisionHelper.score(function(element2) {
             element2;
@@ -134,22 +134,22 @@ class RandomWeaponSpawner extends Entity {
     public function getTargetTier(tier: String): Dynamic {
         switch (tier) {
             case "brutality":
-                return (cast Data.tier.byId.get("Brutality") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; });
+                return Data.tier.byId.get("Brutality");
             case "survival":
-                return (cast Data.tier.byId.get("Survival") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; });
+                return Data.tier.byId.get("Survival");
             case "tactic":
-                return (cast Data.tier.byId.get("Tactic") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; });
+                return Data.tier.byId.get("Tactic");
             default:
                 return null;
         }
     }
 
     public function getPossibleWeapons(): Dynamic {
-        var allWeapons: Array<Rows.ItemRow2> = (cast (Data.item.all));
+        var allWeapons: Array<Data.Item> = ((Data.item.all));
         if (pr.Game.ME.isBossRush()) {
-            var items: Array<Rows.ItemRow2> = ([] : Array<Rows.ItemRow2>);
+            var items: Array<Data.Item> = ([] : Array<Data.Item>);
             for (allWeapon in allWeapons) {
-                if (!pr.Game.ME.bossRush.isItemDisabled(allWeapon.id)) {
+                if (!pr.Game.ME.bossRush.isItemDisabled(allWeapon.id.toString())) {
                     items.push(allWeapon);
                 }
             }

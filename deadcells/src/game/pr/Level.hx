@@ -347,7 +347,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         for (s in trapSpots) {
             var cx: Int = s.r.x + s.m.cx;
             cy = s.r.y + s.m.cy;
-            var infosProps: Rows.LevelRowProps;
+            var infosProps: Data.Level_props;
             infosProps = map.infos.props;
             var levelSpecificTrap: Int = cast(infosProps.levelSpecificTrap, Int);
             switch (levelSpecificTrap) {
@@ -399,15 +399,15 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         }
     }
 
-    public function getDiveAttackData(): Rows.HeroSkillsRow {
-        var hero = (cast Data.hero.byId.get("Beheaded") : { var id: String; var name: String; var props: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; }; var skills: Array<Rows.HeroSkillsRow>; var sounds: { var death: String; var dmg: String; var duck: String; var fall: String; var stun: String; }; });
+    public function getDiveAttackData(): Data.Hero_skills {
+        var hero = Data.hero.byId.get("Beheaded");
         var skills = hero.skills;
         var i = 0;
         while (i < skills.length) {
             var j = i;
             i++;
             var skill = skills[j];
-            if (skill.skill == "DiveAttack") {
+            if (skill.skillId == Data.HeroSkillKind.DiveAttack) {
                 return skill;
             }
         }
@@ -528,21 +528,21 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         var flag: Bool;
         if (this.game.canSpawnEvents()) {
             var n: Null<Int> = 0;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.map.infos.flagsProps;
+            var infosFlagsProps: Data.Level_flagsProps = this.map.infos.flagsProps;
             var hasFlag: Bool;
             if (null != null) {
-                hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
                         if (n != null) {
-                            hasFlag = infosFlagsProps.metaFlags & 1 << cast(n, Int) != 0;
+                            hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0;
                         } else {
-                            hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
@@ -551,7 +551,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         } else {
             flag = false;
         }
-        if (flag && this.map.infos.group != 1 && this.map.infos.dlc != "Purple" && !this.game.user.itemMeta.hasRevealedItem("RiskOfRain") && this.map.id != "PrisonStart") {
+        if (flag && this.map.infos.group != Data.Level_group.Transition && this.map.infos.dlcId != Data.DlcKind.Purple && !this.game.user.itemMeta.hasRevealedItem("RiskOfRain") && this.map.id != "PrisonStart") {
             pickedPos = this.getFreeRandomMapPos(mainLevelRooms, 20);
             if (pickedPos == null) {
                 return;
@@ -559,27 +559,27 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             (new en.inter.ImpAltar(this, pickedPos.cx, pickedPos.cy)).init();
         }
         var n2: Null<Int> = 0;
-        var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.map.infos.flagsProps;
+        var infosFlagsProps2: Data.Level_flagsProps = this.map.infos.flagsProps;
         var hasFlag: Bool;
         if (null != null) {
-            hasFlag = infosFlagsProps2.genFlags & 1 << cast(null, Int) != 0;
+            hasFlag = infosFlagsProps2.genFlags.toInt() & 1 << cast(null, Int) != 0;
         } else {
             if (null != null) {
-                hasFlag = infosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps2.lootFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    hasFlag = infosFlagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     if (n2 != null) {
-                        hasFlag = infosFlagsProps2.metaFlags & 1 << cast(n2, Int) != 0;
+                        hasFlag = infosFlagsProps2.metaFlags.toInt() & 1 << cast(n2, Int) != 0;
                     } else {
-                        hasFlag = null == null || infosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || infosFlagsProps2.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                     }
                 }
             }
         }
         var installMaskCacheDirty: Bool;
-        if (!hasFlag && this.map.infos.group != 1 && this.map.id == "PurpleGarden") {
+        if (!hasFlag && this.map.infos.group != Data.Level_group.Transition && this.map.id == "PurpleGarden") {
             installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
             if (installMaskCacheDirty) {
                 var installMask: Int;
@@ -945,8 +945,8 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
 
     public function getAvailableLoreRooms(): Array<Room> {
         var allLoreRoomIds2: Array<String> = ([] : Array<String>);
-        for (item in (cast (cast (Data.loreRoom.all)) : Array<Rows.LoreRoomRow>)) {
-            allLoreRoomIds2.push(item.room);
+        for (item in Data.loreRoom.all.castArray()) {
+            allLoreRoomIds2.push(item.roomId.toString());
         }
         var allLoreRoomIds: Array<String> = allLoreRoomIds2;
         var result: Array<Room> = ([] : Array<Room>);
@@ -1063,8 +1063,8 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         super.init();
         this.permanentTW = new Tweenie(super.getDefaultFrameRate());
         this.levelSignals = new tool.signals.LevelSignals();
-        var ldat: Rows.LevelRow2 = null;
-        var customLevelInfo: Rows.LevelRow2;
+        var ldat: Data.Level = null;
+        var customLevelInfo: Data.Level;
         if (this.map.id == "ModedLevel") {
             customLevelInfo = tool.mod.script.ScriptManager.get_instance().getCustomLevelInfo(null);
             ldat = customLevelInfo;
@@ -1120,8 +1120,8 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         var n4: Null<Int> = null;
         var n5: Null<Int> = null;
             var n6: Null<Int> = 0;
-            var ldatFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = ldat.flagsProps;
-        this.scroller = new LightedLayers(this, (n2 != null ? ldatFlagsProps.genFlags & 1 << cast(n2, Int) != 0 : (n3 != null ? ldatFlagsProps.lootFlags & 1 << cast(n3, Int) != 0 : (n4 != null ? ldatFlagsProps.gameplayFlags & 1 << cast(n4, Int) != 0 : (n5 != null ? ldatFlagsProps.metaFlags & 1 << cast(n5, Int) != 0 : n6 == null || ldatFlagsProps.visualFlags & 1 << cast(n6, Int) != 0)))));
+            var ldatFlagsProps: Data.Level_flagsProps = ldat.flagsProps;
+        this.scroller = new LightedLayers(this, (n2 != null ? ldatFlagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0 : (n3 != null ? ldatFlagsProps.lootFlags.toInt() & 1 << cast(n3, Int) != 0 : (n4 != null ? ldatFlagsProps.gameplayFlags.toInt() & 1 << cast(n4, Int) != 0 : (n5 != null ? ldatFlagsProps.metaFlags.toInt() & 1 << cast(n5, Int) != 0 : n6 == null || ldatFlagsProps.visualFlags.toInt() & 1 << cast(n6, Int) != 0)))));
         var bgAlpha: Float = 255.0;
         this.scroller.backgroundColor = Std.int(bgAlpha) << 24 | 11265535;
         this.root.addChildAt(this.scroller, Const.ROOT_DP_MAIN);
@@ -1141,8 +1141,8 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         Boot.tryRender();
         this.map.buildBlurredCols();
         Boot.tryRender();
-        var biome: String = this.map.biome.id;
-        var rsrc: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; } = Assets.lib.getLevel((cast Data.biome.byId.get(biome) : { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<DynElem>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; }).atlasName, this.onLevelAssetsReloaded);
+        var biome: String = this.map.biome.id.toString();
+        var rsrc: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; } = Assets.lib.getLevel(Data.biome.byId.get(biome).atlasName, this.onLevelAssetsReloaded);
         this.slib = rsrc.slib;
         this.norm = rsrc.norm;
         this.lAudio = new LevelAudio(this);
@@ -1276,22 +1276,22 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         this.scroller.addChildAt(this.bgDarkener, Const.DP_ROOM_BACK_DECO);
         this.critters = ([] : Array<Critter>);
         var n7: Null<Int> = 1;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.map.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = this.map.infos.flagsProps;
         var hasFlag: Bool;
         var n8: Null<Int> = null;
         var n9: Null<Int> = null;
         var n10: Null<Int> = null;
         var n11: Null<Int> = null;
         if (n8 != null) {
-            hasFlag = infosFlagsProps.genFlags & 1 << cast(n8, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(n8, Int) != 0;
         } else if (n9 != null) {
-            hasFlag = infosFlagsProps.lootFlags & 1 << cast(n9, Int) != 0;
+            hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(n9, Int) != 0;
         } else if (n10 != null) {
-            hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n10, Int) != 0;
+            hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n10, Int) != 0;
         } else if (n11 != null) {
-            hasFlag = infosFlagsProps.metaFlags & 1 << cast(n11, Int) != 0;
+            hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(n11, Int) != 0;
         } else {
-            hasFlag = n7 == null || infosFlagsProps.visualFlags & 1 << cast(n7, Int) != 0;
+            hasFlag = n7 == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(n7, Int) != 0;
         }
         if (!hasFlag) {
             new CritterGen(this);
@@ -1445,7 +1445,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
 
     public function playMusic(): Void {
         var musicIntro: hxd.res.Sound;
-        var ldat: Rows.LevelRow2 = (cast this.map.infos);
+        var ldat: Data.Level = (this.map.infos);
         if (ldat.props.musicLoop != null && !tool.MusicManager.isCurrentMusic(ldat.props.musicLoop)) {
             var musicLoop: hxd.res.Sound = tool.MusicManager.get(ldat.props.musicLoop, null);
             if (ldat.props.musicIntro != null) {
@@ -1729,7 +1729,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
 #if deadcells_windows
         var tiers: String = 'B: ${this.game.hero.brutalityTier} T: ${this.game.hero.tacticTier} S: ${this.game.hero.survivalTier}';
         discord.Api.updateState(tiers, false);
-        discord.Api.updateLargeImageKey(this.map.infos.id.toLowerCase(), false);
+        discord.Api.updateLargeImageKey(this.map.infos.id.toString().toLowerCase(), false);
         if (this.map.infos.name != null && this.map.infos.name != "") {
             discord.Api.updateLargeImageText(Lang.t.get(this.map.infos.name, null), false);
         }
@@ -2051,12 +2051,12 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 dataMob = Data.mob;
                 var byId: haxe.ds.StringMap<Dynamic>;
                 byId = dataMob.byId;
-                var inf: Rows.MobRow;
+                var inf: Data.Mob;
                 inf = dataMob.byId.get(m.kind);
                 var infGenTags: Int;
-                infGenTags = inf.genTags;
+                infGenTags = inf.genTags.toInt();
                 var flag: Bool;
-                if (inf.genTags & 1 << 4 == 0) {
+                if (!inf.genTags.has(Data.Mob_genTags.StartOnCeiling)) {
                     var levelMap: LevelMap;
                     levelMap = this.map;
                     var cellIdx: Int;
@@ -2222,7 +2222,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         var flag: Bool;
         if (pr.Game.ME != null) {
             var me: pr.Game = pr.Game.ME;
-            flag = me.bonusQuarterScrollLevels != null && cast((cast me.bonusQuarterScrollLevels : haxe.Constraints.IMap<String,Null<Bool>>).get(this.map.infos.id), Bool);
+            flag = me.bonusQuarterScrollLevels != null && cast((cast me.bonusQuarterScrollLevels : haxe.Constraints.IMap<String,Null<Bool>>).get(this.map.infos.id.toString()), Bool);
         } else {
             flag = false;
         }
@@ -3458,7 +3458,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             }
             e.onDropAsLoot();
             if (Std.is(e, en.loot.GenericCell) && this.game.hero.inventory.hasEquipedAffix("CellGold")) {
-                (new en.loot.PreciousItem(this, l.cx, l.cy, tool.InventItem.fromItem((cast Data.affix.byId.get("CellGold") : Rows.AffixRow).props.item, this.map.lootLevel))).init();
+                (new en.loot.PreciousItem(this, l.cx, l.cy, tool.InventItem.fromItem(Data.affix.byId.get("CellGold").props.itemId.toString(), this.map.lootLevel))).init();
             }
         }
     }
@@ -4365,20 +4365,20 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 (new en.inter.npc.BossRushNPC(this, r)).init();
             case "collec", "collector":
                 var n: Null<Int> = 6;
-                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.map.infos.flagsProps;
+                var infosFlagsProps: Data.Level_flagsProps = this.map.infos.flagsProps;
                 if (null != null) {
-                    hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     if (n != null) {
-                        hasFlag = infosFlagsProps.lootFlags & 1 << cast(n, Int) != 0;
+                        hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(n, Int) != 0;
                     } else {
                         if (null != null) {
-                            hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                                hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                             } else {
-                                hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                                hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                             }
                         }
                     }
@@ -4393,7 +4393,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     hiddenTrigger.init();
                     hiddenTrigger.genericEventId = "autoValidBP";
                 } else {
-                    if (this.map.infos.dlc == "Purple") {
+                    if (this.map.infos.dlcId == Data.DlcKind.Purple) {
                         (new en.inter.npc.CollectorShanoa(this, r)).init();
                     } else {
                         if (this.game.user.br_numActivated() != 5) {
@@ -4454,97 +4454,97 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         var bossName: String;
         var doorName: String;
         if (mCustomId == null) {
-            destLevel = (cast Data.level.byId.get("Bridge") : Rows.LevelRow2).id;
-            color = cast((cast Data.level.byId.get("Bridge") : Rows.LevelRow2).props.doorColor, Int);
-            bossKind = (cast Data.mob.byId.get("Behemoth") : Rows.MobRow).id;
-            bossName = (cast Data.mob.byId.get("Behemoth") : Rows.MobRow).name;
+            destLevel = Data.level.byId.get("Bridge").id.toString();
+            color = cast(Data.level.byId.get("Bridge").props.doorColor, Int);
+            bossKind = Data.mob.byId.get("Behemoth").id.toString();
+            bossName = Data.mob.byId.get("Behemoth").name;
             doorName = "exitDoorBridge";
         } else {
             switch (mCustomId) {
                 case "behemoth":
-                    destLevel = (cast Data.level.byId.get("Bridge") : Rows.LevelRow2).id;
-                    color = cast((cast Data.level.byId.get("Bridge") : Rows.LevelRow2).props.doorColor, Int);
-                    bossKind = (cast Data.mob.byId.get("Behemoth") : Rows.MobRow).id;
-                    bossName = (cast Data.mob.byId.get("Behemoth") : Rows.MobRow).name;
+                    destLevel = Data.level.byId.get("Bridge").id.toString();
+                    color = cast(Data.level.byId.get("Bridge").props.doorColor, Int);
+                    bossKind = Data.mob.byId.get("Behemoth").id.toString();
+                    bossName = Data.mob.byId.get("Behemoth").name;
                     doorName = "exitDoorBridge";
                 case "beholder":
-                    destLevel = (cast Data.level.byId.get("BeholderPit") : Rows.LevelRow2).id;
-                    color = cast((cast Data.level.byId.get("BeholderPit") : Rows.LevelRow2).props.doorColor, Int);
-                    bossKind = (cast Data.mob.byId.get("Beholder") : Rows.MobRow).id;
-                    bossName = (cast Data.mob.byId.get("Beholder") : Rows.MobRow).name;
+                    destLevel = Data.level.byId.get("BeholderPit").id.toString();
+                    color = cast(Data.level.byId.get("BeholderPit").props.doorColor, Int);
+                    bossKind = Data.mob.byId.get("Beholder").id.toString();
+                    bossName = Data.mob.byId.get("Beholder").name;
                     doorName = "exitDoorBeholderPit";
                 case "collector":
-                    destLevel = (cast Data.level.byId.get("Observatory") : Rows.LevelRow2).id;
-                    color = cast((cast Data.level.byId.get("Observatory") : Rows.LevelRow2).props.doorColor, Int);
-                    bossKind = (cast Data.mob.byId.get("Collector") : Rows.MobRow).id;
-                    bossName = (cast Data.mob.byId.get("Collector") : Rows.MobRow).name;
+                    destLevel = Data.level.byId.get("Observatory").id.toString();
+                    color = cast(Data.level.byId.get("Observatory").props.doorColor, Int);
+                    bossKind = Data.mob.byId.get("Collector").id.toString();
+                    bossName = Data.mob.byId.get("Collector").name;
                     doorName = "exitDoorAstrolab";
                 case "death":
-                    destLevel = (cast Data.level.byId.get("DeathArena") : Rows.LevelRow2).id;
-                    color = cast((cast Data.level.byId.get("DeathArena") : Rows.LevelRow2).props.doorColor, Int);
-                    bossKind = (cast Data.mob.byId.get("Death") : Rows.MobRow).id;
-                    bossName = (cast Data.mob.byId.get("Death") : Rows.MobRow).name;
+                    destLevel = Data.level.byId.get("DeathArena").id.toString();
+                    color = cast(Data.level.byId.get("DeathArena").props.doorColor, Int);
+                    bossKind = Data.mob.byId.get("Death").id.toString();
+                    bossName = Data.mob.byId.get("Death").name;
                     doorName = "exitDoorDeathArena";
                 case "dooku":
-                    destLevel = (cast Data.level.byId.get("DookuArena") : Rows.LevelRow2).id;
-                    color = cast((cast Data.level.byId.get("DookuArena") : Rows.LevelRow2).props.doorColor, Int);
-                    bossKind = (cast Data.mob.byId.get("Dooku") : Rows.MobRow).id;
-                    bossName = (cast Data.mob.byId.get("Dooku") : Rows.MobRow).name;
+                    destLevel = Data.level.byId.get("DookuArena").id.toString();
+                    color = cast(Data.level.byId.get("DookuArena").props.doorColor, Int);
+                    bossKind = Data.mob.byId.get("Dooku").id.toString();
+                    bossName = Data.mob.byId.get("Dooku").name;
                     doorName = "exitDoorDookuCastle";
                 case "dookuBeast":
-                    destLevel = (cast Data.level.byId.get("DookuArena") : Rows.LevelRow2).id;
-                    color = cast((cast Data.level.byId.get("DookuArena") : Rows.LevelRow2).props.doorColor, Int);
-                    bossKind = (cast Data.mob.byId.get("DookuBeast") : Rows.MobRow).id;
-                    bossName = (cast Data.mob.byId.get("DookuBeast") : Rows.MobRow).name;
+                    destLevel = Data.level.byId.get("DookuArena").id.toString();
+                    color = cast(Data.level.byId.get("DookuArena").props.doorColor, Int);
+                    bossKind = Data.mob.byId.get("DookuBeast").id.toString();
+                    bossName = Data.mob.byId.get("DookuBeast").name;
                     doorName = "exitDoorDookuCastle";
                 case "gardener":
-                    destLevel = (cast Data.level.byId.get("GardenerStage") : Rows.LevelRow2).id;
-                    color = cast((cast Data.level.byId.get("GardenerStage") : Rows.LevelRow2).props.doorColor, Int);
-                    bossKind = (cast Data.mob.byId.get("GardenerBoss") : Rows.MobRow).id;
-                    bossName = (cast Data.mob.byId.get("GardenerBoss") : Rows.MobRow).name;
+                    destLevel = Data.level.byId.get("GardenerStage").id.toString();
+                    color = cast(Data.level.byId.get("GardenerStage").props.doorColor, Int);
+                    bossKind = Data.mob.byId.get("GardenerBoss").id.toString();
+                    bossName = Data.mob.byId.get("GardenerBoss").name;
                     doorName = "exitDoorCliff";
                 case "giant":
-                    destLevel = (cast Data.level.byId.get("Giant") : Rows.LevelRow2).id;
-                    color = cast((cast Data.level.byId.get("Giant") : Rows.LevelRow2).props.doorColor, Int);
-                    bossKind = (cast Data.mob.byId.get("Giant") : Rows.MobRow).id;
-                    bossName = (cast Data.mob.byId.get("Giant") : Rows.MobRow).name;
+                    destLevel = Data.level.byId.get("Giant").id.toString();
+                    color = cast(Data.level.byId.get("Giant").props.doorColor, Int);
+                    bossKind = Data.mob.byId.get("Giant").id.toString();
+                    bossName = Data.mob.byId.get("Giant").name;
                     doorName = "exitDoorCavern";
                 case "kingsHand":
-                    destLevel = (cast Data.level.byId.get("Throne") : Rows.LevelRow2).id;
-                    color = cast((cast Data.level.byId.get("Throne") : Rows.LevelRow2).props.doorColor, Int);
-                    bossKind = (cast Data.mob.byId.get("KingsHand") : Rows.MobRow).id;
-                    bossName = (cast Data.mob.byId.get("KingsHand") : Rows.MobRow).name;
+                    destLevel = Data.level.byId.get("Throne").id.toString();
+                    color = cast(Data.level.byId.get("Throne").props.doorColor, Int);
+                    bossKind = Data.mob.byId.get("KingsHand").id.toString();
+                    bossName = Data.mob.byId.get("KingsHand").name;
                     doorName = "exitDoorThrone";
                 case "mamaTick":
-                    destLevel = (cast Data.level.byId.get("SwampHeart") : Rows.LevelRow2).id;
-                    color = cast((cast Data.level.byId.get("SwampHeart") : Rows.LevelRow2).props.doorColor, Int);
-                    bossKind = (cast Data.mob.byId.get("MamaTick") : Rows.MobRow).id;
-                    bossName = (cast Data.mob.byId.get("MamaTick") : Rows.MobRow).name;
+                    destLevel = Data.level.byId.get("SwampHeart").id.toString();
+                    color = cast(Data.level.byId.get("SwampHeart").props.doorColor, Int);
+                    bossKind = Data.mob.byId.get("MamaTick").id.toString();
+                    bossName = Data.mob.byId.get("MamaTick").name;
                     doorName = "exitDoorSwamp";
                 case "queen":
-                    destLevel = (cast Data.level.byId.get("QueenArena") : Rows.LevelRow2).id;
-                    color = cast((cast Data.level.byId.get("QueenArena") : Rows.LevelRow2).props.doorColor, Int);
-                    bossKind = (cast Data.mob.byId.get("Queen") : Rows.MobRow).id;
-                    bossName = (cast Data.mob.byId.get("Queen") : Rows.MobRow).name;
+                    destLevel = Data.level.byId.get("QueenArena").id.toString();
+                    color = cast(Data.level.byId.get("QueenArena").props.doorColor, Int);
+                    bossKind = Data.mob.byId.get("Queen").id.toString();
+                    bossName = Data.mob.byId.get("Queen").name;
                     doorName = "exitDoorLighthouse";
                 case "servants":
-                    destLevel = (cast Data.level.byId.get("Lighthouse") : Rows.LevelRow2).id;
-                    color = cast((cast Data.level.byId.get("Lighthouse") : Rows.LevelRow2).props.doorColor, Int);
-                    bossKind = (cast Data.mob.byId.get("AmazonSurvival") : Rows.MobRow).id;
+                    destLevel = Data.level.byId.get("Lighthouse").id.toString();
+                    color = cast(Data.level.byId.get("Lighthouse").props.doorColor, Int);
+                    bossKind = Data.mob.byId.get("AmazonSurvival").id.toString();
                     bossName = Lang.t._("U28_SERVANTS");
                     customBossName = true;
                     doorName = "exitDoorLighthouse";
                 case "timeKeeper":
-                    destLevel = (cast Data.level.byId.get("TopClockTower") : Rows.LevelRow2).id;
-                    color = cast((cast Data.level.byId.get("TopClockTower") : Rows.LevelRow2).props.doorColor, Int);
-                    bossKind = (cast Data.mob.byId.get("TimeKeeper") : Rows.MobRow).id;
-                    bossName = (cast Data.mob.byId.get("TimeKeeper") : Rows.MobRow).name;
+                    destLevel = Data.level.byId.get("TopClockTower").id.toString();
+                    color = cast(Data.level.byId.get("TopClockTower").props.doorColor, Int);
+                    bossKind = Data.mob.byId.get("TimeKeeper").id.toString();
+                    bossName = Data.mob.byId.get("TimeKeeper").name;
                     doorName = "exitDoorTopClockTower";
                 default:
-                    destLevel = (cast Data.level.byId.get("Bridge") : Rows.LevelRow2).id;
-                    color = cast((cast Data.level.byId.get("Bridge") : Rows.LevelRow2).props.doorColor, Int);
-                    bossKind = (cast Data.mob.byId.get("Behemoth") : Rows.MobRow).id;
-                    bossName = (cast Data.mob.byId.get("Behemoth") : Rows.MobRow).name;
+                    destLevel = Data.level.byId.get("Bridge").id.toString();
+                    color = cast(Data.level.byId.get("Bridge").props.doorColor, Int);
+                    bossKind = Data.mob.byId.get("Behemoth").id.toString();
+                    bossName = Data.mob.byId.get("Behemoth").name;
                     doorName = "exitDoorBridge";
             }
         }
@@ -4556,12 +4556,12 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         var tIn: Float = -1.0;
         var tOut: Float = -1.0;
         var customId: String;
-        var natural: Bool = this.map.biome.id == "Greenhouse" || m.customId == "natural";
+        var natural: Bool = this.map.biome.id == Data.BiomeKind.Greenhouse || m.customId == "natural";
         var variant: String = "";
-        if (this.map.biome.id == "PurpleGarden") {
+        if (this.map.biome.id == Data.BiomeKind.PurpleGarden) {
             variant = "Garden";
         }
-        if (this.map.biome.id == "DookuCastle") {
+        if (this.map.biome.id == Data.BiomeKind.DookuCastle) {
             variant = "DookuCastle";
         }
         if (m.kind == "AutoRetractableSpikes" || m.kind == "RetractableSpikes" || m.kind == "RetractableSpikesChallenge") {
@@ -4740,7 +4740,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 case "BossDoor":
                     var d=new en.inter.door.BossDoor(this,cx,cy,m.customId=="main");
                     d.init();
-                    if(this.map.infos.id=="Swamp"){
+                    if(this.map.infos.id==Data.LevelKind.Swamp){
                         var roomAt: Room;
                         if (d._level == null) {
                             roomAt = null;
@@ -4801,7 +4801,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     var levelMap: LevelMap = this.map;
                     var gen:Null<Int>=null;var loot:Null<Int>=null;var gameplay:Null<Int>=3;var meta:Null<Int>=null;var visual:Null<Int>=null;
                     var fp=levelMap.infos.flagsProps;
-                    if ((if(gen!=null)fp.genFlags & 1 << cast(gen,Int)!=0 else if(loot!=null)fp.lootFlags & 1 << cast(loot,Int)!=0 else if(gameplay!=null)fp.gameplayFlags & 1 << cast(gameplay,Int)!=0 else if(meta!=null)fp.metaFlags & 1 << cast(meta,Int)!=0 else if(visual!=null)fp.visualFlags & 1 << cast(visual,Int)!=0 else true) || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) {
+                    if ((if(gen!=null)fp.genFlags.toInt() & 1 << cast(gen,Int)!=0 else if(loot!=null)fp.lootFlags.toInt() & 1 << cast(loot,Int)!=0 else if(gameplay!=null)fp.gameplayFlags.toInt() & 1 << cast(gameplay,Int)!=0 else if(meta!=null)fp.metaFlags.toInt() & 1 << cast(meta,Int)!=0 else if(visual!=null)fp.visualFlags.toInt() & 1 << cast(visual,Int)!=0 else true) || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
                         var radius: Float = Std.parseFloat(m.customId);
                         if (Math.isNaN(radius) || radius == 0.0) {
                             radius = cast 8;
@@ -4856,10 +4856,10 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 case "FocusCamera":
                     (new en.FocusEntity(this, cx, cy, m.customId == "noSightCheck")).init();
                 case "ForceField":
-                    if (this.map.infos.id == "SwampHeart") {
+                    if (this.map.infos.id == Data.LevelKind.SwampHeart) {
                         (new en.mob.boss.mamaTick.TickWall(this, cx, cy, false)).init();
                     } else {
-                        if (this.map.infos.id == "DeathArena") {
+                        if (this.map.infos.id == Data.LevelKind.DeathArena) {
                             (new en.mob.boss.death.DeathArenaWall(this, cx, cy, m.customId == "close" || m.customId == "closed")).init();
                         } else {
                             (new en.inter.ForceField(this, cx, cy, m.customId == "close" || m.customId == "closed")).init();
@@ -5265,7 +5265,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 var darkMap = this.map;
                 var gen:Null<Int> = null; var loot:Null<Int> = null;var gameFlag:Null<Int> = 3;var meta:Null<Int> = null;var vis:Null<Int> = null;
                 var flags=darkMap.infos.flagsProps;
-                if((gen!=null ? flags.genFlags & 1<<cast(gen,Int)!=0 : loot!=null ? flags.lootFlags & 1<<cast(loot,Int)!=0 : gameFlag!=null ? flags.gameplayFlags & 1<<cast(gameFlag,Int)!=0 : meta!=null ? flags.metaFlags & 1<<cast(meta,Int)!=0 : vis!=null ? flags.visualFlags & 1<<cast(vis,Int)!=0 : true) || (pr.Game.ME!=null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && darkMap.infos.group != 3 && darkMap.infos.group != 1)) {
+                if((gen!=null ? flags.genFlags.toInt() & 1<<cast(gen,Int)!=0 : loot!=null ? flags.lootFlags.toInt() & 1<<cast(loot,Int)!=0 : gameFlag!=null ? flags.gameplayFlags.toInt() & 1<<cast(gameFlag,Int)!=0 : meta!=null ? flags.metaFlags.toInt() & 1<<cast(meta,Int)!=0 : vis!=null ? flags.visualFlags.toInt() & 1<<cast(vis,Int)!=0 : true) || (pr.Game.ME!=null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && darkMap.infos.group != Data.Level_group.Challenge && darkMap.infos.group != Data.Level_group.Transition)) {
                     var force:Null<Bool> = true;
                     if(force==null)force=false;
                     (new en.inter.DarknessRemover(this,p.cx-2,p.cy,null,force)).init();
@@ -5291,7 +5291,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     var darkMap = this.map;
                     var gen:Null<Int> = null; var loot:Null<Int> = null;var gameFlag:Null<Int> = 3;var meta:Null<Int> = null;var vis:Null<Int> = null;
                     var flags=darkMap.infos.flagsProps;
-                    if((gen!=null ? flags.genFlags & 1<<cast(gen,Int)!=0 : loot!=null ? flags.lootFlags & 1<<cast(loot,Int)!=0 : gameFlag!=null ? flags.gameplayFlags & 1<<cast(gameFlag,Int)!=0 : meta!=null ? flags.metaFlags & 1<<cast(meta,Int)!=0 : vis!=null ? flags.visualFlags & 1<<cast(vis,Int)!=0 : true) || (pr.Game.ME!=null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && darkMap.infos.group != 3 && darkMap.infos.group != 1)) {
+                    if((gen!=null ? flags.genFlags.toInt() & 1<<cast(gen,Int)!=0 : loot!=null ? flags.lootFlags.toInt() & 1<<cast(loot,Int)!=0 : gameFlag!=null ? flags.gameplayFlags.toInt() & 1<<cast(gameFlag,Int)!=0 : meta!=null ? flags.metaFlags.toInt() & 1<<cast(meta,Int)!=0 : vis!=null ? flags.visualFlags.toInt() & 1<<cast(vis,Int)!=0 : true) || (pr.Game.ME!=null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && darkMap.infos.group != Data.Level_group.Challenge && darkMap.infos.group != Data.Level_group.Transition)) {
                         var force:Null<Bool> = true;
                         if(force==null)force=false;
                         (new en.inter.DarknessRemover(this,pt.cx-2,pt.cy,null,force)).init();
@@ -5505,7 +5505,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                                     case "deathArena":
                                         this.delayer.addF(null, function():Void {new EnterDeathArena(this.game.hero);}, 0.1);
                                     case "dooku":
-                                        var bossRushDookuBeast: Bool = this.game.isBossRush() && (this.game.bossRush.currentBossRushData.bossData : Data.BossRush_bosses).boss.id == "DookuBeast";
+                                        var bossRushDookuBeast: Bool = this.game.isBossRush() && this.game.bossRush.currentBossRushData.bossData.boss.id == Data.MobKind.DookuBeast;
                                         var trainingDookuBeast: Bool = this.game.isTraining() && this.game.training.curBossKind == "DookuBeast";
                                         if(bossRushDookuBeast||trainingDookuBeast){
                                             this.delayer.addF(null, function() {
@@ -5516,7 +5516,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                                         }else{                                        if (cineTrans != null) {                                            cineTrans.entranceWalk(this.lastHeroCX, r.x + m.cx, null);                                        }}
                                     case "fall":
                                         this.delayer.addF(null, function() {
-                                            var diveAttackData: Rows.HeroSkillsRow = this.getDiveAttackData();
+                                            var diveAttackData: Data.Hero_skills = this.getDiveAttackData();
                                             var diveSkill: tool.mainSkills.ForcedDiveAttack = new tool.mainSkills.ForcedDiveAttack(this.game.hero, this.game, diveAttackData);
                                             diveSkill.prepare();
                                         }, 1.0);
@@ -5600,7 +5600,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 var levelMap: LevelMap = this.map;
                 var gen:Null<Int>=null;var loot:Null<Int>=null;var gameplay:Null<Int>=3;var meta:Null<Int>=null;var visual:Null<Int>=null;
                 var fp=levelMap.infos.flagsProps;
-                if (((if(gen!=null)fp.genFlags & 1 << cast(gen,Int)!=0 else if(loot!=null)fp.lootFlags & 1 << cast(loot,Int)!=0 else if(gameplay!=null)fp.gameplayFlags & 1 << cast(gameplay,Int)!=0 else if(meta!=null)fp.metaFlags & 1 << cast(meta,Int)!=0 else if(visual!=null)fp.visualFlags & 1 << cast(visual,Int)!=0 else true) || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) && this.map.id != "Crypt") {
+                if (((if(gen!=null)fp.genFlags.toInt() & 1 << cast(gen,Int)!=0 else if(loot!=null)fp.lootFlags.toInt() & 1 << cast(loot,Int)!=0 else if(gameplay!=null)fp.gameplayFlags.toInt() & 1 << cast(gameplay,Int)!=0 else if(meta!=null)fp.metaFlags.toInt() & 1 << cast(meta,Int)!=0 else if(visual!=null)fp.visualFlags.toInt() & 1 << cast(visual,Int)!=0 else true) || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) && this.map.id != "Crypt") {
                     var perma: Null<Bool> = true;
                     if (perma == null) {
                         perma = false;
@@ -5723,7 +5723,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 if (m != null && (this.game.data.cgData == null || this.game.data.cgData.numBossCells == -1)) {
                     (new en.inter.SwitchBossRune(this, r.x + m.cx, r.y + m.cy)).init();
                 }
-                if(m!=null && {                var levelMap: LevelMap = this.map;var gen:Null<Int>=null;var loot:Null<Int>=null;var gameplay:Null<Int>=3;var meta:Null<Int>=null;var visual:Null<Int>=null; var fp=levelMap.infos.flagsProps;                (if(gen!=null)fp.genFlags & 1 << cast(gen,Int)!=0 else if(loot!=null)fp.lootFlags & 1 << cast(loot,Int)!=0 else if(gameplay!=null)fp.gameplayFlags & 1 << cast(gameplay,Int)!=0 else if(meta!=null)fp.metaFlags & 1 << cast(meta,Int)!=0 else if(visual!=null)fp.visualFlags & 1 << cast(visual,Int)!=0 else true) || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1;}){
+                if(m!=null && {                var levelMap: LevelMap = this.map;var gen:Null<Int>=null;var loot:Null<Int>=null;var gameplay:Null<Int>=3;var meta:Null<Int>=null;var visual:Null<Int>=null; var fp=levelMap.infos.flagsProps;                (if(gen!=null)fp.genFlags.toInt() & 1 << cast(gen,Int)!=0 else if(loot!=null)fp.lootFlags.toInt() & 1 << cast(loot,Int)!=0 else if(gameplay!=null)fp.gameplayFlags.toInt() & 1 << cast(gameplay,Int)!=0 else if(meta!=null)fp.metaFlags.toInt() & 1 << cast(meta,Int)!=0 else if(visual!=null)fp.visualFlags.toInt() & 1 << cast(visual,Int)!=0 else true) || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition;}){
                     var perma: Null<Bool> = true;
                     if (perma == null) {
                         perma = false;
@@ -5753,7 +5753,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 var markers: Array<Marker> = r.getMarkersOfType("SpecialEquipment");
                 var gen:Null<Int>=10;var loot:Null<Int>=null;var gameplay:Null<Int>=null;var meta:Null<Int>=null;var visual:Null<Int>=null;
                 var fp=this.map.infos.flagsProps;
-                var value=if(gen!=null)fp.genFlags & 1 << cast(gen,Int)!=0 else if(loot!=null)fp.lootFlags & 1 << cast(loot,Int)!=0 else if(gameplay!=null)fp.gameplayFlags & 1 << cast(gameplay,Int)!=0 else if(meta!=null)fp.metaFlags & 1 << cast(meta,Int)!=0 else if(visual!=null)fp.visualFlags & 1 << cast(visual,Int)!=0 else true;
+                var value=if(gen!=null)fp.genFlags.toInt() & 1 << cast(gen,Int)!=0 else if(loot!=null)fp.lootFlags.toInt() & 1 << cast(loot,Int)!=0 else if(gameplay!=null)fp.gameplayFlags.toInt() & 1 << cast(gameplay,Int)!=0 else if(meta!=null)fp.metaFlags.toInt() & 1 << cast(meta,Int)!=0 else if(visual!=null)fp.visualFlags.toInt() & 1 << cast(visual,Int)!=0 else true;
                 if (!value) {
                     markers = [rseed.arrayPick(cast markers)];
                 }
@@ -5965,26 +5965,26 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
     public function attachFreeDarknessRemovers(r: Room, rseed: Rand): Void {
         var levelMap: LevelMap = this.map;
         var n2: Null<Int> = 3;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = levelMap.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
         var hasFlag: Bool;
         if (null != null) {
-            hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
         } else {
             if (null != null) {
-                hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (n2 != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n2, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0;
                 } else {
                     if (null != null) {
-                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
-                        hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                     }
                 }
             }
         }
-        if (!hasFlag && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || levelMap.infos.group == 3 || levelMap.infos.group == 1) || r.rType != "Combat" && r.rType != "Trap_1" && r.rType != "Trap_2" && r.rType != "Trap_3") {
+        if (!hasFlag && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || levelMap.infos.group == Data.Level_group.Challenge || levelMap.infos.group == Data.Level_group.Transition) || r.rType != "Combat" && r.rType != "Trap_1" && r.rType != "Trap_2" && r.rType != "Trap_3") {
             return;
         }
         var pts: Array<tool.CPoint> = ([] : Array<tool.CPoint>);

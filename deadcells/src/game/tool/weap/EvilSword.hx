@@ -75,7 +75,7 @@ class EvilSword extends tool.Weapon {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, super.get_curSkillInf().canCrit);
         if (this.item.hasAffix("TrueEvil")) {
-            atk.dmgMultiplier *= cast((cast Data.affix.byId.get("TrueEvil") : Rows.AffixRow).props.prct, Float);
+            atk.dmgMultiplier *= cast(Data.affix.byId.get("TrueEvil").props.prct, Float);
         }
         tool.atk.AttackUtils.hit(atk, e);
         if (super.isLastCycle()) {

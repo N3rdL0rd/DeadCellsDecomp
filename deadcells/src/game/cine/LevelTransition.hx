@@ -74,7 +74,7 @@ class LevelTransition extends GameCinematic {
     }
 
     public function get_isADlcPLevel(): Bool {
-        return this.mainId != null && (cast Data.level.byId.get(this.mainId) : Rows.LevelRow2).dlc == "Purple" && (cast Data.level.byId.get(this.mainId) : Rows.LevelRow2).group != 1;
+        return this.mainId != null && Data.level.byId.get(this.mainId).dlcId == Data.DlcKind.Purple && Data.level.byId.get(this.mainId).group != Data.Level_group.Transition;
     }
 
     public function loadNewLevel(): Void {

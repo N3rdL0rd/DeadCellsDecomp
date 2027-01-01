@@ -168,7 +168,7 @@ class MiniMap extends Process {
         }
         this.heroGlow = hSprite;
         this.heroGlow.blendMode = h2d.BlendMode.Add;
-        var v02: Null<Float> = (cast Data.gui.byId.get("mm_alphaRedGlow") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("mm_alphaRedGlow").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "mm_alphaRedGlow";
         }
@@ -296,7 +296,7 @@ class MiniMap extends Process {
         this.fControl.addChild(cancel);
         this.fControl.onBeforeReflow = () -> {
         var fControl: h2d.Flow = this.fControl;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_spacingButtons") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("co_spacingButtons").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_spacingButtons";
         }
@@ -553,7 +553,7 @@ class MiniMap extends Process {
         } else {
             this.bgBorders = UIBox.drawBoxHud(this.get_outerWid(), this.get_outerHei(), 0, 0, true);
             var layoutKey: String = "hud_minimapOpacity";
-            var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
@@ -1108,7 +1108,7 @@ class MiniMap extends Process {
             tpGlow.x = t.cx;
             tpGlow.y = t.cy - 1;
             tpGlow.blendMode = h2d.BlendMode.Add;
-            var v02: Null<Float> = (cast Data.gui.byId.get("mm_alphaBlueGlow") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get("mm_alphaBlueGlow").v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "mm_alphaBlueGlow";
             }
@@ -1914,7 +1914,7 @@ class MiniMap extends Process {
                 var value5: Float;
                 value5 = this.ftime * 0.1;
                 var v02: Null<Float>;
-                v02 = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                v02 = Data.gui.byId.get("co_blinkCursorSpeed").v0;
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
                 }

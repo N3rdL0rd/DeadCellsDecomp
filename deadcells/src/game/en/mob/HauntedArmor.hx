@@ -16,7 +16,7 @@ class HauntedArmor extends en.Mob {
 
     public var canWakeUp: Bool;
     public var awaken: Bool;
-    public var throwInf: Rows.MobSkillRow;
+    public var throwInf: Data.Mob_skill;
     public var throwAtk: tool.skill.OldMobSkill;
     public var fakeStatue: HSprite;
 
@@ -246,7 +246,7 @@ class HauntedArmor extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var ccInf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var ccInf: Data.Mob_skill = super.getOldSkillInfos("cc");
         var ccAtk: tool.skill.OldMobSkill = super.createOldMobSkill(ccInf);
         ccAtk.addFrontRect(ccInf.radius, cast(ccInf.props.height, Float), null, null, null);
         ccAtk.dynOnChargeStart = () -> {
@@ -741,7 +741,7 @@ class HauntedArmor extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        return this._infos.id;
+        return this._infos.id.toString();
     }
 
     public override function onEliteWakeUp(): Void {

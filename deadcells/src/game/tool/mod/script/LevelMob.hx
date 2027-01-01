@@ -16,8 +16,8 @@ class LevelMob {
         this.props = {};
     }
 
-    public function p_CopyInfoFrom(_cdbLevelMob: Rows.LevelMobsRow): Void {
-        this.mobName = _cdbLevelMob.mob;
+    public function p_CopyInfoFrom(_cdbLevelMob: Data.Level_mobs): Void {
+        this.mobName = _cdbLevelMob.mobId.toString();
         this.quantityFactor = _cdbLevelMob.quantityFactor;
         this.singleRoom = _cdbLevelMob.singleRoom;
         var singleRoomRatio: Float = (_cdbLevelMob.singleRoomRatio == null ? -1.0 : cast(_cdbLevelMob.singleRoomRatio, Float));

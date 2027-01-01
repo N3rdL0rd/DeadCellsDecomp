@@ -776,7 +776,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         heroCd.unset("activeSkillFailed");
         this.hero.triggerOnUseAffixes(i);
         if (i.hasAffix("ArrowSalve") && !this.hero.cd.has("arrowSalveAffix")) {
-            var inf: Rows.AffixRow = Data.affix.byId.get("ArrowSalve");
+            var inf = Data.affix.byId.get("ArrowSalve");
             var heroCd2: tool.Cooldown = this.hero.cd;
             heroCd2.setF("arrowSalveAffix", cast(inf.props.coolDown, Float) * this.hero.cd.baseFps, false);
             var h: Int = 20;
@@ -826,7 +826,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 b.bulletDelayF = (value7 <= 0.0 ? 0.0 : 60.0 * value7);
             }
         }
-        var inf: Rows.ItemRow2;
+        var inf: Data.Item;
         if (this.hero.inventory.hasItem("P_DmgSkl")) {
             if (this.hero.affects[121].length <= 0) {
                 inf = Data.item.byId.get("P_DmgSkl");
@@ -885,7 +885,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                             propsPower3 = 0.0;
                     }
                 }
-                var dmg = Const.scaleHeroValueToTier(propsPower3, this.hero.getRelevantPerkTier(inf.id));
+                var dmg = Const.scaleHeroValueToTier(propsPower3, this.hero.getRelevantPerkTier(inf.id.toString()));
                 this.hero.setAffectS(121, cast(inf.props.duration, Float), dmg, null);
             }
         }
@@ -947,7 +947,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                             propsPower4 = 0.0;
                     }
                 }
-                var dmg = Const.scaleHeroValueToTier(propsPower4, this.hero.getRelevantPerkTier(inf.id));
+                var dmg = Const.scaleHeroValueToTier(propsPower4, this.hero.getRelevantPerkTier(inf.id.toString()));
                 this.hero.setAffectS(122, cast(inf.props.duration, Float), dmg, null);
             }
         }

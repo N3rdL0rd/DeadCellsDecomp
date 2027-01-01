@@ -61,6 +61,6 @@ class DookuInteractionFlipScreen extends en.dookuInteractions.DookuInteraction {
         this.parent._level.scroller.flipY = true;
         this.parent.delayer.addS(null, function(): Void {
             this.parent._level.scroller.flipY = false;
-        }, cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.duration, Float));
+        }, cast(Data.dookuInteraction.byId.get(this.type).props.duration, Float));
     }
 }

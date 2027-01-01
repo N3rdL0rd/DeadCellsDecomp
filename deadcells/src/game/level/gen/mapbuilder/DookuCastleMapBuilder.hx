@@ -12,7 +12,7 @@ class DookuCastleMapBuilder extends MapBuilder {
     public var extensionPossibleRooms: haxe.ds.IntMap<Array<Dynamic>>;
     public var roomSizes: Array<Int>;
 
-    public function new(user: User, infos: Rows.LevelRow2, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand) {
+    public function new(user: User, infos: Data.Level, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand) {
         super(user, infos, seed, genMapData, rnd);
     }
 
@@ -82,16 +82,16 @@ class DookuCastleMapBuilder extends MapBuilder {
             this.extensionPossibleRooms.set(template.wid, ([template] : Array<RoomTemplate>));
         }
     };
-        var rtIterator644Rows = (cast (cast (Data.room.all)) : Array<{ var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; }>);
+        var rtIterator644Rows = Data.room.all;
         var rtIterator644Index: Int = 0;
         while (rtIterator644Index < rtIterator644Rows.length) {
             var rdat = rtIterator644Rows[rtIterator644Index++];
-            if (rdat.group == 127) {
+            if (rdat.group == Data.Room_group.DookuCastleBigRoomExtensions) {
                 template = RoomTemplate.getTemplate(rdat, null, null);
                 wid = template.wid;
                 pushToMap(template);
                 this.roomSizes.push(wid);
-                if (rdat.flags & 1 << 2 != 0) {
+                if (rdat.flags.has(Data.Room_flags.NoFlip)) {
                     continue;
                 }
                 pushToMap(RoomTemplate.getTemplate(rdat, true, null));
@@ -135,9 +135,9 @@ class DookuCastleMapBuilder extends MapBuilder {
     }
 
     public function addIndependentRoom(cx: Int, cy: Int, template: RoomTemplate): Void {
-        var t: { var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; } = template.dat;
-        var rn: RoomNode = new RoomNode(t.type, t.group, null, null);
-        rn.forceTemplate(t.id);
+        var t: Data.Room = template.dat;
+        var rn: RoomNode = new RoomNode(t.typeId.toString(), t.group.toInt(), null, null);
+        rn.forceTemplate(t.id.toString());
         rn.template = template;
         rn.id = this.roomNodes.length;
         rn.x = cx;

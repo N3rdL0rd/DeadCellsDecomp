@@ -10,7 +10,7 @@ class BiomeMobsSelector extends BiomeSelector {
     public var mobs: Array<String>;
     public var mobsIcons: Array<Icon>;
 
-    public function new(groups: Array<Int>, validateCb: (({ var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Rows.LevelRow2; var mobTier: Int; var name: String; var scrollUps: Int; }) -> Void), preSelectedBiome: String) {
+    public function new(groups: Array<Int>, validateCb: (({ var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; }) -> Void), preSelectedBiome: String) {
         super(groups, validateCb, preSelectedBiome);
     }
 
@@ -37,11 +37,11 @@ class BiomeMobsSelector extends BiomeSelector {
         super.updateRightFlow();
         var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic> = Data.level;
         var icon: Icon;
-        var curBiome: { var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Rows.LevelRow2; var mobTier: Int; var name: String; var scrollUps: Int; } = super.get_curBiome();
+        var curBiome: { var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; } = super.get_curBiome();
         var biomeId: String;
         biomeId = curBiome.id;
-        var row: Rows.LevelRow2 = cast dataLevel.byId.get(biomeId);
-        var biomeMobs: Array<Rows.LevelMobsRow> = cast row.mobs;
+        var row: Data.Level = cast dataLevel.byId.get(biomeId);
+        var biomeMobs: Array<Data.Level_mobs> = row.mobs;
         var icon: Icon;
         for (icon2 in this.mobsIcons) {
             icon = icon2;
@@ -52,7 +52,7 @@ class BiomeMobsSelector extends BiomeSelector {
         for (mob in biomeMobs) {
             var known: Array<String> = this.mobs;
             var id2: String;
-            id2 = (mob : Data.Level_mobs).mob.id;
+            id2 = mob.mob.id.toString();
             var n: Int;
             n = -1;
             var n2: Int;
@@ -67,8 +67,8 @@ class BiomeMobsSelector extends BiomeSelector {
             if (n >= 0) {
                 continue;
             }
-            this.mobs.push((mob : Data.Level_mobs).mob.id);
-            icon = Icon.createMobIcon((mob : Data.Level_mobs).mob.id, this.rightFlow);
+            this.mobs.push(mob.mob.id.toString());
+            icon = Icon.createMobIcon(mob.mob.id.toString(), this.rightFlow);
             var scaleX: Float;
             scaleX = this.get_pixelScale() / 2.0;
             icon.scaleX = scaleX;

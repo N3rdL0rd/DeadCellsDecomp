@@ -52,7 +52,7 @@ class SpeakingFlyingSword extends Entity {
         var lib: SpriteLib = Assets.lib.get("atlas/FlyingSword.atlas");
         var dpRoomMainBack: Int = Const.DP_ROOM_MAIN_BACK;
         super.initSprite(lib, "idle", 0.5, 0.5, dpRoomMainBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.FlyingSword0_n));
-        super.setGlowColor(cast((cast Data.item.byId.get("FlyingSword") : Rows.ItemRow2).props.color, Int), (cast Data.item.byId.get("FlyingSword") : Rows.ItemRow2).props.color2, null, null);
+        super.setGlowColor(cast(Data.item.byId.get("FlyingSword").props.color, Int), Data.item.byId.get("FlyingSword").props.color2, null, null);
         this.spr.get_anim().play("idle", null, null).loop(null);
         this.visible = false;
     }

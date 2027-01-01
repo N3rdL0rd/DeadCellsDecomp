@@ -115,7 +115,7 @@ class Hooker extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("heavy");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("heavy");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, null, null);
         atk.dynOnChargeStart = () -> {
@@ -140,7 +140,7 @@ class Hooker extends en.Mob {
         }
         return;
     };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("kick");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("kick");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.addFrontCircle(inf3.radius, null, null);
         atk3.dynOnChargeStart = () -> {
@@ -167,7 +167,7 @@ class Hooker extends en.Mob {
         }
         return;
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("hook");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("hook");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(cast(inf2.props.distance, Float) - 3.0, 3.0, cast 3, null, null);
         atk2.canUseOn = (e) -> Std.is(e, en.Hero);
@@ -288,7 +288,7 @@ class Hooker extends en.Mob {
                 }
                 if (dist <= 1.0) {
                     if (e.affects[3].length > 0) {
-                        var inf: Rows.MobSkillRow;
+                        var inf: Data.Mob_skill;
                         inf = super.getOldSkillInfos("rollKick");
                         this.spr.get_anim().playOverlap("kick", null);
                         var a: tool.atk.AttackData;

@@ -12,7 +12,7 @@ class FireWall extends Entity {
     @:s public var speed: Float;
     @:s public var curHei: Float;
     @:s public var skillName: String;
-    public var skillInfos: Rows.MobSkillRow;
+    public var skillInfos: Data.Mob_skill;
     public var destroyOnTouch: Bool = true;
     public var destroyOnBlock: Bool = true;
 

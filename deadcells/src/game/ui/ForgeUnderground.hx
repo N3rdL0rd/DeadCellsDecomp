@@ -80,7 +80,7 @@ class ForgeUnderground extends Process {
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fb);
         this.line = hSprite;
         var rpGuiKey = "co_alphaLine";
-        var v02: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
@@ -340,7 +340,7 @@ class ForgeUnderground extends Process {
         if (this.choices.length > 0) {
             var l: HSprite = Assets.ui.h_get("walterWhite", this.choicesFlow);
             var layoutKey: String = "co_alphaLine";
-            var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
@@ -596,7 +596,7 @@ class ForgeUnderground extends Process {
                 dataAffix = Data.affix;
                 var byId2: haxe.ds.StringMap<Dynamic>;
                 byId2 = dataAffix.byId;
-                if ((cast dataAffix.byId.get(k) : Rows.AffixRow).keepOnReroll) {
+                if ((cast dataAffix.byId.get(k) : Data.Affix).keepOnReroll) {
                     keptAffixes.push(k);
                 }
             }
@@ -630,7 +630,7 @@ class ForgeUnderground extends Process {
                     dataAffix2 = Data.affix;
                     var byId3: haxe.ds.StringMap<Dynamic>;
                     byId3 = dataAffix2.byId;
-                    if ((cast dataAffix2.byId.get(affixe) : Rows.AffixRow).group == 3) {
+                    if ((cast dataAffix2.byId.get(affixe) : Data.Affix).group == Data.Affix_group.Advanced) {
                         list.push(affixe);
                     }
                 }
@@ -747,7 +747,7 @@ class ForgeUnderground extends Process {
                 } else {
                     var tw2: Tweenie = this.tw;
                     var layoutKey: String = "ts_speedCursor";
-                    var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                    var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
                     if (v02 == null) {
                         throw "Castle - GUI : there is no float value for " + layoutKey;
                     }
@@ -762,7 +762,7 @@ class ForgeUnderground extends Process {
                     newY = targetY;
                     var tw3: Tweenie = this.tw;
                     var layoutKey2: String = "ts_speedCursor";
-                    var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                    var v03: Null<Float> = Data.gui.byId.get(layoutKey2).v0;
                     if (v03 == null) {
                         throw "Castle - GUI : there is no float value for " + layoutKey2;
                     }
@@ -773,7 +773,7 @@ class ForgeUnderground extends Process {
                         newY = targetY2;
                         var tw4: Tweenie = this.tw;
                         var layoutKey3: String = "ts_speedCursor";
-                        var v04: Null<Float> = (cast Data.gui.byId.get(layoutKey3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                        var v04: Null<Float> = Data.gui.byId.get(layoutKey3).v0;
                         if (v04 == null) {
                             throw "Castle - GUI : there is no float value for " + layoutKey3;
                         }
@@ -848,7 +848,7 @@ class ForgeUnderground extends Process {
         var fb3: FlowBox = this.fb;
         var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var rtGui737 = "co_windowWid";
-        var v02: Null<Float> = (cast Data.gui.byId.get(rtGui737) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(rtGui737).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + rtGui737;
         }
@@ -859,7 +859,7 @@ class ForgeUnderground extends Process {
         this.choicesFlow.reflow();
         var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var rtGui1391 = "co_windowWid";
-        var v03: Null<Float> = (cast Data.gui.byId.get(rtGui1391) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v03: Null<Float> = Data.gui.byId.get(rtGui1391).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + rtGui1391;
         }
@@ -1303,7 +1303,7 @@ class ForgeUnderground extends Process {
             flowBox.x = x;
         }
         var value: Float = this.ftime * 0.1;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("co_blinkCursorSpeed").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
         }

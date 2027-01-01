@@ -22,7 +22,7 @@ class FlyingSword extends en.Pet {
     public var offsetX: Float = 72.0;
     public var offsetY: Float = -24.0;
     public var backOrForth: Bool;
-    public var weaponInfos: Rows.WeaponRow;
+    public var weaponInfos: Data.Weapon;
     public var currentPetToKill: Entity;
     public var attackList: Array<OldSkill>;
     public var currentAttackId: Int;
@@ -48,14 +48,14 @@ class FlyingSword extends en.Pet {
     @:s public var savedDepopCd: Float = 0.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, p: Entity, i: tool.InventItem) {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var item4: tool.InventItem;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         super(lvl, x, y, p, i);
         super.disableAllPhysics();
         if (this._baseInfCache == null) {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
             this._baseInfCache = itemData;
         } else {
             itemData = this._baseInfCache;
@@ -67,7 +67,7 @@ class FlyingSword extends en.Pet {
         if (!this.item.hasAffix("DurabilityUp")) {
             if (this._baseInfCache == null) {
                 item4 = this.item;
-                itemData2 = (cast item4.getItemData());
+                itemData2 = (item4.getItemData());
                 this._baseInfCache = itemData2;
             } else {
                 itemData2 = this._baseInfCache;
@@ -79,17 +79,17 @@ class FlyingSword extends en.Pet {
     }
 
     public override function initGfx(): Void {
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
-        var buffedInfCache: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
+        var buffedInfCache: Data.Item;
         var item5: tool.InventItem;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         var item7: tool.InventItem;
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         var item8: tool.InventItem;
-        var itemData5: Rows.ItemRow2;
-        var commonProps3: Rows.ItemRowCommonProps;
-        var item9: Rows.ItemRow2;
+        var itemData5: Data.Item;
+        var commonProps3: Data.Item_commonProps;
+        var item9: Data.Item;
         super.initGfx();
         var lib: SpriteLib = Assets.lib.get("atlas/FlyingSword.atlas");
         var dpRoomMainBack: Int = Const.DP_ROOM_MAIN_BACK;
@@ -104,7 +104,7 @@ class FlyingSword extends en.Pet {
         this.spr.get_anim().registerStateAnim("idle", 0, null, () -> this.target == null);
         if (this._baseInfCache == null) {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
             this._baseInfCache = itemData;
         } else {
             itemData = this._baseInfCache;
@@ -112,7 +112,7 @@ class FlyingSword extends en.Pet {
         var propsColor: Null<Int> = itemData.props.color;
         if (this._baseInfCache == null) {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
             this._baseInfCache = itemData2;
         } else {
             itemData2 = this._baseInfCache;
@@ -123,17 +123,17 @@ class FlyingSword extends en.Pet {
         } else {
             if (this._baseInfCache == null) {
                 item5 = this.item;
-                itemData3 = (cast item5.getItemData());
+                itemData3 = (item5.getItemData());
                 this._baseInfCache = itemData3;
             } else {
                 itemData3 = this._baseInfCache;
             }
-            var commonProps2: Rows.ItemRowCommonProps = itemData3.commonProps;
-            var item6: Rows.ItemRow2 = (cast ((cast commonProps2 : Data.Item_commonProps).item));
+            var commonProps2: Data.Item_commonProps = itemData3.commonProps;
+            var item6: Data.Item = (cast (commonProps2.item));
             if (item6 == null) {
                 if (this._baseInfCache == null) {
                     item7 = this.item;
-                    itemData4 = (cast item7.getItemData());
+                    itemData4 = (item7.getItemData());
                     this._baseInfCache = itemData4;
                     buffedInfCache = itemData4;
                 } else {
@@ -142,13 +142,13 @@ class FlyingSword extends en.Pet {
             } else {
                 if (this._baseInfCache == null) {
                     item8 = this.item;
-                    itemData5 = (cast item8.getItemData());
+                    itemData5 = (item8.getItemData());
                     this._baseInfCache = itemData5;
                 } else {
                     itemData5 = this._baseInfCache;
                 }
                 commonProps3 = itemData5.commonProps;
-                item9 = (cast ((cast commonProps3 : Data.Item_commonProps).item));
+                item9 = (cast (commonProps3.item));
                 this._buffedInfCache = item9;
                 buffedInfCache = item9;
             }
@@ -322,7 +322,7 @@ class FlyingSword extends en.Pet {
         this.nextAttackId = -1;
         this.weaponInfos = Cdb.getWeapon(this.item.getKindId());
         var i: Int = 0;
-        for (skillInfo in this.weaponInfos.strikeChain) {
+        for (skillInfo in this.weaponInfos.strikeChain.castArray()) {
             this.initSkill(skillInfo, i);
             i++;
         }
@@ -331,7 +331,7 @@ class FlyingSword extends en.Pet {
         this.move.onTargetReached = this.onMoveTargetReached;
         this.onMoveTargetReached();
         var petKiller: Bool = false;
-        if (this._level.map.infos.group == 1) {
+        if (this._level.map.infos.group == Data.Level_group.Transition) {
             for (pet in this._level.getEntities(Entity)) {
                 if (!Std.is(pet, en.Pet) && !Std.is(pet, en.pet.PetMob) || Std.is(pet, en.pet.FlyingSword)) {
                     continue;
@@ -357,7 +357,7 @@ class FlyingSword extends en.Pet {
         }
     }
 
-    public function initSkill(info: Rows.StrikeRow, indexStrike: Int): Void {
+    public function initSkill(info: Data.Weapon_strikeChain, indexStrike: Int): Void {
         var attack: OldSkill = new OldSkill("attack", this, null);
         var chargeCD: Float = info.hitFrame * 2 / 60.0;
         var attackLengthS: Array<Float> = ([] : Array<Float>);
@@ -389,8 +389,8 @@ class FlyingSword extends en.Pet {
         return;
     };
         attack.dynOnCharging = function(t: Float): Void {
-            var itemData: Rows.ItemRow2;
-            var itemData2: Rows.ItemRow2;
+            var itemData: Data.Item;
+            var itemData2: Data.Item;
             if (this.target == null) {
                 attack.interrupt();
                 return;
@@ -403,7 +403,7 @@ class FlyingSword extends en.Pet {
                 var item3: tool.InventItem = this.item;
                 item3.getItemData();
                 var this2: en.pet.FlyingSword = this;
-                itemData = (cast item3._itemData);
+                itemData = (item3._itemData);
                 this2._baseInfCache = itemData;
             } else {
                 itemData = this._baseInfCache;
@@ -418,7 +418,7 @@ class FlyingSword extends en.Pet {
                 var item4: tool.InventItem = this.item;
                 item4.getItemData();
                 var this3: en.pet.FlyingSword = this;
-                itemData2 = (cast item4._itemData);
+                itemData2 = (item4._itemData);
                 this3._baseInfCache = itemData2;
             } else {
                 itemData2 = this._baseInfCache;
@@ -449,18 +449,18 @@ class FlyingSword extends en.Pet {
     }
 
     public function hitCurrentTarget(chargeCD: Float, areas: Array<tool.Area>): Void {
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
-        var itemData3: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
+        var itemData3: Data.Item;
         var affectInfoToRemove: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
-        var itemData4: Rows.ItemRow2;
-        var props4: Rows.ItemRowProps;
-        var itemData5: Rows.ItemRow2;
-        var itemData6: Rows.ItemRow2;
+        var itemData4: Data.Item;
+        var props4: Data.Item_props;
+        var itemData5: Data.Item;
+        var itemData6: Data.Item;
         (cast this.parent : en.Hero).onInvisibilityBreakingAction();
         if (this._baseInfCache == null) {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
             this._baseInfCache = itemData;
         } else {
             itemData = this._baseInfCache;
@@ -801,7 +801,7 @@ class FlyingSword extends en.Pet {
                     var byId2: haxe.ds.StringMap<Dynamic> = dataItem2.byId;
                     item4._itemData = byId2.get(kindId);
                 }
-                itemData2 = (cast item4._itemData);
+                itemData2 = (item4._itemData);
                 this._baseInfCache = itemData2;
             } else {
                 itemData2 = this._baseInfCache;
@@ -846,7 +846,7 @@ class FlyingSword extends en.Pet {
                         var byId3: haxe.ds.StringMap<Dynamic> = dataItem3.byId;
                         item5._itemData = byId3.get(kindId);
                     }
-                    itemData3 = (cast item5._itemData);
+                    itemData3 = (item5._itemData);
                     this._baseInfCache = itemData3;
                 } else {
                     itemData3 = this._baseInfCache;
@@ -898,7 +898,7 @@ class FlyingSword extends en.Pet {
                                 var byId4: haxe.ds.StringMap<Dynamic> = dataItem4.byId;
                                 item7._itemData = byId4.get(kindId);
                             }
-                            itemData4 = (cast item7._itemData);
+                            itemData4 = (item7._itemData);
                             this._baseInfCache = itemData4;
                         } else {
                             itemData4 = this._baseInfCache;
@@ -945,7 +945,7 @@ class FlyingSword extends en.Pet {
                         var byId5: haxe.ds.StringMap<Dynamic> = dataItem5.byId;
                         item8._itemData = byId5.get(kindId);
                     }
-                    itemData5 = (cast item8._itemData);
+                    itemData5 = (item8._itemData);
                     this._baseInfCache = itemData5;
                 } else {
                     itemData5 = this._baseInfCache;
@@ -988,7 +988,7 @@ class FlyingSword extends en.Pet {
                             var byId6: haxe.ds.StringMap<Dynamic> = dataItem6.byId;
                             item9._itemData = byId6.get(kindId);
                         }
-                        itemData6 = (cast item9._itemData);
+                        itemData6 = (item9._itemData);
                         this._baseInfCache = itemData6;
                     } else {
                         itemData6 = this._baseInfCache;
@@ -1007,21 +1007,21 @@ class FlyingSword extends en.Pet {
             var n: Null<Int> = 5;
             var rpMeta:Null<Int> = null;
             var rpVis:Null<Int> = null;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
+            var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
             if (rpGen != null) {
-                flag = infosFlagsProps.genFlags & 1 << cast(rpGen, Int) != 0;
+                flag = infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen, Int) != 0;
             } else {
                 if (rpLoot != null) {
-                    flag = infosFlagsProps.lootFlags & 1 << cast(rpLoot, Int) != 0;
+                    flag = infosFlagsProps.lootFlags.toInt() & 1 << cast(rpLoot, Int) != 0;
                 } else {
                     if (n != null) {
-                        flag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                        flag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                     } else {
                         if (rpMeta != null) {
-                            flag = infosFlagsProps.metaFlags & 1 << cast(rpMeta, Int) != 0;
+                            flag = infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0;
                         } else {
                             if (rpVis != null) {
-                                flag = infosFlagsProps.visualFlags & 1 << cast(rpVis, Int) != 0;
+                                flag = infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVis, Int) != 0;
                             } else {
                                 flag = true;
                             }
@@ -1350,18 +1350,18 @@ class FlyingSword extends en.Pet {
 
     public function isImpatient(): Bool {
         var item3: tool.InventItem;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var flag: Bool;
         var item4: tool.InventItem;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         var flag2: Bool;
         var remainingTime: Float;
         var item5: tool.InventItem;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (!this.item.hasAffix("DurabilityUp")) {
             if (this._baseInfCache == null) {
                 item3 = this.item;
-                itemData = (cast item3.getItemData());
+                itemData = (item3.getItemData());
                 this._baseInfCache = itemData;
             } else {
                 itemData = this._baseInfCache;
@@ -1373,7 +1373,7 @@ class FlyingSword extends en.Pet {
         if (flag) {
             if (this._baseInfCache == null) {
                 item4 = this.item;
-                itemData2 = (cast item4.getItemData());
+                itemData2 = (item4.getItemData());
                 this._baseInfCache = itemData2;
             } else {
                 itemData2 = this._baseInfCache;
@@ -1386,7 +1386,7 @@ class FlyingSword extends en.Pet {
             remainingTime = this.getRemainingTime();
             if (this._baseInfCache == null) {
                 item5 = this.item;
-                itemData3 = (cast item5.getItemData());
+                itemData3 = (item5.getItemData());
                 this._baseInfCache = itemData3;
             } else {
                 itemData3 = this._baseInfCache;
@@ -1399,17 +1399,17 @@ class FlyingSword extends en.Pet {
 
     public function parentHitTarget(crit: Bool, fullMark: Bool): Void {
         var item3: tool.InventItem;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var flag: Bool;
         var item4: tool.InventItem;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         var flag2: Bool;
         var item5: tool.InventItem;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (crit) {
             if (this._baseInfCache == null) {
                 item3 = this.item;
-                itemData = (cast item3.getItemData());
+                itemData = (item3.getItemData());
                 this._baseInfCache = itemData;
             } else {
                 itemData = this._baseInfCache;
@@ -1421,7 +1421,7 @@ class FlyingSword extends en.Pet {
         if (flag) {
             if (this._baseInfCache == null) {
                 item4 = this.item;
-                itemData2 = (cast item4.getItemData());
+                itemData2 = (item4.getItemData());
                 this._baseInfCache = itemData2;
             } else {
                 itemData2 = this._baseInfCache;
@@ -1433,7 +1433,7 @@ class FlyingSword extends en.Pet {
         if (flag2) {
             if (this._baseInfCache == null) {
                 item5 = this.item;
-                itemData3 = (cast item5.getItemData());
+                itemData3 = (item5.getItemData());
                 this._baseInfCache = itemData3;
             } else {
                 itemData3 = this._baseInfCache;
@@ -1575,7 +1575,7 @@ class FlyingSword extends en.Pet {
 
     public override function initTarget(): Void {
         var kindId: String;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var item4: en.Mob;
         var flag: Bool;
         var item7: en.Mob;
@@ -1622,8 +1622,8 @@ class FlyingSword extends en.Pet {
         var item14: tool.InventItem;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId: haxe.ds.StringMap<Dynamic>;
-        var itemData2: Rows.ItemRow2;
-        var props: Rows.ItemRowProps;
+        var itemData2: Data.Item;
+        var props: Data.Item_props;
         var propsLimit: Int;
         var x2: Float;
         var value13: Float;
@@ -1640,7 +1640,7 @@ class FlyingSword extends en.Pet {
         super.initTarget();
         if (this._baseInfCache == null) {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
             this._baseInfCache = itemData;
         } else {
             itemData = this._baseInfCache;
@@ -2138,7 +2138,7 @@ class FlyingSword extends en.Pet {
         return true;
     }
 
-    public override function fixedUpdate(): Void { var impatientDeck: Array<String>; var item3: tool.InventItem; var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>; var kind2: tool.InventItemKind; var enumParam: String; var itemData: Rows.ItemRow2; var flag: Bool; var flag2: Bool; var dist: Float; var distSq: Float; var dx: Float; var centerY: Float; var item4: tool.InventItem; var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>; var kind3: tool.InventItemKind; var itemData2: Rows.ItemRow2; var item5: tool.InventItem; var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>; var kind4: tool.InventItemKind; var itemData3: Rows.ItemRow2; var item6: tool.InventItem; var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>; var kind5: tool.InventItemKind; var itemData4: Rows.ItemRow2; if ((this.cd == null || !this.cd.has("buffed")) && !this.cd.has("punchlineCD")) { if (this.isImpatient() && (this.cd == null || !this.cd.has("buffed"))) { impatientDeck = cast this.impatientDeck; } else { impatientDeck = cast this.smallTalkDeck; } this.swordSay(impatientDeck); } if (this.cd != null && this.cd.has("buffed")) { var parent2: Entity = this.parent; var parent3: Entity = this.parent; super.setPosPixel((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5); } super.fixedUpdate(); if (this.aiLocked()) { return; } if (this.target != null) { var countAffect: Int = this.target.countAffect(126); if (this._baseInfCache == null) { item3 = this.item; itemData = (cast item3.getItemData()); this._baseInfCache = itemData; } else { itemData = this._baseInfCache; } flag = countAffect >= cast(itemData.props.maxNumberOfMarks, Int); } else { flag = false; } if (flag) { this.initTarget(); } if (this.target != null) { var target: Entity = this.target; flag2 = target.life > 0 && !target.destroyed; } else { flag2 = false; } if (flag2) { this.updateAttack(); return; } if (this.target == null && (!this.move.hasTarget() || this.target == null && (this.parent.dx != 0.0 || this.parent.dy != 0.0))) { var parent5: Entity = this.parent; if (parent5 == null) { dist = 99999.0; } else { if (parent5 == null) { distSq = 99999.0; } else { dx = this.cx + this.xr - (parent5.cx + parent5.xr); centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent5.cy + parent5.yr - 0.020833333333333332 * parent5.hei); distSq = dx * dx + centerY * centerY; } dist = Math.sqrt(distSq); } if (this._baseInfCache == null) { item4 = this.item; itemData2 = (cast item4.getItemData()); this._baseInfCache = itemData2; } else { itemData2 = this._baseInfCache; } var t: Float = dist / cast(itemData2.props.distance, Float); if (this._baseInfCache == null) { item5 = this.item; itemData3 = (cast item5.getItemData()); this._baseInfCache = itemData3; } else { itemData3 = this._baseInfCache; } var propsSpeed: Float = cast(itemData3.props.speed, Float); if (this._baseInfCache == null) { item6 = this.item; itemData4 = (cast item6.getItemData()); this._baseInfCache = itemData4; } else { itemData4 = this._baseInfCache; } this.move.speed = propsSpeed + (cast(itemData4.props.speed2, Float) - propsSpeed) * t; var parent6: Entity = this.parent; var parent4: Entity = this.parent; this.move.gotoPixel((parent6.cx + parent6.xr) * 24.0 - this.parent.dir * this.offsetX, (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5 + this.offsetY); } this.move.update(); if (this.dx < 0.0) { var dir: Int = -1; if (this.onDirChange != null && this.dir != dir) { this.onDirChange(dir); } @:bypassAccessor this.dir = dir; } else { if (this.dx > 0.0) { var dir: Int = 1; if (this.onDirChange != null && this.dir != dir) { this.onDirChange(dir); } @:bypassAccessor this.dir = dir; } } }
+    public override function fixedUpdate(): Void { var impatientDeck: Array<String>; var item3: tool.InventItem; var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>; var kind2: tool.InventItemKind; var enumParam: String; var itemData: Data.Item; var flag: Bool; var flag2: Bool; var dist: Float; var distSq: Float; var dx: Float; var centerY: Float; var item4: tool.InventItem; var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>; var kind3: tool.InventItemKind; var itemData2: Data.Item; var item5: tool.InventItem; var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>; var kind4: tool.InventItemKind; var itemData3: Data.Item; var item6: tool.InventItem; var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>; var kind5: tool.InventItemKind; var itemData4: Data.Item; if ((this.cd == null || !this.cd.has("buffed")) && !this.cd.has("punchlineCD")) { if (this.isImpatient() && (this.cd == null || !this.cd.has("buffed"))) { impatientDeck = cast this.impatientDeck; } else { impatientDeck = cast this.smallTalkDeck; } this.swordSay(impatientDeck); } if (this.cd != null && this.cd.has("buffed")) { var parent2: Entity = this.parent; var parent3: Entity = this.parent; super.setPosPixel((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5); } super.fixedUpdate(); if (this.aiLocked()) { return; } if (this.target != null) { var countAffect: Int = this.target.countAffect(126); if (this._baseInfCache == null) { item3 = this.item; itemData = (item3.getItemData()); this._baseInfCache = itemData; } else { itemData = this._baseInfCache; } flag = countAffect >= cast(itemData.props.maxNumberOfMarks, Int); } else { flag = false; } if (flag) { this.initTarget(); } if (this.target != null) { var target: Entity = this.target; flag2 = target.life > 0 && !target.destroyed; } else { flag2 = false; } if (flag2) { this.updateAttack(); return; } if (this.target == null && (!this.move.hasTarget() || this.target == null && (this.parent.dx != 0.0 || this.parent.dy != 0.0))) { var parent5: Entity = this.parent; if (parent5 == null) { dist = 99999.0; } else { if (parent5 == null) { distSq = 99999.0; } else { dx = this.cx + this.xr - (parent5.cx + parent5.xr); centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent5.cy + parent5.yr - 0.020833333333333332 * parent5.hei); distSq = dx * dx + centerY * centerY; } dist = Math.sqrt(distSq); } if (this._baseInfCache == null) { item4 = this.item; itemData2 = (item4.getItemData()); this._baseInfCache = itemData2; } else { itemData2 = this._baseInfCache; } var t: Float = dist / cast(itemData2.props.distance, Float); if (this._baseInfCache == null) { item5 = this.item; itemData3 = (item5.getItemData()); this._baseInfCache = itemData3; } else { itemData3 = this._baseInfCache; } var propsSpeed: Float = cast(itemData3.props.speed, Float); if (this._baseInfCache == null) { item6 = this.item; itemData4 = (item6.getItemData()); this._baseInfCache = itemData4; } else { itemData4 = this._baseInfCache; } this.move.speed = propsSpeed + (cast(itemData4.props.speed2, Float) - propsSpeed) * t; var parent6: Entity = this.parent; var parent4: Entity = this.parent; this.move.gotoPixel((parent6.cx + parent6.xr) * 24.0 - this.parent.dir * this.offsetX, (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5 + this.offsetY); } this.move.update(); if (this.dx < 0.0) { var dir: Int = -1; if (this.onDirChange != null && this.dir != dir) { this.onDirChange(dir); } @:bypassAccessor this.dir = dir; } else { if (this.dx > 0.0) { var dir: Int = 1; if (this.onDirChange != null && this.dir != dir) { this.onDirChange(dir); } @:bypassAccessor this.dir = dir; } } }
 
     public function updateAttack(): Void {
         if (this.currentAttackId < 0) {
@@ -2159,13 +2159,13 @@ class FlyingSword extends en.Pet {
 
     public override function postUpdate(): Void {
         var item3: tool.InventItem;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var item4: tool.InventItem;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         var item5: tool.InventItem;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         var item6: tool.InventItem;
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         super.postUpdate();
         if (this.cd == null || !this.cd.has("buffed")) {
             this._level.fx.tailLine(this, this.fxColor, 0.2, 1.0, 1.0, cast 0, this.hei * 0.5);
@@ -2189,7 +2189,7 @@ class FlyingSword extends en.Pet {
         if (!this.isImpatient()) {
             if (this._baseInfCache == null) {
                 item3 = this.item;
-                itemData = (cast item3.getItemData());
+                itemData = (item3.getItemData());
                 this._baseInfCache = itemData;
             } else {
                 itemData = this._baseInfCache;
@@ -2198,7 +2198,7 @@ class FlyingSword extends en.Pet {
         } else {
             if (this._baseInfCache == null) {
                 item4 = this.item;
-                itemData2 = (cast item4.getItemData());
+                itemData2 = (item4.getItemData());
                 this._baseInfCache = itemData2;
             } else {
                 itemData2 = this._baseInfCache;
@@ -2206,7 +2206,7 @@ class FlyingSword extends en.Pet {
             var propsColor2: Int = cast(itemData2.props.color2, Int);
             if (this._baseInfCache == null) {
                 item5 = this.item;
-                itemData3 = (cast item5.getItemData());
+                itemData3 = (item5.getItemData());
                 this._baseInfCache = itemData3;
             } else {
                 itemData3 = this._baseInfCache;
@@ -2215,7 +2215,7 @@ class FlyingSword extends en.Pet {
             var remainingTime: Float = this.getRemainingTime();
             if (this._baseInfCache == null) {
                 item6 = this.item;
-                itemData4 = (cast item6.getItemData());
+                itemData4 = (item6.getItemData());
                 this._baseInfCache = itemData4;
             } else {
                 itemData4 = this._baseInfCache;
@@ -2282,7 +2282,7 @@ class FlyingSword extends en.Pet {
 
     public function overrideEquipedWeapon(withFeedbacks: Bool): Void {
         var chosenWeapon: tool.Weapon = this.chooseWeaponToReplace();
-        if (chosenWeapon != null && chosenWeapon.wInfos.item != "NotFlyingSword") {
+        if (chosenWeapon != null && chosenWeapon.wInfos.itemId != Data.ItemKind.NotFlyingSword) {
             this.replacedWeaponItem = chosenWeapon.item;
             (cast this.parent : en.Hero).inventory.remove(chosenWeapon.item);
             chosenWeapon.dispose();
@@ -2398,7 +2398,7 @@ class FlyingSword extends en.Pet {
         }
         var nbNotFlyingSwords: Int = 0;
         for (weapon in (cast this.parent : en.Hero).weaponsManager.mainWeapons) {
-            if (weapon.wInfos.item == "NotFlyingSword") {
+            if (weapon.wInfos.itemId == Data.ItemKind.NotFlyingSword) {
                 nbNotFlyingSwords++;
             }
         }
@@ -2415,7 +2415,7 @@ class FlyingSword extends en.Pet {
         }
         if (nbNotFlyingSwords > 0) {
             for (weapon in (cast this.parent : en.Hero).weaponsManager.mainWeapons) {
-                if (weapon.wInfos.item != "NotFlyingSword") {
+                if (weapon.wInfos.itemId != Data.ItemKind.NotFlyingSword) {
                     return weapon;
                 }
             }

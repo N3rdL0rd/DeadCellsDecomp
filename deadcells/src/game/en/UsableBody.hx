@@ -19,7 +19,7 @@ class UsableBody extends en.Interactive {
     public static var __eclids: Array<Int> = [10111, 47977, 38538];
 
     @:s public var skinId: String;
-    @:s public var skin: CdbRow<{ var colorMap: String; var consoleCmdId: String; var glowData: Array<{ var animationIntensity: Null<Float>; var animationMask: Null<Int>; var animationSpeed: Null<Float>; var glowInner: Int; var glowKey: Int; var glowOuter: Null<Int>; var isAnimated: Null<Bool>; }>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<{ var attachOffX: Float; var attachOffY: Float; var color: Null<Int>; var cosOffset: Float; var count: Int; var extraSprLength: Null<Int>; var friction: Float; var gravity: Float; var maxLength: Float; var minLength: Float; var onFront: Bool; var props: { var backColor: Null<Int>; var customAttach: String; var depthScaleFactor: Null<Float>; var isCape: Null<Bool>; var linkTo: Null<Int>; var lockBehind: Null<Bool>; var oscilFactor: Null<Float>; var rotScale: Null<Float>; }; var sprId: String; var thickness: Float; }>; }>;
+    @:s public var skin: CdbRow<Data.Skin>;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dir: Int, sk: String) {
         super(lvl, x, y);

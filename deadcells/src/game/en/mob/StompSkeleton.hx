@@ -23,7 +23,7 @@ class StompSkeleton extends en.Mob {
     public var stompGroundXMin: Int;
     public var stompGroundXMax: Int;
     @:s public var stompGroundXStart: Int;
-    public var hellStompInf: Rows.MobSkillRow;
+    public var hellStompInf: Data.Mob_skill;
     public var hellStomp: tool.skill.OldMobSkill;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
@@ -132,7 +132,7 @@ class StompSkeleton extends en.Mob {
     };
         this.hellStomp.dynOnInterrupt = function(_arg): Void { this.stopHellStomp(); };
         this.hellStomp.canUse = () -> this.get_pf() != null;
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("jump");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("jump");
         var a: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         a.addFrontRect(inf.radius, 3.0, null, null, null);
         a.dynOnExecute = function(value: Float): Void {

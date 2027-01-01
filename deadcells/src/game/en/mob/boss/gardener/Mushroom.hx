@@ -15,7 +15,7 @@ class Mushroom extends en.Interactive {
 
     @:s public var coll: en.mob.boss.GardenerBoss;
     public var gardenerBoss: en.mob.boss.GardenerBoss;
-    public var inf: Rows.MobSkillRow;
+    public var inf: Data.Mob_skill;
     public var inWall: Bool;
     @:s public var unKillable: Bool = false;
     @:s public var excited: Bool = false;

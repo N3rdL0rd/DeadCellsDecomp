@@ -11,7 +11,7 @@ import ui.sel.BiomeMobsSelector;
 class TrainingMobPresetBook extends en.Interactive {
     public static var __eclids: Array<Int> = [40867, 47977, 38538];
 
-    public var presetBiomes: Array<Rows.LevelRow2> = ([] : Array<Rows.LevelRow2>);
+    public var presetBiomes: Array<Data.Level> = ([] : Array<Data.Level>);
     public var selectedBiome: String;
     public var hasLinkedSpawners: Bool = false;
     public var linkedSpawners: Array<en.inter.TrainingMobSpawnerStatue> = ([] : Array<en.inter.TrainingMobSpawnerStatue>);
@@ -67,7 +67,7 @@ class TrainingMobPresetBook extends en.Interactive {
         new BiomeMobsSelector([0], this.onCloseUI, this.selectedBiome);
     }
 
-    public function onCloseUI(biomePreset: { var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Rows.LevelRow2; var mobTier: Int; var name: String; var scrollUps: Int; }): Void {
+    public function onCloseUI(biomePreset: { var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Data.Level; var mobTier: Int; var name: String; var scrollUps: Int; }): Void {
         if (biomePreset != null && biomePreset.id != null) {
             this.selectedBiome = biomePreset.id;
             this.setPresetMobs();
@@ -77,20 +77,20 @@ class TrainingMobPresetBook extends en.Interactive {
     public function setPresetMobs(): Void {
         var random: Int = Std.random(999);
         this.rseed = new Rand(this._level.map.seed + random);
-        var lvlInf: Rows.LevelRow2 = cast Data.level.byId.get(this.selectedBiome);
-        var biomeMobs: Array<Rows.LevelMobsRow> = cast lvlInf.mobs;
-        var biomeMobs2: Array<Rows.LevelMobsRow> = ([] : Array<Rows.LevelMobsRow>);
+        var lvlInf = Data.level.byId.get(this.selectedBiome);
+        var biomeMobs: Array<Data.Level_mobs> = cast lvlInf.mobs;
+        var biomeMobs2: Array<Data.Level_mobs> = ([] : Array<Data.Level_mobs>);
         for (biomeMob in biomeMobs) {
-            var mob2: Rows.MobRow;
-            mob2 = (biomeMob : Data.Level_mobs).mob;
-            if (mob2.genTags & 1 << (10 : Int) == 0) {
+            var mob2: Data.Mob;
+            mob2 = biomeMob.mob;
+            if (!mob2.genTags.has(Data.Mob_genTags.NoTraining)) {
                 biomeMobs2.push(biomeMob);
             }
         }
-        var possibleMobs: Array<Rows.LevelMobsRow> = ([] : Array<Rows.LevelMobsRow>);
+        var possibleMobs: Array<Data.Level_mobs> = ([] : Array<Data.Level_mobs>);
         for (mob in biomeMobs2) {
             for (mobStat in this._level.game.user.userStats.monsters) {
-                if (mob.mob == mobStat.id) {
+                if (mob.mobId.toString() == mobStat.id) {
                     possibleMobs.push(mob);
                 }
             }
@@ -98,7 +98,7 @@ class TrainingMobPresetBook extends en.Interactive {
         if (possibleMobs.length == 0) {
             return;
         }
-        var possibleMobsClone: Array<Rows.LevelMobsRow> = cast possibleMobs.copy();
+        var possibleMobsClone: Array<Data.Level_mobs> = cast possibleMobs.copy();
         var spawnedMobs: haxe.Constraints.IMap<String, Int> = cast new haxe.ds.StringMap<Dynamic>();
         for (spawner in this.linkedSpawners) {
             if (possibleMobsClone.length <= 0) {
@@ -107,11 +107,11 @@ class TrainingMobPresetBook extends en.Interactive {
             }
             var decisionHelper: tool.DecisionHelper<Dynamic>;
             decisionHelper = new tool.DecisionHelper((cast possibleMobsClone : Array<Dynamic>));
-            decisionHelper.score(function(mobInf) return (cast mobInf : Rows.LevelMobsRow).quantityFactor * this.rseed.rand());
-            var chosenMob: Rows.LevelMobsRow;
+            decisionHelper.score(function(mobInf) return (cast mobInf : Data.Level_mobs).quantityFactor * this.rseed.rand());
+            var chosenMob: Data.Level_mobs;
             chosenMob = decisionHelper.getBest();
             var chosenMobId: String;
-            chosenMobId = chosenMob.mob;
+            chosenMobId = chosenMob.mobId.toString();
             if (spawnedMobs.exists(chosenMobId)) {
                 var nextSpawnedMob: Int;
                 nextSpawnedMob = spawnedMobs.get(chosenMobId) + 1;

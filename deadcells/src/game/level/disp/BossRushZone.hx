@@ -55,13 +55,13 @@ class BossRushZone extends BiomeDisp {
         if (pr.Game.ME != null && pr.Game.ME.isBossRush() && pr.Game.ME.bossRush.currentStageBosses != null) {
             for (r in this.lmap.rooms) {
                 if (r.rTemplate == "BossRushUpChoice") {
-                    var array: Array<Rows.MobRow>;
-                    array = ([] : Array<Rows.MobRow>);
+                    var array: Array<Data.Mob>;
+                    array = ([] : Array<Data.Mob>);
                     if (pr.Game.ME.bossRush.currentBossRushData != null) {
-                        array.push((cast pr.Game.ME.bossRush.currentBossRushData.bossData : Data.BossRush_bosses).boss);
+                        array.push(pr.Game.ME.bossRush.currentBossRushData.bossData.boss);
                     }
                     for (b in pr.Game.ME.bossRush.currentStageBosses) {
-                        array.push((cast b.bossData : Data.BossRush_bosses).boss);
+                        array.push(b.bossData.boss);
                     }
                     super.initBossParts(r, array, true);
                 }

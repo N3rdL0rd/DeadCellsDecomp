@@ -21,7 +21,7 @@ class BaseBow extends tool.Weapon {
         this.fullChargeAnnounce = 0;
         super(o, i);
         this.customSoundManagement = true;
-        var inf: Rows.StrikeRow = this.wInfos.strikeChain[0];
+        var inf: Data.Weapon_strikeChain = this.wInfos.strikeChain[0];
         this.startAnimRatio = 0.0;
         this.autoFireTickS = 0.1;
         this.initAnimIds();
@@ -51,7 +51,7 @@ class BaseBow extends tool.Weapon {
             s.dynOnCharging = (sr) -> {
         var hasAmmo: Bool;
         var flag2: Bool;
-        var dynamicCharge: Int = this.get_curSkillInf().dynamicCharge;
+        var dynamicCharge: Int = this.get_curSkillInf().dynamicCharge.toInt();
         var this2: Float = (dynamicCharge == 3 ? this.getBowElapsedChargeS() / cast(this.get_curSkillInf().props.fullCharge, Float) : sr);
         this.onBowCharging(this2);
         if (this.item.hasTag("IsCrossbow")) {
@@ -74,7 +74,7 @@ class BaseBow extends tool.Weapon {
                 this.owner.spr.get_anim().setPlayRatio(ar);
             }
         }
-        if (inf.dynamicCharge == 1 || inf.dynamicCharge == 2) {
+        if (inf.dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.Holded || inf.dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.OnceThenHolded) {
             if (sr >= 1.0 && !this.owner.cd.hasSetF("bowAutoFire", this.autoFireTickS * this.owner.cd.baseFps, false)) {
                     var item: tool.InventItem = this.item;
                     var flag3: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) && ({
@@ -119,7 +119,7 @@ class BaseBow extends tool.Weapon {
         }
     }
 
-    public override function dynOnAttackAnim(cinf2: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(cinf2: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
     }
 
     public override function isPlayingAttackAnim(): Bool {
@@ -144,7 +144,7 @@ class BaseBow extends tool.Weapon {
     }
 
     public function getFullChargeRatio(): Float {
-        var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge;
+        var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge.toInt();
         if (dynamicCharge != 3) {
             return 0.0;
         }
@@ -152,7 +152,7 @@ class BaseBow extends tool.Weapon {
     }
 
     public function isFullCharge(): Bool {
-        var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge;
+        var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge.toInt();
         if (dynamicCharge != 3) {
             return true;
         }
@@ -160,7 +160,7 @@ class BaseBow extends tool.Weapon {
     }
 
     public override function interrupt(): Void {
-        var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge;
+        var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge.toInt();
         var flag: Bool;
         if (dynamicCharge == 3) {
             var curSkill: tool.Weapon.WeaponSkill = super.get_curSkill();
@@ -246,21 +246,21 @@ class BaseBow extends tool.Weapon {
         this.consumeAmmo();
         this.owner._level.viewport.bumpDir(-this.owner.dir, cast 1);
         var n: Null<Int> = 5;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
         var hasFlag: Bool;
         if (null != null) {
-            hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
         } else {
             if (null != null) {
-                hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (n != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                 } else {
                     if (null != null) {
-                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
-                        hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                     }
                 }
             }
@@ -328,13 +328,13 @@ class BaseBow extends tool.Weapon {
         super.fixedUpdate();
         if (super.isCharging()) {
             this.bowChargeF += 1.0;
-            var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge;
+            var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge.toInt();
             if (dynamicCharge == 3 && this.fullChargeAnnounce == 0 && this.isFullCharge()) {
                 this.fullChargeAnnounce = 1;
                 this.owner._level.fx.chargeStarFree(this.get_shootX(), this.get_shootY(), 0.25, 33023);
             }
         }
-        if (super.isCharging() && super.get_curSkillInf().dynamicCharge == 3 && this.isFullCharge()) {
+        if (super.isCharging() && super.get_curSkillInf().dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.ShortOrFull && this.isFullCharge()) {
             this.requireRelease = true;
             this.interrupt();
         }

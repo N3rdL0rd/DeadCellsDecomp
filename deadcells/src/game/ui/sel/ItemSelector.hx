@@ -25,10 +25,10 @@ class ItemSelector extends GridSelector {
 
     public override function initGrid(): Void {
         this.items = ([] : Array<String>);
-        var dataItems: Array<Rows.ItemRow2> = (cast Data.item.all : Array<Rows.ItemRow2>).copy();
+        var dataItems: Array<Data.Item> = Data.item.all.toArrayCopy();
         for (item in dataItems) {
             if (this.itemIsFiltered(item)) {
-                this.items.push(item.id);
+                this.items.push(item.id.toString());
             }
         }
         this.items.sort(function(a: String, b: String): Int {
@@ -36,10 +36,10 @@ class ItemSelector extends GridSelector {
             var scoreB: Int = 0;
             for (i in 0...this.groups.length) {
                 var group: Int = this.groups[i];
-                if ((cast Data.item.byId.get(a) : Rows.ItemRow2).group == group) {
+                if (Data.item.byId.get(a).group.toInt() == group) {
                     scoreA = i;
                 }
-                if ((cast Data.item.byId.get(b) : Rows.ItemRow2).group == group) {
+                if (Data.item.byId.get(b).group.toInt() == group) {
                     scoreB = i;
                 }
             }
@@ -58,10 +58,10 @@ class ItemSelector extends GridSelector {
         super.selectEntryAt(0, 0);
     }
 
-    public function itemIsFiltered(item: Rows.ItemRow2): Bool {
+    public function itemIsFiltered(item: Data.Item): Bool {
         var inGroup: Bool = false;
         for (group in this.groups) {
-            if (item.group == group) {
+            if (item.group.toInt() == group) {
                 inGroup = true;
                 break;
             }

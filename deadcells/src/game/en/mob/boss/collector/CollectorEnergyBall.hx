@@ -9,7 +9,7 @@ class CollectorEnergyBall extends Entity {
     @:generated public static var __eclids: Array<Int> = [48156, 38538];
 
     public var coll: en.mob.boss.Collector;
-    public var inf: Rows.MobSkillRow;
+    public var inf: Data.Mob_skill;
     public var inWall: Bool;
 
     public function new(coll: en.mob.boss.Collector, cx: Int, cy: Int) {

@@ -209,7 +209,7 @@ class CastleKnight extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("spin");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("spin");
             this.hitArea = new tool.Area(inf.radius * 2.0 * 24.0, cast(inf.props.height, Float) * 24.0);
             this.hitArea.setRelativePos(this, 0.0, -(this.hitArea.heiPx - this.hei) * 0.5);
             this.detectArea = new tool.Area(cast(inf.props.range, Int) * 1.5 * 24.0, cast(inf.props.height, Float) * 24.0);
@@ -270,7 +270,7 @@ class CastleKnight extends en.Mob {
             atk.canUse = () -> this.aTarget != null;
         }
         {
-            var inf2: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+            var inf2: Data.Mob_skill = super.getOldSkillInfos("cc");
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
             atk.addFrontCircle(inf2.radius, false, null);
             atk.dynOnChargeStart = () -> {
@@ -296,7 +296,7 @@ class CastleKnight extends en.Mob {
         super.fixedUpdate();
         if (this.isSpinning() && !super.isUnconscious() && !this._level.game.hasCinematic()) {
             if (this.affects[23].length <= 0 && !this.cd.has("atkTick")) {
-                var inf: Rows.MobSkillRow;
+                var inf: Data.Mob_skill;
                 inf = super.getOldSkillInfos("spin");
                 if (ui.Console.ME.flags.exists("area")) {
                     this._level.fx.debugArea(this.hitArea, null);
@@ -1719,7 +1719,7 @@ class CastleKnight extends en.Mob {
                     value80 = value79 - 0.020833333333333332 * this.hei;
                     var dist: Float;
                     dist = Math.sqrt(value76 * value76 + (value78 - value80) * (value78 - value80));
-                    var infProps: Rows.MobSkillRowProps;
+                    var infProps: Data.Mob_skill_props;
                     infProps = inf.props;
                     var value82: Float;
                     value82 = 1.0 - dist / cast(inf.props.range, Int);
@@ -1770,7 +1770,7 @@ class CastleKnight extends en.Mob {
                         value88 = value87 - 0.020833333333333332 * this.hei;
                         var dist: Float;
                         dist = Math.sqrt(value84 * value84 + (value86 - value88) * (value86 - value88));
-                        var infProps2: Rows.MobSkillRowProps;
+                        var infProps2: Data.Mob_skill_props;
                         infProps2 = inf.props;
                         flag30 = dist <= cast(inf.props.range, Int);
                     } else {
@@ -2494,7 +2494,7 @@ class CastleKnight extends en.Mob {
                     if (flag32) {
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
-                        var infProps3: Rows.MobSkillRowProps;
+                        var infProps3: Data.Mob_skill_props;
                         infProps3 = inf.props;
                         var propsTick: Float;
                         propsTick = cast(inf.props.tick, Float);

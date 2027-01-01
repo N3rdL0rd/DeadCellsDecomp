@@ -53,7 +53,7 @@ class HoldShield extends tool.weap.BaseShield {
         }
     }
 
-    public override function dynOnFxFrame(cinf2: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(cinf2: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
     }
 
     public function getRatioLoss(): Float {
@@ -167,7 +167,7 @@ class HoldShield extends tool.weap.BaseShield {
         var value: Float = cast(item3.getItemData().props.duration, Float) * 30.0;
         if (shieldFrames < value && !this.owner.cd.has("refillLock")) {
             var item4: tool.InventItem = this.item;
-            var inf: Rows.ItemRow2 = item4.getItemData();
+            var inf: Data.Item = item4.getItemData();
             this.addFrames(cast(inf.props.duration, Float) / cast(inf.props.effectCharge, Float));
         }
     }

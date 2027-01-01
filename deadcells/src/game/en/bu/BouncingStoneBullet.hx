@@ -14,7 +14,7 @@ class BouncingStoneBullet extends en.Bullet {
     public var pickupWidth: Float;
     public var colCount: Int;
     public var mainColor: Int = 16777215;
-    public var itemInf: Rows.ItemRow2;
+    public var itemInf: Data.Item;
     public var baseInventItem: tool.InventItem;
     public var goToTarget: Bool = false;
     public var ceilingHitCy: Int = 99999;
@@ -69,7 +69,7 @@ class BouncingStoneBullet extends en.Bullet {
         this.itemInf = Data.item.byId.get("BouncingStone");
         this.pickupWidth = cast(this.itemInf.props.width, Float) * 24.0;
         super.init();
-        this.maxSplit = Std.int(cast((cast Data.affix.byId.get("Split") : Rows.AffixRow).props.multiplier, Float));
+        this.maxSplit = Std.int(cast(Data.affix.byId.get("Split").props.multiplier, Float));
         if (this.atk == null) {
             super.destroy();
         }

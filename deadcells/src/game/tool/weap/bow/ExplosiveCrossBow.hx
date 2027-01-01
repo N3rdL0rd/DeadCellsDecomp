@@ -73,7 +73,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                     }
                     dist = Math.sqrt(distSq);
                 }
-                var curSkillInf: Rows.StrikeRow = this.get_curSkillInf();
+                var curSkillInf: Data.Weapon_strikeChain = this.get_curSkillInf();
                 flag = dist <= cast(curSkillInf.props.range, Float);
             } else {
                 flag = false;
@@ -486,7 +486,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
             if (flag2) {
                 a = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 a.carrier = b;
-                var curSkillInf2: Rows.StrikeRow = this.get_curSkillInf();
+                var curSkillInf2: Data.Weapon_strikeChain = this.get_curSkillInf();
                 a.overrideBaseDamage(curSkillInf2.props.power2);
                 tool.atk.AttackUtils.hit(a, e);
                 if (Std.is(e, en.Mob)) {

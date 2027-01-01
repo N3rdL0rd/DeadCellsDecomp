@@ -14,7 +14,7 @@ class BatVolleyBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [10715, 1428, 38538];
 
     @:s public var hasHit: Bool = false;
-    public var itemInf: Rows.ItemRow2;
+    public var itemInf: Data.Item;
     public var theta: Float = 0.0;
     public var amplitude: Float;
     public var waveFrequency: Float;

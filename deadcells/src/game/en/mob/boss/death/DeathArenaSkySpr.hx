@@ -6,7 +6,7 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
     public var offsetY: Float;
     public var anim: spine.SpineAnimation;
 
-    public function new(parallax_: Parallax, inf: Rows.LevelParallaxRow) {
+    public function new(parallax_: Parallax, inf: Data.Level_parallax) {
         this.parallax = parallax_;
         this.offsetX = cast(inf.props.offsetX, Float);
         this.offsetY = cast(inf.props.offsetY, Float);

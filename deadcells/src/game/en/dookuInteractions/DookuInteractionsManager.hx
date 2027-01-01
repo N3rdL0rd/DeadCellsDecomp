@@ -30,7 +30,7 @@ class DookuInteractionsManager extends Entity {
         this.initInteractionList();
         var cd2: tool.Cooldown = this.cd;
         var byId: haxe.ds.StringMap<Dynamic> = Data.dookuInteraction.byId;
-        cd2.setS("interactionCooldown", (cast byId.get(this.type) : Rows.DookuInteractionRow).globalCd, false);
+        cd2.setS("interactionCooldown", (cast byId.get(this.type) : Data.DookuInteraction).globalCd, false);
         this.colLayer = 0;
     }
 
@@ -72,7 +72,7 @@ class DookuInteractionsManager extends Entity {
         for (interaction in this.allInteractions) {
             var dataDookuInteraction: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataDookuInteraction = Data.dookuInteraction;
-            if ((cast dataDookuInteraction.byId.get(interaction.type) : Rows.DookuInteractionRow).ignoreGlobalCd) {
+            if ((cast dataDookuInteraction.byId.get(interaction.type) : Data.DookuInteraction).ignoreGlobalCd) {
                 this.ignoreCdInteractionList.push(interaction);
             } else {
                 this.interactionList.push(interaction);
@@ -84,7 +84,7 @@ class DookuInteractionsManager extends Entity {
             if (!interactionDh.all[i].out) {
                 var all: tool.DecisionHelper.DecisionElement<en.dookuInteractions.DookuInteraction>;
                 all = interactionDh.all[i];
-                all.score += (cast Data.dookuInteraction.byId.get(interactionDh.all[i].item.type) : Rows.DookuInteractionRow).chance;
+                all.score += Data.dookuInteraction.byId.get(interactionDh.all[i].item.type).chance;
             }
         }
     }
@@ -93,7 +93,7 @@ class DookuInteractionsManager extends Entity {
         var flag: Bool;
         for (interaction in this.ignoreCdInteractionList) {
             var canTrigger: Bool = interaction.canTrigger();
-            var chance: Float = (cast Data.dookuInteraction.byId.get(interaction.type) : Rows.DookuInteractionRow).chance;
+            var chance: Float = Data.dookuInteraction.byId.get(interaction.type).chance;
             var pct: Bool = Math.random() < (chance < 0.0 ? 0.0 : (chance > 1.0 ? 1.0 : chance));
             if (canTrigger && pct) {
                 this.triggerInteraction(interaction);
@@ -103,7 +103,7 @@ class DookuInteractionsManager extends Entity {
                 interaction.onTriggerFail();
             }
         }
-                var canUpdate: Bool = !this.cd.has("interactionCooldown") && !this.cd.has("retryCooldown") && this.uses < (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).maxUses;
+                var canUpdate: Bool = !this.cd.has("interactionCooldown") && !this.cd.has("retryCooldown") && this.uses < Data.dookuInteraction.byId.get(this.type).maxUses;
         if (!canUpdate) {
             return;
         }
@@ -141,14 +141,14 @@ class DookuInteractionsManager extends Entity {
         if (!canTriggerAnInteraction) {
             var cdRecv = this.cd;
             var cdFps = this.cd;
-            cdRecv.setF("retryCooldown", (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).retryCd * cdFps.baseFps, false);
+            cdRecv.setF("retryCooldown", Data.dookuInteraction.byId.get(this.type).retryCd * cdFps.baseFps, false);
         }
     }
 
     public function triggerInteraction(toTrigger: en.dookuInteractions.DookuInteraction): Void {
         toTrigger.triggerStartup();
         var cd2: tool.Cooldown = this.cd;
-        cd2.setS("interactionCooldown", (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).globalCd, false);
+        cd2.setS("interactionCooldown", Data.dookuInteraction.byId.get(this.type).globalCd, false);
         var pos: h2d.col.IPoint = toTrigger.getDookuPos();
         super.setPosCase(pos.x, pos.y, null, null);
         var dir: Int = (toTrigger.getDookuDir() >= 0 ? 1 : -1);
@@ -167,15 +167,15 @@ class DookuInteractionsManager extends Entity {
         }
     }
 
-    public function dookuAppear(): Void { super.set_sprAlpha(1.0); var play: AnimManager = this.spr.get_anim().play("tpLoop", null, null); var value: Float = (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).startup.time + (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).execute.time; if (!play.destroyed && play.stack.length > 0) { var sprLib: SpriteLib = play.spr.lib; var group2: String = play.stack[0].group; var currentGroup: LibGroup = (group2 == null ? sprLib.currentGroup : sprLib.groups.get(group2)); var speed: Float = currentGroup.anim.length * (1.0 / value / 30.0); play.stack[play.stack.length - 1].speed = speed; } var anim2: AnimManager = this.spr.get_anim(); anim2.play("tpEnd", 1, true); var recoveryTime: Float = (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).recovery.time; if (!anim2.destroyed && anim2.stack.length > 0) { var sprLib2: SpriteLib = anim2.spr.lib; var group3: String = anim2.stack[0].group; var currentGroup2: LibGroup = (group3 == null ? sprLib2.currentGroup : sprLib2.groups.get(group3)); var speed2: Float = currentGroup2.anim.length * (1.0 / recoveryTime / 30.0); anim2.stack[anim2.stack.length - 1].speed = speed2; } var startup: { var anim: String; var sfx: String; var time: Float; } = (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).startup; if (startup.sfx != null) { var sfx: hxd.res.Sound = hxd.Res.load((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).startup.sfx).toSound(); this._level.lAudio.playEventAt(sfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); } }
+    public function dookuAppear(): Void { super.set_sprAlpha(1.0); var play: AnimManager = this.spr.get_anim().play("tpLoop", null, null); var value: Float = Data.dookuInteraction.byId.get(this.type).startup.time + Data.dookuInteraction.byId.get(this.type).execute.time; if (!play.destroyed && play.stack.length > 0) { var sprLib: SpriteLib = play.spr.lib; var group2: String = play.stack[0].group; var currentGroup: LibGroup = (group2 == null ? sprLib.currentGroup : sprLib.groups.get(group2)); var speed: Float = currentGroup.anim.length * (1.0 / value / 30.0); play.stack[play.stack.length - 1].speed = speed; } var anim2: AnimManager = this.spr.get_anim(); anim2.play("tpEnd", 1, true); var recoveryTime: Float = Data.dookuInteraction.byId.get(this.type).recovery.time; if (!anim2.destroyed && anim2.stack.length > 0) { var sprLib2: SpriteLib = anim2.spr.lib; var group3: String = anim2.stack[0].group; var currentGroup2: LibGroup = (group3 == null ? sprLib2.currentGroup : sprLib2.groups.get(group3)); var speed2: Float = currentGroup2.anim.length * (1.0 / recoveryTime / 30.0); anim2.stack[anim2.stack.length - 1].speed = speed2; } var startup: Data.DookuInteraction_startup = Data.dookuInteraction.byId.get(this.type).startup; if (startup.sfx != null) { var sfx: hxd.res.Sound = hxd.Res.load(Data.dookuInteraction.byId.get(this.type).startup.sfx).toSound(); this._level.lAudio.playEventAt(sfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); } }
 
     public function dookuDisable(): Void {
-        this.delayer.addS(null, this.dookuDisappear, cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.delay, Float));
+        this.delayer.addS(null, this.dookuDisappear, cast(Data.dookuInteraction.byId.get(this.type).props.delay, Float));
     }
 
     public function dookuDisappear(): Void {
         var play: AnimManager = this.spr.get_anim().play("tpLoad", null, null);
-        var value: Float = (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).startup.time + (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).execute.time + (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).recovery.time;
+        var value: Float = Data.dookuInteraction.byId.get(this.type).startup.time + Data.dookuInteraction.byId.get(this.type).execute.time + Data.dookuInteraction.byId.get(this.type).recovery.time;
         if (!play.destroyed && play.stack.length > 0) {
             var sprLib: SpriteLib = play.spr.lib;
             var group: String = play.stack[0].group;
@@ -189,9 +189,9 @@ class DookuInteractionsManager extends Entity {
             this.lastSay.destroyed = true;
         }
     });
-        var recovery: { var anim: String; var sfx: String; var time: Float; } = (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).recovery;
+        var recovery: Data.DookuInteraction_startup = Data.dookuInteraction.byId.get(this.type).recovery;
         if (recovery.sfx != null) {
-            var sfx: hxd.res.Sound = hxd.Res.load((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).recovery.sfx).toSound();
+            var sfx: hxd.res.Sound = hxd.Res.load(Data.dookuInteraction.byId.get(this.type).recovery.sfx).toSound();
             this._level.lAudio.playEventAt(sfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
     }

@@ -10,7 +10,7 @@ import libs.heaps.slib.SpriteLib;
 class Minimoth extends en.Mob {
     public static var __eclids: Array<Int> = [12519, 32068, 38538];
 
-    public var rollInfo: Rows.MobSkillRow;
+    public var rollInfo: Data.Mob_skill;
     public var roll: tool.skill.OldMobSkill;
     public var wave: tool.skill.OldMobSkill;
 
@@ -123,7 +123,7 @@ class Minimoth extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shockWave");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("shockWave");
         this.wave = super.createOldMobSkill(inf);
         this.wave.addFrontRect(cast(inf.props.range, Int), 3.0, inf.props.distance, null, null);
         this.wave.canUse = () -> this.get_pf() != null && this.aTarget != null && this.get_pf() == this.aTarget.get_pf();

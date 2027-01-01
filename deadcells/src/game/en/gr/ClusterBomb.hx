@@ -31,7 +31,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
         var dist: Float;
         var distSq: Float;
         var byId: haxe.ds.StringMap<Dynamic>;
-        var props: Rows.ItemRowProps;
+        var props: Data.Item_props;
         var count: Null<Int>;
         var item11: tool.InventItem;
         var e: tool.Team.TeamIterator;
@@ -44,10 +44,10 @@ class ClusterBomb extends en.gr.GrenadeSkill {
         while (e.hasNext()) {
             var e: Entity = e.next();
             var item4: tool.InventItem = this.item;
-            var commonProps: Rows.ItemRowCommonProps = item4.getItemData().commonProps;
+            var commonProps: Data.Item_commonProps = item4.getItemData().commonProps;
             var explosionRange: Float = cast(commonProps.explosionRange, Float);
             if (this.item.hasAffix("BiggerExplosion")) {
-                prct = (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct;
+                prct = Data.affix.byId.get("BiggerExplosion").props.prct;
             } else {
                 prct = cast 1;
             }
@@ -103,7 +103,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             }
         }
         var item13: tool.InventItem = this.item;
-        var maxRangeCase: Float = cast(item13.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float);
+        var maxRangeCase: Float = cast(item13.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1) : Null<Float>), Float);
         var item14: tool.InventItem = this.item;
         var propsPower2: Dynamic = item14.getItemData().props.power;
         var rng: libs.Rand = null;
@@ -152,8 +152,8 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             var n: Null<Int> = 5;
             var metaBit: Null<Int> = null;
             var visBit: Null<Int> = null;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
-            if ((genBit != null ? infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0 : (visBit != null ? infosFlagsProps.visualFlags & 1 << cast(visBit, Int) != 0 : true)))))) {
+            var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
+            if ((genBit != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visBit != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visBit, Int) != 0 : true)))))) {
                 for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
                     if (listCurrentQuadElement == null) {
                         dist = 99999.0;

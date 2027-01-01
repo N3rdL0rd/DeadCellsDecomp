@@ -2,8 +2,8 @@
 class PassivePower extends Power {
     public static function create(o: en.Hero, i: tool.InventItem): PassivePower {
         var kindId: String;
-        var itemData: Rows.ItemRow2 = (cast i.getItemData());
-        if (itemData.group != 0 && itemData.group != 1 && itemData.group != 2 && itemData.group != 3 || !i.hasTag("PassivePower")) {
+        var itemData: Data.Item = (i.getItemData());
+        if (itemData.group != Data.Item_group.DeployedTrap && itemData.group != Data.Item_group.Grenade && itemData.group != Data.Item_group.SideKick && itemData.group != Data.Item_group.Power || !i.hasTag("PassivePower")) {
             throw Std.string(i) + " is not an active or does not have the passivePower tag";
         }
         kindId = i.getKindId();

@@ -406,7 +406,7 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         var scat: Scatterer = new Scatterer(p);
         var rpSky26 = "bg/" + "clockMoon";
         var sun: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(rpSky26, 0.5, 0.5, rpOwner.rng.random, null), scat);
-        super.applyScatterConf(scat, this.lmap.biome.scatterConf);
+        super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
         var sunColor: h3d.Vector = sun.color;
         sunColor.x = 1.0;
         sunColor.y = 0.9176470588235294;

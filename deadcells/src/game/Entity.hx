@@ -457,10 +457,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function getRelevantTierFor(i: tool.InventItem): Int {
-        if (i.getItemData().group == 12) {
+        if (i.getItemData().group == Data.Item_group.Perk) {
             return this.getRelevantPerkTier(i.getKindId());
         }
-        if (i.getItemData().group == 7) {
+        if (i.getItemData().group == Data.Item_group.Talisman) {
             return Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
         }
         if (i.isSmallHealing() || i.isLargeHealing()) {
@@ -474,34 +474,34 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             return (survivalTier < brutalityTier3 ? brutalityTier3 : survivalTier);
         }
         var inf = i.getItemData();
-        if (inf.tier1 == null) {
+        if (inf.tier1Id == null) {
             return 1;
         }
-        if (inf.tier2 == null) {
-            return this.getTierValueFromTierId(inf.tier1);
+        if (inf.tier2Id == null) {
+            return this.getTierValueFromTierId(inf.tier1Id.toString());
         }
-        var tierValueFromTierId: Int = this.getTierValueFromTierId(inf.tier1);
-        var tierValueFromTierId2: Int = this.getTierValueFromTierId(inf.tier2);
+        var tierValueFromTierId: Int = this.getTierValueFromTierId(inf.tier1Id.toString());
+        var tierValueFromTierId2: Int = this.getTierValueFromTierId(inf.tier2Id.toString());
         return (tierValueFromTierId2 < tierValueFromTierId ? tierValueFromTierId : tierValueFromTierId2);
     }
 
     public function getRelevantPerkTier(k: String): Int {
-        var inf: Rows.ItemRow2 = Data.item.byId.get(k);
-        if (inf.tier1 == null && inf.tier2 == null) {
+        var inf = Data.item.byId.get(k);
+        if (inf.tier1Id == null && inf.tier2Id == null) {
             var brutalityTier: Int = this.brutalityTier;
             var survivalTier: Int = this.survivalTier;
             var tacticTier: Int = this.tacticTier;
             var survivalTier3: Int = (tacticTier < survivalTier ? survivalTier : tacticTier);
             return (survivalTier3 < brutalityTier ? brutalityTier : survivalTier3);
         }
-        if (inf.tier1 != null && inf.tier2 == null) {
-            return this.getTierValueFromTierId(inf.tier1);
+        if (inf.tier1Id != null && inf.tier2Id == null) {
+            return this.getTierValueFromTierId(inf.tier1Id.toString());
         }
-        if (inf.tier1 == null && inf.tier2 != null) {
-            return this.getTierValueFromTierId(inf.tier2);
+        if (inf.tier1Id == null && inf.tier2Id != null) {
+            return this.getTierValueFromTierId(inf.tier2Id.toString());
         }
-        var tierValueFromTierId: Int = this.getTierValueFromTierId(inf.tier1);
-        var tierValueFromTierId2: Int = this.getTierValueFromTierId(inf.tier2);
+        var tierValueFromTierId: Int = this.getTierValueFromTierId(inf.tier1Id.toString());
+        var tierValueFromTierId2: Int = this.getTierValueFromTierId(inf.tier2Id.toString());
         return (tierValueFromTierId2 < tierValueFromTierId ? tierValueFromTierId : tierValueFromTierId2);
     }
 
@@ -2050,7 +2050,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }
-                flag = mob._infos.genTags & 1 << 2 != 0 || Std.is(this, en.mob.Boss);
+                flag = mob._infos.genTags.has(Data.Mob_genTags.WorldBoss) || Std.is(this, en.mob.Boss);
             } else {
                 flag = false;
             }
@@ -2544,7 +2544,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.setAffectS(8, 2.0 + Math.random() * 2.0);
         }
         if (x == 89 && this.hasReceivedAffix("BleedPoison")) {
-            var inf: Rows.AffixRow;
+            var inf: Data.Affix;
             inf = Data.affix.byId.get("BleedPoison");
             this.setAffectS(90, sec, cast(inf.props.prct, Float) * val, ignoreResist);
         }
@@ -2658,7 +2658,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         iconName = "affectDef";
                     case 60:
                         var lifeRatio: Float = this.getLifeRatio();
-                        var propsPrct: Float = cast((cast Data.item.byId.get("Pokecharge") : Rows.ItemRow2).props.prct, Float);
+                        var propsPrct: Float = cast(Data.item.byId.get("Pokecharge").props.prct, Float);
                         if (propsPrct < lifeRatio) {
                             continue;
                         }
@@ -4467,7 +4467,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
             }
             if (tr0_var361_2) {
-                var inf: Rows.ItemRow2;
+                var inf: Data.Item;
                 inf = Data.item.byId.get("P_DeployedDmg");
                 this._level.game.hero.setAffectS(58, cast(inf.props.duration, Float));
             }
@@ -5194,7 +5194,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         var is3: Bool = Std.is(this, en.Hero);
                         if (is3 && (cast this : en.Hero).inventory.hasEquipedAffix("PoisonHeal")) {
                             dps = 0.0;
-                            var cd=this.cd;var cd2=this.cd;var affix: Rows.AffixRow=Data.affix.byId.get("PoisonHeal");if(!cd.hasSetF("poisonHeal", cast(affix.props.coolDown,Float)*cd2.baseFps, false)){var affix2: Rows.AffixRow=Data.affix.byId.get("PoisonHeal");var power=affix2.props.power;this.heal(Std.int(Const.scaleHeroValueToTier(power,Std.int((this.brutalityTier+this.survivalTier+this.tacticTier)/3.))));}
+                            var cd=this.cd;var cd2=this.cd;var affix: Data.Affix=Data.affix.byId.get("PoisonHeal");if(!cd.hasSetF("poisonHeal", cast(affix.props.coolDown,Float)*cd2.baseFps, false)){var affix2: Data.Affix=Data.affix.byId.get("PoisonHeal");var power=affix2.props.power;this.heal(Std.int(Const.scaleHeroValueToTier(power,Std.int((this.brutalityTier+this.survivalTier+this.tacticTier)/3.))));}
                         }
                         var should=dps>0.0&&!this.cd._hasSetF(276824064|(affInf.uniqId&2097151),tick*this.cd.baseFps,false);if(should&&this.getAffectResist(90)<1.0){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Poison);tool.atk.AttackUtils.hit(atk,this);}
                     case 91:
@@ -5206,12 +5206,12 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             for(e in this._team.members){
                                 var newRange: Float = range;
                                 if (canSuperConduct) {
-                                    var inf: Rows.ItemRow2=Data.item.byId.get("ASP_Superconductor");newRange=cast(inf.props.range,Float);maxTargets=cast(inf.props.power,Int);
+                                    var inf: Data.Item=Data.item.byId.get("ASP_Superconductor");newRange=cast(inf.props.range,Float);maxTargets=cast(inf.props.power,Int);
                                 }
                                 var dist=if(e==null)99999.0 else {var d2=if(e==null)99999.0 else {var ratio=0.020833333333333332;var dx=(this.cx+this.xr)-(e.cx+e.xr);var dy=this.cy+this.yr-ratio*this.hei-(e.cy+e.yr-ratio*e.hei);dx*dx+dy*dy;};Math.sqrt(d2);};
                                 if(newRange<dist || !Std.is(e,en.Mob))continue;
                                 if (canSuperConduct && e != this && !e.cd.has("noSuperConductor")) {
-                                    var inf: Rows.ItemRow2=Data.item.byId.get("ASP_Superconductor");var dmgMult=inf.props.prct;e.cd.setF("noSuperConductorOnFirstTick", tick*e.cd.baseFps, false);
+                                    var inf: Data.Item=Data.item.byId.get("ASP_Superconductor");var dmgMult=inf.props.prct;e.cd.setF("noSuperConductorOnFirstTick", tick*e.cd.baseFps, false);
                                     e.setAffectS(91, ((cast 3) : Float), dps * (1.0 + cast(dmgMult, Float)), null);
                                     targets++;
                                     if (targets >= maxTargets) {
@@ -5226,7 +5226,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     case 93:
                         if(!this.cd.hasSetF("electricityFx", 0.06*this.cd.baseFps, false))this._level.fx.electricityAffect(this);var dps=affInf.val;var tick=0.4;if(!this.cd._hasSetF(297795584|(affInf.uniqId&2097151),tick*this.cd.baseFps,false)){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Electricity);tool.atk.AttackUtils.hit(atk,this);}
                     case 102:
-                        var inf: Rows.ItemRow2=Data.item.byId.get("RootBomb");var dps=affInf.val;var tick=inf.props.tick;var should=this.affects[15].length>0&&!this.cd._hasSetF(299892736|(affInf.uniqId&2097151),cast(tick,Float)*this.cd.baseFps,false);if(should){var atk=tool.atk.AttackUtils.createFromDot(this,cast(tick,Float)*dps,DamageType.PhysicalAffect);tool.atk.AttackUtils.hit(atk,this);}
+                        var inf: Data.Item=Data.item.byId.get("RootBomb");var dps=affInf.val;var tick=inf.props.tick;var should=this.affects[15].length>0&&!this.cd._hasSetF(299892736|(affInf.uniqId&2097151),cast(tick,Float)*this.cd.baseFps,false);if(should){var atk=tool.atk.AttackUtils.createFromDot(this,cast(tick,Float)*dps,DamageType.PhysicalAffect);tool.atk.AttackUtils.hit(atk,this);}
                     case 130:
                         var dps=affInf.val;var tick=0.05;if(!this.cd._hasSetF(281018368|(affInf.uniqId&2097151),tick*this.cd.baseFps,false)&&this.getAffectResist(89)<1.0){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Bleed);tool.atk.AttackUtils.hit(atk,this);}
                 }
@@ -5287,10 +5287,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var hero: en.Hero = pr.Game.ME.hero;
         if (this.isOpponent(hero) && hero.inventory.hasItem("P_ColdDmg")) {
             if(this.affects[133].length>0||this.affects[23].length>0){
-                var inf: Rows.ItemRow2=Data.item.byId.get("P_ColdDmg");
+                var inf: Data.Item=Data.item.byId.get("P_ColdDmg");
                 var frostCount=this.affects[23].length>0?5:this.countAffect(133);
                 var f=cast(inf.props.tick,Float)-frostCount*0.02;var tick=f<0.1?0.1:(f>0.2?0.2:f);
-                var d=Const.scaleHeroValueToTier(inf.props.dps,this._level.game.hero.getRelevantPerkTier(inf.id))*frostCount;
+                var d=Const.scaleHeroValueToTier(inf.props.dps,this._level.game.hero.getRelevantPerkTier(inf.id.toString()))*frostCount;
                 var dps=Std.int(d>0.0?d+0.5:(d<0.0?d-0.5:0.));
                 if(!this.cd.hasSetF("coldDmgHitTick", tick*this.cd.baseFps, false)){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Frost);tool.atk.AttackUtils.hit(atk,this);}}
         }

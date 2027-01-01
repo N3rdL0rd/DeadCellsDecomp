@@ -92,7 +92,7 @@ class FlameThrower extends tool.Weapon {
         }
         if (!flag) {
             var item: tool.InventItem = this.item;
-            var inf: Rows.ItemRow2 = item.getItemData();
+            var inf: Data.Item = item.getItemData();
             if (ui.Console.ME.flags.exists("area")) {
                 this.owner._level.fx.debugArea(((this.areas != null ? this.areas[super.get_cycle()] : null)), null);
             }
@@ -1522,7 +1522,7 @@ class FlameThrower extends tool.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
         var item: tool.InventItem = this.item;
-        var inf: Rows.ItemRow2 = item.getItemData();
+        var inf: Data.Item = item.getItemData();
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         a.dmgType = DamageType.Fire;
         a.setTag(2, e.affects[94].length > 0);

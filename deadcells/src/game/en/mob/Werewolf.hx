@@ -55,7 +55,7 @@ class Werewolf extends en.mob.Rampager {
         if (!this.mini) {
             return atk;
         }
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos(id);
+        var inf: Data.Mob_skill = super.getOldSkillInfos(id);
         if (id == "chain 2") {
             atk.canUse = () -> true;
             var originalOnExecute: ((Float) -> Void) = atk.dynOnExecute;

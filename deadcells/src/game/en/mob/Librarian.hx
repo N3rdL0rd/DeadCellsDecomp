@@ -79,7 +79,7 @@ class Librarian extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("laserBeam");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("laserBeam");
         this.laserBeamArea = new tool.Area(48.0 * inf.radius, 24.0 * cast(inf.props.height, Float));
         this.laserBeamArea.setRelativePos(this, 0.0, (this.laserBeamArea.heiPx + this.hei) * 0.5 + 24.0);
         var announced = false;

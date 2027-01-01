@@ -14,7 +14,7 @@ class Skull extends en.Mob {
 
     public static var __eclids: Array<Int> = [46437, 32068, 38538];
 
-    public var wallSkill: Rows.MobSkillRow;
+    public var wallSkill: Data.Mob_skill;
     public var ceilY: Float = -1.0;
     public var groundY: Float = -1.0;
     public var floatLineY: Float;

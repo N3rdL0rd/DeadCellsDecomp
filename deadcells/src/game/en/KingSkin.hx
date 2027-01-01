@@ -28,12 +28,12 @@ class KingSkin extends Entity {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var skin: Rows.SkinRow = null;
-        var rtIterator382Rows = (cast (cast (Data.skin.all)) : Array<Rows.SkinRow>);
+        var skin: Data.Skin = null;
+        var rtIterator382Rows = Data.skin.all;
         var rtIterator382Index: Int = 0;
         while (rtIterator382Index < rtIterator382Rows.length) {
             var s = rtIterator382Rows[rtIterator382Index++];
-            if (s.item == "KingDefault") {
+            if (s.itemId == Data.ItemKind.KingDefault) {
                 skin = s;
                 break;
             }
@@ -253,7 +253,7 @@ class KingSkin extends Entity {
         this.initColorMap(skin);
     }
 
-    public function initColorMap(inf: Rows.SkinRow): Void {
+    public function initColorMap(inf: Data.Skin): Void {
         var s: ColorMap = (cast this.spr.getShader(ColorMap) : ColorMap);
         if (s != null) {
             this.spr.removeShader(s);

@@ -41,7 +41,7 @@ class Worm extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, null, null);
         atk.dynOnChargeStart = () -> {
@@ -72,7 +72,7 @@ class Worm extends en.Mob {
     }
 
     public override function onDie(): Void {
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("egg");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("egg");
         for (i in 0...cast(inf.props.count, Int)) {
             var g: en.Grenade = new en.Grenade(this, 3.0);
             g.init();
@@ -237,8 +237,8 @@ class Worm extends en.Mob {
         }
         if (!(0.0 >= power3) && g._level != null) {
             var n: Null<Int> = 5;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = g._level.map.infos.flagsProps;
-            var flag: Bool = (null != null ? infosFlagsProps.genFlags & 1 << cast(null, Int) != 0 : (null != null ? infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0 : (null != null ? infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0 : null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0))));
+            var infosFlagsProps: Data.Level_flagsProps = g._level.map.infos.flagsProps;
+            var flag: Bool = (null != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0 : (null != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (null != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0))));
             if (flag) {
                 for (listCurrentQuadElement in g._level.listCurrentQuadElements) {
                     if (listCurrentQuadElement == null) {

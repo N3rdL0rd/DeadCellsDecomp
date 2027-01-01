@@ -23,13 +23,13 @@ class Turret extends en.Active {
     }
 
     public override function initStats(): Void {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         super.initStats();
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         this.shootCdS = cast(itemData.props.effectCD, Float) + Math.random() * 0.03;
     }

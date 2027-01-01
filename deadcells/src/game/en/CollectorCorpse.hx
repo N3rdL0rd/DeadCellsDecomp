@@ -18,7 +18,7 @@ class CollectorCorpse extends Entity {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var infos: Rows.MobRow = Data.mob.byId.get("Collector");
+        var infos = Data.mob.byId.get("Collector");
         super.initSprite(Assets.lib.get("atlas/observatoryBoss.atlas"), "lethalHit", 0.5, 0.5, null, null, null, null);
         var spr: libs.heaps.slib.HSprite = this.spr;
         var atlas = Assets.lib.get("atlas/observatoryBoss.atlas");

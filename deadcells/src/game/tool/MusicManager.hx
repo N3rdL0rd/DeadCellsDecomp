@@ -7,11 +7,11 @@ class MusicManager {
     public static var defaultFolder: String;
 
     public static function get_defaultFolder(): String {
-        return (cast Data.musicPack.byId.get("Default") : { var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: Rows.ItemRowIcon; }).folderName;
+        return Data.musicPack.byId.get("Default").folderName;
     }
 
     public static function isMusicFolderDlcUnlock(musicFolder: String): Bool {
-        var packs = (cast (cast Data.musicPack.all) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: Rows.ItemRowIcon; }>);
+        var packs = Data.musicPack.all;
         var i = 0;
         while (i < packs.length) {
             var idx = i;
@@ -20,7 +20,7 @@ class MusicManager {
             var flag: Bool;
             if (pack.folderName == musicFolder) {
                 var packDlc: String;
-                packDlc = pack.dlc;
+                packDlc = pack.dlcId.toString();
                 if (packDlc != null) {
                     var enumFromCdbId: tool.DLCId;
                     enumFromCdbId = tool.DLC.getEnumFromCdbId(packDlc);
@@ -74,7 +74,7 @@ class MusicManager {
 
     public static function getAllMusicFolders(): Array<String> {
         var result: Array<String> = ([] : Array<String>);
-        for (item in (cast (cast (Data.musicPack.all)) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: Rows.ItemRowIcon; }>)) {
+        for (item in Data.musicPack.all.castArray()) {
             result.push(item.folderName);
         }
         return result;

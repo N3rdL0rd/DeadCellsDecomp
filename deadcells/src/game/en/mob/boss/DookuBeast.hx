@@ -36,8 +36,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var combatRoom: Room;
     public var baseFlySpot: RandDeck<tool.CPoint>;
     public var maxBattleZoneY: Int;
-    public var laserInf: Rows.MobSkillRow;
-    public var onHeroLaserInf: Rows.MobSkillRow;
+    public var laserInf: Data.Mob_skill;
+    public var onHeroLaserInf: Data.Mob_skill;
     public var laserTl: RandDeck<Array<{ var pf: Int; var pos: Int; }>>;
     @:s public var headlaserTargetX: Float;
     @:s public var headlaserTargetY: Float;
@@ -53,27 +53,27 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:s public var onWall: Bool = false;
     @:s public var pickedWallIdx: Int;
     @:s public var basePos: tool.CPoint;
-    public var mobSpawnInf: Rows.MobSkillRow;
+    public var mobSpawnInf: Data.Mob_skill;
     public var aerialSpawnPos: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
-    public var fireBallInf: Rows.MobSkillRow;
+    public var fireBallInf: Data.Mob_skill;
     public var onLastAnimEnd: (Void -> Void);
     @:s public var fireCount: Int;
-    public var kindleInf: Rows.MobSkillRow;
+    public var kindleInf: Data.Mob_skill;
     public var anchorPoint: Parallax;
     @:s public var isGoingBg: Bool = false;
     @:s public var isOnBg: Bool = false;
     @:s public var magmaBall: en.mob.boss.dooku.DookuMagmaBall;
     public var cameraYFocusMagmaBall: Float;
     public var skyBallYSpawnPos: Float;
-    public var phaseAttackInf: Rows.MobSkillRow;
-    public var phaseAttackEndInf: Rows.MobSkillRow;
+    public var phaseAttackInf: Data.Mob_skill;
+    public var phaseAttackEndInf: Data.Mob_skill;
     public var phasefloatingPlatforms: Array<en.inter.DookuBreakableFloor>;
     public var flashBangMask: { var proc: Process; var spr: HSprite; };
     public var alertGradients: Array<HSprite>;
     public var alertSmokes: Array<HSprite>;
     @:s public var batPickedDir: Int;
     public var batVolleySpawnOrder: Array<Int>;
-    public var grabInf: Rows.MobSkillRow;
+    public var grabInf: Data.Mob_skill;
     @:s public var targetGrabPf: en.inter.DookuBreakableFloor;
     @:s public var grabS: Float = 0.0;
     public var dookuFist: HSprite;
@@ -244,8 +244,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            for (blueprint in this._infos.blueprints) {
-                var dlc: String = (cast blueprint : Data.Mob_blueprints).item.dlc;
+            for (blueprint in this._infos.blueprints.castArray()) {
+                var dlc: String = blueprint.item.dlcId.toString();
                 var hasDlc: Bool;
                 if (dlc != null) {
                     var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc);
@@ -276,11 +276,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     hasDlc = true;
                 }
-                if (hasDlc && !(this._level == null ? null : this._level.game.user).itemMeta.hasRevealedItem(blueprint.item) && (this._level == null ? null : this._level.game.user).br_getDifficulty() >= blueprint.minDifficulty) {
-                    if ((cast blueprint : Data.Mob_blueprints).rarity.id == "OverrideLimit") {
-                        this.pushBlueprintInList(blueprint.item);
+                if (hasDlc && !(this._level == null ? null : this._level.game.user).itemMeta.hasRevealedItem(blueprint.itemId.toString()) && (this._level == null ? null : this._level.game.user).br_getDifficulty() >= blueprint.minDifficulty) {
+                    if (blueprint.rarity.id == Data.BlueprintDropKind.OverrideLimit) {
+                        this.pushBlueprintInList(blueprint.itemId.toString());
                     } else if (blueprintAddedCount == 0) {
-                        this.pushBlueprintInList(blueprint.item);
+                        this.pushBlueprintInList(blueprint.itemId.toString());
                         blueprintAddedCount++;
                     }
                 }
@@ -288,9 +288,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            for (metaItem in (cast this._infos.metaItems : Array<{ var item: String; var minDifficulty: Int; }>)) {
-                if (!this._level.game.hero.inventory.hasAspect() && !(this._level == null ? null : this._level.game.user).itemMeta.hasPermanentItem(metaItem.item) && (this._level == null ? null : this._level.game.user).br_getDifficulty() >= metaItem.minDifficulty) {
-                    var item: tool.InventItem = tool.InventItem.fromItem(metaItem.item, null);
+            for (metaItem in this._infos.metaItems.castArray()) {
+                if (!this._level.game.hero.inventory.hasAspect() && !(this._level == null ? null : this._level.game.user).itemMeta.hasPermanentItem(metaItem.itemId.toString()) && (this._level == null ? null : this._level.game.user).br_getDifficulty() >= metaItem.minDifficulty) {
+                    var item: tool.InventItem = tool.InventItem.fromItem(metaItem.itemId.toString(), null);
                     this.loots.push(LootType.InvItem(item));
                 }
             }
@@ -605,7 +605,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function onDie(): Void {
         var enumParam: String;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var kind: tool.InventItemKind;
         if (this._level.game.isBossRush()) {
             this._level.game.bossRush.onBossDeath(this);
@@ -649,18 +649,18 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         item._itemData = dataItem.byId.get(enumParam);
                     }
-                    itemData = (cast item._itemData);
-                    if (itemData.group == 9) {
+                    itemData = (item._itemData);
+                    if (itemData.group == Data.Item_group.Meta) {
                         enumParam = "BossRune1";
-                        if (itemData.id != "BossRune1") {
+                        if (itemData.id != Data.ItemKind.BossRune1) {
                             enumParam = "BossRune2";
-                            if (itemData.id != "BossRune2") {
+                            if (itemData.id != Data.ItemKind.BossRune2) {
                                 enumParam = "BossRune3";
-                                if (itemData.id != "BossRune3") {
+                                if (itemData.id != Data.ItemKind.BossRune3) {
                                     enumParam = "BossRune4";
-                                    if (itemData.id != "BossRune4") {
+                                    if (itemData.id != Data.ItemKind.BossRune4) {
                                         enumParam = "BossRune5";
-                                        if (itemData.id == "BossRune5") {
+                                        if (itemData.id == Data.ItemKind.BossRune5) {
                                             if (!isTrainingOrBossRush) {
                                                 kind = item.kind;
                                                 switch (kind) {
@@ -1119,7 +1119,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             };
         };
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("targetHeadLaser");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("targetHeadLaser");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk2.ignoreInterrupt = true;
         atk2.addSurroundingCircle(inf.radius);
@@ -1198,7 +1198,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var lockAiAfter: Float = inf.lockAiAfter;
             var delayWait=value11+lockAiAfter*this.get_diffReduc(); this.resetAndWait(delayWait);
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("screenFlight");
+        var inf1: Data.Mob_skill = super.getOldSkillInfos("screenFlight");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk3.ignoreInterrupt = true;
         atk3.addSurroundingCircle(inf1.radius);
@@ -1283,7 +1283,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.dy = 0.0;
             return;
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("platformStompFromBg");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("platformStompFromBg");
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk4.ignoreInterrupt = true;
         atk4.addSurroundingCircle(inf2.radius);
@@ -1625,7 +1625,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 };
             };
         };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("platformStomp");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("platformStomp");
         var atk5: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk5.addSurroundingCircle(inf3.radius);
         var announced3:Bool=false;    atk5.dynOnChargeStart = function(): Void {
@@ -2012,7 +2012,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             return;
         };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("wallRocks");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("wallRocks");
         var atk6: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk6.ignoreInterrupt = true;
         atk6.addSurroundingCircle(inf4.radius);    atk6.dynOnExecute = function(fromMob: Float): Void {
@@ -2031,10 +2031,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 rseed3.seed = seed3;
                 var y:Float = leftHandY + (-12 + ((Std.int(seed3) & 1073741823) : Int) % 25);
                 var rseed4: Rand = this.rseed;
-                var inf6: Rows.MobSkillRow;
+                var inf6: Data.Mob_skill;
                 inf6 = inf4;
                 var propsSpeed: Float = cast(inf6.props.speed, Float);
-                var inf7: Rows.MobSkillRow;
+                var inf7: Data.Mob_skill;
                 inf7 = inf4;
                 var propsDistance: Float = cast(inf7.props.distance, Float);
                 var seed4: Float = (rseed4.seed * 16807.0) % 2147483647.0;
@@ -2067,7 +2067,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             cd2.setF("throwingRock", cast(inf4.props.duration, Float)*this.cd.baseFps, false);
             var waitTime=cast(inf4.props.duration,Float)+inf4.lockAiAfter*this.get_diffReduc();this.resetAndWait(waitTime);
         };
-        var inf5: Rows.MobSkillRow = super.getOldSkillInfos("grabWall");
+        var inf5: Data.Mob_skill = super.getOldSkillInfos("grabWall");
         var s: OldSkill = super.createOldSkill(inf5.id, null);
         s.ignoreInterrupt = true;
         s.setTimers(inf5.charge, inf5.coolDown, inf5.lockAiAfter);    s.dynOnChargeStart = function() {
@@ -3108,7 +3108,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
     }
 
-    public function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
+    public function applyBossRushModifier(bossRushProps: Data.BossRush_bosses_props): Void {
         this.bossRushModifiers.enabled = true;
         var lowBatVolley0: { var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; } = { cx: this.aerialSpawnPos[0].cx, cy: this.aerialSpawnPos[0].cy + 3, dirX: 1, dirY: 0 };
         var lowBatVolley1: { var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; } = { cx: this.aerialSpawnPos[1].cx, cy: this.aerialSpawnPos[1].cy + 2, dirX: -1, dirY: 0 };

@@ -69,7 +69,7 @@ class BackBlink extends Power {
                 }
                 dist = Math.sqrt(distSq);
             }
-            var itemData: Rows.ItemRow2;
+            var itemData: Data.Item;
             if (this.item == null) {
                 itemData = null;
             } else {
@@ -112,9 +112,9 @@ class BackBlink extends Power {
                     byId = dataItem.byId;
                     item4._itemData = dataItem.byId.get(kindId);
                 }
-                itemData = (cast item4._itemData);
+                itemData = (item4._itemData);
             }
-            var props: Rows.ItemRowProps;
+            var props: Data.Item_props;
             props = itemData.props;
             distance = cast(itemData.props.distance, Float);
             if (distance >= dist && e._targetable && this.owner.isOpponent(e) && e.canBeDetected()) {
@@ -630,7 +630,7 @@ class BackBlink extends Power {
             e.xr = (posDir == 1 ? 0.05 : 0.95);
             e.bump(-posDir * 0.3, 0.0, null);
             e.setAffectS(15, 0.5);
-            var itemData2: Rows.ItemRow2;
+            var itemData2: Data.Item;
             if (this.item == null) {
                 itemData2 = null;
             } else {
@@ -671,7 +671,7 @@ class BackBlink extends Power {
                     }
                     item14._itemData = dataItem2.byId.get(kindId);
                 }
-                itemData2 = (cast item14._itemData);
+                itemData2 = (item14._itemData);
             }
             var dmg: Float = Const.scaleHeroValueToTier(itemData2.props.power, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus());
             e.setAffectS(111, 2.5, dmg, null);
@@ -761,7 +761,7 @@ class BackBlink extends Power {
             if (e._infos == null) {
                 e._infos = Data.mob.byId.get(e.type);
             }
-            if (e._infos.genTags & 1 << 2 == 0 && !Std.is(e, en.mob.AmazonBase)) {
+            if (!e._infos.genTags.has(Data.Mob_genTags.WorldBoss) && !Std.is(e, en.mob.AmazonBase)) {
                 e.lockAiS(0.3);
             }
             (cast this.owner : en.Hero).lockControlsS(0.15);

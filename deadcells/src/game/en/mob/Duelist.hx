@@ -20,9 +20,9 @@ class Duelist extends en.Mob {
 
     public var backDashX: Float;
     public var backDash: OldSkill;
-    public var backDashInf: Rows.MobSkillRow;
+    public var backDashInf: Data.Mob_skill;
     public var dashBehindAtk: tool.skill.OldMobSkill;
-    public var dashBehindInf: Rows.MobSkillRow;
+    public var dashBehindInf: Data.Mob_skill;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "Duelist", dmgTier, lifeTier);
@@ -275,7 +275,7 @@ class Duelist extends en.Mob {
         fxs.set("thrust2", "fxDuelistAtkB/fxDuelistAtkB");
         fxs.set("thrust3", "fxDuelistAtkB/fxDuelistAtkB");
         var initThrust: ((String, String) -> ((Float) -> Void)) = function(value5: String, followUp: String): ((Float) -> Void) {
-                var inf: Rows.MobSkillRow = this.getOldSkillInfos(value5);
+                var inf: Data.Mob_skill = this.getOldSkillInfos(value5);
                 var atk: tool.skill.OldMobSkill = this.createOldMobSkill(inf);
                 atk.addFrontRect(inf.radius, 2.0, null, null, null);
                 atk.dynOnChargeStart = () -> {
@@ -298,7 +298,7 @@ class Duelist extends en.Mob {
                 atk.playReleaseSfx(null, null);
                 var p: HParticle = this._level.fx.playEnmAnim(fxs.get(value5), (this.cx + this.xr) * 24.0 + this.dir * cast(inf.props.x, Float), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + cast(inf.props.y, Float), this.dir, 1.0, atk.getCastSpeed(), null);
                 if (this._infos == null) {
-                    var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                    var mobData = Data.mob.byId.get(this.type);
                     this._infos = mobData;
                 }
                 var propsColor: Int = cast(this._infos.props.color, Int);

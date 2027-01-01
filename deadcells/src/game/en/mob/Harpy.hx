@@ -103,7 +103,7 @@ class Harpy extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("charge");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("charge");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         this.chargeSpeed = cast(inf.props.speed, Float);
         atk.addFrontRect(inf.radius, 1.0, cast 1, null, null);
@@ -156,7 +156,7 @@ class Harpy extends en.Mob {
             this.cancelVelocities();
             atk.playReleaseSfx(null, null);
         };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("cc");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk2.canUse = () -> !this.cd.has("fleeing");
         atk2.addFrontCircle(inf3.radius, null, null);
@@ -179,7 +179,7 @@ class Harpy extends en.Mob {
         atk2.dynOnTouchEntity = function(inf): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf3.power, null, inf);
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("flee");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("flee");
         this.flee = new OldSkill(inf2.id, this, this.onFlee);
         this.flee.setTimers(inf2.charge, inf2.coolDown, null);
     }

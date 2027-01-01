@@ -179,30 +179,30 @@ class PerkSelect extends Process {
         this.perkFlow.set_isVertical(true);
         this.selection = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, this.perkFlow);
         this.perkFlow.getProperties(this.selection).set_isAbsolute(true);
-        var items: Array<Rows.ItemRow2> = ([] : Array<Rows.ItemRow2>);
-        for (item in (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>)) {
-            if (item.group == 12 && view.isVisible(item.id) && item.droppable) {
+        var items: Array<Data.Item> = ([] : Array<Data.Item>);
+        for (item in Data.item.all.castArray()) {
+            if (item.group == Data.Item_group.Perk && view.isVisible(item.id.toString()) && item.droppable) {
                 items.push(item);
             }
         }
-        var perkItems: Array<Rows.ItemRow2> = items;
-        perkItems.sort(function(a: Rows.ItemRow2, b: Rows.ItemRow2): Int {
-            if (a.tier1 == "Brutality" && b.tier1 != "Brutality") {
+        var perkItems: Array<Data.Item> = items;
+        perkItems.sort(function(a: Data.Item, b: Data.Item): Int {
+            if (a.tier1Id == Data.TierKind.Brutality && b.tier1Id != Data.TierKind.Brutality) {
                 return -1;
             }
-            if (b.tier1 == "Brutality" && a.tier1 != "Brutality") {
+            if (b.tier1Id == Data.TierKind.Brutality && a.tier1Id != Data.TierKind.Brutality) {
                 return 1;
             }
-            if (a.tier1 == "Tactic" && b.tier1 != "Tactic") {
+            if (a.tier1Id == Data.TierKind.Tactic && b.tier1Id != Data.TierKind.Tactic) {
                 return -1;
             }
-            if (b.tier1 == "Tactic" && a.tier1 != "Tactic") {
+            if (b.tier1Id == Data.TierKind.Tactic && a.tier1Id != Data.TierKind.Tactic) {
                 return 1;
             }
-            if (a.tier1 == "Survival" && b.tier1 != "Survival") {
+            if (a.tier1Id == Data.TierKind.Survival && b.tier1Id != Data.TierKind.Survival) {
                 return -1;
             }
-            if (b.tier1 == "Survival" && a.tier1 != "Survival") {
+            if (b.tier1Id == Data.TierKind.Survival && a.tier1Id != Data.TierKind.Survival) {
                 return 1;
             }
             return Reflect.compare(Lang.t.get(a.name, null), Lang.t.get(b.name, null));
@@ -214,15 +214,15 @@ class PerkSelect extends Process {
         var lastGroup: String = null;
         var l: HSprite;
         for (p in perkItems) {
-            if (lastGroup != p.tier1) {
-                if (p.tier1 == "Brutality") {
-                    texts.push(Assets.makeText(Lang.t._("{Mutations ::name::@BR}",{ name: Lang.getTierName(p.tier1) }), null, true, this.perkFlow));
+            if (lastGroup != p.tier1Id.toString()) {
+                if (p.tier1Id == Data.TierKind.Brutality) {
+                    texts.push(Assets.makeText(Lang.t._("{Mutations ::name::@BR}",{ name: Lang.getTierName(p.tier1Id.toString()) }), null, true, this.perkFlow));
                 } else {
-                    if (p.tier1 == "Tactic") {
-                        texts.push(Assets.makeText(Lang.t._("{Mutations ::name::@TA}",{ name: Lang.getTierName(p.tier1) }), null, true, this.perkFlow));
+                    if (p.tier1Id == Data.TierKind.Tactic) {
+                        texts.push(Assets.makeText(Lang.t._("{Mutations ::name::@TA}",{ name: Lang.getTierName(p.tier1Id.toString()) }), null, true, this.perkFlow));
                     } else {
-                        if (p.tier1 == "Survival") {
-                            texts.push(Assets.makeText(Lang.t._("{Mutations ::name::@SU}",{ name: Lang.getTierName(p.tier1) }), null, true, this.perkFlow));
+                        if (p.tier1Id == Data.TierKind.Survival) {
+                            texts.push(Assets.makeText(Lang.t._("{Mutations ::name::@SU}",{ name: Lang.getTierName(p.tier1Id.toString()) }), null, true, this.perkFlow));
                         } else {
                             texts.push(Assets.makeText(Lang.t._("Mutations Générales"), null, true, this.perkFlow));
                         }
@@ -231,26 +231,26 @@ class PerkSelect extends Process {
                 l = Assets.ui.h_get("walterWhite", this.perkFlow);
                 var v02: Null<Float>;
                 var rpGuiKey = "co_alphaLine";
-                v02 = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                v02 = Data.gui.byId.get(rpGuiKey).v0;
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey;
                 }
                 l.alpha = cast(v02, Float);
                 lines.push(l);
-                lastGroup = p.tier1;
+                lastGroup = p.tier1Id.toString();
             }
             var perk: { var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; };
-            perk = this.addPerk(tool.InventItem.fromItem(p.id, null));
-            if (this.brutFirstPerk == null && p.tier1 == "Brutality") {
+            perk = this.addPerk(tool.InventItem.fromItem(p.id.toString(), null));
+            if (this.brutFirstPerk == null && p.tier1Id == Data.TierKind.Brutality) {
                 this.brutFirstPerk = perk;
             } else {
-                if (this.tactFirstPerk == null && p.tier1 == "Tactic") {
+                if (this.tactFirstPerk == null && p.tier1Id == Data.TierKind.Tactic) {
                     this.tactFirstPerk = perk;
                 } else {
-                    if (this.survFirstPerk == null && p.tier1 == "Survival") {
+                    if (this.survFirstPerk == null && p.tier1Id == Data.TierKind.Survival) {
                         this.survFirstPerk = perk;
                     } else {
-                        if (this.neutFirstPerk == null && p.tier1 == null) {
+                        if (this.neutFirstPerk == null && p.tier1Id == null) {
                             this.neutFirstPerk = perk;
                         }
                     }
@@ -1024,7 +1024,7 @@ class PerkSelect extends Process {
                             }
                             ii._itemData = dataItem.byId.get(str);
                         }
-                        hasTier = ii._itemData.tier1 != null;
+                        hasTier = ii._itemData.tier1Id != null;
                     } else {
                         hasTier = false;
                     }
@@ -1063,7 +1063,7 @@ class PerkSelect extends Process {
                             }
                             ii._itemData = dataItem2.byId.get(str);
                         }
-                        var tier = ii._itemData.tier1;
+                        var tier = ii._itemData.tier1Id.toString();
                         var rtInner = false;
                         if (ii.hasAffix("Legendary")) {
                             var langT3 = Lang.t;
@@ -1385,7 +1385,7 @@ class PerkSelect extends Process {
                                         }
                                         ii._itemData = dataItem3.byId.get(enumParam3);
                                     }
-                                    flag2 = ii._itemData.tier1 != null;
+                                    flag2 = ii._itemData.tier1Id != null;
                                 } else {
                                     flag2 = false;
                                 }
@@ -1424,7 +1424,7 @@ class PerkSelect extends Process {
                                         }
                                         ii._itemData = dataItem4.byId.get(kindId);
                                     }
-                                    untranslated = ii.getHtmlName(ii._itemData.tier1);
+                                    untranslated = ii.getHtmlName(ii._itemData.tier1Id.toString());
                                 } else {
                                     if (tier == "Brutality") {
                                         var langT5 = Lang.t;
@@ -2949,7 +2949,7 @@ class PerkSelect extends Process {
                 tw2 = this.tw;
                 var v02: Null<Float>;
                 var rtGuits_speedCursor = "ts_speedCursor";
-                v02 = (cast Data.gui.byId.get(rtGuits_speedCursor) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                v02 = Data.gui.byId.get(rtGuits_speedCursor).v0;
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
@@ -2961,7 +2961,7 @@ class PerkSelect extends Process {
             if (instant) {
                 var v03: Null<Float>;
                 var rtGuits_speedCursor = "ts_speedCursor";
-                v03 = (cast Data.gui.byId.get(rtGuits_speedCursor) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                v03 = Data.gui.byId.get(rtGuits_speedCursor).v0;
                 if (v03 == null) {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
@@ -2978,7 +2978,7 @@ class PerkSelect extends Process {
             if (instant) {
                 var v04: Null<Float>;
                 var rtGuits_speedCursor = "ts_speedCursor";
-                v04 = (cast Data.gui.byId.get(rtGuits_speedCursor) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                v04 = Data.gui.byId.get(rtGuits_speedCursor).v0;
                 if (v04 == null) {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
@@ -3002,7 +3002,7 @@ class PerkSelect extends Process {
                 tw5 = this.tw;
                 var v05: Null<Float>;
                 var rtGuits_speedCursor = "ts_speedCursor";
-                v05 = (cast Data.gui.byId.get(rtGuits_speedCursor) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                v05 = Data.gui.byId.get(rtGuits_speedCursor).v0;
                 if (v05 == null) {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
@@ -3017,7 +3017,7 @@ class PerkSelect extends Process {
                     tw6 = this.tw;
                     var v06: Null<Float>;
                     var rtGuits_speedCursor = "ts_speedCursor";
-                    v06 = (cast Data.gui.byId.get(rtGuits_speedCursor) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                    v06 = Data.gui.byId.get(rtGuits_speedCursor).v0;
                     if (v06 == null) {
                         throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                     }
@@ -3188,7 +3188,7 @@ class PerkSelect extends Process {
                 }
                 item._itemData = dataItem.byId.get(str);
             }
-            if (item._itemData.group == 12) {
+            if (item._itemData.group == Data.Item_group.Perk) {
                 kind4 = item.kind;
                 switch (kind4) {
                     case Weapon(var103):
@@ -3429,7 +3429,7 @@ class PerkSelect extends Process {
                 }
                 ii2._itemData = dataItem.byId.get(enumParam);
             }
-            var tier12: String = ii2._itemData.tier1;
+            var tier12: String = ii2._itemData.tier1Id.toString();
             enumParam = "Brutality";
             if (tier12 != "Brutality") {
                 if (ii2._itemData == null) {
@@ -3465,7 +3465,7 @@ class PerkSelect extends Process {
                     }
                     ii2._itemData = dataItem2.byId.get(enumParam);
                 }
-                tier22 = ii2._itemData.tier2;
+                tier22 = ii2._itemData.tier2Id.toString();
                 enumParam = "Brutality";
                 flag = tier22 == "Brutality";
             } else {
@@ -3512,7 +3512,7 @@ class PerkSelect extends Process {
                     }
                     ii3._itemData = dataItem3.byId.get(enumParam);
                 }
-                tier13 = ii3._itemData.tier1;
+                tier13 = ii3._itemData.tier1Id.toString();
                 enumParam = "Tactic";
                 if (tier13 != "Tactic") {
                     if (ii3._itemData == null) {
@@ -3548,7 +3548,7 @@ class PerkSelect extends Process {
                         }
                         ii3._itemData = dataItem4.byId.get(enumParam);
                     }
-                    tier23 = ii3._itemData.tier2;
+                    tier23 = ii3._itemData.tier2Id.toString();
                     enumParam = "Tactic";
                     flag2 = tier23 == "Tactic";
                 } else {
@@ -3595,7 +3595,7 @@ class PerkSelect extends Process {
                         }
                         ii4._itemData = dataItem5.byId.get(enumParam);
                     }
-                    tier14 = ii4._itemData.tier1;
+                    tier14 = ii4._itemData.tier1Id.toString();
                     enumParam2 = "Survival";
                     if (tier14 != "Survival") {
                         if (ii4._itemData == null) {
@@ -3631,7 +3631,7 @@ class PerkSelect extends Process {
                             }
                             ii4._itemData = dataItem6.byId.get(enumParam2);
                         }
-                        flag3 = ii4._itemData.tier2 == "Survival";
+                        flag3 = ii4._itemData.tier2Id == Data.TierKind.Survival;
                     } else {
                         flag3 = true;
                     }
@@ -3713,7 +3713,7 @@ class PerkSelect extends Process {
                     }
                     ii2._itemData = dataItem.byId.get(enumParam);
                 }
-                tier12 = ii2._itemData.tier1;
+                tier12 = ii2._itemData.tier1Id.toString();
                 enumParam = "Brutality";
                 if (tier12 != "Brutality") {
                     if (ii2._itemData == null) {
@@ -3749,7 +3749,7 @@ class PerkSelect extends Process {
                         }
                         ii2._itemData = dataItem2.byId.get(enumParam);
                     }
-                    tier22 = ii2._itemData.tier2;
+                    tier22 = ii2._itemData.tier2Id.toString();
                     enumParam = "Brutality";
                     flag = tier22 == "Brutality";
                 } else {
@@ -3796,7 +3796,7 @@ class PerkSelect extends Process {
                         }
                         ii3._itemData = dataItem3.byId.get(enumParam);
                     }
-                    tier13 = ii3._itemData.tier1;
+                    tier13 = ii3._itemData.tier1Id.toString();
                     enumParam = "Tactic";
                     if (tier13 != "Tactic") {
                         if (ii3._itemData == null) {
@@ -3832,7 +3832,7 @@ class PerkSelect extends Process {
                             }
                             ii3._itemData = dataItem4.byId.get(enumParam);
                         }
-                        tier23 = ii3._itemData.tier2;
+                        tier23 = ii3._itemData.tier2Id.toString();
                         enumParam = "Tactic";
                         flag2 = tier23 == "Tactic";
                     } else {
@@ -3879,7 +3879,7 @@ class PerkSelect extends Process {
                             }
                             ii4._itemData = dataItem5.byId.get(enumParam);
                         }
-                        tier14 = ii4._itemData.tier1;
+                        tier14 = ii4._itemData.tier1Id.toString();
                         enumParam2 = "Survival";
                         if (tier14 != "Survival") {
                             if (ii4._itemData == null) {
@@ -3915,7 +3915,7 @@ class PerkSelect extends Process {
                                 }
                                 ii4._itemData = dataItem6.byId.get(enumParam2);
                             }
-                            flag3 = ii4._itemData.tier2 == "Survival";
+                            flag3 = ii4._itemData.tier2Id == Data.TierKind.Survival;
                         } else {
                             flag3 = true;
                         }
@@ -3955,7 +3955,7 @@ class PerkSelect extends Process {
     }
 
     public function requirementsOk(k: String): Bool {
-        var i: Rows.ItemRow2 = Data.item.byId.get(k);
+        var i = Data.item.byId.get(k);
         if (i.commonProps.minPerks != null && this.hero.inventory.countItemGroup(12) < cast(i.commonProps.minPerks, Int)) {
             return false;
         }
@@ -3963,18 +3963,18 @@ class PerkSelect extends Process {
             return false;
         }
         var isUniquePerk: Bool = false;
-        var iTags: Array<{ var tag: String; }> = cast i.tags;
+        var iTags: Array<Data.Item_tags> = i.tags;
         var idx: Int = 0;
         while (idx < iTags.length) {
             var ii: Int = idx;
             idx++;
-            var tag: { var tag: String; } = iTags[ii];
-            if (tag.tag == "UniquePerk") {
+            var tag: Data.Item_tags = iTags[ii];
+            if (tag.tagId == Data.ItemTagKind.UniquePerk) {
                 isUniquePerk = true;
                 break;
             }
         }
-        if (isUniquePerk && this.hero.inventory.hasItem((i.commonProps : Data.Item_commonProps).item.id)) {
+        if (isUniquePerk && this.hero.inventory.hasItem(i.commonProps.item.id.toString())) {
             return false;
         }
         if (pr.Game.ME.isBossRush() && pr.Game.ME.bossRush.isItemDisabled(k)) {
@@ -3990,7 +3990,7 @@ class PerkSelect extends Process {
         if (pr.Game.ME.isTraining() || pr.Game.ME.isBossRush() && pr.Game.ME.bossRush.shouldPerkResetBeFree()) {
             return 0;
         }
-        var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("PerkResetCosts"));
+        var truelleData: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get("PerkResetCosts"));
         var a: Array<Float> = (truelleData == null ? null : truelleData.value0);
         var value: Float = (pr.Game.ME.data.perkResetCount >= a.length ? a[a.length - 1] : a[pr.Game.ME.data.perkResetCount]);
         return Std.int(value);
@@ -4018,7 +4018,7 @@ class PerkSelect extends Process {
         fCount.y = y;
         var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var coWindowWid: String = "co_windowWid";
-        var v02: Null<Float> = (cast Data.gui.byId.get(coWindowWid) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(coWindowWid).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + coWindowWid;
         }
@@ -4338,7 +4338,7 @@ class PerkSelect extends Process {
             fb2.x = x;
         }
         var value: Float = this.ftime * 0.1;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("co_blinkCursorSpeed").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
         }

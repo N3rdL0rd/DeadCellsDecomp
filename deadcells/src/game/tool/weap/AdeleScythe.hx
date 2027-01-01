@@ -28,7 +28,7 @@ class AdeleScythe extends tool.Weapon {
             if (mob._infos == null) {
                 mob._infos = Data.mob.byId.get(mob.type);
             }
-            flag = mob._infos.genTags & (cast 1 : Int) << 2 != 0;
+            flag = mob._infos.genTags.has(Data.Mob_genTags.WorldBoss);
         } else {
             flag = true;
         }
@@ -222,7 +222,7 @@ class AdeleScythe extends tool.Weapon {
         }
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         super.dynOnAttackAnim(s, cinf);
         if (super.get_cycle() == 3) {
             this.lastFx = this.owner._level.fx.playWeaponFx(this.owner, "FXAtkReaperToolD", cinf.animSpd, null, null, null);
@@ -233,7 +233,7 @@ class AdeleScythe extends tool.Weapon {
         if (this.destroyed || this.owner == null || this.owner.destroyed || this.owner.isUnconscious() || pr.Game.ME.hasCinematic()) {
             return;
         }
-        var cInfos: Rows.StrikeRow = this.wInfos.strikeChain[previousCycle];
+        var cInfos: Data.Weapon_strikeChain = this.wInfos.strikeChain[previousCycle];
         var a: tool.Area = new tool.Area(0.5 * cInfos.area.width * 24.0, null);
         a.setRelativePos(this.owner, a.widPx * 0.5 + cInfos.area.offsetCaseX * 24.0, cInfos.area.offsetCaseY * 24.0);
         if (ui.Console.ME.flags.exists("area")) {
@@ -927,7 +927,7 @@ class AdeleScythe extends tool.Weapon {
         this.owner._level.levelSignals.bossTryToPreventDeath.remove(this.onBossPreventDeath);
     }
 
-    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.fxId != null) {
             this.lastFx = this.owner._level.fx.playWeaponAnim(this.owner, cinf, super.get_curSkill().getCastSpeed(), null, null, null);
         }

@@ -25,7 +25,7 @@ class FakeHeroDeath extends GameCinematic {
     public var mask: h2d.Bitmap;
     public var queen: en.mob.boss.Queen;
     public var gameOverScreen: GameOver;
-    public var inf: Rows.MobSkillRow;
+    public var inf: Data.Mob_skill;
     public var hom: en.Homunculus;
     public var pool: ParticlePool;
     public var fxSb: HSpriteBatch;
@@ -38,7 +38,7 @@ class FakeHeroDeath extends GameCinematic {
     public var recoverX: Float;
     public var recoverY: Float;
 
-    public function new(e: en.Hero, q: en.mob.boss.Queen, lostBody: Bool, skillInf: Rows.MobSkillRow, heroDeathChannel: hxd.snd.Channel) {
+    public function new(e: en.Hero, q: en.mob.boss.Queen, lostBody: Bool, skillInf: Data.Mob_skill, heroDeathChannel: hxd.snd.Channel) {
         this.recoverY = -0.25;
         this.recoverX = -1.0;
         this.recoveringHero = false;
@@ -522,7 +522,7 @@ class FakeHeroDeath extends GameCinematic {
     public function prepareForThrow(): Void {
         this.queen.throwHeroSkill.prepare(null);
         this.hero.lockControlsS(2.0);
-        var throwInf: Rows.MobSkillRow = this.queen.getOldSkillInfos("throwHero");
+        var throwInf: Data.Mob_skill = this.queen.getOldSkillInfos("throwHero");
         this.queen.throwHeroSkill.chargeF = throwInf.hitFrame * 2;
     }
 

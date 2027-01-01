@@ -14,7 +14,7 @@ class SnakeFang extends tool.Weapon {
         this.tpSfx = hxd.Res.sfx.enm.enm_tp;
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         this.owner.spr.get_anim().unsuspend();
         super.dynOnAttackAnim(s, cinf);
     }

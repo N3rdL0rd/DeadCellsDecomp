@@ -38,7 +38,7 @@ import shader.ReflectIgnored;
 class LevelDisp extends Process {
     public var lmap: LevelMap;
     public var level: pr.Level;
-    public var parallaxInfo: Array<Rows.LevelParallaxRow>;
+    public var parallaxInfo: Array<Data.Level_parallax>;
     public var debug: h2d.Graphics;
     public var decoZones: Array<DecoZone>;
     public var smokeColor: h3d.Vector;
@@ -77,7 +77,7 @@ class LevelDisp extends Process {
     public var scatterConfs: haxe.ds.ObjectMap<Dynamic,String>;
     public var oneWayLightWallOffset: Float;
 
-    public function new(p: pr.Level, map: LevelMap, parallaxInfo: Array<Rows.LevelParallaxRow>) {
+    public function new(p: pr.Level, map: LevelMap, parallaxInfo: Array<Data.Level_parallax>) {
         this.oneWayLightWallOffset = 0.25;
         this.rendered = false;
         super(p);
@@ -142,8 +142,8 @@ class LevelDisp extends Process {
         this.clear();
     }
 
-    public function loadRenderConf(forceBiome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<DynElem>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; }): Void {
-        var dat: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<DynElem>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; } = (forceBiome != null ? forceBiome : (cast this.lmap.biome));
+    public function loadRenderConf(forceBiome: Data.Biome): Void {
+        var dat: Data.Biome = (forceBiome != null ? forceBiome : (this.lmap.biome));
         var ambientScale: Float = 1.0;
         if (dat.ambientScale != null) {
             ambientScale = cast(dat.ambientScale, Float);
@@ -204,7 +204,7 @@ class LevelDisp extends Process {
         this.smokeShader = new Foggy(tex);
         (cast this.tgSmoke.addShader(this.smokeShader) : Foggy);
         if (dat.smokeShader != null) {
-            var sdat: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; } = dat.smokeShader;
+            var sdat: Data.Biome_smokeShader = dat.smokeShader;
             if (sdat.mode != null) {
                 var smokeShader2: Foggy = this.smokeShader;
                 smokeShader2.mode = cast(sdat.mode, Int);
@@ -249,7 +249,7 @@ class LevelDisp extends Process {
         }
     }
 
-    public function loadCamFog(dat: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<DynElem>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; }): Void {
+    public function loadCamFog(dat: Data.Biome): Void {
         if (this.camFog != null) {
             var camFog: h2d.Graphics = this.camFog;
             if (camFog != null && camFog.parent != null) {
@@ -413,21 +413,21 @@ class LevelDisp extends Process {
         Boot.tryRender();
         this.lmap.initDecoFlags();
         var n: Null<Int> = 0;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lmap.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = this.lmap.infos.flagsProps;
         var hasFlag: Bool;
         if (n != null) {
-            hasFlag = infosFlagsProps.genFlags & 1 << cast(n, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0;
         } else {
             if (null != null) {
-                hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
-                        hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                     }
                 }
             }
@@ -495,7 +495,7 @@ class LevelDisp extends Process {
         if (this.parallaxInfo == null || this.parallaxInfo.length == 0) {
             return;
         }
-        var parallaxes: Array<Rows.LevelParallaxRow> = cast this.parallaxInfo.copy();
+        var parallaxes: Array<Data.Level_parallax> = this.parallaxInfo.copy();
         parallaxes.reverse();
         for (inf in parallaxes) {
             if (inf.visible) {
@@ -504,7 +504,7 @@ class LevelDisp extends Process {
         }
     }
 
-    public function getDepthFromInfos(inf: Rows.LevelParallaxRow): Int {
+    public function getDepthFromInfos(inf: Data.Level_parallax): Int {
         if (inf.props.customDepth == null) {
             return Const.DP_BACKGROUND;
         }
@@ -554,11 +554,11 @@ class LevelDisp extends Process {
         }
     }
 
-    public function getParallaxBounds(inf: Rows.LevelParallaxRow): h2d.col.Bounds {
+    public function getParallaxBounds(inf: Data.Level_parallax): h2d.col.Bounds {
         return null;
     }
 
-    public function getParallaxScrollMaxY(inf: Rows.LevelParallaxRow): Null<Int> {
+    public function getParallaxScrollMaxY(inf: Data.Level_parallax): Null<Int> {
         return null;
     }
 
@@ -578,7 +578,7 @@ class LevelDisp extends Process {
         return p;
     }
 
-    public function generateParallax(inf: Rows.LevelParallaxRow): Parallax {
+    public function generateParallax(inf: Data.Level_parallax): Parallax {
         var none: h2d.BlendMode;
         var bounds: h2d.col.Bounds = this.getParallaxBounds(inf);
         var p: Parallax = this.createBoundedParallax(this.getDepthFromInfos(inf), bounds, inf.scrollX, inf.scrollY);
@@ -592,13 +592,13 @@ class LevelDisp extends Process {
             var scatterer: Scatterer = new Scatterer(p);
             bitmap2 = new h2d.Bitmap(tile, scatterer);
             bitmap = bitmap2;
-            this.applyScatterConf(scatterer, this.lmap.biome.scatterConf);
+            this.applyScatterConf(scatterer, this.lmap.biome.scatterConfId.toString());
         } else {
             bitmap2 = new h2d.Bitmap(tile, p);
             bitmap = bitmap2;
         }
-        if (inf.scaling.type != 0) {
-            if (inf.scaling.type == 1) {
+        if (inf.scaling.type != Data.Level_parallax_scaling_type.None) {
+            if (inf.scaling.type == Data.Level_parallax_scaling_type.ToBounds) {
                 var pVwid: Float;
                 pVwid = p.vwid;
                 var pBounds: h2d.col.Bounds;
@@ -623,7 +623,7 @@ class LevelDisp extends Process {
             var propsAlpha: Null<Float> = inf.props.alpha;
             bitmap2.alpha = cast(propsAlpha, Float);
         }
-        var infBlendMode: Int = inf.blendMode;
+        var infBlendMode: Int = inf.blendMode.toInt();
         switch ((infBlendMode : SwitchCases.BlendModeCase)) {
             case 0:
                 none = h2d.BlendMode.None;
@@ -696,14 +696,14 @@ class LevelDisp extends Process {
             }
             (cast bitmap.addShader(glowShader) : GlowKey);
         }
-        if ((inf : Data.Level_parallax).layer != null) {
-            var layer: { var id: String; } = (inf : Data.Level_parallax).layer;
-            this.applyLayerConf(bitmap, layer.id);
+        if (inf.layer != null) {
+            var layer: Data.Layer = inf.layer;
+            this.applyLayerConf(bitmap, layer.id.toString());
         }
         return p;
     }
 
-    public function generateParallaxGroup(inf: Rows.LevelParallaxRow): ParallaxGroup {
+    public function generateParallaxGroup(inf: Data.Level_parallax): ParallaxGroup {
         var self = this;
         var none: h2d.BlendMode;
         var self: LevelDisp = this;
@@ -721,7 +721,7 @@ class LevelDisp extends Process {
         p.x = (positionBounds.xMax - positionBounds.xMin) * inf.position.levelX + cast(inf.position.offsetX, Int);
         p.y = (positionBounds.yMax - positionBounds.yMin) * inf.position.levelY + cast(inf.position.offsetY, Int);
 
-        switch ((inf.blendMode : SwitchCases.BlendModeCase)) {
+        switch ((inf.blendMode.toInt() : SwitchCases.BlendModeCase)) {
             case 0:
                 none = h2d.BlendMode.None;
             case 1:
@@ -786,9 +786,9 @@ class LevelDisp extends Process {
             }
             (cast p.addShader(glowShader) : GlowKey);
         }
-        if ((inf : Data.Level_parallax).layer != null) {
-            var layer: { var id: String; } = (inf : Data.Level_parallax).layer;
-            this.applyLayerConf(p, layer.id);
+        if (inf.layer != null) {
+            var layer: Data.Layer = inf.layer;
+            this.applyLayerConf(p, layer.id.toString());
         }
         var levelSlib2: SpriteLib = this.level.slib;
         var infTileName: String = inf.tileName;
@@ -814,30 +814,30 @@ class LevelDisp extends Process {
                 tile2.flipX();
             }
         }
-        if (inf.fill.hfill != 0) {
+        if (inf.fill.hfill != Data.Level_parallax_fill_hfill.None) {
             var onAdd: ((Float, Float, Int) -> Void) = null;
-            if (inf.fill.vfill != 0) {
+            if (inf.fill.vfill != Data.Level_parallax_fill_vfill.None) {
                 parallaxOnAddCallback = this.getParallaxOnAddCallback(p, tiles, inf);
                 parallaxOnAddCallback2 = parallaxOnAddCallback;
                 onAdd = parallaxOnAddCallback2;
             }
             this.parallaxHFill(p, tiles, inf, this.rng.random, onAdd, randomAdditionalTile);
         } else {
-            if (inf.fill.vfill != 0) {
+            if (inf.fill.vfill != Data.Level_parallax_fill_vfill.None) {
                 this.parallaxVFill(p, tiles, inf, this.rng.random, null);
             }
         }
         return p;
     }
 
-    public function renderParallax(infos: Rows.LevelParallaxRow, parallaxName: String): Void {
-        var inf: Rows.LevelParallaxRow = infos;
+    public function renderParallax(infos: Data.Level_parallax, parallaxName: String): Void {
+        var inf: Data.Level_parallax = infos;
         if (infos == null && parallaxName != null) {
             var parallaxInfo = this.parallaxInfo;
             var i = 0;
             while (i < parallaxInfo.length) {
                 var p = parallaxInfo[i++];
-                if (p.name == parallaxName) {
+                if (p.name.toString() == parallaxName) {
                     inf = p;
                     break;
                 }
@@ -850,10 +850,10 @@ class LevelDisp extends Process {
         var infTileName: String = inf.tileName;
         var currentGroup: LibGroup = (infTileName == null ? levelSlib.currentGroup : levelSlib.groups.get(infTileName));
         if (currentGroup == null) {
-            var errorMsg: String = 'Parallax layer "${inf.name}": No tile or group of name "${inf.tileName}" found.';
+            var errorMsg: String = 'Parallax layer "${inf.name.toString()}": No tile or group of name "${inf.tileName}" found.';
             throw errorMsg;
         }
-        if (inf.fill.hfill != 0 || inf.fill.vfill != 0) {
+        if (inf.fill.hfill != Data.Level_parallax_fill_hfill.None || inf.fill.vfill != Data.Level_parallax_fill_vfill.None) {
             var generateParallaxGroup: ParallaxGroup = this.generateParallaxGroup(inf);
             this.onAddParallax(inf, null, generateParallaxGroup);
         } else {
@@ -862,7 +862,7 @@ class LevelDisp extends Process {
         }
     }
 
-    public function parallaxHFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Rows.LevelParallaxRow, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), y: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
+    public function parallaxHFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Data.Level_parallax, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), y: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
 	var fromX:Null<Float>;
 	if (inf.fill.fromX != null) {
 		var pBounds:h2d.col.Bounds = p.bounds;
@@ -879,17 +879,17 @@ class LevelDisp extends Process {
 	} else {
 		toX = null;
 	}
-	if (inf.fill.hfill == 1) {
+	if (inf.fill.hfill == Data.Level_parallax_fill_hfill.Regular) {
 		var density:Null<Float> = cast(inf.fill.densityX, Float) > 0 ? inf.fill.densityX : 1.0;
 		p.hfill(tiles, y + cast(inf.fill.offsetY, Float), fromX, toX, density, rng, onAdd, inf.fill.scrollX);
 	} else {
-		if (inf.fill.hfill == 2) {
+		if (inf.fill.hfill == Data.Level_parallax_fill_hfill.Randomized) {
 			p.hfillRand(tiles, y + cast(inf.fill.offsetY, Float), fromX, toX, cast(inf.fill.minSpaceX, Int), cast(inf.fill.maxSpaceX, Int), rng, onAdd, inf.fill.scrollX, randomAdditionalTile);
 		}
 	}
 }
 
-    public function parallaxVFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Rows.LevelParallaxRow, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void)): Void {
+    public function parallaxVFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Data.Level_parallax, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void)): Void {
         var fromY: Null<Float>;
         if (inf.fill.fromY != null) {
             var pBounds: h2d.col.Bounds = p.bounds;
@@ -904,17 +904,17 @@ class LevelDisp extends Process {
         } else {
             toY = null;
         }
-        if (inf.fill.vfill == 1) {
+        if (inf.fill.vfill == Data.Level_parallax_fill_vfill.Regular) {
             var density: Null<Float> = cast(inf.fill.densityY, Float) > 0.0 ? inf.fill.densityY : 1.0;
             p.vfill(tiles, cast(inf.fill.offsetX, Float), fromY, toY, density, rng, onAdd, 0.0, inf.fill.scrollY);
         } else {
-            if (inf.fill.vfill == 2) {
+            if (inf.fill.vfill == Data.Level_parallax_fill_vfill.Randomized) {
                 p.vfillRand(tiles, cast(inf.fill.offsetX, Float), fromY, toY, cast(inf.fill.minSpaceY, Int), cast(inf.fill.maxSpaceY, Int), rng, onAdd, inf.fill.scrollY, null);
             }
         }
     }
 
-    public function getParallaxOnAddCallback(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Rows.LevelParallaxRow): ((Float, Null<Float>, Int) -> Void) {
+    public function getParallaxOnAddCallback(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Data.Level_parallax): ((Float, Null<Float>, Int) -> Void) {
         return function(x: Float, y: Null<Float>, i: Int): Void {
             p.vfill(cast tiles, x, y, null, null, this.rng.random, null, 0.0, inf.fill.scrollY);
         };
@@ -926,7 +926,7 @@ class LevelDisp extends Process {
         this.cloudShader = new Foggy(tfog);
     }
 
-    public function onAddParallax(inf: Rows.LevelParallaxRow, p: Parallax, pg: ParallaxGroup): Void {
+    public function onAddParallax(inf: Data.Level_parallax, p: Parallax, pg: ParallaxGroup): Void {
     }
 
     public function addJunk(z: DecoZone): Void {
@@ -1773,13 +1773,13 @@ class LevelDisp extends Process {
         }
     }
 
-    public function getLayerConf(layer: String): { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } {
-        var cfg: { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } = null;
-        var layers: Array<{ @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; }> = this.lmap.biome.layers;
+    public function getLayerConf(layer: String): Data.Biome_layers {
+        var cfg: Data.Biome_layers = null;
+        var layers: Array<Data.Biome_layers> = this.lmap.biome.layers;
         var i: Int = 0;
         while (i < layers.length) {
-            var e: { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } = layers[i++];
-            if (e.layer == layer) {
+            var e: Data.Biome_layers = layers[i++];
+            if (e.layerId.toString() == layer) {
                 cfg = e;
                 break;
             }
@@ -1788,14 +1788,14 @@ class LevelDisp extends Process {
     }
 
     public function applyLayerConf(obj: h2d.Drawable, layer: String, allowAlpha: Bool = false, ratio: Float = 0.5): Void {
-        var cfg: { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } = this.getLayerConf(layer);
+        var cfg: Data.Biome_layers = this.getLayerConf(layer);
         if (cfg == null) {
             return;
         }
         this.removeShaderIfExists(obj, DirLighted);
         this.removeShaderIfExists(obj, DefLighted);
         this.removeShaderIfExists(obj, DirLight);
-        var cfgLightType: Int = cfg.lightType;
+        var cfgLightType: Int = cfg.lightType.toInt();
         switch (cfgLightType) {
             case 0:
             case 1:
@@ -1813,7 +1813,7 @@ class LevelDisp extends Process {
     }
 
     public function applyLightConf(l: PointLight, kind: String, radius: Float = -1.0): Void {
-        var conf: { var animated: Bool; var color: Int; var decayPower: Dynamic; var decayStart: Dynamic; var depth: Dynamic; var disableWallShadows: Bool; var intensity: Dynamic; var name: String; var radius: Dynamic; } = Data.lightConf.byId.get(kind);
+        var conf = Data.lightConf.byId.get(kind);
         l.setColor(conf.color);
         var confIntensity: Dynamic = conf.intensity;
         var confIntensity2: Float;
@@ -2221,14 +2221,14 @@ class LevelDisp extends Process {
                 break;
             }
         }
-        var confs: Array<{ var color: Int; @:optional var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; @:optional var intensity: Dynamic; @:optional var radius: Dynamic; }> = ([] : Array<{ var color: Int; @:optional var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; @:optional var intensity: Dynamic; @:optional var radius: Dynamic; }>);
-        for (lightColor in this.lmap.biome.lightColors) {
-            if (lightColor.conf == kind) {
+        var confs: Array<Data.Biome_lightColors> = ([] : Array<Data.Biome_lightColors>);
+        for (lightColor in this.lmap.biome.lightColors.castArray()) {
+            if (lightColor.confId.toString() == kind) {
                 confs.push(lightColor);
             }
         }
         if (confs.length > 0) {
-            var c: { var color: Int; @:optional var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; @:optional var intensity: Dynamic; @:optional var radius: Dynamic; } = confs[0];
+            var c: Data.Biome_lightColors = confs[0];
             l.setColor(c.color);
             if (c.intensity != null) {
                 var cIntensity: Dynamic;
@@ -2652,7 +2652,7 @@ class LevelDisp extends Process {
     }
 
     public function applyScatterConf(s: Scatterer, kind: String): Void {
-        var conf: { var decay: Float; var density: Float; var exposure: Float; var id: String; var weight: Float; } = Data.scatterConf.byId.get(kind);
+        var conf = Data.scatterConf.byId.get(kind);
         s.exposure = conf.exposure;
         s.decay = conf.decay;
         s.weight = conf.weight;

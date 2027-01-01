@@ -1,6 +1,8 @@
 // This file has been completely decompiled.
 package libs.signals;
 
+import libs.signals.Signal.SignalListener;
+
 import libs.signals.Signal.BaseSignal;
 
 class Signal2 extends BaseSignal {
@@ -21,7 +23,7 @@ class Signal2 extends BaseSignal {
         this.value2 = value2;
         var i: Int = 0;
         while (i < this.callbacks.length) {
-            var callback: CrashlinkStructs.Rec149 = this.callbacks[i];
+            var callback: SignalListener = this.callbacks[i];
             if (callback.repeat < 0 || callback.callCount <= callback.repeat) {
                 this.toTrigger.push(callback);
             } else {
@@ -42,24 +44,24 @@ class Signal2 extends BaseSignal {
                 this.toTrigger[i].dispatchMethod(this.toTrigger[i].callback, this.toTrigger[i]);
             }
         }
-        this.toTrigger = ([] : Array<CrashlinkStructs.Rec149>);
+        this.toTrigger = ([] : Array<SignalListener>);
         value1 = null;
         value2 = null;
     }
 
-    public override function dispatchCallback(callback: (Void -> Void), callbackData: CrashlinkStructs.Rec149): Void {
+    public override function dispatchCallback(callback: (Void -> Void), callbackData: SignalListener): Void {
         callback();
     }
 
-    public override function dispatchCallback1(callback: ((Dynamic) -> Void), callbackData: CrashlinkStructs.Rec149): Void {
+    public override function dispatchCallback1(callback: ((Dynamic) -> Void), callbackData: SignalListener): Void {
         callback(this.value1);
     }
 
-    public override function dispatchCallback2(callback: ((Dynamic, Dynamic) -> Void), callbackData: CrashlinkStructs.Rec149): Void {
+    public override function dispatchCallback2(callback: ((Dynamic, Dynamic) -> Void), callbackData: SignalListener): Void {
         callback(this.value1, this.value2);
     }
 
-    public override function dispatchCallback3(callback: ((Dynamic, Dynamic, Dynamic) -> Void), callbackData: CrashlinkStructs.Rec149): Void {
+    public override function dispatchCallback3(callback: ((Dynamic, Dynamic, Dynamic) -> Void), callbackData: SignalListener): Void {
         throw "Use Signal 3";
     }
 }

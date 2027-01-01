@@ -64,14 +64,14 @@ class HeadSelector extends GridSelector {
         var hSprite: HSprite = lib.h_get("noHead", 0.5, 0.5, this.headContainer);
         this.lockedSprite = hSprite;
         this.lockedSprite.set_visible(false);
-        var availableHeads: Array<{ var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; }> = (cast Data.customHead.all : Array<{ var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; }>).copy();
+        var availableHeads: Array<Data.CustomHead> = Data.customHead.all.toArrayCopy();
         for (headInf in availableHeads) {
             var heroHead: tool.HeroHead = null;
-            if (pr.Game.ME.user.itemMeta.hasUnlockedItem(headInf.item)) {
+            if (pr.Game.ME.user.itemMeta.hasUnlockedItem(headInf.itemId.toString())) {
                 heroHead = this.createHeroHead(headInf);
             }
             i++;
-            this.heads.push({ id: headInf.item, head: heroHead });
+            this.heads.push({ id: headInf.itemId.toString(), head: heroHead });
         }
         this.heads.sort((a: { var head: tool.HeroHead; var id: String; }, b: { var head: tool.HeroHead; var id: String; }) -> (pr.Game.ME.user.itemMeta.hasUnlockedItem(a.id) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(b.id) ? -1 : 1));
         super.initEntries(this.heads.length);
@@ -87,7 +87,7 @@ class HeadSelector extends GridSelector {
 
     public function createHeroSpr(): Void {
         this.heroSpr = null;
-        var userSkinInfos: Rows.SkinRow = (cast pr.Game.ME.user.getHeroSkinInfos());
+        var userSkinInfos: Data.Skin = (pr.Game.ME.user.getHeroSkinInfos());
         var lib: SpriteLib = Assets.lib.get("atlas/heroSkins.atlas");
         var centerFactorX: Null<Float> = 0.5;
         var centerFactorY: Null<Float> = 0.5;
@@ -120,7 +120,7 @@ class HeadSelector extends GridSelector {
         normalMap.set_filter(h3d.mat.Data.Filter.Nearest);
         var normalShader: NormalMap = new NormalMap(normalMap);
         (cast this.heroSpr.addShader(normalShader) : NormalMap);
-        var skinInfo: Rows.SkinRow = Cdb.getSkinInfo(userSkinInfos.item);
+        var skinInfo: Data.Skin = Cdb.getSkinInfo(userSkinInfos.itemId.toString());
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = tool.CdbTypeConverter.getGlowData(cast skinInfo);
         var glowShader: GlowKey = (cast this.heroSpr.getShader(GlowKey) : GlowKey);
         if (glowShader == null) {
@@ -134,7 +134,7 @@ class HeadSelector extends GridSelector {
         }
     }
 
-    public function createHeroHead(headInf: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; }): tool.HeroHead {
+    public function createHeroHead(headInf: Data.CustomHead): tool.HeroHead {
         var heroHead: tool.HeroHead = pr.Game.ME.hero.createHead();
         heroHead.forcedCustomHead = headInf;
         heroHead.init(pr.Game.ME.curLevel, this.headContainer, true);
@@ -179,7 +179,7 @@ class HeadSelector extends GridSelector {
         var incompatibleHeads = heroSkin.incompatibleHeads;
         var index = 0;
         while (index < incompatibleHeads.length) {
-            if (incompatibleHeads[index++].head == headId) {
+            if (incompatibleHeads[index++].headId.toString() == headId) {
                 return true;
             }
         }
@@ -213,7 +213,7 @@ class HeadSelector extends GridSelector {
         var head2: { var head: tool.HeroHead; var id: String; };
         var head3: { var head: tool.HeroHead; var id: String; };
         var head4: { var head: tool.HeroHead; var id: String; };
-        var heroSkin: Rows.SkinRow;
+        var heroSkin: Data.Skin;
         var head5: { var head: tool.HeroHead; var id: String; };
         var info2: { var head: tool.HeroHead; var id: String; };
         var info3: { var head: tool.HeroHead; var id: String; };
@@ -525,7 +525,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 fromItem2._itemData = dataItem.byId.get(str);
                             }
-                            flag = fromItem2._itemData.tier1 != (str = null);
+                            flag = fromItem2._itemData.tier1Id.toString() != (str = null);
                         } else {
                             flag = false;
                         }
@@ -575,7 +575,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 fromItem2._itemData = dataItem2.byId.get(str);
                             }
-                            var tier12: String = fromItem2._itemData.tier1;
+                            var tier12: String = fromItem2._itemData.tier1Id.toString();
                             var deepShort = false;
                             if (fromItem2.hasAffix("Legendary")) {
                                 var langT3: GetText = Lang.t;
@@ -856,7 +856,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             fromItem2._itemData = dataItem3.byId.get(enumParam);
                                         }
-                                        flag2 = fromItem2._itemData.tier1 != (enumParam = null);
+                                        flag2 = fromItem2._itemData.tier1Id.toString() != (enumParam = null);
                                     } else {
                                         flag2 = false;
                                     }
@@ -894,7 +894,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             fromItem2._itemData = dataItem4.byId.get(enumParam);
                                         }
-                                        untranslated = fromItem2.getHtmlName(fromItem2._itemData.tier1);
+                                        untranslated = fromItem2.getHtmlName(fromItem2._itemData.tier1Id.toString());
                                     } else {
                                         if (tier12 == "Brutality") {
                                             var langT5: GetText = Lang.t;
@@ -1843,7 +1843,7 @@ class HeadSelector extends GridSelector {
                 this.setHeadVisibility(head4, false);
                 this.lockedSprite.get_anim().play("noHead", null, null).loop(null);
                 this.lockedSprite.get_anim().genSpeed = 0.5;
-                heroSkin = (cast Main.ME.user.getHeroSkinInfos());
+                heroSkin = (Main.ME.user.getHeroSkinInfos());
                 this.lockedSprite.set_visible(heroSkin == null || heroSkin.head);
             } else {
                 var nameText3: Text = this.nameText;
@@ -2135,7 +2135,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 fromItem3._itemData = dataItem5.byId.get(str);
                             }
-                            flag3 = fromItem3._itemData.tier1 != (str = null);
+                            flag3 = fromItem3._itemData.tier1Id.toString() != (str = null);
                         } else {
                             flag3 = false;
                         }
@@ -2185,7 +2185,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 fromItem3._itemData = dataItem6.byId.get(str);
                             }
-                            var tier13: String = fromItem3._itemData.tier1;
+                            var tier13: String = fromItem3._itemData.tier1Id.toString();
                             var deepShort = false;
                             if (fromItem3.hasAffix("Legendary")) {
                                 var langT13: GetText = Lang.t;
@@ -2466,7 +2466,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             fromItem3._itemData = dataItem7.byId.get(enumParam);
                                         }
-                                        flag4 = fromItem3._itemData.tier1 != (enumParam = null);
+                                        flag4 = fromItem3._itemData.tier1Id.toString() != (enumParam = null);
                                     } else {
                                         flag4 = false;
                                     }
@@ -2504,7 +2504,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             fromItem3._itemData = dataItem8.byId.get(enumParam);
                                         }
-                                        untranslated2 = fromItem3.getHtmlName(fromItem3._itemData.tier1);
+                                        untranslated2 = fromItem3.getHtmlName(fromItem3._itemData.tier1Id.toString());
                                     } else {
                                         if (tier13 == "Brutality") {
                                             var langT15: GetText = Lang.t;
@@ -3553,20 +3553,20 @@ class HeadSelector extends GridSelector {
                 userHead = "BaseFlame";
             }
             try {
-                if ((cast Data.item.byId.get(userHead) : Rows.ItemRow2) == null) {
+                if (Data.item.byId.get(userHead) == null) {
                     userHead = "BaseFlame";
                 }
             } catch (get2:Dynamic) {
                 userHead = "BaseFlame";
             }
-            var group: Int = (cast Data.item.byId.get(userHead) : Rows.ItemRow2).group;
+            var group: Int = Data.item.byId.get(userHead).group.toInt();
             if (group != 14) {
                 throw userHead + " is not a Skin ID !";
             }
             @:bypassAccessor user.heroHeadSkin = userHead;
             pr.Game.ME.hero.heroHead = pr.Game.ME.hero.createHead();
             pr.Game.ME.hero.heroHead.init(pr.Game.ME.curLevel, null);
-            var heroSkin: Rows.SkinRow = (cast Main.ME.user.getHeroSkinInfos());
+            var heroSkin: Data.Skin = (Main.ME.user.getHeroSkinInfos());
             pr.Game.ME.hero.heroHead.heroHasHead = heroSkin == null || heroSkin.head;
         }
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;

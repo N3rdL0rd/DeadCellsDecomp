@@ -13,12 +13,12 @@ class SmokeBomb extends Power {
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
         (cast this.owner : en.Hero).heroSignals.attackDealtSignal.add(this.onOwnerAttackDealt, null, null, null);
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         var castTime: Null<Float> = itemData.props.castTime;
         this.owner.spr.get_anim().play("smokeBombAtk", null, null).stopOnLastFrame();
@@ -31,12 +31,12 @@ class SmokeBomb extends Power {
         (cast this.owner : en.Hero).lockControlsS(cast(castTime, Float));
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("cast", cast(castTime, Float) * this.cd.baseFps, false);
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         super.setDurationS(cast(castTime, Float) + super.getModifiedDuration(cast(itemData2.props.duration, Float)));
     }
@@ -61,7 +61,7 @@ class SmokeBomb extends Power {
         var owner8: Entity = this.owner;
         var owner5: Entity = this.owner;
         lAudio.playEventAt(loadCache, (owner8.cx + owner8.xr) * 24.0, (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5, null, null, null);
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var kindId: String;
         if (this.item == null) {
             itemData = null;
@@ -102,7 +102,7 @@ class SmokeBomb extends Power {
                 }
                 item3._itemData = dataItem.byId.get(kindId);
             }
-            itemData = (cast item3._itemData);
+            itemData = (item3._itemData);
         }
         var area: tool.Area = new tool.Area(cast(itemData.props.width, Float) * 24.0, null);
         area.setAbsolutePos(this.owner.get_headX(), this.owner.get_headY());
@@ -119,7 +119,7 @@ class SmokeBomb extends Power {
             e2 = e.next();
             var owner6: Entity = this.owner;
             var item4: tool.InventItem = this.item;
-            var itemData2: Rows.ItemRow2;
+            var itemData2: Data.Item;
             if (this.item == null) {
                 itemData2 = null;
             } else {
@@ -161,9 +161,9 @@ class SmokeBomb extends Power {
                     byId2 = dataItem2.byId;
                     item5._itemData = dataItem2.byId.get(kindId);
                 }
-                itemData2 = (cast item5._itemData);
+                itemData2 = (item5._itemData);
             }
-            var props2: Rows.ItemRowProps = itemData2.props;
+            var props2: Data.Item_props = itemData2.props;
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner6, item4, itemData2.props.power);
             a.addTag(14);
             var flag: Bool;
@@ -1529,7 +1529,7 @@ class SmokeBomb extends Power {
             if (flag11) {
                 tool.atk.AttackUtils.hit(a, e2);
                 if (a.isSuccess()) {
-                    var itemData3: Rows.ItemRow2;
+                    var itemData3: Data.Item;
                     if (this.item == null) {
                         itemData3 = null;
                     } else {
@@ -1572,9 +1572,9 @@ class SmokeBomb extends Power {
                             byId3 = dataItem3.byId;
                             item6._itemData = dataItem3.byId.get(kindId);
                         }
-                        itemData3 = (cast item6._itemData);
+                        itemData3 = (item6._itemData);
                     }
-                    var props3: Rows.ItemRowProps;
+                    var props3: Data.Item_props;
                     props3 = itemData3.props;
                     e2.setAffectS(8, cast(itemData3.props.duration2, Float));
                     var owner13: Entity;
@@ -1604,7 +1604,7 @@ class SmokeBomb extends Power {
                             dir = 1;
                         }
                     }
-                    var itemData4: Rows.ItemRow2;
+                    var itemData4: Data.Item;
                     if (this.item == null) {
                         itemData4 = null;
                     } else {
@@ -1647,11 +1647,11 @@ class SmokeBomb extends Power {
                             byId4 = dataItem4.byId;
                             item7._itemData = dataItem4.byId.get(kindId);
                         }
-                        itemData4 = (cast item7._itemData);
+                        itemData4 = (item7._itemData);
                     }
                     var dir2: Float;
                     dir2 = dir;
-                    var props4: Rows.ItemRowProps;
+                    var props4: Data.Item_props;
                     props4 = itemData4.props;
                     e2.bump(dir2 * cast(itemData4.props.bump, Float), 0.0, null);
                 }
@@ -1661,7 +1661,7 @@ class SmokeBomb extends Power {
             }
         }
         this.owner._level.viewport.bumpAng(Math.PI / 2.0, null);
-        var itemData6: Rows.ItemRow2;
+        var itemData6: Data.Item;
         if (this.item == null) {
             itemData6 = null;
         } else {
@@ -1701,11 +1701,11 @@ class SmokeBomb extends Power {
                 }
                 item8._itemData = dataItem5.byId.get(kindId);
             }
-            itemData6 = (cast item8._itemData);
+            itemData6 = (item8._itemData);
         }
         var duration: Float = super.getModifiedDuration(cast(itemData6.props.duration, Float));
         var tier: Int = this.owner.getRelevantTierFor(this.item);
-        var itemData7: Rows.ItemRow2;
+        var itemData7: Data.Item;
         if (this.item == null) {
             itemData7 = null;
         } else {
@@ -1745,10 +1745,10 @@ class SmokeBomb extends Power {
                 }
                 item9._itemData = dataItem6.byId.get(kindId);
             }
-            itemData7 = (cast item9._itemData);
+            itemData7 = (item9._itemData);
         }
         var propsPrct: Null<Float> = itemData7.props.prct;
-        var itemData8: Rows.ItemRow2;
+        var itemData8: Data.Item;
         if (this.item == null) {
             itemData8 = null;
         } else {
@@ -1788,10 +1788,10 @@ class SmokeBomb extends Power {
                 }
                 item10._itemData = dataItem7.byId.get(kindId);
             }
-            itemData8 = (cast item10._itemData);
+            itemData8 = (item10._itemData);
         }
         var dmgBuff2: Float = cast(propsPrct, Float) + cast(itemData8.commonProps.customScaling, Float) * (tier - 1);
-        var itemData9: Rows.ItemRow2;
+        var itemData9: Data.Item;
         if (this.item == null) {
             itemData9 = null;
         } else {
@@ -1831,10 +1831,10 @@ class SmokeBomb extends Power {
                 }
                 item11._itemData = dataItem8.byId.get(kindId);
             }
-            itemData9 = (cast item11._itemData);
+            itemData9 = (item11._itemData);
         }
         var propsPrct2: Float = cast(itemData9.props.prct, Float);
-        var itemData5: Rows.ItemRow2;
+        var itemData5: Data.Item;
         if (this.item == null) {
             itemData5 = null;
         } else {
@@ -1874,7 +1874,7 @@ class SmokeBomb extends Power {
                 }
                 item12._itemData = dataItem9.byId.get(kindId);
             }
-            itemData5 = (cast item12._itemData);
+            itemData5 = (item12._itemData);
         }
         var commonPropsScaledValueCap: Float = cast(itemData5.commonProps.scaledValueCap, Float);
         var dmgBuff: Float;

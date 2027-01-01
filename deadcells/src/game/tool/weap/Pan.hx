@@ -12,7 +12,7 @@ class Pan extends tool.Weapon {
         super(o, i);
     }
 
-    public override function dynOnFxFrame(cinf2: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(cinf2: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (!this.disableSounds && !this.customSoundManagement) {
             super.playReleaseSfx(null, null);
         }
@@ -21,7 +21,7 @@ class Pan extends tool.Weapon {
         }
     }
 
-    public override function dynOnAttackAnim(cinf2: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(cinf2: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.animId != null) {
             var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId, null, null).stopOnLastFrame();
             var cinfAnimSpd2: Float;

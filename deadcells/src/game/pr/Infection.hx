@@ -27,9 +27,9 @@ class Infection extends Process {
         this.gracePeriodSources = ([] : Array<en.Mob>);
     }
 
-    public static function getRulesActivatingAtTier(tier: Int): Array<{ @:optional var description: String; var group: Int; @:optional var icon: Rows.ItemRowIcon; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; }> {
-        var res: Array<{ @:optional var description: String; var group: Int; @:optional var icon: Rows.ItemRowIcon; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; }> = ([] : Array<{ @:optional var description: String; var group: Int; @:optional var icon: Rows.ItemRowIcon; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; }>);
-        var all = (cast (cast (Data.infectionRule.all)) : Array<{ @:optional var description: String; var group: Int; @:optional var icon: Rows.ItemRowIcon; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; }>);
+    public static function getRulesActivatingAtTier(tier: Int): Array<Data.InfectionRule> {
+        var res: Array<Data.InfectionRule> = ([] : Array<Data.InfectionRule>);
+        var all = Data.infectionRule.all;
         var idx = 0;
         while (idx < all.length) {
             var rule = all[idx++];
@@ -40,9 +40,9 @@ class Infection extends Process {
         return res;
     }
 
-    public static function getRulesActiveAt(tier: Int): Array<{ @:optional var description: String; var group: Int; @:optional var icon: Rows.ItemRowIcon; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; }> {
-        var res: Array<{ @:optional var description: String; var group: Int; @:optional var icon: Rows.ItemRowIcon; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; }> = ([] : Array<{ @:optional var description: String; var group: Int; @:optional var icon: Rows.ItemRowIcon; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; }>);
-        var all = (cast (cast (Data.infectionRule.all)) : Array<{ @:optional var description: String; var group: Int; @:optional var icon: Rows.ItemRowIcon; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; }>);
+    public static function getRulesActiveAt(tier: Int): Array<Data.InfectionRule> {
+        var res: Array<Data.InfectionRule> = ([] : Array<Data.InfectionRule>);
+        var all = Data.infectionRule.all;
         var idx = 0;
         while (idx < all.length) {
             var rule = all[idx++];
@@ -53,7 +53,7 @@ class Infection extends Process {
         return res;
     }
 
-    public static function isInfectionRuleActiveForTier(rule: { @:optional var description: String; var group: Int; @:optional var icon: Rows.ItemRowIcon; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; }, tier: Int): Bool {
+    public static function isInfectionRuleActiveForTier(rule: Data.InfectionRule, tier: Int): Bool {
         if (rule.minTier != null && rule.maxTier != null) {
             return tier >= cast(rule.minTier, Int) && tier <= cast(rule.maxTier, Int);
         }
@@ -85,26 +85,26 @@ class Infection extends Process {
 
     public function initRuleProcess(): Void {
         this.rules = new haxe.ds.StringMap<pr.InfectionRule>();
-        var all = (cast (cast (Data.infectionRule.all)) : Array<{ @:optional var description: String; var group: Int; @:optional var icon: Rows.ItemRowIcon; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; }>);
+        var all = Data.infectionRule.all;
         var idx = 0;
         while (idx < all.length) {
             var rule = all[idx++];
-            this.rules.set(rule.ruleId, this.createRuleProcess(rule));
+            this.rules.set(rule.ruleId.toString(), this.createRuleProcess(rule));
         }
     }
 
     public function initMobPool(): Void {
         this.mobDeck = new RandDeck(null, Std.int(cast 15));
-        var mobs: Array<Rows.MobRow> = ([] : Array<Rows.MobRow>);
-        for (item in (cast (cast (Data.mob.all)) : Array<Rows.MobRow>)) {
-            if (item.active && item.genTags & 1 << (9 : Int) == 0) {
+        var mobs: Array<Data.Mob> = ([] : Array<Data.Mob>);
+        for (item in Data.mob.all.castArray()) {
+            if (item.active && !item.genTags.has(Data.Mob_genTags.NoInfectionSpawn)) {
                 mobs.push(item);
             }
         }
-        var all: Array<Rows.MobRow> = mobs;
-        var shuffled: Array<Rows.MobRow> = cast ArrayStd.shuffle((cast all : Array<Dynamic>), null);
+        var all: Array<Data.Mob> = mobs;
+        var shuffled: Array<Data.Mob> = cast ArrayStd.shuffle((cast all : Array<Dynamic>), null);
         for (i in 0...Std.int(cast 15)) {
-            this.mobDeck.push(all[i].id);
+            this.mobDeck.push(all[i].id.toString());
         }
     }
 
@@ -114,25 +114,25 @@ class Infection extends Process {
         }
     }
 
-    public function createRuleProcess(rule: { @:optional var description: String; var group: Int; @:optional var icon: Rows.ItemRowIcon; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; }): pr.InfectionRule {
-        var ruleGroup: Int = rule.group;
+    public function createRuleProcess(rule: Data.InfectionRule): pr.InfectionRule {
+        var ruleGroup: Int = rule.group.toInt();
         switch (ruleGroup) {
             case 0:
-                return new pr.infection.VariableInfectionRule(this, rule.ruleId, this.mobsSpeedMultiplier, "speedMultiplierValue");
+                return new pr.infection.VariableInfectionRule(this, rule.ruleId.toString(), this.mobsSpeedMultiplier, "speedMultiplierValue");
             case 1:
-                return new pr.infection.VariableInfectionRule(this, rule.ruleId, this.volteDivider, "volteDividerValue");
+                return new pr.infection.VariableInfectionRule(this, rule.ruleId.toString(), this.volteDivider, "volteDividerValue");
             case 2:
-                return new pr.infection.FasterAggressiveTeleport(this, rule.ruleId, this.chargeTeleportationValue);
+                return new pr.infection.FasterAggressiveTeleport(this, rule.ruleId.toString(), this.chargeTeleportationValue);
             case 3:
-                return new pr.infection.VariableInfectionRule(this, rule.ruleId, this.heroDamageBonus, "heroDamageBonus");
+                return new pr.infection.VariableInfectionRule(this, rule.ruleId.toString(), this.heroDamageBonus, "heroDamageBonus");
             case 4:
-                return new pr.infection.VariableInfectionRule(this, rule.ruleId, this.mobsDamageBonus, "mobDamageBonus");
+                return new pr.infection.VariableInfectionRule(this, rule.ruleId.toString(), this.mobsDamageBonus, "mobDamageBonus");
             case 5:
-                return new pr.infection.MobBecomesElite(this, rule.ruleId);
+                return new pr.infection.MobBecomesElite(this, rule.ruleId.toString());
             case 6:
-                return new pr.infection.MoreMobs(this, rule.ruleId);
+                return new pr.infection.MoreMobs(this, rule.ruleId.toString());
             case 7:
-                return new pr.infection.VariableInfectionRule(this, rule.ruleId, this.mobTpWithNeighbourRange, "alertRange");
+                return new pr.infection.VariableInfectionRule(this, rule.ruleId.toString(), this.mobTpWithNeighbourRange, "alertRange");
             default:
                 return null;
         }
@@ -156,21 +156,21 @@ class Infection extends Process {
     public function updateInfectionRules(): Void {
         var ruleProcess: pr.InfectionRule;
         if (this.infectionTier != this.game.data.infectionTier) {
-            var all = (cast (cast (Data.infectionRule.all)) : Array<{ @:optional var description: String; var group: Int; @:optional var icon: Rows.ItemRowIcon; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; }>);
+            var all = Data.infectionRule.all;
         var idx = 0;
         while (idx < all.length) {
             var rule = all[idx++];
-                ruleProcess = (cast this.rules.get(rule.ruleId) : pr.InfectionRule);
-                if (ruleProcess != null && !this.isInfectionRuleActive(rule.ruleId)) {
+                ruleProcess = (cast this.rules.get(rule.ruleId.toString()) : pr.InfectionRule);
+                if (ruleProcess != null && !this.isInfectionRuleActive(rule.ruleId.toString())) {
                     ruleProcess.deactivate();
                 }
             }
-            var all = (cast (cast (Data.infectionRule.all)) : Array<{ @:optional var description: String; var group: Int; @:optional var icon: Rows.ItemRowIcon; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; }>);
+            var all = Data.infectionRule.all;
         var idx = 0;
         while (idx < all.length) {
             var rule = all[idx++];
-                ruleProcess = (cast this.rules.get(rule.ruleId) : pr.InfectionRule);
-                if (ruleProcess != null && this.isInfectionRuleActive(rule.ruleId)) {
+                ruleProcess = (cast this.rules.get(rule.ruleId.toString()) : pr.InfectionRule);
+                if (ruleProcess != null && this.isInfectionRuleActive(rule.ruleId.toString())) {
                     ruleProcess.activate();
                 }
             }
@@ -179,7 +179,7 @@ class Infection extends Process {
     }
 
     public function isInfectionRuleActive(ruleId: String): Bool {
-        var rule: { @:optional var description: String; var group: Int; @:optional var icon: Rows.ItemRowIcon; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; } = Data.infectionRule.byId.get(ruleId);
+        var rule = Data.infectionRule.byId.get(ruleId);
         if (rule == null) {
             return false;
         }

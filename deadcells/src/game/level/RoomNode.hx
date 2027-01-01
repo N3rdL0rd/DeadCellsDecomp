@@ -13,7 +13,7 @@ import libs.Rand;
 class RoomNode {
     public var struct: level.LevelStruct;
     public var uid: String;
-    public var forcedTemplate: { var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; };
+    public var forcedTemplate: Data.Room;
     public var rType: String;
     public var template: RoomTemplate;
     public var flags: Int;
@@ -103,13 +103,13 @@ class RoomNode {
 
     public function toString(): String {
         var str: String = '${this.uid}(id=${this.id},rType=${this.rType},g=${(cast Data.Room_group.NAMES : Array<String>)[this.group]},forced=';
-        return str + (this.forcedTemplate != null ? this.forcedTemplate.id : "") + ",d=" + this.spawnDistance + ")";
+        return str + (this.forcedTemplate != null ? this.forcedTemplate.id.toString() : "") + ",d=" + this.spawnDistance + ")";
     }
 
     public function forceTemplate(templateId: String): RoomNode {
-        var t: { var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; } = Data.room.byId.get(templateId);
-        this.rType = t.type;
-        this.group = t.group;
+        var t = Data.room.byId.get(templateId);
+        this.rType = t.typeId.toString();
+        this.group = t.group.toInt();
         this.forcedTemplate = t;
         return this;
     }

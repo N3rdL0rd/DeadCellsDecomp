@@ -35,7 +35,7 @@ class ModManager {
 
     public function refreshModsList(): Void {
         var bytes: haxe.io.Bytes;
-        var data: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; };
+        var data: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<String>; };
         while (this.modStates.pop() != null) {
         }
 #if (deadcells_no_steam || deadcells_no_mods)

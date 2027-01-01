@@ -7,7 +7,7 @@ import level.LevelMap;
 class Magnet extends en.Interactive {
     public static var __eclids: Array<Int> = [12610, 47977, 38538];
 
-    public var infos: Rows.ItemRow2;
+    public var infos: Data.Item;
     @:s public var item: tool.InventItem;
 
     public function new(lvl: pr.Level, x: Int, y: Int, radius: Float, tier: Int, i: tool.InventItem) {
@@ -165,7 +165,7 @@ class Magnet extends en.Interactive {
         }
         var targets: Array<Entity> = entitys;
         for (e in targets) {
-            var infosProps: Rows.ItemRowProps;
+            var infosProps: Data.Item_props;
             infosProps = this.infos.props;
             var power: Dynamic;
             power = infosProps.power2;

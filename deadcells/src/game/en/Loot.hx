@@ -41,7 +41,7 @@ class Loot extends Entity {
                 var hasRevealedItem: Bool = lvl.game.user.itemMeta.hasRevealedItem(ik);
                 if (!hasRevealedItem && !lvl.game.hero.hasBlueprint(ik)) {
                     var dlc: String;
-                    dlc = (cast Data.item.byId.get(ik) : Rows.ItemRow2).dlc;
+                    dlc = Data.item.byId.get(ik).dlcId.toString();
                     if (dlc != null) {
                         var enumFromCdbId: tool.DLCId;
                         enumFromCdbId = tool.DLC.getEnumFromCdbId(dlc);
@@ -95,7 +95,7 @@ class Loot extends Entity {
                 e.droppedByMob(spr);
                 return e;
             case LeechDrop:
-                var healDrop: en.loot.HealDrop = new en.loot.HealDrop(lvl, cx, cy, cast((cast Data.item.byId.get("LeechBuff") : Rows.ItemRow2).props.prct, Float));
+                var healDrop: en.loot.HealDrop = new en.loot.HealDrop(lvl, cx, cy, cast(Data.item.byId.get("LeechBuff").props.prct, Float));
                 healDrop.init();
                 return healDrop;
             case HealDrop(pct):
@@ -1809,7 +1809,7 @@ class Loot extends Entity {
         if (this.canBePickedByEntity) {
             var mobStealing: en.Mob = null;
             var mobDistance: Float = -1.0;
-            var maxVacuumDist: Float = cast((cast Data.mob.byId.get("U28_VacuumCleaner") : Rows.MobRow).props.range, Float);
+            var maxVacuumDist: Float = cast(Data.mob.byId.get("U28_VacuumCleaner").props.range, Float);
             for (m in this._level.getEntities(en.mob.U28_VacuumCleaner)) {
                 if (m == null) {
                     dist = 99999.0;

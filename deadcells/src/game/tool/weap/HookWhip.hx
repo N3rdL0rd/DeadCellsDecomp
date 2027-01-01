@@ -37,7 +37,7 @@ class HookWhip extends tool.Weapon {
             for (e in this.owner._level.getEntities(en.CaltropRetiarus)) {
                 e.destroy();
             }
-            var inf: Rows.AffixRow = Data.affix.byId.get("Retiarus");
+            var inf = Data.affix.byId.get("Retiarus");
             var ownerCd: tool.Cooldown = this.owner.cd;
             ownerCd.setF("retiarusCaltrops", cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
             var count: Null<Int> = inf.props.count;
@@ -77,7 +77,7 @@ class HookWhip extends tool.Weapon {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }
-                flag = mob._infos.genTags & 1 << 2 == 0;
+                flag = !mob._infos.genTags.has(Data.Mob_genTags.WorldBoss);
             } else {
                 flag = false;
             }

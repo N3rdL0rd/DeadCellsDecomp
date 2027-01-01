@@ -65,20 +65,20 @@ class Cdb {
     }
 
     public static function getGUIColor(k: String): Int {
-        var v: Null<Int> = (cast Data.gui.byId.get(k) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).color;
+        var v: Null<Int> = Data.gui.byId.get(k).color;
         if (v == null) {
             throw "Castle - GUI : there is no color value for " + k;
         }
         return cast(v, Int);
     }
 
-    public static function getWeapon(k: String): Rows.WeaponRow {
-        var varArr0_14 = (cast (cast (Data.weapon.all)) : Array<Rows.WeaponRow>);
+    public static function getWeapon(k: String): Data.Weapon {
+        var varArr0_14 = Data.weapon.all;
         var varI0_14: Int = 0;
         while (true) {
             if (varI0_14 >= varArr0_14.length) break;
             var e = varArr0_14[varI0_14++];
-            if (e.item == k) {
+            if (e.itemId.toString() == k) {
                 return e;
             }
         }
@@ -86,7 +86,7 @@ class Cdb {
     }
 
     public static function getBlueprintRarity(k: String): String {
-        var varArr1_23 = (cast Data.mob.all : Array<Rows.MobRow>);
+        var varArr1_23 = Data.mob.all;
         var varI1_23: Int = 0;
         while (true) {
             if (varI1_23 >= varArr1_23.length) break;
@@ -96,28 +96,28 @@ class Cdb {
             while (true) {
                 if (varI1b_23 >= varArr1b_23.length) break;
                 var b = varArr1b_23[varI1b_23++];
-                if (b.item == k) {
-                    return (b : Data.Mob_blueprints).rarity.id;
+                if (b.itemId.toString() == k) {
+                    return (b : Data.Mob_blueprints).rarity.id.toString();
                 }
             }
         }
         return null;
     }
 
-    public static function getSkinInfo(k: String): Rows.SkinRow {
-        var varArr2_34 = (cast (cast (Data.skin.all)) : Array<Rows.SkinRow>);
+    public static function getSkinInfo(k: String): Data.Skin {
+        var varArr2_34 = Data.skin.all;
         var varI2_34: Int = 0;
         while (true) {
             if (varI2_34 >= varArr2_34.length) break;
             var s = varArr2_34[varI2_34++];
-            if (s.item == k) {
+            if (s.itemId.toString() == k) {
                 return s;
             }
         }
         throw "there is no skin data for " + k;
     }
 
-    public static function itemHasTag(it: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Data.Affix_forbiddenTags>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: Rows.ItemRowIcon; var id: String; var legendAffixes: Array<Data.Affix_forbiddenTags>; var moneyCost: Int; var name: String; var props: Rows.ItemRowProps; var synergy: Array<DynElem>; var tags: Array<Data.Affix_forbiddenTags>; var tier1: String; var tier2: String; }, tag: String): Bool {
+    public static function itemHasTag(it: Data.Item, tag: String): Bool {
         if (it == null || it.tags.length == 0) {
             return false;
         }
@@ -129,7 +129,7 @@ class Cdb {
             if (t == null || t.tag == null) {
                 continue;
             }
-            if (t.tag.id == tag) {
+            if (t.tag.id.toString() == tag) {
                 return true;
             }
         }
@@ -143,13 +143,13 @@ class Cdb {
         if (tool.mod.script.ScriptManager.get_instance().doesOverrideStructure()) {
             return tool.mod.script.ScriptManager.get_instance().getMobTier(diff);
         }
-        var dinf: Module.DifficultyInfo = (cast Data.difficulty.all)[diff];
+        var dinf: Data.Difficulty = Data.difficulty.all[diff];
         var varArr4_64 = dinf.levelSettings;
         var varI4_64: Int = 0;
         while (true) {
             if (varI4_64 >= varArr4_64.length) break;
             var l = varArr4_64[varI4_64++];
-            if (l.level == lid) {
+            if (l.levelId.toString() == lid) {
                 if (useLifeTier && l.mobLifeTier != null) {
                     return cast(l.mobLifeTier, Int);
                 }
@@ -160,13 +160,13 @@ class Cdb {
     }
 
     public static function getExtraMobTierValue(lid: String, diff: Int, useLifeTier: Bool = false): Null<Int> {
-        var dinf: Module.DifficultyInfo = (cast Data.difficulty.all)[diff];
+        var dinf: Data.Difficulty = Data.difficulty.all[diff];
         var varArr5_79 = dinf.levelSettings;
         var varI5_79: Int = 0;
         while (true) {
             if (varI5_79 >= varArr5_79.length) break;
             var inf = varArr5_79[varI5_79++];
-            if (inf.level == lid) {
+            if (inf.levelId.toString() == lid) {
                 if (useLifeTier && inf.extraLifeTier != null) {
                     return inf.extraLifeTier;
                 }
@@ -180,34 +180,34 @@ class Cdb {
     }
 
     public static function getAllItemsInGame(needUnlock: Bool): Array<tool.InventItem> {
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
         var flag: Bool;
         var flag2: Bool;
         var out: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
-        var varArr6_115 = (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>);
+        var varArr6_115 = Data.item.all;
         var varI6_115: Int = 0;
         while (true) {
             if (varI6_115 >= varArr6_115.length) break;
             var i = varArr6_115[varI6_115++];
             var ii: tool.InventItem;
-            ii = tool.InventItem.fromItem(i.id, null);
-            itemData = (cast ii.getItemData());
-            if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
-                itemData2 = (cast ii.getItemData());
-                flag = itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3;
+            ii = tool.InventItem.fromItem(i.id.toString(), null);
+            itemData = (ii.getItemData());
+            if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
+                itemData2 = (ii.getItemData());
+                flag = itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power;
             } else {
                 flag = true;
             }
             if (!flag) {
-                flag2 = ii.getItemData().group == 12;
+                flag2 = ii.getItemData().group == Data.Item_group.Perk;
             } else {
                 flag2 = true;
             }
             if (flag2 && i.droppable && (!needUnlock || i.cellCost > 0)) {
                 out.push(ii);
             } else {
-                if (ii.getItemData().group == 9 && i.cellCost > 0) {
+                if (ii.getItemData().group == Data.Item_group.Meta && i.cellCost > 0) {
                     out.push(ii);
                 }
             }
@@ -215,16 +215,16 @@ class Cdb {
         return out;
     }
 
-    public static function getLoreRoomData(id: String): Rows.LoreRoomRow {
+    public static function getLoreRoomData(id: String): Data.LoreRoom {
         if (id == null) {
             return null;
         }
-        var varArr7_276 = (cast (cast (Data.loreRoom.all)) : Array<Rows.LoreRoomRow>);
+        var varArr7_276 = Data.loreRoom.all;
         var varI7_276: Int = 0;
         while (true) {
             if (varI7_276 >= varArr7_276.length) break;
             var data = varArr7_276[varI7_276++];
-            if (data.room == id) {
+            if (data.roomId.toString() == id) {
                 return data;
             }
         }

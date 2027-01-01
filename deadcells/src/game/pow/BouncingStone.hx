@@ -50,12 +50,12 @@ class BouncingStone extends Power {
     public function throwStone(): Void {
         var owner2: Entity = this.owner;
         var item3: tool.InventItem = this.item;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData = (cast item4.getItemData());
+            itemData = (item4.getItemData());
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner2, item3, itemData.props.power);
         atk.addTag(14);
@@ -64,12 +64,12 @@ class BouncingStone extends Power {
         var ang: Float = (this.owner.dir == 1 ? Math.PI * 1.8 : Math.PI * 1.2);
         var item5: tool.InventItem = this.item;
         var owner3: en.Hero = (cast this.owner : en.Hero);
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item6: tool.InventItem = this.item;
-            itemData2 = (cast item6.getItemData());
+            itemData2 = (item6.getItemData());
         }
         var b: en.bu.BouncingStoneBullet = new en.bu.BouncingStoneBullet(item5, owner3, atk, ang, cast(itemData2.props.speed, Float), this.owner.dir);
         b.init();
@@ -80,12 +80,12 @@ class BouncingStone extends Power {
         bCd.setF("preventCatch", 0.4 * b.cd.baseFps, false);
         var bCd2: tool.Cooldown = b.cd;
         var bCd3: tool.Cooldown = b.cd;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item7: tool.InventItem = this.item;
-            itemData3 = (cast item7.getItemData());
+            itemData3 = (item7.getItemData());
         }
         bCd2.setF("kill", super.getModifiedDuration(cast(itemData3.props.duration, Float)) * bCd3.baseFps, false);
     }

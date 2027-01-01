@@ -16,12 +16,12 @@ class TimeKeeperBot extends en.Mob {
 
     public var prevSprX: Float = 0.0;
     public var dash: OldSkill;
-    public var dashInf: Rows.MobSkillRow;
+    public var dashInf: Data.Mob_skill;
     public var isDashing: Bool;
     public var dashCount: Int = 0;
     public var dashArea: tool.Area;
     public var smokebomb: OldSkill;
-    public var smokebombInf: Rows.MobSkillRow;
+    public var smokebombInf: Data.Mob_skill;
     public var smokebombDest: tool.CPoint;
     public var wasStunned: Bool;
 

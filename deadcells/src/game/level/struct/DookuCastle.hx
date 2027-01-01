@@ -29,7 +29,7 @@ class DookuCastle extends level.LevelStruct {
     public var bigRoomCount: Int;
     public var crossGroup: Int;
 
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         this.bigRoomCount = 0;
         this.exitRoom = "DookuCastleExit";
         this.bcDoor4Type = "Treasure";
@@ -322,7 +322,7 @@ class DookuCastle extends level.LevelStruct {
                 case "Exit":
                     tp = super.createTeleportBefore(n, group);
             }
-            if (tp == null && n.forcedTemplate != null && n.forcedTemplate.id == "DookuCastleRandomLoot") {
+            if (tp == null && n.forcedTemplate != null && n.forcedTemplate.id == Data.RoomKind.DookuCastleRandomLoot) {
                 tp = super.createTeleportAfter(n, group);
             }
             if (tp != null && n.flags & 8 != 0) {
@@ -343,7 +343,7 @@ class DookuCastle extends level.LevelStruct {
         this.user.story.counters.set("unlockKeyDoors-petrifiedDoor", 1);
     }
 
-    public override function addLoreRoom(lore: Rows.LoreRoomRow, overrideStructMode: Null<Int>): Void {
+    public override function addLoreRoom(lore: Data.LoreRoom, overrideStructMode: Null<Int>): Void {
         var parents: Array<RoomNode> = ([] : Array<RoomNode>);
         for (r in this.all) {
             if (r.group == 128 && r.children.length == 0) {
@@ -355,6 +355,6 @@ class DookuCastle extends level.LevelStruct {
         }
         var shuffled: Array<RoomNode> = cast ArrayStd.shuffle(parents, null);
         var parent: RoomNode = parents.pop();
-        super.createNode(null, lore.room, null, null).addAfter(parent, null);
+        super.createNode(null, lore.roomId.toString(), null, null).addAfter(parent, null);
     }
 }

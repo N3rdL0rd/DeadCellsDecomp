@@ -33,7 +33,7 @@ class BarrelSpawner extends Entity {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(this._level.slib, "barrelPipe", 0.5, 0.5, Const.DP_FOREGROUND_BG, null, null, null);
-        var mobInfo: Rows.MobRow = Data.mob.byId.get("ExplosiveBarrel");
+        var mobInfo = Data.mob.byId.get("ExplosiveBarrel");
         super.setGlowColor(cast(mobInfo.glowInnerColor, Int), mobInfo.glowOuterColor, null, null);
         if (this.launchDir == 0) {
             var spr: HSprite = this.spr;

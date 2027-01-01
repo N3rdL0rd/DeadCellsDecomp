@@ -234,7 +234,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("scytheCombo");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("scytheCombo");
         this.scytheCombo = super.createOldMobSkill(inf);
         this.scytheCombo.setTimers(inf.charge, this.adaptCDDuration(inf.coolDown), null);
         this.scytheCombo.addFrontRect(inf.radius, 10.0, null, null, null);
@@ -317,7 +317,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
         var preshotFxOffsetX: Int = 80;
         var preshotFxOffsetY: Int = -100;
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("bigScytheAtkDown");
+        var inf1: Data.Mob_skill = super.getOldSkillInfos("bigScytheAtkDown");
         this.bigScytheAtkDown = super.createOldMobSkill(inf1);
         this.bigScytheAtkDown.setTimers(inf1.charge, this.adaptCDDuration(inf1.coolDown), null);
         this.bigScytheAtkDown.addFrontRect(inf1.radius, cast(inf1.props.height, Float), null, null, null);
@@ -416,7 +416,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lockAiAdaptedS(0.5 + Math.random() * 0.5);
             this.cd.setF("waitMove", 0.3 * this.cd.baseFps, false);
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("bigScytheAtkUp");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("bigScytheAtkUp");
         this.bigScytheAtkUp = super.createOldMobSkill(inf2);
         this.bigScytheAtkUp.setTimers(inf2.charge, this.adaptCDDuration(inf2.coolDown), null);
         this.bigScytheAtkUp.addFrontRect(inf2.radius, cast(inf2.props.height, Float), null, null, null);
@@ -474,7 +474,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lockAiAdaptedS(0.5 + Math.random() * 0.5);
             this.cd.setF("waitMove", 0.3 * this.cd.baseFps, false);
         };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("scytheThrow");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("scytheThrow");
         this.scytheThrow = super.createOldMobSkill(inf3);
         this.scytheThrow.setTimers(inf3.charge, this.adaptCDDuration(inf3.coolDown), null);
         this.scytheThrow.dynOnChargeStart = function(): Void {
@@ -550,7 +550,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lockAiAdaptedS(0.5);
             this.cd.setF("waitMove", 0.3 * this.cd.baseFps, false);
         };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("soulShot");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("soulShot");
         this.soulShot = super.createOldMobSkill(inf4);
         this.soulShot.setTimers(inf4.charge, this.adaptCDDuration(inf4.coolDown), null);
         this.soulShot.dynOnChargeStart = () -> {
@@ -588,7 +588,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.resetAffectResist();
             this.cd.setF("waitMove", 0.3 * this.cd.baseFps, false);
         };
-        var inf5: Rows.MobSkillRow = super.getOldSkillInfos("soulBlast");
+        var inf5: Data.Mob_skill = super.getOldSkillInfos("soulBlast");
         this.soulBlast = super.createOldMobSkill(inf5);
         this.soulBlast.setTimers(inf5.charge, this.adaptCDDuration(inf5.coolDown), null);
         this.soulBlast.addSurroundingCircle(inf5.radius);
@@ -638,12 +638,12 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var radiusPx: Float = inf5.radius * 24.0;
             if (this._infos == null) {
-                var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                var mobData = Data.mob.byId.get(this.type);
                 this._infos = mobData;
             }
             var glowInnerColor: Null<Int> = this._infos.glowInnerColor;
             if (this._infos == null) {
-                var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                var mobData = Data.mob.byId.get(this.type);
                 this._infos = mobData;
             }
             fx2.deflagration(xPx, centerY, radiusPx, cast(glowInnerColor, Int), cast(this._infos.glowOuterColor, Int));
@@ -667,12 +667,12 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.currentAction = en.mob.boss.death.DeathAction.None;
             this.cd.setF("waitMove", 0.3 * this.cd.baseFps, false);
         };
-        var inf6: Rows.MobSkillRow = super.getOldSkillInfos("soulUltimate");
+        var inf6: Data.Mob_skill = super.getOldSkillInfos("soulUltimate");
         this.soulUltimate = super.createOldMobSkill(inf6);
         this.soulUltimate.setTimers(inf6.charge, this.adaptCDDuration(inf6.coolDown), null);
         this.soulUltimate.ignoreInterrupt = true;
         this.soulUltimate.dynOnChargeStart = () -> {
-            var mobSkill: Rows.MobSkillRow;
+            var mobSkill: Data.Mob_skill;
             var fn: ((Float) -> Void);
             this.soulUltimate.playChargeSfx(null, null);
             var loop: AnimManager = this.spr.get_anim().play(inf6.chargeAnim, null, null).loop(null);
@@ -790,7 +790,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
     }
 
-    public function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
+    public function applyBossRushModifier(bossRushProps: Data.BossRush_bosses_props): Void {
         this.bossRushModifiers.enabled = true;
         super.setColorMap("Adele", "bossRushHard", null);
         this.multGlobalCD = 0.5;
@@ -858,7 +858,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
 		};
 	}
 
-    public function scythePreshotFx_exec(preshotFxOffsetX: Int, preshotFxOffsetY: Int, inf: Rows.MobSkillRow): Void {
+    public function scythePreshotFx_exec(preshotFxOffsetX: Int, preshotFxOffsetY: Int, inf: Data.Mob_skill): Void {
         var preshotFx0: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 0, 1.0, 1.0);
         preshotFx0.x = (this.cx + this.xr) * 24.0 + this.dir * preshotFxOffsetX;
         preshotFx0.onUpdate = function(p) { p.y = this.groundY + preshotFxOffsetY; };
@@ -1034,7 +1034,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.resetAffectResist();
                 return;
             }
-            var inf: Rows.MobSkillRow;
+            var inf: Data.Mob_skill;
             inf = this.scytheCombo.infos;
             if (!this.cd.hasSetF("scytheComboHit", cast(inf.props.tick, Float) / this.speedMul * this.cd.baseFps, false)) {
                 var e: tool.Team.TeamIterator;

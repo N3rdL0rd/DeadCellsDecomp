@@ -9,22 +9,22 @@ import libs.heaps.slib.AnimManager.AnimInstance;
 class Shockwave extends Power {
     public function new(owner: Entity, i: tool.InventItem) {
         super(owner, i);
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         if (cast(itemData.props.effectCharge, Float) > 0.0) {
             var play: AnimManager = owner.spr.get_anim().play("headPopStart", null, null);
-            var itemData2: Rows.ItemRow2;
+            var itemData2: Data.Item;
             if (this.item == null) {
                 itemData2 = null;
             } else {
                 var item4: tool.InventItem;
                 item4 = this.item;
-                itemData2 = (cast item4.getItemData());
+                itemData2 = (item4.getItemData());
             }
             if (!play.destroyed && play.stack.length > 0) {
                 var stack: AnimInstance;
@@ -35,21 +35,21 @@ class Shockwave extends Power {
             }
         }
         var owner2: en.Hero = (cast this.owner : en.Hero);
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData3 = (cast item5.getItemData());
+            itemData3 = (item5.getItemData());
         }
         owner2.lockControlsS(cast(itemData3.props.lock, Float));
         (cast this.owner : en.Hero).airControl();
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         if (this.item == null) {
             itemData4 = null;
         } else {
             var item6: tool.InventItem = this.item;
-            itemData4 = (cast item6.getItemData());
+            itemData4 = (item6.getItemData());
         }
         super.setDurationS(cast(itemData4.props.effectCharge, Float));
     }
@@ -63,12 +63,12 @@ class Shockwave extends Power {
         var ownerX: Float = (owner7.cx + owner7.xr) * 24.0;
         var owner2: Entity = this.owner;
         var ownerCenterY: Float = (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         fx3.dispShockWave(ownerX, ownerCenterY, cast(itemData.props.distance, Float) * 24.0, null, null);
         var fx2: Fx = this.owner._level.fx;
@@ -76,22 +76,22 @@ class Shockwave extends Power {
         var ownerX2: Float = (owner8.cx + owner8.xr) * 24.0;
         var owner3: Entity = this.owner;
         var ownerCenterY2: Float = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         fx2.shockwave(ownerX2, ownerCenterY2, cast(itemData2.props.distance, Float) * 24.0);
         var ownerCx: Int = this.owner.cx;
         var ownerCy: Int = this.owner.cy;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData3 = (cast item5.getItemData());
+            itemData3 = (item5.getItemData());
         }
         Bresenham.iterateDisc(ownerCx, ownerCy, Std.int(cast(itemData3.props.distance, Float)), function(x: Int, y: Int) {
             var levelMap: LevelMap = this.owner._level.map;
@@ -136,12 +136,12 @@ class Shockwave extends Power {
                     }
                     dist = Math.sqrt(distSq);
                 }
-                var itemData4: Rows.ItemRow2;
+                var itemData4: Data.Item;
                 if (this.item == null) {
                     itemData4 = null;
                 } else {
                     var item6: tool.InventItem = this.item;
-                    itemData4 = (cast item6.getItemData());
+                    itemData4 = (item6.getItemData());
                 }
                 isSuccess = dist <= cast(itemData4.props.distance, Float);
             } else {
@@ -553,12 +553,12 @@ class Shockwave extends Power {
             if (tr0_var361_2) {
                 var owner12: Entity = this.owner;
                 var item7: tool.InventItem = this.item;
-                var itemData5: Rows.ItemRow2;
+                var itemData5: Data.Item;
                 if (this.item == null) {
                     itemData5 = null;
                 } else {
                     var item8: tool.InventItem = this.item;
-                    itemData5 = (cast item8.getItemData());
+                    itemData5 = (item8.getItemData());
                 }
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner12, item7, itemData5.props.power);
                 a.addTag(14);
@@ -566,20 +566,20 @@ class Shockwave extends Power {
                 isSuccess = a.isSuccess();
                 if (isSuccess) {
                     e.setAffectS(17, 5.0);
-                    var itemData6: Rows.ItemRow2;
+                    var itemData6: Data.Item;
                     if (this.item == null) {
                         itemData6 = null;
                     } else {
                         var item9: tool.InventItem = this.item;
-                        itemData6 = (cast item9.getItemData());
+                        itemData6 = (item9.getItemData());
                     }
                     e.setAffectS(8, cast(itemData6.props.duration, Float) * e.getDiminishingFactor(22, 3, 10, null));
-                    var itemData7: Rows.ItemRow2;
+                    var itemData7: Data.Item;
                     if (this.item == null) {
                         itemData7 = null;
                     } else {
                         var item10: tool.InventItem = this.item;
-                        itemData7 = (cast item10.getItemData());
+                        itemData7 = (item10.getItemData());
                     }
                     var propsPower2: Dynamic = itemData7.props.power2;
                     var trR0_var2: libs.Rand = null;
@@ -638,34 +638,34 @@ class Shockwave extends Power {
                     if (a.hasAffix("SuperBump")) {
                         var owner13: Entity = this.owner;
                         var dir = e == null ? owner13.dir : ((owner13.cx + owner13.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
-                        var itemData8: Rows.ItemRow2;
+                        var itemData8: Data.Item;
                         if (this.item == null) {
                             itemData8 = null;
                         } else {
                             var item12: tool.InventItem = this.item;
-                            itemData8 = (cast item12.getItemData());
+                            itemData8 = (item12.getItemData());
                         }
                         var value7: Float = dir * cast(itemData8.props.bump, Float);
                         var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic> = Data.affix;
                         var get2: Dynamic = dataAffix.byId.get("SuperBump");
-                        var affix: Rows.AffixRow;
+                        var affix: Data.Affix;
                         affix = get2;
                         var value8: Float = value7 * cast(affix.props.multiplier, Float) * 1.3;
                         var negRand: Float = -(0.2 + Math.random() * 0.2);
                         var dataAffix2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.affix;
                         var get3: Dynamic = dataAffix2.byId.get("SuperBump");
-                        var affix2: Rows.AffixRow;
+                        var affix2: Data.Affix;
                         affix2 = get3;
                         e.bump(value8, negRand * cast(affix2.props.radius, Float) * 1.1, null);
                     } else {
                         var owner14: Entity = this.owner;
                         var dir2 = e == null ? owner14.dir : ((owner14.cx + owner14.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
-                        var itemData9: Rows.ItemRow2;
+                        var itemData9: Data.Item;
                         if (this.item == null) {
                             itemData9 = null;
                         } else {
                             var item13: tool.InventItem = this.item;
-                            itemData9 = (cast item13.getItemData());
+                            itemData9 = (item13.getItemData());
                         }
                         e.bump(dir2 * cast(itemData9.props.bump, Float), -(0.2 + Math.random() * 0.2), null);
                     }
@@ -682,21 +682,21 @@ class Shockwave extends Power {
             var n: Null<Int> = 5;
             var meta: Null<Int> = null;
             var visual: Null<Int> = null;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
+            var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
             if (gen != null) {
-                isSuccess = infosFlagsProps.genFlags & 1 << cast(gen, Int) != 0;
+                isSuccess = infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0;
             } else {
                 if (loot != null) {
-                    isSuccess = infosFlagsProps.lootFlags & 1 << cast(loot, Int) != 0;
+                    isSuccess = infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0;
                 } else {
                     if (n != null) {
-                        isSuccess = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                        isSuccess = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                     } else {
                         if (meta != null) {
-                            isSuccess = infosFlagsProps.metaFlags & 1 << cast(meta, Int) != 0;
+                            isSuccess = infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0;
                         } else {
                             if (visual != null) {
-                                isSuccess = infosFlagsProps.visualFlags & 1 << cast(visual, Int) != 0;
+                                isSuccess = infosFlagsProps.visualFlags.toInt() & 1 << cast(visual, Int) != 0;
                             } else {
                                 isSuccess = true;
                             }
@@ -725,21 +725,21 @@ class Shockwave extends Power {
                     }
                     dist = Math.sqrt(distSq);
                 }
-                var itemData10: Rows.ItemRow2;
+                var itemData10: Data.Item;
                 if (this.item == null) {
                     itemData10 = null;
                 } else {
                     var item14: tool.InventItem = this.item;
-                    itemData10 = (cast item14.getItemData());
+                    itemData10 = (item14.getItemData());
                 }
                 if (cast(itemData10.props.distance, Float) >= dist) {
                     var owner6: en.Hero = (cast this.owner : en.Hero);
-                    var itemData11: Rows.ItemRow2;
+                    var itemData11: Data.Item;
                     if (this.item == null) {
                         itemData11 = null;
                     } else {
                         var item15: tool.InventItem = this.item;
-                        itemData11 = (cast item15.getItemData());
+                        itemData11 = (item15.getItemData());
                     }
                     tool.atk.AttackUtils.createFromHeroAndHit(owner6, itemData11.props.power, null, entity);
                 }
@@ -772,12 +772,12 @@ class Shockwave extends Power {
                     }
                     dist = Math.sqrt(distSq);
                 }
-                var itemData12: Rows.ItemRow2;
+                var itemData12: Data.Item;
                 if (this.item == null) {
                     itemData12 = null;
                 } else {
                     var item17: tool.InventItem = this.item;
-                    itemData12 = (cast item17.getItemData());
+                    itemData12 = (item17.getItemData());
                 }
                 flag2 = dist <= cast(itemData12.props.distance, Float) * 1.5;
             } else {
@@ -791,12 +791,12 @@ class Shockwave extends Power {
                     ang = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner19.cy + owner19.yr) * 24.0 - owner19.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner19.cx + owner19.xr) * 24.0);
                 }
                 var owner20: Entity = this.owner;
-                var itemData13: Rows.ItemRow2;
+                var itemData13: Data.Item;
                 if (this.item == null) {
                     itemData13 = null;
                 } else {
                     var item18: tool.InventItem = this.item;
-                    itemData13 = (cast item18.getItemData());
+                    itemData13 = (item18.getItemData());
                 }
                 var propsPower3: Dynamic = itemData13.props.power3;
                 atk = tool.atk.AttackUtils.createFromHero(owner20, propsPower3, this.tier);

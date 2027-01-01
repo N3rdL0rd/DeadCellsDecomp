@@ -51,7 +51,7 @@ class S_Worm extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = function(): Bool {
         var levelMap: LevelMap;
@@ -131,7 +131,7 @@ class S_Worm extends en.Mob {
         atk.dynOnTouchEntity = function(this_): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("jump");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("jump");
         var jump: OldSkill = super.createOldSkill(inf4.id, null);
         jump.dynOnExecute = (this_) -> {
         this.spr.get_anim().play(this.atkLoadAnim, null, null);
@@ -146,7 +146,7 @@ class S_Worm extends en.Mob {
         jump.dynOnChargeComplete = function(): Void { this.spr.get_anim().stopWithStateAnims(); };
         jump.dynOnInterrupt = function(_arg): Void { this.spr.get_anim().stopWithStateAnims(); };
         jump.setTimers(inf4.charge, inf4.coolDown, null);
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("jumpAbove");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("jumpAbove");
         var s: OldSkill = super.createOldSkill(inf2.id, null);
         s.dynOnExecute = (this_) -> {
         this.get_mvWalk().hJump(this.dir * (cast(inf2.props.distance, Float) + 1.0), 2.0, 0.4, false);
@@ -161,7 +161,7 @@ class S_Worm extends en.Mob {
         s.dynOnChargeComplete = function(): Void { this.spr.get_anim().stopWithStateAnims(); };
         s.dynOnInterrupt = function(_arg): Void { this.spr.get_anim().stopWithStateAnims(); };
         s.setTimers(inf2.charge, inf2.coolDown, null);
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("teleport");
         var s2: OldSkill = super.createOldSkill(inf3.id, function(_arg: Float) {
         var dir: Int;
         this._level.fx.dirtTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 5222535);

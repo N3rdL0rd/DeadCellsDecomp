@@ -11,13 +11,13 @@ class CellBonus extends Power {
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
         var h: en.Hero = (cast this.owner : en.Hero);
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         h.setAffectS(39, cast(itemData.props.duration, Float));
         this.owner._level.fx.pickUpUpgrade(h, this.col, null);
@@ -36,7 +36,7 @@ class CellBonus extends Power {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         super.setDurationS(cast(itemData2.props.duration, Float));
     }

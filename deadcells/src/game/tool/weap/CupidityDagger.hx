@@ -78,7 +78,7 @@ class CupidityDagger extends tool.Weapon {
         if (m.cd.has("suicided") || m.isTrashMob()) {
             return;
         }
-        var inf: Rows.AffixRow = Data.affix.byId.get("GoldRain");
+        var inf = Data.affix.byId.get("GoldRain");
         var doDrop: ((Int, Float) -> Void) = (amount2, speed) -> {
         var droppedGold: en.Loot = en.Loot.create(LootType.MoneyGoldCombo(amount2), this.owner._level, m.cx, m.cy);
         droppedGold.dy = Math.random() * speed * (Std.random(2) * 2 - 1);

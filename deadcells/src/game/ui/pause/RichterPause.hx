@@ -450,7 +450,7 @@ class RichterPause extends Pause {
         var title4: Text = this.title;
         var bg5: BG = this.bg;
         var str: String = (bg5.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-        var v02: Null<Float> = (cast Data.gui.byId.get(str) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(str).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + str;
         }
@@ -462,7 +462,7 @@ class RichterPause extends Pause {
         title4.y = y;
         }
         var rpGuiKey = "pa_paddingLeftRight";
-        var v07: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v07: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
         if (v07 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
@@ -472,7 +472,7 @@ class RichterPause extends Pause {
         var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg6: BG = this.bg;
         var str2: String = (bg6.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-        var v03: Null<Float> = (cast Data.gui.byId.get(str2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v03: Null<Float> = Data.gui.byId.get(str2).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + str2;
         }
@@ -480,7 +480,7 @@ class RichterPause extends Pause {
         var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg2: BG = this.bg;
         var str3: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
-        var v04: Null<Float> = (cast Data.gui.byId.get(str3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v04: Null<Float> = Data.gui.byId.get(str3).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + str3;
         }
@@ -537,7 +537,7 @@ class RichterPause extends Pause {
         var botMenu3: h2d.Flow = this.botMenu;
         var bg3: BG = this.bg;
         var str4: String = (bg3.topBotSame ? "op_paddingTop" : "op_paddingBot");
-        var v05: Null<Float> = (cast Data.gui.byId.get(str4) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v05: Null<Float> = Data.gui.byId.get(str4).v0;
         if (v05 == null) {
             throw "Castle - GUI : there is no float value for " + str4;
         }
@@ -551,7 +551,7 @@ class RichterPause extends Pause {
         var customStageHeight6: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg4: BG = this.bg;
         var str5: String = (bg4.topBotSame ? "op_paddingTop" : "op_paddingBot");
-        var v06: Null<Float> = (cast Data.gui.byId.get(str5) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v06: Null<Float> = Data.gui.byId.get(str5).v0;
         if (v06 == null) {
             throw "Castle - GUI : there is no float value for " + str5;
         }
@@ -860,7 +860,7 @@ class RichterPause extends Pause {
 
     public override function postUpdate(): Void {
         var value: Float = this.ftime * 0.1;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("co_blinkCursorSpeed").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
         }

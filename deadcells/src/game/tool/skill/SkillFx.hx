@@ -5,7 +5,7 @@ import libs.heaps.HParticle;
 
 class SkillFx extends tool.skill.SkillEvent {
     public var id: String;
-    public var allocMode: { var icon: Rows.ItemRowIcon; var id: String; };
+    public var allocMode: Data.FxAllocMode;
     public var innerColor: Null<Int>;
     public var outerColor: Null<Int>;
     public var offsetX: Float;
@@ -20,7 +20,7 @@ class SkillFx extends tool.skill.SkillEvent {
     public var particle: HParticle;
     public var dir: Int;
 
-    public function new(id: String, skill: tool.skill.Skill, startFrame: Int, customId: String, trigger: { var desc: String; var icon: Rows.ItemRowIcon; var id: String; }, minMaxRatio: { var x: Float; var y: Float; }) {
+    public function new(id: String, skill: tool.skill.Skill, startFrame: Int, customId: String, trigger: Data.SkillTrigger, minMaxRatio: { var x: Float; var y: Float; }) {
         this.alpha = 1.0;
         this.speed = 1.0;
         this.scaleY = 1.0;
@@ -41,7 +41,7 @@ class SkillFx extends tool.skill.SkillEvent {
         return (skillOwner.cy + skillOwner.yr) * 24.0 + this.offsetY;
     }
 
-    public function setVisual(allocMode: { var icon: Rows.ItemRowIcon; var id: String; }, innerColor: Null<Int>, outerColor: Null<Int>, alpha: Float = 1.0): Void {
+    public function setVisual(allocMode: Data.FxAllocMode, innerColor: Null<Int>, outerColor: Null<Int>, alpha: Float = 1.0): Void {
         if (allocMode == null) {
             allocMode = Data.fxAllocMode.byId.get("Add");
         }

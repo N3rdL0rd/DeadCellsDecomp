@@ -188,7 +188,7 @@ class Tombstone extends tool.Weapon {
         }
     }
 
-    public override function initSkill(idx: Int, chainInf: Rows.StrikeRow, skill: tool.Weapon.WeaponSkill): Void {
+    public override function initSkill(idx: Int, chainInf: Data.Weapon_strikeChain, skill: tool.Weapon.WeaponSkill): Void {
         super.initSkill(idx, chainInf, skill);
         if (idx >= this.wInfos.strikeChain.length - 1) {
             var bumped = false;
@@ -233,7 +233,7 @@ class Tombstone extends tool.Weapon {
                 if (mob2._infos == null) {
                     mob2._infos = Data.mob.byId.get(mob2.type);
                 }
-                flag = mob2._infos.genTags & 1 << 2 != 0;
+                flag = mob2._infos.genTags.has(Data.Mob_genTags.WorldBoss);
             } else {
                 flag = true;
             }
@@ -297,7 +297,7 @@ class Tombstone extends tool.Weapon {
         }
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.animId != null) {
             var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId + this.modelNum, null, null).stopOnLastFrame();
             var cinfAnimSpd2: Float;

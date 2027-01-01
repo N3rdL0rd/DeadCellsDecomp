@@ -71,7 +71,7 @@ class GodAxeWeapon extends tool.Weapon {
         super.consumeAmmo();
         var range: Float = (cast Const.value0("ShootRange")) * 0.66;
         var item: tool.InventItem = this.item;
-        var inf: Rows.ItemRow2 = item.getItemData();
+        var inf: Data.Item = item.getItemData();
         var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
         var c: Null<Int> = super.get_curSkillInf().glowColor;
         var b: en.Bullet = new en.bu.GodAxeBullet(this.owner, tool.atk.AttackUtils.createFromHeroWeapon(this, null), this, ang, cast(inf.props.speed, Float), cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));

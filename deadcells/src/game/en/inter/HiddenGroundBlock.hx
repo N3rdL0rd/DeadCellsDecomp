@@ -107,7 +107,7 @@ class HiddenGroundBlock extends en.Interactive {
         var flag2: Bool;
         if (this._level.game.hero.inventory.hasEquipedAffix("BetterSecrets")) {
             var item: tool.InventItem = this.item;
-            flag = item.getItemData().group == 11 || this.item.isHealing();
+            flag = item.getItemData().group == Data.Item_group.PreciousLoot || this.item.isHealing();
         } else {
             flag = false;
         }

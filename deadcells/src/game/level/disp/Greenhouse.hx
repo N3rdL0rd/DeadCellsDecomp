@@ -40,7 +40,7 @@ class Greenhouse extends DynamicBiomeDisp {
 
     public function new(p: pr.Level, m: LevelMap, biome1: String, biome2: String) {
         var blendConf: { var blendAmbient: Bool; var blendAmbientFog: Bool; var blendCamDust: Bool; var blendCamFog: Bool; var blendGroundSmoke: Bool; var blendLights: Bool; var blendShadows: Bool; } = { blendLights: true, blendCamDust: true, blendCamFog: true, blendAmbientFog: false, blendAmbient: false, blendGroundSmoke: true, blendShadows: false };
-        super(p, m, biome1, biome2, blendConf, (cast Data.level.byId.get("Greenhouse") : Rows.LevelRow2).parallax);
+        super(p, m, biome1, biome2, blendConf, Data.level.byId.get("Greenhouse").parallax);
         this.groupAlpha = new StaticGeometryGroup([this.level.slib], null);
         this.groupAlpha.setBlendMode(h2d.BlendMode.Alpha);
         super.addGroupToScroller(this.groupAlpha, Const.DP_ROOM_BACK);
@@ -801,7 +801,7 @@ class Greenhouse extends DynamicBiomeDisp {
         super.addDecoLight((cx + wid / 1.5) * 24.0, (cy - topHei / 2.0) * 24.0, "GreenhouseOutsideWindow");
     }
 
-    public override function generateParallax(inf: Rows.LevelParallaxRow): Parallax {
+    public override function generateParallax(inf: Data.Level_parallax): Parallax {
         var none: h2d.BlendMode;
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         var limitBounds: h2d.col.Bounds = new h2d.col.Bounds();
@@ -826,13 +826,13 @@ class Greenhouse extends DynamicBiomeDisp {
             var scatterer: Scatterer = new Scatterer(p);
             bitmap2 = new h2d.Bitmap(tile, scatterer);
             bitmap = bitmap2;
-            super.applyScatterConf(scatterer, this.lmap.biome.scatterConf);
+            super.applyScatterConf(scatterer, this.lmap.biome.scatterConfId.toString());
         } else {
             bitmap2 = new h2d.Bitmap(tile, p);
             bitmap = bitmap2;
         }
-        if (inf.scaling.type != 0) {
-            if (inf.scaling.type == 1) {
+        if (inf.scaling.type != Data.Level_parallax_scaling_type.None) {
+            if (inf.scaling.type == Data.Level_parallax_scaling_type.ToBounds) {
                 var pVwid: Float;
                 pVwid = p.vwid;
                 bitmap2.scaleX = ((limitBounds.xMax - limitBounds.xMin - pVwid) * p.scrollX + pVwid) / tile.width;
@@ -849,7 +849,7 @@ class Greenhouse extends DynamicBiomeDisp {
         if (inf.props.flipX == true) {
             tile.flipX();
         }
-        var infBlendMode: Int = inf.blendMode;
+        var infBlendMode: Int = inf.blendMode.toInt();
         switch ((infBlendMode : SwitchCases.BlendModeCase)) {
             case 0:
                 none = h2d.BlendMode.None;
@@ -919,13 +919,13 @@ class Greenhouse extends DynamicBiomeDisp {
             }
             (cast bitmap.addShader(glowShader) : GlowKey);
         }
-        if ((inf : Data.Level_parallax).layer != null) {
-            super.applyLayerConf(bitmap, (inf : Data.Level_parallax).layer.id);
+        if (inf.layer != null) {
+            super.applyLayerConf(bitmap, inf.layer.id.toString());
         }
         return p;
     }
 
-    public override function generateParallaxGroup(inf: Rows.LevelParallaxRow): ParallaxGroup {
+    public override function generateParallaxGroup(inf: Data.Level_parallax): ParallaxGroup {
         var self = this;
         var none: h2d.BlendMode;
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
@@ -948,7 +948,7 @@ class Greenhouse extends DynamicBiomeDisp {
         var p: ParallaxGroup = super.createBoundedParallaxGroup(levelSlib.pages[0], super.getDepthFromInfos(inf), limitBounds, null, inf.scrollX, inf.scrollY, null, null);
         p.x = (limitBounds.xMax - limitBounds.xMin) * inf.position.levelX + cast(inf.position.offsetX, Int);
         p.y = (limitBounds.yMax - limitBounds.yMin) * inf.position.levelY + cast(inf.position.offsetY, Int) + limitBounds.yMin;
-        var infBlendMode: Int = inf.blendMode;
+        var infBlendMode: Int = inf.blendMode.toInt();
         switch ((infBlendMode : SwitchCases.BlendModeCase)) {
             case 0:
                 none = h2d.BlendMode.None;
@@ -998,8 +998,8 @@ class Greenhouse extends DynamicBiomeDisp {
             pColor2.w = cloudColor.w;
             (cast p.addShader(this.cloudShader) : Foggy);
         }
-        if ((inf : Data.Level_parallax).layer != null) {
-            super.applyLayerConf(p, (inf : Data.Level_parallax).layer.id);
+        if (inf.layer != null) {
+            super.applyLayerConf(p, inf.layer.id.toString());
         }
         var levelSlib2: SpriteLib = this.level.slib;
         var infTileName: String = inf.tileName;
@@ -1014,30 +1014,30 @@ class Greenhouse extends DynamicBiomeDisp {
             }
             tiles.push(tile);
         }
-        if (inf.fill.hfill != 0) {
+        if (inf.fill.hfill != Data.Level_parallax_fill_hfill.None) {
             var onAdd: ((Float, Float, Int) -> Void) = null;
-            if (inf.fill.vfill != 0) {
+            if (inf.fill.vfill != Data.Level_parallax_fill_vfill.None) {
                 var parallaxOnAddCallback: ((Float, Null<Float>, Int) -> Void) = super.getParallaxOnAddCallback(p, tiles, inf);
                 var parallaxOnAddCallback2: ((Float, Float, Int) -> Void) = parallaxOnAddCallback;
                 onAdd = parallaxOnAddCallback2;
             }
-            if (inf.fill.hfill == 1) {
+            if (inf.fill.hfill == Data.Level_parallax_fill_hfill.Regular) {
                 var density: Null<Float> = (cast(inf.fill.densityX, Float) > 0.0 ? inf.fill.densityX : 1.0);
                 p.hfill(tiles, cast(inf.fill.offsetY, Float), null, null, density, this.rng.random, onAdd);
             } else {
-                if (inf.fill.hfill == 2) {
+                if (inf.fill.hfill == Data.Level_parallax_fill_hfill.Randomized) {
                     p.hfillRand(tiles, cast(inf.fill.offsetY, Float), null, null, cast(inf.fill.minSpaceX, Int), cast(inf.fill.maxSpaceX, Int), this.rng.random, onAdd, (null : h2d.Tile));
                 }
             }
         } else {
-            if (inf.fill.vfill != 0) {
+            if (inf.fill.vfill != Data.Level_parallax_fill_vfill.None) {
                 super.parallaxVFill(p, tiles, inf, this.rng.random, null);
             }
         }
         return p;
     }
 
-    public override function renderParallax(infos: Rows.LevelParallaxRow, parallaxName: String): Void {
+    public override function renderParallax(infos: Data.Level_parallax, parallaxName: String): Void {
         var self = this;
         var atlas: SpriteLib = this.level.slib;
         if (atlas.pages.length > 1) {
@@ -1045,7 +1045,7 @@ class Greenhouse extends DynamicBiomeDisp {
         }
         var t: h2d.Tile = atlas.pages[0];
         this.fogs = ([] : Array<h2d.Bitmap>);
-        if (infos.name == "clouds" || parallaxName == "clouds") {
+        if (infos.name == Data.Level_parallaxKind.clouds || parallaxName == "clouds") {
             var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
             var limitBounds: h2d.col.Bounds = new h2d.col.Bounds();
             limitBounds.xMin = lmapBounds.xMin;
@@ -1107,7 +1107,7 @@ class Greenhouse extends DynamicBiomeDisp {
                 e.setPosition(p.x, p.y);
             }
         } else {
-            if (infos.name == "bulbi" || parallaxName == "bulbi") {
+            if (infos.name == Data.Level_parallaxKind.bulbi || parallaxName == "bulbi") {
                 super.renderParallax(infos, parallaxName);
             } else {
                 if (this.lmap == null || this.lmap.rooms[0] == null || !this.lmap.rooms[0].isInZBranch() || !cast(infos.props.disableInZDoor, Bool)) {

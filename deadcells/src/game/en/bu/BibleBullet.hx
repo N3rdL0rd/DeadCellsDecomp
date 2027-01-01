@@ -11,7 +11,7 @@ import libs.heaps.slib.HSpriteBatch;
 class BibleBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [14259, 1428, 38538];
 
-    public var itemInf: Rows.ItemRow2;
+    public var itemInf: Data.Item;
     public var rotSpeed: Float;
     public var distance: Float;
     @:s public var hitCount: Int;

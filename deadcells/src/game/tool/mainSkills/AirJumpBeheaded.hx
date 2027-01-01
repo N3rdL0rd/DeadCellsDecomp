@@ -6,7 +6,7 @@ import libs.data.GetText;
 import libs.heaps.HParticle;
 
 class AirJumpBeheaded extends tool.mainSkills.AirJump {
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Data.Hero_skills) {
         super(hero, game, skillInfos);
     }
 
@@ -24,11 +24,11 @@ class AirJumpBeheaded extends tool.mainSkills.AirJump {
         }
         this.hero.dy = -cast(this.skillInfos.props.power, Float) * pow;
         if (this.hero.affects[61].length > 0) {
-            var newDy: Float = self.hero.dy - cast((cast Data.item.byId.get("Wings") : Rows.ItemRow2).props.bonus, Float);
+            var newDy: Float = self.hero.dy - cast(Data.item.byId.get("Wings").props.bonus, Float);
             self.hero.dy = newDy;
         }
         if (this.hero.affects[62].length > 0) {
-            var newDy: Float = self.hero.dy - cast((cast Data.item.byId.get("CollectorSpin") : Rows.ItemRow2).props.speed2, Float);
+            var newDy: Float = self.hero.dy - cast(Data.item.byId.get("CollectorSpin").props.speed2, Float);
             self.hero.dy = newDy;
         }
         if (this.hero.affects[4].length > 0) {

@@ -179,7 +179,7 @@ class ShopMimicManager extends Entity {
             case BossRushStatueUnlock(id):
                 kindId = id;
         }
-        var category: Int = (cast dataItem.byId.get(kindId) : Rows.ItemRow2).group;
+        var category: Int = (cast dataItem.byId.get(kindId) : Data.Item).group.toInt();
         switch (category) {
             case 0, 1, 3:
             case 4:

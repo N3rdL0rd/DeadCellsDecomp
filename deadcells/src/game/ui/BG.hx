@@ -23,7 +23,7 @@ class BG extends h2d.Layers {
         super(null);
         this.process = process;
         this.exceptionDeMerde = false;
-        var biome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<DynElem>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; } = (pr.Game.ME != null && pr.Game.ME.curLevel != null ? (cast pr.Game.ME.curLevel.map.biome) : null);
+        var biome: Data.Biome = (pr.Game.ME != null && pr.Game.ME.curLevel != null ? (pr.Game.ME.curLevel.map.biome) : null);
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         var zzParent0: h2d.Object = null;
         if (zzParent0 != null) {
@@ -54,7 +54,7 @@ class BG extends h2d.Layers {
             alphaBlack2 = biome.uiProps.alphaBlack;
         } else {
             layoutKey = "co_defaultOpacityBlack";
-            var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
@@ -68,7 +68,7 @@ class BG extends h2d.Layers {
             alphaBlue2 = biome.uiProps.alphaBlue;
         } else {
             layoutKey = "co_defaultOpacityBlue";
-            var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v03: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
@@ -243,7 +243,7 @@ class BG extends h2d.Layers {
         var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         {
             var str: String = (this.topBotSame ? "op_paddingTop" : "op_paddingBot");
-            var v02: Null<Float> = (cast Data.gui.byId.get(str) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(str).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + str;
             }
@@ -304,7 +304,7 @@ class BG extends h2d.Layers {
             topLine2.x = x;
             var topLine3: HSprite = this.topLine;
             var str2: String = (this.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-            var v03: Null<Float> = (cast Data.gui.byId.get(str2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v03: Null<Float> = Data.gui.byId.get(str2).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + str2;
             }

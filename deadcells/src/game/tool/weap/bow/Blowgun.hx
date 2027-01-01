@@ -48,7 +48,7 @@ class Blowgun extends tool.Weapon {
         return (ang > 0.0 ? 1 : -1) * dist / Math.PI + 0.5;
     }
 
-    public override function dynOnAttackAnim(cinf2: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(cinf2: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.animId != null) {
             var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId + (this.owner.affects[0].length > 0 ? "Crouch" : ""), null, null);
             var cinfAnimSpd2: Float;

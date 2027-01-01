@@ -15,26 +15,26 @@ class KnivesCircle extends Power {
             (cast this.owner : en.Hero).airControl();
         }
         var hitLimit: haxe.ds.IntMap<Int> = new haxe.ds.IntMap<Int>();
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var enumParam: String;
             var item6: tool.InventItem = this.item;
-            itemData = (cast item6.getItemData());
+            itemData = (item6.getItemData());
         }
         var n: Null<Int> = itemData.props.count;
         for (i in 0...n) {
             var ang: Float;
             ang = 6.28 * i / cast(n, Int);
-            var itemData2: Rows.ItemRow2;
+            var itemData2: Data.Item;
             if (this.item == null) {
                 itemData2 = null;
             } else {
                 var enumParam: String;
                 var item7: tool.InventItem;
                 item7 = this.item;
-                itemData2 = (cast item7.getItemData());
+                itemData2 = (item7.getItemData());
             }
             var a: tool.atk.AttackData;
             a = tool.atk.AttackUtils.createFromHero(owner, itemData2.props.power, owner.getRelevantTierFor(this.item));
@@ -60,7 +60,7 @@ class KnivesCircle extends Power {
             b.createLight(16719904, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
             b.canHit = (e) -> !hitLimit.exists(e.__uid) || cast(hitLimit.get(e.__uid), Int) < 3;
             b.onBulletHit = (e2, e) -> {
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (e.isSuccess()) {
             if (hitLimit.exists(e2.__uid)) {
                 hitLimit.set(e2.__uid, cast(hitLimit.get(e2.__uid), Int) + 1);
@@ -69,19 +69,19 @@ class KnivesCircle extends Power {
             }
             var owner2: en.Hero = (cast this.owner : en.Hero);
             var item3: tool.InventItem = this.item;
-            var itemData4: Rows.ItemRow2;
+            var itemData4: Data.Item;
             if (this.item == null) {
                 itemData3 = null;
             } else {
                 var item4: tool.InventItem = this.item;
-                itemData3 = (cast item4.getItemData());
+                itemData3 = (item4.getItemData());
             }
             var dotDmg: Float = owner2.getDoTValue(item3, itemData3.props.dps, e2, null);
             if (this.item == null) {
                 itemData4 = null;
             } else {
                 var item5: tool.InventItem = this.item;
-                itemData4 = (cast item5.getItemData());
+                itemData4 = (item5.getItemData());
             }
             e2.setAffectS(89, cast(itemData4.props.duration, Float), dotDmg, null);
         }

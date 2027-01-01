@@ -19,12 +19,12 @@ class BatVolley extends Power {
         }
         play.stopOnLastFrame();
         var d: Float = this.owner.spr.get_anim().getDurationS(30.0) / spd / 2.0 - 0.05;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         super.setDurationS(d + cast(itemData.props.duration, Float));
         (cast this.owner : en.Hero).lockControlsS(d + 0.05);
@@ -47,36 +47,36 @@ class BatVolley extends Power {
 
     public function initThrowBat(): Void {
         var owner: en.Hero = (cast this.owner : en.Hero);
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         var propsCount: Null<Int> = itemData.props.count;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         owner.lockControlsS(cast(propsCount, Int) * cast(itemData2.props.castTime, Float));
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData3 = (cast item5.getItemData());
+            itemData3 = (item5.getItemData());
         }
         this.leftToThrow = cast(itemData3.props.count, Int);
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         if (this.item == null) {
             itemData4 = null;
         } else {
             var item6: tool.InventItem = this.item;
-            itemData4 = (cast item6.getItemData());
+            itemData4 = (item6.getItemData());
         }
         var propsCount2: Int = cast(itemData4.props.count, Int);
         var spawnOrder: Array<Int> = ([] : Array<Int>);
@@ -84,12 +84,12 @@ class BatVolley extends Power {
             spawnOrder[propsCount2 - 1] = cast(null, Int);
         }
         this.spawnOrder = spawnOrder;
-        var itemData5: Rows.ItemRow2;
+        var itemData5: Data.Item;
         if (this.item == null) {
             itemData5 = null;
         } else {
             var item7: tool.InventItem = this.item;
-            itemData5 = (cast item7.getItemData());
+            itemData5 = (item7.getItemData());
         }
         var propsCount3: Null<Int> = itemData5.props.count;
         for (i in 0...cast(propsCount3, Int)) {
@@ -98,12 +98,12 @@ class BatVolley extends Power {
         Lib.shuffleVector(cast this.spawnOrder, Std.random);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var itemData6: Rows.ItemRow2;
+        var itemData6: Data.Item;
         if (this.item == null) {
             itemData6 = null;
         } else {
             var item8: tool.InventItem = this.item;
-            itemData6 = (cast item8.getItemData());
+            itemData6 = (item8.getItemData());
         }
         cd2.setF("bat", cast(itemData6.props.castTime, Float) * cd3.baseFps, false);
     }
@@ -111,12 +111,12 @@ class BatVolley extends Power {
     public function throwBat(): Void {
         var owner2: Entity = this.owner;
         var item3: tool.InventItem = this.item;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData = (cast item4.getItemData());
+            itemData = (item4.getItemData());
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner2, item3, itemData.props.power);
         atk.addTag(14);
@@ -128,69 +128,69 @@ class BatVolley extends Power {
             ang = Math.PI;
         }
         var owner3: en.Hero = (cast this.owner : en.Hero);
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData2 = (cast item5.getItemData());
+            itemData2 = (item5.getItemData());
         }
         var b: en.bu.BatVolleyBullet = new en.bu.BatVolleyBullet(owner3, atk, ang, cast(itemData2.props.speed, Float), this.owner.dir, this.item.hasAffix("BigBrains"));
         b.init();
         b.sprScaleY *= this.owner.dir;
         b.sprScaleX *= this.owner.dir;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item6: tool.InventItem = this.item;
-            itemData3 = (cast item6.getItemData());
+            itemData3 = (item6.getItemData());
         }
         var propsRange2: Null<Float> = itemData3.props.range;
         var spawnOrder: Int = this.spawnOrder[this.leftToThrow];
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         if (this.item == null) {
             itemData4 = null;
         } else {
             var item7: tool.InventItem = this.item;
-            itemData4 = (cast item7.getItemData());
+            itemData4 = (item7.getItemData());
         }
         var propsRange: Null<Float> = itemData4.props.range;
-        var itemData5: Rows.ItemRow2;
+        var itemData5: Data.Item;
         if (this.item == null) {
             itemData5 = null;
         } else {
             var item8: tool.InventItem = this.item;
-            itemData5 = (cast item8.getItemData());
+            itemData5 = (item8.getItemData());
         }
         var value: Float = cast(propsRange2, Float) - spawnOrder * (cast(propsRange, Float) / cast(itemData5.props.count, Int));
-        var itemData6: Rows.ItemRow2;
+        var itemData6: Data.Item;
         if (this.item == null) {
             itemData6 = null;
         } else {
             var item9: tool.InventItem = this.item;
-            itemData6 = (cast item9.getItemData());
+            itemData6 = (item9.getItemData());
         }
         var diffHeight: Float = (value - cast(itemData6.props.offsetY, Float)) * 24.0;
         var bCellX: Float = b.cx + b.xr;
-        var itemData7: Rows.ItemRow2;
+        var itemData7: Data.Item;
         if (this.item == null) {
             itemData7 = null;
         } else {
             var item10: tool.InventItem = this.item;
-            itemData7 = (cast item10.getItemData());
+            itemData7 = (item10.getItemData());
         }
         b.setPosPixel(bCellX * 24.0 + Std.random(Std.int(24.0 * cast(itemData7.props.offsetX, Float))), (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight);
         b.pierceCount += 99999;
         b.ignoreWalls = false;
         b.maxDist = 2399976.0;
         var leftToThrow: Int = this.leftToThrow;
-        var itemData8: Rows.ItemRow2;
+        var itemData8: Data.Item;
         if (this.item == null) {
             itemData8 = null;
         } else {
             var item11: tool.InventItem = this.item;
-            itemData8 = (cast item11.getItemData());
+            itemData8 = (item11.getItemData());
         }
         if (leftToThrow == itemData8.props.count || this.leftToThrow == 1) {
             var e: Event = this.owner._level.lAudio.playEventOn(hxd.Res.sfx.weapon.purpleDLC_BatFlock_Loop, b, 0.3, null, null);
@@ -204,13 +204,13 @@ class BatVolley extends Power {
         if (this.leftToThrow > 0) {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            var itemData9: Rows.ItemRow2;
+            var itemData9: Data.Item;
             if (this.item == null) {
                 itemData9 = null;
             } else {
                 var item12: tool.InventItem;
                 item12 = this.item;
-                itemData9 = (cast item12.getItemData());
+                itemData9 = (item12.getItemData());
             }
             cd2.setF("bat", cast(itemData9.props.castTime, Float) * cd3.baseFps, false);
         }

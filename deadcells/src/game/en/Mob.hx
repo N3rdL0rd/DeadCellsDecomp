@@ -40,11 +40,11 @@ class Mob extends Entity {
     @:generated public static var __eclids: Array<Int> = [32068, 38538];
 
     @:s public var type: String;
-    public var _infos: Rows.MobRow;
+    public var _infos: Data.Mob;
 
-    public var infos(get, never): Rows.MobRow;
+    public var infos(get, never): Data.Mob;
 
-    extern inline function get_infos(): Rows.MobRow {
+    extern inline function get_infos(): Data.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
@@ -76,7 +76,7 @@ class Mob extends Entity {
     public var btTarget: tool.CPoint;
     public var eTeleport: OldSkill;
     public var etTarget: tool.CPoint;
-    public var eSpecialInfos: Rows.MobSkillRow;
+    public var eSpecialInfos: Data.Mob_skill;
     public var eSpecialAtkUpdate: (Void -> Void);
     public var eSpecialAtkInterrupt: (Void -> Void);
     public var revive: OldSkill;
@@ -180,7 +180,7 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var props2: Rows.MobRowProps = this._infos.props;
+        var props2: Data.Mob_props = this._infos.props;
         var bumpResistance: Float;
         if (props2.bumpResistance != null) {
             if (this._infos == null) {
@@ -208,7 +208,7 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var props3: Rows.MobRowProps = this._infos.props;
+        var props3: Data.Mob_props = this._infos.props;
         if (props3.dmgSoftCap != null) {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -348,7 +348,7 @@ class Mob extends Entity {
             case "DeathMage":
                 createFunc = en.mob.DeathMage.create;
             case "Decoy", "EliteSideKick", "ExplosiveBarrel", "FlyingCrow", "GenericEliteInfos", "GiantEye", "GiantHand":
-                throw "Cannot create an '" + (cast Data.mob.byId.get(k) : Rows.MobRow).name + "' this way.";
+                throw "Cannot create an '" + Data.mob.byId.get(k).name + "' this way.";
             case "Defender":
                 createFunc = en.mob.Defender.create;
             case "Demon":
@@ -565,7 +565,7 @@ class Mob extends Entity {
     }
 
     public function addAttack_tool_skill_mobSkill_Melee(atkType: Class<Dynamic>, id: String): tool.skill.mobSkill.Melee {
-        var inf: Rows.MobSkillRow = this.getOldSkillInfos(id);
+        var inf: Data.Mob_skill = this.getOldSkillInfos(id);
         var atk: tool.skill.mobSkill.Melee = (cast Type.createInstance(atkType, [id, this]) : tool.skill.mobSkill.Melee);
         atk.useMobSkillInfos(inf, this.getSkillSpeedMul());
         atk.initWithInfo(inf);
@@ -574,7 +574,7 @@ class Mob extends Entity {
     }
 
     public function addAttack_tool_skill_OldMobSkill(atkType: Class<Dynamic>, id: String): tool.skill.OldMobSkill {
-        var inf: Rows.MobSkillRow = this.getOldSkillInfos(id);
+        var inf: Data.Mob_skill = this.getOldSkillInfos(id);
         var atk: tool.skill.OldMobSkill = (cast Type.createInstance(atkType, [id, this]) : tool.skill.OldMobSkill);
         atk.useMobSkillInfos(inf, this.getSkillSpeedMul());
         atk.initWithInfo(inf);
@@ -583,7 +583,7 @@ class Mob extends Entity {
     }
 
     public function addAttack_tool_skill_mobSkill_TeleJump(atkType: Class<Dynamic>, id: String): tool.skill.mobSkill.TeleJump {
-        var inf: Rows.MobSkillRow = this.getOldSkillInfos(id);
+        var inf: Data.Mob_skill = this.getOldSkillInfos(id);
         var atk: tool.skill.mobSkill.TeleJump = (cast Type.createInstance(atkType, [id, this]) : tool.skill.mobSkill.TeleJump);
         atk.useMobSkillInfos(inf, this.getSkillSpeedMul());
         atk.initWithInfo(inf);
@@ -614,7 +614,7 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        return this._infos.genTags & ((cast 1 : Int) << 1) != 0;
+        return this._infos.genTags.has(Data.Mob_genTags.Flying);
     }
 
     public function get_slowPerStack(): Float {
@@ -649,7 +649,7 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        if (this._infos.genTags & 1 << 2 != 0) {
+        if (this._infos.genTags.has(Data.Mob_genTags.WorldBoss)) {
             mul = 1.0 + (this._level == null ? null : this._level.game.user).br_getBossExtraLife();
         } else {
             if (this.elite) {
@@ -766,7 +766,7 @@ class Mob extends Entity {
         }
         this.moveWalkPause = value;
         this.threatDistanceAttack = (15 : Float);
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+        var c: Data.Truelle;
         if (Data.truelle == null) {
             c = null;
         } else {
@@ -1163,7 +1163,7 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var emitterConfs: Array<{ var conf: String; var count: Int; var spriteBatch: Int; var tickRate: Float; var trackerName: String; }> = cast this._infos.particles;
+        var emitterConfs: Array<Data.Mob_particles> = this._infos.particles;
         if (emitterConfs.length > 0) {
             this.particleEmitters = ([] : Array<Emitter>);
             var i: Int = 0;
@@ -1204,7 +1204,7 @@ class Mob extends Entity {
     };
                 particleEmitter.activeCond = activeCond;
                 var sb: HSpriteBatch;
-                var emitterConfSpriteBatch: Int = emitterConf.spriteBatch;
+                var emitterConfSpriteBatch: Int = emitterConf.spriteBatch.toInt();
                 switch (emitterConfSpriteBatch) {
                     case 0:
                         sb = this._level.fx.bgNormalSb;
@@ -1267,7 +1267,7 @@ class Mob extends Entity {
                     var count2: Int = emitterConf.count;
                     while (j < count2) {
                         j++;
-                        this._level.fx.generateParticleFromConf((emitterConf : Data.Mob_particles).conf, this._level.fx.pool, sb, particleEmitter.x, particleEmitter.y, this.dir, this.spr.alpha);
+                        this._level.fx.generateParticleFromConf(emitterConf.conf, this._level.fx.pool, sb, particleEmitter.x, particleEmitter.y, this.dir, this.spr.alpha);
                     }
                 };
                 particleEmitter.onUpdate = onUpdate;
@@ -1351,7 +1351,7 @@ class Mob extends Entity {
                     this.reveal();
                 }
             case "eCageRunning":
-                var inf: Rows.MobSkillRow = this.getEliteSkillInfos("cage");
+                var inf: Data.Mob_skill = this.getEliteSkillInfos("cage");
                 var cd2: tool.Cooldown = this.cd;
                 cd2.setF("eCageLock", inf.coolDown * this.cd.baseFps, false);
             case "rising":
@@ -1574,7 +1574,7 @@ class Mob extends Entity {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            outType = this._infos.id;
+            outType = this._infos.id.toString();
         } else {
             outType = this.getAltEliteForm();
         }
@@ -1593,7 +1593,7 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        e.forcedBlueprint = user.getPokebombBlueprintFor(this._infos.id, cast this._level.game.hero.blueprints);
+        e.forcedBlueprint = user.getPokebombBlueprintFor(this._infos.id.toString(), cast this._level.game.hero.blueprints);
         e.setElite(true);
         e.eliteWakeUp(this.parent);
         e.setAffectS(60, 99999.0);
@@ -1677,11 +1677,11 @@ class Mob extends Entity {
         }
     }
 
-    public function getOldSkillInfos(id: String): Rows.MobSkillRow {
+    public function getOldSkillInfos(id: String): Data.Mob_skill {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var skill: Array<Rows.MobSkillRow> = cast this._infos.skill;
+        var skill: Array<Data.Mob_skill> = this._infos.skill;
         var i = 0;
         while (i < skill.length) {
             var s = skill[i++];
@@ -1692,11 +1692,11 @@ class Mob extends Entity {
         return null;
     }
 
-    public function getSkillInfos(id: String): { var area: Array<Rows.MobRowNewSkillArea>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Rows.MobRowNewSkillCommonEffects>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Rows.MobNewSkillFxRow>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Rows.MobRowNewSkillProjectile>; var props: Rows.MobSkillRowProps; var sfx: Array<Rows.MobRowNewSkillSfx>; var triggerFlags: Int; } {
+    public function getSkillInfos(id: String): Data.Mob_newSkill {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var newSkill:Array<{ var area: Array<Rows.MobRowNewSkillArea>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Rows.MobRowNewSkillCommonEffects>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Rows.MobNewSkillFxRow>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Rows.MobRowNewSkillProjectile>; var props: Rows.MobRowNewSkillProps; var sfx: Array<Rows.MobRowNewSkillSfx>; var triggerFlags: Int; }>=cast this._infos.newSkill;
+        var newSkill:Array<Data.Mob_newSkill>=this._infos.newSkill;
         var i = 0;
         while (i < newSkill.length) {
             var s = newSkill[i++];
@@ -1707,8 +1707,8 @@ class Mob extends Entity {
         return null;
     }
 
-    public function getEliteSkillInfos(id: String): Rows.MobSkillRow {
-        var skill = (cast Data.mob.byId.get("GenericEliteInfos") : Rows.MobRow).skill;
+    public function getEliteSkillInfos(id: String): Data.Mob_skill {
+        var skill = Data.mob.byId.get("GenericEliteInfos").skill;
         var i = 0;
         while (i < skill.length) {
             var s = skill[i++];
@@ -1736,7 +1736,7 @@ class Mob extends Entity {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            flag = this._infos.genTags & ((cast 1 : Int) << 2) == 0;
+            flag = !this._infos.genTags.has(Data.Mob_genTags.WorldBoss);
         } else {
             flag = false;
         }
@@ -1745,7 +1745,7 @@ class Mob extends Entity {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            flag2 = this._infos.genTags & ((cast 1 : Int) << 5) == 0;
+            flag2 = !this._infos.genTags.has(Data.Mob_genTags.NoTeleportIfAggressive);
         } else {
             flag2 = false;
         }
@@ -1769,21 +1769,21 @@ class Mob extends Entity {
         } else {
             return false;
         }
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = levelMap.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
         var hasFlag: Bool;
         if (n != null) {
-            hasFlag = infosFlagsProps.genFlags & 1 << cast(n, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0;
         } else {
             if (n2 != null) {
-                hasFlag = infosFlagsProps.lootFlags & 1 << cast(n2, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(n2, Int) != 0;
             } else {
                 if (n3 != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n3, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n3, Int) != 0;
                 } else {
                     if (n4 != null) {
-                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(n4, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(n4, Int) != 0;
                     } else {
-                        hasFlag = n5 == null || infosFlagsProps.visualFlags & 1 << cast(n5, Int) != 0;
+                        hasFlag = n5 == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(n5, Int) != 0;
                     }
                 }
             }
@@ -1793,14 +1793,14 @@ class Mob extends Entity {
 
     public function setChargeTimerForAggressiveTeleport(value: Float): Void {
         if (this.aggrTeleport != null) {
-            var inf: Rows.MobSkillRow = this.getEliteSkillInfos("aggressiveTeleport");
+            var inf: Data.Mob_skill = this.getEliteSkillInfos("aggressiveTeleport");
             this.aggrTeleport.setTimers(value, 0.0, inf.lockAiAfter);
         }
     }
 
     public function resetChargeTimerForAggressiveTeleport(): Void {
         if (this.aggrTeleport != null) {
-            var inf: Rows.MobSkillRow = this.getEliteSkillInfos("aggressiveTeleport");
+            var inf: Data.Mob_skill = this.getEliteSkillInfos("aggressiveTeleport");
             this.aggrTeleport.setTimers(inf.charge, 0.0, inf.lockAiAfter);
         }
     }
@@ -1827,7 +1827,7 @@ class Mob extends Entity {
             }
         }
         this.aggrTeleport = this.createOldSkill("aggrTeleport", null);
-        var inf: Rows.MobSkillRow = this.getEliteSkillInfos("aggressiveTeleport");
+        var inf: Data.Mob_skill = this.getEliteSkillInfos("aggressiveTeleport");
         var sfxCharge: hxd.res.Sound = hxd.Res.load(inf.sfxCharge).toSound();
         var sfxRelease: hxd.res.Sound = hxd.Res.load(inf.sfxRelease).toSound();
         if (this.cd.has("taunted") && !this.elite) {
@@ -1918,7 +1918,7 @@ class Mob extends Entity {
             this.interruptRunningEliteSkills();
         };
         this.necroTeleport = this.createOldSkill("necromancedTeleport", null);
-        var inf2: Rows.MobSkillRow = this.getEliteSkillInfos("necromancedTeleport");
+        var inf2: Data.Mob_skill = this.getEliteSkillInfos("necromancedTeleport");
         if (inf2 != null) {
             var sfxCharge: hxd.res.Sound = hxd.Res.load(inf2.sfxCharge).toSound();
             var sfxRelease: hxd.res.Sound = hxd.Res.load(inf2.sfxRelease).toSound();
@@ -2015,7 +2015,7 @@ class Mob extends Entity {
             var rseed: Rand = new Rand(this.cx + this.cy * 1000);
             var skillList: RandList<Void -> Void> = new RandList(rseed.random, cast null);
             var fn: (Void -> Void) = function() {
-                var inf: Rows.MobSkillRow = this.getEliteSkillInfos("rotor");
+                var inf: Data.Mob_skill = this.getEliteSkillInfos("rotor");
                 this.eSpecialInfos = inf;
                 this.eliteSkillId = "rotor";
                 var atk: tool.skill.OldMobSkill = this.createOldMobSkill(inf);
@@ -2169,7 +2169,7 @@ class Mob extends Entity {
             var n137: Null<Int>;
             var cellToRoom2: Int;
             var fn3: (Void -> Void) = function() {
-                var inf: Rows.MobSkillRow = this.getEliteSkillInfos("aoeShock");
+                var inf: Data.Mob_skill = this.getEliteSkillInfos("aoeShock");
                 this.eSpecialInfos = inf;
                 this.eliteSkillId = "aoeShock";
                 var atk: tool.skill.OldMobSkill = this.createOldMobSkill(inf);
@@ -2315,7 +2315,7 @@ class Mob extends Entity {
             var eCx: Int;
             var distSq: Float;
             var fn2: (Void -> Void) = function() {
-                var inf: Rows.MobSkillRow = this.getEliteSkillInfos("groundShock");
+                var inf: Data.Mob_skill = this.getEliteSkillInfos("groundShock");
                 this.eSpecialInfos = inf;
                 this.eliteSkillId = "groundShock";
                 var atk: tool.skill.OldMobSkill = this.createOldMobSkill(inf);
@@ -2487,17 +2487,17 @@ class Mob extends Entity {
                     var n61: Int;
                     var flag19: Bool;
                     var n62: Int;
-                    var inf2: Rows.MobSkillRow;
-                    var props4: Rows.MobSkillRowProps;
+                    var inf2: Data.Mob_skill;
+                    var props4: Data.Mob_skill_props;
                     var propsDps: Dynamic;
                     var typeof: Type.ValueType;
                     var values2: Array<Float>;
                     var value18: Float;
-                    var inf3: Rows.MobSkillRow;
-                    var props5: Rows.MobSkillRowProps;
+                    var inf3: Data.Mob_skill;
+                    var props5: Data.Mob_skill_props;
                     var a: tool.atk.AttackData;
-                    var mobSkill2: Rows.MobSkillRow;
-                    var props6: Rows.MobSkillRowProps;
+                    var mobSkill2: Data.Mob_skill;
+                    var props6: Data.Mob_skill_props;
                     var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                     var get3: Dynamic;
                     var cdList: Array<Dynamic>;
@@ -2511,7 +2511,7 @@ class Mob extends Entity {
                         var diff: Int = fcx - this5.cx;
                         var absDiff: Int = (diff < 0 ? -diff : diff);
                         var absDiff2: Float = absDiff;
-                        var inf4: Rows.MobSkillRow = inf;
+                        var inf4: Data.Mob_skill = inf;
                         var flag20: Bool;
                         if (cast(inf4.props.distance, Float) >= absDiff2) {
                             var this4: en.Mob = this;
@@ -2543,7 +2543,7 @@ class Mob extends Entity {
                         var diff: Int = tcx - this10.cx;
                         var absDiff: Int = (diff < 0 ? -diff : diff);
                         var absDiff2: Float = absDiff;
-                        var inf5: Rows.MobSkillRow = inf;
+                        var inf5: Data.Mob_skill = inf;
                         if (cast(inf5.props.distance, Float) >= absDiff2) {
                             var this7: en.Mob = this;
                             if (this7._level == null) {
@@ -3048,7 +3048,7 @@ class Mob extends Entity {
             }
             skillList.add(fn2, n69);
             var fn6: (Void -> Void) = function() {
-                var inf: Rows.MobSkillRow = this.getEliteSkillInfos("firefly");
+                var inf: Data.Mob_skill = this.getEliteSkillInfos("firefly");
                 this.eSpecialInfos = inf;
                 this.eliteSkillId = "fireFly";
                 this.eSpecialAtkUpdate = () -> {
@@ -3084,7 +3084,7 @@ class Mob extends Entity {
             skillList.add(fn6, all);
             var flag25: Bool;
             var fn7: (Void -> Void) = function() {
-                var inf: Rows.MobSkillRow = this.getEliteSkillInfos("cage");
+                var inf: Data.Mob_skill = this.getEliteSkillInfos("cage");
                 this.eSpecialInfos = inf;
                 this.eliteSkillId = "cage";
                 var w: Int = Std.int(cast(inf.props.x, Float));
@@ -3115,22 +3115,22 @@ class Mob extends Entity {
                     var n71: Int;
                     var n71: Int;
                     var dir: Bool;
-                    var mobSkill: Rows.MobSkillRow;
+                    var mobSkill: Data.Mob_skill;
                     var a: tool.atk.AttackData;
-                    var mobSkill3: Rows.MobSkillRow;
-                    var props2: Rows.MobSkillRowProps;
+                    var mobSkill3: Data.Mob_skill;
+                    var props2: Data.Mob_skill_props;
                     var e1Cy2: Int;
                     var e1Cy2: Int;
                     var e1Cx2: Int;
-                    var mobSkill4: Rows.MobSkillRow;
-                    var props3: Rows.MobSkillRowProps;
-                    var mobSkill5: Rows.MobSkillRow;
-                    var props4: Rows.MobSkillRowProps;
+                    var mobSkill4: Data.Mob_skill;
+                    var props3: Data.Mob_skill_props;
+                    var mobSkill5: Data.Mob_skill;
+                    var props4: Data.Mob_skill_props;
                     var cd4: tool.Cooldown;
                     var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                     var get3: Dynamic;
                     var cdList: Array<Dynamic>;
-                    var mobSkill6: Rows.MobSkillRow;
+                    var mobSkill6: Data.Mob_skill;
                     var spotFlags4: SpotFlags;
                     var spotFlags4: Float;
                     var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
@@ -3767,7 +3767,7 @@ class Mob extends Entity {
             }
             skillList.add(fn7, n137);
             var team2: (Void -> Void) = function() {
-                var inf: Rows.MobSkillRow = this.getEliteSkillInfos("clone");
+                var inf: Data.Mob_skill = this.getEliteSkillInfos("clone");
                 this.eSpecialInfos = inf;
                 this.eliteSkillId = "clone";
                 this.eSpecialAtkUpdate = () -> {
@@ -3859,7 +3859,7 @@ class Mob extends Entity {
             }
             skillList.add(team2, n3);
             var fn8: (Void -> Void) = function() {
-                var inf: Rows.MobSkillRow = this.getEliteSkillInfos("invisibility");
+                var inf: Data.Mob_skill = this.getEliteSkillInfos("invisibility");
                 this.eSpecialInfos = inf;
                 this.eliteSkillId = "invisibility";
                 this.eSpecialAtkUpdate = function() {
@@ -3886,7 +3886,7 @@ class Mob extends Entity {
             skillList.add(fn8, value24);
             var fn9: (Void -> Void) = function() {
                 this.cd.setF("eTeleportLock", (99999.0) * this.cd.baseFps, false);
-                var inf: Rows.MobSkillRow = this.getEliteSkillInfos("shieldPylon");
+                var inf: Data.Mob_skill = this.getEliteSkillInfos("shieldPylon");
                 this.eSpecialInfos = inf;
                 this.eliteSkillId = "shieldPylon";
                 this.eSpecialAtkUpdate = function(): Void {
@@ -4003,7 +4003,7 @@ class Mob extends Entity {
             }
             skillList.add(fn9, n133);
             var fn10: (Void -> Void) = function() {
-                var inf: Rows.MobSkillRow = this.getEliteSkillInfos("horizontalWall");
+                var inf: Data.Mob_skill = this.getEliteSkillInfos("horizontalWall");
                 this.eSpecialInfos = inf;
                 this.eliteSkillId = "horizontalWall";
                 var x: Float = 0.0;
@@ -4270,7 +4270,7 @@ class Mob extends Entity {
         this.get_mvWalk().hJump(jDir * dCase, (dCase >= 2.0 ? 0.6 : 0.25), 1.5 * cast(spd, Float), false);
     }
 
-    public function createOldMobSkill(inf: Rows.MobSkillRow): tool.skill.OldMobSkill {
+    public function createOldMobSkill(inf: Data.Mob_skill): tool.skill.OldMobSkill {
         var atk: tool.skill.OldMobSkill = new tool.skill.OldMobSkill(inf.id, this);
         atk.useMobSkillInfos(inf, this.getSkillSpeedMul());
         atk.initWithInfo(inf);
@@ -4654,7 +4654,7 @@ class Mob extends Entity {
         this._level.game.hero.fullHeal();
         var heroCd2: tool.Cooldown = this._level.game.hero.cd;
         heroCd2.setF("noUpdate", 99999.0 * this._level.game.hero.cd.baseFps, false);
-        var cm: cine.LevelTransition = cine.LevelTransition.goto((cast Data.level.byId.get("TrainingDojo") : Rows.LevelRow2).id);
+        var cm: cine.LevelTransition = cine.LevelTransition.goto(Data.level.byId.get("TrainingDojo").id.toString());
         var tpHero: (Void -> Void) = function() {
         this._level.game.hero.setPosCase(123, 52, null, null);
         this._level.game.hero._level.viewport.track(this._level.game.hero, true);
@@ -4676,7 +4676,7 @@ class Mob extends Entity {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            flag = this._infos.genTags & (cast 1 : Int) << 2 == 0;
+            flag = !this._infos.genTags.has(Data.Mob_genTags.WorldBoss);
         } else {
             flag = false;
         }
@@ -4827,10 +4827,10 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var tags: Array<{ var tag: String; }> = cast this._infos.mobTags;
+        var tags: Array<Data.Mob_mobTags> = this._infos.mobTags;
         var i: Int = 0;
         while (i < tags.length) {
-            if (tags[i++].tag == t) {
+            if (tags[i++].tagId.toString() == t) {
                 return true;
             }
         }
@@ -4950,25 +4950,25 @@ class Mob extends Entity {
         var lib2: SpriteLib;
         var libGroup2: LibGroup;
         var frameData: FrameData;
-        var inf2Props: Rows.ItemRowProps;
-        var inf2Props2: Rows.ItemRowProps;
+        var inf2Props: Data.Item_props;
+        var inf2Props2: Data.Item_props;
         var item: tool.InventItem;
-        var inf1Props: Rows.AffixRowProps;
-        var inf1Props2: Rows.AffixRowProps;
-        var inf: Rows.AffixRow;
-        var inf11Props: Rows.AffixRowProps;
-        var inf11Props2: Rows.AffixRowProps;
+        var inf1Props: Data.Affix_props;
+        var inf1Props2: Data.Affix_props;
+        var inf: Data.Affix;
+        var inf11Props: Data.Affix_props;
+        var inf11Props2: Data.Affix_props;
         var passedDoT: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>;
         var fn: ((Dynamic, Dynamic) -> Int);
         var t: Float;
-        var inf2: Rows.AffixRow;
-        var inf12Props: Rows.AffixRowProps;
-        var inf12Props2: Rows.AffixRowProps;
-        var inf12Props3: Rows.AffixRowProps;
-        var aInfProps: Rows.AffixRowProps;
-        var inf14Props: Rows.AffixRowProps;
-        var inf14Props2: Rows.AffixRowProps;
-        var inf14Props3: Rows.AffixRowProps;
+        var inf2: Data.Affix;
+        var inf12Props: Data.Affix_props;
+        var inf12Props2: Data.Affix_props;
+        var inf12Props3: Data.Affix_props;
+        var aInfProps: Data.Affix_props;
+        var inf14Props: Data.Affix_props;
+        var inf14Props2: Data.Affix_props;
+        var inf14Props3: Data.Affix_props;
         var level2: Float;
         var value2: Float;
         if (!this.disableDeathSplatter && !this.disableSplatter) {
@@ -4981,7 +4981,7 @@ class Mob extends Entity {
         if (this._level.game.hero.inventory.hasItem("P_U28_PerkGoldSpeed")) {
             var hasAnySpeedBuff: Bool = this._level.game.hero.hasAnySpeedBuff();
             if (hasAnySpeedBuff) {
-                var inf: Rows.ItemRow2 = Data.item.byId.get("P_U28_PerkGoldSpeed");
+                var inf = Data.item.byId.get("P_U28_PerkGoldSpeed");
                 var lootTypes: Array<LootType> = ([] : Array<LootType>);
                 for (loot2 in this.loots) {
                     switch ((loot2 : LootType)) {
@@ -5034,7 +5034,7 @@ class Mob extends Entity {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            userUserStats.mobKilled(this._infos.id, this.elite);
+            userUserStats.mobKilled(this._infos.id.toString(), this.elite);
             this.dropLoot();
         }
         if (!this.onDieDone && this.cd.has("accountedInMobCount")) {
@@ -5057,9 +5057,9 @@ class Mob extends Entity {
             gameHeroAlive = false;
         }
         if (gameHeroAlive && this._level.game.hero.inventory.hasItem("P_DeathShield") && this.cd.has("recentHeroCC")) {
-            var inf: Rows.ItemRow2 = Data.item.byId.get("P_DeathShield");
+            var inf = Data.item.byId.get("P_DeathShield");
             var commonPropsScaledValueCap: Float = cast(inf.commonProps.scaledValueCap, Float);
-            var pct2 = Const.scaleValueToTier(inf.props.prct, this._level.game.hero.getRelevantPerkTier(inf.id), cast(inf.commonProps.customScaling, Float));
+            var pct2 = Const.scaleValueToTier(inf.props.prct, this._level.game.hero.getRelevantPerkTier(inf.id.toString()), cast(inf.commonProps.customScaling, Float));
             var pct:Float;        if (commonPropsScaledValueCap < pct2) {
                 pct = commonPropsScaledValueCap;
             } else {
@@ -5086,7 +5086,7 @@ class Mob extends Entity {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            flag4=(this._infos.genTags & ((cast 1:Int)<<2))==0;
+            flag4=!this._infos.genTags.has(Data.Mob_genTags.WorldBoss);
         } else {
             flag4 = false;
         }
@@ -5095,16 +5095,16 @@ class Mob extends Entity {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            flag5 = this._infos.group != 4;
+            flag5 = this._infos.group != Data.Mob_group.MiniBoss;
         } else {
             flag5 = false;
         }
         var value3: Float;
         if (flag5) {
-            var inf: Rows.ItemRow2 = Data.item.byId.get("P_HealOnKill");
+            var inf = Data.item.byId.get("P_HealOnKill");
             var commonPropsScaledValueCap2: Float = cast(inf.commonProps.scaledValueCap, Float);
             var propsPrct: Dynamic = inf.props.prct; var healAmount:Float; { var rng:libs.Rand = null; var fixed:Bool = false; if(propsPrct==null) healAmount=0.0; else switch(Type.typeof(propsPrct)){ case TInt,TFloat:healAmount=cast(propsPrct,Float); case TBool:healAmount=cast(propsPrct,Bool)==true ? 1.0 : 0.0; case TClass(cl): switch(cl){ case Array: var a:Array<Float> = propsPrct; if(a.length==1){ if(fixed || Cdb.NO_RANDOM)healAmount=a[0];else { var base=a[0]; var mult:Float; if(rng==null) mult=0.9+Math.random()*0.20000000000000007; else { var u=(rng.seed * 16807.0) % 2147483647.0; rng.seed=u; mult=0.9 + ((Std.int(u) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007; } var value = base*mult; var result:Float = Type.typeof(a[0])==Type.ValueType.TInt ? (Std.int(value>0 ? value+0.5 : value<0 ? value-0.5 : 0.0):Float) : value; healAmount=result; } }else if(fixed)healAmount=(a[0]+a[1])*0.5;else if(rng==null){ var lo=a[0];var hi=a[1]; healAmount=lo + Math.random()*(hi-lo); }else{ var lo=a[0]; var seed=(rng.seed*16807.0)%2147483647.0; rng.seed=seed; healAmount=lo+((Std.int(seed)&1073741823):Int)%10007/10007.0*(a[1]-lo); } case String: healAmount=cast(Std.parseInt("0x"+(propsPrct==null?null:Std.string(propsPrct)).substr(1,999)),Int); default:healAmount=0.0; } default:healAmount=0.0; } }
-            var scaled:Float = Const.scaleHeroValueToTier(healAmount, this._level.game.hero.getRelevantPerkTier(inf.id));
+            var scaled:Float = Const.scaleHeroValueToTier(healAmount, this._level.game.hero.getRelevantPerkTier(inf.id.toString()));
             var pct:Float;        if (commonPropsScaledValueCap2 < scaled) {
                 pct = commonPropsScaledValueCap2;
             } else {
@@ -5144,9 +5144,9 @@ class Mob extends Entity {
             gameHeroAlive3 = false;
         }
         if (gameHeroAlive3 && this._level.game.hero.inventory.countItemKind("P_InvisibilityOnKill") > 0 && this.cd.has("recentHeroCCNotShield")) {
-            var inf: Rows.ItemRow2 = Data.item.byId.get("P_InvisibilityOnKill");
+            var inf = Data.item.byId.get("P_InvisibilityOnKill");
             var propsDuration: Dynamic = inf.props.duration; var propsDuration2:Float; { var rng:libs.Rand = null; var fixed:Bool = false; if(propsDuration==null) propsDuration2=0.0; else switch(Type.typeof(propsDuration)){ case TInt,TFloat:propsDuration2=cast(propsDuration,Float); case TBool:propsDuration2=cast(propsDuration,Bool)==true ? 1.0 : 0.0; case TClass(cl): switch(cl){ case Array: var a:Array<Float> = propsDuration; if(a.length==1){ if(fixed || Cdb.NO_RANDOM)propsDuration2=a[0];else { var base=a[0]; var mult:Float; if(rng==null) mult=0.9+Math.random()*0.20000000000000007; else { var u=(rng.seed * 16807.0) % 2147483647.0; rng.seed=u; mult=0.9 + ((Std.int(u) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007; } var value = base*mult; var result:Float = Type.typeof(a[0])==Type.ValueType.TInt ? (Std.int(value>0 ? value+0.5 : value<0 ? value-0.5 : 0.0):Float) : value; propsDuration2=result; } }else if(fixed)propsDuration2=(a[0]+a[1])*0.5;else if(rng==null){ var lo=a[0];var hi=a[1]; propsDuration2=lo + Math.random()*(hi-lo); }else{ var lo=a[0]; var seed=(rng.seed*16807.0)%2147483647.0; rng.seed=seed; propsDuration2=lo+((Std.int(seed)&1073741823):Int)%10007/10007.0*(a[1]-lo); } case String: propsDuration2=cast(Std.parseInt("0x"+(propsDuration==null?null:Std.string(propsDuration)).substr(1,999)),Int); default:propsDuration2=0.0; } default:propsDuration2=0.0; } }
-            var durationScaled: Float = Const.scaleValueToTier(propsDuration2, this._level.game.hero.getRelevantPerkTier(inf.id), cast(inf.commonProps.customScaling, Float));
+            var durationScaled: Float = Const.scaleValueToTier(propsDuration2, this._level.game.hero.getRelevantPerkTier(inf.id.toString()), cast(inf.commonProps.customScaling, Float));
             durationScaled = Math.min(durationScaled,cast(inf.commonProps.scaledValueCap,Float));this._level.game.hero.cd.setF("forcedInvisibility", durationScaled*0.25*this._level.game.hero.cd.baseFps, false);
             if (this._level.game.hero.affects[48].length <= 0) {
                 var gameHero7: en.Hero = this._level.game.hero;
@@ -5164,15 +5164,15 @@ class Mob extends Entity {
         }
         if (gameHeroAlive4 && this.cd.has("recentHeroWeaponHit")) {
             if (this._level.game.hero.inventory.hasItem("P_CDR_Kill") && this.cd.has("recentHeroCC")) {
-                var inf: Rows.ItemRow2 = Data.item.byId.get("P_CDR_Kill");
+                var inf = Data.item.byId.get("P_CDR_Kill");
                 var gameHero10: en.Hero = this._level.game.hero;
-                var relevantPerkTier: Int = this._level.game.hero.getRelevantPerkTier(inf.id);
+                var relevantPerkTier: Int = this._level.game.hero.getRelevantPerkTier(inf.id.toString());
                 var cap:Float=inf.commonProps.scaledValueCap==null?999.0:cast(inf.commonProps.scaledValueCap,Float);var amount:Float=cast(inf.commonProps.actcdr,Float)+(relevantPerkTier-1)*cast(inf.commonProps.actcdrIncPerTier,Float);gameHero10.reduceAllActiveCooldowns(amount<cap?amount:cap);
             }
             if (this._level.game.hero.inventory.hasItem("P_CDR_Distance") && !this.cd.has("recentHeroCC")) {
-                var inf: Rows.ItemRow2 = Data.item.byId.get("P_CDR_Distance");
+                var inf = Data.item.byId.get("P_CDR_Distance");
                 var gameHero11: en.Hero = this._level.game.hero;
-                var relevantPerkTier2: Int = this._level.game.hero.getRelevantPerkTier(inf.id);
+                var relevantPerkTier2: Int = this._level.game.hero.getRelevantPerkTier(inf.id.toString());
                 var cap:Float=inf.commonProps.scaledValueCap==null?999.0:cast(inf.commonProps.scaledValueCap,Float);var amount:Float=cast(inf.commonProps.actcdr,Float)+(relevantPerkTier2-1)*cast(inf.commonProps.actcdrIncPerTier,Float);gameHero11.reduceAllActiveCooldowns(amount<cap?amount:cap);
             }
         }
@@ -5217,7 +5217,7 @@ class Mob extends Entity {
                         case BossRushStatueUnlock(id):
                             kindId = id;
                     }
-                    flag9 = (cast dataItem.byId.get(kindId) : Rows.ItemRow2).group == 1;
+                    flag9 = (cast dataItem.byId.get(kindId) : Data.Item).group == Data.Item_group.Grenade;
                 } else {
                     flag9 = false;
                 }
@@ -5241,7 +5241,7 @@ class Mob extends Entity {
             flag11 = false;
         }
         if (flag11) {
-            var inf: Rows.ItemRow2 = Data.item.byId.get("P_DeathBomb");
+            var inf = Data.item.byId.get("P_DeathBomb");
             var g: en.Grenade = new en.Grenade(this, 3.0);
             g.init();
             var gSpr: HSprite = g.spr;
@@ -5338,21 +5338,21 @@ class Mob extends Entity {
                 var propsPower2:Float; { var rng:libs.Rand = null; var fixed:Bool = false; if(propsPower==null) propsPower2=0.0; else switch(Type.typeof(propsPower)){ case TInt,TFloat:propsPower2=cast(propsPower,Float); case TBool:propsPower2=cast(propsPower,Bool)==true ? 1.0 : 0.0; case TClass(cl): switch(cl){ case Array: var a:Array<Float> = propsPower; if(a.length==1){ if(fixed || Cdb.NO_RANDOM)propsPower2=a[0];else { var base=a[0]; var mult:Float; if(rng==null) mult=0.9+Math.random()*0.20000000000000007; else { var u=(rng.seed * 16807.0) % 2147483647.0; rng.seed=u; mult=0.9 + ((Std.int(u) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007; } var value = base*mult; var result:Float = Type.typeof(a[0])==Type.ValueType.TInt ? (Std.int(value>0 ? value+0.5 : value<0 ? value-0.5 : 0.0):Float) : value; propsPower2=result; } }else if(fixed)propsPower2=(a[0]+a[1])*0.5;else if(rng==null){ var lo=a[0];var hi=a[1]; propsPower2=lo + Math.random()*(hi-lo); }else{ var lo=a[0]; var seed=(rng.seed*16807.0)%2147483647.0; rng.seed=seed; propsPower2=lo+((Std.int(seed)&1073741823):Int)%10007/10007.0*(a[1]-lo); } case String: propsPower2=cast(Std.parseInt("0x"+(propsPower==null?null:Std.string(propsPower)).substr(1,999)),Int); default:propsPower2=0.0; } default:propsPower2=0.0; } }
                 if (!(0.0 >= propsPower2) && g._level != null) {
                     var n5: Null<Int> = 5;
-                    var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = g._level.map.infos.flagsProps;
+                    var infosFlagsProps: Data.Level_flagsProps = g._level.map.infos.flagsProps;
                     var hasFlag: Bool;
                     if (null != null) {
-                        hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
                         if (null != null) {
-                            hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                         } else {
                             if (n5 != null) {
-                                hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n5, Int) != 0;
+                                hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n5, Int) != 0;
                             } else {
                                 if (null != null) {
-                                    hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                                 } else {
-                                    hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                                 }
                             }
                         }
@@ -5455,7 +5455,7 @@ class Mob extends Entity {
             };
         }
         if (this.affects[106].length > 0) {
-            var inf2: Rows.ItemRow2 = Data.item.byId.get("MarkBow");
+            var inf2 = Data.item.byId.get("MarkBow");
             this._level.fx.bloodNova((this.cx+this.xr)*24.0,(this.cy+this.yr)*24.0-this.hei*0.5,cast(inf2.props.distance,Float)*24.0);
             for (e in this._team.members) {
                 var value24:Float; if(e==null) value24=99999.0; else{ var sq:Float; if(e==null) sq=99999.0; else{ var factor:Float=0.020833333333333332; var dx:Float=this.cx+this.xr-(e.cx+e.xr); var dy:Float=this.cy+this.yr-factor*this.hei-(e.cy+e.yr-factor*e.hei); sq=dx*dx+dy*dy; } value24=Math.sqrt(sq); }
@@ -5471,26 +5471,26 @@ class Mob extends Entity {
             levelMap = this._level.map;
         }
         var gen:Null<Int>=null;var loot:Null<Int>=null;var n6:Null<Int>=3;var meta:Null<Int>=null;var visual:Null<Int>=null;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = levelMap.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
         var flag14: Bool;
         if (gen != null) {
-            flag14 = infosFlagsProps.genFlags & 1 << cast(gen, Int) != 0;
+            flag14 = infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0;
         } else {
             if (loot != null) {
-                flag14 = infosFlagsProps.lootFlags & 1 << cast(loot, Int) != 0;
+                flag14 = infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0;
             } else {
                 if (n6 != null) {
-                    flag14 = infosFlagsProps.gameplayFlags & 1 << cast(n6, Int) != 0;
+                    flag14 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n6, Int) != 0;
                 } else {
                     if (meta != null) {
-                        flag14 = infosFlagsProps.metaFlags & 1 << cast(meta, Int) != 0;
+                        flag14 = infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0;
                     } else {
-                        if(visual!=null)flag14=infosFlagsProps.visualFlags & 1 << cast(visual,Int)!=0;else flag14=true;
+                        if(visual!=null)flag14=infosFlagsProps.visualFlags.toInt() & 1 << cast(visual,Int)!=0;else flag14=true;
                     }
                 }
             }
         }
-        if ((flag14 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) && this.elite) {
+        if ((flag14 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) && this.elite) {
             var level4: pr.Level = this._level;
             var cx4: Int = this.cx;
             var levelMap2: LevelMap;
@@ -5511,11 +5511,11 @@ class Mob extends Entity {
             this._infos = Data.mob.byId.get(this.type);
         }
         var flag12: Bool;
-        if((this._infos.genTags & ((cast 1:Int)<<2))!=0){
+        if(this._infos.genTags.has(Data.Mob_genTags.WorldBoss)){
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            flag12=(this._infos.genTags & ((cast 1:Int)<<6))==0;
+            flag12=!this._infos.genTags.has(Data.Mob_genTags.WorldBossSideKick);
         } else {
             flag12 = false;
         }
@@ -5612,11 +5612,11 @@ class Mob extends Entity {
                 flag19 = false;
             }
             if (flag19) {
-                var inf: Rows.AffixRow = Data.affix.byId.get("RunSpeedOnKill");
+                var inf = Data.affix.byId.get("RunSpeedOnKill");
                 this._level.game.hero.setAffectS(70, cast(inf.props.duration, Float));
             }
             if (super.hasReceivedAffix("HeavyDeathThaw")) {
-                var inf: Rows.AffixRow = Data.affix.byId.get("HeavyDeathThaw");
+                var inf = Data.affix.byId.get("HeavyDeathThaw");
                 for (e in this._team.members) {
                     var flag17: Bool;
                     if (e.life > 0 && !e.destroyed && Std.is(e, en.Mob)) {
@@ -5638,7 +5638,7 @@ class Mob extends Entity {
                 flag20 = false;
             }
             if (flag20) {
-                var inf: Rows.AffixRow = Data.affix.byId.get("DeathFire");
+                var inf = Data.affix.byId.get("DeathFire");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf.props.radius, Float)), function(x: Int, y: Int): Void {
                     if (this.sightCheckCase(x, y, (null:Null<Int>))) {
                         var level2: pr.Level = this._level;
@@ -5653,7 +5653,7 @@ class Mob extends Entity {
                 });
             }
             if (super.hasReceivedAffix("DeathFreeze")) {
-                var inf: Rows.AffixRow = Data.affix.byId.get("DeathFreeze");
+                var inf = Data.affix.byId.get("DeathFreeze");
                 this._level.fx.frostNova((this.cx+this.xr)*24.0,(this.cy+this.yr)*24.0-this.hei*0.5,cast(inf.props.radius,Float)*24.0,null);
                 for (e in this._level.teamMob.members) {
                     var flag21: Bool;
@@ -5708,10 +5708,10 @@ class Mob extends Entity {
                 flag23 = false;
             }
             if (flag23) {
-                this._level.game.hero.setAffectS(28, cast((cast Data.affix.byId.get("GlobalShieldOnKill") : Rows.AffixRow).props.duration, Float));
+                this._level.game.hero.setAffectS(28, cast(Data.affix.byId.get("GlobalShieldOnKill").props.duration, Float));
             }
             if (super.hasReceivedAffix("DeathRoot")) {
-                var inf2: Rows.AffixRow = Data.affix.byId.get("DeathRoot");
+                var inf2 = Data.affix.byId.get("DeathRoot");
                 this._level.fx.rootNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf2.props.radius, Float) * 24.0, 5290069);
                 for (e in this._level.teamMob.members) {
                     var value13:Bool;                if (e.life > 0 && !e.destroyed && Std.is(e, en.Mob)) {
@@ -5727,7 +5727,7 @@ class Mob extends Entity {
                 }
             }
             if (super.hasReceivedAffix("OilOnKill")) {
-                var inf2: Rows.AffixRow = Data.affix.byId.get("OilOnKill");
+                var inf2 = Data.affix.byId.get("OilOnKill");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, y2) -> this._level.addAreaAffectS(inf, y2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null));
             }
         }
@@ -5761,13 +5761,13 @@ class Mob extends Entity {
             this._level.fx.outOfScreenDeath(this, 14688084);
         }
         this.onBodyPartCreated(this.createBodyPart());
-        if (super.hasReceivedAffix("DeathWorm") && Math.random() < cast((cast Data.affix.byId.get("DeathWorm") : Rows.AffixRow).props.prct, Float)) {
-            var mInf: Rows.MobRow = Data.mob.byId.get("S_HeroWorm");
-            var aInf: Rows.AffixRow = Data.affix.byId.get("DeathWorm");
+        if (super.hasReceivedAffix("DeathWorm") && Math.random() < cast(Data.affix.byId.get("DeathWorm").props.prct, Float)) {
+            var mInf = Data.mob.byId.get("S_HeroWorm");
+            var aInf = Data.affix.byId.get("DeathWorm");
             this._level.fx.dirtExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
             var propsPower: Dynamic = aInf.props.power; var propsPower3:Float; { var rng:libs.Rand = null; var fixed:Bool = false; if(propsPower==null) propsPower3=0.0; else switch(Type.typeof(propsPower)){ case TInt,TFloat:propsPower3=cast(propsPower,Float); case TBool:propsPower3=cast(propsPower,Bool)==true ? 1.0 : 0.0; case TClass(cl): switch(cl){ case Array: var a:Array<Float> = propsPower; if(a.length==1){ if(fixed || Cdb.NO_RANDOM)propsPower3=a[0];else { var base=a[0]; var mult:Float; if(rng==null) mult=0.9+Math.random()*0.20000000000000007; else { var u=(rng.seed * 16807.0) % 2147483647.0; rng.seed=u; mult=0.9 + ((Std.int(u) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007; } var value = base*mult; var result:Float = Type.typeof(a[0])==Type.ValueType.TInt ? (Std.int(value>0 ? value+0.5 : value<0 ? value-0.5 : 0.0):Float) : value; propsPower3=result; } }else if(fixed)propsPower3=(a[0]+a[1])*0.5;else if(rng==null){ var lo=a[0];var hi=a[1]; propsPower3=lo + Math.random()*(hi-lo); }else{ var lo=a[0]; var seed=(rng.seed*16807.0)%2147483647.0; rng.seed=seed; propsPower3=lo+((Std.int(seed)&1073741823):Int)%10007/10007.0*(a[1]-lo); } case String: propsPower3=cast(Std.parseInt("0x"+(propsPower==null?null:Std.string(propsPower)).substr(1,999)),Int); default:propsPower3=0.0; } default:propsPower3=0.0; } }
             var n: Int = Std.int((propsPower3 > 0.0 ? propsPower3 + 0.5 : (propsPower3 < 0.0 ? propsPower3 - 0.5 : 0.0)));
-            for(i in 0...n){var tier:Float=(this.brutalityTier+this.survivalTier+this.tacticTier)/3.0;var createSideKick=en.Mob.createSideKick(this._level.game.hero,mInf.id,this.cx,this.cy,Std.int(tier));
+            for(i in 0...n){var tier:Float=(this.brutalityTier+this.survivalTier+this.tacticTier)/3.0;var createSideKick=en.Mob.createSideKick(this._level.game.hero,mInf.id.toString(),this.cx,this.cy,Std.int(tier));
                 var e: en.mob.S_HeroWorm = (cast createSideKick : en.mob.S_HeroWorm);
                 e.bump(this.lastAtkData==null?0.0:this.lastAtkData.dirSourceToTarget()*0.1,-0.3,null);
                 e.setDurationS(cast(aInf.props.duration, Float) * (0.9 + Math.random() * 0.09999999999999998));
@@ -5781,7 +5781,7 @@ class Mob extends Entity {
             gameHeroAlive8 = false;
         }
         if (gameHeroAlive8) {
-            var inf: Rows.AffixRow = Data.affix.byId.get("BleedPropagation");
+            var inf = Data.affix.byId.get("BleedPropagation");
             this._level.fx.bloodNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.radius, Float) * 24.0);
             Splatter.explosion(this);
             this._level.lAudio.playEventOn(hxd.Res.sfx.env.hit_blood_stack, this, null, null, null);
@@ -5813,7 +5813,7 @@ class Mob extends Entity {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            value13=(this._infos.genTags & ((cast 1:Int)<<12))==0;
+            value13=!this._infos.genTags.has(Data.Mob_genTags.IgnoreCurseReduction);
         } else {
             value13 = false;
         }
@@ -6063,7 +6063,7 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        (new en.NecromancySpot(level2, lastStablePtCx, lastStablePtCy, this._infos.id)).init();
+        (new en.NecromancySpot(level2, lastStablePtCx, lastStablePtCy, this._infos.id.toString())).init();
     }
 
     public function reduceHeroInfection(): Void {
@@ -6090,7 +6090,7 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        if (this._infos.genTags & ((cast 1 : Int) << 2) != 0) {
+        if (this._infos.genTags.has(Data.Mob_genTags.WorldBoss)) {
             infectionToRemove = this.infectionReductionOnBossKill;
         } else {
             if (this.elite) {
@@ -6141,7 +6141,7 @@ class Mob extends Entity {
             this.life = 1;
             return true;
         }
-        if (a.source != null && Std.is(a.source, en.Hero) && a.sourceWeapon != null && a.sourceWeapon.wInfos.item == "HeavyBow") {
+        if (a.source != null && Std.is(a.source, en.Hero) && a.sourceWeapon != null && a.sourceWeapon.wInfos.itemId == Data.ItemKind.HeavyBow) {
             var carrier: Entity = (a.carrier != null ? a.carrier : a.source);
             if (carrier != null) {
                 var carrier2: Entity = (a.carrier != null ? a.carrier : a.source);
@@ -6159,17 +6159,17 @@ class Mob extends Entity {
         var hasAssassin: Bool = pr.Game.ME.hero.inventory.hasItem("ASP_Assassin");
         if (this.life > 0 && pr.Game.ME.hero != null && (hasExecuteLowHealth || hasAssassin)) {
             var hero: en.Hero = pr.Game.ME.hero;
-            var inf: Rows.ItemRow2 = Data.item.byId.get("P_Execute_LowHealth");
+            var inf = Data.item.byId.get("P_Execute_LowHealth");
             var propsPrct: Null<Float> = inf.props.prct;
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            var ratio: Float = cast(propsPrct, Float) * (this._infos.genTags & 1 << 2 != 0 ? 0.5 : 1.0);
+            var ratio: Float = cast(propsPrct, Float) * (this._infos.genTags.has(Data.Mob_genTags.WorldBoss) ? 0.5 : 1.0);
             if (hasExecuteLowHealth && ratio >= super.getLifeRatio() || hasAssassin && hero.cd.has("invisiblityEnd")) {
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
-                if (this._infos.genTags & 1 << 2 != 0) {
+                if (this._infos.genTags.has(Data.Mob_genTags.WorldBoss)) {
                     if (hasAssassin) {
                         return;
                     }
@@ -6222,7 +6222,7 @@ class Mob extends Entity {
         var flag7: Bool;
         if (this.affects[60].length > 0) {
             var lifeRatio: Float = super.getLifeRatio();
-            var propsPrct: Float = cast((cast Data.item.byId.get("Pokecharge") : Rows.ItemRow2).props.prct, Float);
+            var propsPrct: Float = cast(Data.item.byId.get("Pokecharge").props.prct, Float);
             if (propsPrct >= lifeRatio) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
@@ -6462,7 +6462,7 @@ class Mob extends Entity {
             if (!this.disableSplatter) {
                 Splatter.directionalThin(this._level, (this.cx + this.xr) * 24.0 + Math.random() * 5.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(ang) * 10.0, ang, 60.0 + Math.random() * 40.0);
             }
-            var g: Rows.SkinRow = this._level.game.hero.getSkinInfo();
+            var g: Data.Skin = this._level.game.hero.getSkinInfo();
             if (g.consoleCmdId == "sklaus") {
                 this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.xmas_crit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, null, null);
             } else {
@@ -6592,7 +6592,7 @@ class Mob extends Entity {
             var foundSkill: Bool = false;
             var s: OldSkill = this.getChargingOldSkill();
             if (s != null) {
-                var skillInfos: Rows.MobSkillRow;
+                var skillInfos: Data.Mob_skill;
                 skillInfos = this.getOldSkillInfos(s.id);
                 if (skillInfos != null) {
                     breachResistance = skillInfos.breachResistance;
@@ -6601,7 +6601,7 @@ class Mob extends Entity {
             }
             var s2: tool.skill.Skill = this.getChargingNewSkill();
             if (s2 != null) {
-                var skillInfos: { var area: Array<Rows.MobRowNewSkillArea>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Rows.MobRowNewSkillCommonEffects>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Rows.MobNewSkillFxRow>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Rows.MobRowNewSkillProjectile>; var props: Rows.MobSkillRowProps; var sfx: Array<Rows.MobRowNewSkillSfx>; var triggerFlags: Int; };
+                var skillInfos: Data.Mob_newSkill;
                 skillInfos = this.getSkillInfos(s2.id);
                 if (skillInfos != null) {
                     breachResistance = skillInfos.breachResistance;
@@ -6666,12 +6666,12 @@ class Mob extends Entity {
         if (hero == null || hero.life <= 0 || hero.destroyed) {
             return;
         }
-        var inf: Rows.ItemRow2;
+        var inf: Data.Item;
         if (hero.inventory.hasItem("P_AmmoOnHit")) {
             inf = Data.item.byId.get("P_AmmoOnHit");
             var n: Null<Int> = inf.props.count;
             while (cast(n,Int)>0 && en.loot.Ammo.dropFromEntity(this,1,false)) {
-                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(null, Const.scaleHeroValueToTier(inf.props.power, hero.getRelevantPerkTier(inf.id)), null);
+                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(null, Const.scaleHeroValueToTier(inf.props.power, hero.getRelevantPerkTier(inf.id.toString())), null);
                 a.dmgType = DamageType.ExtraDamage;
                 tool.atk.AttackUtils.hit(a, this);
                 n--;
@@ -6734,7 +6734,7 @@ class Mob extends Entity {
                                 propsPrct4 = 0.0;
                         }
                     }
-                    var pct = Const.scaleValueToTier(propsPrct4, hero.getRelevantPerkTier(inf.id), cast(inf.commonProps.customScaling, Float));
+                    var pct = Const.scaleValueToTier(propsPrct4, hero.getRelevantPerkTier(inf.id.toString()), cast(inf.commonProps.customScaling, Float));
                     var aBaseDmg: Dynamic = a.baseDmg;
                     var rpUnused1:libs.Rand = null;
                     var aBaseDmg3:Float;
@@ -6823,7 +6823,7 @@ class Mob extends Entity {
                             propsPrct5 = 0.0;
                     }
                 }
-                var pct = Const.scaleValueToTier(propsPrct5, hero.getRelevantPerkTier(inf.id), cast(inf.commonProps.customScaling, Float));
+                var pct = Const.scaleValueToTier(propsPrct5, hero.getRelevantPerkTier(inf.id.toString()), cast(inf.commonProps.customScaling, Float));
                 var aBaseDmg2: Dynamic = a.baseDmg;
                 var rpUnused2:libs.Rand = null;
                 var aBaseDmg4:Float;
@@ -6932,7 +6932,7 @@ class Mob extends Entity {
         if (hero.inventory.hasItem("P_ManyMobsAround")) {
             inf = Data.item.byId.get("P_ManyMobsAround");
             var commonPropsScaledValueCap: Float = cast(inf.commonProps.scaledValueCap, Float);
-            var         value = Const.scaleHeroValueToTier(inf.props.duration, this._level.game.hero.getRelevantPerkTier(inf.id));
+            var         value = Const.scaleHeroValueToTier(inf.props.duration, this._level.game.hero.getRelevantPerkTier(inf.id.toString()));
             var d: Float = (commonPropsScaledValueCap < value ? commonPropsScaledValueCap : value);
             d = d * (0.2 + 0.8*this.getDiminishingFactor(10,2,15,null)); this.setAffectS(133,d,inf.props.count,null);
         }
@@ -7575,7 +7575,7 @@ class Mob extends Entity {
                     } else {
                         super.popText(Lang.t._("Ralenti"), 6860505);
                     }
-                    this.setAffectS(133, f * 1.2 * cast(super.hasReceivedAffix("LongThaw") ? (cast Data.affix.byId.get("LongThaw") : Rows.AffixRow).props.power : 1, Int), cast 1, null);
+                    this.setAffectS(133, f * 1.2 * cast(super.hasReceivedAffix("LongThaw") ? Data.affix.byId.get("LongThaw").props.power : 1, Int), cast 1, null);
                     this.setAffectS(8, f * 0.6);
                     var flag: Bool;
                     if (super.hasReceivedAffix("IceBleed") && this._level.game.hero != null) {
@@ -7586,7 +7586,7 @@ class Mob extends Entity {
                         flag = false;
                     }
                     if (flag) {
-                        var inf: Rows.AffixRow;
+                        var inf: Data.Affix;
                         inf = Data.affix.byId.get("IceBleed");
                         var gameHero2: en.Hero;
                         gameHero2 = this._level.game.hero;
@@ -7603,7 +7603,7 @@ class Mob extends Entity {
             }
         }
         if (x == 133 && isActive && super.hasReceivedAffix("ThawArea")) {
-            var r: Null<Float> = (cast Data.affix.byId.get("ThawArea") : Rows.AffixRow).props.radius;
+            var r: Null<Float> = Data.affix.byId.get("ThawArea").props.radius;
             this._level.fx.frostNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(r, Float) * 24.0, null);
             for (e in this._team.members) {
                 var flag2: Bool;
@@ -7636,7 +7636,7 @@ class Mob extends Entity {
                     } else {
                         e.popText(Lang.t._("Ralenti"), 6860505);
                     }
-                    e.setAffectS(133, f * 1.7 * cast(super.hasReceivedAffix("LongThaw") ? (cast Data.affix.byId.get("LongThaw") : Rows.AffixRow).props.power : 1, Int), cast 1, null);
+                    e.setAffectS(133, f * 1.7 * cast(super.hasReceivedAffix("LongThaw") ? Data.affix.byId.get("LongThaw").props.power : 1, Int), cast 1, null);
                 }
             }
         }
@@ -8671,7 +8671,7 @@ class Mob extends Entity {
         }
         var stomperDmgMult: Float;
         if (this._level.game.hero.inventory.hasItem("ASP_Stomper")) {
-            var stomperDmgMult2: Float = Cdb.toFloat((cast Data.item.byId.get("ASP_Stomper") : Rows.ItemRow2).props.prct);
+            var stomperDmgMult2: Float = Cdb.toFloat(Data.item.byId.get("ASP_Stomper").props.prct);
             stomperDmgMult = stomperDmgMult2;
         } else {
             stomperDmgMult = 1.0;
@@ -8835,7 +8835,7 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        if (this._infos.genTags & ((cast 1 : Int) << 2) == 0) {
+        if (!this._infos.genTags.has(Data.Mob_genTags.WorldBoss)) {
             if (!this.elite && this.affects[104].length > 0) {
                 return 0.33 * super.getBumpResistanceFactor();
             }
@@ -9431,7 +9431,7 @@ class Mob extends Entity {
                 walkY2 = this.aTarget.get_pf().walkY;
                 btTarget.cx = cast(x2, Int);
                 btTarget.cy = walkY2;
-                var inf: Rows.MobSkillRow;
+                var inf: Data.Mob_skill;
                 inf = this.getEliteSkillInfos("aggressiveTeleport");
                 this._level.game.cd._setF(83886080 | (this.btTarget.cx + -2 + this.btTarget.cy * (this._level == null ? null : this._level.map).wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
                 this._level.game.cd._setF(83886080 | (this.btTarget.cx + -1 + this.btTarget.cy * (this._level == null ? null : this._level.map).wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
@@ -9698,7 +9698,7 @@ class Mob extends Entity {
                 walkY2 = this.aTarget.get_pf().walkY;
                 btTarget.cx = cast(x2, Int);
                 btTarget.cy = walkY2;
-                var inf: Rows.MobSkillRow;
+                var inf: Data.Mob_skill;
                 inf = this.getEliteSkillInfos("necromancedTeleport");
                 if (inf != null) {
                     this._level.game.cd._setF(83886080 | (this.btTarget.cx + -2 + this.btTarget.cy * (this._level == null ? null : this._level.map).wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
@@ -10519,7 +10519,7 @@ class Mob extends Entity {
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
-                    flag4 = this._infos.genTags & 1 << 2 != 0;
+                    flag4 = this._infos.genTags.has(Data.Mob_genTags.WorldBoss);
                 } else {
                     flag4 = true;
                 }
@@ -10563,7 +10563,7 @@ class Mob extends Entity {
                         if (this._infos == null) {
                             this._infos = Data.mob.byId.get(this.type);
                         }
-                        flag5 = this._infos.genTags & 1 << 7 == 0;
+                        flag5 = !this._infos.genTags.has(Data.Mob_genTags.NoTeleportIfElite);
                     } else {
                         flag5 = false;
                     }
@@ -10608,7 +10608,7 @@ class Mob extends Entity {
             this._infos = Data.mob.byId.get(this.type);
         }
         var hasColl: Bool;
-        if (this._infos.genTags & 1 << 2 == 0 && this.collisionMode != CollisionMode.None && this.collisionMode != CollisionMode.IgnoreWalls) {
+        if (!this._infos.genTags.has(Data.Mob_genTags.WorldBoss) && this.collisionMode != CollisionMode.None && this.collisionMode != CollisionMode.IgnoreWalls) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var cx3: Int = this.cx;
             var cy2: Int = this.cy;

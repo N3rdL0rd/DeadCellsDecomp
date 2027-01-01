@@ -561,21 +561,21 @@ class LightedLayers extends h2d.Layers {
         var n: Null<Int> = 3;
         var rpMeta: Null<Int> = null;
         var rpVisual: Null<Int> = null;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = levelMap.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
         if (rpGen != null) {
-            captureFrameRTs = infosFlagsProps.genFlags & 1 << cast(rpGen, Int) != 0;
+            captureFrameRTs = infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen, Int) != 0;
         } else {
             if (rpLoot != null) {
-                captureFrameRTs = infosFlagsProps.lootFlags & 1 << cast(rpLoot, Int) != 0;
+                captureFrameRTs = infosFlagsProps.lootFlags.toInt() & 1 << cast(rpLoot, Int) != 0;
             } else {
                 if (n != null) {
-                    captureFrameRTs = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                    captureFrameRTs = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                 } else {
                     if (rpMeta != null) {
-                        captureFrameRTs = infosFlagsProps.metaFlags & 1 << cast(rpMeta, Int) != 0;
+                        captureFrameRTs = infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0;
                     } else {
                         if (rpVisual != null) {
-                            captureFrameRTs = infosFlagsProps.visualFlags & 1 << cast(rpVisual, Int) != 0;
+                            captureFrameRTs = infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVisual, Int) != 0;
                         } else {
                             captureFrameRTs = true;
                         }
@@ -583,7 +583,7 @@ class LightedLayers extends h2d.Layers {
                 }
             }
         }
-        if (captureFrameRTs || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) {
+        if (captureFrameRTs || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
             var t: h3d.mat.Texture;
             t =         if (this.rtFreeIdx > 0) {
                 this.rtFree[--this.rtFreeIdx];

@@ -1273,21 +1273,21 @@ class DashShield extends tool.weap.BaseShield {
                 var n57: Null<Int> = 5;
                 var metaBit: Null<Int> = null;
                 var visualBit: Null<Int> = null;
-                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+                var infosFlagsProps: Data.Level_flagsProps;
                 infosFlagsProps = this.owner._level.map.infos.flagsProps;
                 if (genBit != null) {
-                    flag33 = infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0;
+                    flag33 = infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0;
                 } else {
                     if (lootBit != null) {
-                        flag33 = infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0;
+                        flag33 = infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0;
                     } else {
                         if (n57 != null) {
-                            flag33 = infosFlagsProps.gameplayFlags & 1 << cast(n57, Int) != 0;
+                            flag33 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n57, Int) != 0;
                         } else {
                             if (metaBit != null) {
-                                flag33 = infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0;
+                                flag33 = infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0;
                             } else {
-                                flag33 = visualBit == null || infosFlagsProps.visualFlags & 1 << cast(visualBit, Int) != 0;
+                                flag33 = visualBit == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0;
                             }
                         }
                     }
@@ -1727,7 +1727,7 @@ class DashShield extends tool.weap.BaseShield {
             this.owner._level.fx.chargeCaster(this.owner, ratio, 16411901);
             if (ratio >= 1.0) {
                 this.hasDashCharged = true;
-                this.dashMul = cast((cast Data.affix.byId.get("ChargedDash") : Rows.AffixRow).props.multiplier, Float);
+                this.dashMul = cast(Data.affix.byId.get("ChargedDash").props.multiplier, Float);
                 this.fxColor = 16411901;
                 var owner3: en.Hero;
                 var owner3 = this.owner;

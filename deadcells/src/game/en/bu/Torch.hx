@@ -106,7 +106,7 @@ class Torch extends en.Bullet {
                 this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_throwtorch_hit, (this.lastStablePt.cx + 0.5) * 24.0, (this.lastStablePt.cy + 0.5) * 24.0, null, null, null);
             }
             var weaponItem: tool.InventItem = this.weaponItem;
-            var inf: Rows.ItemRow2 = (cast weaponItem.getItemData());
+            var inf: Data.Item = (weaponItem.getItemData());
             Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf.props.distance, Float)), (x2, y) -> {
         var weaponItem: Bool;
         var n3: Int;

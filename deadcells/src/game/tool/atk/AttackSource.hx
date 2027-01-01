@@ -45,11 +45,11 @@ class AttackSourceImpl<T:Entity> implements tool.atk.AttackSource {
         flag = false;
     }
     if (flag) {
-        dmgBonusMul += cast((cast Data.affix.byId.get("FullLifeDamage") : Rows.AffixRow).props.prct, Float);
+        dmgBonusMul += cast(Data.affix.byId.get("FullLifeDamage").props.prct, Float);
     }
     if (!atk.hasTag(13)) {
         if (this.parent.affects[50].length > 0 && !atk.hasTag(12)) {
-            dmgBonusMul += cast((cast Data.affix.byId.get("CounterAttack") : Rows.AffixRow).props.prct, Float);
+            dmgBonusMul += cast(Data.affix.byId.get("CounterAttack").props.prct, Float);
             this.parent.removeAllAffects(50);
         }
     }
@@ -70,7 +70,7 @@ class AttackSourceImpl<T:Entity> implements tool.atk.AttackSource {
 
     public function postHitResultUpdate(atk: tool.atk.AttackData, target: Entity): Void {
         if (atk.isSuccess() && atk.hasAffix("OvershieldOnCrit") && atk.hitResult == HitResult.Critical) {
-            var inf: Rows.AffixRow = Data.affix.byId.get("OvershieldOnCrit");
+            var inf = Data.affix.byId.get("OvershieldOnCrit");
             this.parent.setAffectS(125, cast(inf.props.duration, Float), this.parent.maxLife * cast(inf.props.prct, Float), null);
         }
     }

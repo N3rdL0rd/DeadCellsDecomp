@@ -44,7 +44,7 @@ class EndCollectorPostSmash extends GameCinematic {
         var hSprite: HSprite = spriteLib.h_get(animGroup, 0.5, 0.5);
         this.deadHero = hSprite;
         this.deadHero.set_visible(false);
-        var inf: Rows.SkinRow = this.hero.getSkinInfo();
+        var inf: Data.Skin = this.hero.getSkinInfo();
         var map: h3d.mat.Texture = Assets.getHeroColorMap(inf);
         var normalTexture: h3d.mat.Texture = spriteLib.getNormalMapFromGroup(animGroup);
         if (map != null) {

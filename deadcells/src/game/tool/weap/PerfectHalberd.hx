@@ -104,7 +104,7 @@ class PerfectHalberd extends tool.Weapon {
         var ownerCd: tool.Cooldown;
         if (a.isSuccess()) {
             if (this.item.hasAffix("AlmostPerfect")) {
-                propsPrct = (cast Data.affix.byId.get("DevilMayComb") : Rows.AffixRow).props.prct2;
+                propsPrct = Data.affix.byId.get("DevilMayComb").props.prct2;
                 if (propsPrct == null) {
                     propsPrct3 = 0.0;
                 } else {

@@ -110,26 +110,26 @@ class SecretExitOpening extends GameCinematic {
         var n: Null<Int> = 3;
         var rtMeta: Null<Int> = null;
         var rtVisual: Null<Int> = null;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = curLevelMap.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = curLevelMap.infos.flagsProps;
         var hasFlag: Bool;
         if (rtGen != null) {
-            hasFlag = infosFlagsProps.genFlags & 1 << cast(rtGen, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(rtGen, Int) != 0;
         } else {
             if (rtLoot != null) {
-                hasFlag = infosFlagsProps.lootFlags & 1 << cast(rtLoot, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(rtLoot, Int) != 0;
             } else {
                 if (n != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                 } else {
                     if (rtMeta != null) {
-                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(rtMeta, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(rtMeta, Int) != 0;
                     } else {
-                        hasFlag = rtVisual == null || infosFlagsProps.visualFlags & 1 << cast(rtVisual, Int) != 0;
+                        hasFlag = rtVisual == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(rtVisual, Int) != 0;
                     }
                 }
             }
         }
-        if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && curLevelMap.infos.group != 3 && curLevelMap.infos.group != 1) {
+        if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && curLevelMap.infos.group != Data.Level_group.Challenge && curLevelMap.infos.group != Data.Level_group.Transition) {
             this.cm.__add(function() {
         var perma: Null<Bool> = true;
         if (perma == null) {

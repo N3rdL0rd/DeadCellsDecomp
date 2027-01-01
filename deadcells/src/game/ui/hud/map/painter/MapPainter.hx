@@ -20,50 +20,50 @@ class MapPainter {
         this.hasReflectFlag = false;
         this.level = level;
         var n: Null<Int> = 0;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.level.map.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = this.level.map.infos.flagsProps;
         var zzShiftGen0: Null<Int> = null;
         var zzShiftLoot0: Null<Int> = null;
         var zzShiftGameplay0: Null<Int> = null;
         var zzShiftMeta0: Null<Int> = null;
         var hasReflectFlag: Bool;
         if (zzShiftGen0 != null) {
-            hasReflectFlag = infosFlagsProps.genFlags & 1 << cast(zzShiftGen0, Int) != 0;
+            hasReflectFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(zzShiftGen0, Int) != 0;
         } else {
             if (zzShiftLoot0 != null) {
-                hasReflectFlag = infosFlagsProps.lootFlags & 1 << cast(zzShiftLoot0, Int) != 0;
+                hasReflectFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot0, Int) != 0;
             } else {
                 if (zzShiftGameplay0 != null) {
-                    hasReflectFlag = infosFlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay0, Int) != 0;
+                    hasReflectFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay0, Int) != 0;
                 } else {
                     if (zzShiftMeta0 != null) {
-                        hasReflectFlag = infosFlagsProps.metaFlags & 1 << cast(zzShiftMeta0, Int) != 0;
+                        hasReflectFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta0, Int) != 0;
                     } else {
-                        hasReflectFlag = n == null || infosFlagsProps.visualFlags & 1 << cast(n, Int) != 0;
+                        hasReflectFlag = n == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(n, Int) != 0;
                     }
                 }
             }
         }
         this.hasReflectFlag = hasReflectFlag;
         var n2: Null<Int> = 2;
-        var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.level.map.infos.flagsProps;
+        var infosFlagsProps2: Data.Level_flagsProps = this.level.map.infos.flagsProps;
         var zzShiftGen1: Null<Int> = null;
         var zzShiftLoot1: Null<Int> = null;
         var zzShiftGameplay1: Null<Int> = null;
         var zzShiftMeta1: Null<Int> = null;
         var hasHorizonFlag: Bool;
         if (zzShiftGen1 != null) {
-            hasHorizonFlag = infosFlagsProps2.genFlags & 1 << cast(zzShiftGen1, Int) != 0;
+            hasHorizonFlag = infosFlagsProps2.genFlags.toInt() & 1 << cast(zzShiftGen1, Int) != 0;
         } else {
             if (zzShiftLoot1 != null) {
-                hasHorizonFlag = infosFlagsProps2.lootFlags & 1 << cast(zzShiftLoot1, Int) != 0;
+                hasHorizonFlag = infosFlagsProps2.lootFlags.toInt() & 1 << cast(zzShiftLoot1, Int) != 0;
             } else {
                 if (zzShiftGameplay1 != null) {
-                    hasHorizonFlag = infosFlagsProps2.gameplayFlags & 1 << cast(zzShiftGameplay1, Int) != 0;
+                    hasHorizonFlag = infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay1, Int) != 0;
                 } else {
                     if (zzShiftMeta1 != null) {
-                        hasHorizonFlag = infosFlagsProps2.metaFlags & 1 << cast(zzShiftMeta1, Int) != 0;
+                        hasHorizonFlag = infosFlagsProps2.metaFlags.toInt() & 1 << cast(zzShiftMeta1, Int) != 0;
                     } else {
-                        hasHorizonFlag = n2 == null || infosFlagsProps2.visualFlags & 1 << cast(n2, Int) != 0;
+                        hasHorizonFlag = n2 == null || infosFlagsProps2.visualFlags.toInt() & 1 << cast(n2, Int) != 0;
                     }
                 }
             }
@@ -123,21 +123,21 @@ class MapPainter {
         var zzShiftGameplay: Null<Int> = null;
         var zzShiftMeta: Null<Int> = null;
         var n: Null<Int> = 2;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.level.map.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = this.level.map.infos.flagsProps;
         var hasFlag: Bool;
         if (zzShiftGen != null) {
-            hasFlag = infosFlagsProps.genFlags & 1 << cast(zzShiftGen, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(zzShiftGen, Int) != 0;
         } else {
             if (zzShiftLoot != null) {
-                hasFlag = infosFlagsProps.lootFlags & 1 << cast(zzShiftLoot, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0;
             } else {
                 if (zzShiftGameplay != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0;
                 } else {
                     if (zzShiftMeta != null) {
-                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(zzShiftMeta, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta, Int) != 0;
                     } else {
-                        hasFlag = n == null || infosFlagsProps.visualFlags & 1 << cast(n, Int) != 0;
+                        hasFlag = n == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(n, Int) != 0;
                     }
                 }
             }
@@ -314,8 +314,8 @@ class MapPainter {
                 c = 2769573;
                 if (room != null) {
                     var roomRType: String = room.rType;
-                    var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-                    var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+                    var infosFlagsProps: Data.Level_flagsProps;
+                    var infosFlagsProps2: Data.Level_flagsProps;
                     switch (roomRType) {
                         case "Boss":
                             c = 9043968;
@@ -330,18 +330,18 @@ class MapPainter {
                             infosFlagsProps = this.level.map.infos.flagsProps;
                             var hasFlag: Bool;
                             if (n3 != null) {
-                                hasFlag = infosFlagsProps.genFlags & 1 << cast(n3, Int) != 0;
+                                hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(n3, Int) != 0;
                             } else {
                                 if (zzShiftLoot0 != null) {
-                                    hasFlag = infosFlagsProps.lootFlags & 1 << cast(zzShiftLoot0, Int) != 0;
+                                    hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot0, Int) != 0;
                                 } else {
                                     if (zzShiftGameplay0 != null) {
-                                        hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay0, Int) != 0;
+                                        hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay0, Int) != 0;
                                     } else {
                                         if (zzShiftMeta0 != null) {
-                                            hasFlag = infosFlagsProps.metaFlags & 1 << cast(zzShiftMeta0, Int) != 0;
+                                            hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta0, Int) != 0;
                                         } else {
-                                            hasFlag = zzShiftVisual0 != null ? infosFlagsProps.visualFlags & 1 << cast(zzShiftVisual0, Int) != 0 : true;
+                                            hasFlag = zzShiftVisual0 != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(zzShiftVisual0, Int) != 0 : true;
                                         }
                                     }
                                 }
@@ -358,18 +358,18 @@ class MapPainter {
                             infosFlagsProps2 = this.level.map.infos.flagsProps;
                             var hasFlag2: Bool;
                             if (n4 != null) {
-                                hasFlag2 = infosFlagsProps2.genFlags & 1 << cast(n4, Int) != 0;
+                                hasFlag2 = infosFlagsProps2.genFlags.toInt() & 1 << cast(n4, Int) != 0;
                             } else {
                                 if (zzShiftLoot1 != null) {
-                                    hasFlag2 = infosFlagsProps2.lootFlags & 1 << cast(zzShiftLoot1, Int) != 0;
+                                    hasFlag2 = infosFlagsProps2.lootFlags.toInt() & 1 << cast(zzShiftLoot1, Int) != 0;
                                 } else {
                                     if (zzShiftGameplay1 != null) {
-                                        hasFlag2 = infosFlagsProps2.gameplayFlags & 1 << cast(zzShiftGameplay1, Int) != 0;
+                                        hasFlag2 = infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay1, Int) != 0;
                                     } else {
                                         if (zzShiftMeta1 != null) {
-                                            hasFlag2 = infosFlagsProps2.metaFlags & 1 << cast(zzShiftMeta1, Int) != 0;
+                                            hasFlag2 = infosFlagsProps2.metaFlags.toInt() & 1 << cast(zzShiftMeta1, Int) != 0;
                                         } else {
-                                            hasFlag2 = zzShiftVisual1 != null ? infosFlagsProps2.visualFlags & 1 << cast(zzShiftVisual1, Int) != 0 : true;
+                                            hasFlag2 = zzShiftVisual1 != null ? infosFlagsProps2.visualFlags.toInt() & 1 << cast(zzShiftVisual1, Int) != 0 : true;
                                         }
                                     }
                                 }
@@ -811,7 +811,7 @@ class MapPainter {
                 }
             } else {
                 var n2: Null<Int> = 0;
-                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+                var infosFlagsProps: Data.Level_flagsProps;
                 infosFlagsProps = this.level.map.infos.flagsProps;
                 var zzShiftGen: Null<Int> = null;
                 var zzShiftLoot: Null<Int> = null;
@@ -819,18 +819,18 @@ class MapPainter {
                 var zzShiftMeta: Null<Int> = null;
                 var hasFlag: Bool;
                 if (zzShiftGen != null) {
-                    hasFlag = infosFlagsProps.genFlags & 1 << cast(zzShiftGen, Int) != 0;
+                    hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(zzShiftGen, Int) != 0;
                 } else {
                     if (zzShiftLoot != null) {
-                        hasFlag = infosFlagsProps.lootFlags & 1 << cast(zzShiftLoot, Int) != 0;
+                        hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0;
                     } else {
                         if (zzShiftGameplay != null) {
-                            hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay, Int) != 0;
+                            hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0;
                         } else {
                             if (zzShiftMeta != null) {
-                                hasFlag = infosFlagsProps.metaFlags & 1 << cast(zzShiftMeta, Int) != 0;
+                                hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta, Int) != 0;
                             } else {
-                                hasFlag = n2 == null || infosFlagsProps.visualFlags & 1 << cast(n2, Int) != 0;
+                                hasFlag = n2 == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(n2, Int) != 0;
                             }
                         }
                     }

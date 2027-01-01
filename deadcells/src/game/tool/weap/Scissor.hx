@@ -122,21 +122,21 @@ class Scissor extends tool.Weapon {
                             this.owner._level.fx.scissorKillAnnounce((e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, 1);
                             this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.scissors_Combo, null, null, null);
                             this.delayer.addS(null, function() {
-                            var mobData: Rows.MobRow;
+                            var mobData: Data.Mob;
                             var flag: Bool;
                             var value: Null<Float>;
                             var value2: Null<Float>;
                             if (eMob._infos == null) {
-                                var mobData: Rows.MobRow = Data.mob.byId.get(eMob.type);
+                                var mobData = Data.mob.byId.get(eMob.type);
                                 eMob._infos = mobData;
                             }
-                            var realWid: Int = eMob._infos.genTags & 1 << 2;
+                            var realWid: Int = eMob._infos.genTags.toInt() & 1 << 2;
                             if (realWid == 0) {
                                 if (eMob._infos == null) {
                                     mobData = Data.mob.byId.get(eMob.type);
                                     eMob._infos = mobData;
                                 }
-                                flag = eMob._infos.group == 4;
+                                flag = eMob._infos.group == Data.Mob_group.MiniBoss;
                             } else {
                                 flag = true;
                             }
@@ -370,7 +370,7 @@ class Scissor extends tool.Weapon {
             if (mob._infos == null) {
                 mob._infos = Data.mob.byId.get(mob.type);
             }
-            flag = mob._infos.genTags & (1 << (2 : UInt)) == 0;
+            flag = mob._infos.genTags.toInt() & (1 << (2 : UInt)) == 0;
         } else {
             flag = false;
         }

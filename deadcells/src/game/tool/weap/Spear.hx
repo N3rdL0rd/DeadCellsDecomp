@@ -14,7 +14,7 @@ class Spear extends tool.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
-        var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        var props: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
         if (props.bump != null) {
             var owner2: en.Hero = this.owner;
             var ownerDir: Int = this.owner.dir;

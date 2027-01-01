@@ -46,8 +46,8 @@ class ScriptManager {
         }
     }
 
-    public function getCustomLevelInfo(_levelInfo: Rows.LevelRow2): Rows.LevelRow2 {
-        if (this.struct != null && this.struct.active && (_levelInfo == null || _levelInfo != null && _levelInfo.id == "ModedLevel")) {
+    public function getCustomLevelInfo(_levelInfo: Data.Level): Data.Level {
+        if (this.struct != null && this.struct.active && (_levelInfo == null || _levelInfo != null && _levelInfo.id == Data.LevelKind.ModedLevel)) {
             return this.struct.getCustomLevelInfo(_levelInfo);
         }
         return _levelInfo;

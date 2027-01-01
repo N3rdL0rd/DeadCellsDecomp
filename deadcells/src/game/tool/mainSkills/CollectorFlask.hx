@@ -8,7 +8,7 @@ import tool.Weapon;
 import en.Active;
 
 class CollectorFlask extends tool.mainSkills.Heal {
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Data.Hero_skills) {
         super(hero, game, skillInfos);
     }
 
@@ -178,6 +178,6 @@ class CollectorFlask extends tool.mainSkills.Heal {
     }
 
     public override function getHealingSpeedMul(): Float {
-        return cast((cast Data.item.byId.get("SpecialFlask") : Rows.ItemRow2).props.prct, Float);
+        return cast(Data.item.byId.get("SpecialFlask").props.prct, Float);
     }
 }

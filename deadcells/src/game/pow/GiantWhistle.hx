@@ -10,13 +10,13 @@ class GiantWhistle extends Power {
 
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         super.setDurationS(cast(itemData.props.duration, Float) + 0.1);
         this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_giant_whistle_call, this.owner.get_headX(), this.owner.get_headY(), null, null, null);
@@ -27,7 +27,7 @@ class GiantWhistle extends Power {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         cd2.setF("calling", cast(itemData2.props.duration, Float) * 0.5 * cd3.baseFps, false);
     }
@@ -56,13 +56,13 @@ class GiantWhistle extends Power {
                     target2 = this.target;
                     var targetCellY: Float;
                     targetCellY = target2.cy + target2.yr;
-                    var itemData: Rows.ItemRow2;
+                    var itemData: Data.Item;
                     if (this.item == null) {
                         itemData = null;
                     } else {
                         var item3: tool.InventItem;
                         item3 = this.item;
-                        itemData = (cast item3.getItemData());
+                        itemData = (item3.getItemData());
                     }
                     fx2.giantShoryuken(targetCellX * 24.0, targetCellY * 24.0, cast(itemData.props.duration, Float) / 2.0, this.target);
                     this.shoryuken(this.target);
@@ -74,7 +74,7 @@ class GiantWhistle extends Power {
                             if (e._infos == null) {
                                 e._infos = Data.mob.byId.get(e.type);
                             }
-                            if (e._infos.genTags & 1 << 2 == 0 && !Std.is(e, en.mob.AmazonBase)) {
+                            if (!e._infos.genTags.has(Data.Mob_genTags.WorldBoss) && !Std.is(e, en.mob.AmazonBase)) {
                                 e.lockAiS(0.3);
                             }
                             this.owner._level.fx.wakeUp(e);
@@ -83,13 +83,13 @@ class GiantWhistle extends Power {
                             cd2 = this.cd;
                             var cd3: tool.Cooldown;
                             cd3 = this.cd;
-                            var itemData2: Rows.ItemRow2;
+                            var itemData2: Data.Item;
                             if (this.item == null) {
                                 itemData2 = null;
                             } else {
                                 var item4: tool.InventItem;
                                 item4 = this.item;
-                                itemData2 = (cast item4.getItemData());
+                                itemData2 = (item4.getItemData());
                             }
                             cd2.setF("answerEcho", cast(itemData2.props.duration, Float) / 8.0 * cd3.baseFps, false);
                             this.target = e;
@@ -131,13 +131,13 @@ class GiantWhistle extends Power {
                     target7 = this.target;
                     var targetCellY: Float;
                     targetCellY = target7.cy + target7.yr;
-                    var itemData3: Rows.ItemRow2;
+                    var itemData3: Data.Item;
                     if (this.item == null) {
                         itemData3 = null;
                     } else {
                         var item5: tool.InventItem;
                         item5 = this.item;
-                        itemData3 = (cast item5.getItemData());
+                        itemData3 = (item5.getItemData());
                     }
                     fx3.giantShoryuken(targetCellX * 24.0, targetCellY * 24.0, cast(itemData3.props.duration, Float) / 2.0, this.target, true);
                     this.shoryuken(this.target);
@@ -157,7 +157,7 @@ class GiantWhistle extends Power {
                     if (e._infos == null) {
                         e._infos = Data.mob.byId.get(e.type);
                     }
-                    if (e._infos.genTags & 1 << 2 == 0 && !Std.is(e, en.mob.AmazonBase)) {
+                    if (!e._infos.genTags.has(Data.Mob_genTags.WorldBoss) && !Std.is(e, en.mob.AmazonBase)) {
                         e.lockAiS(0.3);
                     }
                     this.owner._level.fx.wakeUp(e);
@@ -166,13 +166,13 @@ class GiantWhistle extends Power {
                     cd4 = this.cd;
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
-                    var itemData4: Rows.ItemRow2;
+                    var itemData4: Data.Item;
                     if (this.item == null) {
                         itemData4 = null;
                     } else {
                         var item6: tool.InventItem;
                         item6 = this.item;
-                        itemData4 = (cast item6.getItemData());
+                        itemData4 = (item6.getItemData());
                     }
                     cd4.setF("answer", cast(itemData4.props.duration, Float) / 8.0 * cd5.baseFps, false);
                     this.target = e;
@@ -306,12 +306,12 @@ class GiantWhistle extends Power {
     public function shoryuken(e: Entity): Void {
         var owner2: Entity = this.owner;
         var item3: tool.InventItem = this.item;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData = (cast item4.getItemData());
+            itemData = (item4.getItemData());
         }
         var propsPower: Dynamic = itemData.props.power;
         var propsPower3: Float;
@@ -409,22 +409,22 @@ class GiantWhistle extends Power {
             this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_giant_whistle_hit, e.get_headX(), e.get_headY(), null, null, null);
             this.owner._level.viewport.shakeS(0.0, 4.0, 0.5);
             var me: Boot = Boot.ME;
-            var itemData2: Rows.ItemRow2;
+            var itemData2: Data.Item;
             if (this.item == null) {
                 itemData2 = null;
             } else {
                 var item5: tool.InventItem;
                 item5 = this.item;
-                itemData2 = (cast item5.getItemData());
+                itemData2 = (item5.getItemData());
             }
             me.slowMo(cast(itemData2.props.duration2, Float), 0.35, true, null);
-            var itemData3: Rows.ItemRow2;
+            var itemData3: Data.Item;
             if (this.item == null) {
                 itemData3 = null;
             } else {
                 var item6: tool.InventItem;
                 item6 = this.item;
-                itemData3 = (cast item6.getItemData());
+                itemData3 = (item6.getItemData());
             }
             e.bump(0.0, -cast(itemData3.props.bump, Float), null);
             if ((e.life <= 0 || e.destroyed) && Std.random(100) <= 5) {
@@ -466,35 +466,35 @@ class GiantWhistle extends Power {
                     }
                     dist = Math.sqrt(distSq);
                 }
-                var itemData4: Rows.ItemRow2;
+                var itemData4: Data.Item;
                 if (this.item == null) {
                     itemData4 = null;
                 } else {
                     var item7: tool.InventItem;
                     item7 = this.item;
-                    itemData4 = (cast item7.getItemData());
+                    itemData4 = (item7.getItemData());
                 }
                 if (cast(itemData4.props.distance, Float) >= dist) {
-                    var itemData5: Rows.ItemRow2;
+                    var itemData5: Data.Item;
                     if (this.item == null) {
                         itemData5 = null;
                     } else {
                         var item8: tool.InventItem;
                         item8 = this.item;
-                        itemData5 = (cast item8.getItemData());
+                        itemData5 = (item8.getItemData());
                     }
                     var propsBump: Float;
                     propsBump = cast(itemData5.props.bump, Float);
                     var dir: Int = (oth2 == null ? e.dir : ((oth2.cx + oth2.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1));
                     var rand: Float;
                     rand = propsBump * dir * (0.8 + Math.random() * 0.3999999999999999);
-                    var itemData6: Rows.ItemRow2;
+                    var itemData6: Data.Item;
                     if (this.item == null) {
                         itemData6 = null;
                     } else {
                         var item9: tool.InventItem;
                         item9 = this.item;
-                        itemData6 = (cast item9.getItemData());
+                        itemData6 = (item9.getItemData());
                     }
                     oth2.bump(rand, -cast(itemData6.props.bump, Float) * (0.4 + Math.random() * 0.19999999999999996), null);
                     oth2.setAffectS(8, 0.5);
@@ -507,21 +507,21 @@ class GiantWhistle extends Power {
                 var n2: Null<Int> = 5;
                 var rpMeta: Null<Int> = null;
                 var rpVisual: Null<Int> = null;
-                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
+                var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
                 if (rpGen != null) {
-                    flag4 = infosFlagsProps.genFlags & 1 << cast(rpGen, Int) != 0;
+                    flag4 = infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen, Int) != 0;
                 } else {
                     if (rpLoot != null) {
-                        flag4 = infosFlagsProps.lootFlags & 1 << cast(rpLoot, Int) != 0;
+                        flag4 = infosFlagsProps.lootFlags.toInt() & 1 << cast(rpLoot, Int) != 0;
                     } else {
                         if (n2 != null) {
-                            flag4 = infosFlagsProps.gameplayFlags & 1 << cast(n2, Int) != 0;
+                            flag4 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0;
                         } else {
                             if (rpMeta != null) {
-                                flag4 = infosFlagsProps.metaFlags & 1 << cast(rpMeta, Int) != 0;
+                                flag4 = infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0;
                             } else {
                                 if (rpVisual != null) {
-                                    flag4 = infosFlagsProps.visualFlags & 1 << cast(rpVisual, Int) != 0;
+                                    flag4 = infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVisual, Int) != 0;
                                 } else {
                                     flag4 = true;
                                 }
@@ -551,26 +551,26 @@ class GiantWhistle extends Power {
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    var itemData7: Rows.ItemRow2;
+                    var itemData7: Data.Item;
                     if (this.item == null) {
                         itemData7 = null;
                     } else {
                         var item10: tool.InventItem;
                         item10 = this.item;
-                        itemData7 = (cast item10.getItemData());
+                        itemData7 = (item10.getItemData());
                     }
                     if (dist < cast(itemData7.props.distance, Float)) {
                         var owner4: Entity;
                         owner4 = this.owner;
                         var item11: tool.InventItem;
                         item11 = this.item;
-                        var itemData8: Rows.ItemRow2;
+                        var itemData8: Data.Item;
                         if (this.item == null) {
                             itemData8 = null;
                         } else {
                             var item12: tool.InventItem;
                             item12 = this.item;
-                            itemData8 = (cast item12.getItemData());
+                            itemData8 = (item12.getItemData());
                         }
                         var propsPower2: Dynamic;
                         propsPower2 = itemData8.props.power;

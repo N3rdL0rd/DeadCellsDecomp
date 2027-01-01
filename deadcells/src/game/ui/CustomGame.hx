@@ -49,7 +49,7 @@ class CGWidget extends h2d.Flow {
         this.hasAlt = false;
         this.isSlider = false;
         super.set_horizontalSpacing(Std.int(8.0 * Main.ME.pixelScale));
-        var v02: Null<Float> = (cast Data.gui.byId.get("op_paddingLeftMain") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("op_paddingLeftMain").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
         }
@@ -420,7 +420,7 @@ class CustomGame extends Process {
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg2: BG = this.bg;
         var str2: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
-        var v02: Null<Float> = (cast Data.gui.byId.get(str2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(str2).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + str2;
         }
@@ -913,7 +913,7 @@ class CustomGame extends Process {
                         });
                             var v02: Null<Float>;
                             var rpGuiKey = "op_paddingLeftMain";
-                            v02 = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            v02 = Data.gui.byId.get(rpGuiKey).v0;
                             if (v02 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey;
                             }
@@ -1037,11 +1037,11 @@ class CustomGame extends Process {
                         onUpdateValue = fn21;
                         this.createToggleWidget(label, text, cgDataOldShopCategories, onUpdateValue);
                     } else {
-                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en terminant la recherche \"::researchName::\".",{ researchName: Lang.t.get((cast Data.item.byId.get("ShopCategories") : Rows.ItemRow2).name, null) }), function(): Void {
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en terminant la recherche \"::researchName::\".",{ researchName: Lang.t.get(Data.item.byId.get("ShopCategories").name, null) }), function(): Void {
                         });
                             var v03: Null<Float>;
                             var rpGuiKey2 = "op_paddingLeftMain";
-                            v03 = (cast Data.gui.byId.get(rpGuiKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            v03 = Data.gui.byId.get(rpGuiKey2).v0;
                             if (v03 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey2;
                             }
@@ -1121,7 +1121,7 @@ class CustomGame extends Process {
                         });
                             var v04: Null<Float>;
                             var rpGuiKey3 = "op_paddingLeftMain";
-                            v04 = (cast Data.gui.byId.get(rpGuiKey3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            v04 = Data.gui.byId.get(rpGuiKey3).v0;
                             if (v04 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey3;
                             }
@@ -1132,7 +1132,7 @@ class CustomGame extends Process {
                         });
                             var v05: Null<Float>;
                             var rpGuiKey4 = "op_paddingLeftMain";
-                            v05 = (cast Data.gui.byId.get(rpGuiKey4) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            v05 = Data.gui.byId.get(rpGuiKey4).v0;
                             if (v05 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey4;
                             }
@@ -1143,7 +1143,7 @@ class CustomGame extends Process {
                         });
                             var v06: Null<Float>;
                             var rpGuiKey5 = "op_paddingLeftMain";
-                            v06 = (cast Data.gui.byId.get(rpGuiKey5) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            v06 = Data.gui.byId.get(rpGuiKey5).v0;
                             if (v06 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey5;
                             }
@@ -1211,7 +1211,7 @@ class CustomGame extends Process {
                         });
                             var v07: Null<Float>;
                             var rpGuiKey6 = "op_paddingLeftMain";
-                            v07 = (cast Data.gui.byId.get(rpGuiKey6) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            v07 = Data.gui.byId.get(rpGuiKey6).v0;
                             if (v07 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey6;
                             }
@@ -1222,7 +1222,7 @@ class CustomGame extends Process {
                         });
                             var v08: Null<Float>;
                             var rpGuiKey7 = "op_paddingLeftMain";
-                            v08 = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            v08 = Data.gui.byId.get(rpGuiKey7).v0;
                             if (v08 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey7;
                             }
@@ -1233,7 +1233,7 @@ class CustomGame extends Process {
                         });
                             var v09: Null<Float>;
                             var rpGuiKey8 = "op_paddingLeftMain";
-                            v09 = (cast Data.gui.byId.get(rpGuiKey8) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            v09 = Data.gui.byId.get(rpGuiKey8).v0;
                             if (v09 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey8;
                             }
@@ -1244,7 +1244,7 @@ class CustomGame extends Process {
                         });
                             var v010: Null<Float>;
                             var rpGuiKey9 = "op_paddingLeftMain";
-                            v010 = (cast Data.gui.byId.get(rpGuiKey9) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            v010 = Data.gui.byId.get(rpGuiKey9).v0;
                             if (v010 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey9;
                             }
@@ -1294,7 +1294,7 @@ class CustomGame extends Process {
                         });
                             var v011: Null<Float>;
                             var rpGuiKey10 = "op_paddingLeftMain";
-                            v011 = (cast Data.gui.byId.get(rpGuiKey10) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            v011 = Data.gui.byId.get(rpGuiKey10).v0;
                             if (v011 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey10;
                             }
@@ -1305,7 +1305,7 @@ class CustomGame extends Process {
                         });
                             var v012: Null<Float>;
                             var rpGuiKey11 = "op_paddingLeftMain";
-                            v012 = (cast Data.gui.byId.get(rpGuiKey11) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            v012 = Data.gui.byId.get(rpGuiKey11).v0;
                             if (v012 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey11;
                             }
@@ -1316,7 +1316,7 @@ class CustomGame extends Process {
                         });
                             var v013: Null<Float>;
                             var rpGuiKey12 = "op_paddingLeftMain";
-                            v013 = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            v013 = Data.gui.byId.get(rpGuiKey12).v0;
                             if (v013 == null) {
                                 throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                             }
@@ -1606,7 +1606,7 @@ class CustomGame extends Process {
         var flow: h2d.Flow = new h2d.Flow(this.mainFlow);
         flow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
         flow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        var v02: Null<Float> = (cast Data.gui.byId.get("op_paddingLeftMain") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("op_paddingLeftMain").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
         }
@@ -1634,7 +1634,7 @@ class CustomGame extends Process {
 
     public function createButtonWidget(str: String, subStr: String, onVal: (Void -> Void)): Pkg_ui_CustomGame_CGWidget {
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
-        var v02: Null<Float> = (cast Data.gui.byId.get("op_paddingLeftMain") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("op_paddingLeftMain").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
         }
@@ -2380,16 +2380,16 @@ class CustomGame extends Process {
         wrapper.set_maxWidth(customStageWidth);
         wrapper.isItem = true;
         this.widgets.push(wrapper);
-        var groupItems: Array<Rows.ItemRow3> = (cast Data.item.all : Array<Rows.ItemRow3>).copy();
-        var items2: Array<Rows.ItemRow3> = ([] : Array<Rows.ItemRow3>);
+        var groupItems: Array<Data.Item> = Data.item.all.toArrayCopy();
+        var items2: Array<Data.Item> = ([] : Array<Data.Item>);
         var all = groupItems;
         for (item in all) {
             var flag: Bool;
-            if (item.group == group) {
-                var list: Array<{ var tag: String; }>;
-                list = ([] : Array<{ var tag: String; }>);
-                for (tag2 in item.tags) {
-                    if (tag2.tag == "NotRealItem") {
+            if (item.group.toInt() == group) {
+                var list: Array<Data.Item_tags>;
+                list = ([] : Array<Data.Item_tags>);
+                for (tag2 in item.tags.castArray()) {
+                    if (tag2.tagId == Data.ItemTagKind.NotRealItem) {
                         list.push(tag2);
                     }
                 }
@@ -2402,18 +2402,18 @@ class CustomGame extends Process {
             }
         }
         groupItems = items2;
-        groupItems.sort(function(a: Rows.ItemRow3, b: Rows.ItemRow3): Int {
-            return (this.user.itemMeta.hasUnlockedItem(a.id) && !this.user.itemMeta.hasUnlockedItem(b.id) ? -1 : 1);
+        groupItems.sort(function(a: Data.Item, b: Data.Item): Int {
+            return (this.user.itemMeta.hasUnlockedItem(a.id.toString()) && !this.user.itemMeta.hasUnlockedItem(b.id.toString()) ? -1 : 1);
         });
         for (groupItem in groupItems) {
-            if (tool.DLC.itemIsPressHidden(groupItem.id)) {
+            if (tool.DLC.itemIsPressHidden(groupItem.id.toString())) {
                 continue;
             }
-            if (!this.user.itemMeta.hasUnlockedItem(groupItem.id) && this.cgData.itemIsLocked(groupItem.id)) {
-                this.cgData.unlockItem(groupItem.id);
+            if (!this.user.itemMeta.hasUnlockedItem(groupItem.id.toString()) && this.cgData.itemIsLocked(groupItem.id.toString())) {
+                this.cgData.unlockItem(groupItem.id.toString());
             }
             var iw: Pkg_ui_CustomGame_CGWidget;
-            iw = this.createItemWidget(groupItem.id, wrapper);
+            iw = this.createItemWidget(groupItem.id.toString(), wrapper);
             items.push(iw);
         }
         wrapper.reflow();
@@ -2421,7 +2421,7 @@ class CustomGame extends Process {
         var metaItems: Array<String> = ([] : Array<String>);
         var captured = groupItems;
         for (item2 in captured) {
-            metaItems.push(item2.id);
+            metaItems.push(item2.id.toString());
         }
         new CustomItemManager(this, null, metaItems);
         return;
@@ -2438,20 +2438,20 @@ class CustomGame extends Process {
         wrapper.set_maxWidth(customStageWidth);
         wrapper.isItem = true;
         this.widgets.push(wrapper);
-        var all: Array<Rows.ItemRow2> = (cast Data.item.all : Array<Rows.ItemRow2>).copy();
-        all.sort(function(a: Rows.ItemRow2, b: Rows.ItemRow2): Int {
-        if (this.user.itemMeta.hasUnlockedItem(a.id) == this.user.itemMeta.hasUnlockedItem(b.id)) {
-            return -Reflect.compare((cast a : Data.Item).tier1, (cast b : Data.Item).tier1);
+        var all: Array<Data.Item> = Data.item.all.toArrayCopy();
+        all.sort(function(a: Data.Item, b: Data.Item): Int {
+        if (this.user.itemMeta.hasUnlockedItem(a.id.toString()) == this.user.itemMeta.hasUnlockedItem(b.id.toString())) {
+            return -Reflect.compare(a.tier1, b.tier1);
         }
-        return (this.user.itemMeta.hasUnlockedItem(a.id) ? -1 : 1);
+        return (this.user.itemMeta.hasUnlockedItem(a.id.toString()) ? -1 : 1);
         });
         for (s in all) {
-            if (s.group == group && s.droppable && !tool.DLC.itemIsPressHidden(s.id)) {
-                if (!this.user.itemMeta.hasUnlockedItem(s.id) && this.cgData.itemIsLocked(s.id)) {
-                    this.cgData.unlockItem(s.id);
+            if (s.group.toInt() == group && s.droppable && !tool.DLC.itemIsPressHidden(s.id.toString())) {
+                if (!this.user.itemMeta.hasUnlockedItem(s.id.toString()) && this.cgData.itemIsLocked(s.id.toString())) {
+                    this.cgData.unlockItem(s.id.toString());
                 }
                 var iw: Pkg_ui_CustomGame_CGWidget;
-                iw = this.createItemWidget(s.id, wrapper);
+                iw = this.createItemWidget(s.id.toString(), wrapper);
                 var minWidth: Int;
                 minWidth = Std.int(this.get_pixelScale() * 24.0);
                 wrapper.getProperties(iw).minWidth = minWidth;
@@ -2845,12 +2845,12 @@ class CustomGame extends Process {
 
     public function presetOnlyTier(t: String): Void {
         this.cgData = CustomGameData.load(true, null);
-        var items = (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>);
+        var items = Data.item.all;
         var idx: Int = 0;
         while (idx < items.length) {
             var i = items[idx++];
-            if (this.user.itemMeta.hasUnlockedItem(i.id) && i.droppable && i.tier1 != t && i.tier2 != t) {
-                this.cgData.lockItem(i.id);
+            if (this.user.itemMeta.hasUnlockedItem(i.id.toString()) && i.droppable && i.tier1Id.toString() != t && i.tier2Id.toString() != t) {
+                this.cgData.lockItem(i.id.toString());
             }
         }
         this.cgData.save(null);
@@ -2859,18 +2859,18 @@ class CustomGame extends Process {
     public function presetFullCloseCombat(): Void {
         this.cgData = CustomGameData.load(true, null);
         this.cgData.legendariesDisabled = true;
-        var items = (cast Data.item.all : Array<Rows.ItemRow2>);
+        var items = Data.item.all;
         var idx: Int = 0;
         while (idx < items.length) {
             var i = items[idx++];
             if (!i.droppable) {
                 continue;
             }
-            if (!this.user.itemMeta.hasUnlockedItem(i.id)) {
+            if (!this.user.itemMeta.hasUnlockedItem(i.id.toString())) {
                 continue;
             }
-            if (i.group != 4 && i.group != 6 && i.id != "Wings" && i.id != "DamageBuff" && i.id != "LeechBuff" && i.id != "ExtraHeal" && i.id != "Hook" && i.id != "BackBlink" && i.id != "DamageAura" && i.id != "Shockwave" && i.id != "P_CDR_Kill" && i.id != "P_DmgKill" && i.id != "P_DmgRevenge" && i.id != "P_ManyMobsAround" && i.id != "P_Bleed" && i.id != "P_Yolo" && i.id != "P_QuickHeal" && i.id != "P_Rally" && i.id != "P_Health" && i.id != "P_Traps" && i.id != "P_Disengage") {
-                this.cgData.lockItem(i.id);
+            if (i.group != Data.Item_group.Melee && i.group != Data.Item_group.Shield && i.id != Data.ItemKind.Wings && i.id != Data.ItemKind.DamageBuff && i.id != Data.ItemKind.LeechBuff && i.id != Data.ItemKind.ExtraHeal && i.id != Data.ItemKind.Hook && i.id != Data.ItemKind.BackBlink && i.id != Data.ItemKind.DamageAura && i.id != Data.ItemKind.Shockwave && i.id != Data.ItemKind.P_CDR_Kill && i.id != Data.ItemKind.P_DmgKill && i.id != Data.ItemKind.P_DmgRevenge && i.id != Data.ItemKind.P_ManyMobsAround && i.id != Data.ItemKind.P_Bleed && i.id != Data.ItemKind.P_Yolo && i.id != Data.ItemKind.P_QuickHeal && i.id != Data.ItemKind.P_Rally && i.id != Data.ItemKind.P_Health && i.id != Data.ItemKind.P_Traps && i.id != Data.ItemKind.P_Disengage) {
+                this.cgData.lockItem(i.id.toString());
             }
         }
         this.cgData.forcedLeftWeapon = { id: "StartSword", forgeLevel: 0 };
@@ -2882,18 +2882,18 @@ class CustomGame extends Process {
         this.cgData = CustomGameData.load(true, null);
         this.cgData.legendariesDisabled = true;
         this.cgData.unlimitedAmmo = true;
-        var items = (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>);
+        var items = Data.item.all;
         var idx: Int = 0;
         while (idx < items.length) {
             var i = items[idx++];
             if (!i.droppable) {
                 continue;
             }
-            if (!this.user.itemMeta.hasUnlockedItem(i.id)) {
+            if (!this.user.itemMeta.hasUnlockedItem(i.id.toString())) {
                 continue;
             }
-            if (i.group != 5 && i.group != 1 && i.group != 0 && i.id != "SlowOrb" && i.id != "Tornado" && i.id != "KnivesCircle" && i.id != "DamageBuff" && i.id != "LeechBuff" && i.id != "ExtraHeal" && i.id != "ToxicCloud" && i.id != "P_CDR_Distance" && i.id != "P_DeployedDmg" && i.id != "P_DeathBomb" && i.id != "P_NoMobAround" && i.id != "P_AmmoOnHit" && i.id != "P_Ammo" && i.id != "P_Yolo" && i.id != "P_QuickHeal" && i.id != "P_Rally" && i.id != "P_Health" && i.id != "P_Traps" && i.id != "P_Disengage") {
-                this.cgData.lockItem(i.id);
+            if (i.group != Data.Item_group.Ranged && i.group != Data.Item_group.Grenade && i.group != Data.Item_group.DeployedTrap && i.id != Data.ItemKind.SlowOrb && i.id != Data.ItemKind.Tornado && i.id != Data.ItemKind.KnivesCircle && i.id != Data.ItemKind.DamageBuff && i.id != Data.ItemKind.LeechBuff && i.id != Data.ItemKind.ExtraHeal && i.id != Data.ItemKind.ToxicCloud && i.id != Data.ItemKind.P_CDR_Distance && i.id != Data.ItemKind.P_DeployedDmg && i.id != Data.ItemKind.P_DeathBomb && i.id != Data.ItemKind.P_NoMobAround && i.id != Data.ItemKind.P_AmmoOnHit && i.id != Data.ItemKind.P_Ammo && i.id != Data.ItemKind.P_Yolo && i.id != Data.ItemKind.P_QuickHeal && i.id != Data.ItemKind.P_Rally && i.id != Data.ItemKind.P_Health && i.id != Data.ItemKind.P_Traps && i.id != Data.ItemKind.P_Disengage) {
+                this.cgData.lockItem(i.id.toString());
             }
         }
         this.cgData.forcedLeftWeapon = { id: "StartSword", forgeLevel: 0 };
@@ -2912,13 +2912,13 @@ class CustomGame extends Process {
         this.cgData.curseHitOnePercent = true;
         this.cgData.freeObjectDisabled = true;
         var perks: Array<String> = ["P_Bleed", "P_CDR_Kill", "P_DmgKill", "P_ManyMobsAround", "P_DeathBomb", "P_SpeedBuff"];
-        var items = (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>);
+        var items = Data.item.all;
         var idx: Int = 0;
         while (idx < items.length) {
             var i = items[idx++];
-            if (i.droppable && i.id != "PokebombUnlock" && this.user.itemMeta.hasUnlockedItem(i.id)) {
-                if (i.id != "RandomCC" && i.id != "RandomBow" && i.id != "RandomShield" && perks.indexOf(i.id, null) == -1) {
-                    this.cgData.lockItem(i.id);
+            if (i.droppable && i.id != Data.ItemKind.PokebombUnlock && this.user.itemMeta.hasUnlockedItem(i.id.toString())) {
+                if (i.id != Data.ItemKind.RandomCC && i.id != Data.ItemKind.RandomBow && i.id != Data.ItemKind.RandomShield && perks.indexOf(i.id.toString(), null) == -1) {
+                    this.cgData.lockItem(i.id.toString());
                 }
             }
         }
@@ -2941,18 +2941,18 @@ class CustomGame extends Process {
     public function presetFireAndFlame(): Void {
         this.cgData = CustomGameData.load(true, null);
         var all: Array<String> = ["FireTurret", "FireBomb", "OilBomb", "Burner", "ThrowingTorch", "FireBall", "FlameThrower", "BackBlink", "Hook", "RootTrap", "RootBomb", "DamageBuff", "LeechBuff", "HolyWater"];
-        var items = (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>);
+        var items = Data.item.all;
         var idx: Int = 0;
         while (idx < items.length) {
             var i = items[idx++];
             if (!i.droppable) {
                 continue;
             }
-            if (!this.user.itemMeta.hasUnlockedItem(i.id)) {
+            if (!this.user.itemMeta.hasUnlockedItem(i.id.toString())) {
                 continue;
             }
-            if (all.indexOf(i.id, null) == -1) {
-                this.cgData.lockItem(i.id);
+            if (all.indexOf(i.id.toString(), null) == -1) {
+                this.cgData.lockItem(i.id.toString());
             }
         }
         this.cgData.forcedLeftWeapon = { id: "Burner", forgeLevel: 0 };
@@ -3162,7 +3162,7 @@ class CustomGame extends Process {
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg4: BG = this.bg;
         var str: String = (bg4.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-        var v02: Null<Float> = (cast Data.gui.byId.get(str) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(str).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + str;
         }
@@ -3170,7 +3170,7 @@ class CustomGame extends Process {
         var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg2: BG = this.bg;
         var str2: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
-        var v03: Null<Float> = (cast Data.gui.byId.get(str2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v03: Null<Float> = Data.gui.byId.get(str2).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + str2;
         }
@@ -3180,7 +3180,7 @@ class CustomGame extends Process {
             var mask: h2d.Mask = this.mask;
             var bg3: BG = this.bg;
             var str3: String = (bg3.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-            var v04: Null<Float> = (cast Data.gui.byId.get(str3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v04: Null<Float> = Data.gui.byId.get(str3).v0;
             if (v04 == null) {
                 throw "Castle - GUI : there is no float value for " + str3;
             }
@@ -3211,7 +3211,7 @@ class CustomGame extends Process {
             var title4: Text = this.title;
             var bg5: BG = this.bg;
             var str4: String = (bg5.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-            var v05: Null<Float> = (cast Data.gui.byId.get(str4) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v05: Null<Float> = Data.gui.byId.get(str4).v0;
             if (v05 == null) {
                 throw "Castle - GUI : there is no float value for " + str4;
             }
@@ -3229,7 +3229,7 @@ class CustomGame extends Process {
         {
             var boxScroller2: UIBox = this.boxScroller;
             var subKey: String = cast "op_paddingLeftSub";
-            var v06: Null<Float> = (cast Data.gui.byId.get(subKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v06: Null<Float> = Data.gui.byId.get(subKey).v0;
             if (v06 == null) {
                 throw "Castle - GUI : there is no float value for " + subKey;
             }
@@ -3495,7 +3495,7 @@ class CustomGame extends Process {
     public override function postUpdate(): Void {
         super.postUpdate();
         var value: Float = this.ftime * 0.1;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("co_blinkCursorSpeed").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
         }

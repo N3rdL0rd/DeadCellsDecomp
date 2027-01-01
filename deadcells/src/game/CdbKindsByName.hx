@@ -8,12 +8,12 @@ class CdbKindsByName {
         }
         if (CdbKindsByName.roomMarker == null) {
             CdbKindsByName.roomMarker = new haxe.ds.StringMap<String>();
-            var varArr: Array<{ @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }> = cast (cast (Data.roomMarker.all));
+            var varArr: Array<Data.RoomMarker> = Data.roomMarker.all;
             var varI: Int = 0;
             while (true) {
                 if (varI >= varArr.length) break;
                 var k = varArr[varI++];
-                CdbKindsByName.roomMarker.set(k.id, k.id);
+                CdbKindsByName.roomMarker.set(k.id.toString(), k.id.toString());
             }
         }
         if (!CdbKindsByName.roomMarker.exists(name)) {
@@ -30,12 +30,12 @@ class CdbKindsByName {
         }
         if (CdbKindsByName.lightConf == null) {
             CdbKindsByName.lightConf = new haxe.ds.StringMap<String>();
-            var varArr: Array<{ var animated: Bool; var color: Int; var decayPower: Dynamic; var decayStart: Dynamic; var depth: Dynamic; var disableWallShadows: Bool; var intensity: Dynamic; var name: String; var radius: Dynamic; }> = cast (cast (Data.lightConf.all));
+            var varArr: Array<Data.LightConf> = Data.lightConf.all;
             var varI: Int = 0;
             while (true) {
                 if (varI >= varArr.length) break;
                 var k = varArr[varI++];
-                CdbKindsByName.lightConf.set(k.name, k.name);
+                CdbKindsByName.lightConf.set(k.name.toString(), k.name.toString());
             }
         }
         if (!CdbKindsByName.lightConf.exists(name)) {
@@ -52,12 +52,12 @@ class CdbKindsByName {
         }
         if (CdbKindsByName.mob == null) {
             CdbKindsByName.mob = new haxe.ds.StringMap<String>();
-            var varArr: Array<Rows.MobRow> = cast (cast (Data.mob.all));
+            var varArr: Array<Data.Mob> = Data.mob.all;
             var varI: Int = 0;
             while (true) {
                 if (varI >= varArr.length) break;
                 var k = varArr[varI++];
-                CdbKindsByName.mob.set(k.id, k.id);
+                CdbKindsByName.mob.set(k.id.toString(), k.id.toString());
             }
         }
         if (!CdbKindsByName.mob.exists(name)) {
@@ -74,12 +74,12 @@ class CdbKindsByName {
         }
         if (CdbKindsByName.item == null) {
             CdbKindsByName.item = new haxe.ds.StringMap<String>();
-            var varArr: Array<Rows.ItemRow2> = cast (cast (Data.item.all));
+            var varArr: Array<Data.Item> = Data.item.all;
             var varI: Int = 0;
             while (true) {
                 if (varI >= varArr.length) break;
                 var k = varArr[varI++];
-                CdbKindsByName.item.set(k.id, k.id);
+                CdbKindsByName.item.set(k.id.toString(), k.id.toString());
             }
         }
         if (!CdbKindsByName.item.exists(name)) {
@@ -96,12 +96,12 @@ class CdbKindsByName {
         }
         if (CdbKindsByName.level == null) {
             CdbKindsByName.level = new haxe.ds.StringMap<String>();
-            var varArr: Array<Rows.LevelRow2> = cast (cast (Data.level.all));
+            var varArr: Array<Data.Level> = Data.level.all;
             var varI: Int = 0;
             while (true) {
                 if (varI >= varArr.length) break;
                 var k = varArr[varI++];
-                CdbKindsByName.level.set(k.id, k.id);
+                CdbKindsByName.level.set(k.id.toString(), k.id.toString());
             }
         }
         if (!CdbKindsByName.level.exists(name)) {
@@ -118,12 +118,12 @@ class CdbKindsByName {
         }
         if (CdbKindsByName.layer == null) {
             CdbKindsByName.layer = new haxe.ds.StringMap<String>();
-            var varArr: Array<{ var id: String; }> = cast (cast (Data.layer.all));
+            var varArr: Array<Data.Layer> = Data.layer.all;
             var varI: Int = 0;
             while (true) {
                 if (varI >= varArr.length) break;
                 var k = varArr[varI++];
-                CdbKindsByName.layer.set(k.id, k.id);
+                CdbKindsByName.layer.set(k.id.toString(), k.id.toString());
             }
         }
         if (!CdbKindsByName.layer.exists(name)) {
@@ -140,12 +140,12 @@ class CdbKindsByName {
         }
         if (CdbKindsByName.dlc == null) {
             CdbKindsByName.dlc = new haxe.ds.StringMap<String>();
-            var varArr: Array<{ var icon: Rows.ItemRowIcon; var id: String; var lockByDefault: Bool; var pressHidden: Bool; }> = cast (cast (Data.dlc.all));
+            var varArr: Array<Data.Dlc> = Data.dlc.all;
             var varI: Int = 0;
             while (true) {
                 if (varI >= varArr.length) break;
                 var k = varArr[varI++];
-                CdbKindsByName.dlc.set(k.id, k.id);
+                CdbKindsByName.dlc.set(k.id.toString(), k.id.toString());
             }
         }
         if (!CdbKindsByName.dlc.exists(name)) {

@@ -780,8 +780,8 @@ class Decoy extends en.Mob {
         var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind7: tool.InventItemKind;
         var byId4: haxe.ds.StringMap<Dynamic>;
-        var itemData: Rows.ItemRow2;
-        var props4: Rows.ItemRowProps;
+        var itemData: Data.Item;
+        var props4: Data.Item_props;
         var debuff: Null<Float>;
         var flag22: Bool;
         var dist2: Float;
@@ -810,8 +810,8 @@ class Decoy extends en.Mob {
         var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind8: tool.InventItemKind;
         var byId5: haxe.ds.StringMap<Dynamic>;
-        var itemData2: Rows.ItemRow2;
-        var props5: Rows.ItemRowProps;
+        var itemData2: Data.Item;
+        var props5: Data.Item_props;
         var distance: Null<Float>;
         var level2: pr.Level;
         var gameHero: en.Hero;
@@ -819,7 +819,7 @@ class Decoy extends en.Mob {
         var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind9: tool.InventItemKind;
         var byId6: haxe.ds.StringMap<Dynamic>;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind10: tool.InventItemKind;
         var item3: tool.InventItem = this.item;
@@ -975,8 +975,8 @@ class Decoy extends en.Mob {
                 var byId2: haxe.ds.StringMap<Dynamic> = dataItem4.byId;
                 item7._itemData = dataItem4.byId.get(kindId);
             }
-            var itemData4: Rows.ItemRow2 = (cast item7._itemData);
-            var props2: Rows.ItemRowProps = item7._itemData.props;
+            var itemData4: Data.Item = (item7._itemData);
+            var props2: Data.Item_props = item7._itemData.props;
             var castTime2: Null<Float> = props2.castTime;
             var castTime3: Float = cast(props2.castTime, Float);
             var value18: Float = 0.8 * i / cast(n, Int);
@@ -1455,8 +1455,8 @@ class Decoy extends en.Mob {
                     byId3 = dataItem5.byId;
                     item10._itemData = dataItem5.byId.get(kindId);
                 }
-                var itemData5: Rows.ItemRow2 = (cast item10._itemData);
-                var props3: Rows.ItemRowProps = item10._itemData.props;
+                var itemData5: Data.Item = (item10._itemData);
+                var props3: Data.Item_props = item10._itemData.props;
                 var power: Dynamic = props3.power2;
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this, item9, props3.power2);
                 tool.atk.AttackUtils.hit(a, e);
@@ -1496,7 +1496,7 @@ class Decoy extends en.Mob {
                         byId4 = dataItem6.byId;
                         item8._itemData = dataItem6.byId.get(kindId);
                     }
-                    itemData = (cast item8._itemData);
+                    itemData = (item8._itemData);
                     props4 = item8._itemData.props;
                     debuff = props4.debuff;
                     e.setAffectS(8, cast(props4.debuff, Float));
@@ -1506,20 +1506,20 @@ class Decoy extends en.Mob {
         }
         if (this._level != null) {
             var n72: Null<Int> = 5;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
+            var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
             if (null != null) {
-                flag22 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                flag22 = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    flag22 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    flag22 = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     if (n72 != null) {
-                        flag22 = infosFlagsProps.gameplayFlags & 1 << cast(n72, Int) != 0;
+                        flag22 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n72, Int) != 0;
                     } else {
                         if (null != null) {
-                            flag22 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            flag22 = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                         } else {
-                            flag22 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            flag22 = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
@@ -1594,7 +1594,7 @@ class Decoy extends en.Mob {
                     byId5 = dataItem7.byId;
                     item11._itemData = dataItem7.byId.get(kindId);
                 }
-                itemData2 = (cast item11._itemData);
+                itemData2 = (item11._itemData);
                 props5 = item11._itemData.props;
                 distance = props5.distance;
                 if (dist2 < cast(props5.distance, Float)) {
@@ -1635,7 +1635,7 @@ class Decoy extends en.Mob {
                         byId6 = dataItem8.byId;
                         item12._itemData = dataItem8.byId.get(kindId);
                     }
-                    itemData3 = (cast item12._itemData);
+                    itemData3 = (item12._itemData);
                     tool.atk.AttackUtils.createFromHeroAndHit(gameHero, item12._itemData.props.power2, null, entity);
                 }
             }

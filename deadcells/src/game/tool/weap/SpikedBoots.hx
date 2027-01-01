@@ -9,7 +9,7 @@ class SpikedBoots extends tool.Weapon {
         super(o, i);
     }
 
-    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         super.dynOnFxFrame(s, cinf);
         var lastFx2: HSprite = this.lastFx;
         var lastFx3: HSprite = this.lastFx;

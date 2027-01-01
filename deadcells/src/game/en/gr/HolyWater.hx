@@ -26,7 +26,7 @@ class HolyRain extends Entity {
         super(lvl, parent.cx, parent.cy);
         this.item = item;
         this.parent = parent;
-        var itemInf: Rows.ItemRow2 = (cast item.getItemData());
+        var itemInf: Data.Item = (item.getItemData());
         super.set_team(parent._team);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("destroy", cast(itemInf.props.duration, Float) * this.cd.baseFps, false);
@@ -54,10 +54,10 @@ class HolyRain extends Entity {
 
         super.init();
         var item: tool.InventItem = this.item;
-        var itemInf: Rows.ItemRow2 = (cast item.getItemData());
-        this.tickRate = cast(itemInf.props.tick, Float) * cast((cast Data.affix.byId.get("ItemCrash") : Rows.AffixRow).props.multiplier, Float);
+        var itemInf: Data.Item = (item.getItemData());
+        this.tickRate = cast(itemInf.props.tick, Float) * cast(Data.affix.byId.get("ItemCrash").props.multiplier, Float);
         super.createLight(1129841, 2.0, cast(itemInf.props.height, Float) * 1.5, 0.75);
-        if (this._level.map.infos.props.biomeType == 1) {
+        if (this._level.map.infos.props.biomeType == Data.Level_props_biomeType.Outdoor) {
             var parent2: Entity = this.parent;
             var parent3: Entity = this.parent;
             this._level.scroller.lightningPos = this._level.viewport.getNormalizeScreenPos((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5 - 192.0);
@@ -80,7 +80,7 @@ class HolyRain extends Entity {
     public override function initGfx(): Void {
         super.initGfx();
         var item: tool.InventItem = this.item;
-        var itemInf: Rows.ItemRow2 = (cast item.getItemData());
+        var itemInf: Data.Item = (item.getItemData());
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -109,7 +109,7 @@ class HolyRain extends Entity {
             return;
         }
         var item: tool.InventItem = this.item;
-        var itemInf: Rows.ItemRow2 = (cast item.getItemData());
+        var itemInf: Data.Item = (item.getItemData());
         this._level.fx.holyRain(this.sbRain, 742292);
         var area: tool.Area = new tool.Area(720.0, cast 480);
         area.setRelativePos(this, 0.0, 0.0);
@@ -203,7 +203,7 @@ class HolyWater extends en.gr.GrenadeSkill {
             cd2.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
             this.onTrigger();
             if (super.hasReceivedAffix("OilDeploy")) {
-                var inf2: Rows.AffixRow;
+                var inf2: Data.Affix;
                 inf2 = Data.affix.byId.get("OilDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
@@ -213,7 +213,7 @@ class HolyWater extends en.gr.GrenadeSkill {
     });
             }
             if (super.hasReceivedAffix("PoisonDeploy")) {
-                var inf2: Rows.AffixRow;
+                var inf2: Data.Affix;
                 inf2 = Data.affix.byId.get("PoisonDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
@@ -225,10 +225,10 @@ class HolyWater extends en.gr.GrenadeSkill {
         return;
     });
             }
-            if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast((cast Data.affix.byId.get("MiracleOfLife") : Rows.AffixRow).props.prct, Float)) {
-                var mobData: Rows.MobRow;
+            if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast(Data.affix.byId.get("MiracleOfLife").props.prct, Float)) {
+                var mobData: Data.Mob;
                 mobData = Data.mob.byId.get("S_HeroChicken");
-                var affixData: Rows.AffixRow;
+                var affixData: Data.Affix;
                 affixData = Data.affix.byId.get("MiracleOfLife");
                 var propsPower: Dynamic;
                 propsPower = affixData.props.power;
@@ -298,7 +298,7 @@ class HolyWater extends en.gr.GrenadeSkill {
                 while (i < rtBound) {
                     i++;
                     var create: en.mob.S_HeroChicken;
-                    create = (cast en.Mob.create(mobData.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
+                    create = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                     hero.addSideKick(create);
                     create.set_team(hero._team);
                     create.parent = hero;
@@ -320,8 +320,8 @@ class HolyWater extends en.gr.GrenadeSkill {
 
     public override dynamic function onTrigger(): Void {
         var enumParam: String;
-        var itemData: Rows.ItemRow2;
-        var props: Rows.ItemRowProps;
+        var itemData: Data.Item;
+        var props: Data.Item_props;
         var propsPower2: Float;
         var str: String;
         var value: Float;
@@ -414,7 +414,7 @@ class HolyWater extends en.gr.GrenadeSkill {
                 }
                 item3._itemData = dataItem5.byId.get(enumParam);
             }
-            itemData = (cast item3._itemData);
+            itemData = (item3._itemData);
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroGrenade(this, item3._itemData.props.power);
             tool.atk.AttackUtils.hit(a, e);
         }
@@ -508,8 +508,8 @@ class HolyWater extends en.gr.GrenadeSkill {
             var n: Null<Int> = 5;
             var metaBit: Null<Int> = null;
             var visualBit: Null<Int> = null;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
-            flag = (genBit != null ? infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? infosFlagsProps.visualFlags & 1 << cast(visualBit, Int) != 0 : true)))));
+            var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
+            flag = (genBit != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true)))));
             if (flag) {
                 for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
                     if (listCurrentQuadElement == null) {
@@ -708,7 +708,7 @@ class HolyFire extends Entity {
         super(lvl, Std.int(px * 0.041666666666666664), Std.int(py * 0.041666666666666664));
         this.item = item;
         this.parent = parent;
-        var itemInf: Rows.ItemRow2 = (cast item.getItemData());
+        var itemInf: Data.Item = (item.getItemData());
         this.hei = cast(itemInf.props.height, Float) * 24.0;
         this.radius = cast(itemInf.props.width, Float) * 24.0;
         super.setPosPixel(px, py);
@@ -722,7 +722,7 @@ class HolyFire extends Entity {
     public override function init(): Void {
         super.init();
         var item: tool.InventItem = this.item;
-        var itemInf: Rows.ItemRow2 = (cast item.getItemData());
+        var itemInf: Data.Item = (item.getItemData());
         this.tickRate = cast(itemInf.props.tick, Float);
         super.createLight(1129841, 2.0, cast(itemInf.props.height, Float) * 1.5, 0.75);
     }
@@ -730,7 +730,7 @@ class HolyFire extends Entity {
     public override function initGfx(): Void {
         super.initGfx();
         var item: tool.InventItem = this.item;
-        var itemInf: Rows.ItemRow2 = (cast item.getItemData());
+        var itemInf: Data.Item = (item.getItemData());
         super.initSprite(Assets.fx, "fxHolyWaterFireStart", 0.5, 0.75, null, null, null, null);
         this.spr.get_anim().play("fxHolyWaterFireStart", null, null).play("fxHolyWaterFireLoop", 99999, true);
         this.spr.blendMode = h2d.BlendMode.Add;
@@ -760,7 +760,7 @@ class HolyFire extends Entity {
         var dotDmg: Float;
         super.fixedUpdate();
         var item: tool.InventItem = this.item;
-        var itemInf: Rows.ItemRow2 = (cast item.getItemData());
+        var itemInf: Data.Item = (item.getItemData());
         var area: tool.Area = new tool.Area(this.radius, this.hei);
         area.setRelativePos(this, 0.0, 0.0);
         if (area != null && ui.Console.ME.flags.exists("area")) {

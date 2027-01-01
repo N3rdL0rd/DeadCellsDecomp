@@ -30,13 +30,13 @@ class IceArmor extends Power {
                 }
             }
         } else {
-            var itemData: Rows.ItemRow2;
+            var itemData: Data.Item;
             if (this.item == null) {
                 itemData = null;
             } else {
                 var item3: tool.InventItem;
                 item3 = this.item;
-                itemData = (cast item3.getItemData());
+                itemData = (item3.getItemData());
             }
             var castTime: Null<Float> = itemData.props.castTime;
             if (castTime != null && !(0.0 >= cast(castTime, Float))) {
@@ -69,13 +69,13 @@ class IceArmor extends Power {
             if (this.item.hasAffix("WhiteWalker")) {
                 value2 = 99999.0;
             } else {
-                var itemData2: Rows.ItemRow2;
+                var itemData2: Data.Item;
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
                     var item4: tool.InventItem;
                     item4 = this.item;
-                    itemData2 = (cast item4.getItemData());
+                    itemData2 = (item4.getItemData());
                 }
                 value2 = cast(castTime, Float) + super.getModifiedDuration(cast(itemData2.props.duration2, Float));
             }
@@ -115,13 +115,13 @@ class IceArmor extends Power {
         if (this.item.hasAffix("WhiteWalker")) {
             modifiedDuration = 99999.0;
         } else {
-            var itemData: Rows.ItemRow2;
+            var itemData: Data.Item;
             if (this.item == null) {
                 itemData = null;
             } else {
                 var item: tool.InventItem;
                 item = this.item;
-                itemData = (cast item.getItemData());
+                itemData = (item.getItemData());
             }
             modifiedDuration = super.getModifiedDuration(cast(itemData.props.duration2, Float));
         }
@@ -143,7 +143,7 @@ class IceArmor extends Power {
                 cd2.setF("triggerOnce", 99999.0 * ice.cd.baseFps, false);
                 ice.onTrigger();
                 if (ice.hasReceivedAffix("OilDeploy")) {
-                    var inf2: Rows.AffixRow;
+                    var inf2: Data.Affix;
                     inf2 = Data.affix.byId.get("OilDeploy");
                     Bresenham.iterateDisc(ice.cx, ice.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (sourceGrenade.sightCheckCase(inf, var2, (null : Null<Int>))) {
@@ -153,7 +153,7 @@ class IceArmor extends Power {
     });
                 }
                 if (ice.hasReceivedAffix("PoisonDeploy")) {
-                    var inf2: Rows.AffixRow;
+                    var inf2: Data.Affix;
                     inf2 = Data.affix.byId.get("PoisonDeploy");
                     Bresenham.iterateDisc(ice.cx, ice.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (sourceGrenade.sightCheckCase(inf, var2, (null : Null<Int>))) {
@@ -165,10 +165,10 @@ class IceArmor extends Power {
         return;
     });
                 }
-                if (ice.hasReceivedAffix("MiracleOfLife") && Math.random() < cast((cast Data.affix.byId.get("MiracleOfLife") : Rows.AffixRow).props.prct, Float)) {
-                    var mobData: Rows.MobRow;
+                if (ice.hasReceivedAffix("MiracleOfLife") && Math.random() < cast(Data.affix.byId.get("MiracleOfLife").props.prct, Float)) {
+                    var mobData: Data.Mob;
                     mobData = Data.mob.byId.get("S_HeroChicken");
-                    var affixData: Rows.AffixRow;
+                    var affixData: Data.Affix;
                     affixData = Data.affix.byId.get("MiracleOfLife");
                     var propsPower: Dynamic;
                     propsPower = affixData.props.power;
@@ -238,7 +238,7 @@ class IceArmor extends Power {
                     while (i < n3) {
                         i++;
                         var create: en.mob.S_HeroChicken;
-                        create = (cast en.Mob.create(mobData.id, ice._level, ice.cx, ice.cy, Std.int((ice.brutalityTier + ice.survivalTier + ice.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
+                        create = (cast en.Mob.create(mobData.id.toString(), ice._level, ice.cx, ice.cy, Std.int((ice.brutalityTier + ice.survivalTier + ice.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                         hero.addSideKick(create);
                         create.set_team(hero._team);
                         create.parent = hero;

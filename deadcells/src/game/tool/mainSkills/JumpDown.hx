@@ -9,7 +9,7 @@ class JumpDown extends tool.HeroMainSkill {
     public var holdNormalJumpLock: Float;
     public var blackboard: tool.mainSkills.blackboards.JumpBlackBoard;
 
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Data.Hero_skills) {
         super(hero, game, skillInfos);
     }
 
@@ -21,7 +21,7 @@ class JumpDown extends tool.HeroMainSkill {
 
     public override function passiveFixedUpdate(): Void {
         super.passiveFixedUpdate();
-        if (!this.hero._level.game.hasCinematic() && !this.hero.controlsLocked() && Main.ME.options.controlTuto && !this.hero._level.game.isScoring() && this.hero._level.map.infos.id == "PrisonStart") {
+        if (!this.hero._level.game.hasCinematic() && !this.hero.controlsLocked() && Main.ME.options.controlTuto && !this.hero._level.game.isScoring() && this.hero._level.map.infos.id == Data.LevelKind.PrisonStart) {
             var hero2: en.Hero = this.hero;
             var flag: Bool;
             if (hero2._level != null) {

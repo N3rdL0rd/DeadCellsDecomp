@@ -35,8 +35,8 @@ class Pet extends Entity {
     }
 
     @:s public var item: tool.InventItem;
-    public var _baseInfCache: Rows.ItemRow2;
-    public var _buffedInfCache: Rows.ItemRow2;
+    public var _baseInfCache: Data.Item;
+    public var _buffedInfCache: Data.Item;
     @:s public var target: Entity;
     @:s public var petIdx: Int;
     @:s public var canBePet: Bool;
@@ -182,17 +182,17 @@ class Pet extends Entity {
     }
 
     public function buff(buffItem: tool.InventItem): Void {
-        var buffedInfCache: Rows.ItemRow2;
+        var buffedInfCache: Data.Item;
         var item3: tool.InventItem;
-        var itemData: Rows.ItemRow2;
-        var commonProps2: Rows.ItemRowCommonProps;
-        var item4: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var commonProps2: Data.Item_commonProps;
+        var item4: Data.Item;
         var item5: tool.InventItem;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         var item6: tool.InventItem;
-        var itemData3: Rows.ItemRow2;
-        var commonProps3: Rows.ItemRowCommonProps;
-        var item7: Rows.ItemRow2;
+        var itemData3: Data.Item;
+        var commonProps3: Data.Item_commonProps;
+        var item7: Data.Item;
         if (this.cd != null) {
             var cd3: tool.Cooldown = this.cd;
             var cd2: tool.Cooldown = this.cd;
@@ -201,17 +201,17 @@ class Pet extends Entity {
             } else {
                 if (this._baseInfCache == null) {
                     item3 = this.item;
-                    itemData = (cast item3.getItemData());
+                    itemData = (item3.getItemData());
                     this._baseInfCache = itemData;
                 } else {
                     itemData = this._baseInfCache;
                 }
                 commonProps2 = itemData.commonProps;
-                item4 = (cast ((cast commonProps2 : Data.Item_commonProps).item));
+                item4 = (cast (commonProps2.item));
                 if (item4 == null) {
                     if (this._baseInfCache == null) {
                         item5 = this.item;
-                        itemData2 = (cast item5.getItemData());
+                        itemData2 = (item5.getItemData());
                         this._baseInfCache = itemData2;
                         buffedInfCache = itemData2;
                     } else {
@@ -220,13 +220,13 @@ class Pet extends Entity {
                 } else {
                     if (this._baseInfCache == null) {
                         item6 = this.item;
-                        itemData3 = (cast item6.getItemData());
+                        itemData3 = (item6.getItemData());
                         this._baseInfCache = itemData3;
                     } else {
                         itemData3 = this._baseInfCache;
                     }
                     commonProps3 = itemData3.commonProps;
-                    item7 = (cast ((cast commonProps3 : Data.Item_commonProps).item));
+                    item7 = (cast (commonProps3.item));
                     this._buffedInfCache = item7;
                     buffedInfCache = item7;
                 }
@@ -282,29 +282,29 @@ class Pet extends Entity {
 
     public override function fixedUpdate(): Void {
         var flag: Bool;
-        var buffedInfCache: Rows.ItemRow2;
+        var buffedInfCache: Data.Item;
         var item3: tool.InventItem;
-        var itemData: Rows.ItemRow2;
-        var commonProps2: Rows.ItemRowCommonProps;
-        var item4: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var commonProps2: Data.Item_commonProps;
+        var item4: Data.Item;
         var item5: tool.InventItem;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         var item6: tool.InventItem;
-        var itemData3: Rows.ItemRow2;
-        var commonProps3: Rows.ItemRowCommonProps;
-        var item7: Rows.ItemRow2;
+        var itemData3: Data.Item;
+        var commonProps3: Data.Item_commonProps;
+        var item7: Data.Item;
         var inventory: tool.Inventory;
-        var buffedInfCache2: Rows.ItemRow2;
+        var buffedInfCache2: Data.Item;
         var item8: tool.InventItem;
-        var itemData4: Rows.ItemRow2;
-        var commonProps4: Rows.ItemRowCommonProps;
-        var item9: Rows.ItemRow2;
+        var itemData4: Data.Item;
+        var commonProps4: Data.Item_commonProps;
+        var item9: Data.Item;
         var item10: tool.InventItem;
-        var itemData5: Rows.ItemRow2;
+        var itemData5: Data.Item;
         var item11: tool.InventItem;
-        var itemData6: Rows.ItemRow2;
-        var commonProps5: Rows.ItemRowCommonProps;
-        var item12: Rows.ItemRow2;
+        var itemData6: Data.Item;
+        var commonProps5: Data.Item_commonProps;
+        var item12: Data.Item;
         var flag2: Bool;
         var flag3: Bool;
         super.fixedUpdate();
@@ -327,17 +327,17 @@ class Pet extends Entity {
             } else {
                 if (this._baseInfCache == null) {
                     item3 = this.item;
-                    itemData = (cast item3.getItemData());
+                    itemData = (item3.getItemData());
                     this._baseInfCache = itemData;
                 } else {
                     itemData = this._baseInfCache;
                 }
                 commonProps2 = itemData.commonProps;
-                item4 = (cast ((cast commonProps2 : Data.Item_commonProps).item));
+                item4 = (cast (commonProps2.item));
                 if (item4 == null) {
                     if (this._baseInfCache == null) {
                         item5 = this.item;
-                        itemData2 = (cast item5.getItemData());
+                        itemData2 = (item5.getItemData());
                         this._baseInfCache = itemData2;
                         buffedInfCache = itemData2;
                     } else {
@@ -346,13 +346,13 @@ class Pet extends Entity {
                 } else {
                     if (this._baseInfCache == null) {
                         item6 = this.item;
-                        itemData3 = (cast item6.getItemData());
+                        itemData3 = (item6.getItemData());
                         this._baseInfCache = itemData3;
                     } else {
                         itemData3 = this._baseInfCache;
                     }
                     commonProps3 = itemData3.commonProps;
-                    item7 = (cast ((cast commonProps3 : Data.Item_commonProps).item));
+                    item7 = (cast (commonProps3.item));
                     this._buffedInfCache = item7;
                     buffedInfCache = item7;
                 }
@@ -364,17 +364,17 @@ class Pet extends Entity {
                 } else {
                     if (this._baseInfCache == null) {
                         item8 = this.item;
-                        itemData4 = (cast item8.getItemData());
+                        itemData4 = (item8.getItemData());
                         this._baseInfCache = itemData4;
                     } else {
                         itemData4 = this._baseInfCache;
                     }
                     commonProps4 = itemData4.commonProps;
-                    item9 = (cast ((cast commonProps4 : Data.Item_commonProps).item));
+                    item9 = (cast (commonProps4.item));
                     if (item9 == null) {
                         if (this._baseInfCache == null) {
                             item10 = this.item;
-                            itemData5 = (cast item10.getItemData());
+                            itemData5 = (item10.getItemData());
                             this._baseInfCache = itemData5;
                             buffedInfCache2 = itemData5;
                         } else {
@@ -383,18 +383,18 @@ class Pet extends Entity {
                     } else {
                         if (this._baseInfCache == null) {
                             item11 = this.item;
-                            itemData6 = (cast item11.getItemData());
+                            itemData6 = (item11.getItemData());
                             this._baseInfCache = itemData6;
                         } else {
                             itemData6 = this._baseInfCache;
                         }
                         commonProps5 = itemData6.commonProps;
-                        item12 = (cast ((cast commonProps5 : Data.Item_commonProps).item));
+                        item12 = (cast (commonProps5.item));
                         this._buffedInfCache = item12;
                         buffedInfCache2 = item12;
                     }
                 }
-                flag2 = !inventory.hasItem(buffedInfCache2.id);
+                flag2 = !inventory.hasItem(buffedInfCache2.id.toString());
             } else {
                 flag2 = false;
             }
@@ -450,7 +450,7 @@ class Pet extends Entity {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        return this.canBePet && this._level.map.infos.group == 1;
+        return this.canBePet && this._level.map.infos.group == Data.Level_group.Transition;
     }
 
     public override function onFocus(): Void {

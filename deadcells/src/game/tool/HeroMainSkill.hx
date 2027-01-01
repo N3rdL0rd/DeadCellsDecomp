@@ -3,8 +3,8 @@ package tool;
 
 
 class HeroMainSkill implements hxbit.Serializable {
-    public static function create(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow): tool.HeroMainSkill {
-        var skillInfosSkill: String = skillInfos.skill;
+    public static function create(hero: en.Hero, game: pr.Game, skillInfos: Data.Hero_skills): tool.HeroMainSkill {
+        var skillInfosSkill: String = skillInfos.skillId.toString();
         switch (skillInfosSkill) {
             case "AirJumpBackflip":
                 return new tool.mainSkills.AirJumpBackflip(hero, game, skillInfos);
@@ -33,17 +33,17 @@ class HeroMainSkill implements hxbit.Serializable {
             case "RichterDodge":
                 return new tool.mainSkills.RichterDodge(hero, game, skillInfos);
         }
-        throw "Unknown main skill:" + skillInfos.skill;
+        throw "Unknown main skill:" + skillInfos.skillId.toString();
     }
 
     @:s public var hero: en.Hero;
-    @:s public var skillInfos: CdbRow<{ var cooldown: Float; var duration: Float; var flags: Null<Int>; var forbiddenItem: String; var props: { var affect: Null<Float>; var alpha: Null<Float>; var buff: Null<Float>; var buff2: Null<Float>; var color: Null<Int>; var color2: Null<Int>; var color3: Null<Int>; var count: Null<Int>; var duration2: Null<Float>; var duration3: Null<Float>; var pct: Null<Float>; var pct2: Null<Float>; var pct3: Null<Float>; var power: Null<Float>; var power2: Null<Float>; var power3: Null<Float>; var radius: Null<Float>; var radius2: Null<Float>; var speed: Null<Float>; var threshold: Null<Float>; }; var requiredItem: String; var skill: String; }>;
+    @:s public var skillInfos: CdbRow<Data.Hero_skills>;
     public var hold: Bool = false;
     @:s public var cd: tool.Cooldown;
     @:s public var duration: Float = 1.0;
     @:s public var cooldown: Float = 1.0;
 
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Data.Hero_skills) {
         this.hero = hero;
         this.skillInfos = skillInfos;
         this.cd = new tool.Cooldown(60.0, this.onCooldownEnd);
@@ -54,10 +54,10 @@ class HeroMainSkill implements hxbit.Serializable {
     }
 
     public function isEnabled(): Bool {
-        if ((cast this.skillInfos : Data.Hero_skills).requiredItem != null && !this.hero.inventory.hasItem(this.skillInfos.requiredItem)) {
+        if (this.skillInfos.requiredItem != null && !this.hero.inventory.hasItem(this.skillInfos.requiredItemId.toString())) {
             return false;
         }
-        return (cast this.skillInfos : Data.Hero_skills).forbiddenItem == null || !this.hero.inventory.hasItem(this.skillInfos.forbiddenItem);
+        return this.skillInfos.forbiddenItem == null || !this.hero.inventory.hasItem(this.skillInfos.forbiddenItemId.toString());
     }
 
     public function init(): Void {

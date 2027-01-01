@@ -6,12 +6,12 @@ class SkillEvent {
     public var skill: tool.skill.Skill;
     public var delay: Float;
     public var customId: String;
-    public var skillTrigger: { var desc: String; var icon: Rows.ItemRowIcon; var id: String; };
+    public var skillTrigger: Data.SkillTrigger;
     public var curRatio: Float;
     public var minRatio: Float;
     public var maxRatio: Float;
 
-    public function new(skill: tool.skill.Skill, delay: Float = 0.0, customId: String, trigger: { var desc: String; var icon: Rows.ItemRowIcon; var id: String; }, minMaxRatio: { var x: Float; var y: Float; }) {
+    public function new(skill: tool.skill.Skill, delay: Float = 0.0, customId: String, trigger: Data.SkillTrigger, minMaxRatio: { var x: Float; var y: Float; }) {
         this.canTrigger = true;
         if (minMaxRatio == null) {
             minMaxRatio = { x: cast 0, y: 1.0 };

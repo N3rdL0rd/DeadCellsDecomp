@@ -14,7 +14,7 @@ class ExtraHeal extends Power {
 
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var spd: Float = 3.0;
         var play: AnimManager = this.owner.spr.get_anim().play("headPopStart", null, null);
         if (!play.destroyed && play.stack.length > 0) {
@@ -29,7 +29,7 @@ class ExtraHeal extends Power {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         super.setDurationS(d + super.getModifiedDuration(cast(itemData.props.duration, Float)));
         var oldSkill: OldSkill = (cast this.owner : en.Hero).activeSkillsManager.getOldSkill(i);
@@ -70,7 +70,7 @@ class ExtraHeal extends Power {
         var enumParam: String = "casting";
         if (k == "casting") {
             var c: Int = 1109865;
-            var itemData: Rows.ItemRow2;
+            var itemData: Data.Item;
             if (this.item == null) {
                 itemData = null;
             } else {
@@ -111,11 +111,11 @@ class ExtraHeal extends Power {
                     }
                     item3._itemData = dataItem.byId.get(enumParam);
                 }
-                itemData = (cast item3._itemData);
+                itemData = (item3._itemData);
             }
             var duration: Float = super.getModifiedDuration(cast(itemData.props.duration, Float));
             var tier: Int = this.owner.getRelevantTierFor(this.item);
-            var itemData2: Rows.ItemRow2;
+            var itemData2: Data.Item;
             if (this.item == null) {
                 itemData2 = null;
             } else {
@@ -156,7 +156,7 @@ class ExtraHeal extends Power {
                     }
                     item4._itemData = dataItem2.byId.get(enumParam);
                 }
-                itemData2 = (cast item4._itemData);
+                itemData2 = (item4._itemData);
             }
             var propsPrct: Null<Float> = itemData2.props.prct;
             var propsPrct2: Float;
@@ -192,7 +192,7 @@ class ExtraHeal extends Power {
                         propsPrct2 = 0.0;
                 }
             }
-            var itemData3: Rows.ItemRow2;
+            var itemData3: Data.Item;
             if (this.item == null) {
                 itemData3 = null;
             } else {
@@ -233,10 +233,10 @@ class ExtraHeal extends Power {
                     }
                     item5._itemData = dataItem3.byId.get(enumParam);
                 }
-                itemData3 = (cast item5._itemData);
+                itemData3 = (item5._itemData);
             }
             var scale: Float = propsPrct2 + cast(itemData3.commonProps.customScaling, Float) * (tier - 1);
-            var itemData4: Rows.ItemRow2;
+            var itemData4: Data.Item;
             if (this.item == null) {
                 itemData4 = null;
             } else {
@@ -277,7 +277,7 @@ class ExtraHeal extends Power {
                     }
                     item6._itemData = dataItem4.byId.get(enumParam);
                 }
-                itemData4 = (cast item6._itemData);
+                itemData4 = (item6._itemData);
             }
             var commonPropsScaledValueCap: Float = cast(itemData4.commonProps.scaledValueCap, Float);
             var scale2: Float;
@@ -294,7 +294,7 @@ class ExtraHeal extends Power {
             var missingLife: Int = this.owner.maxLife - this.owner.life;
             this.owner.setAffectS(125, duration, missingLife * scale, null);
             var owner3: Entity = this.owner;
-            var itemData5: Rows.ItemRow2;
+            var itemData5: Data.Item;
             if (this.item == null) {
                 itemData5 = null;
             } else {
@@ -335,12 +335,12 @@ class ExtraHeal extends Power {
                     }
                     item7._itemData = dataItem5.byId.get(enumParam);
                 }
-                itemData5 = (cast item7._itemData);
+                itemData5 = (item7._itemData);
             }
             owner3.setAffectS(120, duration, itemData5.props.prct2, null);
             this.owner.setAffectS(77, duration);
             var owner4: Entity = this.owner;
-            var itemData6: Rows.ItemRow2;
+            var itemData6: Data.Item;
             if (this.item == null) {
                 itemData6 = null;
             } else {
@@ -381,7 +381,7 @@ class ExtraHeal extends Power {
                     }
                     item8._itemData = dataItem6.byId.get(enumParam);
                 }
-                itemData6 = (cast item8._itemData);
+                itemData6 = (item8._itemData);
             }
             owner4.setAffectS(28, cast(itemData6.props.duration2, Float));
             var anim: AnimManager = this.owner.spr.get_anim();

@@ -2,7 +2,7 @@
 package tool.mainSkills;
 
 class ForcedDiveAttack extends tool.mainSkills.DiveAttack {
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow, enableSfx: Bool = true) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Data.Hero_skills, enableSfx: Bool = true) {
         super(hero, game, skillInfos);
         hero.mainSkillsManager.registerCustomSkill(this);
         this.sfxEnabled = enableSfx;

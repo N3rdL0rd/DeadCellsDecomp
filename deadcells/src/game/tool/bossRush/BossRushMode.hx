@@ -11,9 +11,9 @@ class BossRushMode {
 
     public var game: pr.Game;
     public var currentBossArray: Array<en.interfaces.BossRushEntity>;
-    public var currentStageBosses: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>;
-    public var currentBossRushData: { var bossData: Rows.BossRushBossesRow; var state: Int; };
-    public var nextBossRushData: { var bossData: Rows.BossRushBossesRow; var state: Int; };
+    public var currentStageBosses: Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>;
+    public var currentBossRushData: { var bossData: Data.BossRush_bosses; var state: Int; };
+    public var nextBossRushData: { var bossData: Data.BossRush_bosses; var state: Int; };
     public var length: tool.bossRush.BossRushModeLength;
     public var rseed: Rand;
     public var endLoots: Array<LootType>;
@@ -22,7 +22,7 @@ class BossRushMode {
     public var mainTier: String;
     public var difficulty: tool.bossRush.BossRushModeDifficulty;
     public var disabledItems: Array<String>;
-    public var customRoute: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }>;
+    public var customRoute: Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }>;
     public var skippedStage: Int;
 
     public function new(_game: pr.Game) {
@@ -69,7 +69,7 @@ class BossRushMode {
         return true;
     }
 
-    public function init(length: tool.bossRush.BossRushModeLength, difficulty: tool.bossRush.BossRushModeDifficulty, customRoute: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }>): Void {
+    public function init(length: tool.bossRush.BossRushModeLength, difficulty: tool.bossRush.BossRushModeDifficulty, customRoute: Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }>): Void {
         this.length = length;
         this.difficulty = difficulty;
         this.customRoute = customRoute;
@@ -215,7 +215,7 @@ class BossRushMode {
 
     public function isLastBossOfStage(): Bool {
         for (m in this.currentBossArray) {
-            if (this.nextBossRushData.bossData.boss == m.type) {
+            if (this.nextBossRushData.bossData.bossId.toString() == m.type) {
                 return true;
             }
         }
@@ -242,11 +242,11 @@ class BossRushMode {
         return true;
     }
 
-    public function getCdbStageData(stage: Null<Int>): Rows.LevelRow3 {
+    public function getCdbStageData(stage: Null<Int>): Data.BossRush {
         if (stage == null) {
             stage = this.currentStage;
         }
-        var stages: Array<Rows.LevelRow3> = cast Data.bossRush.all;
+        var stages: Array<Data.BossRush> = Data.bossRush.all;
         var index:Int = stage;
         if (index >= stages.length) {
             throw "BossRush unexpected stage " + stage;
@@ -254,21 +254,21 @@ class BossRushMode {
         return stages[index];
     }
 
-    public function getAvailableBosses(): Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }> {
+    public function getAvailableBosses(): Array<{ var bossData: Data.BossRush_bosses; var state: Int; }> {
         var length: Int;
-        var currentTierBosses2: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }>;
-        var result: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>;
+        var currentTierBosses2: Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }>;
+        var result: Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>;
         if (this.isOver()) {
-            return ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>);
+            return ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
         }
-        var array: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }> = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>);
-        var data: Rows.LevelRow3 = this.getCdbStageData(null);
+        var array: Array<{ var bossData: Data.BossRush_bosses; var state: Int; }> = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
+        var data: Data.BossRush = this.getCdbStageData(null);
         var i: Int;
         if (this.get_isCustomRoute()) {
             if (this.customRoute.length > 0) {
-                var currentTierBosses: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }> = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }>);
-                for (i in this.skippedStage + this.currentStage...(cast Data.bossRush.all : Array<{ var id: String; }>).length) {
-                    currentTierBosses2 = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }>);
+                var currentTierBosses: Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }> = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }>);
+                for (i in this.skippedStage + this.currentStage...Data.bossRush.all.length) {
+                    currentTierBosses2 = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }>);
                     for (item in this.customRoute) {
                         if (item.tier == i) {
                             currentTierBosses2.push(item);
@@ -281,7 +281,7 @@ class BossRushMode {
                     this.skippedStage++;
                 }
                 if (currentTierBosses.length <= 0) {
-                    array = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>);
+                    array = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
                 } else {
                     for (dat in currentTierBosses) {
                         array.push({ state: dat.state, bossData: dat.bossData });
@@ -289,10 +289,10 @@ class BossRushMode {
                     }
                 }
             } else {
-                array = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>);
+                array = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
             }
         } else {
-            var ctlBosses = (cast data.bosses : Array<Rows.BossRushBossesRow>);
+            var ctlBosses = data.bosses;
             var ctlI = 0;
             while (ctlI < ctlBosses.length) {
                 var ctlPos = ctlI++;
@@ -301,16 +301,16 @@ class BossRushMode {
             }
         }
         if (array == null || array.length == 0) {
-            return ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>);
+            return ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
         }
-        var list2: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }> = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>);
-        var array2: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }> = array;
+        var list2: Array<{ var bossData: Data.BossRush_bosses; var state: Int; }> = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
+        var array2: Array<{ var bossData: Data.BossRush_bosses; var state: Int; }> = array;
         var ctlIdx = 0;
         var ctlFilter = array;
         while (ctlIdx < ctlFilter.length) {
             var ctlFilter2 = ctlFilter[ctlIdx];
             ctlIdx++;
-            var dlc2: String = (ctlFilter2.bossData : Data.BossRush_bosses).boss.dlc;
+            var dlc2: String = ctlFilter2.bossData.boss.dlcId.toString();
             var installMaskCacheDirty: Bool;
             if (dlc2 != null) {
                 var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc2);
@@ -345,7 +345,7 @@ class BossRushMode {
             }
             var installMaskCacheDirty2: Bool;
             if (installMaskCacheDirty) {
-                var dlc3: String = (ctlFilter2.bossData : Data.BossRush_bosses).level.dlc;
+                var dlc3: String = ctlFilter2.bossData.level.dlcId.toString();
                 if (dlc3 != null) {
                     var enumFromCdbId2: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc3);
                     installMaskCacheDirty2 = tool.DLC.installMaskCacheDirty;
@@ -380,16 +380,16 @@ class BossRushMode {
             } else {
                 installMaskCacheDirty2 = false;
             }
-            if (installMaskCacheDirty2 && (this : tool.bossRush.BossRushMode).game.user.userStats.getReachedBiomeCount(ctlFilter2.bossData.level) > 0) {
+            if (installMaskCacheDirty2 && (this : tool.bossRush.BossRushMode).game.user.userStats.getReachedBiomeCount(ctlFilter2.bossData.levelId.toString()) > 0) {
                 list2.push(ctlFilter2);
             }
         }
         array = list2;
         if (array.length == 0 || (this.length != tool.bossRush.BossRushModeLength.Short && array.length < data.longModeLength)) {
             tool.log.LogUtils.logError("No available bosses at stage " + this.currentStage, cast { fileName: "src/tool/bossRush/BossRushMode.hx", lineNumber: 306, className: "tool.bossRush.BossRushMode", methodName: "getAvailableBosses" });
-            return ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>);
+            return ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
         }
-        result = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>);
+        result = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; }>);
         if (this.get_isCustomRoute()) {
             result = list2;
         } else {
@@ -426,7 +426,7 @@ class BossRushMode {
             tool.log.LogUtils.logError("Not suitable boss found.", cast { fileName: "src/tool/bossRush/BossRushMode.hx", lineNumber: 345, className: "tool.bossRush.BossRushMode", methodName: "getNextLevelId" });
             return "BossRushHUB";
         }
-        return this.nextBossRushData.bossData.level;
+        return this.nextBossRushData.bossData.levelId.toString();
     }
 
     public function getEstimatedScrollUpsAtStage(stage: Int): Int {
@@ -539,7 +539,7 @@ class BossRushMode {
             this.game.hero.reduceAllActiveCooldowns(99999.0);
             var inventItems: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
             for (item2 in this.game.hero.inventory.items) {
-                if (item2.getItemData().group == 12) {
+                if (item2.getItemData().group == Data.Item_group.Perk) {
                     inventItems.push(item2);
                 }
             }

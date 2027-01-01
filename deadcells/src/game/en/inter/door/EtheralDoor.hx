@@ -38,7 +38,7 @@ class EtheralDoor extends en.inter.Door {
         super.set_breakable(true);
         this.item = ii;
         var item: tool.InventItem = this.item;
-        var infos: Rows.ItemRow2 = (cast item.getItemData());
+        var infos: Data.Item = (item.getItemData());
         var h: en.Hero = pr.Game.ME.hero;
         if (infos != null && infos.props.life != null) {
             scaleHeroLifeToTier = Const.scaleHeroLifeToTier(cast(infos.props.life, Int), null, h.brutalityTier, h.tacticTier, h.survivalTier);

@@ -8,7 +8,7 @@ import libs.Rand;
 import steam.Api;
 
 class T_Castle extends Transition {
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
     }
 

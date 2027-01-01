@@ -38,7 +38,7 @@ class TeleJump extends tool.skill.OldMobSkill {
         this.onJumpChargeStartCallback();
     }
 
-    public override function initWithInfo(inf: Rows.MobSkillRow): Void {
+    public override function initWithInfo(inf: Data.Mob_skill): Void {
         super.initWithInfo(inf);
         this.maxDistance = Std.int(cast(this.infos.props.distance, Float));
     }
@@ -930,10 +930,10 @@ class TeleJump extends tool.skill.OldMobSkill {
                 hasContactAttack = false;
             }
             if (hasContactAttack) {
-                var infosProps: Rows.MobSkillRowProps = this.infos.props;
+                var infosProps: Data.Mob_skill_props = this.infos.props;
                 e.setAffectS(8, cast(infosProps.stunTime, Float));
                 var owner9: Entity = this.owner;
-                var infosProps2: Rows.MobSkillRowProps = this.infos.props;
+                var infosProps2: Data.Mob_skill_props = this.infos.props;
                 var bump: Float = cast(infosProps2.bump, Float);
                 var dir: Int;
                 if (e == null) {

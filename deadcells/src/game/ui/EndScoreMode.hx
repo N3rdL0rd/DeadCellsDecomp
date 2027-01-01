@@ -255,7 +255,7 @@ class EndScoreMode extends Process {
         if (zzSmooth != null) {
             line.smooth = zzSmooth;
         }
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("co_alphaLine").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_alphaLine";
         }

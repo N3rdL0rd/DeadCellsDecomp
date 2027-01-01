@@ -18,7 +18,7 @@ class ThunderShield extends tool.weap.BaseShield {
         this.parryAnimId = "blockEndLightningShield";
         this.isHoldingAndLightning = false;
         var item: tool.InventItem = this.item;
-        var inf: Rows.ItemRow2 = item.getItemData();
+        var inf: Data.Item = item.getItemData();
         this.hitArea = new tool.Area(cast(inf.props.width, Float) * 24.0, cast 48);
         this.hitArea.setRelativePos(this.owner, this.hitArea.widPx * 0.5, 0.0);
     }
@@ -540,11 +540,11 @@ class ThunderShield extends tool.weap.BaseShield {
                 }
                 var prct: Null<Float>;
                 if (discharge) {
-                    var itemInf4: Rows.ItemRow2;
+                    var itemInf4: Data.Item;
                     itemInf4 = this.itemInf;
                     prct = itemInf4.props.prct;
                 } else {
-                    var itemInf5: Rows.ItemRow2;
+                    var itemInf5: Data.Item;
                     itemInf5 = this.itemInf;
                     prct = itemInf5.props.tick;
                 }
@@ -557,7 +557,7 @@ class ThunderShield extends tool.weap.BaseShield {
                 a.addTag(12);
                 var propsDp: DamageType = DamageType.Electricity;
                 a.dmgType = propsDp;
-                var curSkillInf: Rows.StrikeRow = super.get_curSkillInf();
+                var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
                 a.breachBonus = curSkillInf.breachBonus;
                 tool.atk.AttackUtils.hit(a, e);
                 var isSuccess: Bool = a.isSuccess();
@@ -661,7 +661,7 @@ class ThunderShield extends tool.weap.BaseShield {
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_electricshield_loop, 0.75, null, null).holdWhile(() -> this.isHoldingAndLightning, true, 0.15, null);
         }
         var item: tool.InventItem = this.item;
-        var inf: Rows.ItemRow2 = item.getItemData();
+        var inf: Data.Item = item.getItemData();
         if (!this.owner.cd.hasSetF("holdShieldTick", cast(inf.props.tick, Float) * this.owner.cd.baseFps, false)) {
             var lastHit: Entity = null;
             var owner4: en.Hero = this.owner;
@@ -2024,7 +2024,7 @@ class ThunderShield extends tool.weap.BaseShield {
                     lastHit = e2;
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-                    var infProps: Rows.ItemRowProps;
+                    var infProps: Data.Item_props;
                     infProps = inf.props;
                     var propsDps: Dynamic;
                     propsDps = inf.props.dps;
@@ -2108,7 +2108,7 @@ class ThunderShield extends tool.weap.BaseShield {
                     var electricity: DamageType;
                     electricity = DamageType.Electricity;
                     a.dmgType = electricity;
-                    var curSkillInf: Rows.StrikeRow;
+                    var curSkillInf: Data.Weapon_strikeChain;
                     curSkillInf = super.get_curSkillInf();
                     var breachBonus: Float;
                     breachBonus = curSkillInf.breachBonus;
@@ -2116,7 +2116,7 @@ class ThunderShield extends tool.weap.BaseShield {
                     tool.atk.AttackUtils.hit(a, lastHit);
                     var lastHitCd2: tool.Cooldown;
                     lastHitCd2 = lastHit.cd;
-                    var infProps3: Rows.ItemRowProps;
+                    var infProps3: Data.Item_props;
                     infProps3 = inf.props;
                     var propsTick: Float;
                     propsTick = cast(inf.props.tick, Float);
@@ -2127,7 +2127,7 @@ class ThunderShield extends tool.weap.BaseShield {
             }
             var dist: Float = 1.0;
             while (true) {
-                var infProps4: Rows.ItemRowProps;
+                var infProps4: Data.Item_props;
                 infProps4 = inf.props;
                 var flag29: Bool;
                 if (dist < cast(inf.props.width, Float)) {

@@ -7,7 +7,7 @@ class FirePillar extends Entity {
     public var dookuPf: en.inter.DookuBreakableFloor;
     public var area: tool.Area;
     @:s public var skillName: String;
-    public var skillInfos: Rows.MobSkillRow;
+    public var skillInfos: Data.Mob_skill;
     @:s public var pillarWid: Float;
     @:s public var pillarHei: Float;
 

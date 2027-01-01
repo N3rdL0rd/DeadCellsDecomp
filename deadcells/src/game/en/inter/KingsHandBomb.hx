@@ -9,12 +9,12 @@ import libs.heaps.slib.HSprite;
 class KingsHandBomb extends en.Interactive {
     public static var __eclids: Array<Int> = [46930, 47977, 38538];
 
-    public var inf: Rows.MobSkillRow;
+    public var inf: Data.Mob_skill;
 
     public dynamic function onBombLand(): Void {
     }
 
-    public function new(lvl: pr.Level, x: Int, y: Int, inf: Rows.MobSkillRow) {
+    public function new(lvl: pr.Level, x: Int, y: Int, inf: Data.Mob_skill) {
         super(lvl, x, y);
         this.xr = 0.5;
         this.inf = inf;

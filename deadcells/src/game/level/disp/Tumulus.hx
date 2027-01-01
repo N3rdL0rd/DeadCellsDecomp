@@ -44,7 +44,7 @@ class Tumulus extends BiomeDisp {
 
     public function new(p: pr.Level, m: LevelMap, biome: String) {
         this.startingRectTopOutlineTumulus = ([] : Array<Rectangle>);
-        super(p, m, (cast Data.level.byId.get("Tumulus") : Rows.LevelRow2).parallax);
+        super(p, m, Data.level.byId.get("Tumulus").parallax);
         this.biome = biome;
         this.junkMode = JunkMode.InsideOutside;
         this.groupOutsideBackWalls = new StaticGeometryGroup([this.level.slib], null);
@@ -205,7 +205,7 @@ class Tumulus extends BiomeDisp {
         this.level.scroller.over(this.windLayer);
     }
 
-    public function addGodRays(x: Float, y: Float, wid: Float, hei: Float, infos: Rows.LevelParallaxRow): ParallaxEmitter {
+    public function addGodRays(x: Float, y: Float, wid: Float, hei: Float, infos: Data.Level_parallax): ParallaxEmitter {
         var levelFx: Fx = this.level.fx;
         var infosScrollX: Null<Float> = infos.scrollX;
         var infosScrollY: Null<Float> = infos.scrollY;
@@ -781,14 +781,14 @@ class Tumulus extends BiomeDisp {
         super.renderFrontCorner(type, cx, cy, wid, hei, stonePF);
     }
 
-    public override function renderParallax(infos: Rows.LevelParallaxRow, parallaxName: String): Void {
-        if (!(infos.name != "TU_Godrays" && parallaxName != "TU_Godrays")) {
+    public override function renderParallax(infos: Data.Level_parallax, parallaxName: String): Void {
+        if (!(infos.name != Data.Level_parallaxKind.TU_Godrays && parallaxName != "TU_Godrays")) {
             if (infos.visible) {
                 this.level.scroller.addChildAt(this.godrayLayer, Const.DP_BACKGROUND);
                 this.addGodRays(-17.0, -67.0, 17.0, 150.0, infos);
             }
         } else {
-            if (!(infos.name != "TU_FrontClouds" && parallaxName != "TU_FrontClouds")) {
+            if (!(infos.name != Data.Level_parallaxKind.TU_FrontClouds && parallaxName != "TU_FrontClouds")) {
                 if (infos.visible) {
                     var atlas: SpriteLib;
                     atlas = this.level.slib;

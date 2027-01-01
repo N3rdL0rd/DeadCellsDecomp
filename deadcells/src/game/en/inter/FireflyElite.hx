@@ -25,14 +25,14 @@ class FireflyElite extends en.Interactive {
     @:s public var color: Int = 2415519;
     @:s public var tx: Float;
     @:s public var ty: Float;
-    @:s public var skillInf: CdbRow<Rows.MobSkillRow2>;
+    @:s public var skillInf: CdbRow<Data.Mob_skill>;
     @:s public var parentMob: en.Mob;
     public var shoot: OldSkill;
     @:s public var canShoot: Bool = true;
     @:s public var shootAng: Float = 0.0;
     @:s public var shootCount: Int = 0;
 
-    public function new(lvl: pr.Level, x: Int, y: Int, m: en.Mob, inf: Rows.MobSkillRow) {
+    public function new(lvl: pr.Level, x: Int, y: Int, m: en.Mob, inf: Data.Mob_skill) {
         super(lvl, x, y);
         this.skillInf = inf;
         this.parent = m;

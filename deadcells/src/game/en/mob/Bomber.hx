@@ -18,10 +18,10 @@ class Bomber extends en.Mob {
     public static var __eclids: Array<Int> = [33982, 32068, 38538];
 
     public var diveSkill: tool.skill.OldMobSkill;
-    public var diveSkillInfos: Rows.MobSkillRow;
+    public var diveSkillInfos: Data.Mob_skill;
     public var diveSkillArea: tool.Area;
     public var flySkill: OldSkill;
-    public var flyInfos: Rows.MobSkillRow;
+    public var flyInfos: Data.Mob_skill;
     public var onFront: Bool;
     public var flightTime: Float = 0.0;
     @:s public var isFlying: Bool;
@@ -137,7 +137,7 @@ class Bomber extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = function(): Bool {
             var n: Int;
@@ -599,7 +599,7 @@ class Bomber extends en.Mob {
         atk.dynOnTouchEntity = function(e): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("bomb");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("bomb");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.canUse = () -> !this.isFlying;
         atk3.addFrontRect((cast(inf3.props.range, Int) : Int) * 2, 3.0, inf3.props.distance, null, null);
@@ -768,7 +768,7 @@ class Bomber extends en.Mob {
                 return;
             };
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("skyDive");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("skyDive");
         this.diveHei = cast(inf2.props.distance, Float);
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         this.diveSkill = atk2;
@@ -1483,7 +1483,7 @@ class Bomber extends en.Mob {
             super.setDepth(Const.DP_ROOM_MAIN);
         }
         if (this.cd.has("diving")) {
-            var inf: Rows.MobSkillRow = this.diveSkillInfos;
+            var inf: Data.Mob_skill = this.diveSkillInfos;
             super.enableRepelling();
             var cd2: tool.Cooldown = this.cd;
             cd2.unset("diving");
@@ -2424,7 +2424,7 @@ class Bomber extends en.Mob {
                     flag = false;
                 }
                 if (flag && !e2.cd.has("bomberDiveHit" + this.__uid)) {
-                    var diveSkillInfos: Rows.MobSkillRow;
+                    var diveSkillInfos: Data.Mob_skill;
                     diveSkillInfos = this.diveSkillInfos;
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMob(this, this.diveSkillInfos.power, null);

@@ -147,7 +147,7 @@ class HeavyTurret extends en.active.Turret {
         var propsDps2: Float;
         var value: Float;
         var propsDps4: Float;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         super.shoot(e);
         var sdir: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
         if (sdir == -1) {
@@ -166,12 +166,12 @@ class HeavyTurret extends en.active.Turret {
         }
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("shake", 0.2 * this.cd.baseFps, false);
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         var propsDps: Dynamic = itemData2.props.dps;
         var rand: libs.Rand = null;
@@ -225,7 +225,7 @@ class HeavyTurret extends en.active.Turret {
             itemData = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData = (cast item5.getItemData());
+            itemData = (item5.getItemData());
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData.props.effectCD, Float));
         var b: en.Bullet = new en.Bullet(this, atk, (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX())), { var speed: Null<Float> = 0.72; if (speed == null) speed = 1.0; speed; }, "smallArrow");
@@ -239,7 +239,7 @@ class HeavyTurret extends en.active.Turret {
         b.maxDist = this.rangeCase * 1.3 * 24.0;
         b.tail = en.BulletTail.Line(11952445, 0.5, null);
         b.onBulletHit = (e2, e) -> {
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.destroyed) {
             return;
         }
@@ -247,7 +247,7 @@ class HeavyTurret extends en.active.Turret {
             itemData3 = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData3 = (cast item3.getItemData());
+            itemData3 = (item3.getItemData());
         }
         e2.setAffectS(8, cast(itemData3.props.duration, Float) * e2.getDiminishingFactor(13, 1, 3, null));
         e2.bump(b.dir * 0.3 * e2.getDiminishingFactor(63, 10, 30, null), 0.0, null);

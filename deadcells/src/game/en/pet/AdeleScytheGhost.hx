@@ -22,13 +22,13 @@ class AdeleScytheGhost extends en.Mob {
     public static var __eclids: Array<Int> = [62401, 32068, 38538];
 
     public var charge: tool.skill.OldMobSkill;
-    public var chargeInf: Rows.MobSkillRow;
+    public var chargeInf: Data.Mob_skill;
     public var chargeTarget: en.Mob;
     public var hasChargedOnce: Bool = false;
     public var explosion: tool.skill.OldMobSkill;
-    public var explosionInf: Rows.MobSkillRow;
+    public var explosionInf: Data.Mob_skill;
     public var teleport: tool.skill.OldMobSkill;
-    public var teleportInf: Rows.MobSkillRow;
+    public var teleportInf: Data.Mob_skill;
     public var teleportSpot: { var x: Int; var y: Int; };
     public var item: tool.InventItem;
     public var minHpMul: Float = 120.0;
@@ -60,7 +60,7 @@ class AdeleScytheGhost extends en.Mob {
         if (sprDataMob._infos == null) {
             sprDataMob._infos = Data.mob.byId.get(sprDataMob.type);
         }
-        if (sprDataMob._infos.group == 2) {
+        if (sprDataMob._infos.group == Data.Mob_group.Flying) {
             this.isFlying = true;
             this.hasGravity = false;
             this.cy += this.flyingOffsetCy;
@@ -492,7 +492,7 @@ class AdeleScytheGhost extends en.Mob {
             if (sprDataMob._infos == null) {
                 sprDataMob._infos = Data.mob.byId.get(sprDataMob.type);
             }
-            cdInst4 = sprDataMob._infos.group == 2;
+            cdInst4 = sprDataMob._infos.group == Data.Mob_group.Flying;
         } else {
             cdInst4 = false;
         }
@@ -1203,8 +1203,8 @@ class AdeleScytheGhost extends en.Mob {
             var gameplayBit: Null<Int> = 5;
             var metaBit: Null<Int> = null;
             var visualBit: Null<Int> = null;
-            var flags: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
-            flag = (genBit != null ? flags.genFlags & 1 << cast(genBit, Int) != 0 : (lootBit != null ? flags.lootFlags & 1 << cast(lootBit, Int) != 0 : (gameplayBit != null ? flags.gameplayFlags & 1 << cast(gameplayBit, Int) != 0 : (metaBit != null ? flags.metaFlags & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? flags.visualFlags & 1 << cast(visualBit, Int) != 0 : true)))));
+            var flags: Data.Level_flagsProps = this._level.map.infos.flagsProps;
+            flag = (genBit != null ? flags.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? flags.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (gameplayBit != null ? flags.gameplayFlags.toInt() & 1 << cast(gameplayBit, Int) != 0 : (metaBit != null ? flags.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? flags.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true)))));
         } else {
             flag = false;
         }

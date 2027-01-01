@@ -55,7 +55,7 @@ class AlucardShield extends tool.weap.BaseShield {
         }
     }
 
-    public override function initSkill(idx: Int, chainInf: Rows.StrikeRow, s: tool.Weapon.WeaponSkill): Void {
+    public override function initSkill(idx: Int, chainInf: Data.Weapon_strikeChain, s: tool.Weapon.WeaponSkill): Void {
         var chargeS: Float = chainInf.charge;
         var partialPct: Float = this.item.getShieldAbsorb();
         var animDurationMultiplier: Null<Float> = chainInf.props.duration;
@@ -102,7 +102,7 @@ class AlucardShield extends tool.weap.BaseShield {
         super.onShieldStartParry();
     }
 
-    public override function dynOnFxFrame(cinf2: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(cinf2: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         var hasAlucardSword: Bool = this.owner.weaponsManager.hasInMain(tool.weap.TPSword);
         var fxId: String = (super.get_cycle() < 3 && hasAlucardSword ? cinf.props.hitFx : cinf.fxId);
         if (fxId != null) {

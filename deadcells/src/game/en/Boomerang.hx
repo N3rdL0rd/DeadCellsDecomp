@@ -17,7 +17,7 @@ class Boomerang extends Entity {
     public var comingBack: Bool;
     public var isPowerful: Bool;
     public var item: tool.InventItem;
-    public var inf: Rows.ItemRow2;
+    public var inf: Data.Item;
     public var origin: tool.FPoint;
     public var maxDistCase: Float;
     public var backHits: Int = 0;
@@ -25,7 +25,7 @@ class Boomerang extends Entity {
     public function new(from: Entity, i: tool.InventItem, ang: Float) {
         super(from._level, 0, 0);
         this.item = i;
-        this.inf = (cast i.getItemData());
+        this.inf = (i.getItemData());
         this.parent = from;
         var n: Int = Std.int((from.brutalityTier + from.survivalTier + from.tacticTier) / 3.0);
         super.setBrutalityTier(n);

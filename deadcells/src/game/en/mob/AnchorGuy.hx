@@ -230,7 +230,7 @@ class AnchorGuy extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("anchorThrow");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("anchorThrow");
         var a: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         a.addFrontRect(inf.radius, cast(inf.props.height, Float), inf.props.triggerDistance, null, null);
         a.addAboveRect(2.0 * inf.radius + cast(inf.props.triggerDistance, Float) / 2.0, cast(inf.props.height, Float) / 2.0, -cast(inf.props.triggerDistance, Float) / 2.0, null);
@@ -258,12 +258,12 @@ class AnchorGuy extends en.Mob {
                 var anchorTargetCX2: Int = this.anchorTargetCX;
                 var anchorTargetCY2: Int = this.anchorTargetCY;
                 if (this._infos == null) {
-                    var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                    var mobData = Data.mob.byId.get(this.type);
                     this._infos = mobData;
                 }
                 var glowInnerColor: Int = cast(this._infos.glowInnerColor, Int);
                 if (this._infos == null) {
-                    var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                    var mobData = Data.mob.byId.get(this.type);
                     this._infos = mobData;
                 }
                 var anchor: en.bu.Anchor = new en.bu.Anchor(this, a, propsSpeed, anchorTargetCX2, anchorTargetCY2, glowInnerColor, cast(this._infos.glowOuterColor, Int), inf.sfxHit);
@@ -278,12 +278,12 @@ class AnchorGuy extends en.Mob {
                 anchorBullet.createLight(16758801, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
                 this.anchorBullet.maxDist = cast(inf.props.distance, Float) * 24.0;
                 if (this._infos == null) {
-                    var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                    var mobData = Data.mob.byId.get(this.type);
                     this._infos = mobData;
                 }
                 this.anchorBullet.trailColor1 = cast(this._infos.flesh1, Int);
                 if (this._infos == null) {
-                    var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                    var mobData = Data.mob.byId.get(this.type);
                     this._infos = mobData;
                 }
                 this.anchorBullet.trailColor2 = cast(this._infos.flesh2, Int);
@@ -335,7 +335,7 @@ class AnchorGuy extends en.Mob {
         }
         this.removeAllAffects(64);
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("slash");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("slash");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk.addFrontRect(inf2.radius, cast(inf2.props.height, Float), null, null, null);
         atk.canUse = this.isAnchorMode;

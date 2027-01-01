@@ -142,7 +142,7 @@ class DLC {
         } else {
             installMaskCacheDirty = true;
         }
-        if (!installMaskCacheDirty && (cast Data.dlc.byId.get(dlc) : { var icon: Rows.ItemRowIcon; var id: String; var lockByDefault: Bool; var pressHidden: Bool; }).pressHidden) {
+        if (!installMaskCacheDirty && Data.dlc.byId.get(dlc).pressHidden) {
             return true;
         }
         return false;
@@ -160,17 +160,17 @@ class DLC {
     }
 
     public static function itemIsPressHidden(k: String): Bool {
-        var inf: Rows.ItemRow2 = Data.item.byId.get(k);
+        var inf = Data.item.byId.get(k);
         return tool.DLC.cdbIsPressHidden(cast inf);
     }
 
     public static function levelIsPressHidden(k: String): Bool {
-        var inf: Rows.LevelRow2 = Data.level.byId.get(k);
+        var inf = Data.level.byId.get(k);
         return tool.DLC.cdbIsPressHidden(cast inf);
     }
 
     public static function mobIsPressHidden(k: String): Bool {
-        var inf: Rows.MobRow = Data.mob.byId.get(k);
+        var inf = Data.mob.byId.get(k);
         return tool.DLC.cdbIsPressHidden(cast inf);
     }
 }

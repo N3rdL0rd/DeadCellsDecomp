@@ -35,10 +35,10 @@ class MobGenInfos {
     public var requiredLevel: String;
     public var requiredDepth: Array<Dynamic>;
     public var maxSpawn: Null<Int>;
-    public var cdbProps: Rows.LevelMobsRowProps;
+    public var cdbProps: Data.Level_mobs_props;
     public var minPackSize: Int;
     public var maxPackSize: Int;
-    public var spawnWith: Array<{ var number: Dynamic; var type: String; }>;
+    public var spawnWith: Array<Data.Level_mobs_spawnWith>;
 
     public function new(id: String, qty: Float = 1.0) {
         this.maxPackSize = -1;
@@ -58,8 +58,8 @@ class MobGenInfos {
         this.maxCombatsBefore = -1;
     }
 
-    public static function fromCdb(data: Rows.LevelMobsRow): MobGenInfos {
-        var mg: MobGenInfos = new MobGenInfos(data.mob, data.quantityFactor);
+    public static function fromCdb(data: Data.Level_mobs): MobGenInfos {
+        var mg: MobGenInfos = new MobGenInfos(data.mobId.toString(), data.quantityFactor);
         var singleRoomRatio: Float;
         if (data.singleRoomRatio == null) {
             singleRoomRatio = -1.0;
@@ -83,7 +83,7 @@ class MobGenInfos {
             maxDifficulty = cast(data.maxDifficulty, Int);
         }
         mg.maxDiff = maxDifficulty;
-        mg.requiredLevel = data.requiredLevel;
+        mg.requiredLevel = data.requiredLevelId.toString();
         mg.requiredDepth = data.requiredDepth;
         mg.maxSpawn = data.maxSpawn;
         if (data.packSize != null) {
@@ -104,11 +104,11 @@ class MobGenInfos {
             }
         }
         mg.cdbProps = data.props;
-        var spawnWith: Array<{ var number: Dynamic; var type: String; }>;
+        var spawnWith: Array<Data.Level_mobs_spawnWith>;
         if (data.spawnWith != null) {
-            spawnWith = cast data.spawnWith.copy();
+            spawnWith = data.spawnWith.toArrayCopy();
         } else {
-            spawnWith = ([] : Array<{ var number: Dynamic; var type: String; }>);
+            spawnWith = ([] : Array<Data.Level_mobs_spawnWith>);
         }
         mg.spawnWith = spawnWith;
         return mg;
@@ -143,7 +143,7 @@ class MobsGen {
     public static var MIN_PLATFORM_WIDTH: Int = 4;
 
     public var user: User;
-    public var lInfos: Rows.LevelRow2;
+    public var lInfos: Data.Level;
     public var maps: Array<LevelMap>;
     public var rooms: Array<Room>;
     public var rseed: Rand;
@@ -166,7 +166,7 @@ class MobsGen {
         this.totalMobCount = 0.0;
         this.maps = maps;
         this.rooms = ([] : Array<Room>);
-        this.lInfos = (cast maps[0].infos);
+        this.lInfos = (maps[0].infos);
         for (map in maps) {
             for (r in map.rooms) {
                 this.rooms.push(r);
@@ -313,7 +313,7 @@ class MobsGen {
         var totalSize: Int = 0;
         var nRooms: Int = 0;
         var lInfosMobDensity: Float = this.lInfos.mobDensity;
-        var br_getExtraMobDensity: Float = (this.lInfos.group != 4 ? this.user.br_getExtraMobDensity() : 0.0);
+        var br_getExtraMobDensity: Float = (this.lInfos.group != Data.Level_group.Scoring ? this.user.br_getExtraMobDensity() : 0.0);
         var density: Float = lInfosMobDensity + br_getExtraMobDensity;
         var n: Null<Int> = 13885163;
         if (n == null) {
@@ -322,7 +322,7 @@ class MobsGen {
         level.MobsGen.LAST_LOG.push({ str: "Max mobs per rooms:", icon: null, c: cast(n, Int) });
         for (map in this.maps) {
             for (r in (cast map.rooms : Array<Room>)) {
-                if (this.lInfos.id == "AncientTemple" && !this.inStone && r.hasParents("ATInterRoom", false)) {
+                if (this.lInfos.id == Data.LevelKind.AncientTemple && !this.inStone && r.hasParents("ATInterRoom", false)) {
                     continue;
                 }
                 if (r == null) {
@@ -342,24 +342,24 @@ class MobsGen {
                         var genFlag: Null<Int> = null;
                         var lootFlag: Null<Int> = null;
                         var n2: Null<Int> = 0;
-                        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+                        var infosFlagsProps: Data.Level_flagsProps;
                         var metaFlag: Null<Int> = null;
                         var visualFlag: Null<Int> = null;
                         infosFlagsProps = map.infos.flagsProps;
                         var hasFlag: Bool;
                         if (genFlag != null) {
-                            hasFlag = infosFlagsProps.genFlags & 1 << cast(genFlag, Int) != 0;
+                            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(genFlag, Int) != 0;
                         } else {
                             if (lootFlag != null) {
-                                hasFlag = infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
+                                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0;
                             } else {
                                 if (n2 != null) {
-                                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n2, Int) != 0;
+                                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0;
                                 } else {
                                     if (metaFlag != null) {
-                                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
+                                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0;
                                     } else {
-                                        hasFlag = visualFlag != null ? infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0 : true;
+                                        hasFlag = visualFlag != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0 : true;
                                     }
                                 }
                             }
@@ -418,27 +418,27 @@ class MobsGen {
         }
         this.minMobs = 0.0;
         var noFlag: Bool;
-        if (this.lInfos.group != 1) {
+        if (this.lInfos.group != Data.Level_group.Transition) {
             var genFlag1: Null<Int> = null;
             var lootFlag1: Null<Int> = null;
             var gameplayFlag: Null<Int> = null;
             var n7: Null<Int> = 0;
             var visualFlag1: Null<Int> = null;
-            var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
+            var lInfosFlagsProps: Data.Level_flagsProps = this.lInfos.flagsProps;
             var hasFlag: Bool;
             if (genFlag1 != null) {
-                hasFlag = lInfosFlagsProps.genFlags & 1 << cast(genFlag1, Int) != 0;
+                hasFlag = lInfosFlagsProps.genFlags.toInt() & 1 << cast(genFlag1, Int) != 0;
             } else {
                 if (lootFlag1 != null) {
-                    hasFlag = lInfosFlagsProps.lootFlags & 1 << cast(lootFlag1, Int) != 0;
+                    hasFlag = lInfosFlagsProps.lootFlags.toInt() & 1 << cast(lootFlag1, Int) != 0;
                 } else {
                     if (gameplayFlag != null) {
-                        hasFlag = lInfosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
+                        hasFlag = lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplayFlag, Int) != 0;
                     } else {
                         if (n7 != null) {
-                            hasFlag = lInfosFlagsProps.metaFlags & 1 << cast(n7, Int) != 0;
+                            hasFlag = lInfosFlagsProps.metaFlags.toInt() & 1 << cast(n7, Int) != 0;
                         } else {
-                            hasFlag = visualFlag1 != null ? lInfosFlagsProps.visualFlags & 1 << cast(visualFlag1, Int) != 0 : true;
+                            hasFlag = visualFlag1 != null ? lInfosFlagsProps.visualFlags.toInt() & 1 << cast(visualFlag1, Int) != 0 : true;
                         }
                     }
                 }
@@ -499,15 +499,15 @@ class MobsGen {
         level.MobsGen.LAST_LOG.push({ str: "Level path :", icon: null, c: cast(n11, Int) });
     }
 
-    public function filterAvailableMobs(m: Rows.LevelMobsRow): Bool {
-        if (tool.DLC.mobIsPressHidden(m.mob)) {
+    public function filterAvailableMobs(m: Data.Level_mobs): Bool {
+        if (tool.DLC.mobIsPressHidden(m.mobId.toString())) {
             return false;
         }
         if (this.user.br_getDifficulty() < m.minDifficulty || (m.maxDifficulty != null && this.user.br_getDifficulty() > cast(m.maxDifficulty,Int))) return false;
         var flag: Bool;
         var flag2: Bool;
         if (m.requiredDepth != null) {
-            if (pr.Game.ME != null && (pr.Game.ME.data.bankEntranceLevel == null || this.hasRequiredDepth((cast Data.level.byId.get(pr.Game.ME.data.bankEntranceLevel) : Rows.LevelRow2).worldDepth + 1, m.requiredDepth))) {
+            if (pr.Game.ME != null && (pr.Game.ME.data.bankEntranceLevel == null || this.hasRequiredDepth(Data.level.byId.get(pr.Game.ME.data.bankEntranceLevel).worldDepth + 1, m.requiredDepth))) {
                 var value =                         if (pr.Game.ME.data.gameTimePerLevel != null) {
                     var gameTimePerLevel:Array<{var id:String;var t:Float;}> = cast pr.Game.ME.data.gameTimePerLevel;
                     gameTimePerLevel[gameTimePerLevel.length - 1] != null;
@@ -516,7 +516,7 @@ class MobsGen {
                 };
                 if (value) {
                     var gameTimePerLevel2:Array<{var id:String;var t:Float;}> = cast pr.Game.ME.data.gameTimePerLevel;
-                    flag = !this.hasRequiredDepth((cast Data.level.byId.get(gameTimePerLevel2[gameTimePerLevel2.length - 1].id) : Rows.LevelRow2).worldDepth + 1, m.requiredDepth);
+                    flag = !this.hasRequiredDepth(Data.level.byId.get(gameTimePerLevel2[gameTimePerLevel2.length - 1].id).worldDepth + 1, m.requiredDepth);
                 } else {
                     flag = false;
                 }
@@ -529,11 +529,11 @@ class MobsGen {
         if (flag) {
             return false;
         }
-        if ((m : Data.Level_mobs).requiredLevel != null) {
+        if (m.requiredLevel != null) {
             if (pr.Game.ME != null) {
                 var value2 = ([] : Array<{ var id: String; var t: Float; }>);
                 for (item in pr.Game.ME.data.gameTimePerLevel) {
-                    if (item.id == m.requiredLevel) {
+                    if (item.id == m.requiredLevelId.toString()) {
                         value2.push(item);
                     }
                 }
@@ -547,10 +547,10 @@ class MobsGen {
         if (flag2) {
             return false;
         }
-        if (this.lInfos.dlc == "Purple" && (m : Data.Level_mobs).mob.dlc != "Purple") {
+        if (this.lInfos.dlcId == Data.DlcKind.Purple && m.mob.dlcId != Data.DlcKind.Purple) {
             var hasCompletedLevel = false;
             var levels = this.lInfos.nextLevels; var i = 0; while(i < levels.length) { var nl = levels[i++];
-                if (this.user.userStats.hasSeenLevel(nl.level)) {
+                if (this.user.userStats.hasSeenLevel(nl.levelId.toString())) {
                     hasCompletedLevel = true;
                     break;
                 }
@@ -570,8 +570,8 @@ class MobsGen {
 
     public function getAvailableMobs(extraMobs: Array<Pkg_level_MobsGen_MobGenInfos>): Array<Pkg_level_MobsGen_MobGenInfos> {
         var self = this;
-        var levelMobses: Array<Rows.LevelMobsRow> = ([] : Array<Rows.LevelMobsRow>);
-        for (mob in (cast this.lInfos.mobs : Array<Rows.LevelMobsRow>)) {
+        var levelMobses: Array<Data.Level_mobs> = ([] : Array<Data.Level_mobs>);
+        for (mob in this.lInfos.mobs.castArray()) {
             if (self.filterAvailableMobs(mob)) {
                 levelMobses.push(mob);
             }
@@ -630,7 +630,7 @@ class MobsGen {
                 return false;
             }
             pf.mobs.push(m);
-            this.pfMaxMobs.set(pf.left + pf.collY * 10000, cast(this.pfMaxMobs.get(pf.left + pf.collY * 10000), Float) - (Data.mob.byId.get(m.mobId) : Rows.MobRow).pfCost);
+            this.pfMaxMobs.set(pf.left + pf.collY * 10000, cast(this.pfMaxMobs.get(pf.left + pf.collY * 10000), Float) - (Data.mob.byId.get(m.mobId) : Data.Mob).pfCost);
             placed++;
         }
         this.totalMobCount -= placed;
@@ -681,7 +681,7 @@ class MobsGen {
             }
             placed++;
             pf.mobs.push(m);
-            this.pfMaxMobs.set(pf.left + pf.collY * 10000, cast(this.pfMaxMobs.get(pf.left + pf.collY * 10000), Float) - (Data.mob.byId.get(m.mobId) : Rows.MobRow).pfCost);
+            this.pfMaxMobs.set(pf.left + pf.collY * 10000, cast(this.pfMaxMobs.get(pf.left + pf.collY * 10000), Float) - (Data.mob.byId.get(m.mobId) : Data.Mob).pfCost);
             if (m.spawnWith != null) {
                 for (companion in m.spawnWith) {
                     var n2: Null<Int>;
@@ -720,9 +720,9 @@ class MobsGen {
                     while (i < cast(n2, Int)) {
                         i++;
                         var m2: Pkg_level_MobsGen_MobGenInfos;
-                        m2 = new Pkg_level_MobsGen_MobGenInfos(companion.type, 1.0);
+                        m2 = new Pkg_level_MobsGen_MobGenInfos(companion.typeId.toString(), 1.0);
                         pf.mobs.push(m2);
-                        this.pfMaxMobs.set(pf.left + pf.collY * 10000, cast(this.pfMaxMobs.get(pf.left + pf.collY * 10000), Float) - (Data.mob.byId.get(m2.mobId) : Rows.MobRow).pfCost);
+                        this.pfMaxMobs.set(pf.left + pf.collY * 10000, cast(this.pfMaxMobs.get(pf.left + pf.collY * 10000), Float) - (Data.mob.byId.get(m2.mobId) : Data.Mob).pfCost);
                     }
                 }
             }
@@ -732,7 +732,7 @@ class MobsGen {
         if (m.spawnWith != null) {
             var list: Array<String> = ([] : Array<String>);
             for (item in m.spawnWith) {
-                list.push(item.type);
+                list.push(item.typeId.toString());
             }
             var companionList: String = list.join(", ");
             if (m.spawnWith.length > 0) {
@@ -791,7 +791,7 @@ class MobsGen {
         return levelMaxDist;
     }
 
-    public function fillPlacementData(placedMobs: Array<{ var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>, levelMaxDist: Int): Int {
+    public function fillPlacementData(placedMobs: Array<{ var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>, levelMaxDist: Int): Int {
 	var realPlacedCount: Int = 0;
 	level.MobsGen.LAST_LOG.push({ str: Std.string(this.platforms.length + " platforms"), icon: null, c: 16777215 });
 	for (pf in this.platforms) {
@@ -808,19 +808,16 @@ class MobsGen {
 				cx += -1 + ((Std.int(seed) & 1073741823) : Int) % 3;
 			}
 			var cy: Int = pf.walkY;
-			var mobData: Dynamic = Data.mob.byId.get(m.mobId);
-			var mobData2: Rows.MobRow;
-			mobData2 = mobData;
-			var genTags: Int = mobData2.genTags;
-			if (mobData2.genTags & (1 << 4) != 0) {
+			var mobData2: Data.Mob = Data.mob.byId.get(m.mobId);
+			if (mobData2.genTags.has(Data.Mob_genTags.StartOnCeiling)) {
 				cy = pf.lMap.getCeilY(cx, cy, false, false);
 			}
 			var n: Int = m.getPackCount(this.rseed.random);
 			var dmgTier: Int = pf.lMap.mobDmgTier;
 			var lifeTier: Int = pf.lMap.mobLifeTier;
-			if (this.lInfos.id == "AncientTemple") {
-				var extraDmg: Null<Int> = Cdb.getExtraMobTierValue(this.lInfos.id, this.user.br_getDifficulty());
-				var extraLife: Null<Int> = Cdb.getExtraMobTierValue(this.lInfos.id, this.user.br_getDifficulty(), true);
+			if (this.lInfos.id == Data.LevelKind.AncientTemple) {
+				var extraDmg: Null<Int> = Cdb.getExtraMobTierValue(this.lInfos.id.toString(), this.user.br_getDifficulty());
+				var extraLife: Null<Int> = Cdb.getExtraMobTierValue(this.lInfos.id.toString(), this.user.br_getDifficulty(), true);
 				var value2: Float = cast(extraDmg, Int) * 0.5;
 				extraDmg = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
 				var value3: Float = cast(extraLife, Int) * 0.5;
@@ -867,7 +864,7 @@ class MobsGen {
 	return realPlacedCount;
 }
 
-    public function addBosses(placedMobs: Array<{ var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>, realPlacedCount: Int): Int {
+    public function addBosses(placedMobs: Array<{ var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>, realPlacedCount: Int): Int {
         if (!this.inStone) {
             for (map in this.maps) {
                 for (r in (cast map.rooms : Array<Room>)) {
@@ -882,9 +879,9 @@ class MobsGen {
                     dmgTier = map.mobDmgTier;
                     var lifeTier: Int;
                     lifeTier = map.mobLifeTier;
-                    if (this.lInfos.group == 4) {
-                        dmgTier += cast(Cdb.getExtraMobTierValue(this.lInfos.id, this.user.br_getDifficulty()), Int);
-                        lifeTier += cast(Cdb.getExtraMobTierValue(this.lInfos.id, this.user.br_getDifficulty(), true), Int);
+                    if (this.lInfos.group == Data.Level_group.Scoring) {
+                        dmgTier += cast(Cdb.getExtraMobTierValue(this.lInfos.id.toString(), this.user.br_getDifficulty()), Int);
+                        lifeTier += cast(Cdb.getExtraMobTierValue(this.lInfos.id.toString(), this.user.br_getDifficulty(), true), Int);
                     }
                     var mob: Mob;
                     mob = new Mob(k, r.x + m.cx, r.y + m.cy, dmgTier, lifeTier, null);
@@ -899,16 +896,16 @@ class MobsGen {
         return realPlacedCount;
     }
 
-    public function eliteTransform(placedMobs: Array<{ var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>, isChallenge: Bool): Void {
+    public function eliteTransform(placedMobs: Array<{ var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>, isChallenge: Bool): Void {
         var rseed2: Rand = this.rseed;
         var seed: Float = (rseed2.seed * 16807.0) % 2147483647.0;
         rseed2.seed = seed;
         var n: Int = (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < this.lInfos.eliteWanderChance ? 1 : 0);
-        if (this.user.br_getDifficulty() > 0 && !isChallenge && this.lInfos.group != 4 && !cast(this.lInfos.props.noAdditionalElite, Bool)) {
+        if (this.user.br_getDifficulty() > 0 && !isChallenge && this.lInfos.group != Data.Level_group.Scoring && !cast(this.lInfos.props.noAdditionalElite, Bool)) {
             n += this.user.br_getExtraElites();
         }
-        if (this.user.game != null && this.user.game.data.inventory.hasItem("P_CorruptedHealing") && !isChallenge && this.lInfos.group != 4 && !cast(this.lInfos.props.noAdditionalElite, Bool)) {
-            n += Std.int(cast((cast Data.item.byId.get("P_CorruptedHealing") : Rows.ItemRow2).props.bonus, Float));
+        if (this.user.game != null && this.user.game.data.inventory.hasItem("P_CorruptedHealing") && !isChallenge && this.lInfos.group != Data.Level_group.Scoring && !cast(this.lInfos.props.noAdditionalElite, Bool)) {
+            n += Std.int(cast(Data.item.byId.get("P_CorruptedHealing").props.bonus, Float));
         }
         var n2: Null<Int> = 14196448;
         if (n2 == null) {
@@ -919,11 +916,11 @@ class MobsGen {
         level.MobsGen.LAST_ELITES = 0;
         while (n > 0) {
             var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast placedMobs : Array<Dynamic>));
-            var m: { var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+            var m: { var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
             for (i in 0...dh.elementsCount) {
                 var flag: Bool;
                 if (!dh.all[i].out) {
-                    var item3: { var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+                    var item3: { var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
                     item3 = dh.all[i].item;
                     flag = !(item3.inf.canBeElite && !item3.m.elite);
                 } else {
@@ -934,12 +931,12 @@ class MobsGen {
                 }
             }
             dh.remove(function(element1) {
-                var item4: { var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+                var item4: { var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
                 item4 = element1;
                 return item4.pf.room.spawnDistance < (item4.pf.lMap.id != "PrisonDepths" && item4.pf.lMap.id != "PrisonCorrupt" ? 3 : 6);
             });
             dh.score(function(element2) {
-                var item5: { var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+                var item5: { var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
                 item5 = element2;
                 var rseed3: Rand = this.rseed;
                 var seed2: Float = (rseed3.seed * 16807.0) % 2147483647.0;
@@ -1025,35 +1022,35 @@ class MobsGen {
         }
     }
 
-    public function addElites(placedMobs: Array<{ var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>): Void {
+    public function addElites(placedMobs: Array<{ var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>): Void {
         var genBit: Null<Int> = 11;
         var lootBit: Null<Int> = null;
         var gameplayBit: Null<Int> = null;
         var metaBit: Null<Int> = null;
         var visualBit: Null<Int> = null;
-        var flags: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
+        var flags: Data.Level_flagsProps = this.lInfos.flagsProps;
         var ok: Bool;
         if (genBit != null) {
-            ok = flags.genFlags & 1 << genBit != 0;
+            ok = flags.genFlags.toInt() & 1 << genBit != 0;
         } else if (lootBit != null) {
-            ok = flags.lootFlags & 1 << lootBit != 0;
+            ok = flags.lootFlags.toInt() & 1 << lootBit != 0;
         } else if (gameplayBit != null) {
-            ok = flags.gameplayFlags & 1 << gameplayBit != 0;
+            ok = flags.gameplayFlags.toInt() & 1 << gameplayBit != 0;
         } else if (metaBit != null) {
-            ok = flags.metaFlags & 1 << metaBit != 0;
+            ok = flags.metaFlags.toInt() & 1 << metaBit != 0;
         } else {
-            ok = visualBit != null ? flags.visualFlags & 1 << visualBit != 0 : true;
+            ok = visualBit != null ? flags.visualFlags.toInt() & 1 << visualBit != 0 : true;
         }
         if (ok) {
             var mobsPerRooms = new haxe.ds.IntMap();
-            var m: { var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
-            var m: { var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+            var m: { var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+            var m: { var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
             for (m2 in placedMobs) {
                 m = m2;
                 var r: Room = m.pf.lMap.getRoomAt(m.m.cx, m.m.cy);
                 if (r != null) {
                     if (mobsPerRooms.get(r.id) == null) {
-                        mobsPerRooms.set(r.id, ([] : Array<{ var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>));
+                        mobsPerRooms.set(r.id, ([] : Array<{ var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>));
                     }
                     mobsPerRooms.get(r.id).push(m);
                 }
@@ -1061,7 +1058,7 @@ class MobsGen {
             for (roomMobs in mobsPerRooms) {
                 var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast roomMobs : Array<Dynamic>));
                 dh.keepOnly(function(element) {
-                    var item: { var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
+                    var item: { var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
                     item = element;
                     return item.inf.canBeElite && !item.m.elite;
                 });
@@ -1102,41 +1099,41 @@ class MobsGen {
                         switch (mKind) {
                             case "EliteShrine":
                                 id = m.mobId;
-                                if (this.lInfos.group == 4 && r.rType == "Boss") {
+                                if (this.lInfos.group == Data.Level_group.Scoring && r.rType == "Boss") {
                                     var ar: Array<String>;
                                     ar = ["Hammer", "Archer", "Grenader", "Hooker", "AxeThrower", "PirateChief", "Mage360"];
                                     id = this.rseed.arrayPick(cast ar);
                                 }
                                 if (id == null) {
-                                    var levelMobses: Array<Rows.LevelMobsRow>;
-                                    levelMobses = ([] : Array<Rows.LevelMobsRow>);
-                                    var lInfosMobs: Array<Rows.LevelMobsRow>;
+                                    var levelMobses: Array<Data.Level_mobs>;
+                                    levelMobses = ([] : Array<Data.Level_mobs>);
+                                    var lInfosMobs: Array<Data.Level_mobs>;
                                     lInfosMobs = cast this.lInfos.mobs;
                                     for (lInfosMob in lInfosMobs) {
                                         if (self.user.br_getDifficulty() >= lInfosMob.minDifficulty && (lInfosMob.maxDifficulty == null || self.user.br_getDifficulty() <= cast(lInfosMob.maxDifficulty, Int))) {
                                             levelMobses.push(lInfosMob);
                                         }
                                     }
-                                    var avMobs: Array<Rows.LevelMobsRow>;
+                                    var avMobs: Array<Data.Level_mobs>;
                                     avMobs = levelMobses;
                                     var mobMap: haxe.Constraints.IMap<Dynamic, Dynamic>;
                                     mobMap = new haxe.ds.StringMap<Dynamic>();
                                     for (m in avMobs) {
-                                        mobMap.set(m.mob, true);
+                                        mobMap.set(m.mobId.toString(), true);
                                     }
-                                    var all: Array<Rows.MobRow>;
-                                    all = ([] : Array<Rows.MobRow>);
-                                    var mobAll: Array<Rows.MobRow>;
+                                    var all: Array<Data.Mob>;
+                                    all = ([] : Array<Data.Mob>);
+                                    var mobAll: Array<Data.Mob>;
                                     mobAll = (cast (Data.mob.all));
                                     for (item in mobAll) {
-                                        if (mobMap.exists(item.id) && item.canBeElite && item.active) {
+                                        if (mobMap.exists(item.id.toString()) && item.canBeElite && item.active) {
                                             all.push(item);
                                         }
                                     }
                                     if (all.length == 0) {
                                         return;
                                     }
-                                    id = (cast this.rseed.arrayPick(cast all) : Rows.MobRow).id;
+                                    id = (cast this.rseed.arrayPick(cast all) : Data.Mob).id.toString();
                                 }
                                 cx = r.x + m.cx + (m.width >> 1);
                                 cy = r.y + m.cy + m.height - 1;
@@ -1189,7 +1186,7 @@ class MobsGen {
     }
 
     public function generate(extraMobs: Array<Pkg_level_MobsGen_MobGenInfos>): Void {
-        var isChallenge: Bool = this.lInfos.group == 3;
+        var isChallenge: Bool = this.lInfos.group == Data.Level_group.Challenge;
         if (isChallenge) {
             var n: Null<Int> = 65484;
             if (n == null) {
@@ -1197,7 +1194,7 @@ class MobsGen {
             }
             level.MobsGen.LAST_LOG.push({ str: "CHALLENGE MODE", icon: null, c: cast(n, Int) });
         }
-        if (this.lInfos.group == 4) {
+        if (this.lInfos.group == Data.Level_group.Scoring) {
             var n2: Null<Int> = 65484;
             if (n2 == null) {
                 n2 = 16777215;
@@ -1208,7 +1205,7 @@ class MobsGen {
         var avMobs: Array<Pkg_level_MobsGen_MobGenInfos> = cast this.getAvailableMobs(extraMobs);
         this.placeMobsOnPlatforms(avMobs);
         var levelMaxDist: Int = this.getLevelMaxDist();
-        var placedMobs: Array<{ var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }> = ([] : Array<{ var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>);
+        var placedMobs: Array<{ var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }> = ([] : Array<{ var inf: Data.Mob; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; }>);
         var realPlacedCount: Int = this.fillPlacementData(placedMobs, levelMaxDist);
         realPlacedCount = this.addBosses(placedMobs, realPlacedCount);
         var totalMobCount2: Float = this.totalMobCount;
@@ -1273,7 +1270,7 @@ class MobsGen {
     public function getDmgTier(map: LevelMap, room: Room, levelMaxDist: Int): Int {
         var dmgTier: Int = map.mobDmgTier;
         var dmgExtra: Int = 0;
-        dmgExtra = cast(Cdb.getExtraMobTierValue(this.lInfos.id == "Bank" ? this.user.game.data.bankReplacedLevel : this.lInfos.id, this.user.br_getDifficulty()), Int);
+        dmgExtra = cast(Cdb.getExtraMobTierValue(this.lInfos.id == Data.LevelKind.Bank ? this.user.game.data.bankReplacedLevel : this.lInfos.id.toString(), this.user.br_getDifficulty()), Int);
         dmgExtra *= room.spawnDistance;
         var value: Float = dmgExtra / levelMaxDist;
         return dmgTier + Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
@@ -1282,7 +1279,7 @@ class MobsGen {
     public function getLifeTier(map: LevelMap, room: Room, levelMaxDist: Int): Int {
         var lifeTier: Int = map.mobLifeTier;
         var lifeExtra: Int = 0;
-        lifeExtra = cast(Cdb.getExtraMobTierValue(this.lInfos.id == "Bank" ? this.user.game.data.bankReplacedLevel : this.lInfos.id, this.user.br_getDifficulty(), true), Int);
+        lifeExtra = cast(Cdb.getExtraMobTierValue(this.lInfos.id == Data.LevelKind.Bank ? this.user.game.data.bankReplacedLevel : this.lInfos.id.toString(), this.user.br_getDifficulty(), true), Int);
         lifeExtra *= room.spawnDistance;
         var value: Float = lifeExtra / levelMaxDist;
         return lifeTier + Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
@@ -1290,14 +1287,14 @@ class MobsGen {
 
     public function pickBestPlatform(lmob: Pkg_level_MobsGen_MobGenInfos, r: Room): Pkg_level_MobsGen_MobPlatform {
         var self = this;
-        var mob: Rows.MobRow = Data.mob.byId.get(lmob.mobId);
+        var mob = Data.mob.byId.get(lmob.mobId);
         var mPlatforms: Array<Pkg_level_MobsGen_MobPlatform> = ([] : Array<Pkg_level_MobsGen_MobPlatform>);
-        for (item in (cast this.pfPerMob.get(mob.id) : Array<Pkg_level_MobsGen_MobPlatform>)) {
+        for (item in (cast this.pfPerMob.get(mob.id.toString()) : Array<Pkg_level_MobsGen_MobPlatform>)) {
             if (self.testMobConstraint(item, lmob)) {
                 mPlatforms.push(item);
             }
         }
-        this.pfPerMob.set(mob.id, mPlatforms);
+        this.pfPerMob.set(mob.id.toString(), mPlatforms);
         if (mPlatforms.length == 0) {
             return null;
         }
@@ -1307,8 +1304,8 @@ class MobsGen {
         }
         dh.score(function(element2) return element2.wid * 0.6);
         dh.score(function(element3) return this.countTotal(null, element3) * -10.0);
-        if (!(mob.genTags & 1 << (8 : Int) != 0)) {
-            if (mob.genTags & 1 << (0 : Int) != 0) {
+        if (!(mob.genTags.has(Data.Mob_genTags.DontSpawnInWater))) {
+            if (mob.genTags.has(Data.Mob_genTags.SmallPlatforms)) {
                 dh.score(function(element4) return element4.wid < 7 ? 10.0 : (element4.wid > 10 ? -5.0 : 0.0));
             } else {
                 dh.score(function(element5) return element5.wid < 7 ? -15.0 : 0.0);
@@ -1333,7 +1330,7 @@ class MobsGen {
     }
 
     public function testMobConstraint(pf: Pkg_level_MobsGen_MobPlatform, lm: Pkg_level_MobsGen_MobGenInfos): Bool {
-        var m: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: Rows.ItemRowIcon; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<Rows.MobRowNewSkillArea>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: Rows.MobRowNewSkillChargeAnim; var commonEffects: Array<Rows.MobRowNewSkillCommonEffects>; var cooldown: Float; var execAnim: Rows.MobRowNewSkillChargeAnim; var fx: Array<{ var allocMode: String; var color: Rows.MobNewSkillFxRowColor; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Rows.MobRowNewSkillProjectile>; var props: Rows.MobRowNewSkillProps; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; var cannotBeNecromanced: Null<Bool>; var cannotBeShield: Null<Bool>; var cannotChangeDir: Null<Bool>; var cellLoot: Null<Int>; var cellRatioCount: Null<Float>; var chainSegmentCount: Null<Int>; var climbEndDist: Null<Int>; var color: Null<Int>; var color2: Null<Int>; var combatMusic: String; var combatMusicIntro: String; var delay: Null<Float>; var directHitBumpForce: Null<Float>; var directHitStunChance: Null<Float>; var directHitStunDuration: Null<Float>; var disableEliteSidekicks: Null<Bool>; var dmgSoftCap: Dynamic; var doNotScaleLife: Null<Bool>; var dontSpatialiseSounds: Null<Bool>; var duration: Null<Float>; var evolveThreshold: Dynamic; var fallResistance: Null<Float>; var far: Null<Float>; var fixedCD: Null<Float>; var gemDropSize: Null<Int>; var hideInStatPanel: Null<Bool>; var highlightOnKill: Null<Bool>; var idleAnimSpeed: Null<Float>; var immortalityDuration: Null<Float>; var immortalityLifeMul: Null<Float>; var insensitiveSpike: Null<Bool>; var isTrashMob: Null<Bool>; var lockAiPhase: Null<Float>; var maxSpeed: Null<Float>; var minSpeed: Null<Float>; var moveCD: Null<Float>; var movePauseMul: Null<Float>; var moveSpeedMul: Null<Float>; var near: Null<Float>; var noCollideHero: Null<Bool>; var noContactAttack: Null<Bool>; var noHitDistort: Null<Bool>; var obstruateDoors: Null<Bool>; var pickUpScale: Null<Float>; var prct: Null<Float>; var range: Null<Float>; var reducedGravityFactor: Null<Float>; var runFactor: Null<Float>; var sfxMaxDistance: Null<Float>; var speed: Null<Float>; var stunDurationAfterFall: Null<Float>; var walkAnimSpeed: Null<Float>; var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Rows.MobRowSkill>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(lm.mobId);
+        var m = Data.mob.byId.get(lm.mobId);
         if (pf.wid < m.minPfSize) {
             return false;
         }
@@ -1356,10 +1353,10 @@ class MobsGen {
         if (!(lm.singleRoomRatio >= 0.0) && m.maxPerPlatform > 0 && n3 >= m.maxPerPlatform) {
             return false;
         }
-        if (cast(this.pfMaxMobs.get(pf.left + pf.collY * 10000), Float) < (cast Data.mob.byId.get(lm.mobId) : { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: Rows.ItemRowIcon; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<Rows.MobRowNewSkillArea>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: Rows.MobRowNewSkillChargeAnim; var commonEffects: Array<Rows.MobRowNewSkillCommonEffects>; var cooldown: Float; var execAnim: Rows.MobRowNewSkillChargeAnim; var fx: Array<{ var allocMode: String; var color: Rows.MobNewSkillFxRowColor; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Rows.MobRowNewSkillProjectile>; var props: Rows.MobRowNewSkillProps; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; var cannotBeNecromanced: Null<Bool>; var cannotBeShield: Null<Bool>; var cannotChangeDir: Null<Bool>; var cellLoot: Null<Int>; var cellRatioCount: Null<Float>; var chainSegmentCount: Null<Int>; var climbEndDist: Null<Int>; var color: Null<Int>; var color2: Null<Int>; var combatMusic: String; var combatMusicIntro: String; var delay: Null<Float>; var directHitBumpForce: Null<Float>; var directHitStunChance: Null<Float>; var directHitStunDuration: Null<Float>; var disableEliteSidekicks: Null<Bool>; var dmgSoftCap: Dynamic; var doNotScaleLife: Null<Bool>; var dontSpatialiseSounds: Null<Bool>; var duration: Null<Float>; var evolveThreshold: Dynamic; var fallResistance: Null<Float>; var far: Null<Float>; var fixedCD: Null<Float>; var gemDropSize: Null<Int>; var hideInStatPanel: Null<Bool>; var highlightOnKill: Null<Bool>; var idleAnimSpeed: Null<Float>; var immortalityDuration: Null<Float>; var immortalityLifeMul: Null<Float>; var insensitiveSpike: Null<Bool>; var isTrashMob: Null<Bool>; var lockAiPhase: Null<Float>; var maxSpeed: Null<Float>; var minSpeed: Null<Float>; var moveCD: Null<Float>; var movePauseMul: Null<Float>; var moveSpeedMul: Null<Float>; var near: Null<Float>; var noCollideHero: Null<Bool>; var noContactAttack: Null<Bool>; var noHitDistort: Null<Bool>; var obstruateDoors: Null<Bool>; var pickUpScale: Null<Float>; var prct: Null<Float>; var range: Null<Float>; var reducedGravityFactor: Null<Float>; var runFactor: Null<Float>; var sfxMaxDistance: Null<Float>; var speed: Null<Float>; var stunDurationAfterFall: Null<Float>; var walkAnimSpeed: Null<Float>; var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Rows.MobRowSkill>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }).pfCost) {
+        if (cast(this.pfMaxMobs.get(pf.left + pf.collY * 10000), Float) < Data.mob.byId.get(lm.mobId).pfCost) {
             return false;
         }
-        if (m.genTags & 1 << 4 != 0) {
+        if (m.genTags.has(Data.Mob_genTags.StartOnCeiling)) {
             var n2: Int = pf.left + pf.wid - 1 + 1;
             for (x in pf.left...n2) {
                 var lm1: LevelMap = pf.lMap;
@@ -1441,7 +1438,7 @@ class MobsGen {
         for (pf in this.platforms) {
             if (room == null || pf.room == room) {
             for (m in (cast pf.mobs : Array<Pkg_level_MobsGen_MobGenInfos>)) {
-                n += (cast Data.mob.byId.get(m.mobId) : Rows.MobRow).pfCost;
+                n += Data.mob.byId.get(m.mobId).pfCost;
             }
             }
         }

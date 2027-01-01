@@ -12,7 +12,7 @@ class Bull extends en.Mob {
     public static var __eclids: Array<Int> = [13852, 32068, 38538];
 
     @:s public var currentTarget: Entity;
-    public var infCharge: Rows.MobSkillRow;
+    public var infCharge: Data.Mob_skill;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "Bull", dmgTier, lifeTier);

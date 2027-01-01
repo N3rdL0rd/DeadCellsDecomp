@@ -697,22 +697,22 @@ class Viewport extends Process implements hxbit.Serializable {
                                     verticalTarget = -5.0;
                                     var flag165_0:Null<Int>=null;var flag165_1:Null<Int>=null;                                var n2: Null<Int>;
                                     n2 = 1;var flag165_2:Null<Int>=null;var flag165_3:Null<Int>=null;
-                                    var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+                                    var infosFlagsProps: Data.Level_flagsProps;
                                     infosFlagsProps = this.level.map.infos.flagsProps;
                                     var flag5: Bool;
                                     if (flag165_0 != null) {
-                                        flag5 = infosFlagsProps.genFlags & 1 << cast(flag165_0, Int) != 0;
+                                        flag5 = infosFlagsProps.genFlags.toInt() & 1 << cast(flag165_0, Int) != 0;
                                     } else {
                                         if (flag165_1 != null) {
-                                            flag5 = infosFlagsProps.lootFlags & 1 << cast(flag165_1, Int) != 0;
+                                            flag5 = infosFlagsProps.lootFlags.toInt() & 1 << cast(flag165_1, Int) != 0;
                                         } else {
                                             if (n2 != null) {
-                                                flag5 = infosFlagsProps.gameplayFlags & 1 << cast(n2, Int) != 0;
+                                                flag5 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0;
                                             } else {
                                                 if (flag165_2 != null) {
-                                                    flag5 = infosFlagsProps.metaFlags & 1 << cast(flag165_2, Int) != 0;
+                                                    flag5 = infosFlagsProps.metaFlags.toInt() & 1 << cast(flag165_2, Int) != 0;
                                                 } else {
-                                                    if(flag165_3!=null)flag5=infosFlagsProps.visualFlags & 1 << cast(flag165_3, Int) != 0;else flag5=true;
+                                                    if(flag165_3!=null)flag5=infosFlagsProps.visualFlags.toInt() & 1 << cast(flag165_3, Int) != 0;else flag5=true;
                                                 }
                                             }
                                         }
@@ -722,22 +722,22 @@ class Viewport extends Process implements hxbit.Serializable {
                                     }
                                     var flag190_0:Null<Int>=null;var flag190_1:Null<Int>=null;                                var n3: Null<Int>;
                                     n3 = 2;var flag190_2:Null<Int>=null;var flag190_3:Null<Int>=null;
-                                    var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+                                    var infosFlagsProps2: Data.Level_flagsProps;
                                     infosFlagsProps2 = this.level.map.infos.flagsProps;
                                     var flag6: Bool;
                                     if (flag190_0 != null) {
-                                        flag6 = infosFlagsProps2.genFlags & 1 << cast(flag190_0, Int) != 0;
+                                        flag6 = infosFlagsProps2.genFlags.toInt() & 1 << cast(flag190_0, Int) != 0;
                                     } else {
                                         if (flag190_1 != null) {
-                                            flag6 = infosFlagsProps2.lootFlags & 1 << cast(flag190_1, Int) != 0;
+                                            flag6 = infosFlagsProps2.lootFlags.toInt() & 1 << cast(flag190_1, Int) != 0;
                                         } else {
                                             if (n3 != null) {
-                                                flag6 = infosFlagsProps2.gameplayFlags & 1 << cast(n3, Int) != 0;
+                                                flag6 = infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(n3, Int) != 0;
                                             } else {
                                                 if (flag190_2 != null) {
-                                                    flag6 = infosFlagsProps2.metaFlags & 1 << cast(flag190_2, Int) != 0;
+                                                    flag6 = infosFlagsProps2.metaFlags.toInt() & 1 << cast(flag190_2, Int) != 0;
                                                 } else {
-                                                    if(flag190_3!=null)flag6=infosFlagsProps2.visualFlags & 1 << cast(flag190_3, Int) != 0;else flag6=true;
+                                                    if(flag190_3!=null)flag6=infosFlagsProps2.visualFlags.toInt() & 1 << cast(flag190_3, Int) != 0;else flag6=true;
                                                 }
                                             }
                                         }

@@ -137,7 +137,7 @@ class Ninja extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
         var a: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         a.addFrontCircle(inf.radius, null, null);
         a.canUse = () -> !this.cd.has("opportunity");
@@ -158,7 +158,7 @@ class Ninja extends en.Mob {
         tool.atk.AttackUtils.hit(a, e);
         return;
     };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("heavy");
+        var inf1: Data.Mob_skill = super.getOldSkillInfos("heavy");
         var a2: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         var w: Float = inf1.radius * 24.0;
         var h: Float = 36.0;
@@ -191,7 +191,7 @@ class Ninja extends en.Mob {
         tool.atk.AttackUtils.hit(a, inf);
         return;
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("crawl");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("crawl");
         var s: OldSkill = super.createOldSkill(inf2.id, null);
         s.dynOnChargeStart = function() {
         for (e in this._level.getEntities(en.mob.Ninja)) {
@@ -225,7 +225,7 @@ class Ninja extends en.Mob {
             this.cd.setS("opportunity", 1.33, false);
         }
     };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("jumpBack");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("jumpBack");
         s = super.createOldSkill(inf3.id, null);
         s.useSoundsFromMob(inf3);
         s.dynOnChargeStart = () -> {
@@ -242,7 +242,7 @@ class Ninja extends en.Mob {
         return;
     };
         s.setTimers(inf3.charge, inf3.coolDown, null);
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("teleport");
         var s2: OldSkill = super.createOldSkill(inf4.id, function(value: Float): Void {
             this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 9711313);
             var teleportToCx: Int = this.teleportTo.cx;

@@ -98,14 +98,14 @@ class Active extends Entity {
     @:s public var activeCells: haxe.ds.IntMap<en.Active.DeltaCell>;
 
     public function new(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem) {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var item4: tool.InventItem;
         var targetable: Bool;
-        var itemData2: Rows.ItemRow2;
-        var itemData3: Rows.ItemRow2;
+        var itemData2: Data.Item;
+        var itemData3: Data.Item;
         var item6: tool.InventItem;
         var flag: Bool;
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         var item7: tool.InventItem;
         var scaleHeroLifeToTier: Float;
         super(h._level, cx, cy);
@@ -118,19 +118,19 @@ class Active extends Entity {
         super.setTacticTier(relevantTierFor);
         this.baseWeight = 0.0;
         this.isObstructingTrap = true;
-        var itemData5: Rows.ItemRow2;
+        var itemData5: Data.Item;
         if (this.item == null) {
             itemData5 = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData5 = (cast item3.getItemData());
+            itemData5 = (item3.getItemData());
         }
         if (itemData5 != null) {
             if (this.item == null) {
                 itemData = null;
             } else {
                 item4 = this.item;
-                itemData = (cast item4.getItemData());
+                itemData = (item4.getItemData());
             }
             targetable = cast(itemData.commonProps.targetable, Bool);
         } else {
@@ -141,14 +141,14 @@ class Active extends Entity {
             itemData2 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData2 = (cast item5.getItemData());
+            itemData2 = (item5.getItemData());
         }
         if (itemData2 != null) {
             if (this.item == null) {
                 itemData3 = null;
             } else {
                 item6 = this.item;
-                itemData3 = (cast item6.getItemData());
+                itemData3 = (item6.getItemData());
             }
             flag = itemData3.props.life != null;
         } else {
@@ -159,7 +159,7 @@ class Active extends Entity {
                 itemData4 = null;
             } else {
                 item7 = this.item;
-                itemData4 = (cast item7.getItemData());
+                itemData4 = (item7.getItemData());
             }
             scaleHeroLifeToTier = Const.scaleHeroLifeToTier(cast(itemData4.props.life, Int), null, h.brutalityTier, h.tacticTier, h.survivalTier);
         } else {
@@ -201,7 +201,7 @@ class Active extends Entity {
             return;
         }
         if (this.item.hasAffix("GrenadeOnDestroy")) {
-            var x2: Rows.AffixRow = Data.affix.byId.get("GrenadeOnDestroy");
+            var x2 = Data.affix.byId.get("GrenadeOnDestroy");
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this.parent, this.item, x2.props.power);
             a.dmgType = DamageType.ExtraDamage;
             a.breachBonus = -1.0;
@@ -244,7 +244,7 @@ class Active extends Entity {
                             }
                             dist = Math.sqrt(distSq);
                         }
-                        var inf5: Rows.AffixRow = x2;
+                        var inf5: Data.Affix = x2;
                         flag = dist <= cast(inf5.props.radius, Float);
                     } else {
                         flag = false;
@@ -695,21 +695,21 @@ class Active extends Entity {
                     var rpGen:Null<Int>=null;var rpLoot:Null<Int>=null;
                     var n2: Null<Int> = 5;
                     var rpMeta:Null<Int>=null;var rpVisual:Null<Int>=null;
-                    var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = g._level.map.infos.flagsProps;
+                    var infosFlagsProps: Data.Level_flagsProps = g._level.map.infos.flagsProps;
                     var hasFlag: Bool;
                     if (rpGen != null) {
-                        hasFlag = infosFlagsProps.genFlags & 1 << cast(rpGen, Int) != 0;
+                        hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen, Int) != 0;
                     } else {
                         if (rpLoot != null) {
-                            hasFlag = infosFlagsProps.lootFlags & 1 << cast(rpLoot, Int) != 0;
+                            hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(rpLoot, Int) != 0;
                         } else {
                             if (n2 != null) {
-                                hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n2, Int) != 0;
+                                hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0;
                             } else {
                                 if (rpMeta != null) {
-                                    hasFlag = infosFlagsProps.metaFlags & 1 << cast(rpMeta, Int) != 0;
+                                    hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0;
                                 } else {
-                                    hasFlag = rpVisual == null || infosFlagsProps.visualFlags & 1 << cast(rpVisual, Int) != 0;
+                                    hasFlag = rpVisual == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVisual, Int) != 0;
                                 }
                             }
                         }
@@ -756,7 +756,7 @@ class Active extends Entity {
             };
         }
         if (this.item.hasAffix("ArrowsOnDestroy")) {
-            var inf: Rows.AffixRow = Data.affix.byId.get("ArrowsOnDestroy");
+            var inf = Data.affix.byId.get("ArrowsOnDestroy");
             var h: Int = 20;
             var n: Null<Int> = inf.props.count;
             var n3: Int = 0;
@@ -782,7 +782,7 @@ class Active extends Entity {
             }
         }
         if (this.item.hasAffix("FireOnDestroy")) {
-            var inf: Rows.AffixRow = Data.affix.byId.get("FireOnDestroy");
+            var inf = Data.affix.byId.get("FireOnDestroy");
             Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf.props.radius, Float)), (x2, y) -> {
                 if (this.sightCheckCase(x2, y, false, null)) {
                     var dmg: Float = Const.scaleHeroValueToTier(inf.props.dps, this.parent.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus());
@@ -792,13 +792,13 @@ class Active extends Entity {
             });
         }
         if (this.item.hasAffix("OilAndFireOnDestroy")) {
-            var inf: Rows.AffixRow = Data.affix.byId.get("OilAndFireOnDestroy");
+            var inf = Data.affix.byId.get("OilAndFireOnDestroy");
             Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf.props.radius, Float)), (x2, y) -> this._level.addAreaAffectS(x2, y, cast(inf.props.aoeDuration, Float), 94, cast(inf.props.aoeDuration, Float), 0.0, null));
             var dmg: Float = Const.scaleHeroValueToTier(inf.props.dps, this.parent.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus());
             this._level.addTickAreaAffectS(this.cx,(this._level==null?null:this._level.map).getGroundY(this.cx,this.cy),88,cast(inf.props.duration,Float),dmg);
         }
         if (this.item.hasAffix("IceOnStop")) {
-            var inf: Rows.AffixRow = Data.affix.byId.get("IceOnStop");
+            var inf = Data.affix.byId.get("IceOnStop");
             this._level.fx.frostNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.radius, Float) * 24.0, null);
             var e:tool.Team.TeamIterator;
             if (this._team == null) {

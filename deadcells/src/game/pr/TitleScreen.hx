@@ -700,7 +700,7 @@ class TitleScreen extends Pkg_ui_Process {
         }
         var menuItemsWrapper: h2d.Flow = this.menuItemsWrapper;
         var id2: String = "ts_spacingVert";
-        var v02: Null<Float> = (cast Data.gui.byId.get(id2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(id2).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + id2;
         }
@@ -965,7 +965,7 @@ class TitleScreen extends Pkg_ui_Process {
     public override function onResize(): Void {
         super.onResize();
         var layoutKey = "ts_panValue";
-        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey;
         }
@@ -1221,7 +1221,7 @@ class TitleScreen extends Pkg_ui_Process {
         var v03: Null<Float>;
         {
             var layoutKey2 = "ts_offsetMenuX";
-            v03 = (cast Data.gui.byId.get(layoutKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            v03 = Data.gui.byId.get(layoutKey2).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey2;
             }
@@ -1233,7 +1233,7 @@ class TitleScreen extends Pkg_ui_Process {
         var v04: Null<Float>;
         {
             var layoutKey3 = "ts_offsetMenuY";
-            v04 = (cast Data.gui.byId.get(layoutKey3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            v04 = Data.gui.byId.get(layoutKey3).v0;
             if (v04 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey3;
             }
@@ -1249,7 +1249,7 @@ class TitleScreen extends Pkg_ui_Process {
             var paddingLeft2: Int = Std.int(this.get_pixelScale() * -14.0);
             this.mainFlow.getProperties(this.updateBtn).paddingLeft = paddingLeft2;
             var layoutKey4 = "ts_paddingLogoMenu";
-            var v05: Null<Float> = (cast Data.gui.byId.get(layoutKey4) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v05: Null<Float> = Data.gui.byId.get(layoutKey4).v0;
             if (v05 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey4;
             }
@@ -1257,7 +1257,7 @@ class TitleScreen extends Pkg_ui_Process {
             this.mainFlow.getProperties(this.updateBtn).paddingBottom = paddingBottom2;
         } else {
             var layoutKey5 = "ts_paddingLogoMenu";
-            var v06: Null<Float> = (cast Data.gui.byId.get(layoutKey5) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v06: Null<Float> = Data.gui.byId.get(layoutKey5).v0;
             if (v06 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey5;
             }
@@ -1459,7 +1459,7 @@ class TitleScreen extends Pkg_ui_Process {
         if (!this.done) {
             var value: Float = this.ftime * 0.1;
             var layoutKey = "co_blinkCursorSpeed";
-            var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }

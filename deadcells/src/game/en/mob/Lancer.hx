@@ -155,7 +155,7 @@ class Lancer extends en.Mob {
         }
         this.rangeVert = cast(this._infos.props.range, Float);
         this.atkFx = null;
-        var r: Rows.MobSkillRow = super.getOldSkillInfos("cc1");
+        var r: Data.Mob_skill = super.getOldSkillInfos("cc1");
         var announced=false;
         var atk: OldSkill = super.createOldSkill("cc1", null);
         atk.setTimers(r.charge, r.coolDown, null);
@@ -510,7 +510,7 @@ class Lancer extends en.Mob {
             this.atkFx = null;
         }
     };
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc2");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc2");
         var atk1: OldSkill = super.createOldSkill("cc2", null);
         atk1.setTimers(inf.charge, inf.coolDown, null);
         atk1.hitFrame = inf.hitFrame * 2;
@@ -804,7 +804,7 @@ class Lancer extends en.Mob {
             this.atkFx = null;
         }
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("cc3");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("cc3");
         var atk2: OldSkill = super.createOldSkill("cc3", null);
         atk2.setTimers(inf2.charge, inf2.coolDown, null);
         atk2.hitFrame = inf2.hitFrame * 2;
@@ -1200,7 +1200,7 @@ class Lancer extends en.Mob {
             this.areaVertUp = new tool.Area(18.0, cast(this._infos.props.range, Float) * 24.0);
             this.areaVertUp.setRelativePos(this, 15.0, -this.areaVertUp.heiPx * 0.5);
         }
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("ccTop");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("ccTop");
         var atk3: OldSkill = super.createOldSkill("ccTop", null);
         var announced4=false;
         atk3.setTimers(inf3.charge, inf3.coolDown, null);
@@ -1543,7 +1543,7 @@ class Lancer extends en.Mob {
             this.areaVertBot = new tool.Area(18.0, cast(this._infos.props.range, Float) * 24.0);
             this.areaVertBot.setRelativePos(this, 15.0, this.areaVertUp.heiPx * 0.5);
         }
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("ccBot");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("ccBot");
         var atk4: OldSkill = super.createOldSkill("ccBot", null);
         var announced2=false;
         atk4.setTimers(inf4.charge, inf4.coolDown, null);

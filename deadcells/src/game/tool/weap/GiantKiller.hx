@@ -17,9 +17,9 @@ class GiantKiller extends tool.Weapon {
         this.owner.heroSignals.attackReceivedSignal.remove(this.onOwnerAttackResultReceived);
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         super.dynOnAttackAnim(s, cinf);
-        var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        var props: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
         if (props.bump != null && !super.isLastCycle()) {
             var owner: en.Hero = this.owner;
             var ownerDir: Int = this.owner.dir;
@@ -58,7 +58,7 @@ class GiantKiller extends tool.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
-        var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        var props: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
         if (props.bump != null && super.isLastCycle()) {
             var owner2: en.Hero = this.owner;
             var ownerDir: Int = this.owner.dir;
@@ -123,7 +123,7 @@ class GiantKiller extends tool.Weapon {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }
-                flag = mob._infos.genTags & (1 << (2 : UInt)) != 0;
+                flag = mob._infos.genTags.toInt() & (1 << (2 : UInt)) != 0;
             } else {
                 flag = true;
             }
@@ -137,10 +137,10 @@ class GiantKiller extends tool.Weapon {
         tool.atk.AttackUtils.hit(atk, e);
         e.bump((this.owner.dir : Float) * cast(super.get_curSkillInf().props.bump, Float) * (atk.isSuccess() ? 1.0 : 0.5), 0.0, null);
         if (this.item.hasAffix("GodSlayer") && super.isLastCycle() && atk.isSuccess()) {
-            this.godSlayerBuff += cast((cast Data.affix.byId.get("GodSlayer") : Rows.AffixRow).props.multiplier, Float);
+            this.godSlayerBuff += cast(Data.affix.byId.get("GodSlayer").props.multiplier, Float);
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            cd2.setF("godSlayerBuff", cast((cast Data.affix.byId.get("GodSlayer") : Rows.AffixRow).props.duration, Float) * cd3.baseFps, false);
+            cd2.setF("godSlayerBuff", cast(Data.affix.byId.get("GodSlayer").props.duration, Float) * cd3.baseFps, false);
         }
     }
 

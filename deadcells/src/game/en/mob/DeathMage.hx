@@ -24,9 +24,9 @@ class DeathMage extends en.Mob {
     public var atk: tool.skill.OldMobSkill;
     public var book: HSprite;
     public var dodge: OldSkill;
-    public var dodgeInfos: Rows.MobSkillRow;
+    public var dodgeInfos: Data.Mob_skill;
     public var blink: OldSkill;
-    public var blinkInfos: Rows.MobSkillRow;
+    public var blinkInfos: Data.Mob_skill;
     @:s public var blinkTcx: Int = 0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
@@ -258,7 +258,7 @@ class DeathMage extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("shoot");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         this.atk = atk;
         atk.canUse = () -> !this.cd.has("blinking");
@@ -306,7 +306,7 @@ class DeathMage extends en.Mob {
         this.cd.setF("bookLocked", 0.7 * this.cd.baseFps, false);
         return;
     };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("blink");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("blink");
         var s: OldSkill = super.createOldSkill(inf3.id, null);
         this.blink = s;
         this.blinkInfos = inf3;
@@ -421,7 +421,7 @@ class DeathMage extends en.Mob {
         @:bypassAccessor this.dir = dir3;
         tool.OnionSkin.fromEntity(this, null, 16711680, 0.6, false);
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("dodge");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("dodge");
         var s2: OldSkill = super.createOldSkill(inf2.id, null);
         this.dodge = s2;
         this.dodgeInfos = inf2;

@@ -83,7 +83,7 @@ class CollectorPanel extends Process {
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.mainFlow);
         this.separator = hSprite;
         var layoutKey: String = "co_alphaLine";
-        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey;
         }
@@ -189,11 +189,11 @@ class CollectorPanel extends Process {
 
     public function baseFilter(data: tool.ItemMetaManager.ItemProgress): Bool {
         if (!data.hasTag("Deprecated") && !data.hasTag("NoCollectorPanel")) {
-            var group: Int = (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group;
-            if (group == 9 && (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).cellCost > 0 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 6 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 5 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 4 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 3 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 1 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 0 || (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 12) {
+            var group: Int = Data.item.byId.get(data.itemId).group.toInt();
+            if (group == 9 && Data.item.byId.get(data.itemId).cellCost > 0 || Data.item.byId.get(data.itemId).group == Data.Item_group.Shield || Data.item.byId.get(data.itemId).group == Data.Item_group.Ranged || Data.item.byId.get(data.itemId).group == Data.Item_group.Melee || Data.item.byId.get(data.itemId).group == Data.Item_group.Power || Data.item.byId.get(data.itemId).group == Data.Item_group.Grenade || Data.item.byId.get(data.itemId).group == Data.Item_group.DeployedTrap || Data.item.byId.get(data.itemId).group == Data.Item_group.Perk) {
                 return true;
             }
-            return (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group == 13 && (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).cellCost > 0;
+            return Data.item.byId.get(data.itemId).group == Data.Item_group.Skin && Data.item.byId.get(data.itemId).cellCost > 0;
         }
         return false;
     }
@@ -202,7 +202,7 @@ class CollectorPanel extends Process {
         if (data.unlocked) {
             return false;
         }
-        var reqItemId: String = (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).commonProps.reqItem;
+        var reqItemId: String = Data.item.byId.get(data.itemId).commonProps.reqItemId.toString();
         if (reqItemId == null) {
             return true;
         }
@@ -225,8 +225,8 @@ class CollectorPanel extends Process {
             e.stateBar.showUnlock();
         } else {
             if (pr.Game.ME.user.itemMeta.canInvestOnItem(data.itemId)) {
-                e.stateBar.updatePrimary(0.0, data.investedCells / (data.unlocked ? -1 : (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).cellCost));
-                e.stateBar.setText(Lang.t.untranslated((data.unlocked ? -1 : (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).cellCost) - data.investedCells));
+                e.stateBar.updatePrimary(0.0, data.investedCells / (data.unlocked ? -1 : Data.item.byId.get(data.itemId).cellCost));
+                e.stateBar.setText(Lang.t.untranslated((data.unlocked ? -1 : Data.item.byId.get(data.itemId).cellCost) - data.investedCells));
             } else {
                 e.stateBar.showLock();
             }
@@ -238,7 +238,7 @@ class CollectorPanel extends Process {
         var n2: Bool;
         var i: tool.InventItem = tool.InventItem.fromItem(data.itemId, null);
         var fTitle: h2d.Flow = new h2d.Flow(flow);
-        var group2: Int = i.getItemData().group;
+        var group2: Int = i.getItemData().group.toInt();
         var str: String;
         if (group2 == 9) {
             str = Lang.t.get("Amélioration {permanente@PE}", null);
@@ -246,8 +246,8 @@ class CollectorPanel extends Process {
             var rpTier0 = "Brutality";
             i.getItemData();
             var flag: Bool;
-            if (i._itemData.tier1 != rpTier0) {
-                flag = i.getItemData().tier2 == rpTier0;
+            if (i._itemData.tier1Id.toString() != rpTier0) {
+                flag = i.getItemData().tier2Id.toString() == rpTier0;
             } else {
                 flag = true;
             }
@@ -255,8 +255,8 @@ class CollectorPanel extends Process {
             if (flag) {
                 i.getItemData();
                 var hasTier: Bool;
-                if (i._itemData.tier1 != null) {
-                    hasTier = i.getItemData().tier2 != null;
+                if (i._itemData.tier1Id != null) {
+                    hasTier = i.getItemData().tier2Id != null;
                 } else {
                     hasTier = false;
                 }
@@ -270,8 +270,8 @@ class CollectorPanel extends Process {
                 var rpTier1 = "Tactic";
                 i.getItemData();
                 var flag4: Bool;
-                if (i._itemData.tier1 != rpTier1) {
-                    flag4 = i.getItemData().tier2 == rpTier1;
+                if (i._itemData.tier1Id.toString() != rpTier1) {
+                    flag4 = i.getItemData().tier2Id.toString() == rpTier1;
                 } else {
                     flag4 = true;
                 }
@@ -279,8 +279,8 @@ class CollectorPanel extends Process {
                 if (flag4) {
                     i.getItemData();
                     var hasTier: Bool;
-                    if (i._itemData.tier1 != null) {
-                        hasTier = i.getItemData().tier2 != null;
+                    if (i._itemData.tier1Id != null) {
+                        hasTier = i.getItemData().tier2Id != null;
                     } else {
                         hasTier = false;
                     }
@@ -294,8 +294,8 @@ class CollectorPanel extends Process {
                     var rpTier2 = "Survival";
                     i.getItemData();
                     var flag7: Bool;
-                    if (i._itemData.tier1 != rpTier2) {
-                        flag7 = i.getItemData().tier2 == rpTier2;
+                    if (i._itemData.tier1Id.toString() != rpTier2) {
+                        flag7 = i.getItemData().tier2Id.toString() == rpTier2;
                     } else {
                         flag7 = true;
                     }
@@ -303,8 +303,8 @@ class CollectorPanel extends Process {
                     if (flag7) {
                         i.getItemData();
                         var hasTier: Bool;
-                        if (i._itemData.tier1 != null) {
-                            hasTier = i.getItemData().tier2 != null;
+                        if (i._itemData.tier1Id != null) {
+                            hasTier = i.getItemData().tier2Id != null;
                         } else {
                             hasTier = false;
                         }
@@ -318,16 +318,16 @@ class CollectorPanel extends Process {
                         var rpTier3 = "Brutality";
                         i.getItemData();
                         var flag11: Bool;
-                        if (i._itemData.tier1 != rpTier3) {
-                            flag11 = i.getItemData().tier2 == rpTier3;
+                        if (i._itemData.tier1Id.toString() != rpTier3) {
+                            flag11 = i.getItemData().tier2Id.toString() == rpTier3;
                         } else {
                             flag11 = true;
                         }
                         var flag12: Bool;
                         if (flag11) {
                             var rpTier4 = "Tactic";
-                            if (i.getItemData().tier1 != rpTier4) {
-                                flag12 = i.getItemData().tier2 == rpTier4;
+                            if (i.getItemData().tier1Id.toString() != rpTier4) {
+                                flag12 = i.getItemData().tier2Id.toString() == rpTier4;
                             } else {
                                 flag12 = true;
                             }
@@ -340,15 +340,15 @@ class CollectorPanel extends Process {
                             var rpTier5 = "Brutality";
                             i.getItemData();
                             var flag13: Bool;
-                            if (i._itemData.tier1 != rpTier5) {
-                                flag13 = i.getItemData().tier2 == rpTier5;
+                            if (i._itemData.tier1Id.toString() != rpTier5) {
+                                flag13 = i.getItemData().tier2Id.toString() == rpTier5;
                             } else {
                                 flag13 = true;
                             }
                             if (flag13) {
                                 var rpTier6 = "Survival";
-                                if (i.getItemData().tier1 != rpTier6) {
-                                    n2 = i.getItemData().tier2 == rpTier6;
+                                if (i.getItemData().tier1Id.toString() != rpTier6) {
+                                    n2 = i.getItemData().tier2Id.toString() == rpTier6;
                                 } else {
                                     n2 = true;
                                 }
@@ -361,16 +361,16 @@ class CollectorPanel extends Process {
                                 var rpTier7 = "Tactic";
                                 i.getItemData();
                                 var flag9: Bool;
-                                if (i._itemData.tier1 != rpTier7) {
-                                    flag9 = i.getItemData().tier2 == rpTier7;
+                                if (i._itemData.tier1Id.toString() != rpTier7) {
+                                    flag9 = i.getItemData().tier2Id.toString() == rpTier7;
                                 } else {
                                     flag9 = true;
                                 }
                                 var flag14: Bool;
                                 if (flag9) {
                                     var rpTier8 = "Survival";
-                                    if (i.getItemData().tier1 != rpTier8) {
-                                        flag14 = i.getItemData().tier2 == rpTier8;
+                                    if (i.getItemData().tier1Id.toString() != rpTier8) {
+                                        flag14 = i.getItemData().tier2Id.toString() == rpTier8;
                                     } else {
                                         flag14 = true;
                                     }
@@ -392,7 +392,7 @@ class CollectorPanel extends Process {
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", flow);
         var line1: HSprite = hSprite;
         var rpGuiKey = "co_alphaLine";
-        var v02: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
@@ -400,8 +400,8 @@ class CollectorPanel extends Process {
         var desc: Text = Assets.makeText(i.getGameplayDesc(null), null, true, flow);
         var fLore: h2d.Flow = new h2d.Flow(flow);
         var str2: String;
-        if ((cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).ambiantDesc != null) {
-            str2 = Lang.t.get((cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).ambiantDesc, null);
+        if (Data.item.byId.get(data.itemId).ambiantDesc != null) {
+            str2 = Lang.t.get(Data.item.byId.get(data.itemId).ambiantDesc, null);
         } else {
             str2 = Lang.t.untranslated("");
         }
@@ -409,21 +409,21 @@ class CollectorPanel extends Process {
         var hSprite2: HSprite = Assets.ui.h_get("walterWhite", flow);
         var line2: HSprite = hSprite2;
         var rpGuiKey2 = "co_alphaLine";
-        var v03: Null<Float> = (cast Data.gui.byId.get(rpGuiKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v03: Null<Float> = Data.gui.byId.get(rpGuiKey2).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey2;
         }
         line2.alpha = cast(v03, Float);
         var status: Text = Assets.makeText(null, null, true, flow);
         if (!pr.Game.ME.user.itemMeta.canInvestOnItem(data.itemId)) {
-            var item: Rows.ItemRow2 = Data.item.byId.get(data.itemId);
+            var item = Data.item.byId.get(data.itemId);
             var user: User = pr.Game.ME.user;
-            if (item.commonProps.reqItem != null && !user.itemMeta.hasUnlockedItem(item.commonProps.reqItem)) {
-                status.set_text(Lang.t._("{Verrouillé@LO} : débloquer \"::name::\"",{ name: Lang.t.get((item.commonProps : Data.Item_commonProps).reqItem.name, null) }));
+            if (item.commonProps.reqItemId != null && !user.itemMeta.hasUnlockedItem(item.commonProps.reqItemId.toString())) {
+                status.set_text(Lang.t._("{Verrouillé@LO} : débloquer \"::name::\"",{ name: Lang.t.get(item.commonProps.reqItem.name, null) }));
             } else {
                 var flag15: Bool;
-                if ((cast item : Data.Item).dlc != null) {
-                    var itemDlc: String = item.dlc;
+                if (item.dlc != null) {
+                    var itemDlc: String = item.dlcId.toString();
                     var flag16: Bool;
                     if (itemDlc != null) {
                         var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(itemDlc);
@@ -461,7 +461,7 @@ class CollectorPanel extends Process {
                     flag15 = false;
                 }
                 if (flag15) {
-                    var dlcEnum: tool.DLCId = tool.DLC.getEnumFromCdbId(item.dlc);
+                    var dlcEnum: tool.DLCId = tool.DLC.getEnumFromCdbId(item.dlcId.toString());
                     status.set_text(Lang.t._("{Locked@LO}: requires DLC ::dlcName:: || DLC possession warning",{ dlcName: tool.DLC.getDLCName(dlcEnum) }));
                 } else {
                     if (user.itemMeta.countUnlockedItems() < cast(item.commonProps.reqUnlocks, Int)) {
@@ -475,7 +475,7 @@ class CollectorPanel extends Process {
                 }
             }
         } else {
-            var group3: Int = (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group;
+            var group3: Int = Data.item.byId.get(data.itemId).group.toInt();
             if (group3 != 9) {
                 status.set_text(Lang.t._("Vous pouvez re-verrouiller les objets indésirables avec le {Mode Personnalisé@LE}."));
             }
@@ -555,7 +555,7 @@ class CollectorPanel extends Process {
         var itemGen: ItemGen = new ItemGen(pr.Game.ME.curLevel.map.seed + this.get_itemPops(), pr.Game.ME.isScoring());
         var i: tool.InventItem = tool.InventItem.fromItem(k, null);
         if (this.collectorNpc._level.map.id == "T_Bank" && pr.Game.ME.data.bankReplacedLevel != null) {
-            i.setItemLevel((cast Data.level.byId.get(pr.Game.ME.data.bankReplacedLevel) : Rows.LevelRow2).baseLootLevel + 1);
+            i.setItemLevel(Data.level.byId.get(pr.Game.ME.data.bankReplacedLevel).baseLootLevel + 1);
         } else {
             i.setItemLevel(this.collectorNpc._level.map.lootLevel + 1);
         }
@@ -614,12 +614,12 @@ class CollectorPanel extends Process {
     }
 
     public function applyEffect(k: String): Void {
-        var i: Rows.ItemRow2 = Data.item.byId.get(k);
+        var i = Data.item.byId.get(k);
         var hero: en.Hero = pr.Game.ME.hero;
-        var iGroup: Int = i.group;
+        var iGroup: Int = i.group.toInt();
         switch (iGroup) {
             case 0, 1, 2, 3, 4, 5, 6, 7:
-                if (pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.itemIsLocked(i.id)) {
+                if (pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.itemIsLocked(i.id.toString())) {
                     var i: tool.InventItem;
                     i = this.makeItem(k);
                     var ei: en.inter.ItemDrop;
@@ -1473,7 +1473,7 @@ class MetaList extends h2d.Flow {
         this.emptyMessage = Assets.makeText(Lang.t.untranslated("{" + emptyStr + "@CO}"), null, true, this.listMask);
         this.ownerSprite = collectorNpc.getIdleAnimForPanel(this.listMask);
         var layoutKey: String = "cp_alphaCollector";
-        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey;
         }
@@ -1486,15 +1486,15 @@ class MetaList extends h2d.Flow {
         }
         this.metaItems = metaItems;
         this.metaItems.sort(function(a: tool.ItemMetaManager.ItemProgress, b: tool.ItemMetaManager.ItemProgress): Int {
-        var group2: Int = (cast Data.item.byId.get(a.itemId) : Rows.ItemRow2).group;
-        if (group2 == 9 && (cast Data.item.byId.get(b.itemId) : Rows.ItemRow2).group != 9) {
+        var group2: Int = Data.item.byId.get(a.itemId).group.toInt();
+        if (group2 == 9 && Data.item.byId.get(b.itemId).group != Data.Item_group.Meta) {
             return -1;
         }
-        var group3: Int = (cast Data.item.byId.get(a.itemId) : Rows.ItemRow2).group;
-        if (group3 != 9 && (cast Data.item.byId.get(b.itemId) : Rows.ItemRow2).group == 9) {
+        var group3: Int = Data.item.byId.get(a.itemId).group.toInt();
+        if (group3 != 9 && Data.item.byId.get(b.itemId).group == Data.Item_group.Meta) {
             return 1;
         }
-        return (cast Data.item.byId.get(a.itemId) : Rows.ItemRow2).group - (cast Data.item.byId.get(b.itemId) : Rows.ItemRow2).group;
+        return Data.item.byId.get(a.itemId).group.toInt() - Data.item.byId.get(b.itemId).group.toInt();
     });
         this.listFlow.removeChildren();
         this.inter = new h2d.Interactive(super.get_innerWidth(), super.get_innerHeight(), this.listMask, null);
@@ -1767,7 +1767,7 @@ class MetaList extends h2d.Flow {
                 tw2 = CollectorPanel.ME.tw;
                 var v02: Null<Float>;
                 var rtGui4510 = "ts_speedCursor";
-                v02 = (cast Data.gui.byId.get(rtGui4510) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                v02 = Data.gui.byId.get(rtGui4510).v0;
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + rtGui4510;
                 }
@@ -1796,7 +1796,7 @@ class MetaList extends h2d.Flow {
                 tw3 = CollectorPanel.ME.tw;
                 var v03: Null<Float>;
                 var rtGui6114 = "ts_speedCursor";
-                v03 = (cast Data.gui.byId.get(rtGui6114) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                v03 = Data.gui.byId.get(rtGui6114).v0;
                 if (v03 == null) {
                     throw "Castle - GUI : there is no float value for " + rtGui6114;
                 }
@@ -1809,7 +1809,7 @@ class MetaList extends h2d.Flow {
                     tw4 = CollectorPanel.ME.tw;
                     var v04: Null<Float>;
                     var rtGui6984 = "ts_speedCursor";
-                    v04 = (cast Data.gui.byId.get(rtGui6984) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                    v04 = Data.gui.byId.get(rtGui6984).v0;
                     if (v04 == null) {
                         throw "Castle - GUI : there is no float value for " + rtGui6984;
                     }
@@ -2008,7 +2008,7 @@ class MetaList extends h2d.Flow {
         } else {
             var value3: Float = this.time * 6.0;
             var layoutKey: String = "co_blinkCursorSpeed";
-            var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
@@ -2064,9 +2064,9 @@ class MetaList extends h2d.Flow {
         var lastHeader: ListHeader = (this.headers.length > 0 ? this.headers[this.headers.length - 1] : null);
         for (i in this.batchIndex...endBatch) {
             var group: Int;
-            group = (cast Data.item.byId.get(this.metaItems[i].itemId) : Rows.ItemRow2).group;
+            group = Data.item.byId.get(this.metaItems[i].itemId).group.toInt();
             if (group != this.lastEntriesGroup) {
-                lastHeader = new ListHeader((cast Data.item.byId.get(this.metaItems[i].itemId) : Rows.ItemRow2).group, this.listFlow);
+                lastHeader = new ListHeader(Data.item.byId.get(this.metaItems[i].itemId).group.toInt(), this.listFlow);
                 this.headers.push(lastHeader);
                 this.lastEntriesGroup = group;
             }
@@ -2112,7 +2112,7 @@ class MetaList extends h2d.Flow {
             value = 0.0;
         } else {
             var value2: Float = this.time * 6.0;
-            var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get("co_blinkCursorSpeed").v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
             }
@@ -2171,7 +2171,7 @@ class ListEntry extends ListItem {
         this.bg.alpha = 0.2;
         super.addChild(this.bg);
         this.content = new h2d.Object(this);
-        this.title = Assets.makeText(ItemTools.getBlueprintLocalizedName((cast item.getItemData())), null, true, this.content);
+        this.title = Assets.makeText(ItemTools.getBlueprintLocalizedName((item.getItemData())), null, true, this.content);
         this.icon = new Skill(null, this.content, false);
         this.icon.disableAmmo = true;
         this.icon.useItem(item);

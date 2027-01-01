@@ -662,7 +662,7 @@ class Collector extends en.mob.Boss {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("bigStomp");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("bigStomp");
         var bigStompArea: tool.Area = new tool.Area(24.0 * inf.radius, cast 72);
         bigStompArea.setRelativePos(this, 0.0, 0.0);
         var announced1001: Bool = false;
@@ -1001,7 +1001,7 @@ class Collector extends en.mob.Boss {
         }
         this.hasBeenInterrupted = true;
     };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("smallDash");
+        var inf1: Data.Mob_skill = super.getOldSkillInfos("smallDash");
         this.smallDashArea = new tool.Area(96.0, cast 72);
         this.smallDashArea.setRelativePos(this, this.smallDashArea.widPx * 0.5 + 48.0, 24.0);
         var announced1: Bool = false;
@@ -1084,7 +1084,7 @@ class Collector extends en.mob.Boss {
         this.checkDashHit();
     };
         this.smallDashSkill.dynOnInterrupt = function(r): Void { this.endDashPhase(true); };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("spin");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("spin");
         this.spinArea = new tool.Area(inf2.radius * 24.0 * 2.0, this.hei);
         this.spinArea.setRelativePos(this, 0.0, 0.0);
         this.spinSkill = super.createOldSkill("throwBomb", null);
@@ -1169,7 +1169,7 @@ class Collector extends en.mob.Boss {
         }
         this.hasBeenInterrupted = true;
     };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("laserBeam");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("laserBeam");
         this.laserBeamArea = new tool.Area(48.0 * inf3.radius, 24.0 * cast(inf3.props.height, Float));
         this.laserBeamArea.setRelativePos(this, 0.0, this.laserBeamArea.heiPx * 0.5 + 24.0);
         var announced2: Bool = false;
@@ -1511,7 +1511,7 @@ class Collector extends en.mob.Boss {
         return;
     };
         this.laserBeamSkill.dynOnInterrupt = function(_arg): Void { this.endLaserBeamPhase(true); };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("fireWalls");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("fireWalls");
         var announced3: Bool = false;
         this.fireWallsSkill = super.createOldSkill("fireWalls", null);
         this.fireWallsSkill.useMobSkillInfos(inf4, 1.0);
@@ -1569,7 +1569,7 @@ class Collector extends en.mob.Boss {
         }
         return;
     };
-        var inf5: Rows.MobSkillRow = super.getOldSkillInfos("throwBomb");
+        var inf5: Data.Mob_skill = super.getOldSkillInfos("throwBomb");
         var tPoint_cy2: Array<Int> = ([] : Array<Int>);
         var tPoint_cx: Array<Int> = ([] : Array<Int>);
         var rtID:Int = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
@@ -3521,7 +3521,7 @@ class Collector extends en.mob.Boss {
         if (noUnlockedItem) {
             var gameHero5: en.Hero = this._level.game.hero;
             (gameHero5._level == null ? null : gameHero5._level.game.user).itemMeta.unlockItem("KingWhite");
-            var itemData: Rows.ItemRow2 = Data.item.byId.get("KingWhite");
+            var itemData = Data.item.byId.get("KingWhite");
             var onValidate: (Void -> GameCinematic) = function(): GameCinematic {
         if (this._level.game.hero.hasSkin("king", null)) {
             return new EndCollectorPostSmashKS();
@@ -3651,7 +3651,7 @@ class Collector extends en.mob.Boss {
         if (this.cd.has("spinning") && !this.cd.has("spinTick")) {
             if (!super.isUnconscious()) {
                 if (this.affects[23].length <= 0) {
-                    var inf: Rows.MobSkillRow;
+                    var inf: Data.Mob_skill;
                     inf = super.getOldSkillInfos("spin");
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
@@ -4407,7 +4407,7 @@ class Collector extends en.mob.Boss {
                         if (flag3) {
                             tool.atk.AttackUtils.hit(atk, e2);
                             if (atk.isSuccess()) {
-                                var infProps: Rows.MobSkillRowProps;
+                                var infProps: Data.Mob_skill_props;
                                 infProps = inf.props;
                                 var propsStunTime: Float;
                                 propsStunTime = cast(inf.props.stunTime, Float);

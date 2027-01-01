@@ -5,7 +5,7 @@ class LevelInfo {
     public var id: String;
     public var name: String;
     public var biome: String;
-    public var transitionTo: Rows.LevelRow2;
+    public var transitionTo: Data.Level;
     public var worldDepth: Int;
     public var baseMobTier: Int;
     public var extraMobTier: Int;
@@ -18,34 +18,34 @@ class LevelInfo {
     public var eliteWanderChance: Float;
     public var eliteRoomChance: Float;
     public var flags: Int;
-    public var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+    public var flagsProps: Data.Level_flagsProps;
     public var lootFlags: Int;
     public var gold: Int;
-    public var loreDescriptions: Array<DynElem>;
+    public var loreDescriptions: Array<Data.Level_loreDescriptions>;
 
-    public function new(_cdbLevelInfo: Rows.LevelRow2) {
+    public function new(_cdbLevelInfo: Data.Level) {
         this.props = new tool.mod.script.LevelProps();
         if (_cdbLevelInfo != null) {
             this.p_CopyInfoFrom(_cdbLevelInfo);
         }
     }
 
-    public function p_CopyInfoFrom(_cdbLevelInfo: Rows.LevelRow2): Void {
-        var difficulty: Module.DifficultyInfo = Data.difficulty.resolve("Normal", null);
-        var levelSettings = (cast difficulty.levelSettings : Array<{ var extraAtkTiers: Null<Int>; var extraLifeTier: Null<Int>; var level: String; var mobAtkTier: Int; var mobLifeTier: Null<Int>; }>);
+    public function p_CopyInfoFrom(_cdbLevelInfo: Data.Level): Void {
+        var difficulty = Data.difficulty.resolve("Normal", null);
+        var levelSettings = difficulty.levelSettings;
         var i = 0;
         while (i < levelSettings.length) {
             var level = levelSettings[i++];
-            var id2: String = (cast level : Data.Difficulty_levelSettings).level.id;
-            if (id2 == _cdbLevelInfo.id) {
+            var id2: String = level.level.id.toString();
+            if (id2 == _cdbLevelInfo.id.toString()) {
                 this.baseMobTier = level.mobAtkTier;
                 this.extraMobTier = cast(level.extraAtkTiers, Int);
             }
         }
-        this.id = _cdbLevelInfo.id;
+        this.id = _cdbLevelInfo.id.toString();
         this.name = _cdbLevelInfo.name;
-        this.biome = _cdbLevelInfo.biome;
-        this.transitionTo = (cast ((cast _cdbLevelInfo : Data.Level).transitionTo));
+        this.biome = _cdbLevelInfo.biomeId.toString();
+        this.transitionTo = (cast (_cdbLevelInfo.transitionTo));
         this.worldDepth = _cdbLevelInfo.worldDepth;
         this.props.p_CopyPropsFrom(_cdbLevelInfo.props);
         this.baseLootLevel = _cdbLevelInfo.baseLootLevel;
@@ -56,9 +56,9 @@ class LevelInfo {
         this.eliteWanderChance = _cdbLevelInfo.eliteWanderChance;
         this.eliteRoomChance = _cdbLevelInfo.eliteRoomChance;
         this.flagsProps = _cdbLevelInfo.flagsProps;
-        this.flags = _cdbLevelInfo.flagsProps.genFlags;
-        this.lootFlags = _cdbLevelInfo.flagsProps.lootFlags;
+        this.flags = _cdbLevelInfo.flagsProps.genFlags.toInt();
+        this.lootFlags = _cdbLevelInfo.flagsProps.lootFlags.toInt();
         this.gold = _cdbLevelInfo.minGold;
-        this.loreDescriptions = cast _cdbLevelInfo.loreDescriptions;
+        this.loreDescriptions = _cdbLevelInfo.loreDescriptions;
     }
 }

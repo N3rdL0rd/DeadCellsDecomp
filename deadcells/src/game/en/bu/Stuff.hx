@@ -35,7 +35,7 @@ class Stuff extends en.Bullet {
     if (Std.random(101) == 1) {
         this.spr.set(null, "thrown_items_gun");
     } else {
-        switch (this._level.map.infos.props.biomeType) {
+        switch (this._level.map.infos.props.biomeType.toInt()) {
             case 1:
                 switch (randP) {
                     case 0:

@@ -81,7 +81,7 @@ class Zombie extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, false, null);
         atk.dynOnChargeStart = () -> {
@@ -100,7 +100,7 @@ class Zombie extends en.Mob {
         atk.dynOnTouchEntity = function(e): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("jump");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("jump");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(cast(inf2.props.distance, Float), 3.0, cast 3, null, null);
         atk2.canUseOn = (e) -> this.get_pf() != null && e.get_pf() == this.get_pf();

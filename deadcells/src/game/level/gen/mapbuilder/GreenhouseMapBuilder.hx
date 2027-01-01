@@ -15,7 +15,7 @@ import level.gen.MapBuilder;
 import libs.Rand;
 
 class GreenhouseMapBuilder extends MapBuilder {
-    public function new(user: User, infos: Rows.LevelRow2, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand) {
+    public function new(user: User, infos: Data.Level, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand) {
         super(user, infos, seed, genMapData, rnd);
     }
 
@@ -52,7 +52,7 @@ class GreenhouseMapBuilder extends MapBuilder {
             var rdFlags: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
             rdFlags.set(RoomFlag.TemplateFlip);
         }
-        if (rn.template.dat.flags & 1 << (3 : Int) != 0) {
+        if (rn.template.dat.flags.has(Data.Room_flags.Holes)) {
             var rdFlags2: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
             rdFlags2.set(RoomFlag.Holes);
         }
@@ -86,7 +86,7 @@ class GreenhouseMapBuilder extends MapBuilder {
                 for (p in (cast lnk.cells : Array<tool.CPoint>)) {
                     dat.setCell(rn.x + p.cx, rn.y + p.cy, ColType.Plain);
                     for (m in rd.markers.copy()) {
-                        if (!(cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
+                        if (!Data.roomMarker.byId.get(m.kind).keep && p.cx == m.cx && p.cy == m.cy) {
                             rd.markers.remove(m);
                         }
                     }
@@ -138,7 +138,7 @@ class GreenhouseMapBuilder extends MapBuilder {
             for (p in b.cells) {
                 dat.setCell(rn.x + p.cx, rn.y + p.cy, cellValue2);
                 for (m in rd.markers.copy()) {
-                    if (!(cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
+                    if (!Data.roomMarker.byId.get(m.kind).keep && p.cx == m.cx && p.cy == m.cy) {
                         rd.markers.remove(m);
                     }
                 }

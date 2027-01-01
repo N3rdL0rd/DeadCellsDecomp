@@ -153,7 +153,7 @@ class SaveChoice extends Process {
             var arg0BoxScroller2: UIBox = this.boxScroller;
             var n3: Int = arg0BoxScroller2.wid + Std.int(arg0BoxScroller2.padH * arg0BoxScroller2.get_pixelScale()) * 2;
             var value2: Float = -(this.fSave.x / (this.fSave.get_outerWidth() - this.saveMask.width));
-            var v02: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get("ts_speedCursor").v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
@@ -232,7 +232,7 @@ class SaveChoice extends Process {
                 value4 = -(newX / (this.fSave.get_outerWidth() - this.saveMask.width));
                 var v02: Null<Float>;
                 layoutKey = "ts_speedCursor";
-                v02 = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                v02 = Data.gui.byId.get(layoutKey).v0;
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + layoutKey;
                 }
@@ -242,7 +242,7 @@ class SaveChoice extends Process {
                 tw3 = this.tw;
                 var v03: Null<Float>;
                 layoutKey = "ts_speedCursor";
-                v03 = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                v03 = Data.gui.byId.get(layoutKey).v0;
                 if (v03 == null) {
                     throw "Castle - GUI : there is no float value for " + layoutKey;
                 }
@@ -571,7 +571,7 @@ class SaveChoice extends Process {
     public override function postUpdate(): Void {
         super.postUpdate();
         var value: Float = this.ftime * 0.1;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("co_blinkCursorSpeed").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
         }
@@ -910,7 +910,7 @@ class SaveWindow extends h2d.Layers {
                 i++;
                 var dataTruelle: cdb.Types.IndexId<Dynamic, Dynamic> = Data.truelle;
                 var get2: Dynamic = dataTruelle.byId.get("BossCell");
-                var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = get2;
+                var get3: Data.Truelle = get2;
                 var bmp = new h2d.Bitmap(Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size), fBossCell);
                 bmp.scaleX = pixelScale;
                 bmp.scaleY = pixelScale;

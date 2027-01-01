@@ -81,7 +81,7 @@ class GodAxeBullet extends en.Bullet {
 
     public override function initAmmo(a: en.loot.Ammo): Void {
         super.initAmmo(a);
-        var inf: Rows.ItemRow2 = Data.item.byId.get("GodAxe");
+        var inf = Data.item.byId.get("GodAxe");
         var onlyEnt: Entity = null;
         var flag: Bool;
         if (a.snappedEnt != null) {
@@ -128,7 +128,7 @@ class GodAxeBullet extends en.Bullet {
                 if (aSnappedEnt._infos == null) {
                     aSnappedEnt._infos = Data.mob.byId.get(aSnappedEnt.type);
                 }
-                flag4 = aSnappedEnt._infos.genTags & 1 << (2 : Int) != 0 || (cast a.snappedEnt : en.Mob).elite;
+                flag4 = aSnappedEnt._infos.genTags.has(Data.Mob_genTags.WorldBoss) || (cast a.snappedEnt : en.Mob).elite;
             } else {
                 flag4 = false;
             }

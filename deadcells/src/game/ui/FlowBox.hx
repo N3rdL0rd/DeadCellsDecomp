@@ -27,13 +27,13 @@ class FlowBox extends h2d.Flow {
 
     public static function createBoxValidationWithBiomeParam(p: h2d.Object, padH: Float = 0.0, padV: Float = 0.0): FlowBox {
         var fb: FlowBox = FlowBox.createBoxValidation(p, padH, padV, true, null);
-        var biome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<DynElem>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; } = (pr.Game.ME != null && pr.Game.ME.curLevel != null ? (cast pr.Game.ME.curLevel.map.biome) : null);
+        var biome: Data.Biome = (pr.Game.ME != null && pr.Game.ME.curLevel != null ? (pr.Game.ME.curLevel.map.biome) : null);
         var alphaBlue2: Float;
         if (biome != null) {
             alphaBlue2 = biome.uiProps.alphaBlue;
         } else {
             var keyBlue: String = "co_defaultOpacityBlue";
-            var v02: Null<Float> = (cast Data.gui.byId.get(keyBlue) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(keyBlue).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + keyBlue;
             }
@@ -45,7 +45,7 @@ class FlowBox extends h2d.Flow {
             alphaBlack2 = biome.uiProps.alphaBlack;
         } else {
             var keyBlack: String = "co_defaultOpacityBlack";
-            var v03: Null<Float> = (cast Data.gui.byId.get(keyBlack) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v03: Null<Float> = Data.gui.byId.get(keyBlack).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + keyBlack;
             }

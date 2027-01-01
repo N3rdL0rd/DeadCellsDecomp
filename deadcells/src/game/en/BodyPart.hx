@@ -213,7 +213,7 @@ class BodyPart extends Entity {
         var pickLimit: Null<Int> = null;
         super.onCooldownEnd(k, idx);
         if (k == en.BodyPart.cadaverExp) {
-            var inf: Rows.AffixRow = Data.affix.byId.get("DeathExplosion");
+            var inf = Data.affix.byId.get("DeathExplosion");
             this._level.fx.cadaverExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.radius, Float) * 24.0, 5846119);
             this._level.lAudio.playEventAt(hxd.Res.sfx.env.death_impact1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.25, null, null);
             for (e in this._level.teamMob.members) {

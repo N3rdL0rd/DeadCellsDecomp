@@ -12,7 +12,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
     public var stopDodgeOnCliff: Bool = false;
     @:s public var dodgeCancelCpt: Float = 0.0;
 
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Data.Hero_skills) {
         super(hero, game, skillInfos);
     }
 
@@ -417,7 +417,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             var highestAffectValue: Float = (this.hero.affects[116].length > 0 ? this.hero.getHighestAffectValue(116) : 0.0);
             var prct: Null<Float>;
             if (this.hero.affects[72].length > 0) {
-                prct = (cast Data.item.byId.get("P_Traps") : Rows.ItemRow2).props.prct2;
+                prct = Data.item.byId.get("P_Traps").props.prct2;
             } else {
                 prct = 0.0;
             }
@@ -575,7 +575,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 propsSpeedComboRoll = this.hero.get_infos().props.speedComboRoll;
                 var hero3: en.Hero;
                 hero3 = this.hero;
-                value = value2 * (1.0 + propsSpeedComboRoll * (hero3.spdComboKills >= hero3.get_infos().props.speedComboMaxMobs ? 1.0 : (hero3.spdComboKills >= hero3.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0)) + 0.33 * ((this.hero.affects[116].length > 0 ? this.hero.getHighestAffectValue(116) : 0.0) + cast((this.hero.affects[72].length > 0 ? (cast Data.item.byId.get("P_Traps") : Rows.ItemRow2).props.prct2 : 0.0), Float) + (this.hero.affects[69].length > 0 ? 0.4 : 0.0) + (this.hero.affects[71].length > 0 ? 0.2 : 0.0) + (this.hero.affects[70].length > 0 ? 0.2 : 0.0) + this.hero.activeSkillsManager.getDodgeSpeedMul()));
+                value = value2 * (1.0 + propsSpeedComboRoll * (hero3.spdComboKills >= hero3.get_infos().props.speedComboMaxMobs ? 1.0 : (hero3.spdComboKills >= hero3.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0)) + 0.33 * ((this.hero.affects[116].length > 0 ? this.hero.getHighestAffectValue(116) : 0.0) + cast((this.hero.affects[72].length > 0 ? Data.item.byId.get("P_Traps").props.prct2 : 0.0), Float) + (this.hero.affects[69].length > 0 ? 0.4 : 0.0) + (this.hero.affects[71].length > 0 ? 0.2 : 0.0) + (this.hero.affects[70].length > 0 ? 0.2 : 0.0) + this.hero.activeSkillsManager.getDodgeSpeedMul()));
             } else {
                 var value3: Float;
                 value3 = this.hero.dir * cast(this.skillInfos.props.speed, Float) * 0.7;
@@ -583,7 +583,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 propsSpeedComboRoll2 = this.hero.get_infos().props.speedComboRoll;
                 var hero4: en.Hero;
                 hero4 = this.hero;
-                value = value3 * (1.0 + propsSpeedComboRoll2 * (hero4.spdComboKills >= hero4.get_infos().props.speedComboMaxMobs ? 1.0 : (hero4.spdComboKills >= hero4.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0)) + 0.33 * ((this.hero.affects[116].length > 0 ? this.hero.getHighestAffectValue(116) : 0.0) + cast((this.hero.affects[72].length > 0 ? (cast Data.item.byId.get("P_Traps") : Rows.ItemRow2).props.prct2 : 0.0), Float) + (this.hero.affects[69].length > 0 ? 0.4 : 0.0) + (this.hero.affects[71].length > 0 ? 0.2 : 0.0) + (this.hero.affects[70].length > 0 ? 0.2 : 0.0) + this.hero.activeSkillsManager.getDodgeSpeedMul()));
+                value = value3 * (1.0 + propsSpeedComboRoll2 * (hero4.spdComboKills >= hero4.get_infos().props.speedComboMaxMobs ? 1.0 : (hero4.spdComboKills >= hero4.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0)) + 0.33 * ((this.hero.affects[116].length > 0 ? this.hero.getHighestAffectValue(116) : 0.0) + cast((this.hero.affects[72].length > 0 ? Data.item.byId.get("P_Traps").props.prct2 : 0.0), Float) + (this.hero.affects[69].length > 0 ? 0.4 : 0.0) + (this.hero.affects[71].length > 0 ? 0.2 : 0.0) + (this.hero.affects[70].length > 0 ? 0.2 : 0.0) + this.hero.activeSkillsManager.getDodgeSpeedMul()));
             }
             skill.hero.dx = heroDx + value;
         }
@@ -624,7 +624,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 }
             case 77:
                 if (isActive) {
-                    this.cooldown = this.skillInfos.cooldown * cast((cast Data.item.byId.get("ExtraHeal") : Rows.ItemRow2).props.buff, Float);
+                    this.cooldown = this.skillInfos.cooldown * cast(Data.item.byId.get("ExtraHeal").props.buff, Float);
                 } else {
                     this.cooldown = this.skillInfos.cooldown;
                 }

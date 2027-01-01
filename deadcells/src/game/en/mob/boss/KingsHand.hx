@@ -344,7 +344,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var e: Rows.MobSkillRow = super.getOldSkillInfos("ccCircle1");
+        var e: Data.Mob_skill = super.getOldSkillInfos("ccCircle1");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(e);
         var a: tool.Area = new tool.Area(cast(e.props.distance, Float) * 24.0, 36.0);
         a.setRelativePos(this, a.widPx * 0.5, 0.0);
@@ -386,7 +386,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             e2.bump((e2==null ? this.dir : ((this.cx+this.xr)*24.0 > (e2.cx+e2.xr)*24.0  ? -1:1))*cast(e.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
         };
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("ccCircle2");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("ccCircle2");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         a = new tool.Area(cast(inf.props.distance, Float) * 24.0, 36.0);
         a.setRelativePos(this, a.widPx * 0.5, 0.0);
@@ -416,7 +416,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             e.bump((e==null ? this.dir : ((this.cx+this.xr)*24.0 > (e.cx+e.xr)*24.0  ? -1:1))*cast(inf.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("ccHeavy1");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("ccHeavy1");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         var area: tool.Area = new tool.Area(cast(inf2.props.distance, Float) * 24.0, cast(inf2.props.height, Float) * 24.0);
         area.setRelativePos(this, area.widPx * 0.5, -area.heiPx * 0.2);
@@ -440,7 +440,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk2.dynOnTouchEntity = function(e): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, e);
         };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("ccStomp1");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("ccStomp1");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.addFrontRect(cast(inf3.props.distance, Float), 3.0, null, null, null);
         atk3.dynOnChargeStart = () -> {
@@ -465,7 +465,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk3.dynOnTouchEntity = function(e): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf3.power, null, e);
         };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("ccStomp2");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("ccStomp2");
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk4.dynOnChargeStart = () -> {
             this.spr.get_anim().play(inf4.chargeAnim, null, null).loop(null);
@@ -523,7 +523,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.pushScarf(-this.dir * 2);
             this.resetAction();
         };
-        var inf5: Rows.MobSkillRow = super.getOldSkillInfos("ccCharge1");
+        var inf5: Data.Mob_skill = super.getOldSkillInfos("ccCharge1");
         var atk5: tool.skill.OldMobSkill = super.createOldMobSkill(inf5);
         atk5.addFrontRect(cast(inf5.props.distance, Float), 2.0, null, null, null);
         atk5.dynOnChargeStart = () -> {
@@ -555,7 +555,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             e.bump((e==null ? this.dir : ((this.cx+this.xr)*24.0 > (e.cx+e.xr)*24.0  ? -1:1))*cast(inf5.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
         };
-        var inf6: Rows.MobSkillRow = super.getOldSkillInfos("ccCharge2");
+        var inf6: Data.Mob_skill = super.getOldSkillInfos("ccCharge2");
         var atk6: tool.skill.OldMobSkill = super.createOldMobSkill(inf6);
         atk6.addFrontRect(cast(inf6.props.distance, Float), 1.5, null, null, null);
         atk6.dynOnChargeStart = () -> {
@@ -593,7 +593,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             e.bump((e==null ? this.dir : ((this.cx+this.xr)*24.0 > (e.cx+e.xr)*24.0  ? -1:1))*cast(inf6.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
         };
-        var inf7: Rows.MobSkillRow = super.getOldSkillInfos("ccCharge3");
+        var inf7: Data.Mob_skill = super.getOldSkillInfos("ccCharge3");
         var atk7: tool.skill.OldMobSkill = super.createOldMobSkill(inf7);
         atk7.addFrontRect(cast(inf7.props.distance, Float), 2.0, null, null, null);
         atk7.dynOnChargeStart = () -> {
@@ -620,7 +620,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             e.bump((e==null ? this.dir : ((this.cx+this.xr)*24.0 > (e.cx+e.xr)*24.0  ? -1:1))*cast(inf7.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
         };
-        var inf8: Rows.MobSkillRow = super.getOldSkillInfos("globalStomp");
+        var inf8: Data.Mob_skill = super.getOldSkillInfos("globalStomp");
         var atk8: tool.skill.OldMobSkill = super.createOldMobSkill(inf8);
         atk8.dynOnChargeStart = () -> {
             this.spr.get_anim().play(inf8.chargeAnim, null, null).loop(null);
@@ -683,7 +683,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.resetAction();
             return;
         };
-        var inf9: Rows.MobSkillRow = super.getOldSkillInfos("shieldCharge");
+        var inf9: Data.Mob_skill = super.getOldSkillInfos("shieldCharge");
         var atk9: tool.skill.OldMobSkill = super.createOldMobSkill(inf9);
         a = new tool.Area(24 * (cast(inf9.props.range, Int) : Int), cast 72);
         a.setRelativePos(this, a.widPx * 0.5 + cast(inf9.props.distance, Float) * 24.0, 12.0);
@@ -732,7 +732,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lockAiS(frames4 / this.cd.baseFps);
             this.removeAllAffects(15);
         };
-        var inf10: Rows.MobSkillRow = super.getOldSkillInfos("parry");
+        var inf10: Data.Mob_skill = super.getOldSkillInfos("parry");
         var s: OldSkill = super.createOldSkill(inf10.id, null);
         s.setTimers(inf10.charge, inf10.coolDown, null);
         s.dynOnExecute = (e) -> {
@@ -749,7 +749,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
         var tPoint: tool.FPoint = new tool.FPoint(0.0, 0.0);
         var tLocked=false;
-        var inf11: Rows.MobSkillRow = super.getOldSkillInfos("grenade");
+        var inf11: Data.Mob_skill = super.getOldSkillInfos("grenade");
         var atk10: tool.skill.OldMobSkill = super.createOldMobSkill(inf11);
         var lastGrenFx: Array<HParticle> = ([] : Array<HParticle>);
         atk10.lockControlsAfterUseS = 0.0;
@@ -887,7 +887,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.resetAction();
             }
         };
-        var inf12: Rows.MobSkillRow = super.getOldSkillInfos("castMegaBomb");
+        var inf12: Data.Mob_skill = super.getOldSkillInfos("castMegaBomb");
         var atk11: tool.skill.OldMobSkill = super.createOldMobSkill(inf12);
         atk11.canUse = () -> !this.bossRushModifiers.hasShockers || this._level.getEntities(en.mob.Shocker).length > 1;
         atk11.dynNeedFacing = () -> false;
@@ -989,7 +989,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.resetAction();
             return;
         };
-        var inf13: Rows.MobSkillRow = super.getOldSkillInfos("castElites");
+        var inf13: Data.Mob_skill = super.getOldSkillInfos("castElites");
         s = super.createOldSkill(inf13.id, null);
         s.setTimers(inf13.charge, inf13.coolDown, inf13.lockAiAfter);
         s.dynOnChargeStart = () -> {
@@ -1075,7 +1075,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
     }
 
-    public function globalStomp(inf: Rows.MobSkillRow, footX: Float, footY: Float, cx: Int, cy: Int): Void {
+    public function globalStomp(inf: Data.Mob_skill, footX: Float, footY: Float, cx: Int, cy: Int): Void {
         this._level.fx.khStompCore(footX, footY, 5840463, 16711680);
         this._level.viewport.bumpAng(-1.57, cast 8);
         this._level.viewport.shakeS(0.2, 2.0, 2.5);
@@ -2008,7 +2008,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         tPoint.x = tPointX + value3;
     }
 
-    public function grenadeExplosion(inf: Rows.MobSkillRow, g: en.Grenade, feedBack: Float): Void {
+    public function grenadeExplosion(inf: Data.Mob_skill, g: en.Grenade, feedBack: Float): Void {
         var r: Float = inf.radius * 24.0;
         g._level.fx.deflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r, 16711680, 6041984);
         g._level.viewport.shakeS(feedBack, feedBack, 0.5 * feedBack);
@@ -2808,7 +2808,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return 1.0;
     }
 
-    public function stompHit(inf: Rows.MobSkillRow, scx: Float, scy: Int): Void {
+    public function stompHit(inf: Data.Mob_skill, scx: Float, scy: Int): Void {
         var diff: Float = scx - this.stompStart;
         var pow: Float = (inf.props.distance == null ? 1.0 : 1.0 - (diff < 0.0 ? -diff : diff) / cast(inf.props.distance, Float));
         this._level.fx.khStomp((scx + 0.5) * 24.0, (scy + 1) * 24, 5840463, 16204843, null, null);
@@ -2956,7 +2956,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.customMask(16372998, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         Audio.ME.playUIEvent(hxd.Res.load(super.getOldSkillInfos("castElites").sfxHit).toSound(), null);
         if (this.combatPhase == 1) {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("ccHeavy1");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("ccHeavy1");
             var oldSkill: OldSkill = super.getOldSkill("ccHeavy1");
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + "ccHeavy1";
@@ -3073,7 +3073,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 flag4 = !flag5;
             } else flag4 = false;
-            var inf: Rows.MobSkillRow;
+            var inf: Data.Mob_skill;
             var a: tool.atk.AttackData;
             if (flag4) {
                 inf = super.getOldSkillInfos("ccStomp2");
@@ -3177,7 +3177,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     if (flag8 && e.cy >= this.cy - 2 && e.cy <= this.cy + 1) {
                         var e1Cd: tool.Cooldown = e.cd;
-                        var infProps: Rows.MobSkillRowProps;
+                        var infProps: Data.Mob_skill_props;
                         infProps = inf.props;
                         var propsEffectCD: Float = cast(infProps.effectCD, Float);
                         var e1Cd2: tool.Cooldown = e.cd;
@@ -3290,7 +3290,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.cameraTrackingDisabled = this.action == en.mob.boss.KHAction.KH_NextPhase || this.action == en.mob.boss.KHAction.KH_OutOfCombat;
     }
 
-    public function applyBossRushModifier(bossRushData: Rows.BossRushBossesRowProps): Void {
+    public function applyBossRushModifier(bossRushData: Data.BossRush_bosses_props): Void {
         this.bossRushModifiers.enabled = true;
         if (bossRushData.extraMob0 != null) {
             this.bossRushModifiers.hasShockers = cast(bossRushData.extraMob0, Bool);

@@ -22,7 +22,7 @@ class BaseShield extends tool.Weapon {
         super(o, i);
         this.holdAnimId = "block";
         this.parryAnimId = "blockEnd";
-        this.canBeHeld = this.wInfos.strikeChain[0].dynamicCharge == 1;
+        this.canBeHeld = this.wInfos.strikeChain[0].dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.Holded;
         this.parriedSomething = false;
         this.owner.heroSignals.attackReceivedSignal.add(this.onOwnerAttackResultReceived, null, null, null);
     }
@@ -105,7 +105,7 @@ class BaseShield extends tool.Weapon {
         return b;
     }
 
-    public override function initSkill(idx: Int, chainInf: Rows.StrikeRow, s: tool.Weapon.WeaponSkill): Void {
+    public override function initSkill(idx: Int, chainInf: Data.Weapon_strikeChain, s: tool.Weapon.WeaponSkill): Void {
         var chargeS: Float = chainInf.charge;
         var partialPct: Float = this.item.getShieldAbsorb();
         this.totalParryDurationS = chargeS;
@@ -125,7 +125,7 @@ class BaseShield extends tool.Weapon {
         if (this.canBeHeld) {
             this.owner.setAffectS(98, chargeS + 0.1, partialPct, null);
             if (this.item.hasAffix("ShieldBulletAbsorb")) {
-                this.owner.setAffectS(99, chargeS + 0.1, (cast Data.affix.byId.get("ShieldBulletAbsorb") : Rows.AffixRow).props.prct, null);
+                this.owner.setAffectS(99, chargeS + 0.1, Data.affix.byId.get("ShieldBulletAbsorb").props.prct, null);
             }
         }
         var reverse: AnimManager = this.owner.spr.get_anim().playCustomSequence(this.parryAnimId, 0, 4, null).reverse();
@@ -143,7 +143,7 @@ class BaseShield extends tool.Weapon {
                 this.owner.spr.get_anim().play(this.holdAnimId, null, null).stopOnLastFrame();
                 this.owner.setAffectS(98, 0.3, partialPct, null);
                 if (this.item.hasAffix("ShieldBulletAbsorb")) {
-                    this.owner.setAffectS(99, 0.3, (cast Data.affix.byId.get("ShieldBulletAbsorb") : Rows.AffixRow).props.prct, null);
+                    this.owner.setAffectS(99, 0.3, Data.affix.byId.get("ShieldBulletAbsorb").props.prct, null);
                 }
             }
             if (!this.canBeHeld && r >= 0.5) {
@@ -1707,14 +1707,14 @@ class BaseShield extends tool.Weapon {
                 if (this.owner.cd.has("BackPack_Shield_Active")) {
                     var cd: tool.Cooldown = this.owner.cd;
                     cd.unset("BackPack_Shield_Active");
-                    this.owner.setPerkCooldownS(null, "P_Backpack_Shield", cast((cast Data.item.byId.get("P_Backpack_Shield") : Rows.ItemRow2).props.cooldown, Float));
+                    this.owner.setPerkCooldownS(null, "P_Backpack_Shield", cast(Data.item.byId.get("P_Backpack_Shield").props.cooldown, Float));
                 }
             }
         } else {
             if (this.owner.cd.has("BackPack_Shield_Active")) {
                 var cd: tool.Cooldown = this.owner.cd;
                 cd.unset("BackPack_Shield_Active");
-                this.owner.setPerkCooldownS(null, "P_Backpack_Shield", cast((cast Data.item.byId.get("P_Backpack_Shield") : Rows.ItemRow2).props.cooldown, Float));
+                this.owner.setPerkCooldownS(null, "P_Backpack_Shield", cast(Data.item.byId.get("P_Backpack_Shield").props.cooldown, Float));
             }
         }
         var aSourceAlive: Bool;

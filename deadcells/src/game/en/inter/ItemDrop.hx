@@ -53,7 +53,7 @@ class ItemDrop extends en.Interactive {
         var flag: Bool;
         var flag2: Bool;
         var tierColor2: Int;
-        var tier: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; };
+        var tier: Data.Tier;
         var options: Options;
         var options2: Options;
         var tierColor: Int;
@@ -131,7 +131,7 @@ class ItemDrop extends en.Interactive {
             }
             i._itemData = dataItem.byId.get(str);
         }
-        if (i._itemData.group == 11) {
+        if (i._itemData.group == Data.Item_group.PreciousLoot) {
             this.xr = 0.2 + Math.random() * 0.6000000000000001;
         }
         this.yr = (inArmory ? 0.15 : 0.5);
@@ -201,7 +201,7 @@ class ItemDrop extends en.Interactive {
             }
         }
         var item7: tool.InventItem = this.item;
-        var inf: Rows.ItemRow2 = (cast item7.getItemData());
+        var inf: Data.Item = (item7.getItemData());
         @:bypassAccessor this.floating = inf == null || inf.commonProps.disableFloatAnim != true;
         if (isNew) {
             if (this._level == null) {
@@ -229,7 +229,7 @@ class ItemDrop extends en.Interactive {
         if (flag2) {
             var fx2: Fx = this._level.fx;
             var item4: tool.InventItem = this.item;
-            if (item4.getItemData().tier1 == null) {
+            if (item4.getItemData().tier1Id == null) {
                 tierColor2 = 11648214;
             } else {
                 tier = (item4.getItemData() : Data.Item).tier1;
@@ -244,7 +244,7 @@ class ItemDrop extends en.Interactive {
                     } else {
                         options2 = Main.ME.options;
                     }
-                    tierColor = options2.getTierColor(tier.id);
+                    tierColor = options2.getTierColor(tier.id.toString());
                 } else {
                     tierColor = tier.color;
                 }
@@ -362,7 +362,7 @@ class ItemDrop extends en.Interactive {
         if (!flag) {
             return i;
         }
-        var legForm: tool.InventItem = i.clone(true, i.getItemData().commonProps.legendaryForm);
+        var legForm: tool.InventItem = i.clone(true, i.getItemData().commonProps.legendaryFormId.toString());
         return legForm;
     }
 
@@ -430,7 +430,7 @@ class ItemDrop extends en.Interactive {
     public override function initGfx(): Void {
         var inRange: Bool;
         var tierColor: Int;
-        var tier: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; };
+        var tier: Data.Tier;
         var options: Options;
         var options2: Options;
         super.initGfx();
@@ -466,7 +466,7 @@ class ItemDrop extends en.Interactive {
         if (allowLight) {
             var l: tool.EntityLight = super.createConfLight("Item");
             var item: tool.InventItem = this.item;
-            if (item.getItemData().tier1 == null) {
+            if (item.getItemData().tier1Id == null) {
                 tierColor = 11648214;
             } else {
                 tier = (item.getItemData() : Data.Item).tier1;
@@ -481,7 +481,7 @@ class ItemDrop extends en.Interactive {
                     } else {
                         options2 = Main.ME.options;
                     }
-                    tierColor = options2.getTierColor(tier.id);
+                    tierColor = options2.getTierColor(tier.id.toString());
                 } else {
                     tierColor = tier.color;
                 }
@@ -500,20 +500,20 @@ class ItemDrop extends en.Interactive {
         var flag2: Bool;
         var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId: haxe.ds.StringMap<Dynamic>;
-        var affix: Rows.AffixRow;
+        var affix: Data.Affix;
         var bmp: h2d.Bitmap = null;
         var item3: tool.InventItem = this.item;
-        var itemData: Rows.ItemRow2 = (cast item3.getItemData());
-        if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
+        var itemData: Data.Item = (item3.getItemData());
+        if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
             var item4: tool.InventItem = this.item;
-            var itemData2: Rows.ItemRow2 = (cast item4.getItemData());
-            flag = itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3;
+            var itemData2: Data.Item = (item4.getItemData());
+            flag = itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power;
         } else {
             flag = true;
         }
         if (!flag) {
             var item5: tool.InventItem = this.item;
-            flag2 = item5.getItemData().group == 7;
+            flag2 = item5.getItemData().group == Data.Item_group.Talisman;
         } else {
             flag2 = true;
         }
@@ -531,7 +531,7 @@ class ItemDrop extends en.Interactive {
                             dataAffix = Data.affix;
                             byId = dataAffix.byId;
                             affix = dataAffix.byId.get(a);
-                            if (affix.group == 3 && !cast(affix.commonProps.isBadAffix, Bool)) {
+                            if (affix.group == Data.Affix_group.Advanced && !cast(affix.commonProps.isBadAffix, Bool)) {
                                 bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectStar"), null);
                                 break;
                             }
@@ -635,7 +635,7 @@ class ItemDrop extends en.Interactive {
         var owner = this;
         var str:String;
         var str2:String;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         super.onFocus();
         var mobs: Array<en.Mob> = ([] : Array<en.Mob>);
         for (item in this._level.getEntities(en.Mob)) {
@@ -715,9 +715,9 @@ class ItemDrop extends en.Interactive {
                 }
                 item4._itemData = dataItem.byId.get(str2);
             }
-            var itemData2: Rows.ItemRow2 = (cast item4._itemData);
+            var itemData2: Data.Item = (item4._itemData);
             var flag2: Bool;
-            if (itemData2.group != 4 && itemData2.group != 5 && itemData2.group != 6) {
+            if (itemData2.group != Data.Item_group.Melee && itemData2.group != Data.Item_group.Ranged && itemData2.group != Data.Item_group.Shield) {
                 var item3: tool.InventItem = this.item;
                 if (item3._itemData == null) {
                     var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -764,8 +764,8 @@ class ItemDrop extends en.Interactive {
                     }
                     item3._itemData = dataItem2.byId.get(str2);
                 }
-                itemData = (cast item3._itemData);
-                flag2 = itemData.group == 0 || itemData.group == 1 || itemData.group == 2 || itemData.group == 3;
+                itemData = (item3._itemData);
+                flag2 = itemData.group == Data.Item_group.DeployedTrap || itemData.group == Data.Item_group.Grenade || itemData.group == Data.Item_group.SideKick || itemData.group == Data.Item_group.Power;
             } else {
                 flag2 = true;
             }
@@ -817,7 +817,7 @@ class ItemDrop extends en.Interactive {
                     }
                     item5._itemData = dataItem3.byId.get(str2);
                 }
-                flag3 = item5._itemData.group == 7;
+                flag3 = item5._itemData.group == Data.Item_group.Talisman;
             } else {
                 flag3 = true;
             }
@@ -2143,7 +2143,7 @@ class ItemDrop extends en.Interactive {
                     }
                     item._itemData = dataItem.byId.get(enumParam3);
                 }
-                if (item._itemData.group == 11) {
+                if (item._itemData.group == Data.Item_group.PreciousLoot) {
                     var rtPaired9345Obj = this._level.lAudio;
                     rtPaired9345Obj.playEvent(hxd.Res.sfx.inter.drop_goldbig, null, null, null);
                 } else {
@@ -2188,7 +2188,7 @@ class ItemDrop extends en.Interactive {
 
     public override function fixedUpdate(): Void {
         var rpOwner = this;
-        var tier: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; };
+        var tier: Data.Tier;
         super.fixedUpdate();
             this.needsLongPress = this.longPressPickup || ((this._level.game.data.cgData != null && this._level.game.data.cgData.numRecycling >= 0 ? this._level.game.data.cgData.numRecycling > 0 : (this._level == null ? null : this._level.game.user).itemMeta.canRecycle()) && !this.longPressPickup && this.allowSale && this.item.canBeSold(null) && !this._level.game.isScoring() && !this._level.game.isTraining() && this._level.map.id != "RichterCastle");
         if (!this.cd.hasSetF("patch", this.cd.baseFps, false)) {
@@ -2218,7 +2218,7 @@ class ItemDrop extends en.Interactive {
             var item3: tool.InventItem = this.item;
             item3.getItemData();
             var tierColor2: Int;
-            if (item3._itemData.tier1 == null) {
+            if (item3._itemData.tier1Id == null) {
                 tierColor2 = 11648214;
             } else {
                 tier = (item3.getItemData() : Data.Item).tier1;
@@ -2236,7 +2236,7 @@ class ItemDrop extends en.Interactive {
                     } else {
                         options2 = Main.ME.options;
                     }
-                    tierColor = options2.getTierColor(tier.id);
+                    tierColor = options2.getTierColor(tier.id.toString());
                 } else {
                     tierColor = tier.color;
                 }
@@ -2248,7 +2248,7 @@ class ItemDrop extends en.Interactive {
         var flag5: Bool;
         if (flag4 && !this.cd.hasSetS("deinterlace", 0.35, false)) {
             var item4: tool.InventItem = this.item;
-            flag5 = item4.getItemData().group != 11;
+            flag5 = item4.getItemData().group != Data.Item_group.PreciousLoot;
         } else {
             flag5 = false;
         }

@@ -63,11 +63,11 @@ class Loading extends h2d.Layers {
     }
 
     public function setDispData(data: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; }): Void {
-        var level: Rows.LevelRow2 = null;
+        var level: Data.Level = null;
         if (data != null) {
             level = Data.level.byId.get(data.level);
         }
-        if (level != null && level.group != 0 && level.group != 1 && level.id != "RichterCastle") {
+        if (level != null && level.group != Data.Level_group.MainLevels && level.group != Data.Level_group.Transition && level.id != Data.LevelKind.RichterCastle) {
             level = null;
         }
         if (this.lvlContent != null) {
@@ -93,8 +93,8 @@ class Loading extends h2d.Layers {
         super.addChildAt(this.lvlContent, 1);
         var color: Null<Int> = (level.props.loadingColor == null ? 0 : level.props.loadingColor);
         var tile: h2d.Tile = Assets.getLevelBanner(level);
-        if (tile == null && level.group == 1) {
-            var image: hxd.res.Image = (level.dlc == "Purple" ? hxd.Res.textures.loadingScreens.CollectorPurple : hxd.Res.textures.loadingScreens.Collector);
+        if (tile == null && level.group == Data.Level_group.Transition) {
+            var image: hxd.res.Image = (level.dlcId == Data.DlcKind.Purple ? hxd.Res.textures.loadingScreens.CollectorPurple : hxd.Res.textures.loadingScreens.Collector);
             tile = image.toTile().sub(0, 0, 640, 180);
             color = 531499;
         }
@@ -117,7 +117,7 @@ class Loading extends h2d.Layers {
         if (level.loreDescriptions.length > 0) {
             descText = level.loreDescriptions[Std.random(level.loreDescriptions.length)].text;
         }
-        if (descText == null && level.group == 1) {
+        if (descText == null && level.group == Data.Level_group.Transition) {
             var texts: Array<String> = ["Un voyage bien préparé, c'est la clé du succès !", "Même les héros ont besoin d'un peu de repos.", "Prendre soin de son équipement, c'est important.", "Les Mutations sont des alliées précieuses. Choisissez bien...", "Une arme bien affûtée fait toujours plus mal, il paraît.", "Enfin un peu de répit...", "Le réseau qui relie les différentes parties de l'île permet de rencontrer des gens pour le moins étonnant.", "Le Collecteur vous sera d'une aide précieuse...si vous arrivez jusqu'à lui !", "Les Cellules sont une monnaie rare. Vous pourriez presque mourir pour elles.", "Ils ne sont pas mignons, avec leurs gros sacs sur le dos ?", "Non, vraiment, ça ne sent pas meilleur ici que sur le reste de l'île.", "Qui voyage loin ménage sa monture.", "Une forge qui fonctionne grâce aux Cellules, c'est bien la première fois que je vois ça !", "Ce n'est pas très lumineux, mais au moins il n'y a pas de monstre ici.", "Le Mal-Être a peut-être épargné cette partie de l'île ?"];
             descText = texts[Std.random(texts.length)];
         }
@@ -132,9 +132,9 @@ class Loading extends h2d.Layers {
             timeText.set_text(Lang.t._("Temps actuel : ::time::",{ time: Lang.ftime(cast(data.gameTimeS, Float), false, Main.ME.options.displayMilliseconds) }));
             this.lvlTexts.push(timeText);
         }
-        if (data.bossRuneActivated != null && cast(data.bossRuneActivated, Int) > 0 && cast(data.bossRuneActivated, Int) < (cast Data.difficulty.all : Array<{ var aggressiveMobs: Bool; var approxUpMobTierRatio: Float; var bossExtraLife: Float; var carriedInfection: Bool; var cellDropMultiplier: Int; var difficultyLevel: Int; var eliteExtraLife: Float; var exitsLocked: Bool; var extraElitesPerLevel: Int; var extraLootLevel: Int; var extraMobDensity: Float; @:optional var forgeCaps: Dynamic; var fountainLockLevel: Int; var goldRatio: Float; @:optional var icon: Rows.ItemRowIcon; @:optional var id: String; @:optional var levelSettings: Array<{ @:optional var extraAtkTiers: Null<Int>; @:optional var extraLifeTier: Null<Int>; var level: String; var mobAtkTier: Int; @:optional var mobLifeTier: Null<Int>; }>; var levelsWithCursedMobsCap: Int; var maxUpLevelForStartItems: Int; @:optional var minAmuletLevel: Null<Int>; @:optional var name: String; }>).length) {
+        if (data.bossRuneActivated != null && cast(data.bossRuneActivated, Int) > 0 && cast(data.bossRuneActivated, Int) < Data.difficulty.all.length) {
             var runeText: Text = new Text(this.subFlow, true, false);
-            runeText.set_text(Lang.t.get((cast Data.difficulty.all : Array<{ var aggressiveMobs: Bool; var approxUpMobTierRatio: Float; var bossExtraLife: Float; var carriedInfection: Bool; var cellDropMultiplier: Int; var difficultyLevel: Int; var eliteExtraLife: Float; var exitsLocked: Bool; var extraElitesPerLevel: Int; var extraLootLevel: Int; var extraMobDensity: Float; @:optional var forgeCaps: Dynamic; var fountainLockLevel: Int; var goldRatio: Float; @:optional var icon: Rows.ItemRowIcon; @:optional var id: String; @:optional var levelSettings: Array<{ @:optional var extraAtkTiers: Null<Int>; @:optional var extraLifeTier: Null<Int>; var level: String; var mobAtkTier: Int; @:optional var mobLifeTier: Null<Int>; }>; var levelsWithCursedMobsCap: Int; var maxUpLevelForStartItems: Int; @:optional var minAmuletLevel: Null<Int>; @:optional var name: String; }>)[cast(data.bossRuneActivated, Int)].name, null));
+            runeText.set_text(Lang.t.get(Data.difficulty.all[cast(data.bossRuneActivated, Int)].name, null));
             this.subFlow.getProperties(runeText).horizontalAlign = h2d.Flow.FlowAlign.Right;
             this.lvlTexts.push(runeText);
         }

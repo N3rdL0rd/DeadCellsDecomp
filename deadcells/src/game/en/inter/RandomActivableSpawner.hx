@@ -10,20 +10,20 @@ class RandomActivableSpawner extends en.inter.RandomWeaponSpawner {
 
     public override function getPossibleWeapons(): Dynamic {
         var self = this;
-        var allWeapons: Array<Rows.ItemRow2> = super.getPossibleWeapons();
-        var filteredWeapons: Array<Rows.ItemRow2> = ([] : Array<Rows.ItemRow2>);
+        var allWeapons: Array<Data.Item> = super.getPossibleWeapons();
+        var filteredWeapons: Array<Data.Item> = ([] : Array<Data.Item>);
         for (allWeapon in allWeapons) {
-            if (allWeapon.droppable && (allWeapon.group == 0 || allWeapon.group == 1 || allWeapon.group == 3) && ((cast allWeapon : Data.Item).tier1 == self.getTargetTier(self.tier) || (cast allWeapon : Data.Item).tier2 == self.getTargetTier(self.tier) || (cast allWeapon : Data.Item).tier1 == null && (cast allWeapon : Data.Item).tier2 == null)) {
+            if (allWeapon.droppable && (allWeapon.group == Data.Item_group.DeployedTrap || allWeapon.group == Data.Item_group.Grenade || allWeapon.group == Data.Item_group.Power) && (allWeapon.tier1 == self.getTargetTier(self.tier) || allWeapon.tier2 == self.getTargetTier(self.tier) || allWeapon.tier1 == null && allWeapon.tier2 == null)) {
                 var user: User = (self._level == null ? null : self._level.game.user);
                 if (user != null) {
                     var user2: User = (self._level == null ? null : self._level.game.user);
-                    if (!user2.itemMeta.hasUnlockedItem(allWeapon.id) && !self._level.game.isScoring()) {
+                    if (!user2.itemMeta.hasUnlockedItem(allWeapon.id.toString()) && !self._level.game.isScoring()) {
                         continue;
                     }
                 }
                 if (pr.Game.ME != null && pr.Game.ME.data.cgData != null) {
                     var cgData: CustomGameData = (pr.Game.ME != null && pr.Game.ME.data.cgData != null ? pr.Game.ME.data.cgData : null);
-                    if (cgData.itemIsLocked(allWeapon.id)) {
+                    if (cgData.itemIsLocked(allWeapon.id.toString())) {
                         continue;
                     }
                 }

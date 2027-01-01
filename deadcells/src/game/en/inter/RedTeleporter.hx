@@ -40,9 +40,9 @@ class RedTeleporter extends en.Interactive {
         var gameplayBit: Null<Int> = 3;
         var metaBit: Null<Int> = null;
         var visualBit: Null<Int> = null;
-        var flags: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = levelMap.infos.flagsProps;
-        var flag: Bool = (genBit != null ? flags.genFlags & 1 << cast(genBit, Int) != 0 : (lootBit != null ? flags.lootFlags & 1 << cast(lootBit, Int) != 0 : (gameplayBit != null ? flags.gameplayFlags & 1 << cast(gameplayBit, Int) != 0 : (metaBit != null ? flags.metaFlags & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? flags.visualFlags & 1 << cast(visualBit, Int) != 0 : true)))));
-        if (flag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) {
+        var flags: Data.Level_flagsProps = levelMap.infos.flagsProps;
+        var flag: Bool = (genBit != null ? flags.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? flags.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (gameplayBit != null ? flags.gameplayFlags.toInt() & 1 << cast(gameplayBit, Int) != 0 : (metaBit != null ? flags.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? flags.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true)))));
+        if (flag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
             if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)) != null) {
                 if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "TeleportGate" || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Corridor") {
                 var value: Float;

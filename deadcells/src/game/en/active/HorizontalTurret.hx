@@ -151,12 +151,12 @@ class HorizontalTurret extends en.active.Turret {
         super.shoot(e);
         this.subShoot(e, 1.0);
         var delayer: Delayer = this.delayer;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         delayer.addS(null, () -> {
         var flag: Bool;
@@ -181,7 +181,7 @@ class HorizontalTurret extends en.active.Turret {
         var propsDps2: Float;
         var value: Float;
         var propsDps4: Float;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (e == null) {
             return;
         }
@@ -202,12 +202,12 @@ class HorizontalTurret extends en.active.Turret {
         }
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("shake", 0.2 * this.cd.baseFps, false);
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData2 = (cast item3.getItemData());
+            itemData2 = (item3.getItemData());
         }
         var propsDps: Dynamic = itemData2.props.dps;
         var rand: libs.Rand = null;
@@ -261,7 +261,7 @@ class HorizontalTurret extends en.active.Turret {
             itemData = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData = (cast item4.getItemData());
+            itemData = (item4.getItemData());
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData.props.effectCD, Float));
         atk.breachBonus = -1.0;

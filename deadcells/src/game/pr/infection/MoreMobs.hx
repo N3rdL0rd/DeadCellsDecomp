@@ -42,11 +42,11 @@ class MoreMobs extends pr.InfectionRule {
             var zzShiftMeta: Null<Int> = 0;
             var zzShiftVisual: Null<Int> = null;
             var infosFlagsProps = super.get_game().curLevel.map.infos.flagsProps;
-            flag = zzShiftGen != null ? infosFlagsProps.genFlags & 1 << cast(zzShiftGen, Int) != 0 : zzShiftLoot != null ? infosFlagsProps.lootFlags & 1 << cast(zzShiftLoot, Int) != 0 : zzShiftGameplay != null ? infosFlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay, Int) != 0 : zzShiftMeta != null ? infosFlagsProps.metaFlags & 1 << cast(zzShiftMeta, Int) != 0 : zzShiftVisual == null || infosFlagsProps.visualFlags & 1 << cast(zzShiftVisual, Int) != 0;
+            flag = zzShiftGen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(zzShiftGen, Int) != 0 : zzShiftLoot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(zzShiftLoot, Int) != 0 : zzShiftGameplay != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(zzShiftGameplay, Int) != 0 : zzShiftMeta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(zzShiftMeta, Int) != 0 : zzShiftVisual == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(zzShiftVisual, Int) != 0;
         } else {
             flag = true;
         }
-        if (flag || super.get_game().curLevel.map.infos.group == 1 || super.get_game().hasCinematic() || super.get_game().paused || this.cd.has("spawnMob")) {
+        if (flag || super.get_game().curLevel.map.infos.group == Data.Level_group.Transition || super.get_game().hasCinematic() || super.get_game().paused || this.cd.has("spawnMob")) {
             return;
         }
         var hero: en.Hero = super.get_game().hero;

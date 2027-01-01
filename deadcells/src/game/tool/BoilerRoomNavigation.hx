@@ -4,6 +4,8 @@ package tool;
 import level.LevelMap;
 import libs.Process;
 
+typedef PathNode = { var closed: Bool; var fCost: Int; var gCost: Int; var hCost: Int; var open: Bool; var parent: PathNode; var x: Int; var y: Int; };
+
 class BoilerRoomNavigation extends Process {
     public static var instance: tool.BoilerRoomNavigation;
 
@@ -55,10 +57,10 @@ class BoilerRoomNavigation extends Process {
 
     public function generatePath(targetCX: Int, targetCY: Int, startCX: Int, startCY: Int): Array<tool.CPoint> {
         var path: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
-        var open: Array<CrashlinkStructs.Rec21129> = ([] : Array<CrashlinkStructs.Rec21129>);
-        var closed: haxe.ds.IntMap<CrashlinkStructs.Rec21129> = new haxe.ds.IntMap<CrashlinkStructs.Rec21129>();
-        var startNode: CrashlinkStructs.Rec21129 = this.getNodeFromPosition(startCX, startCY);
-        var currentNode: CrashlinkStructs.Rec21129 = cast startNode;
+        var open: Array<PathNode> = ([] : Array<PathNode>);
+        var closed: haxe.ds.IntMap<PathNode> = new haxe.ds.IntMap<PathNode>();
+        var startNode: PathNode = this.getNodeFromPosition(startCX, startCY);
+        var currentNode: PathNode = startNode;
         var currentCX: Int = startNode.x;
         var currentCY: Int = startNode.y;
         open.push(startNode);
@@ -93,7 +95,7 @@ class BoilerRoomNavigation extends Process {
                         currentGCost += 4;
                     }
                     if (!this.isCollision(x, y) && !closed.exists(this.posToKey(x, y))) {
-                        var neighbour: CrashlinkStructs.Rec21129;
+                        var neighbour: PathNode;
                         neighbour = this.getNodeFromPosition(x, y);
                         if (!neighbour.open) {
                             neighbour.gCost = currentGCost;
@@ -118,7 +120,7 @@ class BoilerRoomNavigation extends Process {
                     }
                 }
             }
-            var fn: ((Dynamic, Dynamic) -> Int) = function(a: CrashlinkStructs.Rec21129, b: CrashlinkStructs.Rec21129): Int {
+            var fn: ((Dynamic, Dynamic) -> Int) = function(a: PathNode, b: PathNode): Int {
                 var diff: Int = a.fCost - b.fCost;
                 if (diff == 0) {
                     diff = a.hCost - b.hCost;
@@ -179,9 +181,9 @@ class BoilerRoomNavigation extends Process {
         return y * this.levelWidth + x;
     }
 
-    public function getNodeFromPosition(x: Int, y: Int): CrashlinkStructs.Rec21129 {
+    public function getNodeFromPosition(x: Int, y: Int): PathNode {
         var key: Int = this.posToKey(x, y);
-        var node: CrashlinkStructs.Rec21129 = this.nodeCache.get(key);
+        var node: PathNode = this.nodeCache.get(key);
         if (node == null) {
             node = { x: x, y: y, gCost: 0, hCost: 0, fCost: 0, parent: null, open: false, closed: false };
             this.nodeCache.set(key, node);

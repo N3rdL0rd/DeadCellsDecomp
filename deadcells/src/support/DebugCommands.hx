@@ -1,5 +1,4 @@
 #if deadcells_debug_console
-import Module.Data;
 import light.LightedLayers;
 
 /**
@@ -71,8 +70,7 @@ class DebugCommands {
         });
 
         console.addCommand("level", "Start a run in a level, or list the level ids", [{name: "id", t: AString, opt: true}], function(?id:String) {
-            var levels:Array<Rows.LevelRow2> = cast(cast Data.level.all);
-            var ids = [for (level in levels) level.id];
+            var ids = [for (level in Data.level.all.toArray()) level.id.toString()];
             if (id == null) {
                 var i = 0;
                 while (i < ids.length) {

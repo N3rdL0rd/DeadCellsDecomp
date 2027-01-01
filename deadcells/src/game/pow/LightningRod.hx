@@ -28,12 +28,12 @@ class LightningRod extends Power {
         this.cdProgressF = cdProgressF;
         var runningPowers: Array<pow.LightningRod> = cast owner._level.getRunningPowers(pow.LightningRod, owner, item, ([] : Array<Power>));
         var runningPowersLength: Int = runningPowers.length;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         if (cast(itemData.props.count, Int) < runningPowersLength) {
             if (!this.destroyed) {
@@ -58,21 +58,21 @@ class LightningRod extends Power {
             }
         }
         (cast this.owner : en.Hero).resetCooldownForItem(item);
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         super.setDurationS(super.getModifiedDuration(cast(itemData2.props.duration, Float)));
         var runningPowersLength2: Int = runningPowers.length;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData3 = (cast item5.getItemData());
+            itemData3 = (item5.getItemData());
         }
         var isLastRod: Bool = runningPowersLength2 >= cast(itemData3.props.count, Int) && !this.first;
         var rod2: en.Rod = new en.Rod(owner._level, owner.cx, owner.cy, this, isLastRod);
@@ -203,12 +203,12 @@ class LightningRod extends Power {
     public function isBetween(e: Entity, prevPoint: tool.FPoint): Bool {
         var points: Array<{ var x: Int; var y: Int; }> = Bresenham.getFatLine(Std.int(prevPoint.x / 24.0), Std.int(prevPoint.y / 24.0) - 1, this.rod.cx, this.rod.cy, null);
         var eRadius: Float = e.radius;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         var thicknessBolt: Float = eRadius + cast(itemData.props.width, Float) * 24.0;
         for (pt in points) {
@@ -234,12 +234,12 @@ class LightningRod extends Power {
         var minY: Float = Math.min((firstRod.cy + firstRod.yr) * 24.0 - firstRod.hei * 0.5, (secondRod.cy + secondRod.yr) * 24.0 - secondRod.hei * 0.5);
         var maxX: Float = Math.max((firstRod.cx + firstRod.xr) * 24.0, (secondRod.cx + secondRod.xr) * 24.0);
         var maxY: Float = Math.max((firstRod.cy + firstRod.yr) * 24.0 - firstRod.hei * 0.5, (secondRod.cy + secondRod.yr) * 24.0 - secondRod.hei * 0.5);
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         var padding: Float = 24.0 * cast(itemData.props.range, Float) * 0.5;
         minX -= padding;
@@ -264,12 +264,12 @@ class LightningRod extends Power {
             var rodX: Float = (rod13.cx + rod13.xr) * 24.0;
             var rod2: en.Rod = this.rod;
             var rodCenterY: Float = (rod2.cy + rod2.yr) * 24.0 - rod2.hei * 0.5;
-            var itemData: Rows.ItemRow2;
+            var itemData: Data.Item;
             if (this.item == null) {
                 itemData = null;
             } else {
                 var item3: tool.InventItem = this.item;
-                itemData = (cast item3.getItemData());
+                itemData = (item3.getItemData());
             }
             prevPoint2 = new tool.FPoint(rodX, rodCenterY - cast(itemData.props.height, Float) * 24.0);
             prevPoint = prevPoint2;
@@ -282,12 +282,12 @@ class LightningRod extends Power {
         var area: tool.Area = (this.first ? null : this.getAreaBetween(this.prevPow.rod, this.rod));
         var owner2: Entity = this.owner;
         var th: tool.TargetHelper = owner2._team.get_targetHelper().init(owner2);
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         var range: Null<Float> = itemData2.props.range;
         th.filterUntargetables();
@@ -943,12 +943,12 @@ class LightningRod extends Power {
         for (e in targets) {
             var owner3: Entity = this.owner;
             var item5: tool.InventItem = this.item;
-            var itemData3: Rows.ItemRow2;
+            var itemData3: Data.Item;
             if (this.item == null) {
                 itemData3 = null;
             } else {
                 var item6: tool.InventItem = this.item;
-                itemData3 = (cast item6.getItemData());
+                itemData3 = (item6.getItemData());
             }
             var propsPower: Dynamic = itemData3.props.power;
             var propsPower3: Float;
@@ -1012,12 +1012,12 @@ class LightningRod extends Power {
             if (atk.isSuccess()) {
                 var owner5: en.Hero = (cast this.owner : en.Hero);
                 var item7: tool.InventItem = this.item;
-                var itemData4: Rows.ItemRow2;
+                var itemData4: Data.Item;
                 if (this.item == null) {
                     itemData4 = null;
                 } else {
                     var item8: tool.InventItem = this.item;
-                    itemData4 = (cast item8.getItemData());
+                    itemData4 = (item8.getItemData());
                 }
                 var dotDmg = owner5.getDoTValue(item7, itemData4.props.dps, e, null);
                 e.setAffectS(91, (cast 3 : Float), dotDmg, null);
@@ -1033,21 +1033,21 @@ class LightningRod extends Power {
             var n: Null<Int> = 5;
             var meta: Null<Int> = null;
             var visual: Null<Int> = null;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
+            var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
             if (gen != null) {
-                flag5 = infosFlagsProps.genFlags & 1 << cast(gen, Int) != 0;
+                flag5 = infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0;
             } else {
                 if (loot != null) {
-                    flag5 = infosFlagsProps.lootFlags & 1 << cast(loot, Int) != 0;
+                    flag5 = infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0;
                 } else {
                     if (n != null) {
-                        flag5 = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                        flag5 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                     } else {
                         if (meta != null) {
-                            flag5 = infosFlagsProps.metaFlags & 1 << cast(meta, Int) != 0;
+                            flag5 = infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0;
                         } else {
                             if (visual != null) {
-                                flag5 = infosFlagsProps.visualFlags & 1 << cast(visual, Int) != 0;
+                                flag5 = infosFlagsProps.visualFlags.toInt() & 1 << cast(visual, Int) != 0;
                             } else {
                                 flag5 = true;
                             }
@@ -1700,12 +1700,12 @@ class LightningRod extends Power {
                 if (isBetween) {
                     var owner6: Entity = this.owner;
                     var item9: tool.InventItem = this.item;
-                    var itemData5: Rows.ItemRow2;
+                    var itemData5: Data.Item;
                     if (this.item == null) {
                         itemData5 = null;
                     } else {
                         var item10: tool.InventItem = this.item;
-                        itemData5 = (cast item10.getItemData());
+                        itemData5 = (item10.getItemData());
                     }
                     var propsPower2: Dynamic = itemData5.props.power;
                     var propsPower9: Float;
@@ -1767,12 +1767,12 @@ class LightningRod extends Power {
             }
         }
         var relevantTier: Int = (cast this.owner : en.Hero).getRelevantTierFor(this.item);
-        var itemData6: Rows.ItemRow2;
+        var itemData6: Data.Item;
         if (this.item == null) {
             itemData6 = null;
         } else {
             var item11: tool.InventItem = this.item;
-            itemData6 = (cast item11.getItemData());
+            itemData6 = (item11.getItemData());
         }
         var dotDmg = Const.scaleHeroValueToTier(itemData6.props.dps, relevantTier) * (1.0 + this.item.getDamageBonus());
         var level2: pr.Level = this.owner._level;
@@ -1782,12 +1782,12 @@ class LightningRod extends Power {
         var rodX: Float = (rod16.cx + rod16.xr) * 24.0;
         var rod17: en.Rod = this.rod;
         var rodCenterY: Float = (rod17.cy + rod17.yr) * 24.0 - rod17.hei * 0.5;
-        var itemData7: Rows.ItemRow2;
+        var itemData7: Data.Item;
         if (this.item == null) {
             itemData7 = null;
         } else {
             var item12: tool.InventItem = this.item;
-            itemData7 = (cast item12.getItemData());
+            itemData7 = (item12.getItemData());
         }
         level2.addTickLineAreaAffectS(prevPointX, prevPointY, rodX, rodCenterY, 93, cast(itemData7.props.duration2, Float), dotDmg);
         var rod3: en.Rod = this.rod;

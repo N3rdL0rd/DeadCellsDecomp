@@ -338,7 +338,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 }
             }
         }
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("teleport");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = this.teleportIf;
         atk.ignoreUnconsciousness = true;
@@ -826,7 +826,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             if(this.inSecondBossFight||this.inThirdBossFight)this.cd.unset("teleport");
         };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("shoot");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         var shootChargeTriggerDelay: Float = (this.bossRushModifiers.modifiersEnabled && this.tacticBossRushModifiers.shootChargeTriggerDelay > 0.0 ? this.tacticBossRushModifiers.shootChargeTriggerDelay : cast(inf4.props.triggerDelay, Float));
         this.targetedShootMaxRow = Std.int(shootChargeTriggerDelay);
@@ -1090,11 +1090,11 @@ class AmazonTactic extends en.mob.AmazonBase {
             killTargetedShootFx();
             return;
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("topDownShoot");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("topDownShoot");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.dynOnChargeStart = () -> {
-            var inf4: Rows.MobSkillRow;
-            var props: Rows.MobSkillRowProps;
+            var inf4: Data.Mob_skill;
+            var props: Data.Mob_skill_props;
             var cx2: Int;
             var cx: Int;
             if (this.curTarget == null) {
@@ -1156,7 +1156,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             this.collisionMode = CollisionMode.Normal;
             return;
         };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("airShoot");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("airShoot");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.addFrontRect((11:Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
         atk3.dynOnChargeStart = () -> {
@@ -1405,7 +1405,7 @@ class AmazonTactic extends en.mob.AmazonBase {
     }
 
     public function checkDiveAttackHit(): Void {
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("topDownShoot");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("topDownShoot");
         var atkX: Float = (this.cx + this.xr) * 24.0 + cast(inf.props.x, Float) * 24.0 * this.dir;
         var atkY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + cast(inf.props.y, Float) * 24.0;
         var targetHero: en.Hero = this._level.game.hero;
@@ -3179,7 +3179,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
     }
 
-    public override function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
+    public override function applyBossRushModifier(bossRushProps: Data.BossRush_bosses_props): Void {
         super.applyBossRushModifier(bossRushProps);
         super.setColorMap("ServanteB", "bossRushHard", null);
         if (bossRushProps.mul != null) {

@@ -1242,7 +1242,7 @@ class Lang {
     }
 
     public static function getDifficultyName(diff: Int): String {
-        return Lang.t.get(((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[diff].name, null);
+        return Lang.t.get(Data.difficulty.all[diff].name, null);
     }
 
     public static function getCurrent(): { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } {
@@ -1630,10 +1630,10 @@ class Lang {
                 var p: String = args.shift();
                 Sys.println("[Workshop] Try to load mod content at: " + p);
                 try {
-                    var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = tool.WorkshopManager.Mod.parsePath(p);
+                    var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<String>; } = tool.WorkshopManager.Mod.parsePath(p);
                     if (dat != null && dat.warnings != null) {
                         var i: Int = 0;
-                        var datWarnings: Array<String> = cast dat.warnings;
+                        var datWarnings: Array<String> = dat.warnings;
                         while (i < datWarnings.length) {
                             var w: String = datWarnings[i];
                             i++;

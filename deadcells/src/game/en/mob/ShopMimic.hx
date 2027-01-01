@@ -30,36 +30,36 @@ class ShopMimic extends en.Mob {
     public var rseed: Rand;
     public var MAX_BOUNCES_BEFORE_ATTACK: Int = 4;
     public var melee: tool.skill.OldMobSkill;
-    public var meleeInf: Rows.MobSkillRow;
+    public var meleeInf: Data.Mob_skill;
     public var meleeArea: tool.Area;
     public var midRange: tool.skill.OldMobSkill;
-    public var midRangeInf: Rows.MobSkillRow;
+    public var midRangeInf: Data.Mob_skill;
     public var midRangeArea: tool.Area;
     public var ranged: tool.skill.OldMobSkill;
-    public var rangedInf: Rows.MobSkillRow;
+    public var rangedInf: Data.Mob_skill;
     public var rangedArea: tool.Area;
     public var hook: OldSkill;
-    public var hookInf: Rows.MobSkillRow;
+    public var hookInf: Data.Mob_skill;
     public var hookObj: tool.HookChainTimeKeeper;
     public var fxHook: HSprite;
     public var bAtkMelee: tool.skill.OldMobSkill;
-    public var bAtkMeleeInf: Rows.MobSkillRow;
+    public var bAtkMeleeInf: Data.Mob_skill;
     public var bAtkMeleeArea: tool.Area;
     public var bAtkRanged: tool.skill.OldMobSkill;
-    public var bAtkRangedInf: Rows.MobSkillRow;
+    public var bAtkRangedInf: Data.Mob_skill;
     public var bAtkShield: OldSkill;
-    public var bAtkShieldInf: Rows.MobSkillRow;
+    public var bAtkShieldInf: Data.Mob_skill;
     public var bAtkPower: tool.skill.OldMobSkill;
-    public var bAtkPowerInf: Rows.MobSkillRow;
+    public var bAtkPowerInf: Data.Mob_skill;
     public var bAtkPowerArea: tool.Area;
     public var bAtkPowerAffects: Array<Int>;
     public var bAtkFood: tool.skill.OldMobSkill;
-    public var bAtkFoodInf: Rows.MobSkillRow;
+    public var bAtkFoodInf: Data.Mob_skill;
     public var teleJump: tool.skill.mobSkill.TeleJump;
-    public var teleJumpInf: Rows.MobSkillRow;
+    public var teleJumpInf: Data.Mob_skill;
     public var jumpAway: OldSkill;
-    public var jumpAwayInf: Rows.MobSkillRow;
-    public var walkBounceInf: Rows.MobSkillRow;
+    public var jumpAwayInf: Data.Mob_skill;
+    public var walkBounceInf: Data.Mob_skill;
     public var landCount: Int;
     public var meleeDeck: Array<OldSkill>;
     public var meleeDeckWeights: haxe.ds.ObjectMap<Dynamic,Int>;
@@ -1607,8 +1607,8 @@ class ShopMimic extends en.Mob {
                     var fn: (Void -> Void);
                     var value17: Float;
                     var shopMimic: en.mob.ShopMimic;
-                    var bAtkRangedInf: Rows.MobSkillRow;
-                    var bAtkRangedInfProps: Rows.MobSkillRowProps;
+                    var bAtkRangedInf: Data.Mob_skill;
+                    var bAtkRangedInfProps: Data.Mob_skill_props;
                     var triggerDelay: Null<Float>;
                     if (this.aTarget != null) {
                         this.lookAt(this.aTarget);
@@ -2544,21 +2544,21 @@ class ShopMimic extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var all: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }> = ([] : Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>);
-        for (blueprint in this._infos.blueprints) {
+        var all: Array<Data.Mob_blueprints> = ([] : Array<Data.Mob_blueprints>);
+        for (blueprint in this._infos.blueprints.castArray()) {
             if (checkedSelf._level == null) {
                 user = null;
             } else {
                 user = checkedSelf._level.game.user;
             }
-            hasUnlockedItem = user.itemMeta.hasUnlockedItem(blueprint.item);
+            hasUnlockedItem = user.itemMeta.hasUnlockedItem(blueprint.itemId.toString());
             if (!hasUnlockedItem) {
                 if (checkedSelf._level == null) {
                     user2 = null;
                 } else {
                     user2 = checkedSelf._level.game.user;
                 }
-                if (!user2.itemMeta.hasRevealedItem(blueprint.item)) {
+                if (!user2.itemMeta.hasRevealedItem(blueprint.itemId.toString())) {
                     all.push(blueprint);
                 }
             }
@@ -2576,7 +2576,7 @@ class ShopMimic extends en.Mob {
             if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < (all[0] : Data.Mob_blueprints).rarity.chance) {
                 minDifficulty2 = all[0].minDifficulty;
                 if (this._level.game.user.br_getDifficulty() >= minDifficulty2) {
-                    drop2 = new en.loot.Blueprint(this._level, this.cx, this.cy, all[0].item);
+                    drop2 = new en.loot.Blueprint(this._level, this.cx, this.cy, all[0].itemId.toString());
                     drop2.init();
                     var checkedRandom: () -> Float = null;
                     var randomMin: Float = -0.25;

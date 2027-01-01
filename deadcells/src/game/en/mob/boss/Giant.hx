@@ -570,7 +570,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var strength: Float = Math.max(Math.abs(dist / 24.0), 2.0);
                 e.bump(dir * strength / 30.0 * 2.0, 0.0, null);
                 if (e.life > 0 && !e.destroyed && e.canBeHitBy(this) && !e.cd.hasSetF("laserDamage", e.cd.baseFps, false)) {
-                    var inf: Rows.MobSkillRow;
+                    var inf: Data.Mob_skill;
                     inf = super.getOldSkillInfos("laserVise");
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
@@ -909,7 +909,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.curHeadOffsetY = this.curHeadOffsetY + (this.headOffsetTargetY - this.curHeadOffsetY) * 0.2;
         super.fixedUpdate();
         if (this.cd.has("laserVise")) {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("laserVise");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("laserVise");
             var dt: Float = 0.03333333333333333;
             var leftEyeTargetX2: Float = this.leftEyeTargetX;
             this.leftEyeTargetX = tool.SmoothDamp.update(leftEyeTargetX2, this.leftEyePoint.x, this.lvx, cast(inf.props.duration, Float) / 3.0, Math.POSITIVE_INFINITY, dt);
@@ -1405,7 +1405,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
+    public function applyBossRushModifier(bossRushProps: Data.BossRush_bosses_props): Void {
         if (this.bossRushModifiers.enabled) {
             return;
         }

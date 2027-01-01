@@ -54,7 +54,7 @@ class DookuCastle extends BiomeDisp {
         this.suspendedLightsInf = cast hl.types.ArrayObj.alloc(nativeArray3);
         this.alcovePositions = ([] : Array<{ var x: Float; var y: Float; }>);
         this.maxParallaxY = 0;
-        super(p, map, (cast Data.level.byId.get("DookuCastle") : Rows.LevelRow2).parallax);
+        super(p, map, Data.level.byId.get("DookuCastle").parallax);
         Assets.loadAtlas(DynamicLoadAtlas.FxBuer);
         Assets.loadAtlas(DynamicLoadAtlas.FxMedusa);
         this.floorStampOffset = 5;
@@ -261,7 +261,7 @@ class DookuCastle extends BiomeDisp {
         if (this.parallaxInfo == null) {
             return;
         }
-        var parallaxes: Array<Rows.LevelParallaxRow> = cast this.parallaxInfo.copy();
+        var parallaxes: Array<Data.Level_parallax> = this.parallaxInfo.copy();
         parallaxes.reverse();
         for (inf in parallaxes) {
             if (inf.visible) {
@@ -1466,7 +1466,7 @@ class DookuCastle extends BiomeDisp {
         }
     }
 
-    public override function getParallaxScrollMaxY(inf: Rows.LevelParallaxRow): Null<Int> {
+    public override function getParallaxScrollMaxY(inf: Data.Level_parallax): Null<Int> {
         return this.maxParallaxY;
     }
 

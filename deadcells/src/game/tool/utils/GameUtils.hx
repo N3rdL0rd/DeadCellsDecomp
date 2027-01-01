@@ -13,7 +13,7 @@ class GameUtils {
         for (item in pr.Game.ME.data.gameTimePerLevel) {
             dataLevel = Data.level;
             byId = dataLevel.byId;
-            if ((cast byId.get(item.id) : Rows.LevelRow2).group == 0 && (cast Data.level.byId.get(item.id) : Rows.LevelRow2).dlc == "Purple") {
+            if ((cast byId.get(item.id) : Data.Level).group == Data.Level_group.MainLevels && Data.level.byId.get(item.id).dlcId == Data.DlcKind.Purple) {
                 list.push(item);
             }
         }

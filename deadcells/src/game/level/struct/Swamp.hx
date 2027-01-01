@@ -13,7 +13,7 @@ class Swamp extends level.LevelStruct {
     public var exitTreeId: Int;
     public var branchCrosses: haxe.ds.IntMap<Array<Dynamic>>;
 
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
     }
 
@@ -301,8 +301,8 @@ class Swamp extends level.LevelStruct {
         super.getId("swampAltar").npcs.push(NpcId.TickPriest);
     }
 
-    public override function addLoreRoom(lore: Rows.LoreRoomRow, overrideStructMode: Null<Int>): Void {
-        if (lore.room == "SwampPipe") {
+    public override function addLoreRoom(lore: Data.LoreRoom, overrideStructMode: Null<Int>): Void {
+        if (lore.roomId == Data.RoomKind.SwampPipe) {
             var rng: Rand = this.rng;
             var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
             for (item in this.all) {
@@ -311,10 +311,10 @@ class Swamp extends level.LevelStruct {
                 }
             }
             var room: RoomNode = rng.arrayPick(cast roomNodes);
-            room.forceTemplate(lore.room).addFlag(RoomFlag.Outside);
+            room.forceTemplate(lore.roomId.toString()).addFlag(RoomFlag.Outside);
         } else {
             var corridor: RoomNode = super.createNode("Teleport", null, 1, null).setConstraint(LinkConstraint.NeverDown);
-            super.createNode(null, lore.room, null, null).addAfter(corridor, null);
+            super.createNode(null, lore.roomId.toString(), null, null).addAfter(corridor, null);
             this.createBranch(corridor);
         }
     }

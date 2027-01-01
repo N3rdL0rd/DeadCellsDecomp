@@ -40,11 +40,11 @@ class ToxicCloud extends Power {
         var r: Int = Std.int(cast(itemData.props.range, Float));
         Bresenham.iterateDisc(this.owner.cx, this.owner.cy, r, function(x: Int, y: Int) {
         var inRange: Bool;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         var arg0Item: tool.InventItem;
-        var kind5: Rows.ItemRow2;
+        var kind5: Data.Item;
         var arg0Item2: tool.InventItem;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         var arg0Item3: tool.InventItem;
         if (!this.owner.sightCheckCase(x, y, false, null)) {
             return;
@@ -65,14 +65,14 @@ class ToxicCloud extends Power {
                 itemData2 = null;
             } else {
                 arg0Item = this.item;
-                itemData2 = (cast arg0Item.getItemData());
+                itemData2 = (arg0Item.getItemData());
             }
             var aoeDuration: Float = value6 * cast(itemData2.props.aoeDuration, Float);
             if (this.item == null) {
                 kind5 = null;
             } else {
                 arg0Item2 = this.item;
-                kind5 = (cast arg0Item2.getItemData());
+                kind5 = (arg0Item2.getItemData());
             }
             var value: Float = Const.scaleHeroValueToTier(kind5.props.dps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus());
             var level2: pr.Level = this.owner._level;
@@ -80,7 +80,7 @@ class ToxicCloud extends Power {
                 itemData3 = null;
             } else {
                 arg0Item3 = this.item;
-                itemData3 = (cast arg0Item3.getItemData());
+                itemData3 = (arg0Item3.getItemData());
             }
             level2.addAreaAffectS(x, y, aoeDuration, 119, cast(itemData3.props.duration, Float), value, cast this.item.affixes);
         }

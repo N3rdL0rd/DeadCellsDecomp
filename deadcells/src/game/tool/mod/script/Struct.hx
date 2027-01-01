@@ -43,10 +43,10 @@ class Struct {
             var n: Pkg_level_RoomNode = tool.mod.script.Struct.p_LevelStruct.getId("Healing");
             var br_healFountainLockLevel: Int = tool.mod.script.Struct.p_LevelStruct.user.br_healFountainLockLevel();
             var n2: Null<Int>;
-            var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+            var lInfosFlagsProps: Data.Level_flagsProps;
             var hasFlag: Bool;
             var n3: Null<Int>;
-            var lInfosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+            var lInfosFlagsProps2: Data.Level_flagsProps;
             var hasFlag2: Bool;
             switch (br_healFountainLockLevel) {
                 case 0:
@@ -54,18 +54,18 @@ class Struct {
                     n2 = 4;
                     lInfosFlagsProps = tool.mod.script.Struct.p_LevelStruct.lInfos.flagsProps;
                     if (n2 != null) {
-                        hasFlag = lInfosFlagsProps.genFlags & 1 << cast(n2, Int) != 0;
+                        hasFlag = lInfosFlagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0;
                     } else {
                         if (null != null) {
-                            hasFlag = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = lInfosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                hasFlag = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                                hasFlag = lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
                             } else {
                                 if (null != null) {
-                                    hasFlag = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag = lInfosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                                 } else {
-                                    hasFlag = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag = null == null || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                                 }
                             }
                         }
@@ -82,18 +82,18 @@ class Struct {
                     n3 = 5;
                     lInfosFlagsProps2 = tool.mod.script.Struct.p_LevelStruct.lInfos.flagsProps;
                     if (n3 != null) {
-                        hasFlag2 = lInfosFlagsProps2.genFlags & 1 << cast(n3, Int) != 0;
+                        hasFlag2 = lInfosFlagsProps2.genFlags.toInt() & 1 << cast(n3, Int) != 0;
                     } else {
                         if (null != null) {
-                            hasFlag2 = lInfosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
+                            hasFlag2 = lInfosFlagsProps2.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                hasFlag2 = lInfosFlagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
+                                hasFlag2 = lInfosFlagsProps2.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
                             } else {
                                 if (null != null) {
-                                    hasFlag2 = lInfosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag2 = lInfosFlagsProps2.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                                 } else {
-                                    hasFlag2 = null == null || lInfosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag2 = null == null || lInfosFlagsProps2.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                                 }
                             }
                         }
@@ -125,11 +125,11 @@ class Struct {
     }
 
     public static function createSpecificRoom(_roomName: String): tool.mod.script.RoomNode {
-        var room: { var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; } = Data.room.resolve(_roomName, true);
+        var room = Data.room.resolve(_roomName, true);
         if (room == null) {
             throw "createSpecificRoom : The Room called \"" + _roomName + "\" does not exist.";
         }
-        return new tool.mod.script.RoomNode(tool.mod.script.Struct.p_LevelStruct.createNode(null, room.id, null, null));
+        return new tool.mod.script.RoomNode(tool.mod.script.Struct.p_LevelStruct.createNode(null, room.id.toString(), null, null));
     }
 
     public static function createRoomFromGroup(_groupName: String): tool.mod.script.RoomNode {
@@ -140,9 +140,9 @@ class Struct {
         if (_typeName == "DualTreasure") {
             _typeName = "MultiTreasure";
         }
-        var rooms: Array<{ var color: Int; var id: String; }> = ([] : Array<{ var color: Int; var id: String; }>);
-        for (item in (cast (cast (Data.roomType.all)) : Array<{ var color: Int; var id: String; }>)) {
-            if (item.id == _typeName) {
+        var rooms: Array<Data.RoomType> = ([] : Array<Data.RoomType>);
+        for (item in Data.roomType.all.castArray()) {
+            if (item.id.toString() == _typeName) {
                 rooms.push(item);
             }
         }
@@ -153,9 +153,9 @@ class Struct {
     }
 
     public static function createRoomWithTypeFromGroup(_typeName: String, _groupName: String): tool.mod.script.RoomNode {
-        var rooms: Array<{ var color: Int; var id: String; }> = ([] : Array<{ var color: Int; var id: String; }>);
-        for (item in (cast (cast (Data.roomType.all)) : Array<{ var color: Int; var id: String; }>)) {
-            if (item.id == _typeName) {
+        var rooms: Array<Data.RoomType> = ([] : Array<Data.RoomType>);
+        for (item in Data.roomType.all.castArray()) {
+            if (item.id.toString() == _typeName) {
                 rooms.push(item);
             }
         }
@@ -170,9 +170,9 @@ class Struct {
     }
 
     public static function createAndAddRoomsBetween(_typeName: String, _groupName: String, _count: Int, _startName: String, _ends: Array<String>, _minSpawnDistance: Int): Array<tool.mod.script.RoomNode> {
-        var rooms: Array<{ var color: Int; var id: String; }> = ([] : Array<{ var color: Int; var id: String; }>);
-        for (item in (cast (cast (Data.roomType.all)) : Array<{ var color: Int; var id: String; }>)) {
-            if (item.id == _typeName) {
+        var rooms: Array<Data.RoomType> = ([] : Array<Data.RoomType>);
+        for (item in Data.roomType.all.castArray()) {
+            if (item.id.toString() == _typeName) {
                 rooms.push(item);
             }
         }
@@ -259,17 +259,17 @@ class Struct {
 
     public static function createSpecificExit(_targetLevelName: String, _exitRoomName: String): tool.mod.script.ExitNode {
         var id: String;
-        var room: { var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; } = Data.room.resolve(_exitRoomName, true);
+        var room = Data.room.resolve(_exitRoomName, true);
         if (room == null) {
             throw "createSpecificExit : The exit room called \"" + _exitRoomName + "\" does not exist.";
         }
-        var level: Rows.LevelRow2 = Data.level.resolve(_targetLevelName, true);
+        var level = Data.level.resolve(_targetLevelName, true);
         if (level == null) {
             id = "ModedLevel";
         } else {
-            id = level.id;
+            id = level.id.toString();
         }
-        var actualRoom: Pkg_level_RoomNode = tool.mod.script.Struct.p_LevelStruct.createExit(id, room.id, null, null);
+        var actualRoom: Pkg_level_RoomNode = tool.mod.script.Struct.p_LevelStruct.createExit(id, room.id.toString(), null, null);
         var exit: tool.mod.script.ExitNode = new tool.mod.script.ExitNode(actualRoom);
         exit.setName(_targetLevelName);
         return exit;
@@ -281,11 +281,11 @@ class Struct {
             throw "createExitFromGroup : The room group called \"" + _exitGroupName + "\" does not exist.";
         }
         var id: String;
-        var level: Rows.LevelRow2 = Data.level.resolve(_targetLevelName, true);
+        var level = Data.level.resolve(_targetLevelName, true);
         if (level == null) {
             id = "ModedLevel";
         } else {
-            id = level.id;
+            id = level.id.toString();
         }
         var actualRoom: Pkg_level_RoomNode = tool.mod.script.Struct.p_LevelStruct.createExit(id, null, cast(_exitGroupName, Int), null);
         var exit: tool.mod.script.ExitNode = new tool.mod.script.ExitNode(actualRoom);
@@ -294,8 +294,8 @@ class Struct {
     }
 
     public static function createExit(_targetLevelName: String): tool.mod.script.ExitNode {
-        var level: Rows.LevelRow2 = Data.level.resolve(_targetLevelName, true);
-        var id: String = (level == null ? "ModedLevel" : level.id);
+        var level = Data.level.resolve(_targetLevelName, true);
+        var id: String = (level == null ? "ModedLevel" : level.id.toString());
         var actualRoom: Pkg_level_RoomNode = tool.mod.script.Struct.p_LevelStruct.createExit(id, null, null, null);
         var exit: tool.mod.script.ExitNode = new tool.mod.script.ExitNode(actualRoom);
         exit.setName(_targetLevelName);

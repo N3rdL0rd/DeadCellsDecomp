@@ -13,7 +13,7 @@ class QuickFists extends tool.Weapon {
         super(o, i);
     }
 
-    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         super.dynOnFxFrame(s, cinf);
         var p: HSprite = this.owner._level.fx.playWeaponAnim(this.owner, cinf, super.get_curSkill().getCastSpeed(), null, null, null);
         var cycle: Int = super.get_cycle();
@@ -25,7 +25,7 @@ class QuickFists extends tool.Weapon {
         }
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.animId != null) {
             var cinfAnimId: String = cinf.animId;
             var a: AnimManager;
@@ -146,7 +146,7 @@ class QuickFists extends tool.Weapon {
     }
 
     public function explode(e: Entity): Void {
-        var affInf: Rows.AffixRow = Data.affix.byId.get("OmaeWaMou");
+        var affInf = Data.affix.byId.get("OmaeWaMou");
         var range: Null<Float> = affInf.props.radius;
         this.owner._level.fx.minorDeflagration((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, cast(range, Float) * 24.0, 16777215, 0.5);
         this.owner._level.viewport.shakeS(0.6, 0.6, 0.2);
@@ -559,21 +559,21 @@ class QuickFists extends tool.Weapon {
             }
         }
         var n13: Null<Int> = 5;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
         var hasFlag: Bool;
         if (null != null) {
-            hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
         } else {
             if (null != null) {
-                hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (n13 != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n13, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n13, Int) != 0;
                 } else {
                     if (null != null) {
-                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
-                        hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                     }
                 }
             }

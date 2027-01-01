@@ -87,13 +87,13 @@ class Cannon extends en.active.Turret {
     }
 
     public override function initStats(): Void {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         super.initStats();
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         this.powerDistMul = cast(itemData.props.range, Float);
         this.rangeCase = Std.int(cast 11);
@@ -124,8 +124,8 @@ class Cannon extends en.active.Turret {
         var propsDps2: Float;
         var value: Float;
         var propsDps4: Float;
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
         var value4: Null<Float>;
         if (this._level.game.hasCinematic()) {
             return;
@@ -137,12 +137,12 @@ class Cannon extends en.active.Turret {
         cd2.setF("shake", 0.2 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
         cd3.setF("noSparks", 0.4 * this.cd.baseFps, false);
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData3 = (cast item3.getItemData());
+            itemData3 = (item3.getItemData());
         }
         var propsDps: Dynamic = itemData3.props.dps;
         var rand: libs.Rand = null;
@@ -196,7 +196,7 @@ class Cannon extends en.active.Turret {
             itemData = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData = (cast item4.getItemData());
+            itemData = (item4.getItemData());
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData.props.effectCD, Float));
         var ang: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX()));
@@ -204,9 +204,9 @@ class Cannon extends en.active.Turret {
             itemData2 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData2 = (cast item5.getItemData());
+            itemData2 = (item5.getItemData());
         }
-        var props: Rows.ItemRowProps = itemData2.props;
+        var props: Data.Item_props = itemData2.props;
         value4 = (this.item.hasAffix("DoubleSpeed") ? 1.44 : 0.72);
         if (value4 == null) {
             value4 = 1.0;

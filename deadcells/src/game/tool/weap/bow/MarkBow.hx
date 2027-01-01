@@ -38,7 +38,7 @@ class MarkBow extends tool.weap.BaseBow {
         var propsPower4: Array<Float>;
         if (a.isSuccess()) {
             var arg0Item: tool.InventItem = this.item;
-            var inf: Rows.ItemRow2 = arg0Item.getItemData();
+            var inf: Data.Item = arg0Item.getItemData();
             var propsPower: Dynamic = inf.props.power;
             if (propsPower == null) {
                 propsPower2 = 0.0;

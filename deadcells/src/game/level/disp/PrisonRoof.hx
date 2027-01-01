@@ -40,7 +40,7 @@ class PrisonRoof extends BiomeDisp {
         this.horizonY = horizonY;
         var found: Bool;
         var cy: Int;
-        if (this.level.map.infos.group == 1) {
+        if (this.level.map.infos.group == Data.Level_group.Transition) {
             var lmapWid2: Int = this.lmap.wid;
             for (cx in 0...lmapWid2) {
                 found = false;
@@ -500,7 +500,7 @@ class PrisonRoof extends BiomeDisp {
         super.applyLayerConf(sky, "BackgroundFar");
         var p = super.createParallax(Const.DP_BACKGROUND, 0.0, scrollY);
         {
-        var sunX: Float = (this.level.map.infos.group == 1 ? 0.6 : 0.25);
+        var sunX: Float = (this.level.map.infos.group == Data.Level_group.Transition ? 0.6 : 0.25);
         var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
         p.x = (lmapBounds4.xMax - lmapBounds4.xMin) * sunX;
         p.y = horizonT1;
@@ -510,7 +510,7 @@ class PrisonRoof extends BiomeDisp {
             scat = new Scatterer(p);
             var rpKey43 = "bg/" + "sun";
             sun = new h2d.Bitmap(atlas.getTile(rpKey43, 0, 0.5, 0.5, null), scat);
-            super.applyScatterConf(scat, this.lmap.biome.scatterConf);
+            super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
             var sunColor: h3d.Vector = sun.color;
             sunColor.x = 0.12549019607843137;
             sunColor.y = 1.0;
@@ -521,7 +521,7 @@ class PrisonRoof extends BiomeDisp {
             scat = new Scatterer(p);
             var rpKey53 = "bg/" + "sun";
             sun = new h2d.Bitmap(atlas.getTile(rpKey53, 0, 0.5, 0.5, null), scat);
-            super.applyScatterConf(scat, this.lmap.biome.scatterConf);
+            super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
             var sunColor2: h3d.Vector = sun.color;
             sunColor2.x = 1.0;
             sunColor2.y = 0.9176470588235294;
@@ -567,7 +567,7 @@ class PrisonRoof extends BiomeDisp {
             tiles2.push(atlas.getTile(str4, item, 0.0, 1.0, null));
         }
         p2.hfill(tiles2, horizonT3, null, null, null, this.rng.random, null);
-        if (this.level.map.infos.group != 1) {
+        if (this.level.map.infos.group != Data.Level_group.Transition) {
             var p: ParallaxBatch = super.createParallaxBatch(t, Const.DP_BACKGROUND);
             p.hasRotationScale = true;
             p.blendMode = h2d.BlendMode.None;

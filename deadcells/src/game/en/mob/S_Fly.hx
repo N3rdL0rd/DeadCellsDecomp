@@ -58,7 +58,7 @@ class S_Fly extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = () -> !this.cd.has("fleeing");
         var r: Float = inf.radius * 24.0;
@@ -88,7 +88,7 @@ class S_Fly extends en.Mob {
         atk.dynOnTouchEntity = function(e): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("flee");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("flee");
         this.flee = new OldSkill(inf2.id, this, this.onFlee);
         this.flee.setTimers(inf2.charge, inf2.coolDown, null);
     }

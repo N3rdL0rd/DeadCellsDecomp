@@ -69,7 +69,7 @@ class HeavyAxe extends tool.Weapon {
         atk.setTag(2, super.get_curSkillInf().canCrit && this.shouldCrit);
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess()) {
-            var props2: Rows.StrikeRowProps = super.get_curSkillInf().props;
+            var props2: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
             if (props2.bump != null) {
                 e.bump(cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir, 0.0, null);
             }
@@ -80,7 +80,7 @@ class HeavyAxe extends tool.Weapon {
         } else {
             if (atk.hitResult == HitResult.Block) {
                 if (e.affects[28].length <= 0) {
-                    var props3: Rows.StrikeRowProps;
+                    var props3: Data.Weapon_strikeChain_props;
                     props3 = super.get_curSkillInf().props;
                     if (props3.bump != null) {
                         var value: Float;
@@ -93,7 +93,7 @@ class HeavyAxe extends tool.Weapon {
         }
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         super.dynOnAttackAnim(s, cinf);
         var totalAnimTime: Float = this.owner.spr.get_anim().getDurationS(60.0) / s.getCastSpeed();
         var totalFrames: Int = this.owner.spr.group.frames.length;
@@ -119,7 +119,7 @@ class HeavyAxe extends tool.Weapon {
     };
     }
 
-    public function doGroundShake(cinf: Rows.StrikeRow): Void {
+    public function doGroundShake(cinf: Data.Weapon_strikeChain): Void {
         this.owner._level.viewport.bumpAng(-Math.PI * 0.5, cinf.props.offsetY);
         this.owner._level.viewport.shakeS(0.3, cast(cinf.props.offsetY, Float) * 0.7, 0.3);
         var value: Float = this.owner.cx + this.owner.dir * cast(cinf.props.offsetX, Float);

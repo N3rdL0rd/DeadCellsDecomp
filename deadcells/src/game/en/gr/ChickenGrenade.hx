@@ -37,7 +37,7 @@ class ChickenGrenade extends en.Grenade {
             var cd2: tool.Cooldown = this.cd;
             cd2.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
             this.onTrigger();
-            var inf2: Rows.AffixRow;
+            var inf2: Data.Affix;
             if (super.hasReceivedAffix("OilDeploy")) {
                 inf2 = Data.affix.byId.get("OilDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
@@ -48,7 +48,7 @@ class ChickenGrenade extends en.Grenade {
     });
             }
             if (super.hasReceivedAffix("PoisonDeploy")) {
-                var inf3: Rows.AffixRow;
+                var inf3: Data.Affix;
                 inf3 = Data.affix.byId.get("PoisonDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf3.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
@@ -60,10 +60,10 @@ class ChickenGrenade extends en.Grenade {
         return;
     });
             }
-            if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast((cast Data.affix.byId.get("MiracleOfLife") : Rows.AffixRow).props.prct, Float)) {
-                var mobData: Rows.MobRow;
+            if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast(Data.affix.byId.get("MiracleOfLife").props.prct, Float)) {
+                var mobData: Data.Mob;
                 mobData = Data.mob.byId.get("S_HeroChicken");
-                var affixData: Rows.AffixRow;
+                var affixData: Data.Affix;
                 affixData = Data.affix.byId.get("MiracleOfLife");
                 var propsPower: Dynamic;
                 propsPower = affixData.props.power;
@@ -133,7 +133,7 @@ class ChickenGrenade extends en.Grenade {
                 while (i < rtBound) {
                     i++;
                     var create: en.mob.S_HeroChicken;
-                    create = (cast en.Mob.create(mobData.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
+                    create = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                     hero.addSideKick(create);
                     create.set_team(hero._team);
                     create.parent = hero;

@@ -22,7 +22,7 @@ class HeadCheckHelper {
             user = pr.Game.ME.user;
         }
         var unlockedItemsCount: Int = user.itemMeta.countUnlockedItems();
-        var requiredCount: Null<Int> = (cast Data.item.byId.get("BlackHoleGreen") : Rows.ItemRow2).props.count;
+        var requiredCount: Null<Int> = Data.item.byId.get("BlackHoleGreen").props.count;
         if (unlockedItemsCount < cast(requiredCount, Int)) {
             return false;
         }
@@ -44,9 +44,9 @@ class HeadCheckHelper {
             return false;
         }
         var allUpgradesArray2: Array<String> = ([] : Array<String>);
-        var varItem: Rows.ItemRow2 = cast Data.item.byId.get("BlackHoleBlue");
-        for (linkedItem in (cast varItem.commonProps.linkedItems : Array<{ var item: String; }>)) {
-            allUpgradesArray2.push(linkedItem.item);
+        var varItem = Data.item.byId.get("BlackHoleBlue");
+        for (linkedItem in varItem.commonProps.linkedItems.castArray()) {
+            allUpgradesArray2.push(linkedItem.itemId.toString());
         }
         var allUpgradesArray: Array<String> = allUpgradesArray2;
         for (upgradeItem in allUpgradesArray) {
@@ -175,7 +175,7 @@ class HeadCheckHelper {
         if (tool.HeadCheckHelper.checkUnlocked(item)) {
             return false;
         }
-        var requiredCount: Null<Int> = (cast Data.item.byId.get(item) : Rows.ItemRow2).props.count;
+        var requiredCount: Null<Int> = Data.item.byId.get(item).props.count;
         if (count < cast(requiredCount, Int)) {
             return false;
         }
@@ -203,7 +203,7 @@ class HeadCheckHelper {
         var headCheckHelperBlobbyGumHeadFlagName: String = tool.HeadCheckHelper.blobbyGumHeadFlagName;
         var nBitters: Null<Int>;
         nBitters = data.gameFlags.exists(headCheckHelperBlobbyGumHeadFlagName) ? data.gameFlags.get(headCheckHelperBlobbyGumHeadFlagName) : cast 0;
-        var requiredCount: Null<Int> = (cast Data.item.byId.get("BlobbyFlameGum") : Rows.ItemRow2).props.count;
+        var requiredCount: Null<Int> = Data.item.byId.get("BlobbyFlameGum").props.count;
         if (cast(nBitters, Int) < cast(requiredCount, Int)) {
             return false;
         }
@@ -274,7 +274,7 @@ class HeadCheckHelper {
         if (headKind == null || tool.HeadCheckHelper.checkUnlocked(headKind)) {
             return false;
         }
-        var requiredKills: Null<Int> = (cast Data.item.byId.get(headKind) : Rows.ItemRow2).props.count;
+        var requiredKills: Null<Int> = Data.item.byId.get(headKind).props.count;
         var user: User;
         if (pr.Game.ME == null) {
             user = null;
@@ -300,14 +300,14 @@ class HeadCheckHelper {
 
     public static function checkAllBosses(array: Array<String>): Bool {
         var hasNewHead: Bool = false;
-        var mobs: Array<Rows.MobRow> = ([] : Array<Rows.MobRow>);
-        for (item in (cast (cast (Data.mob.all)) : Array<Rows.MobRow>)) {
-            if (item.group == 5) {
+        var mobs: Array<Data.Mob> = ([] : Array<Data.Mob>);
+        for (item in Data.mob.all.castArray()) {
+            if (item.group == Data.Mob_group.Boss) {
                 mobs.push(item);
             }
         }
         for (boss in mobs) {
-            hasNewHead = tool.HeadCheckHelper.checkBoss(boss.id, array) || hasNewHead;
+            hasNewHead = tool.HeadCheckHelper.checkBoss(boss.id.toString(), array) || hasNewHead;
         }
         return hasNewHead;
     }
@@ -317,7 +317,7 @@ class HeadCheckHelper {
         if (tool.HeadCheckHelper.checkUnlocked(headKind)) {
             return false;
         }
-        var requiredKills: Null<Int> = (cast Data.item.byId.get(headKind) : Rows.ItemRow2).props.count;
+        var requiredKills: Null<Int> = Data.item.byId.get(headKind).props.count;
         var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
         var brutalKillCount: Int = user.userStats.getKilledMobCount("AmazonBrutal");
         var user2: User = (pr.Game.ME == null ? null : pr.Game.ME.user);

@@ -90,7 +90,7 @@ class LeapingDuelyst extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("jump1");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("jump1");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(cast(inf.props.distance, Float) + 3.0, 3.0, null, null, null);
         atk.canUseOn = (e) -> this.get_pf() != null && e.get_pf() == this.get_pf();
@@ -118,7 +118,7 @@ class LeapingDuelyst extends en.Mob {
     };
         this.longJumpHitArea = new tool.Area(24.0, null);
         this.longJumpHitArea.setRelativePos(this, this.longJumpHitArea.widPx / 24.0 * 24.0 * 0.5, 0.0);
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("jump2");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("jump2");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk3.addFrontCircle(inf4.radius, false, null);
         atk3.dynOnChargeStart = () -> {
@@ -240,7 +240,7 @@ class LeapingDuelyst extends en.Mob {
         this.queueAttack(downcast, false, null);
         return;
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("jump3");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("jump3");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontCircle(inf2.radius, false, null);
         atk2.dynOnChargeStart = () -> {
@@ -356,7 +356,7 @@ class LeapingDuelyst extends en.Mob {
         }
         return;
     };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("dodge");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("dodge");
         this.dodgeDist = cast(inf3.props.distance, Float);
         this.dodge = super.createOldSkill(inf3.id, null);
         this.dodge.setTimers(inf3.charge, inf3.coolDown, null);
@@ -381,7 +381,7 @@ class LeapingDuelyst extends en.Mob {
 
     public function leaveGrenade(): Void {
         var bdir: Int = this.dir;
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("grenade");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("grenade");
         var g: en.gr.EnemyGrenade = new en.gr.EnemyGrenade(this);
         g.init();
         var gSpr: HSprite = g.spr;
@@ -423,10 +423,10 @@ class LeapingDuelyst extends en.Mob {
         var groupName: ((Int, Int) -> Bool);
         var dist: Float;
         var flag14: Bool;
-        var inf2: Rows.MobSkillRow;
-        var props2: Rows.MobSkillRowProps;
-        var inf3: Rows.MobSkillRow;
-        var props3: Rows.MobSkillRowProps;
+        var inf2: Data.Mob_skill;
+        var props2: Data.Mob_skill_props;
+        var inf3: Data.Mob_skill;
+        var props3: Data.Mob_skill_props;
         var power2: Float;
         var value2: Float;
         var dist2: Float;
@@ -748,14 +748,14 @@ class LeapingDuelyst extends en.Mob {
                     dist = Math.sqrt((value5 - value8) * (value5 - value8) + (value7 - (value9 - value10)) * (value7 - (value9 - value10)));
                 }
                 var e1Radius: Float = e.radius;
-                var inf4: Rows.MobSkillRow = inf;
+                var inf4: Data.Mob_skill = inf;
                 flag14 = dist <= e1Radius + inf4.radius * 24.0;
             } else {
                 flag14 = false;
             }
             if (flag14) {
                 var this2: en.mob.LeapingDuelyst = this;
-                var inf5: Rows.MobSkillRow = inf;
+                var inf5: Data.Mob_skill = inf;
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this2, inf5.power, null);
                 tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {

@@ -19,7 +19,7 @@ class Fugitive extends en.Mob {
     @:s public var friend: en.mob.Fugitive;
     @:s public var sprYOffset: Float;
     public var chargeHit: tool.Area;
-    public var chargeInfo: Rows.MobSkillRow;
+    public var chargeInfo: Data.Mob_skill;
     public var chargeFx: HSprite;
     public var lastHiddenSprY: Float = 0.0;
 
@@ -188,7 +188,7 @@ class Fugitive extends en.Mob {
                 var dx: Int;
                 dx = item4.a.cx - item4.b.cx;
                 if (self._infos == null) {
-                    var row: Rows.MobRow = Data.mob.byId.get(self.type);
+                    var row = Data.mob.byId.get(self.type);
                     self._infos = row;
                 }
                 flag4 = (dx < 0 ? -dx : dx) > cast(self._infos.props.range, Float);
@@ -563,7 +563,7 @@ class Fugitive extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("charge");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("charge");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
 
         this.chargeHit = new tool.Area(((cast(inf.props.range, Int) : Int) * 24), (cast(inf.props.height, Float) * 24.0));
@@ -607,7 +607,7 @@ class Fugitive extends en.Mob {
         };
         atk.dynOnInterrupt = function(_arg): Void { this.onChargeEnd(); };
         this.chargeInfo = inf;
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("thrust");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("thrust");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(inf2.radius, 1.0, null, null, null);
         atk2.canUse = () -> !this.cd.has("charging");

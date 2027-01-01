@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package tool.mv;
 class MobWalkBounce extends tool.mv.MobWalk {
-    public var inf: Rows.MobSkillRow;
+    public var inf: Data.Mob_skill;
     public var sfxJump: hxd.res.Sound;
 
     public function new(mob: en.Mob) {

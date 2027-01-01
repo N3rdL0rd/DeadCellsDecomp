@@ -60,22 +60,22 @@ class DiverseDeckLightningBall extends Entity {
 
     public override function postUpdate(): Void {
         var value: Float;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var value2: Float;
-        var itemData2: Rows.ItemRow2;
-        var itemData3: Rows.ItemRow2;
+        var itemData2: Data.Item;
+        var itemData3: Data.Item;
         super.postUpdate();
         this.dx = this.dy = 0.0;
         var rtBatchAngle = this;
         var lastAng: Float = rtBatchAngle.lastAng;
         var angStep: Float = this.angStep;
         var power4: pow.DiverseDeck.DiverseDeckBase = this.power;
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         if (power4.item == null) {
             itemData4 = null;
         } else {
             var item3: tool.InventItem = power4.item;
-            itemData4 = (cast item3.getItemData());
+            itemData4 = (item3.getItemData());
         }
         rtBatchAngle.lastAng = lastAng + angStep * cast(itemData4.props.speed, Float) * super.get_tmod();
         var parentHero: en.Hero = this.get_parentHero();
@@ -89,7 +89,7 @@ class DiverseDeckLightningBall extends Entity {
             itemData = null;
         } else {
             var item4: tool.InventItem = power5.item;
-            itemData = (cast item4.getItemData());
+            itemData = (item4.getItemData());
         }
         var newPosX: Float = value + cast(itemData.props.distance, Float) * 24.0 * Math.cos(Math.PI * this.lastAng);
         var parentHero2: en.Hero = this.get_parentHero();
@@ -103,7 +103,7 @@ class DiverseDeckLightningBall extends Entity {
             itemData2 = null;
         } else {
             var item5: tool.InventItem = power6.item;
-            itemData2 = (cast item5.getItemData());
+            itemData2 = (item5.getItemData());
         }
         var value3: Float = value2 - cast(itemData2.props.offsetY, Float) * 24.0;
         var power7: pow.DiverseDeck.DiverseDeckBase = this.power;
@@ -111,7 +111,7 @@ class DiverseDeckLightningBall extends Entity {
             itemData3 = null;
         } else {
             var item6: tool.InventItem = power7.item;
-            itemData3 = (cast item6.getItemData());
+            itemData3 = (item6.getItemData());
         }
         var newPosY: Float = value3 + cast(itemData3.props.distance, Float) * 24.0 * Math.sin(Math.PI * this.lastAng);
         super.setPosPixel(newPosX, newPosY);
@@ -119,12 +119,12 @@ class DiverseDeckLightningBall extends Entity {
 
     public override function onTouch(e: Entity): Void {
         var flag: Bool;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var item3: tool.InventItem;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         var item4: tool.InventItem;
         var power5: pow.DiverseDeck.DiverseDeckBase;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         var item5: tool.InventItem;
         var next: Entity;
         var fx2: Fx;
@@ -163,7 +163,7 @@ class DiverseDeckLightningBall extends Entity {
                 itemData = null;
             } else {
                 item3 = power6.item;
-                itemData = (cast item3.getItemData());
+                itemData = (item3.getItemData());
             }
             var dotDmg: Float = parentHero.getDoTValue(powerItem, itemData.props.dps, e, null);
             e.setAffectS(91, cast 3, dotDmg, null);
@@ -173,7 +173,7 @@ class DiverseDeckLightningBall extends Entity {
                 itemData2 = null;
             } else {
                 item4 = power4.item;
-                itemData2 = (cast item4.getItemData());
+                itemData2 = (item4.getItemData());
             }
             var propsCount: Null<Int> = itemData2.props.count;
             while (i < cast(propsCount, Int)) {
@@ -184,7 +184,7 @@ class DiverseDeckLightningBall extends Entity {
                     itemData3 = null;
                 } else {
                     item5 = power5.item;
-                    itemData3 = (cast item5.getItemData());
+                    itemData3 = (item5.getItemData());
                 }
                 next = this.getNextTarget(targets, cast(itemData3.props.range, Float));
                 if (next == null) {
@@ -223,12 +223,12 @@ class DiverseDeckLightningBall extends Entity {
         var parentHero: en.Hero = this.get_parentHero();
         var powerItem: tool.InventItem = this.power.item;
         var power: pow.DiverseDeck.DiverseDeckBase = this.power;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (power.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = power.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(parentHero, powerItem, itemData.props.power);
         atk.dmgType = DamageType.Electricity;

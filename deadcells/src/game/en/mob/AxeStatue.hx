@@ -223,7 +223,7 @@ class AxeStatue extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("stomp");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("stomp");
         var stompOffset: Float = -inf.radius * 0.5 + 3.0;
         var stomp: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         stomp.addFrontRect(inf.radius, cast(inf.props.height, Float), stompOffset, inf.props.distance, false);
@@ -278,7 +278,7 @@ class AxeStatue extends en.Mob {
         return;
     };
         var slashOffset: Int = 3;
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("slash");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("slash");
         var slash: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         slash.addFrontRect(inf2.radius, cast(inf2.props.height, Float), (slashOffset : Float), inf2.props.distance, false);
         slash.dynOnChargeStart = () -> {

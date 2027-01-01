@@ -36,7 +36,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
     public override function computeBonusMul(atk: tool.atk.AttackData): Float {
         var dmgBonusMul: Float = super.computeBonusMul(atk);
         if (this.parent.affects[95].length > 0 && !atk.hasTag(27)) {
-            var inf: Rows.ItemRow2 = Data.item.byId.get("DamageBuff");
+            var inf = Data.item.byId.get("DamageBuff");
             dmgBonusMul += cast(inf.props.prct, Float) * this.parent.countAffect(95);
         }
         var inventory2: tool.Inventory = this.parent.inventory;
@@ -91,7 +91,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
         }
         var n: Int = n2 + n5;
         if (n > 0) {
-            var propsPrct2: Null<Float> = (cast Data.affix.byId.get("DoubleDamage") : Rows.AffixRow).props.prct2;
+            var propsPrct2: Null<Float> = Data.affix.byId.get("DoubleDamage").props.prct2;
             var propsPrct: Float;
             var rangeRng: libs.Rand = null;
             var rangeDeterministic: Bool = false;
@@ -214,7 +214,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
         }
         n = n7 + n10;
         if (n > 0) {
-            var propsPrct22: Null<Float> = (cast Data.affix.byId.get("QuadDamage") : Rows.AffixRow).props.prct2;
+            var propsPrct22: Null<Float> = Data.affix.byId.get("QuadDamage").props.prct2;
             var propsPrct8: Float;
             var rangeRng2: libs.Rand = null;
             var rangeDeterministic2: Bool = false;
@@ -337,7 +337,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
         }
         n = n12 + n15;
         if (n > 0) {
-            var propsPrct23: Null<Float> = (cast Data.affix.byId.get("Leech") : Rows.AffixRow).props.prct2;
+            var propsPrct23: Null<Float> = Data.affix.byId.get("Leech").props.prct2;
             var propsPrct14: Float;
             var rangeRng3: libs.Rand = null;
             var rangeDeterministic3: Bool = false;
@@ -415,7 +415,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
         var dmgReduceMul: Float = super.computeReduceMul(atk);
         var reduce: Float = this.parent.inventory.getDamageReduction();
         if (this.parent.affects[53].length > 0) {
-            reduce += cast((cast Data.affix.byId.get("DeployedResist") : Rows.AffixRow).props.prct, Float);
+            reduce += cast(Data.affix.byId.get("DeployedResist").props.prct, Float);
         }
         var carrier: Entity = (atk.carrier != null ? atk.carrier : atk.source);
         if (carrier != null) {
@@ -480,16 +480,16 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                 }
                 var n: Int;
                 n = n2 + n5;
-                reduce += cast((cast Data.affix.byId.get("BulletArmor") : Rows.AffixRow).props.prct, Float) * n;
+                reduce += cast(Data.affix.byId.get("BulletArmor").props.prct, Float) * n;
             }
         }
         var reduce2: Float = (reduce > 0.3 ? 0.3 : reduce);
         var dmgReduceMul2: Float = dmgReduceMul * (1.0 - reduce2);
         dmgReduceMul = dmgReduceMul2;
         if (this.parent.affects[117].length > 0) {
-            dmgReduceMul = dmgReduceMul2 * (1.0 - cast((cast Data.item.byId.get("P_DmgRevenge") : Rows.ItemRow2).props.prct2, Float));
+            dmgReduceMul = dmgReduceMul2 * (1.0 - cast(Data.item.byId.get("P_DmgRevenge").props.prct2, Float));
         }
-        var inf: Rows.ItemRow2;
+        var inf: Data.Item;
         if (this.parent.affects[134].length > 0) {
             inf = Data.item.byId.get("P_DeathShield");
             var reduc: Float = 0.0;
@@ -510,7 +510,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
     public override function computeDamageCap(atk: tool.atk.AttackData): Float {
         if (atk.hasTag(19)) {
             if (this.parent.inventory.hasItem("P_Traps")) {
-                var inf: Rows.ItemRow2;
+                var inf: Data.Item;
                 inf = Data.item.byId.get("P_Traps");
                 this.parent.setAffectS(72, cast(inf.props.duration, Float));
                 return this.parent.maxLife * cast(inf.props.prct, Float);
@@ -526,7 +526,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
     public override function computeDamageNegation(atk: tool.atk.AttackData): Float {
         var negDmg: Float = 0.0;
         if (this.parent.inventory.hasItem("P_U28_PerkGoldShield") && atk.isSuccess() && !atk.hasTag(27) && !atk.hasTag(8) && this.parent.curseCounter <= 0) {
-            var inf: Rows.ItemRow2 = Data.item.byId.get("P_U28_PerkGoldShield");
+            var inf = Data.item.byId.get("P_U28_PerkGoldShield");
             var goldToLoose: Float = cast(inf.props.count, Int) * (atk.finalDmg / this.parent.maxLife * 100.0);
             if (goldToLoose > 0.0) {
                 this.parent.heroSignals.attackReceivedSignal.dispatch(atk);
@@ -590,7 +590,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
         super.postHitResultUpdate(atk);
         if ((atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && this.parent.inventory.hasEquipedAffix("IceArmor") && atk.hitResult != HitResult.Miss && !atk.hasTag(27)) {
             var f: Float = this.parent.getDiminishingFactor(19, 2, 5, null);
-            atk.source.setAffectS(23, cast((cast Data.affix.byId.get("IceArmor") : Rows.AffixRow).props.duration, Float) * f);
+            atk.source.setAffectS(23, cast(Data.affix.byId.get("IceArmor").props.duration, Float) * f);
         }
         if (atk.isSuccess()) {
             var flag: Bool;
@@ -612,15 +612,15 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                 noSetF = false;
             }
             if (noSetF) {
-                this.parent.addInfection(cast((cast Data.truelle.byId.get("MobHitAddInfection") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value1, Float), null, null);
+                this.parent.addInfection(cast(Data.truelle.byId.get("MobHitAddInfection").value1, Float), null, null);
             }
             if ((atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && this.parent.inventory.hasEquipedAffix("PoisonSkin") && atk.source.canBeHitBy(this.parent) && !atk.hasTag(27)) {
                 var atkSource: Entity;
                 atkSource = atk.source;
                 var propsDuration: Null<Float>;
-                propsDuration = (cast Data.affix.byId.get("PoisonSkin") : Rows.AffixRow).props.duration;
+                propsDuration = Data.affix.byId.get("PoisonSkin").props.duration;
                 var propsDps: Null<Int>;
-                propsDps = (cast Data.affix.byId.get("PoisonSkin") : Rows.AffixRow).props.dps;
+                propsDps = Data.affix.byId.get("PoisonSkin").props.dps;
                 var parent4: en.Hero;
                 parent4 = this.parent;
                 var brutalityTier: Int;
@@ -633,7 +633,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
                 atkSource.setAffectS(90, cast(propsDuration, Float), Const.scaleHeroValueToTier(propsDps, (survivalTier4 < brutalityTier ? brutalityTier : survivalTier4)), null);
             }
             if (this.parent.inventory.hasEquipedAffix("PoisonSkinArea")) {
-                var inf: Rows.AffixRow;
+                var inf: Data.Affix;
                 inf = Data.affix.byId.get("PoisonSkinArea");
                 Bresenham.iterateDisc(this.parent.cx, this.parent.cy, Std.int(cast(inf.props.radius, Float)), (x2, y) -> {
         var survivalTier3: Int;
@@ -656,7 +656,7 @@ class HeroAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Hero> {
     });
             }
             if (this.parent != null && this.parent.inventory.hasItem("P_U28_PerkGoldPerDamage")) {
-                var inf: Rows.ItemRow2;
+                var inf: Data.Item;
                 inf = Data.item.byId.get("P_U28_PerkGoldPerDamage");
                 var n: Int;
                 n = Math.ceil((atk.finalDmg - this.parent.bonusLife) * cast(inf.props.duration, Float));

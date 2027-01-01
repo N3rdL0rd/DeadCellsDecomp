@@ -29,7 +29,7 @@ class Bank extends BiomeDisp {
 
     public function new(p: pr.Level, map: LevelMap) {
         this.darkSprites = ([] : Array<h2d.Graphics>);
-        super(p, map, (cast Data.level.byId.get("Bank") : Rows.LevelRow2).parallax);
+        super(p, map, Data.level.byId.get("Bank").parallax);
         Assets.loadAtlas(DynamicLoadAtlas.FxGoldGorger);
         this.floorStampOffset = 5;
         this.junkMode = JunkMode.InsideOutside;

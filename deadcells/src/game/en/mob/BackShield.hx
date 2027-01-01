@@ -251,7 +251,7 @@ class BackShield extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc1");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc1");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(6.0, 2.5, null, null, null);
         atk.dynOnChargeStart = function(): Void {
@@ -288,7 +288,7 @@ class BackShield extends en.Mob {
         atk.dynOnTouchEntity = function(e: Entity): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("cc2");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("cc2");
         atk = super.createOldMobSkill(inf2);
         atk.dynOnChargeStart = function(): Void {
             this.spr.get_anim().play("atkLoad", null, null).loop(null);

@@ -56,7 +56,7 @@ class Comb extends tool.Weapon {
             }
             if (flag4) {
                 var atkDmgMultiplier: Float = atk.dmgMultiplier;
-                var propsPrct2: Dynamic = (cast Data.affix.byId.get("DevilMayComb") : Rows.AffixRow).props.prct2;
+                var propsPrct2: Dynamic = Data.affix.byId.get("DevilMayComb").props.prct2;
                 var propsPrct3: Float;
                 var rand: libs.Rand = null;
                 var flag6: Bool = false;
@@ -121,7 +121,7 @@ class Comb extends tool.Weapon {
                         atk.critMul = 1.0;
                     }
                     var atkDmgMultiplier2: Float = atk.dmgMultiplier;
-                    var propsPrct: Dynamic = (cast Data.affix.byId.get("DevilMayComb") : Rows.AffixRow).props.prct;
+                    var propsPrct: Dynamic = Data.affix.byId.get("DevilMayComb").props.prct;
                     var propsPrct6: Float;
                     var rand2: libs.Rand = null;
                     var flag9: Bool = false;

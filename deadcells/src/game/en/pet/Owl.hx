@@ -21,14 +21,14 @@ class Owl extends en.Pet {
     public var onFront: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, p: Entity, i: tool.InventItem) {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         super(lvl, x, y, p, i);
         super.disableAllPhysics();
         this.tx = (this.cx + this.xr) * 24.0;
         this.ty = (this.cy + this.yr) * 24.0;
         if (this._baseInfCache == null) {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
             this._baseInfCache = itemData;
         } else {
             itemData = this._baseInfCache;
@@ -68,8 +68,8 @@ class Owl extends en.Pet {
     }
 
     public override function init(): Void {
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
         super.init();
         this.shoot = new OldSkill("shoot", this, null);
         var shoot: OldSkill = this.shoot;
@@ -109,7 +109,7 @@ class Owl extends en.Pet {
                 }
                 item21._itemData = dataItem12.byId.get(kindId);
             }
-            itemData = (cast item21._itemData);
+            itemData = (item21._itemData);
             this._baseInfCache = itemData;
         } else {
             itemData = this._baseInfCache;
@@ -150,7 +150,7 @@ class Owl extends en.Pet {
                 }
                 item22._itemData = dataItem13.byId.get(kindId);
             }
-            itemData2 = (cast item22._itemData);
+            itemData2 = (item22._itemData);
             this._baseInfCache = itemData2;
         } else {
             itemData2 = this._baseInfCache;
@@ -164,36 +164,36 @@ class Owl extends en.Pet {
         return;
     };
         this.shoot.dynOnExecute = (this_) -> {
-        var buffedInfCache: Rows.ItemRow2;
+        var buffedInfCache: Data.Item;
         var itemData2: String;
-        var baseInfCache: Rows.ItemRow2;
-        var commonProps2: Rows.ItemRowCommonProps;
-        var item4: Rows.ItemRow2;
-        var item: Rows.ItemRow2;
-        var baseInfCache2: Rows.ItemRow2;
-        var commonProps3: Rows.ItemRowCommonProps;
-        var item7: Rows.ItemRow2;
-        var item2: Rows.ItemRow2;
-        var buffedInfCache2: Rows.ItemRow2;
-        var baseInfCache3: Rows.ItemRow2;
-        var commonProps4: Rows.ItemRowCommonProps;
-        var item9: Rows.ItemRow2;
-        var item23: Rows.ItemRow2;
-        var baseInfCache4: Rows.ItemRow2;
-        var commonProps5: Rows.ItemRowCommonProps;
-        var item12: Rows.ItemRow2;
-        var item24: Rows.ItemRow2;
-        var buffedInfCache3: Rows.ItemRow2;
-        var baseInfCache5: Rows.ItemRow2;
-        var commonProps6: Rows.ItemRowCommonProps;
-        var item14: Rows.ItemRow2;
-        var item25: Rows.ItemRow2;
-        var baseInfCache6: Rows.ItemRow2;
-        var commonProps7: Rows.ItemRowCommonProps;
-        var item17: Rows.ItemRow2;
-        var baseInfCache7: Rows.ItemRow2;
-        var baseInfCache8: Rows.ItemRow2;
-        var baseInfCache9: Rows.ItemRow2;
+        var baseInfCache: Data.Item;
+        var commonProps2: Data.Item_commonProps;
+        var item4: Data.Item;
+        var item: Data.Item;
+        var baseInfCache2: Data.Item;
+        var commonProps3: Data.Item_commonProps;
+        var item7: Data.Item;
+        var item2: Data.Item;
+        var buffedInfCache2: Data.Item;
+        var baseInfCache3: Data.Item;
+        var commonProps4: Data.Item_commonProps;
+        var item9: Data.Item;
+        var item23: Data.Item;
+        var baseInfCache4: Data.Item;
+        var commonProps5: Data.Item_commonProps;
+        var item12: Data.Item;
+        var item24: Data.Item;
+        var buffedInfCache3: Data.Item;
+        var baseInfCache5: Data.Item;
+        var commonProps6: Data.Item_commonProps;
+        var item14: Data.Item;
+        var item25: Data.Item;
+        var baseInfCache6: Data.Item;
+        var commonProps7: Data.Item_commonProps;
+        var item17: Data.Item;
+        var baseInfCache7: Data.Item;
+        var baseInfCache8: Data.Item;
+        var baseInfCache9: Data.Item;
         this.cancelVelocities();
         (cast this.parent : en.Hero).onInvisibilityBreakingAction();
         var item26: tool.InventItem;
@@ -239,12 +239,12 @@ class Owl extends en.Pet {
                         }
                         item3._itemData = dataItem.byId.get(itemData2);
                     }
-                    baseInfCache = this._baseInfCache = (cast item3._itemData);
+                    baseInfCache = this._baseInfCache = (item3._itemData);
                 } else {
                     baseInfCache = this._baseInfCache;
                 }
                 commonProps2 = baseInfCache.commonProps;
-                item4 = (cast ((cast commonProps2 : Data.Item_commonProps).item));
+                item4 = (cast (commonProps2.item));
                 if (item4 == null) {
                     if (this._baseInfCache == null) {
                         var item5: tool.InventItem = this.item;
@@ -281,7 +281,7 @@ class Owl extends en.Pet {
                             }
                             item5._itemData = dataItem2.byId.get(itemData2);
                         }
-                        item = this._baseInfCache = (cast item5._itemData);
+                        item = this._baseInfCache = (item5._itemData);
                         buffedInfCache = item;
                     } else {
                         buffedInfCache = this._baseInfCache;
@@ -322,11 +322,11 @@ class Owl extends en.Pet {
                             }
                             item6._itemData = dataItem3.byId.get(itemData2);
                         }
-                        baseInfCache2 = this._baseInfCache = (cast item6._itemData);
+                        baseInfCache2 = this._baseInfCache = (item6._itemData);
                     } else {
                         baseInfCache2 = this._baseInfCache;
                     }
-                    buffedInfCache = this._buffedInfCache = (cast ((cast baseInfCache2.commonProps : Data.Item_commonProps).item));
+                    buffedInfCache = this._buffedInfCache = (cast (baseInfCache2.commonProps.item));
                 }
             }
         } else {
@@ -365,7 +365,7 @@ class Owl extends en.Pet {
                     }
                     item26._itemData = item27.byId.get(itemData2);
                 }
-                item2 = this._baseInfCache = (cast item26._itemData);
+                item2 = this._baseInfCache = (item26._itemData);
                 buffedInfCache = item2;
             } else {
                 buffedInfCache = this._baseInfCache;
@@ -415,12 +415,12 @@ class Owl extends en.Pet {
                         }
                         item8._itemData = dataItem4.byId.get(itemData2);
                     }
-                    baseInfCache3 = this._baseInfCache = (cast item8._itemData);
+                    baseInfCache3 = this._baseInfCache = (item8._itemData);
                 } else {
                     baseInfCache3 = this._baseInfCache;
                 }
                 commonProps4 = baseInfCache3.commonProps;
-                item9 = (cast ((cast commonProps4 : Data.Item_commonProps).item));
+                item9 = (cast (commonProps4.item));
                 if (item9 == null) {
                     if (this._baseInfCache == null) {
                         var item10: tool.InventItem = this.item;
@@ -457,7 +457,7 @@ class Owl extends en.Pet {
                             }
                             item10._itemData = dataItem5.byId.get(itemData2);
                         }
-                        item23 = this._baseInfCache = (cast item10._itemData);
+                        item23 = this._baseInfCache = (item10._itemData);
                         buffedInfCache2 = item23;
                     } else {
                         buffedInfCache2 = this._baseInfCache;
@@ -498,11 +498,11 @@ class Owl extends en.Pet {
                             }
                             item11._itemData = dataItem6.byId.get(itemData2);
                         }
-                        baseInfCache4 = this._baseInfCache = (cast item11._itemData);
+                        baseInfCache4 = this._baseInfCache = (item11._itemData);
                     } else {
                         baseInfCache4 = this._baseInfCache;
                     }
-                    buffedInfCache2 = this._buffedInfCache = (cast ((cast baseInfCache4.commonProps : Data.Item_commonProps).item));
+                    buffedInfCache2 = this._buffedInfCache = (cast (baseInfCache4.commonProps.item));
                 }
             }
         } else {
@@ -541,7 +541,7 @@ class Owl extends en.Pet {
                     }
                     item28._itemData = item29.byId.get(itemData2);
                 }
-                item24 = this._baseInfCache = (cast item28._itemData);
+                item24 = this._baseInfCache = (item28._itemData);
                 buffedInfCache2 = item24;
             } else {
                 buffedInfCache2 = this._baseInfCache;
@@ -593,12 +593,12 @@ class Owl extends en.Pet {
                         }
                         item13._itemData = dataItem7.byId.get(itemData2);
                     }
-                    baseInfCache5 = this._baseInfCache = (cast item13._itemData);
+                    baseInfCache5 = this._baseInfCache = (item13._itemData);
                 } else {
                     baseInfCache5 = this._baseInfCache;
                 }
                 commonProps6 = baseInfCache5.commonProps;
-                item14 = (cast ((cast commonProps6 : Data.Item_commonProps).item));
+                item14 = (cast (commonProps6.item));
                 if (item14 == null) {
                     if (this._baseInfCache == null) {
                         var item15: tool.InventItem = this.item;
@@ -635,7 +635,7 @@ class Owl extends en.Pet {
                             }
                             item15._itemData = dataItem8.byId.get(itemData2);
                         }
-                        item25 = this._baseInfCache = (cast item15._itemData);
+                        item25 = this._baseInfCache = (item15._itemData);
                         buffedInfCache3 = item25;
                     } else {
                         buffedInfCache3 = this._baseInfCache;
@@ -676,11 +676,11 @@ class Owl extends en.Pet {
                             }
                             item16._itemData = dataItem9.byId.get(itemData2);
                         }
-                        baseInfCache6 = this._baseInfCache = (cast item16._itemData);
+                        baseInfCache6 = this._baseInfCache = (item16._itemData);
                     } else {
                         baseInfCache6 = this._baseInfCache;
                     }
-                    buffedInfCache3 = this._buffedInfCache = (cast ((cast baseInfCache6.commonProps : Data.Item_commonProps).item));
+                    buffedInfCache3 = this._buffedInfCache = (cast (baseInfCache6.commonProps.item));
                 }
             }
             dps2 = buffedInfCache3.props.dps2;
@@ -720,7 +720,7 @@ class Owl extends en.Pet {
                     }
                     item30._itemData = item31.byId.get(itemData2);
                 }
-                baseInfCache7 = this._baseInfCache = (cast item30._itemData);
+                baseInfCache7 = this._baseInfCache = (item30._itemData);
             } else {
                 baseInfCache7 = this._baseInfCache;
             }
@@ -848,7 +848,7 @@ class Owl extends en.Pet {
                     }
                     item19._itemData = dataItem10.byId.get(itemData2);
                 }
-                baseInfCache8 = this._baseInfCache = (cast item19._itemData);
+                baseInfCache8 = this._baseInfCache = (item19._itemData);
             } else {
                 baseInfCache8 = this._baseInfCache;
             }
@@ -895,7 +895,7 @@ class Owl extends en.Pet {
                 }
                 item20._itemData = dataItem11.byId.get(itemData2);
             }
-            baseInfCache9 = this._baseInfCache = (cast item20._itemData);
+            baseInfCache9 = this._baseInfCache = (item20._itemData);
         } else {
             baseInfCache9 = this._baseInfCache;
         }
@@ -917,37 +917,37 @@ class Owl extends en.Pet {
     }
 
     public override function onBuff(buffItem: tool.InventItem): Void {
-        var buffedInfCache: Rows.ItemRow2;
+        var buffedInfCache: Data.Item;
         var item3: tool.InventItem;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var item5: tool.InventItem;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         var item6: tool.InventItem;
-        var itemData3: Rows.ItemRow2;
-        var commonProps3: Rows.ItemRowCommonProps;
-        var item7: Rows.ItemRow2;
-        var buffedInfCache2: Rows.ItemRow2;
+        var itemData3: Data.Item;
+        var commonProps3: Data.Item_commonProps;
+        var item7: Data.Item;
+        var buffedInfCache2: Data.Item;
         var item8: tool.InventItem;
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         var item10: tool.InventItem;
-        var itemData5: Rows.ItemRow2;
+        var itemData5: Data.Item;
         var item11: tool.InventItem;
-        var itemData6: Rows.ItemRow2;
-        var commonProps5: Rows.ItemRowCommonProps;
-        var item12: Rows.ItemRow2;
-        var buffedInfCache3: Rows.ItemRow2;
+        var itemData6: Data.Item;
+        var commonProps5: Data.Item_commonProps;
+        var item12: Data.Item;
+        var buffedInfCache3: Data.Item;
         var item13: tool.InventItem;
-        var itemData7: Rows.ItemRow2;
-        var commonProps6: Rows.ItemRowCommonProps;
-        var item14: Rows.ItemRow2;
+        var itemData7: Data.Item;
+        var commonProps6: Data.Item_commonProps;
+        var item14: Data.Item;
         var item15: tool.InventItem;
-        var itemData8: Rows.ItemRow2;
+        var itemData8: Data.Item;
         var item16: tool.InventItem;
-        var itemData9: Rows.ItemRow2;
-        var commonProps7: Rows.ItemRowCommonProps;
-        var item17: Rows.ItemRow2;
+        var itemData9: Data.Item;
+        var commonProps7: Data.Item_commonProps;
+        var item17: Data.Item;
         var item18: tool.InventItem;
-        var itemData10: Rows.ItemRow2;
+        var itemData10: Data.Item;
         super.onBuff(buffItem);
         this._level.fx.smallIceExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16754176);
         var value: Null<Float> = 0.15;
@@ -965,17 +965,17 @@ class Owl extends en.Pet {
         } else {
             if (this._baseInfCache == null) {
                 item3 = this.item;
-                itemData = (cast item3.getItemData());
+                itemData = (item3.getItemData());
                 this._baseInfCache = itemData;
             } else {
                 itemData = this._baseInfCache;
             }
-            var commonProps2: Rows.ItemRowCommonProps = itemData.commonProps;
-            var item4: Rows.ItemRow2 = (cast ((cast commonProps2 : Data.Item_commonProps).item));
+            var commonProps2: Data.Item_commonProps = itemData.commonProps;
+            var item4: Data.Item = (cast (commonProps2.item));
             if (item4 == null) {
                 if (this._baseInfCache == null) {
                     item5 = this.item;
-                    itemData2 = (cast item5.getItemData());
+                    itemData2 = (item5.getItemData());
                     this._baseInfCache = itemData2;
                     buffedInfCache = itemData2;
                 } else {
@@ -984,13 +984,13 @@ class Owl extends en.Pet {
             } else {
                 if (this._baseInfCache == null) {
                     item6 = this.item;
-                    itemData3 = (cast item6.getItemData());
+                    itemData3 = (item6.getItemData());
                     this._baseInfCache = itemData3;
                 } else {
                     itemData3 = this._baseInfCache;
                 }
                 commonProps3 = itemData3.commonProps;
-                item7 = (cast ((cast commonProps3 : Data.Item_commonProps).item));
+                item7 = (cast (commonProps3.item));
                 this._buffedInfCache = item7;
                 buffedInfCache = item7;
             }
@@ -1001,17 +1001,17 @@ class Owl extends en.Pet {
         } else {
             if (this._baseInfCache == null) {
                 item8 = this.item;
-                itemData4 = (cast item8.getItemData());
+                itemData4 = (item8.getItemData());
                 this._baseInfCache = itemData4;
             } else {
                 itemData4 = this._baseInfCache;
             }
-            var commonProps4: Rows.ItemRowCommonProps = itemData4.commonProps;
-            var item9: Rows.ItemRow2 = (cast ((cast commonProps4 : Data.Item_commonProps).item));
+            var commonProps4: Data.Item_commonProps = itemData4.commonProps;
+            var item9: Data.Item = (cast (commonProps4.item));
             if (item9 == null) {
                 if (this._baseInfCache == null) {
                     item10 = this.item;
-                    itemData5 = (cast item10.getItemData());
+                    itemData5 = (item10.getItemData());
                     this._baseInfCache = itemData5;
                     buffedInfCache2 = itemData5;
                 } else {
@@ -1020,13 +1020,13 @@ class Owl extends en.Pet {
             } else {
                 if (this._baseInfCache == null) {
                     item11 = this.item;
-                    itemData6 = (cast item11.getItemData());
+                    itemData6 = (item11.getItemData());
                     this._baseInfCache = itemData6;
                 } else {
                     itemData6 = this._baseInfCache;
                 }
                 commonProps5 = itemData6.commonProps;
-                item12 = (cast ((cast commonProps5 : Data.Item_commonProps).item));
+                item12 = (cast (commonProps5.item));
                 this._buffedInfCache = item12;
                 buffedInfCache2 = item12;
             }
@@ -1038,17 +1038,17 @@ class Owl extends en.Pet {
             } else {
                 if (this._baseInfCache == null) {
                     item13 = this.item;
-                    itemData7 = (cast item13.getItemData());
+                    itemData7 = (item13.getItemData());
                     this._baseInfCache = itemData7;
                 } else {
                     itemData7 = this._baseInfCache;
                 }
                 commonProps6 = itemData7.commonProps;
-                item14 = (cast ((cast commonProps6 : Data.Item_commonProps).item));
+                item14 = (cast (commonProps6.item));
                 if (item14 == null) {
                     if (this._baseInfCache == null) {
                         item15 = this.item;
-                        itemData8 = (cast item15.getItemData());
+                        itemData8 = (item15.getItemData());
                         this._baseInfCache = itemData8;
                         buffedInfCache3 = itemData8;
                     } else {
@@ -1057,13 +1057,13 @@ class Owl extends en.Pet {
                 } else {
                     if (this._baseInfCache == null) {
                         item16 = this.item;
-                        itemData9 = (cast item16.getItemData());
+                        itemData9 = (item16.getItemData());
                         this._baseInfCache = itemData9;
                     } else {
                         itemData9 = this._baseInfCache;
                     }
                     commonProps7 = itemData9.commonProps;
-                    item17 = (cast ((cast commonProps7 : Data.Item_commonProps).item));
+                    item17 = (cast (commonProps7.item));
                     this._buffedInfCache = item17;
                     buffedInfCache3 = item17;
                 }
@@ -1071,7 +1071,7 @@ class Owl extends en.Pet {
         } else {
             if (this._baseInfCache == null) {
                 item18 = this.item;
-                itemData10 = (cast item18.getItemData());
+                itemData10 = (item18.getItemData());
                 this._baseInfCache = itemData10;
                 buffedInfCache3 = itemData10;
             } else {
@@ -1084,26 +1084,26 @@ class Owl extends en.Pet {
     }
 
     public override function onDebuff(buffItem: tool.InventItem): Void {
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
-        var buffedInfCache: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
+        var buffedInfCache: Data.Item;
         var item5: tool.InventItem;
-        var itemData3: Rows.ItemRow2;
-        var commonProps2: Rows.ItemRowCommonProps;
-        var item6: Rows.ItemRow2;
+        var itemData3: Data.Item;
+        var commonProps2: Data.Item_commonProps;
+        var item6: Data.Item;
         var item7: tool.InventItem;
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         var item8: tool.InventItem;
-        var itemData5: Rows.ItemRow2;
-        var commonProps3: Rows.ItemRowCommonProps;
-        var item9: Rows.ItemRow2;
+        var itemData5: Data.Item;
+        var commonProps3: Data.Item_commonProps;
+        var item9: Data.Item;
         var item10: tool.InventItem;
-        var itemData6: Rows.ItemRow2;
+        var itemData6: Data.Item;
         super.onDebuff(buffItem);
         var shoot: OldSkill = this.shoot;
         if (this._baseInfCache == null) {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
             this._baseInfCache = itemData;
         } else {
             itemData = this._baseInfCache;
@@ -1111,7 +1111,7 @@ class Owl extends en.Pet {
         var propsEffectCharge: Null<Float> = itemData.props.effectCharge;
         if (this._baseInfCache == null) {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
             this._baseInfCache = itemData2;
         } else {
             itemData2 = this._baseInfCache;
@@ -1124,17 +1124,17 @@ class Owl extends en.Pet {
             } else {
                 if (this._baseInfCache == null) {
                     item5 = this.item;
-                    itemData3 = (cast item5.getItemData());
+                    itemData3 = (item5.getItemData());
                     this._baseInfCache = itemData3;
                 } else {
                     itemData3 = this._baseInfCache;
                 }
                 commonProps2 = itemData3.commonProps;
-                item6 = (cast ((cast commonProps2 : Data.Item_commonProps).item));
+                item6 = (cast (commonProps2.item));
                 if (item6 == null) {
                     if (this._baseInfCache == null) {
                         item7 = this.item;
-                        itemData4 = (cast item7.getItemData());
+                        itemData4 = (item7.getItemData());
                         this._baseInfCache = itemData4;
                         buffedInfCache = itemData4;
                     } else {
@@ -1143,13 +1143,13 @@ class Owl extends en.Pet {
                 } else {
                     if (this._baseInfCache == null) {
                         item8 = this.item;
-                        itemData5 = (cast item8.getItemData());
+                        itemData5 = (item8.getItemData());
                         this._baseInfCache = itemData5;
                     } else {
                         itemData5 = this._baseInfCache;
                     }
                     commonProps3 = itemData5.commonProps;
-                    item9 = (cast ((cast commonProps3 : Data.Item_commonProps).item));
+                    item9 = (cast (commonProps3.item));
                     this._buffedInfCache = item9;
                     buffedInfCache = item9;
                 }
@@ -1157,7 +1157,7 @@ class Owl extends en.Pet {
         } else {
             if (this._baseInfCache == null) {
                 item10 = this.item;
-                itemData6 = (cast item10.getItemData());
+                itemData6 = (item10.getItemData());
                 this._baseInfCache = itemData6;
                 buffedInfCache = itemData6;
             } else {
@@ -1346,8 +1346,8 @@ class Owl extends en.Pet {
     public override function initTarget(): Void {
         var probeFlag: Bool = false;
         var omitted: Null<Int> = null;
-        var itemData: Rows.ItemRow2;
-        var props: Rows.ItemRowProps;
+        var itemData: Data.Item;
+        var props: Data.Item_props;
         var flag: Bool;
         var flag2: Bool;
         var levelMap: LevelMap;
@@ -1467,7 +1467,7 @@ class Owl extends en.Pet {
                         if (this._baseInfCache == null) {
                             var item: tool.InventItem;
                             item = this.item;
-                            itemData = (cast item.getItemData());
+                            itemData = (item.getItemData());
                             this._baseInfCache = itemData;
                         } else {
                             itemData = this._baseInfCache;
@@ -1891,28 +1891,28 @@ class Owl extends en.Pet {
     }
 
     public override function fixedUpdate(): Void {
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
-        var buffedInfCache: Rows.ItemRow2;
-        var itemData3: Rows.ItemRow2;
-        var commonProps2: Rows.ItemRowCommonProps;
-        var item6: Rows.ItemRow2;
-        var itemData4: Rows.ItemRow2;
-        var itemData5: Rows.ItemRow2;
-        var commonProps3: Rows.ItemRowCommonProps;
-        var item9: Rows.ItemRow2;
-        var itemData6: Rows.ItemRow2;
-        var itemData7: Rows.ItemRow2;
-        var buffedInfCache2: Rows.ItemRow2;
-        var itemData8: Rows.ItemRow2;
-        var commonProps4: Rows.ItemRowCommonProps;
-        var item13: Rows.ItemRow2;
-        var itemData9: Rows.ItemRow2;
-        var itemData10: Rows.ItemRow2;
-        var commonProps5: Rows.ItemRowCommonProps;
-        var item16: Rows.ItemRow2;
-        var itemData11: Rows.ItemRow2;
-        var itemData12: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
+        var buffedInfCache: Data.Item;
+        var itemData3: Data.Item;
+        var commonProps2: Data.Item_commonProps;
+        var item6: Data.Item;
+        var itemData4: Data.Item;
+        var itemData5: Data.Item;
+        var commonProps3: Data.Item_commonProps;
+        var item9: Data.Item;
+        var itemData6: Data.Item;
+        var itemData7: Data.Item;
+        var buffedInfCache2: Data.Item;
+        var itemData8: Data.Item;
+        var commonProps4: Data.Item_commonProps;
+        var item13: Data.Item;
+        var itemData9: Data.Item;
+        var itemData10: Data.Item;
+        var commonProps5: Data.Item_commonProps;
+        var item16: Data.Item;
+        var itemData11: Data.Item;
+        var itemData12: Data.Item;
         super.fixedUpdate();
         var flag37: Bool;
         if (this.target != null) {
@@ -1937,7 +1937,7 @@ class Owl extends en.Pet {
                 }
                 if (this._baseInfCache == null) {
                     var item3: tool.InventItem = this.item;
-                    itemData = (cast item3.getItemData());
+                    itemData = (item3.getItemData());
                     this._baseInfCache = itemData;
                 } else {
                     itemData = this._baseInfCache;
@@ -2366,7 +2366,7 @@ class Owl extends en.Pet {
                 var parentY: Float = (parent6.cy + parent6.yr) * 24.0;
                 if (this._baseInfCache == null) {
                     var item4: tool.InventItem = this.item;
-                    itemData2 = (cast item4.getItemData());
+                    itemData2 = (item4.getItemData());
                     this._baseInfCache = itemData2;
                 } else {
                     itemData2 = this._baseInfCache;
@@ -2392,17 +2392,17 @@ class Owl extends en.Pet {
                     } else {
                         if (this._baseInfCache == null) {
                             var item5: tool.InventItem = this.item;
-                            itemData3 = (cast item5.getItemData());
+                            itemData3 = (item5.getItemData());
                             this._baseInfCache = itemData3;
                         } else {
                             itemData3 = this._baseInfCache;
                         }
                         commonProps2 = itemData3.commonProps;
-                        item6 = (cast ((cast commonProps2 : Data.Item_commonProps).item));
+                        item6 = (cast (commonProps2.item));
                         if (item6 == null) {
                             if (this._baseInfCache == null) {
                                 var item7: tool.InventItem = this.item;
-                                itemData4 = (cast item7.getItemData());
+                                itemData4 = (item7.getItemData());
                                 this._baseInfCache = itemData4;
                                 buffedInfCache = itemData4;
                             } else {
@@ -2411,13 +2411,13 @@ class Owl extends en.Pet {
                         } else {
                             if (this._baseInfCache == null) {
                                 var item8: tool.InventItem = this.item;
-                                itemData5 = (cast item8.getItemData());
+                                itemData5 = (item8.getItemData());
                                 this._baseInfCache = itemData5;
                             } else {
                                 itemData5 = this._baseInfCache;
                             }
                             commonProps3 = itemData5.commonProps;
-                            item9 = (cast ((cast commonProps3 : Data.Item_commonProps).item));
+                            item9 = (cast (commonProps3.item));
                             this._buffedInfCache = item9;
                             buffedInfCache = item9;
                         }
@@ -2425,7 +2425,7 @@ class Owl extends en.Pet {
                 } else {
                     if (this._baseInfCache == null) {
                         var item10: tool.InventItem = this.item;
-                        itemData6 = (cast item10.getItemData());
+                        itemData6 = (item10.getItemData());
                         this._baseInfCache = itemData6;
                         buffedInfCache = itemData6;
                     } else {
@@ -2435,7 +2435,7 @@ class Owl extends en.Pet {
                 var value11: Float = cosVal * cast(buffedInfCache.props.speed, Float);
                 if (this._baseInfCache == null) {
                     var item11: tool.InventItem = this.item;
-                    itemData7 = (cast item11.getItemData());
+                    itemData7 = (item11.getItemData());
                     this._baseInfCache = itemData7;
                 } else {
                     itemData7 = this._baseInfCache;
@@ -2450,17 +2450,17 @@ class Owl extends en.Pet {
                     } else {
                         if (this._baseInfCache == null) {
                             var item12: tool.InventItem = this.item;
-                            itemData8 = (cast item12.getItemData());
+                            itemData8 = (item12.getItemData());
                             this._baseInfCache = itemData8;
                         } else {
                             itemData8 = this._baseInfCache;
                         }
                         commonProps4 = itemData8.commonProps;
-                        item13 = (cast ((cast commonProps4 : Data.Item_commonProps).item));
+                        item13 = (cast (commonProps4.item));
                         if (item13 == null) {
                             if (this._baseInfCache == null) {
                                 var item14: tool.InventItem = this.item;
-                                itemData9 = (cast item14.getItemData());
+                                itemData9 = (item14.getItemData());
                                 this._baseInfCache = itemData9;
                                 buffedInfCache2 = itemData9;
                             } else {
@@ -2469,13 +2469,13 @@ class Owl extends en.Pet {
                         } else {
                             if (this._baseInfCache == null) {
                                 var item15: tool.InventItem = this.item;
-                                itemData10 = (cast item15.getItemData());
+                                itemData10 = (item15.getItemData());
                                 this._baseInfCache = itemData10;
                             } else {
                                 itemData10 = this._baseInfCache;
                             }
                             commonProps5 = itemData10.commonProps;
-                            item16 = (cast ((cast commonProps5 : Data.Item_commonProps).item));
+                            item16 = (cast (commonProps5.item));
                             this._buffedInfCache = item16;
                             buffedInfCache2 = item16;
                         }
@@ -2483,7 +2483,7 @@ class Owl extends en.Pet {
                 } else {
                     if (this._baseInfCache == null) {
                         var item17: tool.InventItem = this.item;
-                        itemData11 = (cast item17.getItemData());
+                        itemData11 = (item17.getItemData());
                         this._baseInfCache = itemData11;
                         buffedInfCache2 = itemData11;
                     } else {
@@ -2493,7 +2493,7 @@ class Owl extends en.Pet {
                 var value14: Float = sinVal * cast(buffedInfCache2.props.speed, Float);
                 if (this._baseInfCache == null) {
                     var item18: tool.InventItem = this.item;
-                    itemData12 = (cast item18.getItemData());
+                    itemData12 = (item18.getItemData());
                     this._baseInfCache = itemData12;
                 } else {
                     itemData12 = this._baseInfCache;

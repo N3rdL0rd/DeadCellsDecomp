@@ -49,7 +49,7 @@ class OptionWidget extends h2d.Flow {
         this.selectionIsMiddle = false;
         super.set_horizontalSpacing(Std.int(8.0 * Main.ME.pixelScale));
         var str: String = (opt.curSection == opt.mainSection ? "op_paddingLeftMain" : "op_paddingLeftSub");
-        var v02: Null<Float> = (cast Data.gui.byId.get(str) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(str).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + str;
         }
@@ -245,14 +245,14 @@ class OptionsBase extends Process {
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg2: BG = this.bg;
         var str: String = (bg2.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-        var v04: Null<Float> = (cast Data.gui.byId.get(str) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v04: Null<Float> = Data.gui.byId.get(str).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + str;
         }
         var process2: Process = bg2.process;
         var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var str2: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
-        var v05: Null<Float> = (cast Data.gui.byId.get(str2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v05: Null<Float> = Data.gui.byId.get(str2).v0;
         if (v05 == null) {
             throw "Castle - GUI : there is no float value for " + str2;
         }
@@ -271,7 +271,7 @@ class OptionsBase extends Process {
         var mainFlow2: h2d.Flow = this.mainFlow;
         var bg3: BG = this.bg;
         var str3: String = (bg3.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-        var v02: Null<Float> = (cast Data.gui.byId.get(str3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(str3).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + str3;
         }
@@ -288,7 +288,7 @@ class OptionsBase extends Process {
         this.mainFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
         var mainFlow6: h2d.Flow = this.mainFlow;
         str3 = (this.curSection == this.mainSection ? "op_spacingVertMain" : "op_spacingVertSub");
-        var v06: Null<Float> = (cast Data.gui.byId.get(str3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v06: Null<Float> = Data.gui.byId.get(str3).v0;
         if (v06 == null) {
             throw "Castle - GUI : there is no float value for " + str3;
         }
@@ -301,7 +301,7 @@ class OptionsBase extends Process {
             var mainFlow7: h2d.Flow = this.mainFlow;
             var bg4: BG = this.bg;
             var str4: String = (bg4.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-            var v03: Null<Float> = (cast Data.gui.byId.get(str4) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v03: Null<Float> = Data.gui.byId.get(str4).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + str4;
             }
@@ -325,7 +325,7 @@ class OptionsBase extends Process {
         var title4: Text = this.title;
         var bg5: BG = this.bg;
         var str5: String = (bg5.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-        var v07: Null<Float> = (cast Data.gui.byId.get(str5) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v07: Null<Float> = Data.gui.byId.get(str5).v0;
         if (v07 == null) {
             throw "Castle - GUI : there is no float value for " + str5;
         }
@@ -538,7 +538,7 @@ class OptionsBase extends Process {
         var diff: Float = customStageHeight - this.mainFlow.y;
         var bg2: BG = this.bg;
         var str: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
-        var v02: Null<Float> = (cast Data.gui.byId.get(str) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(str).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + str;
         }
@@ -554,7 +554,7 @@ class OptionsBase extends Process {
         this.scrollerFlow.set_isVertical(true);
         var scrollerFlow3: h2d.Flow = this.scrollerFlow;
         var key1: String = "op_spacingVertSub";
-        var v03: Null<Float> = (cast Data.gui.byId.get(key1) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v03: Null<Float> = Data.gui.byId.get(key1).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + key1;
         }
@@ -569,7 +569,7 @@ class OptionsBase extends Process {
         {
         var boxScroller3: UIBox = this.boxScroller;
         var key2: String = "op_paddingLeftSub";
-        var v04: Null<Float> = (cast Data.gui.byId.get(key2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v04: Null<Float> = Data.gui.byId.get(key2).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + key2;
         }
@@ -665,7 +665,7 @@ class OptionsBase extends Process {
         }
         var line: HSprite = Assets.ui.h_get("walterWhite", parentFlow);
         var id: String = "co_alphaLine";
-        var v02: Null<Float> = (cast Data.gui.byId.get(id) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(id).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + id;
         }
@@ -1707,17 +1707,17 @@ class OptionsBase extends Process {
         var mt: Text = Assets.makeText(mainStr, null, true, flowName);
         {
             var rpGuiKey = "op_listCenter";
-        var v04: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v04: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
         var rpGuiKey2 = "op_listArrowSpacing";
-        var v05: Null<Float> = (cast Data.gui.byId.get(rpGuiKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v05: Null<Float> = Data.gui.byId.get(rpGuiKey2).v0;
         if (v05 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey2;
         }
         var rpGuiKey3 = "op_listArrowTextSpacing";
-        var v06: Null<Float> = (cast Data.gui.byId.get(rpGuiKey3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v06: Null<Float> = Data.gui.byId.get(rpGuiKey3).v0;
         if (v06 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey3;
         }
@@ -1728,17 +1728,17 @@ class OptionsBase extends Process {
         if (subStr != null) {
             var st: Text = Assets.makeText(subStr, Text.COLORS.get("ST"), true, flowName);
             var rpGuiKey4 = "op_listCenter";
-            var v08: Null<Float> = (cast Data.gui.byId.get(rpGuiKey4) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v08: Null<Float> = Data.gui.byId.get(rpGuiKey4).v0;
             if (v08 == null) {
                 throw "Castle - GUI : there is no float value for " + rpGuiKey4;
             }
             var rpGuiKey5 = "op_listArrowSpacing";
-            var v09: Null<Float> = (cast Data.gui.byId.get(rpGuiKey5) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v09: Null<Float> = Data.gui.byId.get(rpGuiKey5).v0;
             if (v09 == null) {
                 throw "Castle - GUI : there is no float value for " + rpGuiKey5;
             }
             var rpGuiKey6 = "op_listArrowTextSpacing";
-            var v010: Null<Float> = (cast Data.gui.byId.get(rpGuiKey6) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v010: Null<Float> = Data.gui.byId.get(rpGuiKey6).v0;
             if (v010 == null) {
                 throw "Castle - GUI : there is no float value for " + rpGuiKey6;
             }
@@ -1773,12 +1773,12 @@ class OptionsBase extends Process {
         arrowL.scaleY = pixelScale;
         var stateText: Text = Assets.makeText(texts[i], null, true, flowState);
         var rpGuiKey7 = "op_listArrowSpacing";
-        var v011: Null<Float> = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v011: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
         if (v011 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey7;
         }
         var rpGuiKey8 = "op_listArrowTextSpacing";
-        var v07: Null<Float> = (cast Data.gui.byId.get(rpGuiKey8) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v07: Null<Float> = Data.gui.byId.get(rpGuiKey8).v0;
         if (v07 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey8;
         }
@@ -1796,7 +1796,7 @@ class OptionsBase extends Process {
         var center: (Void -> Void) = () -> {
         ow.reflow();
         var rpGuiKey9 = "op_listArrowSpacing";
-        var v02: Null<Float> = (cast Data.gui.byId.get(rpGuiKey9) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(rpGuiKey9).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey9;
         }
@@ -1805,7 +1805,7 @@ class OptionsBase extends Process {
         var horizontalSpacing: Int = Std.int(distBetweenTextCenterAndArrows - value);
         flowState.set_horizontalSpacing(horizontalSpacing);
         var rpGuiKey10 = "op_listCenter";
-        var v03: Null<Float> = (cast Data.gui.byId.get(rpGuiKey10) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v03: Null<Float> = Data.gui.byId.get(rpGuiKey10).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey10;
         }

@@ -8,7 +8,7 @@ class TrainingMobSelector extends MobSelector {
         super(groups, validateCb);
     }
 
-    public override function mobIsFiltered(mob: Rows.MobRow): Bool {
-        return super.mobIsFiltered(mob) && mob.genTags & 1 << 10 == 0 && mob.genTags & 1 << 2 == 0 && mob.genTags & 1 << 6 == 0;
+    public override function mobIsFiltered(mob: Data.Mob): Bool {
+        return super.mobIsFiltered(mob) && !mob.genTags.has(Data.Mob_genTags.NoTraining) && !mob.genTags.has(Data.Mob_genTags.WorldBoss) && !mob.genTags.has(Data.Mob_genTags.WorldBossSideKick);
     }
 }

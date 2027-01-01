@@ -9,12 +9,12 @@ class ComboMult extends Power {
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
         var h: en.Hero = (cast this.owner : en.Hero);
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         h.setAffectS(103, cast(itemData.props.duration, Float), cast 0, null);
         this.owner._level.fx.pickUpUpgrade(h, this.col, null);

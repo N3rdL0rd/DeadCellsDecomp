@@ -18,12 +18,12 @@ class GardenerSicklesPower extends Power {
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
         this.delayer = new Delayer(60.0);
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         var castTime: Null<Float> = itemData.props.castTime;
         this.owner.spr.get_anim().play("smokeBombAtk", null, null).stopOnLastFrame();
@@ -61,24 +61,24 @@ class GardenerSicklesPower extends Power {
     public function throwSickle(dir: Int): en.bu.GardenerSickleBullet {
         var owner2: Entity = this.owner;
         var item3: tool.InventItem = this.item;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData = (cast item4.getItemData());
+            itemData = (item4.getItemData());
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner2, item3, itemData.props.power);
         atk.addTag(14);
         atk.addTag(7);
         var ang: Float = Math.PI * 0.5 + dir * Math.PI * 0.25;
         var owner3: en.Hero = (cast this.owner : en.Hero);
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData2 = (cast item5.getItemData());
+            itemData2 = (item5.getItemData());
         }
         var b: en.bu.GardenerSickleBullet = new en.bu.GardenerSickleBullet(owner3, atk, ang, cast(itemData2.props.bonus, Float), dir);
         b.init();
@@ -87,12 +87,12 @@ class GardenerSicklesPower extends Power {
         b.maxDist = 2399976.0;
         var bCd: tool.Cooldown = b.cd;
         var bCd2: tool.Cooldown = b.cd;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item6: tool.InventItem = this.item;
-            itemData3 = (cast item6.getItemData());
+            itemData3 = (item6.getItemData());
         }
         bCd.setF("preventCatch", cast(itemData3.props.lock, Float) * bCd2.baseFps, false);
         return b;

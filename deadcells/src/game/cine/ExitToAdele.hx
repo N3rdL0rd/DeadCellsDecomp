@@ -30,12 +30,12 @@ class ExitToAdele extends GameCinematic {
         blackScreen3.scaleY = customStageHeight;
         this.blackScreen.alpha = 0.0;
         Main.ME.root.addChildAt(this.blackScreen, Const.ROOT_DP_CINE_BARS);
-        var nextMusic: String = (cast Data.level.byId.get(to) : Rows.LevelRow2).props.musicLoop;
+        var nextMusic: String = Data.level.byId.get(to).props.musicLoop;
         this.setGradient();
         var chain: DeathChain = new DeathChain(pr.Game.ME.curLevel, (exit.cx + exit.xr) * 24.0 - 192.0, (exit.cy + 80) * 24, null, hero, this);
         chain.init();
         chain.active = false;
-        var diveAttackData: Rows.HeroSkillsRow = this.getDiveAttackData();
+        var diveAttackData: Data.Hero_skills = this.getDiveAttackData();
         var diveSkill: tool.mainSkills.ForcedDiveAttack = new tool.mainSkills.ForcedDiveAttack(game.hero, game, diveAttackData, false);
         var sfxShakeLoop = true;
         var sfxChainLoop = true;
@@ -239,13 +239,13 @@ class ExitToAdele extends GameCinematic {
         this.gradient.blendMode = h2d.BlendMode.Add;
     }
 
-    public function getDiveAttackData(): Rows.HeroSkillsRow {
-        var rtBatchRecord: { var id: String; var name: String; var props: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; }; var skills: Array<DynElem>; var sounds: { var death: String; var dmg: String; var duck: String; var fall: String; var stun: String; }; } = cast Data.hero.byId.get("Beheaded");
-        var rtBatchList = (cast rtBatchRecord.skills : Array<Rows.HeroSkillsRow>);
+    public function getDiveAttackData(): Data.Hero_skills {
+        var rtBatchRecord = Data.hero.byId.get("Beheaded");
+        var rtBatchList = rtBatchRecord.skills;
         var rtBatchPos = 0;
         while (rtBatchPos < rtBatchList.length) {
             var skill = rtBatchList[rtBatchPos++];
-            if (skill.skill == "DiveAttack") {
+            if (skill.skillId == Data.HeroSkillKind.DiveAttack) {
                 return skill;
             }
         }

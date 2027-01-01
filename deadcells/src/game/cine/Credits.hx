@@ -225,7 +225,7 @@ class Credits extends GameCinematic {
         var customHeadItem4: String = "StaphyHead";
         if ((pr.Game.ME.hero.inventory.hasItem("SpawnLilStaphy") || pr.Game.ME.hero.inventory.hasItem("LilStaphyStab")) && tool.HeadCheckHelper.unlockHead(customHeadItem4)) {
             this.delayer.addS(null, function(): Void {
-        var input1721 = (customHeadItem4);
+        var input1721 = customHeadItem4;
         pr.Game.ME.log.head(input1721);
         }, t);
             t += 2;
@@ -234,7 +234,7 @@ class Credits extends GameCinematic {
         var hero3: en.Hero = pr.Game.ME.hero;
         if ((hero3.affects[32].length > 0 || hero3.hasWeaponEquipped("EvilSword") || hero3.hasWeaponEquippedInBackpack("EvilSword")) && tool.HeadCheckHelper.unlockHead(customHeadItem2)) {
             this.delayer.addS(null, function(): Void {
-        var input2153 = (customHeadItem2);
+        var input2153 = customHeadItem2;
         pr.Game.ME.log.head(input2153);
         }, t);
             t += 2;
@@ -297,7 +297,7 @@ class Credits extends GameCinematic {
         pr.Game.ME.user.consecutiveCompletedRuns++;
         pr.Game.ME.user.deathCells = pr.Game.ME.hero.cells;
         var customHeadItem3: String = "VortexAndSea";
-        if (pr.Game.ME.user.consecutiveCompletedRuns >= (cast((cast Data.item.byId.get(customHeadItem3) : Rows.ItemRow2).props.count, Int)) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(customHeadItem3)) {
+        if (pr.Game.ME.user.consecutiveCompletedRuns >= (cast(Data.item.byId.get(customHeadItem3).props.count, Int)) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(customHeadItem3)) {
             this.delayer.addS(null, () -> pr.Game.ME.log.head(customHeadItem3), t);
             t += 2;
             pr.Game.ME.user.itemMeta.unlockItem(customHeadItem3);

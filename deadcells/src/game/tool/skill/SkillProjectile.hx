@@ -2,14 +2,14 @@
 package tool.skill;
 
 class SkillProjectile extends tool.skill.SkillEvent {
-    public var type: { var icon: Rows.ItemRowIcon; var id: String; };
+    public var type: Data.BulletType;
     public var sprite: String;
     public var range: Float;
     public var ang: Float;
     public var speed: Float;
     public var offsetX: Float;
     public var offsetY: Float;
-    public var tailType: { var icon: Rows.ItemRowIcon; var id: String; };
+    public var tailType: Data.BulletTailType;
     public var tailColor: Null<Int>;
     public var tailLineAlpha: Float;
     public var tailLineThickness: Null<Float>;
@@ -23,7 +23,7 @@ class SkillProjectile extends tool.skill.SkillEvent {
     public dynamic function customTail(): Void {
     }
 
-    public function new(type: { var icon: Rows.ItemRowIcon; var id: String; }, sprite: String, skill: tool.skill.Skill, delay: Float, customId: String, trigger: { var desc: String; var icon: Rows.ItemRowIcon; var id: String; }, minMaxRatio: { var x: Float; var y: Float; }) {
+    public function new(type: Data.BulletType, sprite: String, skill: tool.skill.Skill, delay: Float, customId: String, trigger: Data.SkillTrigger, minMaxRatio: { var x: Float; var y: Float; }) {
         super(skill, delay, customId, trigger, minMaxRatio);
         this.type = type;
         this.sprite = sprite;
@@ -40,7 +40,7 @@ class SkillProjectile extends tool.skill.SkillEvent {
         this.offsetY = offset.y;
     }
 
-    public function setTailParams(tailType: { var icon: Rows.ItemRowIcon; var id: String; }, tailColor: Null<Int>, tailLineAlpha: Float = 1.0, tailLineThickness: Null<Float>): Void {
+    public function setTailParams(tailType: Data.BulletTailType, tailColor: Null<Int>, tailLineAlpha: Float = 1.0, tailLineThickness: Null<Float>): Void {
         this.tailType = tailType;
         this.tailColor = tailColor;
         this.tailLineAlpha = tailLineAlpha;
@@ -58,7 +58,7 @@ class SkillProjectile extends tool.skill.SkillEvent {
         var angOffset: Float = this.ang * 0.017453292519943295 * cast(dir, Int);
         var realAng: Float = (this.skill.owner.dir == 1 ? 0.0 : 3.14) - angOffset;
         var skillData: tool.atk.AttackData = this.skill.createAttackData();
-        var typeId: String = this.type.id;
+        var typeId: String = this.type.id.toString();
         switch ((typeId : SwitchCases.IdCase2)) {
             case "Custom":
                 bullet = this.spawnCustomBullet(skillData, realAng);
@@ -67,7 +67,7 @@ class SkillProjectile extends tool.skill.SkillEvent {
         }
         bullet.maxDist = this.range * 24.0;
         bullet.offsetOrigin(this.offsetX, this.offsetY);
-        var tailTypeId: String = this.tailType.id;
+        var tailTypeId: String = this.tailType.id.toString();
         switch (tailTypeId) {
             case "Dots":
                 bullet.tail = en.BulletTail.Dots(cast(this.tailColor, Int));

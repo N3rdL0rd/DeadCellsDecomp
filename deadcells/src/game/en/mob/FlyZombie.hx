@@ -15,8 +15,8 @@ class FlyZombie extends en.Mob {
 
     public static var __eclids: Array<Int> = [10677, 32068, 38538];
 
-    public var birdCageSkillInfo: Rows.MobSkillRow;
-    public var rushSkillInfo: Rows.MobSkillRow;
+    public var birdCageSkillInfo: Data.Mob_skill;
+    public var rushSkillInfo: Data.Mob_skill;
     @:s public var children: Array<en.mob.S_ZombieFly>;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
@@ -110,7 +110,7 @@ class FlyZombie extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, false, null);
         atk.dynOnChargeStart = () -> {
@@ -132,7 +132,7 @@ class FlyZombie extends en.Mob {
         if (this.children == null) {
             this.children = new Array();
         }
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("birdCage");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("birdCage");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk3.addSurroundingCircle(inf4.radius * 2.0);
         atk3.canUse = () -> this.children.length < cast(inf4.props.count, Int);
@@ -176,11 +176,11 @@ class FlyZombie extends en.Mob {
             e.init();
             e.parent = this;
             e.angle = 0.0;
-            var inf3: Rows.MobSkillRow = inf4;
+            var inf3: Data.Mob_skill = inf4;
             var radius: Float = inf3.radius;
             e.distance = radius * 24.0;
-            var inf4: Rows.MobSkillRow = inf4;
-            var props: Rows.MobSkillRowProps = inf4.props;
+            var inf4: Data.Mob_skill = inf4;
+            var props: Data.Mob_skill_props = inf4.props;
             e.angSpeedFctr = cast(props.speed, Float);
             e.setAffectS(5, 0.4);
             var eCd: tool.Cooldown = e.cd;
@@ -199,7 +199,7 @@ class FlyZombie extends en.Mob {
         }
         return;
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("rush");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("rush");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(cast(inf2.props.range, Int), 2.0, inf2.props.distance, null, null);
         var toX: Int = 0;

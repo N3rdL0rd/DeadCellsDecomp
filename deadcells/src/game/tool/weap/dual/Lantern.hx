@@ -136,7 +136,7 @@ class LanternMelee extends tool.Weapon {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }
-                flag = mob._infos.genTags & 1 << 2 != 0;
+                flag = mob._infos.genTags.has(Data.Mob_genTags.WorldBoss);
             } else {
                 flag = false;
             }
@@ -330,7 +330,7 @@ class LanternRanged extends tool.weap.BaseBow {
     }
 
     public override function interrupt(): Void {
-        var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge;
+        var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge.toInt();
         var flag: Bool;
         if (dynamicCharge == 3) {
             var curSkill: tool.Weapon.WeaponSkill = super.get_curSkill();
@@ -466,7 +466,7 @@ class LanternRanged extends tool.weap.BaseBow {
         var item3: tool.InventItem = this.item;
         item3.getItemData();
         var ang: Float;
-        var inf: Rows.ItemRow2 = item3._itemData;
+        var inf: Data.Item = item3._itemData;
         var range: Float = (cast Const.value0("ShootRange")) * cast(inf.props.range, Float);
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.8);
         this.bulletSoul = this.consumeSoul();

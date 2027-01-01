@@ -113,7 +113,7 @@ class BeholderTtcl extends en.Mob {
                     this.radius = 0.0;
                     this.hei = this.radius;
                     this.tw.createMs(this.sprScaleY, 0.0, 50.0);
-                    var oldSkillInfos: Rows.MobSkillRow;
+                    var oldSkillInfos: Data.Mob_skill;
                     oldSkillInfos = super.getOldSkillInfos("sweep");
                     var n: Int;
                     n = 0;
@@ -450,7 +450,7 @@ class BeholderTtcl extends en.Mob {
         super.initSkills();
         var strokeArea: tool.Area = new tool.Area(48.0, (this.heiC * 24 : Float));
         strokeArea.setRelativePos(this, 0.0, 0.0);
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("stroke");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("stroke");
         this.strokeAtk = super.createOldMobSkill(inf);
         this.strokeAtk.areas.push(strokeArea);
         this.strokeAtk.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); };
@@ -539,7 +539,7 @@ class BeholderTtcl extends en.Mob {
         if (this.sweepEnable) {
             this.sweepArea = new tool.Area(24.0, 0.5 * this.heiC * 24.0);
             this.sweepArea.setRelativePos(this, 0.0, 0.0);
-            var inf2: Rows.MobSkillRow = super.getOldSkillInfos("sweep");
+            var inf2: Data.Mob_skill = super.getOldSkillInfos("sweep");
             this.sweepAtk = super.createOldMobSkill(inf2);
             this.sweepAtk.dynOnExecute = (inf) -> {
         var sweepBeginX: Int;
@@ -699,7 +699,7 @@ class BeholderTtcl extends en.Mob {
                     this.hei = this.radius;
 
                     this.tw.createMs(this.sprScaleY, 0.0, 50.0);
-                    var oldSkillInfos: Rows.MobSkillRow;
+                    var oldSkillInfos: Data.Mob_skill;
                     oldSkillInfos = super.getOldSkillInfos("sweep");
                     for (entitiesByCla in this._level.getEntities(en.mob.boss.BeholderTtcl)) {
                         entitiesByCla.sweepAtk.startCooldown(oldSkillInfos.coolDown * (0.45 + Math.random() * 0.10000000000000003));
@@ -765,7 +765,7 @@ class BeholderTtcl extends en.Mob {
                     this.hei = this.radius;
 
                     this.tw.createMs(this.sprScaleY, 0.0, 50.0);
-                    var oldSkillInfos2: Rows.MobSkillRow;
+                    var oldSkillInfos2: Data.Mob_skill;
                     oldSkillInfos2 = super.getOldSkillInfos("sweep");
                     for (entitiesByCla2 in this._level.getEntities(en.mob.boss.BeholderTtcl)) {
                         entitiesByCla2.sweepAtk.startCooldown(oldSkillInfos2.coolDown * (0.45 + Math.random() * 0.10000000000000003));
@@ -1059,7 +1059,7 @@ class BeholderTtcl extends en.Mob {
             flag = false;
         }
         if (flag && !e.cd.has("recentContact")) {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("sweep");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("sweep");
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
             var eCd: tool.Cooldown = e.cd;
             eCd.setF("recentContact", 0.3 * e.cd.baseFps, false);

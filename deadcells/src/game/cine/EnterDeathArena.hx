@@ -12,7 +12,7 @@ class EnterDeathArena extends GameCinematic {
         var deathChain: DeathChain = new DeathChain(pr.Game.ME.curLevel, (hero.cx + hero.xr) * 24.0, (pr.Game.ME.curLevel.map.hei - 10) * 24, null, hero, this);
         deathChain.init();
         var heroAngToChain: Float = (deathChain == null ? 0.0 : Math.atan2((deathChain.cy + deathChain.yr) * 24.0 - deathChain.hei * 0.5 - ((hero.cy + hero.yr) * 24.0 - hero.hei * 0.5), (deathChain.cx + deathChain.xr) * 24.0 - (hero.cx + hero.xr) * 24.0));
-        var diveAttackData: Rows.HeroSkillsRow = this.getDiveAttackData();
+        var diveAttackData: Data.Hero_skills = this.getDiveAttackData();
         var diveSkill: tool.mainSkills.ForcedDiveAttack = new tool.mainSkills.ForcedDiveAttack(pr.Game.ME.hero, pr.Game.ME, diveAttackData, false);
         var sfxChainLoop: Bool = true;
         this.cm.create({
@@ -36,13 +36,13 @@ class EnterDeathArena extends GameCinematic {
         });
     }
 
-    public function getDiveAttackData(): Rows.HeroSkillsRow {
-        var rtBatchRecord: { var id: String; var name: String; var props: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; }; var skills: Array<DynElem>; var sounds: { var death: String; var dmg: String; var duck: String; var fall: String; var stun: String; }; } = cast Data.hero.byId.get("Beheaded");
-        var rtBatchList = (cast rtBatchRecord.skills : Array<Rows.HeroSkillsRow>);
+    public function getDiveAttackData(): Data.Hero_skills {
+        var rtBatchRecord = Data.hero.byId.get("Beheaded");
+        var rtBatchList = rtBatchRecord.skills;
         var rtBatchPos = 0;
         while (rtBatchPos < rtBatchList.length) {
             var skill = rtBatchList[rtBatchPos++];
-            if (skill.skill == "DiveAttack") {
+            if (skill.skillId == Data.HeroSkillKind.DiveAttack) {
                 return skill;
             }
         }

@@ -51,7 +51,7 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
                 if (item._infos == null) {
                     item._infos = Data.mob.byId.get(item.type);
                 }
-                flag = item._infos.group != 6;
+                flag = item._infos.group != Data.Mob_group.Other;
             } else {
                 flag = false;
             }
@@ -61,7 +61,7 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
         }
         this.possibleMobs = possibleMobs;
         var hasRoomAt: Bool;
-        if (super.canTrigger() && this.possibleMobs.length >= cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.min, Float) && this.parent.hero != null) {
+        if (super.canTrigger() && this.possibleMobs.length >= cast(Data.dookuInteraction.byId.get(this.type).props.min, Float) && this.parent.hero != null) {
             var parentHero: en.Hero = this.parent.hero;
             var roomAt: Room;
             if (parentHero._level == null) {
@@ -95,22 +95,22 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
         var shuffled: Array<en.Mob> = cast ArrayStd.shuffle((cast this.possibleMobs : Array<Dynamic>), null);
         var count: Int = 0;
         for (mob in this.possibleMobs) {
-            if (count > cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.max, Float)) {
+            if (count > cast(Data.dookuInteraction.byId.get(this.type).props.max, Float)) {
                 break;
             }
             if (mob == null || mob.life <= 0) {
                 continue;
             }
                 count++;
-                for (i in 0...cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.count, Int)) {
+                for (i in 0...cast(Data.dookuInteraction.byId.get(this.type).props.count, Int)) {
                     var newMob: en.Mob = en.Mob.create(mob.type, mob._level, mob.cx, mob.cy, 0, 0);
                     newMob.initLife(1.0, 1);
                     newMob.cd.setS("dealNoDamage", 99999.0, false);
                     newMob.cd.setS("isClone", 99999.0, false);
                     newMob.set_sprAlpha(0.0);
-                    newMob.tw.createS(newMob.sprAlpha, 0.8, cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.delay, Float));
-                    newMob.lockAiS(cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.delay, Float));
-                    newMob.disableRepellingForS(cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.delay, Float), null);
+                    newMob.tw.createS(newMob.sprAlpha, 0.8, cast(Data.dookuInteraction.byId.get(this.type).props.delay, Float));
+                    newMob.lockAiS(cast(Data.dookuInteraction.byId.get(this.type).props.delay, Float));
+                    newMob.disableRepellingForS(cast(Data.dookuInteraction.byId.get(this.type).props.delay, Float), null);
                     newMobSpr = newMob.spr;
                     (cast newMob.spr.addShader(new GradientHiLo(1909043, 13696255, null)) : GradientHiLo);
                 }

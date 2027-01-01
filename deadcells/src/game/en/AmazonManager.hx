@@ -168,7 +168,7 @@ class AmazonManager extends Entity {
     }
 
     public function startFightMusic(playIntro: Bool): Void {
-        var amazonInfo: Rows.MobRow = Data.mob.byId.get("AmazonSurvival");
+        var amazonInfo = Data.mob.byId.get("AmazonSurvival");
         var introMusic: String = amazonInfo.props.combatMusicIntro;
         var loopMusic: String = amazonInfo.props.combatMusic;
         Audio.ME.overrideMusic(
@@ -1386,7 +1386,7 @@ class AmazonManager extends Entity {
         if (this.get_allAmazonsDefeated()) {
             this.sanicAchievementChecked = true;
             var finalTime: Float = this._level.game.data.gameTimeS - this.gameTimeAtStartS;
-            this.shouldDropSanicBlueprint = finalTime <= cast((cast Data.truelle.byId.get("BlueErinaceusAchievement") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float);
+            this.shouldDropSanicBlueprint = finalTime <= cast(Data.truelle.byId.get("BlueErinaceusAchievement").value0, Float);
         }
     }
 
@@ -1519,7 +1519,7 @@ class AmazonManager extends Entity {
             itemDrop.onDropAsLoot();
         } else {
             if (!this._level.game.user.itemMeta.hasRevealedItem(ik) && !this._level.game.hero.hasBlueprint(ik)) {
-                var dlc: String = (cast Data.item.byId.get(ik) : Rows.ItemRow2).dlc;
+                var dlc: String = Data.item.byId.get(ik).dlcId.toString();
                 if (dlc != null) {
                     var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc);
                     isDlc = tool.DLC.installMaskCacheDirty;

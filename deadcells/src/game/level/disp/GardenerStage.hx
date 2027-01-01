@@ -36,8 +36,8 @@ class GardenerStage extends Cliff {
         this.transitionTime = 2.0;
         this.outsideRatio = 1.0;
         super(p, map, biome, biome_outside);
-        var levelData = (cast Data.level.byId.get("GardenerStage") : Rows.LevelRow2);
-        this.parallaxInfo = cast levelData.parallax;
+        var levelData = Data.level.byId.get("GardenerStage");
+        this.parallaxInfo = levelData.parallax;
         this.speedMult = 1.0;
         this.oldSpeedMult = 1.0;
         var tw: Tweenie = new Tweenie(60.0);
@@ -445,18 +445,18 @@ class GardenerStage extends Cliff {
         return this.getCurrentNearBorderRatio();
     }
 
-    public override function getParallaxBounds(inf: Rows.LevelParallaxRow): h2d.col.Bounds {
-        if (StringTools.startsWith(inf.name, "GS_Cloud")) {
+    public override function getParallaxBounds(inf: Data.Level_parallax): h2d.col.Bounds {
+        if (StringTools.startsWith(inf.name.toString(), "GS_Cloud")) {
             return this.lmap.bounds;
         }
         return this.customParallaxBounds;
     }
 
-    public override function renderParallax(inf: Rows.LevelParallaxRow, parallaxName: String): Void {
+    public override function renderParallax(inf: Data.Level_parallax, parallaxName: String): Void {
         var none: h2d.BlendMode;
         var infName: String;
         var index: Int;
-        if (!(inf.name != "GS_Cloud0_FX" && inf.name != "GS_Cloud1_FX" && inf.name != "GS_Cloud2_FX" && inf.name != "GS_Cloud3_FX")) {
+        if (!(inf.name != Data.Level_parallaxKind.GS_Cloud0_FX && inf.name != Data.Level_parallaxKind.GS_Cloud1_FX && inf.name != Data.Level_parallaxKind.GS_Cloud2_FX && inf.name != Data.Level_parallaxKind.GS_Cloud3_FX)) {
             var p: Parallax = super.createParallax(Const.DP_BACKGROUND, inf.scrollX, inf.scrollY);
             var levelSlib: SpriteLib = this.level.slib;
             if (levelSlib.pages.length > 1) {
@@ -468,7 +468,7 @@ class GardenerStage extends Cliff {
             spriteBatch.x = (lmapBounds.xMax - lmapBounds.xMin) * inf.position.levelX + cast(inf.position.offsetX, Int);
             spriteBatch.y = (lmapBounds2.yMax - lmapBounds2.yMin) * inf.position.levelY + cast(inf.position.offsetY, Int);
             spriteBatch.hasRotationScale = true;
-            var infBlendMode: Int = inf.blendMode;
+            var infBlendMode: Int = inf.blendMode.toInt();
             switch ((infBlendMode : SwitchCases.BlendModeCase)) {
                 case 0:
                     none = h2d.BlendMode.None;
@@ -494,10 +494,10 @@ class GardenerStage extends Cliff {
                     none = h2d.BlendMode.Min;
             }
             spriteBatch.blendMode = none;
-            if (inf.name == "GS_Cloud0_FX") {
+            if (inf.name == Data.Level_parallaxKind.GS_Cloud0_FX) {
                 this.frontLightningFxInf = { spriteBatch: spriteBatch, inf: inf };
             } else {
-                infName = inf.name;
+                infName = inf.name.toString();
                 switch (infName) {
                     case "GS_Cloud1_FX":
                         index = 2;
@@ -515,21 +515,21 @@ class GardenerStage extends Cliff {
         }
     }
 
-    public override function onAddParallax(inf: Rows.LevelParallaxRow, p: Parallax, pg: ParallaxGroup): Void {
-        if (inf.name != "GS_Cloud1_Lighted" && inf.name != "GS_LighthouseSea1_LightedB" && inf.name != "GS_Cloud2_Lighted" && inf.name != "GS_Cloud3_Lighted") {
-            if (inf.name == "GS_Cloud0_Lighted" || inf.name == "GS_BoatsSea0_Lighted" || inf.name == "GS_BoatsSea1_Lighted" || inf.name == "GS_LighthouseSea1_LightedF" || inf.name == "GS_LightningGradient") {
+    public override function onAddParallax(inf: Data.Level_parallax, p: Parallax, pg: ParallaxGroup): Void {
+        if (inf.name != Data.Level_parallaxKind.GS_Cloud1_Lighted && inf.name != Data.Level_parallaxKind.GS_LighthouseSea1_LightedB && inf.name != Data.Level_parallaxKind.GS_Cloud2_Lighted && inf.name != Data.Level_parallaxKind.GS_Cloud3_Lighted) {
+            if (inf.name == Data.Level_parallaxKind.GS_Cloud0_Lighted || inf.name == Data.Level_parallaxKind.GS_BoatsSea0_Lighted || inf.name == Data.Level_parallaxKind.GS_BoatsSea1_Lighted || inf.name == Data.Level_parallaxKind.GS_LighthouseSea1_LightedF || inf.name == Data.Level_parallaxKind.GS_LightningGradient) {
                 if (this.lightningParallaxes[3] == null) {
                     this.lightningParallaxes[3] = { parallaxes: ([] : Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>), curAlpha: 0.0, isBackgroundLayer: false };
                 }
                 var data: { @:optional var maxAlpha: Null<Float>; @:optional var parallax: Parallax; @:optional var parallaxGroup: ParallaxGroup; };
                 data = { parallax: p, parallaxGroup: pg, maxAlpha: inf.props.alpha };
-                if (inf.name != "GS_LightningGradient") {
+                if (inf.name != Data.Level_parallaxKind.GS_LightningGradient) {
                     this.lightningParallaxes[3].parallaxes.push(data);
                 }
                 this.frontLightningParallaxes.push(data);
             }
         } else {
-            var infName: String = inf.name;
+            var infName: String = inf.name.toString();
             var index: Int;
             switch (infName) {
                 case "GS_Cloud2_Lighted":

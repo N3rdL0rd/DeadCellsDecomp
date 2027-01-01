@@ -13,7 +13,7 @@ class Necromant extends en.Mob {
     public static var __eclids: Array<Int> = [47958, 32068, 38538];
 
     public var reviveSkill: OldSkill;
-    public var reviveSkillInf: Rows.MobSkillRow;
+    public var reviveSkillInf: Data.Mob_skill;
     public var nbRevive: Int = 0;
     @:s public var revivedEntities: Array<Entity>;
     public var isFleeing: Bool = false;
@@ -178,7 +178,7 @@ class Necromant extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("melee");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("melee");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, true, null);
         atk.dynOnChargeStart = function(): Void {

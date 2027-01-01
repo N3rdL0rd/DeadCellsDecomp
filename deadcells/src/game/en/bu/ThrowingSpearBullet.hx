@@ -45,7 +45,7 @@ class ThrowingSpearBullet extends en.Bullet {
         var value: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
         a.sprScaleX = a.sprScaleY = value * 0.8;
         a.setGlowColor(this.glowColIn, this.glowColOut, null, null);
-        var duration: Float = (this.cd.has("instantReturn") ? 0.5 : cast((cast Data.item.byId.get("ThrowingSpear") : Rows.ItemRow2).props.duration, Float));
+        var duration: Float = (this.cd.has("instantReturn") ? 0.5 : cast(Data.item.byId.get("ThrowingSpear").props.duration, Float));
         a.lockFor(duration);
         a.allowManualRecovery = true;
         a.cd.setS("manualFx", 0.2, false);

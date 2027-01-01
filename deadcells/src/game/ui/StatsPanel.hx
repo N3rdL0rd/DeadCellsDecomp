@@ -208,7 +208,7 @@ class StatsPanel extends Process {
             this.fContent.set_padding(Std.int(this.get_pixelScale() * 3.0));
             var fContent: h2d.Flow = this.fContent;
             var rpGuiKey = "st_spacingContent";
-            var v02: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + rpGuiKey;
             }
@@ -341,7 +341,7 @@ class StatsPanel extends Process {
             var fStats3: h2d.Flow = this.fStats;
             var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var rpGuiKey2 = "co_windowWid";
-            var v02: Null<Float> = (cast Data.gui.byId.get(rpGuiKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(rpGuiKey2).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + rpGuiKey2;
             }
@@ -365,7 +365,7 @@ class StatsPanel extends Process {
 
     public function showMetaUpgrade(): Void {
         var b: Bool = false;
-        var item: Rows.ItemRow2;
+        var item: Data.Item;
         var maxWidth: Int;
         for (meta in pr.Game.ME.user.itemMeta.getAllMetaKeys()) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -421,7 +421,7 @@ class StatsPanel extends Process {
         var pixelScale2: Float = this.get_pixelScale();
         line1.scaleY = pixelScale2;
         var layoutKey: String = "co_alphaLine";
-        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey;
         }
@@ -437,9 +437,9 @@ class StatsPanel extends Process {
                 case 3: Data.item.byId.get("Flask3");
                 default: Data.item.byId.get("Flask4");
             }
-            var item4: h2d.Tile = Assets.getItem(item.id);
+            var item4: h2d.Tile = Assets.getItem(item.id.toString());
             var label: String = Lang.t.get(item.name, null);
-            var gameplayDesc2: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
+            var gameplayDesc2: String = tool.InventItem.fromItem(item.id.toString(), null).getGameplayDesc(null);
             var flow3: h2d.Flow = new h2d.Flow(this.fContent);
             flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
             flow3.set_verticalAlign(h2d.Flow.FlowAlign.Top);
@@ -472,9 +472,9 @@ class StatsPanel extends Process {
                 case 4: Data.item.byId.get("Money4");
                 default: Data.item.byId.get("Money5");
             }
-            var item5: h2d.Tile = Assets.getItem(item.id);
+            var item5: h2d.Tile = Assets.getItem(item.id.toString());
             var label: String = Lang.t.get(item.name, null);
-            var gameplayDesc3: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
+            var gameplayDesc3: String = tool.InventItem.fromItem(item.id.toString(), null).getGameplayDesc(null);
             var flow5: h2d.Flow = new h2d.Flow(this.fContent);
             flow5.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
             flow5.set_verticalAlign(h2d.Flow.FlowAlign.Top);
@@ -504,9 +504,9 @@ class StatsPanel extends Process {
             } else {
                 item = Data.item.byId.get("Recycling2");
             }
-            var item6: h2d.Tile = Assets.getItem(item.id);
+            var item6: h2d.Tile = Assets.getItem(item.id.toString());
             var label: String = Lang.t.get(item.name, null);
-            var gameplayDesc4: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
+            var gameplayDesc4: String = tool.InventItem.fromItem(item.id.toString(), null).getGameplayDesc(null);
             var flow7: h2d.Flow = new h2d.Flow(this.fContent);
             flow7.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
             flow7.set_verticalAlign(h2d.Flow.FlowAlign.Top);
@@ -534,7 +534,7 @@ class StatsPanel extends Process {
         var pixelScale6: Float = this.get_pixelScale();
         line2.scaleY = pixelScale6;
         var layoutKey2: String = "co_alphaLine";
-        var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v03: Null<Float> = Data.gui.byId.get(layoutKey2).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey2;
         }
@@ -544,9 +544,9 @@ class StatsPanel extends Process {
         var maxWidthWanted: Int;
         if (pr.Game.ME.user.itemMeta.hasUnlockedItem("RandomCC")) {
             item = Data.item.byId.get("RandomCC");
-            var item7: h2d.Tile = Assets.getItem(item.id);
+            var item7: h2d.Tile = Assets.getItem(item.id.toString());
             var label: String = Lang.t.get(item.name, null);
-            var gameplayDesc5: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
+            var gameplayDesc5: String = tool.InventItem.fromItem(item.id.toString(), null).getGameplayDesc(null);
             var flow9: h2d.Flow = new h2d.Flow(this.fContent);
             flow9.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
             flow9.set_verticalAlign(h2d.Flow.FlowAlign.Top);
@@ -571,9 +571,9 @@ class StatsPanel extends Process {
         }
         if (pr.Game.ME.user.itemMeta.hasUnlockedItem("RandomBow")) {
             item = Data.item.byId.get("RandomBow");
-            var item8: h2d.Tile = Assets.getItem(item.id);
+            var item8: h2d.Tile = Assets.getItem(item.id.toString());
             var label: String = Lang.t.get(item.name, null);
-            var gameplayDesc6: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
+            var gameplayDesc6: String = tool.InventItem.fromItem(item.id.toString(), null).getGameplayDesc(null);
             var flow11: h2d.Flow = new h2d.Flow(this.fContent);
             flow11.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
             flow11.set_verticalAlign(h2d.Flow.FlowAlign.Top);
@@ -598,9 +598,9 @@ class StatsPanel extends Process {
         }
         if (pr.Game.ME.user.itemMeta.hasUnlockedItem("RandomShield")) {
             item = Data.item.byId.get("RandomShield");
-            var item9: h2d.Tile = Assets.getItem(item.id);
+            var item9: h2d.Tile = Assets.getItem(item.id.toString());
             var label: String = Lang.t.get(item.name, null);
-            var gameplayDesc7: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
+            var gameplayDesc7: String = tool.InventItem.fromItem(item.id.toString(), null).getGameplayDesc(null);
             var flow13: h2d.Flow = new h2d.Flow(this.fContent);
             flow13.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
             flow13.set_verticalAlign(h2d.Flow.FlowAlign.Top);
@@ -628,7 +628,7 @@ class StatsPanel extends Process {
         var pixelScale10: Float = this.get_pixelScale();
         line3.scaleY = pixelScale10;
         var layoutKey3: String = "co_alphaLine";
-        var v04: Null<Float> = (cast Data.gui.byId.get(layoutKey3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v04: Null<Float> = Data.gui.byId.get(layoutKey3).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey3;
         }
@@ -636,9 +636,9 @@ class StatsPanel extends Process {
         line3.set_visible(b);
         if (pr.Game.ME.user.itemMeta.hasUnlockedItem("ShopRerolls")) {
             item = Data.item.byId.get("ShopRerolls");
-            var item10: h2d.Tile = Assets.getItem(item.id);
+            var item10: h2d.Tile = Assets.getItem(item.id.toString());
             var label: String = Lang.t.get(item.name, null);
-            var gameplayDesc8: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
+            var gameplayDesc8: String = tool.InventItem.fromItem(item.id.toString(), null).getGameplayDesc(null);
             var flow15: h2d.Flow = new h2d.Flow(this.fContent);
             flow15.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
             flow15.set_verticalAlign(h2d.Flow.FlowAlign.Top);
@@ -660,9 +660,9 @@ class StatsPanel extends Process {
         }
         if (pr.Game.ME.user.itemMeta.hasUnlockedItem("ShopCategories")) {
             item = Data.item.byId.get("ShopCategories");
-            var item11: h2d.Tile = Assets.getItem(item.id);
+            var item11: h2d.Tile = Assets.getItem(item.id.toString());
             var label: String = Lang.t.get(item.name, null);
-            var gameplayDesc9: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
+            var gameplayDesc9: String = tool.InventItem.fromItem(item.id.toString(), null).getGameplayDesc(null);
             var flow17: h2d.Flow = new h2d.Flow(this.fContent);
             flow17.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
             flow17.set_verticalAlign(h2d.Flow.FlowAlign.Top);
@@ -693,7 +693,7 @@ class StatsPanel extends Process {
         n = this.fContent.children.length;
         if (n > 1) {
             var guiKey_1: String = "st_counterReducing";
-            var v02: Null<Float> = (cast Data.gui.byId.get(guiKey_1) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(guiKey_1).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + guiKey_1;
             }
@@ -714,7 +714,7 @@ class StatsPanel extends Process {
         n = this.fContent.children.length;
         if (n > 1) {
             var guiKey_2: String = "st_counterReducing";
-            var v03: Null<Float> = (cast Data.gui.byId.get(guiKey_2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v03: Null<Float> = Data.gui.byId.get(guiKey_2).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + guiKey_2;
             }
@@ -733,7 +733,7 @@ class StatsPanel extends Process {
         var pixelScale: Float = this.get_pixelScale();
         hSprite.scaleY = pixelScale;
         var guiKey_3: String = "co_alphaLine";
-        var v04: Null<Float> = (cast Data.gui.byId.get(guiKey_3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v04: Null<Float> = Data.gui.byId.get(guiKey_3).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + guiKey_3;
         }
@@ -741,7 +741,7 @@ class StatsPanel extends Process {
         for (i in pr.Game.ME.user.itemMeta.getAllUnlockedWeapons()) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
-            var item: Rows.ItemRow2;
+            var item: Data.Item;
             item = dataItem.byId.get(i);
             var fromItem: tool.InventItem;
             fromItem = tool.InventItem.fromItem(i, null);
@@ -795,7 +795,7 @@ class StatsPanel extends Process {
         n = this.fContent.children.length;
         if (n > 1) {
             var guiKey_1: String = "st_counterReducing";
-            var v02: Null<Float> = (cast Data.gui.byId.get(guiKey_1) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(guiKey_1).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + guiKey_1;
             }
@@ -816,7 +816,7 @@ class StatsPanel extends Process {
         n = this.fContent.children.length;
         if (n > 1) {
             var guiKey_2: String = "st_counterReducing";
-            var v03: Null<Float> = (cast Data.gui.byId.get(guiKey_2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v03: Null<Float> = Data.gui.byId.get(guiKey_2).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + guiKey_2;
             }
@@ -835,7 +835,7 @@ class StatsPanel extends Process {
         var pixelScale: Float = this.get_pixelScale();
         hSprite.scaleY = pixelScale;
         var guiKey_3: String = "co_alphaLine";
-        var v04: Null<Float> = (cast Data.gui.byId.get(guiKey_3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v04: Null<Float> = Data.gui.byId.get(guiKey_3).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + guiKey_3;
         }
@@ -843,7 +843,7 @@ class StatsPanel extends Process {
         for (i in pr.Game.ME.user.itemMeta.getAllUnlockedSkills()) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
-            var item: Rows.ItemRow2;
+            var item: Data.Item;
             item = dataItem.byId.get(i);
             var fromItem: tool.InventItem;
             fromItem = tool.InventItem.fromItem(i, null);
@@ -897,7 +897,7 @@ class StatsPanel extends Process {
         n = this.fContent.children.length;
         if (n > 1) {
             var guiKey_1: String = "st_counterReducing";
-            var v02: Null<Float> = (cast Data.gui.byId.get(guiKey_1) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(guiKey_1).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + guiKey_1;
             }
@@ -918,7 +918,7 @@ class StatsPanel extends Process {
         n = this.fContent.children.length;
         if (n > 1) {
             var guiKey_2: String = "st_counterReducing";
-            var v03: Null<Float> = (cast Data.gui.byId.get(guiKey_2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v03: Null<Float> = Data.gui.byId.get(guiKey_2).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + guiKey_2;
             }
@@ -937,7 +937,7 @@ class StatsPanel extends Process {
         var pixelScale: Float = this.get_pixelScale();
         hSprite.scaleY = pixelScale;
         var guiKey_3: String = "co_alphaLine";
-        var v04: Null<Float> = (cast Data.gui.byId.get(guiKey_3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v04: Null<Float> = Data.gui.byId.get(guiKey_3).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + guiKey_3;
         }
@@ -945,8 +945,8 @@ class StatsPanel extends Process {
         for (i in pr.Game.ME.user.itemMeta.getAllUnlockedPerks()) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
-            if ((cast dataItem.byId.get(i) : Rows.ItemRow2).droppable) {
-                var itemData: Rows.ItemRow2;
+            if ((cast dataItem.byId.get(i) : Data.Item).droppable) {
+                var itemData: Data.Item;
                 itemData = Data.item.byId.get(i);
                 var fromItem: tool.InventItem;
                 fromItem = tool.InventItem.fromItem(i, null);
@@ -1000,7 +1000,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1038,7 +1038,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1060,7 +1060,7 @@ class StatsPanel extends Process {
             var pixelScale: Float = this.get_pixelScale();
             hSprite.scaleY = pixelScale;
             var rpGuiKey7 = "co_alphaLine";
-            var v08: Null<Float> = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
             if (v08 == null) {
                 throw "Castle - GUI : there is no float value for " + rpGuiKey7;
             }
@@ -1072,7 +1072,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1094,7 +1094,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1116,7 +1116,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1138,7 +1138,7 @@ class StatsPanel extends Process {
             var pixelScale: Float = this.get_pixelScale();
             hSprite.scaleY = pixelScale;
             var rpGuiKey7 = "co_alphaLine";
-            var v08: Null<Float> = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
             if (v08 == null) {
                 throw "Castle - GUI : there is no float value for " + rpGuiKey7;
             }
@@ -1150,7 +1150,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1172,7 +1172,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1194,7 +1194,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1216,7 +1216,7 @@ class StatsPanel extends Process {
             var pixelScale: Float = this.get_pixelScale();
             hSprite.scaleY = pixelScale;
             var rpGuiKey7 = "co_alphaLine";
-            var v08: Null<Float> = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
             if (v08 == null) {
                 throw "Castle - GUI : there is no float value for " + rpGuiKey7;
             }
@@ -1228,7 +1228,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1250,7 +1250,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1272,7 +1272,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1297,7 +1297,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1319,7 +1319,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1341,7 +1341,7 @@ class StatsPanel extends Process {
             var pixelScale: Float = this.get_pixelScale();
             hSprite.scaleY = pixelScale;
             var rpGuiKey7 = "co_alphaLine";
-            var v08: Null<Float> = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
             if (v08 == null) {
                 throw "Castle - GUI : there is no float value for " + rpGuiKey7;
             }
@@ -1353,7 +1353,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1396,7 +1396,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1438,7 +1438,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1460,7 +1460,7 @@ class StatsPanel extends Process {
             var pixelScale: Float = this.get_pixelScale();
             hSprite.scaleY = pixelScale;
             var rpGuiKey7 = "co_alphaLine";
-            var v08: Null<Float> = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
             if (v08 == null) {
                 throw "Castle - GUI : there is no float value for " + rpGuiKey7;
             }
@@ -1513,7 +1513,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1535,7 +1535,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1557,7 +1557,7 @@ class StatsPanel extends Process {
             var pixelScale: Float = this.get_pixelScale();
             hSprite.scaleY = pixelScale;
             var rpGuiKey7 = "co_alphaLine";
-            var v08: Null<Float> = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
             if (v08 == null) {
                 throw "Castle - GUI : there is no float value for " + rpGuiKey7;
             }
@@ -1610,7 +1610,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1632,7 +1632,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1652,19 +1652,19 @@ class StatsPanel extends Process {
 
     public function showBiomes(): Void {
         for (b in pr.Game.ME.user.userStats.biomes) {
-            var l: Rows.LevelRow2;
+            var l: Data.Level;
             l = Data.level.byId.get(b.id);
             if (l == null) {
                 continue;
             }
-            if (l.group != 0) {
+            if (l.group != Data.Level_group.MainLevels) {
                 continue;
             }
-            var name: String = Lang.t.get((cast Data.level.byId.get(b.id) : Rows.LevelRow2).name, null);
+            var name: String = Lang.t.get(Data.level.byId.get(b.id).name, null);
             var bReached: Dynamic = b.reached;
             var flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var v02: Null<Float> = (cast Data.gui.byId.get("st_counterReducing") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v02: Null<Float> = Data.gui.byId.get("st_counterReducing").v0;
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + "st_counterReducing";
                 }
@@ -1695,7 +1695,7 @@ class StatsPanel extends Process {
         var flow: h2d.Flow = new h2d.Flow(this.fContent);
         if (this.fContent.children.length > 1) {
             layoutKey = "st_counterReducing";
-            var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
@@ -1717,7 +1717,7 @@ class StatsPanel extends Process {
         var flow3: h2d.Flow = new h2d.Flow(this.fContent);
         if (this.fContent.children.length > 1) {
             layoutKey = "st_counterReducing";
-            var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v03: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
@@ -1730,13 +1730,13 @@ class StatsPanel extends Process {
         makeText3.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(n2) + "@PE}"), null, true, flow3);
         }
-        var rtIterator2629Rows = (cast (cast (Data.mob.all)) : Array<Rows.MobRow>);
+        var rtIterator2629Rows = Data.mob.all;
         var rtIterator2629Index: Int = 0;
         while (rtIterator2629Index < rtIterator2629Rows.length) {
             var m = rtIterator2629Rows[rtIterator2629Index++];
             if (m.active) {
                 for (ms in pr.Game.ME.user.userStats.monsters) {
-                    if (ms.id == m.id && !cast(m.props.hideInStatPanel, Bool) && !tool.DLC.mobIsPressHidden(m.id)) {
+                    if (ms.id == m.id.toString() && !cast(m.props.hideInStatPanel, Bool) && !tool.DLC.mobIsPressHidden(m.id.toString())) {
                         var msId: String = ms.id;
                         var msKilled: Int = ms.killed;
                         var msKilledBy: Int = ms.killedBy;
@@ -1764,7 +1764,7 @@ class StatsPanel extends Process {
                         var pixelScale: Float = this.get_pixelScale();
                         hSprite2.scaleY = pixelScale;
                         layoutKey = "co_alphaLine";
-                        var v04: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                        var v04: Null<Float> = Data.gui.byId.get(layoutKey).v0;
                         if (v04 == null) {
                             throw "Castle - GUI : there is no float value for " + layoutKey;
                         }
@@ -1786,7 +1786,7 @@ class StatsPanel extends Process {
                         var flow6: h2d.Flow = new h2d.Flow(flow4);
                         flow6.set_isVertical(true);
                         flow6.set_verticalSpacing(Std.int(this.get_pixelScale() * 3.0));
-                        Assets.makeText(Lang.t.get((cast Data.mob.byId.get(msId) : Rows.MobRow).name, null), Text.COLORS.get("MO"), true, flow6);
+                        Assets.makeText(Lang.t.get(Data.mob.byId.get(msId).name, null), Text.COLORS.get("MO"), true, flow6);
                         var label: String = Lang.t.get("Que vous avez tué", null);
                         var minWidth2: Int = cast(flow5.minWidth, Int);
                         var flow2: h2d.Flow = new h2d.Flow((flow6 != null ? flow6 : this.fContent));
@@ -1824,7 +1824,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1862,7 +1862,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1900,7 +1900,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1938,7 +1938,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -1976,7 +1976,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -2014,7 +2014,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -2052,7 +2052,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -2074,7 +2074,7 @@ class StatsPanel extends Process {
             var pixelScale: Float = this.get_pixelScale();
             hSprite.scaleY = pixelScale;
             var rpGuiKey7 = "co_alphaLine";
-            var v08: Null<Float> = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
             if (v08 == null) {
                 throw "Castle - GUI : there is no float value for " + rpGuiKey7;
             }
@@ -2086,7 +2086,7 @@ class StatsPanel extends Process {
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
                 if (v013 == null) {
                     throw "Castle - GUI : there is no float value for " + rpGuiKey12;
                 }
@@ -3991,7 +3991,7 @@ class StatsPanel extends Process {
         var pixelScale: Float = this.get_pixelScale();
         hSprite.scaleY = pixelScale;
         var rpGuiKey = "co_alphaLine";
-        var v02: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
@@ -4203,7 +4203,7 @@ class StatsPanel extends Process {
         var pixelScale2: Float = this.get_pixelScale();
         hSprite2.scaleY = pixelScale2;
         var rpGuiKey2 = "co_alphaLine";
-        var v03: Null<Float> = (cast Data.gui.byId.get(rpGuiKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v03: Null<Float> = Data.gui.byId.get(rpGuiKey2).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey2;
         }
@@ -5215,7 +5215,7 @@ class StatsPanel extends Process {
         var pixelScale3: Float = this.get_pixelScale();
         hSprite3.scaleY = pixelScale3;
         var rpGuiKey3 = "co_alphaLine";
-        var v04: Null<Float> = (cast Data.gui.byId.get(rpGuiKey3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v04: Null<Float> = Data.gui.byId.get(rpGuiKey3).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey3;
         }
@@ -5707,7 +5707,7 @@ class StatsPanel extends Process {
         var pixelScale4: Float = this.get_pixelScale();
         hSprite4.scaleY = pixelScale4;
         var rpGuiKey4 = "co_alphaLine";
-        var v05: Null<Float> = (cast Data.gui.byId.get(rpGuiKey4) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v05: Null<Float> = Data.gui.byId.get(rpGuiKey4).v0;
         if (v05 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey4;
         }
@@ -5879,7 +5879,7 @@ class StatsPanel extends Process {
         var pixelScale5: Float = this.get_pixelScale();
         hSprite5.scaleY = pixelScale5;
         var rpGuiKey5 = "co_alphaLine";
-        var v06: Null<Float> = (cast Data.gui.byId.get(rpGuiKey5) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v06: Null<Float> = Data.gui.byId.get(rpGuiKey5).v0;
         if (v06 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey5;
         }
@@ -7367,7 +7367,7 @@ class StatsPanel extends Process {
     public override function postUpdate(): Void {
         super.postUpdate();
         var value: Float = this.ftime * 0.1;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("co_blinkCursorSpeed").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
         }

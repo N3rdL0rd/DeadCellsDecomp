@@ -15,7 +15,7 @@ class Castle extends level.LevelStruct {
     public var zDoors: Array<RoomNode>;
     public var zBosses: Array<RoomNode>;
 
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
     }
 
@@ -26,8 +26,8 @@ class Castle extends level.LevelStruct {
         super.createExit("T_Throne", "CastleExit", null, "end").set_parent(addGenData);
         this.numHallway = cast(this.lInfos.props.numHallway, Int);
         var hallwayBiome: Array<String> = ([] : Array<String>);
-        for (b in (cast this.lInfos.specificSubBiome : Array<{ var biome: String; var zDoorColor: Int; }>).copy()) {
-            hallwayBiome.push(b.biome);
+        for (b in this.lInfos.specificSubBiome.toArrayCopy()) {
+            hallwayBiome.push(b.biomeId.toString());
         }
         Castle.hallwayBiome = hallwayBiome;
         Lib.shuffleArray((cast Castle.hallwayBiome : Array<Dynamic>), this.rng.random);
@@ -190,7 +190,7 @@ class Castle extends level.LevelStruct {
             var isFarFromTp: Bool = r.calcTypeDistance("Teleport", true) > 1;
             var isMainLevel: Bool = !r.isInZBranch();
             var isSpecialType: Bool = r.rType == "Special";
-            var isCastleExitToDooku: Bool = r.forcedTemplate != null && r.forcedTemplate.id == "CastleExitToDooku";
+            var isCastleExitToDooku: Bool = r.forcedTemplate != null && r.forcedTemplate.id == Data.RoomKind.CastleExitToDooku;
             return (hasNoChildren && isFarFromTp && isMainLevel && !isSpecialType ? !isCastleExitToDooku : false);
         };
         var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
@@ -213,7 +213,7 @@ class Castle extends level.LevelStruct {
             var isMainLevel: Bool = !r.isInZBranch();
             var spawnDistance: Bool = r.spawnDistance >= 4;
             var isSpecialType: Bool = r.rType == "Special";
-            var isCastleExitToDooku: Bool = r.forcedTemplate != null && r.forcedTemplate.id == "CastleExitToDooku";
+            var isCastleExitToDooku: Bool = r.forcedTemplate != null && r.forcedTemplate.id == Data.RoomKind.CastleExitToDooku;
             return (hasNoChildren && hasParent && isMainLevel && spawnDistance && !isSpecialType ? !isCastleExitToDooku : false);
         };
         var targets: Array<RoomNode> = ([] : Array<RoomNode>);

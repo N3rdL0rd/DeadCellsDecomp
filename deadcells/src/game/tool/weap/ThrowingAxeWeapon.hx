@@ -11,7 +11,7 @@ class ThrowingAxeWeapon extends tool.Weapon {
         return (owner.cy + owner.yr) * 24.0 - cast(this.itemInf.props.height, Float);
     }
 
-    public override function initSkill(idx: Int, chainInf: Rows.StrikeRow, s: tool.Weapon.WeaponSkill): Void {
+    public override function initSkill(idx: Int, chainInf: Data.Weapon_strikeChain, s: tool.Weapon.WeaponSkill): Void {
         var hitDone = false;
         s.dynOnChargeStart = function(): Void { hitDone = false; };
         s.dynOnCharging = function(r: Float): Void {

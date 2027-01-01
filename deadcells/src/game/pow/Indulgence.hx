@@ -24,20 +24,20 @@ class Indulgence extends Power {
 
     public function start(): Void {
         var curseCounter: Int = (cast this.owner : en.Hero).curseCounter;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         var n: Int = 1 + Std.int(curseCounter / cast(itemData.props.bonus, Float));
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         var propsLimit: Int = Std.int(cast(itemData2.props.limit, Float));
         var nbExecute: Int = (n < propsLimit ? n : propsLimit);
@@ -47,31 +47,31 @@ class Indulgence extends Power {
             this.fail();
             return;
         }
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData3 = (cast item5.getItemData());
+            itemData3 = (item5.getItemData());
         }
         super.setDurationS(cast(itemData3.props.duration, Float));
         var owner: en.Hero = (cast this.owner : en.Hero);
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         if (this.item == null) {
             itemData4 = null;
         } else {
             var item6: tool.InventItem = this.item;
-            itemData4 = (cast item6.getItemData());
+            itemData4 = (item6.getItemData());
         }
         owner.lockControlsS(cast(itemData4.props.duration, Float));
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var itemData5: Rows.ItemRow2;
+        var itemData5: Data.Item;
         if (this.item == null) {
             itemData5 = null;
         } else {
             var item7: tool.InventItem = this.item;
-            itemData5 = (cast item7.getItemData());
+            itemData5 = (item7.getItemData());
         }
         cd2.setF("prepare", cast(itemData5.props.duration2, Float) * cd3.baseFps, false);
         (cast this.owner : en.Hero).spr.get_anim().play("AtkIndulgence", null, null);
@@ -81,7 +81,7 @@ class Indulgence extends Power {
         if (targetMob._infos == null) {
             targetMob._infos = Data.mob.byId.get(targetMob.type);
         }
-        if (targetMob._infos.genTags & 1 << 2 == 0 && !Std.is(targetMob, en.mob.AmazonBase)) {
+        if (!targetMob._infos.genTags.has(Data.Mob_genTags.WorldBoss) && !Std.is(targetMob, en.mob.AmazonBase)) {
             targetMob.lockAiS(0.3);
         }
     }
@@ -99,7 +99,7 @@ class Indulgence extends Power {
         this.owner._level.fx.indulgenceRay(this.target);
         var owner4: Entity = this.owner;
         var item3: tool.InventItem = this.item;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var enumParam: String;
         if (this.item == null) {
             itemData = null;
@@ -140,7 +140,7 @@ class Indulgence extends Power {
                 }
                 item4._itemData = dataItem.byId.get(enumParam);
             }
-            itemData = (cast item4._itemData);
+            itemData = (item4._itemData);
         }
         var propsPower: Dynamic = itemData.props.power;
         var propsPower2: Float;
@@ -233,7 +233,7 @@ class Indulgence extends Power {
         var targetMob: en.Mob = (cast this.target : en.Mob);
         if (a.isSuccess() && this.target.life <= 0 && !targetMob.isTrashMob()) {
             var owner3: en.Hero = (cast this.owner : en.Hero);
-            var itemData2: Rows.ItemRow2;
+            var itemData2: Data.Item;
             if (this.item == null) {
                 itemData2 = null;
             } else {
@@ -274,7 +274,7 @@ class Indulgence extends Power {
                     }
                     item5._itemData = dataItem2.byId.get(enumParam);
                 }
-                itemData2 = (cast item5._itemData);
+                itemData2 = (item5._itemData);
             }
             owner3.reduceCurse((cast(itemData2.props.count, Int) : Int) - 1);
             if (this.item.hasAffix("PureHeart")) {
@@ -285,7 +285,7 @@ class Indulgence extends Power {
         }
         this.owner._level.lAudio.playEvent(Audio.a.get("indulgence_trigger", SoundType.Active), null, null, null);
         if (this.nbExecute > 0) {
-            var itemData3: Rows.ItemRow2;
+            var itemData3: Data.Item;
             if (this.item == null) {
                 itemData3 = null;
             } else {
@@ -326,12 +326,12 @@ class Indulgence extends Power {
                     }
                     item6._itemData = dataItem3.byId.get(enumParam);
                 }
-                itemData3 = (cast item6._itemData);
+                itemData3 = (item6._itemData);
             }
             super.setDurationS(cast(itemData3.props.duration3, Float) + 0.1);
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            var itemData4: Rows.ItemRow2;
+            var itemData4: Data.Item;
             if (this.item == null) {
                 itemData4 = null;
             } else {
@@ -372,7 +372,7 @@ class Indulgence extends Power {
                     }
                     item7._itemData = dataItem4.byId.get(enumParam);
                 }
-                itemData4 = (cast item7._itemData);
+                itemData4 = (item7._itemData);
             }
             cd2.setF("hitAgain", cast(itemData4.props.duration3, Float) * cd3.baseFps, false);
         } else {

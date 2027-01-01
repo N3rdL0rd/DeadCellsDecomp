@@ -96,8 +96,8 @@ class Chicken extends en.Pet {
     }
 
     public override function init(): Void {
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
         super.init();
         this.shoot = new OldSkill("shoot", this, null);
         var shoot: OldSkill = this.shoot;
@@ -137,7 +137,7 @@ class Chicken extends en.Pet {
                 }
                 item20._itemData = dataItem11.byId.get(kindId);
             }
-            itemData = (cast item20._itemData);
+            itemData = (item20._itemData);
             this._baseInfCache = itemData;
         } else {
             itemData = this._baseInfCache;
@@ -178,7 +178,7 @@ class Chicken extends en.Pet {
                 }
                 item21._itemData = dataItem12.byId.get(kindId);
             }
-            itemData2 = (cast item21._itemData);
+            itemData2 = (item21._itemData);
             this._baseInfCache = itemData2;
         } else {
             itemData2 = this._baseInfCache;
@@ -192,35 +192,35 @@ class Chicken extends en.Pet {
         return;
     };
         this.shoot.dynOnExecute = (this_) -> {
-        var buffedInfCache: Rows.ItemRow2;
+        var buffedInfCache: Data.Item;
         var enumParam2: String;
-        var baseInfCache: Rows.ItemRow2;
-        var commonProps2: Rows.ItemRowCommonProps;
-        var item5: Rows.ItemRow2;
-        var item: Rows.ItemRow2;
-        var baseInfCache2: Rows.ItemRow2;
-        var commonProps3: Rows.ItemRowCommonProps;
-        var item8: Rows.ItemRow2;
-        var item2: Rows.ItemRow2;
-        var buffedInfCache2: Rows.ItemRow2;
-        var baseInfCache3: Rows.ItemRow2;
-        var commonProps4: Rows.ItemRowCommonProps;
-        var item10: Rows.ItemRow2;
-        var item22: Rows.ItemRow2;
-        var baseInfCache4: Rows.ItemRow2;
-        var commonProps5: Rows.ItemRowCommonProps;
-        var item13: Rows.ItemRow2;
-        var item23: Rows.ItemRow2;
-        var buffedInfCache3: Rows.ItemRow2;
-        var baseInfCache5: Rows.ItemRow2;
-        var commonProps6: Rows.ItemRowCommonProps;
-        var item15: Rows.ItemRow2;
-        var item24: Rows.ItemRow2;
-        var baseInfCache6: Rows.ItemRow2;
-        var commonProps7: Rows.ItemRowCommonProps;
-        var item18: Rows.ItemRow2;
-        var item25: Rows.ItemRow2;
-        var baseInfCache7: Rows.ItemRow2;
+        var baseInfCache: Data.Item;
+        var commonProps2: Data.Item_commonProps;
+        var item5: Data.Item;
+        var item: Data.Item;
+        var baseInfCache2: Data.Item;
+        var commonProps3: Data.Item_commonProps;
+        var item8: Data.Item;
+        var item2: Data.Item;
+        var buffedInfCache2: Data.Item;
+        var baseInfCache3: Data.Item;
+        var commonProps4: Data.Item_commonProps;
+        var item10: Data.Item;
+        var item22: Data.Item;
+        var baseInfCache4: Data.Item;
+        var commonProps5: Data.Item_commonProps;
+        var item13: Data.Item;
+        var item23: Data.Item;
+        var buffedInfCache3: Data.Item;
+        var baseInfCache5: Data.Item;
+        var commonProps6: Data.Item_commonProps;
+        var item15: Data.Item;
+        var item24: Data.Item;
+        var baseInfCache6: Data.Item;
+        var commonProps7: Data.Item_commonProps;
+        var item18: Data.Item;
+        var item25: Data.Item;
+        var baseInfCache7: Data.Item;
         this.cancelVelocities();
         var item26: tool.InventItem;
         var item27: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -265,12 +265,12 @@ class Chicken extends en.Pet {
                         }
                         item3._itemData = dataItem.byId.get(enumParam2);
                     }
-                    baseInfCache = this._baseInfCache = (cast item3._itemData);
+                    baseInfCache = this._baseInfCache = (item3._itemData);
                 } else {
                     baseInfCache = this._baseInfCache;
                 }
                 commonProps2 = baseInfCache.commonProps;
-                item5 = (cast ((cast commonProps2 : Data.Item_commonProps).item));
+                item5 = (cast (commonProps2.item));
                 if (item5 == null) {
                     if (this._baseInfCache == null) {
                         var item6: tool.InventItem = this.item;
@@ -307,7 +307,7 @@ class Chicken extends en.Pet {
                             }
                             item6._itemData = dataItem2.byId.get(enumParam2);
                         }
-                        item = this._baseInfCache = (cast item6._itemData);
+                        item = this._baseInfCache = (item6._itemData);
                         buffedInfCache = item;
                     } else {
                         buffedInfCache = this._baseInfCache;
@@ -348,11 +348,11 @@ class Chicken extends en.Pet {
                             }
                             item7._itemData = dataItem3.byId.get(enumParam2);
                         }
-                        baseInfCache2 = this._baseInfCache = (cast item7._itemData);
+                        baseInfCache2 = this._baseInfCache = (item7._itemData);
                     } else {
                         baseInfCache2 = this._baseInfCache;
                     }
-                    buffedInfCache = this._buffedInfCache = (cast ((cast baseInfCache2.commonProps : Data.Item_commonProps).item));
+                    buffedInfCache = this._buffedInfCache = (cast (baseInfCache2.commonProps.item));
                 }
             }
         } else {
@@ -391,7 +391,7 @@ class Chicken extends en.Pet {
                     }
                     item26._itemData = item27.byId.get(enumParam2);
                 }
-                item2 = this._baseInfCache = (cast item26._itemData);
+                item2 = this._baseInfCache = (item26._itemData);
                 buffedInfCache = item2;
             } else {
                 buffedInfCache = this._baseInfCache;
@@ -441,12 +441,12 @@ class Chicken extends en.Pet {
                         }
                         item9._itemData = dataItem4.byId.get(enumParam2);
                     }
-                    baseInfCache3 = this._baseInfCache = (cast item9._itemData);
+                    baseInfCache3 = this._baseInfCache = (item9._itemData);
                 } else {
                     baseInfCache3 = this._baseInfCache;
                 }
                 commonProps4 = baseInfCache3.commonProps;
-                item10 = (cast ((cast commonProps4 : Data.Item_commonProps).item));
+                item10 = (cast (commonProps4.item));
                 if (item10 == null) {
                     if (this._baseInfCache == null) {
                         var item11: tool.InventItem = this.item;
@@ -483,7 +483,7 @@ class Chicken extends en.Pet {
                             }
                             item11._itemData = dataItem5.byId.get(enumParam2);
                         }
-                        item22 = this._baseInfCache = (cast item11._itemData);
+                        item22 = this._baseInfCache = (item11._itemData);
                         buffedInfCache2 = item22;
                     } else {
                         buffedInfCache2 = this._baseInfCache;
@@ -524,11 +524,11 @@ class Chicken extends en.Pet {
                             }
                             item12._itemData = dataItem6.byId.get(enumParam2);
                         }
-                        baseInfCache4 = this._baseInfCache = (cast item12._itemData);
+                        baseInfCache4 = this._baseInfCache = (item12._itemData);
                     } else {
                         baseInfCache4 = this._baseInfCache;
                     }
-                    buffedInfCache2 = this._buffedInfCache = (cast ((cast baseInfCache4.commonProps : Data.Item_commonProps).item));
+                    buffedInfCache2 = this._buffedInfCache = (cast (baseInfCache4.commonProps.item));
                 }
             }
         } else {
@@ -567,7 +567,7 @@ class Chicken extends en.Pet {
                     }
                     item28._itemData = item29.byId.get(enumParam2);
                 }
-                item23 = this._baseInfCache = (cast item28._itemData);
+                item23 = this._baseInfCache = (item28._itemData);
                 buffedInfCache2 = item23;
             } else {
                 buffedInfCache2 = this._baseInfCache;
@@ -619,12 +619,12 @@ class Chicken extends en.Pet {
                         }
                         item4._itemData = dataItem7.byId.get(enumParam2);
                     }
-                    baseInfCache5 = this._baseInfCache = (cast item4._itemData);
+                    baseInfCache5 = this._baseInfCache = (item4._itemData);
                 } else {
                     baseInfCache5 = this._baseInfCache;
                 }
                 commonProps6 = baseInfCache5.commonProps;
-                item15 = (cast ((cast commonProps6 : Data.Item_commonProps).item));
+                item15 = (cast (commonProps6.item));
                 if (item15 == null) {
                     if (this._baseInfCache == null) {
                         var item16: tool.InventItem = this.item;
@@ -661,7 +661,7 @@ class Chicken extends en.Pet {
                             }
                             item16._itemData = dataItem8.byId.get(enumParam2);
                         }
-                        item24 = this._baseInfCache = (cast item16._itemData);
+                        item24 = this._baseInfCache = (item16._itemData);
                         buffedInfCache3 = item24;
                     } else {
                         buffedInfCache3 = this._baseInfCache;
@@ -702,11 +702,11 @@ class Chicken extends en.Pet {
                             }
                             item17._itemData = dataItem9.byId.get(enumParam2);
                         }
-                        baseInfCache6 = this._baseInfCache = (cast item17._itemData);
+                        baseInfCache6 = this._baseInfCache = (item17._itemData);
                     } else {
                         baseInfCache6 = this._baseInfCache;
                     }
-                    buffedInfCache3 = this._buffedInfCache = (cast ((cast baseInfCache6.commonProps : Data.Item_commonProps).item));
+                    buffedInfCache3 = this._buffedInfCache = (cast (baseInfCache6.commonProps.item));
                 }
             }
         } else {
@@ -745,7 +745,7 @@ class Chicken extends en.Pet {
                     }
                     item30._itemData = item31.byId.get(enumParam2);
                 }
-                item25 = this._baseInfCache = (cast item30._itemData);
+                item25 = this._baseInfCache = (item30._itemData);
                 buffedInfCache3 = item25;
             } else {
                 buffedInfCache3 = this._baseInfCache;
@@ -861,7 +861,7 @@ class Chicken extends en.Pet {
                 }
                 item19._itemData = dataItem10.byId.get(enumParam2);
             }
-            baseInfCache7 = this._baseInfCache = (cast item19._itemData);
+            baseInfCache7 = this._baseInfCache = (item19._itemData);
         } else {
             baseInfCache7 = this._baseInfCache;
         }
@@ -875,14 +875,14 @@ class Chicken extends en.Pet {
     }
 
     public function startFlight(): Void {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("flying", 99999.0 * this.cd.baseFps, false);
         this.hasGravity = false;
         this.collisionMode = CollisionMode.None;
         if (this._baseInfCache == null) {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
             this._baseInfCache = itemData;
         } else {
             itemData = this._baseInfCache;
@@ -971,15 +971,15 @@ class Chicken extends en.Pet {
     }
 
     public override function onBuff(buffItem: tool.InventItem): Void {
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("charging", 99999.0 * this.cd.baseFps, false);
         var parent2: en.Hero = (cast this.parent : en.Hero);
         var item3: tool.InventItem = this.item;
         if (this._baseInfCache == null) {
             var item4: tool.InventItem = this.item;
-            itemData = (cast item4.getItemData());
+            itemData = (item4.getItemData());
             this._baseInfCache = itemData;
         } else {
             itemData = this._baseInfCache;
@@ -1005,7 +1005,7 @@ class Chicken extends en.Pet {
         var ty2: Float = this.ty;
         if (this._baseInfCache == null) {
             var item5: tool.InventItem = this.item;
-            itemData2 = (cast item5.getItemData());
+            itemData2 = (item5.getItemData());
             this._baseInfCache = itemData2;
         } else {
             itemData2 = this._baseInfCache;
@@ -1026,7 +1026,7 @@ class Chicken extends en.Pet {
     public override function initTarget(): Void {
         var kindId: String;
         var byId: haxe.ds.StringMap<Dynamic>;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var flag: Bool;
         var ray0Var397_2: Bool;
         var flag2: Bool;
@@ -1105,12 +1105,12 @@ class Chicken extends en.Pet {
                         byId = dataItem.byId;
                         item._itemData = dataItem.byId.get(kindId);
                     }
-                    itemData = (cast item._itemData);
+                    itemData = (item._itemData);
                     this._baseInfCache = itemData;
                 } else {
                     itemData = this._baseInfCache;
                 }
-                var props: Rows.ItemRowProps = itemData.props;
+                var props: Data.Item_props = itemData.props;
                 flag = dist > cast(itemData.props.distance, Float);
             } else {
                 flag = true;
@@ -1469,12 +1469,12 @@ class Chicken extends en.Pet {
     }
 
     public override function fixedUpdate(): Void {
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
-        var props: Rows.ItemRowProps;
-        var itemData3: Rows.ItemRow2;
-        var itemData4: Rows.ItemRow2;
-        var itemData5: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
+        var props: Data.Item_props;
+        var itemData3: Data.Item;
+        var itemData4: Data.Item;
+        var itemData5: Data.Item;
         var flag: Bool;
         var levelMap: LevelMap;
         var cx4: Int;
@@ -1585,24 +1585,24 @@ class Chicken extends en.Pet {
         var n61: Int;
         var flag18: Bool;
         var n62: Int;
-        var buffedInfCache: Rows.ItemRow2;
-        var itemData6: Rows.ItemRow2;
-        var commonProps2: Rows.ItemRowCommonProps;
-        var item10: Rows.ItemRow2;
-        var itemData7: Rows.ItemRow2;
-        var itemData8: Rows.ItemRow2;
-        var commonProps3: Rows.ItemRowCommonProps;
-        var item13: Rows.ItemRow2;
-        var itemData9: Rows.ItemRow2;
-        var buffedInfCache2: Rows.ItemRow2;
-        var itemData10: Rows.ItemRow2;
-        var commonProps4: Rows.ItemRowCommonProps;
-        var item16: Rows.ItemRow2;
-        var itemData11: Rows.ItemRow2;
-        var itemData12: Rows.ItemRow2;
-        var commonProps5: Rows.ItemRowCommonProps;
-        var item19: Rows.ItemRow2;
-        var itemData13: Rows.ItemRow2;
+        var buffedInfCache: Data.Item;
+        var itemData6: Data.Item;
+        var commonProps2: Data.Item_commonProps;
+        var item10: Data.Item;
+        var itemData7: Data.Item;
+        var itemData8: Data.Item;
+        var commonProps3: Data.Item_commonProps;
+        var item13: Data.Item;
+        var itemData9: Data.Item;
+        var buffedInfCache2: Data.Item;
+        var itemData10: Data.Item;
+        var commonProps4: Data.Item_commonProps;
+        var item16: Data.Item;
+        var itemData11: Data.Item;
+        var itemData12: Data.Item;
+        var commonProps5: Data.Item_commonProps;
+        var item19: Data.Item;
+        var itemData13: Data.Item;
         var levelMap14: LevelMap;
         var levelMap15: LevelMap;
         var cx6: Int;
@@ -1612,15 +1612,15 @@ class Chicken extends en.Pet {
         var levelMap17: LevelMap;
         var n64: Int;
         var n65: Int;
-        var buffedInfCache3: Rows.ItemRow2;
-        var itemData14: Rows.ItemRow2;
-        var commonProps6: Rows.ItemRowCommonProps;
-        var item22: Rows.ItemRow2;
-        var itemData15: Rows.ItemRow2;
-        var itemData16: Rows.ItemRow2;
-        var commonProps7: Rows.ItemRowCommonProps;
-        var item25: Rows.ItemRow2;
-        var itemData17: Rows.ItemRow2;
+        var buffedInfCache3: Data.Item;
+        var itemData14: Data.Item;
+        var commonProps6: Data.Item_commonProps;
+        var item22: Data.Item;
+        var itemData15: Data.Item;
+        var itemData16: Data.Item;
+        var commonProps7: Data.Item_commonProps;
+        var item25: Data.Item;
+        var itemData17: Data.Item;
         var flag19: Bool;
         var levelMap18: LevelMap;
         var cx7: Int;
@@ -1775,7 +1775,7 @@ class Chicken extends en.Pet {
                         }
                         item3._itemData = dataItem.byId.get(kindId);
                     }
-                    itemData = (cast item3._itemData);
+                    itemData = (item3._itemData);
                     this._baseInfCache = itemData;
                 } else {
                     itemData = this._baseInfCache;
@@ -1878,7 +1878,7 @@ class Chicken extends en.Pet {
                                 var byId: haxe.ds.StringMap<Dynamic> = dataItem2.byId;
                                 item4._itemData = dataItem2.byId.get(kindId);
                             }
-                            itemData2 = (cast item4._itemData);
+                            itemData2 = (item4._itemData);
                             this._baseInfCache = itemData2;
                         } else {
                             itemData2 = this._baseInfCache;
@@ -1930,7 +1930,7 @@ class Chicken extends en.Pet {
                     }
                     item6._itemData = dataItem3.byId.get(kindId);
                 }
-                itemData3 = (cast item6._itemData);
+                itemData3 = (item6._itemData);
                 this._baseInfCache = itemData3;
             } else {
                 itemData3 = this._baseInfCache;
@@ -1973,7 +1973,7 @@ class Chicken extends en.Pet {
                     }
                     item7._itemData = dataItem4.byId.get(kindId);
                 }
-                itemData4 = (cast item7._itemData);
+                itemData4 = (item7._itemData);
                 this._baseInfCache = itemData4;
             } else {
                 itemData4 = this._baseInfCache;
@@ -2036,7 +2036,7 @@ class Chicken extends en.Pet {
                     }
                     item8._itemData = dataItem5.byId.get(kindId);
                 }
-                itemData5 = (cast item8._itemData);
+                itemData5 = (item8._itemData);
                 this._baseInfCache = itemData5;
             } else {
                 itemData5 = this._baseInfCache;
@@ -2546,13 +2546,13 @@ class Chicken extends en.Pet {
                                     }
                                     item9._itemData = dataItem6.byId.get(kindId);
                                 }
-                                itemData6 = (cast item9._itemData);
+                                itemData6 = (item9._itemData);
                                 this._baseInfCache = itemData6;
                             } else {
                                 itemData6 = this._baseInfCache;
                             }
                             commonProps2 = itemData6.commonProps;
-                            item10 = (cast ((cast commonProps2 : Data.Item_commonProps).item));
+                            item10 = (cast (commonProps2.item));
                             if (item10 == null) {
                                 if (this._baseInfCache == null) {
                                     var item11: tool.InventItem = this.item;
@@ -2589,7 +2589,7 @@ class Chicken extends en.Pet {
                                         }
                                         item11._itemData = dataItem7.byId.get(kindId);
                                     }
-                                    itemData7 = (cast item11._itemData);
+                                    itemData7 = (item11._itemData);
                                     this._baseInfCache = itemData7;
                                     buffedInfCache = itemData7;
                                 } else {
@@ -2631,13 +2631,13 @@ class Chicken extends en.Pet {
                                         }
                                         item12._itemData = dataItem8.byId.get(kindId);
                                     }
-                                    itemData8 = (cast item12._itemData);
+                                    itemData8 = (item12._itemData);
                                     this._baseInfCache = itemData8;
                                 } else {
                                     itemData8 = this._baseInfCache;
                                 }
                                 commonProps3 = itemData8.commonProps;
-                                item13 = (cast ((cast commonProps3 : Data.Item_commonProps).item));
+                                item13 = (cast (commonProps3.item));
                                 this._buffedInfCache = item13;
                                 buffedInfCache = item13;
                             }
@@ -2678,7 +2678,7 @@ class Chicken extends en.Pet {
                                 }
                                 item14._itemData = dataItem9.byId.get(kindId);
                             }
-                            itemData9 = (cast item14._itemData);
+                            itemData9 = (item14._itemData);
                             this._baseInfCache = itemData9;
                             buffedInfCache = itemData9;
                         } else {
@@ -2727,13 +2727,13 @@ class Chicken extends en.Pet {
                                     }
                                     item15._itemData = dataItem10.byId.get(kindId);
                                 }
-                                itemData10 = (cast item15._itemData);
+                                itemData10 = (item15._itemData);
                                 this._baseInfCache = itemData10;
                             } else {
                                 itemData10 = this._baseInfCache;
                             }
                             commonProps4 = itemData10.commonProps;
-                            item16 = (cast ((cast commonProps4 : Data.Item_commonProps).item));
+                            item16 = (cast (commonProps4.item));
                             if (item16 == null) {
                                 if (this._baseInfCache == null) {
                                     var item17: tool.InventItem = this.item;
@@ -2770,7 +2770,7 @@ class Chicken extends en.Pet {
                                         }
                                         item17._itemData = dataItem11.byId.get(kindId);
                                     }
-                                    itemData11 = (cast item17._itemData);
+                                    itemData11 = (item17._itemData);
                                     this._baseInfCache = itemData11;
                                     buffedInfCache2 = itemData11;
                                 } else {
@@ -2812,13 +2812,13 @@ class Chicken extends en.Pet {
                                         }
                                         item18._itemData = dataItem12.byId.get(kindId);
                                     }
-                                    itemData12 = (cast item18._itemData);
+                                    itemData12 = (item18._itemData);
                                     this._baseInfCache = itemData12;
                                 } else {
                                     itemData12 = this._baseInfCache;
                                 }
                                 commonProps5 = itemData12.commonProps;
-                                item19 = (cast ((cast commonProps5 : Data.Item_commonProps).item));
+                                item19 = (cast (commonProps5.item));
                                 this._buffedInfCache = item19;
                                 buffedInfCache2 = item19;
                             }
@@ -2859,7 +2859,7 @@ class Chicken extends en.Pet {
                                 }
                                 item20._itemData = dataItem13.byId.get(kindId);
                             }
-                            itemData13 = (cast item20._itemData);
+                            itemData13 = (item20._itemData);
                             this._baseInfCache = itemData13;
                             buffedInfCache2 = itemData13;
                         } else {
@@ -2950,13 +2950,13 @@ class Chicken extends en.Pet {
                                         }
                                         item21._itemData = dataItem14.byId.get(kindId);
                                     }
-                                    itemData14 = (cast item21._itemData);
+                                    itemData14 = (item21._itemData);
                                     this._baseInfCache = itemData14;
                                 } else {
                                     itemData14 = this._baseInfCache;
                                 }
                                 commonProps6 = itemData14.commonProps;
-                                item22 = (cast ((cast commonProps6 : Data.Item_commonProps).item));
+                                item22 = (cast (commonProps6.item));
                                 if (item22 == null) {
                                     if (this._baseInfCache == null) {
                                         var item23: tool.InventItem = this.item;
@@ -2993,7 +2993,7 @@ class Chicken extends en.Pet {
                                             }
                                             item23._itemData = dataItem15.byId.get(kindId);
                                         }
-                                        itemData15 = (cast item23._itemData);
+                                        itemData15 = (item23._itemData);
                                         this._baseInfCache = itemData15;
                                         buffedInfCache3 = itemData15;
                                     } else {
@@ -3035,13 +3035,13 @@ class Chicken extends en.Pet {
                                             }
                                             item24._itemData = dataItem16.byId.get(kindId);
                                         }
-                                        itemData16 = (cast item24._itemData);
+                                        itemData16 = (item24._itemData);
                                         this._baseInfCache = itemData16;
                                     } else {
                                         itemData16 = this._baseInfCache;
                                     }
                                     commonProps7 = itemData16.commonProps;
-                                    item25 = (cast ((cast commonProps7 : Data.Item_commonProps).item));
+                                    item25 = (cast (commonProps7.item));
                                     this._buffedInfCache = item25;
                                     buffedInfCache3 = item25;
                                 }
@@ -3082,7 +3082,7 @@ class Chicken extends en.Pet {
                                     }
                                     item26._itemData = dataItem17.byId.get(kindId);
                                 }
-                                itemData17 = (cast item26._itemData);
+                                itemData17 = (item26._itemData);
                                 this._baseInfCache = itemData17;
                                 buffedInfCache3 = itemData17;
                             } else {

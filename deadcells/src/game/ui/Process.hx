@@ -68,7 +68,7 @@ class Process extends Pkg_libs_Process {
             c.cLbl.reflow();
         }
         var fControlLabel: h2d.Flow = this.fControlLabel;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_spacingButtons") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("co_spacingButtons").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_spacingButtons";
         }

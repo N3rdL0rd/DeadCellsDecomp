@@ -14,7 +14,7 @@ class DiveAttack extends tool.HeroMainSkill {
     public var heightIgnored: Int;
     public var sfxEnabled: Bool = true;
 
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Data.Hero_skills) {
         super(hero, game, skillInfos);
     }
 
@@ -357,7 +357,7 @@ class DiveAttack extends tool.HeroMainSkill {
         }
         var stomperDmgMult: Float;
         if (this.hero.inventory.hasItem("ASP_Stomper")) {
-            var propsPrct: Dynamic = (cast Data.item.byId.get("ASP_Stomper") : Rows.ItemRow2).props.prct;
+            var propsPrct: Dynamic = Data.item.byId.get("ASP_Stomper").props.prct;
             var rand: libs.Rand = null;
             var flag2: Bool = false;
             if (propsPrct == null) {
@@ -1282,7 +1282,7 @@ class DiveAttack extends tool.HeroMainSkill {
             }
         }
         if (this.hero.inventory.hasEquipedAffix("DiveAttackFire")) {
-            var inf: Rows.AffixRow = Data.affix.byId.get("DiveAttackFire");
+            var inf = Data.affix.byId.get("DiveAttackFire");
             for (dx in -4...5) {
                 if (this.hero.sightCheckCase(this.hero.cx + dx, this.hero.cy + -1, (null:Null<Int>))) {
                     var level2 = this.hero._level;
@@ -1314,7 +1314,7 @@ class DiveAttack extends tool.HeroMainSkill {
             }
         }
         if (this.hero.inventory.hasEquipedAffix("DiveAttackOil")) {
-            var inf: Rows.AffixRow = Data.affix.byId.get("DiveAttackOil");
+            var inf = Data.affix.byId.get("DiveAttackOil");
             for (dx in -4...5) {
                 if (this.hero.sightCheckCase(this.hero.cx + dx, this.hero.cy + -1, (null:Null<Int>))) {
                     var level5 = this.hero._level;

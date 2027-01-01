@@ -25,7 +25,7 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("core");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("core");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(inf.radius);
         atk.canUse = function(): Bool {
@@ -64,7 +64,7 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
         droppedGold.dy = Math.random() * speed * (Std.random(2) * 2 - 1);
         droppedGold.dx = Math.random() * speed * (Std.random(2) * 2 - 1);
     };
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("core");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("core");
             var goldAmount: Null<Int> = inf.props.count;
             var speed: Null<Float> = inf.props.speed;
             var totalDropped: Int = 0;

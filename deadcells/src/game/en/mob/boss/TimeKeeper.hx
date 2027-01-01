@@ -321,7 +321,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shuriken");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("shuriken");
         var ang=0.0;
         this.shurikenShootAttk = super.createOldSkill("shuriken", null);
         this.shurikenShootAttk.setTimers(inf.charge, inf.coolDown * 10.0, null);
@@ -829,7 +829,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         };
         this.frontAttk.dynOnInterrupt = function(r): Void { this.endFrontAttk(); };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("hook");
+        var inf1: Data.Mob_skill = super.getOldSkillInfos("hook");
         var announced1:Bool=false;
         this.hookAttack = super.createOldSkill("hook", null);
         this.hookAttack.setTimers(inf1.charge, this.adaptCDDuration(inf1.coolDown), null);
@@ -962,7 +962,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             return;
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("bigFront");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("bigFront");
         var announced2:Bool=false;
         this.bigFrontAttk = super.createOldSkill("bigFront", null);
         this.bigFrontAttk.setTimers(inf2.charge, this.adaptCDDuration(inf2.coolDown), null);
@@ -1260,7 +1260,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lockAiS(adaptLockDuration);
             return;
         };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("smokeBomb");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("smokeBomb");
         this.smokeBombAttk = super.createOldSkill("smokeBomb", null);
         this.smokeBombAttk.setTimers(inf3.charge, this.adaptCDDuration(inf3.coolDown), null);
         this.smokeBombAttk.useSoundsFromMob(inf3);
@@ -1312,7 +1312,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.bossLevel < 2) {
             return;
         }
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("dash");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("dash");
         this.dashHitArea = new tool.Area(this.radius * 2.0, this.hei);
         this.dashHitArea.setRelativePos(this, this.radius, 0.0);
         var distance=0.0;
@@ -2854,7 +2854,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
             if (this.cd.has("levelUpRadius")) {
-                var inf: Rows.MobSkillRow;
+                var inf: Data.Mob_skill;
                 inf = super.getOldSkillInfos("levelUpRadius");
                 if (ui.Console.ME.flags.exists("area")) {
                     this._level.fx.debugArea(this.levelUpRadiusArea, null);
@@ -3140,7 +3140,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var oldSkillInfos: Rows.MobSkillRow;
+                        var oldSkillInfos: Data.Mob_skill;
                         oldSkillInfos = super.getOldSkillInfos("swordRain");
                         var cool: Float = oldSkillInfos.coolDown;
                         var rand: Float;
@@ -3322,7 +3322,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return this.adaptLockDuration(super.getVolteDelay());
     }
 
-    public function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
+    public function applyBossRushModifier(bossRushProps: Data.BossRush_bosses_props): Void {
         this.bossRushModifiers.enabled = true;
         if (bossRushProps.cd != null) {
             this.bossRushModifiers.cdMod = cast(bossRushProps.cd, Float);

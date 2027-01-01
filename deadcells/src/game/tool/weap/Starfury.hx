@@ -184,7 +184,7 @@ class Starfury extends tool.Weapon {
                 owner2 = this.owner;
                 var propsSpeed: Null<Float>;
                 propsSpeed = this.itemInf.props.speed;
-                var itemInfProps: Rows.ItemRowProps;
+                var itemInfProps: Data.Item_props;
                 itemInfProps = this.itemInf.props;
                 var distance: Null<Float>;
                 distance = itemInfProps.distance;
@@ -192,7 +192,7 @@ class Starfury extends tool.Weapon {
                 b = new en.bu.ShootingStar(owner2, atk, e, propsSpeed, itemInfProps.distance);
                 b.init();
                 b.shootFromWeapon(this);
-                var itemInfProps2: Rows.ItemRowProps;
+                var itemInfProps2: Data.Item_props;
                 itemInfProps2 = this.itemInf.props;
                 var offsetX2: Null<Float>;
                 var offsetX: Float;
@@ -202,7 +202,7 @@ class Starfury extends tool.Weapon {
                 rand = Math.random() * (offsetX - -offsetX);
                 var rndOffsetX: Float;
                 rndOffsetX = -offsetX + rand;
-                var itemInfProps3: Rows.ItemRowProps;
+                var itemInfProps3: Data.Item_props;
                 itemInfProps3 = this.itemInf.props;
                 var offsetY2: Null<Float>;
                 var offsetY: Float;
@@ -212,7 +212,7 @@ class Starfury extends tool.Weapon {
                 rand2 = Math.random() * (offsetY - -offsetY);
                 var rndOffsetY: Float;
                 rndOffsetY = -offsetY + rand2;
-                var itemInfProps4: Rows.ItemRowProps;
+                var itemInfProps4: Data.Item_props;
                 itemInfProps4 = this.itemInf.props;
                 var height: Null<Float>;
                 height = itemInfProps4.height;

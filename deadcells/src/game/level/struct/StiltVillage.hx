@@ -11,7 +11,7 @@ import libs.misc.Lib;
 import steam.Api;
 
 class StiltVillage extends level.LevelStruct {
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
     }
 
@@ -182,7 +182,7 @@ class StiltVillage extends level.LevelStruct {
     public override function getOutsideLoreRoomSpot(): RoomNode {
         var all: Array<RoomNode> = ([] : Array<RoomNode>);
         for (item in this.all) {
-            if (item.parent != null && !item.isInZBranch() && item.group != 30 && item.group != 31 && item.group != 29 && (item.forcedTemplate == null || item.forcedTemplate.id != "SVMidGate") && (item.forcedTemplate == null || item.forcedTemplate.id != "SVTeleportSkyBridge")) {
+            if (item.parent != null && !item.isInZBranch() && item.group != 30 && item.group != 31 && item.group != 29 && (item.forcedTemplate == null || item.forcedTemplate.id != Data.RoomKind.SVMidGate) && (item.forcedTemplate == null || item.forcedTemplate.id != Data.RoomKind.SVTeleportSkyBridge)) {
                 all.push(item);
             }
         }
@@ -251,11 +251,11 @@ class StiltVillage extends level.LevelStruct {
             flag = false;
         }
         if (flag) {
-            var all: Array<Rows.LoreRoomRow> = cast Data.loreRoom.all;
+            var all: Array<Data.LoreRoom> = Data.loreRoom.all;
             var i: Int = 0;
             while (i < all.length) {
                 var r = all[i++];
-                if (r.room == "StilltStaphy") {
+                if (r.roomId == Data.RoomKind.StilltStaphy) {
                     this.addLoreRoom(r, null);
                 }
             }
@@ -267,11 +267,11 @@ class StiltVillage extends level.LevelStruct {
         super.buildLoreRooms();
     }
 
-    public override function addLoreRoom(lore: Rows.LoreRoomRow, overrideStructMode: Null<Int>): Void {
+    public override function addLoreRoom(lore: Data.LoreRoom, overrideStructMode: Null<Int>): Void {
         var target2: RoomNode;
         var target: RoomNode;
         var structMode: Null<Int>;
-        var group: Int = (lore : Data.LoreRoom).room.group;
+        var group: Int = lore.room.group.toInt();
         switch (group) {
             case 52:
                 target2 = this.getInsideLoreRoomSpot();
@@ -280,18 +280,18 @@ class StiltVillage extends level.LevelStruct {
                 target2 = this.getOutsideLoreRoomSpot();
                 target = target2;
             default:
-                throw 'Unsupported loreRoom group ${(lore : Data.LoreRoom).room.group} for ${lore.room}';
+                throw 'Unsupported loreRoom group ${lore.room.group.toInt()} for ${lore.roomId.toString()}';
         }
         if (target2 == null) {
-            throw 'No target for lore room ${lore.room} in ${this.lInfos.id}';
+            throw 'No target for lore room ${lore.roomId.toString()} in ${this.lInfos.id.toString()}';
         }
         if (overrideStructMode == null) {
-            structMode = lore.structMode;
+            structMode = lore.structMode.toInt();
         } else {
             structMode = overrideStructMode;
         }
-        var isOut: Bool = (lore : Data.LoreRoom).room.group == 53;
-        var lr: RoomNode = super.createNode(null, lore.room, null, null);
+        var isOut: Bool = lore.room.group == Data.Room_group.LoreOutside;
+        var lr: RoomNode = super.createNode(null, lore.roomId.toString(), null, null);
         if (structMode == 2 && isOut) {
             var entrance: RoomNode = super.createNode(null, "SVLoreHouse", null, null).addFlag(RoomFlag.Outside).addBefore(target, null);
             var exit: RoomNode = super.createNode("GenericZDoor", null, null, null);

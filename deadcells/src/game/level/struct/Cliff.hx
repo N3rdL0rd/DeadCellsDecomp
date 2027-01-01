@@ -16,7 +16,7 @@ class Cliff extends level.LevelStruct {
     public var zDoorHost: Array<RoomNode>;
     public var verticalSpacers: Array<RoomNode>;
 
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         this.verticalSpacers = ([] : Array<RoomNode>);
         this.zDoorHost = ([] : Array<RoomNode>);
         this.benchLoreHost = ([] : Array<RoomNode>);
@@ -123,7 +123,7 @@ class Cliff extends level.LevelStruct {
     }
 
     public override function createTeleportBefore(ref: RoomNode, group: Null<Int>): RoomNode {
-        if (ref.parent.group == 98 || ref.parent.group == 97 && ref.parentLinkConstraint == LinkConstraint.RightOnly || ref.parent.forcedTemplate != null && ref.parent.forcedTemplate.id == "CL_TransitionOutHigh") {
+        if (ref.parent.group == 98 || ref.parent.group == 97 && ref.parentLinkConstraint == LinkConstraint.RightOnly || ref.parent.forcedTemplate != null && ref.parent.forcedTemplate.id == Data.RoomKind.CL_TransitionOutHigh) {
             group = 98;
         }
         var n: RoomNode = super.createNode("Teleport", null, group, null);
@@ -134,25 +134,25 @@ class Cliff extends level.LevelStruct {
         return n.addBefore(ref, null);
     }
 
-    public override function addLoreRoom(lore: Rows.LoreRoomRow, overrideStructMode: Null<Int>): Void {
-        var structMode: Null<Int> = (overrideStructMode == null ? lore.structMode : overrideStructMode);
+    public override function addLoreRoom(lore: Data.LoreRoom, overrideStructMode: Null<Int>): Void {
+        var structMode: Null<Int> = (overrideStructMode == null ? lore.structMode.toInt() : overrideStructMode);
         var target: RoomNode;
         var lr: RoomNode;
-        if (lore.room == "CliffGardenerBench") {
+        if (lore.roomId == Data.RoomKind.CliffGardenerBench) {
             target = this.rng.arrayPick(cast this.benchLoreHost);
             if (target == null) {
-                throw 'No target for lore room ${lore.room} in ${this.lInfos.id}';
+                throw 'No target for lore room ${lore.roomId.toString()} in ${this.lInfos.id.toString()}';
             }
-            lr = super.createNode(null, lore.room, null, null);
+            lr = super.createNode(null, lore.roomId.toString(), null, null);
             lr.addBefore(target, null).addFlag(RoomFlag.Outside);
         } else {
             if (structMode == 2) {
                 target = this.rng.arrayPick(cast this.zDoorHost);
                 if (target == null) {
-                    throw 'No target for lore room ${lore.room} in ${this.lInfos.id}';
+                    throw 'No target for lore room ${lore.roomId.toString()} in ${this.lInfos.id.toString()}';
                 }
-                lr = super.createNode(null, lore.room, null, null);
-                if (lore.room == "CliffBoatext") {
+                lr = super.createNode(null, lore.roomId.toString(), null, null);
+                if (lore.roomId == Data.RoomKind.CliffBoatext) {
                     lr.addFlag(RoomFlag.Outside);
                 }
                 var entrance: RoomNode;
@@ -163,10 +163,10 @@ class Cliff extends level.LevelStruct {
                 entrance.addZChild(exit, null);
             } else {
                 var group: Int;
-                group = (lore : Data.LoreRoom).room.group;
+                group = lore.room.group.toInt();
                 if (group == 52 && structMode != 1) {
                     var lr: RoomNode;
-                    lr = super.createNode(null, lore.room, null, null);
+                    lr = super.createNode(null, lore.roomId.toString(), null, null);
                     this.addInside(lr);
                     if (lr.parent == null) {
                         super.addLoreRoom(lore, overrideStructMode);

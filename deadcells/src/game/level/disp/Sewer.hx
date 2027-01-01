@@ -19,10 +19,12 @@ import libs.misc.Color;
 import libs.tilemap.CornerType;
 import shader.GlowKey;
 
+typedef SewerPipe = { var childs: Array<SewerPipe>; var cx: Int; var cy: Int; };
+
 class Sewer extends BiomeDisp {
     public var PROBA_ALCO_PARAL: Int;
     public var old: Bool;
-    public var arPipes: Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>;
+    public var arPipes: Array<SewerPipe>;
     public var arDPforParalax: Array<{ var cx: Int; var cy: Int; var dp: DecoPlatform; var hei: Int; var wid: Int; }>;
     public var arTunnel: Array<{ var end: Int; var start: Int; var wid: Int; var y: Int; }>;
     public var cacheArTunnel: Array<Bool>;
@@ -725,9 +727,9 @@ class Sewer extends BiomeDisp {
                 if (!flag9) {
                     continue;
                 }
-                this.arPipes = ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>);
-                var origin: { var childs: Array<DynElem>; var cx: Int; var cy: Int; };
-                origin = this.drawPipe(cx, cy, (cast ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>) : Array<DynElem>));
+                this.arPipes = ([] : Array<SewerPipe>);
+                var origin: SewerPipe;
+                origin = this.drawPipe(cx, cy, ([] : Array<SewerPipe>));
                 var off: Array<{ var x: Int; var y: Int; }>;
                 off = ([] : Array<{ var x: Int; var y: Int; }>);
                 var belowCy: Int = cy + 1;
@@ -1130,9 +1132,9 @@ class Sewer extends BiomeDisp {
                 if (!flag15) {
                     continue;
                 }
-                this.arPipes = ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>);
-                var origin: { var childs: Array<DynElem>; var cx: Int; var cy: Int; };
-                origin = this.drawPipe(cx, cy, (cast ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>) : Array<DynElem>));
+                this.arPipes = ([] : Array<SewerPipe>);
+                var origin: SewerPipe;
+                origin = this.drawPipe(cx, cy, ([] : Array<SewerPipe>));
                 var off: Array<{ var x: Int; var y: Int; }>;
                 off = ([] : Array<{ var x: Int; var y: Int; }>);
                 var belowCy: Int = cy + 1;
@@ -1333,10 +1335,10 @@ class Sewer extends BiomeDisp {
         return this.cacheArTunnel[cx + cy * this.lmap.wid];
     }
 
-    public function setPipes(lastP: { var childs: Array<DynElem>; var cx: Int; var cy: Int; }, offX: Int = 0, offY: Int = 0, onBW: Bool = true): Void {
+    public function setPipes(lastP: SewerPipe, offX: Int = 0, offY: Int = 0, onBW: Bool = true): Void {
         var cx: Int = lastP.cx + offX;
         var cy: Int = lastP.cy + offY;
-        var last: { var childs: Array<DynElem>; var cx: Int; var cy: Int; } = lastP;
+        var last: SewerPipe = lastP;
         var proba: Int = 100;
         var i: Int = 0;
         var rpColl:Bool;
@@ -1446,8 +1448,8 @@ class Sewer extends BiomeDisp {
             if (!flag2) {
                 break;
             }
-            var list: Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }> = ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>);
-            var p: { var childs: Array<DynElem>; var cx: Int; var cy: Int; } = this.drawPipe(cx, cy, (cast list : Array<DynElem>));
+            var list: Array<SewerPipe> = ([] : Array<SewerPipe>);
+            var p: SewerPipe = this.drawPipe(cx, cy, list);
             last.childs.push(p);
             last = p;
             proba -= 10;
@@ -1880,8 +1882,8 @@ class Sewer extends BiomeDisp {
         }
     }
 
-    public function drawPipe(cx: Int, cy: Int, childs: Array<DynElem>): { var childs: Array<DynElem>; var cx: Int; var cy: Int; } {
-        var pipe: { var childs: Array<DynElem>; var cx: Int; var cy: Int; } = { cx: cx, cy: cy, childs: childs };
+    public function drawPipe(cx: Int, cy: Int, childs: Array<SewerPipe>): SewerPipe {
+        var pipe: SewerPipe = { cx: cx, cy: cy, childs: childs };
         var lmap: LevelMap = this.lmap;
         var cellIdx: Int = cx + cy * lmap.wid;
         var decoGrid: Array<Int> = lmap.decoGrid;
@@ -1945,7 +1947,7 @@ class Sewer extends BiomeDisp {
         levelFx.waterDropOnViewport(n3 | Std.int(z2_2 * 255.0 + 0.499) & 16777215, cast((this.lmap.biome.waterLight == null ? Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25) : this.lmap.biome.waterLight), Int), this.old);
     }
 
-    public function drawPipes(p: { var childs: Array<DynElem>; var cx: Int; var cy: Int; }, parent: { var childs: Array<DynElem>; var cx: Int; var cy: Int; }, onBW: Bool = true, breakRecursion: Bool = false): Void {
+    public function drawPipes(p: SewerPipe, parent: SewerPipe, onBW: Bool = true, breakRecursion: Bool = false): Void {
         var type: String = "";
         if (parent != null) {
             if (parent.cx == p.cx && parent.cy == p.cy - 1) {
@@ -1964,7 +1966,7 @@ class Sewer extends BiomeDisp {
                 }
             }
         }
-        for (c in (cast p.childs : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>)) {
+        for (c in p.childs) {
             if (c.cx == p.cx && c.cy == p.cy - 1) {
                 type = type + "T";
             } else {
@@ -2050,10 +2052,10 @@ class Sewer extends BiomeDisp {
             var pipes: Array<Dynamic> = ([{ parent: null, child: p }] : Array<Dynamic>);
             var i: Int = 0;
             while (true) {
-                var pipe: { var childs: Array<DynElem>; var cx: Int; var cy: Int; } = pipes[i].child;
+                var pipe: SewerPipe = pipes[i].child;
                 var j: Int = 0;
                 while (j < pipe.childs.length) {
-                    var info = { parent: pipe, child: (cast pipe.childs : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>)[j] };
+                    var info = { parent: pipe, child: pipe.childs[j] };
                     pipes.push(info);
                     j++;
                 }

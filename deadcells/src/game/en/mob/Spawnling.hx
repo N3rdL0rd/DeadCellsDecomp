@@ -45,7 +45,7 @@ class Spawnling extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(2.0, 1.0, 0.5, null, null);
         atk.dynOnAttackAnim = function(): Void {

@@ -496,7 +496,7 @@ class Cemetery extends BiomeDisp {
         var scat: Scatterer = new Scatterer(p);
         var rpKey140 = "bg/" + "moon";
         var moon: h2d.Bitmap = new h2d.Bitmap(atlas.getTile(rpKey140, 0, 0.5, 0.5, null), scat);
-        super.applyScatterConf(scat, this.lmap.biome.scatterConf);
+        super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
         moon.blendMode = h2d.BlendMode.None;
         var rpThis = this;
         var levelSlib: SpriteLib = this.level.slib;
@@ -609,7 +609,7 @@ class Cemetery extends BiomeDisp {
         }
         p2.hfill(tiles, horizonY, null, null, null, this.rng.random, null);
         var e2: h2d.Bitmap;
-        if (this.lmap.infos.id == "Cemetery") {
+        if (this.lmap.infos.id == Data.LevelKind.Cemetery) {
             p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         {
         var rpKey287 = "bg/" + "linearGradientAlpha";
@@ -668,7 +668,7 @@ class Cemetery extends BiomeDisp {
             tiles.push(rpThis.level.slib.getTile("bg/fog", item2, 0.0, 0.55, null));
         }
         p2.hfill(tiles, horizonY, null, null, null, this.rng.random, null);
-        if (this.lmap.infos.id == "Cemetery") {
+        if (this.lmap.infos.id == Data.LevelKind.Cemetery) {
             p = super.createParallax(Const.DP_FOREGROUND, 0.0, 0.0);
             var pBounds5: h2d.col.Bounds = p.bounds;
             p.x = 0.0;
@@ -713,7 +713,7 @@ class Cemetery extends BiomeDisp {
 
     public override function updateBiomeFx(): Void {
         super.updateBiomeFx();
-        this.level.fx.biomeCemetery(this.biomeFxColor, this.lmap.infos.id == "Cemetery");
+        this.level.fx.biomeCemetery(this.biomeFxColor, this.lmap.infos.id == Data.LevelKind.Cemetery);
     }
 
     public override function clear(): Void {

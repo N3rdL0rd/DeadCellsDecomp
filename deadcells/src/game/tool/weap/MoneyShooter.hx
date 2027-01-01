@@ -109,7 +109,7 @@ class MoneyShooter extends tool.Weapon {
             b.pierceCount += 99;
             b.onBulletHit = function(e: Entity, atk: tool.atk.AttackData) {
         if (atk.isSuccess() && Std.is(e, en.Mob) && !(cast e : en.Mob).isTrashMob() && e.life <= 0) {
-            var inf: Rows.AffixRow = Data.affix.byId.get("PayToWin");
+            var inf = Data.affix.byId.get("PayToWin");
             this.owner.addMoney(Std.int(cast(inf.props.count, Int)));
             var arg0Owner: en.Hero = this.owner;
             var propsCount: Int = Std.int(cast(inf.props.count, Int));

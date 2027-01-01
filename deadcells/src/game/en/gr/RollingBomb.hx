@@ -125,7 +125,7 @@ class RollingBomb extends en.Grenade {
             cd2.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
             this.onTrigger();
             if (super.hasReceivedAffix("OilDeploy")) {
-                var inf2: Rows.AffixRow;
+                var inf2: Data.Affix;
                 inf2 = Data.affix.byId.get("OilDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
@@ -135,7 +135,7 @@ class RollingBomb extends en.Grenade {
     });
             }
             if (super.hasReceivedAffix("PoisonDeploy")) {
-                var inf2: Rows.AffixRow;
+                var inf2: Data.Affix;
                 inf2 = Data.affix.byId.get("PoisonDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
@@ -147,10 +147,10 @@ class RollingBomb extends en.Grenade {
         return;
     });
             }
-            if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast((cast Data.affix.byId.get("MiracleOfLife") : Rows.AffixRow).props.prct, Float)) {
-                var mobData: Rows.MobRow;
+            if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast(Data.affix.byId.get("MiracleOfLife").props.prct, Float)) {
+                var mobData: Data.Mob;
                 mobData = Data.mob.byId.get("S_HeroChicken");
-                var affixData: Rows.AffixRow;
+                var affixData: Data.Affix;
                 affixData = Data.affix.byId.get("MiracleOfLife");
                 var propsPower: Dynamic;
                 propsPower = affixData.props.power;
@@ -220,7 +220,7 @@ class RollingBomb extends en.Grenade {
                 while (i < rtBound) {
                     i++;
                     var create: en.mob.S_HeroChicken;
-                    create = (cast en.Mob.create(mobData.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
+                    create = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                     hero.addSideKick(create);
                     create.set_team(hero._team);
                     create.parent = hero;
@@ -243,7 +243,7 @@ class RollingBomb extends en.Grenade {
                     this.cd.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
                     this.onTrigger();
                     if (super.hasReceivedAffix("OilDeploy")) {
-                        var inf2: Rows.AffixRow = Data.affix.byId.get("OilDeploy");
+                        var inf2 = Data.affix.byId.get("OilDeploy");
                         var radius = cast(inf2.props.radius,Float);
                         Bresenham.iterateDisc(this.cx,this.cy,Std.int(radius),function(inf:Int,var2:Int){
                             if (self.sightCheckCase(inf, var2, (null : Null<Int>))) {
@@ -252,7 +252,7 @@ class RollingBomb extends en.Grenade {
                         });
                     }
                     if (super.hasReceivedAffix("PoisonDeploy")) {
-                        var inf3: Rows.AffixRow = Data.affix.byId.get("PoisonDeploy");
+                        var inf3 = Data.affix.byId.get("PoisonDeploy");
                         var radius = cast(inf3.props.radius,Float);
                         Bresenham.iterateDisc(this.cx,this.cy,Std.int(radius),function(inf:Int,var2:Int){
                             if (self.sightCheckCase(inf, var2, (null : Null<Int>))) {
@@ -263,9 +263,9 @@ class RollingBomb extends en.Grenade {
                             }
                         });
                     }
-                    if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast((cast Data.affix.byId.get("MiracleOfLife") : Rows.AffixRow).props.prct, Float)) {
-                        var mob: Rows.MobRow = Data.mob.byId.get("S_HeroChicken");
-                        var affix3: Rows.AffixRow = Data.affix.byId.get("MiracleOfLife");
+                    if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast(Data.affix.byId.get("MiracleOfLife").props.prct, Float)) {
+                        var mob = Data.mob.byId.get("S_HeroChicken");
+                        var affix3 = Data.affix.byId.get("MiracleOfLife");
                         var power: Dynamic = affix3.props.power;
                         var randomSource:libs.Rand=null; var average=false; var power2: Float;
                         if (power == null) {
@@ -319,7 +319,7 @@ class RollingBomb extends en.Grenade {
                         var hero: en.Hero = pr.Game.ME.hero;
                         for(idx in 0...n){
                             var value5: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-                            var value6=en.Mob.create(mob.id,this._level,this.cx,this.cy,Std.int(value5));
+                            var value6=en.Mob.create(mob.id.toString(),this._level,this.cx,this.cy,Std.int(value5));
                             var sKick: en.mob.S_HeroChicken = (cast value6 : en.mob.S_HeroChicken);
                             hero.addSideKick(sKick);
                             sKick.set_team(hero._team);
@@ -370,7 +370,7 @@ class RollingBomb extends en.Grenade {
                 cd2.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
                 this.onTrigger();
                 if (super.hasReceivedAffix("OilDeploy")) {
-                    var inf2: Rows.AffixRow;
+                    var inf2: Data.Affix;
                     inf2 = Data.affix.byId.get("OilDeploy");
                     Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
@@ -380,7 +380,7 @@ class RollingBomb extends en.Grenade {
     });
                 }
                 if (super.hasReceivedAffix("PoisonDeploy")) {
-                    var inf2: Rows.AffixRow;
+                    var inf2: Data.Affix;
                     inf2 = Data.affix.byId.get("PoisonDeploy");
                     Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
@@ -392,10 +392,10 @@ class RollingBomb extends en.Grenade {
         return;
     });
                 }
-                if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast((cast Data.affix.byId.get("MiracleOfLife") : Rows.AffixRow).props.prct, Float)) {
-                    var mobData: Rows.MobRow;
+                if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast(Data.affix.byId.get("MiracleOfLife").props.prct, Float)) {
+                    var mobData: Data.Mob;
                     mobData = Data.mob.byId.get("S_HeroChicken");
-                    var affixData: Rows.AffixRow;
+                    var affixData: Data.Affix;
                     affixData = Data.affix.byId.get("MiracleOfLife");
                     var propsPower: Dynamic;
                     propsPower = affixData.props.power;
@@ -465,7 +465,7 @@ class RollingBomb extends en.Grenade {
                     while (i < rtBound) {
                         i++;
                         var create: en.mob.S_HeroChicken;
-                        create = (cast en.Mob.create(mobData.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
+                        create = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                         hero.addSideKick(create);
                         create.set_team(hero._team);
                         create.parent = hero;

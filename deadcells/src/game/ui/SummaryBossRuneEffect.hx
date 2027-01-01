@@ -71,7 +71,7 @@ class SummaryBossRuneEffect extends h2d.Layers {
             flowIcons.addChild(b);
         }
         if (user.br_getCellMultiplier() > 1) {
-            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+            var truelleData: Data.Truelle;
             var sub: h2d.Tile;
             switch (user.br_getCellMultiplier()) {
                 case 2:
@@ -90,7 +90,7 @@ class SummaryBossRuneEffect extends h2d.Layers {
             flowIcons.addChild(b);
         }
         if (user.br_healFountainLockLevel() > 0) {
-            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+            var truelleData: Data.Truelle;
             var sub: h2d.Tile;
             switch (user.br_healFountainLockLevel()) {
                 case 1:
@@ -114,7 +114,7 @@ class SummaryBossRuneEffect extends h2d.Layers {
             flowIcons.addChild(b);
         }
         if (user.br_hasAnyActivated()) {
-            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Forge");
+            var truelleData = Data.truelle.byId.get("Forge");
             var b: h2d.Bitmap = new h2d.Bitmap(Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size), null);
             var pixelScale: Float = this.get_pixelScale();
             b.scaleX = pixelScale;
@@ -122,7 +122,7 @@ class SummaryBossRuneEffect extends h2d.Layers {
             flowIcons.addChild(b);
         }
         if (user.br_hasInfection()) {
-            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Infection");
+            var truelleData = Data.truelle.byId.get("Infection");
             var b: h2d.Bitmap = new h2d.Bitmap(Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size), null);
             var pixelScale: Float = this.get_pixelScale();
             b.scaleX = pixelScale;

@@ -9,7 +9,7 @@ class SkillArea extends tool.skill.SkillEvent {
     public var noAutoHit: Bool;
     public var hasHit: Bool;
 
-    public function new(skill: tool.skill.Skill, delay: Float, customId: String, noDamage: Bool = false, noAttack: Bool = false, noTrigger: Bool = false, noAutoHit: Bool, shape: { var icon: Rows.ItemRowIcon; var id: String; }, dir: { var icon: Rows.ItemRowIcon; var id: String; }, sizeCase: { var x: Float; var y: Float; }, offsetCase: { var x: Float; var y: Float; }) {
+    public function new(skill: tool.skill.Skill, delay: Float, customId: String, noDamage: Bool = false, noAttack: Bool = false, noTrigger: Bool = false, noAutoHit: Bool, shape: Data.AreaShape, dir: Data.AreaDir, sizeCase: { var x: Float; var y: Float; }, offsetCase: { var x: Float; var y: Float; }) {
         super(skill, delay, customId, null, null);
         this.noDamage = noDamage;
         this.noAttack = noAttack;
@@ -18,7 +18,7 @@ class SkillArea extends tool.skill.SkillEvent {
         var hei: Float = sizeCase.y * 24.0;
         var halfWid: Float = wid / 2.0;
         var halfHei: Float = hei / 2.0;
-        var shapeId: String = shape.id;
+        var shapeId: String = shape.id.toString();
         switch (shapeId) {
             case "Circle":
                 this.area = new tool.Area(halfWid, null);
@@ -27,7 +27,7 @@ class SkillArea extends tool.skill.SkillEvent {
         }
         var offsetX: Float = offsetCase.x * 24.0;
         var offsetY: Float = offsetCase.y * 24.0;
-        var dirId: String = dir.id;
+        var dirId: String = dir.id.toString();
         switch (dirId) {
             case "Back":
                 offsetX -= halfWid;

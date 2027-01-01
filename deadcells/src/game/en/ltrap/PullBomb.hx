@@ -36,7 +36,7 @@ class PullBomb extends en.LevelTrap {
     };
         this.skill.dynOnCharging = function(r): Void { this._level.fx.pullTrapCharge((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, r, 4308567); };
         this.skill.dynOnExecute = function(_arg: Float) {
-        var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+        var truelleData: Data.Truelle;
         var values: Array<Float>;
         var a: tool.atk.AttackData;
         this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_pull_explode, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);

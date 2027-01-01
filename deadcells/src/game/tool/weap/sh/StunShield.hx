@@ -14,7 +14,7 @@ class StunShield extends tool.weap.BaseShield {
             var t: Null<Float> = super.get_curSkillInf().props.duration2;
             if (this.item.hasAffix("LongStun")) {
                 var value: Float;
-                value = cast(t, Float) * (1.0 + cast((cast Data.affix.byId.get("LongStun") : Rows.AffixRow).props.prct, Float));
+                value = cast(t, Float) * (1.0 + cast(Data.affix.byId.get("LongStun").props.prct, Float));
                 t = value;
             }
             sourceAtk.source.setAffectS(8, cast(t, Float));
@@ -27,7 +27,7 @@ class StunShield extends tool.weap.BaseShield {
             counterBullet.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
         var t: Null<Float> = this.get_curSkillInf().props.duration2;
         if (this.item.hasAffix("LongStun")) {
-            var value: Float = cast(t, Float) * (1.0 + cast((cast Data.affix.byId.get("LongStun") : Rows.AffixRow).props.prct, Float));
+            var value: Float = cast(t, Float) * (1.0 + cast(Data.affix.byId.get("LongStun").props.prct, Float));
             t = value;
         }
         e.setAffectS(8, cast(t, Float));

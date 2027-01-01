@@ -1465,7 +1465,7 @@ class JavelinSnake extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var e: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+        var e: Data.Mob_skill = super.getOldSkillInfos("teleport");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(e);
         atk.addSurroundingCircle(e.radius);
         atk.canUse = () -> this.stuckInGroundJavelin != null;
@@ -1527,7 +1527,7 @@ class JavelinSnake extends en.Mob {
         }
         return;
     };
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("javelinThrow");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("javelinThrow");
         var javelinThrow: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         javelinThrow.addFrontRect(inf.radius, cast(inf.props.height, Float), inf.props.triggerDistance, null, null);
         javelinThrow.canUse = function(): Bool {
@@ -1605,12 +1605,12 @@ class JavelinSnake extends en.Mob {
         var javelinTargetCX2: Int = this.javelinTargetCX;
         var javelinTargetCY2: Int = this.javelinTargetCY;
         if (this._infos == null) {
-            var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+            var mobData = Data.mob.byId.get(this.type);
             this._infos = mobData;
         }
         var glowInnerColor: Int = cast(this._infos.glowInnerColor, Int);
         if (this._infos == null) {
-            var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+            var mobData = Data.mob.byId.get(this.type);
             this._infos = mobData;
         }
         var javelin: en.bu.Javelin = new en.bu.Javelin(this, a, propsSpeed, javelinTargetCX2, javelinTargetCY2, glowInnerColor, cast(this._infos.glowOuterColor, Int), inf.sfxHit);
@@ -1626,12 +1626,12 @@ class JavelinSnake extends en.Mob {
         currentJavelinBullet.createLight(16758801, 1.2 * cast(value4, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         this.currentJavelinBullet.maxDist = cast(inf.props.distance, Float) * 24.0;
         if (this._infos == null) {
-            var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+            var mobData = Data.mob.byId.get(this.type);
             this._infos = mobData;
         }
         this.currentJavelinBullet.trailColor1 = cast(this._infos.flesh1, Int);
         if (this._infos == null) {
-            var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+            var mobData = Data.mob.byId.get(this.type);
             this._infos = mobData;
         }
         this.currentJavelinBullet.trailColor2 = cast(this._infos.flesh2, Int);
@@ -1643,7 +1643,7 @@ class JavelinSnake extends en.Mob {
     };
         var fn2: (Void -> Void) = fn;
         javelinThrow.dynOnChargeComplete = fn2;
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("claw1");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("claw1");
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk4.addFrontRect(inf2.radius, cast(inf2.props.height, Float), inf2.props.distance, null, null);
         atk4.canUse = () -> !this.lastAttackUsed;
@@ -1709,7 +1709,7 @@ class JavelinSnake extends en.Mob {
         this.queueAttack(downcast, false, null);
         return;
     };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("claw2");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("claw2");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk2.addFrontRect(inf3.radius, cast(inf3.props.height, Float), inf3.props.distance, null, null);
         atk2.dynOnChargeStart = () -> {
@@ -1778,7 +1778,7 @@ class JavelinSnake extends en.Mob {
         return;
     };
         atk2.canUse = () -> !this.cd.has("land");
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("tail");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("tail");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk3.addFrontRect(inf4.radius, cast(inf4.props.height, Float), cast 0, inf4.props.distance, null);
         atk3.canUse = () -> this.lastAttackUsed;

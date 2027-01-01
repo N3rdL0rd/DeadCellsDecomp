@@ -511,20 +511,20 @@ class Bullet extends Entity {
             var n: Null<Int> = 5;
             var metaBit: Null<Int> = null;
             var visualBit: Null<Int> = null;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
+            var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
             if (genBit != null) {
-                flag = infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0;
+                flag = infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0;
             } else {
                 if (lootBit != null) {
-                    flag = infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0;
+                    flag = infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0;
                 } else {
                     if (n != null) {
-                        flag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                        flag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                     } else {
                         if (metaBit != null) {
-                            flag = infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0;
+                            flag = infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0;
                         } else {
-                            flag = (visualBit != null ? infosFlagsProps.visualFlags & 1 << cast(visualBit, Int) != 0 : true);
+                            flag = (visualBit != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true);
                         }
                     }
                 }
@@ -1013,7 +1013,7 @@ if (t <= 0.0) {
 
     public function onReachSomething(): Void {
         if (this.atk != null && super.hasReceivedAffix("PoisonBullet")) {
-            var inf: Rows.AffixRow = Data.affix.byId.get("PoisonBullet");
+            var inf = Data.affix.byId.get("PoisonBullet");
             for (dx in -2...3) {
                 {var checkPlatforms=false;var spot:Dynamic=null;var host:Entity=this;            var lastStablePt2: tool.CPoint = this.lastStablePt;
                     var cx: Int = lastStablePt2.cx;
@@ -1739,7 +1739,7 @@ if (t <= 0.0) {
         super.fixedUpdate();
         this.updateDir();
         if (this.atk != null && super.hasReceivedAffix("FireBullet") && super.distToGroundCase() <= 2.0) {
-            var inf: Rows.AffixRow = Data.affix.byId.get("FireBullet");
+            var inf = Data.affix.byId.get("FireBullet");
             this._level.addAreaAffectS(this.cx, (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy), (0.8 + Math.random() * 0.19999999999999996) * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, this.atk.sourceTier) * this.atk.dmgMultiplier, null);
             this._level.addAreaAffectS(this.cx + this.dir, (this._level == null ? null : this._level.map).getGroundY(this.cx + this.dir, this.cy), (0.8 + Math.random() * 0.19999999999999996) * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, this.atk.sourceTier) * this.atk.dmgMultiplier, null);
         }

@@ -27,7 +27,7 @@ class SharkAmmo extends en.loot.Ammo {
             this.hero = (cast parent : en.Hero);
         }
         this.hasSnapped = false;
-        var itemProps: Rows.ItemRowProps = i.getItemData().props;
+        var itemProps: Data.Item_props = i.getItemData().props;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("pickLock", cast(itemProps.duration2, Float) * this.cd.baseFps, false);
         this.radius *= cast(itemProps.size, Float);
@@ -100,7 +100,7 @@ class SharkAmmo extends en.loot.Ammo {
         }
         if (this.victim != null) {
             var item3: tool.InventItem = this.item;
-            var inf: Rows.ItemRow2 = (cast item3.getItemData());
+            var inf: Data.Item = (item3.getItemData());
             var victim2: Entity = this.victim;
             victim2.dx *= 0.5;
             var victim3: Entity = this.victim;

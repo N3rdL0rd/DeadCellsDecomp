@@ -36,9 +36,9 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
 
     public override function init(): Void {
         super.init();
-        this.collectorSpinSpeedMul = cast((cast Data.item.byId.get("CollectorSpin") : Rows.ItemRow2).props.speed, Float);
-        this.leechBuffSpeedMul = cast((cast Data.item.byId.get("LeechBuff") : Rows.ItemRow2).props.speed, Float);
-        this.wingsSpeedMul = cast((cast Data.item.byId.get("Wings") : Rows.ItemRow2).props.speed, Float);
+        this.collectorSpinSpeedMul = cast(Data.item.byId.get("CollectorSpin").props.speed, Float);
+        this.leechBuffSpeedMul = cast(Data.item.byId.get("LeechBuff").props.speed, Float);
+        this.wingsSpeedMul = cast(Data.item.byId.get("Wings").props.speed, Float);
         for (as in this.activeSkills) {
             as.restoreTimers();
         }
@@ -154,7 +154,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 }
                 if (flag2) {
                     var ratio: Float;
-                    ratio = timeLeft / cast((cast Data.item.byId.get("BackDash") : Rows.ItemRow2).commonProps.autoTransformAfter, Float);
+                    ratio = timeLeft / cast(Data.item.byId.get("BackDash").commonProps.autoTransformAfter, Float);
                     var colEarly: Int;
                     colEarly = 65792 * Math.round(255.0 * ratio);
                     var colLate: Int;
@@ -171,9 +171,9 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         }
     }
 
-    public function spawnGrenadeSkill(i: tool.InventItem, infos: Rows.ItemRow2): Void {
+    public function spawnGrenadeSkill(i: tool.InventItem, infos: Data.Item): Void {
         var g: en.Grenade;
-        var infosId: String = infos.id;
+        var infosId: String = infos.id.toString();
         switch (infosId) {
             case "ClusterBomb":
                 var clusterBomb: en.gr.ClusterBomb = new en.gr.ClusterBomb(this.hero, i);
@@ -240,17 +240,17 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         g.set_team(this.hero._team);
     }
 
-    public function spawnSideKickSkill(i: tool.InventItem, infos: Rows.ItemRow2): Void {
-        if (infos.props.mob == null) {
+    public function spawnSideKickSkill(i: tool.InventItem, infos: Data.Item): Void {
+        if (infos.props.mobId == null) {
             throw "There is no sideKickMob given for " + Std.string(i);
         }
-        var e: en.Mob = en.Mob.createSideKick(this.hero, (infos.props : Data.Item_props).mob.id, this.hero.cx, this.hero.cy - 1, this.hero.getRelevantTierFor(i));
+        var e: en.Mob = en.Mob.createSideKick(this.hero, infos.props.mob.id.toString(), this.hero.cx, this.hero.cy - 1, this.hero.getRelevantTierFor(i));
         if (e == null) {
             throw "Unknown sidekick: " + Std.string(i);
         }
     }
 
-    public function spawnDeployedTrapSkill(id: Int, i: tool.InventItem, infos: Rows.ItemRow2): Void {
+    public function spawnDeployedTrapSkill(id: Int, i: tool.InventItem, infos: Data.Item): Void {
         var decoyExplosion: Bool = false;
         var iKind: tool.InventItemKind = i.kind;
         var kindId: String;
@@ -381,7 +381,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 g.onTrigger();
                 if (g.hasReceivedAffix("OilDeploy")) {
                     var grenade:en.Grenade = g;
-                    var inf2: Rows.AffixRow = Data.affix.byId.get("OilDeploy");
+                    var inf2 = Data.affix.byId.get("OilDeploy");
                     Bresenham.iterateDisc(g.cx, g.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
                         if (grenade.sightCheckCase(inf, var2, (null:Null<Int>))) {
                             grenade._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
@@ -391,7 +391,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 }
                 if (g.hasReceivedAffix("PoisonDeploy")) {
                     var grenade:en.Grenade = g;
-                    var inf2: Rows.AffixRow = Data.affix.byId.get("PoisonDeploy");
+                    var inf2 = Data.affix.byId.get("PoisonDeploy");
                     Bresenham.iterateDisc(g.cx, g.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
                         if (grenade.sightCheckCase(inf, var2, (null:Null<Int>))) {
                             var iKind2: pr.Level = grenade._level;
@@ -402,9 +402,9 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                         return;
                     });
                 }
-                if (g.hasReceivedAffix("MiracleOfLife") && Math.random() < cast((cast Data.affix.byId.get("MiracleOfLife") : Rows.AffixRow).props.prct, Float)) {
-                    var mobData: Rows.MobRow = Data.mob.byId.get("S_HeroChicken");
-                    var affixData: Rows.AffixRow = Data.affix.byId.get("MiracleOfLife");
+                if (g.hasReceivedAffix("MiracleOfLife") && Math.random() < cast(Data.affix.byId.get("MiracleOfLife").props.prct, Float)) {
+                    var mobData = Data.mob.byId.get("S_HeroChicken");
+                    var affixData = Data.affix.byId.get("MiracleOfLife");
                     var propsPower: Dynamic = affixData.props.power;
                     var trR0_var2: libs.Rand = null;
                     var trR0_var3: Bool = false;
@@ -461,7 +461,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                     var n: Int = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
                     var hero2: en.Hero = pr.Game.ME.hero;
                     for (idx in 0...n) {
-                        var create: en.mob.S_HeroChicken = (cast en.Mob.create(mobData.id, g._level, g.cx, g.cy, Std.int((g.brutalityTier + g.survivalTier + g.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
+                        var create: en.mob.S_HeroChicken = (cast en.Mob.create(mobData.id.toString(), g._level, g.cx, g.cy, Std.int((g.brutalityTier + g.survivalTier + g.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                         hero2.addSideKick(create);
                         create.set_team(hero2._team);
                         create.parent = hero2;
@@ -577,7 +577,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                                 case BossRushStatueUnlock(id):
                                     kindId = id;
                             }
-                            var itemData: Rows.ItemRow2;
+                            var itemData: Data.Item;
                             itemData = dataItem.byId.get(kindId);
                             i._itemData = itemData;
                         }
@@ -626,7 +626,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         this.hero._level.lAudio.playEventOn(hxd.Res.sfx.active.active_grenade_throw, g, null, null, null);
     }
 
-    public function spawnPowerSkill(id: Int, i: tool.InventItem, infos: Rows.ItemRow2): Bool {
+    public function spawnPowerSkill(id: Int, i: tool.InventItem, infos: Data.Item): Bool {
         var wasPet: Bool = false;
         if (i.hasTag("PetBuff")) {
             var isPetBuffed: Null<Bool> = en.Pet.tryToBuff(this.hero, i);
@@ -642,7 +642,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             if (i.hasTag("Pet")) {
                 wasPet = true;
                 var infosId: String;
-                infosId = infos.id;
+                infosId = infos.id.toString();
                 var e: en.Pet;
                 var e2: en.pet.FlyingSword;
                 var e3: en.pet.Owl;
@@ -675,7 +675,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                         tier = this.hero.getRelevantTierFor(i);
                         count = 1;
                         if (i.hasAffix("Mitosis")) {
-                            count = cast((cast Data.affix.byId.get("Mitosis") : Rows.AffixRow).props.count, Int);
+                            count = cast(Data.affix.byId.get("Mitosis").props.count, Int);
                         }
                         j = 0;
                         while (j < count) {
@@ -701,11 +701,11 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                         e4.init();
                         this.hero._level.fx.petSpawn(e4, 6895050);
                     default:
-                        throw "No implementation for " + infos.id;
+                        throw "No implementation for " + infos.id.toString();
                 }
             } else {
                 var infosId2: String;
-                infosId2 = infos.id;
+                infosId2 = infos.id.toString();
                 var n: Int;
                 var runningPowers: Array<pow.CollectorSpin>;
                 var activeSkill: tool.hero.HeroActiveSkillsManager.HeroActiveSkill;
@@ -908,7 +908,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                             new pow.Wings(this.hero, i);
                         }
                     default:
-                        throw "No implementation for " + infos.id;
+                        throw "No implementation for " + infos.id.toString();
                 }
             }
         }
@@ -922,9 +922,9 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         if (kindId != "CollectorSpin") {
             super.interruptPowers(pow.CollectorSpin);
         }
-        var infos: Rows.ItemRow2 = i.getItemData();
+        var infos: Data.Item = i.getItemData();
         var wasPet: Bool = false;
-        var infosGroup: Int = infos.group;
+        var infosGroup: Int = infos.group.toInt();
         switch (infosGroup) {
             case 0:
                 this.spawnDeployedTrapSkill(id, i, infos);
@@ -946,7 +946,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         var passivePower: PassivePower = this.passivePowers[id];
         var flag: Bool;
         if (passivePower != null) {
-            var itemData: Rows.ItemRow2;
+            var itemData: Data.Item;
             if (passivePower.item == null) {
                 itemData = null;
             } else {
@@ -954,7 +954,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 passivePowerItem = passivePower.item;
                 itemData = passivePowerItem.getItemData();
             }
-            flag = itemData.id == k;
+            flag = itemData.id.toString() == k;
         } else {
             flag = false;
         }

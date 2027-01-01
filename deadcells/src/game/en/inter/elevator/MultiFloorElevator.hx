@@ -44,9 +44,9 @@ class MultiFloorElevator extends en.inter.Elevator {
                 dataLevel = Data.level;
                 var byId: haxe.ds.StringMap<Dynamic>;
                 byId = dataLevel.byId;
-                var level: Rows.LevelRow2;
+                var level: Data.Level;
                 level = dataLevel.byId.get(biome.id);
-                if (level != null && level.biome == "Bank") {
+                if (level != null && level.biomeId == Data.BiomeKind.Bank) {
                     biomeStats.push(biome);
                 }
             }

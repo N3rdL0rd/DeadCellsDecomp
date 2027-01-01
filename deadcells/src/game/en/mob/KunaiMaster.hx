@@ -188,7 +188,7 @@ class KunaiMaster extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("first");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("first");
         var lastShootAng: Array<Float> = (untyped [0.0]);
         var ang: Array<Float> = (untyped [0.0]);
         var aiming: Array<Bool> = (untyped [true]);
@@ -293,7 +293,7 @@ class KunaiMaster extends en.Mob {
             }
         };
         a.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("chain");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("chain");
         var a2: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         a2.dynOnChargeStart = () -> {
         if (this.count <= 0) {
@@ -339,7 +339,7 @@ class KunaiMaster extends en.Mob {
             }
         };
         a2.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("swap");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("swap");
         this.swapSkill = new OldSkill(inf2.id, this, function(_arg: Float) {
         this._level.fx.dash(this, cast(this.swapSkill.data, Int), 7628951);
         this._level.fx.smokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 7628951, null, null);
@@ -351,7 +351,7 @@ class KunaiMaster extends en.Mob {
         this.swapSkill.useSoundsFromMob(inf2);
         this.swapSkill.setTimers(inf2.charge, inf2.coolDown, null);
         this.swapSkill.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 7628951); };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("flee");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("flee");
         this.fleeSkill = super.createOldSkill(inf3.id, null);
         this.fleeSkill.setTimers(inf3.charge, inf3.coolDown, null);
         this.fleeSkill.useSoundsFromMob(inf3);
@@ -904,7 +904,7 @@ class KunaiMaster extends en.Mob {
         super.setAffectS(49, 3.5);
     }
 
-    public function shoot(inf: Rows.MobSkillRow, ang: Float): Void {
+    public function shoot(inf: Data.Mob_skill, ang: Float): Void {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         var b: en.Bullet = en.Bullet.shoot(this, atk, ang, inf.props.speed, "smallArrow");
         var p: HParticle = this._level.fx.playAnimOld("shot", super.get_shootX() + Math.cos(ang) * 30.0, this.get_shootY() + Math.sin(ang) * 30.0, this.dir, null, null, null);

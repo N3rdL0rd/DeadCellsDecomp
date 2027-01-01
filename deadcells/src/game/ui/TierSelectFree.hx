@@ -229,7 +229,7 @@ class TierSelectFree extends TierSelect {
             var tw2: Tweenie = this.tw;
             var value: Float = this.selection.width / 2.0;
             layoutKey = "ts_speedCursor";
-            var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
@@ -238,7 +238,7 @@ class TierSelectFree extends TierSelect {
             var tw3: Tweenie = this.tw;
             var value2: Float = this.selection.width / 2.0;
             layoutKey = "ts_speedCursor";
-            var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v03: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
@@ -247,7 +247,7 @@ class TierSelectFree extends TierSelect {
             var tw4: Tweenie = this.tw;
             var selectionHeight: Int = this.selection.height;
             layoutKey = "ts_speedCursor";
-            var v04: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v04: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v04 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
@@ -259,7 +259,7 @@ class TierSelectFree extends TierSelect {
 
     public function scrollIncreaseFeedback(delta: Int): Void {
         var offset: Int = Std.int(this.get_pixelScale() * 8.0) * -delta;
-        var v02: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("ts_speedCursor").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
         }

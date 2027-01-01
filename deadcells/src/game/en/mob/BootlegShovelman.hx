@@ -15,7 +15,7 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
     }
 
     public var repelSkill: OldSkill;
-    public var repelSkillInf: Rows.MobSkillRow;
+    public var repelSkillInf: Data.Mob_skill;
     public var repelArea: tool.Area;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool) {
@@ -129,7 +129,7 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shovelAttack");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("shovelAttack");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.setTimers(inf.charge, inf.coolDown, inf.lockAiAfter);
         atk.fxStartFrame = Std.int(cast(inf.props.delay, Float));

@@ -188,7 +188,7 @@ class CrossbowMan extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("shoot");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = () -> !this.cd.has("melee");
         atk.addFrontRect((11:Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
@@ -241,7 +241,7 @@ class CrossbowMan extends en.Mob {
             }
             this.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
         };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("ark2");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("ark2");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk3.addFrontRect((11:Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
         atk3.dynOnChargeStart = () -> {
@@ -276,7 +276,7 @@ class CrossbowMan extends en.Mob {
         this.throwArrows(2, tool.atk.AttackUtils.createFromMob(this, inf4.power, null), true);
         return;
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("atkMelee");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("atkMelee");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontCircle(inf2.radius, null, null);
         atk2.dynOnChargeStart = () -> {
@@ -321,7 +321,7 @@ class CrossbowMan extends en.Mob {
         }
         return;
     };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("swap");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("swap");
         this.swap = new OldSkill(inf3.id, this, function(_arg: Float) {
         this._level.fx.dash(this, cast(this.swap.data, Int), 7628951);
         this._level.fx.smokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 7628951, null, null);
@@ -470,8 +470,8 @@ class CrossbowMan extends en.Mob {
             }
             var canBeHitByThis: Bool;
             canBeHitByThis = e2.canBeHitBy(this);
-            var oldSkillInfos: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
-            var props2: Rows.MobSkillRowProps = oldSkillInfos.props;
+            var oldSkillInfos: Data.Mob_skill = super.getOldSkillInfos("shoot");
+            var props2: Data.Mob_skill_props = oldSkillInfos.props;
             range = oldSkillInfos.props.range;
             var flag: Bool;
             if (e2.life > 0 && !e2.destroyed && canBeHitByThis && cast(range, Int) >= distCase) {
@@ -1083,17 +1083,17 @@ class CrossbowMan extends en.Mob {
                     }
                     var rand: Float;
                     rand = dir * (0.4 + Math.random() * 0.19999999999999996);
-                    var oldSkillInfos2: Rows.MobSkillRow;
+                    var oldSkillInfos2: Data.Mob_skill;
                     oldSkillInfos2 = super.getOldSkillInfos("shoot");
-                    var props3: Rows.MobSkillRowProps;
+                    var props3: Data.Mob_skill_props;
                     props3 = oldSkillInfos2.props;
                     var value12: Float;
                     value12 = rand * cast(oldSkillInfos2.props.bump, Float);
                     var negRand: Float;
                     negRand = -(0.1 + Math.random() * 0.1);
-                    var oldSkillInfos3: Rows.MobSkillRow;
+                    var oldSkillInfos3: Data.Mob_skill;
                     oldSkillInfos3 = super.getOldSkillInfos("shoot");
-                    var props4: Rows.MobSkillRowProps;
+                    var props4: Data.Mob_skill_props;
                     props4 = oldSkillInfos3.props;
                     e2.bump(value12, negRand * cast(oldSkillInfos3.props.bump, Float), null);
                 }

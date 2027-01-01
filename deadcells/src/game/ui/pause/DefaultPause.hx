@@ -575,7 +575,7 @@ class DefaultPause extends Pause {
                     }
                     item._itemData = dataItem.byId.get(str2);
                 }
-                var isAffectedByTier: Bool = item.isAffectedByTier(hero, item._itemData.tier1);
+                var isAffectedByTier: Bool = item.isAffectedByTier(hero, item._itemData.tier1Id.toString());
                 if (isAffectedByTier) {
                     if (item._itemData == null) {
                         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -622,7 +622,7 @@ class DefaultPause extends Pause {
                         }
                         item._itemData = dataItem2.byId.get(str2);
                     }
-                    mainTier = item._itemData.tier1;
+                    mainTier = item._itemData.tier1Id.toString();
                 } else {
                     if (item._itemData == null) {
                         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -669,7 +669,7 @@ class DefaultPause extends Pause {
                         }
                         item._itemData = dataItem3.byId.get(str2);
                     }
-                    mainTier = item._itemData.tier2;
+                    mainTier = item._itemData.tier2Id.toString();
                 }
             }
             var backpackName: Text = this.backpackName;
@@ -955,7 +955,7 @@ class DefaultPause extends Pause {
                                 }
                                 item._itemData = dataItem4.byId.get(str);
                             }
-                            flag = item._itemData.tier1 != (str = null);
+                            flag = item._itemData.tier1Id.toString() != (str = null);
                         } else {
                             flag = false;
                         }
@@ -1005,7 +1005,7 @@ class DefaultPause extends Pause {
                                 }
                                 item._itemData = dataItem5.byId.get(str);
                             }
-                            var tier: String = item._itemData.tier1;
+                            var tier: String = item._itemData.tier1Id.toString();
                             var nestedShort = false;
                             var str25: String;
                             if (item.hasAffix("Legendary")) {
@@ -1287,7 +1287,7 @@ class DefaultPause extends Pause {
                                             }
                                             item._itemData = dataItem6.byId.get(enumParam);
                                         }
-                                        flag2 = item._itemData.tier1 != (enumParam = null);
+                                        flag2 = item._itemData.tier1Id.toString() != (enumParam = null);
                                     } else {
                                         flag2 = false;
                                     }
@@ -1325,7 +1325,7 @@ class DefaultPause extends Pause {
                                             }
                                             item._itemData = dataItem7.byId.get(enumParam);
                                         }
-                                        untranslated = item.getHtmlName(item._itemData.tier1);
+                                        untranslated = item.getHtmlName(item._itemData.tier1Id.toString());
                                     } else {
                                         if (tier == "Brutality") {
                                             var langT5: GetText = Lang.t;
@@ -2444,7 +2444,7 @@ class DefaultPause extends Pause {
                     }
                     item._itemData = dataItem.byId.get(enumParam);
                 }
-                mainTier = item._itemData.tier1;
+                mainTier = item._itemData.tier1Id.toString();
                 enumParam = mainTier;
                 tierIcon = new TierIcon(mainTier, flowIcon);
                 scaleX = this.get_pixelScale() * 0.6;
@@ -2517,8 +2517,8 @@ class DefaultPause extends Pause {
                     }
                     item._itemData = dataItem2.byId.get(enumParam2);
                 }
-                for (synergy in (cast item._itemData.synergy : Array<{ var tag: String; var trigger: Bool; }>)) {
-                    t = t + SynergyUIHandler.getSynergyIcon(synergy.tag, null);
+                for (synergy in item._itemData.synergy.castArray()) {
+                    t = t + SynergyUIHandler.getSynergyIcon(synergy.tagId.toString(), null);
                 }
             }
             enumParam2 = item.getGameplayDesc(null);
@@ -2606,7 +2606,7 @@ class DefaultPause extends Pause {
         var title4: Text = this.title;
         var bg4: BG = this.bg;
         var str: String = (bg4.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-        var v02: Null<Float> = (cast Data.gui.byId.get(str) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(str).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + str;
         }
@@ -2622,14 +2622,14 @@ class DefaultPause extends Pause {
         var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg5: BG = this.bg;
         var str2: String = (bg5.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-        var v07: Null<Float> = (cast Data.gui.byId.get(str2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v07: Null<Float> = Data.gui.byId.get(str2).v0;
         if (v07 == null) {
             throw "Castle - GUI : there is no float value for " + str2;
         }
         var process6: Process = bg5.process;
         var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var str3: String = (bg5.topBotSame ? "op_paddingTop" : "op_paddingBot");
-        var v03: Null<Float> = (cast Data.gui.byId.get(str3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v03: Null<Float> = Data.gui.byId.get(str3).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + str3;
         }
@@ -2642,7 +2642,7 @@ class DefaultPause extends Pause {
         var padV: Int = Std.int((value4 - this.weaLeft.hei * 2) / 3.0);
         var weaLeft2: NewItemDesc = this.weaLeft;
         var rpGuiKey = "pa_paddingLeftRight";
-        var v04: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v04: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
@@ -2652,7 +2652,7 @@ class DefaultPause extends Pause {
         var weaLeft3: NewItemDesc = this.weaLeft;
         var bg2: BG = this.bg;
         rpGuiKey = (bg2.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-        var v08: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v08: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
         if (v08 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
@@ -2744,7 +2744,7 @@ class DefaultPause extends Pause {
         var amulet4: NewItemDesc = this.amulet;
         var value5: Float = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) - this.amulet.x;
         rpGuiKey = "pa_paddingLeftRight";
-        var v09: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v09: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
         if (v09 == null) {
             throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
@@ -2835,7 +2835,7 @@ class DefaultPause extends Pause {
         var botMenu4: h2d.Flow = this.botMenu;
         var bg6: BG = this.bg;
         var str4: String = (bg6.topBotSame ? "op_paddingTop" : "op_paddingBot");
-        var v05: Null<Float> = (cast Data.gui.byId.get(str4) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v05: Null<Float> = Data.gui.byId.get(str4).v0;
         if (v05 == null) {
             throw "Castle - GUI : there is no float value for " + str4;
         }
@@ -2849,7 +2849,7 @@ class DefaultPause extends Pause {
         var customStageHeight7: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg3: BG = this.bg;
         var str5: String = (bg3.topBotSame ? "op_paddingTop" : "op_paddingBot");
-        var v06: Null<Float> = (cast Data.gui.byId.get(str5) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v06: Null<Float> = Data.gui.byId.get(str5).v0;
         if (v06 == null) {
             throw "Castle - GUI : there is no float value for " + str5;
         }
@@ -3395,7 +3395,7 @@ class DefaultPause extends Pause {
 
     public override function postUpdate(): Void {
         var value: Float = this.ftime * 0.1;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("co_blinkCursorSpeed").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
         }

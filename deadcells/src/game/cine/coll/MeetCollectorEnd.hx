@@ -717,7 +717,7 @@ class MeetCollectorEnd extends GameCinematic {
         }, 700, null);
         this.cm.__add(function(): Void {
         var potionAudio = pr.Game.ME.curLevel.lAudio;
-        var potionSound = (hxd.Res.sfx.cine.rtc_collector_potion_loop);
+        var potionSound = hxd.Res.sfx.cine.rtc_collector_potion_loop;
         var potionA = this.collector;
         var potionB = this.collector;
         potionAudio.playEventAt(potionSound, (potionA.cx + potionA.xr) * 24.0, (potionB.cy + potionB.yr) * 24.0 - potionB.hei * 0.5, null, null, null).holdWhile(() -> !this.destroyed, true, (null : (hxd.snd.Channel -> Void)));

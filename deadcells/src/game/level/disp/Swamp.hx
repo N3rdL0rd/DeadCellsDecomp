@@ -80,7 +80,7 @@ class Swamp extends BiomeDisp {
 
     public function new(p: pr.Level, map: LevelMap) {
         this.swampSeq = 0;
-        super(p, map, (cast Data.level.byId.get("Swamp") : Rows.LevelRow2).parallax);
+        super(p, map, Data.level.byId.get("Swamp").parallax);
         Assets.loadAtlas(DynamicLoadAtlas.FxTick);
         var s: TopFx = new TopFx(null);
         this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN_FX);
@@ -447,7 +447,7 @@ class Swamp extends BiomeDisp {
         if (flag2) {
             return;
         }
-        if (this.lmap.infos.group != 1 && z.ymax - z.ymin >= 4 && z.xmax - z.xmin >= 5 && z.flags & 8 != 0 && z.flags & 16 == 0 && z.flags & 262144 == 0 && z.flags & 2048 == 0) {
+        if (this.lmap.infos.group != Data.Level_group.Transition && z.ymax - z.ymin >= 4 && z.xmax - z.xmin >= 5 && z.flags & 8 != 0 && z.flags & 16 == 0 && z.flags & 262144 == 0 && z.flags & 2048 == 0) {
             this.addTreeHole(z);
         }
     }
@@ -719,8 +719,8 @@ class Swamp extends BiomeDisp {
         var flag2: Bool;
         var flag3: Bool;
         var flag4: Bool;
-        var lmapInfos: Rows.LevelRow2;
-        var props: Rows.LevelRowProps;
+        var lmapInfos: Data.Level;
+        var props: Data.Level_props;
         super.postUpdate();
         for (insect in this.flyingInsects) {
             insect.hbe.visible = false;
@@ -834,15 +834,15 @@ class Swamp extends BiomeDisp {
         }
     }
 
-    public override function parallaxHFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Rows.LevelParallaxRow, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), y: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
-        this.parallaxVFillName = inf.name == "TreeE" ? null : inf.tileName;
+    public override function parallaxHFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Data.Level_parallax, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), y: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
+        this.parallaxVFillName = inf.name == Data.Level_parallaxKind.TreeE ? null : inf.tileName;
         super.parallaxHFill(p, cast tiles, inf, rng, onAdd, this.lowerWaterLevel, null);
     }
 
-    public override function getParallaxOnAddCallback(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Rows.LevelParallaxRow): ((Float, Null<Float>, Int) -> Void) {
+    public override function getParallaxOnAddCallback(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Data.Level_parallax): ((Float, Null<Float>, Int) -> Void) {
         var fn: ((Float, Float, Int) -> Void) = (function(x: Float, y: Float, ti: Int): Void {
             var vTiles: Array<h2d.Tile> = cast tiles;
-            var props2: Rows.LevelParallaxRowProps = inf.props;
+            var props2: Data.Level_parallax_props = inf.props;
             if (props2.vFillAngle != null) {
                 vTiles = [this.level.slib.getTile(this.parallaxVFillName, ti, 0.0, 1.0, null)];
             } else {
@@ -861,7 +861,7 @@ class Swamp extends BiomeDisp {
                     vTiles = cast tiles2;
                 }
             }
-            var props3: Rows.LevelParallaxRowProps = inf.props;
+            var props3: Data.Level_parallax_props = inf.props;
             var xOffset: Float = (props3.vFillAngle != null ? -tiles[ti].height * Math.tan(cast(inf.props.vFillAngle, Float) * 0.01745329238) : 0.0);
             p.vfill(vTiles, x, y - tiles[ti].height, p.bounds.yMin, null, this.rng.random, null, xOffset);
         });
@@ -879,9 +879,9 @@ class Swamp extends BiomeDisp {
         this.cloudShader.alpha = 0.5;
     }
 
-    public override function onAddParallax(inf: Rows.LevelParallaxRow, p: Parallax, pg: ParallaxGroup): Void {
+    public override function onAddParallax(inf: Data.Level_parallax, p: Parallax, pg: ParallaxGroup): Void {
         super.onAddParallax(inf, p, pg);
-        if ((inf.reflected || inf.isCloud || inf.name == "Frontfog") && pg != null && this.waterZones.length > 0) {
+        if ((inf.reflected || inf.isCloud || inf.name == Data.Level_parallaxKind.Frontfog) && pg != null && this.waterZones.length > 0) {
             this.toUpdate.push(pg);
         }
     }

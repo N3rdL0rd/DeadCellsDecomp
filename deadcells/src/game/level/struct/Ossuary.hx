@@ -9,7 +9,7 @@ import steam.Api;
 class Ossuary extends level.LevelStruct {
     public var longCpt: Int;
 
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         this.longCpt = 2;
         super(user, level, rng);
     }

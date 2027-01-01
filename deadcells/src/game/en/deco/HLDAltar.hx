@@ -31,8 +31,8 @@ class HLDAltar extends en.Deco {
         var friendAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Friends);
         super.initSprite(friendAtlas, "hyperLightDrifterRoom", 0.5, 1.0, Const.DP_ROOM_BACK, null, null, null);
         this._level.lDisp.applyLayerConf(this.spr, "MainBackProps", 0.5);
-        var cfg: { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } = this._level.lDisp.getLayerConf("MainBackProps");
-        if (cfg != null && cfg.lightType != 0) {
+        var cfg: Data.Biome_layers = this._level.lDisp.getLayerConf("MainBackProps");
+        if (cfg != null && cfg.lightType != Data.Biome_layers_lightType.None) {
             var friendAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Friends);
             if (friendAtlas != null) {
                 var normalMapTexture: h3d.mat.Texture;

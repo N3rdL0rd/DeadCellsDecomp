@@ -11,44 +11,44 @@ class InventItem implements hxbit.Serializable {
 
     public static function fromItem(k: String, iLevel: Null<Int>): tool.InventItem {
         var ik: tool.InventItemKind = null;
-        var inf: Rows.ItemRow2 = Data.item.byId.get(k);
+        var inf = Data.item.byId.get(k);
         if (inf == null) {
             throw "Invalid ItemKind: " + k;
         }
-        if (!(inf.group != 0 && inf.group != 1 && inf.group != 2 && inf.group != 3)) {
+        if (!(inf.group != Data.Item_group.DeployedTrap && inf.group != Data.Item_group.Grenade && inf.group != Data.Item_group.SideKick && inf.group != Data.Item_group.Power)) {
             ik = tool.InventItemKind.Active(k);
         } else {
-            if (inf.group == 8) {
+            if (inf.group == Data.Item_group.BagItem) {
                 ik = tool.InventItemKind.BagItem(k);
             } else {
-                if (inf.group == 10) {
+                if (inf.group == Data.Item_group.Consumable) {
                     ik = tool.InventItemKind.Consumable(k);
                 } else {
-                    if (inf.group == 11) {
+                    if (inf.group == Data.Item_group.PreciousLoot) {
                         ik = tool.InventItemKind.PreciousLoot(k);
                     } else {
-                        if (!(inf.group != 4 && inf.group != 5 && inf.group != 6)) {
+                        if (!(inf.group != Data.Item_group.Melee && inf.group != Data.Item_group.Ranged && inf.group != Data.Item_group.Shield)) {
                             ik = tool.InventItemKind.Weapon(k);
                         } else {
-                            if (inf.group == 7) {
+                            if (inf.group == Data.Item_group.Talisman) {
                                 ik = tool.InventItemKind.Talisman(k);
                             } else {
-                                if (inf.group == 12) {
+                                if (inf.group == Data.Item_group.Perk) {
                                     ik = tool.InventItemKind.Perk(k);
                                 } else {
-                                    if (inf.group == 9) {
+                                    if (inf.group == Data.Item_group.Meta) {
                                         ik = tool.InventItemKind.Meta(k);
                                     } else {
-                                        if (inf.group == 13) {
+                                        if (inf.group == Data.Item_group.Skin) {
                                             ik = tool.InventItemKind.Skin(k);
                                         } else {
-                                            if (inf.group == 14) {
+                                            if (inf.group == Data.Item_group.Head) {
                                                 ik = tool.InventItemKind.Head(k);
                                             } else {
-                                                if (inf.group == 15) {
+                                                if (inf.group == Data.Item_group.Aspect) {
                                                     ik = tool.InventItemKind.Aspect(k);
                                                 } else {
-                                                    if (inf.group == 16) {
+                                                    if (inf.group == Data.Item_group.BossRushStatueUnlock) {
                                                         ik = tool.InventItemKind.BossRushStatueUnlock(k);
                                                     }
                                                 }
@@ -63,7 +63,7 @@ class InventItem implements hxbit.Serializable {
             }
         }
         if (ik == null) {
-            throw 'Cannot convert $k(${inf.group}) into InventItem';
+            throw 'Cannot convert $k(${inf.group.toInt()}) into InventItem';
         }
         var i: tool.InventItem = new tool.InventItem(ik);
         if (iLevel != null) {
@@ -71,19 +71,19 @@ class InventItem implements hxbit.Serializable {
         }
         i.getItemData();
         var hasTier: Bool;
-        if (i._itemData.tier1 == null) {
-            hasTier = i.getItemData().tier2 != null;
+        if (i._itemData.tier1Id == null) {
+            hasTier = i.getItemData().tier2Id != null;
         } else {
             hasTier = true;
         }
         var flag2: Bool;
         if (!hasTier) {
-            var itemData: Rows.ItemRow2 = i.getItemData();
-            if (itemData.group != 0 && itemData.group != 1 && itemData.group != 2 && itemData.group != 3) {
+            var itemData: Data.Item = i.getItemData();
+            if (itemData.group != Data.Item_group.DeployedTrap && itemData.group != Data.Item_group.Grenade && itemData.group != Data.Item_group.SideKick && itemData.group != Data.Item_group.Power) {
                 i.getItemData();
-                var itemData2: Rows.ItemRow2;
+                var itemData2: Data.Item;
                 itemData2 = i._itemData;
-                flag2 = itemData2.group == 4 || itemData2.group == 5 || itemData2.group == 6;
+                flag2 = itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield;
             } else {
                 flag2 = true;
             }
@@ -95,12 +95,12 @@ class InventItem implements hxbit.Serializable {
         }
         var flag3: Bool;
         if (i.hasTag("Unique")) {
-            var itemData3: Rows.ItemRow2 = i.getItemData();
-            if (itemData3.group != 0 && itemData3.group != 1 && itemData3.group != 2 && itemData3.group != 3) {
+            var itemData3: Data.Item = i.getItemData();
+            if (itemData3.group != Data.Item_group.DeployedTrap && itemData3.group != Data.Item_group.Grenade && itemData3.group != Data.Item_group.SideKick && itemData3.group != Data.Item_group.Power) {
                 i.getItemData();
-                var itemData4: Rows.ItemRow2;
+                var itemData4: Data.Item;
                 itemData4 = i._itemData;
-                flag3 = itemData4.group == 4 || itemData4.group == 5 || itemData4.group == 6;
+                flag3 = itemData4.group == Data.Item_group.Melee || itemData4.group == Data.Item_group.Ranged || itemData4.group == Data.Item_group.Shield;
             } else {
                 flag3 = true;
             }
@@ -221,7 +221,7 @@ class InventItem implements hxbit.Serializable {
     @:s public var permanentId: Int;
     @:s public var altItem: tool.InventItem;
     @:s public var overridedMoneyValue: Null<Int>;
-    public var _itemData: Rows.ItemRow2;
+    public var _itemData: Data.Item;
 
     public dynamic function getCountdown(): { var i: Int; @:optional var max: Null<Int>; } {
         return null;
@@ -290,8 +290,8 @@ class InventItem implements hxbit.Serializable {
         return item;
     }
 
-    public static function canBeUpgraded(i: Rows.ItemRow2): Bool {
-        return i.group == 0 || i.group == 1 || i.group == 3 || i.group == 4 || i.group == 5 || i.group == 6;
+    public static function canBeUpgraded(i: Data.Item): Bool {
+        return i.group == Data.Item_group.DeployedTrap || i.group == Data.Item_group.Grenade || i.group == Data.Item_group.Power || i.group == Data.Item_group.Melee || i.group == Data.Item_group.Ranged || i.group == Data.Item_group.Shield;
     }
 
     public function getRawItemLevel(): Int {
@@ -314,14 +314,14 @@ class InventItem implements hxbit.Serializable {
     public function onReload(): Void {
         for (k in this.affixes.copy()) {
             var dataAffix = Data.affix;
-            var aInf: Dynamic = (cast dataAffix.byId.get(k) : Rows.AffixRow);
+            var aInf: Dynamic = dataAffix.byId.get(k);
             if (aInf == null) {
                 this.affixes.remove(k);
             }
         }
         for (k in this.inactiveAffixes.copy()) {
             var dataAffix2 = Data.affix;
-            var aInf2: Dynamic = (cast dataAffix2.byId.get(k) : Rows.AffixRow);
+            var aInf2: Dynamic = dataAffix2.byId.get(k);
             if (aInf2 == null) {
                 this.inactiveAffixes.remove(k);
             }
@@ -546,11 +546,11 @@ class InventItem implements hxbit.Serializable {
                         }
                         this._itemData = dataItem2.byId.get(enumParam2);
                     }
-                    var list: Array<{ var affix: String; }>;
-                    list = ([] : Array<{ var affix: String; }>);
-                    for (legendAffixe in this._itemData.legendAffixes) {
+                    var list: Array<Data.Item_legendAffixes>;
+                    list = ([] : Array<Data.Item_legendAffixes>);
+                    for (legendAffixe in this._itemData.legendAffixes.castArray()) {
                         enumParam2 = a;
-                        if (legendAffixe.affix == a) {
+                        if (legendAffixe.affixId.toString() == a) {
                             list.push(legendAffixe);
                         }
                     }
@@ -594,11 +594,11 @@ class InventItem implements hxbit.Serializable {
                         }
                         i._itemData = dataItem3.byId.get(enumParam2);
                     }
-                    var list2: Array<{ var affix: String; }>;
-                    list2 = ([] : Array<{ var affix: String; }>);
-                    for (legendAffixe2 in i._itemData.legendAffixes) {
+                    var list2: Array<Data.Item_legendAffixes>;
+                    list2 = ([] : Array<Data.Item_legendAffixes>);
+                    for (legendAffixe2 in i._itemData.legendAffixes.castArray()) {
                         enumParam2 = a;
-                        if (legendAffixe2.affix == a) {
+                        if (legendAffixe2.affixId.toString() == a) {
                             list2.push(legendAffixe2);
                         }
                     }
@@ -629,7 +629,7 @@ class InventItem implements hxbit.Serializable {
 
     public function createPairedItem(): tool.InventItem {
         if (this.hasTag("DualWeaponBase")) {
-            var otherItem: tool.InventItem = tool.InventItem.fromItem(this.getItemData().commonProps.item, null);
+            var otherItem: tool.InventItem = tool.InventItem.fromItem(this.getItemData().commonProps.itemId.toString(), null);
             this.setPairedItem(otherItem);
             otherItem.setPairedItem(this);
             return otherItem;
@@ -641,7 +641,7 @@ class InventItem implements hxbit.Serializable {
         var total: Int = 0;
         var ident: Int = 0;
         for (k in this.affixes) {
-            if ((cast Data.affix.byId.get(k) : Rows.AffixRow).group != 2 && (cast Data.affix.byId.get(k) : Rows.AffixRow).group != 3) {
+            if (Data.affix.byId.get(k).group != Data.Affix_group.Basic && Data.affix.byId.get(k).group != Data.Affix_group.Advanced) {
                 continue;
             }
             if (i.hasAffix(k)) {
@@ -655,7 +655,7 @@ class InventItem implements hxbit.Serializable {
     }
 
     public function getRandomTierAffixCount(): Int {
-        if (this.getItemData().group != 7) {
+        if (this.getItemData().group != Data.Item_group.Talisman) {
             return 0;
         }
         if (this.getAdjustedItemLevel() <= 1) {
@@ -671,7 +671,7 @@ class InventItem implements hxbit.Serializable {
 
     public function getMiscAffixCount(): Int {
         if (this.getAdjustedItemLevel() <= 1) {
-            return (this.getItemData().group == 7 ? 1 : 0);
+            return (this.getItemData().group == Data.Item_group.Talisman ? 1 : 0);
         }
         var value: Float = (this.getAdjustedItemLevel() + 1) / 3.0;
         if (value >= 0.0) {
@@ -682,7 +682,7 @@ class InventItem implements hxbit.Serializable {
     }
 
     public function getStatBonusCount(): Int {
-        if (this.getItemData().group == 7) {
+        if (this.getItemData().group == Data.Item_group.Talisman) {
             if (this.getAdjustedItemLevel() <= 1) {
                 return 0;
             }
@@ -738,7 +738,7 @@ class InventItem implements hxbit.Serializable {
             return Std.int(cast 200);
         }
         var round: Int = Std.int(cast 10);
-        var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("ForgeRerollCost"));
+        var truelleData: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get("ForgeRerollCost"));
         var values: Array<Float> = (truelleData == null ? null : truelleData.value0);
         var ratio: Float = values[this.hasAffix("Legendary") ? 4 : this.getUpgradeLevel()];
         var n: Int = 0;
@@ -763,7 +763,7 @@ class InventItem implements hxbit.Serializable {
         }
         var round: Int = Std.int(cast 10);
         var defaultPriceWithAffixes: Int = this.getDefaultPriceWithAffixes();
-        var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("ForgeRefineCost"));
+        var truelleData: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get("ForgeRefineCost"));
         var defaultPriceWithAffixes2: Float = defaultPriceWithAffixes;
         var values: Array<Float> = (truelleData == null ? null : truelleData.value0);
         return Math.floor(defaultPriceWithAffixes2 * values[this.getUpgradeLevel()] / round) * round;
@@ -785,7 +785,7 @@ class InventItem implements hxbit.Serializable {
             return 0.0;
         }
         var statBonusCount: Int = this.getStatBonusCount();
-        return statBonusCount * (this.getItemData().group == 7 ? 0.05 : 0.01);
+        return statBonusCount * (this.getItemData().group == Data.Item_group.Talisman ? 0.05 : 0.01);
     }
 
     public function hasLevels(): Bool {
@@ -801,11 +801,11 @@ class InventItem implements hxbit.Serializable {
         } else {
             return false;
         }
-        var itemData: Rows.ItemRow2 = this._itemData;
+        var itemData: Data.Item = this._itemData;
         var flag: Bool;
-        if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
-            var itemData2: Rows.ItemRow2 = this.getItemData();
-            flag = itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3;
+        if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
+            var itemData2: Data.Item = this.getItemData();
+            flag = itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power;
         } else {
             flag = true;
         }
@@ -814,7 +814,7 @@ class InventItem implements hxbit.Serializable {
         } else {
             return true;
         }
-        return this._itemData.group == 7;
+        return this._itemData.group == Data.Item_group.Talisman;
     }
 
     public function hasDamageReduction(): Bool {
@@ -824,13 +824,13 @@ class InventItem implements hxbit.Serializable {
             } else {
                 return false;
             }
-            var itemData: Rows.ItemRow2 = this._itemData;
+            var itemData: Data.Item = this._itemData;
             var flag: Bool;
-            if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
+            if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
                 this.getItemData();
-                var itemData2: Rows.ItemRow2;
+                var itemData2: Data.Item;
                 itemData2 = this._itemData;
-                flag = itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3;
+                flag = itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power;
             } else {
                 flag = true;
             }
@@ -839,7 +839,7 @@ class InventItem implements hxbit.Serializable {
             } else {
                 return true;
             }
-            return this._itemData.group == 7;
+            return this._itemData.group == Data.Item_group.Talisman;
         }
         return true;
     }
@@ -902,7 +902,7 @@ class InventItem implements hxbit.Serializable {
             if (hero != null) {
                 var hero2: en.Hero = (pr.Game.ME != null ? pr.Game.ME.hero : null);
                 if (hero2.inventory.hasItem("P_Ammo")) {
-                    power = (cast Data.item.byId.get("P_Ammo") : Rows.ItemRow2).props.power;
+                    power = Data.item.byId.get("P_Ammo").props.power;
                 } else {
                     power = 1;
                 }
@@ -930,9 +930,9 @@ class InventItem implements hxbit.Serializable {
             n2 = 0;
         }
         var n3: Int = n + n2;
-        var power2: Null<Int> = (this.hasAffix("ExtraAmmo") ? (cast Data.affix.byId.get("ExtraAmmo") : Rows.AffixRow).props.power : 0);
+        var power2: Null<Int> = (this.hasAffix("ExtraAmmo") ? Data.affix.byId.get("ExtraAmmo").props.power : 0);
         var n4: Int = n3 + cast(power2, Int);
-        var power3: Null<Int> = (this.hasAffix("ExtraAmmoFew") ? (cast Data.affix.byId.get("ExtraAmmoFew") : Rows.AffixRow).props.power : 0);
+        var power3: Null<Int> = (this.hasAffix("ExtraAmmoFew") ? Data.affix.byId.get("ExtraAmmoFew").props.power : 0);
         var value: Float = n4 + cast(power3, Int);
         return Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
     }
@@ -993,17 +993,17 @@ class InventItem implements hxbit.Serializable {
     }
 
     public function canBeSold(useMeta: Null<Bool> = true): Bool {
-        var itemData: Rows.ItemRow2 = this.getItemData();
+        var itemData: Data.Item = this.getItemData();
         var flag: Bool;
-        if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
-            var itemData2: Rows.ItemRow2 = this.getItemData();
-            flag = itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3;
+        if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
+            var itemData2: Data.Item = this.getItemData();
+            flag = itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power;
         } else {
             flag = true;
         }
         var flag2: Bool;
         if (!flag) {
-            flag2 = this.getItemData().group == 7;
+            flag2 = this.getItemData().group == Data.Item_group.Talisman;
         } else {
             flag2 = true;
         }
@@ -1027,7 +1027,7 @@ class InventItem implements hxbit.Serializable {
 
     public function getSellValue(useMeta: Null<Bool> = true): Int {
         if (!cast(useMeta, Bool) || Main.ME == null || Main.ME.user == null) {
-            return Const.prettifyPrice(this.getDefaultPriceWithAffixes() * cast((cast Data.item.byId.get("Recycling2") : Rows.ItemRow2).props.prct, Float));
+            return Const.prettifyPrice(this.getDefaultPriceWithAffixes() * cast(Data.item.byId.get("Recycling2").props.prct, Float));
         }
         var recycleCount: Int = (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.numRecycling >= 0) ? pr.Game.ME.data.cgData.numRecycling :
 Main.ME.user.itemMeta.getRecycleCount();
@@ -1036,25 +1036,25 @@ Main.ME.user.itemMeta.getRecycleCount();
         }
         var defaultPriceWithAffixes: Float = this.getDefaultPriceWithAffixes();
         var prct: Null<Float> = recycleCount == 2 ?
-(cast Data.item.byId.get("Recycling2") : Rows.ItemRow2).props.prct : (recycleCount == 1 ?
-(cast Data.item.byId.get("Recycling1") : Rows.ItemRow2).props.prct : cast 0);
+Data.item.byId.get("Recycling2").props.prct : (recycleCount == 1 ?
+Data.item.byId.get("Recycling1").props.prct : cast 0);
         var prct2: Float = cast(prct, Float);
         defaultPriceWithAffixes *= prct2;
         return Const.prettifyPrice(defaultPriceWithAffixes);
     }
 
     public function canReceiveAffixes(): Bool {
-        var itemData: Rows.ItemRow2 = this.getItemData();
+        var itemData: Data.Item = this.getItemData();
         var flag: Bool;
-        if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
-            var itemData2: Rows.ItemRow2 = this.getItemData();
-            flag = itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3;
+        if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
+            var itemData2: Data.Item = this.getItemData();
+            flag = itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power;
         } else {
             flag = true;
         }
         var flag2: Bool;
         if (!flag) {
-            flag2 = this.getItemData().group == 7;
+            flag2 = this.getItemData().group == Data.Item_group.Talisman;
         } else {
             flag2 = true;
         }
@@ -1065,25 +1065,25 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function canReceiveAffix(k: String): Bool {
-        var affix: Rows.AffixRow;
-        var commonProps: Rows.AffixRowCommonProps;
-        var affix2: Rows.AffixRow;
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
-        var itemData3: Rows.ItemRow2;
-        var itemData4: Rows.ItemRow2;
-        var itemData5: Rows.ItemRow2;
-        var itemData6: Rows.ItemRow2;
+        var affix: Data.Affix;
+        var commonProps: Data.Affix_commonProps;
+        var affix2: Data.Affix;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
+        var itemData3: Data.Item;
+        var itemData4: Data.Item;
+        var itemData5: Data.Item;
+        var itemData6: Data.Item;
         if (k == null || !this.canReceiveAffixes()) return false;
-        var aInf: Rows.AffixRow = Data.affix.byId.get(k);
+        var aInf = Data.affix.byId.get(k);
         if (!aInf.allowStacking && this.hasAffix(k)) {
             return false;
         }
         var countDamageAffixes: Int = 0;
-        var fa: { var affix: String; } = null;
-        for (fa2 in aInf.forbiddenAffixes) {
+        var fa: Data.Affix_forbiddenAffixes = null;
+        for (fa2 in aInf.forbiddenAffixes.castArray()) {
             fa = fa2;
-            if (this.hasAffix(fa.affix)) {
+            if (this.hasAffix(fa.affixId.toString())) {
                 return false;
             }
         }
@@ -1099,16 +1099,16 @@ Main.ME.user.itemMeta.getRecycleCount();
             var affixById: haxe.ds.StringMap<Dynamic> = Data.affix.byId;
             k1_2 = k;
             affix2 = affixById.get(k);
-            for (fa in affix2.forbiddenAffixes) {
-                k1_2 = fa.affix;
-                if (k1_2 == aInf.id) {
+            for (fa in affix2.forbiddenAffixes.castArray()) {
+                k1_2 = fa.affixId.toString();
+                if (k1_2 == aInf.id.toString()) {
                     return false;
                 }
             }
         }
         if (aInf.bonusItem != null) {
-            for (i in aInf.bonusItem) {
-                if (i.item == this.getKindId()) {
+            for (i in aInf.bonusItem.castArray()) {
+                if (i.itemId.toString() == this.getKindId()) {
                     return true;
                 }
             }
@@ -1118,20 +1118,20 @@ Main.ME.user.itemMeta.getRecycleCount();
             switch (aInfItemRestriction) {
                 case 0:
                     itemData = this.getItemData();
-                    if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
+                    if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
                         return false;
                     }
                 case 1:
                     itemData2 = this.getItemData();
-                    if (itemData2.group != 0 && itemData2.group != 1 && itemData2.group != 2 && itemData2.group != 3) {
+                    if (itemData2.group != Data.Item_group.DeployedTrap && itemData2.group != Data.Item_group.Grenade && itemData2.group != Data.Item_group.SideKick && itemData2.group != Data.Item_group.Power) {
                         return false;
                     }
                 case 2:
                     itemData3 = this.getItemData();
                     var flag: Bool;
-                    if (itemData3.group != 4 && itemData3.group != 5 && itemData3.group != 6) {
+                    if (itemData3.group != Data.Item_group.Melee && itemData3.group != Data.Item_group.Ranged && itemData3.group != Data.Item_group.Shield) {
                         itemData4 = this.getItemData();
-                        flag = !(itemData4.group == 0 || itemData4.group == 1 || itemData4.group == 2 || itemData4.group == 3);
+                        flag = !(itemData4.group == Data.Item_group.DeployedTrap || itemData4.group == Data.Item_group.Grenade || itemData4.group == Data.Item_group.SideKick || itemData4.group == Data.Item_group.Power);
                     } else {
                         flag = false;
                     }
@@ -1139,7 +1139,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         return false;
                     }
                 case 3:
-                    if (this.getItemData().group != 7) {
+                    if (this.getItemData().group != Data.Item_group.Talisman) {
                         return false;
                     }
             }
@@ -1151,9 +1151,9 @@ Main.ME.user.itemMeta.getRecycleCount();
             }
             itemData5 = this.getItemData();
             var flag2: Bool;
-            if (itemData5.group != 4 && itemData5.group != 5 && itemData5.group != 6) {
+            if (itemData5.group != Data.Item_group.Melee && itemData5.group != Data.Item_group.Ranged && itemData5.group != Data.Item_group.Shield) {
                 itemData6 = this.getItemData();
-                flag2 = !(itemData6.group == 0 || itemData6.group == 1 || itemData6.group == 2 || itemData6.group == 3);
+                flag2 = !(itemData6.group == Data.Item_group.DeployedTrap || itemData6.group == Data.Item_group.Grenade || itemData6.group == Data.Item_group.SideKick || itemData6.group == Data.Item_group.Power);
             } else {
                 flag2 = false;
             }
@@ -1161,20 +1161,20 @@ Main.ME.user.itemMeta.getRecycleCount();
                 return false;
             }
         }
-        for (i in aInf.forbiddenItem) {
-            if (i.item == this.getKindId()) {
+        for (i in aInf.forbiddenItem.castArray()) {
+            if (i.itemId.toString() == this.getKindId()) {
                 return false;
             }
         }
-        var t: { var tag: String; } = null;
-        for (t2 in (cast aInf.forbiddenTags : Array<{ var tag: String; }>)) {
+        var t: Data.Item_tags = null;
+        for (t2 in aInf.forbiddenTags.castArray()) {
             t = t2;
-            if (this.hasTag(t.tag)) {
+            if (this.hasTag(t.tagId.toString())) {
                 return false;
             }
         }
-        for (t in aInf.requiredTags) {
-            if (!this.hasTag(t.tag)) {
+        for (t in aInf.requiredTags.castArray()) {
+            if (!this.hasTag(t.tagId.toString())) {
                 return false;
             }
         }
@@ -1185,14 +1185,14 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function hasTag(k: String): Bool {
-        var inf: Rows.ItemRow2 = this.getItemData();
+        var inf: Data.Item = this.getItemData();
         if (inf == null) {
             return false;
         }
-        var tags: Array<{ var tag: String; }> = inf.tags;
+        var tags: Array<Data.Item_tags> = inf.tags;
         var tagIndex: Int = 0;
         while (tagIndex < tags.length) {
-            if (tags[tagIndex++].tag == k) {
+            if (tags[tagIndex++].tagId.toString() == k) {
                 return true;
             }
         }
@@ -1297,7 +1297,7 @@ Main.ME.user.itemMeta.getRecycleCount();
             }
             @:bypassAccessor this.ammo = maxAmmo3;
         }
-        if (this.get_pairedItem() != null && cast((cast Data.affix.byId.get(k) : Rows.AffixRow).commonProps.syncBetweenPairedItems, Bool)) {
+        if (this.get_pairedItem() != null && cast(Data.affix.byId.get(k).commonProps.syncBetweenPairedItems, Bool)) {
             var pairedItem: tool.InventItem = this.get_pairedItem();
             var n: Int = 0;
             var affixesLength: Int = pairedItem.affixes.length;
@@ -1423,8 +1423,8 @@ Main.ME.user.itemMeta.getRecycleCount();
         var str: String = "(#" + this.permanentId + ") ";
         var str2: String;
         if (this.posID != -1) {
-            var itemData: Rows.ItemRow2 = this.getItemData();
-            str2 = (itemData.group != 4 && itemData.group != 5 && itemData.group != 6 ? "Ski" : "Wea") + this.posID + "-";
+            var itemData: Data.Item = this.getItemData();
+            str2 = (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield ? "Ski" : "Wea") + this.posID + "-";
         } else {
             str2 = "";
         }
@@ -1461,17 +1461,17 @@ Main.ME.user.itemMeta.getRecycleCount();
         }
         var str4: String = str3 + enumParam2;
         var enumParam3: String;
-        var itemData2: Rows.ItemRow2 = this.getItemData();
+        var itemData2: Data.Item = this.getItemData();
         var flag: Bool;
-        if (itemData2.group != 4 && itemData2.group != 5 && itemData2.group != 6) {
-            var itemData3: Rows.ItemRow2 = this.getItemData();
-            flag = itemData3.group == 0 || itemData3.group == 1 || itemData3.group == 2 || itemData3.group == 3;
+        if (itemData2.group != Data.Item_group.Melee && itemData2.group != Data.Item_group.Ranged && itemData2.group != Data.Item_group.Shield) {
+            var itemData3: Data.Item = this.getItemData();
+            flag = itemData3.group == Data.Item_group.DeployedTrap || itemData3.group == Data.Item_group.Grenade || itemData3.group == Data.Item_group.SideKick || itemData3.group == Data.Item_group.Power;
         } else {
             flag = true;
         }
         var flag2: Bool;
         if (!flag) {
-            flag2 = this.getItemData().group == 7;
+            flag2 = this.getItemData().group == Data.Item_group.Talisman;
         } else {
             flag2 = true;
         }
@@ -1508,8 +1508,8 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function getActiveCooldown(brutalityTier: Int, tacticTier: Int, survivalTier: Int): Float {
-        var itemData: Rows.ItemRow2 = this.getItemData();
-        if (itemData.group != 0 && itemData.group != 1 && itemData.group != 2 && itemData.group != 3) {
+        var itemData: Data.Item = this.getItemData();
+        if (itemData.group != Data.Item_group.DeployedTrap && itemData.group != Data.Item_group.Grenade && itemData.group != Data.Item_group.SideKick && itemData.group != Data.Item_group.Power) {
             return 0.0;
         }
         var castCD2: Float = this.getItemData().castCD;
@@ -1551,8 +1551,8 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function getHeartsCost(): Int {
-        var itemData: Rows.ItemRow2 = this.getItemData();
-        if (itemData.group != 0 && itemData.group != 1 && itemData.group != 2 && itemData.group != 3) {
+        var itemData: Data.Item = this.getItemData();
+        if (itemData.group != Data.Item_group.DeployedTrap && itemData.group != Data.Item_group.Grenade && itemData.group != Data.Item_group.SideKick && itemData.group != Data.Item_group.Power) {
             return 0;
         }
         return Std.int(this.getItemData().castCD / 3.0);
@@ -2032,7 +2032,7 @@ Main.ME.user.itemMeta.getRecycleCount();
             }
             this._itemData = dataItem12.byId.get(kindId);
         }
-        var props: Rows.ItemRowProps = this._itemData.props;
+        var props: Data.Item_props = this._itemData.props;
         if (this._itemData == null) {
             var dataItem13: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind15: tool.InventItemKind = this.kind;
@@ -2582,7 +2582,7 @@ Main.ME.user.itemMeta.getRecycleCount();
             }
             this._itemData = dataItem13.byId.get(kindId);
         }
-        var props: Rows.ItemRowProps = this._itemData.props;
+        var props: Data.Item_props = this._itemData.props;
         if (this._itemData == null) {
             var dataItem14: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind16: tool.InventItemKind = this.kind;
@@ -2621,7 +2621,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function getAffixDesc(k: String): String {
-        var inf: Rows.AffixRow = Data.affix.byId.get(k);
+        var inf = Data.affix.byId.get(k);
         return this._replaceVars(Lang.t.get(inf.desc, null), [inf.props], true, null);
     }
 
@@ -2634,7 +2634,7 @@ Main.ME.user.itemMeta.getRecycleCount();
         var out: String = "";
         var hero: en.Hero = (pr.Game.ME != null ? pr.Game.ME.hero : null);
         var out2: String;
-        var inf: Rows.ItemRow2 = this.getItemData();
+        var inf: Data.Item = this.getItemData();
         var t: Int = (((hero == null ? tool.InventItem.DEFAULT_TIER_IF_NULL : hero.getRelevantTierFor(this))) : Int) + cast(extraTier, Int);
         for (e in parts) {
             if (((i % 2) : Int) == 0) {
@@ -2887,8 +2887,8 @@ Main.ME.user.itemMeta.getRecycleCount();
                         v=v4;
                     case "Lightning", "LightningWhip", "MagnetGrenade", "ThunderShield", "Wings":
                         if (k == "ShockAffectDuration") {
-                            var resolve: Dynamic = Data.truelle.resolve(k, null);
-                            var resolve3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+                            var resolve: Data.Truelle = Data.truelle.resolve(k, null);
+                            var resolve3: Data.Truelle;
                             resolve3 = resolve;
                             v = cast(resolve3.value0, Float);
                         } else {
@@ -2995,7 +2995,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         var hasFood:Bool;
                         if((pr.Game.ME!=null?pr.Game.ME.hero:null)==null) hasFood=false;
                         else hasFood=(pr.Game.ME!=null?pr.Game.ME.hero:null).inventory.hasItem("P_Food");
-                        if(hasFood) v *= (1.0 + cast((cast Data.item.byId.get("P_Food"):Rows.ItemRow2).props.prct2,Float));
+                        if(hasFood) v *= (1.0 + cast((cast Data.item.byId.get("P_Food"):Data.Item).props.prct2,Float));
                     }
                     var kindId:String;
                     var kind = this.kind;
@@ -3355,12 +3355,12 @@ Main.ME.user.itemMeta.getRecycleCount();
                 }
                 this._itemData = dataItem.byId.get(rtItemKind);
             }
-            flag = this._itemData.tier1 != null;
+            flag = this._itemData.tier1Id != null;
         } else {
             flag = false;
         }
         if (flag) {
-            return this.getHtmlName(this.getItemData().tier1);
+            return this.getHtmlName(this.getItemData().tier1Id.toString());
         }
         if (mainTier == "Brutality") {
             var langT3: GetText = Lang.t;
@@ -3890,7 +3890,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         langT = Lang.t;
                         return langT.get(this.getItemData().name, null);
                     }
-                    return ItemTools.getBlueprintLocalizedName((cast this.getItemData()));
+                    return ItemTools.getBlueprintLocalizedName((this.getItemData()));
                 }
                 return "#" + this.toString();
             case Active(_):
@@ -3941,7 +3941,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         langT2 = Lang.t;
                         return langT2.get(this.getItemData().name, null);
                     }
-                    return ItemTools.getBlueprintLocalizedName((cast this.getItemData()));
+                    return ItemTools.getBlueprintLocalizedName((this.getItemData()));
                 }
                 return "#" + this.toString();
             case Talisman(_):
@@ -3992,7 +3992,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         langT3 = Lang.t;
                         return langT3.get(this.getItemData().name, null);
                     }
-                    return ItemTools.getBlueprintLocalizedName((cast this.getItemData()));
+                    return ItemTools.getBlueprintLocalizedName((this.getItemData()));
                 }
                 return "#" + this.toString();
             case BagItem(_):
@@ -4043,7 +4043,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         langT4 = Lang.t;
                         return langT4.get(this.getItemData().name, null);
                     }
-                    return ItemTools.getBlueprintLocalizedName((cast this.getItemData()));
+                    return ItemTools.getBlueprintLocalizedName((this.getItemData()));
                 }
                 return "#" + this.toString();
             case __D_Passive:
@@ -4096,7 +4096,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         langT5 = Lang.t;
                         return langT5.get(this.getItemData().name, null);
                     }
-                    return ItemTools.getBlueprintLocalizedName((cast this.getItemData()));
+                    return ItemTools.getBlueprintLocalizedName((this.getItemData()));
                 }
                 return "#" + this.toString();
             case PreciousLoot(_):
@@ -4147,7 +4147,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         langT6 = Lang.t;
                         return langT6.get(this.getItemData().name, null);
                     }
-                    return ItemTools.getBlueprintLocalizedName((cast this.getItemData()));
+                    return ItemTools.getBlueprintLocalizedName((this.getItemData()));
                 }
                 return "#" + this.toString();
             case Meta(_):
@@ -4198,7 +4198,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         langT7 = Lang.t;
                         return langT7.get(this.getItemData().name, null);
                     }
-                    return ItemTools.getBlueprintLocalizedName((cast this.getItemData()));
+                    return ItemTools.getBlueprintLocalizedName((this.getItemData()));
                 }
                 return "#" + this.toString();
             case Perk(_):
@@ -4249,7 +4249,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         langT8 = Lang.t;
                         return langT8.get(this.getItemData().name, null);
                     }
-                    return ItemTools.getBlueprintLocalizedName((cast this.getItemData()));
+                    return ItemTools.getBlueprintLocalizedName((this.getItemData()));
                 }
                 return "#" + this.toString();
             case Skin(_):
@@ -4300,7 +4300,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         langT9 = Lang.t;
                         return langT9.get(this.getItemData().name, null);
                     }
-                    return ItemTools.getBlueprintLocalizedName((cast this.getItemData()));
+                    return ItemTools.getBlueprintLocalizedName((this.getItemData()));
                 }
                 return "#" + this.toString();
             case Head(_):
@@ -4351,7 +4351,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         langT10 = Lang.t;
                         return langT10.get(this.getItemData().name, null);
                     }
-                    return ItemTools.getBlueprintLocalizedName((cast this.getItemData()));
+                    return ItemTools.getBlueprintLocalizedName((this.getItemData()));
                 }
                 return "#" + this.toString();
             case Aspect(_):
@@ -4402,7 +4402,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         langT11 = Lang.t;
                         return langT11.get(this.getItemData().name, null);
                     }
-                    return ItemTools.getBlueprintLocalizedName((cast this.getItemData()));
+                    return ItemTools.getBlueprintLocalizedName((this.getItemData()));
                 }
                 return "#" + this.toString();
             case BossRushStatueUnlock(_):
@@ -4453,7 +4453,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         langT12 = Lang.t;
                         return langT12.get(this.getItemData().name, null);
                     }
-                    return ItemTools.getBlueprintLocalizedName((cast this.getItemData()));
+                    return ItemTools.getBlueprintLocalizedName((this.getItemData()));
                 }
                 return "#" + this.toString();
             default:
@@ -4593,21 +4593,21 @@ Main.ME.user.itemMeta.getRecycleCount();
         for (k in this.affixes) {
             var affixById: haxe.ds.StringMap<Dynamic> = Data.affix.byId;
             str = k;
-            mul += (cast affixById.get(k) : Rows.AffixRow).costImpact;
+            mul += (cast affixById.get(k) : Data.Affix).costImpact;
         }
         var value: Float = p * mul;
         p = value;
         var itemData = this.getItemData();
         var flag: Bool;
-        if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
+        if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
             var itemData2 = this.getItemData();
-            flag = itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3;
+            flag = itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power;
         } else {
             flag = true;
         }
         var flag2: Bool;
         if (!flag) {
-            flag2 = this.getItemData().group == 7;
+            flag2 = this.getItemData().group == Data.Item_group.Talisman;
         } else {
             flag2 = true;
         }
@@ -4623,7 +4623,7 @@ Main.ME.user.itemMeta.getRecycleCount();
         var p: Float = Std.int(cast 1750);
         var mul: Float = 1.0;
         for (k in this.affixes) {
-            if ((cast Data.affix.byId.get(k) : Rows.AffixRow).id == "ShopRerolled") {
+            if (Data.affix.byId.get(k).id == Data.AffixKind.ShopRerolled) {
                 mul += 0.1;
             }
         }
@@ -4755,17 +4755,17 @@ Main.ME.user.itemMeta.getRecycleCount();
             }
         }
         var p: Float = cast(overridedMoneyValue, Int);
-        var itemData: Rows.ItemRow2 = this.getItemData();
+        var itemData: Data.Item = this.getItemData();
         var flag: Bool;
-        if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
-            var itemData2: Rows.ItemRow2 = this.getItemData();
-            flag = itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3;
+        if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
+            var itemData2: Data.Item = this.getItemData();
+            flag = itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power;
         } else {
             flag = true;
         }
         var flag2: Bool;
         if (!flag) {
-            flag2 = this.getItemData().group == 7;
+            flag2 = this.getItemData().group == Data.Item_group.Talisman;
         } else {
             flag2 = true;
         }
@@ -4778,12 +4778,12 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function hasTierScaling(): Bool {
-        if (this.getItemData().tier1 == null) {
+        if (this.getItemData().tier1Id == null) {
             this.getItemData();
         } else {
             return true;
         }
-        return this._itemData.tier2 != null;
+        return this._itemData.tier2Id != null;
     }
 
     public function isAffectedByTier(owner: Entity, k: String): Bool {
@@ -4840,7 +4840,7 @@ Main.ME.user.itemMeta.getRecycleCount();
             }
             this._itemData = dataItem.byId.get(str);
         }
-        var tier12: String = this._itemData.tier1;
+        var tier12: String = this._itemData.tier1Id.toString();
         var str2: String = k;
         var flag: Bool;
         if (tier12 != k) {
@@ -4891,7 +4891,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                 }
                 this._itemData = dataItem2.byId.get(str2);
             }
-            var tier22: String = this._itemData.tier2;
+            var tier22: String = this._itemData.tier2Id.toString();
             str2 = k;
             flag = tier22 == k;
         } else {
@@ -4945,7 +4945,7 @@ Main.ME.user.itemMeta.getRecycleCount();
             }
             this._itemData = dataItem3.byId.get(str2);
         }
-        var tier13: String = this._itemData.tier1;
+        var tier13: String = this._itemData.tier1Id.toString();
         var str3: String = k;
         var flag2: Bool;
         if (tier13 != k) {
@@ -4996,7 +4996,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                 }
                 this._itemData = dataItem4.byId.get(str3);
             }
-            var tier23: String = this._itemData.tier2;
+            var tier23: String = this._itemData.tier2Id.toString();
             str3 = k;
             flag2 = tier23 == k;
         } else {
@@ -5052,7 +5052,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                 this._itemData = dataItem5.byId.get(str3);
             }
             var hasTier: Bool;
-            if (this._itemData.tier1 != null) {
+            if (this._itemData.tier1Id != null) {
                 if (this._itemData == null) {
                     var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem6 = Data.item;
@@ -5101,7 +5101,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                     this._itemData = dataItem6.byId.get(str3);
                 }
                 str3 = null;
-                hasTier = this._itemData.tier2 != null;
+                hasTier = this._itemData.tier2Id != null;
             } else {
                 hasTier = false;
             }
@@ -5157,7 +5157,7 @@ Main.ME.user.itemMeta.getRecycleCount();
             }
             this._itemData = dataItem7.byId.get(str3);
         }
-        var tier14: String = this._itemData.tier1;
+        var tier14: String = this._itemData.tier1Id.toString();
         var str4: String = k;
         var other: String;
         if (tier14 == k) {
@@ -5196,7 +5196,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                 }
                 this._itemData = dataItem8.byId.get(str4);
             }
-            other = this._itemData.tier2;
+            other = this._itemData.tier2Id.toString();
         } else {
             if (this._itemData == null) {
                 var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -5233,20 +5233,20 @@ Main.ME.user.itemMeta.getRecycleCount();
                 }
                 this._itemData = dataItem9.byId.get(enumParam);
             }
-            other = this._itemData.tier1;
+            other = this._itemData.tier1Id.toString();
         }
         return owner.getTierValueFromTierId(k) >= owner.getTierValueFromTierId(other);
     }
 
     public function isTierCategory(k: String): Bool {
-        var tier: String = this.getItemData().tier1;
+        var tier: String = this.getItemData().tier1Id.toString();
         var str: String = k;
         if (tier != k) {
             this.getItemData();
         } else {
             return true;
         }
-        return this._itemData.tier2 == k;
+        return this._itemData.tier2Id.toString() == k;
     }
 
     public function getItemKind(): String {
@@ -5344,7 +5344,7 @@ Main.ME.user.itemMeta.getRecycleCount();
             }
             this._itemData = dataItem.byId.get(str);
         }
-        var group: Int = this._itemData.group;
+        var group: Int = this._itemData.group.toInt();
         var flag: Bool;
         if (group == 7) {
             if (i._itemData == null) {
@@ -5394,7 +5394,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                 }
                 i._itemData = dataItem2.byId.get(str);
             }
-            flag = i._itemData.group != 7;
+            flag = i._itemData.group != Data.Item_group.Talisman;
         } else {
             flag = true;
         }
@@ -5468,14 +5468,14 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function isGroup(g: Int): Bool {
-        return this.getItemData().group == g;
+        return this.getItemData().group.toInt() == g;
     }
 
     public function getGroup(): Null<Int> {
         if (this.getItemData() == null) {
             return null;
         }
-        return this.getItemData().group;
+        return this.getItemData().group.toInt();
     }
 
     /** The id of the item's kind, e.g. the `id` of `Weapon(id)`. */
@@ -5498,7 +5498,7 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     /** The CastleDB row of this item, looked up on first use. */
-    @:extern public inline function getItemData(): Rows.ItemRow2 {
+    @:extern public inline function getItemData(): Data.Item {
         if (this._itemData == null) {
             var items: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var id: String = this.getKindId();
@@ -5507,17 +5507,17 @@ Main.ME.user.itemMeta.getRecycleCount();
         return this._itemData;
     }
 
-    public function getWeaponData(): Rows.WeaponRow {
+    public function getWeaponData(): Data.Weapon {
         var get3: Dynamic = null;
         var get2: Dynamic;
-        var itemData: Rows.ItemRow2 = this.getItemData();
-        if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
+        var itemData: Data.Item = this.getItemData();
+        if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
             return null;
         }
         try {
             return Cdb.getWeapon(this.getKindId());
         } catch (get2:Dynamic) {
-            var altItemKind: String = this.getItemData().commonProps.item;
+            var altItemKind: String = this.getItemData().commonProps.itemId.toString();
             if (altItemKind != null) {
                 try {
                     return Cdb.getWeapon(altItemKind);
@@ -5531,11 +5531,11 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function getShieldAbsorb(): Float {
-        var itemData: Rows.ItemRow2 = this.getItemData();
-        if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6 || !this.hasTag("Shield")) {
+        var itemData: Data.Item = this.getItemData();
+        if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield || !this.hasTag("Shield")) {
             return 0.0;
         }
-        var props: Rows.ItemRowProps = this.getItemData().props;
+        var props: Data.Item_props = this.getItemData().props;
         var v: Null<Float>;
         if (props.prct == null) {
             v = 0.75;
@@ -5544,7 +5544,7 @@ Main.ME.user.itemMeta.getRecycleCount();
         }
         if (this.hasAffix("ShieldAbsorb")) {
             var value: Float = cast(v, Float);
-            v = value + cast((cast Data.affix.byId.get("ShieldAbsorb") : Rows.AffixRow).props.prct, Float);
+            v = value + cast(Data.affix.byId.get("ShieldAbsorb").props.prct, Float);
         }
         return cast(v, Float);
     }
@@ -5599,17 +5599,17 @@ Main.ME.user.itemMeta.getRecycleCount();
         }
         var power: Float;
         var ammo: Null<Int>;
-        var itemData: Rows.ItemRow2 = this._itemData;
-        if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
+        var itemData: Data.Item = this._itemData;
+        if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
             return 0;
         }
         var d: Float = 0.0;
         var t: Float = 0.0;
-        var wInf: Rows.WeaponRow = this.getWeaponData();
+        var wInf: Data.Weapon = this.getWeaponData();
         var i: Int = 0;
         var dmgBonus: Float = 1.0;
         if (this.hasAffix("HeavyDamage")) {
-            var propsPrct: Dynamic = (cast Data.affix.byId.get("HeavyDamage") : Rows.AffixRow).props.prct;
+            var propsPrct: Dynamic = Data.affix.byId.get("HeavyDamage").props.prct;
             var propsPrct8: Float;
             var rand: libs.Rand = null;
             var flag: Bool = false;
@@ -5666,7 +5666,7 @@ Main.ME.user.itemMeta.getRecycleCount();
             dmgBonus += propsPrct8;
         }
         if (this.hasAffix("HeavyDamageRare")) {
-            var propsPrct2: Dynamic = (cast Data.affix.byId.get("HeavyDamageRare") : Rows.AffixRow).props.prct;
+            var propsPrct2: Dynamic = Data.affix.byId.get("HeavyDamageRare").props.prct;
             var propsPrct14: Float;
             var rand: libs.Rand = null;
             var flag: Bool = false;
@@ -5723,7 +5723,7 @@ Main.ME.user.itemMeta.getRecycleCount();
             dmgBonus += propsPrct14;
         }
         if (this.hasAffix("MoreDamage")) {
-            var propsPrct3: Dynamic = (cast Data.affix.byId.get("MoreDamage") : Rows.AffixRow).props.prct;
+            var propsPrct3: Dynamic = Data.affix.byId.get("MoreDamage").props.prct;
             var propsPrct15: Float;
             var rand: libs.Rand = null;
             var flag: Bool = false;
@@ -5780,7 +5780,7 @@ Main.ME.user.itemMeta.getRecycleCount();
             dmgBonus += propsPrct15;
         }
         if (this.hasAffix("DoubleDamage")) {
-            var propsPrct4: Dynamic = (cast Data.affix.byId.get("DoubleDamage") : Rows.AffixRow).props.prct;
+            var propsPrct4: Dynamic = Data.affix.byId.get("DoubleDamage").props.prct;
             var propsPrct16: Float;
             var rand: libs.Rand = null;
             var flag: Bool = false;
@@ -5837,7 +5837,7 @@ Main.ME.user.itemMeta.getRecycleCount();
             dmgBonus += propsPrct16;
         }
         if (this.hasAffix("DoubleDamageFree")) {
-            var propsPrct5: Dynamic = (cast Data.affix.byId.get("DoubleDamageFree") : Rows.AffixRow).props.prct;
+            var propsPrct5: Dynamic = Data.affix.byId.get("DoubleDamageFree").props.prct;
             var propsPrct17: Float;
             var rand: libs.Rand = null;
             var flag: Bool = false;
@@ -5894,7 +5894,7 @@ Main.ME.user.itemMeta.getRecycleCount();
             dmgBonus += propsPrct17;
         }
         if (this.hasAffix("QuadDamage")) {
-            var propsPrct6: Dynamic = (cast Data.affix.byId.get("QuadDamage") : Rows.AffixRow).props.prct;
+            var propsPrct6: Dynamic = Data.affix.byId.get("QuadDamage").props.prct;
             var propsPrct18: Float;
             var rand: libs.Rand = null;
             var flag: Bool = false;
@@ -5951,7 +5951,7 @@ Main.ME.user.itemMeta.getRecycleCount();
             dmgBonus += propsPrct18;
         }
         if (this.hasAffix("QuadDamageFree")) {
-            var propsPrct7: Dynamic = (cast Data.affix.byId.get("QuadDamageFree") : Rows.AffixRow).props.prct;
+            var propsPrct7: Dynamic = Data.affix.byId.get("QuadDamageFree").props.prct;
             var propsPrct19: Float;
             var rand: libs.Rand = null;
             var flag: Bool = false;
@@ -6040,9 +6040,9 @@ Main.ME.user.itemMeta.getRecycleCount();
             if (hasAffix2) {
                 var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic> = Data.affix;
                 var get2: Dynamic = dataAffix.byId.get("SuperCrit");
-                var affix: Rows.AffixRow;
+                var affix: Data.Affix;
                 affix = get2;
-                var props3: Rows.AffixRowProps;
+                var props3: Data.Affix_props;
                 props3 = affix.props;
                 critBonus += cast(props3.prct, Float);
             }
@@ -6050,9 +6050,9 @@ Main.ME.user.itemMeta.getRecycleCount();
             if (hasAffix3) {
                 var dataAffix2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.affix;
                 var get3: Dynamic = dataAffix2.byId.get("HeavyCrit");
-                var affix: Rows.AffixRow;
+                var affix: Data.Affix;
                 affix = get3;
-                var props4: Rows.AffixRowProps;
+                var props4: Data.Affix_props;
                 props4 = affix.props;
                 critBonus += cast(props4.prct, Float);
             }
@@ -6060,15 +6060,15 @@ Main.ME.user.itemMeta.getRecycleCount();
             if (hasAffix4) {
                 var dataAffix3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.affix;
                 var get4: Dynamic = dataAffix3.byId.get("MegaCrit");
-                var affix: Rows.AffixRow;
+                var affix: Data.Affix;
                 affix = get4;
-                var props5: Rows.AffixRowProps;
+                var props5: Data.Affix_props;
                 props5 = affix.props;
                 critBonus += cast(props5.prct, Float);
             }
             var critMul3: Float = critMul + critMul * critBonus / dmgBonus;
             critMul = critMul3;
-            var wInfItem: String = wInf.item;
+            var wInfItem: String = wInf.itemId.toString();
             if (wInfItem == null) {
                 d += power * (cast(withCrit, Bool) && c.canCrit ? critMul : 1.0);
                 if (wInf.strikeChain.length == 1) {
@@ -6081,18 +6081,18 @@ Main.ME.user.itemMeta.getRecycleCount();
                     t += c.charge + c.lockCtrlAfter;
                 }
             } else {
-                var props2: Rows.ItemRowProps;
-                var props6: Rows.ItemRowProps;
-                var props7: Rows.ItemRowProps;
-                var cProps3: Rows.StrikeRowProps;
-                var infProps: Rows.ItemRowProps;
-                var cProps4: Rows.StrikeRowProps;
-                var infProps2: Rows.ItemRowProps;
-                var infProps3: Rows.ItemRowProps;
-                var infProps4: Rows.ItemRowProps;
-                var props8: Rows.ItemRowProps;
-                var infProps5: Rows.ItemRowProps;
-                var cProps24: Rows.StrikeRowProps;
+                var props2: Data.Item_props;
+                var props6: Data.Item_props;
+                var props7: Data.Item_props;
+                var cProps3: Data.Weapon_strikeChain_props;
+                var infProps: Data.Item_props;
+                var cProps4: Data.Weapon_strikeChain_props;
+                var infProps2: Data.Item_props;
+                var infProps3: Data.Item_props;
+                var infProps4: Data.Item_props;
+                var props8: Data.Item_props;
+                var infProps5: Data.Item_props;
+                var cProps24: Data.Weapon_strikeChain_props;
                 switch (wInfItem) {
                     case "AlucardShield":
                         if (i < 3) {
@@ -6132,7 +6132,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         }
                         t += threshold2 + cCoolDown12;
                     case "Boomerang":
-                        var item3 = (wInf : Data.Weapon).item;
+                        var item3 = wInf.item;
                         props2 = item3.props;
                         var hits: Int = cast(props2.count, Int) + 5;
                         var cPower2: Dynamic = c.power;
@@ -6158,7 +6158,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         }
                         d += cPower4 * hits;
                         var value5: Float = c.charge + c.coolDown;
-                        var item5 = (wInf : Data.Weapon).item;
+                        var item5 = wInf.item;
                         props6 = item5.props;
                         t += value5 + cast(props6.tick, Float) * hits + 0.65;
                     case "CombinedTickScythe":
@@ -6174,7 +6174,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         if (cast(withCrit, Bool) && c.canCrit) {
                             propsPower3 = critMul3 * power;
                         } else {
-                            var cProps2: Rows.StrikeRowProps;
+                            var cProps2: Data.Weapon_strikeChain_props;
                             cProps2 = c.props;
                             var propsPower2: Dynamic = cProps2.power2;
                             var rng:libs.Rand = null;
@@ -6246,7 +6246,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         }
                         var inf = this._itemData;
                         var holdDuration: Float = 5.0;
-                        var item4 = (wInf : Data.Weapon).item;
+                        var item4 = wInf.item;
                         props7 = item4.props;
                         var dotDuration: Null<Float> = props7.duration;
                         var cPower3: Dynamic = c.power;
@@ -6303,7 +6303,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                             d += power * critMul * cast(c.props.count, Int);
                             var cCoolDown6: Float = c.coolDown;
                             var cLockCtrlAfter11: Float = c.lockCtrlAfter;
-                            var cProps6: Rows.StrikeRowProps;
+                            var cProps6: Data.Weapon_strikeChain_props;
                             cProps6 = c.props;
                             var propsFullCharge: Float = cast(cProps6.fullCharge, Float);
                             var cCoolDown13: Float = (cLockCtrlAfter11 < cCoolDown6 ? cCoolDown6 : cLockCtrlAfter11);
@@ -6419,7 +6419,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                 var byId7: haxe.ds.StringMap<Dynamic> = dataItem4.byId;
                                 this._itemData = byId7.get(kindId);
                             }
-                            var itemData2: Rows.ItemRow2;
+                            var itemData2: Data.Item;
                             itemData2 = this._itemData;
                             var propsPower22: Dynamic = itemData2.props.power2;
                             var propsPower5: Float;
@@ -6501,7 +6501,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                             }
                             if (cast(withCrit, Bool)) {
                                 var strikeIndex = 0;
-                                var cProps7: Rows.StrikeRowProps;
+                                var cProps7: Data.Weapon_strikeChain_props;
                                 cProps7 = c.props;
                                 var propsCount: Null<Int> = cProps7.count;
                                 if (this._itemData == null) {
@@ -6543,7 +6543,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                 var total = cast(propsCount, Int) - Std.int(bonusValue);
                                 while (strikeIndex < total) {
                                     var i = strikeIndex++;
-                                    var cProps8: Rows.StrikeRowProps;
+                                    var cProps8: Data.Weapon_strikeChain_props;
                                     cProps8 = c.props;
                                     d += power * Math.pow(cast(cProps8.pct, Float), i) * critMul;
                                 }
@@ -6561,35 +6561,35 @@ Main.ME.user.itemMeta.getRecycleCount();
                         t += cCharge6 + cCoolDown15;
                     case "Lightning":
                         if (cast(withCrit, Bool)) {
-                            var cProps9: Rows.StrikeRowProps;
+                            var cProps9: Data.Weapon_strikeChain_props;
                             cProps9 = c.props;
                             var value10: Float = power * cast(cProps9.limit, Float);
-                            var cProps10: Rows.StrikeRowProps;
+                            var cProps10: Data.Weapon_strikeChain_props;
                             cProps10 = c.props;
                             var propsThreshold: Float = cast(cProps10.threshold, Float);
                             d += value10 * (propsThreshold + (1.0 - cast(c.props.threshold, Float)) * critMul);
                             var value11: Float = c.charge + c.lockCtrlAfter;
-                            var cProps12: Rows.StrikeRowProps;
+                            var cProps12: Data.Weapon_strikeChain_props;
                             cProps12 = c.props;
                             var propsTick: Float = cast(cProps12.tick, Float);
-                            var cProps13: Rows.StrikeRowProps;
+                            var cProps13: Data.Weapon_strikeChain_props;
                             cProps13 = c.props;
                             t += value11 + propsTick * (cast(cProps13.limit, Float) - 2.0);
                         } else {
-                            var cProps14: Rows.StrikeRowProps;
+                            var cProps14: Data.Weapon_strikeChain_props;
                             cProps14 = c.props;
                             var value12: Float = power * cast(cProps14.limit, Float);
-                            var cProps15: Rows.StrikeRowProps;
+                            var cProps15: Data.Weapon_strikeChain_props;
                             cProps15 = c.props;
                             d += value12 * cast(cProps15.threshold, Float);
                             var value13: Float = c.charge + c.lockCtrlAfter;
-                            var cProps16: Rows.StrikeRowProps;
+                            var cProps16: Data.Weapon_strikeChain_props;
                             cProps16 = c.props;
                             var propsTick2: Float = cast(cProps16.tick, Float);
-                            var cProps17: Rows.StrikeRowProps;
+                            var cProps17: Data.Weapon_strikeChain_props;
                             cProps17 = c.props;
                             var value14: Float = propsTick2 * cast(cProps17.limit, Float);
-                            var cProps18: Rows.StrikeRowProps;
+                            var cProps18: Data.Weapon_strikeChain_props;
                             cProps18 = c.props;
                             t += value13 + value14 * (cast(cProps18.threshold, Float) - 0.1);
                         }
@@ -6643,7 +6643,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         if (cast(withCrit, Bool)) {
                             var cLockCtrlAfter21: Float = c.lockCtrlAfter;
                             var cCoolDown10: Float = c.coolDown;
-                            var cProps21: Rows.StrikeRowProps;
+                            var cProps21: Data.Weapon_strikeChain_props;
                             cProps21 = c.props;
                             var value16: Float = cast(cProps21.fullCharge, Float) * cast(c.props.scale, Float);
                             var cLockCtrlAfter2: Float = (cCoolDown10 < cLockCtrlAfter21 ? cLockCtrlAfter21 : cCoolDown10);
@@ -6732,8 +6732,8 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function getBaseShieldDamage(withCrit: Null<Bool> = false): Float {
-        var wInf: Rows.WeaponRow = this.getWeaponData();
-        var c: { @:optional var animId: String; @:optional var animSpd: Null<Float>; var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; var fxId: String; var fxProps: Rows.WeaponRowStrikeChainFxProps; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; var power: Dynamic; var props: Rows.WeaponRowStrikeChainProps; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: Rows.WeaponRowStrikeChainSfxProps; @:optional var sfxRelease: String; } = wInf.strikeChain[0];
+        var wInf: Data.Weapon = this.getWeaponData();
+        var c: Data.Weapon_strikeChain = wInf.strikeChain[0];
         var cPower: Dynamic = c.power;
         var pow: Float;
         if (cPower == null) {
@@ -6767,25 +6767,25 @@ Main.ME.user.itemMeta.getRecycleCount();
             }
         }
         if (c.canCrit && cast(withCrit, Bool)) {
-            pow *= 2.0 * cast(c.critMul != null ? c.critMul : cast 1, Float) * (this.hasAffix("HeavyCrit") ? 1.0 + cast((cast Data.affix.byId.get("HeavyCrit") : Rows.AffixRow).props.prct, Float) : 1.0) * (this.hasAffix("SuperCrit") ? 1.0 + cast((cast Data.affix.byId.get("SuperCrit") : Rows.AffixRow).props.prct, Float) : 1.0);
+            pow *= 2.0 * cast(c.critMul != null ? c.critMul : cast 1, Float) * (this.hasAffix("HeavyCrit") ? 1.0 + cast(Data.affix.byId.get("HeavyCrit").props.prct, Float) : 1.0) * (this.hasAffix("SuperCrit") ? 1.0 + cast(Data.affix.byId.get("SuperCrit").props.prct, Float) : 1.0);
         }
         return pow * (1.0 + this.getDamageBonus());
     }
 
     public function activeHasDamage(): Bool {
-        var itemData: Rows.ItemRow2 = this.getItemData();
-        if (itemData.group == 0 || itemData.group == 1 || itemData.group == 2 || itemData.group == 3) {
+        var itemData: Data.Item = this.getItemData();
+        if (itemData.group == Data.Item_group.DeployedTrap || itemData.group == Data.Item_group.Grenade || itemData.group == Data.Item_group.SideKick || itemData.group == Data.Item_group.Power) {
         return this.getItemData().props.power != null;
         }
         return false;
     }
 
     public function getBaseActiveDamage(): Float {
-        var inf: Rows.ItemRow2 = this.getItemData();
+        var inf: Data.Item = this.getItemData();
         if (inf.props.power == null) {
             return 0.0;
         }
-        if (inf.id == "DiverseDeckJuggernaut") {
+        if (inf.id == Data.ItemKind.DiverseDeckJuggernaut) {
             var hero: en.Hero;
             if (pr.Game.ME != null) {
                 hero = pr.Game.ME.hero;
@@ -6979,7 +6979,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                     hero4 = null;
                 }
                 var life: Null<Int>;
-                if (hero4.inventory.hasItem(inf.id)) {
+                if (hero4.inventory.hasItem(inf.id.toString())) {
                     life = 0;
                 } else {
                     life = inf.props.life;
@@ -7034,8 +7034,8 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function activeHasDPS(): Bool {
-        var itemData: Rows.ItemRow2 = this.getItemData();
-        if (itemData.group == 0 || itemData.group == 1 || itemData.group == 2 || itemData.group == 3) {
+        var itemData: Data.Item = this.getItemData();
+        if (itemData.group == Data.Item_group.DeployedTrap || itemData.group == Data.Item_group.Grenade || itemData.group == Data.Item_group.SideKick || itemData.group == Data.Item_group.Power) {
         return this.getItemData().props.dps != null;
         }
         return false;
@@ -7081,17 +7081,17 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function getPetBaseActiveDPS(): Float {
-        var inf: Rows.ItemRow2 = this.getItemData();
-        var infId: String = inf.id;
+        var inf: Data.Item = this.getItemData();
+        var infId: String = inf.id.toString();
         var total: Float;
         var atkTime: Float;
-        var catSkill: Array<Rows.MobSkillRow>;
+        var catSkill: Array<Data.Mob_skill>;
         switch (infId) {
             case "CatAttack", "SpawnCat":
-                var cat: Rows.MobRow = Data.mob.byId.get("S_Cat");
+                var cat = Data.mob.byId.get("S_Cat");
                 total = 0.0;
                 atkTime = 0.0;
-                catSkill = cast cat.skill;
+                catSkill = cat.skill;
             default:
                 return 0.0;
         }
@@ -7146,23 +7146,23 @@ Main.ME.user.itemMeta.getRecycleCount();
     }
 
     public function canHaveSynergy(): Bool {
-        var itemData: Rows.ItemRow2 = this.getItemData();
+        var itemData: Data.Item = this.getItemData();
         var flag: Bool;
-        if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
-            var itemData2: Rows.ItemRow2 = this.getItemData();
-            flag = itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3;
+        if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
+            var itemData2: Data.Item = this.getItemData();
+            flag = itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power;
         } else {
             flag = true;
         }
         var flag2: Bool;
         if (!flag) {
-            flag2 = this.getItemData().group == 7;
+            flag2 = this.getItemData().group == Data.Item_group.Talisman;
         } else {
             flag2 = true;
         }
         var flag3: Bool;
         if (!flag2) {
-            flag3 = this.getItemData().group == 12;
+            flag3 = this.getItemData().group == Data.Item_group.Perk;
         } else {
             flag3 = true;
         }
@@ -7171,29 +7171,29 @@ Main.ME.user.itemMeta.getRecycleCount();
         } else {
             return true;
         }
-        return this._itemData.group == 15;
+        return this._itemData.group == Data.Item_group.Aspect;
     }
 
     public function countSynergy(synergy: String, trigger: Bool): Int {
         var c: Int = 0;
-        var inf: Rows.ItemRow2 = this.getItemData();
+        var inf: Data.Item = this.getItemData();
         if (inf == null) {
             return c;
         }
-        var sTag: { var tag: String; var trigger: Bool; };
-        for (sTag2 in (cast inf.synergy : Array<{ var tag: String; var trigger: Bool; }>)) {
+        var sTag: Data.Item_synergy;
+        for (sTag2 in inf.synergy.castArray()) {
             sTag = sTag2;
-            if (sTag.tag == synergy && sTag.trigger == trigger) {
+            if (sTag.tagId.toString() == synergy && sTag.trigger == trigger) {
                 c++;
             }
         }
         for (k in this.affixes) {
             var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataAffix = Data.affix;
-            var affix: Rows.AffixRow;
+            var affix: Data.Affix;
             affix = dataAffix.byId.get(k);
-            for (sTag in (cast affix.synergy : Array<{ var tag: String; var trigger: Bool; }>)) {
-                if (sTag.tag == synergy && sTag.trigger == trigger) {
+            for (sTag in affix.synergy.castArray()) {
+                if (sTag.tagId.toString() == synergy && sTag.trigger == trigger) {
                     c++;
                 }
             }

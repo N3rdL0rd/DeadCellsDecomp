@@ -22,20 +22,20 @@ class LighthouseExitDoor extends en.inter.exit.RockDoor {
     }
 
     public override function initGfx(): Void {
-        var dest: Rows.LevelRow2;
+        var dest: Data.Level;
         if (this.destLevel == null) {
             dest = null;
         } else {
-            var levelData: Rows.LevelRow2 = Data.level.byId.get(this.destLevel);
+            var levelData = Data.level.byId.get(this.destLevel);
             var lvl: Data.Level = cast levelData;
-            var transitionTo: Rows.LevelRow2 = (lvl.transitionTo != null ? (cast lvl.transitionTo) : levelData);
+            var transitionTo: Data.Level = (lvl.transitionTo != null ? (cast lvl.transitionTo) : levelData);
             dest = transitionTo;
         }
         if (dest != null && this.destColor == null) {
             this.destColor = dest.props.doorColor;
         }
         if (this.destColor == null) {
-            this.destColor = (cast Data.level.byId.get("Lighthouse") : Rows.LevelRow2).props.doorColor;
+            this.destColor = Data.level.byId.get("Lighthouse").props.doorColor;
         }
         super.initGfx();
     }

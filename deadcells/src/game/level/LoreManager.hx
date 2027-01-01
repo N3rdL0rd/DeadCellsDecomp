@@ -30,7 +30,7 @@ class LoreManager implements hxbit.Serializable {
     public var sprites: Array<HSprite>;
     public var emitters: Array<Emitter>;
     public var lights: Array<PointLight>;
-    public var _dataCache: Rows.LoreRoomRow;
+    public var _dataCache: Data.LoreRoom;
     @:s public var cd: tool.Cooldown;
     @:s public var r: LoreManagerRoom;
     @:s public var level: pr.Level;
@@ -89,7 +89,7 @@ class LoreManager implements hxbit.Serializable {
             }
         }
         var eid: Int = 0;
-        var rpListeInf: Array<{ var cx:Float; var cy:Float; var wid:Null<Float>; var hei:Null<Float>; var id:String; }> = cast this.get_data().fxEmitters;
+        var rpListeInf: Array<Data.LoreRoom_fxEmitters> = this.get_data().fxEmitters;
         for (eInf in rpListeInf) {
             var rFlags: hxbit.EnumFlagsProxy<level.RoomFlag> = this.r.flags;
             var value: Int = rFlags.toInt();
@@ -197,29 +197,29 @@ class LoreManager implements hxbit.Serializable {
             }
             this.emitters.push(e);
         }
-        var rpListsInf: Array<{ var blendMode: Int; var cx: Float; var cy: Float; var depth: Int; @:optional var flags: Null<Int>; @:optional var frame: Null<Int>; @:optional var layerConf: String; @:optional var light: String; var offsetX: Float; var offsetY: Float; @:optional var spriteId: String; }> = cast this.get_data().sprites;
+        var rpListsInf: Array<Data.LoreRoom_sprites> = this.get_data().sprites;
         for (sInf in rpListsInf) {
             this.attachSprite(sInf);
         }
     }
 
-    public function isCliffCuve(sInf: { var blendMode: Int; var cx: Float; var cy: Float; var depth: Int; @:optional var flags: Null<Int>; @:optional var frame: Null<Int>; @:optional var layerConf: String; @:optional var light: String; var offsetX: Float; var offsetY: Float; @:optional var spriteId: String; }): Bool {
+    public function isCliffCuve(sInf: Data.LoreRoom_sprites): Bool {
         if (!StringTools.startsWith(sInf.spriteId, "cliffLR5RoofCuve") && !StringTools.startsWith(sInf.spriteId, "cliffLR5WallCuve")) {
             return StringTools.startsWith(sInf.spriteId, "cliffLR2Cuve");
         }
         return true;
     }
 
-    public function isCliffCuveMaster(sInf: { var blendMode: Int; var cx: Float; var cy: Float; var depth: Int; @:optional var flags: Null<Int>; @:optional var frame: Null<Int>; @:optional var layerConf: String; @:optional var light: String; var offsetX: Float; var offsetY: Float; @:optional var spriteId: String; }): Bool {
+    public function isCliffCuveMaster(sInf: Data.LoreRoom_sprites): Bool {
         if (this.isCliffCuve(sInf) && !StringTools.endsWith(sInf.spriteId, "_add")) {
             return !StringTools.endsWith(sInf.spriteId, "_alpha");
         }
         return false;
     }
 
-    public function attachSprite(sInf: { var blendMode: Int; var cx: Float; var cy: Float; var depth: Int; @:optional var flags: Null<Int>; @:optional var frame: Null<Int>; @:optional var layerConf: String; @:optional var light: String; var offsetX: Float; var offsetY: Float; @:optional var spriteId: String; }): Bool {
+    public function attachSprite(sInf: Data.LoreRoom_sprites): Bool {
         var none: h2d.BlendMode;
-        var cfg: { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; };
+        var cfg: Data.Biome_layers;
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
         var glow: GlowKey;
         var s: HSprite;
@@ -312,31 +312,31 @@ class LoreManager implements hxbit.Serializable {
             e = sprite;
         }
         this.sprites.push(e);
-        switch (sInf.depth) {
+        switch (sInf.depth.toInt()) {
             case 0:
-                if (sInf.layerConf == null) {
+                if (sInf.layerConfId == null) {
                     this.level.scroller.addChildAt(sprite, Const.DP_ROOM_MAIN_BACK);
                 } else {
                     var levelScroller: h2d.Layers = this.level.scroller;
-                    var sInfLayerConf: String = sInf.layerConf;
-                    var layer:Int = switch ((sInfLayerConf : RecoveryCases.LoreLayer)) {
-                        case "BackgroundFar":
+                    var sInfLayerConf: Data.LayerKind = sInf.layerConfId;
+                    var layer:Int = switch (sInfLayerConf) {
+                        case BackgroundFar:
                             Const.DP_BACKGROUND;
-                        case "BackgroundNear":
+                        case BackgroundNear:
                             Const.DP_BACKGROUND;
-                        case "MainAction":
+                        case MainAction:
                             Const.DP_ROOM_MAIN_BACK;
-                        case "MainBack":
+                        case MainBack:
                             Const.DP_ROOM_BACK;
-                        case "MainBackProps":
+                        case MainBackProps:
                             Const.DP_ROOM_BACK_DECO;
-                        case "MainBackWalls":
+                        case MainBackWalls:
                             Const.DP_ROOM_WALLS;
-                        case "MainFrontWalls":
+                        case MainFrontWalls:
                             Const.DP_FOREGROUND;
-                        case "MainFrontWallsFX":
+                        case MainFrontWallsFX:
                             Const.DP_FOREGROUND_FX;
-                        case "MainProps":
+                        case MainProps:
                             Const.DP_ROOM_MAIN_BACK;
                     };
                     levelScroller.addChildAt(sprite, layer);
@@ -359,7 +359,7 @@ class LoreManager implements hxbit.Serializable {
         }
         e.posChanged = true;
         @:bypassAccessor e.y = (this.r.y + sInf.cy) * 24.0;
-        switch ((sInf.blendMode : SwitchCases.PartCase)) {
+        switch ((sInf.blendMode.toInt() : SwitchCases.PartCase)) {
             case 0:
                 none = h2d.BlendMode.None;
             case 1:
@@ -370,10 +370,10 @@ class LoreManager implements hxbit.Serializable {
         e.blendMode = none;
         if (e.blendMode == h2d.BlendMode.None) {
             var levelLDisp: LevelDisp = this.level.lDisp;
-            levelLDisp.applyLayerConf(sprite, sInf.layerConf == null ? "MainAction" : sInf.layerConf);
-            if (sInf.layerConf != null) {
-                cfg = this.level.lDisp.getLayerConf(sInf.layerConf);
-                if (cfg != null && cfg.lightType != 0 && atlas != null) {
+            levelLDisp.applyLayerConf(sprite, sInf.layerConfId == null ? "MainAction" : sInf.layerConfId.toString());
+            if (sInf.layerConfId != null) {
+                cfg = this.level.lDisp.getLayerConf(sInf.layerConfId.toString());
+                if (cfg != null && cfg.lightType != Data.Biome_layers_lightType.None && atlas != null) {
                     var normalMapTexture: h3d.mat.Texture = atlas.getNormalMapFromSprite(sprite);
                     if (normalMapTexture != null) {
                         sprite.addOrUpdateNormalMapTexture(normalMapTexture);
@@ -381,11 +381,11 @@ class LoreManager implements hxbit.Serializable {
                 }
             }
         }
-        if (sInf.light != null) {
+        if (sInf.lightId != null) {
             var l: PointLight = new PointLight(this.level.scroller);
             this.lights.push(l);
             this.level.scroller.addChildAt(l, Const.DP_ROOM_MAIN_FX);
-            this.level.lDisp.applyLightConf(l, sInf.light);
+            this.level.lDisp.applyLightConf(l, sInf.lightId.toString());
             l.posChanged = true;
             @:bypassAccessor l.x = sprite.x + sInf.offsetX * 24.0 * sprite.scaleX;
             l.posChanged = true;
@@ -658,7 +658,7 @@ class LoreManager implements hxbit.Serializable {
                 glowShader = new GlowKey(colorsData);
                 (cast sprite.addShader(glowShader) : GlowKey);
             case "loreDispenser":
-                var info: Rows.MobRow = Data.mob.byId.get("Hurler");
+                var info = Data.mob.byId.get("Hurler");
                 colorsData = [{ inner: cast(info.glowInnerColor, Int), outer: info.glowOuterColor }];
                 glowShader = new GlowKey(colorsData);
                 (cast sprite.addShader(glowShader) : GlowKey);
@@ -722,7 +722,7 @@ class LoreManager implements hxbit.Serializable {
         this.level = null;
     }
 
-    public function get_data(): Rows.LoreRoomRow {
+    public function get_data(): Data.LoreRoom {
         if (this._dataCache == null) {
             this._dataCache = Cdb.getLoreRoomData(this.r.rTemplate);
         }
@@ -758,7 +758,7 @@ class LoreManager implements hxbit.Serializable {
         if (this.get_data() != null) {
             var dupEntryIndexes: haxe.ds.StringMap<Int> = new haxe.ds.StringMap<Int>();
             var e: en.inter.Examinable;
-            for (eDat in this.get_data().examinables) {
+            for (eDat in this.get_data().examinables.castArray()) {
                 if (dupEntryIndexes.exists(eDat.id)) {
                     dupEntryIndexes.set(eDat.id, cast(dupEntryIndexes.get(eDat.id), Int) + 1);
                 } else {
@@ -780,7 +780,7 @@ class LoreManager implements hxbit.Serializable {
                 if (this.onCreateExaminable(e.customId, e) == false) {
                     e.destroy();
                 } else {
-                    e.examineFrom = eDat.examineFrom;
+                    e.examineFrom = eDat.examineFrom.toInt();
                     if (eDat.autoExamOnce) {
                         e.enableAutoUse();
                     }
@@ -793,7 +793,7 @@ class LoreManager implements hxbit.Serializable {
                     if (eDat.knownLabel != null) {
                         events.push(LoreEvent.LE_ChangeLabel(eDat.knownLabel));
                     }
-                    for (event in (cast eDat.events : Array<{ @:optional var anim: String; @:optional var animMode: Null<Int>; @:optional var color: Null<Int>; @:optional var customEvent: String; var destroyExaminable: Bool; var destroyThisLine: Bool; var dropLoot: Bool; @:optional var gold: Null<Int>; var isNpcSpeech: Bool; @:optional var lookAt: String; var lookOpposite: Bool; @:optional var pauseS: Null<Float>; @:optional var text: String; }>)) {
+                    for (event in eDat.events.castArray()) {
                         events.push(LoreEvent.LE_CdbLineStart);
                         if (event.customEvent != null) {
                             events.push(LoreEvent.LE_CustomLoreEvent(event.customEvent));
@@ -838,14 +838,14 @@ class LoreManager implements hxbit.Serializable {
                                     var currentGroup: LibGroup = (aid == null ? heroLib.currentGroup : heroLib.groups.get(aid));
                                     events.push(LoreEvent.LE_Pause(currentGroup.anim.length / 30.0));
                                 } else {
-                                    if (event.anim != null && event.animMode == 0) {
+                                    if (event.anim != null && event.animMode == Data.LoreRoom_examinables_events_animMode.Loop) {
                                         events.push(LoreEvent.LE_Pause(0.35));
                                     }
                                 }
                             }
                         }
                         if (event.dropLoot) {
-                            if (eDat.customItemDrop == null) {
+                            if (eDat.customItemDropId == null) {
                                 events.push(LoreEvent.LE_GlobalRoomLoot);
                             } else {
                                 events.push(LoreEvent.LE_ExaminableLoot(eDat.id));

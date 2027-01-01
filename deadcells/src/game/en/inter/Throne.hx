@@ -252,7 +252,7 @@ class Throne extends en.Interactive {
         var y: Float;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
-        var infosProps: Rows.LevelRowProps;
+        var infosProps: Data.Level_props;
         this.hitDistort = 0.0;
         super.postUpdate();
         if (!this.isEndingState) {

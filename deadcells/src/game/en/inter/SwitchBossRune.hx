@@ -134,7 +134,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
             line.smooth = rtSpriteSmooth;
         }
         var layoutKey: String = "co_alphaLine";
-        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey;
         }
@@ -166,7 +166,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
         switch (br_healFountainLockLevel) {
             case 0:
             case 1:
-                var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain1");
+                var truelleData = Data.truelle.byId.get("BrokenFountain1");
                 var sub3: h2d.Tile = Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
                 var text: String = Lang.t._("Réduit le nombre de fontaines de soin");
                 var flow3: h2d.Flow = new h2d.Flow(null);
@@ -197,7 +197,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 bitmap4.scaleY = pixelScale5;
                 flowDetail.addChild(flow4);
             case 3:
-                var truelleData2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain2");
+                var truelleData2 = Data.truelle.byId.get("BrokenFountain2");
                 var sub4: h2d.Tile = Assets.truelleIcons.sub(truelleData2.tile.x * truelleData2.tile.size, truelleData2.tile.y * truelleData2.tile.size, truelleData2.tile.size, truelleData2.tile.size);
                 var text3: String = Lang.t._("Retire toutes les fontaines de soin (ne laisse que quelques recharges unitaires de fiole de soin)");
                 var flow5: h2d.Flow = new h2d.Flow(null);
@@ -213,7 +213,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 bitmap5.scaleY = pixelScale6;
                 flowDetail.addChild(flow5);
             default:
-                var truelleData3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain2");
+                var truelleData3 = Data.truelle.byId.get("BrokenFountain2");
                 var sub2: h2d.Tile = Assets.truelleIcons.sub(truelleData3.tile.x * truelleData3.tile.size, truelleData3.tile.y * truelleData3.tile.size, truelleData3.tile.size, truelleData3.tile.size);
                 var text4: String = Lang.t._("Retire tous moyens de remplir votre fiole de soin.");
                 var flow2: h2d.Flow = new h2d.Flow(null);
@@ -233,7 +233,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
         switch (br_getCellMultiplier) {
             case 1:
             case 2:
-                var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Cell2");
+                var truelleData = Data.truelle.byId.get("Cell2");
                 var sub6: h2d.Tile = Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
                 var text: String = Lang.t._("2x plus de cellules sur les ennemis");
                 var flow7: h2d.Flow = new h2d.Flow(null);
@@ -249,7 +249,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 bitmap7.scaleY = pixelScale8;
                 flowDetail.addChild(flow7);
             default:
-                var truelleData2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Cell3");
+                var truelleData2 = Data.truelle.byId.get("Cell3");
                 var sub5: h2d.Tile = Assets.truelleIcons.sub(truelleData2.tile.x * truelleData2.tile.size, truelleData2.tile.y * truelleData2.tile.size, truelleData2.tile.size, truelleData2.tile.size);
                 var text2: String = Lang.t._("3x plus de cellules sur les ennemis");
                 var flow6: h2d.Flow = new h2d.Flow(null);
@@ -270,7 +270,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
             var prctPP: Float = user.br_getForgeCappedRatio(2) * 100.0;
             var prctS: Float = user.br_getForgeCappedRatio(3) * 100.0;
             if (prctS > 0.0) {
-                var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+                var truelleData: Data.Truelle;
                 truelleData = Data.truelle.byId.get("Forge");
                 var sub7: h2d.Tile;
                 sub7 = Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
@@ -293,7 +293,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 bitmap8.scaleY = pixelScale9;
                 flowDetail.addChild(flow8);
             } else {
-                var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+                var truelleData: Data.Truelle;
                 truelleData = Data.truelle.byId.get("Forge");
                 var sub8: h2d.Tile;
                 sub8 = Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
@@ -318,7 +318,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
             }
         }
         if (user.br_hasDifficultyBonus()) {
-            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("QuarterUp");
+            var truelleData = Data.truelle.byId.get("QuarterUp");
             var sub9: h2d.Tile = Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
             var text: String = Lang.t._("Ramassez quatre quarts de parchemin pour gagner un point d'amélioration au choix !");
             var flow10: h2d.Flow = new h2d.Flow(null);
@@ -335,7 +335,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
             flowDetail.addChild(flow10);
         }
         if (user.br_hasInfection()) {
-            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Infection");
+            var truelleData = Data.truelle.byId.get("Infection");
             var sub10: h2d.Tile = Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
             var text: String = Lang.t._("Les ennemis sont porteurs du Mal-être et une grande partie de la nourriture est infectée !");
             var flow11: h2d.Flow = new h2d.Flow(null);
@@ -353,7 +353,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
         }
         var maxLevelsWithCursedMobs: Int = user.br_getMaxLevelsWithCursedMobs();
         if (maxLevelsWithCursedMobs > 0) {
-            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("CursedMobs");
+            var truelleData = Data.truelle.byId.get("CursedMobs");
             var sub11: h2d.Tile = Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
             var text: String = Lang.t._("U35_BOSS_CELL_SELECT_CURSED_MOBS - Cursed mobs can spawn in up to {::count::@PE} biomes!",{ count: maxLevelsWithCursedMobs });
             var flow12: h2d.Flow = new h2d.Flow(null);
@@ -370,7 +370,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
             flowDetail.addChild(flow12);
         }
         if (user.br_hasAnyActivated() && user.br_numGot() == user.br_numActivated() && user.br_numGot() < 5) {
-            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BossCell");
+            var truelleData = Data.truelle.byId.get("BossCell");
             var sub12: h2d.Tile = Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
             var text: String = Lang.t._("Permet d'obtenir la prochaine Cellule Souche de Boss !");
             var flow13: h2d.Flow = new h2d.Flow(null);

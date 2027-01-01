@@ -144,7 +144,7 @@ class BossRushChest extends en.Interactive {
     }
 
     public function tryAddBlueprint(kind: String, step: Int = -1, flawless: Bool = false): Bool {
-        var itemData: Rows.ItemRow2 = Data.item.byId.get(kind);
+        var itemData = Data.item.byId.get(kind);
         if (step != -1) {
             while (step >= 0) {
                 if (!this._level.game.user.userStats.bossRushData.hasUnlockPart(kind, step)) {
@@ -156,7 +156,7 @@ class BossRushChest extends en.Interactive {
                 return false;
             }
         }
-        if (this.canAddBlueprint(itemData.group == 16, kind)) {
+        if (this.canAddBlueprint(itemData.group == Data.Item_group.BossRushStatueUnlock, kind)) {
             this.blueprints.push({ kind: kind, step: step, flawless: flawless });
             return true;
         }
@@ -475,9 +475,9 @@ class BossRushChest extends en.Interactive {
 
     public function doDropBlueprint(): Void {
         var bpItem: { var flawless: Bool; var kind: String; var step: Int; } = this.blueprints.shift();
-        var bpData: Rows.ItemRow2 = Data.item.byId.get(bpItem.kind);
+        var bpData = Data.item.byId.get(bpItem.kind);
         var bp: en.loot.Blueprint = null;
-        if (bpData.group == 16) {
+        if (bpData.group == Data.Item_group.BossRushStatueUnlock) {
             var brBlueprint: en.loot.BrBlueprint = new en.loot.BrBlueprint(this._level, this.cx, this.cy - 1, bpItem.kind, bpItem.step, bpItem.flawless);
             brBlueprint.init();
             bp = brBlueprint;

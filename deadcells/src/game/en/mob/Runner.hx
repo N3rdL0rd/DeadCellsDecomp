@@ -447,7 +447,7 @@ class Runner extends en.Mob {
         if (this.aTarget == null) {
             super.behaviour_platformPatrol();
         } else {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("teleport");
             if (super.canTeleportNow()) {
                 var oldSkill: OldSkill = super.getOldSkill("teleport");
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {

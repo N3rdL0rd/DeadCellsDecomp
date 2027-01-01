@@ -10,7 +10,7 @@ class Caltrop extends en.CaltropBase {
         super(hero, cx, cy, dmg, thawDur, thawVal);
         this.birth = Std.int(pr.Game.ME.ftime);
         var all: Array<en.Caltrop> = this._level.getEntities(en.Caltrop);
-        var info: Rows.ItemRow2 = Data.item.byId.get("P_Caltrops");
+        var info = Data.item.byId.get("P_Caltrops");
         if (all.length > cast(info.props.count, Int)) {
             var oldest: en.Caltrop = this;
             for (cal in all) {

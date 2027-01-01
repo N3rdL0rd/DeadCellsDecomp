@@ -288,7 +288,7 @@ class PirateChief extends en.Mob {
         this.hitArea.setRelativePos(this, 48.0, -24.0);
         {
             var announced = false;
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("slash");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("slash");
             this.maxHitCounts = cast(inf.props.count, Int);
             this.bashAtk = super.createOldSkill("slash", null);
             this.bashAtk.setTimers(inf.charge, inf.coolDown, null);
@@ -342,7 +342,7 @@ class PirateChief extends en.Mob {
         };
         }
         {
-            var inf2: Rows.MobSkillRow = super.getOldSkillInfos("bomb");
+            var inf2: Data.Mob_skill = super.getOldSkillInfos("bomb");
             this.bombAtk = super.createOldMobSkill(inf2);
             var a: tool.Area = new tool.Area(cast(inf2.props.distance, Float) * 24.0, cast 240);
             a.setRelativePos(this, a.widPx * 0.5 + 96.0, a.heiPx * 0.5 - 72.0);
@@ -1216,7 +1216,7 @@ class PirateChief extends en.Mob {
         return !(levelMap14.hasColl(eCx2, eCy2));
     }
 
-    public function explosion(inf: Rows.MobSkillRow, g: en.gr.RollingBomb): Void {
+    public function explosion(inf: Data.Mob_skill, g: en.gr.RollingBomb): Void {
         var pickFlag: Bool = false;
         var pickLimit: Null<Int> = null;
         var r: Float = inf.radius * 24.0;
@@ -1738,7 +1738,7 @@ class PirateChief extends en.Mob {
     public function doSlash(): Void {
         var pickFlag: Bool = false;
         var pickLimit: Null<Int> = null;
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("slash");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("slash");
         this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 40, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, (this.affects[133].length > 0 ? super.get_slowFactor() : cast 1), null);
         this.bashAtk.playReleaseSfx(null, null);
         var dir3: Int = this.dir;
@@ -3119,7 +3119,7 @@ class PirateChief extends en.Mob {
             if (flag12) {
                 tool.atk.AttackUtils.hit(atk, e);
                 if (atk.isSuccess()) {
-                    var infProps: Rows.MobSkillRowProps;
+                    var infProps: Data.Mob_skill_props;
                     infProps = inf.props;
                     e.setAffectS(8, cast(inf.props.stunTime, Float));
                     var dir4: Int;

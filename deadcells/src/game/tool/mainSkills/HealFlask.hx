@@ -10,7 +10,7 @@ import UserStats;
 class HealFlask extends tool.mainSkills.Heal {
     public static var FLASK_GLOW_KEY: Int = 255;
 
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Data.Hero_skills) {
         super(hero, game, skillInfos);
     }
 
@@ -58,10 +58,10 @@ class HealFlask extends tool.mainSkills.Heal {
         }
         var pct: Null<Float>;
         if (this.hero.inventory.hasItem("P_Hot")) {
-            pct = (cast Data.item.byId.get("P_Hot") : Rows.ItemRow2).props.prct2;
+            pct = Data.item.byId.get("P_Hot").props.prct2;
         } else {
             if (this.hero.inventory.hasItem("P_QuickHeal")) {
-                pct = (cast Data.item.byId.get("P_QuickHeal") : Rows.ItemRow2).props.prct2;
+                pct = Data.item.byId.get("P_QuickHeal").props.prct2;
             } else {
                 pct = this.skillInfos.props.power;
             }
@@ -72,15 +72,15 @@ class HealFlask extends tool.mainSkills.Heal {
         var v: Int = Std.int(cast(pct, Float) * this.hero.maxLife);
         var d: Float = 1.0;
         if (this.hero.inventory.hasItem("P_Hot")) {
-            d = cast((cast Data.item.byId.get("P_Hot") : Rows.ItemRow2).props.duration, Float);
+            d = cast(Data.item.byId.get("P_Hot").props.duration, Float);
         } else {
             if (this.hero.inventory.hasItem("P_QuickHeal")) {
-                d = cast((cast Data.item.byId.get("P_QuickHeal") : Rows.ItemRow2).props.duration2, Float);
+                d = cast(Data.item.byId.get("P_QuickHeal").props.duration2, Float);
             }
         }
         new pow.Heal(this.hero, v, d, null);
         if (this.hero.inventory.hasItem("P_CursedFlask")) {
-            this.hero.curse(cast((cast Data.item.byId.get("P_CursedFlask") : Rows.ItemRow2).props.count, Int), null, true);
+            this.hero.curse(cast(Data.item.byId.get("P_CursedFlask").props.count, Int), null, true);
         } else {
             (cast this : tool.mainSkills.Heal).set_healings((cast this : tool.mainSkills.Heal).get_healings() - 1);
         }

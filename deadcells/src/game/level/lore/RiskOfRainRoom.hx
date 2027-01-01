@@ -34,14 +34,14 @@ class RiskOfRainRoom extends LoreManager {
         this.startGolemFadeOutTw();
     }
 
-    public override function attachSprite(sInf: { var blendMode: Int; var cx: Float; var cy: Float; var depth: Int; @:optional var flags: Null<Int>; @:optional var frame: Null<Int>; @:optional var layerConf: String; @:optional var light: String; var offsetX: Float; var offsetY: Float; @:optional var spriteId: String; }): Bool {
+    public override function attachSprite(sInf: Data.LoreRoom_sprites): Bool {
         if (super.attachSprite(sInf)) {
-            if (sInf.light == "RiskOfRainGolem") {
+            if (sInf.lightId == Data.LightConfKind.RiskOfRainGolem) {
                 var lights2: Array<PointLight>;
                 lights2 = cast this.lights;
                 this.golemLight = lights2[lights2.length - 1];
             } else {
-                if (sInf.light == "RiskOfRainDrone") {
+                if (sInf.lightId == Data.LightConfKind.RiskOfRainDrone) {
                     var lights3: Array<PointLight>;
                     lights3 = cast this.lights;
                     this.droneLight = lights3[lights3.length - 1];
@@ -106,8 +106,8 @@ class RiskOfRainRoom extends LoreManager {
             var value: Float = this.droneLightSpr.alpha + Math.random() * 0.5 * (Std.random(2) * 2 - 1);
             this.droneLightSpr.alpha = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
         }
-        var lightConfDrone: { var animated: Bool; var color: Int; var decayPower: Dynamic; var decayStart: Dynamic; var depth: Dynamic; var disableWallShadows: Bool; var intensity: Dynamic; var name: String; var radius: Dynamic; } = Data.lightConf.byId.get("RiskOfRainDrone");
-        var lightConfGolem: { var animated: Bool; var color: Int; var decayPower: Dynamic; var decayStart: Dynamic; var depth: Dynamic; var disableWallShadows: Bool; var intensity: Dynamic; var name: String; var radius: Dynamic; } = Data.lightConf.byId.get("RiskOfRainGolem");
+        var lightConfDrone = Data.lightConf.byId.get("RiskOfRainDrone");
+        var lightConfGolem = Data.lightConf.byId.get("RiskOfRainGolem");
         this.droneLight.shader.intensity = cast(lightConfDrone.intensity, Float) * this.droneLightSpr.alpha;
         this.golemLight.shader.intensity = cast(lightConfGolem.intensity, Float) * this.golemLightSpr.alpha;
     }

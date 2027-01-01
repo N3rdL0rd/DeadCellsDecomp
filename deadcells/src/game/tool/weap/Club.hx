@@ -24,22 +24,22 @@ class Club extends tool.Weapon {
         this.trueChargeF = 0.0;
         super(o, i);
         this.touchGroundSfx = hxd.Res.sfx.weapon.weapon_wood_hit_floor;
-        if (i.hasAffix("Legendary") && !i.hasAffix(this.itemInf.legendAffixes[0].affix)) {
-            var brokenAffixes = (cast Data.item.byId.get("ClubBroken") : Rows.ItemRow2).legendAffixes;
+        if (i.hasAffix("Legendary") && !i.hasAffix(this.itemInf.legendAffixes[0].affixId.toString())) {
+            var brokenAffixes = Data.item.byId.get("ClubBroken").legendAffixes;
             var idx = 0;
             while (idx < brokenAffixes.length) {
                 var k = idx;
                 idx++;
-                var affix: { var affix: String; } = brokenAffixes[k];
-                i.removeOneAffix(affix.affix);
+                var affix: Data.Item_legendAffixes = brokenAffixes[k];
+                i.removeOneAffix(affix.affixId.toString());
             }
             var affixes = this.itemInf.legendAffixes;
             var idx2 = 0;
             while (idx2 < affixes.length) {
                 var k2 = idx2;
                 idx2++;
-                var affix: { var affix: String; } = affixes[k2];
-                i.addAffix(affix.affix);
+                var affix: Data.Item_legendAffixes = affixes[k2];
+                i.addAffix(affix.affixId.toString());
             }
         }
     }
@@ -49,7 +49,7 @@ class Club extends tool.Weapon {
     }
 
     public function getFullChargeRatio(): Float {
-        var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge;
+        var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge.toInt();
         if (dynamicCharge != 3) {
             return 0.0;
         }
@@ -57,14 +57,14 @@ class Club extends tool.Weapon {
     }
 
     public function isFullCharge(): Bool {
-        var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge;
+        var dynamicCharge: Int = super.get_curSkillInf().dynamicCharge.toInt();
         if (dynamicCharge != 3) {
             return this._isFullCharge;
         }
         return this.getTrueElapsedChargeS() >= cast(super.get_curSkillInf().props.fullCharge, Float);
     }
 
-    public override function initSkill(idx: Int, chainInf: Rows.StrikeRow, skill: tool.Weapon.WeaponSkill): Void {
+    public override function initSkill(idx: Int, chainInf: Data.Weapon_strikeChain, skill: tool.Weapon.WeaponSkill): Void {
         super.initSkill(idx, chainInf, skill);
         if (this.brokenSfx == null && chainInf.sfxProps.sfxAlt != null) {
             this.brokenSfx = hxd.Res.load(chainInf.sfxProps.sfxAlt).toSound();
@@ -187,7 +187,7 @@ class Club extends tool.Weapon {
         if (flag) {
             this.owner._level.lAudio.playEventOn(this.touchGroundSfx, this.owner, 1.0, 1.0, null);
         }
-        var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        var props: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
         var flag2: Bool;
         if (props.offsetX != null) {
             var owner4: en.Hero = this.owner;
@@ -329,7 +329,7 @@ class Club extends tool.Weapon {
                 propsBump2 = cast(super.get_curSkillInf().props.bump, Float);
                 e.bump(ownerDir * propsBump2, -0.15, null);
             }
-            var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
+            var props: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
             if (props.duration != null) {
                 var sec: Float;
                 sec = e.getDiminishingFactor(68, 1, 3, null) * cast(super.get_curSkillInf().props.duration, Float);
@@ -338,7 +338,7 @@ class Club extends tool.Weapon {
         }
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if ((super.get_cycle() : Int) % 2 == 1) {
             super.dynOnAttackAnim(s, cinf);
             var anim: AnimManager = this.owner.spr.get_anim();
@@ -382,19 +382,19 @@ class ClubBroken extends tool.Weapon {
         }
         return { i: (n > 0 ? n : 0), max: null };
     };
-        if (i.hasAffix("Legendary") && !i.hasAffix(this.itemInf.legendAffixes[0].affix)) {
-            var rtBatchRecord: Rows.ItemRow2 = cast Data.item.byId.get("Club");
-            var rtAffixes = (cast rtBatchRecord.legendAffixes : Array<{ var affix: String; }>);
+        if (i.hasAffix("Legendary") && !i.hasAffix(this.itemInf.legendAffixes[0].affixId.toString())) {
+            var rtBatchRecord = Data.item.byId.get("Club");
+            var rtAffixes = rtBatchRecord.legendAffixes;
             var rtBatchI = 0;
             while (rtBatchI < rtAffixes.length) {
                 var affix = rtAffixes[rtBatchI++];
-                i.removeOneAffix(affix.affix);
+                i.removeOneAffix(affix.affixId.toString());
             }
             var rtBatchOther = this.itemInf.legendAffixes;
             var rtBatchI = 0;
             while (rtBatchI < rtBatchOther.length) {
                 var affix = rtBatchOther[rtBatchI++];
-                i.addAffix(affix.affix);
+                i.addAffix(affix.affixId.toString());
             }
         }
     }
@@ -467,7 +467,7 @@ class ClubBroken extends tool.Weapon {
                 value2 = (super.get_cycle() == 0 ? -0.15 : 0.0);
                 e.bump(value, value2, null);
             }
-            var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
+            var props: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
             if (props.duration != null) {
                 var propsDuration: Float;
                 propsDuration = cast(super.get_curSkillInf().props.duration, Float);

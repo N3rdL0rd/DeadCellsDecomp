@@ -1186,7 +1186,7 @@ class Options {
     }
 
     public function get_musicKind(): String {
-        var varArr2_1210 = (cast (cast (Data.musicPack.all)) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: Rows.ItemRowIcon; }>);
+        var varArr2_1210 = Data.musicPack.all;
         var varI2_1210: Int = 0;
         while (true) {
             if (varI2_1210 >= varArr2_1210.length) break;
@@ -1194,7 +1194,7 @@ class Options {
             var installMaskCacheDirty: Bool;
             if (pack.folderName == this.musicFolder) {
                 var packDlc: String;
-                packDlc = pack.dlc;
+                packDlc = pack.dlcId.toString();
                 if (packDlc != null) {
                     var enumFromCdbId: tool.DLCId;
                     enumFromCdbId = tool.DLC.getEnumFromCdbId(packDlc);
@@ -1233,14 +1233,14 @@ class Options {
                 installMaskCacheDirty = false;
             }
             if (installMaskCacheDirty) {
-                return pack.id;
+                return pack.id.toString();
             }
         }
         return this.set_musicKind("Default");
     }
 
     public function set_musicKind(value: String): String {
-        this.musicFolder = (cast Data.musicPack.byId.get(value) : { var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: Rows.ItemRowIcon; }).folderName;
+        this.musicFolder = Data.musicPack.byId.get(value).folderName;
         return value;
     }
 
@@ -1974,19 +1974,19 @@ class Options {
                 if (this.doOverrideBrutalityColor) {
                     return this.overrideBrutalityColor;
                 }
-                return (cast Data.tier.byId.get(tierKind) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
+                return Data.tier.byId.get(tierKind).color;
             case "Survival":
                 if (this.doOverrideSurvivalColor) {
                     return this.overrideSurvivalColor;
                 }
-                return (cast Data.tier.byId.get(tierKind) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
+                return Data.tier.byId.get(tierKind).color;
             case "Tactic":
                 if (this.doOverrideTacticColor) {
                     return this.overrideTacticColor;
                 }
-                return (cast Data.tier.byId.get(tierKind) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
+                return Data.tier.byId.get(tierKind).color;
             default:
-                return (cast Data.tier.byId.get(tierKind) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
+                return Data.tier.byId.get(tierKind).color;
         }
     }
 }

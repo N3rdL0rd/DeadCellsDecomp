@@ -20,10 +20,10 @@ class MapGenerator {
     public var placedRooms: Array<RoomNode>;
     public var rects: haxe.ds.List<RoomRect>;
     public var tries: Int;
-    public var ldat: Rows.LevelRow2;
+    public var ldat: Data.Level;
     public var root: RoomNode;
     public var rnd: Rand;
-    public var res: { var maps: Array<{ var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; };
+    public var res: { var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; };
     public var ltick: (Void -> Void);
     public var xMin: Int;
     public var xMax: Int;
@@ -33,7 +33,7 @@ class MapGenerator {
     public var allTemplates: Array<RoomTemplate>;
     public var templates: haxe.Constraints.IMap<Dynamic, Dynamic>;
 
-    public function new(ldat: Rows.LevelRow2, root: RoomNode, rnd: Rand, res: { var maps: Array<{ var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; }, loadingTick: (Void -> Void)) {
+    public function new(ldat: Data.Level, root: RoomNode, rnd: Rand, res: { var maps: Array<{ var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; }, loadingTick: (Void -> Void)) {
         this.tries = 0;
         this.rects = new haxe.ds.List<RoomRect>();
         this.placedRooms = null;
@@ -47,7 +47,7 @@ class MapGenerator {
         this.res = res;
         var allTemplates: Array<RoomTemplate> = ([] : Array<RoomTemplate>);
         for (item in RoomTemplate.parseAll(this.ltick)) {
-            if (item.dat.id != "") {
+            if (item.dat.id.toString() != "") {
                 allTemplates.push(item);
             }
         }
@@ -55,27 +55,27 @@ class MapGenerator {
         this.templates = RoomTemplate.getMap(cast this.allTemplates);
         this.tplUseCounts = new haxe.ds.StringMap<Dynamic>();
         for (t in this.allTemplates) {
-            this.tplUseCounts.set(t.dat.id, 0);
+            this.tplUseCounts.set(t.dat.id.toString(), 0);
         }
     }
 
     public function get_levelLeftToRight(): Bool {
         var n: Null<Int> = 0;
-        var ldatFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.ldat.flagsProps;
+        var ldatFlagsProps: Data.Level_flagsProps = this.ldat.flagsProps;
         var hasFlag: Bool;
         if (n != null) {
-            hasFlag = ldatFlagsProps.genFlags & 1 << cast(n, Int) != 0;
+            hasFlag = ldatFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0;
         } else {
             if (null != null) {
-                hasFlag = ldatFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = ldatFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    hasFlag = ldatFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = ldatFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        hasFlag = ldatFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = ldatFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
-                        hasFlag = null == null || ldatFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || ldatFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                     }
                 }
             }
@@ -119,7 +119,7 @@ class MapGenerator {
             var k2: String;
             k2 = k.next();
             if ((Data.room.byId.get(k2) : Data.Room) != null && (Data.room.byId.get(k2) : Data.Room).type != null) {
-                var id2: String = (Data.room.byId.get(k2) : Data.Room).type.id;
+                var id2: String = (Data.room.byId.get(k2) : Data.Room).type.id.toString();
                                 switch (id2) {
                     case "BasicKeyDoor", "Combat", "Corridor", "Teleport":
                         var v: Null<Int> = (cast this.tplUseCounts : haxe.Constraints.IMap<Dynamic, Null<Int>>).get(k2);
@@ -134,7 +134,7 @@ class MapGenerator {
         var score: Int = 0;
         var score2: Int = score - repeat * 25000;
         score = score2;
-        if (this.ldat.id == "ClockTower") {
+        if (this.ldat.id == Data.LevelKind.ClockTower) {
             score = score2 - w * w;
         } else {
             var n2: Null<Int> = 0;
@@ -142,30 +142,30 @@ class MapGenerator {
             var gameplayFlag: Null<Int> = null;
             var metaFlag: Null<Int> = null;
             var visualFlag: Null<Int> = null;
-            var ldatFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.ldat.flagsProps;
+            var ldatFlagsProps: Data.Level_flagsProps = this.ldat.flagsProps;
             var hasFlag: Bool;
             if (n2 != null) {
-                hasFlag = ldatFlagsProps.genFlags & 1 << cast(n2, Int) != 0;
+                hasFlag = ldatFlagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0;
             } else {
                 if (lootFlag != null) {
-                    hasFlag = ldatFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
+                    hasFlag = ldatFlagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0;
                 } else {
                     if (gameplayFlag != null) {
-                        hasFlag = ldatFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
+                        hasFlag = ldatFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplayFlag, Int) != 0;
                     } else {
                         if (metaFlag != null) {
-                            hasFlag = ldatFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
+                            hasFlag = ldatFlagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0;
                         } else {
-                            hasFlag = visualFlag == null || ldatFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
+                            hasFlag = visualFlag == null || ldatFlagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0;
                         }
                     }
                 }
             }
-            if (!hasFlag && this.ldat.group != 3) {
+            if (!hasFlag && this.ldat.group != Data.Level_group.Challenge) {
                 score -= size;
             }
         }
-        var ret: { var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; } = cast { valid: this.valid, placed: this.placedRooms, root: this.root, score: score, tplRepeat: repeat };
+        var ret: { var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; } = cast { valid: this.valid, placed: this.placedRooms, root: this.root, score: score, tplRepeat: repeat };
         if (!this.valid) {
             ret.lastError = this.lastError;
             ret.rects = this.rects;
@@ -308,7 +308,7 @@ class MapGenerator {
                 }
                 if (c.template != null) {
                     var datId: String;
-                    datId = c.template.dat.id;
+                    datId = c.template.dat.id.toString();
                     var used: Int = (cast this.tplUseCounts : haxe.Constraints.IMap<String, Int>).get(datId) - 1;
                     this.tplUseCounts.set(datId, used);
                 }
@@ -340,7 +340,7 @@ class MapGenerator {
         context.childRoom.template = chosenTemplate.tpl;
         context.childRoom.parentLink = chosenTemplate.lnk;
         context.parentRoom.childrenLinks[context.indexChild] = context.parentLink;
-        var datId: String = chosenTemplate.tpl.dat.id;
+        var datId: String = chosenTemplate.tpl.dat.id.toString();
         var useCount: Int = (cast this.tplUseCounts : haxe.Constraints.IMap<Dynamic, Null<Int>>).get(datId) + 1;
         this.tplUseCounts.set(datId, useCount);
         if (context.childRoom.x < this.xMin) {
@@ -391,27 +391,27 @@ class MapGenerator {
         for (vtpl in validTemplates) {
             var n: Null<Int>;
             n = 0;
-            var ldatFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+            var ldatFlagsProps: Data.Level_flagsProps;
             ldatFlagsProps = this.ldat.flagsProps;
             var hasFlag: Bool;
             if (n != null) {
-                hasFlag = ldatFlagsProps.genFlags & 1 << cast(n, Int) != 0;
+                hasFlag = ldatFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0;
             } else {
                 if (null != null) {
-                    hasFlag = ldatFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = ldatFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        hasFlag = ldatFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = ldatFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
                         if (null != null) {
-                            hasFlag = ldatFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = ldatFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                         } else {
-                            hasFlag = null == null || ldatFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = null == null || ldatFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
             }
-            if (!hasFlag && this.ldat.group != 3 && this.placedRooms.length > 5) {
+            if (!hasFlag && this.ldat.group != Data.Level_group.Challenge && this.placedRooms.length > 5) {
                 var xMin: Int;
                 xMin = this.xMin;
                 var vtplCx: Int;
@@ -541,7 +541,7 @@ class MapGenerator {
                 if (!valid) {
                     continue;
                 }
-                ret.push({ tpl: tpl, lnk: lnk, cx: cx, cy: cy, score: 0, useCount: (cast this.tplUseCounts : haxe.Constraints.IMap<Dynamic, Null<Int>>).get(tpl.dat.id) });
+                ret.push({ tpl: tpl, lnk: lnk, cx: cx, cy: cy, score: 0, useCount: (cast this.tplUseCounts : haxe.Constraints.IMap<Dynamic, Null<Int>>).get(tpl.dat.id.toString()) });
                 gotOne = true;
             }
             if (gotOne) {
@@ -561,7 +561,7 @@ class MapGenerator {
                 }
             }
             if (validTemplates.length == 0) {
-                throw "Template not found: " + node.forcedTemplate.id;
+                throw "Template not found: " + node.forcedTemplate.id.toString();
             }
         } else {
             var m: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; } = this.templates.get(node.group);
@@ -591,7 +591,7 @@ class MapGenerator {
                 s2 = s + " ## Constraints: ";
                 s = s2;
                 if (node.forcedTemplate != null) {
-                    s2 = s2 + "forceTpl=" + node.forcedTemplate.id + "; ";
+                    s2 = s2 + "forceTpl=" + node.forcedTemplate.id.toString() + "; ";
                     s = s2;
                 }
                 if (node.parent != null && !node.isZRoot) {

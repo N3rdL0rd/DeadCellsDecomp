@@ -12,7 +12,7 @@ import ui.sel.TrainingMobSelector;
 class TrainingMobSpawnerStatue extends en.Interactive {
     public static var __eclids: Array<Int> = [33156, 47977, 38538];
 
-    public var trainingMobs: Array<Rows.MobRow> = ([] : Array<Rows.MobRow>);
+    public var trainingMobs: Array<Data.Mob> = ([] : Array<Data.Mob>);
     public var selectedMob: String;
     public var spawnedMob: en.Mob;
     public var offsetY: Float = 0.5;

@@ -44,10 +44,10 @@ class OilBomb extends en.gr.GrenadeSkill {
 
     public override dynamic function onTrigger(): Void {
         var enumParam: String;
-        var item: Rows.ItemRow2;
-        var props2: Rows.ItemRowProps;
-        var item2: Rows.ItemRow2;
-        var props3: Rows.ItemRowProps;
+        var item: Data.Item;
+        var props2: Data.Item_props;
+        var item2: Data.Item;
+        var props3: Data.Item_props;
         var propsPower2: Float;
         var str: String;
         var value: Float;
@@ -92,7 +92,7 @@ class OilBomb extends en.gr.GrenadeSkill {
             }
             item3._itemData = dataItem3.byId.get(enumParam);
         }
-        th.filterByGrenadeDistance(cast(item3._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float), null);
+        th.filterByGrenadeDistance(cast(item3._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float), null);
         var entitys: Array<Entity> = ([] : Array<Entity>);
         for (current in th.currents) {
             if (!current.out) {
@@ -207,7 +207,7 @@ class OilBomb extends en.gr.GrenadeSkill {
             }
             item6._itemData = dataItem6.byId.get(enumParam);
         }
-        var value5: Float = cast(item6._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float);
+        var value5: Float = cast(item6._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float);
         var item7: tool.InventItem = this.item;
         if (item7._itemData == null) {
             var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -297,8 +297,8 @@ class OilBomb extends en.gr.GrenadeSkill {
             var n: Null<Int> = 5;
             var metaBit: Null<Int> = null;
             var visualBit: Null<Int> = null;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
-            flag = (genBit != null ? infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? infosFlagsProps.visualFlags & 1 << cast(visualBit, Int) != 0 : true)))));
+            var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
+            flag = (genBit != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visualBit != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true)))));
             if (flag) {
                 for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
                     if (listCurrentQuadElement == null) {
@@ -474,7 +474,7 @@ class OilBomb extends en.gr.GrenadeSkill {
             }
             item9._itemData = dataItem9.byId.get(enumParam);
         }
-        fx2.oilNova(xPx, centerY, 24.0 * (cast(item9._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float)));
+        fx2.oilNova(xPx, centerY, 24.0 * (cast(item9._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float)));
         var value11: Null<Float> = 0.2;
         var value12: Null<Float> = 0.1;
         if (value12 == null) {
@@ -521,7 +521,7 @@ class OilBomb extends en.gr.GrenadeSkill {
             }
             item10._itemData = dataItem10.byId.get(enumParam);
         }
-        FlashLight.create(level3, xPx2, centerY2, 16711680, 24.0 * (cast(item10._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float)), 0.8, cast 2, null);
+        FlashLight.create(level3, xPx2, centerY2, 16711680, 24.0 * (cast(item10._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float)), 0.8, cast 2, null);
         this._level.viewport.shakeS(0.5, 0.5, 0.5);
     }
 }

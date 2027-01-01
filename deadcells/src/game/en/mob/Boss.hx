@@ -349,12 +349,12 @@ class Boss extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var checkBoss: Bool = tool.HeadCheckHelper.checkBoss(this._infos.id, null);
+        var checkBoss: Bool = tool.HeadCheckHelper.checkBoss(this._infos.id.toString(), null);
         if (checkBoss) {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            var bossHead: String = tool.HeadCheckHelper.getBossHead(this._infos.id);
+            var bossHead: String = tool.HeadCheckHelper.getBossHead(this._infos.id.toString());
             this.giveHeadFeedback(bossHead);
         }
         if (this._level.game.hero.shouldGetFlawlessAchievement() && this.flawlessHeadIndex >= 0) {
@@ -364,10 +364,10 @@ class Boss extends en.Mob {
                 this.giveHeadFeedback("Flawless");
             }
         }
-        var blowTorchBlackInfos: Rows.ItemRow2 = Data.item.byId.get("BlowTorchBlack");
+        var blowTorchBlackInfos = Data.item.byId.get("BlowTorchBlack");
         var lifeRatio: Float = this._level.game.hero.getLifeRatio();
-        if (cast(blowTorchBlackInfos.props.prct, Float) >= lifeRatio && tool.HeadCheckHelper.unlockHead(blowTorchBlackInfos.id)) {
-            this.giveHeadFeedback(blowTorchBlackInfos.id);
+        if (cast(blowTorchBlackInfos.props.prct, Float) >= lifeRatio && tool.HeadCheckHelper.unlockHead(blowTorchBlackInfos.id.toString())) {
+            this.giveHeadFeedback(blowTorchBlackInfos.id.toString());
         }
         if (this.lastAtkData != null && this.lastAtkData.sourceWeapon != null && Std.is(this.lastAtkData.sourceWeapon, tool.weap.FlameThrower) && tool.HeadCheckHelper.unlockHead("BlowTorchRed")) {
             this.giveHeadFeedback("BlowTorchRed");

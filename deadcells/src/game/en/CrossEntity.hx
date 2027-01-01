@@ -118,7 +118,7 @@ class CrossEntity extends Entity {
 
     public var weapon: tool.weap.Cross;
     public var item: tool.InventItem;
-    public var infos: Rows.ItemRow2;
+    public var infos: Data.Item;
     public var isReturning: Bool;
     public var targetX: Float;
     public var counter: Int;
@@ -140,7 +140,7 @@ class CrossEntity extends Entity {
         this.item = item;
         this.radius = 18.0;
         this.hei = 36.0;
-        this.infos = (cast item.getItemData());
+        this.infos = (item.getItemData());
         super.setPosPixel(shootX, shootY);
         this.initDir = shootDir;
         var dir: Int = (shootDir >= 0 ? 1 : -1);

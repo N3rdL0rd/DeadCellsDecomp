@@ -27,16 +27,16 @@ class HeroHead implements hxbit.Serializable {
     public var isMoving: Bool = false;
     public var heroHasHead: Bool;
     public var forcedPos: tool.FPoint = null;
-    public var forcedCustomHead: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; } = null;
+    public var forcedCustomHead: Data.CustomHead = null;
     public var customHead: Bool = false;
     public var customHeadSpr: HSprite;
-    public var _customHeadInfoCache: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; } = null;
+    public var _customHeadInfoCache: Data.CustomHead = null;
     public var headParts: Array<HSprite> = null;
     public var isPlayingInitialAnim: Bool = false;
     public var alwaysShowHead: Bool = false;
-    public var customHeadInf: { var alwaysShow: Bool; @:optional var anims: Array<DynElem>; @:optional var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; };
-    public var customEyeInf: { var alwaysShow: Bool; @:optional var anims: Array<DynElem>; @:optional var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; };
-    public var customBackInf: { var alwaysShow: Bool; @:optional var anims: Array<DynElem>; @:optional var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; };
+    public var customHeadInf: Data.CustomHead_properties;
+    public var customEyeInf: Data.CustomHead_properties;
+    public var customBackInf: Data.CustomHead_properties;
     public var customBackSpr: HSprite;
     public var alwaysShowBack: Bool = false;
     public var pool: ParticlePool;
@@ -186,7 +186,7 @@ class HeroHead implements hxbit.Serializable {
             n5 = Math.round(value23 * 255.0);
         }
         this.headBlack = n7 << 16 | n6 << 8 | n5;
-        var customHeadInfoCache: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+        var customHeadInfoCache: Data.CustomHead;
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             customHeadInfoCache = null;
         } else {
@@ -209,7 +209,7 @@ class HeroHead implements hxbit.Serializable {
     public function onCooldownEnd(k: String, subIndex: Int): Void {
     }
 
-    public inline function getHeroHeadInfo(): { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; } {
+    public inline function getHeroHeadInfo(): Data.CustomHead {
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             return null;
         }
@@ -265,7 +265,7 @@ class HeroHead implements hxbit.Serializable {
                 eye3.parent.removeChild(eye3);
             }
         }
-        var customHeadInfoCache: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+        var customHeadInfoCache: Data.CustomHead;
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             customHeadInfoCache = null;
         } else {
@@ -280,7 +280,7 @@ class HeroHead implements hxbit.Serializable {
         }
         var flag: Bool;
         if (customHeadInfoCache != null) {
-            var customHeadInfoCache2: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+            var customHeadInfoCache2: Data.CustomHead;
             if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
                 customHeadInfoCache2 = null;
             } else {
@@ -330,12 +330,12 @@ class HeroHead implements hxbit.Serializable {
     }
 
     public function initCustomHead(): Void {
-        var heroHeadInfo: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
-        var heroHeadInfo2: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+        var heroHeadInfo: Data.CustomHead;
+        var heroHeadInfo2: Data.CustomHead;
         var flag: Bool;
-        var heroHeadInfo3: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
-        var heroHeadInfo4: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
-        var heroHeadInfo5: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+        var heroHeadInfo3: Data.CustomHead;
+        var heroHeadInfo4: Data.CustomHead;
+        var heroHeadInfo5: Data.CustomHead;
         var centerFactorY: Null<Float>;
         var spr: HSprite;
         var add: h2d.BlendMode;
@@ -466,7 +466,7 @@ class HeroHead implements hxbit.Serializable {
             return valMode * valState;
         };
         var atlas: SpriteLib = Assets.fx;
-        var heroHeadInfo: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; } = this.getHeroHeadInfo();
+        var heroHeadInfo: Data.CustomHead = this.getHeroHeadInfo();
         if (heroHeadInfo.atlas != null) {
             heroHeadInfo2 = this.getHeroHeadInfo();
             flag = heroHeadInfo2.atlas != "";
@@ -480,14 +480,14 @@ class HeroHead implements hxbit.Serializable {
                 atlas = Assets.tryGetAtlas(dynamicLoadAtlas);
             }
         }
-        var heroHeadInfo4: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; } = this.getHeroHeadInfo();
+        var heroHeadInfo4: Data.CustomHead = this.getHeroHeadInfo();
         var glowData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = tool.CdbTypeConverter.getGlowData(cast heroHeadInfo4);
-        var heroHeadInfo5: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; } = this.getHeroHeadInfo();
+        var heroHeadInfo5: Data.CustomHead = this.getHeroHeadInfo();
         var rows = heroHeadInfo5.properties;
         var rowIdx: Int = 0;
         while (rowIdx < rows.length) {
             var props = rows[rowIdx++];
-            var part: Int = props.part;
+            var part: Int = props.part.toInt();
             var baseSpr: String = props.baseSpr;
             var anims = props.anims;
             var offsetX: Int = props.offsetX;
@@ -536,21 +536,21 @@ class HeroHead implements hxbit.Serializable {
                     }
                 };
             }
-            var rtIterator18556Rows = (cast props.anims : Array<{ var mode: Int; var states: Array<DynElem>; var transitions: Array<DynElem>; }>);
+            var rtIterator18556Rows = props.anims;
             var rtIterator18556Index: Int = 0;
             while (rtIterator18556Index < rtIterator18556Rows.length) {
                 var anim = rtIterator18556Rows[rtIterator18556Index++];
-                var rtIterator18692Rows = (cast anim.states : Array<{ var animId: String; var animSpd: Float; var state: Int; }>);
+                var rtIterator18692Rows = anim.states;
                 var rtIterator18692Index: Int = 0;
                 while (rtIterator18692Index < rtIterator18692Rows.length) {
                     var state = rtIterator18692Rows[rtIterator18692Index++];
-                    spr.get_anim().registerStateAnim(state.animId, getStateAnimPrio(anim.mode, state.state), state.animSpd, getStateAnimCond(anim.mode, state.state));
-                    if (state.state == 0) {
+                    spr.get_anim().registerStateAnim(state.animId, getStateAnimPrio(anim.mode.toInt(), state.state.toInt()), state.animSpd, getStateAnimCond(anim.mode.toInt(), state.state.toInt()));
+                    if (state.state == Data.CustomHead_properties_anims_states_state.Idle) {
                         spr.get_anim().play(state.animId, null, null).loop(null).onEnd(spr.get_anim().stopWithStateAnims);
                         this.isPlayingInitialAnim = true;
                     }
                 }
-                var rtIterator19245Rows = (cast anim.transitions : Array<{ var animId: String; var animSpd: Float; var from: String; var to: String; }>);
+                var rtIterator19245Rows = anim.transitions;
                 var rtIterator19245Index: Int = 0;
                 while (rtIterator19245Index < rtIterator19245Rows.length) {
                     var trans = rtIterator19245Rows[rtIterator19245Index++];
@@ -1118,7 +1118,7 @@ class HeroHead implements hxbit.Serializable {
     }
 
     public function customHeadFx(): Void {
-        var customHeadInfoCache: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+        var customHeadInfoCache: Data.CustomHead;
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             customHeadInfoCache = null;
         } else {
@@ -1131,7 +1131,7 @@ class HeroHead implements hxbit.Serializable {
             return;
         }
         var i: Int = 0;
-        var customHeadInfoCache2: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+        var customHeadInfoCache2: Data.CustomHead;
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             customHeadInfoCache2 = null;
         } else {
@@ -1141,22 +1141,22 @@ class HeroHead implements hxbit.Serializable {
             customHeadInfoCache2 = (this.forcedCustomHead == null ? this._customHeadInfoCache : this.forcedCustomHead);
         }
         var effects = customHeadInfoCache2.particleEffects;
-        for (particleEffect in effects) {
-            if (particleEffect.fxFlags & 1 << (3 : Int) != 0 && (this.eye == null || !this.eye.visible)) {
+        for (particleEffect in effects.castArray()) {
+            if (particleEffect.fxFlags.has(Data.CustomHead_particleEffects_fxFlags.NeedEye) && (this.eye == null || !this.eye.visible)) {
                 continue;
             }
             var homuncSkill: tool.mainSkills.Homunculus = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.Homunculus) : tool.mainSkills.Homunculus);
-            if (particleEffect.fxFlags & 1 << (4 : Int) != 0 && homuncSkill != null && homuncSkill.isEnabled() && !homuncSkill.canUse()) {
+            if (particleEffect.fxFlags.has(Data.CustomHead_particleEffects_fxFlags.NeedHomunculus) && homuncSkill != null && homuncSkill.isEnabled() && !homuncSkill.canUse()) {
                 continue;
             }
             var cd2: tool.Cooldown = this.cd;
             var flag: Bool = cd2.hasSetF("particleTick" + i, particleEffect.tickRate * this.cd.baseFps, false);
             if (!flag) {
-                var sb: HSpriteBatch = (particleEffect.blendMode == 1 ? this.headAddSb : this.headNormalSb);
+                var sb: HSpriteBatch = (particleEffect.blendMode == Data.CustomHead_particleEffects_blendMode.Add ? this.headAddSb : this.headNormalSb);
                 for (j in 0...(this.isMoving ? particleEffect.movingCount : particleEffect.staticCount)) {
-                    var dirMul: Int = (particleEffect.fxFlags & 1 << (0 : Int) != 0 ? (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1)) : 1);
-                    var p: HParticle = this.level.fx.generateParticleFromConf(((cast particleEffect : Data.CustomHead_particleEffects).particleConf), this.pool, sb, 0.0, 0.0, dirMul, this.hero.spr.alpha);
-                    if (particleEffect.fxFlags & 1 << (2 : Int) != 0) {
+                    var dirMul: Int = (particleEffect.fxFlags.has(Data.CustomHead_particleEffects_fxFlags.UseHeadDir) ? (this.forcedPos != null ? 1 : this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1)) : 1);
+                    var p: HParticle = this.level.fx.generateParticleFromConf((particleEffect.particleConf), this.pool, sb, 0.0, 0.0, dirMul, this.hero.spr.alpha);
+                    if (particleEffect.fxFlags.has(Data.CustomHead_particleEffects_fxFlags.UseHeadBlackColor)) {
                         var headBlack: Int = this.headBlack;
                         {
                         var ratio: Float = 1.0;
@@ -1171,11 +1171,11 @@ class HeroHead implements hxbit.Serializable {
                         p.b = Std.int((b > 0.0 ? b + 0.5 : (b < 0.0 ? b - 0.5 : 0.0))) / 255.0;
                         }
                     }
-                    if (particleEffect.fxFlags & 1 << (1 : Int) != 0) {
+                    if (particleEffect.fxFlags.has(Data.CustomHead_particleEffects_fxFlags.HeadSmokePhysics)) {
                         p.onUpdate = this._headPartUpdate;
                     }
-                    if (particleEffect.fxFlags & 1 << (5 : Int) != 0) {
-                        if (particleEffect.particleConf == "BaseHeadEyeCore") {
+                    if (particleEffect.fxFlags.has(Data.CustomHead_particleEffects_fxFlags.CustomCode)) {
+                        if (particleEffect.particleConfId == Data.ParticleConfKind.BaseHeadEyeCore) {
                             p.x += this.eyeDir * 4.0;
                             if (this.isMoving) {
                                 var a: Float = p.maxAlpha * 0.75;
@@ -1184,7 +1184,7 @@ class HeroHead implements hxbit.Serializable {
                                 p.mulLife(0.5);
                             }
                         } else {
-                            tool.log.LogUtils.logWarning("Unknown custom head particle code: " + particleEffect.particleConf, cast { fileName: "src/tool/HeroHead.hx", lineNumber: 671, className: "tool.HeroHead", methodName: "customHeadFx" });
+                            tool.log.LogUtils.logWarning("Unknown custom head particle code: " + particleEffect.particleConfId.toString(), cast { fileName: "src/tool/HeroHead.hx", lineNumber: 671, className: "tool.HeroHead", methodName: "customHeadFx" });
                         }
                     }
                 }
@@ -1199,7 +1199,7 @@ class HeroHead implements hxbit.Serializable {
 
     public function mainFireFx(c0: Int, c1: Int): Void {
         var heroHead = this;
-        var customHeadInfoCache: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+        var customHeadInfoCache: Data.CustomHead;
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             customHeadInfoCache = null;
         } else {
@@ -1214,7 +1214,7 @@ class HeroHead implements hxbit.Serializable {
         }
         var flag: Bool;
         if (customHeadInfoCache != null) {
-            var customHeadInfoCache2: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+            var customHeadInfoCache2: Data.CustomHead;
             if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
                 customHeadInfoCache2 = null;
             } else {
@@ -1227,7 +1227,7 @@ class HeroHead implements hxbit.Serializable {
                     customHeadInfoCache2 = this.forcedCustomHead;
                 }
             }
-            flag = customHeadInfoCache2.item != "BaseFlame";
+            flag = customHeadInfoCache2.itemId != Data.ItemKind.BaseFlame;
         } else {
             flag = false;
         }
@@ -1349,7 +1349,7 @@ class HeroHead implements hxbit.Serializable {
     }
 
     public function mainElectricFx(c0: Int, c1: Int): Void {
-        var customHeadInfoCache: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+        var customHeadInfoCache: Data.CustomHead;
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             customHeadInfoCache = null;
         } else {
@@ -1364,7 +1364,7 @@ class HeroHead implements hxbit.Serializable {
         }
         var flag: Bool;
         if (customHeadInfoCache != null) {
-            var customHeadInfoCache2: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+            var customHeadInfoCache2: Data.CustomHead;
             if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
                 customHeadInfoCache2 = null;
             } else {
@@ -1377,7 +1377,7 @@ class HeroHead implements hxbit.Serializable {
                     customHeadInfoCache2 = this.forcedCustomHead;
                 }
             }
-            flag = customHeadInfoCache2.item != "BaseFlame";
+            flag = customHeadInfoCache2.itemId != Data.ItemKind.BaseFlame;
         } else {
             flag = false;
         }
@@ -1475,8 +1475,8 @@ class HeroHead implements hxbit.Serializable {
     }
 
     public function tailEyeFx(color: Int): Void {
-        var customHeadInfoCache: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
-        var customHeadInfoCache2: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+        var customHeadInfoCache: Data.CustomHead;
+        var customHeadInfoCache2: Data.CustomHead;
         var wrap: ((Float, Float, Float) -> Float);
         var sqrt: ((Float) -> Float);
         var sin: ((Float) -> Float);
@@ -1534,7 +1534,7 @@ class HeroHead implements hxbit.Serializable {
                     customHeadInfoCache2 = this.forcedCustomHead;
                 }
             }
-            eyeShine = customHeadInfoCache2.item != "BaseFlame";
+            eyeShine = customHeadInfoCache2.itemId != Data.ItemKind.BaseFlame;
         } else {
             eyeShine = false;
         }
@@ -1715,7 +1715,7 @@ class HeroHead implements hxbit.Serializable {
     }
 
     public function tailNoEyeFx(color: Int): Void {
-        var customHeadInfoCache: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+        var customHeadInfoCache: Data.CustomHead;
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             customHeadInfoCache = null;
         } else {
@@ -1730,7 +1730,7 @@ class HeroHead implements hxbit.Serializable {
         }
         var flag: Bool;
         if (customHeadInfoCache != null) {
-            var customHeadInfoCache2: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+            var customHeadInfoCache2: Data.CustomHead;
             if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
                 customHeadInfoCache2 = null;
             } else {
@@ -1743,7 +1743,7 @@ class HeroHead implements hxbit.Serializable {
                     customHeadInfoCache2 = this.forcedCustomHead;
                 }
             }
-            flag = customHeadInfoCache2.item != "BaseFlame";
+            flag = customHeadInfoCache2.itemId != Data.ItemKind.BaseFlame;
         } else {
             flag = false;
         }

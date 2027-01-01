@@ -171,7 +171,7 @@ class AssistMode extends OptionsBase {
         var maxH: Null<Int> = this.mainFlow.maxHeight;
         var bg: BG = this.bg;
         var str: String = (bg.topBotSame ? "op_paddingTop" : "op_paddingBot");
-        var v02: Null<Float> = (cast Data.gui.byId.get(str) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(str).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + str;
         }

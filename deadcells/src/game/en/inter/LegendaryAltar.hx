@@ -58,10 +58,10 @@ class LegendaryAltar extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var flag: Bool;
         var flag2: Bool;
-        var affix: Rows.AffixRow;
+        var affix: Data.Affix;
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var dpRoomWalls: Null<Int>;
@@ -111,17 +111,17 @@ class LegendaryAltar extends en.Interactive {
             this.icon = Icon.createItemIcon(str, null);
             this.icon.setCenterRatio(0.5, 0.5);
             var item4: tool.InventItem = this.item;
-            var itemData2: Rows.ItemRow2 = (cast item4.getItemData());
-            if (itemData2.group != 4 && itemData2.group != 5 && itemData2.group != 6) {
+            var itemData2: Data.Item = (item4.getItemData());
+            if (itemData2.group != Data.Item_group.Melee && itemData2.group != Data.Item_group.Ranged && itemData2.group != Data.Item_group.Shield) {
                 var item3: tool.InventItem = this.item;
-                itemData = (cast item3.getItemData());
-                flag = itemData.group == 0 || itemData.group == 1 || itemData.group == 2 || itemData.group == 3;
+                itemData = (item3.getItemData());
+                flag = itemData.group == Data.Item_group.DeployedTrap || itemData.group == Data.Item_group.Grenade || itemData.group == Data.Item_group.SideKick || itemData.group == Data.Item_group.Power;
             } else {
                 flag = true;
             }
             if (!flag) {
                 var item5: tool.InventItem = this.item;
-                flag2 = item5.getItemData().group == 7;
+                flag2 = item5.getItemData().group == Data.Item_group.Talisman;
             } else {
                 flag2 = true;
             }
@@ -139,7 +139,7 @@ class LegendaryAltar extends en.Interactive {
                             for (a in this.item.affixes) {
                                 var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic> = Data.affix;
                                 affix = dataAffix.byId.get(a);
-                                if (affix.group == 3 && !cast(affix.commonProps.isBadAffix, Bool)) {
+                                if (affix.group == Data.Affix_group.Advanced && !cast(affix.commonProps.isBadAffix, Bool)) {
                                     bmp = new h2d.Bitmap(Assets.gameElements.getTile("affectStar"), null);
                                     break;
                                 }

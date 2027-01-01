@@ -162,12 +162,12 @@ class CustomItemManager extends Process {
             all = cast this.metaItems;
         } else {
             if (this.group != null) {
-                var rtIterator855Rows = (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>);
+                var rtIterator855Rows = Data.item.all;
                 var rtIterator855Index: Int = 0;
                 while (rtIterator855Index < rtIterator855Rows.length) {
                     var s = rtIterator855Rows[rtIterator855Index++];
-                    if (s.group == this.group && s.droppable && !tool.DLC.itemIsPressHidden(s.id)) {
-                        all.push(s.id);
+                    if (s.group.toInt() == this.group && s.droppable && !tool.DLC.itemIsPressHidden(s.id.toString())) {
+                        all.push(s.id.toString());
                     }
                 }
             }
@@ -640,7 +640,7 @@ class CustomItemManager extends Process {
     public override function postUpdate(): Void {
         super.postUpdate();
         var value: Float = this.ftime * 0.1;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("co_blinkCursorSpeed").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
         }

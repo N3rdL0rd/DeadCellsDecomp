@@ -83,7 +83,7 @@ class BeheadedHead extends tool.HeroHead {
     }
 
     public override function mainFireFx(c0: Int, c1: Int): Void {
-        var customHeadInfoCache: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+        var customHeadInfoCache: Data.CustomHead;
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             customHeadInfoCache = null;
         } else {
@@ -98,7 +98,7 @@ class BeheadedHead extends tool.HeroHead {
         }
         var flag: Bool;
         if (customHeadInfoCache != null) {
-            var customHeadInfoCache2: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+            var customHeadInfoCache2: Data.CustomHead;
             if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
                 customHeadInfoCache2 = null;
             } else {
@@ -111,7 +111,7 @@ class BeheadedHead extends tool.HeroHead {
                     customHeadInfoCache2 = this.forcedCustomHead;
                 }
             }
-            flag = customHeadInfoCache2.item != "BaseFlame";
+            flag = customHeadInfoCache2.itemId != Data.ItemKind.BaseFlame;
         } else {
             flag = false;
         }

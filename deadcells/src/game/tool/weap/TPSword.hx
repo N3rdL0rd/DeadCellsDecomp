@@ -81,7 +81,7 @@ class TPSword extends tool.Weapon {
         return this.skills != null && super.get_cycle() % (this.skills.length / 2.0) >= this.skills.length / 2.0 - 1.0;
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.animId != null) {
             var cinfAnimId: String = cinf.animId;
             var altAnim: String = (this.get_hasShield() ? cinf.props.altAnim : "");
@@ -116,7 +116,7 @@ class TPSword extends tool.Weapon {
         }
     }
 
-    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.fxId != null) {
             var cinfFxId: String = cinf.fxId;
             var altAnim: String = (this.get_shouldDoSpecialAtk() ? cinf.props.altAnim : "");
@@ -965,15 +965,15 @@ class TPSword extends tool.Weapon {
         var ownerCenterY: Float = (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5;
         var count: Int = Math.floor(Math.sqrt((ownerX - destX) * (ownerX - destX) + (ownerCenterY - destY) * (ownerCenterY - destY)) / (cast(this.itemInf.props.distance, Float) * 24.0));
         for (i in 0...count) {
-            var curSkillInf: Rows.StrikeRow;
+            var curSkillInf: Data.Weapon_strikeChain;
             curSkillInf = super.get_curSkillInf();
             var propsLimit: Float;
             propsLimit = cast(curSkillInf.props.limit, Float);
-            var curSkillInf2: Rows.StrikeRow;
+            var curSkillInf2: Data.Weapon_strikeChain;
             curSkillInf2 = super.get_curSkillInf();
             var n: Int;
             n = Std.int((propsLimit - cast(curSkillInf2.props.count, Int)) * i / count);
-            var curSkillInf3: Rows.StrikeRow;
+            var curSkillInf3: Data.Weapon_strikeChain;
             curSkillInf3 = super.get_curSkillInf();
             var frame: Int;
             frame = n + cast(curSkillInf3.props.count, Int);

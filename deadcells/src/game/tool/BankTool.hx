@@ -7,22 +7,22 @@ class BankTool {
         if (pr.Game.ME.data.bankEntranceLevel == null) {
             return transitions;
         }
-        var bankLevel: Rows.LevelRow2 = cast Data.level.byId.get(pr.Game.ME.data.bankEntranceLevel);
-        var nextLevels: Array<{ var gates: Int; var level: String; }> = cast bankLevel.nextLevels;
+        var bankLevel = Data.level.byId.get(pr.Game.ME.data.bankEntranceLevel);
+        var nextLevels: Array<Data.Level_nextLevels> = bankLevel.nextLevels;
         for (nextLevel in nextLevels) {
             var nextLevelId: String;
-            nextLevelId = nextLevel.level;
+            nextLevelId = nextLevel.levelId.toString();
             var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataLevel = Data.level;
-            var level: Rows.LevelRow2;
+            var level: Data.Level;
             level = dataLevel.byId.get(nextLevelId);
-            for (exitTLevel in level.nextLevels) {
+            for (exitTLevel in level.nextLevels.castArray()) {
                 var dataLevel2: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataLevel2 = Data.level;
-                var level: Rows.LevelRow2;
-                level = dataLevel2.byId.get(exitTLevel.level);
-                for (exitLevel in level.nextLevels) {
-                    transitions.push((cast exitLevel : Data.Level_nextLevels).level.id);
+                var level: Data.Level;
+                level = dataLevel2.byId.get(exitTLevel.levelId.toString());
+                for (exitLevel in level.nextLevels.castArray()) {
+                    transitions.push(exitLevel.level.id.toString());
                 }
             }
         }
@@ -34,6 +34,6 @@ class BankTool {
     }
 
     public static function getBankDepth(): Int {
-        return (cast Data.level.byId.get(pr.Game.ME.data.bankReplacedLevel) : Rows.LevelRow2).mapDepth;
+        return Data.level.byId.get(pr.Game.ME.data.bankReplacedLevel).mapDepth;
     }
 }

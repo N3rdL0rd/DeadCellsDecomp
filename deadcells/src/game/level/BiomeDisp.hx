@@ -98,7 +98,7 @@ class BiomeDisp extends LevelDisp {
     public var torchConfLightId: String;
     public var junkDecoFlags: Null<Int>;
 
-    public function new(p: pr.Level, m: LevelMap, parallax_: Array<DynElem>) {
+    public function new(p: pr.Level, m: LevelMap, parallax_: Array<Data.Level_parallax>) {
         this.junkDecoFlags = null;
         this.wallVerticalTrWidthPool = [3, 1];
         this.wallHorizontalTrHeightPool = [5, 3, 1];
@@ -111,7 +111,7 @@ class BiomeDisp extends LevelDisp {
         this.lightPoints = ([] : Array<tool.CPoint>);
         this.objPoints = new haxe.ds.StringMap<Array<tool.CPoint>>();
         this.bgScrolls = ([] : Array<{ @:optional var bmp: h2d.Bitmap; var hei: Int; @:optional var moveX: Null<Float>; var speedX: Float; var speedY: Float; var wid: Int; var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; }>);
-        super(p, m, cast parallax_);
+        super(p, m, parallax_);
         this.junkMode = JunkMode.SameInsideOutside;
         this.torchConfLightId = "Torch";
         this.fillDecks();
@@ -318,21 +318,21 @@ class BiomeDisp extends LevelDisp {
     }
 
     public function initFlasks(sr: Room): Void {
-        var itemData: Dynamic;
-        var item2: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var item2: Data.Item;
         var list: Array<String>;
         var itemsNeeded: Array<String>;
         var p: tool.FPoint;
         var m: tool.ItemMetaManager.ItemProgress;
-        var item: Rows.ItemRow2;
+        var item: Data.Item;
         var rseed: Rand = new Rand(this.level.map.seed);
         rseed.initSeed(this.level.game.user.userId, null);
         var enumParam: String;
         var onlySkin: Bool = sr.rTemplate == "SkinningRoom";
         if (onlySkin) {
-            var items: Array<Rows.ItemRow2> = ([] : Array<Rows.ItemRow2>);
-            for (item3 in (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>)) {
-                var fromItem: tool.InventItem = tool.InventItem.fromItem(item3.id, null);
+            var items: Array<Data.Item> = ([] : Array<Data.Item>);
+            for (item3 in Data.item.all.castArray()) {
+                var fromItem: tool.InventItem = tool.InventItem.fromItem(item3.id.toString(), null);
                 if (fromItem._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     var kind2: tool.InventItemKind = fromItem.kind;
@@ -368,8 +368,8 @@ class BiomeDisp extends LevelDisp {
                     fromItem._itemData = itemData;
                 }
                 var flag: Bool;
-                if (fromItem._itemData.group == 13 && !fromItem.hasTag("NotRealItem")) {
-                    var dlc2: String = item3.dlc;
+                if (fromItem._itemData.group == Data.Item_group.Skin && !fromItem.hasTag("NotRealItem")) {
+                    var dlc2: String = item3.dlcId.toString();
                     enumParam = dlc2;
                     if (dlc2 != null) {
                         enumParam = dlc2;
@@ -410,7 +410,7 @@ class BiomeDisp extends LevelDisp {
             }
             list = ([] : Array<String>);
             for (item4 in items) {
-                list.push(item4.id);
+                list.push(item4.id.toString());
             }
             itemsNeeded = list;
         } else {
@@ -451,7 +451,7 @@ class BiomeDisp extends LevelDisp {
                     item5._itemData = itemData;
                 }
                 var flag2: Bool;
-                var dlc3: String = item5._itemData.dlc;
+                var dlc3: String = item5._itemData.dlcId.toString();
                 enumParam = dlc3;
                 if (dlc3 != null) {
                     enumParam = dlc3;
@@ -570,7 +570,7 @@ class BiomeDisp extends LevelDisp {
                 if (m.unlocked && (onlySkin || item.cellCost > 0)) {
                     var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
                     rseed.seed = seed;
-                    (new en.deco.CellFlask(this.level, p.x, p.y, ((Std.int(seed) & 1073741823) : Int) % numFlaskNeed, tool.InventItem.fromItem(item.id, null))).init();
+                    (new en.deco.CellFlask(this.level, p.x, p.y, ((Std.int(seed) & 1073741823) : Int) % numFlaskNeed, tool.InventItem.fromItem(item.id.toString(), null))).init();
                 } else {
                     var seed2: Float = (rseed.seed * 16807.0) % 2147483647.0;
                     rseed.seed = seed2;
@@ -588,15 +588,15 @@ class BiomeDisp extends LevelDisp {
         }
     }
 
-    public function initBossParts(sr: Room, list: Array<Rows.MobRow>, forceDisplay: Bool = false): Void {
+    public function initBossParts(sr: Room, list: Array<Data.Mob>, forceDisplay: Bool = false): Void {
         var rseed: Rand = new Rand(this.level.map.seed);
         rseed.initSeed(this.level.game.user.userId, null);
         var x: Float;
         var y: Float;
         if (list == null) {
-            var mobs: Array<Rows.MobRow> = ([] : Array<Rows.MobRow>);
-            for (item in (cast (cast (Data.mob.all)) : Array<Rows.MobRow>)) {
-                if (item.genTags & 1 << 2 != 0 && item.genTags & 1 << 6 == 0 && item.id != "AmazonTactic" && item.id != "AmazonBrutal" && item.id != "Collector") {
+            var mobs: Array<Data.Mob> = ([] : Array<Data.Mob>);
+            for (item in Data.mob.all.castArray()) {
+                if (item.genTags.has(Data.Mob_genTags.WorldBoss) && !item.genTags.has(Data.Mob_genTags.WorldBossSideKick) && item.id != Data.MobKind.AmazonTactic && item.id != Data.MobKind.AmazonBrutal && item.id != Data.MobKind.Collector) {
                     mobs.push(item);
                 }
             }
@@ -627,7 +627,7 @@ class BiomeDisp extends LevelDisp {
         for (b in list) {
             var p: tool.FPoint;
             p = this.posFlasks[idx];
-            (new en.deco.BossPart(this.level, p.x, p.y, b.id, forceDisplay)).init();
+            (new en.deco.BossPart(this.level, p.x, p.y, b.id.toString(), forceDisplay)).init();
             idx++;
             if (idx >= this.posFlasks.length) {
                 break;
@@ -1570,7 +1570,7 @@ class BiomeDisp extends LevelDisp {
                             s = 1.0;
                         }
                         var flag4: Bool;
-                        if (this.lmap.biome.id == "Astrolab") {
+                        if (this.lmap.biome.id == Data.BiomeKind.Astrolab) {
                             var lmap6: LevelMap;
                             lmap6 = this.lmap;
                             var decoGrid: Int = (cx >= 0 && cx < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[cx + cy * lmap6.wid] : 0);
@@ -2068,8 +2068,8 @@ class BiomeDisp extends LevelDisp {
                     bTile2.setSize(n2, n5);
                     b.set_tileWrap(true);
                     var bColor: h3d.Vector = b.color;
-                    var lmapBiome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<DynElem>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; };
-                    lmapBiome = (cast this.lmap.biome);
+                    var lmapBiome: Data.Biome;
+                    lmapBiome = (this.lmap.biome);
                     var water2: Int = lmapBiome.water;
                     var rpAlpha = 255.0;
                     var n9: Int = Std.int(rpAlpha) << 24 | water2;
@@ -2901,7 +2901,7 @@ class BiomeDisp extends LevelDisp {
                     }
                 }
             }
-            if (this.lmap.biome.id == "Astrolab") {
+            if (this.lmap.biome.id == Data.BiomeKind.Astrolab) {
                 group = this.level.slib.groups.get("domeRoof");
                 if (group == null) {
                     frame = null;
@@ -2990,13 +2990,13 @@ class BiomeDisp extends LevelDisp {
                         if (!(if (!hasColl4) {
                             var n2: Null<Int>;
                             n2 = 0;
-                            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+                            var infosFlagsProps: Data.Level_flagsProps;
                             var lootFlag: Null<Int> = null;
                             var gameplayFlag: Null<Int> = null;
                             var metaFlag: Null<Int> = null;
                             var visualFlag: Null<Int> = null;
                             infosFlagsProps = this.lmap.infos.flagsProps;
-                            !(n2 != null ? infosFlagsProps.genFlags & 1 << cast(n2, Int) != 0 : (lootFlag != null ? infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0 : (gameplayFlag != null ? infosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0 : (metaFlag != null ? infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0 : (visualFlag != null ? infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0 : true))))) || !this.lmap.hasMarker("BgWall", cx, cy + hei) || !this.lmap.hasMarker("BgWall", cx + 1, cy + hei) || !this.lmap.hasMarker("BgWall", cx + 2, cy + hei) || !this.lmap.hasMarker("BgWall", cx + 3, cy + hei);
+                            !(n2 != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0 : (lootFlag != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0 : (gameplayFlag != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplayFlag, Int) != 0 : (metaFlag != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0 : (visualFlag != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0 : true))))) || !this.lmap.hasMarker("BgWall", cx, cy + hei) || !this.lmap.hasMarker("BgWall", cx + 1, cy + hei) || !this.lmap.hasMarker("BgWall", cx + 2, cy + hei) || !this.lmap.hasMarker("BgWall", cx + 3, cy + hei);
                         } else false)) {
                             break;
                         }
@@ -3809,27 +3809,27 @@ class BiomeDisp extends LevelDisp {
             x = 0.0;
             y = 0.0;
             var flag: Bool;
-            if (!(this.lmap.infos.dlc != "Purple" && pr.Game.ME.user.br_numActivated() == 5)) {
+            if (!(this.lmap.infos.dlcId != Data.DlcKind.Purple && pr.Game.ME.user.br_numActivated() == 5)) {
                 var rpGen2: Null<Int> = null;
                 var n: Null<Int> = 6;
                 var rpGameplay2: Null<Int> = null;
                 var rpMeta2: Null<Int> = null;
                 var rpVisual2: Null<Int> = null;
-                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lmap.infos.flagsProps;
+                var infosFlagsProps: Data.Level_flagsProps = this.lmap.infos.flagsProps;
                 if (rpGen2 != null) {
-                    flag = infosFlagsProps.genFlags & 1 << cast(rpGen2, Int) != 0;
+                    flag = infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen2, Int) != 0;
                 } else {
                     if (n != null) {
-                        flag = infosFlagsProps.lootFlags & 1 << cast(n, Int) != 0;
+                        flag = infosFlagsProps.lootFlags.toInt() & 1 << cast(n, Int) != 0;
                     } else {
                         if (rpGameplay2 != null) {
-                            flag = infosFlagsProps.gameplayFlags & 1 << cast(rpGameplay2, Int) != 0;
+                            flag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(rpGameplay2, Int) != 0;
                         } else {
                             if (rpMeta2 != null) {
-                                flag = infosFlagsProps.metaFlags & 1 << cast(rpMeta2, Int) != 0;
+                                flag = infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta2, Int) != 0;
                             } else {
                                 if (rpVisual2 != null) {
-                                    flag = infosFlagsProps.visualFlags & 1 << cast(rpVisual2, Int) != 0;
+                                    flag = infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVisual2, Int) != 0;
                                 } else {
                                     flag = true;
                                 }
@@ -3924,27 +3924,27 @@ class BiomeDisp extends LevelDisp {
                 y = py;
             }
             var flag2: Bool;
-            if (!(this.lmap.infos.dlc != "Purple" && pr.Game.ME.user.br_numActivated() == 5)) {
+            if (!(this.lmap.infos.dlcId != Data.DlcKind.Purple && pr.Game.ME.user.br_numActivated() == 5)) {
                 var rpGen: Null<Int> = null;
                 var n2: Null<Int> = 6;
                 var rpGameplay: Null<Int> = null;
                 var rpMeta: Null<Int> = null;
                 var rpVisual: Null<Int> = null;
-                var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lmap.infos.flagsProps;
+                var infosFlagsProps2: Data.Level_flagsProps = this.lmap.infos.flagsProps;
                 if (rpGen != null) {
-                    flag2 = infosFlagsProps2.genFlags & 1 << cast(rpGen, Int) != 0;
+                    flag2 = infosFlagsProps2.genFlags.toInt() & 1 << cast(rpGen, Int) != 0;
                 } else {
                     if (n2 != null) {
-                        flag2 = infosFlagsProps2.lootFlags & 1 << cast(n2, Int) != 0;
+                        flag2 = infosFlagsProps2.lootFlags.toInt() & 1 << cast(n2, Int) != 0;
                     } else {
                         if (rpGameplay != null) {
-                            flag2 = infosFlagsProps2.gameplayFlags & 1 << cast(rpGameplay, Int) != 0;
+                            flag2 = infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(rpGameplay, Int) != 0;
                         } else {
                             if (rpMeta != null) {
-                                flag2 = infosFlagsProps2.metaFlags & 1 << cast(rpMeta, Int) != 0;
+                                flag2 = infosFlagsProps2.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0;
                             } else {
                                 if (rpVisual != null) {
-                                    flag2 = infosFlagsProps2.visualFlags & 1 << cast(rpVisual, Int) != 0;
+                                    flag2 = infosFlagsProps2.visualFlags.toInt() & 1 << cast(rpVisual, Int) != 0;
                                 } else {
                                     flag2 = true;
                                 }

@@ -174,7 +174,7 @@ class AxeThrower extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("axe");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("axe");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(cast(inf.props.distance, Float), 3.0, null, null, null);
         atk.dynOnChargeStart = () -> {
@@ -184,7 +184,7 @@ class AxeThrower extends en.Mob {
         var y: Float = (this.cy + this.yr) * 24.0 - 93.0;
         var charge: Float = inf.charge;
         if (this._infos == null) {
-            var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+            var mobData = Data.mob.byId.get(this.type);
             this._infos = mobData;
         }
         fx2.chargeStarFree(x, y, charge, cast(this._infos.glowOuterColor, Int));

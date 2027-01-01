@@ -44,7 +44,7 @@ class MagicBow extends tool.weap.BaseBow {
             var spreadStartPos: Float = (arrowsToShoot - 1.0) * cast(spreadPosOffset, Float) / 2.0;
             bullet.shootFromWeapon(this, 0.0, (-spreadStartPos + cast(spreadPosOffset, Float) * i) * this.owner.dir);
             bullet.maxDist = (cast 11) * 24.0;
-            var curSkillInf: Rows.StrikeRow = super.get_curSkillInf();
+            var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
             var line: en.BulletTail = en.BulletTail.Line((cast(curSkillInf.glowColor, Int)), 0.3, null);
             bullet.tail = line;
             var bulletSpr: HSprite = bullet.spr;
@@ -98,7 +98,7 @@ class MagicBow extends tool.weap.BaseBow {
             } else {
                 bulletSpr.setEmptyTexture();
             }
-            var curSkillInf2: Rows.StrikeRow = super.get_curSkillInf();
+            var curSkillInf2: Data.Weapon_strikeChain = super.get_curSkillInf();
             var glowColor: Int = cast(curSkillInf2.glowColor, Int);
             var value: Null<Float> = cast 2;
             if (value == null) {
@@ -108,7 +108,7 @@ class MagicBow extends tool.weap.BaseBow {
             var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
             bullet.createLight(glowColor, 1.2 * cast(value, Float), 5.0 * rand, 0.35);
             bullet.hitLightIntensity = 1.0 / arrowCount;
-            var curSkillInf3: Rows.StrikeRow = super.get_curSkillInf();
+            var curSkillInf3: Data.Weapon_strikeChain = super.get_curSkillInf();
             bullet.setGlowColor(cast(curSkillInf3.glowColor, Int), null, null, null);
             bullet.beforeHit = (entity2, atk) -> {
         var dmgPower2: Float;

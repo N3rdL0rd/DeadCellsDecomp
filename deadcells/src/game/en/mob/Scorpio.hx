@@ -206,7 +206,7 @@ class Scorpio extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, false, null);
         atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
@@ -225,7 +225,7 @@ class Scorpio extends en.Mob {
         }
         return;
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("shoot");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(cast 11, 3.0, null, null, null);
         atk2.dynOnChargeStart = () -> {

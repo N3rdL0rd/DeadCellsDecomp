@@ -9,11 +9,11 @@ class ItemPool {
     public var all: Array<tool.InventItem>;
     public var rseed: Rand;
 
-    public function new(a: Array<Rows.ItemRow2>, rseed: Rand) {
+    public function new(a: Array<Data.Item>, rseed: Rand) {
         this.rseed = rseed;
         var inventItems: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
         for (item in a) {
-            inventItems.push(tool.InventItem.fromItem(item.id, null));
+            inventItems.push(tool.InventItem.fromItem(item.id.toString(), null));
         }
         this.all = inventItems.copy();
         this.cursor = 0;

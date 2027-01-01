@@ -11,14 +11,14 @@ class LevelCard {
     public static var CARD_MAX_WIDTH: Int = 320;
     public static var CARD_MAX_HEIGHT: Int = 180;
 
-    public var level: Rows.LevelRow2;
+    public var level: Data.Level;
     public var id: String;
     public var name: String;
     public var levelLogoBitmap: h2d.Bitmap;
 
-    public function new(level: Rows.LevelRow2, levelLogoTile: h2d.Tile) {
+    public function new(level: Data.Level, levelLogoTile: h2d.Tile) {
         this.level = level;
-        this.id = level.id;
+        this.id = level.id.toString();
         this.name = level.name;
         this.levelLogoBitmap = new h2d.Bitmap(levelLogoTile, null);
     }
@@ -30,13 +30,13 @@ class LevelCard {
 
     public function getFrame(width: Int, height: Int, locked: Bool): HSprite {
         var frameName: String;
-        if (this.level.dlc != null) {
+        if (this.level.dlcId != null) {
             frameName = "worldMapFrameDLC";
-            if (this.level.dlc == "Purple") {
+            if (this.level.dlcId == Data.DlcKind.Purple) {
                 frameName = frameName + "_purple";
             }
         } else {
-            if (this.level.id == "Bank") {
+            if (this.level.id == Data.LevelKind.Bank) {
                 frameName = "worldMapFrameBank";
             } else {
                 if (locked) {
@@ -49,7 +49,7 @@ class LevelCard {
         var frame: HSprite = Assets.ui.h_get(frameName, 0, 0.5, 0.5);
         frame.x = width * 0.5;
         frame.y = height * 0.5;
-        var levelDlc: String = this.level.dlc;
+        var levelDlc: String = this.level.dlcId.toString();
         if (levelDlc != null) {
             switch (levelDlc) {
                 case "FatalFalls":

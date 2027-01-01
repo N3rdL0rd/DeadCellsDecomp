@@ -16,7 +16,7 @@ class BloodShield extends tool.weap.BaseShield {
             this.owner._level.fx.bloodNova((owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, cast(super.get_curSkillInf().props.range, Float) * 24.0);
         }
         var item: tool.InventItem = this.item;
-        var inf: Rows.ItemRow2 = item.getItemData();
+        var inf: Data.Item = item.getItemData();
         if (fullParry) {
             var owner4: en.Hero = this.owner;
             var e: tool.Team.TeamIterator;

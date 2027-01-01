@@ -60,7 +60,7 @@ class Trident extends tool.Weapon {
         ownerCd.setF("lockTridentChargeTurn", cast(super.get_curSkillInf().props.aoeDuration, Float) * ownerCd2.baseFps, false);
     }
 
-    public override function initSkill(idx: Int, chainInf: Rows.StrikeRow, s: tool.Weapon.WeaponSkill): Void {
+    public override function initSkill(idx: Int, chainInf: Data.Weapon_strikeChain, s: tool.Weapon.WeaponSkill): Void {
         super.initSkill(idx, chainInf, s);
         if (idx == 1) {
             s.dynOnChargeStart = function(): Int {
@@ -187,7 +187,7 @@ class Trident extends tool.Weapon {
         return v;
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (super.get_cycle() == 1) {
             this.owner.spr.get_anim().stopWithStateAnims();
             return;
@@ -217,7 +217,7 @@ class Trident extends tool.Weapon {
     public function doChargeAttack(r: Float): Void {
         var curcycle: Int = super.get_cycle();
         this.set_cycle(1);
-        var inf: Rows.StrikeRow = super.get_curSkillInf();
+        var inf: Data.Weapon_strikeChain = super.get_curSkillInf();
         this.isCrit = r > (cast(inf.props.duration, Float) + (1.0 - cast(inf.props.pct, Float)) * (inf.charge - cast(inf.props.duration, Float))) / inf.charge;
         if (this.isCrit && !this.critFeedback) {
             super.setCritFeedback(cast 99999);
@@ -488,7 +488,7 @@ class Trident extends tool.Weapon {
             var rpFactor2 = 1.0;
             var speedComboRun2: Float = owner5.speedComboRun;
             var spdComboKills2: Float = owner5.spdComboKills;
-            var props2: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = owner5.get_infos().props;
+            var props2: Data.Hero_props = owner5.get_infos().props;
             var value18: Float = (spdComboKills2 >= props2.speedComboMaxMobs ? 1.0 : (owner5.spdComboKills >= owner5.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
             var value19: Float = rpFactor2 + speedComboRun2 * value18;
             var highestAffectValue: Float = (owner5.affects[116].length > 0 ? owner5.getHighestAffectValue(116) : 0.0);
@@ -506,7 +506,7 @@ class Trident extends tool.Weapon {
             var rpFactor3 = 1.0;
             var speedComboRun3: Float = owner6.speedComboRun;
             var spdComboKills3: Float = owner6.spdComboKills;
-            var props3: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = owner6.get_infos().props;
+            var props3: Data.Hero_props = owner6.get_infos().props;
             var value22: Float = (spdComboKills3 >= props3.speedComboMaxMobs ? 1.0 : (owner6.spdComboKills >= owner6.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
             var value23: Float = rpFactor3 + speedComboRun3 * value22;
             var highestAffectValue2: Float = (owner6.affects[116].length > 0 ? owner6.getHighestAffectValue(116) : 0.0);
@@ -530,7 +530,7 @@ class Trident extends tool.Weapon {
             if (super.canHit(e, null)) {
                 var e1Cd: Int;
                 var e1Cd: tool.Cooldown = e.cd;
-                var infProps: Rows.StrikeRowProps = inf.props;
+                var infProps: Data.Weapon_strikeChain_props = inf.props;
                 var propsTick: Float = cast(infProps.tick, Float);
                 var e1Cd2: tool.Cooldown = e.cd;
                 var flag11: Bool = e1Cd.hasSetF("tridentBump", propsTick * e1Cd2.baseFps, false);
@@ -614,7 +614,7 @@ class Trident extends tool.Weapon {
                     var flag12: Bool;
                     if (this.isCrit) {
                         var cd2: tool.Cooldown = this.cd;
-                        var infProps5: Rows.StrikeRowProps;
+                        var infProps5: Data.Weapon_strikeChain_props;
                         infProps5 = inf.props;
                         var value29: Float = cast(infProps5.tick, Float) * 2.0;
                         var cd3: tool.Cooldown = this.cd;

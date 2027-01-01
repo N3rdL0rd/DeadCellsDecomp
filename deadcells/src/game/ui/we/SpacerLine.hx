@@ -18,7 +18,7 @@ class SpacerLine extends WindowElement {
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", 0, 0, 0, this.contentWrapper);
         this.line = hSprite;
         var id: String = "co_alphaLine";
-        var v02: Null<Float> = (cast Data.gui.byId.get(id) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(id).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + id;
         }

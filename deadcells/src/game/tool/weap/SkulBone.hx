@@ -16,7 +16,7 @@ class SkulBone extends tool.Weapon {
         super(o, i);
     }
 
-    public override function initSkill(idx: Int, chainInf: Rows.StrikeRow, s: tool.Weapon.WeaponSkill): Void {
+    public override function initSkill(idx: Int, chainInf: Data.Weapon_strikeChain, s: tool.Weapon.WeaponSkill): Void {
         super.initSkill(idx, chainInf, s);
         if (idx == this.wInfos.strikeChain.length - 1) {
             s.dynOnChargeStart = () -> {
@@ -226,7 +226,7 @@ class SkulBone extends tool.Weapon {
             e.bump(this.owner.dir * (cast(super.get_curSkillInf().props.bump, Float)), 0.0, null);
         }
         if (this.item.hasAffix("Whirlwind") && super.isLastCycle() && atk.isSuccess() && e.life <= 0) {
-            var propsDuration: Null<Float> = (cast Data.affix.byId.get("Whirlwind") : Rows.AffixRow).props.duration;
+            var propsDuration: Null<Float> = Data.affix.byId.get("Whirlwind").props.duration;
             if (propsDuration == null) {
                 dur = 0.0;
             } else {

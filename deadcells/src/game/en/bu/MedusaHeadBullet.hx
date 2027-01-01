@@ -19,8 +19,8 @@ class MedusaHeadBullet extends en.Bullet {
     public var weaponMedusaHead: tool.weap.MedusaHead;
     public var atkAoe: tool.atk.AttackData;
     public var owner: Entity;
-    public var itemInf: Rows.ItemRow2;
-    public var aoeSkillInf: Rows.StrikeRow;
+    public var itemInf: Data.Item;
+    public var aoeSkillInf: Data.Weapon_strikeChain;
     public var hasReachedMaxDist: Bool;
     public var fakeOriginX: Float;
     public var fakeOriginY: Float;
@@ -38,7 +38,7 @@ class MedusaHeadBullet extends en.Bullet {
         this.weaponMedusaHead = Std.downcast(weapon, tool.weap.MedusaHead);
         this.atkAoe = atkAoe;
         this.owner = weapon.owner;
-        this.itemInf = (cast weapon.itemInf);
+        this.itemInf = (weapon.itemInf);
         this.aoeSkillInf = weapon.wInfos.strikeChain[1];
         super(this.owner, atkRoll, cast(this.itemInf.props.ang, Float), this.itemInf.props.speed, null);
         this.radius = cast(this.itemInf.props.size, Float) * 24.0;

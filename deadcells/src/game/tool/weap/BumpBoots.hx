@@ -81,7 +81,7 @@ class BumpBoots extends tool.Weapon {
             e.setAffectS(74, 0.1);
         }
         if (atk.hasAffix("SuperBump")) {
-            e.bump(cast(super.get_curSkillInf().props.bump, Float) * cast((cast Data.affix.byId.get("SuperBump") : Rows.AffixRow).props.multiplier, Float) * this.owner.dir, -0.37 * cast((cast Data.affix.byId.get("SuperBump") : Rows.AffixRow).props.radius, Float), null);
+            e.bump(cast(super.get_curSkillInf().props.bump, Float) * cast(Data.affix.byId.get("SuperBump").props.multiplier, Float) * this.owner.dir, -0.37 * cast(Data.affix.byId.get("SuperBump").props.radius, Float), null);
         } else {
             e.bump(cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir, -0.37, null);
         }

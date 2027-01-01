@@ -49,13 +49,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var isOnSide: Bool = false;
     public var furiesAtk: Array<tool.skill.OldMobSkill>;
     @:s public var bossRushModifiers: { var enabled: Bool; var furiesOnEveryPhase: Bool; };
-    public var impaleInf: Rows.MobSkillRow;
-    public var slashInf: Array<Rows.MobSkillRow>;
-    public var spitInf: Rows.MobSkillRow;
-    public var changePosInf: Rows.MobSkillRow;
-    public var changeSideInf: Rows.MobSkillRow;
-    public var diagoSlashInf: Rows.MobSkillRow;
-    public var harvestInf: Rows.MobSkillRow;
+    public var impaleInf: Data.Mob_skill;
+    public var slashInf: Array<Data.Mob_skill>;
+    public var spitInf: Data.Mob_skill;
+    public var changePosInf: Data.Mob_skill;
+    public var changeSideInf: Data.Mob_skill;
+    public var diagoSlashInf: Data.Mob_skill;
+    public var harvestInf: Data.Mob_skill;
     public var harvestArea: tool.Area;
     public var changePosSfx: hxd.res.Sound;
     public var changeSideSfx: hxd.res.Sound;
@@ -750,11 +750,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     @:analyzer(ignore)
     public override function fixedUpdate(): Void {
-        var harvestInf2: Rows.MobSkillRow;
-        var harvestInfProps: Rows.MobSkillRowProps;
-        var harvestInf3: Rows.MobSkillRow;
-        var harvestInf4: Rows.MobSkillRow;
-        var harvestInfProps2: Rows.MobSkillRowProps;
+        var harvestInf2: Data.Mob_skill;
+        var harvestInfProps: Data.Mob_skill_props;
+        var harvestInf3: Data.Mob_skill;
+        var harvestInf4: Data.Mob_skill;
+        var harvestInfProps2: Data.Mob_skill_props;
         if (this.isEmerged) {
             var hero2: en.Hero = pr.Game.ME.hero;
             var dist: Float;
@@ -1418,10 +1418,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function initSkillsInf(): Void {
         this.impaleInf = super.getOldSkillInfos("impale");
-        var slashInf: Array<Rows.MobSkillRow> = ([] : Array<Rows.MobSkillRow>);
-        slashInf.push(cast super.getOldSkillInfos("slash " + 1));
-        slashInf.push(cast super.getOldSkillInfos("slash " + 2));
-        slashInf.push(cast super.getOldSkillInfos("slash " + 3));
+        var slashInf: Array<Data.Mob_skill> = ([] : Array<Data.Mob_skill>);
+        slashInf.push(super.getOldSkillInfos("slash " + 1));
+        slashInf.push(super.getOldSkillInfos("slash " + 2));
+        slashInf.push(super.getOldSkillInfos("slash " + 3));
         this.slashInf = slashInf;
         this.spitInf = super.getOldSkillInfos("spit");
         this.changePosInf = super.getOldSkillInfos("change position");
@@ -1936,7 +1936,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     @:analyzer(ignore) public function initSlash(id: Int, followUp: Int = -1): Void {
-        var inf: Rows.MobSkillRow = this.slashInf[id];
+        var inf: Data.Mob_skill = this.slashInf[id];
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         var w: Float = inf.radius * 24.0;
         var h: Float = cast(inf.props.height, Float) * 24.0;
@@ -2427,7 +2427,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         delayer.addS(null, playEvent2, 0.2);
     }
 
-    public function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
+    public function applyBossRushModifier(bossRushProps: Data.BossRush_bosses_props): Void {
         this.bossRushModifiers.enabled = true;
         if (bossRushProps.extraAtk != null) {
             this.bossRushModifiers.furiesOnEveryPhase = cast(bossRushProps.extraAtk, Bool);

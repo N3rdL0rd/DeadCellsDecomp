@@ -6,7 +6,7 @@ import level.RoomNode;
 import libs.Rand;
 
 class Shipwreck extends level.LevelStruct {
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
     }
 
@@ -83,8 +83,8 @@ class Shipwreck extends level.LevelStruct {
         }
     }
 
-    public override function canGenerateThisLoreRoom(lore: Rows.LoreRoomRow): Bool {
-        if (lore.room == "ShipwreckTridentRoom") {
+    public override function canGenerateThisLoreRoom(lore: Data.LoreRoom): Bool {
+        if (lore.roomId == Data.RoomKind.ShipwreckTridentRoom) {
             if (super.canGenerateThisLoreRoom(lore)) {
                 return !this.user.itemMeta.hasUnlockedItem("Trident");
             }
@@ -94,11 +94,11 @@ class Shipwreck extends level.LevelStruct {
     }
 
     public override function buildEssentialLoreRooms(): Void {
-        var rooms: Array<Rows.LoreRoomRow> = cast (cast (Data.loreRoom.all));
+        var rooms: Array<Data.LoreRoom> = Data.loreRoom.all;
         var i: Int = 0;
         while (i < rooms.length) {
             var r = rooms[i++];
-            if (r.room == "ShipwreckTridentRoom" && this.canGenerateThisLoreRoom(r)) {
+            if (r.roomId == Data.RoomKind.ShipwreckTridentRoom && this.canGenerateThisLoreRoom(r)) {
                 super.addLoreRoom(r, null);
             }
         }

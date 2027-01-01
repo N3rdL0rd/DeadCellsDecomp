@@ -13,7 +13,7 @@ class CollectorSpin extends Power {
     public static var icons: Array<tool.CPoint> = [new tool.CPoint(24, 4), new tool.CPoint(25, 4), new tool.CPoint(26, 4), new tool.CPoint(24, 5), new tool.CPoint(25, 5), new tool.CPoint(26, 5), new tool.CPoint(27, 5)];
 
     public static function getCellsNeeded(): Int {
-        var inf: Rows.ItemRow2 = Data.item.byId.get("CollectorSpin");
+        var inf = Data.item.byId.get("CollectorSpin");
         if (pow.CollectorSpin.getTierDamage() >= cast(inf.props.uses, Int)) {
             return (cast(inf.props.uses, Int) : Int) - 1;
         }
@@ -25,7 +25,7 @@ class CollectorSpin extends Power {
         if (pr.Game.ME == null || pr.Game.ME.hero == null || pr.Game.ME.hero.cd == null) {
             return ret;
         }
-        for (i in 1...cast((cast Data.item.byId.get("CollectorSpin") : Rows.ItemRow2).props.uses, Int) + 1) {
+        for (i in 1...cast(Data.item.byId.get("CollectorSpin").props.uses, Int) + 1) {
             if (pr.Game.ME.hero.cd.has("collectorSpinning" + i)) {
                 ret = i;
             }
@@ -39,7 +39,7 @@ class CollectorSpin extends Power {
             return ret;
         }
         var n: Int = 1;
-        var nextUses: Int = cast((cast Data.item.byId.get("CollectorSpin") : Rows.ItemRow2).props.uses, Int) + 1;
+        var nextUses: Int = cast(Data.item.byId.get("CollectorSpin").props.uses, Int) + 1;
         for (i in n...nextUses) {
             var me: pr.Game;
             me = pr.Game.ME;
@@ -76,24 +76,24 @@ class CollectorSpin extends Power {
         };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = (cast this.owner : en.Hero).getGlowColorsData();
         var weaponGlowKey: Null<Int> = tool.Weapon.WEAPON_GLOW_KEY;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         var color: Int;
         if (itemData.props.color == null) {
             color = 16777215;
         } else {
-            var itemData2: Rows.ItemRow2;
+            var itemData2: Data.Item;
             if (this.item == null) {
                 itemData2 = null;
             } else {
                 var item4: tool.InventItem;
                 item4 = this.item;
-                itemData2 = (cast item4.getItemData());
+                itemData2 = (item4.getItemData());
             }
             color = cast(itemData2.props.color, Int);
         }
@@ -104,102 +104,102 @@ class CollectorSpin extends Power {
             super.setDurationS(99999.0);
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            var itemData3: Rows.ItemRow2;
+            var itemData3: Data.Item;
             if (this.item == null) {
                 itemData3 = null;
             } else {
                 var item5: tool.InventItem;
                 item5 = this.item;
-                itemData3 = (cast item5.getItemData());
+                itemData3 = (item5.getItemData());
             }
             var propsCastTime: Null<Float> = itemData3.props.castTime;
-            var itemData4: Rows.ItemRow2;
+            var itemData4: Data.Item;
             if (this.item == null) {
                 itemData4 = null;
             } else {
                 var item6: tool.InventItem;
                 item6 = this.item;
-                itemData4 = (cast item6.getItemData());
+                itemData4 = (item6.getItemData());
             }
             ownerCd.setF("collectorSpinning" + 1, (cast(propsCastTime, Float) + cast(itemData4.props.duration, Float)) * ownerCd2.baseFps, false);
             var owner3: en.Hero = (cast this.owner : en.Hero);
-            var itemData5: Rows.ItemRow2;
+            var itemData5: Data.Item;
             if (this.item == null) {
                 itemData5 = null;
             } else {
                 var item7: tool.InventItem;
                 item7 = this.item;
-                itemData5 = (cast item7.getItemData());
+                itemData5 = (item7.getItemData());
             }
             var propsCastTime2: Null<Float> = itemData5.props.castTime;
-            var itemData6: Rows.ItemRow2;
+            var itemData6: Data.Item;
             if (this.item == null) {
                 itemData6 = null;
             } else {
                 var item8: tool.InventItem;
                 item8 = this.item;
-                itemData6 = (cast item8.getItemData());
+                itemData6 = (item8.getItemData());
             }
             owner3.setAffectS(62, cast(propsCastTime2, Float) + cast(itemData6.props.duration, Float) + 1.0);
             var owner2: en.Hero = (cast this.owner : en.Hero);
-            var itemData7: Rows.ItemRow2;
+            var itemData7: Data.Item;
             if (this.item == null) {
                 itemData7 = null;
             } else {
                 var item9: tool.InventItem;
                 item9 = this.item;
-                itemData7 = (cast item9.getItemData());
+                itemData7 = (item9.getItemData());
             }
             var propsCastTime3: Null<Float> = itemData7.props.castTime;
-            var itemData8: Rows.ItemRow2;
+            var itemData8: Data.Item;
             if (this.item == null) {
                 itemData8 = null;
             } else {
                 var item10: tool.InventItem;
                 item10 = this.item;
-                itemData8 = (cast item10.getItemData());
+                itemData8 = (item10.getItemData());
             }
             owner2.setAffectS(13, cast(propsCastTime3, Float) + cast(itemData8.props.duration, Float) + 1.0);
             var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var cd3: tool.Cooldown = (cast this.owner : en.Hero).cd;
-            var itemData9: Rows.ItemRow2;
+            var itemData9: Data.Item;
             if (this.item == null) {
                 itemData9 = null;
             } else {
                 var item11: tool.InventItem;
                 item11 = this.item;
-                itemData9 = (cast item11.getItemData());
+                itemData9 = (item11.getItemData());
             }
             var propsCastTime4: Null<Float> = itemData9.props.castTime;
-            var itemData10: Rows.ItemRow2;
+            var itemData10: Data.Item;
             if (this.item == null) {
                 itemData10 = null;
             } else {
                 var item12: tool.InventItem;
                 item12 = this.item;
-                itemData10 = (cast item12.getItemData());
+                itemData10 = (item12.getItemData());
             }
             cd2.setF("noVolte", (cast(propsCastTime4, Float) + cast(itemData10.props.duration, Float) + 1.0) * cd3.baseFps, false);
             var owner4: en.Hero = (cast this.owner : en.Hero);
-            var itemData11: Rows.ItemRow2;
+            var itemData11: Data.Item;
             if (this.item == null) {
                 itemData11 = null;
             } else {
                 var item13: tool.InventItem;
                 item13 = this.item;
-                itemData11 = (cast item13.getItemData());
+                itemData11 = (item13.getItemData());
             }
             owner4.lockControlsS(cast(itemData11.props.castTime, Float));
             this.owner._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_spin_charge2, cast 1, null, null);
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
-            var itemData12: Rows.ItemRow2;
+            var itemData12: Data.Item;
             if (this.item == null) {
                 itemData12 = null;
             } else {
                 var item14: tool.InventItem;
                 item14 = this.item;
-                itemData12 = (cast item14.getItemData());
+                itemData12 = (item14.getItemData());
             }
             cd4.setF("chargingCollectorSpin", cast(itemData12.props.castTime, Float) * cd5.baseFps, false);
             (cast this.owner : en.Hero).spr.get_anim().play("atkSpinStart", null, null).onEnd(function() {
@@ -215,13 +215,13 @@ class CollectorSpin extends Power {
         } else {
             (cast this.owner : en.Hero).substractCells(pow.CollectorSpin.getCellsNeeded(), true);
             this.owner.cd.unset("collectorSpinning" + tierDamage);
-            var itemData13: Rows.ItemRow2;
+            var itemData13: Data.Item;
             if (this.item == null) {
                 itemData13 = null;
             } else {
                 var item15: tool.InventItem;
                 item15 = this.item;
-                itemData13 = (cast item15.getItemData());
+                itemData13 = (item15.getItemData());
             }
             if (tierDamage < cast(itemData13.props.uses, Int)) {
                 tierDamage++;
@@ -229,44 +229,44 @@ class CollectorSpin extends Power {
             var ownerCd4: tool.Cooldown = this.owner.cd;
             var n: Int = -2002780160 | (tierDamage & 2097151);
             var ownerCd5: tool.Cooldown = this.owner.cd;
-            var itemData14: Rows.ItemRow2;
+            var itemData14: Data.Item;
             if (this.item == null) {
                 itemData14 = null;
             } else {
                 var item16: tool.InventItem;
                 item16 = this.item;
-                itemData14 = (cast item16.getItemData());
+                itemData14 = (item16.getItemData());
             }
             ownerCd4._setF(n, (timeLeft + cast(itemData14.props.duration, Float)) * ownerCd5.baseFps, false);
             var owner5: en.Hero = (cast this.owner : en.Hero);
-            var itemData15: Rows.ItemRow2;
+            var itemData15: Data.Item;
             if (this.item == null) {
                 itemData15 = null;
             } else {
                 var item17: tool.InventItem;
                 item17 = this.item;
-                itemData15 = (cast item17.getItemData());
+                itemData15 = (item17.getItemData());
             }
             owner5.setAffectS(62, timeLeft + cast(itemData15.props.duration, Float) + 1.0);
             var owner6: en.Hero = (cast this.owner : en.Hero);
-            var itemData16: Rows.ItemRow2;
+            var itemData16: Data.Item;
             if (this.item == null) {
                 itemData16 = null;
             } else {
                 var item18: tool.InventItem;
                 item18 = this.item;
-                itemData16 = (cast item18.getItemData());
+                itemData16 = (item18.getItemData());
             }
             owner6.setAffectS(13, timeLeft + cast(itemData16.props.duration, Float) + 1.0);
             var cd6: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var cd7: tool.Cooldown = (cast this.owner : en.Hero).cd;
-            var itemData17: Rows.ItemRow2;
+            var itemData17: Data.Item;
             if (this.item == null) {
                 itemData17 = null;
             } else {
                 var item19: tool.InventItem;
                 item19 = this.item;
-                itemData17 = (cast item19.getItemData());
+                itemData17 = (item19.getItemData());
             }
             cd6.setF("noVolte", (timeLeft + cast(itemData17.props.duration, Float) + 1.0) * cd7.baseFps, false);
             Audio.ME.playUIEvent(hxd.Res.sfx.active.absorb2, null);
@@ -275,32 +275,32 @@ class CollectorSpin extends Power {
             var ownerCellX: Float = owner7.cx + owner7.xr;
             var owner8: en.Hero = (cast this.owner : en.Hero);
             var ownerCenterY: Float = (owner8.cy + owner8.yr) * 24.0 - owner8.hei * 0.5;
-            var itemData18: Rows.ItemRow2;
+            var itemData18: Data.Item;
             if (this.item == null) {
                 itemData18 = null;
             } else {
                 var item20: tool.InventItem;
                 item20 = this.item;
-                itemData18 = (cast item20.getItemData());
+                itemData18 = (item20.getItemData());
             }
             var propsColor: Null<Int> = itemData18.props.color;
-            var itemData19: Rows.ItemRow2;
+            var itemData19: Data.Item;
             if (this.item == null) {
                 itemData19 = null;
             } else {
                 var item21: tool.InventItem;
                 item21 = this.item;
-                itemData19 = (cast item21.getItemData());
+                itemData19 = (item21.getItemData());
             }
             FlashLight.create(level2, ownerCellX * 24.0, ownerCenterY, cast(propsColor, Int) * (cast(itemData19.props.uses, Int) : Int), 240.0, cast 2, 0.5, null);
             var anim: AnimManager = (cast this.owner : en.Hero).spr.get_anim();
-            var itemData21: Rows.ItemRow2;
+            var itemData21: Data.Item;
             if (this.item == null) {
                 itemData21 = null;
             } else {
                 var item22: tool.InventItem;
                 item22 = this.item;
-                itemData21 = (cast item22.getItemData());
+                itemData21 = (item22.getItemData());
             }
             anim.setStateAnimSpeed("atkSpin", 1.0 + tierDamage / cast(itemData21.props.uses, Int));
             var point: tool.CPoint = pow.CollectorSpin.icons[tierDamage];
@@ -311,45 +311,45 @@ class CollectorSpin extends Power {
                 assetsItemIcons = Assets.itemIcons;
                 var pointCx: Int;
                 pointCx = point.cx;
-                var itemData20: Rows.ItemRow2;
+                var itemData20: Data.Item;
                 if (this.item == null) {
                     itemData20 = null;
                 } else {
                     var item23: tool.InventItem;
                     item23 = this.item;
-                    itemData20 = (cast item23.getItemData());
+                    itemData20 = (item23.getItemData());
                 }
                 var n2: Int;
                 n2 = pointCx * itemData20.icon.size;
                 var pointCy: Int;
                 pointCy = point.cy;
-                var itemData22: Rows.ItemRow2;
+                var itemData22: Data.Item;
                 if (this.item == null) {
                     itemData22 = null;
                 } else {
                     var item24: tool.InventItem;
                     item24 = this.item;
-                    itemData22 = (cast item24.getItemData());
+                    itemData22 = (item24.getItemData());
                 }
                 var n3: Int;
                 n3 = pointCy * itemData22.icon.size;
-                var itemData23: Rows.ItemRow2;
+                var itemData23: Data.Item;
                 if (this.item == null) {
                     itemData23 = null;
                 } else {
                     var item25: tool.InventItem;
                     item25 = this.item;
-                    itemData23 = (cast item25.getItemData());
+                    itemData23 = (item25.getItemData());
                 }
                 var iconSize: Int;
                 iconSize = itemData23.icon.size;
-                var itemData24: Rows.ItemRow2;
+                var itemData24: Data.Item;
                 if (this.item == null) {
                     itemData24 = null;
                 } else {
                     var item26: tool.InventItem;
                     item26 = this.item;
-                    itemData24 = (cast item26.getItemData());
+                    itemData24 = (item26.getItemData());
                 }
                 hudSkill.setIcon(assetsItemIcons.sub(n2, n3, iconSize, itemData24.icon.size));
             }
@@ -407,12 +407,12 @@ class CollectorSpin extends Power {
         cd2.unset("noVolte");
         (cast this.owner : en.Hero).removeAllAffects(62);
         (cast this.owner : en.Hero).removeAllAffects(13);
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         var nextUses: Int = cast(itemData.props.uses, Int) + 1;
         for (i in 1...nextUses) {
@@ -434,23 +434,23 @@ class CollectorSpin extends Power {
         var tierDamage: Int = pow.CollectorSpin.getTierDamage();
         var timeLeft: Float = pow.CollectorSpin.getTimeLeft();
         if (!this.cd.has("chargingCollectorSpin") && timeLeft > 0.0) {
-            var itemData: Rows.ItemRow2;
+            var itemData: Data.Item;
             var enumParam: String;
             if (this.item == null) {
                 itemData = null;
             } else {
                 var item3: tool.InventItem;
                 item3 = this.item;
-                itemData = (cast item3.getItemData());
+                itemData = (item3.getItemData());
             }
             var widthPx: Float = cast(itemData.props.width, Float) * 24.0;
-            var itemData2: Rows.ItemRow2;
+            var itemData2: Data.Item;
             if (this.item == null) {
                 itemData2 = null;
             } else {
                 var item4: tool.InventItem;
                 item4 = this.item;
-                itemData2 = (cast item4.getItemData());
+                itemData2 = (item4.getItemData());
             }
             var hitArea: tool.Area = new tool.Area(widthPx, cast(itemData2.props.height, Float) * 24.0);
             hitArea.setRelativePos(this.owner, 0.0, 0.0);
@@ -1143,7 +1143,7 @@ class CollectorSpin extends Power {
                     e1Cd2 = e2.cd;
                     var e1Cd: tool.Cooldown;
                     e1Cd = e2.cd;
-                    var itemData3: Rows.ItemRow2;
+                    var itemData3: Data.Item;
                     if (this.item == null) {
                         itemData3 = null;
                     } else {
@@ -1157,9 +1157,9 @@ class CollectorSpin extends Power {
                             byId2 = dataItem3.byId;
                             item5._itemData = dataItem3.byId.get(enumParam);
                         }
-                        itemData3 = (cast item5._itemData);
+                        itemData3 = (item5._itemData);
                     }
-                    var props2: Rows.ItemRowProps;
+                    var props2: Data.Item_props;
                     props2 = itemData3.props;
                     var propsTick: Float;
                     propsTick = cast(itemData3.props.tick, Float);
@@ -1845,7 +1845,7 @@ class CollectorSpin extends Power {
                     owner5 = this.owner;
                     var item6: tool.InventItem;
                     item6 = this.item;
-                    var itemData4: Rows.ItemRow2;
+                    var itemData4: Data.Item;
                     if (this.item == null) {
                         itemData4 = null;
                     } else {
@@ -1859,9 +1859,9 @@ class CollectorSpin extends Power {
                             byId3 = dataItem4.byId;
                             item7._itemData = dataItem4.byId.get(enumParam);
                         }
-                        itemData4 = (cast item7._itemData);
+                        itemData4 = (item7._itemData);
                     }
-                    var props3: Rows.ItemRowProps;
+                    var props3: Data.Item_props;
                     props3 = itemData4.props;
                     var propsDps: Dynamic;
                     propsDps = itemData4.props.dps;
@@ -1943,7 +1943,7 @@ class CollectorSpin extends Power {
                                 propsDps4 = 0.0;
                         }
                     }
-                    var itemData5: Rows.ItemRow2;
+                    var itemData5: Data.Item;
                     if (this.item == null) {
                         itemData5 = null;
                     } else {
@@ -1957,9 +1957,9 @@ class CollectorSpin extends Power {
                             byId4 = dataItem5.byId;
                             item8._itemData = dataItem5.byId.get(enumParam);
                         }
-                        itemData5 = (cast item8._itemData);
+                        itemData5 = (item8._itemData);
                     }
-                    var props4: Rows.ItemRowProps;
+                    var props4: Data.Item_props;
                     props4 = itemData5.props;
                     atk = tool.atk.AttackUtils.createFromHeroItem(owner5, item6, propsDps4 * cast(itemData5.props.tick, Float));
                     atk.dmgMultiplier *= tierDamage;
@@ -1978,7 +1978,7 @@ class CollectorSpin extends Power {
             if (this.owner._level != null) {
                 var gameBit2: Null<Int>;
                 gameBit2 = 5;
-                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+                var infosFlagsProps: Data.Level_flagsProps;
                 infosFlagsProps = this.owner._level.map.infos.flagsProps;
                 var genBit: Null<Int> = null;
                 var lootBit: Null<Int> = null;
@@ -1986,18 +1986,18 @@ class CollectorSpin extends Power {
                 var metaBit: Null<Int> = null;
                 var visualBit: Null<Int> = null;
                 if (genBit != null) {
-                    flag30 = infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0;
+                    flag30 = infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0;
                 } else {
                     if (lootBit != null) {
-                        flag30 = infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0;
+                        flag30 = infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0;
                     } else {
                         if (gameBit != null) {
-                            flag30 = infosFlagsProps.gameplayFlags & 1 << cast(gameBit, Int) != 0;
+                            flag30 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(gameBit, Int) != 0;
                         } else {
                             if (metaBit != null) {
-                                flag30 = infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0;
+                                flag30 = infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0;
                             } else {
-                                flag30 = visualBit == null || infosFlagsProps.visualFlags & 1 << cast(visualBit, Int) != 0;
+                                flag30 = visualBit == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0;
                             }
                         }
                     }
@@ -2682,7 +2682,7 @@ class CollectorSpin extends Power {
                         owner6 = this.owner;
                         var item9: tool.InventItem;
                         item9 = this.item;
-                        var itemData6: Rows.ItemRow2;
+                        var itemData6: Data.Item;
                         if (this.item == null) {
                             itemData6 = null;
                         } else {
@@ -2696,9 +2696,9 @@ class CollectorSpin extends Power {
                                 byId5 = dataItem6.byId;
                                 item10._itemData = dataItem6.byId.get(enumParam);
                             }
-                            itemData6 = (cast item10._itemData);
+                            itemData6 = (item10._itemData);
                         }
-                        var props5: Rows.ItemRowProps;
+                        var props5: Data.Item_props;
                         props5 = itemData6.props;
                         var propsDps2: Dynamic;
                         propsDps2 = itemData6.props.dps;
@@ -2780,7 +2780,7 @@ class CollectorSpin extends Power {
                                     propsDps6 = 0.0;
                             }
                         }
-                        var itemData7: Rows.ItemRow2;
+                        var itemData7: Data.Item;
                         if (this.item == null) {
                             itemData7 = null;
                         } else {
@@ -2794,9 +2794,9 @@ class CollectorSpin extends Power {
                                 byId6 = dataItem7.byId;
                                 item11._itemData = dataItem7.byId.get(enumParam);
                             }
-                            itemData7 = (cast item11._itemData);
+                            itemData7 = (item11._itemData);
                         }
-                        var props6: Rows.ItemRowProps;
+                        var props6: Data.Item_props;
                         props6 = itemData7.props;
                         atk = tool.atk.AttackUtils.createFromHeroItem(owner6, item9, propsDps6 * cast(itemData7.props.tick, Float));
                         atk.dmgMultiplier *= tierDamage;
@@ -2823,13 +2823,13 @@ class CollectorSpin extends Power {
         if (timeLeft <= 2.0) {
             tick = 0.1;
             var anim: AnimManager = (cast this.owner : en.Hero).spr.get_anim();
-            var itemData: Rows.ItemRow2;
+            var itemData: Data.Item;
             if (this.item == null) {
                 itemData = null;
             } else {
                 var item3: tool.InventItem;
                 item3 = this.item;
-                itemData = (cast item3.getItemData());
+                itemData = (item3.getItemData());
             }
             anim.setStateAnimSpeed("atkSpin", (1.0 + tierDamage / cast(itemData.props.uses, Int)) * 0.75);
             var cd2: tool.Cooldown = this.cd;
@@ -2863,13 +2863,13 @@ class CollectorSpin extends Power {
         if (!flag2 && !this.cd.has("chargingCollectorSpin")) {
             var n: Int = this.fxTick + (tierDamage - 1);
             this.fxTick = this.fxTick + (tierDamage - 1);
-            var itemData2: Rows.ItemRow2;
+            var itemData2: Data.Item;
             if (this.item == null) {
                 itemData2 = null;
             } else {
                 var item4: tool.InventItem;
                 item4 = this.item;
-                itemData2 = (cast item4.getItemData());
+                itemData2 = (item4.getItemData());
             }
             var isBlueFx: Bool = n >= (cast(itemData2.props.uses, Int) : Int) - 1;
             if (isBlueFx) {
@@ -2877,13 +2877,13 @@ class CollectorSpin extends Power {
             }
             var fx2: Fx = this.owner._level.fx;
             var owner4: Entity = this.owner;
-            var itemData3: Rows.ItemRow2;
+            var itemData3: Data.Item;
             if (this.item == null) {
                 itemData3 = null;
             } else {
                 var item5: tool.InventItem;
                 item5 = this.item;
-                itemData3 = (cast item5.getItemData());
+                itemData3 = (item5.getItemData());
             }
             fx2.spinner(owner4, cast(itemData3.props.width, Float) / 2.0 * 24.0, isBlueFx);
         }

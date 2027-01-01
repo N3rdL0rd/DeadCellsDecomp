@@ -36,7 +36,7 @@ class FireBall extends tool.Weapon {
         var ry: Int = 72;
         var ang: Float = super.getBowTargetAng(cast Const.value0("ShootRange"), 0.2, null);
         var item: tool.InventItem = this.item;
-        var inf: Rows.ItemRow2 = item.getItemData();
+        var inf: Data.Item = item.getItemData();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var b: en.bu.FireBall = new en.bu.FireBall(this.owner, atk, ang, 0.8 + Math.random() * 0.09999999999999998);
         b.init();
@@ -95,7 +95,7 @@ class FireBall extends tool.Weapon {
     }
 
     public function explode(cycle: Int, x: Float, y: Float, victim: Entity, overrideRadius: Null<Int>): Void {
-        var cycleInf: Rows.StrikeRow = this.wInfos.strikeChain[cycle];
+        var cycleInf: Data.Weapon_strikeChain = this.wInfos.strikeChain[cycle];
         if (cycle >= 3 || overrideRadius != null) {
             this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_fire, x, y, null, null, null);
             var fx2: Fx = this.owner._level.fx;

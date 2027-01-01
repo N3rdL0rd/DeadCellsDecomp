@@ -177,7 +177,7 @@ class Tick extends en.Mob {
     }
 
     public function initSlash(id: String, fxId: String, followUp: Bool = false, canTurn: Bool = true): Void {
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos(id);
+        var inf: Data.Mob_skill = super.getOldSkillInfos(id);
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         var w: Float = inf.radius * 24.0;
         var h: Float = cast(inf.props.height, Float) * 24.0;
@@ -253,7 +253,7 @@ class Tick extends en.Mob {
         this.initSlash("followUp_highSlash", "fxTickAtk2", false, false);
         this.initSlash("longSlash", "fxTickSlash1/fxTickSlash1", true);
         this.initSlash("followUp_longSlash", "fxTickSlash2/fxTickSlash2");
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("jumpOver");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("jumpOver");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         var sfx: hxd.res.Sound = hxd.Res.load(inf.sfxCharge).toSound();
         atk.addFrontRect(inf.radius, 3.0, null, null, null);
@@ -347,7 +347,7 @@ class Tick extends en.Mob {
         }
         if (flag2) {
             this.nextShot += this.shotRatio;
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("jumpOver");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("jumpOver");
             this.shoot(inf.power, cast(inf.props.speed, Float), Math.PI / 2.0);
         }
     }

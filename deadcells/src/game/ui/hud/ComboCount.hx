@@ -66,55 +66,55 @@ class ComboCount extends h2d.Flow {
         super.set_minWidth(super.set_maxWidth(1));
         super.set_isVertical(true);
         var layoutKey: String = "hud_ccBaseSize";
-        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey;
         }
         this.baseSize = cast(v02, Float);
         var layoutKey2: String = "hud_ccMaxSizeMult";
-        var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v03: Null<Float> = Data.gui.byId.get(layoutKey2).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey2;
         }
         this.maxSizeMult = cast(v03, Float);
         var layoutKey3: String = "hud_ccSizePop";
-        var v04: Null<Float> = (cast Data.gui.byId.get(layoutKey3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v04: Null<Float> = Data.gui.byId.get(layoutKey3).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey3;
         }
         this.sizePop = cast(v04, Float);
         var layoutKey4: String = "hud_ccSizePopLerpSpeed";
-        var v05: Null<Float> = (cast Data.gui.byId.get(layoutKey4) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v05: Null<Float> = Data.gui.byId.get(layoutKey4).v0;
         if (v05 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey4;
         }
         this.sizePopLerpSpeed = cast(v05, Float);
         var layoutKey5: String = "hud_ccSizePopLerpHoldTime";
-        var v06: Null<Float> = (cast Data.gui.byId.get(layoutKey5) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v06: Null<Float> = Data.gui.byId.get(layoutKey5).v0;
         if (v06 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey5;
         }
         this.sizePopLerpHoldTime = cast(v06, Float);
         var layoutKey6: String = "hud_ccPassiveFadeSpeed";
-        var v07: Null<Float> = (cast Data.gui.byId.get(layoutKey6) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v07: Null<Float> = Data.gui.byId.get(layoutKey6).v0;
         if (v07 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey6;
         }
         this.passiveFadeSpeed = cast(v07, Float);
         var layoutKey7: String = "hud_ccPassiveMultFadeSpeed";
-        var v08: Null<Float> = (cast Data.gui.byId.get(layoutKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v08: Null<Float> = Data.gui.byId.get(layoutKey7).v0;
         if (v08 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey7;
         }
         this.passiveMultFadeSpeed = cast(v08, Float);
         var layoutKey8: String = "hud_ccMax";
-        var v09: Null<Float> = (cast Data.gui.byId.get(layoutKey8) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v09: Null<Float> = Data.gui.byId.get(layoutKey8).v0;
         if (v09 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey8;
         }
         this.maxCombo = Std.int(cast(v09, Float));
         var layoutKey9: String = "hud_ccColorLerpSpeed";
-        var v010: Null<Float> = (cast Data.gui.byId.get(layoutKey9) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v010: Null<Float> = Data.gui.byId.get(layoutKey9).v0;
         if (v010 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey9;
         }
@@ -124,13 +124,13 @@ class ComboCount extends h2d.Flow {
         this.endColorS2 = Std.int((Cdb.getGUIColor("hud_ccMaxColorS2") : UInt));
         this.endColorS3 = Std.int((Cdb.getGUIColor("hud_ccMaxColorS3") : UInt));
         var layoutKey10: String = "hud_ccAlphaLerpSpeed";
-        var v011: Null<Float> = (cast Data.gui.byId.get(layoutKey10) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v011: Null<Float> = Data.gui.byId.get(layoutKey10).v0;
         if (v011 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey10;
         }
         this.alphaLerpSpeed = cast(v011, Float);
         var layoutKey11: String = "hud_ccMTextBaseSize";
-        var v012: Null<Float> = (cast Data.gui.byId.get(layoutKey11) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v012: Null<Float> = Data.gui.byId.get(layoutKey11).v0;
         if (v012 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey11;
         }

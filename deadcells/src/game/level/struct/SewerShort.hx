@@ -8,7 +8,7 @@ import steam.Api;
 class SewerShort extends level.LevelStruct {
     public var exits: Array<RoomNode>;
 
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
     }
 
@@ -93,11 +93,11 @@ class SewerShort extends level.LevelStruct {
                 installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
         }
         if (installMaskCacheDirty && this.user.story.getNpcProgress(NpcId.Fisherfish) == 1) {
-            var rooms = (cast (cast (Data.loreRoom.all)) : Array<Rows.LoreRoomRow>);
+            var rooms = Data.loreRoom.all;
             var i: Int = 0;
             while (i < rooms.length) {
                 var r = rooms[i++];
-                if (r.room == "SewersFisherman") {
+                if (r.roomId == Data.RoomKind.SewersFisherman) {
                     super.addLoreRoom(r, null);
                 }
             }

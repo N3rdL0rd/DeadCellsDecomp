@@ -933,26 +933,26 @@ class DarknessRemover extends en.Interactive {
             }
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var n: Null<Int> = 3;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = levelMap.infos.flagsProps;
+            var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
             var hasFlag: Bool;
             if (null != null) {
-                hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     if (n != null) {
-                        hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                        hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                     } else {
                         if (null != null) {
-                            hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                         } else {
-                            hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
             }
-            if (!hasFlag && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || levelMap.infos.group == 3 || levelMap.infos.group == 1) || !this.permanent && this.active && !this.cd.has("alive")) {
+            if (!hasFlag && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || levelMap.infos.group == Data.Level_group.Challenge || levelMap.infos.group == Data.Level_group.Transition) || !this.permanent && this.active && !this.cd.has("alive")) {
                 this.depleted = true;
                 this.active = false;
                 this.isAlwaysUpdated = false;
@@ -972,27 +972,27 @@ class DarknessRemover extends en.Interactive {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var n2: Null<Int>;
                 n2 = 3;
-                var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+                var infosFlagsProps2: Data.Level_flagsProps;
                 infosFlagsProps2 = levelMap2.infos.flagsProps;
                 var hasFlag: Bool;
                 if (null != null) {
-                    hasFlag = infosFlagsProps2.genFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = infosFlagsProps2.genFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        hasFlag = infosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = infosFlagsProps2.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
                         if (n2 != null) {
-                            hasFlag = infosFlagsProps2.gameplayFlags & 1 << cast(n2, Int) != 0;
+                            hasFlag = infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0;
                         } else {
                             if (null != null) {
-                                hasFlag = infosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
+                                hasFlag = infosFlagsProps2.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                             } else {
-                                hasFlag = null == null || infosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
+                                hasFlag = null == null || infosFlagsProps2.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                             }
                         }
                     }
                 }
-                if (!hasFlag && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || levelMap2.infos.group == 3 || levelMap2.infos.group == 1)) {
+                if (!hasFlag && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || levelMap2.infos.group == Data.Level_group.Challenge || levelMap2.infos.group == Data.Level_group.Transition)) {
                     super.destroy();
                 }
             }

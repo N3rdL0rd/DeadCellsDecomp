@@ -52,11 +52,11 @@ class Ice extends en.gr.GrenadeSkill {
         th.filterUntargetables();
         th.filterBySight(null, (null : Null<Int>));
         var item3: tool.InventItem = this.item;
-        th.filterByGrenadeDistance(cast(item3.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float), null);
+        th.filterByGrenadeDistance(cast(item3.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1) : Null<Float>), Float), null);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         var item6: tool.InventItem = this.item;
-        Bresenham.iterateDisc(cx2, cy2, Std.int(cast(item6.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float)), function(x: Int, y: Int) {
+        Bresenham.iterateDisc(cx2, cy2, Std.int(cast(item6.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1) : Null<Float>), Float)), function(x: Int, y: Int) {
         if (((this._level == null ? null : this._level.map).hasColl(x, y + 1) ? !((this._level == null ? null : this._level.map).hasColl(x, y)) : false) && this.sightCheckCase(x, y, (null : Null<Int>))) {
             var level2: pr.Level = this._level;
             var arg0Item: tool.InventItem = this.item;
@@ -71,7 +71,7 @@ class Ice extends en.gr.GrenadeSkill {
         }
         for (e in entitys) {
             var item7: tool.InventItem = this.item;
-            var ratio: Float = super.getIntensityFromDist(e, cast(item7.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float));
+            var ratio: Float = super.getIntensityFromDist(e, cast(item7.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1), Float));
             var item8: tool.InventItem = this.item;
             var propsPower: Dynamic = item8.getItemData().props.power;
             var rng: libs.Rand = null;
@@ -125,7 +125,7 @@ class Ice extends en.gr.GrenadeSkill {
             }
         }
         var item9: tool.InventItem = this.item;
-        var maxRangeCase: Float = cast(item9.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float);
+        var maxRangeCase: Float = cast(item9.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1) : Null<Float>), Float);
         var item10: tool.InventItem = this.item;
         var propsPower2: Dynamic = item10.getItemData().props.power;
         var rng: libs.Rand = null;
@@ -174,8 +174,8 @@ class Ice extends en.gr.GrenadeSkill {
             var n: Null<Int> = 5;
             var metaBit: Null<Int> = null;
             var visBit: Null<Int> = null;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
-            if ((genBit != null ? infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0 : (visBit != null ? infosFlagsProps.visualFlags & 1 << cast(visBit, Int) != 0 : true)))))) {
+            var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
+            if ((genBit != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0 : (visBit != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visBit, Int) != 0 : true)))))) {
                 for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
                     if (listCurrentQuadElement == null) {
                         dist = 99999.0;
@@ -212,17 +212,17 @@ class Ice extends en.gr.GrenadeSkill {
         var xPx: Float = (this.cx + this.xr) * 24.0;
         var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item11: tool.InventItem = this.item;
-        FlashLight.create(level3, xPx, centerY, 7625956, cast(item11.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float) * 24.0 * 1.3, 2.5, 1.5, null);
+        FlashLight.create(level3, xPx, centerY, 7625956, cast(item11.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1) : Null<Float>), Float) * 24.0 * 1.3, 2.5, 1.5, null);
         var fx2: Fx = this._level.fx;
         var xPx2: Float = (this.cx + this.xr) * 24.0;
         var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item12: tool.InventItem = this.item;
-        fx2.frostNova(xPx2, centerY2, cast(item12.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float) * 24.0, null);
+        fx2.frostNova(xPx2, centerY2, cast(item12.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1) : Null<Float>), Float) * 24.0, null);
         var fx3: Fx = this._level.fx;
         var xPx3: Float = (this.cx + this.xr) * 24.0;
         var centerY3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item13: tool.InventItem = this.item;
-        fx3.deflagration(xPx3, centerY3, cast(item13.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float) * 24.0, 300543, 4871097);
+        fx3.deflagration(xPx3, centerY3, cast(item13.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? Data.affix.byId.get("BiggerExplosion").props.prct : cast 1) : Null<Float>), Float) * 24.0, 300543, 4871097);
         this._level.viewport.shakeS(0.5, 0.5, 1.0);
     }
 }

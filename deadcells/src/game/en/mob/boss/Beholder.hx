@@ -676,7 +676,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var destX: Float = 0.0;
         var destY: Float = 0.0;
         var spotDest: tool.CPoint = null;
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("dash");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("dash");
         this.dashAtk = super.createOldSkill("dash", null);
         this.dashAtk.setTimers(inf.charge, inf.coolDown, null);
         this.dashAtk.useSoundsFromMob(inf);
@@ -761,7 +761,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             });
                 this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_charge1, 0.5, null, null);
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("spikesShoot");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("spikesShoot");
         this.shootSpikesAtk = super.createOldSkill("spikesShoot", null);
         this.shootSpikesAtk.setTimers(inf2.charge, inf2.coolDown, null);
         this.shootSpikesAtk.useSoundsFromMob(inf2);
@@ -779,7 +779,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
         this.shootSpikesAtk.dynOnExecute = function(_arg): Void { this.shootSpikes(); };
         this.shootSpikesAtk.dynOnInterrupt = function(r): Void { this.isAttacking = false; };
-        var tentaclesInf: Rows.MobSkillRow = super.getOldSkillInfos("tentacles");
+        var tentaclesInf: Data.Mob_skill = super.getOldSkillInfos("tentacles");
         this.tentaclesAtk = super.createOldSkill("tentacles", null);
         this.tentaclesAtk.setTimers(tentaclesInf.charge, tentaclesInf.coolDown, null);
         this.tentaclesAtk.ignoreInterrupt = true;
@@ -1090,7 +1090,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function shootSpikes(): Void {
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("spikesShoot");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("spikesShoot");
         this.curNumShootSpikes--;
         var hasOffset: Bool = (this.curNumShootSpikes : Int) % 2 != 0;
         var eye2: HSprite = this.eye;
@@ -1119,7 +1119,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function shootSpikesMega(): Void {
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("megaSpikesShoot");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("megaSpikesShoot");
         this.curNumShootSpikes--;
         this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_shot, 0.5, null, null);
         for (i in 0...(this.numSpikesThrowed)) {
@@ -1768,7 +1768,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         }
         if (this.cd.has("shock")) {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("shock");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("shock");
             var cd3: Cooldown = this._level.cd;
             var value3: Float = 0.2 * this._level.cd.baseFps;
             var flag: Bool;
@@ -2210,7 +2210,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
+    public function applyBossRushModifier(bossRushProps: Data.BossRush_bosses_props): Void {
         this.bossRushModifiers.enabled = true;
         if (bossRushProps.max != null) {
             this.bossRushModifiers.moreTentacles = Std.int(cast(bossRushProps.max, Float));

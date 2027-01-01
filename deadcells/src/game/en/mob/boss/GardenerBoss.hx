@@ -492,7 +492,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function initSkills(): Void {
         this.initRoomInfos();
         super.initSkills();
-        var e: Rows.MobSkillRow = super.getOldSkillInfos("hoe");
+        var e: Data.Mob_skill = super.getOldSkillInfos("hoe");
         this.atkHoe = super.createOldMobSkill(e);
         this.atkHoe.addFrontCircle(e.radius, false, 0.5);
         this.atkHoe.dynOnChargeStart = () -> {
@@ -607,7 +607,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, power3, null, e2);
         return;
     };
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("pitchForkAtk");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("pitchForkAtk");
         var atkPitchFork: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atkPitchFork.addBelowRect(2.0, 8.0, 0.5, null, false);
         atkPitchFork.dynOnChargeStart = () -> {
@@ -715,7 +715,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         tool.atk.AttackUtils.hit(a, e);
         return;
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("sickleAtkA");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("sickleAtkA");
         var atkSickle: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atkSickle.addFrontRect(3.0, 2.0, cast 0, cast 0, true);
         atkSickle.dynOnChargeStart = () -> {
@@ -805,7 +805,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, power3, null, e);
         return;
     };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("sickleAtkB");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("sickleAtkB");
         var atkSickle2: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atkSickle2.addFrontRect(3.0, 2.0, cast 0, cast 0, true);
         atkSickle2.dynOnChargeStart = () -> {
@@ -895,7 +895,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, power3, null, e);
         return;
     };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("shovel");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("shovel");
         var atkShovel: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atkShovel.addFrontRect(7.0, 2.0, cast 0, cast 0, false);
         atkShovel.dynOnChargeStart = () -> {
@@ -1014,7 +1014,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.cd.setF("shovelDelay", inf4.charge * this.cd.baseFps, false);
         return;
     };
-        var inf5: Rows.MobSkillRow = super.getOldSkillInfos("shovelUp");
+        var inf5: Data.Mob_skill = super.getOldSkillInfos("shovelUp");
         var atkShovelUp: tool.skill.OldMobSkill = super.createOldMobSkill(inf5);
         atkShovelUp.addAboveRect(3.0, 6.0, cast 0, null);
         atkShovelUp.dynOnChargeStart = function(): Void { this.spr.get_anim().stopWithStateAnims(); };
@@ -1102,7 +1102,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, power3, null, e);
         return;
     };
-        var inf6: Rows.MobSkillRow = super.getOldSkillInfos("vineAtk");
+        var inf6: Data.Mob_skill = super.getOldSkillInfos("vineAtk");
         var atkVine: tool.skill.OldMobSkill = super.createOldMobSkill(inf6);
         atkVine.dynOnChargeStart = function(): Void {
     this.spr.get_anim().play(inf6.chargeAnim, null, null).loop(null);
@@ -1122,7 +1122,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atkVine.dynOnChargeComplete = () -> {
-        var e: Rows.MobSkillRow;
+        var e: Data.Mob_skill;
         var infPower: Dynamic;
         var infPower2: Float;
         var typeof: Type.ValueType;
@@ -1210,7 +1210,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atkVine.dynOnTouchEntity = (e) -> {};
-        var inf7: Rows.MobSkillRow = super.getOldSkillInfos("wateringCan");
+        var inf7: Data.Mob_skill = super.getOldSkillInfos("wateringCan");
         var atkRoots: tool.skill.OldMobSkill = super.createOldMobSkill(inf7);
         atkRoots.dynOnChargeStart = () -> {};
         atkRoots.dynOnAttackAnim = function() {
@@ -1288,7 +1288,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         tool.atk.AttackUtils.hit(a, e);
         return;
     };
-        var inf8: Rows.MobSkillRow = super.getOldSkillInfos("sporeAtk");
+        var inf8: Data.Mob_skill = super.getOldSkillInfos("sporeAtk");
         var atkSpore: tool.skill.OldMobSkill = super.createOldMobSkill(inf8);
         atkSpore.dynOnChargeStart = function(): Void {
     this.spr.get_anim().play(inf8.chargeAnim, null, null).loop(null);
@@ -1300,7 +1300,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atkSpore.dynOnChargeComplete = () -> {
-        var e: Rows.MobSkillRow;
+        var e: Data.Mob_skill;
         var infPower: Dynamic;
         var infPower2: Float;
         var typeof: Type.ValueType;
@@ -1388,7 +1388,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atkSpore.dynOnTouchEntity = (e) -> {};
-        var inf9: Rows.MobSkillRow = super.getOldSkillInfos("stomp");
+        var inf9: Data.Mob_skill = super.getOldSkillInfos("stomp");
         var atkStomp: tool.skill.OldMobSkill = super.createOldMobSkill(inf9);
         atkStomp.addBelowRect(5.0, 3.0, cast 0, null, false);
         atkStomp.dynOnChargeStart = () -> {};
@@ -2929,7 +2929,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var maxSpeed: Float = (this.looped ? this.maxSpeed : speed);
         this.currentSpeed = maxSpeed;
         this.currentNbLoop = nbLoop;
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("wateringCan");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("wateringCan");
         if (!this.onCeiling && this.action != en.mob.boss.BossAction.Vine && !this.cd.has("loadWateringCan") && !this.cd.has("fallFloorFromLigament")) {
             if (!this.cd.hasSetF("dezoom", 2.0 * this.cd.baseFps, false)) {
                 this.toggleVisibility(true);
@@ -3289,7 +3289,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd3: tool.Cooldown = this.cd;
             cd3.setF("atkSickleA", 1.0 / this.currentSpeed * this.cd.baseFps, false);
             this.action = en.mob.boss.BossAction.Attack;
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("sickle");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("sickle");
             var infPower: Dynamic = inf.power;
             var trR0_var2: libs.Rand = null;
             var trR0_var3: Bool = false;
@@ -3551,10 +3551,10 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.action = en.mob.boss.BossAction.Shovel;
             this.spr.get_anim().stopWithStateAnims();
             this.spr.get_anim().play("shovelBurry", null, null).stopOnLastFrame();
-            this.spr.get_anim().stack[0].speed = cast(super.getOldSkillInfos("shovelBurry").chargeAnimSpd, Float) * this.currentSpeed;
+            this.spr.get_anim().stack[0].speed = cast((cast super.getOldSkillInfos("shovelBurry") : Data.Mob_skillDef).chargeAnimSpd, Float) * this.currentSpeed;
             var rpCd = this.cd;
             var rpBase = this.cd;
-            rpCd.setF("burrying", cast(super.getOldSkillInfos("shovelBurry").execAnimSpd, Float) / this.currentSpeed * rpBase.baseFps, false);
+            rpCd.setF("burrying", cast((cast super.getOldSkillInfos("shovelBurry") : Data.Mob_skillDef).execAnimSpd, Float) / this.currentSpeed * rpBase.baseFps, false);
             return;
         }
         if (!this.isBuried && this.cd.has("burrying") && !this.cd.has("shovelDelay")) {
@@ -4111,7 +4111,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
+    public function applyBossRushModifier(bossRushProps: Data.BossRush_bosses_props): Void {
         this.bossRushModifiers.enabled = true;
         if (bossRushProps.extraAtk != null) {
             this.bossRushModifiers.sicklesOnEveryAttack = cast(bossRushProps.extraAtk, Bool);

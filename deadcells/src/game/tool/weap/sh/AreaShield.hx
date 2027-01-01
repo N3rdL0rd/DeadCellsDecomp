@@ -96,8 +96,8 @@ class AreaShield extends tool.weap.BaseShield {
                     }
                     dist = Math.sqrt(distSq);
                 }
-                var curSkillInf: Rows.StrikeRow = super.get_curSkillInf();
-                var props2: Rows.StrikeRowProps = curSkillInf.props;
+                var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
+                var props2: Data.Weapon_strikeChain_props = curSkillInf.props;
                 inRange = dist <= cast(curSkillInf.props.range, Float);
             } else {
                 inRange = false;
@@ -757,9 +757,9 @@ class AreaShield extends tool.weap.BaseShield {
                             dir = 1;
                         }
                     }
-                    var curSkillInf2: Rows.StrikeRow;
+                    var curSkillInf2: Data.Weapon_strikeChain;
                     curSkillInf2 = super.get_curSkillInf();
-                    var props3: Rows.StrikeRowProps;
+                    var props3: Data.Weapon_strikeChain_props;
                     props3 = curSkillInf2.props;
                     var rand: Float;
                     rand = dir * cast(curSkillInf2.props.bump, Float) * (0.8 + Math.random() * 0.3999999999999999);
@@ -769,9 +769,9 @@ class AreaShield extends tool.weap.BaseShield {
                     var f: Float;
                     f = e.getDiminishingFactor(44, 5, 15, null);
                     if (f > 0.0) {
-                        var curSkillInf3: Rows.StrikeRow;
+                        var curSkillInf3: Data.Weapon_strikeChain;
                         curSkillInf3 = super.get_curSkillInf();
-                        var props4: Rows.StrikeRowProps;
+                        var props4: Data.Weapon_strikeChain_props;
                         props4 = curSkillInf3.props;
                         e.setAffectS(8, f * cast(curSkillInf3.props.duration2, Float));
                     }

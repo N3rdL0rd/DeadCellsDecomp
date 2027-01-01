@@ -407,7 +407,7 @@ class TargetHelper {
                 if (tE._infos == null) {
                     tE._infos = Data.mob.byId.get(tE.type);
                 }
-                if (tE._infos.genTags & (cast 1 : Int) << 1 != 0) {
+                if (tE._infos.genTags.has(Data.Mob_genTags.Flying)) {
                     t.score += pow;
                 }
             }
@@ -424,7 +424,7 @@ class TargetHelper {
                     if (tE._infos == null) {
                         tE._infos = Data.mob.byId.get(tE.type);
                     }
-                    flag = tE._infos.genTags & 1 << 2 != 0;
+                    flag = tE._infos.genTags.has(Data.Mob_genTags.WorldBoss);
                 } else {
                     flag = true;
                 }

@@ -62,11 +62,11 @@ class TombstoneEntity extends Entity {
         super.setAffectS(80, 99999.0);
     }
 
-    public function get_itemInf(): Rows.ItemRow2 {
-        return cast Data.item.byId.get("Tombstone");
+    public function get_itemInf(): Data.Item {
+        return Data.item.byId.get("Tombstone");
     }
 
-    public function get_weaponInf(): Rows.WeaponRow {
+    public function get_weaponInf(): Data.Weapon {
         return Cdb.getWeapon("Tombstone");
     }
 

@@ -17,7 +17,7 @@ class WeakHomunculusHead extends Entity {
     @:generated public static var __eclids: Array<Int> = [4821, 38538];
 
     public var body: en.mob.BootlegHomunculus;
-    public var skillInf: Rows.MobSkillRow;
+    public var skillInf: Data.Mob_skill;
     public var comeBackDir: Int;
     public var attachedToBody: Bool;
     public var frameWalkSpd: Float = 0.0;
@@ -41,7 +41,7 @@ class WeakHomunculusHead extends Entity {
     public var bodyScale: Float;
     public var moveSoundToggle: Bool;
 
-    public function new(lvl: pr.Level, x: Int, y: Int, body: en.mob.BootlegHomunculus, skillInf: Rows.MobSkillRow, attachedToBody: Bool) {
+    public function new(lvl: pr.Level, x: Int, y: Int, body: en.mob.BootlegHomunculus, skillInf: Data.Mob_skill, attachedToBody: Bool) {
         super(lvl, x, y);
         this.body = body;
         this.skillInf = skillInf;
@@ -897,9 +897,9 @@ class WeakHomunculusHead extends Entity {
                             }
                             dist = Math.sqrt(distSq);
                         }
-                        var skillInf: Rows.MobSkillRow;
+                        var skillInf: Data.Mob_skill;
                         skillInf = this.skillInf;
-                        var skillInfProps: Rows.MobSkillRowProps;
+                        var skillInfProps: Data.Mob_skill_props;
                         skillInfProps = this.skillInf.props;
                         var range: Null<Int> = skillInfProps.range;
                         var value62: Float = dist / cast(range, Int);

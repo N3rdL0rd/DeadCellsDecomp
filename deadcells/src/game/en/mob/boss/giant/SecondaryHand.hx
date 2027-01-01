@@ -82,7 +82,7 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
         return false;
     }
 
-    public override function doSuperCharge(inf: Rows.MobSkillRow, atk: tool.skill.OldMobSkill): Void {
+    public override function doSuperCharge(inf: Data.Mob_skill, atk: tool.skill.OldMobSkill): Void {
         var rightHand: en.mob.boss.giant.Hand;
         if (this.right) {
             rightHand = this.giant.rightHand;
@@ -97,7 +97,7 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
         atk.playReleaseSfx(null, null);
     }
 
-    public override function doBulletHell(inf: Rows.MobSkillRow, atk: tool.skill.OldMobSkill): Void {
+    public override function doBulletHell(inf: Data.Mob_skill, atk: tool.skill.OldMobSkill): Void {
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("bulletHell", inf.lockAiAfter * this.cd.baseFps, false);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);

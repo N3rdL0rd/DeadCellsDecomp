@@ -106,7 +106,7 @@ class Greenhouse extends level.LevelStruct {
     public var parentOfPDExit: RoomNode;
     public var replacedRoom: Array<RoomNode>;
 
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         this.replacedRoom = ([] : Array<RoomNode>);
         this.leftGreenhouses = ([] : Array<Pkg_level_struct_Greenhouse_GreenhouseData>);
         this.rightGreenhouses = ([] : Array<Pkg_level_struct_Greenhouse_GreenhouseData>);
@@ -428,11 +428,11 @@ class Greenhouse extends level.LevelStruct {
         }
         var parent: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; } = this.getParentQueenLore();
         if (parent != null) {
-            var rooms: Array<Rows.LoreRoomRow> = cast (cast (Data.loreRoom.all));
+            var rooms: Array<Data.LoreRoom> = Data.loreRoom.all;
             var i: Int = 0;
             while (i < rooms.length) {
                 var r = rooms[i++];
-                if (r.room == "GreenhouseLoreQueen") {
+                if (r.roomId == Data.RoomKind.GreenhouseLoreQueen) {
                     this.addLoreRoom(r, null);
                 }
             }
@@ -573,32 +573,32 @@ class Greenhouse extends level.LevelStruct {
         return cast dh.getBest();
     }
 
-    public override function addLoreRoom(lore: Rows.LoreRoomRow, overrideStructMode: Null<Int>): Void {
-        var structMode: Null<Int> = (overrideStructMode == null ? lore.structMode : overrideStructMode);
-        if (lore.room == "GreenhouseLoreQueen") {
+    public override function addLoreRoom(lore: Data.LoreRoom, overrideStructMode: Null<Int>): Void {
+        var structMode: Null<Int> = (overrideStructMode == null ? lore.structMode.toInt() : overrideStructMode);
+        if (lore.roomId == Data.RoomKind.GreenhouseLoreQueen) {
             var parentNode: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; } = this.getParentQueenLore();
             if (parentNode != null) {
-                var lr: RoomNode = super.createNode(null, lore.room, null, null);
+                var lr: RoomNode = super.createNode(null, lore.roomId.toString(), null, null);
                 lr.setConstraint((parentNode.toRight ? LinkConstraint.RightOnly : LinkConstraint.LeftOnly));
                 lr.set_parent(parentNode.node);
             } else {
-                var allOther: Array<Rows.LoreRoomRow> = ([] : Array<Rows.LoreRoomRow>);
-                var all: Array<Rows.LoreRoomRow> = (cast (cast (Data.loreRoom.all)) : Array<Rows.LoreRoomRow>);
+                var allOther: Array<Data.LoreRoom> = ([] : Array<Data.LoreRoom>);
+                var all: Array<Data.LoreRoom> = Data.loreRoom.all;
                 var i: Int = 0;
                 while (i < all.length) {
-                    var e: Rows.LoreRoomRow = all[i++];
-                    if (e.rarity != 3 && e.status == 3 && e.room != "GreenhouseLoreQueen") {
-                        var levels: Array<{ var level: String; }> = (cast e.levels : Array<{ var level: String; }>);
+                    var e: Data.LoreRoom = all[i++];
+                    if (e.rarity != Data.LoreRoom_rarity.Never && e.status == Data.LoreRoom_status.Done && e.roomId != Data.RoomKind.GreenhouseLoreQueen) {
+                        var levels: Array<Data.LoreRoom_levels> = e.levels;
                         var j: Int = 0;
                         while (j < levels.length) {
-                            var l: { var level: String; } = levels[j++];
-                            if (this.lInfos.id == l.level) {
+                            var l: Data.LoreRoom_levels = levels[j++];
+                            if (this.lInfos.id.toString() == l.levelId.toString()) {
                                 allOther.push(e);
                             }
                         }
                     }
                 }
-                var l: Rows.LoreRoomRow = super.pickRandomLoreRoom(allOther);
+                var l: Data.LoreRoom = super.pickRandomLoreRoom(allOther);
                 if (l != null) {
                     this.addLoreRoom(l, null);
                 }
@@ -606,7 +606,7 @@ class Greenhouse extends level.LevelStruct {
             }
         } else {
             if (structMode == 2) {
-                var lr: RoomNode = super.createNode(null, lore.room, null, null);
+                var lr: RoomNode = super.createNode(null, lore.roomId.toString(), null, null);
                 var entrance: RoomNode = this.replaceDeadEnd("GenericZDoor", null);
                 var exit: RoomNode = super.createNode("GenericZDoor", null, null, null);
                 lr.set_parent(exit);

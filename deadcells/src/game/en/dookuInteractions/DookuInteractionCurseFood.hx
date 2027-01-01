@@ -58,7 +58,7 @@ class DookuInteractionCurseFood extends en.dookuInteractions.DookuInteraction {
         this.food.updateAffixIcon();
         var food3: en.inter.ItemDrop = this.food;
         var food2: en.inter.ItemDrop = this.food;
-        this.parent._level.fx.shockwave((food3.cx + food3.xr) * 24.0, (food2.cy + food2.yr) * 24.0 - food2.hei * 0.5, cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.radius, Float));
+        this.parent._level.fx.shockwave((food3.cx + food3.xr) * 24.0, (food2.cy + food2.yr) * 24.0 - food2.hei * 0.5, cast(Data.dookuInteraction.byId.get(this.type).props.radius, Float));
     }
 
     public function getRandomFood(): en.inter.ItemDrop {

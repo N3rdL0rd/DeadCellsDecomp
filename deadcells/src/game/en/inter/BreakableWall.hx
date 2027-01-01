@@ -86,7 +86,7 @@ class BreakableWall extends en.Interactive {
         }
         this.blocks = blocks;
         this._level.scroller.addChildAt(this.root, Const.DP_FOREGROUND_BG);
-        var mobInfo: Rows.MobRow = Data.mob.byId.get("ExplosiveBarrel");
+        var mobInfo = Data.mob.byId.get("ExplosiveBarrel");
         this.canGlowInner1 = cast(mobInfo.glowInnerColor, Int);
         this.canGlowInner2 = cast(mobInfo.flesh1, Int);
         var hSprite: HSprite = this._level.slib.h_get("breakableWallPipe", 0, 0.5, 0.5);

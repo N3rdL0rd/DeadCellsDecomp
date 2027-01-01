@@ -36,7 +36,7 @@ class Screamer extends en.Mob {
         this.hei = 48.0;
         this.radius = 16.32;
         this.birds = ([] : Array<en.mob.Fly>);
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("scream");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("scream");
         this.chargescreamS = inf.charge;
         this.isAwake = false;
         this.tpCounter = 0;
@@ -135,7 +135,7 @@ class Screamer extends en.Mob {
         {
             var left = 0;
             var right = 0;
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("popSword");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("popSword");
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.addSurroundingCircle(inf.radius);
             atk.dynOnChargeStart = function(): Void {
@@ -242,7 +242,7 @@ class Screamer extends en.Mob {
             atk.canUse = () -> this.isAwake;
         }
         {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("shove");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("shove");
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.addFrontCircle(inf.radius, false, null);
             atk.dynOnChargeStart = () -> {
@@ -267,7 +267,7 @@ class Screamer extends en.Mob {
             atk.canUse = () -> this.isAwake;
         }
         {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("scream");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("scream");
             var atk: OldSkill = super.createOldSkill("scream", null);
             atk.setTimers(this.chargescreamS, inf.coolDown, inf.lockAiAfter);
             atk.dynOnChargeStart = () -> {};
@@ -316,7 +316,7 @@ class Screamer extends en.Mob {
         };
         }
         {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("teleport");
             var atk: OldSkill = super.createOldSkill("teleport", null);
             atk.setTimers(inf.charge, inf.coolDown, inf.lockAiAfter);
             atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
@@ -419,7 +419,7 @@ class Screamer extends en.Mob {
 
     public function prepareTeleport(): Void {
         var s: en.mob.Screamer = this;
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("teleport");
         var path: tool.Path = new tool.Path();
         var pts: Array<h2d.col.IPoint> = Bresenham.getDisc(this.cx, this.cy, Std.int(inf.radius));
         var radiusCheck: Float = inf.radius;
@@ -703,12 +703,12 @@ class Screamer extends en.Mob {
 class ScreamerSword extends Entity {
     @:generated public static var __eclids: Array<Int> = [49729, 38538];
 
-    @:s public var inf: CdbRow<Rows.MobSkillRow2>;
+    @:s public var inf: CdbRow<Data.Mob_skill>;
     @:s public var scr: en.mob.Screamer;
     public var area: tool.Area;
     @:s public var isActivated: Bool;
 
-    public function new(scr: en.mob.Screamer, inf: Rows.MobSkillRow) {
+    public function new(scr: en.mob.Screamer, inf: Data.Mob_skill) {
         super(scr._level, 0, scr.cy);
         this.isActivated = false;
         this.scr = scr;

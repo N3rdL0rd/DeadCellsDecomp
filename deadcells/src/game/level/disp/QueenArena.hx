@@ -28,12 +28,12 @@ class QueenArena extends BiomeDisp {
     public var flameFxUnder: Array<{ var baseScale: Float; var hbe: HSpriteBE; }>;
     public var parallaxFireFront: Parallax;
     public var sbFireFront: HSpriteBatch;
-    public var frontInf: Rows.LevelParallaxRow;
+    public var frontInf: Data.Level_parallax;
     public var fireDarkColor: Int;
     public var fireLightColor: Int;
     public var parallaxComets: Parallax;
     public var sbComets: HSpriteBatch;
-    public var cometsInf: Rows.LevelParallaxRow;
+    public var cometsInf: Data.Level_parallax;
     public var parallaxToRotate: Array<{ var p: Parallax; var speed: Float; }>;
     public var paddingBefore: Float;
     public var paddingAfter: Float;
@@ -44,7 +44,7 @@ class QueenArena extends BiomeDisp {
         this.parallaxToRotate = ([] : Array<{ var p: Parallax; var speed: Float; }>);
         this.fireLightColor = 16777164;
         this.fireDarkColor = 60047;
-        super(p, map, (cast Data.level.byId.get("QueenArena") : Rows.LevelRow2).parallax);
+        super(p, map, Data.level.byId.get("QueenArena").parallax);
         this.biome = biome;
         var cd2: Cooldown = this.cd;
         cd2.setF("flamesLighted", 99999.0 * this.cd.baseFps, true, null);
@@ -58,7 +58,7 @@ class QueenArena extends BiomeDisp {
         super.render();
     }
 
-    public function initParallaxFXSpritebatch(inf: Rows.LevelParallaxRow, fxtile: h2d.Tile): { var p: Parallax; var sb: HSpriteBatch; } {
+    public function initParallaxFXSpritebatch(inf: Data.Level_parallax, fxtile: h2d.Tile): { var p: Parallax; var sb: HSpriteBatch; } {
         var none: h2d.BlendMode;
         var bounds: h2d.col.Bounds = super.getParallaxBounds(inf);
         var p: Parallax = super.createBoundedParallax(Const.DP_BACKGROUND, bounds, inf.scrollX, inf.scrollY);
@@ -71,7 +71,7 @@ class QueenArena extends BiomeDisp {
         spriteBatch.x = 0.0;
         spriteBatch.y = 0.0;
         spriteBatch.hasRotationScale = true;
-        var infBlendMode: Int = inf.blendMode;
+        var infBlendMode: Int = inf.blendMode.toInt();
         switch ((infBlendMode : SwitchCases.BlendModeCase)) {
             case 0:
                 none = h2d.BlendMode.None;
@@ -100,9 +100,9 @@ class QueenArena extends BiomeDisp {
         return { p: p, sb: spriteBatch };
     }
 
-    public override function renderParallax(inf: Rows.LevelParallaxRow, parallaxName: String): Void {
-        if (inf.name == "QA_fire_front" || inf.name == "QA_fire_back" || inf.name == "QA_fire_under") {
-            var fxArray: Array<{ var baseScale: Float; var hbe: HSpriteBE; }> = switch ((inf.name : String)) {
+    public override function renderParallax(inf: Data.Level_parallax, parallaxName: String): Void {
+        if (inf.name == Data.Level_parallaxKind.QA_fire_front || inf.name == Data.Level_parallaxKind.QA_fire_back || inf.name == Data.Level_parallaxKind.QA_fire_under) {
+            var fxArray: Array<{ var baseScale: Float; var hbe: HSpriteBE; }> = switch ((inf.name.toString() : String)) {
                 case "QA_fire_back": this.flameFxBehind;
                 case "QA_fire_front": this.flameFxBefore;
                 case "QA_fire_under": this.flameFxUnder;
@@ -116,7 +116,7 @@ class QueenArena extends BiomeDisp {
             var spriteBatch: HSpriteBatch = fxParallax.sb;
             (cast spriteBatch.addShader(new GradientHiLo(this.fireDarkColor, this.fireLightColor, null)) : GradientHiLo);
             var parallax_: Parallax = fxParallax.p;
-            if (inf.name == "QA_fire_front") {
+            if (inf.name == Data.Level_parallaxKind.QA_fire_front) {
                 this.parallaxFireFront = parallax_;
                 this.frontInf = inf;
                 this.sbFireFront = spriteBatch;
@@ -234,7 +234,7 @@ class QueenArena extends BiomeDisp {
                 fxArray.push({ hbe: fx2, baseScale: fx2.scaleY });
                 fx2.scaleY = 0.0;
             }
-        } else if (inf.name == "QA_comets") {
+        } else if (inf.name == Data.Level_parallaxKind.QA_comets) {
             var assetsFx: SpriteLib;
             assetsFx = Assets.fx;
             if (assetsFx.pages.length > 1) {
@@ -250,18 +250,18 @@ class QueenArena extends BiomeDisp {
         }
     }
 
-    public override function onAddParallax(inf: Rows.LevelParallaxRow, p: Parallax, pg: ParallaxGroup): Void {
+    public override function onAddParallax(inf: Data.Level_parallax, p: Parallax, pg: ParallaxGroup): Void {
         if (inf.props.rotation != null && p != null) {
             this.parallaxToRotate.push({ p: p, speed: inf.props.rotation });
         } else {
-            if (inf.name == "QA_rempart1") {
+            if (inf.name == Data.Level_parallaxKind.QA_rempart1) {
                 var nrmTex: h3d.mat.Texture;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.queenArena_n);
                 var nrmShader: NormalMap;
                 nrmShader = new NormalMap(nrmTex);
                 (cast pg.addShader(nrmShader) : NormalMap);
             } else {
-                if (inf.name == "QA_rempart_windows") {
+                if (inf.name == Data.Level_parallaxKind.QA_rempart_windows) {
                     for (customDeco in this.customDecos) {
                         this.level.scroller.over(customDeco.sprite);
                     }
@@ -383,7 +383,7 @@ class QueenArena extends BiomeDisp {
             }
             var fxDisplaceTile: h2d.Tile = assetsFxDisplace.pages[0];
             var rpsbFireFront: HSpriteBatch = this.sbComets;
-            var rpfrontInf: Rows.LevelParallaxRow = this.frontInf;
+            var rpfrontInf: Data.Level_parallax = this.frontInf;
             var rpparallaxFireFront: Parallax = this.parallaxFireFront;
             var levelViewport: Viewport = this.level.viewport;
             clamp = MLib.fclamp;
@@ -491,7 +491,7 @@ class QueenArena extends BiomeDisp {
                 var levelFx2: Fx = this.level.fx;
                 var assetsFx: SpriteLib = Assets.fx;
                 var rpsb: HSpriteBatch = this.sbComets;
-                var rpinf: Rows.LevelParallaxRow = this.cometsInf;
+                var rpinf: Data.Level_parallax = this.cometsInf;
                 var parallax_: Parallax = this.parallaxComets;
                 clamp = MLib.fclamp;
                 ceil = MLib.ceil;

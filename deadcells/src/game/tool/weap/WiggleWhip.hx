@@ -38,7 +38,7 @@ class WiggleWhip extends tool.Weapon {
     public function new(owner: en.Hero, i: tool.InventItem) {
         this.chainRadius = 6.0;
         super(owner, i);
-        var inf: Rows.StrikeRow = this.wInfos.strikeChain[0];
+        var inf: Data.Weapon_strikeChain = this.wInfos.strikeChain[0];
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.beheaded_tracks);
         var s: tool.Weapon.WeaponSkill = this.skills[0];
         s.dynOnChargeStart = function(): Void { this.shouldUpdateChain = true; };
@@ -1163,7 +1163,7 @@ class WiggleWhip extends tool.Weapon {
         }
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         super.dynOnAttackAnim(s, cinf);
         if (super.get_cycle() == 1) {
             this.owner.spr.get_anim().suspend();

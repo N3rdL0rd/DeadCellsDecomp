@@ -389,7 +389,7 @@ class HandBase extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("stomp");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("stomp");
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.dynOnChargeStart = () -> {
             this.moveTo((this.cx + this.xr) * 24.0, (this.giant.combatZoneCYMax - 1 - 8) * 24, 0.15, null);
@@ -502,21 +502,21 @@ class HandBase extends en.Mob {
         };
         }
         {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("chargeSuper");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("chargeSuper");
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, atk.isCharging, true, 0.2, null); };
             atk.dynOnExecute = function(this_): Void { this.doSuperCharge(inf, atk); };
             atk.dynOnInterrupt = function(_arg): Void { this.resetAction(); };
         }
         {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("bulletHell");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("bulletHell");
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
             atk.dynOnExecute = function(this_): Void { this.doBulletHell(inf, atk); };
             atk.dynOnInterrupt = function(_arg): Void { this.resetAction(); };
         }
         {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("stompHell");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("stompHell");
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.dynOnChargeStart = () -> {
             this.moveTo((this.cx + this.xr) * 24.0, (this.giant.combatZoneCYMax - 1 - 8) * 24, 0.15, null);
@@ -528,10 +528,10 @@ class HandBase extends en.Mob {
         }
     }
 
-    public function doSuperCharge(inf: Rows.MobSkillRow, atk: tool.skill.OldMobSkill): Void {
+    public function doSuperCharge(inf: Data.Mob_skill, atk: tool.skill.OldMobSkill): Void {
     }
 
-    public function doBulletHell(inf: Rows.MobSkillRow, atk: tool.skill.OldMobSkill): Void {
+    public function doBulletHell(inf: Data.Mob_skill, atk: tool.skill.OldMobSkill): Void {
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("bulletHell", inf.lockAiAfter * this.cd.baseFps, false);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
@@ -544,7 +544,7 @@ class HandBase extends en.Mob {
         this.delayer.addS("resetAction", this.resetAction, inf.lockAiAfter);
     }
 
-    public function doStompHell(inf: Rows.MobSkillRow, atk: tool.skill.OldMobSkill): Void {
+    public function doStompHell(inf: Data.Mob_skill, atk: tool.skill.OldMobSkill): Void {
     }
 
     public function bulletHellWave(nbullets: Int, offset: Float, speed: Float, a: tool.atk.AttackData): Void {
@@ -732,7 +732,7 @@ class HandBase extends en.Mob {
                 flag2 = false;
             }
             if (flag2) {
-                var inf: Rows.MobSkillRow = super.getOldSkillInfos("swipe");
+                var inf: Data.Mob_skill = super.getOldSkillInfos("swipe");
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                 tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
@@ -794,7 +794,7 @@ class HandBase extends en.Mob {
                 flag2 = false;
             }
             if (flag2) {
-                var inf: Rows.MobSkillRow = super.getOldSkillInfos(skillInfo);
+                var inf: Data.Mob_skill = super.getOldSkillInfos(skillInfo);
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                 tool.atk.AttackUtils.hit(a, e);
             }
@@ -1104,7 +1104,7 @@ class HandBase extends en.Mob {
     public function updateSwipe(): Void {
         this.hasGravity = false;
         if (this.cd.has("swiping")) {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("swipe");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("swipe");
             var dir: Int = (this.right ? -1 : 1);
             if (dir > 0 && (this.cx + this.xr) * 24.0 >= (this.giant.combatZoneCXMax - 2) * 24 || dir < 0 && (this.giant.combatZoneCXMin + 2) * 24 >= (this.cx + this.xr) * 24.0) {
                 var cd2: tool.Cooldown;

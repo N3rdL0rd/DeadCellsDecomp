@@ -99,7 +99,7 @@ class Morpher extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = () -> this.phase == 0;
         atk.addFrontCircle(inf.radius, false, null);
@@ -116,7 +116,7 @@ class Morpher extends en.Mob {
         atk.dynOnTouchEntity = function(e): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("morph");
+        var inf1: Data.Mob_skill = super.getOldSkillInfos("morph");
         var durationS: Null<Float> = inf1.props.duration;
         var s: OldSkill = super.createOldSkill(inf1.id, null);
         s.setTimers(inf1.charge, inf1.coolDown, null);
@@ -131,14 +131,14 @@ class Morpher extends en.Mob {
         this.cd.setF("suicide", cast(inf1.props.duration, Float) * this.cd.baseFps, false);
         return;
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("shoot");
         this.shootCount = libs.MLib.round(cast(inf2.props.max, Int) / cast(inf2.props.count, Int));
         s = super.createOldSkill(inf2.id, null);
         s.setTimers(0.0, 0.85 * cast(durationS, Float) / this.shootCount, null);
         var baseAng: Float = Math.random() * 6.28;
         s.dynOnExecute = (inf) -> {
-        var inf5: Rows.MobSkillRow;
-        var props: Rows.MobSkillRowProps;
+        var inf5: Data.Mob_skill;
+        var props: Data.Mob_skill_props;
         var n: Null<Int> = inf2.props.count;
         for (i in 0...cast(n, Int)) {
             var power: Dynamic = inf2.power;
@@ -164,7 +164,7 @@ class Morpher extends en.Mob {
         baseAng += (0.3 + Math.random() * 0.2);
         return;
     };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("mobA");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("mobA");
         this.mobACount = cast(inf3.props.count, Int);
         s = super.createOldSkill(inf3.id, null);
         s.setTimers(0.0, 0.8 * cast(durationS, Float) / cast(inf3.props.count, Int), null);
@@ -177,7 +177,7 @@ class Morpher extends en.Mob {
         g.onTrigger = () -> {
         this._level.fx.gibExplosion((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5);
         var value5: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-        var e: en.Mob = en.Mob.create(inf3.props.mob, h._level, g.cx, g.cy, Std.int(value5));
+        var e: en.Mob = en.Mob.create(inf3.props.mobId.toString(), h._level, g.cx, g.cy, Std.int(value5));
         e.setNemesisTarget(h);
         return;
         };
@@ -185,7 +185,7 @@ class Morpher extends en.Mob {
         this5.mobACount--;
         return;
     };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("mobB");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("mobB");
         this.mobBCount = cast(inf4.props.count, Int);
         s = super.createOldSkill(inf4.id, null);
         s.setTimers(0.0, 0.8 * cast(durationS, Float) / cast(inf4.props.count, Int), null);
@@ -198,7 +198,7 @@ class Morpher extends en.Mob {
         g.onTrigger = () -> {
         this._level.fx.gibExplosion((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5);
         var value5: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-        var e: en.Mob = en.Mob.create(inf4.props.mob, h._level, g.cx, g.cy, Std.int(value5));
+        var e: en.Mob = en.Mob.create(inf4.props.mobId.toString(), h._level, g.cx, g.cy, Std.int(value5));
         e.setNemesisTarget(h);
         return;
         };

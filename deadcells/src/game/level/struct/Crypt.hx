@@ -9,7 +9,7 @@ import libs.misc.Lib;
 class Crypt extends level.LevelStruct {
     public var branches: Array<String>;
 
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
     }
 

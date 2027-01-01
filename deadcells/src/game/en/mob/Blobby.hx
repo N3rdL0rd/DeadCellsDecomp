@@ -113,7 +113,7 @@ class Blobby extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("teleport");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(inf.radius);
         atk.canUse = () -> {
@@ -152,12 +152,12 @@ class Blobby extends en.Mob {
                 var fastSpot: Float = this.cy + this.yr;
                 var radius: Float = this.radius;
                 if (this._infos == null) {
-                    var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                    var mobData = Data.mob.byId.get(this.type);
                     this._infos = mobData;
                 }
                 var flesh: Null<Int> = this._infos.flesh1;
                 if (this._infos == null) {
-                    var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                    var mobData = Data.mob.byId.get(this.type);
                     this._infos = mobData;
                 }
                 fx2.dirtExplosion(cellX * 24.0, fastSpot * 24.0, radius, cast(flesh, Int), cast(this._infos.flesh2, Int), true);
@@ -664,7 +664,7 @@ class Blobby extends en.Mob {
                     score3 = all8.score;
                     var dist: Float;
                     dist = Math.sqrt((value8 - value11) * (value8 - value11) + (value10 - value12) * (value10 - value12));
-                    var inf3: Rows.MobSkillRow;
+                    var inf3: Data.Mob_skill;
                     inf3 = inf;
                     all8.score = score3 + -Math.abs(dist - cast(inf3.props.x, Float));
                 }
@@ -731,12 +731,12 @@ class Blobby extends en.Mob {
             var cellX: Float = this.cx + this.xr;
             var cellY: Float = this.cy + this.yr;
             if (this._infos == null) {
-                var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                var mobData = Data.mob.byId.get(this.type);
                 this._infos = mobData;
             }
             var flesh: Null<Int> = this._infos.flesh1;
             if (this._infos == null) {
-                var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                var mobData = Data.mob.byId.get(this.type);
                 this._infos = mobData;
             }
             fx2.dirtExplosion(cellX * 24.0, cellY * 24.0, 3.0, cast(flesh, Int), cast(this._infos.flesh2, Int), true);
@@ -748,7 +748,7 @@ class Blobby extends en.Mob {
             this.spr.get_anim().play("stun", null, null);
             atk.playReleaseSfx(null, null);
         };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("bodySlam");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("bodySlam");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         var offset: Float = -18.0;
         atk3.addSurroundingCircle(inf3.radius, offset);
@@ -769,10 +769,10 @@ class Blobby extends en.Mob {
         atk3.dynOnAttackAnim = () -> {
             var level: pr.Level;
             var blobby: en.mob.Blobby;
-            var mobData: Rows.MobRow;
-            var mob: Rows.MobRow;
-            var mobData2: Rows.MobRow;
-            var mob2: Rows.MobRow;
+            var mobData: Data.Mob;
+            var mob: Data.Mob;
+            var mobData2: Data.Mob;
+            var mob2: Data.Mob;
             var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
@@ -1224,7 +1224,7 @@ class Blobby extends en.Mob {
             return;
         };
         atk3.dynOnAnnounce = function(): Void { this._level.fx.attackAnnounceFree(this.get_headX() + this.dir * offset, this.get_headY(), null); };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("spit");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("spit");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(inf2.radius, 3.0, inf2.props.triggerDistance, null, null);
         atk2.canUse = function(): Bool {
@@ -1278,12 +1278,12 @@ class Blobby extends en.Mob {
             b.enableDefaultGravity(null);
             b.maxDist = cast(inf2.props.distance, Float) * 24.0;
             if (this._infos == null) {
-                var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                var mobData = Data.mob.byId.get(this.type);
                 this._infos = mobData;
             }
             b.trailColor1 = cast(this._infos.flesh1, Int);
             if (this._infos == null) {
-                var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                var mobData = Data.mob.byId.get(this.type);
                 this._infos = mobData;
             }
             b.trailColor2 = cast(this._infos.flesh2, Int);

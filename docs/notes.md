@@ -52,11 +52,12 @@ The game's copy of `spine-hx` differs from the 3.6.1 release in its JSON reader 
 
 `tiled` and the spine Heaps binding (`spine/SpineSprite`, `SpineAnimation`, `HeapsTextureLoader`, `HeapsSkeletonFileHandle`) have no matching public library, so their source is in `deadcells/src/game`.
 
-The game code is kept in its pre-macro form: `@:s` fields for hxbit, HXSL blocks for shaders, `cm.create({ ... })` for cinematics and `hxd.Res` accessors for resources. `deadcells/src/support/GameSetup.hx` keeps every game class under dead code elimination and grants the access to private library members that inlined library code needs.
+The CastleDB sheet types are generated at build time from `res/data.cdb` by castle's macro, in `deadcells/src/game/Data.hx`. The rest of the game code is kept in its pre-macro form: `@:s` fields for hxbit, HXSL blocks for shaders, `cm.create({ ... })` for cinematics and `hxd.Res` accessors for resources. `deadcells/src/support/GameSetup.hx` keeps every game class under dead code elimination and grants the access to private library members that inlined library code needs.
 
 ## Source conventions
 
 - Where the original inlined a small function, call it: `item.getItemData()` and `item.getKindId()` rather than the expanded lookup.
+- Use the generated sheet types (`Data.Item`, `Data.Level_props`, `Data.ItemKind`, `Data.Item_group`). Compare ids and enum columns with their named values, read `row.xId` for the id of a reference column (`row.x` looks the row up), and test flags columns with `has`.
 - Local variable names found in the original bytecode's debug information are the developers' own. Keep them, even where they are generic.
 - Cooldowns are written by name: `cd.setS("name", seconds, onlyIfLonger)`, `cd.has("name")`. A new name goes at the end of the `@indexes` list of the `Cooldown` class.
 - Tweens use `tw.createMs(target, from > to, type, ms)` and `createS`, and cinematics use `cm.create({ ... })`.

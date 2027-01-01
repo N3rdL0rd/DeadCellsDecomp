@@ -313,11 +313,11 @@ class Assets {
         }
     }
 
-    public static function getHeroLib(skin: Rows.SkinRow): SpriteLib {
+    public static function getHeroLib(skin: Data.Skin): SpriteLib {
         return Assets.lib.get("atlas/" + skin.model + ".atlas");
     }
 
-    public static function getHeroColorMap(skin: Rows.SkinRow): h3d.mat.Texture {
+    public static function getHeroColorMap(skin: Data.Skin): h3d.mat.Texture {
         return Assets.getColorMap(skin.model, skin.colorMap);
     }
 
@@ -679,25 +679,25 @@ class Assets {
     public static function getDifficulty(d: Int): h2d.Tile {
         switch (d) {
             case 0:
-                var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff");
+                var truelleData = Data.truelle.byId.get("Diff");
                 return Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
             case 1:
-                var truelleData2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff1");
+                var truelleData2 = Data.truelle.byId.get("Diff1");
                 return Assets.truelleIcons.sub(truelleData2.tile.x * truelleData2.tile.size, truelleData2.tile.y * truelleData2.tile.size, truelleData2.tile.size, truelleData2.tile.size);
             case 2:
-                var truelleData3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff2");
+                var truelleData3 = Data.truelle.byId.get("Diff2");
                 return Assets.truelleIcons.sub(truelleData3.tile.x * truelleData3.tile.size, truelleData3.tile.y * truelleData3.tile.size, truelleData3.tile.size, truelleData3.tile.size);
             case 3:
-                var truelleData4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff3");
+                var truelleData4 = Data.truelle.byId.get("Diff3");
                 return Assets.truelleIcons.sub(truelleData4.tile.x * truelleData4.tile.size, truelleData4.tile.y * truelleData4.tile.size, truelleData4.tile.size, truelleData4.tile.size);
             case 4:
-                var truelleData5: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff4");
+                var truelleData5 = Data.truelle.byId.get("Diff4");
                 return Assets.truelleIcons.sub(truelleData5.tile.x * truelleData5.tile.size, truelleData5.tile.y * truelleData5.tile.size, truelleData5.tile.size, truelleData5.tile.size);
             case 5:
-                var truelleData6: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff5");
+                var truelleData6 = Data.truelle.byId.get("Diff5");
                 return Assets.truelleIcons.sub(truelleData6.tile.x * truelleData6.tile.size, truelleData6.tile.y * truelleData6.tile.size, truelleData6.tile.size, truelleData6.tile.size);
             default:
-                var truelleData7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff");
+                var truelleData7 = Data.truelle.byId.get("Diff");
                 return Assets.truelleIcons.sub(truelleData7.tile.x * truelleData7.tile.size, truelleData7.tile.y * truelleData7.tile.size, truelleData7.tile.size, truelleData7.tile.size);
         }
     }
@@ -706,7 +706,7 @@ class Assets {
         if (Assets.itemIcons == null) {
             return null;
         }
-        var inf: Rows.ItemRow2 = Data.item.byId.get(i);
+        var inf = Data.item.byId.get(i);
         if (inf == null) {
             return Assets.itemIcons.sub(0, 0, 0, 0);
         }
@@ -717,7 +717,7 @@ class Assets {
         if (Assets.mobIcons == null) {
             return null;
         }
-        var inf: Rows.MobRow = Data.mob.byId.get(k);
+        var inf = Data.mob.byId.get(k);
         if (inf == null) {
             throw "unknown mob " + k;
         }
@@ -728,16 +728,16 @@ class Assets {
         if (Assets.infectionIcons == null) {
             return null;
         }
-        var inf: { @:optional var description: String; var group: Int; @:optional var icon: Rows.ItemRowIcon; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; } = Data.infectionRule.byId.get(k);
+        var inf = Data.infectionRule.byId.get(k);
         if (inf == null) {
             throw "unknown mob " + k;
         }
         return Assets.infectionIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
     }
 
-    public static function getLevelBanner(level: Rows.LevelRow2): h2d.Tile {
-        var k: String = "textures/loadingScreens/" + level.id + ".png";
-        var kNoBlood: String = "textures/loadingScreens/" + level.id + "_noblood.png";
+    public static function getLevelBanner(level: Data.Level): h2d.Tile {
+        var k: String = "textures/loadingScreens/" + level.id.toString() + ".png";
+        var kNoBlood: String = "textures/loadingScreens/" + level.id.toString() + "_noblood.png";
         var res: h2d.Tile;
         if ((Main.ME == null || Main.ME.options.noBlood != false) && hxd.Res.get_loader().exists(kNoBlood)) {
             res = hxd.Res.load(kNoBlood).toTile();
@@ -958,7 +958,7 @@ class Assets {
     public static function getSprMob(id: String, glow: Bool = true): HSprite {
         var spr: HSprite = null;
         var nrmTex: h3d.mat.Texture = null;
-        var infos: Rows.MobRow = Data.mob.byId.get(id);
+        var infos = Data.mob.byId.get(id);
         switch (id) {
             case "AggressiveZombie":
                 var lib: SpriteLib = Assets.lib.get("atlas/AgressiveZombi.atlas");
@@ -1583,7 +1583,7 @@ class Assets {
 
     public static function initBackFramesCache(): Void {
         Assets.backFramesCache = new haxe.ds.StringMap<Dynamic>();
-        var all:Array<{ var animId: String; var modes: Array<{ var endFrame: Int; var mode: Int; var startFrame: Int; }>; }> = cast Data.backFrames.all;
+        var all:Array<Data.BackFrames> = Data.backFrames.all;
         var i = 0;
         while (i < all.length) {
             var e = all[i++];
@@ -1592,12 +1592,12 @@ class Assets {
             var j = 0;
             while (j < modes.length) {
                 var mode = modes[j++];
-                if (modesList.get(mode.mode) == null) {
-                    modesList.set(mode.mode, [{ start: mode.startFrame, end: mode.endFrame == 0 ? 999 : mode.endFrame }]);
+                if (modesList.get(mode.mode.toInt()) == null) {
+                    modesList.set(mode.mode.toInt(), [{ start: mode.startFrame, end: mode.endFrame == 0 ? 999 : mode.endFrame }]);
                 } else {
-                    var windows = modesList.get(mode.mode);
+                    var windows = modesList.get(mode.mode.toInt());
                     windows.push({ start: mode.startFrame, end: mode.endFrame == 0 ? 999 : mode.endFrame });
-                    modesList.set(mode.mode, windows);
+                    modesList.set(mode.mode.toInt(), windows);
                 }
             }
             Assets.backFramesCache.set(e.animId, modesList);

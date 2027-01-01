@@ -15,7 +15,7 @@ class Bank extends level.LevelStruct {
     public var combatRoomCount: Int;
     public var firstFloorAdditionalRooms: Int;
 
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         this.firstFloorAdditionalRooms = 3;
         this.combatRoomCount = 10;
         this.outsideRoomChance = 0.7;

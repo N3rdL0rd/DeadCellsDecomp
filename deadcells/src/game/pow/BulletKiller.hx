@@ -85,13 +85,13 @@ class BulletKiller extends Power {
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    var itemData: Rows.ItemRow2;
+                    var itemData: Data.Item;
                     if (this.item == null) {
                         itemData = null;
                     } else {
                         var item3: tool.InventItem;
                         item3 = this.item;
-                        itemData = (cast item3.getItemData());
+                        itemData = (item3.getItemData());
                     }
                     flag2 = dist <= cast(itemData.props.range, Float);
                 } else {
@@ -126,13 +126,13 @@ class BulletKiller extends Power {
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    var itemData2: Rows.ItemRow2;
+                    var itemData2: Data.Item;
                     if (this.item == null) {
                         itemData2 = null;
                     } else {
                         var item4: tool.InventItem;
                         item4 = this.item;
-                        itemData2 = (cast item4.getItemData());
+                        itemData2 = (item4.getItemData());
                     }
                     flag3 = dist <= cast(itemData2.props.range, Float);
                 } else {

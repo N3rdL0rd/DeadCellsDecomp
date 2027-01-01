@@ -63,7 +63,7 @@ class HeroWeaponsManager extends tool.HeroManager {
 
     public function findItemKindInMain(id: String): tool.Weapon {
         for (weapon in this.mainWeapons) {
-            if (weapon != null && weapon.wInfos.item == id) {
+            if (weapon != null && weapon.wInfos.itemId.toString() == id) {
                 return weapon;
             }
         }
@@ -72,7 +72,7 @@ class HeroWeaponsManager extends tool.HeroManager {
 
     public function findItemKindInBackpack(id: String): tool.Weapon {
         for (weapon in this.backpackWeapons) {
-            if (weapon != null && weapon.wInfos.item == id) {
+            if (weapon != null && weapon.wInfos.itemId.toString() == id) {
                 return weapon;
             }
         }
@@ -475,7 +475,7 @@ class HeroWeaponsManager extends tool.HeroManager {
                 ctrlOk = true;
             } else {
                 var dynamicCharge2: Int;
-                dynamicCharge2 = w.get_curSkillInf().dynamicCharge;
+                dynamicCharge2 = w.get_curSkillInf().dynamicCharge.toInt();
                 if (dynamicCharge2 == 0) {
                     var heroController: tool.Controller.ControllerAccess;
                     heroController = this.hero.controller;
@@ -615,21 +615,21 @@ class HeroWeaponsManager extends tool.HeroManager {
             }
         } else {
             var length: Int = (cast this.hero._level.getEntities(en.Homunculus) : Array<Entity>).length;
-            if (length == 0 && (w.get_curSkillInf().dynamicCharge == 0 || w.get_curSkillInf().dynamicCharge == 2 || w.get_curSkillInf().dynamicCharge == 3) && ctrlOk && (w.isReady() || !w.isLastCycle()) && w.wInfos.item != "ParryShield") {
+            if (length == 0 && (w.get_curSkillInf().dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.None || w.get_curSkillInf().dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.OnceThenHolded || w.get_curSkillInf().dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.ShortOrFull) && ctrlOk && (w.isReady() || !w.isLastCycle()) && w.wInfos.itemId != Data.ItemKind.ParryShield) {
                 w.anticipateNext = true;
                 w.onAnticipate();
             }
         }
         var value: Float;
         if (!ctrlOk && w.isCharging()) {
-            if (w.wInfos.item == "ParryShield") {
+            if (w.wInfos.itemId == Data.ItemKind.ParryShield) {
                 w.interrupt();
             }
-            var dynamicCharge3: Int = w.get_curSkillInf().dynamicCharge;
+            var dynamicCharge3: Int = w.get_curSkillInf().dynamicCharge.toInt();
             if (dynamicCharge3 == 1) {
                 w.interrupt();
             }
-            var dynamicCharge4: Int = w.get_curSkillInf().dynamicCharge;
+            var dynamicCharge4: Int = w.get_curSkillInf().dynamicCharge.toInt();
             var flag: Bool;
             if (dynamicCharge4 == 2) {
                 var curSkill: tool.Weapon.WeaponSkill;
@@ -651,7 +651,7 @@ class HeroWeaponsManager extends tool.HeroManager {
             if (flag) {
                 w.interrupt();
             }
-            var dynamicCharge5: Int = w.get_curSkillInf().dynamicCharge;
+            var dynamicCharge5: Int = w.get_curSkillInf().dynamicCharge.toInt();
             var flag2: Bool;
             if (dynamicCharge5 == 3) {
                 var curSkill2: tool.Weapon.WeaponSkill;
@@ -944,7 +944,7 @@ class HeroWeaponsManager extends tool.HeroManager {
     public function getWeaponAttackSpeed(w: tool.Weapon): Float {
         var attackSpeed: Float = 1.0;
         if (this.hero.inventory.hasItem("P_AttackSpeed_Combo") && this.hero.cd.has("attackSpeedCombo") && this.lastWeaponUsed != null && this.lastWeaponUsed != w) {
-            var inf: Rows.ItemRow2 = Data.item.byId.get("P_AttackSpeed_Combo");
+            var inf = Data.item.byId.get("P_AttackSpeed_Combo");
             attackSpeed += cast(inf.props.prct, Float) + cast(inf.commonProps.customScaling, Float) * (this.hero.getRelevantPerkTier("P_AttackSpeed_Combo") - 1);
         }
         return attackSpeed;
@@ -956,7 +956,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         this.lastWeaponUsed = w;
         var heroCd: tool.Cooldown = this.hero.cd;
         var heroCd2: tool.Cooldown = this.hero.cd;
-        heroCd.setF("attackSpeedCombo", cast((cast Data.item.byId.get("P_AttackSpeed_Combo") : Rows.ItemRow2).props.duration, Float) * heroCd2.baseFps, false);
+        heroCd.setF("attackSpeedCombo", cast(Data.item.byId.get("P_AttackSpeed_Combo").props.duration, Float) * heroCd2.baseFps, false);
         this.hero.pushScarf(-this.hero.dir);
         var flag: Bool;
         if (!Main.ME.options.assistMode.modeAuto) {

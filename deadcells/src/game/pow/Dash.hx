@@ -63,12 +63,12 @@ class Dash extends Power {
             }
             @:bypassAccessor o.dir = newDir;
         }
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         this.range = cast(itemData.props.range, Float);
         var flag: Bool = (o.get_pf() != null) && ((o._level != null) && (((o._level == null ? null : o._level.map)) != null)) && (((o._level == null ? null : o._level.map)).hasColl(o.cx, o.cy + 1) && o.yr >= ((o._level == null ? null : o._level.map)).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0
@@ -79,13 +79,13 @@ class Dash extends Power {
             var rang_plat: Int = (this.dir == -1 ? cxPlat - pf.left : pf.left + pf.wid - 1 - cxPlat);
             var flag2: Bool;
             if (rang_plat < this.range) {
-                var itemData2: Rows.ItemRow2;
+                var itemData2: Data.Item;
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
                     var item4: tool.InventItem;
                     item4 = this.item;
-                    itemData2 = (cast item4.getItemData());
+                    itemData2 = (item4.getItemData());
                 }
                 flag2 = rang_plat >= cast(itemData2.props.limit, Float) * this.range;
             } else {
@@ -96,12 +96,12 @@ class Dash extends Power {
             }
         }
         var oYr: Float = o.yr;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData3 = (cast item5.getItemData());
+            itemData3 = (item5.getItemData());
         }
         if (oYr < cast(itemData3.props.height, Float)) {
             o.cy -= 1;
@@ -147,14 +147,14 @@ class Dash extends Power {
                             if (Std.is(entity, en.inter.BreakableTile)) {
                                 var n2: Null<Int>;
                                 n2 = 5;
-                                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+                                var infosFlagsProps: Data.Level_flagsProps;
                                 infosFlagsProps = this.owner._level.map.infos.flagsProps;
                                 var omitted24590: Null<Int> = null;
                                 if (omitted24590 != null) {
-                                    canGoThrough2 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                                    canGoThrough2 = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
                                 } else {
                                     var omitted24858: Null<Int> = null;
-                                    canGoThrough2 = (omitted24858 != null ? infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0 : (n2 != null ? infosFlagsProps.gameplayFlags & 1 << cast(n2, Int) != 0 : (omitted != null ? infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0 : omitted == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0)));
+                                    canGoThrough2 = (omitted24858 != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0 : (n2 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0 : (omitted != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0 : omitted == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0)));
                                 }
                                 canGoThrough = canGoThrough2;
                             } else {
@@ -193,48 +193,48 @@ class Dash extends Power {
         (cast this.owner : en.Hero).cancelMainSkills(null);
         (cast this.owner : en.Hero).cancelVelocities();
         var owner6: en.Hero = (cast this.owner : en.Hero);
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         if (this.item == null) {
             itemData4 = null;
         } else {
             var item6: tool.InventItem = this.item;
-            itemData4 = (cast item6.getItemData());
+            itemData4 = (item6.getItemData());
         }
         owner6.setAffectS(13, cast(itemData4.props.cooldown, Float));
         var owner4: en.Hero = (cast this.owner : en.Hero);
-        var itemData5: Rows.ItemRow2;
+        var itemData5: Data.Item;
         if (this.item == null) {
             itemData5 = null;
         } else {
             var item7: tool.InventItem = this.item;
-            itemData5 = (cast item7.getItemData());
+            itemData5 = (item7.getItemData());
         }
         owner4.setAffectS(4, cast(itemData5.props.cooldown, Float));
         (cast this.owner : en.Hero).hasGravity = false;
-        var itemData6: Rows.ItemRow2;
+        var itemData6: Data.Item;
         if (this.item == null) {
             itemData6 = null;
         } else {
             var item8: tool.InventItem = this.item;
-            itemData6 = (cast item8.getItemData());
+            itemData6 = (item8.getItemData());
         }
         var propsRange: Null<Float> = itemData6.props.range;
-        var itemData7: Rows.ItemRow2;
+        var itemData7: Data.Item;
         if (this.item == null) {
             itemData7 = null;
         } else {
             var item9: tool.InventItem = this.item;
-            itemData7 = (cast item9.getItemData());
+            itemData7 = (item9.getItemData());
         }
         var frames_needed: Float = cast(propsRange, Float) / cast(itemData7.props.speed, Float);
         var owner7: en.Hero = (cast this.owner : en.Hero);
         var value2: Float = frames_needed / 60.0;
-        var itemData8: Rows.ItemRow2;
+        var itemData8: Data.Item;
         if (this.item == null) {
             itemData8 = null;
         } else {
             var item10: tool.InventItem = this.item;
-            itemData8 = (cast item10.getItemData());
+            itemData8 = (item10.getItemData());
         }
         owner7.setAffectS(22, value2 + cast(itemData8.props.buff, Float));
         this.isDashing = true;
@@ -254,33 +254,33 @@ class Dash extends Power {
         if (!this.isBack) {
             (cast this.owner : en.Hero).transformInventoryItem(this.item, null);
             var me: Boot = Boot.ME;
-            var itemData: Rows.ItemRow2;
+            var itemData: Data.Item;
             if (this.item == null) {
                 itemData = null;
             } else {
                 var item3: tool.InventItem;
                 item3 = this.item;
-                itemData = (cast item3.getItemData());
+                itemData = (item3.getItemData());
             }
             var commonPropsAutoTransformAfter: Null<Float> = itemData.commonProps.autoTransformAfter;
-            var itemData2: Rows.ItemRow2;
+            var itemData2: Data.Item;
             if (this.item == null) {
                 itemData2 = null;
             } else {
                 var item4: tool.InventItem;
                 item4 = this.item;
-                itemData2 = (cast item4.getItemData());
+                itemData2 = (item4.getItemData());
             }
             me.slowMo(cast(commonPropsAutoTransformAfter, Float), cast(itemData2.props.speed2, Float), true, null);
             var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var cd3: tool.Cooldown = (cast this.owner : en.Hero).cd;
-            var itemData3: Rows.ItemRow2;
+            var itemData3: Data.Item;
             if (this.item == null) {
                 itemData3 = null;
             } else {
                 var item5: tool.InventItem;
                 item5 = this.item;
-                itemData3 = (cast item5.getItemData());
+                itemData3 = (item5.getItemData());
             }
             cd2.setF("enableGravityBack", cast(itemData3.commonProps.autoTransformAfter, Float) * cd3.baseFps, false);
         }
@@ -1024,7 +1024,7 @@ class Dash extends Power {
                 e2.cancelVelocities();
                 var owner6: Entity = this.owner;
                 var item5: tool.InventItem = this.item;
-                var itemData: Rows.ItemRow2;
+                var itemData: Data.Item;
                 if (this.item == null) {
                     itemData = null;
                 } else {
@@ -1067,9 +1067,9 @@ class Dash extends Power {
                         byId2 = dataItem.byId;
                         item6._itemData = dataItem.byId.get(kindId);
                     }
-                    itemData = (cast item6._itemData);
+                    itemData = (item6._itemData);
                 }
-                var props2: Rows.ItemRowProps = itemData.props;
+                var props2: Data.Item_props = itemData.props;
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner6, item5, itemData.props.power);
                 atk.addTag(14);
                 atk.addTag(7);
@@ -1079,20 +1079,20 @@ class Dash extends Power {
         var flag8: Bool;
         if (this.owner._level != null) {
             var n: Null<Int> = 5;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
+            var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
             if (null != null) {
-                flag8 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                flag8 = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    flag8 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    flag8 = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     if (n != null) {
-                        flag8 = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                        flag8 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                     } else {
                         if (null != null) {
-                            flag8 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            flag8 = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                         } else {
-                            flag8 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            flag8 = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
@@ -1109,7 +1109,7 @@ class Dash extends Power {
                     owner7 = this.owner;
                     var owner8: en.Hero;
                     owner8 = (cast this.owner : en.Hero);
-                    var itemData2: Rows.ItemRow2;
+                    var itemData2: Data.Item;
                     if (this.item == null) {
                         itemData2 = null;
                     } else {
@@ -1152,9 +1152,9 @@ class Dash extends Power {
                             byId3 = dataItem2.byId;
                             item7._itemData = dataItem2.byId.get(kindId);
                         }
-                        itemData2 = (cast item7._itemData);
+                        itemData2 = (item7._itemData);
                     }
-                    var props3: Rows.ItemRowProps;
+                    var props3: Data.Item_props;
                     props3 = itemData2.props;
                     tool.atk.AttackUtils.createFromHeroAndHit(owner8, itemData2.props.power, null, entity);
                 }
@@ -1164,7 +1164,7 @@ class Dash extends Power {
         var dx3: Float = this.startX - (owner9.cx + owner9.xr) * 24.0;
         var left_to_dash: Float = this.range * 24.0 - (dx3 < 0.0 ? -dx3 : dx3);
         var dir: Int = this.dir;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
@@ -1204,7 +1204,7 @@ class Dash extends Power {
                 }
                 item8._itemData = dataItem3.byId.get(kindId);
             }
-            itemData3 = (cast item8._itemData);
+            itemData3 = (item8._itemData);
         }
         var min: Float = Math.min(cast(itemData3.props.speed, Float), left_to_dash / 24.0);
         this.owner.dx = dir * min;

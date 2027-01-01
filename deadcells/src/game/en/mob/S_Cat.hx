@@ -19,7 +19,7 @@ class S_Cat extends en.pet.PetMob {
     @:s public var attached: Bool;
     @:s public var maxDistFromParent: Float;
     public var furySkill: OldSkill;
-    public var furySkillInf: Rows.MobSkillRow;
+    public var furySkillInf: Data.Mob_skill;
     public var furySkillArea: tool.Area;
     public var randomClawSkill: OldSkill;
     public var randomClawSkillFollowUp: OldSkill;
@@ -56,7 +56,7 @@ class S_Cat extends en.pet.PetMob {
 
     public override function init(): Void {
         if (this.item.hasAffix("MaineCoon")) {
-            this.statusMultiplier = cast((cast Data.affix.byId.get("MaineCoon") : Rows.AffixRow).props.multiplier, Float);
+            this.statusMultiplier = cast(Data.affix.byId.get("MaineCoon").props.multiplier, Float);
             this.hei *= this.statusMultiplier;
             this.radius *= this.statusMultiplier;
         }
@@ -437,10 +437,10 @@ class S_Cat extends en.pet.PetMob {
         this.lockAiS(0.6);
         this.aTarget = null;
     };
-        var randomClawSkillInf: Rows.MobSkillRow = super.getOldSkillInfos("randomClaw");
+        var randomClawSkillInf: Data.Mob_skill = super.getOldSkillInfos("randomClaw");
         this.randomClawSkill = super.createOldSkill(randomClawSkillInf.id, null);
         this.randomClawSkill.useMobSkillInfos(randomClawSkillInf, 1.0);
-        var randomClawSkillFollowUpInf: Rows.MobSkillRow = super.getOldSkillInfos("randomClawFollowUp");
+        var randomClawSkillFollowUpInf: Data.Mob_skill = super.getOldSkillInfos("randomClawFollowUp");
         this.randomClawSkillFollowUp = super.createOldSkill(randomClawSkillFollowUpInf.id, null);
         this.randomClawSkillFollowUp.useMobSkillInfos(randomClawSkillFollowUpInf, 1.0);
         this.randomClawSkillArea = new tool.Area(randomClawSkillInf.radius * this.statusMultiplier * 24.0, null);
@@ -601,7 +601,7 @@ class S_Cat extends en.pet.PetMob {
                 }
             }
         };
-        var randomClawSkillBInf: Rows.MobSkillRow = super.getOldSkillInfos("randomClawB");
+        var randomClawSkillBInf: Data.Mob_skill = super.getOldSkillInfos("randomClawB");
         this.randomClawSkillB = super.createOldSkill(randomClawSkillBInf.id, null);
         this.randomClawSkillB.useMobSkillInfos(randomClawSkillBInf, 1.0);
         this.randomClawSkillBArea = new tool.Area(randomClawSkillBInf.radius * this.statusMultiplier * 24.0, null);
@@ -2226,7 +2226,7 @@ class S_Cat extends en.pet.PetMob {
                 return;
             }
         }
-        if (this._level.map.infos.group != 1) {
+        if (this._level.map.infos.group != Data.Level_group.Transition) {
             this.behaviour_platformPatrol();
         }
     }

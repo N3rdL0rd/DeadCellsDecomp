@@ -496,8 +496,8 @@ class HomunculusAnal extends GameCinematic {
         }, 400, null);
         var flag3: Bool;
         if (deathItemKind != null) {
-            var itemData: Rows.ItemRow2 = Data.item.byId.get(deathItemKind);
-            flag3 = itemData.group == 9 && (itemData.id == "BossRune1" || itemData.id == "BossRune2" || itemData.id == "BossRune3" || itemData.id == "BossRune4" || itemData.id == "BossRune5");
+            var itemData = Data.item.byId.get(deathItemKind);
+            flag3 = itemData.group == Data.Item_group.Meta && (itemData.id == Data.ItemKind.BossRune1 || itemData.id == Data.ItemKind.BossRune2 || itemData.id == Data.ItemKind.BossRune3 || itemData.id == Data.ItemKind.BossRune4 || itemData.id == Data.ItemKind.BossRune5);
         } else {
             flag3 = false;
         }
@@ -569,8 +569,8 @@ class HomunculusAnal extends GameCinematic {
         heroCd.setF("recentStart", 0.5 * this.hero.cd.baseFps, false);
         var flag4: Bool;
         if (deathItemKind != null) {
-            var itemData: Rows.ItemRow2 = Data.item.byId.get(deathItemKind);
-            flag4 = itemData.group == 9 && (itemData.id == "BossRune1" || itemData.id == "BossRune2" || itemData.id == "BossRune3" || itemData.id == "BossRune4" || itemData.id == "BossRune5");
+            var itemData = Data.item.byId.get(deathItemKind);
+            flag4 = itemData.group == Data.Item_group.Meta && (itemData.id == Data.ItemKind.BossRune1 || itemData.id == Data.ItemKind.BossRune2 || itemData.id == Data.ItemKind.BossRune3 || itemData.id == Data.ItemKind.BossRune4 || itemData.id == Data.ItemKind.BossRune5);
         } else {
             flag4 = false;
         }
@@ -602,14 +602,14 @@ class HomunculusAnal extends GameCinematic {
             skin = "PrisonerDefault";
         }
         try {
-            var itemData: Rows.ItemRow2 = Data.item.byId.get(skin);
+            var itemData = Data.item.byId.get(skin);
             if (itemData == null) {
                 skin = "PrisonerDefault";
             }
         } catch (get2:Dynamic) {
             skin = "PrisonerDefault";
         }
-        var group: Int = (cast Data.item.byId.get(skin) : Rows.ItemRow2).group;
+        var group: Int = Data.item.byId.get(skin).group.toInt();
         if (group != 13) {
             throw skin + " is not a Skin ID !";
         }

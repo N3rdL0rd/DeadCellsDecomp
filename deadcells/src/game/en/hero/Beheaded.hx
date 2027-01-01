@@ -475,15 +475,15 @@ class Beheaded extends en.Hero {
     }
 
     public override function displayCursePopup(count: Int, reason: String, hidePopup: Bool = false): Void {
-        var customHeadItem: Rows.ItemRow2 = Data.item.byId.get("BlackHoleWhite");
+        var customHeadItem = Data.item.byId.get("BlackHoleWhite");
         var isTraining: Bool = this._level.game.isTraining();
         if (!isTraining) {
             var user: User = (this._level == null ? null : this._level.game.user);
-            isTraining = user.itemMeta.hasUnlockedItem(customHeadItem.id);
+            isTraining = user.itemMeta.hasUnlockedItem(customHeadItem.id.toString());
             if (!isTraining && this.curseCounter >= cast(customHeadItem.props.count, Int)) {
                 var user2: User = (this._level == null ? null : this._level.game.user);
-                user2.itemMeta.unlockItem(customHeadItem.id);
-                this._level.game.log.head(customHeadItem.id);
+                user2.itemMeta.unlockItem(customHeadItem.id.toString());
+                this._level.game.log.head(customHeadItem.id.toString());
             }
         }
         super.displayCursePopup(count, reason, hidePopup);

@@ -181,7 +181,7 @@ class EnterDookuBossRoom {
         if (boss4._infos == null) {
             boss4._infos = Data.mob.byId.get(boss4.type);
         }
-        var props: Rows.MobRowProps = boss4._infos.props;
+        var props: Data.Mob_props = boss4._infos.props;
         if (props.combatMusic != null && Audio.ME.getOverrideMusicPosition() == 0.0) {
             var me: Audio = Audio.ME;
             var boss2: en.mob.Boss = this.boss;

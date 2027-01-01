@@ -87,7 +87,7 @@ class SideBomb extends en.gr.GrenadeSkill {
             }
             item3._itemData = dataItem.byId.get(kindId);
         }
-        var mInf: Rows.MobRow = dataMob.byId.get(item3._itemData.props.mob);
+        var mInf: Data.Mob = dataMob.byId.get(item3._itemData.props.mobId.toString());
         this._level.fx.smokeBombShort((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, cast(mInf.flesh1, Int), null, null);
         this._level.fx.dirtExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 13411091, 120.0, cast 2, 0.6, null);
@@ -271,8 +271,8 @@ class SideBomb extends en.gr.GrenadeSkill {
                 item8._itemData = dataItem5.byId.get(kindId);
             }
             var value: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-            var itemData: Rows.ItemRow2 = (cast item8._itemData);
-            var createSideKick: en.Mob = en.Mob.createSideKick(parent, item8._itemData.props.mob, this.cx, y, Std.int(value));
+            var itemData: Data.Item = (item8._itemData);
+            var createSideKick: en.Mob = en.Mob.createSideKick(parent, item8._itemData.props.mobId.toString(), this.cx, y, Std.int(value));
             e = (cast createSideKick : en.mob.S_HeroWorm);
             e.sourceItem = this.item;
             e.dx = Math.random() * 0.3 * (Std.random(2) * 2 - 1);
@@ -312,8 +312,8 @@ class SideBomb extends en.gr.GrenadeSkill {
                 item9._itemData = dataItem6.byId.get(kindId);
             }
             var parentMaxLife2: Float = parentMaxLife;
-            var itemData2: Rows.ItemRow2 = (cast item9._itemData);
-            var props2: Rows.ItemRowProps = item9._itemData.props;
+            var itemData2: Data.Item = (item9._itemData);
+            var props2: Data.Item_props = item9._itemData.props;
             var prct: Null<Float> = props2.prct;
             e.initLife(parentMaxLife2 * cast(props2.prct, Float), null);
             e.addAllAffixesFrom(this.item);
@@ -351,8 +351,8 @@ class SideBomb extends en.gr.GrenadeSkill {
                 }
                 item10._itemData = dataItem7.byId.get(kindId);
             }
-            var itemData3: Rows.ItemRow2 = (cast item10._itemData);
-            var commonProps: Rows.ItemRowCommonProps = item10._itemData.commonProps;
+            var itemData3: Data.Item = (item10._itemData);
+            var commonProps: Data.Item_commonProps = item10._itemData.commonProps;
             var explosionRange: Null<Float> = commonProps.explosionRange;
             e.maxParentDist = cast(commonProps.explosionRange, Float);
             var item4: tool.InventItem = this.item;
@@ -389,8 +389,8 @@ class SideBomb extends en.gr.GrenadeSkill {
                 }
                 item4._itemData = dataItem8.byId.get(kindId);
             }
-            var itemData4: Rows.ItemRow2 = (cast item4._itemData);
-            var props3: Rows.ItemRowProps = item4._itemData.props;
+            var itemData4: Data.Item = (item4._itemData);
+            var props3: Data.Item_props = item4._itemData.props;
             var duration: Null<Float> = props3.duration;
             e.setDurationS(cast(props3.duration, Float) * (0.85 + Math.random() * 0.15000000000000002));
         }

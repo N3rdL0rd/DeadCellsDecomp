@@ -209,7 +209,7 @@ class Main extends Process {
             case NewScoringGame:
                 scoringMode = true;
             case Debug(_, _, _):
-                scoringMode = this.options.debug != null && this.options.debug.level != null && this.options.debug.level.substr(0, 2) == "S_" && Assets.init() && (cast Data.level.resolve(this.options.debug.level, null) : Rows.LevelRow2).group == 4;
+                scoringMode = this.options.debug != null && this.options.debug.level != null && this.options.debug.level.substr(0, 2) == "S_" && Assets.init() && Data.level.resolve(this.options.debug.level, null).group == Data.Level_group.Scoring;
             default:
                 scoringMode = false;
         }
@@ -235,9 +235,9 @@ class Main extends Process {
                 case NewBossRushGame(_, _, _, _):
                 case Debug(_, _, _):
                     if (this.options.debug != null && this.options.debug.level != null) {
-                        var lvl: Rows.LevelRow2;
+                        var lvl: Data.Level;
                         lvl = Data.level.resolve(this.options.debug.level, true);
-                        var dispData2: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; } = (lvl == null ? null : cast { level: lvl.id, bossRuneActivated: (null:Null<Int>) });
+                        var dispData2: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; } = (lvl == null ? null : cast { level: lvl.id.toString(), bossRuneActivated: (null:Null<Int>) });
                         dispData = dispData2;
                     } else {
                         dispData = cast { level: "PrisonStart", bossRuneActivated: (null:Null<Int>) };
@@ -357,8 +357,8 @@ class Main extends Process {
         Audio.ME.reset();
         hxd.Timer.skip();
         var seed: Int = 1;
-        var dat: Rows.LevelRow2;
-        var d: Rows.LevelRow2;
+        var dat: Data.Level;
+        var d: Data.Level;
         switch (mode) {
             case NewScoringGame:
                 if (this.dailyParam == null) {
@@ -369,7 +369,7 @@ class Main extends Process {
                 dat = dataLevel.byId.get(level2);
                 if (useDebug && this.options.debug != null && this.options.debug.level != null) {
                     d = Data.level.resolve(this.options.debug.level, true);
-                    if (d != null && d.group == 4) {
+                    if (d != null && d.group == Data.Level_group.Scoring) {
                         dat = d;
                     }
                 }

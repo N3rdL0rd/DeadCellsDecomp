@@ -11,7 +11,7 @@ import libs.RandList;
 class PrisonRoof extends level.LevelStruct {
     public var exitInBranch: Bool;
 
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
     }
 
@@ -76,8 +76,8 @@ class PrisonRoof extends level.LevelStruct {
         return super.getId("start");
     }
 
-    public override function addLoreRoom(lore: Rows.LoreRoomRow, overrideStructMode: Null<Int>): Void {
-        if (overrideStructMode != null && lore.structMode == 0) {
+    public override function addLoreRoom(lore: Data.LoreRoom, overrideStructMode: Null<Int>): Void {
+        if (overrideStructMode != null && lore.structMode == Data.LoreRoom_structMode.InBranch) {
             overrideStructMode = 1;
         }
         super.addLoreRoom(lore, overrideStructMode);

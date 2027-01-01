@@ -1103,7 +1103,7 @@ class LogManager extends Process {
         title.set_text(Lang.t._("U35_HEAD_UNLOCKLOG_TITLE"));
         title.set_textColor(55807);
         var item: tool.InventItem = tool.InventItem.fromItem(headKind, null);
-        var itemInfos: Rows.ItemRow2 = (cast item.getItemData());
+        var itemInfos: Data.Item = (item.getItemData());
         var itemFlow: h2d.Flow = new h2d.Flow(fb);
         itemFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var bmp: Icon = Icon.createItemIcon(headKind, itemFlow);
@@ -1328,11 +1328,11 @@ class LogManager extends Process {
         title.set_textColor(16767232);
         if (isScoring) {
             var step: Null<Int> = null;
-            var rtIterator1356Rows = (cast (cast (Data.dailyReward.all)) : Array<{ var item: String; var step: Int; }>);
+            var rtIterator1356Rows = Data.dailyReward.all;
             var rtIterator1356Index: Int = 0;
             while (rtIterator1356Index < rtIterator1356Rows.length) {
                 var dr = rtIterator1356Rows[rtIterator1356Index++];
-                if (dr.item == k) {
+                if (dr.itemId.toString() == k) {
                     step = dr.step;
                 }
             }

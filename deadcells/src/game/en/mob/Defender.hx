@@ -13,8 +13,8 @@ import libs.heaps.slib.SpriteLib;
 class Defender extends en.Mob {
     public static var __eclids: Array<Int> = [8471, 32068, 38538];
 
-    public var shieldInfos: Rows.MobSkillRow;
-    public var runInfos: Rows.MobSkillRow;
+    public var shieldInfos: Data.Mob_skill;
+    public var runInfos: Data.Mob_skill;
     @:s public var protege: en.Mob;
     @:s public var lastTCx: Int;
     public var shieldingSomeone: Bool;
@@ -318,7 +318,7 @@ class Defender extends en.Mob {
                     diff = item3 - (this : Defender).protege.cx;
                     var absDiff: Float;
                     absDiff = (diff < 0.0 ? -diff : diff);
-                    var shieldInfos2: Rows.MobSkillRow;
+                    var shieldInfos2: Data.Mob_skill;
                     shieldInfos2 = (this : Defender).shieldInfos;
                     flag4 = !(absDiff < (this : Defender).shieldInfos.radius);
                 } else {
@@ -344,7 +344,7 @@ class Defender extends en.Mob {
                     score2 = all3.score;
                     var absDiff: Float;
                     absDiff = (diff < 0.0 ? -diff : diff);
-                    var shieldInfos3: Rows.MobSkillRow;
+                    var shieldInfos3: Data.Mob_skill;
                     shieldInfos3 = (this : Defender).shieldInfos;
                     all3.score = score2 + ((this : Defender).shieldInfos.radius * 0.5 >= absDiff ? 3.0 : 0.0);
                 }

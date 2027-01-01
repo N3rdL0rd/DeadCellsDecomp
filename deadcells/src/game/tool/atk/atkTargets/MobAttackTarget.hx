@@ -32,10 +32,10 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
         var dmgBonusMul: Float = super.computeBonusMul(atk);
         var source: Entity = atk.source;
         if (source != null && atk.hasAffix("BackDamage") && source.isBehind(this.parent) && this.parent.canBeBackStabbed()) {
-            dmgBonusMul += cast((cast Data.affix.byId.get("BackDamage") : Rows.AffixRow).props.prct, Float);
+            dmgBonusMul += cast(Data.affix.byId.get("BackDamage").props.prct, Float);
         }
         if (source != null && atk.hasAffix("SuperBackDamage") && source.isBehind(this.parent) && this.parent.canBeBackStabbed()) {
-            dmgBonusMul += cast((cast Data.affix.byId.get("SuperBackDamage") : Rows.AffixRow).props.prct, Float);
+            dmgBonusMul += cast(Data.affix.byId.get("SuperBackDamage").props.prct, Float);
         }
         if (atk.hitResult != HitResult.Block) {
             if (this.parent.affects[113].length > 0 && !atk.hasTag(12)) {
@@ -67,12 +67,12 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
         if (atk.hitResult != HitResult.Miss) {
             var parent: en.Mob = this.parent;
             var threshold: Float = Const.scaleMobLifeToTier(5.0, Std.int((parent.brutalityTier + parent.survivalTier + parent.tacticTier) / 3.0));
-            if (this.parent.affects[23].length > 0 && !atk.hasTag(13) && atk.dmgType != DamageType.ExtraDamage && (threshold < atk.finalDmg || atk.dmgType == DamageType.Fire) && atk.dmgType != DamageType.Poison && atk.dmgType != DamageType.Bleed && atk.dmgType != DamageType.Frost && (!this.parent.hasReceivedAffix("StrongIce") || Math.random() < cast((cast Data.affix.byId.get("StrongIce") : Rows.AffixRow).props.prct, Float))) {
+            if (this.parent.affects[23].length > 0 && !atk.hasTag(13) && atk.dmgType != DamageType.ExtraDamage && (threshold < atk.finalDmg || atk.dmgType == DamageType.Fire) && atk.dmgType != DamageType.Poison && atk.dmgType != DamageType.Bleed && atk.dmgType != DamageType.Frost && (!this.parent.hasReceivedAffix("StrongIce") || Math.random() < cast(Data.affix.byId.get("StrongIce").props.prct, Float))) {
                 this.parent.removeAllAffects(23);
                 var hero: en.Hero;
                 hero = pr.Game.ME.hero;
                 if (hero.inventory.hasItem("ASP_Shatter")) {
-                    var inf: Rows.ItemRow2;
+                    var inf: Data.Item;
                     inf = Data.item.byId.get("ASP_Shatter");
                     var propsPower: Dynamic;
                     propsPower = inf.props.power;
@@ -154,12 +154,12 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
     }
 
     public override function postHitResultUpdate(atk: tool.atk.AttackData): Void {
-        var inf: Rows.AffixRow;
+        var inf: Data.Affix;
         var hasDirectHitStunChance: Bool;
         var f: Float;
         var parent9: en.Mob;
         var parent3: en.Mob;
-        var props: Rows.MobRowProps;
+        var props: Data.Mob_props;
         var directHitStunDuration: Null<Float>;
         var parent4: en.Mob;
         var duration: Float;
@@ -227,10 +227,10 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
         }
         if (atk.isSuccess()) {
             if (atk.hasAffix("HeavyStun")) {
-                this.parent.setAffectS(8, cast((cast Data.affix.byId.get("HeavyStun") : Rows.AffixRow).props.duration, Float) * this.parent.getDiminishingFactor(6, 5, 12, null));
+                this.parent.setAffectS(8, cast(Data.affix.byId.get("HeavyStun").props.duration, Float) * this.parent.getDiminishingFactor(6, 5, 12, null));
             }
             if (atk.hasAffix("RootOnHit")) {
-                duration = cast((cast Data.affix.byId.get("RootOnHit") : Rows.AffixRow).props.duration, Float) * this.parent.getDiminishingFactor(73, 5, 12, null);
+                duration = cast(Data.affix.byId.get("RootOnHit").props.duration, Float) * this.parent.getDiminishingFactor(73, 5, 12, null);
                 this.parent.setAffectS(15, duration);
                 this.parent._level.fx.roots(this.parent, duration, 5290069);
             }
@@ -246,7 +246,7 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
         if (this.parent.affects[107].length > 0) {
             var cd2: tool.Cooldown = this.parent.cd;
             var cd3: tool.Cooldown = this.parent.cd;
-            var frames: Float = cast((cast Data.item.byId.get("RootTrap") : Rows.ItemRow2).props.effectCD, Float) * cd3.baseFps;
+            var frames: Float = cast(Data.item.byId.get("RootTrap").props.effectCD, Float) * cd3.baseFps;
             var flag2: Bool;
             if (cd2.has("rootTrapBuffLimit")) {
                 flag2 = true;
@@ -268,7 +268,7 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
         if (this.parent.affects[106].length > 0) {
             var cd4: tool.Cooldown = this.parent.cd;
             var cd5: tool.Cooldown = this.parent.cd;
-            var frames: Float = cast((cast Data.item.byId.get("MarkBow") : Rows.ItemRow2).props.effectCD, Float) * cd5.baseFps;
+            var frames: Float = cast(Data.item.byId.get("MarkBow").props.effectCD, Float) * cd5.baseFps;
             var flag4: Bool;
             if (cd4.has("bowMarkLimit")) {
                 flag4 = true;
@@ -292,7 +292,7 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
         var hero: en.Hero = pr.Game.ME.hero;
         if (hero != null && atk.isSuccess()) {
             if (this.parent.affects[87].length > 0 && !atk.hasTag(20)) {
-                var inf: Rows.ItemRow2 = Data.item.byId.get("P_ShareDamage");
+                var inf = Data.item.byId.get("P_ShareDamage");
                 var mobs: Array<en.Mob> = ([] : Array<en.Mob>);
                 for (item in this.parent._level.getEntities(en.Mob)) {
                     var inRange: Bool;
@@ -323,7 +323,7 @@ class MobAttackTarget extends tool.atk.AttackTarget.AttackTargetImpl<en.Mob> {
                 }
                 var connected: Array<en.Mob> = mobs;
                 if (connected.length > 0) {
-                    var prct: Float = Math.min(cast(inf.commonProps.scaledValueCap, Float), Const.scaleValueToTier(inf.props.prct, hero.getRelevantPerkTier(inf.id), cast(inf.commonProps.customScaling, Float)));
+                    var prct: Float = Math.min(cast(inf.commonProps.scaledValueCap, Float), Const.scaleValueToTier(inf.props.prct, hero.getRelevantPerkTier(inf.id.toString()), cast(inf.commonProps.customScaling, Float)));
                     for (e in connected) {
                         var atk2: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(hero, atk.finalDmg * prct, 1);
                         atk2.addTag(20);

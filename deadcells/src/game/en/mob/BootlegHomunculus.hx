@@ -15,9 +15,9 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
     public var homunculusOut: Bool;
     public var homunculus: en.mob.WeakHomunculusHead;
     public var throwHead: tool.skill.OldMobSkill;
-    public var throwHeadInf: Rows.MobSkillRow;
+    public var throwHeadInf: Data.Mob_skill;
     public var recallHead: tool.skill.OldMobSkill;
-    public var recallHeadInf: Rows.MobSkillRow;
+    public var recallHeadInf: Data.Mob_skill;
     @:s public var dmgTier: Int;
     @:s public var lifeTier: Int;
 

@@ -46,14 +46,14 @@ class NewItemDesc extends h2d.Layers {
             if (pr.Game.ME != null) {
                 var hero: en.Hero;
                 hero = pr.Game.ME.hero;
-                isAffectedByTier = ii.isAffectedByTier(hero, ii.getItemData().tier1);
+                isAffectedByTier = ii.isAffectedByTier(hero, ii.getItemData().tier1Id.toString());
             } else {
                 isAffectedByTier = true;
             }
             if (isAffectedByTier) {
-                this.mainTier = ii.getItemData().tier1;
+                this.mainTier = ii.getItemData().tier1Id.toString();
             } else {
-                this.mainTier = ii.getItemData().tier2;
+                this.mainTier = ii.getItemData().tier2Id.toString();
             }
         }
         if (includeSynergy) {
@@ -73,14 +73,14 @@ class NewItemDesc extends h2d.Layers {
         if (ii != null) {
             if (pr.Game.ME != null) {
                 hero = pr.Game.ME.hero;
-                isAffectedByTier = ii.isAffectedByTier(hero, ii.getItemData().tier1);
+                isAffectedByTier = ii.isAffectedByTier(hero, ii.getItemData().tier1Id.toString());
             } else {
                 isAffectedByTier = true;
             }
             if (isAffectedByTier) {
-                this.mainTier = ii.getItemData().tier1;
+                this.mainTier = ii.getItemData().tier1Id.toString();
             } else {
-                this.mainTier = ii.getItemData().tier2;
+                this.mainTier = ii.getItemData().tier2Id.toString();
             }
         }
         this.onResize(this.wid);
@@ -108,7 +108,7 @@ class NewItemDesc extends h2d.Layers {
         var ii3: tool.InventItem;
         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind6: tool.InventItemKind;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         var flag2: Bool;
         var value: Int;
         var frameData3: FrameData;
@@ -323,10 +323,10 @@ class NewItemDesc extends h2d.Layers {
         var value5: Int;
         var affixes2: Array<String>;
         var tile2: h2d.Tile;
-        var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+        var truelleData: Data.Truelle;
         var tile: h2d.Tile;
-        var truelleData2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var truelleData3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+        var truelleData2: Data.Truelle;
+        var truelleData3: Data.Truelle;
         var bmp: h2d.Bitmap;
         var langT13: GetText;
         var ii6: tool.InventItem;
@@ -457,24 +457,24 @@ class NewItemDesc extends h2d.Layers {
         var hasSynergyIcon: Bool;
         var dataAffix2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId3: haxe.ds.StringMap<Dynamic>;
-        var get6: Dynamic;
-        var affix: Rows.AffixRow;
+        var get6: Data.Affix;
+        var affix: Data.Affix;
         var icon: String;
         var dataAffix3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId4: haxe.ds.StringMap<Dynamic>;
-        var get7: Dynamic;
-        var affix2: Rows.AffixRow;
-        var commonProps: Rows.AffixRowCommonProps;
+        var get7: Data.Affix;
+        var affix2: Data.Affix;
+        var commonProps: Data.Affix_commonProps;
         var commonPropsIsBadAffix: Null<Bool>;
         var dataAffix4: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId5: haxe.ds.StringMap<Dynamic>;
-        var get8: Dynamic;
+        var get8: Data.Affix;
         var dataAffix5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId6: haxe.ds.StringMap<Dynamic>;
-        var get9: Dynamic;
+        var get9: Data.Affix;
         var dataAffix6: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId7: haxe.ds.StringMap<Dynamic>;
-        var get10: Dynamic;
+        var get10: Data.Affix;
         var dataAffix7: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId8: haxe.ds.StringMap<Dynamic>;
         var ii21: tool.InventItem;
@@ -506,7 +506,7 @@ class NewItemDesc extends h2d.Layers {
         this.box = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 0, null);
         if (this.isIngame) {
             var key423="hud_alphaItemTooltip";         var guiById: haxe.ds.StringMap<Dynamic> = Data.gui.byId;
-            var v02: Null<Float> = (cast guiById.get(key423) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = (cast guiById.get(key423) : Data.Gui).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + key423;
             }
@@ -547,7 +547,7 @@ class NewItemDesc extends h2d.Layers {
                     }
                     ii10._itemData = dataItem2.byId.get(kindId);
                 }
-                flag = ii10._itemData.group == 7;
+                flag = ii10._itemData.group == Data.Item_group.Talisman;
             } else {
                 flag = false;
             }
@@ -627,7 +627,7 @@ class NewItemDesc extends h2d.Layers {
             }
             ii11._itemData = dataItem3.byId.get(kindId);
         }
-        if (ii11._itemData.group != 7) {
+        if (ii11._itemData.group != Data.Item_group.Talisman) {
             var zzSmooth0: Null<Bool> = null;         var hSprite: HSprite = new HSprite(Assets.ui, "gradientTop",0);
             super.addChild(hSprite);
             var pivot2: SpritePivot = hSprite.pivot;
@@ -723,8 +723,8 @@ class NewItemDesc extends h2d.Layers {
                 }
                 ii2._itemData = dataItem4.byId.get(kindId);
             }
-            var itemData3: Rows.ItemRow2 = (cast ii2._itemData);
-            if (itemData3.group != 4 && itemData3.group != 5 && itemData3.group != 6) {
+            var itemData3: Data.Item = (cast ii2._itemData);
+            if (itemData3.group != Data.Item_group.Melee && itemData3.group != Data.Item_group.Ranged && itemData3.group != Data.Item_group.Shield) {
                 var ii3 = this.ii;
                 if (ii3._itemData == null) {
                     var dataItem5 = Data.item;
@@ -760,7 +760,7 @@ class NewItemDesc extends h2d.Layers {
                     ii3._itemData = dataItem5.byId.get(kindId);
                 }
                 var itemData2 = ii3._itemData;
-                flag2 = itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3;
+                flag2 = itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power;
             } else {
                 flag2 = true;
             }
@@ -1200,7 +1200,7 @@ class NewItemDesc extends h2d.Layers {
                             }
                             ii12._itemData = dataItem.byId.get(mainTier3);
                         }
-                        flag11 = ii12._itemData.tier1 != null;
+                        flag11 = ii12._itemData.tier1Id != null;
                     } else {
                         flag11 = false;
                     }
@@ -1250,7 +1250,7 @@ class NewItemDesc extends h2d.Layers {
                             }
                             ii12._itemData = dataItem2.byId.get(mainTier3);
                         }
-                        var tier12: String = ii12._itemData.tier1;
+                        var tier12: String = ii12._itemData.tier1Id.toString();
                         var deepShort = false;
                         if (ii12.hasAffix("Legendary")) {
                             var langT3: GetText = Lang.t;
@@ -1531,7 +1531,7 @@ class NewItemDesc extends h2d.Layers {
                                         }
                                         ii12._itemData = dataItem3.byId.get(onlyName85);
                                     }
-                                    flag12 = ii12._itemData.tier1 != (onlyName85 = null);
+                                    flag12 = ii12._itemData.tier1Id.toString() != (onlyName85 = null);
                                 } else {
                                     flag12 = false;
                                 }
@@ -1569,7 +1569,7 @@ class NewItemDesc extends h2d.Layers {
                                         }
                                         ii12._itemData = dataItem4.byId.get(onlyName85);
                                     }
-                                    untranslated = ii12.getHtmlName(ii12._itemData.tier1);
+                                    untranslated = ii12.getHtmlName(ii12._itemData.tier1Id.toString());
                                 } else {
                                     if (tier12 == "Brutality") {
                                         var langT5: GetText = Lang.t;
@@ -2520,7 +2520,7 @@ class NewItemDesc extends h2d.Layers {
         var str131:String;{     var value27: Float = Skill.ICONBG_SIZE + (iconWeapon.mainBg == null ? 0 : 2);
             var value28 = Std.int(iconWeapon.get_pixelScale() * value27);
             str131="id_spacingIconName";     var guiById2: haxe.ds.StringMap<Dynamic> = Data.gui.byId;
-            var v03: Null<Float> = (cast guiById2.get(mainTier3 = str131) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v03: Null<Float> = (cast guiById2.get(mainTier3 = str131) : Data.Gui).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + str131;
             }
@@ -2581,8 +2581,8 @@ class NewItemDesc extends h2d.Layers {
             }
             ii13._itemData = dataItem10.byId.get(mainTier3);
         }
-        var itemData4: Rows.ItemRow2 = (cast ii13._itemData);
-        if (itemData4.group != 4 && itemData4.group != 5 && itemData4.group != 6) {
+        var itemData4: Data.Item = (cast ii13._itemData);
+        if (itemData4.group != Data.Item_group.Melee && itemData4.group != Data.Item_group.Ranged && itemData4.group != Data.Item_group.Shield) {
             var ii4: tool.InventItem = this.ii;
             if (ii4._itemData == null) {
                 var dataItem11 = Data.item;
@@ -2629,8 +2629,8 @@ class NewItemDesc extends h2d.Layers {
                 }
                 ii4._itemData = dataItem11.byId.get(mainTier3);
             }
-            var itemData5: Rows.ItemRow2 = (cast ii4._itemData);
-            flag5 = itemData5.group == 0 || itemData5.group == 1 || itemData5.group == 2 || itemData5.group == 3;
+            var itemData5: Data.Item = (cast ii4._itemData);
+            flag5 = itemData5.group == Data.Item_group.DeployedTrap || itemData5.group == Data.Item_group.Grenade || itemData5.group == Data.Item_group.SideKick || itemData5.group == Data.Item_group.Power;
         } else {
             flag5 = true;
         }
@@ -2681,7 +2681,7 @@ class NewItemDesc extends h2d.Layers {
                 }
                 ii14._itemData = dataItem12.byId.get(mainTier3);
             }
-            flag6 = ii14._itemData.group == 7;
+            flag6 = ii14._itemData.group == Data.Item_group.Talisman;
         } else {
             flag6 = true;
         }
@@ -3289,7 +3289,7 @@ class NewItemDesc extends h2d.Layers {
             }
             ii19._itemData = dataItem13.byId.get(mainTier3);
         }
-        if (ii19._itemData.group != 7) {
+        if (ii19._itemData.group != Data.Item_group.Talisman) {
             descInfo = new Text(this.scrollableContent, false, null, Main.ME.options.itemDescTextScale, ImageVerticalAlign.Middle, null);
             {         descInfo.maxWidthWanted = this.wid - Std.int(this.get_pixelScale() * 6.0);
                 descInfo.onResize();}
@@ -3338,8 +3338,8 @@ class NewItemDesc extends h2d.Layers {
                         mutationName2 = id;
                         onlyName85 = id;
                 }
-                var itemData:Rows.ItemRow2=cast dataItem14.byId.get(onlyName85); var tags=(cast itemData.synergy : Array<{ var tag: String; var trigger: Bool; }>); var syIndex=0; while(syIndex<tags.length){var index=syIndex++; var synergy = tags[index];
-                    mutationName2 = SynergyUIHandler.getSynergyIcon(synergy.tag, null);
+                var itemData:Data.Item=cast dataItem14.byId.get(onlyName85); var tags=itemData.synergy; var syIndex=0; while(syIndex<tags.length){var index=syIndex++; var synergy = tags[index];
+                    mutationName2 = SynergyUIHandler.getSynergyIcon(synergy.tagId.toString(), null);
                     t = t + mutationName2;
                 }
             }
@@ -3390,7 +3390,7 @@ class NewItemDesc extends h2d.Layers {
                 }
                 ii20._itemData = dataItem15.byId.get(mainTier3);
             }
-            flag7 = ii20._itemData.group != 7;
+            flag7 = ii20._itemData.group != Data.Item_group.Talisman;
         } else {
             flag7 = false;
         }
@@ -3495,7 +3495,7 @@ class NewItemDesc extends h2d.Layers {
         var list: Array<String> = ([] : Array<String>);
         for (affixe in this.ii.affixes) {
             var dataAffix = Data.affix;
-            if ((cast dataAffix.byId.get(affixe) : Rows.AffixRow).group != 0 && (cast Data.affix.byId.get(affixe) : Rows.AffixRow).desc != null) {
+            if ((cast dataAffix.byId.get(affixe) : Data.Affix).group != Data.Affix_group.Tier && Data.affix.byId.get(affixe).desc != null) {
                 list.push(affixe);
             }
         }
@@ -3680,12 +3680,12 @@ class NewItemDesc extends h2d.Layers {
                     }
                     arg0Ii._itemData = dataItem.byId.get(kindId);
                 }
-                var legendAffixes: Array<{var affix:String;}> = arg0Ii._itemData.legendAffixes;
+                var legendAffixes: Array<Data.Item_legendAffixes> = arg0Ii._itemData.legendAffixes;
                 if (legendAffixes == null) {
                     return false;
                 }
                 var legendList=legendAffixes;var ai=0;while(ai<legendList.length){var affix=legendList[ai++];
-                    if (k == affix.affix) {
+                    if (k == affix.affixId.toString()) {
                         return true;
                     }
                 }
@@ -3693,8 +3693,8 @@ class NewItemDesc extends h2d.Layers {
             };
             var affixPriorityCompare: ((String, String) -> Int) = function(a: String, b: String): Int {
                 var bSortPrio: Int;
-                var aSortPrio: Int = (isLegendaryAffix(a) ? 999 : (cast Data.affix.byId.get(a) : Rows.AffixRow).sortPriority);
-                var bSortPrio:Int = isLegendaryAffix(b) ? 999 : (cast Data.affix.byId.get(b) : Rows.AffixRow).sortPriority;
+                var aSortPrio: Int = (isLegendaryAffix(a) ? 999 : Data.affix.byId.get(a).sortPriority);
+                var bSortPrio:Int = isLegendaryAffix(b) ? 999 : Data.affix.byId.get(b).sortPriority;
                 return -Reflect.compare(aSortPrio, bSortPrio);
             };
             var affixPriorityCompare2: ((String, String) -> Int) = (a, b) -> affixPriorityCompare(a, b);
@@ -3720,7 +3720,7 @@ class NewItemDesc extends h2d.Layers {
                     get6 = dataAffix2.byId.get(k);
                     affix = get6;
                     var tags = affix.synergy; var syIndex=0; while(syIndex<tags.length){var index=syIndex++; var synergy = tags[index];
-                        var mutationName2 = SynergyUIHandler.getSynergyIcon(synergy.tag, null);
+                        var mutationName2 = SynergyUIHandler.getSynergyIcon(synergy.tagId.toString(), null);
                         onlyName85 = t + mutationName2;
                         t = onlyName85;
                         hasSynergyIcon = true;
@@ -3738,23 +3738,23 @@ class NewItemDesc extends h2d.Layers {
                     } else {
                         var dataAffix4 = Data.affix;
                         get8 = dataAffix4.byId.get(k);
-                        onlyName85 = (cast get8 : Rows.AffixRow).id;
+                        onlyName85 = get8.id.toString();
                         if (onlyName85 == "QuadDamage") {
                             icon="{iconAffectQuad@img}";
                         } else {
                             var dataAffix5 = Data.affix;
                             get9 = dataAffix5.byId.get(k);
-                            onlyName85 = (cast get9 : Rows.AffixRow).id;
+                            onlyName85 = get9.id.toString();
                             if (onlyName85 == "DoubleDamage") {
                                 icon="{iconAffectDouble@img}";
                             } else {
                                 var dataAffix6 = Data.affix;
                                 get10 = dataAffix6.byId.get(k);
-                                if ((cast get10 : Rows.AffixRow).id == "Leech") {
+                                if (get10.id == Data.AffixKind.Leech) {
                                     icon="{iconAffectLeech@img}";
                                 } else {
                                     var dataAffix7 = Data.affix;
-                                    if ((cast dataAffix7.byId.get(k) : Rows.AffixRow).group == 3) { icon="{iconRare@img}"; } else if(hasSynergyIcon) { icon=""; } else { icon="{iconAffix@img}"; }
+                                    if ((cast dataAffix7.byId.get(k) : Data.Affix).group == Data.Affix_group.Advanced) { icon="{iconRare@img}"; } else if(hasSynergyIcon) { icon=""; } else { icon="{iconAffix@img}"; }
                                 }
                             }
                         }
@@ -3872,7 +3872,7 @@ class NewItemDesc extends h2d.Layers {
         var ii7: tool.InventItem;
         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind6: tool.InventItemKind;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var text2: String;
         var text3: String;
         var str2: String;
@@ -3880,7 +3880,7 @@ class NewItemDesc extends h2d.Layers {
         var ii8: tool.InventItem;
         var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind7: tool.InventItemKind;
-        var props: Rows.ItemRowProps;
+        var props: Data.Item_props;
         var str4: String;
         var langT: GetText;
         var ii2: tool.InventItem;
@@ -3891,7 +3891,7 @@ class NewItemDesc extends h2d.Layers {
         var ii9: tool.InventItem;
         var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind9: tool.InventItemKind;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         var flag: Bool;
         var text4: String;
         var text5: String;
@@ -4015,8 +4015,8 @@ class NewItemDesc extends h2d.Layers {
             }
             ii3._itemData = dataItem.byId.get(str);
         }
-        var itemData3: Rows.ItemRow2 = (cast ii3._itemData);
-        if (itemData3.group != 4 && itemData3.group != 5 && itemData3.group != 6) {
+        var itemData3: Data.Item = (ii3._itemData);
+        if (itemData3.group != Data.Item_group.Melee && itemData3.group != Data.Item_group.Ranged && itemData3.group != Data.Item_group.Shield) {
             baseDps = 0;
         } else {
             baseDps = getScaledValue(this.ii.getBaseWeaponDPS(null), tier);
@@ -4067,8 +4067,8 @@ class NewItemDesc extends h2d.Layers {
             }
             ii4._itemData = dataItem2.byId.get(str);
         }
-        var itemData4: Rows.ItemRow2 = (cast ii4._itemData);
-        if (itemData4.group != 4 && itemData4.group != 5 && itemData4.group != 6) {
+        var itemData4: Data.Item = (ii4._itemData);
+        if (itemData4.group != Data.Item_group.Melee && itemData4.group != Data.Item_group.Ranged && itemData4.group != Data.Item_group.Shield) {
             critDps = 0;
         } else {
             critDps = getScaledValue(this.ii.getBaseWeaponDPS(true), tier);
@@ -4119,8 +4119,8 @@ class NewItemDesc extends h2d.Layers {
             }
             ii5._itemData = dataItem3.byId.get(str);
         }
-        var itemData5: Rows.ItemRow2 = (cast ii5._itemData);
-        if (itemData5.group != 4 && itemData5.group != 5 && itemData5.group != 6 || !ii5.hasTag("Shield")) {
+        var itemData5: Data.Item = (ii5._itemData);
+        if (itemData5.group != Data.Item_group.Melee && itemData5.group != Data.Item_group.Ranged && itemData5.group != Data.Item_group.Shield || !ii5.hasTag("Shield")) {
             var ii6: tool.InventItem = this.ii;
             if (ii6._itemData == null) {
                 dataItem4 = Data.item;
@@ -4167,8 +4167,8 @@ class NewItemDesc extends h2d.Layers {
                 }
                 ii6._itemData = dataItem4.byId.get(str);
             }
-            var itemData6: Rows.ItemRow2 = (cast ii6._itemData);
-            if (itemData6.group != 4 && itemData6.group != 5 && itemData6.group != 6 || baseDps <= 0) {
+            var itemData6: Data.Item = (ii6._itemData);
+            if (itemData6.group != Data.Item_group.Melee && itemData6.group != Data.Item_group.Ranged && itemData6.group != Data.Item_group.Shield || baseDps <= 0) {
                 ii7 = this.ii;
                 if (ii7._itemData == null) {
                     dataItem5 = Data.item;
@@ -4215,8 +4215,8 @@ class NewItemDesc extends h2d.Layers {
                     }
                     ii7._itemData = dataItem5.byId.get(str);
                 }
-                itemData = (cast ii7._itemData);
-                if (itemData.group == 0 || itemData.group == 1 || itemData.group == 2 || itemData.group == 3) {
+                itemData = (ii7._itemData);
+                if (itemData.group == Data.Item_group.DeployedTrap || itemData.group == Data.Item_group.Grenade || itemData.group == Data.Item_group.SideKick || itemData.group == Data.Item_group.Power) {
                     if (this.ii.hasTag("NoUse")) {
                         text2 = Lang.t._("Aucune utilisation");
                     } else {
@@ -4362,8 +4362,8 @@ class NewItemDesc extends h2d.Layers {
                             }
                             ii9._itemData = dataItem8.byId.get(str6);
                         }
-                        itemData2 = (cast ii9._itemData);
-                        flag = (itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3) && (ii9.hasTag("Pet") || ii9.hasTag("PetBuff"));
+                        itemData2 = (ii9._itemData);
+                        flag = (itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power) && (ii9.hasTag("Pet") || ii9.hasTag("PetBuff"));
                     } else {
                         flag = false;
                     }
@@ -4397,7 +4397,7 @@ class NewItemDesc extends h2d.Layers {
                 text5 = Lang.t._("::d:: ({::crit::@CC}) dégâts",{ d: base, crit: crit });
             }
             t = t + (add : LocaleString).add(text5);
-            var item: String = this.ii.getWeaponData().item;
+            var item: String = this.ii.getWeaponData().itemId.toString();
             if (item == "AlucardShield") {
                 t = t + (" - " : LocaleString).add(Lang.t._("::val:: ({::crit::@CC}) DPS",{ val: baseDps, crit: critDps }));
             }

@@ -770,7 +770,7 @@ class Options extends OptionsBase {
             text.set_text(Lang.t._("NO_BLOOD_OPTION_IMPOSSIBLE"));
             text.set_textColor(cast(Text.COLORS.get("MI"), Int));
             var rpGuiKey = "op_paddingLeftSub";
-            var v02: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + rpGuiKey;
             }
@@ -1115,7 +1115,7 @@ class Options extends OptionsBase {
             text.set_text(alternativeMusicName);
             text.set_textColor(11184810);
             this.scrollerFlow.addChild(text);
-            var v02: Null<Float> = (cast Data.gui.byId.get("op_paddingLeftSub") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get("op_paddingLeftSub").v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
             }
@@ -1148,7 +1148,7 @@ class Options extends OptionsBase {
             text.set_textColor(cast(Text.COLORS.get("MI"), Int));
             this.mainFlow.addChild(text);
             var layoutKey_1: String = "op_paddingLeftSub";
-            var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey_1) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(layoutKey_1).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey_1;
             }
@@ -1165,7 +1165,7 @@ class Options extends OptionsBase {
         }
         var t: Text = Assets.makeText(Lang.t._("Choisissez le style musical de la bande-son."), Text.COLORS.get("ST"), true, this.mainFlow);
         var layoutKey_2: String = "op_paddingLeftSub";
-        var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey_2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v03: Null<Float> = Data.gui.byId.get(layoutKey_2).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey_2;
         }
@@ -1188,15 +1188,15 @@ class Options extends OptionsBase {
                 tool.MusicManager.refreshMusic();
             }
         };
-        var needScroller: Bool = (cast Data.musicPack.all : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: Rows.ItemRowIcon; }>).length > 5;
+        var needScroller: Bool = Data.musicPack.all.length > 5;
         if (needScroller) {
             super.createScroller(1.0);
         }
-        var rtIterator2813Rows: Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: Rows.ItemRowIcon; }> = cast Data.musicPack.all;
+        var rtIterator2813Rows: Array<Data.MusicPack> = Data.musicPack.all;
         var rtIterator2813Index: Int = 0;
         while (rtIterator2813Index < rtIterator2813Rows.length) {
             var pack = rtIterator2813Rows[rtIterator2813Index++];
-            var packDlc: String = pack.dlc;
+            var packDlc: String = pack.dlcId.toString();
             if (packDlc != null) {
                 var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(packDlc);
                 if (tool.DLC.installMaskCacheDirty) {
@@ -1227,7 +1227,7 @@ class Options extends OptionsBase {
                 flag = true;
             }
             if (flag) {
-                super.addRadioWidget(Lang.t.get(pack.name, null), Lang.t.get(pack.description, null), changeMusic.bind(pack.id), Main.ME.options.get_musicKind() == pack.id, (needScroller ? this.scrollerFlow : null));
+                super.addRadioWidget(Lang.t.get(pack.name, null), Lang.t.get(pack.description, null), changeMusic.bind(pack.id.toString()), Main.ME.options.get_musicKind() == pack.id.toString(), (needScroller ? this.scrollerFlow : null));
             }
         }
     }
@@ -1300,7 +1300,7 @@ class Options extends OptionsBase {
             text.set_text(Lang.t._("Le changement de langue n'est possible qu'à l'écran titre."));
             text.set_textColor(cast(Text.COLORS.get("MI"), Int));
             this.mainFlow.addChild(text);
-            var v02: Null<Float> = (cast Data.gui.byId.get("op_paddingLeftSub") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get("op_paddingLeftSub").v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
             }
@@ -1328,7 +1328,7 @@ class Options extends OptionsBase {
         var customStageWidth: Int;
         this.title.set_text(Lang.t._("RÉGIME ALIMENTAIRE"));
         var t: Text = Assets.makeText(Lang.t._("Vous pouvez modifier l'aspect des aliments trouvés en jeu. Ce changement n'est qu'esthétique."), Text.COLORS.get("ST"), true, this.mainFlow);
-        var v02: Null<Float> = (cast Data.gui.byId.get("op_paddingLeftSub") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("op_paddingLeftSub").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
         }
@@ -1481,7 +1481,7 @@ class Options extends OptionsBase {
             var mainFlow: h2d.Flow = this.mainFlow;
             var bg2: BG = this.bg;
             var str: String = (bg2.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-            var v02: Null<Float> = (cast Data.gui.byId.get(str) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(str).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + str;
             }
@@ -1497,7 +1497,7 @@ class Options extends OptionsBase {
         var maskHeight:Float = maskHeight2;
         var bg3: BG = this.bg;
         var str2: String = (bg3.topBotSame ? "op_paddingTop" : "op_paddingBot");
-        var v06: Null<Float> = (cast Data.gui.byId.get(str2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v06: Null<Float> = Data.gui.byId.get(str2).v0;
         if (v06 == null) {
             throw "Castle - GUI : there is no float value for " + str2;
         }
@@ -1522,7 +1522,7 @@ class Options extends OptionsBase {
         f.set_minWidth(f.set_maxWidth(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1)));
         f.set_isVertical(true);
         var ctlKey3246 = "op_paddingLeftSub";
-        var v03: Null<Float> = (cast Data.gui.byId.get(ctlKey3246) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v03: Null<Float> = Data.gui.byId.get(ctlKey3246).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + ctlKey3246;
         }
@@ -1590,7 +1590,7 @@ class Options extends OptionsBase {
         f2.set_isVertical(true);
         f2.set_minWidth(f2.set_maxWidth(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1)));
         var ctlKey8907 = "op_paddingLeftSub";
-        var v04: Null<Float> = (cast Data.gui.byId.get(ctlKey8907) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v04: Null<Float> = Data.gui.byId.get(ctlKey8907).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + ctlKey8907;
         }
@@ -1692,7 +1692,7 @@ class Options extends OptionsBase {
         var boxScroller3: UIBox = this.boxScroller;
         {
             var ctlKey12444 = "op_paddingLeftSub";
-            var v05: Null<Float> = (cast Data.gui.byId.get(ctlKey12444) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v05: Null<Float> = Data.gui.byId.get(ctlKey12444).v0;
             if (v05 == null) {
                 throw "Castle - GUI : there is no float value for " + ctlKey12444;
             }
@@ -1766,7 +1766,7 @@ class Options extends OptionsBase {
         text2.set_text(text);
         text2.set_textColor(11184810);
         this.scrollerFlow.addChild(text2);
-        var v02: Null<Float> = (cast Data.gui.byId.get("op_paddingLeftSub") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("op_paddingLeftSub").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
         }
@@ -1817,7 +1817,7 @@ class Options extends OptionsBase {
                     var warningText: Text = Assets.makeText(Lang.t._("Certains changements ne seront pris en compte qu'à la prochaine partie."), null, true, this.mainFlow);
                     warningText.set_textColor(cast(Text.COLORS.get("MI"), Int));
                     var layoutKey: String = "op_paddingLeftMain";
-                    var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                    var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
                     if (v02 == null) {
                         throw "Castle - GUI : there is no float value for " + layoutKey;
                     }
@@ -2144,7 +2144,7 @@ class Options extends OptionsBase {
             value = (0.5 + 0.25 * Math.cos(this.ftime * 0.5) - this.selection.alpha) * 0.2;
         } else {
             var value2: Float = this.ftime * 0.1;
-            var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get("co_blinkCursorSpeed").v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
             }

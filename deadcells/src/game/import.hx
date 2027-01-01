@@ -3,7 +3,6 @@
 import Assets.AssetsLibManager;
 import DataTools.ItemTools;
 import DataTools.MobTools;
-import Module.Data;
 import Options.SfxPrioPreset;
 import ParallaxBatch.ParallaxElement;
 import ParallaxBatch.ParallaxLayer;

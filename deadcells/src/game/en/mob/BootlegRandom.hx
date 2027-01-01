@@ -28,7 +28,7 @@ class BootlegRandom {
         var seed: Float = (bootlegRandomRand.seed * 16807.0) % 2147483647.0;
         bootlegRandomRand.seed = seed;
         var pick: Float = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0;
-        var shouldWake: Bool = pick < cast((cast Data.mob.byId.get("BootlegRandom") : Rows.MobRow).props.prct, Float);
+        var shouldWake: Bool = pick < cast(Data.mob.byId.get("BootlegRandom").props.prct, Float);
         var reveal: Bool = !preventReveal && shouldWake;
         return createFunc(level, cx, cy, dmgTier, lifeTier, reveal);
     }
@@ -107,7 +107,7 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var id2: String = this._infos.id;
+        var id2: String = this._infos.id.toString();
         var model: String;
         switch (id2) {
             case "BootlegBowman":

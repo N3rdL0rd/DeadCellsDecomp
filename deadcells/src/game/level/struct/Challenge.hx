@@ -5,13 +5,13 @@ import level.RoomNode;
 import libs.Rand;
 
 class Challenge extends level.LevelStruct {
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
-        if (this.lInfos.id != "Challenge") {
-            throw this.lInfos.id + " is not handled a challenge level";
+        if (this.lInfos.id != Data.LevelKind.Challenge) {
+            throw this.lInfos.id.toString() + " is not handled a challenge level";
         }
         var createNode2: RoomNode = super.createNode(null, "SL_Entrance", null, "start");
         var createNode3: RoomNode = super.createNode("SubLevelTreasure", null, 14, "treasure");

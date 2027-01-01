@@ -29,14 +29,14 @@ class IceShards extends tool.Weapon {
             var owner4: Entity = this.owner;
             var createFromHero: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this.owner, 0, null);
             var item6: tool.InventItem = this.item;
-            var curSkillInf: Rows.StrikeRow;
+            var curSkillInf: Data.Weapon_strikeChain;
             curSkillInf = super.get_curSkillInf();
-            var props2: Rows.StrikeRowProps;
+            var props2: Data.Weapon_strikeChain_props;
             props2 = curSkillInf.props;
             var value: Null<Float> = cast(props2.speed, Float) * (0.8 + 0.4 * i / (cast(n, Int) - 1));
-            var curSkillInf2: Rows.StrikeRow;
+            var curSkillInf2: Data.Weapon_strikeChain;
             curSkillInf2 = super.get_curSkillInf();
-            var props3: Rows.StrikeRowProps;
+            var props3: Data.Weapon_strikeChain_props;
             props3 = curSkillInf2.props;
             var value2: Null<Float> = cast(props3.range, Float) * i / (cast(n, Int) - 1);
             if (value2 == null) {
@@ -56,9 +56,9 @@ class IceShards extends tool.Weapon {
             b.removeAllLights(true);
             var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
             b.createLight(cast(c, Int), 1.2 * cast(value3, Float), 5.0 * rand, 0.35);
-            var curSkillInf3: Rows.StrikeRow;
+            var curSkillInf3: Data.Weapon_strikeChain;
             curSkillInf3 = super.get_curSkillInf();
-            var props4: Rows.StrikeRowProps;
+            var props4: Data.Weapon_strikeChain_props;
             props4 = curSkillInf3.props;
             var value5: Float = cast(props4.duration, Float) * i / (cast(n, Int) - 1);
             b.bulletDelayF = (value5 <= 0.0 ? 0.0 : 60.0 * value5);
@@ -72,7 +72,7 @@ class IceShards extends tool.Weapon {
         var e: tool.Team.TeamIterator;
         var props3: Bool;
         var value2: Int;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.destroyed) {
             return;
         }
@@ -563,7 +563,7 @@ class IceShards extends tool.Weapon {
         return;
     };
             if (this.item.hasAffix("Bouncy")) {
-                b.maxBounces = cast((cast Data.affix.byId.get("Bouncy") : Rows.AffixRow).props.count, Int);
+                b.maxBounces = cast(Data.affix.byId.get("Bouncy").props.count, Int);
             }
             var fx3: Fx = this.owner._level.fx;
             fx3.shoot(super.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), b.getTailColor());

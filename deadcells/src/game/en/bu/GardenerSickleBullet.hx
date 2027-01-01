@@ -18,7 +18,7 @@ class GardenerSickleBullet extends en.Bullet {
 
     @:s public var rotDir: Int;
     public var retinas: Array<HSprite>;
-    public var itemInf: Rows.ItemRow2;
+    public var itemInf: Data.Item;
     @:s public var otherSickle: en.bu.GardenerSickleBullet;
     @:s public var deathCount: Int;
     @:s public var hitCount: Int;

@@ -14,8 +14,8 @@ class Icon extends h2d.Bitmap {
     public static function createItemIcon(itemKind: String, parent: h2d.Object): Icon {
         var tile: h2d.Tile = Assets.getItem(itemKind);
         var icon: Icon;
-        var itemInf: Rows.ItemRow2 = Data.item.byId.get(itemKind);
-        var group: Int = itemInf.group;
+        var itemInf = Data.item.byId.get(itemKind);
+        var group: Int = itemInf.group.toInt();
         var tierKind: String;
         switch (group) {
             case 8:
@@ -29,11 +29,11 @@ class Icon extends h2d.Bitmap {
                     default: new Icon(tile, parent);
                 }
             case 12:
-                var tier: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; } = (cast itemInf : Data.Item).tier1;
+                var tier: Data.Tier = itemInf.tier1;
                 if (tier == null) {
                     tierKind = null;
                 } else {
-                    tierKind = tier.id;
+                    tierKind = tier.id.toString();
                 }
                 icon = new PerkIcon(tierKind, tile, parent);
             default:

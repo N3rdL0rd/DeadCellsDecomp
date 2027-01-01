@@ -45,20 +45,20 @@ class MobBecomesElite extends pr.InfectionRule {
         var getCdObject2: CdInst;
         if (!this.infection.isLessThanTenPrctMobsLeft && !this.infection.get_isInGracePeriod()) {
             var n: Null<Int> = 0;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = super.get_game().curLevel.map.infos.flagsProps;
+            var infosFlagsProps: Data.Level_flagsProps = super.get_game().curLevel.map.infos.flagsProps;
             if (null != null) {
-                flag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                flag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    flag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    flag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        flag = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                        flag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
                         if (n != null) {
-                            flag = infosFlagsProps.metaFlags & 1 << cast(n, Int) != 0;
+                            flag = infosFlagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0;
                         } else {
-                            flag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            flag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
@@ -66,7 +66,7 @@ class MobBecomesElite extends pr.InfectionRule {
         } else {
             flag = true;
         }
-        if (flag || super.get_game().curLevel.map.infos.group == 1 || this.cd.has("spawnElite") || this.currentMobTransformed != null) {
+        if (flag || super.get_game().curLevel.map.infos.group == Data.Level_group.Transition || this.cd.has("spawnElite") || this.currentMobTransformed != null) {
             return;
         }
         var hero: en.Hero = super.get_game().hero;
@@ -102,7 +102,7 @@ class MobBecomesElite extends pr.InfectionRule {
                         if (mob._infos == null) {
                             mob._infos = Data.mob.byId.get(mob.type);
                         }
-                        flag2 = mob._infos.group != 4;
+                        flag2 = mob._infos.group != Data.Mob_group.MiniBoss;
                     } else {
                         flag2 = false;
                     }
@@ -137,7 +137,7 @@ class MobBecomesElite extends pr.InfectionRule {
                 currentMobTransformed4._infos = Data.mob.byId.get(currentMobTransformed4.type);
             }
             var currentMobTransformed2: en.Mob = this.currentMobTransformed;
-            var elite: en.Mob = en.Mob.create(currentMobTransformed4._infos.id, this.currentMobTransformed._level, this.currentMobTransformed.cx, this.currentMobTransformed.cy, Std.int((currentMobTransformed2.brutalityTier + currentMobTransformed2.survivalTier + currentMobTransformed2.tacticTier) / 3.0));
+            var elite: en.Mob = en.Mob.create(currentMobTransformed4._infos.id.toString(), this.currentMobTransformed._level, this.currentMobTransformed.cx, this.currentMobTransformed.cy, Std.int((currentMobTransformed2.brutalityTier + currentMobTransformed2.survivalTier + currentMobTransformed2.tacticTier) / 3.0));
             elite.setElite(true);
             var hero: en.Hero = super.get_game().hero;
             if (hero != null) {

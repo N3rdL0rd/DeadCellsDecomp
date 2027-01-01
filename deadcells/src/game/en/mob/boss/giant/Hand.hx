@@ -243,7 +243,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             }
         }
         if (this.cd.has("doubleStomping")) {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("doubleStomp");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("doubleStomp");
             this.dy += cast(inf.props.speed, Float);
             if ((this.cy + this.yr) * 24.0 >= (this.giant.combatZoneCYMax - 1 + 1) * 24) {
                 var keepGoing: Bool;
@@ -286,7 +286,7 @@ class Hand extends en.mob.boss.giant.HandBase {
 
     public override function updateStompHell(): Void {
         this.hasGravity = false;
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("stompHell");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("stompHell");
         if (this.cd.has("hellStomping")) {
             if (this.cd.has("stomping")) {
                 this.dy += cast(inf.props.speed, Float);
@@ -491,7 +491,7 @@ class Hand extends en.mob.boss.giant.HandBase {
         return false;
     }
 
-    public override function doSuperCharge(inf: Rows.MobSkillRow, atk: tool.skill.OldMobSkill): Void {
+    public override function doSuperCharge(inf: Data.Mob_skill, atk: tool.skill.OldMobSkill): Void {
         this.superCharges++;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("superCharged", inf.lockAiAfter * this.cd.baseFps, false);
@@ -500,13 +500,13 @@ class Hand extends en.mob.boss.giant.HandBase {
         atk.playReleaseSfx(null, null);
     }
 
-    public override function doBulletHell(inf: Rows.MobSkillRow, atk: tool.skill.OldMobSkill): Void {
+    public override function doBulletHell(inf: Data.Mob_skill, atk: tool.skill.OldMobSkill): Void {
         this.superCharges = 0;
         this.giant.updateSuperCharges(this.right, this.superCharges);
         super.doBulletHell(inf, atk);
     }
 
-    public override function doStompHell(inf: Rows.MobSkillRow, atk: tool.skill.OldMobSkill): Void {
+    public override function doStompHell(inf: Data.Mob_skill, atk: tool.skill.OldMobSkill): Void {
         super.stopMove();
         this.superCharges = 0;
         this.giant.updateSuperCharges(this.right, this.superCharges);

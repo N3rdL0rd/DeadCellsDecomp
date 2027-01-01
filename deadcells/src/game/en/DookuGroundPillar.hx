@@ -9,7 +9,7 @@ class DookuGroundPillar extends Entity {
     @:s public var dooku: en.mob.boss.Dooku;
     public var area: tool.Area;
     @:s public var skillName: String;
-    public var skillInfos: Rows.MobSkillRow;
+    public var skillInfos: Data.Mob_skill;
     public var previewFx: HParticle;
 
     public function new(dooku: en.mob.boss.Dooku, skillName: String, cx: Int, cy: Int, height: Float, radius: Float, delay: Float) {

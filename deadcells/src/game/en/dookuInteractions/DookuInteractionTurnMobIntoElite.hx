@@ -52,18 +52,18 @@ class DookuInteractionTurnMobIntoElite extends en.dookuInteractions.DookuInterac
         this.mob = this.getRandomMob();
         if (this.mob != null && this.mob.life > 0) {
             this.mob.interruptSkills();
-            this.mob.setAffectS(28, (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).startup.time + (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).execute.time);
-            this.mob.lockAiS((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).startup.time + (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).execute.time);
+            this.mob.setAffectS(28, Data.dookuInteraction.byId.get(this.type).startup.time + Data.dookuInteraction.byId.get(this.type).execute.time);
+            this.mob.lockAiS(Data.dookuInteraction.byId.get(this.type).startup.time + Data.dookuInteraction.byId.get(this.type).execute.time);
             var mobCd: tool.Cooldown = this.mob.cd;
             var mobCd2: tool.Cooldown = this.mob.cd;
-            mobCd.setF("risingEliteFx", (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).startup.time * mobCd2.baseFps, false);
+            mobCd.setF("risingEliteFx", Data.dookuInteraction.byId.get(this.type).startup.time * mobCd2.baseFps, false);
         } else {
             super.disable();
             return;
         }
         var mob3: en.Mob = this.mob;
         var mob2: en.Mob = this.mob;
-        this.parent._level.fx.malaiseEliteSpawn((mob3.cx + mob3.xr) * 24.0, (mob2.cy + mob2.yr) * 24.0, 8917265, (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).startup.time, this.mob);
+        this.parent._level.fx.malaiseEliteSpawn((mob3.cx + mob3.xr) * 24.0, (mob2.cy + mob2.yr) * 24.0, 8917265, Data.dookuInteraction.byId.get(this.type).startup.time, this.mob);
     }
 
     public override function dynOnExecute(): Void {

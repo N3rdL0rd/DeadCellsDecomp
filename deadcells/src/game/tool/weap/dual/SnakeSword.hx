@@ -8,19 +8,19 @@ import en.Active;
 class SnakeSwordWeapon extends tool.weap.dual.SnakeSword.SnakeSwordBase {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
-        if (this.item.hasAffix("Legendary") && !this.item.hasAffix(this.itemInf.legendAffixes[0].affix)) {
-            var rtBatchRecord: Rows.ItemRow2 = cast Data.item.byId.get("SnakeSwordWeaponAlt");
-            var rtAffixes = (cast rtBatchRecord.legendAffixes : Array<{ var affix: String; }>);
+        if (this.item.hasAffix("Legendary") && !this.item.hasAffix(this.itemInf.legendAffixes[0].affixId.toString())) {
+            var rtBatchRecord = Data.item.byId.get("SnakeSwordWeaponAlt");
+            var rtAffixes = rtBatchRecord.legendAffixes;
             var rtBatchI = 0;
             while (rtBatchI < rtAffixes.length) {
                 var affix = rtAffixes[rtBatchI++];
-                this.item.removeOneAffix(affix.affix);
+                this.item.removeOneAffix(affix.affixId.toString());
             }
             var rtBatchOther = this.itemInf.legendAffixes;
             var rtBatchI = 0;
             while (rtBatchI < rtBatchOther.length) {
                 var affix = rtBatchOther[rtBatchI++];
-                this.item.addAffix(affix.affix);
+                this.item.addAffix(affix.affixId.toString());
             }
         }
     }
@@ -82,19 +82,19 @@ class SnakeSwordWeapon extends tool.weap.dual.SnakeSword.SnakeSwordBase {
 class SnakeSwordWeaponAlt extends tool.weap.dual.SnakeSword.SnakeSwordBase {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
-        if (this.item.hasAffix("Legendary") && !this.item.hasAffix(this.itemInf.legendAffixes[0].affix)) {
-            var rtBatchRecord: Rows.ItemRow2 = cast Data.item.byId.get("SnakeSwordWeapon");
-            var rtAffixes = (cast rtBatchRecord.legendAffixes : Array<{ var affix: String; }>);
+        if (this.item.hasAffix("Legendary") && !this.item.hasAffix(this.itemInf.legendAffixes[0].affixId.toString())) {
+            var rtBatchRecord = Data.item.byId.get("SnakeSwordWeapon");
+            var rtAffixes = rtBatchRecord.legendAffixes;
             var rtBatchI = 0;
             while (rtBatchI < rtAffixes.length) {
                 var affix = rtAffixes[rtBatchI++];
-                this.item.removeOneAffix(affix.affix);
+                this.item.removeOneAffix(affix.affixId.toString());
             }
             var rtBatchOther = this.itemInf.legendAffixes;
             var rtBatchI = 0;
             while (rtBatchI < rtBatchOther.length) {
                 var affix = rtBatchOther[rtBatchI++];
-                this.item.addAffix(affix.affix);
+                this.item.addAffix(affix.affixId.toString());
             }
         }
     }
@@ -176,7 +176,7 @@ class SnakeSwordSwap extends tool.Weapon {
     };
         }
         var otherWeapon: tool.Weapon = this.getOtherWeapon();
-        if (otherWeapon != null && (otherWeapon.wInfos.item == "SnakeSwordWeapon" || otherWeapon.wInfos.item == "SnakeSwordWeaponAlt")) {
+        if (otherWeapon != null && (otherWeapon.wInfos.itemId == Data.ItemKind.SnakeSwordWeapon || otherWeapon.wInfos.itemId == Data.ItemKind.SnakeSwordWeaponAlt)) {
             this.isFirstWeapon = (cast otherWeapon : tool.weap.dual.SnakeSword.SnakeSwordBase).isFirstWeapon;
         }
     }
@@ -242,13 +242,13 @@ class SnakeSwordSwap extends tool.Weapon {
             }
             item3._itemData = dataItem.byId.get(str);
         }
-        var searchWp: String = item3._itemData.commonProps.item;
+        var searchWp: String = item3._itemData.commonProps.itemId.toString();
         var weapon: tool.Weapon = null;
         for (weapon2 in this.owner.weaponsManager.mainWeapons) {
             weapon = weapon2;
             if (weapon != null) {
                 var wInfosItem: String;
-                wInfosItem = weapon.wInfos.item;
+                wInfosItem = weapon.wInfos.itemId.toString();
                 searchWp2 = searchWp;
                 if (wInfosItem == searchWp) {
                     wp = weapon;
@@ -293,9 +293,9 @@ class SnakeSwordSwap extends tool.Weapon {
                 }
                 item4._itemData = dataItem2.byId.get(searchWp2);
             }
-            searchWp = item4._itemData.props.item2;
+            searchWp = item4._itemData.props.item2Id.toString();
             for (weapon in this.owner.weaponsManager.mainWeapons) {
-                if (weapon != null && weapon.wInfos.item == searchWp) {
+                if (weapon != null && weapon.wInfos.itemId.toString() == searchWp) {
                     wp = weapon;
                     break;
                 }
@@ -306,7 +306,7 @@ class SnakeSwordSwap extends tool.Weapon {
 
     public function getPerfectTiming(): Bool {
         var otherWeapon: tool.Weapon = this.getOtherWeapon();
-        if (otherWeapon != null && (otherWeapon.wInfos.item == "SnakeSwordWeapon" || otherWeapon.wInfos.item == "SnakeSwordWeaponAlt")) {
+        if (otherWeapon != null && (otherWeapon.wInfos.itemId == Data.ItemKind.SnakeSwordWeapon || otherWeapon.wInfos.itemId == Data.ItemKind.SnakeSwordWeaponAlt)) {
             return otherWeapon.cd.has("swapCrit");
         }
         return false;
@@ -360,7 +360,7 @@ class SnakeSwordSwap extends tool.Weapon {
 
     public function swapWeapon(): Void {
         var otherWeapon: tool.Weapon = this.getOtherWeapon();
-        if (otherWeapon != null && (otherWeapon.wInfos.item == "SnakeSwordWeapon" || otherWeapon.wInfos.item == "SnakeSwordWeaponAlt")) {
+        if (otherWeapon != null && (otherWeapon.wInfos.itemId == Data.ItemKind.SnakeSwordWeapon || otherWeapon.wInfos.itemId == Data.ItemKind.SnakeSwordWeaponAlt)) {
             (cast otherWeapon : tool.weap.dual.SnakeSword.SnakeSwordBase).swapWeapon();
             this.item.setPairedItem(this.getOtherWeapon().item);
         }
@@ -373,7 +373,7 @@ class SnakeSwordSwap extends tool.Weapon {
         }
     }
 
-    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.fxId != null) {
             this.lastFx = this.owner._level.fx.playWeaponAnim(this.owner, cinf, super.get_curSkill().getCastSpeed(), null, null, null);
         }
@@ -398,9 +398,9 @@ class SnakeSwordBase extends tool.Weapon {
 
     public function getOtherWeapon(): tool.Weapon {
         var item: tool.InventItem = this.item;
-        var k: String = item.getItemData().commonProps.item;
+        var k: String = item.getItemData().commonProps.itemId.toString();
         for (weapon in this.owner.weaponsManager.mainWeapons) {
-            if (weapon.wInfos.item == k) {
+            if (weapon.wInfos.itemId.toString() == k) {
                 return weapon;
             }
         }
@@ -453,7 +453,7 @@ class SnakeSwordBase extends tool.Weapon {
         }
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
-        var duration: Null<Float> = (this.item.hasAffix("LongerCrit") ? (cast Data.affix.byId.get("LongerCrit") : Rows.AffixRow).props.duration : super.get_curSkillInf().props.duration);
+        var duration: Null<Float> = (this.item.hasAffix("LongerCrit") ? Data.affix.byId.get("LongerCrit").props.duration : super.get_curSkillInf().props.duration);
         var critDuration: Float = cast(duration, Float) + super.get_curSkillInf().lockCtrlAfter;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("swapCrit", critDuration * this.cd.baseFps, false);
@@ -490,7 +490,7 @@ class SnakeSwordBase extends tool.Weapon {
         return atk;
     }
 
-    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.fxId != null) {
             this.lastFx = this.owner._level.fx.playWeaponAnim(this.owner, cinf, super.get_curSkill().getCastSpeed(), null, null, null);
         }

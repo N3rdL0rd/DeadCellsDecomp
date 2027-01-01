@@ -12,7 +12,7 @@ class GardenerSeed extends en.Interactive {
     public static var __eclids: Array<Int> = [14796, 47977, 38538];
 
     public var coll: en.mob.boss.GardenerBoss;
-    public var inf: Rows.MobSkillRow;
+    public var inf: Data.Mob_skill;
     public var inWall: Bool;
     public var done: Bool = false;
     public var pickedCx: Int;

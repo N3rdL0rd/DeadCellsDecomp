@@ -61,7 +61,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    flag = dist < cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.radius, Float);
+                    flag = dist < cast(Data.dookuInteraction.byId.get(this.type).props.radius, Float);
                 } else {
                     flag = false;
                 }
@@ -97,7 +97,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
     public function dropGem(): Void {
         var cx: Int = this.curMerchant.cx;
         var cy: Int = this.curMerchant.cy;
-        var gemPack: { var gems: Array<tool.InventItem>; var realVal: Int; } = this.lootGen.createGemPack(cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.power, Int), cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.count, Int));
+        var gemPack: { var gems: Array<tool.InventItem>; var realVal: Int; } = this.lootGen.createGemPack(cast(Data.dookuInteraction.byId.get(this.type).props.power, Int), cast(Data.dookuInteraction.byId.get(this.type).props.count, Int));
         for (gem in gemPack.gems) {
             this.lootGen.finalizeItem(gem, null, (null : level.Room), null);
             var e: en.inter.ItemDrop;
@@ -108,9 +108,9 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             dataDookuInteraction = Data.dookuInteraction;
             var byId2: haxe.ds.StringMap<Dynamic>;
             byId2 = dataDookuInteraction.byId;
-            var dookuInteraction: Rows.DookuInteractionRow;
+            var dookuInteraction: Data.DookuInteraction;
             dookuInteraction = dataDookuInteraction.byId.get(this.type);
-            var props2: Rows.DookuInteractionRowProps;
+            var props2: Data.DookuInteraction_props;
             props2 = dookuInteraction.props;
             var negBumpX: Float;
             negBumpX = -cast(dookuInteraction.props.bumpX, Float);
@@ -118,9 +118,9 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             dataDookuInteraction2 = Data.dookuInteraction;
             var byId3: haxe.ds.StringMap<Dynamic>;
             byId3 = dataDookuInteraction2.byId;
-            var dookuInteraction2: Rows.DookuInteractionRow;
+            var dookuInteraction2: Data.DookuInteraction;
             dookuInteraction2 = dataDookuInteraction2.byId.get(this.type);
-            var props3: Rows.DookuInteractionRowProps;
+            var props3: Data.DookuInteraction_props;
             props3 = dookuInteraction2.props;
             var propsBumpX: Float;
             propsBumpX = cast(dookuInteraction2.props.bumpX, Float);
@@ -130,9 +130,9 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             dataDookuInteraction3 = Data.dookuInteraction;
             var byId4: haxe.ds.StringMap<Dynamic>;
             byId4 = dataDookuInteraction3.byId;
-            var dookuInteraction3: Rows.DookuInteractionRow;
+            var dookuInteraction3: Data.DookuInteraction;
             dookuInteraction3 = dataDookuInteraction3.byId.get(this.type);
-            var props4: Rows.DookuInteractionRowProps;
+            var props4: Data.DookuInteraction_props;
             props4 = dookuInteraction3.props;
             e.bump(value2, cast(dookuInteraction3.props.bumpY, Float), null);
         }

@@ -35,11 +35,11 @@ class WreckingBall extends tool.Weapon {
         this.chain.getStartY = this.getChainStartY;
     }
 
-    public override function initSkill(idx: Int, chainInf: Rows.StrikeRow, s: tool.Weapon.WeaponSkill): Void {
+    public override function initSkill(idx: Int, chainInf: Data.Weapon_strikeChain, s: tool.Weapon.WeaponSkill): Void {
         super.initSkill(idx, chainInf, s);
         if (idx == 1) {
             var impactBehindArea: tool.Area;
-                var areaShape: SwitchCases.ScarfBlendModeCase = chainInf.area.shape;
+                var areaShape: SwitchCases.ScarfBlendModeCase = chainInf.area.shape.toInt();
                 switch (areaShape) {
                 case Case0:
                         impactBehindArea = new tool.Area(0.5 * chainInf.area.width * 24.0, null);
@@ -194,7 +194,7 @@ class WreckingBall extends tool.Weapon {
     };
         }
         if (this.item.hasAffix("SpeedBall")) {
-            var affixInf: Rows.AffixRow = Data.affix.byId.get("SpeedBall");
+            var affixInf = Data.affix.byId.get("SpeedBall");
             s.lockControlsAfterUseS = (idx == 3 ? cast(affixInf.props.duration2, Float) : cast(affixInf.props.duration, Float));
         }
     }
@@ -343,14 +343,14 @@ class WreckingBall extends tool.Weapon {
                 eCd = e.cd;
                 eCd.setF("hitByWreckingBallDirectStrike", 0.5 * e.cd.baseFps, false);
             }
-            var props2: Rows.StrikeRowProps = super.get_curSkillInf().props;
+            var props2: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
             if (props2.bump != null) {
                 e.bumpAwayFrom(this.owner, super.get_curSkillInf().props.bump, null);
             }
         } else {
             if (atk.hitResult == HitResult.Block) {
                 if (e.affects[28].length <= 0) {
-                    var props3: Rows.StrikeRowProps;
+                    var props3: Data.Weapon_strikeChain_props;
                     props3 = super.get_curSkillInf().props;
                     if (props3.bump != null) {
                         var propsBump: Null<Float>;
@@ -368,10 +368,10 @@ class WreckingBall extends tool.Weapon {
         }
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         super.dynOnAttackAnim(s, cinf);
         this.owner.spr.get_anim().onEnterFrame = (indexFrame) -> {
-        var props: Rows.StrikeRowProps = cinf.props;
+        var props: Data.Weapon_strikeChain_props = cinf.props;
         if (props.threshold != null) {
             var frameShake: Int = Std.int(cast(cinf.props.threshold, Float));
             var sprGroupName: String = this.owner.spr.groupName;
@@ -387,7 +387,7 @@ class WreckingBall extends tool.Weapon {
         return super.get_curSkillInf() != null && super.get_curSkillInf().earlyCombo != null && cast(super.get_curSkillInf().earlyCombo, Float) < super.get_curSkill().lockControlsAfterUseS;
     }
 
-    public function doGroundShake(cinf: Rows.StrikeRow): Void {
+    public function doGroundShake(cinf: Data.Weapon_strikeChain): Void {
         this.owner._level.viewport.bumpAng(-Math.PI * 0.5, cinf.props.offsetY);
         this.owner._level.viewport.shakeS(0.3, cast(cinf.props.offsetY, Float) * 0.7, 0.3);
         var value: Float = this.owner.cx + this.owner.dir * cast(cinf.props.offsetX, Float);

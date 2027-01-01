@@ -6,7 +6,7 @@ import libs.heaps.GamePad;
 import libs.heaps.slib.AnimManager;
 
 class JumpCastlevania extends tool.mainSkills.Jump {
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Data.Hero_skills) {
         super(hero, game, skillInfos);
     }
 

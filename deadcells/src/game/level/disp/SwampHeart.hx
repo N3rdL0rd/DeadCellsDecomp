@@ -51,7 +51,7 @@ class SwampHeart extends BiomeDisp {
 
     public function new(p: pr.Level, map: LevelMap) {
         this.swampSeq = 0;
-        super(p, map, (cast Data.level.byId.get("SwampHeart") : Rows.LevelRow2).parallax);
+        super(p, map, Data.level.byId.get("SwampHeart").parallax);
         var levelMap: LevelMap = this.level.map;
         var bounds: h2d.col.Bounds = new h2d.col.Bounds();
         var flag: Bool = true;
@@ -547,15 +547,15 @@ class SwampHeart extends BiomeDisp {
         }
     }
 
-    public override function parallaxHFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Rows.LevelParallaxRow, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), y: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
-        this.parallaxVFillName = inf.name == "SHTreeE" ? null : inf.tileName;
+    public override function parallaxHFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Data.Level_parallax, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), y: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
+        this.parallaxVFillName = inf.name == Data.Level_parallaxKind.SHTreeE ? null : inf.tileName;
         super.parallaxHFill(p, cast tiles, inf, rng, onAdd, this.horizonY, null);
     }
 
-    public override function getParallaxOnAddCallback(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Rows.LevelParallaxRow): ((Float, Null<Float>, Int) -> Void) {
+    public override function getParallaxOnAddCallback(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Data.Level_parallax): ((Float, Null<Float>, Int) -> Void) {
         var fn: ((Float, Float, Int) -> Void) = (function(x: Float, y: Float, ti: Int): Void {
             var vTiles: Array<h2d.Tile> = cast tiles;
-            var props2: Rows.LevelParallaxRowProps = inf.props;
+            var props2: Data.Level_parallax_props = inf.props;
             if (props2.vFillAngle != null) {
                 vTiles = [this.level.slib.getTile(this.parallaxVFillName, ti, 0.0, 1.0, null)];
             } else {
@@ -574,7 +574,7 @@ class SwampHeart extends BiomeDisp {
                     vTiles = cast tiles2;
                 }
             }
-            var props3: Rows.LevelParallaxRowProps = inf.props;
+            var props3: Data.Level_parallax_props = inf.props;
             var xOffset: Float = (props3.vFillAngle != null ? -tiles[ti].height * Math.tan(cast(inf.props.vFillAngle, Float) * 0.01745329238) : 0.0);
             p.vfill(vTiles, x, y - tiles[ti].height, p.bounds.yMin, null, this.rng.random, null, xOffset);
         });

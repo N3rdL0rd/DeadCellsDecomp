@@ -48,7 +48,7 @@ class Burner extends tool.Weapon {
             this.owner._level.fx.fireEmber((owner5.cx + owner5.xr) * 24.0 + this.owner.dir * 50, (owner6.cy + owner6.yr) * 24.0 - owner6.hei * 0.5 - 10.0, this.owner.dir, 15.0, 12.0);
         }
         var item: tool.InventItem = this.item;
-        var inf: Rows.ItemRow2 = item.getItemData();
+        var inf: Data.Item = item.getItemData();
         var anyHit: Bool = false;
         var owner7: en.Hero = this.owner;
         var e: tool.Team.TeamIterator;
@@ -66,7 +66,7 @@ class Burner extends tool.Weapon {
                 anyHit = true;
             }
         }
-        var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        var props: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
         if (props.range != null) {
             var r: Int = Std.int(cast(super.get_curSkillInf().props.range, Float));
             var n2: Int = r + 1;
@@ -81,7 +81,7 @@ class Burner extends tool.Weapon {
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         var item: tool.InventItem = this.item;
-        var inf: Rows.ItemRow2 = item.getItemData();
+        var inf: Data.Item = item.getItemData();
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         tool.atk.AttackUtils.hit(atk, e);

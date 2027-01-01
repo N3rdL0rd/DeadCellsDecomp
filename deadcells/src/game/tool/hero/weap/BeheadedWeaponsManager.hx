@@ -46,7 +46,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         var commonPropsScaledValueCap: Float;
         var commonPropsScaledValueCap2: Float;
         if (this.hero.inventory.hasItem(mutation)) {
-            var inf: Rows.ItemRow2 = Data.item.byId.get(mutation);
+            var inf = Data.item.byId.get(mutation);
             prct = cast(inf.props.prct, Float) + cast(inf.commonProps.customScaling, Float) * (this.hero.getRelevantPerkTier(mutation) - 1);
             if (inf.commonProps.scaledValueCap != null && cast(inf.commonProps.scaledValueCap, Float) > 0.0) {
                 commonPropsScaledValueCap = cast(inf.commonProps.scaledValueCap, Float);
@@ -227,13 +227,13 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         super.onMobDeath(mob);
         var hero: en.Hero = this.hero;
         var spdComboKills: Float = hero.spdComboKills;
-        var props: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = hero.get_infos().props;
+        var props: Data.Hero_props = hero.get_infos().props;
         var value: Float = (spdComboKills >= props.speedComboMaxMobs ? 1.0 : (hero.spdComboKills >= hero.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
         if (value >= 0.5) {
             var propsSpeedComboDecayTime: Float = this.hero.get_infos().props.speedComboDecayTime;
-            var count: Null<Int> = (this.hero.inventory.hasItem("P_SpeedBuff") ? (cast Data.item.byId.get("P_SpeedBuff") : Rows.ItemRow2).props.count : 1);
+            var count: Null<Int> = (this.hero.inventory.hasItem("P_SpeedBuff") ? Data.item.byId.get("P_SpeedBuff").props.count : 1);
             var value2: Float = propsSpeedComboDecayTime * cast(count, Int);
-            var count2: Null<Int> = (this.hero.inventory.hasItem("ASP_GottaGoFast") ? (cast Data.item.byId.get("ASP_GottaGoFast") : Rows.ItemRow2).props.count : 1);
+            var count2: Null<Int> = (this.hero.inventory.hasItem("ASP_GottaGoFast") ? Data.item.byId.get("ASP_GottaGoFast").props.count : 1);
             var duration: Float = value2 * cast(count2, Int);
             var speedBlade: tool.Weapon = super.findItemKindInMain("SpeedBlade");
             if (speedBlade != null) {
@@ -259,7 +259,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         var group: Null<Int> = backpackItem.getGroup();
         if (group != null) {
             var group3: Int = cast(group, Int);
-            var inf: Rows.ItemRow2;
+            var inf: Data.Item;
             switch (group3) {
                 case 4:
                     if (this.hero.inventory.hasItem("P_Backpack_Melee") && !this.hero.hasPerkCooldownFor(null, "P_Backpack_Melee")) {
@@ -331,7 +331,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         if (backpackWeapon == null) {
             return;
         }
-        var inf: Rows.ItemRow2 = Data.item.byId.get("P_Backpack_Ranged");
+        var inf = Data.item.byId.get("P_Backpack_Ranged");
         if (backpackWeapon.isBow()) {
             backpackWeapon.asBow().shoot(this.bulletsFired);
             for (b in this.bulletsFired) {
@@ -344,7 +344,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                 }
             }
         } else {
-            var dynamicCharge: Int = backpackWeapon.get_curSkillInf().dynamicCharge;
+            var dynamicCharge: Int = backpackWeapon.get_curSkillInf().dynamicCharge.toInt();
             if (dynamicCharge == 1) {
                 var heroCd: tool.Cooldown;
                 heroCd = this.hero.cd;
@@ -1027,7 +1027,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                 var add: h2d.BlendMode = h2d.BlendMode.Add;
                 p.blendMode = add;
                 this.backpackHit(e2);
-                this.hero.setPerkCooldownS(null, "P_Backpack_Melee", cast((cast Data.item.byId.get("P_Backpack_Melee") : Rows.ItemRow2).props.cooldown, Float));
+                this.hero.setPerkCooldownS(null, "P_Backpack_Melee", cast(Data.item.byId.get("P_Backpack_Melee").props.cooldown, Float));
             }
         }
     }
@@ -1079,7 +1079,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
 
     public override function updateTutorials(): Void {
         super.updateTutorials();
-        if (!this.hero._level.game.hasCinematic() && !this.hero.controlsLocked() && Main.ME.options.controlTuto && !this.hero._level.game.isScoring() && this.hero._level.map.infos.id == "PrisonStart") {
+        if (!this.hero._level.game.hasCinematic() && !this.hero.controlsLocked() && Main.ME.options.controlTuto && !this.hero._level.game.isScoring() && this.hero._level.map.infos.id == Data.LevelKind.PrisonStart) {
             if (this.mainWeapons[0] != null && this.hero._level.game.user.tutorial.tryToStart("attackM")) {
                 this.hero.createTutoControlTip(this.weaponInputs[0], Lang.t._("Arme principale"));
             }

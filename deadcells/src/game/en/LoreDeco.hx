@@ -456,8 +456,8 @@ class LoreDeco {
     }
 
     public function addNormalMap(): Void {
-        var cfg: { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } = this.lDisp.level.lDisp.getLayerConf(this.m.layerId);
-        if (cfg == null || cfg.lightType == 0) {
+        var cfg: Data.Biome_layers = this.lDisp.level.lDisp.getLayerConf(this.m.layerId);
+        if (cfg == null || cfg.lightType == Data.Biome_layers_lightType.None) {
             return;
         }
         var normalMapTexture: h3d.mat.Texture = this.atlas.getNormalMapFromSprite(this.sprite);

@@ -22,7 +22,7 @@ import shader.NormalMap;
 class Medusa extends en.mob.Boss {
     @:generated public static var __eclids: Array<Int> = [13726, 44161, 32068, 38538];
 
-    public var headSnakesInf: Rows.MobSkillRow;
+    public var headSnakesInf: Data.Mob_skill;
     public var headSnakesArea: tool.Area;
     public var gorgonLookAtk: tool.skill.OldMobSkill;
     public var tailWhipAtk: tool.skill.OldMobSkill;
@@ -325,7 +325,7 @@ class Medusa extends en.mob.Boss {
         super.initSkills();
         this.headSnakesInf = super.getOldSkillInfos("headSnakes");
         this.headSnakesArea = new tool.Area(this.headSnakesInf.radius * 2.0 * 24.0, null);
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("gorgonLook");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("gorgonLook");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(cast(inf.props.width, Float), cast(inf.props.height, Float), inf.props.x, inf.props.y, null);
         atk.canUse = () -> this.aTarget.affects[46].length <= 0;
@@ -419,7 +419,7 @@ class Medusa extends en.mob.Boss {
         }
     };
         this.gorgonLookAtk = atk;
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("frenzy");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("frenzy");
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk4.addFrontRect(cast(inf4.props.width, Float), cast(inf4.props.height, Float), inf4.props.x, inf4.props.y, null);
         atk4.dynOnChargeStart = () -> {
@@ -501,7 +501,7 @@ class Medusa extends en.mob.Boss {
         return;
     };
         this.frenzyAtk = atk4;
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("frenzyFollowUp");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("frenzyFollowUp");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(cast(inf2.props.width, Float), cast(inf2.props.height, Float), inf2.props.x, inf2.props.y, null);
         atk2.dynOnChargeStart = () -> {
@@ -591,7 +591,7 @@ class Medusa extends en.mob.Boss {
     };
         this.frenzyFollowUpAtk = atk2;
         this.frenzyMissedMax = cast(inf2.props.max, Int);
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("tailWhip");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("tailWhip");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.addFrontRect(cast(inf3.props.width, Float), cast(inf3.props.height, Float), inf3.props.x, inf3.props.y, null);
         atk3.dynOnChargeStart = () -> {
@@ -735,7 +735,7 @@ class Medusa extends en.mob.Boss {
             return;
         }
         this.updateSightCone();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("gorgonLook");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("gorgonLook");
         var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
@@ -766,7 +766,7 @@ class Medusa extends en.mob.Boss {
     }
 
     public function medusaLookEnd(): Void {
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("gorgonLook");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("gorgonLook");
         this.spr.get_anim().play("PetrificationToIdle", null, null);
         var _tween: Tween;
         if (this.lookDarkness != null) {
@@ -809,7 +809,7 @@ class Medusa extends en.mob.Boss {
         if (this.sightCone == null) {
             return;
         }
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("gorgonLook");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("gorgonLook");
         var startX: Float = this.get_headX();
         var endX: Float = this.get_headX() + cast(inf.props.width, Float) * this.dir * 24.0;
         var headY: Float = this.get_headY();

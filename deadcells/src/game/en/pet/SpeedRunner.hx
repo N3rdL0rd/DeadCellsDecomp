@@ -15,14 +15,14 @@ class SpeedRunner extends en.Pet {
     @:s public var ty: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, p: Entity, i: tool.InventItem) {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         super(lvl, x, y, p, i);
         super.disableAllPhysics();
         this.tx = (this.cx + this.xr) * 24.0;
         this.ty = (this.cy + this.yr) * 24.0;
         if (this._baseInfCache == null) {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
             this._baseInfCache = itemData;
         } else {
             itemData = this._baseInfCache;
@@ -83,22 +83,22 @@ class SpeedRunner extends en.Pet {
     }
 
     public function onMobDeath(): Void {
-        var itemData: Rows.ItemRow2;
-        var commonProps2: Rows.ItemRowCommonProps;
-        var item4: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var commonProps2: Data.Item_commonProps;
+        var item4: Data.Item;
         var item5: tool.InventItem;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         var item6: tool.InventItem;
-        var itemData3: Rows.ItemRow2;
-        var commonProps3: Rows.ItemRowCommonProps;
-        var item7: Rows.ItemRow2;
+        var itemData3: Data.Item;
+        var commonProps3: Data.Item_commonProps;
+        var item7: Data.Item;
         var item8: tool.InventItem;
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         this._level.fx.smallIceExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 6895050);
         this._level.fx.powerLink((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (cast this.parent : en.Hero).get_headX(), (cast this.parent : en.Hero).get_headY(), 0.0, 6895050, 0.8);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var buffedInfCache: Rows.ItemRow2;
+        var buffedInfCache: Data.Item;
         if (this.cd != null && this.cd.has("buffed")) {
             if (this._buffedInfCache != null) {
                 buffedInfCache = this._buffedInfCache;
@@ -106,17 +106,17 @@ class SpeedRunner extends en.Pet {
                 if (this._baseInfCache == null) {
                     var item3: tool.InventItem;
                     item3 = this.item;
-                    itemData = (cast item3.getItemData());
+                    itemData = (item3.getItemData());
                     this._baseInfCache = itemData;
                 } else {
                     itemData = this._baseInfCache;
                 }
                 commonProps2 = itemData.commonProps;
-                item4 = (cast ((cast commonProps2 : Data.Item_commonProps).item));
+                item4 = (cast (commonProps2.item));
                 if (item4 == null) {
                     if (this._baseInfCache == null) {
                         item5 = this.item;
-                        itemData2 = (cast item5.getItemData());
+                        itemData2 = (item5.getItemData());
                         this._baseInfCache = itemData2;
                         buffedInfCache = itemData2;
                     } else {
@@ -125,13 +125,13 @@ class SpeedRunner extends en.Pet {
                 } else {
                     if (this._baseInfCache == null) {
                         item6 = this.item;
-                        itemData3 = (cast item6.getItemData());
+                        itemData3 = (item6.getItemData());
                         this._baseInfCache = itemData3;
                     } else {
                         itemData3 = this._baseInfCache;
                     }
                     commonProps3 = itemData3.commonProps;
-                    item7 = (cast ((cast commonProps3 : Data.Item_commonProps).item));
+                    item7 = (cast (commonProps3.item));
                     this._buffedInfCache = item7;
                     buffedInfCache = item7;
                 }
@@ -139,7 +139,7 @@ class SpeedRunner extends en.Pet {
         } else {
             if (this._baseInfCache == null) {
                 item8 = this.item;
-                itemData4 = (cast item8.getItemData());
+                itemData4 = (item8.getItemData());
                 this._baseInfCache = itemData4;
                 buffedInfCache = itemData4;
             } else {
@@ -159,65 +159,65 @@ class SpeedRunner extends en.Pet {
         var parent3: Entity;
         var parentCellY: Float;
         var item3: tool.InventItem;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var a: Float;
         var dx2: Float;
         var cosVal: Float;
-        var buffedInfCache: Rows.ItemRow2;
+        var buffedInfCache: Data.Item;
         var item4: tool.InventItem;
-        var itemData2: Rows.ItemRow2;
-        var commonProps2: Rows.ItemRowCommonProps;
-        var item5: Rows.ItemRow2;
+        var itemData2: Data.Item;
+        var commonProps2: Data.Item_commonProps;
+        var item5: Data.Item;
         var item6: tool.InventItem;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         var item7: tool.InventItem;
-        var itemData4: Rows.ItemRow2;
-        var commonProps3: Rows.ItemRowCommonProps;
-        var item8: Rows.ItemRow2;
+        var itemData4: Data.Item;
+        var commonProps3: Data.Item_commonProps;
+        var item8: Data.Item;
         var item9: tool.InventItem;
-        var itemData5: Rows.ItemRow2;
+        var itemData5: Data.Item;
         var dy2: Float;
         var sinVal: Float;
-        var buffedInfCache2: Rows.ItemRow2;
+        var buffedInfCache2: Data.Item;
         var item10: tool.InventItem;
-        var itemData6: Rows.ItemRow2;
-        var commonProps4: Rows.ItemRowCommonProps;
-        var item11: Rows.ItemRow2;
+        var itemData6: Data.Item;
+        var commonProps4: Data.Item_commonProps;
+        var item11: Data.Item;
         var item12: tool.InventItem;
-        var itemData7: Rows.ItemRow2;
+        var itemData7: Data.Item;
         var item13: tool.InventItem;
-        var itemData8: Rows.ItemRow2;
-        var commonProps5: Rows.ItemRowCommonProps;
-        var item14: Rows.ItemRow2;
+        var itemData8: Data.Item;
+        var commonProps5: Data.Item_commonProps;
+        var item14: Data.Item;
         var item15: tool.InventItem;
-        var itemData9: Rows.ItemRow2;
+        var itemData9: Data.Item;
         var flag: Bool;
-        var buffedInfCache3: Rows.ItemRow2;
+        var buffedInfCache3: Data.Item;
         var item16: tool.InventItem;
-        var itemData10: Rows.ItemRow2;
-        var commonProps6: Rows.ItemRowCommonProps;
-        var item17: Rows.ItemRow2;
+        var itemData10: Data.Item;
+        var commonProps6: Data.Item_commonProps;
+        var item17: Data.Item;
         var item18: tool.InventItem;
-        var itemData11: Rows.ItemRow2;
+        var itemData11: Data.Item;
         var item19: tool.InventItem;
-        var itemData12: Rows.ItemRow2;
-        var commonProps7: Rows.ItemRowCommonProps;
-        var item20: Rows.ItemRow2;
+        var itemData12: Data.Item;
+        var commonProps7: Data.Item_commonProps;
+        var item20: Data.Item;
         var item21: tool.InventItem;
-        var itemData13: Rows.ItemRow2;
-        var buffedInfCache4: Rows.ItemRow2;
+        var itemData13: Data.Item;
+        var buffedInfCache4: Data.Item;
         var item22: tool.InventItem;
-        var itemData14: Rows.ItemRow2;
-        var commonProps8: Rows.ItemRowCommonProps;
-        var item23: Rows.ItemRow2;
+        var itemData14: Data.Item;
+        var commonProps8: Data.Item_commonProps;
+        var item23: Data.Item;
         var item24: tool.InventItem;
-        var itemData15: Rows.ItemRow2;
+        var itemData15: Data.Item;
         var item25: tool.InventItem;
-        var itemData16: Rows.ItemRow2;
-        var commonProps9: Rows.ItemRowCommonProps;
-        var item26: Rows.ItemRow2;
+        var itemData16: Data.Item;
+        var commonProps9: Data.Item_commonProps;
+        var item26: Data.Item;
         var item27: tool.InventItem;
-        var itemData17: Rows.ItemRow2;
+        var itemData17: Data.Item;
         super.fixedUpdate();
         if (!super.aiLocked()) {
             if (!this.cd.hasSetS("trackParent", 0.2, false)) {
@@ -227,7 +227,7 @@ class SpeedRunner extends en.Pet {
                 parentCellY = parent3.cy + parent3.yr;
                 if (this._baseInfCache == null) {
                     item3 = this.item;
-                    itemData = (cast item3.getItemData());
+                    itemData = (item3.getItemData());
                     this._baseInfCache = itemData;
                 } else {
                     itemData = this._baseInfCache;
@@ -250,17 +250,17 @@ class SpeedRunner extends en.Pet {
                     } else {
                         if (this._baseInfCache == null) {
                             item4 = this.item;
-                            itemData2 = (cast item4.getItemData());
+                            itemData2 = (item4.getItemData());
                             this._baseInfCache = itemData2;
                         } else {
                             itemData2 = this._baseInfCache;
                         }
                         commonProps2 = itemData2.commonProps;
-                        item5 = (cast ((cast commonProps2 : Data.Item_commonProps).item));
+                        item5 = (cast (commonProps2.item));
                         if (item5 == null) {
                             if (this._baseInfCache == null) {
                                 item6 = this.item;
-                                itemData3 = (cast item6.getItemData());
+                                itemData3 = (item6.getItemData());
                                 this._baseInfCache = itemData3;
                                 buffedInfCache = itemData3;
                             } else {
@@ -269,13 +269,13 @@ class SpeedRunner extends en.Pet {
                         } else {
                             if (this._baseInfCache == null) {
                                 item7 = this.item;
-                                itemData4 = (cast item7.getItemData());
+                                itemData4 = (item7.getItemData());
                                 this._baseInfCache = itemData4;
                             } else {
                                 itemData4 = this._baseInfCache;
                             }
                             commonProps3 = itemData4.commonProps;
-                            item8 = (cast ((cast commonProps3 : Data.Item_commonProps).item));
+                            item8 = (cast (commonProps3.item));
                             this._buffedInfCache = item8;
                             buffedInfCache = item8;
                         }
@@ -283,7 +283,7 @@ class SpeedRunner extends en.Pet {
                 } else {
                     if (this._baseInfCache == null) {
                         item9 = this.item;
-                        itemData5 = (cast item9.getItemData());
+                        itemData5 = (item9.getItemData());
                         this._baseInfCache = itemData5;
                         buffedInfCache = itemData5;
                     } else {
@@ -299,17 +299,17 @@ class SpeedRunner extends en.Pet {
                     } else {
                         if (this._baseInfCache == null) {
                             item10 = this.item;
-                            itemData6 = (cast item10.getItemData());
+                            itemData6 = (item10.getItemData());
                             this._baseInfCache = itemData6;
                         } else {
                             itemData6 = this._baseInfCache;
                         }
                         commonProps4 = itemData6.commonProps;
-                        item11 = (cast ((cast commonProps4 : Data.Item_commonProps).item));
+                        item11 = (cast (commonProps4.item));
                         if (item11 == null) {
                             if (this._baseInfCache == null) {
                                 item12 = this.item;
-                                itemData7 = (cast item12.getItemData());
+                                itemData7 = (item12.getItemData());
                                 this._baseInfCache = itemData7;
                                 buffedInfCache2 = itemData7;
                             } else {
@@ -318,13 +318,13 @@ class SpeedRunner extends en.Pet {
                         } else {
                             if (this._baseInfCache == null) {
                                 item13 = this.item;
-                                itemData8 = (cast item13.getItemData());
+                                itemData8 = (item13.getItemData());
                                 this._baseInfCache = itemData8;
                             } else {
                                 itemData8 = this._baseInfCache;
                             }
                             commonProps5 = itemData8.commonProps;
-                            item14 = (cast ((cast commonProps5 : Data.Item_commonProps).item));
+                            item14 = (cast (commonProps5.item));
                             this._buffedInfCache = item14;
                             buffedInfCache2 = item14;
                         }
@@ -332,7 +332,7 @@ class SpeedRunner extends en.Pet {
                 } else {
                     if (this._baseInfCache == null) {
                         item15 = this.item;
-                        itemData9 = (cast item15.getItemData());
+                        itemData9 = (item15.getItemData());
                         this._baseInfCache = itemData9;
                         buffedInfCache2 = itemData9;
                     } else {
@@ -360,17 +360,17 @@ class SpeedRunner extends en.Pet {
                 } else {
                     if (this._baseInfCache == null) {
                         item16 = this.item;
-                        itemData10 = (cast item16.getItemData());
+                        itemData10 = (item16.getItemData());
                         this._baseInfCache = itemData10;
                     } else {
                         itemData10 = this._baseInfCache;
                     }
                     commonProps6 = itemData10.commonProps;
-                    item17 = (cast ((cast commonProps6 : Data.Item_commonProps).item));
+                    item17 = (cast (commonProps6.item));
                     if (item17 == null) {
                         if (this._baseInfCache == null) {
                             item18 = this.item;
-                            itemData11 = (cast item18.getItemData());
+                            itemData11 = (item18.getItemData());
                             this._baseInfCache = itemData11;
                             buffedInfCache3 = itemData11;
                         } else {
@@ -379,13 +379,13 @@ class SpeedRunner extends en.Pet {
                     } else {
                         if (this._baseInfCache == null) {
                             item19 = this.item;
-                            itemData12 = (cast item19.getItemData());
+                            itemData12 = (item19.getItemData());
                             this._baseInfCache = itemData12;
                         } else {
                             itemData12 = this._baseInfCache;
                         }
                         commonProps7 = itemData12.commonProps;
-                        item20 = (cast ((cast commonProps7 : Data.Item_commonProps).item));
+                        item20 = (cast (commonProps7.item));
                         this._buffedInfCache = item20;
                         buffedInfCache3 = item20;
                     }
@@ -393,7 +393,7 @@ class SpeedRunner extends en.Pet {
             } else {
                 if (this._baseInfCache == null) {
                     item21 = this.item;
-                    itemData13 = (cast item21.getItemData());
+                    itemData13 = (item21.getItemData());
                     this._baseInfCache = itemData13;
                     buffedInfCache3 = itemData13;
                 } else {
@@ -407,17 +407,17 @@ class SpeedRunner extends en.Pet {
                 } else {
                     if (this._baseInfCache == null) {
                         item22 = this.item;
-                        itemData14 = (cast item22.getItemData());
+                        itemData14 = (item22.getItemData());
                         this._baseInfCache = itemData14;
                     } else {
                         itemData14 = this._baseInfCache;
                     }
                     commonProps8 = itemData14.commonProps;
-                    item23 = (cast ((cast commonProps8 : Data.Item_commonProps).item));
+                    item23 = (cast (commonProps8.item));
                     if (item23 == null) {
                         if (this._baseInfCache == null) {
                             item24 = this.item;
-                            itemData15 = (cast item24.getItemData());
+                            itemData15 = (item24.getItemData());
                             this._baseInfCache = itemData15;
                             buffedInfCache4 = itemData15;
                         } else {
@@ -426,13 +426,13 @@ class SpeedRunner extends en.Pet {
                     } else {
                         if (this._baseInfCache == null) {
                             item25 = this.item;
-                            itemData16 = (cast item25.getItemData());
+                            itemData16 = (item25.getItemData());
                             this._baseInfCache = itemData16;
                         } else {
                             itemData16 = this._baseInfCache;
                         }
                         commonProps9 = itemData16.commonProps;
-                        item26 = (cast ((cast commonProps9 : Data.Item_commonProps).item));
+                        item26 = (cast (commonProps9.item));
                         this._buffedInfCache = item26;
                         buffedInfCache4 = item26;
                     }
@@ -440,7 +440,7 @@ class SpeedRunner extends en.Pet {
             } else {
                 if (this._baseInfCache == null) {
                     item27 = this.item;
-                    itemData17 = (cast item27.getItemData());
+                    itemData17 = (item27.getItemData());
                     this._baseInfCache = itemData17;
                     buffedInfCache4 = itemData17;
                 } else {

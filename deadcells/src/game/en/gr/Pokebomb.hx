@@ -81,7 +81,7 @@ class Pokebomb extends en.gr.GrenadeSkill {
                 if (t._infos == null) {
                     t._infos = Data.mob.byId.get(t.type);
                 }
-                flag = t._infos.genTags & 1 << 2 != 0;
+                flag = t._infos.genTags.has(Data.Mob_genTags.WorldBoss);
             } else {
                 flag = true;
             }
@@ -97,7 +97,7 @@ class Pokebomb extends en.gr.GrenadeSkill {
                 if (t._infos == null) {
                     t._infos = Data.mob.byId.get(t.type);
                 }
-                if (user.getPokebombBlueprintFor(t._infos.id, cast this._level.game.hero.blueprints) == null) {
+                if (user.getPokebombBlueprintFor(t._infos.id.toString(), cast this._level.game.hero.blueprints) == null) {
                     super.popError(Lang.t._("Aucun nouveau schéma à tirer de cette créature."), null);
                     this.dropItem(this.item);
                 } else {

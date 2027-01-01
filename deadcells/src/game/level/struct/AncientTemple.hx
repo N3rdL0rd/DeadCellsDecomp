@@ -9,7 +9,7 @@ class AncientTemple extends level.LevelStruct {
     public var branches: Array<String>;
     public var mainCombats: Array<RoomNode>;
 
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         this.mainCombats = ([] : Array<RoomNode>);
         this.branches = ([] : Array<String>);
         super(user, level, rng);
@@ -106,12 +106,12 @@ class AncientTemple extends level.LevelStruct {
     }
 
     public override function buildEssentialLoreRooms(): Void {
-        var rooms = (cast (cast (Data.loreRoom.all)) : Array<Rows.LoreRoomRow>);
+        var rooms = Data.loreRoom.all;
         var i = 0;
         while (i < rooms.length) {
             var r = rooms[i++];
             var flag: Bool;
-            if (r.room == "PortableDoorLore" && this.canGenerateThisLoreRoom(r)) {
+            if (r.roomId == Data.RoomKind.PortableDoorLore && this.canGenerateThisLoreRoom(r)) {
                 var rng: Rand;
                 rng = this.rng;
                 var seed: Float;
@@ -127,8 +127,8 @@ class AncientTemple extends level.LevelStruct {
         }
     }
 
-    public override function canGenerateThisLoreRoom(lore: Rows.LoreRoomRow): Bool {
-        return (lore.room != "PortableDoorLore" || pr.Game.ME == null || !pr.Game.ME.user.itemMeta.hasRevealedItem("PortableDoor")) && super.canGenerateThisLoreRoom(lore);
+    public override function canGenerateThisLoreRoom(lore: Data.LoreRoom): Bool {
+        return (lore.roomId != Data.RoomKind.PortableDoorLore || pr.Game.ME == null || !pr.Game.ME.user.itemMeta.hasRevealedItem("PortableDoor")) && super.canGenerateThisLoreRoom(lore);
     }
 
     public override function finalize(): Void {

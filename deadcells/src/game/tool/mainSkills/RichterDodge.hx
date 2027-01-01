@@ -13,7 +13,7 @@ import en.Active;
 class RichterDodge extends tool.mainSkills.Dodge {
     @:s public var dodgeLock: Bool = false;
 
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Data.Hero_skills) {
         super(hero, game, skillInfos);
     }
 
@@ -328,11 +328,11 @@ class RichterDodge extends tool.mainSkills.Dodge {
         var hero: en.Hero = this.hero;
         var heroDir2: Float = heroDir;
         var spdComboKills: Float = hero.spdComboKills;
-        var props: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = hero.get_infos().props;
+        var props: Data.Hero_props = hero.get_infos().props;
         var value: Float = (spdComboKills >= props.speedComboMaxMobs ? 1.0 : (hero.spdComboKills >= hero.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
         var value2: Float = 1.0 + propsSpeedComboRoll * value;
         var highestAffectValue: Float = (this.hero.affects[116].length > 0 ? this.hero.getHighestAffectValue(116) : 0.0);
-        var prct: Null<Float> = (this.hero.affects[72].length > 0 ? (cast Data.item.byId.get("P_Traps") : Rows.ItemRow2).props.prct2 : 0.0);
+        var prct: Null<Float> = (this.hero.affects[72].length > 0 ? Data.item.byId.get("P_Traps").props.prct2 : 0.0);
         var value3: Float = heroDir2 * (value2 + 0.33 * (highestAffectValue + cast(prct, Float) + (this.hero.affects[69].length > 0 ? 0.4 : 0.0) + (this.hero.affects[71].length > 0 ? 0.2 : 0.0) + (this.hero.affects[70].length > 0 ? 0.2 : 0.0) + this.hero.activeSkillsManager.getDodgeSpeedMul()));
         var propsSpeed: Float = cast(this.skillInfos.props.speed, Float);
         var value4: Float = cast(this.skillInfos.props.speed, Float) * cast(this.skillInfos.props.pct, Float);
@@ -387,7 +387,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
                 }
             case 77:
                 if (isActive) {
-                    this.cooldown = this.skillInfos.cooldown * cast((cast Data.item.byId.get("ExtraHeal") : Rows.ItemRow2).props.buff, Float);
+                    this.cooldown = this.skillInfos.cooldown * cast(Data.item.byId.get("ExtraHeal").props.buff, Float);
                 } else {
                     this.cooldown = this.skillInfos.cooldown;
                 }
@@ -426,7 +426,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
             case BossRushStatueUnlock(id):
                 kindId = id;
         }
-        if (kindId == this.skillInfos.requiredItem && this.hero._level.game.user.tutorial.tryToStart("RichterDodge")) {
+        if (kindId == this.skillInfos.requiredItemId.toString() && this.hero._level.game.user.tutorial.tryToStart("RichterDodge")) {
             this.hero.createTutoControlTip(1, Lang.t._("DLCP_DASH_RUNE_NAME"));
         }
     }

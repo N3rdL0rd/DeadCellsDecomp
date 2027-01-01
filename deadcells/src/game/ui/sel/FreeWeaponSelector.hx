@@ -231,7 +231,7 @@ class FreeWeaponSelector extends TieredItemSelector {
                 var j: Int = i2;
                 i2++;
                 var affix = legendAffixes[j];
-                ii.addAffix(affix.affix);
+                ii.addAffix(affix.affixId.toString());
             }
             ii.addAffix("Colorless");
         } else {

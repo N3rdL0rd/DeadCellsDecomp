@@ -161,19 +161,19 @@ class BossRushData implements hxbit.Serializable {
     }
 
     public function hasSeenEnoughBoss(isShort: Bool): Bool {
-        var rtIterator57Rows = (cast (cast (Data.bossRush.all)) : Array<Rows.LevelRow3>);
+        var rtIterator57Rows = Data.bossRush.all;
         var rtIterator57Index: Int = 0;
         while (rtIterator57Index < rtIterator57Rows.length) {
             var brData = rtIterator57Rows[rtIterator57Index++];
             var count: Int;
             count = 0;
             var length: Int = (isShort ? 1 : brData.longModeLength);
-            var rtIterator345Rows = (cast brData.bosses : Array<Rows.BossRushBossesRow>);
+            var rtIterator345Rows = brData.bosses;
             var rtIterator345Index: Int = 0;
             while (rtIterator345Index < rtIterator345Rows.length) {
                 var stage = rtIterator345Rows[rtIterator345Index++];
                 var dlc2: String;
-                dlc2 = (stage : Data.BossRush_bosses).boss.dlc;
+                dlc2 = stage.boss.dlcId.toString();
                 var installMaskCacheDirty: Bool;
                 if (dlc2 != null) {
                     var enumFromCdbId: tool.DLCId;
@@ -212,7 +212,7 @@ class BossRushData implements hxbit.Serializable {
                 var installMaskCacheDirty2: Bool;
                 if (installMaskCacheDirty) {
                     var dlc3: String;
-                    dlc3 = (stage : Data.BossRush_bosses).level.dlc;
+                    dlc3 = stage.level.dlcId.toString();
                     if (dlc3 != null) {
                         var enumFromCdbId2: tool.DLCId;
                         enumFromCdbId2 = tool.DLC.getEnumFromCdbId(dlc3);
@@ -250,7 +250,7 @@ class BossRushData implements hxbit.Serializable {
                 } else {
                     installMaskCacheDirty2 = false;
                 }
-                if (!installMaskCacheDirty2 || pr.Game.ME.user.userStats.getReachedBiomeCount(stage.level) <= 0) {
+                if (!installMaskCacheDirty2 || pr.Game.ME.user.userStats.getReachedBiomeCount(stage.levelId.toString()) <= 0) {
                     continue;
                 }
                 count++;

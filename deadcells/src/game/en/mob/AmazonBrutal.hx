@@ -27,7 +27,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
     @:s public var walking: Bool = false;
     @:s public var wallSide: String = "";
     @:s public var spotInBossRoom: tool.CPoint;
-    public var infTeleport: Rows.MobSkillRow;
+    public var infTeleport: Data.Mob_skill;
     public var hitCountOnDash: Int = 0;
     public var stoppedDashFromFrost: Bool = false;
     @:s public var brutalBossRushModifiers: { var dashChargeMultiplier: Float; var dashSpeedMultiplier: Float; };
@@ -169,7 +169,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var playCcAtkBump: ((Rows.MobSkillRow) -> Void) = function(inf) {
+        var playCcAtkBump: ((Data.Mob_skill) -> Void) = function(inf) {
         var speedBump: Null<Float> = inf.props.bump;
         if (this.inBossRoom()) {
             speedBump = cast(inf.props.bump, Float) + 0.4;
@@ -182,7 +182,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         distCoeff = (distCoeff < 0.0 ? 0.0 : (distCoeff > 1.0 ? 1.0 : distCoeff));
         this.bump(cast(speedBump, Float) * this.dir * distCoeff, 0.0, null);
     };
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("atkC");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("atkC");
         var a: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         var w: Float = inf.radius * 24.0;
         var h: Float = 96.0;
@@ -231,7 +231,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, tier);
             tool.atk.AttackUtils.hit(a, arg);
         };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("atkB");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("atkB");
         var a4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         var w = inf4.radius * 24.0;
         var h = 48.0;
@@ -271,7 +271,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         tool.atk.AttackUtils.hit(a, inf);
         return;
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("atkA");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("atkA");
         var a2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         var w = inf2.radius * 24.0;
         var h = 48.0;
@@ -311,7 +311,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         tool.atk.AttackUtils.hit(a, inf);
         return;
     };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("dashAtk");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("dashAtk");
         var a3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         var distToTarget: Float = 0.0;
         var angleToTarget: Float = 0.0;
@@ -1508,7 +1508,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         }
     }
 
-    public override function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
+    public override function applyBossRushModifier(bossRushProps: Data.BossRush_bosses_props): Void {
         super.applyBossRushModifier(bossRushProps);
         super.setColorMap("ServanteC", "bossRushHard", null);
         if (bossRushProps.speed != null) {

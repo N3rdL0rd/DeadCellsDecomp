@@ -156,7 +156,7 @@ class DualBow extends tool.weap.BaseBow {
             b.enableHeroFalling(null);
             b.shootFromWeapon(this, 0, 5.0 - cast(dist, Float) * 0.5 + cast(dist, Float) * i / (n - 1));
             b.maxDist = (cast 11) * 24.0;
-            var curSkillInf: Rows.StrikeRow = super.get_curSkillInf();
+            var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
             var glowColor3: Int = cast(curSkillInf.glowColor, Int);
             var line: en.BulletTail = en.BulletTail.Line(glowColor3, 0.3, null);
             b.tail = line;
@@ -229,7 +229,7 @@ class DualBow extends tool.weap.BaseBow {
             } else {
                 bSpr.setEmptyTexture();
             }
-            var curSkillInf2: Rows.StrikeRow = super.get_curSkillInf();
+            var curSkillInf2: Data.Weapon_strikeChain = super.get_curSkillInf();
             var glowColor5: Int = cast(curSkillInf2.glowColor, Int);
             var value2: Null<Float> = cast 2;
             if (value2 == null) {

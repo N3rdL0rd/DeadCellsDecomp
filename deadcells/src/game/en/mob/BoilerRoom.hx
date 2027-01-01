@@ -327,7 +327,7 @@ class BoilerRoom extends en.Mob {
         if (this.black) {
             return;
         }
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("ccTop");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("ccTop");
         if (this.areaVertUp == null) {
             this.areaVertUp = new tool.Area(inf.radius * 24.0, cast(inf.props.height, Float) * 24.0);
             this.areaVertUp.setRelativePos(this, 0.0, -this.areaVertUp.heiPx * 0.5);
@@ -1193,7 +1193,7 @@ class BoilerRoom extends en.Mob {
             }
             return;
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("ccBody");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("ccBody");
         var announced2: Bool = false;
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk3.addFrontRect(inf2.radius, cast(inf2.props.height, Float), null, null, null);
@@ -4729,7 +4729,7 @@ class BoilerRoom extends en.Mob {
                 }
                 var propsColor4: Int;
                 propsColor4 = cast(propsColor3, Int);
-                var props: Rows.MobRowProps;
+                var props: Data.Mob_props;
                 props = this._infos.props;
                 var color: Null<Int>;
                 color = props.color2;

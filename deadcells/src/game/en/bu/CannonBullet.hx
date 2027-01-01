@@ -13,9 +13,9 @@ class CannonBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [133, 1428, 38538];
 
     public var reflectLight: HSprite;
-    public var weaponProps: Rows.ItemRowProps;
+    public var weaponProps: Data.Item_props;
 
-    public function new(from: Entity, a: tool.atk.AttackData, ang: Float, weaponProps: Rows.ItemRowProps, spd: Null<Float> = 1.0) {
+    public function new(from: Entity, a: tool.atk.AttackData, ang: Float, weaponProps: Data.Item_props, spd: Null<Float> = 1.0) {
         super(from, a, ang, spd, null);
         this.parent = from;
         this.weaponProps = weaponProps;
@@ -539,20 +539,20 @@ class CannonBullet extends en.Bullet {
             var n52: Null<Int> = 5;
             var metaBit: Null<Int> = null;
             var visualBit: Null<Int> = null;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
+            var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
             if (genBit != null) {
-                flag15 = infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0;
+                flag15 = infosFlagsProps.genFlags.toInt() & 1 << cast(genBit, Int) != 0;
             } else {
                 if (lootBit != null) {
-                    flag15 = infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0;
+                    flag15 = infosFlagsProps.lootFlags.toInt() & 1 << cast(lootBit, Int) != 0;
                 } else {
                     if (n52 != null) {
-                        flag15 = infosFlagsProps.gameplayFlags & 1 << cast(n52, Int) != 0;
+                        flag15 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n52, Int) != 0;
                     } else {
                         if (metaBit != null) {
-                            flag15 = infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0;
+                            flag15 = infosFlagsProps.metaFlags.toInt() & 1 << cast(metaBit, Int) != 0;
                         } else {
-                            flag15 = (visualBit != null ? infosFlagsProps.visualFlags & 1 << cast(visualBit, Int) != 0 : true);
+                            flag15 = (visualBit != null ? infosFlagsProps.visualFlags.toInt() & 1 << cast(visualBit, Int) != 0 : true);
                         }
                     }
                 }

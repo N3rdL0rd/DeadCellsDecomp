@@ -61,20 +61,20 @@ class DookuInteractionSpawnBats extends en.dookuInteractions.DookuInteraction {
     public override function dynOnExecute(): Void {
         var dmgTier: Int = this.parent._level.map.mobDmgTier;
         var lifeTier: Int = this.parent._level.map.mobLifeTier;
-        var cx: Int = Std.int(this.parent.cx + cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.offsetCx, Float) * this.parent.dir);
-        var cy: Int = Std.int(this.parent.cy + cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.offsetCy, Float));
-        var propsCount: Null<Int> = (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.count;
+        var cx: Int = Std.int(this.parent.cx + cast(Data.dookuInteraction.byId.get(this.type).props.offsetCx, Float) * this.parent.dir);
+        var cy: Int = Std.int(this.parent.cy + cast(Data.dookuInteraction.byId.get(this.type).props.offsetCy, Float));
+        var propsCount: Null<Int> = Data.dookuInteraction.byId.get(this.type).props.count;
         for (i in 0...cast(propsCount, Int)) {
             var parentDelayer: Delayer;
             parentDelayer = this.parent.delayer;
             parentDelayer.addS(null, () -> {
         var bat: en.Mob = en.Mob.create("BatDasherPurple", this.parent._level, cx, cy, dmgTier, lifeTier);
         bat.setPosCase(cx, cy, null, null);
-        var value: Float = cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.bumpX, Float) * this.parent.dir;
-        var negBumpY: Float = -cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.bumpY, Float);
-        var propsBumpY: Float = cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.bumpY, Float);
+        var value: Float = cast(Data.dookuInteraction.byId.get(this.type).props.bumpX, Float) * this.parent.dir;
+        var negBumpY: Float = -cast(Data.dookuInteraction.byId.get(this.type).props.bumpY, Float);
+        var propsBumpY: Float = cast(Data.dookuInteraction.byId.get(this.type).props.bumpY, Float);
         bat.bump(value, negBumpY + Math.random() * (propsBumpY - negBumpY), null);
-    }, cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.delay, Float) * i);
+    }, cast(Data.dookuInteraction.byId.get(this.type).props.delay, Float) * i);
         }
     }
 }

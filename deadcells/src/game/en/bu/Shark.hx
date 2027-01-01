@@ -45,7 +45,7 @@ class Shark extends en.Bullet {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }
-                flag = mob._infos.genTags & 1 << 2 != 0;
+                flag = mob._infos.genTags.has(Data.Mob_genTags.WorldBoss);
             } else {
                 flag = false;
             }

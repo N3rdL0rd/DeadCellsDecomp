@@ -23,14 +23,14 @@ class User implements hxbit.Serializable {
                     heroSkin = "PrisonerDefault";
                 }
                 try {
-                    var row: Rows.ItemRow2 = (cast Data.item.byId.get(heroSkin));
+                    var row: Data.Item = Data.item.byId.get(heroSkin);
                     if (row == null) {
                         heroSkin = "PrisonerDefault";
                     }
                 } catch (var13:Dynamic) {
                     heroSkin = "PrisonerDefault";
                 }
-                                if ((cast Data.item.byId.get(heroSkin) : Rows.ItemRow2).group != 13) {
+                                if (Data.item.byId.get(heroSkin).group != Data.Item_group.Skin) {
                     throw heroSkin + " is not a Skin ID !";
                 }
         return this.heroSkin = heroSkin;
@@ -53,14 +53,14 @@ class User implements hxbit.Serializable {
                     heroHeadSkin = "BaseFlame";
                 }
                 try {
-                    var row: Rows.ItemRow2 = (cast Data.item.byId.get(heroHeadSkin));
+                    var row: Data.Item = Data.item.byId.get(heroHeadSkin);
                     if (row == null) {
                         heroHeadSkin = "BaseFlame";
                     }
                 } catch (var13:Dynamic) {
                     heroHeadSkin = "BaseFlame";
                 }
-                                if ((cast Data.item.byId.get(heroHeadSkin) : Rows.ItemRow2).group != 14) {
+                                if (Data.item.byId.get(heroHeadSkin).group != Data.Item_group.Head) {
                     throw heroHeadSkin + " is not a Skin ID !";
                 }
         return this.heroHeadSkin = heroHeadSkin;
@@ -83,14 +83,14 @@ class User implements hxbit.Serializable {
                 heroSkin = "PrisonerDefault";
             }
             try {
-                var item: Rows.ItemRow2 = (cast Data.item.byId.get(heroSkin));
+                var item: Data.Item = Data.item.byId.get(heroSkin);
                 if (item == null) {
                     heroSkin = "PrisonerDefault";
                 }
             } catch (item:Dynamic) {
                 heroSkin = "PrisonerDefault";
             }
-            var group2: Int = (cast Data.item.byId.get(heroSkin) : Rows.ItemRow2).group;
+            var group2: Int = Data.item.byId.get(heroSkin).group.toInt();
             if (group2 != 13) {
                 throw heroSkin + " is not a Skin ID !";
             }
@@ -107,14 +107,14 @@ class User implements hxbit.Serializable {
                 heroHeadSkin = "BaseFlame";
             }
             try {
-                var item: Rows.ItemRow2 = (cast Data.item.byId.get(heroHeadSkin));
+                var item: Data.Item = Data.item.byId.get(heroHeadSkin);
                 if (item == null) {
                     heroHeadSkin = "BaseFlame";
                 }
             } catch (item:Dynamic) {
                 heroHeadSkin = "BaseFlame";
             }
-            var group3: Int = (cast Data.item.byId.get(heroHeadSkin) : Rows.ItemRow2).group;
+            var group3: Int = Data.item.byId.get(heroHeadSkin).group.toInt();
             if (group3 != 14) {
                 throw heroHeadSkin + " is not a Skin ID !";
             }
@@ -124,26 +124,26 @@ class User implements hxbit.Serializable {
         this.init();
     }
 
-    public function getHeroSkinInfos(): Rows.SkinRow {
-        var varArr0_92 = (cast (cast (Data.skin.all)) : Array<Rows.SkinRow>);
+    public function getHeroSkinInfos(): Data.Skin {
+        var varArr0_92 = Data.skin.all;
         var varI0_92: Int = 0;
         while (true) {
             if (varI0_92 >= varArr0_92.length) break;
             var s = varArr0_92[varI0_92++];
-            if (s.group == 1 && s.item == this.heroSkin) {
+            if (s.group == Data.Skin_group.PlayableCharacters && s.itemId.toString() == this.heroSkin) {
                 return s;
             }
         }
         throw "There is no Playable Characters skin data for " + this.heroSkin;
     }
 
-    public function getHeroHeadSkinInfos(): { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; } {
-        var varArr1_101 = (cast (cast (Data.customHead.all)) : Array<{ var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; }>);
+    public function getHeroHeadSkinInfos(): Data.CustomHead {
+        var varArr1_101 = Data.customHead.all;
         var varI1_101: Int = 0;
         while (true) {
             if (varI1_101 >= varArr1_101.length) break;
             var head = varArr1_101[varI1_101++];
-            if (head.item == this.heroHeadSkin) {
+            if (head.itemId.toString() == this.heroHeadSkin) {
                 return head;
             }
         }
@@ -199,24 +199,24 @@ class User implements hxbit.Serializable {
 
     public function getDailyRewards(): Array<String> {
         var out: Array<String> = ([] : Array<String>);
-        var copy: Array<{ var item: String; var step: Int; }> = (cast Data.dailyReward.all : Array<{ var item: String; var step: Int; }>).copy();
-        var fn: ({ var item: String; var step: Int; }, { var item: String; var step: Int; }) -> Int = (a, b) -> a.step - b.step;
+        var copy: Array<Data.DailyReward> = Data.dailyReward.all.toArrayCopy();
+        var fn: (Data.DailyReward, Data.DailyReward) -> Int = (a, b) -> a.step - b.step;
         copy.sort(fn);
         for (dr in copy) {
-            if (this.itemMeta.hasUnlockedItem(dr.item) || this.userStats.dailyRunWon + 1 < dr.step) {
+            if (this.itemMeta.hasUnlockedItem(dr.itemId.toString()) || this.userStats.dailyRunWon + 1 < dr.step) {
                 continue;
             }
-            out.push(dr.item);
+            out.push(dr.itemId.toString());
         }
         return out;
     }
 
     public function getNextStepDailyReward(): Null<Int> {
-        var copy: Array<{ var item: String; var step: Int; }> = (cast Data.dailyReward.all : Array<{ var item: String; var step: Int; }>).copy();
-        var fn: ((Dynamic, Dynamic) -> Int) = (var0: { var item: String; var step: Int; }, var1: { var item: String; var step: Int; }) -> var0.step - var1.step;
+        var copy: Array<Data.DailyReward> = Data.dailyReward.all.toArrayCopy();
+        var fn: ((Dynamic, Dynamic) -> Int) = (var0: Data.DailyReward, var1: Data.DailyReward) -> var0.step - var1.step;
         copy.sort(fn);
         for (dr in copy) {
-            if (this.itemMeta.hasRevealedItem(dr.item)) {
+            if (this.itemMeta.hasRevealedItem(dr.itemId.toString())) {
                 continue;
             }
             return dr.step;
@@ -239,8 +239,8 @@ class User implements hxbit.Serializable {
     public function br_enableOne(): Void {
         this.bossRuneActivated++;
         var bossRuneActivated: Int = this.bossRuneActivated;
-        if (bossRuneActivated >= ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length) {
-            this.bossRuneActivated = ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length - 1;
+        if (bossRuneActivated >= Data.difficulty.all.length) {
+            this.bossRuneActivated = Data.difficulty.all.length - 1;
         }
     }
 
@@ -257,8 +257,8 @@ class User implements hxbit.Serializable {
             this.bossRuneActivated = 0;
         }
         var bossRuneActivated: Int = this.bossRuneActivated;
-        if (bossRuneActivated >= ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length) {
-            this.bossRuneActivated = ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length - 1;
+        if (bossRuneActivated >= Data.difficulty.all.length) {
+            this.bossRuneActivated = Data.difficulty.all.length - 1;
         }
     }
 
@@ -296,39 +296,39 @@ class User implements hxbit.Serializable {
     }
 
     public function br_getDifficulty(): Int {
-        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].difficultyLevel;
+        return Data.difficulty.all[this.br_numActivated()].difficultyLevel;
     }
 
-    public function br_getDifficultyData(): { var aggressiveMobs: Bool; var approxUpMobTierRatio: Float; var bossExtraLife: Float; var carriedInfection: Bool; var cellDropMultiplier: Int; var difficultyLevel: Int; var eliteExtraLife: Float; var exitsLocked: Bool; var extraElitesPerLevel: Int; var extraLootLevel: Int; var extraMobDensity: Float; @:optional var forgeCaps: Dynamic; var fountainLockLevel: Int; var goldRatio: Float; @:optional var icon: Rows.ItemRowIcon; @:optional var id: String; @:optional var levelSettings: Array<{ @:optional var extraAtkTiers: Null<Int>; @:optional var extraLifeTier: Null<Int>; var level: String; var mobAtkTier: Int; @:optional var mobLifeTier: Null<Int>; }>; var levelsWithCursedMobsCap: Int; var maxUpLevelForStartItems: Int; @:optional var minAmuletLevel: Null<Int>; @:optional var name: String; } {
-        return (cast (Data.difficulty.all))[this.br_numActivated()];
+    public function br_getDifficultyData(): Data.Difficulty {
+        return ((Data.difficulty.all))[this.br_numActivated()];
     }
 
     public function br_getGoldRatio(): Float {
-        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].goldRatio;
+        return Data.difficulty.all[this.br_numActivated()].goldRatio;
     }
 
     public function br_getBossExtraLife(): Float {
-        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].bossExtraLife;
+        return Data.difficulty.all[this.br_numActivated()].bossExtraLife;
     }
 
     public function br_getEliteExtraLife(): Float {
-        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].eliteExtraLife;
+        return Data.difficulty.all[this.br_numActivated()].eliteExtraLife;
     }
 
     public function br_getMaxUpLevelForStartItems(): Int {
-        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].maxUpLevelForStartItems;
+        return Data.difficulty.all[this.br_numActivated()].maxUpLevelForStartItems;
     }
 
     public function br_getExtraElites(): Int {
-        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].extraElitesPerLevel;
+        return Data.difficulty.all[this.br_numActivated()].extraElitesPerLevel;
     }
 
     public function br_exitsLocked(): Bool {
-        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].exitsLocked && (cast 0) != 0.0;
+        return Data.difficulty.all[this.br_numActivated()].exitsLocked && (cast 0) != 0.0;
     }
 
     public function br_getForgeCappedRatio(upLevel: Int): Float {
-        var a: Array<Float> = ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].forgeCaps;
+        var a: Array<Float> = Data.difficulty.all[this.br_numActivated()].forgeCaps;
         if (upLevel - 1 >= a.length) {
             return 0.0;
         }
@@ -339,7 +339,7 @@ class User implements hxbit.Serializable {
         if (this.game != null && this.game.hero != null && Std.is(this.game.hero, en.hero.Richter)) {
             return false;
         }
-        var shouldHaveInfection: Bool = ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].carriedInfection;
+        var shouldHaveInfection: Bool = Data.difficulty.all[this.br_numActivated()].carriedInfection;
         if (this.game != null && this.game.data.cgData != null) {
             if (!shouldHaveInfection) {
                 return this.game.data.cgData.hasInfectionForEasyDifficulties;
@@ -350,30 +350,30 @@ class User implements hxbit.Serializable {
     }
 
     public function br_getExtraMobDensity(): Float {
-        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].extraMobDensity;
+        return Data.difficulty.all[this.br_numActivated()].extraMobDensity;
     }
 
     public function br_getExtraLootLevel(): Int {
-        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].extraLootLevel;
+        return Data.difficulty.all[this.br_numActivated()].extraLootLevel;
     }
 
     public function br_getCellMultiplier(): Int {
-        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].cellDropMultiplier;
+        return Data.difficulty.all[this.br_numActivated()].cellDropMultiplier;
     }
 
     public function br_getMaxLevelsWithCursedMobs(): Int {
-        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].levelsWithCursedMobsCap;
+        return Data.difficulty.all[this.br_numActivated()].levelsWithCursedMobsCap;
     }
 
     public function br_hasAggressiveMobs(): Bool {
-        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].aggressiveMobs;
+        return Data.difficulty.all[this.br_numActivated()].aggressiveMobs;
     }
 
     public function br_healFountainLockLevel(): Int {
         if (this.game != null && this.game.data.cgData != null && this.game.data.cgData.unlockFountain) {
             return 0;
         }
-        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].fountainLockLevel;
+        return Data.difficulty.all[this.br_numActivated()].fountainLockLevel;
     }
 
     public function br_hasDifficultyBonus(): Bool {
@@ -381,7 +381,7 @@ class User implements hxbit.Serializable {
     }
 
     public function br_minAmuletLevel(): Null<Int> {
-        return ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>)[this.br_numActivated()].minAmuletLevel;
+        return Data.difficulty.all[this.br_numActivated()].minAmuletLevel;
     }
 
     public function getPokebombBlueprintFor(k: String, invBlueprints: Array<String>): String {
@@ -390,18 +390,18 @@ class User implements hxbit.Serializable {
         for (k in invBlueprints) {
             inInvMap.set(k, true);
         }
-        var inf: Rows.MobRow = Data.mob.byId.get(k);
-        var all: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }> = ([] : Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>);
-        for (b in inf.blueprints) {
-            if (!user.itemMeta.hasUnlockedItem(b.item) && !user.itemMeta.hasRevealedItemOrInCollector(b.item) && !inInvMap.exists(b.item) && user.br_getDifficulty() >= b.minDifficulty && !tool.DLC.itemIsPressHidden(b.item)) {
+        var inf = Data.mob.byId.get(k);
+        var all: Array<Data.Mob_blueprints> = ([] : Array<Data.Mob_blueprints>);
+        for (b in inf.blueprints.castArray()) {
+            if (!user.itemMeta.hasUnlockedItem(b.itemId.toString()) && !user.itemMeta.hasRevealedItemOrInCollector(b.itemId.toString()) && !inInvMap.exists(b.itemId.toString()) && user.br_getDifficulty() >= b.minDifficulty && !tool.DLC.itemIsPressHidden(b.itemId.toString())) {
                 all.push(b);
             }
         }
         if (all.length == 0) {
             return null;
         }
-        all.sort((a: { var item: String; var minDifficulty: Int; var rarity: String; }, b: { var item: String; var minDifficulty: Int; var rarity: String; }) -> -Reflect.compare((a : Data.Mob_blueprints).rarity.chance, (b : Data.Mob_blueprints).rarity.chance));
-        return all[0].item;
+        all.sort((a: Data.Mob_blueprints, b: Data.Mob_blueprints) -> -Reflect.compare((a : Data.Mob_blueprints).rarity.chance, (b : Data.Mob_blueprints).rarity.chance));
+        return all[0].itemId.toString();
     }
 
     public function listLootableMonstersOnDifficulty(diff: Int, invBlueprints: Array<String>): Array<String> {
@@ -410,14 +410,14 @@ class User implements hxbit.Serializable {
         for (k in invBlueprints) {
             inInvMap.set(k, true);
         }
-        var all = (cast (cast (Data.mob.all)) : Array<{ var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: Rows.ItemRowIcon; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<Rows.MobRowNewSkillArea>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: Rows.MobRowNewSkillChargeAnim; var commonEffects: Array<Rows.MobRowNewSkillCommonEffects>; var cooldown: Float; var execAnim: Rows.MobRowNewSkillChargeAnim; var fx: Array<Rows.MobNewSkillFxRow>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Rows.MobRowNewSkillProjectile>; var props: Rows.MobRowNewSkillProps; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: Rows.MobRowProps; var score: Int; @:optional var skill: Array<Rows.MobRowSkill>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }>);
+        var all = Data.mob.all;
         var i = 0;
         while (i < all.length) {
             var m = all[i++];
             var installMaskCacheDirty: Bool;
-            if (m.blueprints.length > 0 && m.active && this.userStats.hasSeenMob(m.id)) {
+            if (m.blueprints.length > 0 && m.active && this.userStats.hasSeenMob(m.id.toString())) {
                 var mDlc: String;
-                mDlc = m.dlc;
+                mDlc = m.dlcId.toString();
                 if (mDlc != null) {
                     var enumFromCdbId: tool.DLCId;
                     enumFromCdbId = tool.DLC.getEnumFromCdbId(mDlc);
@@ -456,12 +456,12 @@ class User implements hxbit.Serializable {
                 installMaskCacheDirty = false;
             }
             if (installMaskCacheDirty) {
-                var bps = (cast m.blueprints : Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>);
+                var bps = m.blueprints;
                 var j = 0;
                 while (j < bps.length) {
                     var b = bps[j++];
-                    if (!this.itemMeta.hasUnlockedItem(b.item) && !this.itemMeta.hasRevealedItemOrInCollector(b.item) && !inInvMap.exists(b.item) && b.minDifficulty <= this.br_numActivated() && !tool.DLC.itemIsPressHidden(b.item)) {
-                        out.push(m.id);
+                    if (!this.itemMeta.hasUnlockedItem(b.itemId.toString()) && !this.itemMeta.hasRevealedItemOrInCollector(b.itemId.toString()) && !inInvMap.exists(b.itemId.toString()) && b.minDifficulty <= this.br_numActivated() && !tool.DLC.itemIsPressHidden(b.itemId.toString())) {
+                        out.push(m.id.toString());
                     }
                 }
             }
@@ -470,24 +470,24 @@ class User implements hxbit.Serializable {
     }
 
     public function countUnlockedSkin(): Int {
-        var skins: Array<Rows.SkinRow> = ([] : Array<Rows.SkinRow>);
-        for (item in (cast (cast (Data.skin.all)) : Array<Rows.SkinRow>)) {
-            if (item.group == 1 && !ItemTools.hasTag((cast ((cast item : Data.Skin).item)), "NotRealItem")) {
+        var skins: Array<Data.Skin> = ([] : Array<Data.Skin>);
+        for (item in Data.skin.all.castArray()) {
+            if (item.group == Data.Skin_group.PlayableCharacters && !ItemTools.hasTag(((item.item)), "NotRealItem")) {
                 skins.push(item);
             }
         }
-        var availableSkins: Array<Rows.SkinRow> = skins;
+        var availableSkins: Array<Data.Skin> = skins;
         var count: Int = 0;
         for (s in availableSkins) {
-            if (this.itemMeta.hasUnlockedItem(s.item)) {
+            if (this.itemMeta.hasUnlockedItem(s.itemId.toString())) {
                 count++;
             }
         }
         return count;
     }
 
-    public function newGame(seed: Int, lvl: Rows.LevelRow2, isTwitch: Bool, isCustom: Bool, mode: LaunchMode): Void {
-        var str: String = 'New game with seed : $seed in level ${lvl.id}, twitch : ${Std.string(isTwitch)}, custom mode : ';
+    public function newGame(seed: Int, lvl: Data.Level, isTwitch: Bool, isCustom: Bool, mode: LaunchMode): Void {
+        var str: String = 'New game with seed : $seed in level ${lvl.id.toString()}, twitch : ${Std.string(isTwitch)}, custom mode : ';
         var isCustom2: Dynamic = isCustom;
         var str2: String = str + Std.string(isCustom2);
         var str3: String = str2 + ", mode : ";
@@ -536,14 +536,14 @@ class User implements hxbit.Serializable {
                 heroSkin = "PrisonerDefault";
             }
             try {
-                var ctlSkin:Rows.ItemRow2 = Data.item.byId.get(heroSkin);
+                var ctlSkin = Data.item.byId.get(heroSkin);
                 if (ctlSkin == null) {
                     heroSkin = "PrisonerDefault";
                 }
             } catch (isCustom2:Dynamic) {
                 heroSkin = "PrisonerDefault";
             }
-            var group: Int = (cast Data.item.byId.get(heroSkin) : Rows.ItemRow2).group;
+            var group: Int = Data.item.byId.get(heroSkin).group.toInt();
             if (group != 13) {
                 throw heroSkin + " is not a Skin ID !";
             }
@@ -708,7 +708,7 @@ class User implements hxbit.Serializable {
                 var eN: Int = e.n;
                 var cellCost: Int;
                 if (!e.unlocked) {
-                    cellCost = (cast Data.item.byId.get(e.itemId) : Rows.ItemRow2).cellCost;
+                    cellCost = Data.item.byId.get(e.itemId).cellCost;
                 } else {
                     cellCost = 999;
                 }
@@ -730,13 +730,13 @@ class User implements hxbit.Serializable {
             heroSkin = "PrisonerDefault";
         }
         try {
-            if ((cast Data.item.byId.get(heroSkin) : Rows.ItemRow2) == null) {
+            if (Data.item.byId.get(heroSkin) == null) {
                 heroSkin = "PrisonerDefault";
             }
         } catch (var7: Dynamic) {
             heroSkin = "PrisonerDefault";
         }
-        var group: Int = (cast Data.item.byId.get(heroSkin) : Rows.ItemRow2).group;
+        var group: Int = Data.item.byId.get(heroSkin).group.toInt();
         if (group != 13) {
             throw heroSkin + " is not a Skin ID !";
         }
@@ -766,8 +766,8 @@ class User implements hxbit.Serializable {
         }
         this.itemMeta.onReload();
     }
-    if (this.bossRuneActivated >= ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length) {
-        this.bossRuneActivated = ((cast Data.difficulty.all) : Array<Module.DifficultyInfo>).length - 1;
+    if (this.bossRuneActivated >= Data.difficulty.all.length) {
+        this.bossRuneActivated = Data.difficulty.all.length - 1;
     }
     if (this.userStats == null) {
         this.userStats = new UserStats();

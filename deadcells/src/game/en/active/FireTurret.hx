@@ -615,28 +615,28 @@ class FireTurret extends en.active.Turret {
                     var diff: Int = this.cx - d;
                     var cy2: Int = this.cy;
                     var rand: Float = 0.8 + Math.random() * 0.30000000000000004;
-                    var itemData: Rows.ItemRow2 = null;
+                    var itemData: Data.Item = null;
                     if (this.item == null) {
                         itemData = null;
                     } else {
                         var item3: tool.InventItem = this.item;
-                        itemData = (cast item3.getItemData());
+                        itemData = (item3.getItemData());
                     }
                     var aoeDurationS: Float = rand * cast(itemData.props.aoeDuration, Float);
-                    var itemData2: Rows.ItemRow2 = null;
+                    var itemData2: Data.Item = null;
                     if (this.item == null) {
                         itemData2 = null;
                     } else {
                         var item4: tool.InventItem = this.item;
-                        itemData2 = (cast item4.getItemData());
+                        itemData2 = (item4.getItemData());
                     }
                     var propsDuration: Null<Float> = itemData2.props.duration;
-                    var itemData3: Rows.ItemRow2 = null;
+                    var itemData3: Data.Item = null;
                     if (this.item == null) {
                         itemData3 = null;
                     } else {
                         var item5: tool.InventItem = this.item;
-                        itemData3 = (cast item5.getItemData());
+                        itemData3 = (item5.getItemData());
                     }
                     level2.addAreaAffectS(diff, cy2, aoeDurationS, 88, cast(propsDuration, Float), Const.scaleHeroValueToTier(itemData3.props.dps, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) * (1.0 + this.item.getDamageBonus()), null);
                 }
@@ -644,20 +644,20 @@ class FireTurret extends en.active.Turret {
                     e.addAllAffixesFrom(this.item);
                     var parent: en.Hero = (cast this.parent : en.Hero);
                     var item6: tool.InventItem = this.item;
-                    var itemData4: Rows.ItemRow2 = null;
+                    var itemData4: Data.Item = null;
                     if (this.item == null) {
                         itemData4 = null;
                     } else {
                         var item7: tool.InventItem = this.item;
-                        itemData4 = (cast item7.getItemData());
+                        itemData4 = (item7.getItemData());
                     }
                     var dotDmg: Float = parent.getDoTValue(item6, itemData4.props.dps, e, null);
-                    var itemData5: Rows.ItemRow2 = null;
+                    var itemData5: Data.Item = null;
                     if (this.item == null) {
                         itemData5 = null;
                     } else {
                         var item8: tool.InventItem = this.item;
-                        itemData5 = (cast item8.getItemData());
+                        itemData5 = (item8.getItemData());
                     }
                     e.setAffectS(88, cast(itemData5.props.duration, Float), dotDmg, null);
                 }

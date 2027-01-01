@@ -17,7 +17,7 @@ class FireBall extends en.Bullet {
     public function new(from: Entity, atk: tool.atk.AttackData, ang: Float, spd: Float) {
         super(from, atk, ang, spd, null);
         this.radius = 14.399999999999999;
-        var inf: Rows.AffixRow = Data.affix.byId.get("FireVacuum");
+        var inf = Data.affix.byId.get("FireVacuum");
         this.legAffixRadius = Std.int(cast(inf.props.radius, Float));
         this.legAffixMult = cast(inf.props.prct, Float);
     }

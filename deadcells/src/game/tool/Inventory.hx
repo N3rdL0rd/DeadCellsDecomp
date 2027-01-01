@@ -39,7 +39,7 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function add(i: tool.InventItem): tool.InventItem {
-        if (i.getItemData().group == 7 && this.hasTalisman()) {
+        if (i.getItemData().group == Data.Item_group.Talisman && this.hasTalisman()) {
             throw "Already have a talisman!";
         }
         i.posID = -1;
@@ -49,8 +49,8 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function putInBackpack(i: tool.InventItem): tool.InventItem {
-        var itemData: Rows.ItemRow2 = i.getItemData();
-        if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
+        var itemData: Data.Item = i.getItemData();
+        if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
             throw "Items in backpack must be weapons.";
         }
         if (this.hasWeaponInBackpack()) {
@@ -63,7 +63,7 @@ class Inventory implements hxbit.Serializable {
 
     public function hasTalisman(): Bool {
         for (i in this.items) {
-            if (i.getItemData().group == 7) {
+            if (i.getItemData().group == Data.Item_group.Talisman) {
                 return true;
             }
         }
@@ -72,7 +72,7 @@ class Inventory implements hxbit.Serializable {
 
     public function getTalisman(): tool.InventItem {
         for (i in this.items) {
-            if (i.getItemData().group == 7) {
+            if (i.getItemData().group == Data.Item_group.Talisman) {
                 return i;
             }
         }
@@ -86,14 +86,14 @@ class Inventory implements hxbit.Serializable {
 
     public function replace(old: tool.InventItem, by: tool.InventItem): Void {
         var itemData = old.getItemData();
-        var flag: Bool = itemData.group == 0 || itemData.group == 1 || itemData.group == 2 || itemData.group == 3;
+        var flag: Bool = itemData.group == Data.Item_group.DeployedTrap || itemData.group == Data.Item_group.Grenade || itemData.group == Data.Item_group.SideKick || itemData.group == Data.Item_group.Power;
         var byData = by.getItemData();
         var flag2: Bool;
-        if (flag == (byData.group == 0 || byData.group == 1 || byData.group == 2 || byData.group == 3)) {
+        if (flag == (byData.group == Data.Item_group.DeployedTrap || byData.group == Data.Item_group.Grenade || byData.group == Data.Item_group.SideKick || byData.group == Data.Item_group.Power)) {
             var itemData2 = old.getItemData();
-            var flag3: Bool = itemData2.group == 4 || itemData2.group == 5 || itemData2.group == 6;
+            var flag3: Bool = itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield;
             var byData2 = by.getItemData();
-            flag2 = flag3 != (byData2.group == 4 || byData2.group == 5 || byData2.group == 6);
+            flag2 = flag3 != (byData2.group == Data.Item_group.Melee || byData2.group == Data.Item_group.Ranged || byData2.group == Data.Item_group.Shield);
         } else {
             flag2 = true;
         }
@@ -153,7 +153,7 @@ class Inventory implements hxbit.Serializable {
 
     public function hasPerk(): Bool {
         for (i in this.items) {
-            if (i.getItemData().group == 12) {
+            if (i.getItemData().group == Data.Item_group.Perk) {
                 return true;
             }
         }
@@ -162,7 +162,7 @@ class Inventory implements hxbit.Serializable {
 
     public function removeAllPerks(): Void {
         for (i in this.items.copy()) {
-            if (i.getItemData().group == 12) {
+            if (i.getItemData().group == Data.Item_group.Perk) {
                 this.items.remove(i);
             }
         }
@@ -171,7 +171,7 @@ class Inventory implements hxbit.Serializable {
     public function getAllPerks(): Array<tool.InventItem> {
         var out: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
         for (i in this.items.copy()) {
-            if (i.getItemData().group == 12) {
+            if (i.getItemData().group == Data.Item_group.Perk) {
                 out.push(i);
             }
         }
@@ -180,7 +180,7 @@ class Inventory implements hxbit.Serializable {
 
     public function hasAspect(): Bool {
         for (i in this.items) {
-            if (i.getItemData().group == 15) {
+            if (i.getItemData().group == Data.Item_group.Aspect) {
                 return true;
             }
         }
@@ -189,7 +189,7 @@ class Inventory implements hxbit.Serializable {
 
     public function removeAllAspects(): Void {
         for (i in this.items.copy()) {
-            if (i.getItemData().group == 15) {
+            if (i.getItemData().group == Data.Item_group.Aspect) {
                 this.items.remove(i);
             }
         }
@@ -241,8 +241,8 @@ class Inventory implements hxbit.Serializable {
         var logMessage: String;
         switch (giKind) {
             case Weapon(_):
-                var itemData: Rows.ItemRow2 = gi.getItemData();
-                if (itemData.group == 4 || itemData.group == 5 || itemData.group == 6) {
+                var itemData: Data.Item = gi.getItemData();
+                if (itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) {
                     for (i in 0...this.nbWeapons) {
                         if (this.getEquippedWeaponOn(i) == null) {
                             gi.posID = i;
@@ -326,7 +326,7 @@ class Inventory implements hxbit.Serializable {
     public function getEquippedWeaponOn(posId: Int): tool.InventItem {
         for (i in this.items) {
             var itemData = i.getItemData();
-            if ((itemData.group == 4 || itemData.group == 5 || itemData.group == 6) && i.posID == posId) {
+            if ((itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) && i.posID == posId) {
                 return i;
             }
         }
@@ -387,9 +387,9 @@ class Inventory implements hxbit.Serializable {
                 var equippedWeaponOn: tool.InventItem;
                 equippedWeaponOn = this.getEquippedWeaponOn(i);
                 equippedWeaponOn.getItemData();
-                var itemData: Rows.ItemRow2;
+                var itemData: Data.Item;
                 itemData = equippedWeaponOn._itemData;
-                flag = (itemData.group == 4 || itemData.group == 5 || itemData.group == 6) && (equippedWeaponOn.hasTag("DualWeaponBase") || equippedWeaponOn.hasTag("DualWeaponOffhand"));
+                flag = (itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) && (equippedWeaponOn.hasTag("DualWeaponBase") || equippedWeaponOn.hasTag("DualWeaponOffhand"));
             } else {
                 flag = false;
             }
@@ -411,15 +411,15 @@ class Inventory implements hxbit.Serializable {
     public function canPutInBackpack(i: tool.InventItem): Bool {
         var flag: Bool;
         if (this.hasBackpackSlot()) {
-            var itemData: Rows.ItemRow2 = i.getItemData();
-            flag = itemData.group == 4 || itemData.group == 5 || itemData.group == 6;
+            var itemData: Data.Item = i.getItemData();
+            flag = itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield;
         } else {
             flag = false;
         }
         var flag2: Bool;
         if (flag) {
-            var itemData2: Rows.ItemRow2 = i.getItemData();
-            flag2 = !((itemData2.group == 4 || itemData2.group == 5 || itemData2.group == 6) && (i.hasTag("DualWeaponBase") || i.hasTag("DualWeaponOffhand")));
+            var itemData2: Data.Item = i.getItemData();
+            flag2 = !((itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield) && (i.hasTag("DualWeaponBase") || i.hasTag("DualWeaponOffhand")));
         } else {
             flag2 = false;
         }
@@ -545,7 +545,7 @@ class Inventory implements hxbit.Serializable {
                 case BossRushStatueUnlock(id):
                     ik = id;
             }
-            if (ik != null && (cast Data.item.byId.get(ik) : Rows.ItemRow2).group == g) {
+            if (ik != null && Data.item.byId.get(ik).group.toInt() == g) {
                 n++;
             }
         }
@@ -586,7 +586,7 @@ class Inventory implements hxbit.Serializable {
                 case BossRushStatueUnlock(id):
                     ik = id;
             }
-            if (ik != null && (cast Data.item.byId.get(ik) : Rows.ItemRow2).group == g) {
+            if (ik != null && Data.item.byId.get(ik).group.toInt() == g) {
                 out.push(i);
             }
         }
@@ -1048,10 +1048,10 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function findItemKindOrTransformed(k: String, ignoreLegendary: Null<Bool> = false): tool.InventItem {
-        var item: Rows.ItemRow2 = Data.item.byId.get(k);
-        var list: Array<{ var tag: String; }> = ([] : Array<{ var tag: String; }>);
-        for (tag2 in item.tags) {
-            if (tag2.tag == "Unique") {
+        var item = Data.item.byId.get(k);
+        var list: Array<Data.Item_tags> = ([] : Array<Data.Item_tags>);
+        for (tag2 in item.tags.castArray()) {
+            if (tag2.tagId == Data.ItemTagKind.Unique) {
                 list.push(tag2);
             }
         }
@@ -1060,7 +1060,7 @@ class Inventory implements hxbit.Serializable {
         }
         var i: tool.InventItem = null;
         var kindId: String;
-        var altItem: Rows.ItemRow2;
+        var altItem: Data.Item;
         for (i2 in this.items) {
             i = i2;
             if (cast(ignoreLegendary, Bool) && i.hasAffix("Legendary")) {
@@ -1072,7 +1072,7 @@ class Inventory implements hxbit.Serializable {
             var flag: Bool;
             if (kindId != k) {
                 altItem = (i.getItemData().commonProps : Data.Item_commonProps).item;
-                flag = altItem != null && altItem.id == k;
+                flag = altItem != null && altItem.id.toString() == k;
             } else {
                 flag = true;
             }
@@ -1080,7 +1080,7 @@ class Inventory implements hxbit.Serializable {
                 return i;
             }
         }
-        var linkedItems: Array<{ var item: String; }> = cast item.commonProps.linkedItems;
+        var linkedItems: Array<Data.Item_commonProps_linkedItems> = item.commonProps.linkedItems;
         if (linkedItems != null) {
             for (links in linkedItems) {
                 for (i in this.items) {
@@ -1089,11 +1089,11 @@ class Inventory implements hxbit.Serializable {
                     }
                     kindId = i.getKindId();
                     var item2: String;
-                    item2 = links.item;
+                    item2 = links.itemId.toString();
                     var flag2: Bool;
                     if (kindId != item2) {
                         altItem = (i.getItemData().commonProps : Data.Item_commonProps).item;
-                        flag2 = altItem != null && altItem.id == links.item;
+                        flag2 = altItem != null && altItem.id.toString() == links.itemId.toString();
                     } else {
                         flag2 = true;
                     }
@@ -1109,7 +1109,7 @@ class Inventory implements hxbit.Serializable {
     public function getActiveOn(posID: Int): tool.InventItem {
         for (i in this.items) {
             var itemData = i.getItemData();
-            if ((itemData.group == 0 || itemData.group == 1 || itemData.group == 2 || itemData.group == 3) && i.posID == posID) {
+            if ((itemData.group == Data.Item_group.DeployedTrap || itemData.group == Data.Item_group.Grenade || itemData.group == Data.Item_group.SideKick || itemData.group == Data.Item_group.Power) && i.posID == posID) {
                 return i;
             }
         }
@@ -1215,7 +1215,7 @@ class Inventory implements hxbit.Serializable {
             item._itemData = dataItem.byId.get(enumParam);
         }
         var flag: Bool;
-        if (item._itemData.group == 7 && this.hasTalisman()) {
+        if (item._itemData.group == Data.Item_group.Talisman && this.hasTalisman()) {
             var kind: tool.InventItemKind = this.getTalisman().kind;
             switch (kind) {
                 case Weapon(id):
@@ -1286,8 +1286,8 @@ class Inventory implements hxbit.Serializable {
                 }
                 item._itemData = dataItem2.byId.get(enumParam);
             }
-            var itemData: Rows.ItemRow2 = item._itemData;
-            flag2 = (itemData.group == 0 || itemData.group == 1 || itemData.group == 2 || itemData.group == 3) && (!this.hasEmptyActiveSlot() || !doubleOk && hasItem);
+            var itemData: Data.Item = item._itemData;
+            flag2 = (itemData.group == Data.Item_group.DeployedTrap || itemData.group == Data.Item_group.Grenade || itemData.group == Data.Item_group.SideKick || itemData.group == Data.Item_group.Power) && (!this.hasEmptyActiveSlot() || !doubleOk && hasItem);
         } else {
             flag2 = true;
         }
@@ -1328,8 +1328,8 @@ class Inventory implements hxbit.Serializable {
                 }
                 item._itemData = dataItem3.byId.get(enumParam);
             }
-            var itemData2: Rows.ItemRow2 = item._itemData;
-            flag3 = (itemData2.group == 4 || itemData2.group == 5 || itemData2.group == 6) && (item.hasTag("DualWeaponBase") || item.hasTag("DualWeaponOffhand")) && !this.hasNoWeaponEquipped();
+            var itemData2: Data.Item = item._itemData;
+            flag3 = (itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield) && (item.hasTag("DualWeaponBase") || item.hasTag("DualWeaponOffhand")) && !this.hasNoWeaponEquipped();
         } else {
             flag3 = true;
         }
@@ -1372,8 +1372,8 @@ class Inventory implements hxbit.Serializable {
         } else {
             return true;
         }
-        var itemData3: Rows.ItemRow2 = item._itemData;
-        if (itemData3.group != 4 && itemData3.group != 5 && itemData3.group != 6) {
+        var itemData3: Data.Item = item._itemData;
+        if (itemData3.group != Data.Item_group.Melee && itemData3.group != Data.Item_group.Ranged && itemData3.group != Data.Item_group.Shield) {
             return false;
         }
         if (this.hasEmptyWeaponSlot()) {
@@ -1442,7 +1442,7 @@ class Inventory implements hxbit.Serializable {
                 case BossRushStatueUnlock(id):
                     kindId = id;
             }
-            var dataItemData: Rows.ItemRow2 = (cast dataItem.byId.get(kindId) : Rows.ItemRow2);
+            var dataItemData: Data.Item = dataItem.byId.get(kindId);
             if (dataItemData != null) {
                 var item: tool.InventItem = this.items[i];
                 if (!item.hasTag("Deprecated")) {

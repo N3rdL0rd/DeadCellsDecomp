@@ -94,7 +94,7 @@ class AggressiveZombie extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc0");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc0");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = () -> !(this.cd.has("jumping") || this.cd.has("swapping"));
         atk.addFrontRect(inf.radius, 2.0, inf.props.x, null, null);
@@ -632,7 +632,7 @@ class AggressiveZombie extends en.Mob {
         }
         return;
     };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("cc1");
+        var inf1: Data.Mob_skill = super.getOldSkillInfos("cc1");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontRect(inf1.radius, 2.0, inf1.props.x, null, null);
         atk1.dynOnChargeStart = () -> {
@@ -1169,7 +1169,7 @@ class AggressiveZombie extends en.Mob {
         }
         return;
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("cc2");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("cc2");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(inf2.radius, 2.0, inf2.props.x, null, null);
         atk2.dynOnChargeStart = () -> {
@@ -1706,7 +1706,7 @@ class AggressiveZombie extends en.Mob {
         }
         return;
     };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("cc3");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("cc3");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.addFrontRect(inf3.radius, 2.0, inf3.props.x, null, null);
         atk3.dynOnChargeStart = () -> {
@@ -2245,7 +2245,7 @@ class AggressiveZombie extends en.Mob {
         }
         return;
     };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("jump");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("jump");
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk4.addFrontRect(cast(inf4.props.distance, Float), 3.0, cast 3, null, null);
         atk4.canUseOn = (e) -> this.get_pf() != null && e.get_pf() == this.get_pf();
@@ -2280,7 +2280,7 @@ class AggressiveZombie extends en.Mob {
     };
         this.jumpHit = new tool.Area(38.400000000000006, cast 72);
         this.jumpHit.setRelativePos(this, this.jumpHit.widPx / 24.0 * 24.0 * 0.5, 0.0);
-        var inf5: Rows.MobSkillRow = super.getOldSkillInfos("swap");
+        var inf5: Data.Mob_skill = super.getOldSkillInfos("swap");
         var s: OldSkill = super.createOldSkill(inf5.id, null);
         var atk5: tool.skill.OldMobSkill = super.createOldMobSkill(inf5);
         this.swapSkill = s;
@@ -2764,7 +2764,7 @@ class AggressiveZombie extends en.Mob {
                     noSetF = false;
                 }
                 if (noSetF && !super.moveBlocked()) {
-                    var oldSkillInfos: Rows.MobSkillRow;
+                    var oldSkillInfos: Data.Mob_skill;
                     oldSkillInfos = super.getOldSkillInfos("jump");
                     var power: Dynamic = oldSkillInfos.power;
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, power, null, e);
@@ -2834,7 +2834,7 @@ class AggressiveZombie extends en.Mob {
             inRange = false;
         }
         if (inRange) {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("swap");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("swap");
             var aTarget5: Entity = this.aTarget;
             var aTarget6: Entity = this.aTarget;
             var dir7: Int;

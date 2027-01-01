@@ -57,7 +57,7 @@ class FlyingShooter extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("shoot");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(cast 11);
         atk.canUseOn = function(e: Entity): Bool {
@@ -94,7 +94,7 @@ class FlyingShooter extends en.Mob {
                 for (i in 0...propsCount) {
                     var this2: en.mob.FlyingShooter;
                     this2 = this;
-                    var inf2: Rows.MobSkillRow;
+                    var inf2: Data.Mob_skill;
                     inf2 = inf;
                     var power: Dynamic;
                     power = inf2.power;
@@ -102,15 +102,15 @@ class FlyingShooter extends en.Mob {
                     atk = tool.atk.AttackUtils.createFromMob(this2, inf2.power, null);
                     var value7: Float;
                     value7 = -dist * 0.5;
-                    var inf3: Rows.MobSkillRow;
+                    var inf3: Data.Mob_skill;
                     inf3 = inf;
-                    var props2: Rows.MobSkillRowProps;
+                    var props2: Data.Mob_skill_props;
                     props2 = inf3.props;
                     var off: Float;
                     off = value7 + dist * i / ((cast(inf3.props.count, Int) : Int) - 1);
-                    var inf4: Rows.MobSkillRow;
+                    var inf4: Data.Mob_skill;
                     inf4 = inf;
-                    var props3: Rows.MobSkillRowProps;
+                    var props3: Data.Mob_skill_props;
                     props3 = inf4.props;
                     var speed: Null<Float>;
                     speed = inf4.props.speed;

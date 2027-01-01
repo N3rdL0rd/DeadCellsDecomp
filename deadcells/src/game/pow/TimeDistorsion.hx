@@ -28,20 +28,20 @@ class TimeDistorsion extends Power {
     public function tick(): Void {
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         cd2.setF("tick", cast(itemData.props.tick, Float) * cd3.baseFps, false);
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         var d: Float = cast(itemData2.props.tick, Float) + 0.1;
         for (e in this.owner._level.getEntities(en.Mob)) {

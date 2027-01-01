@@ -113,7 +113,7 @@ class BootlegSwordsman extends en.mob.BootlegRandom.BootlegBase {
     public override function initSkills(): Void {
         super.initSkills();
         var initMeleeAttack: ((String, String, String) -> tool.skill.OldMobSkill) = function(name: String, fxName: String, queueAttackName: String): tool.skill.OldMobSkill {
-        var inf: Rows.MobSkillRow = this.getOldSkillInfos(name);
+        var inf: Data.Mob_skill = this.getOldSkillInfos(name);
         var atk: tool.skill.OldMobSkill = this.createOldMobSkill(inf);
         atk.fxStartFrame = Std.int(cast(inf.props.delay, Float));
         atk.addFrontCircle(inf.radius, false, null);
@@ -157,7 +157,7 @@ class BootlegSwordsman extends en.mob.BootlegRandom.BootlegBase {
         var swordAttackA: tool.skill.OldMobSkill = initMeleeAttack("swordAttackA", "fxSaberA", "swordAttackB");
         swordAttackA.canUse = () -> this.cd.has("canAttack");
         var swordAttackB: tool.skill.OldMobSkill = initMeleeAttack("swordAttackB", "fxSaberB", null);
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("roll");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("roll");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, 2.0, null, null, null);
         atk.dynOnChargeComplete = () -> {

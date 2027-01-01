@@ -4,5 +4,5 @@ package en.interfaces;
 interface BossRushEntity {
     var type: String;
     function isAlive(): Bool;
-    function applyBossRushModifier(a0: Rows.BossRushBossesRowProps): Void;
+    function applyBossRushModifier(a0: Data.BossRush_bosses_props): Void;
 }

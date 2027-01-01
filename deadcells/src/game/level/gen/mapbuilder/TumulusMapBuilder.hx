@@ -15,7 +15,7 @@ import level.gen.MapBuilder;
 import libs.Rand;
 
 class TumulusMapBuilder extends MapBuilder {
-    public function new(user: User, infos: Rows.LevelRow2, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand) {
+    public function new(user: User, infos: Data.Level, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand) {
         super(user, infos, seed, genMapData, rnd);
     }
 
@@ -165,7 +165,7 @@ class TumulusMapBuilder extends MapBuilder {
             var rdFlags: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
             rdFlags.set(RoomFlag.TemplateFlip);
         }
-        if (rn.template.dat.flags & 1 << (3 : Int) != 0) {
+        if (rn.template.dat.flags.has(Data.Room_flags.Holes)) {
             var rdFlags2: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
             rdFlags2.set(RoomFlag.Holes);
         }
@@ -199,7 +199,7 @@ class TumulusMapBuilder extends MapBuilder {
                         for (m in rd.markers.copy()) {
                             dataRoomMarker = Data.roomMarker;
                             byId2 = dataRoomMarker.byId;
-                            if (!(cast dataRoomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
+                            if (!(cast dataRoomMarker.byId.get(m.kind) : Data.RoomMarker).keep && p.cx == m.cx && p.cy == m.cy) {
                                 rd.markers.remove(m);
                             }
                         }
@@ -253,7 +253,7 @@ class TumulusMapBuilder extends MapBuilder {
                 for (m in rd.markers.copy()) {
                     dataRoomMarker2 = Data.roomMarker;
                     byId3 = dataRoomMarker2.byId;
-                    if (!(cast dataRoomMarker2.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
+                    if (!(cast dataRoomMarker2.byId.get(m.kind) : Data.RoomMarker).keep && p.cx == m.cx && p.cy == m.cy) {
                         rd.markers.remove(m);
                     }
                 }
@@ -305,21 +305,21 @@ class TumulusMapBuilder extends MapBuilder {
         var gameplayFlag: Null<Int> = null;
         var metaFlag: Null<Int> = null;
         var visualFlag: Null<Int> = null;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = this.infos.flagsProps;
         var hasFlag: Bool;
         if (n != null) {
-            hasFlag = infosFlagsProps.genFlags & 1 << cast(n, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0;
         } else {
             if (lootFlag != null) {
-                hasFlag = infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0;
             } else {
                 if (gameplayFlag != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplayFlag, Int) != 0;
                 } else {
                     if (metaFlag != null) {
-                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0;
                     } else {
-                        hasFlag = visualFlag == null || infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
+                        hasFlag = visualFlag == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0;
                     }
                 }
             }
@@ -338,7 +338,7 @@ class TumulusMapBuilder extends MapBuilder {
             if (rn.template == null) {
                 hasError = true;
             } else {
-                var rd: Room = new Room(dat, rn.id, rn.template.dat.id, rn.rType, rn.group);
+                var rd: Room = new Room(dat, rn.id, rn.template.dat.id.toString(), rn.rType, rn.group);
                 rd.isZChild = rn.isZRoot;
                 drooms[rn.id] = rd;
             }

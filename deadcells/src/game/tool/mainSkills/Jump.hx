@@ -9,7 +9,7 @@ class Jump extends tool.HeroMainSkill {
     public var holdNormalJumpLock: Float;
     public var blackboard: tool.mainSkills.blackboards.JumpBlackBoard;
 
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Data.Hero_skills) {
         super(hero, game, skillInfos);
     }
 
@@ -21,7 +21,7 @@ class Jump extends tool.HeroMainSkill {
 
     public override function passiveFixedUpdate(): Void {
         super.passiveFixedUpdate();
-        if (!this.hero._level.game.hasCinematic() && !this.hero.controlsLocked() && Main.ME.options.controlTuto && !this.hero._level.game.isScoring() && this.hero._level.map.infos.id == "PrisonStart" && this.hero._level.game.user.tutorial.tryToStart("jump")) {
+        if (!this.hero._level.game.hasCinematic() && !this.hero.controlsLocked() && Main.ME.options.controlTuto && !this.hero._level.game.isScoring() && this.hero._level.map.infos.id == Data.LevelKind.PrisonStart && this.hero._level.game.user.tutorial.tryToStart("jump")) {
             this.hero.createTutoControlTip(0, Lang.t._("Sauter"));
         }
     }

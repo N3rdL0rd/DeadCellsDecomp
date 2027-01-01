@@ -153,9 +153,9 @@ class PerkMaster extends en.inter.Npc {
             return 0;
         }
         var pm: en.inter.npc.PerkMaster = this;
-        var perkItems: Array<Rows.ItemRow2> = ([] : Array<Rows.ItemRow2>);
-        for (item in (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>)) {
-            if (item.group == 12 && pm.isVisible(item.id) && item.droppable && !pm._level.game.hero.inventory.hasItem(item.id)) {
+        var perkItems: Array<Data.Item> = ([] : Array<Data.Item>);
+        for (item in Data.item.all.castArray()) {
+            if (item.group == Data.Item_group.Perk && pm.isVisible(item.id.toString()) && item.droppable && !pm._level.game.hero.inventory.hasItem(item.id.toString())) {
                 perkItems.push(item);
             }
         }

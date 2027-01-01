@@ -40,13 +40,13 @@ class Shipwreck extends DynamicBiomeDisp {
     public var horizonY: Float;
     public var centerX: Float;
     public var fishSprite: HSprite;
-    public var godrayInfos: Rows.LevelParallaxRow;
+    public var godrayInfos: Data.Level_parallax;
     public var behindWaterfallScrollers: Array<h2d.Bitmap>;
     public var frontOfWaterfallScrollers: Array<h2d.Bitmap>;
     public var maskScrollers: Array<h2d.Mask>;
     public var godRays: Array<{ var mask: h2d.Mask; var rays: Array<DynElem>; var room: Room; var sb: HSpriteBatch; }>;
     public var blorgSprites: Array<HSprite>;
-    public var waterfallInfos: Rows.LevelParallaxRow;
+    public var waterfallInfos: Data.Level_parallax;
     public var waterfallSprite: h2d.Object;
     public var waterfallDisplaceSb: HSpriteBatch;
     public var waterfallAddSb: HSpriteBatch;
@@ -64,7 +64,7 @@ class Shipwreck extends DynamicBiomeDisp {
         this.godRays = ([] : Array<{ var mask: h2d.Mask; var rays: Array<DynElem>; var room: Room; var sb: HSpriteBatch; }>);
         var blendConf: { var blendAmbient: Bool; var blendAmbientFog: Bool; var blendCamDust: Bool; var blendCamFog: Bool; var blendGroundSmoke: Bool; var blendLights: Bool; var blendShadows: Bool; } = { blendLights: true, blendCamDust: true, blendCamFog: true, blendAmbientFog: true, blendAmbient: true, blendGroundSmoke: true, blendShadows: false };
         this.gradientMapShaderToUpdate = ([] : Array<GradientMap>);
-        super(p, m, biome1, biome2, blendConf, (cast Data.level.byId.get("Shipwreck") : Rows.LevelRow2).parallax);
+        super(p, m, biome1, biome2, blendConf, Data.level.byId.get("Shipwreck").parallax);
         var colorsData2: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 4438814, outer: 2509740 }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         this.glowShader = new GlowKey(colorsData2);
         this.groupFrontWalls.addShader(this.glowShader);
@@ -116,12 +116,12 @@ class Shipwreck extends DynamicBiomeDisp {
         this.cullingBounds = new h2d.col.Bounds();
     }
 
-    public function findParallaxInfoByName(name: String): Rows.LevelParallaxRow {
+    public function findParallaxInfoByName(name: String): Data.Level_parallax {
         var parallaxInfo = this.parallaxInfo;
         var i: Int = 0;
         while (i < parallaxInfo.length) {
             var parallax_ = parallaxInfo[i++];
-            if (parallax_.name == name) {
+            if (parallax_.name.toString() == name) {
                 return parallax_;
             }
         }
@@ -1158,14 +1158,14 @@ class Shipwreck extends DynamicBiomeDisp {
         var offsetX: Float = 0.0;
         var offsetY: Float = 0.0;
         if (frame < 5 && frame >= 0) {
-            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle == null ? null : Data.truelle.byId.get("ShipwreckBlorgLightOffset");
+            var truelleData: Data.Truelle = Data.truelle == null ? null : Data.truelle.byId.get("ShipwreckBlorgLightOffset");
             var values: Array<Float> = truelleData == null ? null : truelleData.value0;
             offsetX = values[frame];
-            var truelleData2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle == null ? null : Data.truelle.byId.get("ShipwreckBlorgLightOffset");
+            var truelleData2: Data.Truelle = Data.truelle == null ? null : Data.truelle.byId.get("ShipwreckBlorgLightOffset");
             var values2: Array<Float> = truelleData2 == null ? null : truelleData2.value1;
             offsetY = values2[frame];
         }
-        var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle == null ? null : Data.truelle.byId.get("ShipwreckBlorgLightRadius");
+        var truelleData: Data.Truelle = Data.truelle == null ? null : Data.truelle.byId.get("ShipwreckBlorgLightRadius");
         super.addDecoLight(px + offsetX, py + offsetY, "Torch", (truelleData == null ? null : truelleData.value0)[frame]);
     }
 
@@ -1967,7 +1967,7 @@ class Shipwreck extends DynamicBiomeDisp {
         }
     }
 
-    public override function generateParallax(inf: Rows.LevelParallaxRow): Parallax {
+    public override function generateParallax(inf: Data.Level_parallax): Parallax {
         var none: h2d.BlendMode;
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         var limitBounds: h2d.col.Bounds = new h2d.col.Bounds();
@@ -1992,13 +1992,13 @@ class Shipwreck extends DynamicBiomeDisp {
             var scatterer: Scatterer = new Scatterer(p);
             bitmap2 = new h2d.Bitmap(tile, scatterer);
             bitmap = bitmap2;
-            super.applyScatterConf(scatterer, this.lmap.biome.scatterConf);
+            super.applyScatterConf(scatterer, this.lmap.biome.scatterConfId.toString());
         } else {
             bitmap2 = new h2d.Bitmap(tile, p);
             bitmap = bitmap2;
         }
-        if (inf.scaling.type != 0) {
-            if (inf.scaling.type == 1) {
+        if (inf.scaling.type != Data.Level_parallax_scaling_type.None) {
+            if (inf.scaling.type == Data.Level_parallax_scaling_type.ToBounds) {
                 var pVwid: Float;
                 pVwid = p.vwid;
                 bitmap2.scaleX = ((limitBounds.xMax - limitBounds.xMin - pVwid) * p.scrollX + pVwid) / tile.width;
@@ -2015,7 +2015,7 @@ class Shipwreck extends DynamicBiomeDisp {
         if (inf.props.flipX == true) {
             tile.flipX();
         }
-        var infBlendMode: Int = inf.blendMode;
+        var infBlendMode: Int = inf.blendMode.toInt();
         switch ((infBlendMode : SwitchCases.BlendModeCase)) {
             case 0:
                 none = h2d.BlendMode.None;
@@ -2085,13 +2085,13 @@ class Shipwreck extends DynamicBiomeDisp {
             }
             (cast bitmap.addShader(glowShader) : GlowKey);
         }
-        if ((inf : Data.Level_parallax).layer != null) {
-            this.applyLayerConf(bitmap, (inf : Data.Level_parallax).layer.id);
+        if (inf.layer != null) {
+            this.applyLayerConf(bitmap, inf.layer.id.toString());
         }
         return p;
     }
 
-    public override function generateParallaxGroup(inf: Rows.LevelParallaxRow): ParallaxGroup {
+    public override function generateParallaxGroup(inf: Data.Level_parallax): ParallaxGroup {
         var self = this;
         var none: h2d.BlendMode;
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
@@ -2114,7 +2114,7 @@ class Shipwreck extends DynamicBiomeDisp {
         var p: ParallaxGroup = super.createBoundedParallaxGroup(levelSlib.pages[0], super.getDepthFromInfos(inf), limitBounds, null, inf.scrollX, inf.scrollY, null, null);
         p.x = (limitBounds.xMax - limitBounds.xMin) * inf.position.levelX + cast(inf.position.offsetX, Int);
         p.y = (limitBounds.yMax - limitBounds.yMin) * inf.position.levelY + cast(inf.position.offsetY, Int) + limitBounds.yMin;
-        var infBlendMode: Int = inf.blendMode;
+        var infBlendMode: Int = inf.blendMode.toInt();
         switch ((infBlendMode : SwitchCases.BlendModeCase)) {
             case 0:
                 none = h2d.BlendMode.None;
@@ -2164,8 +2164,8 @@ class Shipwreck extends DynamicBiomeDisp {
             pColor2.w = cloudColor.w;
             (cast p.addShader(this.cloudShader) : Foggy);
         }
-        if ((inf : Data.Level_parallax).layer != null) {
-            this.applyLayerConf(p, (inf : Data.Level_parallax).layer.id);
+        if (inf.layer != null) {
+            this.applyLayerConf(p, inf.layer.id.toString());
         }
         var levelSlib2: SpriteLib = this.level.slib;
         var infTileName: String = inf.tileName;
@@ -2180,36 +2180,36 @@ class Shipwreck extends DynamicBiomeDisp {
             }
             tiles.push(tile);
         }
-        if (inf.fill.hfill != 0) {
+        if (inf.fill.hfill != Data.Level_parallax_fill_hfill.None) {
             var onAdd: ((Float, Float, Int) -> Void) = null;
-            if (inf.fill.vfill != 0) {
+            if (inf.fill.vfill != Data.Level_parallax_fill_vfill.None) {
                 var parallaxOnAddCallback: ((Float, Null<Float>, Int) -> Void) = super.getParallaxOnAddCallback(p, tiles, inf);
                 var parallaxOnAddCallback2: ((Float, Float, Int) -> Void) = parallaxOnAddCallback;
                 onAdd = parallaxOnAddCallback2;
             }
-            if (inf.fill.hfill == 1) {
+            if (inf.fill.hfill == Data.Level_parallax_fill_hfill.Regular) {
                 var density: Null<Float> = (cast(inf.fill.densityX, Float) > 0.0 ? inf.fill.densityX : 1.0);
                 p.hfill(tiles, cast(inf.fill.offsetY, Float), null, null, density, this.rng.random, onAdd);
             } else {
-                if (inf.fill.hfill == 2) {
+                if (inf.fill.hfill == Data.Level_parallax_fill_hfill.Randomized) {
                     p.hfillRand(tiles, cast(inf.fill.offsetY, Float), null, null, cast(inf.fill.minSpaceX, Int), cast(inf.fill.maxSpaceX, Int), this.rng.random, onAdd, (null : h2d.Tile));
                 }
             }
         } else {
-            if (inf.fill.vfill != 0) {
+            if (inf.fill.vfill != Data.Level_parallax_fill_vfill.None) {
                 super.parallaxVFill(p, tiles, inf, this.rng.random, null);
             }
         }
         return p;
     }
 
-    public override function renderParallax(infos: Rows.LevelParallaxRow, parallaxName: String): Void {
+    public override function renderParallax(infos: Data.Level_parallax, parallaxName: String): Void {
         var atlas: SpriteLib = this.level.slib;
         if (atlas.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
         var t: h2d.Tile = atlas.pages[0];
-        if (infos.name == "SH_Water" && infos.visible) {
+        if (infos.name == Data.Level_parallaxKind.SH_Water && infos.visible) {
             this.addFish(cast(infos.innerGlow, Int), cast(infos.outerGlow, Int));
             this.renderWaterInBackground(0, this.horizonCY, this.lmap.wid, this.lmap.hei - this.horizonCY, cast(infos.color, Int), cast(infos.innerGlow, Int));
             var scroller: h2d.Bitmap = null;
@@ -2229,7 +2229,7 @@ class Shipwreck extends DynamicBiomeDisp {
             }
             this.level.scroller.over(this.seaSprite);
         } else {
-            if (infos.name == "SH_GodRayScrollers" || infos.name == "SH_WaterfallScrollers") {
+            if (infos.name == Data.Level_parallaxKind.SH_GodRayScrollers || infos.name == Data.Level_parallaxKind.SH_WaterfallScrollers) {
                 return;
             }
             if (this.lmap != null) {
@@ -2249,7 +2249,7 @@ class Shipwreck extends DynamicBiomeDisp {
     public override function applyLayerConf(obj: h2d.Drawable, layer: String, allowAlpha: Bool = false, ratio: Float = 0.5): Void {
         super.applyLayerConf(obj, layer, allowAlpha, ratio);
         if (layer == "MainFrontWalls") {
-            var cfg: { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } = super.getLayerConf(layer);
+            var cfg: Data.Biome_layers = super.getLayerConf(layer);
             if (cfg == null) {
                 return;
             }

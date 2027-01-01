@@ -46,7 +46,7 @@ class EnemyGrenadeWorm extends en.Grenade {
                 }
             }
         }
-        var mInf: Rows.MobRow = Data.mob.byId.get("S_HeroWorm");
+        var mInf = Data.mob.byId.get("S_HeroWorm");
         var created: Array<Entity> = ([] : Array<Entity>);
         e = (cast en.Mob.createSideKick(hero, "S_HeroWorm", this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroWorm);
         var eCd: tool.Cooldown = e.cd;

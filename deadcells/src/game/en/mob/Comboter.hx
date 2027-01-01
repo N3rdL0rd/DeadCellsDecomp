@@ -236,7 +236,7 @@ class Comboter extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("slash0");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("slash0");
         var slash0: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         slash0.addFrontCircle(inf.radius, null, null);
         slash0.dynOnChargeStart = () -> {
@@ -773,7 +773,7 @@ class Comboter extends en.Mob {
             }
             return;
         };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("slash1");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("slash1");
         var slash1: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         slash1.addFrontCircle(inf4.radius, false, null);
         slash1.dynOnBeforePrepare = function() {
@@ -1317,7 +1317,7 @@ class Comboter extends en.Mob {
             }
             return;
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("slash2");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("slash2");
         var slash2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         slash2.addFrontCircle(inf2.radius, false, null);
         slash2.dynOnBeforePrepare = function() {
@@ -1880,7 +1880,7 @@ class Comboter extends en.Mob {
             }
             return;
         };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("blink");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("blink");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         var maxDist: Null<Float> = inf3.props.distance;
         atk.addFrontRect(cast(maxDist, Float) - 8.0, 2.0, cast 8, null, null);

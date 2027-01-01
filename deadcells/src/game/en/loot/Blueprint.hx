@@ -500,8 +500,8 @@ class Blueprint extends en.Loot {
 
     public override function onDropAsLoot(): Void {
         super.onDropAsLoot();
-        this._level.fx.blueprintPop((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.rarity != null && (cast Data.blueprintDrop.byId.get(this.rarity) : { var chance: Float; var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).chance <= (cast Data.blueprintDrop.byId.get("Rare") : { var chance: Float; var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).chance ? 15967534 : 2462669);
-        Audio.ME.playUIEvent(this.rarity != null && (cast Data.blueprintDrop.byId.get(this.rarity) : { var chance: Float; var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).chance <= (cast Data.blueprintDrop.byId.get("Rare") : { var chance: Float; var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).chance ? hxd.Res.sfx.inter.drop_blueprint_rare : hxd.Res.sfx.inter.drop_blueprint, null);
+        this._level.fx.blueprintPop((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.rarity != null && Data.blueprintDrop.byId.get(this.rarity).chance <= Data.blueprintDrop.byId.get("Rare").chance ? 15967534 : 2462669);
+        Audio.ME.playUIEvent(this.rarity != null && Data.blueprintDrop.byId.get(this.rarity).chance <= Data.blueprintDrop.byId.get("Rare").chance ? hxd.Res.sfx.inter.drop_blueprint_rare : hxd.Res.sfx.inter.drop_blueprint, null);
     }
 
     public override function initGfx(): Void {
@@ -514,8 +514,8 @@ class Blueprint extends en.Loot {
 
     public function getBackgroundImage(): String {
         if (this.rarity != null) {
-            var chance2: Float = (cast Data.blueprintDrop.byId.get(this.rarity) : { var chance: Float; var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).chance;
-            if ((cast Data.blueprintDrop.byId.get("Rare") : { var chance: Float; var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).chance >= chance2) {
+            var chance2: Float = Data.blueprintDrop.byId.get(this.rarity).chance;
+            if (Data.blueprintDrop.byId.get("Rare").chance >= chance2) {
                 return "scrollRare";
             }
         }
@@ -539,7 +539,7 @@ class Blueprint extends en.Loot {
             var ii: tool.InventItem = tool.InventItem.fromItem(this.itemId, null);
             this._level.game.log.blueprint(this.itemId, this.rarity, ii.hasTag("InstantBlueprint"), this._level.game.isScoring() && (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Boss");
         } else {
-            h.popError(Lang.t._("Schéma déjà obtenu (::name::)",{ name: Lang.t.get((cast Data.item.byId.get(this.itemId) : Rows.ItemRow2).name, null) }), null);
+            h.popError(Lang.t._("Schéma déjà obtenu (::name::)",{ name: Lang.t.get(Data.item.byId.get(this.itemId).name, null) }), null);
         }
         if (this._level.game.isScoring() && (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Boss") {
             this._level.game.cd.setS("showEndScoreMode", 3.0, true, null);
@@ -562,7 +562,7 @@ class Blueprint extends en.Loot {
             flag = false;
         }
         if (flag && !this.cd.hasSetS("shine", 0.06, false)) {
-            this._level.fx.blueprintShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.rarity != null && (cast Data.blueprintDrop.byId.get(this.rarity) : { var chance: Float; var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).chance <= (cast Data.blueprintDrop.byId.get("Rare") : { var chance: Float; var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).chance) ? 15967534 : 2462669);
+            this._level.fx.blueprintShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.rarity != null && Data.blueprintDrop.byId.get(this.rarity).chance <= Data.blueprintDrop.byId.get("Rare").chance) ? 15967534 : 2462669);
         }
     }
 

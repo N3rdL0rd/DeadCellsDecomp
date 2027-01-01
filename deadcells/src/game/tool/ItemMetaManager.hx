@@ -21,13 +21,13 @@ class ItemMetaManager implements hxbit.Serializable {
             this.forgeInvestedCells = new haxe.ds.IntMap<Int>();
         }
         for (i in this.itemProgress.copy()) {
-            if ((cast Data.item.byId.get(i.itemId) : Rows.ItemRow2) == null) {
+            if (Data.item.byId.get(i.itemId) == null) {
                 this.itemProgress.remove(i);
             } else {
                 var iInvestedCells: Int = i.investedCells;
-                var cellCost: Int = (i.unlocked ? -1 : (cast Data.item.byId.get(i.itemId) : Rows.ItemRow2).cellCost);
+                var cellCost: Int = (i.unlocked ? -1 : Data.item.byId.get(i.itemId).cellCost);
                 if (cellCost < iInvestedCells) {
-                    var cellCost2: Int = (i.unlocked ? -1 : (cast Data.item.byId.get(i.itemId) : Rows.ItemRow2).cellCost);
+                    var cellCost2: Int = (i.unlocked ? -1 : Data.item.byId.get(i.itemId).cellCost);
                     i.investedCells = cellCost2 - 1;
                 }
             }
@@ -38,7 +38,7 @@ class ItemMetaManager implements hxbit.Serializable {
         var p: tool.ItemMetaManager.ItemProgress;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId: haxe.ds.StringMap<Dynamic>;
-        var it: Rows.ItemRow2;
+        var it: Data.Item;
         var eUpgradeLevel: Null<Int>;
         var eUpgradeLevel2: Int;
         if (user.meta != null) {
@@ -55,7 +55,7 @@ class ItemMetaManager implements hxbit.Serializable {
                 dataItem = Data.item;
                 byId = dataItem.byId;
                 it = byId.get(k);
-                if (it == null || it.group != 9) {
+                if (it == null || it.group != Data.Item_group.Meta) {
                     continue;
                 }
                 this.addPermanentItem(k);
@@ -103,70 +103,70 @@ class ItemMetaManager implements hxbit.Serializable {
     }
 
     public function revealAllBaseItems(): Void {
-        var rtIterator45Rows = (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>);
+        var rtIterator45Rows = Data.item.all;
         var rtIterator45Index: Int = 0;
         while (rtIterator45Index < rtIterator45Rows.length) {
             var i = rtIterator45Rows[rtIterator45Index++];
             var ii: tool.InventItem;
-            ii = tool.InventItem.fromItem(i.id, null);
+            ii = tool.InventItem.fromItem(i.id.toString(), null);
             ii.getItemData();
-            var itemData: Rows.ItemRow2;
+            var itemData: Data.Item;
             itemData = ii._itemData;
             var group: Int;
-            group = ii._itemData.group;
+            group = ii._itemData.group.toInt();
             var flag: Bool;
             if (group != 9) {
                 ii.getItemData();
-                var itemData2: Rows.ItemRow2;
+                var itemData2: Data.Item;
                 itemData2 = ii._itemData;
-                flag = !(itemData2.group == 4 || itemData2.group == 5 || itemData2.group == 6);
+                flag = !(itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield);
             } else {
                 flag = false;
             }
             var flag2: Bool;
             if (flag) {
                 ii.getItemData();
-                var itemData3: Rows.ItemRow2;
+                var itemData3: Data.Item;
                 itemData3 = ii._itemData;
-                flag2 = !(itemData3.group == 0 || itemData3.group == 1 || itemData3.group == 2 || itemData3.group == 3);
+                flag2 = !(itemData3.group == Data.Item_group.DeployedTrap || itemData3.group == Data.Item_group.Grenade || itemData3.group == Data.Item_group.SideKick || itemData3.group == Data.Item_group.Power);
             } else {
                 flag2 = false;
             }
             var flag3: Bool;
             if (flag2) {
-                flag3 = ii.getItemData().group != 12;
+                flag3 = ii.getItemData().group != Data.Item_group.Perk;
             } else {
                 flag3 = false;
             }
             var flag4: Bool;
             if (flag3) {
-                flag4 = ii.getItemData().group != 13;
+                flag4 = ii.getItemData().group != Data.Item_group.Skin;
             } else {
                 flag4 = false;
             }
-            if (flag4 || ii.hasTag("NotRealItem") || this.hasRevealedItem(i.id)) {
+            if (flag4 || ii.hasTag("NotRealItem") || this.hasRevealedItem(i.id.toString())) {
                 continue;
             }
             var flag5: Bool;
             if (!i.droppable) {
-                flag5 = ii.getItemData().group == 12;
+                flag5 = ii.getItemData().group == Data.Item_group.Perk;
             } else {
                 flag5 = true;
             }
             var flag6: Bool;
             if (!flag5) {
-                flag6 = ii.getItemData().group == 13;
+                flag6 = ii.getItemData().group == Data.Item_group.Skin;
             } else {
                 flag6 = true;
             }
-            if (flag6 && Cdb.itemHasTag((cast i), "AutoUnlocked") && !Cdb.itemHasTag((cast i), "NeedManualUnlock")) {
-                this.revealItem(i.id, false);
+            if (flag6 && Cdb.itemHasTag((i), "AutoUnlocked") && !Cdb.itemHasTag((i), "NeedManualUnlock")) {
+                this.revealItem(i.id.toString(), false);
                 var mp: tool.ItemMetaManager.ItemProgress;
-                mp = this.getItemProgress(i.id);
+                mp = this.getItemProgress(i.id.toString());
                 mp.unlocked = true;
             } else {
                 if (i.cellCost > 0 && cast(i.commonProps.revealedAtStart, Bool)) {
-                    this.revealItem(i.id, true);
+                    this.revealItem(i.id.toString(), true);
                 }
             }
         }
@@ -195,13 +195,13 @@ class ItemMetaManager implements hxbit.Serializable {
         if (k == null) {
             return false;
         }
-        var inf: Rows.ItemRow2 = Data.item.byId.get(k);
+        var inf = Data.item.byId.get(k);
         if (inf == null) {
             return false;
         }
         var flag: Bool;
-        if (inf.dlc != null) {
-            var infDlc: String = inf.dlc;
+        if (inf.dlcId != null) {
+            var infDlc: String = inf.dlcId.toString();
             var installMaskCacheDirty: Bool;
             if (infDlc != null) {
                 var enumFromCdbId: tool.DLCId;
@@ -250,17 +250,17 @@ class ItemMetaManager implements hxbit.Serializable {
         if (inf.cellCost <= 0 && !Cdb.itemHasTag((cast inf), "NeedManualUnlock")) {
             return true;
         }
-        var list: Array<{ var tag: String; }>;
-        list = ([] : Array<{ var tag: String; }>);
-        var infTags: Array<{ var tag: String; }>;
-        infTags = cast inf.tags;
+        var list: Array<Data.Item_tags>;
+        list = ([] : Array<Data.Item_tags>);
+        var infTags: Array<Data.Item_tags>;
+        infTags = inf.tags;
         for (infTag in infTags) {
-            if (infTag.tag == "DualWeaponOffhand") {
+            if (infTag.tagId == Data.ItemTagKind.DualWeaponOffhand) {
                 list.push(infTag);
             }
         }
         if (list.length > 0) {
-            return this.hasUnlockedItem(inf.commonProps.item);
+            return this.hasUnlockedItem(inf.commonProps.itemId.toString());
         }
         var itemProgress: Array<tool.ItemMetaManager.ItemProgress>;
         itemProgress = cast this.itemProgress;
@@ -312,12 +312,12 @@ class ItemMetaManager implements hxbit.Serializable {
 
     public function getAllLockedItems(): Array<String> {
         var all: Array<String> = ([] : Array<String>);
-        var itemsAll = (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>);
+        var itemsAll = Data.item.all;
         var idx: Int = 0;
         while (idx < itemsAll.length) {
             var i = itemsAll[idx++];
-            if (!this.hasUnlockedItem(i.id) && i.group != 9) {
-                all.push(i.id);
+            if (!this.hasUnlockedItem(i.id.toString()) && i.group != Data.Item_group.Meta) {
+                all.push(i.id.toString());
             }
         }
         return all;
@@ -331,9 +331,9 @@ class ItemMetaManager implements hxbit.Serializable {
                 var fromItem: tool.InventItem;
                 fromItem = tool.InventItem.fromItem(i.itemId, null);
                 fromItem.getItemData();
-                var itemData: Rows.ItemRow2;
+                var itemData: Data.Item;
                 var itemData = fromItem._itemData;
-                flag = itemData.group == 4 || itemData.group == 5 || itemData.group == 6;
+                flag = itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield;
             } else {
                 flag = false;
             }
@@ -352,9 +352,9 @@ class ItemMetaManager implements hxbit.Serializable {
                 var fromItem: tool.InventItem;
                 fromItem = tool.InventItem.fromItem(i.itemId, null);
                 fromItem.getItemData();
-                var itemData: Rows.ItemRow2;
+                var itemData: Data.Item;
                 var itemData = fromItem._itemData;
-                flag = itemData.group == 0 || itemData.group == 1 || itemData.group == 2 || itemData.group == 3;
+                flag = itemData.group == Data.Item_group.DeployedTrap || itemData.group == Data.Item_group.Grenade || itemData.group == Data.Item_group.SideKick || itemData.group == Data.Item_group.Power;
             } else {
                 flag = false;
             }
@@ -372,7 +372,7 @@ class ItemMetaManager implements hxbit.Serializable {
             if (this.hasUnlockedItem(i.itemId)) {
                 var fromItem: tool.InventItem;
                 fromItem = tool.InventItem.fromItem(i.itemId, null);
-                flag = fromItem.getItemData().group == 12;
+                flag = fromItem.getItemData().group == Data.Item_group.Perk;
             } else {
                 flag = false;
             }
@@ -386,7 +386,7 @@ class ItemMetaManager implements hxbit.Serializable {
     public function getAllMetaUnlocked(): Array<String> {
         var out: Array<String> = ([] : Array<String>);
         for (i in this.itemProgress) {
-            if (this.hasUnlockedItem(i.itemId) && (cast Data.item.byId.get(i.itemId) : Rows.ItemRow2).group == 9) {
+            if (this.hasUnlockedItem(i.itemId) && Data.item.byId.get(i.itemId).group == Data.Item_group.Meta) {
                 out.push(i.itemId);
             }
         }
@@ -397,12 +397,12 @@ class ItemMetaManager implements hxbit.Serializable {
         if (k == null) {
             return false;
         }
-        var inf: Rows.ItemRow2 = Data.item.byId.get(k);
+        var inf = Data.item.byId.get(k);
         var flag: Bool;
         if (inf != null) {
-            if (inf.dlc != null) {
+            if (inf.dlcId != null) {
                 var infDlc: String;
-                infDlc = inf.dlc;
+                infDlc = inf.dlcId.toString();
                 var installMaskCacheDirty: Bool;
                 if (infDlc != null) {
                     var enumFromCdbId: tool.DLCId;
@@ -460,12 +460,12 @@ class ItemMetaManager implements hxbit.Serializable {
         if (this.hasRevealedItem(k)) {
             return true;
         }
-        var inf: Rows.ItemRow2 = Data.item.byId.get(k);
+        var inf = Data.item.byId.get(k);
         var flag: Bool;
         if (inf != null) {
-            if (inf.dlc != null) {
+            if (inf.dlcId != null) {
                 var infDlc: String;
-                infDlc = inf.dlc;
+                infDlc = inf.dlcId.toString();
                 var installMaskCacheDirty: Bool;
                 if (infDlc != null) {
                     var enumFromCdbId: tool.DLCId;
@@ -521,7 +521,7 @@ class ItemMetaManager implements hxbit.Serializable {
     public function countUnlockedItems(): Int {
         var n: Int = 0;
         for (e in this.itemProgress) {
-            if (e.unlocked && (cast Data.item.byId.get(e.itemId) : Rows.ItemRow2).cellCost > 0) {
+            if (e.unlocked && Data.item.byId.get(e.itemId).cellCost > 0) {
                 n++;
             }
         }
@@ -551,7 +551,7 @@ class ItemMetaManager implements hxbit.Serializable {
         if (this.hasPermanentItem(k)) {
             return false;
         }
-        var group: Int = (cast Data.item.byId.get(k) : Rows.ItemRow2).group;
+        var group: Int = Data.item.byId.get(k).group.toInt();
         if (group != 9) {
             throw "Not a permanent item!";
         }
@@ -571,19 +571,19 @@ class ItemMetaManager implements hxbit.Serializable {
     public function getDeathMoneyRetrieval(forcedMetaMoneyCount: Int = -1): Int {
         var v: Int = forcedMetaMoneyCount >= 0 ? forcedMetaMoneyCount : this.getMetaMoneyCount();
         if (v == 5) {
-            return cast((cast Data.item.byId.get("Money5") : Rows.ItemRow2).props.power, Int);
+            return cast(Data.item.byId.get("Money5").props.power, Int);
         }
         if (v == 4) {
-            return cast((cast Data.item.byId.get("Money4") : Rows.ItemRow2).props.power, Int);
+            return cast(Data.item.byId.get("Money4").props.power, Int);
         }
         if (v == 3) {
-            return cast((cast Data.item.byId.get("Money3") : Rows.ItemRow2).props.power, Int);
+            return cast(Data.item.byId.get("Money3").props.power, Int);
         }
         if (v == 2) {
-            return cast((cast Data.item.byId.get("Money2") : Rows.ItemRow2).props.power, Int);
+            return cast(Data.item.byId.get("Money2").props.power, Int);
         }
         if (v == 1) {
-            return cast((cast Data.item.byId.get("Money1") : Rows.ItemRow2).props.power, Int);
+            return cast(Data.item.byId.get("Money1").props.power, Int);
         }
         return 0;
     }
@@ -616,11 +616,11 @@ class ItemMetaManager implements hxbit.Serializable {
         var installMaskCacheDirty: Bool;
         var installMask: Int;
         var n: Int;
-        var inf: Rows.ItemRow2 = Data.item.byId.get(k);
+        var inf = Data.item.byId.get(k);
         if (k != "Flask1" && !this.hasUnlockedItem("Flask1")) {
             return false;
         }
-        var infDlc: String = inf.dlc;
+        var infDlc: String = inf.dlcId.toString();
         if (infDlc != null) {
             var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(infDlc);
             installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
@@ -658,7 +658,7 @@ class ItemMetaManager implements hxbit.Serializable {
         if (inf.commonProps.reqUnlocks != null && this.countUnlockedItems() < cast(inf.commonProps.reqUnlocks, Int)) {
             return false;
         }
-        if ((inf.commonProps : Data.Item_commonProps).reqItem != null && !this.hasUnlockedItem(inf.commonProps.reqItem)) {
+        if (inf.commonProps.reqItem != null && !this.hasUnlockedItem(inf.commonProps.reqItemId.toString())) {
             return false;
         }
         return true;
@@ -669,7 +669,7 @@ class ItemMetaManager implements hxbit.Serializable {
         e.investedCells++;
         var eInvestedCells: Int = e.investedCells;
         var cellCost: Int;
-        cellCost = (e.unlocked ? -1 : (cast Data.item.byId.get(e.itemId) : Rows.ItemRow2).cellCost);
+        cellCost = (e.unlocked ? -1 : Data.item.byId.get(e.itemId).cellCost);
         if (eInvestedCells >= cellCost) {
             e.investedCells = 0;
             if (!e.unlocked) {
@@ -682,12 +682,12 @@ class ItemMetaManager implements hxbit.Serializable {
 
     public function listSkinAvailable(): Array<String> {
         var out: Array<String> = ([] : Array<String>);
-        var skinsAll = (cast (cast (Data.skin.all)) : Array<Rows.SkinRow>);
+        var skinsAll = Data.skin.all;
         var idx: Int = 0;
         while (idx < skinsAll.length) {
             var skin = skinsAll[idx++];
-            if (this.hasUnlockedItem(skin.item)) {
-                out.push(skin.item);
+            if (this.hasUnlockedItem(skin.itemId.toString())) {
+                out.push(skin.itemId.toString());
             }
         }
         return out;
@@ -695,12 +695,12 @@ class ItemMetaManager implements hxbit.Serializable {
 
     public function listHeadsAvailable(): Array<String> {
         var out: Array<String> = ([] : Array<String>);
-        var headsAll = (cast (cast (Data.customHead.all)) : Array<{ var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; }>);
+        var headsAll = Data.customHead.all;
         var idx: Int = 0;
         while (idx < headsAll.length) {
             var head = headsAll[idx++];
-            if (this.hasUnlockedItem(head.item)) {
-                out.push(head.item);
+            if (this.hasUnlockedItem(head.itemId.toString())) {
+                out.push(head.itemId.toString());
             }
         }
         return out;
@@ -739,7 +739,7 @@ class ItemMetaManager implements hxbit.Serializable {
     }
 
     public function f_getMaxCells(upLevel: Int): Float {
-        var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("ForgeCellCosts"));
+        var truelleData: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get("ForgeCellCosts"));
         var a: Array<Float> = (truelleData == null ? null : truelleData.value0);
         if (upLevel - 1 >= a.length) {
             return a[a.length - 1];
@@ -813,7 +813,7 @@ class ItemMetaManager implements hxbit.Serializable {
     }
 
     public function f_getMinBCRequiredCurrent(upLevel: Int, currentProgress: Float): Int {
-        var all = (cast (cast (Data.difficulty.all)) : Array<{ var aggressiveMobs: Bool; var approxUpMobTierRatio: Float; var bossExtraLife: Float; var carriedInfection: Bool; var cellDropMultiplier: Int; var difficultyLevel: Int; var eliteExtraLife: Float; var exitsLocked: Bool; var extraElitesPerLevel: Int; var extraLootLevel: Int; var extraMobDensity: Float; @:optional var forgeCaps: Dynamic; var fountainLockLevel: Int; var goldRatio: Float; @:optional var icon: Rows.ItemRowIcon; @:optional var id: String; var levelSettings: Array<{ @:optional var extraAtkTiers: Null<Int>; @:optional var extraLifeTier: Null<Int>; var level: String; var mobAtkTier: Int; @:optional var mobLifeTier: Null<Int>; }>; var levelsWithCursedMobsCap: Int; var maxUpLevelForStartItems: Int; @:optional var minAmuletLevel: Null<Int>; @:optional var name: String; }>);
+        var all = Data.difficulty.all;
         var i:Int = 0;
         while (i < all.length) {
             var idx = i;
@@ -841,11 +841,11 @@ class ItemProgress implements hxbit.Serializable {
     }
 
     public function hasTag(t: String): Bool {
-        var tags = (cast Data.item.byId.get(this.itemId) : Rows.ItemRow2).tags;
+        var tags = Data.item.byId.get(this.itemId).tags;
         var i = 0;
         while (i < tags.length) {
             var it = tags[i++];
-            if (it.tag == t) {
+            if (it.tagId.toString() == t) {
                 return true;
             }
         }

@@ -63,8 +63,8 @@ class BreakableOneWay extends en.Interactive {
             this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_BACK);
             this._level.scroller.under(this.spr);
             this._level.lDisp.applyLayerConf(this.spr, "MainProps");
-            var cfg: { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } = this._level.lDisp.level.lDisp.getLayerConf("MainProps");
-            if (cfg != null && cfg.lightType != 0) {
+            var cfg: Data.Biome_layers = this._level.lDisp.level.lDisp.getLayerConf("MainProps");
+            if (cfg != null && cfg.lightType != Data.Biome_layers_lightType.None) {
                 var shader: NormalMap;
                 shader = new NormalMap(this._level.lDisp.level.norm);
                 (cast this.spr.addShader(shader) : NormalMap);
@@ -80,7 +80,7 @@ class BreakableOneWay extends en.Interactive {
                 this._level.scroller.under(this.cornerSprite);
                 this._level.lDisp.applyLayerConf(this.cornerSprite, "MainProps");
                 cfg = this._level.lDisp.level.lDisp.getLayerConf("MainProps");
-                if (cfg != null && cfg.lightType != 0) {
+                if (cfg != null && cfg.lightType != Data.Biome_layers_lightType.None) {
                     var shader: NormalMap;
                     shader = new NormalMap(this._level.lDisp.level.norm);
                     (cast this.cornerSprite.addShader(shader) : NormalMap);

@@ -138,7 +138,7 @@ class RockDoor extends en.inter.Exit {
         this.spr.blendMode = h2d.BlendMode.None;
         this.applyGlowLight();
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        if (this._level.map.infos.id != "Lighthouse" && this._level.map.infos.id != "T_Queen") {
+        if (this._level.map.infos.id != Data.LevelKind.Lighthouse && this._level.map.infos.id != Data.LevelKind.T_Queen) {
             var hSprite: HSprite = this._level.slib.h_get("tumulusDoorFx", 0.5, 1);
             this.grid = hSprite;
             this._level.scroller.addChildAt(this.grid, layer);
@@ -208,16 +208,16 @@ class RockDoor extends en.inter.Exit {
         var tname: String = "exitDoor";
         tname = "exitDoor";
         if (this.destLevel != null) {
-            var dest: Rows.LevelRow2;
+            var dest: Data.Level;
             if (this.destLevel == null) {
                 dest = null;
             } else {
-                var levelData: Rows.LevelRow2;
+                var levelData: Data.Level;
                 levelData = Data.level.byId.get(this.destLevel);
-                var transitionTo: Rows.LevelRow2 = ((cast levelData : Data.Level).transitionTo != null ? (cast ((cast levelData : Data.Level).transitionTo)) : levelData);
+                var transitionTo: Data.Level = (levelData.transitionTo != null ? (cast (levelData.transitionTo)) : levelData);
                 dest = transitionTo;
             }
-            tname = tname + dest.id;
+            tname = tname + dest.id.toString();
             var slib: SpriteLib = this._level.slib;
             var zero: Int = 0;
             if (!(tname != null && zero >= 0 && slib.groups.exists(tname) && (slib.groups.get(tname) : LibGroup).frames.length > zero)) {
@@ -227,7 +227,7 @@ class RockDoor extends en.inter.Exit {
             if (!this.isExit) {
                 tname = "exitDoorCliff";
             } else {
-                if (this._level.map.infos.group == 1) {
+                if (this._level.map.infos.group == Data.Level_group.Transition) {
                     tname = "exitDoor";
                 }
             }

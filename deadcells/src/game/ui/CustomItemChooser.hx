@@ -161,8 +161,8 @@ class CustomItemChooser extends Process {
                     }
                     ii2._itemData = dataItem.byId.get(kindId);
                 }
-                var itemData: Rows.ItemRow2 = (cast ii2._itemData);
-                lSkill = itemData.group == 4 || itemData.group == 5 || itemData.group == 6;
+                var itemData: Data.Item = (ii2._itemData);
+                lSkill = itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield;
             } else {
                 lSkill = false;
             }
@@ -179,31 +179,31 @@ class CustomItemChooser extends Process {
             var ii3: tool.InventItem;
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind3: tool.InventItemKind;
-            var itemData2: Rows.ItemRow2;
+            var itemData2: Data.Item;
             var ii4: tool.InventItem;
             var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind4: tool.InventItemKind;
-            var itemData3: Rows.ItemRow2;
+            var itemData3: Data.Item;
             var skill: Skill;
             var rWeapon4: Skill;
             var curSkillSelectedIi: tool.InventItem;
             var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind5: tool.InventItemKind;
-            var itemData4: Rows.ItemRow2;
+            var itemData4: Data.Item;
             var flag2: Bool;
             var arg0CurSkillSelected: Skill;
             var rWeapon: Skill;
             var curSkillSelectedIi2: tool.InventItem;
             var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind6: tool.InventItemKind;
-            var itemData5: Rows.ItemRow2;
+            var itemData5: Data.Item;
             var flag3: Bool;
             var arg0CurSkillSelected2: Skill;
             var rWeapon3: Skill;
             var curSkillSelectedIi3: tool.InventItem;
             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind7: tool.InventItemKind;
-            var lSkill3: Rows.ItemRow2;
+            var lSkill3: Data.Item;
             var flag4: Bool;
             var arg0CurSkillSelected3: Skill;
             var rWeapon5: Skill;
@@ -240,7 +240,7 @@ class CustomItemChooser extends Process {
             var ii5: tool.InventItem;
             var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind8: tool.InventItemKind;
-            var itemData6: Rows.ItemRow2;
+            var itemData6: Data.Item;
             var lWeapon: Skill;
             var ii6: tool.InventItem;
             var ii7: tool.InventItem;
@@ -308,8 +308,8 @@ class CustomItemChooser extends Process {
                     }
                     ii2._itemData = dataItem.byId.get(lSkill4);
                 }
-                var itemData7: Rows.ItemRow2 = (cast ii2._itemData);
-                flag = itemData7.group == 4 || itemData7.group == 5 || itemData7.group == 6;
+                var itemData7: Data.Item = (ii2._itemData);
+                flag = itemData7.group == Data.Item_group.Melee || itemData7.group == Data.Item_group.Ranged || itemData7.group == Data.Item_group.Shield;
             } else {
                 flag = false;
             }
@@ -395,8 +395,8 @@ class CustomItemChooser extends Process {
                             }
                             ii3._itemData = dataItem2.byId.get(lSkill);
                         }
-                        itemData2 = (cast ii3._itemData);
-                        if (itemData2.group == 4 || itemData2.group == 5 || itemData2.group == 6) {
+                        itemData2 = (ii3._itemData);
+                        if (itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield) {
                             if (this.lWeapon.ii != null && this.rWeapon.ii == null) {
                                 rWeapon4 = this.rWeapon;
                             } else {
@@ -438,8 +438,8 @@ class CustomItemChooser extends Process {
                                 }
                                 ii4._itemData = dataItem3.byId.get(lSkill);
                             }
-                            itemData3 = (cast ii4._itemData);
-                            if (itemData3.group == 0 || itemData3.group == 1 || itemData3.group == 2 || itemData3.group == 3) {
+                            itemData3 = (ii4._itemData);
+                            if (itemData3.group == Data.Item_group.DeployedTrap || itemData3.group == Data.Item_group.Grenade || itemData3.group == Data.Item_group.SideKick || itemData3.group == Data.Item_group.Power) {
                                 if (this.lSkill.ii != null && this.rSkill.ii == null) {
                                     rWeapon4 = this.rSkill;
                                 } else {
@@ -484,8 +484,8 @@ class CustomItemChooser extends Process {
                                 }
                                 curSkillSelectedIi._itemData = dataItem4.byId.get(lSkill);
                             }
-                            itemData4 = (cast curSkillSelectedIi._itemData);
-                            flag2 = (itemData4.group == 4 || itemData4.group == 5 || itemData4.group == 6) && (curSkillSelectedIi.hasTag("DualWeaponBase") || curSkillSelectedIi.hasTag("DualWeaponOffhand"));
+                            itemData4 = (curSkillSelectedIi._itemData);
+                            flag2 = (itemData4.group == Data.Item_group.Melee || itemData4.group == Data.Item_group.Ranged || itemData4.group == Data.Item_group.Shield) && (curSkillSelectedIi.hasTag("DualWeaponBase") || curSkillSelectedIi.hasTag("DualWeaponOffhand"));
                         } else {
                             flag2 = false;
                         }
@@ -545,8 +545,8 @@ class CustomItemChooser extends Process {
                                     }
                                     curSkillSelectedIi2._itemData = dataItem5.byId.get(lSkill);
                                 }
-                                itemData5 = (cast curSkillSelectedIi2._itemData);
-                                flag3 = (itemData5.group == 4 || itemData5.group == 5 || itemData5.group == 6) && (curSkillSelectedIi2.hasTag("DualWeaponBase") || curSkillSelectedIi2.hasTag("DualWeaponOffhand"));
+                                itemData5 = (curSkillSelectedIi2._itemData);
+                                flag3 = (itemData5.group == Data.Item_group.Melee || itemData5.group == Data.Item_group.Ranged || itemData5.group == Data.Item_group.Shield) && (curSkillSelectedIi2.hasTag("DualWeaponBase") || curSkillSelectedIi2.hasTag("DualWeaponOffhand"));
                             } else {
                                 flag3 = false;
                             }
@@ -606,8 +606,8 @@ class CustomItemChooser extends Process {
                                         }
                                         curSkillSelectedIi3._itemData = dataItem6.byId.get(lSkill);
                                     }
-                                    lSkill3 = (cast curSkillSelectedIi3._itemData);
-                                    flag4 = (lSkill3.group == 4 || lSkill3.group == 5 || lSkill3.group == 6) && (curSkillSelectedIi3.hasTag("DualWeaponBase") || curSkillSelectedIi3.hasTag("DualWeaponOffhand"));
+                                    lSkill3 = (curSkillSelectedIi3._itemData);
+                                    flag4 = (lSkill3.group == Data.Item_group.Melee || lSkill3.group == Data.Item_group.Ranged || lSkill3.group == Data.Item_group.Shield) && (curSkillSelectedIi3.hasTag("DualWeaponBase") || curSkillSelectedIi3.hasTag("DualWeaponOffhand"));
                                 } else {
                                     flag4 = false;
                                 }
@@ -819,8 +819,8 @@ class CustomItemChooser extends Process {
                             }
                             ii5._itemData = dataItem7.byId.get(lSkill);
                         }
-                        itemData6 = (cast ii5._itemData);
-                        if ((itemData6.group == 4 || itemData6.group == 5 || itemData6.group == 6) && (ii5.hasTag("DualWeaponBase") || ii5.hasTag("DualWeaponOffhand"))) {
+                        itemData6 = (ii5._itemData);
+                        if ((itemData6.group == Data.Item_group.Melee || itemData6.group == Data.Item_group.Ranged || itemData6.group == Data.Item_group.Shield) && (ii5.hasTag("DualWeaponBase") || ii5.hasTag("DualWeaponOffhand"))) {
                             if (this.curSkillSelected == this.rWeapon) {
                                 lWeapon = this.lWeapon;
                             } else {
@@ -861,7 +861,7 @@ class CustomItemChooser extends Process {
                                 }
                                 ii7._itemData = dataItem8.byId.get(lSkill);
                             }
-                            clone = ii6.clone(false, ii7._itemData.commonProps.item);
+                            clone = ii6.clone(false, ii7._itemData.commonProps.itemId.toString());
                             lWeapon.useItem(clone);
                             if (lWeapon == this.lWeapon) {
                                 kind10 = clone.kind;
@@ -1005,8 +1005,8 @@ class CustomItemChooser extends Process {
                     }
                     ii2._itemData = dataItem.byId.get(kindId);
                 }
-                var itemData: Rows.ItemRow2 = (cast ii2._itemData);
-                lSkill = itemData.group == 4 || itemData.group == 5 || itemData.group == 6;
+                var itemData: Data.Item = (ii2._itemData);
+                lSkill = itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield;
             } else {
                 lSkill = false;
             }
@@ -1023,31 +1023,31 @@ class CustomItemChooser extends Process {
             var ii3: tool.InventItem;
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind3: tool.InventItemKind;
-            var itemData2: Rows.ItemRow2;
+            var itemData2: Data.Item;
             var ii4: tool.InventItem;
             var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind4: tool.InventItemKind;
-            var itemData3: Rows.ItemRow2;
+            var itemData3: Data.Item;
             var skill: Skill;
             var rWeapon4: Skill;
             var curSkillSelectedIi: tool.InventItem;
             var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind5: tool.InventItemKind;
-            var itemData4: Rows.ItemRow2;
+            var itemData4: Data.Item;
             var flag2: Bool;
             var arg0CurSkillSelected: Skill;
             var rWeapon: Skill;
             var curSkillSelectedIi2: tool.InventItem;
             var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind6: tool.InventItemKind;
-            var itemData5: Rows.ItemRow2;
+            var itemData5: Data.Item;
             var flag3: Bool;
             var arg0CurSkillSelected2: Skill;
             var rWeapon3: Skill;
             var curSkillSelectedIi3: tool.InventItem;
             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind7: tool.InventItemKind;
-            var lSkill3: Rows.ItemRow2;
+            var lSkill3: Data.Item;
             var flag4: Bool;
             var arg0CurSkillSelected3: Skill;
             var rWeapon5: Skill;
@@ -1084,7 +1084,7 @@ class CustomItemChooser extends Process {
             var ii5: tool.InventItem;
             var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind8: tool.InventItemKind;
-            var itemData6: Rows.ItemRow2;
+            var itemData6: Data.Item;
             var lWeapon: Skill;
             var ii6: tool.InventItem;
             var ii7: tool.InventItem;
@@ -1152,8 +1152,8 @@ class CustomItemChooser extends Process {
                     }
                     ii2._itemData = dataItem.byId.get(lSkill4);
                 }
-                var itemData7: Rows.ItemRow2 = (cast ii2._itemData);
-                flag = itemData7.group == 4 || itemData7.group == 5 || itemData7.group == 6;
+                var itemData7: Data.Item = (ii2._itemData);
+                flag = itemData7.group == Data.Item_group.Melee || itemData7.group == Data.Item_group.Ranged || itemData7.group == Data.Item_group.Shield;
             } else {
                 flag = false;
             }
@@ -1239,8 +1239,8 @@ class CustomItemChooser extends Process {
                             }
                             ii3._itemData = dataItem2.byId.get(lSkill);
                         }
-                        itemData2 = (cast ii3._itemData);
-                        if (itemData2.group == 4 || itemData2.group == 5 || itemData2.group == 6) {
+                        itemData2 = (ii3._itemData);
+                        if (itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield) {
                             if (this.lWeapon.ii != null && this.rWeapon.ii == null) {
                                 rWeapon4 = this.rWeapon;
                             } else {
@@ -1282,8 +1282,8 @@ class CustomItemChooser extends Process {
                                 }
                                 ii4._itemData = dataItem3.byId.get(lSkill);
                             }
-                            itemData3 = (cast ii4._itemData);
-                            if (itemData3.group == 0 || itemData3.group == 1 || itemData3.group == 2 || itemData3.group == 3) {
+                            itemData3 = (ii4._itemData);
+                            if (itemData3.group == Data.Item_group.DeployedTrap || itemData3.group == Data.Item_group.Grenade || itemData3.group == Data.Item_group.SideKick || itemData3.group == Data.Item_group.Power) {
                                 if (this.lSkill.ii != null && this.rSkill.ii == null) {
                                     rWeapon4 = this.rSkill;
                                 } else {
@@ -1328,8 +1328,8 @@ class CustomItemChooser extends Process {
                                 }
                                 curSkillSelectedIi._itemData = dataItem4.byId.get(lSkill);
                             }
-                            itemData4 = (cast curSkillSelectedIi._itemData);
-                            flag2 = (itemData4.group == 4 || itemData4.group == 5 || itemData4.group == 6) && (curSkillSelectedIi.hasTag("DualWeaponBase") || curSkillSelectedIi.hasTag("DualWeaponOffhand"));
+                            itemData4 = (curSkillSelectedIi._itemData);
+                            flag2 = (itemData4.group == Data.Item_group.Melee || itemData4.group == Data.Item_group.Ranged || itemData4.group == Data.Item_group.Shield) && (curSkillSelectedIi.hasTag("DualWeaponBase") || curSkillSelectedIi.hasTag("DualWeaponOffhand"));
                         } else {
                             flag2 = false;
                         }
@@ -1389,8 +1389,8 @@ class CustomItemChooser extends Process {
                                     }
                                     curSkillSelectedIi2._itemData = dataItem5.byId.get(lSkill);
                                 }
-                                itemData5 = (cast curSkillSelectedIi2._itemData);
-                                flag3 = (itemData5.group == 4 || itemData5.group == 5 || itemData5.group == 6) && (curSkillSelectedIi2.hasTag("DualWeaponBase") || curSkillSelectedIi2.hasTag("DualWeaponOffhand"));
+                                itemData5 = (curSkillSelectedIi2._itemData);
+                                flag3 = (itemData5.group == Data.Item_group.Melee || itemData5.group == Data.Item_group.Ranged || itemData5.group == Data.Item_group.Shield) && (curSkillSelectedIi2.hasTag("DualWeaponBase") || curSkillSelectedIi2.hasTag("DualWeaponOffhand"));
                             } else {
                                 flag3 = false;
                             }
@@ -1450,8 +1450,8 @@ class CustomItemChooser extends Process {
                                         }
                                         curSkillSelectedIi3._itemData = dataItem6.byId.get(lSkill);
                                     }
-                                    lSkill3 = (cast curSkillSelectedIi3._itemData);
-                                    flag4 = (lSkill3.group == 4 || lSkill3.group == 5 || lSkill3.group == 6) && (curSkillSelectedIi3.hasTag("DualWeaponBase") || curSkillSelectedIi3.hasTag("DualWeaponOffhand"));
+                                    lSkill3 = (curSkillSelectedIi3._itemData);
+                                    flag4 = (lSkill3.group == Data.Item_group.Melee || lSkill3.group == Data.Item_group.Ranged || lSkill3.group == Data.Item_group.Shield) && (curSkillSelectedIi3.hasTag("DualWeaponBase") || curSkillSelectedIi3.hasTag("DualWeaponOffhand"));
                                 } else {
                                     flag4 = false;
                                 }
@@ -1663,8 +1663,8 @@ class CustomItemChooser extends Process {
                             }
                             ii5._itemData = dataItem7.byId.get(lSkill);
                         }
-                        itemData6 = (cast ii5._itemData);
-                        if ((itemData6.group == 4 || itemData6.group == 5 || itemData6.group == 6) && (ii5.hasTag("DualWeaponBase") || ii5.hasTag("DualWeaponOffhand"))) {
+                        itemData6 = (ii5._itemData);
+                        if ((itemData6.group == Data.Item_group.Melee || itemData6.group == Data.Item_group.Ranged || itemData6.group == Data.Item_group.Shield) && (ii5.hasTag("DualWeaponBase") || ii5.hasTag("DualWeaponOffhand"))) {
                             if (this.curSkillSelected == this.rWeapon) {
                                 lWeapon = this.lWeapon;
                             } else {
@@ -1705,7 +1705,7 @@ class CustomItemChooser extends Process {
                                 }
                                 ii7._itemData = dataItem8.byId.get(lSkill);
                             }
-                            clone = ii6.clone(false, ii7._itemData.commonProps.item);
+                            clone = ii6.clone(false, ii7._itemData.commonProps.itemId.toString());
                             lWeapon.useItem(clone);
                             if (lWeapon == this.lWeapon) {
                                 kind10 = clone.kind;
@@ -1850,8 +1850,8 @@ class CustomItemChooser extends Process {
                     }
                     ii2._itemData = dataItem.byId.get(kindId);
                 }
-                var itemData: Rows.ItemRow2 = (cast ii2._itemData);
-                lSkill = itemData.group == 0 || itemData.group == 1 || itemData.group == 2 || itemData.group == 3;
+                var itemData: Data.Item = (ii2._itemData);
+                lSkill = itemData.group == Data.Item_group.DeployedTrap || itemData.group == Data.Item_group.Grenade || itemData.group == Data.Item_group.SideKick || itemData.group == Data.Item_group.Power;
             } else {
                 lSkill = false;
             }
@@ -1868,31 +1868,31 @@ class CustomItemChooser extends Process {
             var ii3: tool.InventItem;
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind3: tool.InventItemKind;
-            var itemData8: Rows.ItemRow2;
+            var itemData8: Data.Item;
             var ii4: tool.InventItem;
             var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind4: tool.InventItemKind;
-            var itemData9: Rows.ItemRow2;
+            var itemData9: Data.Item;
             var skill2: Skill;
             var rWeapon6: Skill;
             var curSkillSelectedIi: tool.InventItem;
             var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind5: tool.InventItemKind;
-            var itemData10: Rows.ItemRow2;
+            var itemData10: Data.Item;
             var flag5: Bool;
             var arg0CurSkillSelected: Skill;
             var rWeapon: Skill;
             var curSkillSelectedIi2: tool.InventItem;
             var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind6: tool.InventItemKind;
-            var itemData11: Rows.ItemRow2;
+            var itemData11: Data.Item;
             var rWeapon3: Bool;
             var arg0CurSkillSelected2: Skill;
             var rWeapon7: Skill;
             var curSkillSelectedIi3: tool.InventItem;
             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind7: tool.InventItemKind;
-            var itemData12: Rows.ItemRow2;
+            var itemData12: Data.Item;
             var rWeapon5: Bool;
             var arg0CurSkillSelected3: Skill;
             var rWeapon8: Skill;
@@ -1929,7 +1929,7 @@ class CustomItemChooser extends Process {
             var ii5: tool.InventItem;
             var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind8: tool.InventItemKind;
-            var itemData13: Rows.ItemRow2;
+            var itemData13: Data.Item;
             var lWeapon4: Skill;
             var ii6: tool.InventItem;
             var ii7: tool.InventItem;
@@ -1997,8 +1997,8 @@ class CustomItemChooser extends Process {
                     }
                     ii2._itemData = dataItem.byId.get(lSkill4);
                 }
-                var itemData7: Rows.ItemRow2 = (cast ii2._itemData);
-                flag = itemData7.group == 0 || itemData7.group == 1 || itemData7.group == 2 || itemData7.group == 3;
+                var itemData7: Data.Item = (ii2._itemData);
+                flag = itemData7.group == Data.Item_group.DeployedTrap || itemData7.group == Data.Item_group.Grenade || itemData7.group == Data.Item_group.SideKick || itemData7.group == Data.Item_group.Power;
             } else {
                 flag = false;
             }
@@ -2084,8 +2084,8 @@ class CustomItemChooser extends Process {
                             }
                             ii3._itemData = dataItem2.byId.get(lSkill);
                         }
-                        itemData8 = (cast ii3._itemData);
-                        if (itemData8.group == 4 || itemData8.group == 5 || itemData8.group == 6) {
+                        itemData8 = (ii3._itemData);
+                        if (itemData8.group == Data.Item_group.Melee || itemData8.group == Data.Item_group.Ranged || itemData8.group == Data.Item_group.Shield) {
                             if (this.lWeapon.ii != null && this.rWeapon.ii == null) {
                                 rWeapon6 = this.rWeapon;
                             } else {
@@ -2127,8 +2127,8 @@ class CustomItemChooser extends Process {
                                 }
                                 ii4._itemData = dataItem3.byId.get(lSkill);
                             }
-                            itemData9 = (cast ii4._itemData);
-                            if (itemData9.group == 0 || itemData9.group == 1 || itemData9.group == 2 || itemData9.group == 3) {
+                            itemData9 = (ii4._itemData);
+                            if (itemData9.group == Data.Item_group.DeployedTrap || itemData9.group == Data.Item_group.Grenade || itemData9.group == Data.Item_group.SideKick || itemData9.group == Data.Item_group.Power) {
                                 if (this.lSkill.ii != null && this.rSkill.ii == null) {
                                     rWeapon6 = this.rSkill;
                                 } else {
@@ -2173,8 +2173,8 @@ class CustomItemChooser extends Process {
                                 }
                                 curSkillSelectedIi._itemData = dataItem4.byId.get(lSkill);
                             }
-                            itemData10 = (cast curSkillSelectedIi._itemData);
-                            flag5 = (itemData10.group == 4 || itemData10.group == 5 || itemData10.group == 6) && (curSkillSelectedIi.hasTag("DualWeaponBase") || curSkillSelectedIi.hasTag("DualWeaponOffhand"));
+                            itemData10 = (curSkillSelectedIi._itemData);
+                            flag5 = (itemData10.group == Data.Item_group.Melee || itemData10.group == Data.Item_group.Ranged || itemData10.group == Data.Item_group.Shield) && (curSkillSelectedIi.hasTag("DualWeaponBase") || curSkillSelectedIi.hasTag("DualWeaponOffhand"));
                         } else {
                             flag5 = false;
                         }
@@ -2234,8 +2234,8 @@ class CustomItemChooser extends Process {
                                     }
                                     curSkillSelectedIi2._itemData = dataItem5.byId.get(lSkill);
                                 }
-                                itemData11 = (cast curSkillSelectedIi2._itemData);
-                                rWeapon3 = (itemData11.group == 4 || itemData11.group == 5 || itemData11.group == 6) && (curSkillSelectedIi2.hasTag("DualWeaponBase") || curSkillSelectedIi2.hasTag("DualWeaponOffhand"));
+                                itemData11 = (curSkillSelectedIi2._itemData);
+                                rWeapon3 = (itemData11.group == Data.Item_group.Melee || itemData11.group == Data.Item_group.Ranged || itemData11.group == Data.Item_group.Shield) && (curSkillSelectedIi2.hasTag("DualWeaponBase") || curSkillSelectedIi2.hasTag("DualWeaponOffhand"));
                             } else {
                                 rWeapon3 = false;
                             }
@@ -2295,8 +2295,8 @@ class CustomItemChooser extends Process {
                                         }
                                         curSkillSelectedIi3._itemData = dataItem6.byId.get(lSkill);
                                     }
-                                    itemData12 = (cast curSkillSelectedIi3._itemData);
-                                    rWeapon5 = (itemData12.group == 4 || itemData12.group == 5 || itemData12.group == 6) && (curSkillSelectedIi3.hasTag("DualWeaponBase") || curSkillSelectedIi3.hasTag("DualWeaponOffhand"));
+                                    itemData12 = (curSkillSelectedIi3._itemData);
+                                    rWeapon5 = (itemData12.group == Data.Item_group.Melee || itemData12.group == Data.Item_group.Ranged || itemData12.group == Data.Item_group.Shield) && (curSkillSelectedIi3.hasTag("DualWeaponBase") || curSkillSelectedIi3.hasTag("DualWeaponOffhand"));
                                 } else {
                                     rWeapon5 = false;
                                 }
@@ -2508,8 +2508,8 @@ class CustomItemChooser extends Process {
                             }
                             ii5._itemData = dataItem7.byId.get(lSkill);
                         }
-                        itemData13 = (cast ii5._itemData);
-                        if ((itemData13.group == 4 || itemData13.group == 5 || itemData13.group == 6) && (ii5.hasTag("DualWeaponBase") || ii5.hasTag("DualWeaponOffhand"))) {
+                        itemData13 = (ii5._itemData);
+                        if ((itemData13.group == Data.Item_group.Melee || itemData13.group == Data.Item_group.Ranged || itemData13.group == Data.Item_group.Shield) && (ii5.hasTag("DualWeaponBase") || ii5.hasTag("DualWeaponOffhand"))) {
                             if (this.curSkillSelected == this.rWeapon) {
                                 lWeapon4 = this.lWeapon;
                             } else {
@@ -2550,7 +2550,7 @@ class CustomItemChooser extends Process {
                                 }
                                 ii7._itemData = dataItem8.byId.get(lSkill);
                             }
-                            clone = ii6.clone(false, ii7._itemData.commonProps.item);
+                            clone = ii6.clone(false, ii7._itemData.commonProps.itemId.toString());
                             lWeapon4.useItem(clone);
                             if (lWeapon4 == this.lWeapon) {
                                 kind10 = clone.kind;
@@ -2695,8 +2695,8 @@ class CustomItemChooser extends Process {
                     }
                     ii2._itemData = dataItem.byId.get(kindId);
                 }
-                var itemData: Rows.ItemRow2 = (cast ii2._itemData);
-                lSkill = itemData.group == 0 || itemData.group == 1 || itemData.group == 2 || itemData.group == 3;
+                var itemData: Data.Item = (ii2._itemData);
+                lSkill = itemData.group == Data.Item_group.DeployedTrap || itemData.group == Data.Item_group.Grenade || itemData.group == Data.Item_group.SideKick || itemData.group == Data.Item_group.Power;
             } else {
                 lSkill = false;
             }
@@ -2713,31 +2713,31 @@ class CustomItemChooser extends Process {
             var ii3: tool.InventItem;
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind3: tool.InventItemKind;
-            var itemData8: Rows.ItemRow2;
+            var itemData8: Data.Item;
             var ii4: tool.InventItem;
             var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind4: tool.InventItemKind;
-            var itemData9: Rows.ItemRow2;
+            var itemData9: Data.Item;
             var skill2: Skill;
             var rWeapon6: Skill;
             var curSkillSelectedIi: tool.InventItem;
             var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind5: tool.InventItemKind;
-            var itemData10: Rows.ItemRow2;
+            var itemData10: Data.Item;
             var flag5: Bool;
             var arg0CurSkillSelected: Skill;
             var rWeapon: Skill;
             var curSkillSelectedIi2: tool.InventItem;
             var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind6: tool.InventItemKind;
-            var itemData11: Rows.ItemRow2;
+            var itemData11: Data.Item;
             var rWeapon3: Bool;
             var arg0CurSkillSelected2: Skill;
             var rWeapon7: Skill;
             var curSkillSelectedIi3: tool.InventItem;
             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind7: tool.InventItemKind;
-            var itemData12: Rows.ItemRow2;
+            var itemData12: Data.Item;
             var rWeapon5: Bool;
             var arg0CurSkillSelected3: Skill;
             var rWeapon8: Skill;
@@ -2774,7 +2774,7 @@ class CustomItemChooser extends Process {
             var ii5: tool.InventItem;
             var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind8: tool.InventItemKind;
-            var itemData13: Rows.ItemRow2;
+            var itemData13: Data.Item;
             var lWeapon4: Skill;
             var ii6: tool.InventItem;
             var ii7: tool.InventItem;
@@ -2842,8 +2842,8 @@ class CustomItemChooser extends Process {
                     }
                     ii2._itemData = dataItem.byId.get(lSkill4);
                 }
-                var itemData7: Rows.ItemRow2 = (cast ii2._itemData);
-                flag = itemData7.group == 0 || itemData7.group == 1 || itemData7.group == 2 || itemData7.group == 3;
+                var itemData7: Data.Item = (ii2._itemData);
+                flag = itemData7.group == Data.Item_group.DeployedTrap || itemData7.group == Data.Item_group.Grenade || itemData7.group == Data.Item_group.SideKick || itemData7.group == Data.Item_group.Power;
             } else {
                 flag = false;
             }
@@ -2929,8 +2929,8 @@ class CustomItemChooser extends Process {
                             }
                             ii3._itemData = dataItem2.byId.get(lSkill);
                         }
-                        itemData8 = (cast ii3._itemData);
-                        if (itemData8.group == 4 || itemData8.group == 5 || itemData8.group == 6) {
+                        itemData8 = (ii3._itemData);
+                        if (itemData8.group == Data.Item_group.Melee || itemData8.group == Data.Item_group.Ranged || itemData8.group == Data.Item_group.Shield) {
                             if (this.lWeapon.ii != null && this.rWeapon.ii == null) {
                                 rWeapon6 = this.rWeapon;
                             } else {
@@ -2972,8 +2972,8 @@ class CustomItemChooser extends Process {
                                 }
                                 ii4._itemData = dataItem3.byId.get(lSkill);
                             }
-                            itemData9 = (cast ii4._itemData);
-                            if (itemData9.group == 0 || itemData9.group == 1 || itemData9.group == 2 || itemData9.group == 3) {
+                            itemData9 = (ii4._itemData);
+                            if (itemData9.group == Data.Item_group.DeployedTrap || itemData9.group == Data.Item_group.Grenade || itemData9.group == Data.Item_group.SideKick || itemData9.group == Data.Item_group.Power) {
                                 if (this.lSkill.ii != null && this.rSkill.ii == null) {
                                     rWeapon6 = this.rSkill;
                                 } else {
@@ -3018,8 +3018,8 @@ class CustomItemChooser extends Process {
                                 }
                                 curSkillSelectedIi._itemData = dataItem4.byId.get(lSkill);
                             }
-                            itemData10 = (cast curSkillSelectedIi._itemData);
-                            flag5 = (itemData10.group == 4 || itemData10.group == 5 || itemData10.group == 6) && (curSkillSelectedIi.hasTag("DualWeaponBase") || curSkillSelectedIi.hasTag("DualWeaponOffhand"));
+                            itemData10 = (curSkillSelectedIi._itemData);
+                            flag5 = (itemData10.group == Data.Item_group.Melee || itemData10.group == Data.Item_group.Ranged || itemData10.group == Data.Item_group.Shield) && (curSkillSelectedIi.hasTag("DualWeaponBase") || curSkillSelectedIi.hasTag("DualWeaponOffhand"));
                         } else {
                             flag5 = false;
                         }
@@ -3079,8 +3079,8 @@ class CustomItemChooser extends Process {
                                     }
                                     curSkillSelectedIi2._itemData = dataItem5.byId.get(lSkill);
                                 }
-                                itemData11 = (cast curSkillSelectedIi2._itemData);
-                                rWeapon3 = (itemData11.group == 4 || itemData11.group == 5 || itemData11.group == 6) && (curSkillSelectedIi2.hasTag("DualWeaponBase") || curSkillSelectedIi2.hasTag("DualWeaponOffhand"));
+                                itemData11 = (curSkillSelectedIi2._itemData);
+                                rWeapon3 = (itemData11.group == Data.Item_group.Melee || itemData11.group == Data.Item_group.Ranged || itemData11.group == Data.Item_group.Shield) && (curSkillSelectedIi2.hasTag("DualWeaponBase") || curSkillSelectedIi2.hasTag("DualWeaponOffhand"));
                             } else {
                                 rWeapon3 = false;
                             }
@@ -3140,8 +3140,8 @@ class CustomItemChooser extends Process {
                                         }
                                         curSkillSelectedIi3._itemData = dataItem6.byId.get(lSkill);
                                     }
-                                    itemData12 = (cast curSkillSelectedIi3._itemData);
-                                    rWeapon5 = (itemData12.group == 4 || itemData12.group == 5 || itemData12.group == 6) && (curSkillSelectedIi3.hasTag("DualWeaponBase") || curSkillSelectedIi3.hasTag("DualWeaponOffhand"));
+                                    itemData12 = (curSkillSelectedIi3._itemData);
+                                    rWeapon5 = (itemData12.group == Data.Item_group.Melee || itemData12.group == Data.Item_group.Ranged || itemData12.group == Data.Item_group.Shield) && (curSkillSelectedIi3.hasTag("DualWeaponBase") || curSkillSelectedIi3.hasTag("DualWeaponOffhand"));
                                 } else {
                                     rWeapon5 = false;
                                 }
@@ -3353,8 +3353,8 @@ class CustomItemChooser extends Process {
                             }
                             ii5._itemData = dataItem7.byId.get(lSkill);
                         }
-                        itemData13 = (cast ii5._itemData);
-                        if ((itemData13.group == 4 || itemData13.group == 5 || itemData13.group == 6) && (ii5.hasTag("DualWeaponBase") || ii5.hasTag("DualWeaponOffhand"))) {
+                        itemData13 = (ii5._itemData);
+                        if ((itemData13.group == Data.Item_group.Melee || itemData13.group == Data.Item_group.Ranged || itemData13.group == Data.Item_group.Shield) && (ii5.hasTag("DualWeaponBase") || ii5.hasTag("DualWeaponOffhand"))) {
                             if (this.curSkillSelected == this.rWeapon) {
                                 lWeapon4 = this.lWeapon;
                             } else {
@@ -3395,7 +3395,7 @@ class CustomItemChooser extends Process {
                                 }
                                 ii7._itemData = dataItem8.byId.get(lSkill);
                             }
-                            clone = ii6.clone(false, ii7._itemData.commonProps.item);
+                            clone = ii6.clone(false, ii7._itemData.commonProps.itemId.toString());
                             lWeapon4.useItem(clone);
                             if (lWeapon4 == this.lWeapon) {
                                 kind10 = clone.kind;
@@ -3521,27 +3521,27 @@ class CustomItemChooser extends Process {
         var ii: tool.InventItem;
         this.items = ([] : Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var ii: tool.InventItem; }>);
         var item: { var cx: Int; var cy: Int; var f: h2d.Flow; var ii: tool.InventItem; };
-        var ctlRead: Array<Rows.ItemRow2> = cast Data.item.all;
-        var all: Array<Rows.ItemRow2> = ctlRead.copy();
-        var fn: ((Rows.ItemRow2, Rows.ItemRow2) -> Int) = (a, b) -> (this.cg.user.itemMeta.hasUnlockedItem(a.id) && !this.cg.user.itemMeta.hasUnlockedItem(b.id) ? -1 : 1);
+        var ctlRead: Array<Data.Item> = Data.item.all;
+        var all: Array<Data.Item> = ctlRead.copy();
+        var fn: ((Data.Item, Data.Item) -> Int) = (a, b) -> (this.cg.user.itemMeta.hasUnlockedItem(a.id.toString()) && !this.cg.user.itemMeta.hasUnlockedItem(b.id.toString()) ? -1 : 1);
         var fn2: ((Dynamic, Dynamic) -> Int);
         fn2 = fn;
         all.sort(fn2);
         for (s in all) {
-            if (s.group == this.curGroup && s.droppable && !tool.DLC.itemIsPressHidden(s.id)) {
+            if (s.group.toInt() == this.curGroup && s.droppable && !tool.DLC.itemIsPressHidden(s.id.toString())) {
                 this.hei = cy + 1;
                 var cgUser: User = this.cg.user;
 
-                var isLocked: Bool = !cgUser.itemMeta.hasUnlockedItem(s.id);
+                var isLocked: Bool = !cgUser.itemMeta.hasUnlockedItem(s.id.toString());
                 f = new h2d.Flow(this.wrapperItem);
                 var bmp: h2d.Drawable;
                 if (isLocked) {
                     var hSprite: HSprite = Assets.ui.h_get("locked", f);
                     bmp = hSprite;
                 } else {
-                    bmp = Icon.createItemIcon(s.id, f);
+                    bmp = Icon.createItemIcon(s.id.toString(), f);
                 }
-                ii = tool.InventItem.fromItem(s.id, null);
+                ii = tool.InventItem.fromItem(s.id.toString(), null);
                 var i: Int = 0;
                 var curForgeLevel: Int = this.curForgeLevel;
                 while (i < curForgeLevel) {
@@ -3571,11 +3571,11 @@ class CustomItemChooser extends Process {
                 inter.onClick = function(e: hxd.Event) {
         var hasUnlockedItem: String;
         var hasUnlockedItem3: String;
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
-        var itemData3: Rows.ItemRow2;
-        var itemData4: Rows.ItemRow2;
-        var itemData5: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
+        var itemData3: Data.Item;
+        var itemData4: Data.Item;
+        var itemData5: Data.Item;
         var info: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
         var info2: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
         var info3: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
@@ -3594,7 +3594,7 @@ class CustomItemChooser extends Process {
         var info13: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
         var nativeArray4: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
         var info14: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var itemData6: Rows.ItemRow2;
+        var itemData6: Data.Item;
         var info15: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
         var info16: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
         var info17: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
@@ -3685,8 +3685,8 @@ class CustomItemChooser extends Process {
                         }
                         ii2._itemData = dataItem.byId.get(hasUnlockedItem);
                     }
-                    itemData = (cast ii2._itemData);
-                    if (itemData.group == 4 || itemData.group == 5 || itemData.group == 6) {
+                    itemData = (ii2._itemData);
+                    if (itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) {
                         var rWeapon: Skill;
                         if (this.lWeapon.ii != null && this.rWeapon.ii == null) {
                             rWeapon = this.rWeapon;
@@ -3729,8 +3729,8 @@ class CustomItemChooser extends Process {
                             }
                             ii3._itemData = dataItem2.byId.get(hasUnlockedItem);
                         }
-                        itemData2 = (cast ii3._itemData);
-                        if (itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3) {
+                        itemData2 = (ii3._itemData);
+                        if (itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power) {
                             var rSkill: Skill;
                             if (this.lSkill.ii != null && this.rSkill.ii == null) {
                                 rSkill = this.rSkill;
@@ -3777,8 +3777,8 @@ class CustomItemChooser extends Process {
                             }
                             curSkillSelectedIi._itemData = dataItem3.byId.get(hasUnlockedItem);
                         }
-                        itemData3 = (cast curSkillSelectedIi._itemData);
-                        flag = (itemData3.group == 4 || itemData3.group == 5 || itemData3.group == 6) && (curSkillSelectedIi.hasTag("DualWeaponBase") || curSkillSelectedIi.hasTag("DualWeaponOffhand"));
+                        itemData3 = (curSkillSelectedIi._itemData);
+                        flag = (itemData3.group == Data.Item_group.Melee || itemData3.group == Data.Item_group.Ranged || itemData3.group == Data.Item_group.Shield) && (curSkillSelectedIi.hasTag("DualWeaponBase") || curSkillSelectedIi.hasTag("DualWeaponOffhand"));
                     } else {
                         flag = false;
                     }
@@ -3840,8 +3840,8 @@ class CustomItemChooser extends Process {
                                 }
                                 curSkillSelectedIi2._itemData = dataItem4.byId.get(hasUnlockedItem);
                             }
-                            itemData4 = (cast curSkillSelectedIi2._itemData);
-                            flag2 = (itemData4.group == 4 || itemData4.group == 5 || itemData4.group == 6) && (curSkillSelectedIi2.hasTag("DualWeaponBase") || curSkillSelectedIi2.hasTag("DualWeaponOffhand"));
+                            itemData4 = (curSkillSelectedIi2._itemData);
+                            flag2 = (itemData4.group == Data.Item_group.Melee || itemData4.group == Data.Item_group.Ranged || itemData4.group == Data.Item_group.Shield) && (curSkillSelectedIi2.hasTag("DualWeaponBase") || curSkillSelectedIi2.hasTag("DualWeaponOffhand"));
                         } else {
                             flag2 = false;
                         }
@@ -3903,8 +3903,8 @@ class CustomItemChooser extends Process {
                                     }
                                     curSkillSelectedIi3._itemData = dataItem5.byId.get(hasUnlockedItem);
                                 }
-                                itemData5 = (cast curSkillSelectedIi3._itemData);
-                                flag3 = (itemData5.group == 4 || itemData5.group == 5 || itemData5.group == 6) && (curSkillSelectedIi3.hasTag("DualWeaponBase") || curSkillSelectedIi3.hasTag("DualWeaponOffhand"));
+                                itemData5 = (curSkillSelectedIi3._itemData);
+                                flag3 = (itemData5.group == Data.Item_group.Melee || itemData5.group == Data.Item_group.Ranged || itemData5.group == Data.Item_group.Shield) && (curSkillSelectedIi3.hasTag("DualWeaponBase") || curSkillSelectedIi3.hasTag("DualWeaponOffhand"));
                             } else {
                                 flag3 = false;
                             }
@@ -4139,8 +4139,8 @@ class CustomItemChooser extends Process {
                         }
                         ii4._itemData = dataItem6.byId.get(hasUnlockedItem);
                     }
-                    itemData6 = (cast ii4._itemData);
-                    if ((itemData6.group == 4 || itemData6.group == 5 || itemData6.group == 6) && (ii4.hasTag("DualWeaponBase") || ii4.hasTag("DualWeaponOffhand"))) {
+                    itemData6 = (ii4._itemData);
+                    if ((itemData6.group == Data.Item_group.Melee || itemData6.group == Data.Item_group.Ranged || itemData6.group == Data.Item_group.Shield) && (ii4.hasTag("DualWeaponBase") || ii4.hasTag("DualWeaponOffhand"))) {
                         var lWeapon: Skill;
                         if (this.curSkillSelected == this.rWeapon) {
                             lWeapon = this.lWeapon;
@@ -4182,7 +4182,7 @@ class CustomItemChooser extends Process {
                             }
                             ii6._itemData = dataItem7.byId.get(hasUnlockedItem);
                         }
-                        var clone: tool.InventItem = ii5.clone(false, ii6._itemData.commonProps.item);
+                        var clone: tool.InventItem = ii5.clone(false, ii6._itemData.commonProps.itemId.toString());
                         lWeapon.useItem(clone);
                         if (lWeapon == this.lWeapon) {
                             var kind9: tool.InventItemKind = clone.kind;
@@ -4435,10 +4435,10 @@ class CustomItemChooser extends Process {
     public function selectSkill(): Void {
         var ii2: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
         var itemData = ii2.getItemData();
-        if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
+        if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
             var ii3: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
             var itemData2 = ii3.getItemData();
-            if (itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3) {
+            if (itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power) {
                 this.curSkillSelected = this.curSkillSelected == this.lSkill ? this.rSkill : this.lSkill;
             }
         } else {
@@ -4464,8 +4464,8 @@ class CustomItemChooser extends Process {
             this.cg.cgData.forcedRightSkill = null;
         }
         if (ii != null) {
-            var itemData: Rows.ItemRow2 = (cast ii.getItemData());
-            flag = (itemData.group == 4 || itemData.group == 5 || itemData.group == 6) && (ii.hasTag("DualWeaponBase") || ii.hasTag("DualWeaponOffhand"));
+            var itemData: Data.Item = (ii.getItemData());
+            flag = (itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) && (ii.hasTag("DualWeaponBase") || ii.hasTag("DualWeaponOffhand"));
         } else {
             flag = false;
         }
@@ -4771,7 +4771,7 @@ class CustomItemChooser extends Process {
                             ii2._itemData = dataItem.byId.get(enumParam);
                         }
                         var itemData = ii2._itemData;
-                        if (itemData.group == 4 || itemData.group == 5 || itemData.group == 6) {
+                        if (itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) {
                             var rWeapon2: Skill;
                             if (this.lWeapon.ii != null && this.rWeapon.ii == null) {
                                 rWeapon2 = this.rWeapon;
@@ -4815,7 +4815,7 @@ class CustomItemChooser extends Process {
                                 ii3._itemData = dataItem2.byId.get(enumParam);
                             }
                             var itemData2 = ii3._itemData;
-                            if (itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3) {
+                            if (itemData2.group == Data.Item_group.DeployedTrap || itemData2.group == Data.Item_group.Grenade || itemData2.group == Data.Item_group.SideKick || itemData2.group == Data.Item_group.Power) {
                                 var rSkill: Skill;
                                 if (this.lSkill.ii != null && this.rSkill.ii == null) {
                                     rSkill = this.rSkill;
@@ -4863,7 +4863,7 @@ class CustomItemChooser extends Process {
                                 curSkillSelectedIi._itemData = dataItem3.byId.get(enumParam);
                             }
                             var itemData3 = curSkillSelectedIi._itemData;
-                            flag = (itemData3.group == 4 || itemData3.group == 5 || itemData3.group == 6) && (curSkillSelectedIi.hasTag("DualWeaponBase") || curSkillSelectedIi.hasTag("DualWeaponOffhand"));
+                            flag = (itemData3.group == Data.Item_group.Melee || itemData3.group == Data.Item_group.Ranged || itemData3.group == Data.Item_group.Shield) && (curSkillSelectedIi.hasTag("DualWeaponBase") || curSkillSelectedIi.hasTag("DualWeaponOffhand"));
                         } else {
                             flag = false;
                         }
@@ -4926,7 +4926,7 @@ class CustomItemChooser extends Process {
                                     curSkillSelectedIi2._itemData = dataItem4.byId.get(enumParam);
                                 }
                                 var itemData4 = curSkillSelectedIi2._itemData;
-                                flag2 = (itemData4.group == 4 || itemData4.group == 5 || itemData4.group == 6) && (curSkillSelectedIi2.hasTag("DualWeaponBase") || curSkillSelectedIi2.hasTag("DualWeaponOffhand"));
+                                flag2 = (itemData4.group == Data.Item_group.Melee || itemData4.group == Data.Item_group.Ranged || itemData4.group == Data.Item_group.Shield) && (curSkillSelectedIi2.hasTag("DualWeaponBase") || curSkillSelectedIi2.hasTag("DualWeaponOffhand"));
                             } else {
                                 flag2 = false;
                             }
@@ -4989,7 +4989,7 @@ class CustomItemChooser extends Process {
                                         curSkillSelectedIi3._itemData = dataItem5.byId.get(enumParam);
                                     }
                                     var itemData5 = curSkillSelectedIi3._itemData;
-                                    flag3 = (itemData5.group == 4 || itemData5.group == 5 || itemData5.group == 6) && (curSkillSelectedIi3.hasTag("DualWeaponBase") || curSkillSelectedIi3.hasTag("DualWeaponOffhand"));
+                                    flag3 = (itemData5.group == Data.Item_group.Melee || itemData5.group == Data.Item_group.Ranged || itemData5.group == Data.Item_group.Shield) && (curSkillSelectedIi3.hasTag("DualWeaponBase") || curSkillSelectedIi3.hasTag("DualWeaponOffhand"));
                                 } else {
                                     flag3 = false;
                                 }
@@ -5207,7 +5207,7 @@ class CustomItemChooser extends Process {
                             ii4._itemData = dataItem6.byId.get(enumParam);
                         }
                         var itemData6 = ii4._itemData;
-                        if ((itemData6.group == 4 || itemData6.group == 5 || itemData6.group == 6) && (ii4.hasTag("DualWeaponBase") || ii4.hasTag("DualWeaponOffhand"))) {
+                        if ((itemData6.group == Data.Item_group.Melee || itemData6.group == Data.Item_group.Ranged || itemData6.group == Data.Item_group.Shield) && (ii4.hasTag("DualWeaponBase") || ii4.hasTag("DualWeaponOffhand"))) {
                             var lWeapon: Skill;
                             if (this.curSkillSelected == this.rWeapon) {
                                 lWeapon = this.lWeapon;
@@ -5249,7 +5249,7 @@ class CustomItemChooser extends Process {
                                 }
                                 ii6._itemData = dataItem7.byId.get(enumParam);
                             }
-                            var clone2: tool.InventItem = ii5.clone(false, ii6._itemData.commonProps.item);
+                            var clone2: tool.InventItem = ii5.clone(false, ii6._itemData.commonProps.itemId.toString());
                             lWeapon.useItem(clone2);
                             if (lWeapon == this.lWeapon) {
                                 var kind9: tool.InventItemKind = clone2.kind;
@@ -5504,7 +5504,7 @@ class CustomItemChooser extends Process {
                             ii7._itemData = dataItem8.byId.get(enumParam);
                         }
                         var itemData7 = ii7._itemData;
-                        if (itemData7.group == 4 || itemData7.group == 5 || itemData7.group == 6) {
+                        if (itemData7.group == Data.Item_group.Melee || itemData7.group == Data.Item_group.Ranged || itemData7.group == Data.Item_group.Shield) {
                             var rWeapon5: Skill;
                             if (this.lWeapon.ii != null && this.rWeapon.ii == null) {
                                 rWeapon5 = this.rWeapon;
@@ -5548,7 +5548,7 @@ class CustomItemChooser extends Process {
                                 ii8._itemData = dataItem9.byId.get(enumParam);
                             }
                             var itemData8 = ii8._itemData;
-                            if (itemData8.group == 0 || itemData8.group == 1 || itemData8.group == 2 || itemData8.group == 3) {
+                            if (itemData8.group == Data.Item_group.DeployedTrap || itemData8.group == Data.Item_group.Grenade || itemData8.group == Data.Item_group.SideKick || itemData8.group == Data.Item_group.Power) {
                                 var rSkill2: Skill;
                                 if (this.lSkill.ii != null && this.rSkill.ii == null) {
                                     rSkill2 = this.rSkill;
@@ -5596,7 +5596,7 @@ class CustomItemChooser extends Process {
                                 curSkillSelectedIi4._itemData = dataItem10.byId.get(enumParam);
                             }
                             var itemData9 = curSkillSelectedIi4._itemData;
-                            flag4 = (itemData9.group == 4 || itemData9.group == 5 || itemData9.group == 6) && (curSkillSelectedIi4.hasTag("DualWeaponBase") || curSkillSelectedIi4.hasTag("DualWeaponOffhand"));
+                            flag4 = (itemData9.group == Data.Item_group.Melee || itemData9.group == Data.Item_group.Ranged || itemData9.group == Data.Item_group.Shield) && (curSkillSelectedIi4.hasTag("DualWeaponBase") || curSkillSelectedIi4.hasTag("DualWeaponOffhand"));
                         } else {
                             flag4 = false;
                         }
@@ -5659,7 +5659,7 @@ class CustomItemChooser extends Process {
                                     curSkillSelectedIi5._itemData = dataItem11.byId.get(enumParam);
                                 }
                                 var itemData10 = curSkillSelectedIi5._itemData;
-                                flag5 = (itemData10.group == 4 || itemData10.group == 5 || itemData10.group == 6) && (curSkillSelectedIi5.hasTag("DualWeaponBase") || curSkillSelectedIi5.hasTag("DualWeaponOffhand"));
+                                flag5 = (itemData10.group == Data.Item_group.Melee || itemData10.group == Data.Item_group.Ranged || itemData10.group == Data.Item_group.Shield) && (curSkillSelectedIi5.hasTag("DualWeaponBase") || curSkillSelectedIi5.hasTag("DualWeaponOffhand"));
                             } else {
                                 flag5 = false;
                             }
@@ -5722,7 +5722,7 @@ class CustomItemChooser extends Process {
                                         curSkillSelectedIi6._itemData = dataItem12.byId.get(enumParam);
                                     }
                                     var itemData11 = curSkillSelectedIi6._itemData;
-                                    flag6 = (itemData11.group == 4 || itemData11.group == 5 || itemData11.group == 6) && (curSkillSelectedIi6.hasTag("DualWeaponBase") || curSkillSelectedIi6.hasTag("DualWeaponOffhand"));
+                                    flag6 = (itemData11.group == Data.Item_group.Melee || itemData11.group == Data.Item_group.Ranged || itemData11.group == Data.Item_group.Shield) && (curSkillSelectedIi6.hasTag("DualWeaponBase") || curSkillSelectedIi6.hasTag("DualWeaponOffhand"));
                                 } else {
                                     flag6 = false;
                                 }
@@ -5940,7 +5940,7 @@ class CustomItemChooser extends Process {
                             ii9._itemData = dataItem13.byId.get(enumParam);
                         }
                         var itemData12 = ii9._itemData;
-                        if ((itemData12.group == 4 || itemData12.group == 5 || itemData12.group == 6) && (ii9.hasTag("DualWeaponBase") || ii9.hasTag("DualWeaponOffhand"))) {
+                        if ((itemData12.group == Data.Item_group.Melee || itemData12.group == Data.Item_group.Ranged || itemData12.group == Data.Item_group.Shield) && (ii9.hasTag("DualWeaponBase") || ii9.hasTag("DualWeaponOffhand"))) {
                             var lWeapon2: Skill;
                             if (this.curSkillSelected == this.rWeapon) {
                                 lWeapon2 = this.lWeapon;
@@ -5982,7 +5982,7 @@ class CustomItemChooser extends Process {
                                 }
                                 ii11._itemData = dataItem14.byId.get(enumParam);
                             }
-                            var clone3: tool.InventItem = ii10.clone(false, ii11._itemData.commonProps.item);
+                            var clone3: tool.InventItem = ii10.clone(false, ii11._itemData.commonProps.itemId.toString());
                             lWeapon2.useItem(clone3);
                             if (lWeapon2 == this.lWeapon) {
                                 var kind18: tool.InventItemKind = clone3.kind;
@@ -6124,7 +6124,7 @@ class CustomItemChooser extends Process {
                             curSkillSelectedIi7._itemData = dataItem15.byId.get(kindId);
                         }
                         var itemData13 = curSkillSelectedIi7._itemData;
-                        flag7 = (itemData13.group == 4 || itemData13.group == 5 || itemData13.group == 6) && (curSkillSelectedIi7.hasTag("DualWeaponBase") || curSkillSelectedIi7.hasTag("DualWeaponOffhand"));
+                        flag7 = (itemData13.group == Data.Item_group.Melee || itemData13.group == Data.Item_group.Ranged || itemData13.group == Data.Item_group.Shield) && (curSkillSelectedIi7.hasTag("DualWeaponBase") || curSkillSelectedIi7.hasTag("DualWeaponOffhand"));
                     } else {
                         flag7 = false;
                     }
@@ -6188,7 +6188,7 @@ class CustomItemChooser extends Process {
                                 curSkillSelectedIi8._itemData = dataItem16.byId.get(kindId);
                             }
                             var itemData14 = curSkillSelectedIi8._itemData;
-                            flag8 = (itemData14.group == 4 || itemData14.group == 5 || itemData14.group == 6) && (curSkillSelectedIi8.hasTag("DualWeaponBase") || curSkillSelectedIi8.hasTag("DualWeaponOffhand"));
+                            flag8 = (itemData14.group == Data.Item_group.Melee || itemData14.group == Data.Item_group.Ranged || itemData14.group == Data.Item_group.Shield) && (curSkillSelectedIi8.hasTag("DualWeaponBase") || curSkillSelectedIi8.hasTag("DualWeaponOffhand"));
                         } else {
                             flag8 = false;
                         }
@@ -6284,16 +6284,16 @@ class CustomItemChooser extends Process {
         var dualSkillArrow3: HSprite = this.dualSkillArrow;
         if (this.curSkillSelected != null) {
             var ii2: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
-            var itemData: Rows.ItemRow2 = (cast ii2.getItemData());
-            flag = (itemData.group == 4 || itemData.group == 5 || itemData.group == 6) && (ii2.hasTag("DualWeaponBase") || ii2.hasTag("DualWeaponOffhand"));
+            var itemData: Data.Item = (ii2.getItemData());
+            flag = (itemData.group == Data.Item_group.Melee || itemData.group == Data.Item_group.Ranged || itemData.group == Data.Item_group.Shield) && (ii2.hasTag("DualWeaponBase") || ii2.hasTag("DualWeaponOffhand"));
         } else {
             flag = false;
         }
         dualSkillArrow3.set_visible(flag);
         if (this.curSkillSelected != null) {
             var ii3: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
-            var itemData2: Rows.ItemRow2 = (cast ii3.getItemData());
-            flag2 = (itemData2.group == 4 || itemData2.group == 5 || itemData2.group == 6) && (ii3.hasTag("DualWeaponBase") || ii3.hasTag("DualWeaponOffhand"));
+            var itemData2: Data.Item = (ii3.getItemData());
+            flag2 = (itemData2.group == Data.Item_group.Melee || itemData2.group == Data.Item_group.Ranged || itemData2.group == Data.Item_group.Shield) && (ii3.hasTag("DualWeaponBase") || ii3.hasTag("DualWeaponOffhand"));
         } else {
             flag2 = false;
         }
@@ -6318,7 +6318,7 @@ class CustomItemChooser extends Process {
         } else {
             var value5: Float = this.ftime * 0.1;
             var str: String = "co_blinkCursorSpeed";
-            var v02: Null<Float> = (cast Data.gui.byId.get(str) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(str).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + str;
             }

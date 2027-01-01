@@ -105,7 +105,7 @@ class GoldDigger extends tool.Weapon {
             this.owner._level.fx.groundStones((owner6.cx + owner6.xr) * 24.0 + this.owner.dir * 24 * 3, (owner7.cy + owner7.yr) * 24.0, null, null);
         }
         var item4: tool.InventItem = this.item;
-        var inf: Rows.ItemRow2 = item4.getItemData();
+        var inf: Data.Item = item4.getItemData();
         var anyHit: Bool = false;
         var owner8: en.Hero = this.owner;
         var e: tool.Team.TeamIterator;
@@ -135,7 +135,7 @@ class GoldDigger extends tool.Weapon {
         var critMul: Float = 1.0;
         if (this.item.hasAffix("FilthyRich")) {
             var money: Int = this.owner._level.game.data.money;
-            var propsCount: Null<Int> = (cast Data.affix.byId.get("FilthyRich") : Rows.AffixRow).props.count;
+            var propsCount: Null<Int> = Data.affix.byId.get("FilthyRich").props.count;
             var rand: libs.Rand = null;
             var flag: Bool = false;
             if (propsCount == null) {
@@ -185,7 +185,7 @@ class GoldDigger extends tool.Weapon {
                         moneyRef = 0.0;
                 }
             }
-            var propsPrct: Null<Float> = (cast Data.affix.byId.get("FilthyRich") : Rows.AffixRow).props.prct;
+            var propsPrct: Null<Float> = Data.affix.byId.get("FilthyRich").props.prct;
             var rand2: libs.Rand = null;
             var flag2: Bool = false;
             if (propsPrct == null) {
@@ -277,7 +277,7 @@ class GoldDigger extends tool.Weapon {
         }
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (this.evolved) {
             var evolvedAnim: String = cinf.props.altAnim;
             if (evolvedAnim != null) {
@@ -306,7 +306,7 @@ class GoldDigger extends tool.Weapon {
     }
 
     public function replaceItem(): Void {
-        var newItem: tool.InventItem = this.item.clone(true, this.itemInf.commonProps.item);
+        var newItem: tool.InventItem = this.item.clone(true, this.itemInf.commonProps.itemId.toString());
         this.owner.inventory.replace(this.item, newItem);
         this.item = newItem;
         var item: tool.InventItem = this.item;
@@ -317,7 +317,7 @@ class GoldDigger extends tool.Weapon {
         }
     }
 
-    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.fxId != null) {
             this.lastFx = this.owner._level.fx.playWeaponAnim(this.owner, cinf, super.get_curSkill().getCastSpeed(), null, null, null);
         }

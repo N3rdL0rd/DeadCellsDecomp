@@ -132,7 +132,7 @@ class WormZombie extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
         if (inf != null) {
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.addFrontCircle(inf.radius, false, null);
@@ -153,7 +153,7 @@ class WormZombie extends en.Mob {
                 tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
             };
         }
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("hurl");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("hurl");
         if (inf2 != null) {
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
             var range: Int = Std.int(cast 11);
@@ -229,7 +229,7 @@ class WormZombie extends en.Mob {
         if (worm._infos == null) {
             worm._infos = Data.mob.byId.get(worm.type);
         }
-        var mInf: Rows.MobRow = worm._infos;
+        var mInf: Data.Mob = worm._infos;
         this._level.fx.dirtExplosion((worm.cx + worm.xr) * 24.0, (worm.cy + worm.yr) * 24.0 - worm.hei * 0.5, 24.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
         var hero2: en.Hero = pr.Game.ME.hero;
         if (hero2 == null) {

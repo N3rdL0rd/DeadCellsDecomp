@@ -27,7 +27,7 @@ class SpeedrunScoreLine extends h2d.Flow {
         super.set_isVertical(false);
         super.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
         super.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        var lvl: Rows.LevelRow2 = Data.level.byId.get(levelId);
+        var lvl = Data.level.byId.get(levelId);
         var anchoredDeltaT: Null<Float> = pr.Game.ME.user.userStats.speedrunData.getAnchoredLevelDelta(levelId);
         var levelTDelta: Null<Float> = pr.Game.ME.user.userStats.speedrunData.getLevelDelta(levelId);
         var bestLevelTime: Null<Float> = pr.Game.ME.user.userStats.speedrunData.getLevelBestTime(levelId);
@@ -35,7 +35,7 @@ class SpeedrunScoreLine extends h2d.Flow {
         super.set_minHeight(super.set_minHeight(lineHeight));
         var guiColor: Int = (idx % 2 == 0 ? Cdb.getGUIColor("spp_lineEvenColor") : Cdb.getGUIColor("spp_lineOddColor"));
         var layoutKey: String = "spp_lineColorAlpha";
-        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey;
         }

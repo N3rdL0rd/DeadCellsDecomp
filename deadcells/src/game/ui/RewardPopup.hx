@@ -15,7 +15,7 @@ import ui.UIBox;
 import ui.hud.Skill;
 
 class RewardPopup extends Process {
-    public var item: Rows.ItemRow2;
+    public var item: Data.Item;
     public var blackBG: HSprite;
     public var wrapper: h2d.Object;
     public var box: UIBox;
@@ -30,11 +30,11 @@ class RewardPopup extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var onValidate: (Void -> Void);
 
-    public function new(item: Rows.ItemRow2, onValidate: (Void -> Void), isMetaItem: Bool = false) {
+    public function new(item: Data.Item, onValidate: (Void -> Void), isMetaItem: Bool = false) {
         super(Main.ME);
         this.item = item;
         this.onValidate = onValidate;
-        var ii: tool.InventItem = tool.InventItem.fromItem(item.id, null);
+        var ii: tool.InventItem = tool.InventItem.fromItem(item.id.toString(), null);
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MENU);
         this.controller = Boot.ME.controller.createAccess("RewardPopup", true);
         var hSprite: HSprite = Assets.ui.h_get("walterWhite");
@@ -63,7 +63,7 @@ class RewardPopup extends Process {
         var hSprite2: HSprite = Assets.ui.h_get("walterWhite", this.wrapper);
         this.topLine = hSprite2;
         var layoutKey: String = "co_alphaLine";
-        var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey;
         }
@@ -71,7 +71,7 @@ class RewardPopup extends Process {
         var hSprite3: HSprite = Assets.ui.h_get("walterWhite", this.wrapper);
         this.botLine = hSprite3;
         var layoutKey2: String = "co_alphaLine";
-        var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v03: Null<Float> = Data.gui.byId.get(layoutKey2).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey2;
         }
@@ -79,7 +79,7 @@ class RewardPopup extends Process {
         this.fItem = new h2d.Flow(this.wrapper);
         this.fItem.set_verticalAlign(h2d.Flow.FlowAlign.Top);
         var icon: Skill = new Skill(null, this.fItem, false);
-        icon.useItem(tool.InventItem.fromItem(item.id, null));
+        icon.useItem(tool.InventItem.fromItem(item.id.toString(), null));
         var fText: h2d.Flow = new h2d.Flow(this.fItem);
         fText.set_isVertical(true);
         var textItem: Text = Assets.makeText(Lang.t.get(item.name, null), null, true, fText);
@@ -115,11 +115,11 @@ var iconHei: Float = (iconbgSize + n6) * icon.get_pixelScale();
         fItem.set_verticalAlign(Std.int(iconHei) < outerHeight ? h2d.Flow.FlowAlign.Top : h2d.Flow.FlowAlign.Middle);
         return;
     };
-        if (item.group == 13) {
+        if (item.group == Data.Item_group.Skin) {
             this.skinText = Assets.makeText(Lang.t._("Vous pourrez vous équiper de cette tenue auprès du Tailleur, dans la salle des fioles."), null, true, this.wrapper);
             this.skinText.set_textColor(cast(Text.COLORS.get("MI"), Int));
         }
-        if (item.id == "BankUnlock") {
+        if (item.id == Data.ItemKind.BankUnlock) {
             this.skinText = Assets.makeText(Lang.t._("U28_BANK_UNLOCK_DESC_ADD"), null, true, this.wrapper);
             this.skinText.set_textColor(cast(Text.COLORS.get("MI"), Int));
         }
@@ -240,7 +240,7 @@ var iconHei: Float = (iconbgSize + n6) * icon.get_pixelScale();
         topLine4.x = x;
         topLine4.y = y;
         this.fItem.reflow();
-        if (this.item.group != 13 && this.item.id != "BankUnlock") {
+        if (this.item.group != Data.Item_group.Skin && this.item.id != Data.ItemKind.BankUnlock) {
             var fItem3: h2d.Flow = this.fItem;
             var x2: Float = this.box.wid - this.fItem.get_outerWidth() >> 1;
             var n3: Int = this.box.hei - this.fItem.get_outerHeight();

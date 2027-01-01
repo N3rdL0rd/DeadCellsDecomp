@@ -17,12 +17,12 @@ class Wings extends Power {
         super(owner, i);
         this.targetCy = owner.cy;
         (cast this.owner : en.Hero).airControl();
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         var d: Float = super.getModifiedDuration(cast(itemData.props.duration, Float));
         owner.setAffectS(61, d);
@@ -57,12 +57,12 @@ class Wings extends Power {
         }
         var owner2: en.Hero = (cast this.owner : en.Hero);
         var item3: tool.InventItem = this.item;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData = (cast item4.getItemData());
+            itemData = (item4.getItemData());
         }
         var dotDmg: Float = owner2.getDoTValue(item3, itemData.props.dps2, target, null);
         target.setAffectS(91, cast 3, dotDmg, null);
@@ -98,13 +98,13 @@ class Wings extends Power {
                     }
                     dist = Math.sqrt(distSq);
                 }
-                var itemData2: Rows.ItemRow2;
+                var itemData2: Data.Item;
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
                     var item5: tool.InventItem;
                     item5 = this.item;
-                    itemData2 = (cast item5.getItemData());
+                    itemData2 = (item5.getItemData());
                 }
                 flag = dist > cast(itemData2.props.distance, Float);
             } else {
@@ -503,12 +503,12 @@ class Wings extends Power {
             }
             var owner5: Entity = this.owner;
             var item6: tool.InventItem = this.item;
-            var itemData3: Rows.ItemRow2;
+            var itemData3: Data.Item;
             if (this.item == null) {
                 itemData3 = null;
             } else {
                 var item7: tool.InventItem = this.item;
-                itemData3 = (cast item7.getItemData());
+                itemData3 = (item7.getItemData());
             }
             var followUpAtk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner5, item6, itemData3.props.power);
             followUpAtk.dmgType = DamageType.Electricity;
@@ -585,13 +585,13 @@ class Wings extends Power {
                     }
                     dist = Math.sqrt(distSq);
                 }
-                var itemData: Rows.ItemRow2;
+                var itemData: Data.Item;
                 if (this.item == null) {
                     itemData = null;
                 } else {
                     var item3: tool.InventItem;
                     item3 = this.item;
-                    itemData = (cast item3.getItemData());
+                    itemData = (item3.getItemData());
                 }
                 flag = dist > cast(itemData.props.range, Float);
             } else {
@@ -908,13 +908,13 @@ class Wings extends Power {
             if (e.life > 0 && !e.destroyed) {
                 var owner5: Entity = this.owner;
                 var item4: tool.InventItem = this.item;
-                var itemData2: Rows.ItemRow2;
+                var itemData2: Data.Item;
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
                     var item5: tool.InventItem;
                     item5 = this.item;
-                    itemData2 = (cast item5.getItemData());
+                    itemData2 = (item5.getItemData());
                 }
                 var followUpAtk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner5, item4, itemData2.props.power);
                 followUpAtk.dmgType = DamageType.Electricity;
@@ -1000,14 +1000,14 @@ class Wings extends Power {
         var th: tool.TargetHelper = owner2._team.get_targetHelper().init(owner2);
         var e: Entity;
         var propsDps2: Array<Float>;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var kind5: tool.InventItemKind;
         var eCd: tool.Cooldown;
         var x: Int;
         th.removeIf(function(e: Entity): Bool {
         var dist: Float;
         var distSq: Float;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         var propsCount: String;
         var hasColl: Bool;
         var flag: Bool;
@@ -1077,7 +1077,7 @@ class Wings extends Power {
                 }
                 arg0Item._itemData = dataItem.byId.get(propsCount);
             }
-            itemData2 = (cast arg0Item._itemData);
+            itemData2 = (arg0Item._itemData);
         }
         if (!(cast(itemData2.props.range, Float) < dist)) {
             var arg0Owner2: Entity = this.owner;
@@ -1387,7 +1387,7 @@ class Wings extends Power {
         return true;
     });
         var i: Int = 0;
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         var enumParam: String;
         if (this.item == null) {
             itemData4 = null;
@@ -1426,7 +1426,7 @@ class Wings extends Power {
                 }
                 item3._itemData = dataItem2.byId.get(enumParam);
             }
-            itemData4 = (cast item3._itemData);
+            itemData4 = (item3._itemData);
         }
         var propsCount: Null<Int> = itemData4.props.count;
         while (i < cast(propsCount, Int)) {
@@ -1441,7 +1441,7 @@ class Wings extends Power {
                 fx2.lightningBoltWhip(fx, (owner3.cy + owner3.yr) * 24.0 + 24.0, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, Math.random() * 5.0, 8158428, 16770905, true);
                 var owner4: Entity = this.owner;
                 var item4: tool.InventItem = this.item;
-                var itemData3: Rows.ItemRow2;
+                var itemData3: Data.Item;
                 if (this.item == null) {
                     itemData3 = null;
                 } else {
@@ -1479,7 +1479,7 @@ class Wings extends Power {
                         }
                         item5._itemData = dataItem3.byId.get(enumParam);
                     }
-                    itemData3 = (cast item5._itemData);
+                    itemData3 = (item5._itemData);
                 }
                 var propsDps: Dynamic = itemData3.props.dps;
                 var propsDps3: Float;
@@ -1569,7 +1569,7 @@ class Wings extends Power {
                         }
                         item6._itemData = dataItem4.byId.get(enumParam);
                     }
-                    itemData = (cast item6._itemData);
+                    itemData = (item6._itemData);
                 }
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner4, item4, propsDps3 * cast(itemData.props.effectCD, Float));
                 a.addTag(14);
@@ -1579,7 +1579,7 @@ class Wings extends Power {
                 if (a.isSuccess()) {
                     var eCd2: tool.Cooldown = e.cd;
                     eCd = e.cd;
-                    var itemData5: Rows.ItemRow2;
+                    var itemData5: Data.Item;
                     if (this.item == null) {
                         itemData5 = null;
                     } else {
@@ -1617,7 +1617,7 @@ class Wings extends Power {
                             }
                             item7._itemData = dataItem5.byId.get(enumParam);
                         }
-                        itemData5 = (cast item7._itemData);
+                        itemData5 = (item7._itemData);
                     }
                     eCd2.setF("wingHit", cast(itemData5.props.effectCD, Float) * 0.5 * eCd.baseFps, false);
                 }
@@ -1924,32 +1924,32 @@ class Wings extends Power {
             } else {
                 var owner4: Entity = this.owner;
                 var value11: Float = this.targetCy * 24 - (owner4.cy + owner4.yr) * 24.0;
-                var itemData: Rows.ItemRow2;
+                var itemData: Data.Item;
                 if (this.item == null) {
                     itemData = null;
                 } else {
                     var item3: tool.InventItem = this.item;
-                    itemData = (cast item3.getItemData());
+                    itemData = (item3.getItemData());
                 }
                 var value12: Float = value11 / cast(itemData.props.limit, Float);
                 var heightDiff: Float = (value12 < -1.0 ? -1.0 : (value12 > 1.0 ? 1.0 : value12));
                 var heightDiff2: Float = (heightDiff < 0.0 ? -heightDiff : heightDiff);
-                var itemData2: Rows.ItemRow2;
+                var itemData2: Data.Item;
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
                     var item4: tool.InventItem = this.item;
-                    itemData2 = (cast item4.getItemData());
+                    itemData2 = (item4.getItemData());
                 }
                 if (cast(itemData2.props.size, Float) < heightDiff2) {
-                    var itemData3: Rows.ItemRow2;
+                    var itemData3: Data.Item;
                     if (this.item == null) {
                         itemData3 = null;
                     } else {
                         var item5: tool.InventItem = this.item;
-                        itemData3 = (cast item5.getItemData());
+                        itemData3 = (item5.getItemData());
                     }
-                    var props: Rows.ItemRowProps;
+                    var props: Data.Item_props;
                     props = itemData3.props;
                 }
                 this.owner.dy = heightDiff;
@@ -1978,12 +1978,12 @@ class Wings extends Power {
             var owner6: Entity = this.owner;
             var bdx: Float = owner6.bdx;
             var ownerDir: Int = this.owner.dir;
-            var itemData4: Rows.ItemRow2;
+            var itemData4: Data.Item;
             if (this.item == null) {
                 itemData4 = null;
             } else {
                 var item6: tool.InventItem = this.item;
-                itemData4 = (cast item6.getItemData());
+                itemData4 = (item6.getItemData());
             }
             var value13: Float = ownerDir * cast(itemData4.props.speed2, Float);
             var value14: Float = 0.5 * (1.0 - dodgeSkill.cd.getRatio("active"));
@@ -1991,12 +1991,12 @@ class Wings extends Power {
         }
         var cd5: tool.Cooldown = this.cd;
         var cd6: tool.Cooldown = this.cd;
-        var itemData5: Rows.ItemRow2;
+        var itemData5: Data.Item;
         if (this.item == null) {
             itemData5 = null;
         } else {
             var item7: tool.InventItem = this.item;
-            itemData5 = (cast item7.getItemData());
+            itemData5 = (item7.getItemData());
         }
         var frames: Float = cast(itemData5.props.effectCD, Float) * cd6.baseFps;
         var flag13: Bool;

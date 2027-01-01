@@ -78,15 +78,15 @@ class Const {
         return cx + 1024 + (cy + 1024) * 2048;
     }
 
-    public static function getInfos(k: String): { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } {
+    public static function getInfos(k: String): Data.Truelle {
         if (Data.truelle == null) {
             return null;
         }
-        return cast Data.truelle.byId.get(k);
+        return Data.truelle.byId.get(k);
     }
 
     public static function getArray0(k: String): Array<Float> {
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get(k));
+        var c: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get(k));
         if (c == null) {
             return null;
         }
@@ -94,7 +94,7 @@ class Const {
     }
 
     public static function getArray1(k: String): Array<Float> {
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get(k));
+        var c: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get(k));
         if (c == null) {
             return null;
         }
@@ -102,7 +102,7 @@ class Const {
     }
 
     public static function getString0(k: String): String {
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get(k));
+        var c: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get(k));
         if (c == null) {
             return null;
         }
@@ -112,7 +112,7 @@ class Const {
     }
 
     public static function getString1(k: String): String {
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get(k));
+        var c: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get(k));
         if (c == null) {
             return null;
         }
@@ -122,7 +122,7 @@ class Const {
     }
 
     public static function getSubArray0(k: String): Array<Array<Float>> {
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get(k));
+        var c: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get(k));
         if (c == null) {
             return null;
         }
@@ -130,7 +130,7 @@ class Const {
     }
 
     public static function getSubArray1(k: String): Array<Array<Float>> {
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get(k));
+        var c: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get(k));
         if (c == null) {
             return null;
         }
@@ -146,7 +146,7 @@ class Const {
     }
 
     public static function getAverage0(k: String, rseed: Rand): Float {
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get(k));
+        var c: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get(k));
         if (c == null) {
             return 0.0;
         }
@@ -179,7 +179,7 @@ class Const {
     }
 
     public static function getAverage1(k: String, rseed: Rand): Float {
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get(k));
+        var c: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get(k));
         if (c == null) {
             return 0.0;
         }
@@ -220,7 +220,7 @@ class Const {
         return (value < cap ? value : cap);
     }
 
-    public static function getActionBasedCDRFromItem(itemInf: Rows.ItemRow2, tier: Int): Float {
+    public static function getActionBasedCDRFromItem(itemInf: Data.Item, tier: Int): Float {
         var scaledValueCap: Float = (itemInf.commonProps.scaledValueCap == null ? 999.0 : cast(itemInf.commonProps.scaledValueCap, Float));
         var value: Float = cast(itemInf.commonProps.actcdr, Float) + (tier - 1) * cast(itemInf.commonProps.actcdrIncPerTier, Float);
         return (value < scaledValueCap ? value : scaledValueCap);
@@ -471,21 +471,21 @@ class Const {
                 values2[n - 1] = cast(null, Float);
             }
             var lifeBonuses: Array<Float> = values2;
-            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeStartScale"));
+            var truelleData: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeStartScale"));
             var values3: Array<Float> = (truelleData == null ? null : cast truelleData.value0);
             var delta: Float = 0 - values3[idx];
             for (t in 1...lifeBonuses.length) {
                 if (t <= 1) {
                     lifeBonuses[t] = 0.0;
                 } else {
-                    var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeTierCap"));
+                    var truelleData: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeTierCap"));
                     var values4: Array<Float> = (truelleData == null ? null : cast truelleData.value0);
                     var cap: Float = values4[idx];
                     var value: Float;
                     if (cap < t - 1) {
                         value = 0;
                     } else {
-                        var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeStartScale"));
+                        var truelleData: Data.Truelle = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeStartScale"));
                         var values5: Array<Float> = (truelleData == null ? null : cast truelleData.value0);
                         value = values5[idx] + (t - 2) / (cap - 1.0) * delta;
                     }
@@ -530,9 +530,9 @@ class Const {
         var value: Float;
         var scaledHealthBonus: Float = 0.0;
         if (inventory != null && inventory.hasItem("P_ScaledHealth")) {
-            var inf: Rows.ItemRow2 = Data.item.byId.get("P_ScaledHealth");
+            var inf = Data.item.byId.get("P_ScaledHealth");
             var t: Int;
-            switch ((inf.tier1 : SwitchCases.TierCase)) {
+            switch ((inf.tier1Id.toString() : SwitchCases.TierCase)) {
                 case Brutality:
                     t = brutalityTier;
                 case Survival:
@@ -546,7 +546,7 @@ class Const {
             scaledHealthBonus = scaleValueToTier3;
         }
         var value2: Float = base * Const.getLifeScalingFromTier("Brutality", brutalityTier) * Const.getLifeScalingFromTier("Tactic", tacticTier) * Const.getLifeScalingFromTier("Survival", survivalTier);
-        value = (inventory != null && inventory.hasItem("P_Health") ? 1.0 + cast((cast Data.item.byId.get("P_Health") : Rows.ItemRow2).props.prct, Float) : 1.0);
+        value = (inventory != null && inventory.hasItem("P_Health") ? 1.0 + cast(Data.item.byId.get("P_Health").props.prct, Float) : 1.0);
         var value3: Float = value2 * value * (1.0 + scaledHealthBonus);
         return Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0)));
     }

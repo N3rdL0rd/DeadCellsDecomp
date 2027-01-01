@@ -20,20 +20,20 @@ class DamageAura extends Power {
 
     public function new(owner: Entity, i: tool.InventItem) {
         super(owner, i);
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         super.setDurationS(super.getModifiedDuration(cast(itemData.props.duration, Float)));
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         this.range = cast(itemData2.props.distance, Float) * 24.0;
         this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_laceration, (owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 0.5, null, null);
@@ -98,8 +98,8 @@ class DamageAura extends Power {
 
     public override function postUpdate(): Void {
         var flag: Bool;
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
         super.postUpdate();
         if (this.parts == null) {
             this.parts = ([] : Array<HSprite>);
@@ -119,7 +119,7 @@ class DamageAura extends Power {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         var propsCount: Null<Int> = itemData.props.count;
         for (i in 0...cast(propsCount, Int)) {
@@ -167,7 +167,7 @@ class DamageAura extends Power {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         this.ang = ang + cast(itemData2.props.speed, Float) * this.owner._level.tmod;
     }
@@ -634,7 +634,7 @@ class DamageAura extends Power {
             if (tr0_var361_2) {
                 var owner8: Entity = this.owner;
                 var item3: tool.InventItem = this.item;
-                var itemData: Rows.ItemRow2;
+                var itemData: Data.Item;
                 if (this.item == null) {
                     itemData = null;
                 } else {
@@ -648,9 +648,9 @@ class DamageAura extends Power {
                         byId2 = dataItem.byId;
                         item4._itemData = dataItem.byId.get(enumParam);
                     }
-                    itemData = (cast item4._itemData);
+                    itemData = (item4._itemData);
                 }
-                var props2: Rows.ItemRowProps = itemData.props;
+                var props2: Data.Item_props = itemData.props;
                 var propsDps: Dynamic = itemData.props.dps;
                 var propsDps3: Float;
                 var trR0_var2: libs.Rand = null;
@@ -706,7 +706,7 @@ class DamageAura extends Power {
                             propsDps3 = 0.0;
                     }
                 }
-                var itemData2: Rows.ItemRow2;
+                var itemData2: Data.Item;
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
@@ -720,9 +720,9 @@ class DamageAura extends Power {
                         byId3 = dataItem2.byId;
                         item5._itemData = dataItem2.byId.get(enumParam);
                     }
-                    itemData2 = (cast item5._itemData);
+                    itemData2 = (item5._itemData);
                 }
-                var props3: Rows.ItemRowProps = itemData2.props;
+                var props3: Data.Item_props = itemData2.props;
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner8, item3, propsDps3 * cast(itemData2.props.tick, Float));
                 a.addTag(14);
                 a.addTag(5);
@@ -730,7 +730,7 @@ class DamageAura extends Power {
                 tool.atk.AttackUtils.hit(a, e2);
                 var e1Cd2: tool.Cooldown = e2.cd;
                 var e1Cd: tool.Cooldown = e2.cd;
-                var itemData3: Rows.ItemRow2;
+                var itemData3: Data.Item;
                 if (this.item == null) {
                     itemData3 = null;
                 } else {
@@ -744,9 +744,9 @@ class DamageAura extends Power {
                         byId4 = dataItem3.byId;
                         item6._itemData = dataItem3.byId.get(enumParam);
                     }
-                    itemData3 = (cast item6._itemData);
+                    itemData3 = (item6._itemData);
                 }
-                var props4: Rows.ItemRowProps = itemData3.props;
+                var props4: Data.Item_props = itemData3.props;
                 var propsTick: Float = cast(itemData3.props.tick, Float);
                 var baseFps: Float = e1Cd.baseFps;
                 e1Cd2.setF("dmgAura", propsTick * e1Cd.baseFps, false);
@@ -755,20 +755,20 @@ class DamageAura extends Power {
         var flag2: Bool;
         if (this.owner._level != null) {
             var n: Null<Int> = 5;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
+            var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
             if (null != null) {
-                flag2 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                flag2 = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    flag2 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    flag2 = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     if (n != null) {
-                        flag2 = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                        flag2 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                     } else {
                         if (null != null) {
-                            flag2 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            flag2 = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                         } else {
-                            flag2 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            flag2 = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
@@ -833,7 +833,7 @@ class DamageAura extends Power {
                     owner9 = this.owner;
                     var owner6: en.Hero;
                     owner6 = (cast this.owner : en.Hero);
-                    var itemData4: Rows.ItemRow2;
+                    var itemData4: Data.Item;
                     if (this.item == null) {
                         itemData4 = null;
                     } else {
@@ -847,9 +847,9 @@ class DamageAura extends Power {
                             byId5 = dataItem4.byId;
                             item7._itemData = dataItem4.byId.get(enumParam);
                         }
-                        itemData4 = (cast item7._itemData);
+                        itemData4 = (item7._itemData);
                     }
-                    var props5: Rows.ItemRowProps;
+                    var props5: Data.Item_props;
                     props5 = itemData4.props;
                     var propsDps2: Dynamic;
                     propsDps2 = itemData4.props.dps;
@@ -907,7 +907,7 @@ class DamageAura extends Power {
                                 propsDps4 = 0.0;
                         }
                     }
-                    var itemData5: Rows.ItemRow2;
+                    var itemData5: Data.Item;
                     if (this.item == null) {
                         itemData5 = null;
                     } else {
@@ -921,9 +921,9 @@ class DamageAura extends Power {
                             byId6 = dataItem5.byId;
                             item8._itemData = dataItem5.byId.get(enumParam);
                         }
-                        itemData5 = (cast item8._itemData);
+                        itemData5 = (item8._itemData);
                     }
-                    var props6: Rows.ItemRowProps;
+                    var props6: Data.Item_props;
                     props6 = itemData5.props;
                     tool.atk.AttackUtils.createFromHeroAndHit(owner6, propsDps4 * cast(itemData5.props.tick, Float), null, entity);
                 }

@@ -170,11 +170,11 @@ class ZDoor extends en.Interactive {
             this.clueIcon.alpha = 0.4;
         }
         var glowColor: Null<Int> = this._level.lDisp.lmap.infos.props.zDoorColor;
-        var subBiomes: Array<{ var biome: String; var zDoorColor: Int; }> = cast this._level.map.infos.specificSubBiome;
+        var subBiomes: Array<Data.Level_specificSubBiome> = this._level.map.infos.specificSubBiome;
         var index: Int = 0;
         while (index < subBiomes.length) {
             var b = subBiomes[index++];
-            if ((cast b : Data.Level_specificSubBiome).biome.id == this.destMap.forcedBiome) {
+            if (b.biome.id.toString() == this.destMap.forcedBiome) {
                 glowColor = b.zDoorColor;
                 break;
             }
@@ -768,7 +768,7 @@ class ZDoor extends en.Interactive {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }
-                if (mob._infos.id == "Scarecrow") {
+                if (mob._infos.id == Data.MobKind.Scarecrow) {
                     continue;
                 }
                 mob.destroy();

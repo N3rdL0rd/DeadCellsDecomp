@@ -16,7 +16,7 @@ class RoomTemplate {
     public static var ALL: Array<RoomTemplate>;
     public static var MAX_COL_CELL_ID: Int = 7;
 
-    public var dat: { var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; };
+    public var dat: Data.Room;
     public var name: String;
     public var wid: Int;
     public var hei: Int;
@@ -29,13 +29,13 @@ class RoomTemplate {
     public var rects: Array<RoomRect>;
     public var possibleExits: Int;
 
-    public function new(dat: { var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; }, flip: Null<Bool> = false, flipLink: Null<Bool> = false) {
+    public function new(dat: Data.Room, flip: Null<Bool> = false, flipLink: Null<Bool> = false) {
         var self=this;var tmxResource:hxd.res.Any;
         this.dat = dat;
-        var tmxPath: String = 'tiled/tmx/${Data.Room_group.NAMES[dat.group]}/${dat.id}.tmx';
+        var tmxPath: String = 'tiled/tmx/${Data.Room_group.NAMES[dat.group.toInt()]}/${dat.id.toString()}.tmx';
         try {
             tmxResource = hxd.Res.load(tmxPath);
-        }catch(e:hxd.fs.NotFound){            throw 'Tmx missing for room ${dat.id} with path $tmxPath';
+        }catch(e:hxd.fs.NotFound){            throw 'Tmx missing for room ${dat.id.toString()} with path $tmxPath';
         }
         var tmx: tiled.Tmx = tiled.TmxXmlParser.parseRes(tmxResource, null);
         this.wid = tmx.width;
@@ -47,7 +47,7 @@ class RoomTemplate {
             cols[n - 1] = cast(null,ColType);
         }
         this.cols = cols;
-        this.name = dat.id + (cast(flip, Bool) ? " <=>" : "");
+        this.name = dat.id.toString() + (cast(flip, Bool) ? " <=>" : "");
         if (cast(flipLink, Bool)) {
             this.name = this.name + " (LF)";
         }
@@ -62,7 +62,7 @@ class RoomTemplate {
                 var cell:UInt = colLayer.data[ib] & tiled.Tmx.CLEAR_UPPER_BITS;
                 if ((0 : UInt) < (cell : UInt)) {
                     cell=cell-cast(colTilesetFirstGid,Int)+1;
-                    if(cell<0 || cell>RoomTemplate.MAX_COL_CELL_ID) throw 'Illegal col cell! #$cell at $x,$y in ${dat.id}';
+                    if(cell<0 || cell>RoomTemplate.MAX_COL_CELL_ID) throw 'Illegal col cell! #$cell at $x,$y in ${dat.id.toString()}';
                 }
                 var cellType: ColType = RoomTemplate.getCellType(cell);
                 if (cast(flip, Bool)) {
@@ -80,20 +80,20 @@ class RoomTemplate {
         for (x in 0...this.wid) {
             for (y in 0...this.hei) {
                 if (this.cols[x + y * this.wid] == ColType.Ladder) {
-                    if ((y == 0 || y == this.hei - 1) && dat.group != 105 && dat.group != 104) {
-                        throw 'Invalid ladder on ${dat.id}' + ' at [$x,$y]';
+                    if ((y == 0 || y == this.hei - 1) && dat.group != Data.Room_group.Lighthouse && dat.group != Data.Room_group.QueenTransition) {
+                        throw 'Invalid ladder on ${dat.id.toString()}' + ' at [$x,$y]';
                     }
                     switch(this.cols[x+(y-1)*this.wid]) {
                         case Plain,OneWay,Ladder,Invisible:
                         default:
-                            throw 'Invalid ladder on ${dat.id}' + ' at [$x,$y]';
+                            throw 'Invalid ladder on ${dat.id.toString()}' + ' at [$x,$y]';
                     }
                     if (y < this.hei - 1) {
                         switch(this.cols[x+(y+1)*this.wid]) {
                             case Plain,OneWay,Ladder,Invisible:
                             default:
-                                if (dat.group != 105 && dat.group != 104) {
-                                    throw 'Invalid ladder on ${dat.id}' + ' at [$x,$y]';
+                                if (dat.group != Data.Room_group.Lighthouse && dat.group != Data.Room_group.QueenTransition) {
+                                    throw 'Invalid ladder on ${dat.id.toString()}' + ' at [$x,$y]';
                                 }
                         }
                     }
@@ -101,7 +101,7 @@ class RoomTemplate {
                 if (this.cols[x + y * this.wid] == ColType.Empty) {
                     if (this.cols[x + (y - 1) * this.wid] == ColType.Plain) {
                         if (this.cols[x + (y + 1) * this.wid] == ColType.Plain) {
-                            throw 'Missing RollZone on ${dat.id}' + ' at [$x,$y]';
+                            throw 'Missing RollZone on ${dat.id.toString()}' + ' at [$x,$y]';
                         }
                     }
                 }
@@ -112,7 +112,7 @@ class RoomTemplate {
             for (x in 0...this.wid) {
                 var cell:UInt=lnkLayer.data[y*this.wid+x]&tiled.Tmx.CLEAR_UPPER_BITS;
                 if(cell>0){cell=cell-cast(lnkTilesetFirstGid,Int)+1;
-                    if(cell<1||cell>8)throw 'Illegal lnk cell! #$cell at $x,$y in ${dat.id}';}
+                    if(cell<1||cell>8)throw 'Illegal lnk cell! #$cell at $x,$y in ${dat.id.toString()}';}
                 lnkData[y*this.wid+x]=cell;
             }
         }
@@ -150,7 +150,7 @@ class RoomTemplate {
                         valid = false;
                     }
                     if (!valid) {
-                        throw 'Error on ${dat.id} at [$x,$y]: collision on link.';
+                        throw 'Error on ${dat.id.toString()} at [$x,$y]: collision on link.';
                     }
                 }
             }
@@ -185,7 +185,7 @@ class RoomTemplate {
         for (tmxMarker in markersLayer.objects) {
             try {
                 var markerId: String = CdbKindsByName.getRoomMarkerKind(tmxMarker.type);
-                var cdbMarkerDef: { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; } = Data.roomMarker.byId.get(markerId);
+                var cdbMarkerDef = Data.roomMarker.byId.get(markerId);
                 if (cdbMarkerDef == null) {
                     throw "No matching roomMarker found for type " + tmxMarker.type + " at x="+tmxMarker.x+", y="+tmxMarker.y;
                 }
@@ -242,11 +242,11 @@ class RoomTemplate {
             }
         }
         if (allMarkerErrors != "") {
-            throw '$allMarkerErrorCount errors in ${dat.id}.tmx.\n$allMarkerErrors';
+            throw '$allMarkerErrorCount errors in ${dat.id.toString()}.tmx.\n$allMarkerErrors';
         }
         this.mobs = ([] : Array<Mob>);
         this.rects = [new RoomRect(null, 0, 0, this.wid, this.hei)];
-        if (dat.flags & 1 << 4 != 0 && dat.flags & 1 << 1 != 0) {
+        if (dat.flags.has(Data.Room_flags.FatalFall) && dat.flags.has(Data.Room_flags.Outside)) {
             var sx: Int = -1;
             for (cx in 0...this.wid) {
                 if (this.hasLinkAt(cx, this.hei - 1)) {
@@ -273,7 +273,7 @@ class RoomTemplate {
             }
             sx=-1;
         }
-        if (dat.id == "ClockTowerExit") {
+        if (dat.id == Data.RoomKind.ClockTowerExit) {
             this.rects.push(new RoomRect(null, 0, -1000, this.wid, 1000));
         }
         for (d in this.markers) {
@@ -284,7 +284,7 @@ class RoomTemplate {
                     if (d.height == this.hei) {
                         this.rects.push(new RoomRect(null, d.cx, -5000, d.width, 10000, true));
                     } else {
-                        throw "Invalid ViewportLimit marker in " + dat.id;
+                        throw "Invalid ViewportLimit marker in " + dat.id.toString();
                     }
                 }
             }
@@ -304,23 +304,23 @@ class RoomTemplate {
         RoomTemplate.ALL = ([] : Array<RoomTemplate>);
         var start: Float = Sys.time();
         ltick();
-        var allRooms = (cast (cast (Data.room.all)) : Array<{ var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; }>);
+        var allRooms = Data.room.all;
         var ri = 0;
         while (ri < allRooms.length) {
             var rdat = allRooms[ri++];
             var template: RoomTemplate;
             template = RoomTemplate.getTemplate(rdat, false, null);
             RoomTemplate.ALL.push(template);
-            if (rdat.flags & (cast 1 : Int) << 2 == 0) {
+            if (!rdat.flags.has(Data.Room_flags.NoFlip)) {
                 var template2: RoomTemplate;
                 template2 = RoomTemplate.getTemplate(rdat, true, null);
                 RoomTemplate.ALL.push(template2);
             }
-            if (rdat.flags & (cast 1 : Int) << 0 != 0) {
+            if (rdat.flags.has(Data.Room_flags.LinkFlip)) {
                 var template3: RoomTemplate;
                 template3 = RoomTemplate.getTemplate(rdat, false, true);
                 RoomTemplate.ALL.push(template3);
-                if (rdat.flags & (cast 1 : Int) << 2 == 0) {
+                if (!rdat.flags.has(Data.Room_flags.NoFlip)) {
                     var template4: RoomTemplate;
                     template4 = RoomTemplate.getTemplate(rdat, true, true);
                     RoomTemplate.ALL.push(template4);
@@ -338,27 +338,27 @@ class RoomTemplate {
             if (!tpl.dat.active) {
                 continue;
             }
-            var grp: haxe.Constraints.IMap<Dynamic, Dynamic> = m.get(tpl.dat.group);
+            var grp: haxe.Constraints.IMap<Dynamic, Dynamic> = m.get(tpl.dat.group.toInt());
             if (grp == null) {
-                var datGroup:Int = tpl.dat.group;
+                var datGroup:Int = tpl.dat.group.toInt();
                 var datGroup2:Int = datGroup;
                 grp = new haxe.ds.StringMap<Dynamic>();
                 m.set(datGroup2, grp);
             }
-            var tpls: Array<RoomTemplate> = cast grp.get(tpl.dat.type);
+            var tpls: Array<RoomTemplate> = cast grp.get(tpl.dat.typeId.toString());
             if (tpls == null) {
-                if (tpl.dat.type == null) {
-                    throw "Null type on template " + tpl.dat.id;
+                if (tpl.dat.typeId == null) {
+                    throw "Null type on template " + tpl.dat.id.toString();
                 }
                 tpls = ([] : Array<RoomTemplate>);
-                grp.set(tpl.dat.type, tpls);
+                grp.set(tpl.dat.typeId.toString(), tpls);
             }
             tpls.push(tpl);
         }
         return m;
     }
 
-    public static function getTemplate(dat: { var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; }, flip: Null<Bool> = false, flipLink: Null<Bool> = false): RoomTemplate {
+    public static function getTemplate(dat: Data.Room, flip: Null<Bool> = false, flipLink: Null<Bool> = false): RoomTemplate {
         return new RoomTemplate(dat, flip, flipLink);
     }
 

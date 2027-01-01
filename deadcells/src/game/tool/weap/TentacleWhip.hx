@@ -16,7 +16,7 @@ import shader.NormalMap;
 class TentacleWhip extends tool.Weapon {
     public var hookX: Null<Float>;
     public var spr: HSprite;
-    public var cinf: Rows.StrikeRow;
+    public var cinf: Data.Weapon_strikeChain;
     public var chain: tool.HookChain;
     public var lastGrapX: Float;
     public var sprLevel: pr.Level;
@@ -47,7 +47,7 @@ class TentacleWhip extends tool.Weapon {
         return (super.isReady() ? !castingTentacle : false);
     }
 
-    public override function dynOnFxFrame(cinf2: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(cinf2: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (!this.disableSounds && !this.customSoundManagement) {
             super.playReleaseSfx(null, null);
         }
@@ -86,7 +86,7 @@ class TentacleWhip extends tool.Weapon {
         this.chain = null;
     }
 
-    public function launchTentacle(cinf: Rows.StrikeRow): Void {
+    public function launchTentacle(cinf: Data.Weapon_strikeChain): Void {
         this.chain = new tool.HookChain(this.owner, "hookChain", "kunai", cast(cinf.props.range, Float) * 24.0, () -> (cast this.owner._level.getEntities(en.Mob)));
         this.chain.item = this.item;
         this.chain.visible = false;
@@ -378,7 +378,7 @@ class TentacleWhip extends tool.Weapon {
     }
 
     public function punchHit(): Void {
-        var inf: Rows.StrikeRow = this.wInfos.strikeChain[2];
+        var inf: Data.Weapon_strikeChain = this.wInfos.strikeChain[2];
         var e: tool.Team.TeamIterator;
         var canHit: ((Entity) -> Bool) = function(e: Entity): Bool {
         var flag: Bool;

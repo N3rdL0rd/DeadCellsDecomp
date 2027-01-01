@@ -4,14 +4,14 @@ package tool.skill;
 import level.Platform;
 
 class SkillCommonEffect extends tool.skill.SkillEvent {
-    public var target: { var icon: Rows.ItemRowIcon; var id: String; };
+    public var target: Data.SkillTarget;
     public var bumpX: Float;
     public var bumpY: Float;
     public var cautiousBumpX: Float;
     public var cautiousBumpY: Float;
     public var stunS: Float;
 
-    public function new(skill: tool.skill.Skill, delay: Float, customId: String, trigger: { var desc: String; var icon: Rows.ItemRowIcon; var id: String; }, minMaxRatio: { var x: Float; var y: Float; }) {
+    public function new(skill: tool.skill.Skill, delay: Float, customId: String, trigger: Data.SkillTrigger, minMaxRatio: { var x: Float; var y: Float; }) {
         this.stunS = 0.0;
         this.cautiousBumpY = 0.0;
         this.cautiousBumpX = 0.0;
@@ -21,7 +21,7 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
         this.target = Data.skillTarget.byId.get("Self");
     }
 
-    public function setTarget(target: { var icon: Rows.ItemRowIcon; var id: String; }): Void {
+    public function setTarget(target: Data.SkillTarget): Void {
         this.target = target;
     }
 
@@ -101,9 +101,9 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
         e.setAffectS(8, this.stunS);
     }
 
-    public function getEntitiesFromTarget(target: { var icon: Rows.ItemRowIcon; var id: String; }): Array<Entity> {
+    public function getEntitiesFromTarget(target: Data.SkillTarget): Array<Entity> {
         var entities: Array<Entity> = ([] : Array<Entity>);
-        var targetId: String = target.id;
+        var targetId: String = target.id.toString();
         var entity: Entity;
         switch (targetId) {
             case "ClosestEnemy":

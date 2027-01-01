@@ -7,7 +7,7 @@ import level.LevelTypes.SpotFlags;
 import level.Room;
 
 class OldMobSkill extends OldSkill {
-    public var infos: Rows.MobSkillRow;
+    public var infos: Data.Mob_skill;
     public var areas: Array<tool.Area>;
     public var chargeArea: tool.Area;
     public var manual: Bool;
@@ -98,11 +98,11 @@ class OldMobSkill extends OldSkill {
         return this.canUseOn(e);
     }
 
-    public function initWithInfo(inf: Rows.MobSkillRow): Void {
+    public function initWithInfo(inf: Data.Mob_skill): Void {
         this.infos = inf;
     }
 
-    public override function useMobSkillInfos(inf: Rows.MobSkillRow, speedMul: Float): Void {
+    public override function useMobSkillInfos(inf: Data.Mob_skill, speedMul: Float): Void {
         super.useMobSkillInfos(inf, speedMul);
         this.allowSameSkillNearby = inf.allowSameSkillNearby;
         this.ignoreGlobalCD = inf.ignoreGlobalCD;
@@ -1398,9 +1398,9 @@ class OldMobSkill extends OldSkill {
                             type = owner2.type;
                             owner2._infos = mobById.get(owner2.type);
                         }
-                        var infos: Rows.MobRow;
+                        var infos: Data.Mob;
                         infos = owner2._infos;
-                        flag28 = owner2._infos.genTags & 1 << (2 : Int) != 0;
+                        flag28 = owner2._infos.genTags.has(Data.Mob_genTags.WorldBoss);
                     } else {
                         flag28 = false;
                     }
@@ -2425,21 +2425,21 @@ class OldMobSkill extends OldSkill {
             }
         }
         var n: Null<Int> = 5;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
         var hasFlag: Bool;
         if (null != null) {
-            hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
         } else {
             if (null != null) {
-                hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (n != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                 } else {
                     if (null != null) {
-                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
-                        hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                     }
                 }
             }

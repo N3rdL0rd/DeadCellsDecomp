@@ -155,7 +155,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             var item: tool.InventItem = mainWeapon.item;
             b.itemAmmoRef = item;
             b.maxDist = (cast 11) * 10.0 * 24.0;
-            var curSkillInf: Rows.StrikeRow = super.get_curSkillInf();
+            var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
             {
             var fxPropsFxInnerColor: Int = cast(curSkillInf.fxProps.fxInnerColor, Int);
             var line: en.BulletTail = en.BulletTail.Line(fxPropsFxInnerColor, 0.1 + Math.random() * 0.30000000000000004, null);
@@ -172,7 +172,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             var rpRand2 = rpRand == null ? Std.random : rpRand;
             var value = rpRand2((lib.groups.get("smallBolt") : LibGroup).frames.length);
             bSpr.set(rpLib, "smallBolt", value);
-            var curSkillInf2: Rows.StrikeRow = super.get_curSkillInf();
+            var curSkillInf2: Data.Weapon_strikeChain = super.get_curSkillInf();
             var glowColor2: Null<Int> = curSkillInf2.glowColor;
             var glowColor3: Int = cast(glowColor2, Int);
             var value2: Null<Float> = cast 1;

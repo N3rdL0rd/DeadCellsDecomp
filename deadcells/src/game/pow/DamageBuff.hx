@@ -18,12 +18,12 @@ class DamageBuff extends Power {
         }
         play.stopOnLastFrame();
         var d: Float = this.owner.spr.get_anim().getDurationS(30.0) / spd - 0.05;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         super.setDurationS(d + super.getModifiedDuration(cast(itemData.props.duration, Float)));
         (cast this.owner : en.Hero).lockControlsS(d + 0.03);
@@ -41,22 +41,22 @@ class DamageBuff extends Power {
         super.onCooldownEnd(k, idx);
         var enumParam: String = "casting";
         if (k == "casting") {
-            var itemData: Rows.ItemRow2;
+            var itemData: Data.Item;
             if (this.item == null) {
                 itemData = null;
             } else {
                 var item3: tool.InventItem;
                 item3 = this.item;
-                itemData = (cast item3.getItemData());
+                itemData = (item3.getItemData());
             }
             var duration: Float = super.getModifiedDuration(cast(itemData.props.duration, Float));
-            var itemData2: Rows.ItemRow2;
+            var itemData2: Data.Item;
             if (this.item == null) {
                 itemData2 = null;
             } else {
                 var item4: tool.InventItem;
                 item4 = this.item;
-                itemData2 = (cast item4.getItemData());
+                itemData2 = (item4.getItemData());
             }
             var dmgPrct: Float = cast(itemData2.props.prct2, Float) * (1.0 + this.item.getDamageBonus());
             this.owner.setAffectS(95, duration, dmgPrct, null);

@@ -39,8 +39,8 @@ class TierInfo {
     public var descInfo: Text;
 
     public function new(parent: h2d.Flow, hero: en.Hero, wid: Int, hei: Int, ii: tool.InventItem, mainTier: String) {
-        var item: Rows.ItemRow2;
-        var item2: Rows.ItemRow2;
+        var item: Data.Item;
+        var item2: Data.Item;
         var icon: Icon;
         this.survIncrease = 1;
         this.tactIncrease = 1;
@@ -397,7 +397,7 @@ class TierInfo {
                         }
                         ii._itemData = dataItem.byId.get(untranslated);
                     }
-                    flag = ii._itemData.tier1 != (untranslated = null);
+                    flag = ii._itemData.tier1Id.toString() != (untranslated = null);
                 } else {
                     flag = false;
                 }
@@ -447,7 +447,7 @@ class TierInfo {
                         }
                         ii._itemData = dataItem2.byId.get(untranslated);
                     }
-                    var tier12: String = ii._itemData.tier1;
+                    var tier12: String = ii._itemData.tier1Id.toString();
                     var rpNested:Bool = false;
                     var str: String;
                     if (ii.hasAffix("Legendary")) {
@@ -731,7 +731,7 @@ class TierInfo {
                                     }
                                     ii._itemData = dataItem3.byId.get(enumParam2);
                                 }
-                                flag2 = ii._itemData.tier1 != (enumParam2 = null);
+                                flag2 = ii._itemData.tier1Id.toString() != (enumParam2 = null);
                             } else {
                                 flag2 = false;
                             }
@@ -769,7 +769,7 @@ class TierInfo {
                                     }
                                     ii._itemData = dataItem4.byId.get(enumParam2);
                                 }
-                                untranslated = ii.getHtmlName(ii._itemData.tier1);
+                                untranslated = ii.getHtmlName(ii._itemData.tier1Id.toString());
                                 untranslated2 = untranslated;
                             } else {
                                 if (tier12 == "Brutality") {
@@ -2145,7 +2145,7 @@ class TierInfo {
                 var byId2: haxe.ds.StringMap<Dynamic> = dataItem5.byId;
                 ii._itemData = byId2.get(untranslated);
             }
-            var isAffectedByTier: Bool = p.isAffectedByTier(hero, ii._itemData.tier1);
+            var isAffectedByTier: Bool = p.isAffectedByTier(hero, ii._itemData.tier1Id.toString());
             var notIsAffectedByTier: Bool;
             if (!isAffectedByTier) {
                 if (ii._itemData == null) {
@@ -2182,7 +2182,7 @@ class TierInfo {
                     var byId3: haxe.ds.StringMap<Dynamic> = dataItem6.byId;
                     ii._itemData = byId3.get(untranslated);
                 }
-                notIsAffectedByTier = !p.isAffectedByTier(hero, ii._itemData.tier2);
+                notIsAffectedByTier = !p.isAffectedByTier(hero, ii._itemData.tier2Id.toString());
             } else {
                 notIsAffectedByTier = false;
             }
@@ -2319,7 +2319,7 @@ class TierInfo {
         if (instant) {
             this.wrapper.alpha = wrapperAlpha;
         } else {
-            var v02: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get("ts_speedCursor").v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
@@ -2783,7 +2783,7 @@ class TierSelect extends Process {
             var fTier3: h2d.Flow = this.fTier;
             var fTier2: h2d.Flow = this.fTier;
             var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var v02: Null<Float> = (cast Data.gui.byId.get("co_windowWid") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get("co_windowWid").v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "co_windowWid";
             }
@@ -2962,7 +2962,7 @@ class TierSelect extends Process {
             var tw2: Tweenie = this.tw;
             var value: Float = this.tiers[this.curTierId].wrapper.x - Std.int(this.get_pixelScale() * 4.0);
             layoutKey = "ts_speedCursor";
-            var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
@@ -2971,7 +2971,7 @@ class TierSelect extends Process {
             var tw3: Tweenie = this.tw;
             var value2: Float = this.tiers[this.curTierId].wrapper.y - Std.int(this.get_pixelScale() * 4.0);
             layoutKey = "ts_speedCursor";
-            var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v03: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
@@ -2983,7 +2983,7 @@ class TierSelect extends Process {
             var pixelScale3: Float = this.get_pixelScale();
             var value3: Float = (wid3 + n3) / pixelScale3;
             layoutKey = "ts_speedCursor";
-            var v04: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v04: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v04 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
@@ -2995,7 +2995,7 @@ class TierSelect extends Process {
             var pixelScale4: Float = this.get_pixelScale();
             var value4: Float = (hei3 + n4) / pixelScale4;
             layoutKey = "ts_speedCursor";
-            var v05: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v05: Null<Float> = Data.gui.byId.get(layoutKey).v0;
             if (v05 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
@@ -3014,7 +3014,7 @@ class TierSelect extends Process {
             var hud: HUD = pr.Game.ME.hud;
             var hero: en.Hero = this.hero;
             var ii2: tool.InventItem = this.tiers[this.curTierId].ii;
-            hud.showBuffFor(hero, ii2.getItemData().tier1);
+            hud.showBuffFor(hero, ii2.getItemData().tier1Id.toString());
         }
     }
 
@@ -3309,7 +3309,7 @@ class TierSelect extends Process {
             this.selection.alpha = cast(this.selectionAlphaOverride, Float);
         } else {
             var value: Float = this.selectionBlinkTime * 0.1;
-            var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get("co_blinkCursorSpeed").v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
             }

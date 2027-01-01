@@ -8,7 +8,7 @@ import libs.RandList;
 class Scoring extends level.LevelStruct {
     public var exits: Array<String>;
 
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         this.exits = ([] : Array<String>);
         super(user, level, rng);
     }

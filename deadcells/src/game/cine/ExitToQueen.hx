@@ -21,7 +21,7 @@ class ExitToQueen extends GameCinematic {
         blackScreen3.scaleY = customStageHeight;
         this.blackScreen.alpha = 0.0;
         Main.ME.root.addChildAt(this.blackScreen, Const.ROOT_DP_CINE_BARS);
-        var nextMusic: String = (cast Data.level.byId.get(to) : Rows.LevelRow2).props.musicLoop;
+        var nextMusic: String = Data.level.byId.get(to).props.musicLoop;
         this.cm.create({
             HUD.ME.hide(null);
             if (nextMusic == null || !tool.MusicManager.isCurrentMusic(nextMusic)) {

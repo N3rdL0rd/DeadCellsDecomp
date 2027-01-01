@@ -72,7 +72,7 @@ class GameInfos extends Process {
                 var text: Text = Assets.makeText(Lang.t._("Modificateurs Gameplay"), null, true, this.fGameplayMod);
                 this.fGameplayMod.getProperties(text).paddingLeft = (Std.int(this.get_pixelScale() * 2.0));
                 var line: HSprite = Assets.ui.h_get("walterWhite", this.fGameplayMod);
-                var alphaKey = "co_alphaLine";     var v02: Null<Float> = (cast Data.gui.byId.get(alphaKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var alphaKey = "co_alphaLine";     var v02: Null<Float> = Data.gui.byId.get(alphaKey).v0;
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + alphaKey;
                 }
@@ -109,7 +109,7 @@ class GameInfos extends Process {
         var bpText: Text = Assets.makeText(Lang.t._("Schémas"), null, true, this.fBlueprint);
         var hSprite2: HSprite = Assets.ui.h_get("walterWhite", this.fBlueprint);
         var line: HSprite = hSprite2;
-        var alphaKey = "co_alphaLine";     var v03: Null<Float> = (cast Data.gui.byId.get(alphaKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var alphaKey = "co_alphaLine";     var v03: Null<Float> = Data.gui.byId.get(alphaKey).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + alphaKey;
         }
@@ -270,8 +270,8 @@ class GameInfos extends Process {
             this.fBossCell.padTop = cast 5;
             this.mainFlow.addChild(this.fBossCell);
             this.fBossCell.onBeforeReflow = function() {
-                var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-                var truelleData2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+                var truelleData: Data.Truelle;
+                var truelleData2: Data.Truelle;
                 this.fBossCell.removeChildren();
                 this.fBossCell.set_verticalSpacing(Std.int(this.get_pixelScale() * 10.0));
                 var arg0FBossCell: FlowBox = this.fBossCell;
@@ -299,7 +299,7 @@ class GameInfos extends Process {
                 var text: Text = Assets.makeText(text2, null, true, this.fBossCell);
                 this.fBossCell.getProperties(text).horizontalAlign = h2d.Flow.FlowAlign.Middle;
                 var line: HSprite = Assets.ui.h_get("walterWhite", this.fBossCell);
-                var alphaKey = "co_alphaLine";     var v02: Null<Float> = (cast Data.gui.byId.get(alphaKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var alphaKey = "co_alphaLine";     var v02: Null<Float> = Data.gui.byId.get(alphaKey).v0;
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + alphaKey;
                 }
@@ -329,7 +329,7 @@ class GameInfos extends Process {
                     case 0:
                     case 1:
                         var arg0FBossCell7: FlowBox = this.fBossCell;
-                        var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain1");
+                        var truelleData = Data.truelle.byId.get("BrokenFountain1");
                         var sub3: h2d.Tile = Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
                         var text: String = Lang.t._("Réduit le nombre de fontaines de soin");
                         var flow3: h2d.Flow = new h2d.Flow(null);
@@ -360,7 +360,7 @@ class GameInfos extends Process {
                         arg0FBossCell8.addChild(flow4);
                     case 3:
                         var arg0FBossCell9: FlowBox = this.fBossCell;
-                        var truelleData2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain2");
+                        var truelleData2 = Data.truelle.byId.get("BrokenFountain2");
                         var sub4: h2d.Tile = Assets.truelleIcons.sub(truelleData2.tile.x * truelleData2.tile.size, truelleData2.tile.y * truelleData2.tile.size, truelleData2.tile.size, truelleData2.tile.size);
                         var text2: String = Lang.t._("Retire toutes les fontaines de soin (ne laisse que quelques recharges unitaires de fiole de soin)");
                         var flow5: h2d.Flow = new h2d.Flow(null);
@@ -376,7 +376,7 @@ class GameInfos extends Process {
                         arg0FBossCell9.addChild(flow5);
                     default:
                         var arg0FBossCell6: FlowBox = this.fBossCell;
-                        var truelleData3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain2");
+                        var truelleData3 = Data.truelle.byId.get("BrokenFountain2");
                         var sub2: h2d.Tile = Assets.truelleIcons.sub(truelleData3.tile.x * truelleData3.tile.size, truelleData3.tile.y * truelleData3.tile.size, truelleData3.tile.size, truelleData3.tile.size);
                         var text3: String = Lang.t._("Retire tous moyens de remplir votre fiole de soin.");
                         var flow2: h2d.Flow = new h2d.Flow(null);
@@ -396,7 +396,7 @@ class GameInfos extends Process {
                     case 1:
                     case 2:
                         var arg0FBossCell11: FlowBox = this.fBossCell;
-                        var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Cell2");
+                        var truelleData = Data.truelle.byId.get("Cell2");
                         var sub6: h2d.Tile = Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
                         var text: String = Lang.t._("2x plus de cellules sur les ennemis");
                         var flow7: h2d.Flow = new h2d.Flow(null);
@@ -412,7 +412,7 @@ class GameInfos extends Process {
                         arg0FBossCell11.addChild(flow7);
                     default:
                         var arg0FBossCell10: FlowBox = this.fBossCell;
-                        var truelleData2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Cell3");
+                        var truelleData2 = Data.truelle.byId.get("Cell3");
                         var sub5: h2d.Tile = Assets.truelleIcons.sub(truelleData2.tile.x * truelleData2.tile.size, truelleData2.tile.y * truelleData2.tile.size, truelleData2.tile.size, truelleData2.tile.size);
                         var text2: String = Lang.t._("3x plus de cellules sur les ennemis");
                         var flow6: h2d.Flow = new h2d.Flow(null);
@@ -467,7 +467,7 @@ class GameInfos extends Process {
                 }
                 if (user.br_hasInfection()) {
                     var arg0FBossCell14: FlowBox = this.fBossCell;
-                    var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Infection");
+                    var truelleData = Data.truelle.byId.get("Infection");
                     var sub9: h2d.Tile = Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
                     var text: String = Lang.t._("Les ennemis sont porteurs du Mal-être et une grande partie de la nourriture est infectée !");
                     var flow10: h2d.Flow = new h2d.Flow(null);
@@ -484,7 +484,7 @@ class GameInfos extends Process {
                 }
                 if (user.br_hasAnyActivated() && user.br_numGot() == user.br_numActivated() && user.br_numGot() < 5) {
                     var arg0FBossCell15: FlowBox = this.fBossCell;
-                    var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BossCell");
+                    var truelleData = Data.truelle.byId.get("BossCell");
                     var sub10: h2d.Tile = Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
                     var text: String = Lang.t._("Permet d'obtenir la prochaine Cellule Souche de Boss !");
                     var flow11: h2d.Flow = new h2d.Flow(null);
@@ -510,7 +510,7 @@ class GameInfos extends Process {
         this.fTimers.onBeforeReflow = function() {
             var customStageWidth: Int;
             var flow: h2d.Flow;
-            var level: Rows.LevelRow2;
+            var level: Data.Level;
             var name: String;
             var minWidth: Int;
             var v03: Null<Int>;
@@ -536,13 +536,13 @@ class GameInfos extends Process {
                 for (dt in ar) {
                     var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic> = Data.level;
                     var byId: haxe.ds.StringMap<Dynamic> = dataLevel.byId;
-                    if ((cast byId.get(dt.id) : Rows.LevelRow2).group != 0) {
+                    if ((cast byId.get(dt.id) : Data.Level).group != Data.Level_group.MainLevels) {
                         continue;
                     }
                     var timeS: Int = Std.int(dt.t);
                     flow = new h2d.Flow(this.fTimers);
                     flow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
-                    var tName: Text = Assets.makeText(Lang.t.get((cast Data.level.byId.get(dt.id) : Rows.LevelRow2).name, null), null, true, flow);
+                    var tName: Text = Assets.makeText(Lang.t.get(Data.level.byId.get(dt.id).name, null), null, true, flow);
                     minWidth = Std.int(cast(this.fTimers.minWidth, Int) * 0.6);
                     var properties: h2d.Flow.FlowProperties = flow.getProperties(tName);
                     var xx:Float = cast((properties.minWidth = minWidth), Int);
@@ -601,7 +601,7 @@ class GameInfos extends Process {
                 var text: Text = Assets.makeText(Lang.t._("Niveau d'infection au Malaise : ::level::",{ level: pr.Game.ME.data.infectionTier }), null, true, this.fInfection);
                 this.fInfection.getProperties(text).horizontalAlign = h2d.Flow.FlowAlign.Middle;
                 var line: HSprite = Assets.ui.h_get("walterWhite", this.fInfection);
-                var alphaKey = "co_alphaLine";     var v02: Null<Float> = (cast Data.gui.byId.get(alphaKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var alphaKey = "co_alphaLine";     var v02: Null<Float> = Data.gui.byId.get(alphaKey).v0;
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + alphaKey;
                 }
@@ -613,7 +613,7 @@ class GameInfos extends Process {
                 var infectionRules = pr.Infection.getRulesActiveAt(pr.Game.ME.data.infectionTier);
                 for (rule in infectionRules) {
                     var arg0FInfection5: FlowBox = this.fInfection;
-                    var infectionRule: h2d.Tile = Assets.getInfectionRule(rule.ruleId);
+                    var infectionRule: h2d.Tile = Assets.getInfectionRule(rule.ruleId.toString());
                     label = Lang.t.get(rule.title, null);
                     flow = new h2d.Flow(null);
                     flow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
@@ -653,7 +653,7 @@ class GameInfos extends Process {
             var title4: Text = this.title;
             var bg2: BG = this.bg;
             var str: String = (bg2.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-            var v02: Null<Float> = (cast Data.gui.byId.get(str) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(str).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + str;
             }
@@ -675,7 +675,7 @@ class GameInfos extends Process {
             var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var bg3: BG = this.bg;
             var str2: String = (bg3.topBotSame ? "op_paddingTop" : "op_paddingBot");
-            var v03: Null<Float> = (cast Data.gui.byId.get(str2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v03: Null<Float> = Data.gui.byId.get(str2).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + str2;
             }
@@ -703,7 +703,7 @@ class GameInfos extends Process {
             var mainFlow2: h2d.Flow = this.mainFlow;
             var bg4: BG = this.bg;
             var str3: String = (bg4.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-            var v04: Null<Float> = (cast Data.gui.byId.get(str3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v04: Null<Float> = Data.gui.byId.get(str3).v0;
             if (v04 == null) {
                 throw "Castle - GUI : there is no float value for " + str3;
             }
@@ -714,7 +714,7 @@ class GameInfos extends Process {
         {
             var mainFlow3: h2d.Flow = this.mainFlow;
             var padName: String = cast "pa_paddingLeftRight";
-            var v05: Null<Float> = (cast Data.gui.byId.get(padName) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v05: Null<Float> = Data.gui.byId.get(padName).v0;
             if (v05 == null) {
                 throw "Castle - GUI : there is no float value for " + padName;
             }
@@ -732,7 +732,7 @@ class GameInfos extends Process {
             var customStageHeight5: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var bg5: BG = this.bg;
             var str4: String = (bg5.topBotSame ? "op_paddingTop" : "op_paddingBot");
-            var v06: Null<Float> = (cast Data.gui.byId.get(str4) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v06: Null<Float> = Data.gui.byId.get(str4).v0;
             if (v06 == null) {
                 throw "Castle - GUI : there is no float value for " + str4;
             }

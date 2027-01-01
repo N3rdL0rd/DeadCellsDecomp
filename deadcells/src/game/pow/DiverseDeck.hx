@@ -35,7 +35,7 @@ class DiverseDeckBase extends PassivePower {
             var item: tool.InventItem = this.item;
             itemData = item.getItemData();
         }
-        return itemData.id;
+        return itemData.id.toString();
     }
 
     public override function doActive(): Void {
@@ -64,13 +64,13 @@ class DiverseDeckBase extends PassivePower {
             var gameHeroCellX: Float = gameHero.cx + gameHero.xr;
             var gameHero2: en.Hero = this.owner._level.game.hero;
             var gameHeroCenterY: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
-            var itemData: Rows.ItemRow2;
+            var itemData: Data.Item;
             if (this.item == null) {
                 itemData = null;
             } else {
                 var item: tool.InventItem;
                 item = this.item;
-                itemData = (cast item.getItemData());
+                itemData = (item.getItemData());
             }
             fx2.diverseDeckShine(gameHeroCellX * 24.0, gameHeroCenterY, cast(itemData.props.color, Int), this.owner._level.game.hero);
         }
@@ -251,7 +251,7 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
     public function onOwnerPerfectParry(a: tool.atk.AttackData): Void {
         super.doPassive();
         var maxLife: Int = (cast this.owner : en.Hero).maxLife;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var enumParam: String;
         if (this.item == null) {
             itemData = null;
@@ -292,7 +292,7 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                 }
                 item3._itemData = dataItem.byId.get(enumParam);
             }
-            itemData = (cast item3._itemData);
+            itemData = (item3._itemData);
         }
         var toAddBonusLife: Int = Math.ceil(maxLife * cast(itemData.props.prct3, Float));
         if (toAddBonusLife > 0) {
@@ -300,7 +300,7 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
             if (this.item.hasAffix("Legendary")) {
                 duration = 99999.0;
             } else {
-                var itemData2: Rows.ItemRow2;
+                var itemData2: Data.Item;
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
@@ -341,7 +341,7 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                         }
                         item4._itemData = dataItem2.byId.get(enumParam);
                     }
-                    itemData2 = (cast item4._itemData);
+                    itemData2 = (item4._itemData);
                 }
                 duration = cast(itemData2.props.duration2, Float);
             }
@@ -437,7 +437,7 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                     aBaseDmg2 = 0.0;
             }
         }
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
@@ -477,7 +477,7 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                 }
                 item5._itemData = dataItem3.byId.get(enumParam);
             }
-            itemData3 = (cast item5._itemData);
+            itemData3 = (item5._itemData);
         }
         ar.overrideBaseDamage(aBaseDmg2 * cast(itemData3.props.prct, Float));
         ar.setTag(25, false);
@@ -550,13 +550,13 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
                 }
                 dist = Math.sqrt(distSq);
             }
-            var itemData: Rows.ItemRow2;
+            var itemData: Data.Item;
             if (this.item == null) {
                 itemData = null;
             } else {
                 var item3: tool.InventItem;
                 item3 = this.item;
-                itemData = (cast item3.getItemData());
+                itemData = (item3.getItemData());
             }
             if (cast(itemData.props.distance, Float) >= dist) {
                 var paramEffects = mob.getAllAffects();
@@ -584,13 +584,13 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
                 if (totalDamage > 0.0 && higherDamageType != null) {
                     var gameHero: en.Hero;
                     gameHero = this.owner._level.game.hero;
-                    var itemData2: Rows.ItemRow2;
+                    var itemData2: Data.Item;
                     if (this.item == null) {
                         itemData2 = null;
                     } else {
                         var item4: tool.InventItem;
                         item4 = this.item;
-                        itemData2 = (cast item4.getItemData());
+                        itemData2 = (item4.getItemData());
                     }
                     var atk: tool.atk.AttackData;
                     atk = tool.atk.AttackUtils.createFromHero(gameHero, totalDamage * cast(itemData2.props.prct, Float), 1);
@@ -655,7 +655,7 @@ class DiverseDeckWatcher extends pow.DiverseDeck.DiverseDeckBase {
         var itemData;
         var item: tool.InventItem;
         (cast this.owner : en.Hero).heroSignals.attackDealtSignal.add(this.onOwnerAttackResultDealt, null, null, null);
-        this.legCharge = cast((cast Data.affix.byId.get("Upgraded_Watc") : Rows.AffixRow).props.count, Int);
+        this.legCharge = cast(Data.affix.byId.get("Upgraded_Watc").props.count, Int);
         var legCharge: Int;
         if (this.item.hasAffix("Upgraded_Watc")) {
             legCharge = this.legCharge;
@@ -753,7 +753,7 @@ class DiverseDeckWatcher extends pow.DiverseDeck.DiverseDeckBase {
             return true;
         }
         var owner8: en.Hero;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (a.source != null && a.source.cd != null && a.source._team == this.owner._level.teamMob && this.getCharge() >= this.maxChargeNeeded) {
             owner8 = (cast this.owner : en.Hero);
             if (this.item == null) {
@@ -761,7 +761,7 @@ class DiverseDeckWatcher extends pow.DiverseDeck.DiverseDeckBase {
             } else {
                 var item: tool.InventItem;
                 item = this.item;
-                itemData = (cast item.getItemData());
+                itemData = (item.getItemData());
             }
         owner8.setAffectS(28, cast(itemData.props.duration2, Float));
         var owner9: Entity = this.owner;
@@ -844,7 +844,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
             itemData = item.getItemData();
         }
         this.endLightningCount = Std.int(cast(itemData.props.count, Int));
-        this.legMaxOrbs = Std.int(cast((cast Data.affix.byId.get("Upgraded_Elec") : Rows.AffixRow).props.count, Int));
+        this.legMaxOrbs = Std.int(cast(Data.affix.byId.get("Upgraded_Elec").props.count, Int));
         this.initBalls();
     }
 

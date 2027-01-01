@@ -372,7 +372,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, null, null);
         atk.dynOnChargeStart = () -> {
@@ -395,7 +395,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         }
         if (!this._level.game.isScoring()) {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("blazeArmor");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("blazeArmor");
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             this.blazeArea = new tool.Area(cast(inf.props.distance, Float) * 24.0, null);
             this.blazeArea.setRelativePos(this, 0.0, 0.0);
@@ -437,7 +437,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.bossLevel < 3) {
             return;
         }
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("shockWave");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("shockWave");
         var minDist: Int = 0;
         var dist: Null<Float> = inf2.props.distance;
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
@@ -604,7 +604,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.bossLevel < 4) {
             return;
         }
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("jump");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("jump");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.addFrontRect(50.0, 5.0, cast 0, -0.5, null);
         atk3.dynOnChargeStart = () -> {
@@ -1177,7 +1177,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
+    public function applyBossRushModifier(bossRushProps: Data.BossRush_bosses_props): Void {
         this.bossRushModifiers.enabled = true;
         this.shouldScream = false;
         super.initLife(this.maxLife * 0.8 * tool.bossRush.BossRushMode.getBossLifePrctModifier(), null);

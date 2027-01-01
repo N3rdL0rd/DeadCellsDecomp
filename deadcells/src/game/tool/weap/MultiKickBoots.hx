@@ -11,7 +11,7 @@ class MultiKickBoots extends tool.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         var bump: Null<Float>;
-        var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        var props: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
         bump = (props.bump != null ? super.get_curSkillInf().props.bump : cast 0);
         this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
         {
@@ -125,7 +125,7 @@ class MultiKickBoots extends tool.Weapon {
             e.bump((cast(bump, Float) * ((e == null ? owner2.dir : ((owner2.cx + owner2.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1))) * e.getDiminishingFactor(42, 5, 40, null)), (bump != (cast 0) ? -0.15 : 0.0), null);
         } else {
             if (atk.hasAffix("SuperBump")) {
-                e.bump(((cast(bump, Float) * cast((cast Data.affix.byId.get("SuperBump") : Rows.AffixRow).props.multiplier, Float)) * ({ var owner3: en.Hero = this.owner; (e == null ? owner3.dir : ((owner3.cx + owner3.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)); }) * e.getDiminishingFactor(42, 5, 40, null)), ((bump != (cast 0) ? -0.15 : 0.0) * cast((cast Data.affix.byId.get("SuperBump") : Rows.AffixRow).props.radius, Float)), null);
+                e.bump(((cast(bump, Float) * cast(Data.affix.byId.get("SuperBump").props.multiplier, Float)) * ({ var owner3: en.Hero = this.owner; (e == null ? owner3.dir : ((owner3.cx + owner3.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)); }) * e.getDiminishingFactor(42, 5, 40, null)), ((bump != (cast 0) ? -0.15 : 0.0) * cast(Data.affix.byId.get("SuperBump").props.radius, Float)), null);
             }
         }
         if (atk.isSuccess() && super.get_curSkillInf().props.duration != null) {

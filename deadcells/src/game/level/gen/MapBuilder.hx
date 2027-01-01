@@ -14,13 +14,13 @@ import libs.Rand;
 
 class MapBuilder {
     public var user: User;
-    public var infos: Rows.LevelRow2;
+    public var infos: Data.Level;
     public var seed: Int;
-    public var genMapData: { var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; };
+    public var genMapData: { var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; };
     public var rnd: Rand;
     public var roomNodes: Array<RoomNode>;
 
-    public function new(user: User, infos: Rows.LevelRow2, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand) {
+    public function new(user: User, infos: Data.Level, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand) {
         this.user = user;
         this.infos = infos;
         this.seed = seed;
@@ -97,21 +97,21 @@ class MapBuilder {
         var gameplayFlag: Null<Int> = null;
         var metaFlag: Null<Int> = null;
         var visualFlag: Null<Int> = null;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = this.infos.flagsProps;
         var hasFlag: Bool;
         if (n != null) {
-            hasFlag = infosFlagsProps.genFlags & 1 << cast(n, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(n, Int) != 0;
         } else {
             if (lootFlag != null) {
-                hasFlag = infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(lootFlag, Int) != 0;
             } else {
                 if (gameplayFlag != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplayFlag, Int) != 0;
                 } else {
                     if (metaFlag != null) {
-                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(metaFlag, Int) != 0;
                     } else {
-                        hasFlag = visualFlag == null || infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
+                        hasFlag = visualFlag == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(visualFlag, Int) != 0;
                     }
                 }
             }
@@ -130,11 +130,11 @@ class MapBuilder {
             if (rn.template == null) {
                 hasError = true;
             } else {
-                var rd: Room = new Room(dat, rn.id, rn.template.dat.id, rn.rType, rn.group);
+                var rd: Room = new Room(dat, rn.id, rn.template.dat.id.toString(), rn.rType, rn.group);
                 rd.isZChild = rn.isZRoot;
                 drooms[rn.id] = rd;
                 if (rn.rType == "Lore") {
-                    this.user.story.markLoreRoomAsGenerated(this.infos, rn.template.dat.id);
+                    this.user.story.markLoreRoomAsGenerated(this.infos, rn.template.dat.id.toString());
                 }
             }
         }
@@ -264,11 +264,11 @@ class MapBuilder {
         var n2: Int;
         var c1: Int;
         var n3: Null<Int>;
-        var infosFlagsProps4: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+        var infosFlagsProps4: Data.Level_flagsProps;
         var flag3: Bool;
         var t: ColType;
         var n4: Null<Int>;
-        var infosFlagsProps3: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+        var infosFlagsProps3: Data.Level_flagsProps;
         var flag4: Bool;
         var plain2: ColType;
         var lrX3: Int;
@@ -278,13 +278,13 @@ class MapBuilder {
         var n6: Int;
         var n7: Int;
         var n8: Null<Int>;
-        var infosFlagsProps5: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+        var infosFlagsProps5: Data.Level_flagsProps;
         var flag5: Bool;
         var datWid: Int;
         var rd: Room;
         var n9: Int;
         var n10: Null<Int>;
-        var infosFlagsProps6: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+        var infosFlagsProps6: Data.Level_flagsProps;
         var flag6: Bool;
         var rdY: Int;
         var flag7: Bool;
@@ -297,14 +297,14 @@ class MapBuilder {
         var rdY4: Int;
         var invisible2: ColType;
         var n11: Null<Int>;
-        var infosFlagsProps7: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+        var infosFlagsProps7: Data.Level_flagsProps;
         var plain: Bool;
         var rdY5: Int;
         var cy2: Int;
         var plain3: ColType;
         var cellIdx: Int;
         var n14: Null<Int>;
-        var infosFlagsProps8: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+        var infosFlagsProps8: Data.Level_flagsProps;
         var flag11: Bool;
         var n15: Int;
         var flag12: Bool;
@@ -314,12 +314,12 @@ class MapBuilder {
         var hasCollBit: Bool;
         var datHei: Int;
         var n17: Null<Int> = 0;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.infos.flagsProps;
-        flag = (n17 != null ? infosFlagsProps.genFlags & 1 << n17 != 0 : (noLoot != null ? infosFlagsProps.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps.visualFlags & 1 << noVisual != 0 : true)))));
+        var infosFlagsProps: Data.Level_flagsProps = this.infos.flagsProps;
+        flag = (n17 != null ? infosFlagsProps.genFlags.toInt() & 1 << n17 != 0 : (noLoot != null ? infosFlagsProps.lootFlags.toInt() & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps.metaFlags.toInt() & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps.visualFlags.toInt() & 1 << noVisual != 0 : true)))));
         if (flag) {
             var n18: Null<Int> = 15;
-            var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.infos.flagsProps;
-            flag2 = (n18 != null ? infosFlagsProps2.genFlags & 1 << n18 != 0 : (noLoot != null ? infosFlagsProps2.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps2.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps2.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps2.visualFlags & 1 << noVisual != 0 : true)))));
+            var infosFlagsProps2: Data.Level_flagsProps = this.infos.flagsProps;
+            flag2 = (n18 != null ? infosFlagsProps2.genFlags.toInt() & 1 << n18 != 0 : (noLoot != null ? infosFlagsProps2.lootFlags.toInt() & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps2.gameplayFlags.toInt() & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps2.metaFlags.toInt() & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps2.visualFlags.toInt() & 1 << noVisual != 0 : true)))));
         } else {
             flag2 = true;
         }
@@ -355,13 +355,13 @@ class MapBuilder {
                 c1 = dat.collisions[lr.x + (cy < lrY ? lrY : (n < cy ? n : cy)) * dat.wid];
                 n3 = 9;
                 infosFlagsProps4 = this.infos.flagsProps;
-                flag3 = (n3 != null ? infosFlagsProps4.genFlags & 1 << n3 != 0 : (noLoot != null ? infosFlagsProps4.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps4.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps4.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps4.visualFlags & 1 << noVisual != 0 : true)))));
+                flag3 = (n3 != null ? infosFlagsProps4.genFlags.toInt() & 1 << n3 != 0 : (noLoot != null ? infosFlagsProps4.lootFlags.toInt() & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps4.gameplayFlags.toInt() & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps4.metaFlags.toInt() & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps4.visualFlags.toInt() & 1 << noVisual != 0 : true)))));
                 if (flag3) {
                     t = ColType.Empty;
                 } else {
                     n4 = 8;
                     infosFlagsProps3 = this.infos.flagsProps;
-                    flag4 = (n4 != null ? infosFlagsProps3.genFlags & 1 << n4 != 0 : (noLoot != null ? infosFlagsProps3.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps3.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps3.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps3.visualFlags & 1 << noVisual != 0 : true)))));
+                    flag4 = (n4 != null ? infosFlagsProps3.genFlags.toInt() & 1 << n4 != 0 : (noLoot != null ? infosFlagsProps3.lootFlags.toInt() & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps3.gameplayFlags.toInt() & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps3.metaFlags.toInt() & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps3.visualFlags.toInt() & 1 << noVisual != 0 : true)))));
                     plain2 = (flag4 ? ColType.Plain : (c1 & 32 != 0 ? ColType.Invisible : (c1 & 1 != 0 ? ColType.Plain : ColType.Empty)));
                     t = plain2;
                 }
@@ -380,7 +380,7 @@ class MapBuilder {
                 c1 = dat.collisions[rr.x + rr.wid - 1 + (cy < rrY ? rrY : (n5 < cy ? n5 : cy)) * dat.wid];
                 n8 = 9;
                 infosFlagsProps5 = this.infos.flagsProps;
-                flag5 = (n8 != null ? infosFlagsProps5.genFlags & 1 << n8 != 0 : (noLoot != null ? infosFlagsProps5.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps5.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps5.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps5.visualFlags & 1 << noVisual != 0 : true)))));
+                flag5 = (n8 != null ? infosFlagsProps5.genFlags.toInt() & 1 << n8 != 0 : (noLoot != null ? infosFlagsProps5.lootFlags.toInt() & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps5.gameplayFlags.toInt() & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps5.metaFlags.toInt() & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps5.visualFlags.toInt() & 1 << noVisual != 0 : true)))));
                 t = (flag5 ? ColType.Empty : (c1 & 32 != 0 ? ColType.Invisible : (c1 & 1 != 0 ? ColType.Plain : ColType.Empty)));
                 datWid = dat.wid;
                 for (cx in rr.x + rr.wid...datWid) {
@@ -402,7 +402,7 @@ class MapBuilder {
                     if (rd.flags.toInt() & 64 == 0) {
                         n10 = 2;
                         infosFlagsProps6 = this.infos.flagsProps;
-                        flag6 = (n10 != null ? infosFlagsProps6.genFlags & 1 << n10 != 0 : (noLoot != null ? infosFlagsProps6.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps6.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps6.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps6.visualFlags & 1 << noVisual != 0 : true)))));
+                        flag6 = (n10 != null ? infosFlagsProps6.genFlags.toInt() & 1 << n10 != 0 : (noLoot != null ? infosFlagsProps6.lootFlags.toInt() & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps6.gameplayFlags.toInt() & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps6.metaFlags.toInt() & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps6.visualFlags.toInt() & 1 << noVisual != 0 : true)))));
                     } else {
                         flag6 = false;
                     }
@@ -442,7 +442,7 @@ class MapBuilder {
                     } else {
                         n11 = 7;
                         infosFlagsProps7 = this.infos.flagsProps;
-                        plain = (n11 != null ? infosFlagsProps7.genFlags & 1 << n11 != 0 : (noLoot != null ? infosFlagsProps7.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps7.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps7.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps7.visualFlags & 1 << noVisual != 0 : true)))));
+                        plain = (n11 != null ? infosFlagsProps7.genFlags.toInt() & 1 << n11 != 0 : (noLoot != null ? infosFlagsProps7.lootFlags.toInt() & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps7.gameplayFlags.toInt() & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps7.metaFlags.toInt() & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps7.visualFlags.toInt() & 1 << noVisual != 0 : true)))));
                         for (dy in 0...rd.y) {
                             cy2 = rd.y - 1 - dy;
                             if (inRoomCells[cx + cy2 * dat.wid]) {
@@ -465,7 +465,7 @@ class MapBuilder {
                     if (rd.flags.toInt() & 128 == 0) {
                         n14 = 3;
                         infosFlagsProps8 = this.infos.flagsProps;
-                        flag11 = (n14 != null ? infosFlagsProps8.genFlags & 1 << n14 != 0 : (noLoot != null ? infosFlagsProps8.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps8.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps8.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps8.visualFlags & 1 << noVisual != 0 : true)))));
+                        flag11 = (n14 != null ? infosFlagsProps8.genFlags.toInt() & 1 << n14 != 0 : (noLoot != null ? infosFlagsProps8.lootFlags.toInt() & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps8.gameplayFlags.toInt() & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps8.metaFlags.toInt() & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps8.visualFlags.toInt() & 1 << noVisual != 0 : true)))));
                     } else {
                         flag11 = false;
                     }
@@ -540,7 +540,7 @@ class MapBuilder {
         var rdFlags: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
         rdFlags.set(RoomFlag.TemplateFlip);
     }
-    if (rn.template.dat.flags & 1 << cast(3, Int) != 0) {
+    if (rn.template.dat.flags.toInt() & 1 << cast(3, Int) != 0) {
         var rdFlags2: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
         rdFlags2.set(RoomFlag.Holes);
     }
@@ -572,7 +572,7 @@ class MapBuilder {
                 for (m in rd.markers.copy()) {
                     var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic> = Data.roomMarker;
                     var byId2: haxe.ds.StringMap<Dynamic> = dataRoomMarker.byId;
-                    if (!(cast byId2.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
+                    if (!(cast byId2.get(m.kind) : Data.RoomMarker).keep && p.cx == m.cx && p.cy == m.cy) {
                         rd.markers.remove(m);
                     }
                 }
@@ -647,7 +647,7 @@ class MapBuilder {
             for (m in rd.markers.copy()) {
                 var dataRoomMarker2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.roomMarker;
                 var byId3: haxe.ds.StringMap<Dynamic> = dataRoomMarker2.byId;
-                if (!(cast byId3.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
+                if (!(cast byId3.get(m.kind) : Data.RoomMarker).keep && p.cx == m.cx && p.cy == m.cy) {
                     rd.markers.remove(m);
                 }
             }

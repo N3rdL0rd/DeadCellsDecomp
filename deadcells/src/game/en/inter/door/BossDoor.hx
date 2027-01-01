@@ -24,7 +24,7 @@ class BossDoor extends en.inter.Door {
     }
 
     public function get_isADlcPLevel(): Bool {
-        return this._level.map.infos.dlc == "Purple";
+        return this._level.map.infos.dlcId == Data.DlcKind.Purple;
     }
 
     public override function initGfx(): Void {

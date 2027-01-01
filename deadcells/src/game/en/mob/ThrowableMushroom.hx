@@ -64,11 +64,11 @@ class ThrowableMushroom extends en.Mob {
     public static var __eclids: Array<Int> = [55332, 32068, 38538];
 
     public var hidingSkill: tool.skill.OldMobSkill;
-    public var hidingSkillInf: Rows.MobSkillRow;
+    public var hidingSkillInf: Data.Mob_skill;
     public var chargingSkill: tool.skill.OldMobSkill;
-    public var chargingSkillInf: Rows.MobSkillRow;
+    public var chargingSkillInf: Data.Mob_skill;
     public var gotoLaurelSkill: tool.skill.OldMobSkill;
-    public var gotoLaurelSkillInf: Rows.MobSkillRow;
+    public var gotoLaurelSkillInf: Data.Mob_skill;
     public var landExplosionSkill: tool.skill.OldMobSkill;
     public var chargingDir: Int;
     public var chargingCX: Int;
@@ -268,7 +268,7 @@ class ThrowableMushroom extends en.Mob {
         }
         this.gotoLaurelSkill.interrupt();
     };
-        var landExplosionSkillInf: Rows.MobSkillRow = super.getOldSkillInfos("landExplosion");
+        var landExplosionSkillInf: Data.Mob_skill = super.getOldSkillInfos("landExplosion");
         this.landExplosionSkill = super.createOldMobSkill(landExplosionSkillInf);
     }
 
@@ -1935,7 +1935,7 @@ class ThrowableMushroom extends en.Mob {
     }
 
     public function landExplosion(): Void {
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("landExplosion");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("landExplosion");
         var r: Float = inf.radius;
         this._level.fx.minorDeflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r * 24.0, 16711680, null);
         this._level.viewport.shakeS(0.15, 0.25, 0.25);

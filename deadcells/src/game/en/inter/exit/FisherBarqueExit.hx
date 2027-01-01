@@ -191,25 +191,25 @@ class FisherBarqueExit extends en.inter.Exit {
         if (this.destLevel == null) {
             return null;
         }
-        var level2: Rows.LevelRow2;
+        var level2: Data.Level;
         if (this.destLevel == null) {
             level2 = null;
         } else {
-            var levelData: Rows.LevelRow2 = Data.level.byId.get(this.destLevel);
-            var transitionTo: Rows.LevelRow2 = ((cast levelData : Data.Level).transitionTo != null ? (cast ((cast levelData : Data.Level).transitionTo)) : levelData);
+            var levelData = Data.level.byId.get(this.destLevel);
+            var transitionTo: Data.Level = (levelData.transitionTo != null ? (cast (levelData.transitionTo)) : levelData);
             level2 = transitionTo;
         }
-        if (level2.id == "ModedLevel" && this.destName != null) {
+        if (level2.id == Data.LevelKind.ModedLevel && this.destName != null) {
             return Lang.t.untranslated(this.destName);
         }
         var langT2: GetText = Lang.t;
         var langT: GetText = Lang.t;
-        var level3: Rows.LevelRow2;
+        var level3: Data.Level;
         if (this.destLevel == null) {
             level3 = null;
         } else {
-            var levelData: Rows.LevelRow2 = Data.level.byId.get(this.destLevel);
-            var transitionTo2: Rows.LevelRow2 = ((cast levelData : Data.Level).transitionTo != null ? (cast ((cast levelData : Data.Level).transitionTo)) : levelData);
+            var levelData = Data.level.byId.get(this.destLevel);
+            var transitionTo2: Data.Level = (levelData.transitionTo != null ? (cast (levelData.transitionTo)) : levelData);
             level3 = transitionTo2;
         }
         return langT2._("Sail to ::destName::",{ destName: langT.get(level3.name, null) });

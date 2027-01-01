@@ -6,7 +6,7 @@ import level.RoomNode;
 import libs.Rand;
 
 class BR_HUB extends level.LevelStruct {
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
     }
 
@@ -58,10 +58,10 @@ class BR_HUB extends level.LevelStruct {
             var n: RoomNode = super.getId("Healing");
             var br_healFountainLockLevel: Int = this.user.br_healFountainLockLevel();
             var n2: Null<Int>;
-            var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+            var lInfosFlagsProps: Data.Level_flagsProps;
             var hasFlag: Bool;
             var n3: Null<Int>;
-            var lInfosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+            var lInfosFlagsProps2: Data.Level_flagsProps;
             var hasFlag2: Bool;
             switch (br_healFountainLockLevel) {
                 case 0:
@@ -69,18 +69,18 @@ class BR_HUB extends level.LevelStruct {
                     n2 = 4;
                     lInfosFlagsProps = this.lInfos.flagsProps;
                     if (n2 != null) {
-                        hasFlag = lInfosFlagsProps.genFlags & 1 << cast(n2, Int) != 0;
+                        hasFlag = lInfosFlagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0;
                     } else {
                         if (null != null) {
-                            hasFlag = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = lInfosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                hasFlag = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                                hasFlag = lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
                             } else {
                                 if (null != null) {
-                                    hasFlag = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag = lInfosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                                 } else {
-                                    hasFlag = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag = null == null || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                                 }
                             }
                         }
@@ -97,18 +97,18 @@ class BR_HUB extends level.LevelStruct {
                     n3 = 5;
                     lInfosFlagsProps2 = this.lInfos.flagsProps;
                     if (n3 != null) {
-                        hasFlag2 = lInfosFlagsProps2.genFlags & 1 << cast(n3, Int) != 0;
+                        hasFlag2 = lInfosFlagsProps2.genFlags.toInt() & 1 << cast(n3, Int) != 0;
                     } else {
                         if (null != null) {
-                            hasFlag2 = lInfosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
+                            hasFlag2 = lInfosFlagsProps2.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                hasFlag2 = lInfosFlagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
+                                hasFlag2 = lInfosFlagsProps2.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
                             } else {
                                 if (null != null) {
-                                    hasFlag2 = lInfosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag2 = lInfosFlagsProps2.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                                 } else {
-                                    hasFlag2 = null == null || lInfosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag2 = null == null || lInfosFlagsProps2.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                                 }
                             }
                         }

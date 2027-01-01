@@ -37,13 +37,13 @@ class TeslaCoil extends en.active.Turret {
     }
 
     public override function initStats(): Void {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         super.initStats();
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         this.rangeCase = Std.int(cast(itemData.props.range, Float));
         super.clearActiveCells();
@@ -514,12 +514,12 @@ class TeslaCoil extends en.active.Turret {
     public override function fixedUpdate(): Void {
         var enumParam: String;
         var aoeDurationS: Float;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var item4: tool.InventItem;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
         var propsDuration: Null<Float>;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         var item5: tool.InventItem;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
@@ -532,16 +532,16 @@ class TeslaCoil extends en.active.Turret {
         var headY: Float;
         var eCellX: Float;
         var eCenterY: Float;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         var item6: tool.InventItem;
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind5: tool.InventItemKind;
         var propsColor: Null<Int>;
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         var item7: tool.InventItem;
         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind6: tool.InventItemKind;
-        var itemData5: Rows.ItemRow2;
+        var itemData5: Data.Item;
         var item8: tool.InventItem;
         var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind7: tool.InventItemKind;
@@ -562,12 +562,12 @@ class TeslaCoil extends en.active.Turret {
         var propsDp2: Float;
         var propsDp3: Float;
         var seed2: Float;
-        var itemData6: Rows.ItemRow2;
+        var itemData6: Data.Item;
         var item9: tool.InventItem;
         var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind8: tool.InventItemKind;
         var atk: tool.atk.AttackData;
-        var itemData7: Rows.ItemRow2;
+        var itemData7: Data.Item;
         var item10: tool.InventItem;
         var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind9: tool.InventItemKind;
@@ -585,7 +585,7 @@ class TeslaCoil extends en.active.Turret {
                     cy2 = this.cy;
                     var rand: Float;
                     rand = 0.8 + Math.random() * 0.30000000000000004;
-                    var itemData8: Rows.ItemRow2;
+                    var itemData8: Data.Item;
                     if (this.item == null) {
                         itemData8 = null;
                     } else {
@@ -626,7 +626,7 @@ class TeslaCoil extends en.active.Turret {
                             }
                             item3._itemData = dataItem.byId.get(enumParam);
                         }
-                        itemData8 = (cast item3._itemData);
+                        itemData8 = (item3._itemData);
                     }
                     aoeDurationS = rand * cast(itemData8.props.aoeDuration, Float);
                     if (this.item == null) {
@@ -666,7 +666,7 @@ class TeslaCoil extends en.active.Turret {
                             }
                             item4._itemData = dataItem2.byId.get(enumParam);
                         }
-                        itemData = (cast item4._itemData);
+                        itemData = (item4._itemData);
                     }
                     propsDuration = itemData.props.duration;
                     if (this.item == null) {
@@ -706,7 +706,7 @@ class TeslaCoil extends en.active.Turret {
                             }
                             item5._itemData = dataItem3.byId.get(enumParam);
                         }
-                        itemData2 = (cast item5._itemData);
+                        itemData2 = (item5._itemData);
                     }
                     level2.addAreaAffectS(diff, cy2, aoeDurationS, 93, cast(propsDuration, Float), Const.scaleHeroValueToTier(itemData2.props.dps, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) * (1.0 + this.item.getDamageBonus()), cast this.item.affixes);
                 }
@@ -763,7 +763,7 @@ class TeslaCoil extends en.active.Turret {
                                 }
                                 item6._itemData = dataItem4.byId.get(enumParam);
                             }
-                            itemData3 = (cast item6._itemData);
+                            itemData3 = (item6._itemData);
                         }
                         propsColor = itemData3.props.color2;
                         if (this.item == null) {
@@ -803,7 +803,7 @@ class TeslaCoil extends en.active.Turret {
                                 }
                                 item7._itemData = dataItem5.byId.get(enumParam);
                             }
-                            itemData4 = (cast item7._itemData);
+                            itemData4 = (item7._itemData);
                         }
                         fx2.lightningBolt(headX, headY, eCellX * 24.0, eCenterY, 0.2, cast(propsColor, Int), cast(itemData4.props.color, Int), null, null, null);
                         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_teslaCoil_release, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
@@ -844,7 +844,7 @@ class TeslaCoil extends en.active.Turret {
                                 }
                                 item8._itemData = dataItem6.byId.get(enumParam);
                             }
-                            itemData5 = (cast item8._itemData);
+                            itemData5 = (item8._itemData);
                         }
                         propsDps = itemData5.props.dps;
                         if (propsDps == null) {
@@ -950,7 +950,7 @@ class TeslaCoil extends en.active.Turret {
                                 }
                                 item9._itemData = dataItem7.byId.get(enumParam);
                             }
-                            itemData6 = (cast item9._itemData);
+                            itemData6 = (item9._itemData);
                         }
                         atk = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData6.props.effectCD, Float));
                         atk.dmgType = DamageType.Electricity;
@@ -993,7 +993,7 @@ class TeslaCoil extends en.active.Turret {
                                     }
                                     item10._itemData = dataItem8.byId.get(enumParam);
                                 }
-                                itemData7 = (cast item10._itemData);
+                                itemData7 = (item10._itemData);
                             }
                             e.setAffectS(91, cast 3, itemData7.props.dps2, null);
                         }
@@ -1007,11 +1007,11 @@ class TeslaCoil extends en.active.Turret {
         var currentGroup: LibGroup;
         var currentGroup2: LibGroup;
         var frame: FrameData;
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
-        var itemData3: Rows.ItemRow2;
-        var itemData4: Rows.ItemRow2;
-        var itemData5: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
+        var itemData3: Data.Item;
+        var itemData4: Data.Item;
+        var itemData5: Data.Item;
         var currentGroup3: LibGroup;
         var lib5: SpriteLib;
         var groupName4: String;
@@ -1090,14 +1090,14 @@ class TeslaCoil extends en.active.Turret {
                     itemData = null;
                 } else {
                     var item3: tool.InventItem = this.item;
-                    itemData = (cast item3.getItemData());
+                    itemData = (item3.getItemData());
                 }
                 var propsColor: Null<Int> = itemData.props.color;
                 if (this.item == null) {
                     itemData2 = null;
                 } else {
                     var item4: tool.InventItem = this.item;
-                    itemData2 = (cast item4.getItemData());
+                    itemData2 = (item4.getItemData());
                 }
                 FlashLight.create(level2, xPx, centerY, cast(propsColor, Int), 120.0, cast 2, itemData2.props.effectCD, null);
             }
@@ -1119,14 +1119,14 @@ class TeslaCoil extends en.active.Turret {
                         itemData3 = null;
                     } else {
                         var item5: tool.InventItem = this.item;
-                        itemData3 = (cast item5.getItemData());
+                        itemData3 = (item5.getItemData());
                     }
                     var propsColor2: Null<Int> = itemData3.props.color2;
                     if (this.item == null) {
                         itemData4 = null;
                     } else {
                         var item6: tool.InventItem = this.item;
-                        itemData4 = (cast item6.getItemData());
+                        itemData4 = (item6.getItemData());
                     }
                     fx2.lightningBolt(headX, headY, xPx + randomX, yPx - randomY, 0.2, cast(propsColor2, Int), cast(itemData4.props.color, Int), null, false, false);
                 }
@@ -1138,7 +1138,7 @@ class TeslaCoil extends en.active.Turret {
                     itemData5 = null;
                 } else {
                     var item7: tool.InventItem = this.item;
-                    itemData5 = (cast item7.getItemData());
+                    itemData5 = (item7.getItemData());
                 }
                 fx3.teslaCoilElectricArea(this, rangeCasePx, cast(itemData5.props.color, Int));
             }

@@ -53,7 +53,7 @@ class Fountain extends en.Interactive {
     }
 
     public function get_isADlcPLevel(): Bool {
-        return this._level.map.infos.dlc == "Purple" && this._level.map.infos.group == 1;
+        return this._level.map.infos.dlcId == Data.DlcKind.Purple && this._level.map.infos.group == Data.Level_group.Transition;
     }
 
     public override function initGfx(): Void {

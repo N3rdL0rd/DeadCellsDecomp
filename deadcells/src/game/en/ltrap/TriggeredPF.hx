@@ -38,7 +38,7 @@ class TriggeredPF extends en.LevelTrap {
     public override function initGfx(): Void {
         super.initGfx();
         var doColorize: Bool;
-        if (this._level.map.biome.id == "PurpleGarden") {
+        if (this._level.map.biome.id == Data.BiomeKind.PurpleGarden) {
             this.tIdle = "DLCPurple/unstablePlatformSmallPurpleUp";
             this.tDown = "DLCPurple/unstablePlatformSmallPurpleDown";
             this.tUp = "DLCPurple/unstablePlatformSmallPurpleUp";
@@ -49,7 +49,7 @@ class TriggeredPF extends en.LevelTrap {
             this.tUp = "unstablePlatformUp";
             doColorize = true;
         }
-        if (this._level.map.biome.id != "Throne" && this._level.map.biome.id != "Giant") {
+        if (this._level.map.biome.id != Data.BiomeKind.Throne && this._level.map.biome.id != Data.BiomeKind.Giant) {
             super.initSprite(Assets.gameElements, this.tIdle, 0.5, cast 0, Const.DP_ROOM_MAIN, null, null, null);
             if (doColorize) {
                 var sprColor: h3d.Vector;
@@ -88,7 +88,7 @@ class TriggeredPF extends en.LevelTrap {
     }
 
     public function openGfx(): Void {
-        if (this._level.map.biome.id != "Throne" && this._level.map.biome.id != "Giant") {
+        if (this._level.map.biome.id != Data.BiomeKind.Throne && this._level.map.biome.id != Data.BiomeKind.Giant) {
             this.spr.get_anim().play(this.tDown, null, null);
         } else {
             this.visible = false;
@@ -97,7 +97,7 @@ class TriggeredPF extends en.LevelTrap {
     }
 
     public function closeGfx(): Void {
-        if (this._level.map.biome.id != "Throne" && this._level.map.biome.id != "Giant") {
+        if (this._level.map.biome.id != Data.BiomeKind.Throne && this._level.map.biome.id != Data.BiomeKind.Giant) {
             this.spr.get_anim().play(this.tUp, null, null).onEnd(function() {
                 this.spr.set(null, this.tIdle);
             });
@@ -206,7 +206,7 @@ class TriggeredPF extends en.LevelTrap {
             n = 0;
         }
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy + cast(n, Int)));
-        if (this._level.map.biome.id != "Throne" && this._level.map.biome.id != "Giant") {
+        if (this._level.map.biome.id != Data.BiomeKind.Throne && this._level.map.biome.id != Data.BiomeKind.Giant) {
             var la: level.LevelAudio = this._level.lAudio;
             la.playEventAt(hxd.Res.sfx.hero.step_trap, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.3, null, null);
         } else {

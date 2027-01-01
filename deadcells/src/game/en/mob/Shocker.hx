@@ -72,7 +72,7 @@ class Shocker extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shock");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("shock");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(inf.radius);
         atk.canUseOn = function(e: Entity): Bool {
@@ -93,17 +93,17 @@ class Shocker extends en.Mob {
         }
         var fx2: Fx = this._level.fx;
         if (this._infos == null) {
-            var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+            var mobData = Data.mob.byId.get(this.type);
             this._infos = mobData;
         }
         fx2.chargeCaster(this, r, cast(this._infos.glowOuterColor, Int));
         if (this._infos == null) {
-            var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+            var mobData = Data.mob.byId.get(this.type);
             this._infos = mobData;
         }
         var glowInnerColor: Int = cast(this._infos.glowInnerColor, Int);
         if (this._infos == null) {
-            var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+            var mobData = Data.mob.byId.get(this.type);
             this._infos = mobData;
         }
         var glowOuterColor: Int = cast(this._infos.glowOuterColor, Int);
@@ -166,7 +166,7 @@ class Shocker extends en.Mob {
             this.pts = null;
         }
         if (this.cd.has("shocking")) {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("shock");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("shock");
             if (!this.cd.hasSetS("shockDmg", 0.25, false)) {
                 if (ui.Console.ME.flags.exists("area")) {
                     this._level.fx.debugArea(this.hitArea, null);

@@ -74,7 +74,7 @@ class BossSelector extends GridSelector {
         f.set_isVertical(true);
         f.set_verticalAlign(h2d.Flow.FlowAlign.Top);
         var separator: HSprite = Assets.ui.h_get("walterWhite", f);
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("co_alphaLine").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_alphaLine";
         }
@@ -91,7 +91,7 @@ class BossSelector extends GridSelector {
         this.sections = [];
         this.entries = [];
         this.sectionsCallbacks = [];
-        var tiers: Array<{ var baseLootLevel: Int; var bosses: Array<Data.BossRush_bosses>; var id: String; var longModeLength: Int; var name: String; }> = cast (cast Data.bossRush.all);
+        var tiers: Array<Data.BossRush> = Data.bossRush.all;
         var tierIndex = 0;
         while (tierIndex < tiers.length) {
             var brData = tiers[tierIndex++];
@@ -101,7 +101,7 @@ class BossSelector extends GridSelector {
     }
 
     public override function addEntryAt(i: Int, cx: Int, cy: Int, sectionIdx: Int = 0): { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; } {
-        var bossesTierData: { var baseLootLevel: Int; var bosses: Array<Data.BossRush_bosses>; var id: String; var longModeLength: Int; var name: String; } = (cast (Data.bossRush.all))[this.getSectionIndex(i)];
+        var bossesTierData: Data.BossRush = ((Data.bossRush.all))[this.getSectionIndex(i)];
         var bossIndex: Int = i - this.sections[this.getSectionIndex(i)].firstIndex;
         this.bossEntry.set(i, bossesTierData.bosses[bossIndex]);
         var entry: { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; } = super.addEntryAt(i, cx, cy, sectionIdx);
@@ -115,7 +115,7 @@ class BossSelector extends GridSelector {
     }
 
     public function _pickBoss(i: Int, state: Null<Int>): Void {
-        var bossId: String = (this.bossEntry.get(i) : Data.BossRush_bosses).boss.id;
+        var bossId: String = (this.bossEntry.get(i) : Data.BossRush_bosses).boss.id.toString();
         var filteredPickedBoss: Array<{ var idx: Int; var kind: String; var state: Int; }> = ([] : Array<{ var idx: Int; var kind: String; var state: Int; }>);
         for (pickedBos in this.pickedBoss) {
             if (pickedBos.kind == bossId) {
@@ -256,13 +256,13 @@ class BossSelector extends GridSelector {
     }
 
     public function getBossSpr(i: Int, modified: Bool = false): HSprite {
-        var boss: HSprite = Assets.ui.h_get('iconBRCustom${(this.bossEntry.get(i) : Data.BossRush_bosses).boss.id}${(modified ? "_shiny" : "")}');
+        var boss: HSprite = Assets.ui.h_get('iconBRCustom${(this.bossEntry.get(i) : Data.BossRush_bosses).boss.id.toString()}${(modified ? "_shiny" : "")}');
         boss.name = "bossSpr";
         return boss;
     }
 
     public function setBossSpr(bossSpr: HSprite, i: Int, modified: Bool = false): Void {
-        bossSpr.set(null, 'iconBRCustom${(this.bossEntry.get(i) : Data.BossRush_bosses).boss.id}${(modified ? "_shiny" : "")}');
+        bossSpr.set(null, 'iconBRCustom${(this.bossEntry.get(i) : Data.BossRush_bosses).boss.id.toString()}${(modified ? "_shiny" : "")}');
     }
 
     public override function getIconBmp(i: Int, p: h2d.Object): h2d.Object {
@@ -369,7 +369,7 @@ class BossSelector extends GridSelector {
         var self: BossSelector = this;
         var filteredPickedBoss: Array<{ var idx: Int; var kind: String; var state: Int; }> = ([] : Array<{ var idx: Int; var kind: String; var state: Int; }>);
         for (pickedBos in this.pickedBoss) {
-            if (pickedBos.kind == (self.bossEntry.get(index) : Data.BossRush_bosses).boss.id) {
+            if (pickedBos.kind == (self.bossEntry.get(index) : Data.BossRush_bosses).boss.id.toString()) {
                 filteredPickedBoss.push(pickedBos);
             }
         }
@@ -380,8 +380,8 @@ class BossSelector extends GridSelector {
     }
 
     public override function isEntryLocked(i: Int): Bool {
-        var bossData: Rows.BossRushBossesRow = this.bossEntry.get(i);
-        var dlc2: String = (bossData : Data.BossRush_bosses).boss.dlc;
+        var bossData: Data.BossRush_bosses = this.bossEntry.get(i);
+        var dlc2: String = bossData.boss.dlcId.toString();
         var installMaskCacheDirty: Bool;
         if (dlc2 != null) {
             var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc2);
@@ -418,7 +418,7 @@ class BossSelector extends GridSelector {
         }
         var installMaskCacheDirty2: Bool;
         if (installMaskCacheDirty) {
-            var dlc3: String = (bossData : Data.BossRush_bosses).level.dlc;
+            var dlc3: String = bossData.level.dlcId.toString();
             if (dlc3 != null) {
                 var enumFromCdbId2: tool.DLCId;
                 enumFromCdbId2 = tool.DLC.getEnumFromCdbId(dlc3);
@@ -459,7 +459,7 @@ class BossSelector extends GridSelector {
         if (!installMaskCacheDirty2) {
             return true;
         }
-        if (pr.Game.ME.user.userStats.getReachedBiomeCount(bossData.level) > 0) {
+        if (pr.Game.ME.user.userStats.getReachedBiomeCount(bossData.levelId.toString()) > 0) {
             return false;
         }
         return true;
@@ -605,14 +605,14 @@ class BossSelector extends GridSelector {
     }
 
     public function confirm(): Void {
-        var choosedBosses: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }> = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }>);
+        var choosedBosses: Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }> = ([] : Array<{ var bossData: Data.BossRush_bosses; var state: Int; var tier: Int; }>);
         for (entry in this.pickedBoss) {
             if (entry.state > 0) {
                 var sectionIndex: Int;
                 sectionIndex = this.getSectionIndex(entry.idx);
                 var entryState: Int;
                 entryState = entry.state;
-                var bossRushBosses: Rows.BossRushBossesRow;
+                var bossRushBosses: Data.BossRush_bosses;
                 bossRushBosses = this.bossEntry.get(entry.idx);
                 choosedBosses.push({ tier: sectionIndex, state: entryState, bossData: bossRushBosses });
             }

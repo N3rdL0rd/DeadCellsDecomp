@@ -10,20 +10,20 @@ class RandomBowSpawner extends en.inter.RandomWeaponSpawner {
 
     public override function getPossibleWeapons(): Dynamic {
         var self = this;
-        var allWeapons: Array<Rows.ItemRow2> = super.getPossibleWeapons();
-        var filteredWeapons: Array<Rows.ItemRow2> = [];
+        var allWeapons: Array<Data.Item> = super.getPossibleWeapons();
+        var filteredWeapons: Array<Data.Item> = [];
         for (weapon in allWeapons) {
-            if (weapon.droppable && weapon.group == 5 && ((cast weapon : Data.Item).tier1 == super.getTargetTier(self.tier) || (cast weapon : Data.Item).tier2 == super.getTargetTier(self.tier))) {
+            if (weapon.droppable && weapon.group == Data.Item_group.Ranged && (weapon.tier1 == super.getTargetTier(self.tier) || weapon.tier2 == super.getTargetTier(self.tier))) {
                 var user: User = (self._level == null ? null : self._level.game.user);
                 if (user != null) {
                     var user2: User = (self._level == null ? null : self._level.game.user);
-                    if (!user2.itemMeta.hasUnlockedItem(weapon.id) && !self._level.game.isScoring()) {
+                    if (!user2.itemMeta.hasUnlockedItem(weapon.id.toString()) && !self._level.game.isScoring()) {
                         continue;
                     }
                 }
                 if (pr.Game.ME != null && pr.Game.ME.data.cgData != null) {
                     var cgData: CustomGameData = (pr.Game.ME != null && pr.Game.ME.data.cgData != null ? pr.Game.ME.data.cgData : null);
-                    if (cgData.itemIsLocked(weapon.id)) {
+                    if (cgData.itemIsLocked(weapon.id.toString())) {
                         continue;
                     }
                 }

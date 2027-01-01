@@ -21,7 +21,7 @@ class Demon extends en.Mob {
     @:s public var isFlying: Bool;
     @:s public var flyTo: tool.CPoint;
     public var flySkill: OldSkill;
-    public var flyInfos: Rows.MobSkillRow;
+    public var flyInfos: Data.Mob_skill;
     public var onFront: Bool;
     public var yFlightOff: Float;
     @:s public var remainingShots: Int = 0;
@@ -106,7 +106,7 @@ class Demon extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = () -> !this.cd.has("recentAtkLock");
         atk.addFrontRect(inf.radius, 3.0, 0.75, null, null);
@@ -136,7 +136,7 @@ class Demon extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         if (this._infos == null) {
-            var row: Rows.MobRow = Data.mob.byId.get(this.type);
+            var row = Data.mob.byId.get(this.type);
             this._infos = row;
         }
         cd2.setF("recentAtkLock", cast(this._infos.props.delay, Float) * cd3.baseFps, false);
@@ -152,7 +152,7 @@ class Demon extends en.Mob {
         }
         return;
     };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("chain1");
+        var inf1: Data.Mob_skill = super.getOldSkillInfos("chain1");
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk4.addFrontRect(inf1.radius, 3.0, 0.75, null, null);
         atk4.dynOnChargeStart = () -> {
@@ -187,7 +187,7 @@ class Demon extends en.Mob {
         }
         return;
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("chain2");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("chain2");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(inf2.radius, 3.0, 0.75, null, null);
         atk2.dynOnChargeStart = () -> {
@@ -225,7 +225,7 @@ class Demon extends en.Mob {
         this.remainingShots = 0;
         var a: tool.Area = new tool.Area((cast 11) * 24.0 - 60.0, cast 96);
         a.setRelativePos(this, (cast 11) * 24.0 * 0.5 + 60.0, 48.0);
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("airShoot");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("airShoot");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.canUse = () -> this.isFlying && !this.cd.has("airShootLock") && this.remainingShots > 0;
         atk3.areas.push(a);
@@ -338,7 +338,7 @@ class Demon extends en.Mob {
         this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b2.dy + b2.bdy, b2.dx + b2.bdx), 16711680);
         return;
     };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("fly");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("fly");
         var s: OldSkill = super.createOldSkill(inf4.id, null);
         this.flyInfos = inf4;
         this.flySkill = s;

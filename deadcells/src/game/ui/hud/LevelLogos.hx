@@ -39,13 +39,13 @@ class LevelLogos {
     public function initLogoTexture(): Void {
         var columnCount: Int;
         var canLevelBeDisplayed = WorldMap.canLevelBeDisplayed;
-        var levels: Array<Rows.LevelRow2> = ([] : Array<Rows.LevelRow2>);
-        for (item in (cast (cast (Data.level.all)) : Array<Rows.LevelRow2>)) {
+        var levels: Array<Data.Level> = ([] : Array<Data.Level>);
+        for (item in Data.level.all.castArray()) {
             if (canLevelBeDisplayed(item)) {
                 levels.push(item);
             }
         }
-        var validLevels: Array<Rows.LevelRow2> = levels;
+        var validLevels: Array<Data.Level> = levels;
         var i: Int = 0;
         var yOffset: Int = 0;
         var levelPixels: hxd.Pixels = null;
@@ -60,7 +60,7 @@ class LevelLogos {
         this.levelLogoTexture = new h3d.mat.Texture(LevelCard.CARD_MAX_WIDTH * columnCount, LevelCard.CARD_MAX_HEIGHT * rowCount, null, null, null);
         this.levelLogoTexture.setName("levelLogosTexture");
         for (level in validLevels) {
-            var levelId = level.id;
+            var levelId = level.id.toString();
             levelPixels = this.getLevelBannerPixels(levelId);
             if (levelPixels != null) {
                 if (i != 0 && i % (LevelLogos.TEXTURE_COLUMN_COUNT : Int) == 0) {

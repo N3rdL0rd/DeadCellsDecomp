@@ -54,13 +54,13 @@ class MobSelector extends GridSelector {
         this.lockedSprite = hSprite;
         (cast this.lockedSprite.addShader(new GradientHiLo(0, 0, null)) : GradientHiLo);
         this.lockedSprite.set_visible(false);
-        var dataMobs: Array<Rows.MobRow> = (cast Data.mob.all : Array<Rows.MobRow>).copy();
+        var dataMobs: Array<Data.Mob> = Data.mob.all.toArrayCopy();
         for (mob in dataMobs) {
             if (this.mobIsFiltered(mob)) {
                 spr = null;
-                spr = mobAtlas.h_get(mob.id, 0.5, 0.5, this.root);
+                spr = mobAtlas.h_get(mob.id.toString(), 0.5, 0.5, this.root);
                 spr.set_visible(false);
-                this.mobs.push(cast { id: mob.id, spr: spr });
+                this.mobs.push(cast { id: mob.id.toString(), spr: spr });
             }
         }
         this.mobs.sort((a, b) -> (pr.Game.ME.user.userStats.hasSeenMob(a.id) && !pr.Game.ME.user.userStats.hasSeenMob(b.id) ? -1 : 1));
@@ -68,10 +68,10 @@ class MobSelector extends GridSelector {
         super.selectEntryAt(0, 0);
     }
 
-    public function mobIsFiltered(mob: Rows.MobRow): Bool {
+    public function mobIsFiltered(mob: Data.Mob): Bool {
         var inGroup: Bool = false;
         for (group in this.groups) {
-            if (mob.group == group) {
+            if (mob.group.toInt() == group) {
                 inGroup = true;
                 break;
             }
@@ -133,7 +133,7 @@ class MobSelector extends GridSelector {
             var langT: GetText = Lang.t;
             var dataMob: cdb.Types.IndexId<Dynamic, Dynamic> = Data.mob;
             var mob3: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
-            text = langT.get((cast dataMob.byId.get(mob3.id) : Rows.MobRow).name, null);
+            text = langT.get((cast dataMob.byId.get(mob3.id) : Data.Mob).name, null);
         }
         nameText.set_text(text);
         this.updateTextsPosition();

@@ -5,8 +5,8 @@ import level.LevelMap;
 import level.BiomeDisp;
 
 class PhotoRoom extends BiomeDisp {
-    public function new(p: pr.Level, m: LevelMap, parallax_: Array<Rows.LevelParallaxRow>) {
-        super(p, m, cast parallax_);
+    public function new(p: pr.Level, m: LevelMap, parallax_: Array<Data.Level_parallax>) {
+        super(p, m, parallax_);
     }
 
     public override function render(): Void {

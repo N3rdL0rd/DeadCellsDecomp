@@ -37,7 +37,7 @@ class QueenRapier extends tool.Weapon {
 
     public function get_sliceLength(): Float {
         var propsDistance: Float = cast(this.itemInf.props.distance, Float);
-        var multiplier: Null<Float> = (this.item.hasAffix("SuperSlice") ? (cast Data.affix.byId.get("SuperSlice") : Rows.AffixRow).props.multiplier : cast 1);
+        var multiplier: Null<Float> = (this.item.hasAffix("SuperSlice") ? Data.affix.byId.get("SuperSlice").props.multiplier : cast 1);
         return propsDistance * cast(multiplier, Float);
     }
 

@@ -84,7 +84,7 @@ class CaltropBase extends Entity {
 
     public override function onTouch(e: Entity): Void {
         if (e.isOpponent(this.hero) && Std.is(e, en.Mob)) {
-            var info: Rows.ItemRow2 = Data.item.byId.get("P_Caltrops");
+            var info = Data.item.byId.get("P_Caltrops");
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, this.dmg, this.hero.tacticTier);
             atk.breachBonus = -1.0;
             atk.addTag(7);

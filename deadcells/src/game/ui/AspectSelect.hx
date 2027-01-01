@@ -151,18 +151,18 @@ class AspectSelect extends Process {
         this.aspectFlow.set_isVertical(true);
         this.selection = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, this.aspectFlow);
         this.aspectFlow.getProperties(this.selection).set_isAbsolute(true);
-        var items: Array<Rows.ItemRow2> = ([] : Array<Rows.ItemRow2>);
-        for (item in (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>)) {
-            if (item.group == 15 && pr.Game.ME.user.itemMeta.hasUnlockedItem(item.id)) {
+        var items: Array<Data.Item> = ([] : Array<Data.Item>);
+        for (item in Data.item.all.castArray()) {
+            if (item.group == Data.Item_group.Aspect && pr.Game.ME.user.itemMeta.hasUnlockedItem(item.id.toString())) {
                 items.push(item);
             }
         }
-        var aspectItems: Array<Rows.ItemRow2> = items;
+        var aspectItems: Array<Data.Item> = items;
         aspectItems.sort((a, b) -> Reflect.compare(Lang.t.get(a.name, null), Lang.t.get(b.name, null)));
         this.aspects = ([] : Array<{ var fb: FlowBox; var ii: tool.InventItem; }>);
         var lastGroup: Dynamic = null;
         for (p in aspectItems) {
-            this.addaspect(tool.InventItem.fromItem(p.id, null));
+            this.addaspect(tool.InventItem.fromItem(p.id.toString(), null));
         }
         this.aspectFlow.onBeforeReflow = function() {
             this.aspectFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
@@ -863,7 +863,7 @@ class AspectSelect extends Process {
                             }
                             ii._itemData = dataItem.byId.get(str);
                         }
-                        hasTier = ii._itemData.tier1 != null;
+                        hasTier = ii._itemData.tier1Id != null;
                     } else {
                         hasTier = false;
                     }
@@ -902,7 +902,7 @@ class AspectSelect extends Process {
                             }
                             ii._itemData = dataItem2.byId.get(str);
                         }
-                        var tier = ii._itemData.tier1;
+                        var tier = ii._itemData.tier1Id.toString();
                         var rtInner = false;
                         if (ii.hasAffix("Legendary")) {
                             var langT3 = Lang.t;
@@ -1224,7 +1224,7 @@ class AspectSelect extends Process {
                                         }
                                         ii._itemData = dataItem3.byId.get(enumParam3);
                                     }
-                                    flag2 = ii._itemData.tier1 != null;
+                                    flag2 = ii._itemData.tier1Id != null;
                                 } else {
                                     flag2 = false;
                                 }
@@ -1263,7 +1263,7 @@ class AspectSelect extends Process {
                                         }
                                         ii._itemData = dataItem4.byId.get(kindId);
                                     }
-                                    untranslated = ii.getHtmlName(ii._itemData.tier1);
+                                    untranslated = ii.getHtmlName(ii._itemData.tier1Id.toString());
                                 } else {
                                     if (tier == "Brutality") {
                                         var langT5 = Lang.t;
@@ -2566,7 +2566,7 @@ class AspectSelect extends Process {
                 tw2 = this.tw;
                 var v02: Null<Float>;
                 var rtGuits_speedCursor = "ts_speedCursor";
-                v02 = (cast Data.gui.byId.get(rtGuits_speedCursor) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                v02 = Data.gui.byId.get(rtGuits_speedCursor).v0;
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
@@ -2578,7 +2578,7 @@ class AspectSelect extends Process {
             if (instant) {
                 var v03: Null<Float>;
                 var rtGuits_speedCursor = "ts_speedCursor";
-                v03 = (cast Data.gui.byId.get(rtGuits_speedCursor) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                v03 = Data.gui.byId.get(rtGuits_speedCursor).v0;
                 if (v03 == null) {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
@@ -2595,7 +2595,7 @@ class AspectSelect extends Process {
             if (instant) {
                 var v04: Null<Float>;
                 var rtGuits_speedCursor = "ts_speedCursor";
-                v04 = (cast Data.gui.byId.get(rtGuits_speedCursor) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                v04 = Data.gui.byId.get(rtGuits_speedCursor).v0;
                 if (v04 == null) {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
@@ -2619,7 +2619,7 @@ class AspectSelect extends Process {
                 tw5 = this.tw;
                 var v05: Null<Float>;
                 var rtGuits_speedCursor = "ts_speedCursor";
-                v05 = (cast Data.gui.byId.get(rtGuits_speedCursor) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                v05 = Data.gui.byId.get(rtGuits_speedCursor).v0;
                 if (v05 == null) {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
@@ -2634,7 +2634,7 @@ class AspectSelect extends Process {
                     tw6 = this.tw;
                     var v06: Null<Float>;
                     var rtGuits_speedCursor = "ts_speedCursor";
-                    v06 = (cast Data.gui.byId.get(rtGuits_speedCursor) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                    v06 = Data.gui.byId.get(rtGuits_speedCursor).v0;
                     if (v06 == null) {
                         throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                     }
@@ -2672,7 +2672,7 @@ class AspectSelect extends Process {
         var me: HUD = HUD.ME;
         me.aspectStock.removeChildren();
         for (item in me.game.hero.inventory.items) {
-            if (item.getItemData().group == 15) {
+            if (item.getItemData().group == Data.Item_group.Aspect) {
                 Icon.createItemIcon(item.getKindId(), me.aspectStock);
             }
         }
@@ -2728,7 +2728,7 @@ class AspectSelect extends Process {
         } else {
             customStageWidth = hxd.Window.getInstance().get_width();
         }
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_windowWid") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("co_windowWid").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_windowWid";
         }
@@ -3038,7 +3038,7 @@ class AspectSelect extends Process {
     public override function postUpdate(): Void {
         super.postUpdate();
         var value: Float = this.ftime * 0.1;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var v02: Null<Float> = Data.gui.byId.get("co_blinkCursorSpeed").v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
         }

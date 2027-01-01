@@ -105,7 +105,7 @@ class U28_Steal extends en.Mob {
             this.spr.get_anim().play("teleportStart", null, null).stopOnLastFrame();
             teleJumpExec(value);
         };
-        var e: Rows.MobSkillRow = super.getOldSkillInfos("run");
+        var e: Data.Mob_skill = super.getOldSkillInfos("run");
         this.runSkl = super.createOldMobSkill(e);
         this.runSkl.dynOnChargeStart = function() {
         this.cancelChain();
@@ -126,7 +126,7 @@ class U28_Steal extends en.Mob {
             this.runSkl.playReleaseSfx(null, null);
             this._level.fx.dispShockWave(this.get_headX(), this.get_headY(), 24.0, cast 1, 0.15);
         };
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
         var atkCCJump: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atkCCJump.addFrontCircle(inf.radius, false, null);
         atkCCJump.canUse = function(): Bool {
@@ -185,7 +185,7 @@ class U28_Steal extends en.Mob {
         }
         return;
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("ccWithoutRun");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("ccWithoutRun");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk.addFrontCircle(inf2.radius, false, null);
         atk.canUse = () -> {
@@ -245,7 +245,7 @@ class U28_Steal extends en.Mob {
         }
         return;
     };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("cc2");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("cc2");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.addFrontCircle(inf3.radius, false, null);
         atk3.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
@@ -299,7 +299,7 @@ class U28_Steal extends en.Mob {
         }
         return;
     };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("cc3");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("cc3");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk2.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
         atk2.addFrontCircle(inf4.radius, false, null);
@@ -383,7 +383,7 @@ class U28_Steal extends en.Mob {
         }
         return;
     };
-        var inf5: Rows.MobSkillRow = super.getOldSkillInfos("jumpOut");
+        var inf5: Data.Mob_skill = super.getOldSkillInfos("jumpOut");
         this.jumpBack = new OldSkill(inf5.id, this, (e) -> {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
@@ -427,7 +427,7 @@ class U28_Steal extends en.Mob {
     };
         this.jumpBack.useSoundsFromMob(inf5);
         this.jumpBack.setTimers(inf5.charge, inf5.coolDown, null);
-        var inf6: Rows.MobSkillRow = super.getOldSkillInfos("jumpIn");
+        var inf6: Data.Mob_skill = super.getOldSkillInfos("jumpIn");
         this.jumpIn = new OldSkill(inf6.id, this, (e) -> {
         var flag4: Bool;
         this.cd.unset("run");

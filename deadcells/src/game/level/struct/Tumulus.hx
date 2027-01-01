@@ -12,7 +12,7 @@ import libs.RandDeck;
 import libs.RandList;
 
 class Tumulus extends level.LevelStruct {
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         super(user, level, rng);
     }
 
@@ -323,7 +323,7 @@ class Tumulus extends level.LevelStruct {
         this.replaceByRunicZDoor(roomDeck.pop(), super.createNode("Treasure", null, null, null), 3, null, null, null);
     }
 
-    public override function addLoreRoom(lore: Rows.LoreRoomRow, overrideStructMode: Null<Int>): Void {
+    public override function addLoreRoom(lore: Data.LoreRoom, overrideStructMode: Null<Int>): Void {
         var allAntichambers: Array<RoomNode> = ([] : Array<RoomNode>);
         for (item in this.all) {
             if (item.group == 90) {
@@ -332,9 +332,9 @@ class Tumulus extends level.LevelStruct {
         }
         if (allAntichambers.length > 0) {
             var zDoor: RoomNode = allAntichambers[0];
-            var start: RoomNode = super.createNode(null, lore.room, null, null).addGenData({ specificBiome: "TumulusInt", zDoorType: ZDoorType.TumulusAntichamber });
+            var start: RoomNode = super.createNode(null, lore.roomId.toString(), null, null).addGenData({ specificBiome: "TumulusInt", zDoorType: ZDoorType.TumulusAntichamber });
             zDoor.addGenData({ zDoorType: ZDoorType.TumulusAntichamber });
-            if (lore.room == "TumulusPlantsBlood") {
+            if (lore.roomId == Data.RoomKind.TumulusPlantsBlood) {
                 super.createNode("EntranceTeleport", null, null, null).addGenData({ specificBiome: "TumulusInt" }).set_parent(start);
             }
             zDoor.addZChild(start, null);

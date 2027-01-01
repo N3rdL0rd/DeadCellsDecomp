@@ -756,7 +756,7 @@ class PureNail extends tool.Weapon {
 
     public function checkFriendSkinUnlock(): Void {
         var jumpStreakCount: Float = this.jumpStreakCount;
-        var value: Float = cast((cast Data.truelle.byId.get("PureNailSkinUnlock") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float);
+        var value: Float = cast(Data.truelle.byId.get("PureNailSkinUnlock").value0, Float);
         if (jumpStreakCount >= value && !this.owner._level.game.user.itemMeta.hasRevealedItem("HollowKnight") && !this.owner._level.game.hero.hasBlueprint("HollowKnight")) {
             this.owner._level.game.user.itemMeta.unlockItem("HollowKnight");
             this.owner._level.game.log.blueprint("HollowKnight", "Enigma", true, false);
@@ -1464,7 +1464,7 @@ class PureNail extends tool.Weapon {
         return false;
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         var animId: String = null;
         var enumIndex: Int = Type.enumIndex(this.currentNailAttackType);
         var flag: Bool;
@@ -1560,7 +1560,7 @@ class PureNail extends tool.Weapon {
         }
     }
 
-    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (!this.disableSounds && !this.customSoundManagement) {
             super.playReleaseSfx(null, null);
         }

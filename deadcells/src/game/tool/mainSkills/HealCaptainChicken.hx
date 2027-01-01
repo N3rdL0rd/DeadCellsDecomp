@@ -9,7 +9,7 @@ import UserStats;
 class HealCaptainChicken extends tool.mainSkills.Heal {
     @:s public var healCalls: Int;
 
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Data.Hero_skills) {
         super(hero, game, skillInfos);
         this.healCalls = 0;
     }
@@ -66,10 +66,10 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
         }
         var pct: Null<Float>;
         if (this.hero.inventory.hasItem("P_Hot")) {
-            pct = (cast Data.item.byId.get("P_Hot") : Rows.ItemRow2).props.prct2;
+            pct = Data.item.byId.get("P_Hot").props.prct2;
         } else {
             if (this.hero.inventory.hasItem("P_QuickHeal")) {
-                pct = (cast Data.item.byId.get("P_QuickHeal") : Rows.ItemRow2).props.prct2;
+                pct = Data.item.byId.get("P_QuickHeal").props.prct2;
             } else {
                 pct = this.skillInfos.props.power;
             }
@@ -80,10 +80,10 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
         var v: Int = Std.int(cast(pct, Float) * this.hero.maxLife);
         var d: Float = 1.0;
         if (this.hero.inventory.hasItem("P_Hot")) {
-            d = cast((cast Data.item.byId.get("P_Hot") : Rows.ItemRow2).props.duration, Float);
+            d = cast(Data.item.byId.get("P_Hot").props.duration, Float);
         } else {
             if (this.hero.inventory.hasItem("P_QuickHeal")) {
-                d = cast((cast Data.item.byId.get("P_QuickHeal") : Rows.ItemRow2).props.duration2, Float);
+                d = cast(Data.item.byId.get("P_QuickHeal").props.duration2, Float);
             }
         }
         new pow.Heal(this.hero, v, d, null);

@@ -281,7 +281,7 @@ class Mage360 extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         var shootAng: Null<Float> = 0.0;
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("shoot");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(cast 11);
         atk.dynOnAttackAnim = function() {
@@ -445,7 +445,7 @@ class Mage360 extends en.Mob {
         shootAng = (((value5 < 0.0 ? -value5 : value5) < this.distAngMax ? ang : null) : Null<Float>);
         return shootAng != null;
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("dodge");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("dodge");
         this.dodge = new OldSkill(inf2.id, this, (r) -> {
         this._level.fx.dash(this, cast(this.dodge.data, Int), 7628951);
         this.get_mvWalk().hJump(cast(this.dodge.data, Int) * cast(inf2.props.distance, Float), 0.5, 2.0, false);
@@ -637,7 +637,7 @@ class Mage360 extends en.Mob {
                     dodge2.prepare(-(aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1)));
                 }
                 this.move.stop();
-                var inf: Rows.MobSkillRow;
+                var inf: Data.Mob_skill;
                 inf = super.getOldSkillInfos("dodge");
                 var aTarget6: Entity;
                 aTarget6 = this.aTarget;

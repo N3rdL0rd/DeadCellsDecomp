@@ -491,7 +491,7 @@ class BeholderPit extends BiomeDisp {
 
     public override function updateBiomeFx(): Void {
         super.updateBiomeFx();
-        this.level.fx.biomeCemetery(this.biomeFxColor, this.lmap.infos.id == "Cemetery");
+        this.level.fx.biomeCemetery(this.biomeFxColor, this.lmap.infos.id == Data.LevelKind.Cemetery);
     }
 
     public override function clear(): Void {

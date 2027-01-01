@@ -683,7 +683,7 @@ class Cavern extends BiomeDisp {
         p.x = (lmapBounds.xMax - lmapBounds.xMin) * 0.5;
         p.y = (lmapBounds2.yMax - lmapBounds2.yMin) * 0.5;
         var scat: Scatterer = new Scatterer(p);
-        this.applyScatterConf(scat, this.lmap.biome.scatterConf);        var tileName1: String = "bg/" + "sky";
+        this.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());        var tileName1: String = "bg/" + "sky";
         var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(tileName1, self.rng.random, null), scat);
         var pVwid: Float = p.vwid;
         var pBounds: h2d.col.Bounds = p.bounds;

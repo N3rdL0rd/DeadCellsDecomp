@@ -22,60 +22,60 @@ class Taunt extends Power {
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
         var owner2: en.Hero = (cast this.owner : en.Hero);
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         owner2.setAffectS(63, cast(itemData.props.duration, Float));
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         pow.Taunt.VOLTEDIVIDER = cast(itemData2.props.speed2, Float);
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData3 = (cast item5.getItemData());
+            itemData3 = (item5.getItemData());
         }
         pow.Taunt.SPEEDMULTIPLIER = cast(itemData3.props.speed, Float);
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         if (this.item == null) {
             itemData4 = null;
         } else {
             var item6: tool.InventItem = this.item;
-            itemData4 = (cast item6.getItemData());
+            itemData4 = (item6.getItemData());
         }
         pow.Taunt.TPCHARGE = cast(itemData4.props.duration3, Float);
-        var itemData5: Rows.ItemRow2;
+        var itemData5: Data.Item;
         if (this.item == null) {
             itemData5 = null;
         } else {
             var item7: tool.InventItem = this.item;
-            itemData5 = (cast item7.getItemData());
+            itemData5 = (item7.getItemData());
         }
         pow.Taunt.CASTSPEEDMULT = cast(itemData5.props.castTime, Float);
-        var itemData6: Rows.ItemRow2;
+        var itemData6: Data.Item;
         if (this.item == null) {
             itemData6 = null;
         } else {
             var item8: tool.InventItem = this.item;
-            itemData6 = (cast item8.getItemData());
+            itemData6 = (item8.getItemData());
         }
         pow.Taunt.COOLDOWNSPEEDMULT = cast(itemData6.props.cooldown, Float);
-        var itemData7: Rows.ItemRow2;
+        var itemData7: Data.Item;
         if (this.item == null) {
             itemData7 = null;
         } else {
             var item9: tool.InventItem = this.item;
-            itemData7 = (cast item9.getItemData());
+            itemData7 = (item9.getItemData());
         }
         pow.Taunt.DMGMULT = cast(itemData7.props.prct, Float);
         var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(10);
@@ -123,31 +123,31 @@ class Taunt extends Power {
     }
 
     public function startPrepare(): Void {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            itemData = (cast item3.getItemData());
+            itemData = (item3.getItemData());
         }
         super.setDurationS(cast(itemData.props.duration, Float) + 0.1);
         var owner: en.Hero = (cast this.owner : en.Hero);
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         if (this.item == null) {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            itemData2 = (cast item4.getItemData());
+            itemData2 = (item4.getItemData());
         }
         owner.lockControlsS(cast(itemData2.props.duration, Float));
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData3 = (cast item5.getItemData());
+            itemData3 = (item5.getItemData());
         }
         cd2.setF("prepare", cast(itemData3.props.duration, Float) * cd3.baseFps, true);
         if (this.item.hasAffix("Grenade")) {
@@ -159,13 +159,13 @@ class Taunt extends Power {
 
     public function playEffect(): Void {
         for (m in this.getAllTauntedEnnemies()) {
-            var itemData: Rows.ItemRow2;
+            var itemData: Data.Item;
             if (this.item == null) {
                 itemData = null;
             } else {
                 var item: tool.InventItem;
                 item = this.item;
-                itemData = (cast item.getItemData());
+                itemData = (item.getItemData());
             }
             var duration: Float;
             duration = super.getModifiedDuration(cast(itemData.props.duration2, Float));
@@ -250,13 +250,13 @@ class Taunt extends Power {
                     dataAffix = Data.affix;
                     var byId2: haxe.ds.StringMap<Dynamic>;
                     byId2 = dataAffix.byId;
-                    var affix: Rows.AffixRow;
+                    var affix: Data.Affix;
                     affix = dataAffix.byId.get("Troll");
-                    var props2: Rows.AffixRowProps;
+                    var props2: Data.Affix_props;
                     props2 = affix.props;
                     radius = cast(affix.props.radius, Float);
                 } else {
-                    var itemData: Rows.ItemRow2;
+                    var itemData: Data.Item;
                     if (this.item == null) {
                         itemData = null;
                     } else {
@@ -300,9 +300,9 @@ class Taunt extends Power {
                             byId3 = dataItem.byId;
                             item._itemData = dataItem.byId.get(kindId);
                         }
-                        itemData = (cast item._itemData);
+                        itemData = (item._itemData);
                     }
-                    var props3: Rows.ItemRowProps;
+                    var props3: Data.Item_props;
                     props3 = itemData.props;
                     radius = cast(itemData.props.range, Float);
                 }

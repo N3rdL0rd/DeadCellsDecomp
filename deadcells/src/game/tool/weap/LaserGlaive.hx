@@ -14,7 +14,7 @@ class LaserGlaive extends tool.Weapon {
         return (owner.cy + owner.yr) * 24.0 - (this.owner.affects[0].length > 0 ? 24.0 : 33.599999999999994);
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.animId != null) {
             var play: AnimManager = this.owner.spr.get_anim().play(cinf.animId, null, null);
             var cinfAnimSpd3: Float;
@@ -62,7 +62,7 @@ class LaserGlaive extends tool.Weapon {
             }
         }
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
-        var props2: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        var props2: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
         if (props2.bump != null) {
             var owner2: en.Hero = this.owner;
             var ownerDir: Int = this.owner.dir;
@@ -96,7 +96,7 @@ class LaserGlaive extends tool.Weapon {
                 }
             }
         }
-        var props3: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        var props3: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
         var spd: Null<Float> = (props3.speed == null ? 1.0 : super.get_curSkillInf().props.speed);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var power: Dynamic = super.get_curSkillInf().power;

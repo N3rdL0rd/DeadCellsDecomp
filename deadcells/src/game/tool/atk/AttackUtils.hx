@@ -111,18 +111,18 @@ class AttackUtils {
         return a;
     }
 
-    public static function createFromHeroWeapon(w: tool.Weapon, forcedSkillInf: Rows.StrikeRow): tool.atk.AttackData {
-        var skillInf: Rows.StrikeRow = (forcedSkillInf == null ? w.get_curSkillInf() : forcedSkillInf);
+    public static function createFromHeroWeapon(w: tool.Weapon, forcedSkillInf: Data.Weapon_strikeChain): tool.atk.AttackData {
+        var skillInf: Data.Weapon_strikeChain = (forcedSkillInf == null ? w.get_curSkillInf() : forcedSkillInf);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(w.owner, skillInf.power, w.owner.getRelevantTierFor(w.item));
         a.breachBonus = skillInf.breachBonus;
-        var lockCtrlAfter: Float = (skillInf.dynamicCharge == 0 ? skillInf.lockCtrlAfter : 0.0);
+        var lockCtrlAfter: Float = (skillInf.dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.None ? skillInf.lockCtrlAfter : 0.0);
         a.targetFreezeCast = lockCtrlAfter;
         a.setTag(14, w.item.hasTag("Ranged"));
         a.setTag(23, w.item.hasTag("DualWeaponBase") || w.item.hasTag("DualWeaponOffhand"));
         a.useItemAffixes(w.item);
         a.addTag(17);
         a.addTag(1);
-        if (w.wInfos.item == "SpikedBoots" || w.wInfos.item == "BumpBoots" || w.wInfos.item == "MultiKickBoots" || w.wInfos.item == "QuickFists") {
+        if (w.wInfos.itemId == Data.ItemKind.SpikedBoots || w.wInfos.itemId == Data.ItemKind.BumpBoots || w.wInfos.itemId == Data.ItemKind.MultiKickBoots || w.wInfos.itemId == Data.ItemKind.QuickFists) {
             a.addTag(26);
         }
         if (skillInf.critMul != null) {

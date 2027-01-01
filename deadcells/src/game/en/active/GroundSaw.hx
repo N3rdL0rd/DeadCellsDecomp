@@ -25,12 +25,12 @@ class GroundSaw extends en.Active {
         this.hasSound = false;
         this.powerDistMul = 1.5;
         super.setAffectS(26, 99999.0);
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         super.initLife(cast(itemData.props.life, Int), null);
     }
@@ -75,7 +75,7 @@ class GroundSaw extends en.Active {
     }
 
     public override function init(): Void {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var levelMap: LevelMap;
         var noColl: Bool;
         var levelMap2: LevelMap;
@@ -90,7 +90,7 @@ class GroundSaw extends en.Active {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         var d: Int = Std.int(cast(itemData.props.distance, Float));
         while (true) {
@@ -259,16 +259,16 @@ class GroundSaw extends en.Active {
 
     public override function fixedUpdate(): Void {
         var enumParam: String;
-        var itemData: Rows.ItemRow2;
-        var itemData2: Rows.ItemRow2;
-        var itemData3: Rows.ItemRow2;
-        var itemData4: Rows.ItemRow2;
+        var itemData: Data.Item;
+        var itemData2: Data.Item;
+        var itemData3: Data.Item;
+        var itemData4: Data.Item;
         super.fixedUpdate();
         if (!this.cd.has("tick")) {
             if (this.affects[37].length <= 0) {
                 var cd3: tool.Cooldown = this.cd;
                 var cd2: tool.Cooldown = this.cd;
-                var itemData5: Rows.ItemRow2;
+                var itemData5: Data.Item;
                 if (this.item == null) {
                     itemData5 = null;
                 } else {
@@ -305,7 +305,7 @@ class GroundSaw extends en.Active {
                         }
                         item3._itemData = dataItem.byId.get(enumParam);
                     }
-                    itemData5 = (cast item3._itemData);
+                    itemData5 = (item3._itemData);
                 }
                 var propsDps2: Float = cast(itemData5.props.effectCD, Float) * cd2.baseFps;
                 cd3.setF("tick", propsDps2, false);
@@ -347,7 +347,7 @@ class GroundSaw extends en.Active {
                         }
                         item4._itemData = dataItem2.byId.get(enumParam);
                     }
-                    itemData = (cast item4._itemData);
+                    itemData = (item4._itemData);
                 }
                 var propsDps: Dynamic = itemData.props.dps;
                 var rangeRng: libs.Rand = null;
@@ -432,7 +432,7 @@ class GroundSaw extends en.Active {
                         }
                         item5._itemData = dataItem3.byId.get(enumParam);
                     }
-                    itemData2 = (cast item5._itemData);
+                    itemData2 = (item5._itemData);
                 }
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData2.props.effectCD, Float));
                 atk.addTag(7);
@@ -485,7 +485,7 @@ class GroundSaw extends en.Active {
                                 }
                                 item7._itemData = dataItem4.byId.get(enumParam);
                             }
-                            itemData3 = (cast item7._itemData);
+                            itemData3 = (item7._itemData);
                         }
                         var dotDmg: Float = parent.getDoTValue(item6, itemData3.props.dotDps, e, null);
                         if (this.item == null) {
@@ -524,7 +524,7 @@ class GroundSaw extends en.Active {
                                 }
                                 item8._itemData = dataItem5.byId.get(enumParam);
                             }
-                            itemData4 = (cast item8._itemData);
+                            itemData4 = (item8._itemData);
                         }
                         e.setAffectS(89, cast(itemData4.props.duration, Float), dotDmg, null);
                         (cast e : en.Mob).addThreat(this.parent, 100.0);

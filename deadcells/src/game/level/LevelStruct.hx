@@ -124,7 +124,7 @@ import libs.misc.Lib;
 
 class LevelStruct {
     public var user: User;
-    public var lInfos: Rows.LevelRow2;
+    public var lInfos: Data.Level;
     public var rng: Rand;
     public var nodes: haxe.ds.StringMap<RoomNode>;
     public var all: Array<RoomNode>;
@@ -132,7 +132,7 @@ class LevelStruct {
     public var defaultGroup: Int;
     public var addCorridorsBeforeRunicZDoors: Bool;
 
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         this.addCorridorsBeforeRunicZDoors = true;
         this.zLinkId = 0;
         this.user = user;
@@ -143,10 +143,10 @@ class LevelStruct {
         this.defaultGroup = 1;
     }
 
-    public static function get(user: User, l: Rows.LevelRow2, rng: Rand): level.LevelStruct {
+    public static function get(user: User, l: Data.Level, rng: Rand): level.LevelStruct {
         var s: level.LevelStruct;
         if (pr.Game.ME != null && pr.Game.ME.isBossRush()) {
-            var lId: String = l.id;
+            var lId: String = l.id.toString();
             switch (lId) {
                 case "BeholderPit":
                     return new BR_BeholderPit(user, l, rng);
@@ -173,9 +173,9 @@ class LevelStruct {
                 case "TopClockTower":
                     return new BR_TopClockTower(user, l, rng);
             }
-            throw "Unhandled boss stage " + l.id + " in BossRush mode";
+            throw "Unhandled boss stage " + l.id.toString() + " in BossRush mode";
         }
-        var lId2: String = l.id;
+        var lId2: String = l.id.toString();
         switch ((lId2 : SwitchCases.IdCase)) {
             case "AncientTemple":
                 s = new AncientTemple(user, l, rng);
@@ -413,8 +413,8 @@ class LevelStruct {
             var n: RoomNode = new RoomNode(type, group != null ? group : this.defaultGroup, this, id);
             return n;
         } else {
-            var t: { var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; } = Data.room.byId.get(templateId);
-            var n: RoomNode = new RoomNode(t.type, t.group, this, id);
+            var t = Data.room.byId.get(templateId);
+            var n: RoomNode = new RoomNode(t.typeId.toString(), t.group.toInt(), this, id);
             n.forceTemplate(templateId);
             return n;
         }
@@ -604,7 +604,7 @@ class LevelStruct {
         timedTreasure.set_parent(door);
         var r: RoomNode = this.createNode("MultiTreasure", null, null, null).addGenData({ timedMultiTreasure: true });
         r.set_parent(timedTreasure);
-        if (this.lInfos.group != 1) {
+        if (this.lInfos.group != Data.Level_group.Transition) {
             var teleport: RoomNode = this.createNode("Teleport", null, null, null);
             teleport.set_parent(r);
         }
@@ -634,20 +634,20 @@ class LevelStruct {
         var n: RoomNode = this.createNode("Teleport", null, group, null);
         if (ref.flags & 8 != 0) {
             var n2: Null<Int> = 15;
-            var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
+            var lInfosFlagsProps: Data.Level_flagsProps = this.lInfos.flagsProps;
             if (n2 != null) {
-                hasFlag = lInfosFlagsProps.genFlags & 1 << cast(n2, Int) != 0;
+                hasFlag = lInfosFlagsProps.genFlags.toInt() & 1 << cast(n2, Int) != 0;
             } else {
                 if (null != null) {
-                    hasFlag = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = lInfosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        hasFlag = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
                         if (null != null) {
-                            hasFlag = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = lInfosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                         } else {
-                            hasFlag = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = null == null || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
@@ -665,8 +665,8 @@ class LevelStruct {
     public function addTeleports(): Void {
         var genBit: Null<Int> = 12;
         var noFlag: Null<Int> = null;
-        var flags: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
-        if (genBit != null ? flags.genFlags & 1 << genBit != 0 : (noFlag != null ? flags.lootFlags & 1 << noFlag != 0 : (noFlag != null ? flags.gameplayFlags & 1 << noFlag != 0 : (noFlag != null ? flags.metaFlags & 1 << noFlag != 0 : (noFlag != null ? flags.visualFlags & 1 << noFlag != 0 : true))))) {
+        var flags: Data.Level_flagsProps = this.lInfos.flagsProps;
+        if (genBit != null ? flags.genFlags.toInt() & 1 << genBit != 0 : (noFlag != null ? flags.lootFlags.toInt() & 1 << noFlag != 0 : (noFlag != null ? flags.gameplayFlags.toInt() & 1 << noFlag != 0 : (noFlag != null ? flags.metaFlags.toInt() & 1 << noFlag != 0 : (noFlag != null ? flags.visualFlags.toInt() & 1 << noFlag != 0 : true))))) {
             return;
         }
         var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
@@ -738,22 +738,22 @@ class LevelStruct {
         }
     }
 
-    public function canGenerateThisLoreRoom(lore: Rows.LoreRoomRow): Bool {
-        return !(lore.rarity != 4 && this.user.story.wasLoreRoomGeneratedRecently(lore.room) || lore.onlyUseOnce && this.user.story.hasEverVisitedLoreRoom(lore.room) || lore.requiredLore != null && !this.user.story.hasEverVisitedLoreRoom(lore.requiredLore)) && (lore.rarity == 4 || (lore : Data.LoreRoom).requiredMeta == null || this.user.itemMeta.hasPermanentItem(lore.requiredMeta));
+    public function canGenerateThisLoreRoom(lore: Data.LoreRoom): Bool {
+        return !(lore.rarity != Data.LoreRoom_rarity.Always && this.user.story.wasLoreRoomGeneratedRecently(lore.roomId.toString()) || lore.onlyUseOnce && this.user.story.hasEverVisitedLoreRoom(lore.roomId.toString()) || lore.requiredLoreId != null && !this.user.story.hasEverVisitedLoreRoom(lore.requiredLoreId.toString())) && (lore.rarity == Data.LoreRoom_rarity.Always || lore.requiredMeta == null || this.user.itemMeta.hasPermanentItem(lore.requiredMetaId.toString()));
     }
 
-    public function pickRandomLoreRoom(a: Array<Rows.LoreRoomRow>): Rows.LoreRoomRow {
-        var rlist: RandList<Rows.LoreRoomRow> = new RandList(this.rng.random, cast null);
+    public function pickRandomLoreRoom(a: Array<Data.LoreRoom>): Data.LoreRoom {
+        var rlist: RandList<Data.LoreRoom> = new RandList(this.rng.random, cast null);
         var i: Int = 0;
         while (i < a.length) {
             var proba: Int = i;
-            var e: Rows.LoreRoomRow = a[i];
+            var e: Data.LoreRoom = a[i];
             i++;
             if (!tool.StoryManager.DEBUG_LORE && !this.canGenerateThisLoreRoom(e)) {
                 continue;
             }
             if (tool.StoryManager.DEBUG_LORE) {
-                proba = e.rarity;
+                proba = e.rarity.toInt();
                 switch (proba) {
                     case 0:
                         proba = 1;
@@ -767,7 +767,7 @@ class LevelStruct {
                         proba = 0;
                 }
             } else {
-                switch (e.rarity) {
+                switch (e.rarity.toInt()) {
                     case 0:
                         proba = 100;
                     case 1:
@@ -780,7 +780,7 @@ class LevelStruct {
                         proba = 0;
                 }
             }
-            rlist.add(cast e, proba);
+            rlist.add(e, proba);
         }
         return rlist.draw(null);
     }
@@ -813,22 +813,22 @@ class LevelStruct {
         return true;
     }
 
-    public function addLoreRoom(lore: Rows.LoreRoomRow, overrideStructMode: Null<Int>): Void {
+    public function addLoreRoom(lore: Data.LoreRoom, overrideStructMode: Null<Int>): Void {
         var target: RoomNode;
-        switch ((lore : Data.LoreRoom).room.group) {
+        switch (lore.room.group.toInt()) {
             case 52:
                 target = this.getInsideLoreRoomSpot();
             case 53:
                 target = this.getOutsideLoreRoomSpot();
             default:
-                throw 'Unsupported loreRoom group ${(lore : Data.LoreRoom).room.group} for ${lore.room}';
+                throw 'Unsupported loreRoom group ${lore.room.group.toInt()} for ${lore.roomId.toString()}';
         }
         if (target == null) {
-            throw 'No target for lore room ${lore.room} in ${this.lInfos.id}';
+            throw 'No target for lore room ${lore.roomId.toString()} in ${this.lInfos.id.toString()}';
         }
-        var structMode: Null<Int> = overrideStructMode == null ? lore.structMode : overrideStructMode;
-        var isOut: Bool = (lore : Data.LoreRoom).room.group == 53;
-        var lr: RoomNode = this.createNode(null, lore.room, null, null);
+        var structMode: Null<Int> = overrideStructMode == null ? lore.structMode.toInt() : overrideStructMode;
+        var isOut: Bool = lore.room.group == Data.Room_group.LoreOutside;
+        var lr: RoomNode = this.createNode(null, lore.roomId.toString(), null, null);
         if (structMode == 3) {
             var structList: Array<Int> = [0, 1];
             structMode = (cast ArrayStd.shuffle((cast structList : Array<Dynamic>), null) : Array<Int>).pop();
@@ -871,46 +871,46 @@ class LevelStruct {
     }
 
     public function buildLoreRooms(): Void {
-        var all: Array<Rows.LoreRoomRow> = ([] : Array<Rows.LoreRoomRow>);
-        var e: Rows.LoreRoomRow = null;
-        for (e2 in (cast (cast (Data.loreRoom.all)) : Array<Rows.LoreRoomRow>)) {
+        var all: Array<Data.LoreRoom> = ([] : Array<Data.LoreRoom>);
+        var e: Data.LoreRoom = null;
+        for (e2 in Data.loreRoom.all.castArray()) {
             e = e2;
-            if (e.rarity != 3 && e.status == 3) {
-                for (l in (cast e.levels : Array<{ var level: String; }>)) {
-                    if (this.lInfos.id == l.level) {
+            if (e.rarity != Data.LoreRoom_rarity.Never && e.status == Data.LoreRoom_status.Done) {
+                for (l in e.levels.castArray()) {
+                    if (this.lInfos.id.toString() == l.levelId.toString()) {
                         all.push(e);
                     }
                 }
             }
         }
         for (e in all) {
-            if (e.rarity != 4 || !tool.StoryManager.DEBUG_LORE && !this.canGenerateThisLoreRoom(e)) {
+            if (e.rarity != Data.LoreRoom_rarity.Always || !tool.StoryManager.DEBUG_LORE && !this.canGenerateThisLoreRoom(e)) {
                 continue;
             }
             this.addLoreRoom(e, null);
         }
-        var l: Rows.LoreRoomRow = this.pickRandomLoreRoom(all);
+        var l: Data.LoreRoom = this.pickRandomLoreRoom(all);
         if (l != null) {
             this.addLoreRoom(l, null);
         }
         var noFlag: Bool;
         if (this.user != null && this.user.game != null && this.user.game.spawnMimicInNextLevel && !this.user.game.get_isInSubMode()) {
             var n: Null<Int> = 0;
-            var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
+            var lInfosFlagsProps: Data.Level_flagsProps = this.lInfos.flagsProps;
             var hasFlag: Bool;
             if (null != null) {
-                hasFlag = lInfosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                hasFlag = lInfosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    hasFlag = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = lInfosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        hasFlag = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = lInfosFlagsProps.gameplayFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
                         if (n != null) {
-                            hasFlag = lInfosFlagsProps.metaFlags & 1 << cast(n, Int) != 0;
+                            hasFlag = lInfosFlagsProps.metaFlags.toInt() & 1 << cast(n, Int) != 0;
                         } else {
-                            hasFlag = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = null == null || lInfosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
@@ -920,29 +920,29 @@ class LevelStruct {
             noFlag = false;
         }
         if (noFlag) {
-            var loreRooms: Array<Rows.LoreRoomRow> = ([] : Array<Rows.LoreRoomRow>);
-            for (item in (cast (cast (Data.loreRoom.all)) : Array<Rows.LoreRoomRow>)) {
+            var loreRooms: Array<Data.LoreRoom> = ([] : Array<Data.LoreRoom>);
+            for (item in Data.loreRoom.all.castArray()) {
                 var id2: String;
-                id2 = (item : Data.LoreRoom).room.id;
+                id2 = item.room.id.toString();
                 if (id2 == "MimicEscapedRoom") {
                     loreRooms.push(item);
                 }
             }
-            this.tryAddLoreRoom((cast loreRooms[0]));
+            this.tryAddLoreRoom((loreRooms[0]));
         }
     }
 
-    public function tryAddLoreRoom(lore: { @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Rows.LoreRoomRowExaminables>; @:optional var fxEmitters: Array<DynElem>; @:optional var levels: Array<{ var level: String; }>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<DynElem>; var status: Int; var structMode: Int; }): Void {
+    public function tryAddLoreRoom(lore: Data.LoreRoom): Void {
         var structure = this;
-        var list: Array<{ var level: String; }> = ([] : Array<{ var level: String; }>);
-        for (level2 in lore.levels) {
-            if (level2.level == structure.lInfos.id) {
+        var list: Array<Data.LoreRoom_levels> = ([] : Array<Data.LoreRoom_levels>);
+        for (level2 in lore.levels.castArray()) {
+            if (level2.levelId.toString() == structure.lInfos.id.toString()) {
                 list.push(level2);
             }
         }
         if (list.length > 0) {
             try {
-                this.addLoreRoom((cast lore), null);
+                this.addLoreRoom((lore), null);
             } catch (var12:Dynamic) {
                 var value = var12 == null ? null : Std.string(var12);
                 tool.log.LogUtils.logError(value, cast { fileName: "src/level/LevelStruct.hx", lineNumber: 776, className: "level.LevelStruct", methodName: "tryAddLoreRoom" });
@@ -1002,10 +1002,10 @@ class LevelStruct {
         }
         var n: RoomNode = this.createNode("GenericZDoor", null, zDoorGroup, null).addGenData({ zDoorType: ZDoorType.BossRune(neededRunes) });
         var start: RoomNode = this.createNode("GenericZDoor", null, null, null).addGenData({ zDoorType: ZDoorType.BossRune(neededRunes) });
-        if (this.lInfos.id == "Cemetery") {
+        if (this.lInfos.id == Data.LevelKind.Cemetery) {
             start.addGenData({ specificBiome: "CemeteryInt" });
         } else {
-            if (this.lInfos.id == "StiltVillage") {
+            if (this.lInfos.id == Data.LevelKind.StiltVillage) {
                 start.addGenData({ specificBiome: "StiltVillageInt" });
             }
         }

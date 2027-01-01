@@ -38,7 +38,7 @@ class InfiniteBow extends tool.weap.BaseBow {
         FlashLight.create(this.owner._level, super.get_shootX(), super.get_shootY(), b.getTailColor(), 48.0, 0.8, null, null);
         b.onBulletHit = function(e: Entity, atk: tool.atk.AttackData) {
         if (atk.isSuccess() && this.item.hasAffix("MobiusString")) {
-            var t: Null<Float> = (cast Data.affix.byId.get("MobiusString") : Rows.AffixRow).props.duration;
+            var t: Null<Float> = Data.affix.byId.get("MobiusString").props.duration;
             this.owner.setAffectS(135, cast(t, Float), cast 0, null);
             this.owner.resetAllAffectToTime(135, cast(t, Float));
         }

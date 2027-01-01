@@ -44,7 +44,7 @@ class Power implements hxbit.Serializable {
 
     public function getModifiedDuration(d: Float): Float {
         if (this.item.hasAffix("ExtendedDuration")) {
-            return d * (1.0 + cast((cast Data.affix.byId.get("ExtendedDuration") : Rows.AffixRow).props.prct, Float));
+            return d * (1.0 + cast(Data.affix.byId.get("ExtendedDuration").props.prct, Float));
         }
         return d;
     }

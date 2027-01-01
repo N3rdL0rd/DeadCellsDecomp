@@ -59,17 +59,17 @@ class Save {
         }
         if (s.mainGameData != null) {
             var lvlKind: String = s.mainGameData.mainLevel;
-            var dlc: { var icon: Rows.ItemRowIcon; var id: String; var lockByDefault: Bool; var pressHidden: Bool; };
-            var lvl: Rows.LevelRow2 = Data.level.byId.get(lvlKind);
+            var dlc: Data.Dlc;
+            var lvl = Data.level.byId.get(lvlKind);
             if (lvl == null) {
                 s.endMainGame();
                 s.onReload();
             } else {
-                dlc = (cast lvl : Data.Level).dlc;
+                dlc = lvl.dlc;
                 var flag: Bool;
                 if (dlc != null) {
                     var enumFromCdbId: tool.DLCId;
-                    enumFromCdbId = tool.DLC.getEnumFromCdbId(dlc.id);
+                    enumFromCdbId = tool.DLC.getEnumFromCdbId(dlc.id.toString());
                     var installMaskCacheDirty: Bool;
                     installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
                     if (installMaskCacheDirty) {

@@ -54,7 +54,7 @@ class S_HeroChicken extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("cc");
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.addFrontCircle(inf.radius, null, null);
             atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(0.2, null); };
@@ -101,7 +101,7 @@ class S_HeroChicken extends en.Mob {
         };
         }
         {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("teleport");
             this.teleport = new OldSkill(inf.id, this, function(_arg: Float) {
             var dir2: Int = ((this.tcx > this.cx ? 1 : this.tcx < this.cx ? -1 : this.dir) >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != dir2) {
@@ -227,7 +227,7 @@ class S_HeroChicken extends en.Mob {
             } else {
                 var dx: Float = t.cx - this.cx;
                 if ((dx < 0.0 ? -dx : dx) > 2.0 && !this.cd.has("jump")) {
-                    var inf: Rows.MobSkillRow;
+                    var inf: Data.Mob_skill;
                     inf = super.getOldSkillInfos("jump");
                     var dir: Int = ((t.cx > this.cx ? 1 : -1) >= 0 ? 1 : -1);
                     if (this.onDirChange != null && this.dir != dir) {

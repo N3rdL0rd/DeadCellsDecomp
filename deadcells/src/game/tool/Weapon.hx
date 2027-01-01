@@ -33,8 +33,8 @@ class Weapon {
 
     public var owner: en.Hero;
     public var item: tool.InventItem;
-    public var itemInf: Rows.ItemRow2;
-    public var wInfos: { var airControlAlways: Bool; var allowCrouch: Bool; var cannotBeCanceledByWeapon: Bool; var isACancel: Bool; var item: String; var strikeChain: Array<Rows.StrikeRow>; };
+    public var itemInf: Data.Item;
+    public var wInfos: Data.Weapon;
     public var lastFx: HSprite;
     public var cd: tool.Cooldown;
     public var skills: Array<tool.Weapon.WeaponSkill>;
@@ -58,7 +58,7 @@ class Weapon {
         var kindId: String;
         this.itemInf = i.getItemData();
         this.customSoundManagement = false;
-        this.wInfos = (cast i.getWeaponData());
+        this.wInfos = (i.getWeaponData());
         this.anticipateNext = false;
         this.needButtonRelease = false;
         this.affixesDone = false;
@@ -86,11 +86,11 @@ class Weapon {
         var a: tool.Area;
         for (i in 0...this.skills.length) {
             var wInfosStrikeChain = this.wInfos.strikeChain;
-            var cInfos: Rows.StrikeRow = wInfosStrikeChain[i];
+            var cInfos: Data.Weapon_strikeChain = wInfosStrikeChain[i];
             if (cInfos.area.width <= 0.0) {
                 continue;
             }
-            switch ((cInfos.area.shape : SwitchCases.ScarfBlendModeCase)) {
+            switch ((cInfos.area.shape.toInt() : SwitchCases.ScarfBlendModeCase)) {
                 case Case0:
                     a = new tool.Area(0.5 * cInfos.area.width * 24.0, null);
                 case Case1:
@@ -104,8 +104,8 @@ class Weapon {
 
     public static function create(o: en.Hero, i: tool.InventItem): tool.Weapon {
         var kindId: String;
-        var itemData: Rows.ItemRow2 = i.getItemData();
-        if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
+        var itemData: Data.Item = i.getItemData();
+        if (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield) {
             throw Std.string(i) + " is not a weapon";
         }
         kindId = i.getKindId();
@@ -409,7 +409,7 @@ class Weapon {
         return skill;
     }
 
-    public function get_curSkillInf(): Rows.StrikeRow {
+    public function get_curSkillInf(): Data.Weapon_strikeChain {
         return this.wInfos.strikeChain[this.get_cycle()];
     }
 
@@ -468,7 +468,7 @@ class Weapon {
         return Std.downcast(this, tool.weap.BaseShield);
     }
 
-    public function initSkill(idx: Int, chainInf: Rows.StrikeRow, s: tool.Weapon.WeaponSkill): Void {
+    public function initSkill(idx: Int, chainInf: Data.Weapon_strikeChain, s: tool.Weapon.WeaponSkill): Void {
     }
 
     public function get_shootX(): Float {
@@ -932,7 +932,7 @@ class Weapon {
                             dist = Math.sqrt(distSq);
                         }
                         var dataTruelle: cdb.Types.IndexId<Dynamic, Dynamic> = Data.truelle;
-                        var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+                        var get2: Data.Truelle;
                         get2 = dataTruelle.byId.get("AutoDestructionDoorRange");
                         var value02: Dynamic = get2.value0;
                         canHitDoor = dist <= cast(value02, Float);
@@ -1264,22 +1264,22 @@ class Weapon {
         var n: Null<Int> = 5;
         var rpMeta: Null<Int> = null;
         var rpVisual: Null<Int> = null;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
         var flag3: Bool;
         if (rpGen != null) {
-            flag3 = infosFlagsProps.genFlags & 1 << cast(rpGen, Int) != 0;
+            flag3 = infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen, Int) != 0;
         } else {
             if (rpLoot != null) {
-                flag3 = infosFlagsProps.lootFlags & 1 << cast(rpLoot, Int) != 0;
+                flag3 = infosFlagsProps.lootFlags.toInt() & 1 << cast(rpLoot, Int) != 0;
             } else {
                 if (n != null) {
-                    flag3 = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                    flag3 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                 } else {
                     if (rpMeta != null) {
-                        flag3 = infosFlagsProps.metaFlags & 1 << cast(rpMeta, Int) != 0;
+                        flag3 = infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0;
                     } else {
                         if (rpVisual != null) {
-                            flag3 = infosFlagsProps.visualFlags & 1 << cast(rpVisual, Int) != 0;
+                            flag3 = infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVisual, Int) != 0;
                         } else {
                             flag3 = true;
                         }
@@ -1315,7 +1315,7 @@ class Weapon {
                             dist = Math.sqrt(distSq);
                         }
                         var dataTruelle2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.truelle;
-                        var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+                        var get3: Data.Truelle;
                         get3 = dataTruelle2.byId.get("AutoDestructionDoorRange");
                         var value03: Dynamic = get3.value0;
                         flag4 = dist <= cast(value03, Float);
@@ -2434,7 +2434,7 @@ class Weapon {
         } else {
             flag = false;
         }
-        if (flag && this.wInfos.item != "DashShield") {
+        if (flag && this.wInfos.itemId != Data.ItemKind.DashShield) {
             return false;
         }
         for (s in this.skills) {
@@ -2447,7 +2447,7 @@ class Weapon {
         return false;
     }
 
-    public function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (cinf.animId != null) {
             var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId, null, null).stopOnLastFrame();
             var animSpd: Float;
@@ -2596,7 +2596,7 @@ class Weapon {
         }
     }
 
-    public function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Data.Weapon_strikeChain): Void {
         if (!this.disableSounds && !this.customSoundManagement) {
             this.playReleaseSfx(null, null);
         }
@@ -2622,7 +2622,7 @@ class Weapon {
             return;
         }
         this.affixesDone = true;
-        var inf: Rows.AffixRow;
+        var inf: Data.Affix;
         var a: tool.atk.AttackData;
         var ang: Float;
         var b: en.Bullet;
@@ -4084,7 +4084,7 @@ class Weapon {
             }
         }
         if (this.item.hasAffix("GlobalShieldOnUse") && !this.owner.cd.has("GlobalShieldOnUse") && !this.owner.cd.hasSetF("shieldOnUseCooldown", 0.7 * this.owner.cd.baseFps, false)) {
-            this.owner.setAffectS(28, cast((cast Data.affix.byId.get("GlobalShieldOnUse") : Rows.AffixRow).props.duration, Float));
+            this.owner.setAffectS(28, cast(Data.affix.byId.get("GlobalShieldOnUse").props.duration, Float));
         }
     }
 
@@ -4105,21 +4105,21 @@ class Weapon {
         }
         this.owner.weaponsManager.onWeaponExecute(this);
         var n: Null<Int> = 5;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
         var hasFlag: Bool;
         if (null != null) {
-            hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
         } else {
             if (null != null) {
-                hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (n != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                 } else {
                     if (null != null) {
-                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
-                        hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                     }
                 }
             }

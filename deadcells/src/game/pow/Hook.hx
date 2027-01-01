@@ -21,14 +21,14 @@ class Hook extends Power {
     public function launchChain(dir: Int): Void {
         var hookSource: pow.Hook.HookSource = new pow.Hook.HookSource(this.owner);
         hookSource.init();
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var kind: tool.InventItemKind;
         var enumParam: String;
         if (this.item == null) {
             itemData = null;
         } else {
             var item11: tool.InventItem = this.item;
-            itemData = (cast item11.getItemData());
+            itemData = (item11.getItemData());
         }
         var chain: tool.HookChain = new tool.HookChain(hookSource, "hookChain", "kunai", (cast(itemData.props.distance, Float) + 1.0) * 24.0, (cast this.listOfHookableEntities : Void -> Array<Entity>));
         chain.item = this.item;
@@ -43,15 +43,15 @@ class Hook extends Power {
         a.addTag(14);
         a.addTag(12);
         chain.onHook = (e) -> {
-        var itemData2: Rows.ItemRow2;
-        var item11: Rows.ItemRow2;
-        var itemData3: Rows.ItemRow2;
-        var itemData4: Rows.ItemRow2;
-        var itemData5: Rows.ItemRow2;
-        var itemData6: Rows.ItemRow2;
+        var itemData2: Data.Item;
+        var item11: Data.Item;
+        var itemData3: Data.Item;
+        var itemData4: Data.Item;
+        var itemData5: Data.Item;
+        var itemData6: Data.Item;
         var bonus: Float;
-        var itemData7: Rows.ItemRow2;
-        var itemData8: Rows.ItemRow2;
+        var itemData7: Data.Item;
+        var itemData8: Data.Item;
         this.hookedEntity = e;
         this.hasReachedSomething = true;
         if (e.getDiminishingFactor(20, 4, 8, null) > 0.0) {
@@ -63,7 +63,7 @@ class Hook extends Power {
                 itemData2 = null;
             } else {
                 var item3: tool.InventItem = this.item;
-                itemData2 = (cast item3.getItemData());
+                itemData2 = (item3.getItemData());
             }
             e.setAffectS(9, (cast(itemData2.props.duration, Float) * e.getDiminishingFactor(21, 1, 5, null)));
             e.setAffectS(8, stunDuration);
@@ -73,7 +73,7 @@ class Hook extends Power {
                 item11 = null;
             } else {
                 var item4: tool.InventItem = this.item;
-                item11 = (cast item4.getItemData());
+                item11 = (item4.getItemData());
             }
             cd3.setF("unlock", cast(item11.props.castTime, Float) * cd4.baseFps, false);
         } else {
@@ -84,28 +84,28 @@ class Hook extends Power {
             itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            itemData3 = (cast item5.getItemData());
+            itemData3 = (item5.getItemData());
         }
         var propsPrct: Null<Float> = itemData3.props.prct;
         if (this.item == null) {
             itemData4 = null;
         } else {
             var item6: tool.InventItem = this.item;
-            itemData4 = (cast item6.getItemData());
+            itemData4 = (item6.getItemData());
         }
         var bonus2: Float = cast(propsPrct, Float) + cast(itemData4.commonProps.customScaling, Float) * (tier - 1);
         if (this.item == null) {
             itemData5 = null;
         } else {
             var item7: tool.InventItem = this.item;
-            itemData5 = (cast item7.getItemData());
+            itemData5 = (item7.getItemData());
         }
         var propsPrct2: Float = cast(itemData5.props.prct, Float);
         if (this.item == null) {
             itemData6 = null;
         } else {
             var item8: tool.InventItem = this.item;
-            itemData6 = (cast item8.getItemData());
+            itemData6 = (item8.getItemData());
         }
         var commonPropsScaledValueCap: Float = cast(itemData6.commonProps.scaledValueCap, Float);
         if (bonus2 < propsPrct2) {
@@ -121,7 +121,7 @@ class Hook extends Power {
             itemData7 = null;
         } else {
             var item9: tool.InventItem = this.item;
-            itemData7 = (cast item9.getItemData());
+            itemData7 = (item9.getItemData());
         }
         e.setAffectS(113, cast(itemData7.props.duration2, Float), bonus, null);
         if (Std.is(e.attackTarget, tool.atk.atkTargets.MobAttackTarget)) {
@@ -131,13 +131,13 @@ class Hook extends Power {
             itemData8 = null;
         } else {
             var item10: tool.InventItem = this.item;
-            itemData8 = (cast item10.getItemData());
+            itemData8 = (item10.getItemData());
         }
         e.setAffectS(9, (cast(itemData8.props.lock, Float) * e.getDiminishingFactor(21, 3, 10, null)));
         return;
     };
         chain.onRetractComplete = (e) -> {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var enumParam: String;
         if (e && this.hookedEntity != null) {
             var hookedEntity: Entity = this.hookedEntity;
@@ -145,7 +145,7 @@ class Hook extends Power {
                 itemData = null;
             } else {
                 var item3: tool.InventItem = this.item;
-                itemData = (cast item3.getItemData());
+                itemData = (item3.getItemData());
             }
             hookedEntity.setAffectS(8, cast(itemData.props.duration, Float) * this.hookedEntity.getDiminishingFactor(4, 1, 5, null));
         }
@@ -182,20 +182,20 @@ class Hook extends Power {
         this.hasReachedSomething = true;
         if (this.owner._level != null) {
             var kind: Null<Int> = 5;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
+            var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
             if (null != null) {
-                hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
                 } else {
                     if (kind != null) {
-                        hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(kind, Int) != 0;
+                        hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(kind, Int) != 0;
                     } else {
                         if (null != null) {
-                            hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                         } else {
-                            hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                         }
                     }
                 }

@@ -15,7 +15,7 @@ class ScrollingParallax extends Process {
     public var lastParallax: ScrollingParallaxData;
     public var lvl: pr.Level;
 
-    public function new(lvl: pr.Level, dir: ScrollingDir, p: Parallax, inf: Rows.LevelParallaxRow, replaceYLimit: Float, repeatCount: Int = 1) {
+    public function new(lvl: pr.Level, dir: ScrollingDir, p: Parallax, inf: Data.Level_parallax, replaceYLimit: Float, repeatCount: Int = 1) {
         this.replaceYLimit = 0.0;
         this.parralaxHeight = 0;
         @:bypassAccessor this.dir = ScrollingDir.BottomToTop;
@@ -46,11 +46,11 @@ class ScrollingParallax extends Process {
             var p: Parallax;
             p = this.lDisp.generateParallax(this.lastParallax.inf);
             p.y = this.lastParallax.p.y - this.parralaxHeight * i;
-            var lastParallaxInf2: Rows.LevelParallaxRow;
+            var lastParallaxInf2: Data.Level_parallax;
             lastParallaxInf2 = this.lastParallax.inf;
-            var lastParallaxInf: Rows.LevelParallaxRow;
+            var lastParallaxInf: Data.Level_parallax;
             lastParallaxInf = this.lastParallax.inf;
-            var props: Rows.LevelParallaxRowProps;
+            var props: Data.Level_parallax_props;
             props = lastParallaxInf.props;
             var newPar: ScrollingParallaxData;
             newPar = new ScrollingParallaxData(p, lastParallaxInf2, cast(lastParallaxInf.props.scrollY, Float));
@@ -90,10 +90,10 @@ class ScrollingParallax extends Process {
 
 class ScrollingParallaxData {
     public var p: Parallax;
-    public var inf: Rows.LevelParallaxRow;
+    public var inf: Data.Level_parallax;
     public var speed: Float;
 
-    public function new(p: Parallax, inf: Rows.LevelParallaxRow, speed: Float) {
+    public function new(p: Parallax, inf: Data.Level_parallax, speed: Float) {
         this.p = p;
         this.inf = inf;
         this.speed = speed;

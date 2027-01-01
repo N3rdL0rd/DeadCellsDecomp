@@ -78,7 +78,7 @@ class Skill extends Process {
     public function onInfosInit(): Void {
     }
 
-    public function useMobSkillInfos(inf: { var area: Array<Rows.MobRowNewSkillArea>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Rows.MobRowNewSkillCommonEffects>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Rows.MobNewSkillFxRow>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Rows.MobRowNewSkillProjectile>; var props: Rows.MobSkillRowProps; var sfx: Array<Rows.MobRowNewSkillSfx>; var triggerFlags: Int; }): Void {
+    public function useMobSkillInfos(inf: Data.Mob_newSkill): Void {
         if (inf == null) {
             return;
         }
@@ -388,8 +388,8 @@ class Skill extends Process {
         this.coolingdownSignal.dispatch(ratio);
     }
 
-    public function getSignalByTrigger(trigger: { var desc: String; var icon: Rows.ItemRowIcon; var id: String; }): Signal1 {
-        var triggerId: String = trigger.id;
+    public function getSignalByTrigger(trigger: Data.SkillTrigger): Signal1 {
+        var triggerId: String = trigger.id.toString();
         switch (triggerId) {
             case "Charge":
                 return this.chargeSignal;
@@ -412,11 +412,11 @@ class Skill extends Process {
         }
     }
 
-    public function getLoopCondByTrigger(trigger: { var desc: String; var icon: Rows.ItemRowIcon; var id: String; }): (Void -> Bool) {
+    public function getLoopCondByTrigger(trigger: Data.SkillTrigger): (Void -> Bool) {
         if (trigger == null) {
             return null;
         }
-        var triggerId: String = trigger.id;
+        var triggerId: String = trigger.id.toString();
         switch (triggerId) {
             case "Charging":
                 return this.isCharging;
@@ -429,7 +429,7 @@ class Skill extends Process {
         }
     }
 
-    public function addEventToSignal(trigger: { var desc: String; var icon: Rows.ItemRowIcon; var id: String; }, event: tool.skill.SkillEvent): Void {
+    public function addEventToSignal(trigger: Data.SkillTrigger, event: tool.skill.SkillEvent): Void {
         var signalToSub: Signal1 = this.getSignalByTrigger(trigger);
         if (signalToSub == null) {
             return;
@@ -437,7 +437,7 @@ class Skill extends Process {
         signalToSub.add((ratio:Float) -> {var _ = event.tryTrigger(null, ratio);}, null, null, null);
     }
 
-    public function useSoundsFromMob(inf: { var area: Array<Rows.MobRowNewSkillArea>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Rows.MobRowNewSkillCommonEffects>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Rows.MobNewSkillFxRow>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Rows.MobRowNewSkillProjectile>; var props: Rows.MobSkillRowProps; var sfx: Array<Rows.MobRowNewSkillSfx>; var triggerFlags: Int; }): Void {
+    public function useSoundsFromMob(inf: Data.Mob_newSkill): Void {
         var i = 0;
         var sfxs = inf.sfx;
         while (i < sfxs.length) {
@@ -446,16 +446,16 @@ class Skill extends Process {
             var sfx = sfxs[index];
             if (sfx != null && sfx.file != null && sfx.file != "") {
                 var skillSound: SkillSound;
-                skillSound = new SkillSound(sfx.file, this, sfx.triggerParams.delay, sfx.triggerParams.customId, (cast sfx : Data.Mob_newSkill_sfx).trigger, sfx.triggerParams.minMaxRatio);
+                skillSound = new SkillSound(sfx.file, this, sfx.triggerParams.delay, sfx.triggerParams.customId, sfx.trigger, sfx.triggerParams.minMaxRatio);
                 skillSound.setPlayParams(sfx.sfxParams.fadeInOutDur, sfx.sfxParams.pitch, sfx.sfxParams.volume, sfx.sfxParams.spatialized);
                 skillSound.setLoopParams(sfx.sfxParams.holdWhileTrigger, sfx.sfxParams.loopWhileHeld);
                 this.sounds.push(skillSound);
-                this.addEventToSignal((cast sfx : Data.Mob_newSkill_sfx).trigger, skillSound);
+                this.addEventToSignal(sfx.trigger, skillSound);
             }
         }
     }
 
-    public function useAreasFromMob(inf: { var area: Array<Rows.MobRowNewSkillArea>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Rows.MobRowNewSkillCommonEffects>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Rows.MobNewSkillFxRow>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Rows.MobRowNewSkillProjectile>; var props: Rows.MobSkillRowProps; var sfx: Array<Rows.MobRowNewSkillSfx>; var triggerFlags: Int; }): Void {
+    public function useAreasFromMob(inf: Data.Mob_newSkill): Void {
         var i = 0;
         var areas = inf.area;
         while (i < areas.length) {
@@ -466,7 +466,7 @@ class Skill extends Process {
                 continue;
             }
             var skillArea: tool.skill.SkillArea;
-            skillArea = new tool.skill.SkillArea(this, area.triggerParams.delay, area.triggerParams.customId, area.triggerParams.noDamage, area.triggerParams.noAttack, area.triggerParams.noTrigger, cast(area.triggerParams.noAutoHit, Bool), (cast area : Data.Mob_newSkill_area).shape, (cast area : Data.Mob_newSkill_area).direction, area.size, area.offsetCase);
+            skillArea = new tool.skill.SkillArea(this, area.triggerParams.delay, area.triggerParams.customId, area.triggerParams.noDamage, area.triggerParams.noAttack, area.triggerParams.noTrigger, cast(area.triggerParams.noAutoHit, Bool), area.shape, area.direction, area.size, area.offsetCase);
             this.areas.push(skillArea);
         }
     }
@@ -511,21 +511,21 @@ class Skill extends Process {
 
     public function onTouchQuadElements(skillArea: tool.skill.SkillArea, quadElements: Array<Entity>): Void {
         var n: Null<Int> = 5;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
+        var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
         var hasFlag: Bool;
         if (null != null) {
-            hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags.toInt() & 1 << cast(null, Int) != 0;
         } else {
             if (null != null) {
-                hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags.toInt() & 1 << cast(null, Int) != 0;
             } else {
                 if (n != null) {
-                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                 } else {
                     if (null != null) {
-                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags.toInt() & 1 << cast(null, Int) != 0;
                     } else {
-                        hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || infosFlagsProps.visualFlags.toInt() & 1 << cast(null, Int) != 0;
                     }
                 }
             }
@@ -574,12 +574,12 @@ class Skill extends Process {
         return tool.atk.AttackUtils.createFromEntity(this.owner, this.damage);
     }
 
-    public function useAnimsFromMob(inf: { var area: Array<Rows.MobRowNewSkillArea>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Rows.MobRowNewSkillCommonEffects>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Rows.MobNewSkillFxRow>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Rows.MobRowNewSkillProjectile>; var props: Rows.MobSkillRowProps; var sfx: Array<Rows.MobRowNewSkillSfx>; var triggerFlags: Int; }): Void {
+    public function useAnimsFromMob(inf: Data.Mob_newSkill): Void {
         this.chargeAnim = new tool.skill.SkillAnim(this, inf.chargeAnim.name, inf.chargeAnim.speed, inf.chargeAnim.duration, inf.chargeAnim.loop);
         this.executeAnim = new tool.skill.SkillAnim(this, inf.execAnim.name, inf.execAnim.speed, inf.execAnim.duration, inf.execAnim.loop);
     }
 
-    public function useFxFromMob(inf: { var area: Array<Rows.MobRowNewSkillArea>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Rows.MobRowNewSkillCommonEffects>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Rows.MobNewSkillFxRow>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Rows.MobRowNewSkillProjectile>; var props: Rows.MobSkillRowProps; var sfx: Array<Rows.MobRowNewSkillSfx>; var triggerFlags: Int; }): Void {
+    public function useFxFromMob(inf: Data.Mob_newSkill): Void {
         this.fxs = ([] : Array<tool.skill.SkillFx>);
         var fxs = inf.fx;
         var i = 0;
@@ -589,17 +589,17 @@ class Skill extends Process {
             var fx = fxs[index];
             if (fx != null && fx.id != null && fx.id != "") {
                 var skillFx: tool.skill.MobSkillFx;
-                skillFx = new tool.skill.MobSkillFx(fx.id, this, fx.triggerParams.startFrame, fx.triggerParams.customId, (cast fx : Data.Mob_newSkill_fx).trigger, fx.triggerParams.minMaxRatio);
+                skillFx = new tool.skill.MobSkillFx(fx.id, this, fx.triggerParams.startFrame, fx.triggerParams.customId, fx.trigger, fx.triggerParams.minMaxRatio);
                 skillFx.setPlayParameters(fx.playParams.speed, fx.playParams.loopDur, fx.playParams.loopWhileTrigger);
-                skillFx.setVisual((cast fx : Data.Mob_newSkill_fx).allocMode, fx.color.innerColor, fx.color.outerColor, fx.color.alpha);
+                skillFx.setVisual(fx.allocMode, fx.color.innerColor, fx.color.outerColor, fx.color.alpha);
                 skillFx.setTransform(fx.transform.offset, fx.transform.scale);
                 this.fxs.push(skillFx);
-                this.addEventToSignal((cast fx : Data.Mob_newSkill_fx).trigger, skillFx);
+                this.addEventToSignal(fx.trigger, skillFx);
             }
         }
     }
 
-    public function useCommonEffectsFromMob(inf: { var area: Array<Rows.MobRowNewSkillArea>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Rows.MobRowNewSkillCommonEffects>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Rows.MobNewSkillFxRow>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Rows.MobRowNewSkillProjectile>; var props: Rows.MobSkillRowProps; var sfx: Array<Rows.MobRowNewSkillSfx>; var triggerFlags: Int; }): Void {
+    public function useCommonEffectsFromMob(inf: Data.Mob_newSkill): Void {
         this.commonEffects = ([] : Array<tool.skill.SkillCommonEffect>);
         var commonEffects = inf.commonEffects;
         var i = 0;
@@ -611,8 +611,8 @@ class Skill extends Process {
                 continue;
             }
             var skillCommonEffect: tool.skill.SkillCommonEffect;
-            skillCommonEffect = new tool.skill.SkillCommonEffect(this, commonEffect.triggerParams.delay, commonEffect.triggerParams.customId, (cast commonEffect : Data.Mob_newSkill_commonEffects).trigger, commonEffect.triggerParams.minMaxRatio);
-            skillCommonEffect.setTarget((cast commonEffect : Data.Mob_newSkill_commonEffects).target);
+            skillCommonEffect = new tool.skill.SkillCommonEffect(this, commonEffect.triggerParams.delay, commonEffect.triggerParams.customId, commonEffect.trigger, commonEffect.triggerParams.minMaxRatio);
+            skillCommonEffect.setTarget(commonEffect.target);
             if (commonEffect.effects.bump != null) {
                 skillCommonEffect.initBump(commonEffect.effects.bump);
             }
@@ -623,7 +623,7 @@ class Skill extends Process {
                 skillCommonEffect.initStun(cast(commonEffect.effects.stun, Float));
             }
             this.commonEffects.push(skillCommonEffect);
-            this.addEventToSignal((cast commonEffect : Data.Mob_newSkill_commonEffects).trigger, skillCommonEffect);
+            this.addEventToSignal(commonEffect.trigger, skillCommonEffect);
         }
     }
 
@@ -631,7 +631,7 @@ class Skill extends Process {
         return ([] : Array<Entity>);
     }
 
-    public function useProjectilesFromMob(inf: { var area: Array<Rows.MobRowNewSkillArea>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Rows.MobRowNewSkillCommonEffects>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Rows.MobNewSkillFxRow>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Rows.MobRowNewSkillProjectile>; var props: Rows.MobSkillRowProps; var sfx: Array<Rows.MobRowNewSkillSfx>; var triggerFlags: Int; }): Void {
+    public function useProjectilesFromMob(inf: Data.Mob_newSkill): Void {
         this.projectiles = ([] : Array<tool.skill.SkillProjectile>);
         var projectiles = inf.projectile;
         var i = 0;
@@ -645,12 +645,12 @@ class Skill extends Process {
             for (i in 0...projectile.spawnRepeat.count) {
                 var ang: Float = cast(projectile.movement.ang, Float) + projectile.spawnRepeat.angOffset * i;
                 var spawnDelay: Float = projectile.triggerParams.delay + cast(projectile.spawnRepeat.tick, Float) * i;
-                var skillProjectile: tool.skill.SkillProjectile = new tool.skill.SkillProjectile((cast projectile : Data.Mob_newSkill_projectile).type, projectile.sprite, this, spawnDelay, projectile.triggerParams.customId, (cast projectile : Data.Mob_newSkill_projectile).trigger, projectile.triggerParams.minMaxRatio);
+                var skillProjectile: tool.skill.SkillProjectile = new tool.skill.SkillProjectile(projectile.type, projectile.sprite, this, spawnDelay, projectile.triggerParams.customId, projectile.trigger, projectile.triggerParams.minMaxRatio);
                 skillProjectile.setMovementParams(projectile.movement.rangeCase, ang, projectile.movement.speed, projectile.movement.spawnOffsetPixel);
-                skillProjectile.setTailParams((projectile.tail : Data.Mob_newSkill_projectile_tail).type, projectile.tail.color, projectile.tail.lineAlpha, projectile.tail.lineThickness);
+                skillProjectile.setTailParams(projectile.tail.type, projectile.tail.color, projectile.tail.lineAlpha, projectile.tail.lineThickness);
                 skillProjectile.setCollisionParams(projectile.collision.pierce, projectile.collision.ignoreWalls);
                 this.projectiles.push(skillProjectile);
-                this.addEventToSignal((cast projectile : Data.Mob_newSkill_projectile).trigger, skillProjectile);
+                this.addEventToSignal(projectile.trigger, skillProjectile);
             }
         }
     }

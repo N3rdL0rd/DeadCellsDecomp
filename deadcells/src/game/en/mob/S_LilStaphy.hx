@@ -393,7 +393,7 @@ class S_LilStaphy extends en.pet.PetMob {
             this.bodyAnimatedY = false;
             this.tJumpTarget = null;
         };
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("superBite1");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("superBite1");
         this.superbite1Area = new tool.Area(24.0 * inf.radius, null);
         this.superbite1Area.setRelativePos(this, 0.0, -this.hei / 2.0);
         this.superbite1 = super.createOldSkill("superBite1", null);
@@ -648,7 +648,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 if (flag) {
                     var this3: en.mob.S_LilStaphy = this;
                     var item2: tool.InventItem = this3.item;
-                    var inf4: Rows.MobSkillRow = inf;
+                    var inf4: Data.Mob_skill = inf;
                     var power3: Dynamic = inf4.power;
                     var power: Float;
                     var trR0_var2: libs.Rand = null;
@@ -717,20 +717,20 @@ class S_LilStaphy extends en.pet.PetMob {
             var flag2: Bool;
             if (this._level != null) {
                 var gen:Null<Int>=null;var loot:Null<Int>=null;var n:Null<Int>=5;var meta:Null<Int>=null;var vis:Null<Int>=null;
-                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
+                var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
                 if (gen != null) {
-                    flag2 = infosFlagsProps.genFlags & 1 << cast(gen, Int) != 0;
+                    flag2 = infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0;
                 } else {
                     if (loot != null) {
-                        flag2 = infosFlagsProps.lootFlags & 1 << cast(loot, Int) != 0;
+                        flag2 = infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0;
                     } else {
                         if (n != null) {
-                            flag2 = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                            flag2 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                         } else {
                             if (meta != null) {
-                                flag2 = infosFlagsProps.metaFlags & 1 << cast(meta, Int) != 0;
+                                flag2 = infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0;
                             } else {
-                                if(vis != null) flag2 = infosFlagsProps.visualFlags & 1 << cast(vis, Int) != 0; else flag2=true;
+                                if(vis != null) flag2 = infosFlagsProps.visualFlags.toInt() & 1 << cast(vis, Int) != 0; else flag2=true;
                             }
                         }
                     }
@@ -971,7 +971,7 @@ class S_LilStaphy extends en.pet.PetMob {
                         this6 = this;
                         var item: tool.InventItem;
                         item = this6.item;
-                        var inf5: Rows.MobSkillRow;
+                        var inf5: Data.Mob_skill;
                         inf5 = inf;
                         var power4: Dynamic;
                         power4 = inf5.power;
@@ -1036,7 +1036,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 }
             }
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("superBite2");
+        var inf1: Data.Mob_skill = super.getOldSkillInfos("superBite2");
         this.superbite2Area = new tool.Area(24.0 * inf1.radius, null);
         this.superbite2Area.setRelativePos(this, 0.0, -this.grownUpHeight / 2.0);
         this.superbite2 = super.createOldSkill("superBite2", null);
@@ -1291,7 +1291,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 if (flag) {
                     var this3: en.mob.S_LilStaphy = this;
                     var item2: tool.InventItem = this3.item;
-                    var inf4: Rows.MobSkillRow = inf1;
+                    var inf4: Data.Mob_skill = inf1;
                     var power3: Dynamic = inf4.power;
                     var power: Float;
                     var trR0_var2: libs.Rand = null;
@@ -1360,20 +1360,20 @@ class S_LilStaphy extends en.pet.PetMob {
             var flag2: Bool;
             if (this._level != null) {
                 var gen:Null<Int>=null;var loot:Null<Int>=null;var n:Null<Int>=5;var meta:Null<Int>=null;var vis:Null<Int>=null;
-                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
+                var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
                 if (gen != null) {
-                    flag2 = infosFlagsProps.genFlags & 1 << cast(gen, Int) != 0;
+                    flag2 = infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0;
                 } else {
                     if (loot != null) {
-                        flag2 = infosFlagsProps.lootFlags & 1 << cast(loot, Int) != 0;
+                        flag2 = infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0;
                     } else {
                         if (n != null) {
-                            flag2 = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                            flag2 = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                         } else {
                             if (meta != null) {
-                                flag2 = infosFlagsProps.metaFlags & 1 << cast(meta, Int) != 0;
+                                flag2 = infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0;
                             } else {
-                                if(vis != null) flag2 = infosFlagsProps.visualFlags & 1 << cast(vis, Int) != 0; else flag2=true;
+                                if(vis != null) flag2 = infosFlagsProps.visualFlags.toInt() & 1 << cast(vis, Int) != 0; else flag2=true;
                             }
                         }
                     }
@@ -1614,7 +1614,7 @@ class S_LilStaphy extends en.pet.PetMob {
                         this6 = this;
                         var item: tool.InventItem;
                         item = this6.item;
-                        var inf5: Rows.MobSkillRow;
+                        var inf5: Data.Mob_skill;
                         inf5 = inf1;
                         var power4: Dynamic;
                         power4 = inf5.power;
@@ -1679,7 +1679,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 }
             }
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("bite1");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("bite1");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk.addFrontCircle(inf2.radius, false, null);
         atk.canUse = function(): Bool {
@@ -1777,7 +1777,7 @@ class S_LilStaphy extends en.pet.PetMob {
             }
             return;
         };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("bite2");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("bite2");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk2.addFrontCircle(inf3.radius, false, null);
         atk2.canUse = function(): Bool {
@@ -2659,7 +2659,7 @@ class S_LilStaphy extends en.pet.PetMob {
         Achievements.setAchievement(EAchievement.FEAT_STAPHY_EVOLVE);
     }
 
-    public function playCustomAnimFx(id: String, inf: Rows.MobSkillRow): Void {
+    public function playCustomAnimFx(id: String, inf: Data.Mob_skill): Void {
         var p: HParticle = this._level.fx.allocMultiBatch(this.attackFxSpriteBatchGroup, this._level.fx.makeFxTile(Assets.fxWeapon.getTile(id), null), 0.0, 0.0);
         p.scaleX = this.dir;
         p.scaleY = 1.0;

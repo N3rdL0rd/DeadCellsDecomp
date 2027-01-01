@@ -11,7 +11,7 @@ class PrisonStart extends level.LevelStruct {
     public var ldTool: Bool;
     public var friendLoreRoomGenerated: Bool;
 
-    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Data.Level, rng: Rand) {
         this.friendLoreRoomGenerated = false;
         this.ldTool = false;
         super(user, level, rng);
@@ -322,7 +322,7 @@ class PrisonStart extends level.LevelStruct {
     }
 
     public override function allowLoreRoomBefore(r: RoomNode): Bool {
-        return (r.forcedTemplate == null || r.forcedTemplate.id != "SpecializedShopPoke") && (r.forcedTemplate == null || r.forcedTemplate.id != "SpecializedShopMap") && (!this.nodes.exists("specShopTeleport") || r != super.getId("specShopTeleport")) && (!this.nodes.exists("monster") || r != super.getId("monster")) && !super.getId("gGreenhouse").isParentOf(r, null) && (this.nodes.exists("PCorridor") && !super.getId("PCorridor").isParentOf(r, null) || !this.nodes.exists("PCorridor")) && super.allowLoreRoomBefore(r);
+        return (r.forcedTemplate == null || r.forcedTemplate.id != Data.RoomKind.SpecializedShopPoke) && (r.forcedTemplate == null || r.forcedTemplate.id != Data.RoomKind.SpecializedShopMap) && (!this.nodes.exists("specShopTeleport") || r != super.getId("specShopTeleport")) && (!this.nodes.exists("monster") || r != super.getId("monster")) && !super.getId("gGreenhouse").isParentOf(r, null) && (this.nodes.exists("PCorridor") && !super.getId("PCorridor").isParentOf(r, null) || !this.nodes.exists("PCorridor")) && super.allowLoreRoomBefore(r);
     }
 
     public override function removeEliteRoomBefore(rn: RoomNode): Bool {
@@ -335,9 +335,9 @@ class PrisonStart extends level.LevelStruct {
         return true;
     }
 
-    public override function canGenerateThisLoreRoom(lore: Rows.LoreRoomRow): Bool {
+    public override function canGenerateThisLoreRoom(lore: Data.LoreRoom): Bool {
         var generate: Bool = false;
-        var loreRoom: String = lore.room;
+        var loreRoom: String = lore.roomId.toString();
         if (loreRoom != null) {
             switch (loreRoom) {
                 case "BlasphemousRoom":
@@ -428,11 +428,11 @@ class PrisonStart extends level.LevelStruct {
     }
 
     public override function buildEssentialLoreRooms(): Void {
-        var loreRooms = (cast (cast (Data.loreRoom.all)) : Array<Rows.LoreRoomRow>);
+        var loreRooms = Data.loreRoom.all;
         var loreIdx: Int = 0;
         while (loreIdx < loreRooms.length) {
             var r = loreRooms[loreIdx++];
-            var rRoom: String = r.room;
+            var rRoom: String = r.roomId.toString();
             if (rRoom != null) {
                 switch (rRoom) {
                     case "BlasphemousRoom", "CurseofTheDeadGodsRoom", "GuacameleeRoom", "HLRoom", "HollowKnightRoom", "HotlineMiamiRoom", "HyperLightDrifterRoom", "KatanaZeroRoom", "LegacyBugRoom", "NunchuckPanRoom", "RiskOfRainRoom", "ShovelKnightRoom", "SkulRoom", "SlayTheSpireRoom", "TerrariaRoom":

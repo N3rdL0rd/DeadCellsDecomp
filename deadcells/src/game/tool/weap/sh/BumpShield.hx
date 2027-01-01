@@ -13,7 +13,7 @@ class BumpShield extends tool.weap.BaseShield {
         sourceAtk.source.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float) * (fullParry ? 1.0 : 0.35));
         sourceAtk.source.setAffectS(17, 3.0);
         if (this.item.hasAffix("SuperBump")) {
-            sourceAtk.source.bump(this.owner.dir * cast(super.get_curSkillInf().props.bump, Float) * (fullParry ? 1.0 : 0.4) * cast((cast Data.affix.byId.get("SuperBump") : Rows.AffixRow).props.multiplier, Float), -0.23 * cast((cast Data.affix.byId.get("SuperBump") : Rows.AffixRow).props.radius, Float), null);
+            sourceAtk.source.bump(this.owner.dir * cast(super.get_curSkillInf().props.bump, Float) * (fullParry ? 1.0 : 0.4) * cast(Data.affix.byId.get("SuperBump").props.multiplier, Float), -0.23 * cast(Data.affix.byId.get("SuperBump").props.radius, Float), null);
         } else {
             sourceAtk.source.bump(this.owner.dir * cast(super.get_curSkillInf().props.bump, Float) * (fullParry ? 1.0 : 0.4), -0.23, null);
         }

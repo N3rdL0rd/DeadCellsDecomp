@@ -5,7 +5,7 @@ import libs.Rand;
 import libs.RandList;
 
 class ItemGen {
-    public var affixes: RandList<Rows.AffixRow>;
+    public var affixes: RandList<Data.Affix>;
     public var seed: Int;
     public var rseed: Rand;
     public var isScoringMode: Bool;
@@ -21,11 +21,11 @@ class ItemGen {
         this.rseed = new Rand(0);
         this.setSeed(seed);
         this.affixes = new RandList(this.rseed.random, cast null);
-        var all = (cast (cast (Data.affix.all)) : Array<Rows.AffixRow>);
+        var all = Data.affix.all;
         var index:Int = 0;
         while (index < all.length) {
             var a = all[index++];
-            this.affixes.add(cast a, a.chance);
+            this.affixes.add(a, a.chance);
         }
     }
 
@@ -63,13 +63,13 @@ class ItemGen {
         }
         if (legendary) {
             i.getItemData();
-            var legendAffixes: Array<{ var affix: String; }> = cast i._itemData.legendAffixes;
+            var legendAffixes: Array<Data.Item_legendAffixes> = i._itemData.legendAffixes;
             if (legendAffixes != null) {
                 for (affix in legendAffixes) {
                     if (keptAffixes != null) {
                         var kept: Bool = false;
                         for (keptAffix in keptAffixes) {
-                            if (keptAffix == affix.affix) {
+                            if (keptAffix == affix.affixId.toString()) {
                                 kept = true;
                                 break;
                             }
@@ -78,7 +78,7 @@ class ItemGen {
                             continue;
                         }
                     }
-                    i.addAffix(affix.affix, true);
+                    i.addAffix(affix.affixId.toString(), true);
                 }
             }
         }
@@ -201,8 +201,8 @@ class ItemGen {
     }
 
     public function addRandomAffix(i: tool.InventItem, g: Int): Bool {
-        var a: Rows.AffixRow = this.affixes.filteredDraw(((function(a: Rows.AffixRow): Bool {
-            if (a.group == g && i.canReceiveAffix(a.id)) {
+        var a: Data.Affix = this.affixes.filteredDraw(((function(a: Data.Affix): Bool {
+            if (a.group.toInt() == g && i.canReceiveAffix(a.id.toString())) {
                 if (this.isScoringMode) {
                     return !cast(a.commonProps.notInScoring, Bool);
                 }
@@ -213,7 +213,7 @@ class ItemGen {
         if (a == null) {
             return false;
         }
-        i.addAffix(a.id);
+        i.addAffix(a.id.toString());
         return true;
     }
 }

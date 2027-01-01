@@ -11,8 +11,8 @@ class TieredItemSelector extends ItemSelector {
         super(groups, validateCb);
     }
 
-    public override function itemIsFiltered(item: Rows.ItemRow2): Bool {
-        return super.itemIsFiltered(item) && ((cast item : Data.Item).tier1 != null && (cast item : Data.Item).tier1.id == this.tier || (cast item : Data.Item).tier2 != null && (cast item : Data.Item).tier2.id == this.tier || (cast item : Data.Item).tier1 == null && (cast item : Data.Item).tier2 == null);
+    public override function itemIsFiltered(item: Data.Item): Bool {
+        return super.itemIsFiltered(item) && (item.tier1 != null && item.tier1.id.toString() == this.tier || item.tier2 != null && item.tier2.id.toString() == this.tier || item.tier1 == null && item.tier2 == null);
     }
 
     public override function getTitleText(): String {

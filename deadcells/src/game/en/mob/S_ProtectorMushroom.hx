@@ -20,7 +20,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
 
     public var sacrifice: Bool;
     public var chargingSkill: tool.skill.OldMobSkill;
-    public var chargingSkillInf: Rows.MobSkillRow;
+    public var chargingSkillInf: Data.Mob_skill;
     public var explosion: OldSkill;
     public var chargingDir: Int;
     public var chargingTarget: en.Mob;
@@ -532,7 +532,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 this.teleJump.resetCoolDown();
             }
         };
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("explosion");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("explosion");
         this.explosion = super.createOldSkill(inf.id, null);
         this.explosion.setTimers(inf.charge, inf.coolDown, null);
         this.explosion.dynOnChargeComplete = () -> {
@@ -559,7 +559,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             var value20: Float;
             var seed3: Float;
             var value21: Float;
-            var inf2: Rows.MobSkillRow;
+            var inf2: Data.Mob_skill;
             var typeof4: Type.ValueType;
             var str2: String;
             var values2: Array<Float>;
@@ -994,7 +994,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     }
                     var this2: en.mob.S_ProtectorMushroom = this;
                     var item2: tool.InventItem = this2.item;
-                    var inf3: Rows.MobSkillRow = inf;
+                    var inf3: Data.Mob_skill = inf;
                     var power3: Dynamic = inf3.power;
                     var trR0_var2: libs.Rand = null;
                     var trR0_var3: Bool = false;
@@ -1064,21 +1064,21 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 var n: Null<Int> = 5;
                 var rpMeta: Null<Int> = null;
                 var rpVisual: Null<Int> = null;
-                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
+                var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
                 if (rpGen != null) {
-                    flag = infosFlagsProps.genFlags & 1 << cast(rpGen, Int) != 0;
+                    flag = infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen, Int) != 0;
                 } else {
                     if (rpLoot != null) {
-                        flag = infosFlagsProps.lootFlags & 1 << cast(rpLoot, Int) != 0;
+                        flag = infosFlagsProps.lootFlags.toInt() & 1 << cast(rpLoot, Int) != 0;
                     } else {
                         if (n != null) {
-                            flag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                            flag = infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0;
                         } else {
                             if (rpMeta != null) {
-                                flag = infosFlagsProps.metaFlags & 1 << cast(rpMeta, Int) != 0;
+                                flag = infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0;
                             } else {
                                 if (rpVisual != null) {
-                                    flag = infosFlagsProps.visualFlags & 1 << cast(rpVisual, Int) != 0;
+                                    flag = infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVisual, Int) != 0;
                                 } else {
                                     flag = true;
                                 }

@@ -147,7 +147,7 @@ class BankEntrance extends en.Interactive {
             case "T_PrisonDepths":
                 this._level.game.data.bankReplacedLevel = "PrisonDepths";
             default:
-                var levelAll: Array<Rows.LevelRow2> = (cast (Data.level.all));
+                var levelAll: Array<Data.Level> = ((Data.level.all));
                 var n: Int = 0;
                 while (true) {
                     if (n >= levelAll.length) {
@@ -156,7 +156,7 @@ class BankEntrance extends en.Interactive {
                     var idx: Int;
                     idx = n;
                     n++;
-                    var lvl: Rows.LevelRow2;
+                    var lvl: Data.Level;
                     lvl = levelAll[idx];
                     var lvlWorldDepth: Int;
                     lvlWorldDepth = lvl.worldDepth;
@@ -164,20 +164,20 @@ class BankEntrance extends en.Interactive {
                     levelById = Data.level.byId;
                     var get4: Dynamic;
                     get4 = levelById.get(this._level.map.id);
-                    var level: Rows.LevelRow2;
+                    var level: Data.Level;
                     level = get4;
-                    if (lvlWorldDepth == level.worldDepth + 1 && lvl.group == 0) {
+                    if (lvlWorldDepth == level.worldDepth + 1 && lvl.group == Data.Level_group.MainLevels) {
                         var user: User;
                         if (this._level == null) {
                             user = null;
                         } else {
                             user = this._level.game.user;
                         }
-                        if (user.userStats.hasSeenLevel(lvl.id)) {
+                        if (user.userStats.hasSeenLevel(lvl.id.toString())) {
                             if (this._level.game.data.bankReplacedLevel == null
-                                || (this._level.game.data.bankReplacedLevel != null && lvl.tripleUps > (cast Data.level.byId.get(this._level.game.data.bankReplacedLevel) : Rows.LevelRow2).tripleUps)
-                                || (this._level.game.data.bankReplacedLevel != null && lvl.tripleUps == (cast Data.level.byId.get(this._level.game.data.bankReplacedLevel) : Rows.LevelRow2).tripleUps && lvl.baseLootLevel > (cast Data.level.byId.get(this._level.game.data.bankReplacedLevel) : Rows.LevelRow2).baseLootLevel)) {
-                                this._level.game.data.bankReplacedLevel = lvl.id;
+                                || (this._level.game.data.bankReplacedLevel != null && lvl.tripleUps > Data.level.byId.get(this._level.game.data.bankReplacedLevel).tripleUps)
+                                || (this._level.game.data.bankReplacedLevel != null && lvl.tripleUps == Data.level.byId.get(this._level.game.data.bankReplacedLevel).tripleUps && lvl.baseLootLevel > Data.level.byId.get(this._level.game.data.bankReplacedLevel).baseLootLevel)) {
+                                this._level.game.data.bankReplacedLevel = lvl.id.toString();
                             }
                         }
                     }

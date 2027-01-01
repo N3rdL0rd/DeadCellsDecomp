@@ -32,25 +32,25 @@ class LeechBuff extends PassivePower {
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var item3: tool.InventItem;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         var item4: tool.InventItem;
-        var itemData3: Rows.ItemRow2;
+        var itemData3: Data.Item;
         var item5: tool.InventItem;
-        var itemData4: Rows.ItemRow2;
+        var itemData4: Data.Item;
         var item6: tool.InventItem;
         var prctOfLifeToReduce: Float;
         var newLife: Int;
-        var itemData5: Rows.ItemRow2;
+        var itemData5: Data.Item;
         var item7: tool.InventItem;
-        var itemData6: Rows.ItemRow2;
+        var itemData6: Data.Item;
         var item8: tool.InventItem;
-        var itemData7: Rows.ItemRow2;
+        var itemData7: Data.Item;
         var item9: tool.InventItem;
         var cd4: tool.Cooldown;
         var cd5: tool.Cooldown;
-        var itemData8: Rows.ItemRow2;
+        var itemData8: Data.Item;
         var item10: tool.InventItem;
         super.onCooldownEnd(k, idx);
         var enumParam: String = "casting";
@@ -60,28 +60,28 @@ class LeechBuff extends PassivePower {
                 itemData = null;
             } else {
                 item3 = this.item;
-                itemData = (cast item3.getItemData());
+                itemData = (item3.getItemData());
             }
             var propsPrct: Null<Float> = itemData.props.prct;
             if (this.item == null) {
                 itemData2 = null;
             } else {
                 item4 = this.item;
-                itemData2 = (cast item4.getItemData());
+                itemData2 = (item4.getItemData());
             }
             var prctOfLifeToReduce2: Float = cast(propsPrct, Float) - cast(itemData2.commonProps.customScaling, Float) * (tier - 1);
             if (this.item == null) {
                 itemData3 = null;
             } else {
                 item5 = this.item;
-                itemData3 = (cast item5.getItemData());
+                itemData3 = (item5.getItemData());
             }
             var commonPropsScaledValueCap: Float = cast(itemData3.commonProps.scaledValueCap, Float);
             if (this.item == null) {
                 itemData4 = null;
             } else {
                 item6 = this.item;
-                itemData4 = (cast item6.getItemData());
+                itemData4 = (item6.getItemData());
             }
             var propsPrct2: Float = cast(itemData4.props.prct, Float);
             if (prctOfLifeToReduce2 < commonPropsScaledValueCap) {
@@ -115,7 +115,7 @@ class LeechBuff extends PassivePower {
                 itemData5 = null;
             } else {
                 item7 = this.item;
-                itemData5 = (cast item7.getItemData());
+                itemData5 = (item7.getItemData());
             }
             owner5.setAffectS(28, cast(itemData5.props.duration, Float));
             var owner2: Entity = this.owner;
@@ -123,7 +123,7 @@ class LeechBuff extends PassivePower {
                 itemData6 = null;
             } else {
                 item8 = this.item;
-                itemData6 = (cast item8.getItemData());
+                itemData6 = (item8.getItemData());
             }
             owner2.setAffectS(78, cast(itemData6.props.duration2, Float));
             var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
@@ -132,7 +132,7 @@ class LeechBuff extends PassivePower {
                 itemData7 = null;
             } else {
                 item9 = this.item;
-                itemData7 = (cast item9.getItemData());
+                itemData7 = (item9.getItemData());
             }
             cd2.setF("LeechBuffEnd", cast(itemData7.props.duration2, Float) * cd3.baseFps, false);
             if (this.item.hasAffix("EternalHunger")) {
@@ -142,7 +142,7 @@ class LeechBuff extends PassivePower {
                     itemData8 = null;
                 } else {
                     item10 = this.item;
-                    itemData8 = (cast item10.getItemData());
+                    itemData8 = (item10.getItemData());
                 }
                 cd4.setF("checkEternalHunger", cast(itemData8.props.duration2, Float) * cd5.baseFps, false);
             }
@@ -165,7 +165,7 @@ class LeechBuff extends PassivePower {
 
     public function onOwnerAttackResultDealt(atk: tool.atk.AttackData, target: Entity): Void {
         if (this.cd.has("checkEternalHunger") && this.item.hasAffix("EternalHunger") && target.life <= 0 && Std.is(target, en.Mob) && !(cast target : en.Mob).isTrashMob()) {
-            var affInf: Rows.AffixRow = Data.affix.byId.get("EternalHunger");
+            var affInf = Data.affix.byId.get("EternalHunger");
             this.owner.setAffectS(78, this.owner.getHighestAffectDurationS(78) + cast(affInf.props.duration, Float));
             var cd3: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;

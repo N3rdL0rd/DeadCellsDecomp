@@ -137,19 +137,19 @@ class CellFlask extends en.deco.Pendulum {
         this.cont.addChildAt(this.item, en.deco.CellFlask.DP_ITEM);
         var colorLiquid: String = "";
         var flip: Bool = false;
-        var tier12: String = ii.getItemData().tier1;
+        var tier12: String = ii.getItemData().tier1Id.toString();
         if (tier12 == "Brutality") {
-            if (ii.getItemData().tier1 != null) {
-                hasTier = ii.getItemData().tier2 != null;
+            if (ii.getItemData().tier1Id != null) {
+                hasTier = ii.getItemData().tier2Id != null;
             } else {
                 hasTier = false;
             }
             if (hasTier) {
-                var tier22: String = ii.getItemData().tier2;
+                var tier22: String = ii.getItemData().tier2Id.toString();
                 if (tier22 == "Tactic") {
                     colorLiquid = "RedPurple";
                 } else {
-                    if (ii.getItemData().tier2 == "Survival") {
+                    if (ii.getItemData().tier2Id == Data.TierKind.Survival) {
                         colorLiquid = "RedGreen";
                     }
                 }
@@ -157,20 +157,20 @@ class CellFlask extends en.deco.Pendulum {
                 colorLiquid = "Red";
             }
         } else {
-            var tier13: String = ii.getItemData().tier1;
+            var tier13: String = ii.getItemData().tier1Id.toString();
             if (tier13 == "Tactic") {
-                if (ii.getItemData().tier1 != null) {
-                    hasTier2 = ii.getItemData().tier2 != null;
+                if (ii.getItemData().tier1Id != null) {
+                    hasTier2 = ii.getItemData().tier2Id != null;
                 } else {
                     hasTier2 = false;
                 }
                 if (hasTier2) {
-                    var tier23: String = ii.getItemData().tier2;
+                    var tier23: String = ii.getItemData().tier2Id.toString();
                     if (tier23 == "Brutality") {
                         flip = true;
                         colorLiquid = "RedPurple";
                     } else {
-                        if (ii.getItemData().tier2 == "Survival") {
+                        if (ii.getItemData().tier2Id == Data.TierKind.Survival) {
                             flip = true;
                             colorLiquid = "GreenPurple";
                         }
@@ -179,20 +179,20 @@ class CellFlask extends en.deco.Pendulum {
                     colorLiquid = "Purple";
                 }
             } else {
-                var tier14: String = ii.getItemData().tier1;
+                var tier14: String = ii.getItemData().tier1Id.toString();
                 if (tier14 == "Survival") {
-                    if (ii.getItemData().tier1 != null) {
-                        hasTier3 = ii.getItemData().tier2 != null;
+                    if (ii.getItemData().tier1Id != null) {
+                        hasTier3 = ii.getItemData().tier2Id != null;
                     } else {
                         hasTier3 = false;
                     }
                     if (hasTier3) {
-                        var tier24: String = ii.getItemData().tier2;
+                        var tier24: String = ii.getItemData().tier2Id.toString();
                         if (tier24 == "Brutality") {
                             flip = true;
                             colorLiquid = "RedGreen";
                         } else {
-                            if (ii.getItemData().tier2 == "Tactic") {
+                            if (ii.getItemData().tier2Id == Data.TierKind.Tactic) {
                                 colorLiquid = "GreenPurple";
                             }
                         }
@@ -200,7 +200,7 @@ class CellFlask extends en.deco.Pendulum {
                         colorLiquid = "Green";
                     }
                 } else {
-                    if (ii.getItemData().group == 9) {
+                    if (ii.getItemData().group == Data.Item_group.Meta) {
                         colorLiquid = "Meta";
                     } else {
                         colorLiquid = "NoColor";

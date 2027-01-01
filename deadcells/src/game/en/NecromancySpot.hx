@@ -166,8 +166,8 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         var lifeTier: Int = this._level.map.mobLifeTier;
         var x: Float;
         var y: Float;
-        var inf: Rows.MobRow = Data.mob.byId.get(this.mobKind);
-        var cy: Int = (inf.genTags & 1 << 4 != 0 ? this._level.map.getCeilY(this.cx, this.cy, null, null) : this.cy);
+        var inf = Data.mob.byId.get(this.mobKind);
+        var cy: Int = (inf.genTags.has(Data.Mob_genTags.StartOnCeiling) ? this._level.map.getCeilY(this.cx, this.cy, null, null) : this.cy);
         var e: en.Mob = en.Mob.create(this.mobKind, this._level, this.cx, cy, dmgTier, lifeTier);
         var v: Int;
         for (l in e.loots) {

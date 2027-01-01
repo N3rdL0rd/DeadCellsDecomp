@@ -11,7 +11,7 @@ import libs.heaps.slib.SpritePivot;
 class Dodge extends tool.HeroMainSkill {
     public var dodgeHold: Bool = false;
 
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Data.Hero_skills) {
         super(hero, game, skillInfos);
     }
 
@@ -137,7 +137,7 @@ class Dodge extends tool.HeroMainSkill {
         var rand: Float;
         var rand2: Float;
         if (this.hero.inventory.hasEquipedAffix("BombDodge") && !this.cd.has("bombDodge")) {
-            var inf: Rows.AffixRow = Data.affix.byId.get("BombDodge");
+            var inf = Data.affix.byId.get("BombDodge");
             var cd3: tool.Cooldown = this.cd;
             cd3.setF("bombDodge", cast(inf.props.coolDown, Float) * this.cd.baseFps, false);
             var g: en.Grenade = new en.Grenade(this.hero, 3.0);
@@ -238,7 +238,7 @@ class Dodge extends tool.HeroMainSkill {
                     }
                     dist = Math.sqrt(distSq);
                 }
-                var inf2: Rows.AffixRow = inf;
+                var inf2: Data.Affix = inf;
                 flag = dist <= cast(inf2.props.radius, Float);
             } else {
                 flag = false;
@@ -640,7 +640,7 @@ class Dodge extends tool.HeroMainSkill {
                     survivalTier9 = tacticTier2;
                 }
                 var grenade: en.Grenade = g;
-                var inf3: Rows.AffixRow = inf;
+                var inf3: Data.Affix = inf;
                 var propsPower: Dynamic = inf3.props.power;
                 var brutalityTier: Int;
                 if (survivalTier9 < brutalityTier2) {
@@ -657,7 +657,7 @@ class Dodge extends tool.HeroMainSkill {
     };
         }
         if (this.hero.inventory.hasEquipedAffix("PoisonDodge") && this.hero.distToGroundCase() <= 3.0) {
-            var inf: Rows.AffixRow = Data.affix.byId.get("PoisonDodge");
+            var inf = Data.affix.byId.get("PoisonDodge");
             var level2: pr.Level = this.hero._level;
             var cx: Int = this.hero.cx + -2;
             var groundY: Int = this.hero._level.map.getGroundY(this.hero.cx, this.hero.cy);
@@ -718,7 +718,7 @@ class Dodge extends tool.HeroMainSkill {
             level6.addAreaAffectS(cx3, groundY5, rand2 * cast(inf.props.aoeDuration, Float), 90, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, (survivalTier < brutalityTier7 ? brutalityTier7 : survivalTier)), null);
         }
         if (this.hero.inventory.hasItem("P_Caltrops")) {
-            var info: Rows.ItemRow2 = Data.item.byId.get("P_Caltrops");
+            var info = Data.item.byId.get("P_Caltrops");
             var count: Null<Int> = info.commonProps.ammo;
             var delay: Float = this.duration / cast(count, Int);
             var levelMap: LevelMap = this.hero._level.map;
@@ -765,14 +765,14 @@ class Dodge extends tool.HeroMainSkill {
         }
         var duration: Null<Float>;
         if (this.hero.inventory.hasItem("P_DodgeHeal")) {
-            duration = (cast Data.item.byId.get("P_DodgeHeal") : Rows.ItemRow2).props.duration;
+            duration = Data.item.byId.get("P_DodgeHeal").props.duration;
             this.hero.setAffectS(41, cast(duration, Float));
             if (playFX) {
                 this.hero._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.perk_perfectdodge_frenzy, null, null, null);
             }
         }
         if (this.hero.inventory.hasItem("P_DodgeSlow")) {
-            var inf: Rows.ItemRow2 = Data.item.byId.get("P_DodgeSlow");
+            var inf = Data.item.byId.get("P_DodgeSlow");
             if (playFX) {
                 this.hero._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.perk_perfectdodge_tactical_retreat, null, null, null);
                 var lightX: en.Hero = this.hero;
@@ -825,7 +825,7 @@ class Dodge extends tool.HeroMainSkill {
                     var flag2: Bool;
                     flag2 = false;
                     var toFloat: Float = Cdb.toFloat(propsDuration);
-                    var duration: Float = Const.scaleValueToTier(toFloat, this.hero.getRelevantPerkTier(inf.id), cast(inf.commonProps.customScaling, Float));
+                    var duration: Float = Const.scaleValueToTier(toFloat, this.hero.getRelevantPerkTier(inf.id.toString()), cast(inf.commonProps.customScaling, Float));
                     duration = Math.min(cast(inf.commonProps.scaledValueCap, Float), duration);
                     e2.setAffectS(133, duration, inf.props.count, null);
                 }

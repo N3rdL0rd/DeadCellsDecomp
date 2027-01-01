@@ -12,9 +12,9 @@ class OffHandRanged extends tool.weap.BaseBow {
 
     public function getMainWeapon(): tool.Weapon {
         var item: tool.InventItem = this.item;
-        var k: String = item.getItemData().commonProps.item;
+        var k: String = item.getItemData().commonProps.itemId.toString();
         for (weapon in this.owner.weaponsManager.mainWeapons) {
-            if (weapon != null && weapon.wInfos.item == k) {
+            if (weapon != null && weapon.wInfos.itemId.toString() == k) {
                 return weapon;
             }
         }

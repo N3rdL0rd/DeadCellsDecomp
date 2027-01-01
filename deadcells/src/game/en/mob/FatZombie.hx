@@ -183,7 +183,7 @@ class FatZombie extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         this.tweens = new Array();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("rollUp");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("rollUp");
         this.roll = super.createOldMobSkill(inf);
         this.roll.addSurroundingCircle(inf.radius, 12.0);
         this.roll.dynOnChargeStart = function(): Array<Int> {
@@ -253,7 +253,7 @@ class FatZombie extends en.Mob {
         var destX: Float = 0.0;
         var destY: Float = 0.0;
         var peakY: Float = 0.0;
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("jump");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("jump");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk.addFrontRect(cast(inf3.props.distance, Float), 3.0, null, null, null);
         atk.canUse = () -> !this.moveBlocked();
@@ -816,7 +816,7 @@ class FatZombie extends en.Mob {
                         }
                         if (flag) {
                             var this3: en.mob.FatZombie = this;
-                            var inf2: Rows.MobSkillRow = inf3;
+                            var inf2: Data.Mob_skill = inf3;
                             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this3, inf2.power, null);
                             a.addTag(7);
                             tool.atk.AttackUtils.hit(a, e);

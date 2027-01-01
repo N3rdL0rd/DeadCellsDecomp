@@ -60,7 +60,7 @@ class HeroDeadCorpse extends Entity {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var inf: Rows.SkinRow = this.from.getSkinInfo();
+        var inf: Data.Skin = this.from.getSkinInfo();
         super.set_easeSpritePos(true);
         var animGroup: String = "lethalHit";
         var spriteLib: SpriteLib = Assets.getHeroLib(inf);

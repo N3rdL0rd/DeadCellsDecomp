@@ -241,7 +241,7 @@ class ErrorHandler {
             if (Main.ME != null && Main.ME.user != null) {
                 var u: User = Main.ME.user;
                 var u1UserId: Int = u.userId;
-                var progress: Array<{ var investedCells: Int; var isUnlocked: Bool; var item: String; }> = (u.itemMeta.itemProgress == null ? null : [for (p in (cast u.itemMeta.itemProgress : Array<tool.ItemMetaManager.ItemProgress>)) (p == null ? null : { item: ((cast Data.item.byId.get(p.itemId) : Rows.ItemRow2) == null ? null : (Data.item.byId : haxe.Constraints.IMap<String, Rows.ItemRow2>).get(p.itemId).id), isUnlocked: p.unlocked, investedCells: p.investedCells })]);
+                var progress: Array<{ var investedCells: Int; var isUnlocked: Bool; var item: String; }> = (u.itemMeta.itemProgress == null ? null : [for (p in (cast u.itemMeta.itemProgress : Array<tool.ItemMetaManager.ItemProgress>)) (p == null ? null : { item: (Data.item.byId.get(p.itemId) == null ? null : (cast Data.item.byId : haxe.Constraints.IMap<String, Data.ItemDef>).get(p.itemId).id), isUnlocked: p.unlocked, investedCells: p.investedCells })]);
                 obj.user = cast { userId: u1UserId, itemProgress: progress, permanentItems: u.itemMeta.permanentItems, bossRuneActivated: u.bossRuneActivated, flags: u.flags, deathMoney: u.deathMoney, maxHealings: u.itemMeta.getHealingsCount(), story: (u.story == null ? null : tool.ErrorHandler.prepareStoryObject(u.story)), heroSkin: u.heroSkin, heroHeadSkin: u.heroHeadSkin };
             }
         } catch (var4:Dynamic) {

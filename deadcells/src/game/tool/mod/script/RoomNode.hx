@@ -74,12 +74,12 @@ class RoomNode {
     }
 
     public function isSpecificRoom(_roomName: String): Bool {
-        var room: { var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; } = Data.room.resolve(_roomName, true);
+        var room = Data.room.resolve(_roomName, true);
         if (room == null) {
             throw "isSpecificRoom : The room called \"" + _roomName + "\" does not exist.";
         }
         var p_RoomNode: Pkg_level_RoomNode = this.p_RoomNode;
-        return p_RoomNode.forcedTemplate != null && p_RoomNode.forcedTemplate.id == room.id;
+        return p_RoomNode.forcedTemplate != null && p_RoomNode.forcedTemplate.id.toString() == room.id.toString();
     }
 
     public function setName(_roomName: String): tool.mod.script.RoomNode {
@@ -190,9 +190,9 @@ class RoomNode {
     }
 
     public function calcTypeDistance(_typeName: String, _checkThis: Bool): Int {
-        var rooms: Array<{ var color: Int; var id: String; }> = ([] : Array<{ var color: Int; var id: String; }>);
-        for (item in (cast (cast (Data.roomType.all)) : Array<{ var color: Int; var id: String; }>)) {
-            if (item.id == _typeName) {
+        var rooms: Array<Data.RoomType> = ([] : Array<Data.RoomType>);
+        for (item in Data.roomType.all.castArray()) {
+            if (item.id.toString() == _typeName) {
                 rooms.push(item);
             }
         }
@@ -203,9 +203,9 @@ class RoomNode {
     }
 
     public function setType(_typeName: String): Void {
-        var rooms: Array<{ var color: Int; var id: String; }> = ([] : Array<{ var color: Int; var id: String; }>);
-        for (item in (cast (cast (Data.roomType.all)) : Array<{ var color: Int; var id: String; }>)) {
-            if (item.id == _typeName) {
+        var rooms: Array<Data.RoomType> = ([] : Array<Data.RoomType>);
+        for (item in Data.roomType.all.castArray()) {
+            if (item.id.toString() == _typeName) {
                 rooms.push(item);
             }
         }
@@ -233,7 +233,7 @@ class RoomNode {
     }
 
     public function forceBiome(_biomeName: String): tool.mod.script.RoomNode {
-        var biome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<DynElem>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; } = Data.biome.resolve(_biomeName, true);
+        var biome = Data.biome.resolve(_biomeName, true);
         if (biome == null) {
             throw "forceBiome : The biome called \"" + _biomeName + "\" does not exist.";
         }
@@ -247,7 +247,7 @@ class RoomNode {
     }
 
     public function setItemInWall(_itemName: String): tool.mod.script.RoomNode {
-        var item: Rows.ItemRow2 = Data.item.resolve(_itemName, true);
+        var item = Data.item.resolve(_itemName, true);
         if (item == null) {
             throw "setItemInWall : The item called \"" + _itemName + "\" does not exist.";
         }

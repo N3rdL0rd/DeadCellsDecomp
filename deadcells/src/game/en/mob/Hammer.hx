@@ -277,7 +277,7 @@ class Hammer extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("jumpBack");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("jumpBack");
         var s: OldSkill = super.createOldSkill(inf.id, function(value: Float): Void {
             this.spr.get_anim().stopWithStateAnims();
             this.get_mvWalk().hJump(-this.dir * cast(inf.props.distance, Float), 0.6, 1.4, false);
@@ -286,7 +286,7 @@ class Hammer extends en.Mob {
     this.spr.get_anim().play("idleAtkLoad", null, null).loop(null);
 };
         s.setTimers(inf.charge, inf.coolDown, null);
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("grenade");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("grenade");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         var a: tool.Area = new tool.Area(384.0, cast 72);
         a.setRelativePos(this, 0.0, 0.0);
@@ -457,7 +457,7 @@ class Hammer extends en.Mob {
         }
         return;
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("invoke");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("invoke");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addSurroundingCircle(inf2.radius);
         atk2.canUse = () -> this.countChildren() <= cast(inf2.props.max, Int);

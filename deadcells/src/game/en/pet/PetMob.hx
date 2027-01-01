@@ -37,11 +37,11 @@ class PetMob extends en.Mob {
     }
 
     @:s public var item: tool.InventItem;
-    public var _baseInfCache: Rows.ItemRow2;
-    public var _buffedInfCache: Rows.ItemRow2;
+    public var _baseInfCache: Data.Item;
+    public var _buffedInfCache: Data.Item;
     @:s public var followDistance: Int;
     public var teleJump: tool.skill.mobSkill.TeleJump;
-    public var teleJumpInf: Rows.MobSkillRow;
+    public var teleJumpInf: Data.Mob_skill;
     @:s public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
     @:s public var canBePet: Bool;
     @:s public var maxDuplicates: Int = 0;
@@ -250,7 +250,7 @@ class PetMob extends en.Mob {
         var parent2: en.Hero = (cast this.parent : en.Hero);
         var speedComboRun2: Float = parent2.speedComboRun;
         var spdComboKills: Float = parent2.spdComboKills;
-        var props: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = parent2.get_infos().props;
+        var props: Data.Hero_props = parent2.get_infos().props;
         var value6: Float = (spdComboKills >= props.speedComboMaxMobs ? 1.0 : (parent2.spdComboKills >= parent2.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
         var value7: Float = 1.0 + speedComboRun2 * value6;
         var highestAffectValue: Float = (parent2.affects[116].length > 0 ? parent2.getHighestAffectValue(116) : 0.0);
@@ -327,33 +327,33 @@ class PetMob extends en.Mob {
     }
 
     public function buff(): Void {
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var item5: tool.InventItem;
-        var itemData2: Rows.ItemRow2;
+        var itemData2: Data.Item;
         var item6: tool.InventItem;
-        var itemData3: Rows.ItemRow2;
-        var commonProps3: Rows.ItemRowCommonProps;
-        var item7: Rows.ItemRow2;
+        var itemData3: Data.Item;
+        var commonProps3: Data.Item_commonProps;
+        var item7: Data.Item;
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var buffedInfCache: Rows.ItemRow2;
+        var buffedInfCache: Data.Item;
         if (this._buffedInfCache != null) {
             buffedInfCache = this._buffedInfCache;
         } else {
             if (this._baseInfCache == null) {
                 var item3: tool.InventItem;
                 item3 = this.item;
-                itemData = (cast item3.getItemData());
+                itemData = (item3.getItemData());
                 this._baseInfCache = itemData;
             } else {
                 itemData = this._baseInfCache;
             }
-            var commonProps2: Rows.ItemRowCommonProps = itemData.commonProps;
-            var item4: Rows.ItemRow2 = (cast ((cast commonProps2 : Data.Item_commonProps).item));
+            var commonProps2: Data.Item_commonProps = itemData.commonProps;
+            var item4: Data.Item = (cast (commonProps2.item));
             if (item4 == null) {
                 if (this._baseInfCache == null) {
                     item5 = this.item;
-                    itemData2 = (cast item5.getItemData());
+                    itemData2 = (item5.getItemData());
                     this._baseInfCache = itemData2;
                     buffedInfCache = itemData2;
                 } else {
@@ -362,13 +362,13 @@ class PetMob extends en.Mob {
             } else {
                 if (this._baseInfCache == null) {
                     item6 = this.item;
-                    itemData3 = (cast item6.getItemData());
+                    itemData3 = (item6.getItemData());
                     this._baseInfCache = itemData3;
                 } else {
                     itemData3 = this._baseInfCache;
                 }
                 commonProps3 = itemData3.commonProps;
-                item7 = (cast ((cast commonProps3 : Data.Item_commonProps).item));
+                item7 = (cast (commonProps3.item));
                 this._buffedInfCache = item7;
                 buffedInfCache = item7;
             }
@@ -940,7 +940,7 @@ class PetMob extends en.Mob {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        return this.canBePet && this._level.map.infos.group == 1;
+        return this.canBePet && this._level.map.infos.group == Data.Level_group.Transition;
     }
 
     public override function onFocus(): Void {

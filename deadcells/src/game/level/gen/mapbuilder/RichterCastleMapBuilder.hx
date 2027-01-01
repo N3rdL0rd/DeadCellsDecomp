@@ -14,7 +14,7 @@ import level.gen.MapBuilder;
 import libs.Rand;
 
 class RichterCastleMapBuilder extends MapBuilder {
-    public function new(user: User, infos: Rows.LevelRow2, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand) {
+    public function new(user: User, infos: Data.Level, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<RoomNode>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand) {
         super(user, infos, seed, genMapData, rnd);
     }
 
@@ -39,7 +39,7 @@ class RichterCastleMapBuilder extends MapBuilder {
             var rdFlags: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
             rdFlags.set(RoomFlag.TemplateFlip);
         }
-        if (rn.template.dat.flags & 1 << 3 != 0) {
+        if (rn.template.dat.flags.has(Data.Room_flags.Holes)) {
             var rdFlags2: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
             rdFlags2.set(RoomFlag.Holes);
         }
@@ -138,7 +138,7 @@ class RichterCastleMapBuilder extends MapBuilder {
                 for (m in rd.markers.copy()) {
                     dataRoomMarker = Data.roomMarker;
                     byId = dataRoomMarker.byId;
-                    if (!(cast dataRoomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
+                    if (!(cast dataRoomMarker.byId.get(m.kind) : Data.RoomMarker).keep && p.cx == m.cx && p.cy == m.cy) {
                         rd.markers.remove(m);
                     }
                 }

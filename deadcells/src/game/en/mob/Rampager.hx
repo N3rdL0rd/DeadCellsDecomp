@@ -115,7 +115,7 @@ class Rampager extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("jumpBack");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("jumpBack");
         this.jumpBackSkl = super.createOldMobSkill(inf);
         this.jumpBackSkl.addSurroundingCircle(inf.radius);
         this.jumpBackSkl.dynOnChargeStart = () -> {
@@ -166,7 +166,7 @@ class Rampager extends en.Mob {
     };
         this.initAtk("chain 2", "chain 1", "fxRampagerAtkB");
         this.initAtk("chain 1", "chain 2", "fxRampagerAtkA");
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("rampage");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("rampage");
         this.rampageSkl = super.createOldMobSkill(inf2);
         this.rampageSkl.dynOnChargeStart = function() {
         this.rampageSkl.playChargeSfx(null, null);
@@ -219,7 +219,7 @@ class Rampager extends en.Mob {
     }
 
     public function initAtk(id: String, chainWith: String, fxId: String): tool.skill.OldMobSkill {
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos(id);
+        var inf: Data.Mob_skill = super.getOldSkillInfos(id);
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, 3.0, null, null, null);
         atk.dynOnChargeStart = () -> {
@@ -288,7 +288,7 @@ class Rampager extends en.Mob {
                 this.queueAttack(downcast, false, null);
             } else {
                 if (this._infos == null) {
-                    var mobData: Rows.MobRow;
+                    var mobData: Data.Mob;
                     mobData = Data.mob.byId.get(this.type);
                     this._infos = mobData;
                 }
@@ -298,7 +298,7 @@ class Rampager extends en.Mob {
                 var cd4: tool.Cooldown = this.cd;
                 var cd3: tool.Cooldown = this.cd;
                 if (this._infos == null) {
-                    var mobData: Rows.MobRow;
+                    var mobData: Data.Mob;
                     mobData = Data.mob.byId.get(this.type);
                     this._infos = mobData;
                 }
@@ -307,7 +307,7 @@ class Rampager extends en.Mob {
             }
         };
         atk.dynOnTouchEntity = (e) -> {
-        var mobData: Rows.MobRow;
+        var mobData: Data.Mob;
         tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         if (e.life > 0 && !e.destroyed) {
             var bump: Float = this.dir * cast(inf.props.bump, Float);

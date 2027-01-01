@@ -74,7 +74,7 @@ class DeathSickle extends Entity {
         if (!setFrame.destroyed && setFrame.stack.length > 0) {
             setFrame.stack[setFrame.stack.length - 1].speed = speed;
         }
-        var deathInf: Rows.MobRow = Data.mob.byId.get("Death");
+        var deathInf = Data.mob.byId.get("Death");
         super.setGlowColor(cast(deathInf.glowInnerColor, Int), deathInf.glowOuterColor, null, null);
     }
 

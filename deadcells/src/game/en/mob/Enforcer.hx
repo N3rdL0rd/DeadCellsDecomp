@@ -156,7 +156,7 @@ class Enforcer extends en.Mob {
         fxs.set("shieldlessSlash1", "fxEnforcerAtkC1/fxEnforcerAtkC1");
         fxs.set("shieldlessSlash2", "fxEnforcerAtkC2/fxEnforcerAtkC2");
         var initAtk: ((String, Bool, Bool, String) -> ((Entity) -> Void)) = (skillName, bump2, needShield2, followUp) -> {
-        var inf: Rows.MobSkillRow = this.getOldSkillInfos(skillName);
+        var inf: Data.Mob_skill = this.getOldSkillInfos(skillName);
         var atk: tool.skill.OldMobSkill = this.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, this.hei / 24.0 * 1.5, null, null, null);
         atk.canUse = () -> this.shielded == needShield2;
@@ -602,7 +602,7 @@ class Enforcer extends en.Mob {
         atk.dynOnTouchEntity = dynOnTouchEntity;
         return dynOnTouchEntity;
     };
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shieldBash");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("shieldBash");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, this.hei / 24.0 * 1.5, null, null, null);
         atk.canUse = () -> this.shielded;
@@ -765,10 +765,10 @@ class Enforcer extends en.Mob {
         var n55: Int;
         var n56: Int;
         var n57: Int;
-        var mobSkill: Rows.MobSkillRow;
-        var props2: Rows.MobSkillRowProps;
-        var mobSkill2: Rows.MobSkillRow;
-        var props3: Rows.MobSkillRowProps;
+        var mobSkill: Data.Mob_skill;
+        var props2: Data.Mob_skill_props;
+        var mobSkill2: Data.Mob_skill;
+        var props3: Data.Mob_skill_props;
         tool.OnionSkin.fromEntity(this, null, 15902208, 0.4);
         var res: HitResult = HitResult.Miss;
         var radius: Float = inf.radius;
@@ -1420,7 +1420,7 @@ class Enforcer extends en.Mob {
                 return false;
             }
             for (weapon in hero.weaponsManager.mainWeapons) {
-                if (weapon != null && weapon.isCharging() && weapon.itemInf.group == 6) {
+                if (weapon != null && weapon.isCharging() && weapon.itemInf.group == Data.Item_group.Shield) {
                     return false;
                 }
             }

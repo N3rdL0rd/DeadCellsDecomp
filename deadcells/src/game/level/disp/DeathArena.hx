@@ -15,22 +15,22 @@ import libs.Cooldown.CdInst;
 import level.BiomeDisp;
 
 class DeathArena extends BiomeDisp {
-    public var glowFx: { var inf: Rows.LevelParallaxRow; var parallax: Parallax; var sprites: Array<HSprite>; };
-    public var fogFx: { var inf: Rows.LevelParallaxRow; var parallax: Parallax; var sprites: Array<HSprite>; };
-    public var ghostFx: { var inf: Rows.LevelParallaxRow; var parallax: Parallax; var sprites: Array<HSprite>; };
-    public var phantomFx: { var inf: Rows.LevelParallaxRow; var parallax: Parallax; var sprites: Array<HSprite>; };
-    public var spectreLoopFx: { var inf: Rows.LevelParallaxRow; var parallax: Parallax; var sprites: Array<HSprite>; };
-    public var spectreFx: { var inf: Rows.LevelParallaxRow; var parallax: Parallax; var sprites: Array<HSprite>; };
-    public var parallaxFx: Array<{ var inf: Rows.LevelParallaxRow; var parallax: Parallax; var sprites: Array<HSprite>; }>;
+    public var glowFx: { var inf: Data.Level_parallax; var parallax: Parallax; var sprites: Array<HSprite>; };
+    public var fogFx: { var inf: Data.Level_parallax; var parallax: Parallax; var sprites: Array<HSprite>; };
+    public var ghostFx: { var inf: Data.Level_parallax; var parallax: Parallax; var sprites: Array<HSprite>; };
+    public var phantomFx: { var inf: Data.Level_parallax; var parallax: Parallax; var sprites: Array<HSprite>; };
+    public var spectreLoopFx: { var inf: Data.Level_parallax; var parallax: Parallax; var sprites: Array<HSprite>; };
+    public var spectreFx: { var inf: Data.Level_parallax; var parallax: Parallax; var sprites: Array<HSprite>; };
+    public var parallaxFx: Array<{ var inf: Data.Level_parallax; var parallax: Parallax; var sprites: Array<HSprite>; }>;
     public var skyAnimation: en.mob.boss.death.DeathArenaSkySpr;
 
     public function new(p: pr.Level, map: LevelMap) {
-        super(p, map, (cast Data.level.byId.get("DeathArena") : Rows.LevelRow2).parallax);
+        super(p, map, Data.level.byId.get("DeathArena").parallax);
         this.junkMode = JunkMode.OnlyInside;
         this.fxTorch = "fxTorchTurquoise";
         this.fxCauldron = "fxTorchYellow";
         this.fxBrasero = "fxTorchYellow";
-        this.parallaxFx = ([] : Array<{ var inf: Rows.LevelParallaxRow; var parallax: Parallax; var sprites: Array<HSprite>; }>);
+        this.parallaxFx = ([] : Array<{ var inf: Data.Level_parallax; var parallax: Parallax; var sprites: Array<HSprite>; }>);
         this.glowFx = { sprites: ([] : Array<HSprite>), parallax: null, inf: null };
         this.fogFx = { sprites: ([] : Array<HSprite>), parallax: null, inf: null };
         this.ghostFx = { sprites: ([] : Array<HSprite>), parallax: null, inf: null };
@@ -276,8 +276,8 @@ class DeathArena extends BiomeDisp {
         super.applyScatterConf(s, kind);
     }
 
-    public override function renderParallax(infos: Rows.LevelParallaxRow, parallaxName: String): Void {
-        var infosName: String = infos.name;
+    public override function renderParallax(infos: Data.Level_parallax, parallaxName: String): Void {
+        var infosName: String = infos.name.toString();
         switch (infosName) {
             case "DeathArena_fogFX":
                 this.addFogFx(infos);
@@ -296,8 +296,8 @@ class DeathArena extends BiomeDisp {
         }
     }
 
-    public override function onAddParallax(inf: Rows.LevelParallaxRow, p: Parallax, pg: ParallaxGroup): Void {
-        if (inf.name == "DeathArena_sky") {
+    public override function onAddParallax(inf: Data.Level_parallax, p: Parallax, pg: ParallaxGroup): Void {
+        if (inf.name == Data.Level_parallaxKind.DeathArena_sky) {
             this.glowFx.parallax = p;
             this.fogFx.parallax = p;
             this.ghostFx.parallax = p;
@@ -309,8 +309,8 @@ class DeathArena extends BiomeDisp {
         }
     }
 
-    public function getBlendMode(inf: Rows.LevelParallaxRow): h2d.BlendMode {
-        var infBlendMode: Int = inf.blendMode;
+    public function getBlendMode(inf: Data.Level_parallax): h2d.BlendMode {
+        var infBlendMode: Int = inf.blendMode.toInt();
         switch (infBlendMode) {
             case 0:
                 return h2d.BlendMode.None;
@@ -339,7 +339,7 @@ class DeathArena extends BiomeDisp {
         }
     }
 
-    public function addGlowFx(inf: Rows.LevelParallaxRow): Void {
+    public function addGlowFx(inf: Data.Level_parallax): Void {
         var glowFxSpr: HSprite = new HSprite(this.level.slib, "fx_glow");
         this.level.scroller.addChildAt(glowFxSpr, Const.DP_BACKGROUND);
         var glowFxSprPivot: SpritePivot = glowFxSpr.pivot;
@@ -359,7 +359,7 @@ class DeathArena extends BiomeDisp {
         this.glowFx.inf = inf;
     }
 
-    public function addFogFx(inf: Rows.LevelParallaxRow): Void {
+    public function addFogFx(inf: Data.Level_parallax): Void {
         var fogFxSpr1: HSprite = new HSprite(this.level.slib, "fx_fog1");
         this.level.scroller.addChildAt(fogFxSpr1, Const.DP_BACKGROUND);
         var fogFxSpr1Pivot: SpritePivot = fogFxSpr1.pivot;
@@ -387,7 +387,7 @@ class DeathArena extends BiomeDisp {
         this.fogFx.inf = inf;
     }
 
-    public function addGhostFx(inf: Rows.LevelParallaxRow): Void {
+    public function addGhostFx(inf: Data.Level_parallax): Void {
         var ghostFxSpr: HSprite = new HSprite(this.level.slib, "fx_ghost1");
         this.level.scroller.addChildAt(ghostFxSpr, Const.DP_BACKGROUND);
         var ghostFxSprPivot: SpritePivot = ghostFxSpr.pivot;
@@ -407,7 +407,7 @@ class DeathArena extends BiomeDisp {
         this.ghostFx.inf = inf;
     }
 
-    public function addPhantomFx(inf: Rows.LevelParallaxRow): Void {
+    public function addPhantomFx(inf: Data.Level_parallax): Void {
         var phantomFxSpr: HSprite = new HSprite(this.level.slib, "fx_phantom");
         this.level.scroller.addChildAt(phantomFxSpr, Const.DP_BACKGROUND);
         var phantomFxSprPivot: SpritePivot = phantomFxSpr.pivot;
@@ -427,7 +427,7 @@ class DeathArena extends BiomeDisp {
         this.phantomFx.inf = inf;
     }
 
-    public function addSpectreFx(inf: Rows.LevelParallaxRow): Void {
+    public function addSpectreFx(inf: Data.Level_parallax): Void {
         var spectreFxSpr1: HSprite = new HSprite(this.level.slib, "fx_spectre1");
         this.level.scroller.addChildAt(spectreFxSpr1, Const.DP_BACKGROUND);
         var spectreFxSpr1Pivot: SpritePivot = spectreFxSpr1.pivot;
@@ -455,7 +455,7 @@ class DeathArena extends BiomeDisp {
         this.spectreFx.inf = inf;
     }
 
-    public function addSpectreLoopFx(inf: Rows.LevelParallaxRow): Void {
+    public function addSpectreLoopFx(inf: Data.Level_parallax): Void {
         var spectreLoopFxSpr: HSprite = new HSprite(this.level.slib, "fx_spectre3");
         this.level.scroller.addChildAt(spectreLoopFxSpr, Const.DP_BACKGROUND);
         var spectreLoopFxSprPivot: SpritePivot = spectreLoopFxSpr.pivot;
@@ -513,11 +513,11 @@ class DeathArena extends BiomeDisp {
             posY = Math.round((y1 - y0) * parallax_.scrollY + y0);
             for (spr in (cast pfx.sprites : Array<HSprite>)) {
                 spr.posChanged = true;
-                var infPosition: Rows.LevelParallaxRowPosition;
+                var infPosition: Data.Level_parallax_position;
                 infPosition = pfx.inf.position;
                 @:bypassAccessor spr.x = posX + cast(infPosition.offsetX, Int);
                 spr.posChanged = true;
-                var infPosition2: Rows.LevelParallaxRowPosition;
+                var infPosition2: Data.Level_parallax_position;
                 infPosition2 = pfx.inf.position;
                 @:bypassAccessor spr.y = posY + cast(infPosition2.offsetY, Int);
             }

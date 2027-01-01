@@ -262,10 +262,10 @@ class VaniaTorch extends Entity {
     public override function onDamage(a: tool.atk.AttackData): Void {
         var item: tool.InventItem;
         var drop: en.inter.ItemDrop;
-        var legendAffixes: Array<{ var affix: String; }>;
+        var legendAffixes: Array<Data.Item_legendAffixes>;
         var n: Int;
         var idx: Int;
-        var affix: { var affix: String; };
+        var affix: Data.Item_legendAffixes;
         var n3: Int;
         var idx2: Int;
         var n5: Int;
@@ -303,7 +303,7 @@ class VaniaTorch extends Entity {
                     item = tool.InventItem.fromItem("BouncingStone", 1);
                     item.addAffix("Colorless");
                     item.addAffix("Legendary");
-                    legendAffixes = cast item.getItemData().legendAffixes;
+                    legendAffixes = item.getItemData().legendAffixes;
                     if (legendAffixes != null) {
                         n = 0;
                         while (true) {
@@ -313,7 +313,7 @@ class VaniaTorch extends Entity {
                             idx = n;
                             n++;
                             affix = legendAffixes[idx];
-                            item.addAffix(affix.affix, true);
+                            item.addAffix(affix.affixId.toString(), true);
                         }
                     }
                     drop = new en.inter.ItemDrop(this._level, this.cx, this.cy, item, true, false);
@@ -323,7 +323,7 @@ class VaniaTorch extends Entity {
                     item = tool.InventItem.fromItem("RichterCross", 1);
                     item.addAffix("Colorless");
                     item.addAffix("Legendary");
-                    legendAffixes = cast item.getItemData().legendAffixes;
+                    legendAffixes = item.getItemData().legendAffixes;
                     if (legendAffixes != null) {
                         n3 = 0;
                         while (true) {
@@ -333,7 +333,7 @@ class VaniaTorch extends Entity {
                             idx2 = n3;
                             n3++;
                             affix = legendAffixes[idx2];
-                            item.addAffix(affix.affix, true);
+                            item.addAffix(affix.affixId.toString(), true);
                         }
                     }
                     drop = new en.inter.ItemDrop(this._level, this.cx, this.cy, item, true, false);
@@ -343,7 +343,7 @@ class VaniaTorch extends Entity {
                     item = tool.InventItem.fromItem("HolyWater", 1);
                     item.addAffix("Colorless");
                     item.addAffix("Legendary");
-                    legendAffixes = cast item.getItemData().legendAffixes;
+                    legendAffixes = item.getItemData().legendAffixes;
                     if (legendAffixes != null) {
                         n5 = 0;
                         while (true) {
@@ -353,7 +353,7 @@ class VaniaTorch extends Entity {
                             idx3 = n5;
                             n5++;
                             affix = legendAffixes[idx3];
-                            item.addAffix(affix.affix, true);
+                            item.addAffix(affix.affixId.toString(), true);
                         }
                     }
                     drop = new en.inter.ItemDrop(this._level, this.cx, this.cy, item, true, false);

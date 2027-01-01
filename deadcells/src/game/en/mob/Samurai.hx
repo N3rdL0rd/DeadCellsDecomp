@@ -18,7 +18,7 @@ class Samurai extends en.Mob {
 
     public static var __eclids: Array<Int> = [18133, 32068, 38538];
 
-    public var stanceInf: Rows.MobSkillRow;
+    public var stanceInf: Data.Mob_skill;
     public var isSlashing: Bool;
     @:s public var bulletProtec: en.Bullet;
 
@@ -82,7 +82,7 @@ class Samurai extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         var initSlash: ((String, String) -> (Void -> Void)) = function(id: String, followUp: String): (Void -> Void) {
-        var inf: Rows.MobSkillRow = this.getOldSkillInfos(id);
+        var inf: Data.Mob_skill = this.getOldSkillInfos(id);
         var atk: tool.skill.OldMobSkill = this.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, 4.0, null, null, null);
         atk.canUse = function(): Bool {
@@ -151,7 +151,7 @@ class Samurai extends en.Mob {
         var flag14: Bool;
         var n6: Int;
         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
-        var inf2: Rows.MobSkillRow;
+        var inf2: Data.Mob_skill;
         var absDiff: Float;
         var left: Int;
         var value2: Float;

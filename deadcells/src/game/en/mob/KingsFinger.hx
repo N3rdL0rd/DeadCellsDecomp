@@ -110,7 +110,7 @@ class KingsFinger extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shieldCharge");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("shieldCharge");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         var a: tool.Area = new tool.Area(24 * (cast(inf.props.range, Int) : Int), cast 72);
         a.setRelativePos(this, a.widPx * 0.5 + cast(inf.props.distance, Float) * 24.0, 12.0);
@@ -160,7 +160,7 @@ class KingsFinger extends en.Mob {
         this.removeAllAffects(15);
         return;
     };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("stomp");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("stomp");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         var propsRange: Float = cast(inf3.props.range, Int);
         var propsRange2: Null<Int> = inf3.props.range;
@@ -237,7 +237,7 @@ class KingsFinger extends en.Mob {
             this.atkFx = null;
         }
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("jumpBack");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("jumpBack");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(cast(inf2.props.range, Int), 3.0, null, null, null);
         atk2.canUse = () -> this.aTarget.get_pf() == this.get_pf();
@@ -326,7 +326,7 @@ class KingsFinger extends en.Mob {
     };
     }
 
-    public function stompHit(inf: Rows.MobSkillRow, scx: Float, scy: Int): Void {
+    public function stompHit(inf: Data.Mob_skill, scx: Float, scy: Int): Void {
         var diff: Float = scx - this.stompStart;
         var pow: Float = (inf.props.distance == null ? 1.0 : 1.0 - (diff < 0.0 ? -diff : diff) / cast(inf.props.distance, Float));
         this._level.fx.khStomp((scx + 0.5) * 24.0, (scy + 1) * 24, 5840463, 16204843, null, null);

@@ -33,7 +33,7 @@ class PurpleLevelIntro extends GameCinematic {
             finalStageTxt3.y = stage2 * 0.3;
             this.finalStageTxt.alpha = 0.0;
         }
-        this.lvlNameTxt = Assets.makeMedievalText("\"" + Lang.t.get((cast Data.level.byId.get(mainId) : Rows.LevelRow2).name, null) + "\"", true, null, null);
+        this.lvlNameTxt = Assets.makeMedievalText("\"" + Lang.t.get(Data.level.byId.get(mainId).name, null) + "\"", true, null, null);
         game.root.addChildAt(this.lvlNameTxt, Const.ROOT_DP_HUD);
         var lvlNameTxt2: Text = this.lvlNameTxt;
         var stage3: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());

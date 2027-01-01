@@ -173,7 +173,7 @@ class Shield extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("dash");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("dash");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(cast(inf.props.distance, Float), 4.0, null, null, null);
         atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };

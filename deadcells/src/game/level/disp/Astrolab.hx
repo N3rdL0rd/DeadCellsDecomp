@@ -40,7 +40,7 @@ class Astrolab extends BiomeDisp {
 
     public function new(p: pr.Level, map: LevelMap) {
         this.starAccu = 0.0;
-        super(p, map, (cast Data.level.byId.get("Astrolab") : Rows.LevelRow2).parallax);
+        super(p, map, Data.level.byId.get("Astrolab").parallax);
         Assets.loadAtlas(DynamicLoadAtlas.FxLibrarian);
         this.floorStampOffset = 5;
         this.bigFrontCornerMinHei = 4;
@@ -684,7 +684,7 @@ class Astrolab extends BiomeDisp {
             p.y = (lmapBounds6.yMax - lmapBounds6.yMin) * 0.33;
             var scat: Scatterer = new Scatterer(p);
             var sun: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/moon", 0, 0.5, 0.5, null), scat);
-            super.applyScatterConf(scat, this.lmap.biome.scatterConf);
+            super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
             sun.blendMode = h2d.BlendMode.None;
             p = super.createParallax(Const.DP_BACKGROUND, 0.045, 0.045);
             var lmapBounds7: h2d.col.Bounds = this.lmap.bounds;

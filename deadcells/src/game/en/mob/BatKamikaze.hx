@@ -19,7 +19,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
         tool.EntityHelper.EntityInit.spawn(e);
     }
 
-    @:generated public static function explode(source: Entity, inf: Rows.MobSkillRow): Void {
+    @:generated public static function explode(source: Entity, inf: Data.Mob_skill): Void {
         var pickFlag: Bool = false;
         var pickLimit: Null<Int> = null;
         var e: tool.Team.TeamIterator;
@@ -83,7 +83,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                 }
                 dist = Math.sqrt(distSq);
             }
-            var infProps: Rows.MobSkillRowProps = inf.props;
+            var infProps: Data.Mob_skill_props = inf.props;
             var flag: Bool;
             if (cast(inf.props.distance, Float) >= dist) {
                 var flag2: Bool;
@@ -768,7 +768,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                 }
                 dist = Math.sqrt(distSq);
             }
-            var infProps2: Rows.MobSkillRowProps;
+            var infProps2: Data.Mob_skill_props;
             infProps2 = inf.props;
             if (dist < cast(inf.props.distance, Float)) {
                 tool.atk.AttackUtils.createFromMobAndHit(source, inf.power, null, entity);
@@ -792,7 +792,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("core");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("core");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(inf.radius);
         atk.canUse = function(): Bool {
@@ -819,7 +819,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
             this._level.viewport.shakeS(1.0, 1.0, 0.5);
             en.mob.BatKamikazeTemplate.explode(this, inf);
             if (this.diffLayer >= 1) {
-                var inf2: Rows.MobSkillRow = this.getOldSkillInfos("sub");
+                var inf2: Data.Mob_skill = this.getOldSkillInfos("sub");
                 var n: Null<Int> = inf2.props.count;
                 var base: Float = 6.28 / cast(n, Int);
                 var s: Null<Float> = inf2.props.speed;
@@ -838,7 +838,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
             this.markAsSuicided();
             this.kill();
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("turbo");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("turbo");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addSurroundingCircle(inf2.radius);
         atk2.dynOnExecute = (inf) -> {

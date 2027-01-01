@@ -33,8 +33,8 @@ class Freeze extends tool.Weapon {
         var lMap: LevelMap = this.owner._level.map;
         while (true) {
             var value: Float = d;
-            var curSkillInf: Rows.StrikeRow = super.get_curSkillInf();
-            var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; } = curSkillInf.area;
+            var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
+            var area: Data.Weapon_strikeChain_area = curSkillInf.area;
             var flag: Bool;
             if (value < curSkillInf.area.width - 1.0) {
                 var n: Int = this.owner.cx + this.owner.dir * (d + 1);

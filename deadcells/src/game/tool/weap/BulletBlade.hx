@@ -20,7 +20,7 @@ class BulletBlade extends tool.Weapon {
         var owner: en.Hero = this.owner;
         var ownerX: Float = (owner.cx + owner.xr) * 24.0;
         var ownerDir: Float = this.owner.dir;
-        var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        var props: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
         var bump: Null<Float> = (props.bump == null ? cast 0 : super.get_curSkillInf().props.bump);
         return ownerX + ownerDir * (10.0 + 50.0 * cast(bump, Float));
     }
@@ -169,7 +169,7 @@ class BulletBlade extends tool.Weapon {
                 }
                 var atk: tool.atk.AttackData;
                 atk = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-                var curSkillInf: Rows.StrikeRow;
+                var curSkillInf: Data.Weapon_strikeChain;
                 curSkillInf = super.get_curSkillInf();
                 var dmgPower: Dynamic = curSkillInf.props.power2;
         var dmgRng: libs.Rand = null;
@@ -315,7 +315,7 @@ class BulletBlade extends tool.Weapon {
                     hasAmmo = false;
                 }
                 b.canStickInWall = !hasAmmo;
-                var curSkillInf2: Rows.StrikeRow;
+                var curSkillInf2: Data.Weapon_strikeChain;
                 curSkillInf2 = super.get_curSkillInf();
                 b.tail = en.BulletTail.Line(cast(curSkillInf2.glowColor, Int), 0.7, null);
                 var bSpr: HSprite;

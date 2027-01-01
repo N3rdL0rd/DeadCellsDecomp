@@ -46,7 +46,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var magmaBallPatterns: RandDeck<en.mob.boss.Dooku.Pattern>;
     public var grabbedHero: en.Hero = null;
     public var grabAtkFx: HParticle = null;
-    public var shootAngInf: Rows.MobSkillRow;
+    public var shootAngInf: Data.Mob_skill;
     @:s public var curAction: en.mob.boss.DookuAction = en.mob.boss.DookuAction.Idle;
     @:s public var nextAnticipatedAttack: en.mob.boss.DookuAction;
     @:s public var forcedNextAttack: en.mob.boss.DookuAction;
@@ -197,7 +197,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.nextAnticipatedAttack = en.mob.boss.DookuAction.ShootGrid;
         this.defeatAchievement = EAchievement.FIGHT_BEAT_DOOKU;
         if (this._level.game.isBossRush()) {
-            var id2: String = (this._level.game.bossRush.currentBossRushData.bossData : Data.BossRush_bosses).boss.id;
+            var id2: String = this._level.game.bossRush.currentBossRushData.bossData.boss.id.toString();
             if (id2 == "DookuBeast") {
                 this.destroy();
             } else {
@@ -599,7 +599,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.initCCAttack("cc", "cc1", ["atkALoad", "atkAEnd"], ["fxAtkAload", "fxAtkAEnd"], true);
         this.initCCAttack("cc1", "cc2", ["atkBLoad", "atkBEnd"], ["fxAtkBLoad", "fxAtkBEnd"]);
         this.initCCAttack("cc2", null, ["atkCLoad", "atkCEnd"], ["fxAtkCLoad", "fxAtkCEnd"], true);
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shootGrid");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("shootGrid");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, null, null);
         atk.dynOnChargeStart = () -> {
@@ -696,7 +696,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }, maxDelay + (this.bossRushModifiers.enabled ? this.bossRushModifiers.fireBallAdditionalDelay : 0.0));
         };
         atk.dynOnInterrupt = function(_arg): Void { this.delayer.cancelById("shootBall"); };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("magmaBall");
+        var inf1: Data.Mob_skill = super.getOldSkillInfos("magmaBall");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontCircle(inf1.radius, null, null);
         atk1.dynOnChargeStart = () -> {
@@ -801,7 +801,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         atk1.dynOnInterrupt = function(_arg): Void { this.delayer.cancelById("shootMagmaBall"); };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("batVolley");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("batVolley");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontCircle(inf2.radius, null, null);
         var propsCount2: Int = cast(inf2.props.count, Int);
@@ -832,14 +832,14 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var waveFrequencyTween: Null<Float> = inf2.props.width;
             var yOffset: Float = 14.399999999999999;
             for (sx in 0...Std.int(cast(inf2.props.count, Int))) {
-                var inf7: Rows.MobSkillRow;
+                var inf7: Data.Mob_skill;
                 inf7 = inf2;
-                var props2: Rows.MobSkillRowProps;
+                var props2: Data.Mob_skill_props;
                 props2 = inf7.props;
                 var speed: Null<Float> = props2.speed;
-                var inf8: Rows.MobSkillRow;
+                var inf8: Data.Mob_skill;
                 inf8 = inf2;
-                var props3: Rows.MobSkillRowProps;
+                var props3: Data.Mob_skill_props;
                 props3 = inf8.props;
                 var delay:Float = ((Std.int(cast(props3.count, Int)) : Int) - 1 - sx) * cast(spawnSpeed, Float);
                 if (maxDelay < delay) {
@@ -874,7 +874,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }, maxDelay);
         };
         atk2.dynOnInterrupt = function(_arg): Void { this.delayer.cancelById("shootBat"); };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("shadowStep");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("shadowStep");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.addSurroundingCircle(inf3.radius);
         atk3.canUse = () -> this.cd.has("onGroundRecent");
@@ -913,7 +913,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.resetAndWait(cast 1);
             }
         };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("teleport");
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk4.addSurroundingCircle(inf4.radius);
         atk4.canUse = () -> this.cd.has("onGroundRecent");
@@ -1033,7 +1033,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.resetAndWait(inf.lockAiAfter);
         };
         atk6.dynOnInterrupt = (r) -> {};
-        var inf5: Rows.MobSkillRow = super.getOldSkillInfos("grab");
+        var inf5: Data.Mob_skill = super.getOldSkillInfos("grab");
         var atk7: tool.skill.OldMobSkill = super.createOldMobSkill(inf5);
         atk7.addFrontCircle(inf5.radius, false, cast(inf5.props.distance, Float) * this.dir);
         atk7.canUseOn = (e) -> Std.is(e, en.Hero);
@@ -1100,7 +1100,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             return;
         };
-        var inf6: Rows.MobSkillRow = super.getOldSkillInfos("soulEater");
+        var inf6: Data.Mob_skill = super.getOldSkillInfos("soulEater");
         var atk8: tool.skill.OldMobSkill = super.createOldMobSkill(inf6);
         var ticksDone:Int=0;
         atk8.dynOnChargeStart=function():Int{
@@ -1214,7 +1214,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk8.dynOnInterrupt = dir13;
     }
 
-    public function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
+    public function applyBossRushModifier(bossRushProps: Data.BossRush_bosses_props): Void {
         this.bossRushModifiers.enabled = true;
         this.bossRushModifiers.magmaBallCd = bossRushProps.cd != null ? cast(bossRushProps.cd, Float) : 0.0;
         this.bossRushModifiers.magmaBallDelay = bossRushProps.delay != null ? cast(bossRushProps.delay, Float) : 0.0;
@@ -1299,7 +1299,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function initCCAttack(ccAtk: String, comboAttack: String, animAtk: Array<String>, fxAtk: Array<String>, dirToHero: Bool = false): tool.skill.OldMobSkill {
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos(ccAtk);
+        var inf: Data.Mob_skill = super.getOldSkillInfos(ccAtk);
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.dynNeedFacing = () -> false;
         atk.addFrontCircle(inf.radius, false, null);
@@ -1743,7 +1743,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function pickBestTeleportPoint(teleportDistance: en.mob.boss.TeleportDistance = en.mob.boss.TeleportDistance.MidDistance, avoidDirToBorder: Bool = true, addRandom: Bool = true): { var x: Int; var y: Int; } {
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("teleport");
         var h: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.cx, this.cy, Std.int(inf.radius)) : Array<h2d.col.IPoint>));
         h.remove(function(element1) {
             var levelMap: LevelMap;
@@ -1957,7 +1957,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.grabbedHero = null;
                 return;
             }
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("grab");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("grab");
             var offsetX: Float = cast(inf.props.x, Float) * 24.0;
             var offsetY: Float = cast(inf.props.y, Float) * 24.0;
             var grabbedHero: en.Hero = this.grabbedHero;

@@ -144,7 +144,7 @@ class Shark extends tool.Weapon {
     public function throwShark(): Void {
         var ang: Float = this.getTargetAng((cast Const.value0("ShootRange")) * 0.4, 0.2, null);
         var item: tool.InventItem = this.item;
-        var inf: Rows.ItemRow2 = item.getItemData();
+        var inf: Data.Item = item.getItemData();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var n: Int = 1;
         if (this.item.hasAffix("TripleBullets")) {
@@ -160,13 +160,13 @@ class Shark extends tool.Weapon {
             var ang2: Float = ang + i * offset;
             var b: en.bu.Shark = new en.bu.Shark(owner, atk, ang2, 1.1 + Math.random() * 0.09999999999999987);
             b.init();
-            var curSkillInf: Rows.StrikeRow = super.get_curSkillInf();
+            var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
             var glowColor2: Null<Int> = curSkillInf.glowColor;
             var glowColor3: Int = cast(curSkillInf.glowColor, Int);
             var line: en.BulletTail = en.BulletTail.Line(glowColor3, 0.7, null);
             b.tail = line;
             b.shootFromWeapon(this);
-            var curSkillInf2: Rows.StrikeRow = super.get_curSkillInf();
+            var curSkillInf2: Data.Weapon_strikeChain = super.get_curSkillInf();
             var glowColor4: Null<Int> = curSkillInf2.glowColor;
             var glowColor5: Int = cast(curSkillInf2.glowColor, Int);
             var line2: en.BulletTail = en.BulletTail.Line(glowColor5, 0.7, null);

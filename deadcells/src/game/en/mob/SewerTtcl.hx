@@ -188,7 +188,7 @@ class SewerTtcl extends en.Mob {
         super.initSkills();
         var strokeArea: tool.Area = new tool.Area(48.0, (this.heiC * 24 : Float));
         strokeArea.setRelativePos(this, 0.0, 0.0);
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("stroke");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("stroke");
         this.strokeAtk = super.createOldMobSkill(inf);
         this.strokeAtk.areas.push(strokeArea);
         this.strokeAtk.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); };
@@ -265,7 +265,7 @@ class SewerTtcl extends en.Mob {
         }
         this.sweepArea = new tool.Area(24.0, 0.5 * this.heiC * 24.0);
         this.sweepArea.setRelativePos(this, 0.0, 0.0);
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("sweep");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("sweep");
         this.sweepAtk = super.createOldMobSkill(inf2);
         this.sweepAtk.dynOnExecute = function(_arg: Float) {
         var left2: Int;
@@ -598,7 +598,7 @@ class SewerTtcl extends en.Mob {
             flag = false;
         }
         if (flag) {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("sweep");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("sweep");
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this._level.game.hero);
             Boot.ME.slowMo(0.4, 0.3, true, null);
             if (Std.is(e, en.Hero)) {

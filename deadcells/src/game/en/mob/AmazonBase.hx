@@ -1040,14 +1040,14 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     this._infos = Data.mob.byId.get(this.type);
                 }
                 var checkBoss: Bool;
-                checkBoss = tool.HeadCheckHelper.checkBoss(this._infos.id, null);
+                checkBoss = tool.HeadCheckHelper.checkBoss(this._infos.id.toString(), null);
                 if (checkBoss) {
                     var gameLog: LogManager;
                     gameLog = this._level.game.log;
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
-                    gameLog.head(tool.HeadCheckHelper.getBossHead(this._infos.id));
+                    gameLog.head(tool.HeadCheckHelper.getBossHead(this._infos.id.toString()));
                 }
                 if (hero.life == 1 && tool.HeadCheckHelper.unlockHead("BlowTorchBlack")) {
                     this._level.game.log.head("BlowTorchBlack");
@@ -1097,15 +1097,15 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
-                var all: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>;
-                all = ([] : Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>);
-                for (blueprint2 in this._infos.blueprints) {
+                var all: Array<Data.Mob_blueprints>;
+                all = ([] : Array<Data.Mob_blueprints>);
+                for (blueprint2 in this._infos.blueprints.castArray()) {
                     var user8: User = (rtSelf._level == null ? null : rtSelf._level.game.user);
                     var hasUnlockedItem: Bool;
-                    hasUnlockedItem = user8.itemMeta.hasUnlockedItem(blueprint2.item);
+                    hasUnlockedItem = user8.itemMeta.hasUnlockedItem(blueprint2.itemId.toString());
                     if (!hasUnlockedItem) {
                         var user9: User = (rtSelf._level == null ? null : rtSelf._level.game.user);
-                        if (!user9.itemMeta.hasRevealedItem(blueprint2.item)) {
+                        if (!user9.itemMeta.hasRevealedItem(blueprint2.itemId.toString())) {
                             all.push(blueprint2);
                         }
                     }
@@ -1117,23 +1117,23 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     drop = null;
                     var minDifficulty2: Int;
                     var blueprint3: en.loot.Blueprint;
-                    if (all[0].item != "ServanteDefault") {
-                        if (all[0].item != "Servante1") {
-                            if (all[0].item != "Servante2") {
-                                if (all[0].item != "Servante3") {
-                                    if (all[0].item == "Servante4") {
+                    if (all[0].itemId != Data.ItemKind.ServanteDefault) {
+                        if (all[0].itemId != Data.ItemKind.Servante1) {
+                            if (all[0].itemId != Data.ItemKind.Servante2) {
+                                if (all[0].itemId != Data.ItemKind.Servante3) {
+                                    if (all[0].itemId == Data.ItemKind.Servante4) {
                                         if (this.canDropServantSkin()) {
                                             minDifficulty2 = all[0].minDifficulty;
                                             if (this._level.game.user.br_getDifficulty() >= minDifficulty2) {
-                                                blueprint3 = new en.loot.Blueprint(this._level, this.cx, this.cy, all[0].item);
+                                                blueprint3 = new en.loot.Blueprint(this._level, this.cx, this.cy, all[0].itemId.toString());
                                                 blueprint3.init();
                                                 drop = blueprint3;
                                             }
                                         }
                                     } else {
-                                        if (all[0].item != "FlawlessServante") {
+                                        if (all[0].itemId != Data.ItemKind.FlawlessServante) {
                                             var blueprint: en.loot.Blueprint;
-                                            blueprint = new en.loot.Blueprint(this._level, this.cx, this.cy, all[0].item);
+                                            blueprint = new en.loot.Blueprint(this._level, this.cx, this.cy, all[0].itemId.toString());
                                             blueprint.init();
                                             drop = blueprint;
                                         }
@@ -1142,7 +1142,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                                     if (this.canDropServantSkin()) {
                                         minDifficulty2 = all[0].minDifficulty;
                                         if (this._level.game.user.br_getDifficulty() >= minDifficulty2) {
-                                            blueprint3 = new en.loot.Blueprint(this._level, this.cx, this.cy, all[0].item);
+                                            blueprint3 = new en.loot.Blueprint(this._level, this.cx, this.cy, all[0].itemId.toString());
                                             blueprint3.init();
                                             drop = blueprint3;
                                         }
@@ -1152,7 +1152,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                                 if (this.canDropServantSkin()) {
                                     minDifficulty2 = all[0].minDifficulty;
                                     if (this._level.game.user.br_getDifficulty() >= minDifficulty2) {
-                                        blueprint3 = new en.loot.Blueprint(this._level, this.cx, this.cy, all[0].item);
+                                        blueprint3 = new en.loot.Blueprint(this._level, this.cx, this.cy, all[0].itemId.toString());
                                         blueprint3.init();
                                         drop = blueprint3;
                                     }
@@ -1162,7 +1162,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                             if (this.canDropServantSkin()) {
                                 minDifficulty2 = all[0].minDifficulty;
                                 if (this._level.game.user.br_getDifficulty() >= minDifficulty2) {
-                                    blueprint3 = new en.loot.Blueprint(this._level, this.cx, this.cy, all[0].item);
+                                    blueprint3 = new en.loot.Blueprint(this._level, this.cx, this.cy, all[0].itemId.toString());
                                     blueprint3.init();
                                     drop = blueprint3;
                                 }
@@ -1172,7 +1172,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                         if (this.canDropServantSkin()) {
                             minDifficulty2 = all[0].minDifficulty;
                             if (this._level.game.user.br_getDifficulty() >= minDifficulty2) {
-                                blueprint3 = new en.loot.Blueprint(this._level, this.cx, this.cy, all[0].item);
+                                blueprint3 = new en.loot.Blueprint(this._level, this.cx, this.cy, all[0].itemId.toString());
                                 blueprint3.init();
                                 drop = blueprint3;
                             }
@@ -1183,7 +1183,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                         drop.dx = -0.25 + (0.25 - -0.25) * roll;
                     }
                     if (hero.shouldGetFlawlessAchievement()) {
-                        if (all[all.length - 1].item == "FlawlessServante") {
+                        if (all[all.length - 1].itemId == Data.ItemKind.FlawlessServante) {
                             var drop: en.loot.Blueprint;
                             drop = new en.loot.Blueprint(this._level, this.cx, this.cy, "FlawlessServante");
                             drop.init();
@@ -1291,7 +1291,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         }
     }
 
-    public function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
+    public function applyBossRushModifier(bossRushProps: Data.BossRush_bosses_props): Void {
         this.bossRushModifiers.enabled = true;
         super.initLife(this.maxLife * tool.bossRush.BossRushMode.getBossLifePrctModifier(), null);
     }

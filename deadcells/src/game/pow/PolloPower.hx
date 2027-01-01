@@ -11,7 +11,7 @@ class PolloPower extends Entity {
 
     public var pHero: en.Hero;
     @:s public var delayBetweenBombs: Float;
-    public var baseInf: Rows.ItemRow2;
+    public var baseInf: Data.Item;
     @:s public var item: tool.InventItem;
     public var jumpSound: hxd.res.Sound;
     public var hitSound: hxd.res.Sound;
@@ -105,7 +105,7 @@ class PolloPower extends Entity {
         this._level.fx.playAnimOld("fxChickenTransform", (this.cx + this.xr) * 24.0, (this.cy + this.yr - 0.1) * 24.0, 1, null, null, null);
         this.pHero.setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr - 0.1) * 24.0);
         this._level.viewport.track(this.pHero, null);
-        var skinInf: Rows.SkinRow = this.pHero.getSkinInfo();
+        var skinInf: Data.Skin = this.pHero.getSkinInfo();
         this.pHero.heroHead.heroHasHead = skinInf.head;
         this.pHero.cx = this.cx;
         this.pHero.cy = this.cy;

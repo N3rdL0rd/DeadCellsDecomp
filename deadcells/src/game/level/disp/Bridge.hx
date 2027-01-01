@@ -600,7 +600,7 @@ class Bridge extends BiomeDisp {
         p.y = moonY;
         var scat: Scatterer = new Scatterer(p);
         moon = new h2d.Bitmap(atlas.getTile("moon", 0, 0.5, 0.5, null), scat);
-        super.applyScatterConf(scat, this.lmap.biome.scatterConf);
+        super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
         var reflected3: Reflected = new Reflected(this.level.scroller.reflectFarY);
         (cast moon.addShader(reflected3) : Reflected);
         moon.blendMode = h2d.BlendMode.None;

@@ -2,7 +2,7 @@
 package tool.skill;
 
 class MobSkillFx extends tool.skill.SkillFx {
-    public function new(id: String, skill: tool.skill.Skill, startFrame: Int, customId: String, trigger: { var desc: String; var icon: Rows.ItemRowIcon; var id: String; }, minMaxRatio: { var x: Float; var y: Float; }) {
+    public function new(id: String, skill: tool.skill.Skill, startFrame: Int, customId: String, trigger: Data.SkillTrigger, minMaxRatio: { var x: Float; var y: Float; }) {
         super(id, skill, startFrame, customId, trigger, minMaxRatio);
     }
 

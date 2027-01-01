@@ -62,20 +62,20 @@ class DookuInteractionProjectileWave extends en.dookuInteractions.DookuInteracti
     public override function dynOnExecute(): Void {
         var dmgTier: Int = this.parent._level.map.mobDmgTier;
         var lifeTier: Int = this.parent._level.map.mobLifeTier;
-        var cx: Int = Std.int(this.parent.cx + cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.offsetCx, Float) * this.parent.dir);
-        var cy: Int = Std.int(this.parent.cy + cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.offsetCy, Float));
+        var cx: Int = Std.int(this.parent.cx + cast(Data.dookuInteraction.byId.get(this.type).props.offsetCx, Float) * this.parent.dir);
+        var cy: Int = Std.int(this.parent.cy + cast(Data.dookuInteraction.byId.get(this.type).props.offsetCy, Float));
         var shootAng: Float = (this.parent.dir == -1 ? Math.PI : 0.0);
-        for (i in 0...(cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.count) {
+        for (i in 0...Data.dookuInteraction.byId.get(this.type).props.count) {
             this.parent.delayer.addS(null, (() -> {
-                var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this.parent, (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.power, this.parent._level.map.mobDmgTier);
+                var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this.parent, Data.dookuInteraction.byId.get(this.type).props.power, this.parent._level.map.mobDmgTier);
                 var ctorReceiver = this.parent;
-                var ctorInput: Float = cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.speed, Float);
+                var ctorInput: Float = cast(Data.dookuInteraction.byId.get(this.type).props.speed, Float);
                 var b: en.bu.DookuFireBall = new en.bu.DookuFireBall(ctorReceiver, atk, shootAng, ctorInput, 16737860, false);
                 b.init();
                 b.set_team(this.parent._level.teamMob);
-                b.dx = this.parent.dir * (cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.speed, Float) / 30.0);
+                b.dx = this.parent.dir * (cast(Data.dookuInteraction.byId.get(this.type).props.speed, Float) / 30.0);
                 b.dy = 0.0;
-                b.initOrigin(cx * 24, cy * 24 + cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.offsetY, Float) * i);
+                b.initOrigin(cx * 24, cy * 24 + cast(Data.dookuInteraction.byId.get(this.type).props.offsetY, Float) * i);
                 b.maxDist = 840.0;
                 b.tail = en.BulletTail.Line(16737860, 1.0, null);
                 var bSpr: HSprite = b.spr;
@@ -83,7 +83,7 @@ class DookuInteractionProjectileWave extends en.dookuInteractions.DookuInteracti
                 bSpr.scaleY = 1.0;
                 b.ignoreWalls = true;
                 var p: libs.heaps.HParticle = this.parent._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.parent.dir);
-            } : Void -> Void), cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.delay, Float) * i);
+            } : Void -> Void), cast(Data.dookuInteraction.byId.get(this.type).props.delay, Float) * i);
         }
     }
 }

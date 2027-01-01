@@ -349,13 +349,13 @@ class Pokecharge extends Power {
                         }
                         dist = Math.sqrt(distSq);
                     }
-                    var itemData: Rows.ItemRow2;
+                    var itemData: Data.Item;
                     if (self.item == null) {
                         itemData = null;
                     } else {
                         var item7: tool.InventItem;
                         item7 = self.item;
-                        itemData = (cast item7.getItemData());
+                        itemData = (item7.getItemData());
                     }
                     flag19 = dist <= cast(itemData.props.distance, Float) * 1.5;
                 } else {
@@ -411,13 +411,13 @@ class Pokecharge extends Power {
         if (this.target == null) {
             owner.popError(Lang.t._("Aucune cible"), null);
         } else {
-            var itemData2: Rows.ItemRow2;
+            var itemData2: Data.Item;
             if (this.item == null) {
                 itemData2 = null;
             } else {
                 var item10: tool.InventItem;
                 item10 = this.item;
-                itemData2 = (cast item10.getItemData());
+                itemData2 = (item10.getItemData());
             }
             var ct: Null<Float> = itemData2.props.castTime;
             var play: AnimManager = owner.spr.get_anim().play("idleCastA", null, null);
@@ -429,13 +429,13 @@ class Pokecharge extends Power {
             play.loop(null);
             var cd2: tool.Cooldown = this.cd;
             cd2.setF("charging", cast(ct, Float) * this.cd.baseFps, false);
-            var itemData3: Rows.ItemRow2;
+            var itemData3: Data.Item;
             if (this.item == null) {
                 itemData3 = null;
             } else {
                 var item11: tool.InventItem;
                 item11 = this.item;
-                itemData3 = (cast item11.getItemData());
+                itemData3 = (item11.getItemData());
             }
             super.setDurationS(cast(ct, Float) + cast(itemData3.props.duration, Float));
             if (this.isTooFar()) {
@@ -444,13 +444,13 @@ class Pokecharge extends Power {
             } else {
                 var lifeRatio: Float;
                 lifeRatio = this.target.getLifeRatio();
-                var itemData4: Rows.ItemRow2;
+                var itemData4: Data.Item;
                 if (this.item == null) {
                     itemData4 = null;
                 } else {
                     var item12: tool.InventItem;
                     item12 = this.item;
-                    itemData4 = (cast item12.getItemData());
+                    itemData4 = (item12.getItemData());
                 }
                 if (cast(itemData4.props.prct, Float) < lifeRatio) {
                     super.setDurationS(cast(ct, Float) + 0.15);
@@ -478,7 +478,7 @@ class Pokecharge extends Power {
                 if (target._infos == null) {
                     target._infos = Data.mob.byId.get(target.type);
                 }
-                k = user.getPokebombBlueprintFor(target._infos.id, (cast this.owner : en.Hero).blueprints);
+                k = user.getPokebombBlueprintFor(target._infos.id.toString(), (cast this.owner : en.Hero).blueprints);
             } else {
                 k = this.target.forcedBlueprint;
             }
@@ -527,12 +527,12 @@ class Pokecharge extends Power {
             }
             dist = Math.sqrt(distSq);
         }
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            itemData = (cast item.getItemData());
+            itemData = (item.getItemData());
         }
         return dist > cast(itemData.props.distance, Float);
     }
@@ -611,13 +611,13 @@ class Pokecharge extends Power {
             var targetCenterY: Float = (target2.cy + target2.yr) * 24.0 - target2.hei * 0.5;
             var d: Float = Math.sqrt((shootX - targetX) * (shootX - targetX) + (shootY - targetCenterY) * (shootY - targetCenterY));
             if (this.isTooFar()) {
-                var itemData: Rows.ItemRow2;
+                var itemData: Data.Item;
                 if (this.item == null) {
                     itemData = null;
                 } else {
                     var item: tool.InventItem;
                     item = this.item;
-                    itemData = (cast item.getItemData());
+                    itemData = (item.getItemData());
                 }
                 d = (cast(itemData.props.distance, Float) - 1.5) * 24.0;
             } else {

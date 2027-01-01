@@ -46,7 +46,7 @@ class BatDasher extends en.mob.Bat {
     public override function initSkills(): Void {
         super.initSkills();
         this.chargeSpeed = (this.diffLayer >= 1 ? 1.5 : 0.9);
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("charge");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("charge");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, 1.0, cast 1, null, null);
         atk.canUseOn = function(e: Entity): Bool {
@@ -105,7 +105,7 @@ class BatDasher extends en.mob.Bat {
         if (this.diffLayer >= 1) {
             atk.active = false;
         }
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("multiCharge1");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("multiCharge1");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk2.addFrontRect(inf4.radius, 1.0, cast 1, null, null);
         atk2.canUseOn = function(e: Entity): Bool {
@@ -144,7 +144,7 @@ class BatDasher extends en.mob.Bat {
         if (this.diffLayer == 0) {
             atk2.active = false;
         }
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("multiCharge2");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("multiCharge2");
         var s: OldSkill = super.createOldSkill(inf2.id, null);
         s.setTimers(inf2.charge, inf2.coolDown, null);
         s.useSoundsFromMob(inf2);
@@ -165,7 +165,7 @@ class BatDasher extends en.mob.Bat {
         this.cd.setF("allowCharge3", 1.5 * this.cd.baseFps, false);
         return;
     };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("multiCharge3");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("multiCharge3");
         var s2: OldSkill = super.createOldSkill(inf3.id, null);
         s2.setTimers(inf3.charge, inf3.coolDown, null);
         s2.useSoundsFromMob(inf3);

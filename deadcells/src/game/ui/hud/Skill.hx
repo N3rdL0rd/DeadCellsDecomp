@@ -66,14 +66,14 @@ class Skill extends h2d.Layers {
     public var allowPartialAmmo: Bool;
     public var poweredFeedback: Bool;
     public var ii: tool.InventItem;
-    public var availableTiers: Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>;
-    public var activeTiers: Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>;
+    public var availableTiers: Array<Data.Tier>;
+    public var activeTiers: Array<Data.Tier>;
     public var tmpPoint: h2d.col.Point;
 
     public function new(act: Null<Int>, p: h2d.Object, ctrlBg: Bool = true, _showTierIcon: Bool = false) {
         var enumParam: String;
         var id2_2: String;
-        var itemData: Rows.ItemRow2;
+        var itemData: Data.Item;
         var tier12: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
@@ -92,21 +92,21 @@ class Skill extends h2d.Layers {
         this.showTierIcon = _showTierIcon;
         this.disableAmmo = false;
         this.ii = null;
-        this.availableTiers = ([] : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
-        this.activeTiers = ([] : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
+        this.availableTiers = ([] : Array<Data.Tier>);
+        this.activeTiers = ([] : Array<Data.Tier>);
         if (this.ii != null) {
-            var tierAll: Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }> = (cast (Data.tier.all));
+            var tierAll: Array<Data.Tier> = ((Data.tier.all));
             var i: Int = 0;
             while (i < tierAll.length) {
                 var idx: Int;
                 idx = i;
                 i++;
-                var tierAll2: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; };
+                var tierAll2: Data.Tier;
                 tierAll2 = tierAll[idx];
                 var ii3: tool.InventItem;
                 ii3 = this.ii;
                 var id2: String;
-                id2 = tierAll2.id;
+                id2 = tierAll2.id.toString();
                 if (ii3._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
@@ -154,8 +154,8 @@ class Skill extends h2d.Layers {
                     }
                     ii3._itemData = dataItem.byId.get(id2_2);
                 }
-                itemData = (cast ii3._itemData);
-                tier12 = ii3._itemData.tier1;
+                itemData = (ii3._itemData);
+                tier12 = ii3._itemData.tier1Id.toString();
                 id2_2 = id2;
                 if (tier12 != id2) {
                     if (ii3._itemData == null) {
@@ -203,7 +203,7 @@ class Skill extends h2d.Layers {
                         }
                         ii3._itemData = dataItem2.byId.get(id2_2);
                     }
-                    tier22 = ii3._itemData.tier2;
+                    tier22 = ii3._itemData.tier2Id.toString();
                     id2_2 = id2;
                     flag = tier22 == id2;
                 } else {
@@ -214,7 +214,7 @@ class Skill extends h2d.Layers {
                 }
                 if (pr.Game.ME == null) {
                     ii2 = this.ii;
-                    id3 = tierAll2.id;
+                    id3 = tierAll2.id.toString();
                     if (ii2._itemData == null) {
                         dataItem3 = Data.item;
                         kind4 = ii2.kind;
@@ -248,7 +248,7 @@ class Skill extends h2d.Layers {
                         }
                         ii2._itemData = dataItem3.byId.get(enumParam);
                     }
-                    id2_2 = ii2._itemData.tier1;
+                    id2_2 = ii2._itemData.tier1Id.toString();
                     enumParam = id3;
                     if (id2_2 != id3) {
                         if (ii2._itemData == null) {
@@ -284,7 +284,7 @@ class Skill extends h2d.Layers {
                             }
                             ii2._itemData = dataItem4.byId.get(enumParam);
                         }
-                        id2_2 = ii2._itemData.tier2;
+                        id2_2 = ii2._itemData.tier2Id.toString();
                         enumParam = id3;
                         flag2 = id2_2 == id3;
                     } else {
@@ -293,15 +293,15 @@ class Skill extends h2d.Layers {
                 } else {
                     flag2 = false;
                 }
-                if (!flag2 && (pr.Game.ME == null || !this.ii.isAffectedByTier(pr.Game.ME.hero, tierAll2.id))) {
+                if (!flag2 && (pr.Game.ME == null || !this.ii.isAffectedByTier(pr.Game.ME.hero, tierAll2.id.toString()))) {
                     continue;
                 }
                 this.activeTiers.push(tierAll2);
             }
             this.updateAmmo();
         }
-        this.availableTiers = ([] : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
-        this.activeTiers = ([] : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
+        this.availableTiers = ([] : Array<Data.Tier>);
+        this.activeTiers = ([] : Array<Data.Tier>);
         this.ammoBarMode = false;
         this.ammoIcons = ([] : Array<h2d.Bitmap>);
         this.tmpPoint = new h2d.col.Point();
@@ -604,7 +604,7 @@ class Skill extends h2d.Layers {
         return this.ii;
     }
 
-    public function compareActiveTier(tActiveTiers: Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>): Bool {
+    public function compareActiveTier(tActiveTiers: Array<Data.Tier>): Bool {
         if (tActiveTiers.length != this.activeTiers.length) {
             return false;
         }
@@ -619,8 +619,8 @@ class Skill extends h2d.Layers {
 
     public function setBgColors(i: tool.InventItem, isInit: Bool = true): Void {
         var enumParam: String;
-        var item: Rows.ItemRow2;
-        var item2: Rows.ItemRow2;
+        var item: Data.Item;
+        var item2: Data.Item;
         var flag: Bool;
         var pivot2: SpritePivot;
         var lib3: SpriteLib;
@@ -676,14 +676,14 @@ class Skill extends h2d.Layers {
         var groupName13: String;
         var libGroup14: LibGroup;
         var frameData7: FrameData;
-        var newActiveTiers: Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }> = ([] : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
-        var rtIterator8916Rows = (cast (cast (Data.tier.all)) : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
+        var newActiveTiers: Array<Data.Tier> = ([] : Array<Data.Tier>);
+        var rtIterator8916Rows = Data.tier.all;
         var rtIterator8916Index: Int = 0;
         while (rtIterator8916Index < rtIterator8916Rows.length) {
             var t = rtIterator8916Rows[rtIterator8916Index++];
             if (pr.Game.ME == null) {
                 var ii2: tool.InventItem = this.ii;
-                var tId: String = t.id;
+                var tId: String = t.id.toString();
                 if (ii2._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     switch (ii2.kind) {
@@ -717,7 +717,7 @@ class Skill extends h2d.Layers {
                     ii2._itemData = dataItem.byId.get(enumParam);
                 }
                 enumParam = tId;
-                if (ii2._itemData.tier1 != tId) {
+                if (ii2._itemData.tier1Id.toString() != tId) {
                     if (ii2._itemData == null) {
                         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         switch (ii2.kind) {
@@ -751,14 +751,14 @@ class Skill extends h2d.Layers {
                         ii2._itemData = dataItem2.byId.get(enumParam);
                     }
                     enumParam = tId;
-                    flag = ii2._itemData.tier2 == tId;
+                    flag = ii2._itemData.tier2Id.toString() == tId;
                 } else {
                     flag = true;
                 }
             } else {
                 flag = false;
             }
-            if (flag || pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, t.id)) {
+            if (flag || pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, t.id.toString())) {
                 newActiveTiers.push(t);
             }
         }
@@ -801,10 +801,10 @@ class Skill extends h2d.Layers {
                 }
                 i._itemData = dataItem3.byId.get(kindId);
             }
-            if (i._itemData.group == 7 || newActiveTiers.length == 0) {
+            if (i._itemData.group == Data.Item_group.Talisman || newActiveTiers.length == 0) {
                 this.setIconBgColors(16046925, null);
             } else {
-                this.setIconBgColors(Main.ME.options.getTierColor(newActiveTiers[0].id), 16046925);
+                this.setIconBgColors(Main.ME.options.getTierColor(newActiveTiers[0].id.toString()), 16046925);
             }
         } else {
             if (i.hasAffix("Colorless")) {
@@ -845,18 +845,18 @@ class Skill extends h2d.Layers {
                     }
                     i._itemData = dataItem4.byId.get(kindId);
                 }
-                if (i._itemData.group == 7 || newActiveTiers.length == 0) {
+                if (i._itemData.group == Data.Item_group.Talisman || newActiveTiers.length == 0) {
                     this.setIconBgColors(11714781, null);
                 } else {
-                    this.setIconBgColors(Main.ME.options.getTierColor(newActiveTiers[0].id), 11714781);
+                    this.setIconBgColors(Main.ME.options.getTierColor(newActiveTiers[0].id.toString()), 11714781);
                 }
             } else {
                 if (this.availableTiers.length == 1) {
                                         this.iconBg.set(null, "skillSlotFull");
-                    this.setIconBgColors(Main.ME.options.getTierColor(newActiveTiers[0].id), null);
+                    this.setIconBgColors(Main.ME.options.getTierColor(newActiveTiers[0].id.toString()), null);
                 } else {
                     if (this.availableTiers.length >= 2) {
-                        this.setIconBgColors(Main.ME.options.getTierColor(this.availableTiers[0].id), Main.ME.options.getTierColor(this.availableTiers[1].id));
+                        this.setIconBgColors(Main.ME.options.getTierColor(this.availableTiers[0].id.toString()), Main.ME.options.getTierColor(this.availableTiers[1].id.toString()));
                         if (this.compareActiveTier(newActiveTiers) && !isInit) {
                             return;
                         }
@@ -921,12 +921,12 @@ class Skill extends h2d.Layers {
     public function setTierIcon(item: tool.InventItem): Void {
         this.removeTierIcon();
         if (item.hasAffix("Colorless")) {
-            var tiers: Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }> = cast (cast (Data.tier.all));
+            var tiers: Array<Data.Tier> = Data.tier.all;
             var ti: Int = 0;
             while (ti < tiers.length) {
-                var t: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; } = tiers[ti++];
-                if (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, t.id)) {
-                    this.tierIcon1 = new TierIcon(t.id, null);
+                var t: Data.Tier = tiers[ti++];
+                if (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, t.id.toString())) {
+                    this.tierIcon1 = new TierIcon(t.id.toString(), null);
                     super.addChildAt(this.tierIcon1, Skill.DP_ICON);
                     break;
                 }
@@ -939,18 +939,18 @@ class Skill extends h2d.Layers {
         }
         if (this.availableTiers.length >= 2) {
             if (this.activeTiers[0] != this.availableTiers[0]) {
-                this.tierIcon1 = new TierIcon(this.availableTiers[0].id, null);
+                this.tierIcon1 = new TierIcon(this.availableTiers[0].id.toString(), null);
                 this.tierIcon1.alpha = 0.3;
-                this.tierIcon2 = new TierIcon(this.availableTiers[1].id, null);
+                this.tierIcon2 = new TierIcon(this.availableTiers[1].id.toString(), null);
             } else {
-                this.tierIcon1 = new TierIcon(this.availableTiers[0].id, null);
-                this.tierIcon2 = new TierIcon(this.availableTiers[1].id, null);
+                this.tierIcon1 = new TierIcon(this.availableTiers[0].id.toString(), null);
+                this.tierIcon2 = new TierIcon(this.availableTiers[1].id.toString(), null);
                 this.tierIcon2.alpha = 0.3;
             }
             super.addChildAt(this.tierIcon1, Skill.DP_ICON);
             super.addChildAt(this.tierIcon2, Skill.DP_ICON);
         } else {
-            this.tierIcon1 = new TierIcon(this.availableTiers[0].id, null);
+            this.tierIcon1 = new TierIcon(this.availableTiers[0].id.toString(), null);
             super.addChildAt(this.tierIcon1, Skill.DP_ICON);
         }
         this.onResize();
@@ -977,15 +977,15 @@ class Skill extends h2d.Layers {
                 this.stopPoweredFeedback();
             }
             this.ii = null;
-            this.availableTiers = ([] : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
-            this.activeTiers = ([] : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
+            this.availableTiers = ([] : Array<Data.Tier>);
+            this.activeTiers = ([] : Array<Data.Tier>);
             if (this.ii != null) {
-                var rpTiers = (cast (cast (Data.tier.all)) : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
+                var rpTiers = Data.tier.all;
                 var rpIdx = 0;
                 while (rpIdx < rpTiers.length) {
                     var rpTier = rpTiers[rpIdx++];
                     var ii3: tool.InventItem = this.ii;
-                    var id2: String = rpTier.id;
+                    var id2: String = rpTier.id.toString();
                 var rpHasTier:Bool;
                     if (ii3._itemData == null) {
                         var rpKey:String;
@@ -994,7 +994,7 @@ class Skill extends h2d.Layers {
                         var byId2: haxe.ds.StringMap<Dynamic> = dataItem.byId;
                         ii3._itemData = byId2.get(rpKey);
                     }
-                    if (ii3._itemData.tier1 != id2) {
+                    if (ii3._itemData.tier1Id.toString() != id2) {
                         if (ii3._itemData == null) {
                             var rpKey:String;
                             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -1002,7 +1002,7 @@ class Skill extends h2d.Layers {
                             var byId3: haxe.ds.StringMap<Dynamic> = dataItem2.byId;
                             ii3._itemData = byId3.get(rpKey);
                         }
-                        rpHasTier = ii3._itemData.tier2 == id2;
+                        rpHasTier = ii3._itemData.tier2Id.toString() == id2;
                     } else {
                         rpHasTier = true;
                     }
@@ -1012,7 +1012,7 @@ class Skill extends h2d.Layers {
                     var flag2: Bool;
                     if (pr.Game.ME == null) {
                         var ii2: tool.InventItem = this.ii;
-                        var id3: String = rpTier.id;
+                        var id3: String = rpTier.id.toString();
                         if (ii2._itemData == null) {
                             var rpKey:String;
                             var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -1020,7 +1020,7 @@ class Skill extends h2d.Layers {
                             var byId4: haxe.ds.StringMap<Dynamic> = dataItem3.byId;
                             ii2._itemData = byId4.get(rpKey);
                         }
-                        if (ii2._itemData.tier1 != id3) {
+                        if (ii2._itemData.tier1Id.toString() != id3) {
                             if (ii2._itemData == null) {
                                 var rpKey:String;
                                 var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -1028,14 +1028,14 @@ class Skill extends h2d.Layers {
                                 var byId5: haxe.ds.StringMap<Dynamic> = dataItem4.byId;
                                 ii2._itemData = byId5.get(rpKey);
                             }
-                            flag2 = ii2._itemData.tier2 == id3;
+                            flag2 = ii2._itemData.tier2Id.toString() == id3;
                         } else {
                             flag2 = true;
                         }
                     } else {
                         flag2 = false;
                     }
-                    if (flag2 || (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, rpTier.id))) {
+                    if (flag2 || (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, rpTier.id.toString()))) {
                         this.activeTiers.push(rpTier);
                     }
                 }
@@ -1103,15 +1103,15 @@ class Skill extends h2d.Layers {
                 this.stopPoweredFeedback();
             }
             this.ii = null;
-            this.availableTiers = ([] : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
-            this.activeTiers = ([] : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
+            this.availableTiers = ([] : Array<Data.Tier>);
+            this.activeTiers = ([] : Array<Data.Tier>);
             if (this.ii != null) {
-                var rpTiers = (cast (cast (Data.tier.all)) : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
+                var rpTiers = Data.tier.all;
                 var rpIdx = 0;
                 while (rpIdx < rpTiers.length) {
                     var rpTier2 = rpTiers[rpIdx++];
                     var ii4: tool.InventItem = this.ii;
-                    var id4: String = rpTier2.id;
+                    var id4: String = rpTier2.id.toString();
                     if (ii4._itemData == null) {
                         var rpKey:String;
                         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -1120,7 +1120,7 @@ class Skill extends h2d.Layers {
                         ii4._itemData = byId6.get(rpKey);
                     }
                     var flag4: Bool;
-                    if (ii4._itemData.tier1 != id4) {
+                    if (ii4._itemData.tier1Id.toString() != id4) {
                         if (ii4._itemData == null) {
                             var rpKey:String;
                             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -1128,7 +1128,7 @@ class Skill extends h2d.Layers {
                             var byId7: haxe.ds.StringMap<Dynamic> = dataItem6.byId;
                             ii4._itemData = byId7.get(rpKey);
                         }
-                        flag4 = ii4._itemData.tier2 == id4;
+                        flag4 = ii4._itemData.tier2Id.toString() == id4;
                     } else {
                         flag4 = true;
                     }
@@ -1138,7 +1138,7 @@ class Skill extends h2d.Layers {
                     var flag5: Bool;
                     if (pr.Game.ME == null) {
                         var ii5: tool.InventItem = this.ii;
-                        var id5: String = rpTier2.id;
+                        var id5: String = rpTier2.id.toString();
                         if (ii5._itemData == null) {
                             var rpKey:String;
                             var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -1146,7 +1146,7 @@ class Skill extends h2d.Layers {
                             var byId8: haxe.ds.StringMap<Dynamic> = dataItem7.byId;
                             ii5._itemData = byId8.get(rpKey);
                         }
-                        if (ii5._itemData.tier1 != id5) {
+                        if (ii5._itemData.tier1Id.toString() != id5) {
                             if (ii5._itemData == null) {
                                 var rpKey:String;
                                 var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -1154,14 +1154,14 @@ class Skill extends h2d.Layers {
                                 var byId9: haxe.ds.StringMap<Dynamic> = dataItem8.byId;
                                 ii5._itemData = byId9.get(rpKey);
                             }
-                            flag5 = ii5._itemData.tier2 == id5;
+                            flag5 = ii5._itemData.tier2Id.toString() == id5;
                         } else {
                             flag5 = true;
                         }
                     } else {
                         flag5 = false;
                     }
-                    if (flag5 || (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, rpTier2.id))) {
+                    if (flag5 || (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, rpTier2.id.toString()))) {
                         this.activeTiers.push(rpTier2);
                     }
                 }
@@ -1213,15 +1213,15 @@ class Skill extends h2d.Layers {
             iconBg3.set(null, "skillSlotFull");
             this.setIconBgColors(null, null);
             this.ii = i;
-            this.availableTiers = ([] : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
-            this.activeTiers = ([] : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
+            this.availableTiers = ([] : Array<Data.Tier>);
+            this.activeTiers = ([] : Array<Data.Tier>);
             if (this.ii != null) {
-                var rpTiers = (cast (cast (Data.tier.all)) : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
+                var rpTiers = Data.tier.all;
                 var rpIdx = 0;
                 while (rpIdx < rpTiers.length) {
                     var rpTier3 = rpTiers[rpIdx++];
                     var ii6: tool.InventItem = this.ii;
-                    var id6: String = rpTier3.id;
+                    var id6: String = rpTier3.id.toString();
                     if (ii6._itemData == null) {
                         var rpKey:String;
                         var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -1230,7 +1230,7 @@ class Skill extends h2d.Layers {
                         ii6._itemData = byId10.get(rpKey);
                     }
                     var flag6: Bool;
-                    if (ii6._itemData.tier1 != id6) {
+                    if (ii6._itemData.tier1Id.toString() != id6) {
                         if (ii6._itemData == null) {
                             var rpKey:String;
                             var dataItem10: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -1238,7 +1238,7 @@ class Skill extends h2d.Layers {
                             var byId11: haxe.ds.StringMap<Dynamic> = dataItem10.byId;
                             ii6._itemData = byId11.get(rpKey);
                         }
-                        flag6 = ii6._itemData.tier2 == id6;
+                        flag6 = ii6._itemData.tier2Id.toString() == id6;
                     } else {
                         flag6 = true;
                     }
@@ -1248,7 +1248,7 @@ class Skill extends h2d.Layers {
                     var flag7: Bool;
                     if (pr.Game.ME == null) {
                         var ii7: tool.InventItem = this.ii;
-                        var rpTierId = rpTier3.id;
+                        var rpTierId = rpTier3.id.toString();
                         if (ii7._itemData == null) {
                             var rpKey:String;
                             var dataItem11: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -1256,7 +1256,7 @@ class Skill extends h2d.Layers {
                             var byId12: haxe.ds.StringMap<Dynamic> = dataItem11.byId;
                             ii7._itemData = byId12.get(rpKey);
                         }
-                        if (ii7._itemData.tier1 != rpTierId) {
+                        if (ii7._itemData.tier1Id.toString() != rpTierId) {
                             if (ii7._itemData == null) {
                                 var rpKey:String;
                                 var dataItem12: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -1264,14 +1264,14 @@ class Skill extends h2d.Layers {
                                 var byId13: haxe.ds.StringMap<Dynamic> = dataItem12.byId;
                                 ii7._itemData = byId13.get(rpKey);
                             }
-                            flag7 = ii7._itemData.tier2 == rpTierId;
+                            flag7 = ii7._itemData.tier2Id.toString() == rpTierId;
                         } else {
                             flag7 = true;
                         }
                     } else {
                         flag7 = false;
                     }
-                    if (flag7 || (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, rpTier3.id))) {
+                    if (flag7 || (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, rpTier3.id.toString()))) {
                         this.activeTiers.push(rpTier3);
                     }
                 }
@@ -1297,15 +1297,15 @@ class Skill extends h2d.Layers {
                 this.setBgColors(i, false);
                 this.setUpgradeLevel(i.getUpgradeLevel());
                 this.ii = i;
-                this.availableTiers = ([] : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
-                this.activeTiers = ([] : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
+                this.availableTiers = ([] : Array<Data.Tier>);
+                this.activeTiers = ([] : Array<Data.Tier>);
                 if (this.ii != null) {
-                    var rpTiers = (cast (cast (Data.tier.all)) : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
+                    var rpTiers = Data.tier.all;
                     var rpIdx = 0;
                     while (rpIdx < rpTiers.length) {
                         var rpTier4 = rpTiers[rpIdx++];
                         var ii8: tool.InventItem = this.ii;
-                        var id7: String = rpTier4.id;
+                        var id7: String = rpTier4.id.toString();
                         if (ii8._itemData == null) {
                         var rpKey:String;
                             var dataItem13: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -1314,7 +1314,7 @@ class Skill extends h2d.Layers {
                             ii8._itemData = byId14.get(rpKey);
                         }
                         var flag8: Bool;
-                        if (ii8._itemData.tier1 != id7) {
+                        if (ii8._itemData.tier1Id.toString() != id7) {
                             if (ii8._itemData == null) {
                         var rpKey:String;
                                 var dataItem14: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -1322,7 +1322,7 @@ class Skill extends h2d.Layers {
                                 var byId15: haxe.ds.StringMap<Dynamic> = dataItem14.byId;
                                 ii8._itemData = byId15.get(rpKey);
                             }
-                            flag8 = ii8._itemData.tier2 == id7;
+                            flag8 = ii8._itemData.tier2Id.toString() == id7;
                         } else {
                             flag8 = true;
                         }
@@ -1332,7 +1332,7 @@ class Skill extends h2d.Layers {
                         var flag: Bool;
                         if (pr.Game.ME == null) {
                             var ii9: tool.InventItem = this.ii;
-                            var id8: String = rpTier4.id;
+                            var id8: String = rpTier4.id.toString();
                             if (ii9._itemData == null) {
                         var rpKey:String;
                                 var dataItem15: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -1340,7 +1340,7 @@ class Skill extends h2d.Layers {
                                 var byId16: haxe.ds.StringMap<Dynamic> = dataItem15.byId;
                                 ii9._itemData = byId16.get(rpKey);
                             }
-                            if (ii9._itemData.tier1 != id8) {
+                            if (ii9._itemData.tier1Id.toString() != id8) {
                                 if (ii9._itemData == null) {
                         var rpKey:String;
                                     var dataItem16: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -1348,14 +1348,14 @@ class Skill extends h2d.Layers {
                                     var byId17: haxe.ds.StringMap<Dynamic> = dataItem16.byId;
                                     ii9._itemData = byId17.get(rpKey);
                                 }
-                                flag = ii9._itemData.tier2 == id8;
+                                flag = ii9._itemData.tier2Id.toString() == id8;
                             } else {
                                 flag = true;
                             }
                         } else {
                             flag = false;
                         }
-                        if (flag || (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, rpTier4.id))) {
+                        if (flag || (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, rpTier4.id.toString()))) {
                             this.activeTiers.push(rpTier4);
                         }
                     }
@@ -1747,7 +1747,7 @@ class Skill extends h2d.Layers {
             var value2: Float = this.get_pixelScale() * dim7;
             mainBg.onResize(n, Std.int(value2));
             var alphaKey = "hud_bgOpacity";
-            var v02: Null<Float> = (cast Data.gui.byId.get(alphaKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = Data.gui.byId.get(alphaKey).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + alphaKey;
             }

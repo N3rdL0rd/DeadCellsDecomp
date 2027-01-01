@@ -122,7 +122,7 @@ class SpikedSatyr extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getEliteSkillInfos("aggressiveTeleport");
+        var inf: Data.Mob_skill = super.getEliteSkillInfos("aggressiveTeleport");
         var sfxRelease: hxd.res.Sound = hxd.Res.load(inf.sfxRelease).toSound();
         this.aggrTeleport.dynOnExecute = function(rtLiftedArg: Float): Void {
             ui.Console.ME.flags.exists("aggTel");
@@ -170,7 +170,7 @@ class SpikedSatyr extends en.Mob {
             }
             this.interruptRunningEliteSkills();
         };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("roll");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("roll");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk.addFrontRect(cast(inf4.props.distance, Float), 6.0, cast 4, null, null);
         atk.canUse = function(): Bool {
@@ -253,7 +253,7 @@ class SpikedSatyr extends en.Mob {
             this.spr.get_anim().play("chill", null, null).loop(null);
             s.playChargeSfx(null, null);
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("jumpBack");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("jumpBack");
         var s = super.createOldSkill(inf2.id, null);
         s.useSoundsFromMob(inf2);
         s.dynOnExecute = (this_) -> {
@@ -268,7 +268,7 @@ class SpikedSatyr extends en.Mob {
         return;
     };
         s.setTimers(inf2.charge, inf2.coolDown, null);
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("jumpOver");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("jumpOver");
         var s2: OldSkill = super.createOldSkill(inf3.id, null);
         s2.useSoundsFromMob(inf3);
         s2.dynOnExecute = (inf) -> {

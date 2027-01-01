@@ -5,7 +5,7 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 
 class BatKamikazeTemplate extends en.mob.Bat {
-    public static function explode(source: Entity, inf: Rows.MobSkillRow): Void {
+    public static function explode(source: Entity, inf: Data.Mob_skill): Void {
         var pickFlag: Bool = false;
         var pickLimit: Null<Int> = null;
         var e: tool.Team.TeamIterator;
@@ -69,7 +69,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                 }
                 dist = Math.sqrt(distSq);
             }
-            var infProps: Rows.MobSkillRowProps = inf.props;
+            var infProps: Data.Mob_skill_props = inf.props;
             var flag: Bool;
             if (cast(inf.props.distance, Float) >= dist) {
                 var flag2: Bool;

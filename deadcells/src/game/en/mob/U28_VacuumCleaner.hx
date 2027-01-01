@@ -277,7 +277,7 @@ class U28_VacuumCleaner extends en.Mob {
         fxs.set("comboMedium", "FxGoldGorgerMiddleAtkB/FxGoldGorgerMiddleAtkB");
         fxs.set("comboBig", "FxGoldGorgerBigAtkB/FxGoldGorgerBigAtkB");
         fxs.set("spike", "FxGoldGorgerBigAtkSpikes/FxGoldGorgerBigAtkSpikes");
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("megaPunch");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("megaPunch");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = () -> !this.cd.has("evolving");
         var enumIndex: Int = Type.enumIndex(this.state);
@@ -372,7 +372,7 @@ class U28_VacuumCleaner extends en.Mob {
             tool.atk.AttackUtils.createFromMobAndHit(this, cast(inf.power, Float) * (this.upgradeMultiplier * 0.7), null, r);
             return;
         };
-        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("megaPunchCombo");
+        var inf4: Data.Mob_skill = super.getOldSkillInfos("megaPunchCombo");
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         var enumIndex3: Int = Type.enumIndex(this.state);
         switch (enumIndex3) {
@@ -411,7 +411,7 @@ class U28_VacuumCleaner extends en.Mob {
             }
             return;
         };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("teleport");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addSurroundingCircle(inf2.radius);
         atk2.canUse = () -> !this.moveBlocked();
@@ -432,7 +432,7 @@ class U28_VacuumCleaner extends en.Mob {
             atk2.playReleaseSfx(null, null);
             return;
         };
-        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("groundSpikes");
+        var inf3: Data.Mob_skill = super.getOldSkillInfos("groundSpikes");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         var atkPos: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         var targetPf: Array<Platform> = ([] : Array<Platform>);
@@ -1154,7 +1154,7 @@ class U28_VacuumCleaner extends en.Mob {
         if (this.aTarget == null) {
             super.behaviour_platformPatrol();
         } else {
-            var inf: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+            var inf: Data.Mob_skill = super.getOldSkillInfos("teleport");
             var cx2: Float = this.cx;
             var cy2: Float = this.cy;
             var aTargetCx: Float = this.aTarget.cx;

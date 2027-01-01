@@ -27,7 +27,7 @@ class GiantStaff extends tool.Weapon {
         return newCycle;
     }
 
-    public override function initSkill(idx: Int, chainInf: Rows.StrikeRow, s: tool.Weapon.WeaponSkill): Void {
+    public override function initSkill(idx: Int, chainInf: Data.Weapon_strikeChain, s: tool.Weapon.WeaponSkill): Void {
         if (idx == 0) {
             s.dynOnChargeStart = () -> {
         this.owner.setAffectS(100, cast(chainInf.props.duration2, Float), this.item.permanentId, null);

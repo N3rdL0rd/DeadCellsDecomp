@@ -20,7 +20,7 @@ class SismicBlade extends tool.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
-        var props2: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        var props2: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
         if (props2.bump != null) {
             var owner2: en.Hero = this.owner;
             var ownerDir: Int = this.owner.dir;
@@ -71,7 +71,7 @@ class SismicBlade extends tool.Weapon {
                 anyHit = true;
             }
         }
-        var props3: Rows.StrikeRowProps = super.get_curSkillInf().props;
+        var props3: Data.Weapon_strikeChain_props = super.get_curSkillInf().props;
         if (props3.range != null) {
             this.remain = Std.int(cast(super.get_curSkillInf().props.range, Float));
             var pt2: tool.CPoint = this.pt;

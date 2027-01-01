@@ -37,7 +37,7 @@ class ShovelPaint extends Entity {
     }
 
     public override function canReceiveAttack(a: tool.atk.AttackData): Bool {
-        return super.canReceiveAttack(a) && a.sourceWeapon != null && a.sourceWeapon.wInfos.item == "Shovel";
+        return super.canReceiveAttack(a) && a.sourceWeapon != null && a.sourceWeapon.wInfos.itemId == Data.ItemKind.Shovel;
     }
 
     public override function onDie(): Void {

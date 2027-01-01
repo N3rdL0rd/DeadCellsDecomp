@@ -37,12 +37,12 @@ class ScarfManager {
 
     public static function create(e: Entity, id: String): tool.ScarfSegment.ScarfManager {
         var blend: h2d.BlendMode;
-        var inf: { var attachOffX: Float; var attachOffY: Float; @:optional var color: Null<Int>; var cosOffset: Float; var count: Int; @:optional var extraSprLength: Null<Int>; var friction: Float; var gravity: Float; var maxLength: Float; var minLength: Float; var onFront: Bool; @:optional var props: { @:optional var backColor: Null<Int>; @:optional var customAttach: String; @:optional var depthScaleFactor: Null<Float>; @:optional var isCape: Null<Bool>; @:optional var linkTo: Null<Int>; @:optional var lockBehind: Null<Bool>; @:optional var oscilFactor: Null<Float>; @:optional var rotScale: Null<Float>; }; @:optional var sprId: String; var thickness: Float; };
+        var inf: Data.Skin_scarfs;
         var s: tool.ScarfSegment.Scarf;
         var scarf: tool.ScarfSegment.ScarfManager = new tool.ScarfSegment.ScarfManager(e);
-        var skinInfos: Rows.SkinRow = Cdb.getSkinInfo(id);
-        var skinItemInfos: Rows.ItemRow2 = (cast skinInfos : Data.Skin).item;
-        var skinInfosScarfBlendMode: Int = skinInfos.scarfBlendMode;
+        var skinInfos: Data.Skin = Cdb.getSkinInfo(id);
+        var skinItemInfos: Data.Item = skinInfos.item;
+        var skinInfosScarfBlendMode: Int = skinInfos.scarfBlendMode.toInt();
         switch ((skinInfosScarfBlendMode : SwitchCases.ScarfBlendModeCase)) {
             case 0:
                 blend = h2d.BlendMode.Alpha;
@@ -53,7 +53,7 @@ class ScarfManager {
         scarf.sbFront.blendMode = blend;
         scarf.sbBack.blendMode = blend;
         for (sid in 0...skinInfos.scarfs.length) {
-            inf = (cast skinInfos.scarfs : Array<{ var attachOffX: Float; var attachOffY: Float; @:optional var color: Null<Int>; var cosOffset: Float; var count: Int; @:optional var extraSprLength: Null<Int>; var friction: Float; var gravity: Float; var maxLength: Float; var minLength: Float; var onFront: Bool; @:optional var props: { @:optional var backColor: Null<Int>; @:optional var customAttach: String; @:optional var depthScaleFactor: Null<Float>; @:optional var isCape: Null<Bool>; @:optional var linkTo: Null<Int>; @:optional var lockBehind: Null<Bool>; @:optional var oscilFactor: Null<Float>; @:optional var rotScale: Null<Float>; }; @:optional var sprId: String; var thickness: Float; }>)[sid];
+            inf = skinInfos.scarfs[sid];
             s = new tool.ScarfSegment.Scarf(scarf, inf);
             scarf.scarfs.push(s);
         }
@@ -110,7 +110,7 @@ class ScarfManager {
 class Scarf {
     public var manager: tool.ScarfSegment.ScarfManager;
     public var segs: Array<tool.ScarfSegment>;
-    public var infos: { var attachOffX: Float; var attachOffY: Float; @:optional var color: Null<Int>; var cosOffset: Float; var count: Int; @:optional var extraSprLength: Null<Int>; var friction: Float; var gravity: Float; var maxLength: Float; var minLength: Float; var onFront: Bool; @:optional var props: { @:optional var backColor: Null<Int>; @:optional var customAttach: String; @:optional var depthScaleFactor: Null<Float>; @:optional var isCape: Null<Bool>; @:optional var linkTo: Null<Int>; @:optional var lockBehind: Null<Bool>; @:optional var oscilFactor: Null<Float>; @:optional var rotScale: Null<Float>; }; @:optional var sprId: String; var thickness: Float; };
+    public var infos: Data.Skin_scarfs;
     public var owner: Entity;
     public var linkedScarf: tool.ScarfSegment.Scarf;
     public var lastOwnerDir: Int;
@@ -118,7 +118,7 @@ class Scarf {
     public var isRigidScarf: Bool;
     public var isCape: Bool;
 
-    public function new(m: tool.ScarfSegment.ScarfManager, scarfInf: { var attachOffX: Float; var attachOffY: Float; @:optional var color: Null<Int>; var cosOffset: Float; var count: Int; @:optional var extraSprLength: Null<Int>; var friction: Float; var gravity: Float; var maxLength: Float; var minLength: Float; var onFront: Bool; @:optional var props: { @:optional var backColor: Null<Int>; @:optional var customAttach: String; @:optional var depthScaleFactor: Null<Float>; @:optional var isCape: Null<Bool>; @:optional var linkTo: Null<Int>; @:optional var lockBehind: Null<Bool>; @:optional var oscilFactor: Null<Float>; @:optional var rotScale: Null<Float>; }; @:optional var sprId: String; var thickness: Float; }) {
+    public function new(m: tool.ScarfSegment.ScarfManager, scarfInf: Data.Skin_scarfs) {
         this.isCape = false;
         this.isRigidScarf = false;
         this.customAttach = null;
@@ -198,7 +198,7 @@ class Scarf {
 class ScarfSegment {
     public var manager: tool.ScarfSegment.ScarfManager;
     public var scarf: tool.ScarfSegment.Scarf;
-    public var infos: { var attachOffX: Float; var attachOffY: Float; @:optional var color: Null<Int>; var cosOffset: Float; var count: Int; @:optional var extraSprLength: Null<Int>; var friction: Float; var gravity: Float; var maxLength: Float; var minLength: Float; var onFront: Bool; @:optional var props: { @:optional var backColor: Null<Int>; @:optional var customAttach: String; @:optional var depthScaleFactor: Null<Float>; @:optional var isCape: Null<Bool>; @:optional var linkTo: Null<Int>; @:optional var lockBehind: Null<Bool>; @:optional var oscilFactor: Null<Float>; @:optional var rotScale: Null<Float>; }; @:optional var sprId: String; var thickness: Float; };
+    public var infos: Data.Skin_scarfs;
     public var owner: Entity;
     public var spr: HSpriteBE;
     public var parent: tool.ScarfSegment;
@@ -222,7 +222,7 @@ class ScarfSegment {
     public var infRotScale: Float;
     public var infBackColor: Null<Int>;
 
-    public function new(m: tool.ScarfSegment.ScarfManager, s: tool.ScarfSegment.Scarf, p: tool.ScarfSegment, depth: Float, scarfInf: { var attachOffX: Float; var attachOffY: Float; @:optional var color: Null<Int>; var cosOffset: Float; var count: Int; @:optional var extraSprLength: Null<Int>; var friction: Float; var gravity: Float; var maxLength: Float; var minLength: Float; var onFront: Bool; @:optional var props: { @:optional var backColor: Null<Int>; @:optional var customAttach: String; @:optional var depthScaleFactor: Null<Float>; @:optional var isCape: Null<Bool>; @:optional var linkTo: Null<Int>; @:optional var lockBehind: Null<Bool>; @:optional var oscilFactor: Null<Float>; @:optional var rotScale: Null<Float>; }; @:optional var sprId: String; var thickness: Float; }) {
+    public function new(m: tool.ScarfSegment.ScarfManager, s: tool.ScarfSegment.Scarf, p: tool.ScarfSegment, depth: Float, scarfInf: Data.Skin_scarfs) {
         this.defaultScaleFactor = 0.7;
         this.thickMovement = 0.0;
         this.dy = 0.0;
@@ -554,7 +554,7 @@ class ScarfSegment {
                                     segOwner3 = seg.owner;
                                     var ownerDir3: Float;
                                     ownerDir3 = seg.owner.dir;
-                                    var segInfos: { var attachOffX: Float; var attachOffY: Float; @:optional var color: Null<Int>; var cosOffset: Float; var count: Int; @:optional var extraSprLength: Null<Int>; var friction: Float; var gravity: Float; var maxLength: Float; var minLength: Float; var onFront: Bool; @:optional var props: { @:optional var backColor: Null<Int>; @:optional var customAttach: String; @:optional var depthScaleFactor: Null<Float>; @:optional var isCape: Null<Bool>; @:optional var linkTo: Null<Int>; @:optional var lockBehind: Null<Bool>; @:optional var oscilFactor: Null<Float>; @:optional var rotScale: Null<Float>; }; @:optional var sprId: String; var thickness: Float; };
+                                    var segInfos: Data.Skin_scarfs;
                                     segInfos = seg.infos;
                                     endX9 = trackerPositionX + ownerDir3 * seg.infos.attachOffX;
                                 } else {
@@ -570,7 +570,7 @@ class ScarfSegment {
                                     segOwner6 = seg.owner;
                                     var ownerDir4: Float;
                                     ownerDir4 = seg.owner.dir;
-                                    var segInfos2: { var attachOffX: Float; var attachOffY: Float; @:optional var color: Null<Int>; var cosOffset: Float; var count: Int; @:optional var extraSprLength: Null<Int>; var friction: Float; var gravity: Float; var maxLength: Float; var minLength: Float; var onFront: Bool; @:optional var props: { @:optional var backColor: Null<Int>; @:optional var customAttach: String; @:optional var depthScaleFactor: Null<Float>; @:optional var isCape: Null<Bool>; @:optional var linkTo: Null<Int>; @:optional var lockBehind: Null<Bool>; @:optional var oscilFactor: Null<Float>; @:optional var rotScale: Null<Float>; }; @:optional var sprId: String; var thickness: Float; };
+                                    var segInfos2: Data.Skin_scarfs;
                                     segInfos2 = seg.infos;
                                     endX9 = value12 + ownerDir4 * seg.infos.attachOffX;
                                 }
@@ -591,7 +591,7 @@ class ScarfSegment {
                                     segScarf2 = seg.scarf;
                                     var trackerPositionY: Float;
                                     trackerPositionY = segOwner8.getTrackerPositionY(seg.scarf.customAttach);
-                                    var segInfos3: { var attachOffX: Float; var attachOffY: Float; @:optional var color: Null<Int>; var cosOffset: Float; var count: Int; @:optional var extraSprLength: Null<Int>; var friction: Float; var gravity: Float; var maxLength: Float; var minLength: Float; var onFront: Bool; @:optional var props: { @:optional var backColor: Null<Int>; @:optional var customAttach: String; @:optional var depthScaleFactor: Null<Float>; @:optional var isCape: Null<Bool>; @:optional var linkTo: Null<Int>; @:optional var lockBehind: Null<Bool>; @:optional var oscilFactor: Null<Float>; @:optional var rotScale: Null<Float>; }; @:optional var sprId: String; var thickness: Float; };
+                                    var segInfos3: Data.Skin_scarfs;
                                     segInfos3 = seg.infos;
                                     endY11 = trackerPositionY + seg.infos.attachOffY;
                                 } else {
@@ -599,7 +599,7 @@ class ScarfSegment {
                                     segOwner9 = seg.owner;
                                     var belowOwnerHeadY: Float;
                                     belowOwnerHeadY = seg.owner.get_headY() + 1.0;
-                                    var segInfos4: { var attachOffX: Float; var attachOffY: Float; @:optional var color: Null<Int>; var cosOffset: Float; var count: Int; @:optional var extraSprLength: Null<Int>; var friction: Float; var gravity: Float; var maxLength: Float; var minLength: Float; var onFront: Bool; @:optional var props: { @:optional var backColor: Null<Int>; @:optional var customAttach: String; @:optional var depthScaleFactor: Null<Float>; @:optional var isCape: Null<Bool>; @:optional var linkTo: Null<Int>; @:optional var lockBehind: Null<Bool>; @:optional var oscilFactor: Null<Float>; @:optional var rotScale: Null<Float>; }; @:optional var sprId: String; var thickness: Float; };
+                                    var segInfos4: Data.Skin_scarfs;
                                     segInfos4 = seg.infos;
                                     endY11 = belowOwnerHeadY + seg.infos.attachOffY;
                                 }

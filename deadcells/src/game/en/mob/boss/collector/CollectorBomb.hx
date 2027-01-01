@@ -41,7 +41,7 @@ class CollectorBomb extends en.Grenade {
 
     public override function init(): Void {
         super.init();
-        var inf: Rows.MobSkillRow = this.collector.getOldSkillInfos("bigStomp");
+        var inf: Data.Mob_skill = this.collector.getOldSkillInfos("bigStomp");
         this.explosionRadius = cast(inf.props.distance, Float) * 24.0;
         this.onTrigger = () -> {
         var o: tool.Team.TeamIterator;
@@ -69,8 +69,8 @@ class CollectorBomb extends en.Grenade {
         var flag12: Bool;
         var flag13: Bool;
         var n5: Int;
-        var inf2: Rows.MobSkillRow;
-        var props: Rows.MobSkillRowProps;
+        var inf2: Data.Mob_skill;
+        var props: Data.Mob_skill_props;
         var propsPower3: Float;
         var value2: Float;
         var dist2: Float;

@@ -179,7 +179,7 @@ class Golem extends en.Mob {
         super.initSkills();
         this.punchArea = new tool.Area(72.0, cast 48);
         this.punchArea.setRelativePos(this, this.punchArea.widPx * 0.5, 0.0);
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("megaPunch");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("megaPunch");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(cast(inf.props.distance, Float), 3.0, null, null, null);
         atk.dynOnChargeStart = () -> {
@@ -482,7 +482,7 @@ class Golem extends en.Mob {
         };
         atk.canUse = () -> this.isOnScreen;
         if (this.isAngry) {
-            var inf2: Rows.MobSkillRow = super.getOldSkillInfos("stunGround");
+            var inf2: Data.Mob_skill = super.getOldSkillInfos("stunGround");
             var stunGroundAttack: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
             stunGroundAttack.addFrontRect(cast(inf2.props.range, Int), 3.0, null, null, null);
             stunGroundAttack.setTimers(inf2.charge, inf2.coolDown, null);
@@ -571,7 +571,7 @@ class Golem extends en.Mob {
     };
             stunGroundAttack.canUse = () -> this.isOnScreen;
         }
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("teleport");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addSurroundingCircle(inf2.radius);
         atk2.dynOnChargeStart = function(): Void { atk2.playChargeSfx(null, null); };

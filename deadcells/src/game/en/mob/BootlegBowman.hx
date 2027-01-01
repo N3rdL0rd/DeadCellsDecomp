@@ -151,7 +151,7 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("bowShoot");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("bowShoot");
         this.bowAtk = super.createOldMobSkill(inf);
         this.bowAtk.addFrontRect((11 : Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
         this.bowAtk.dynOnAttackAnim = () -> {
@@ -277,9 +277,9 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
         }
         var jumpChoices: Array<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = ([] : Array<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }>);
         for (jumpOrigin in pf.getPoints()) {
-            var teleJumpInfos: Rows.MobSkillRow;
+            var teleJumpInfos: Data.Mob_skill;
             teleJumpInfos = this.teleJump.infos;
-            var props: Rows.MobSkillRowProps;
+            var props: Data.Mob_skill_props;
             props = teleJumpInfos.props;
             var distance = cast(props.distance, Float);
             var chooser: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper((cast Bresenham.getDisc(jumpOrigin.cx, jumpOrigin.cy, Std.int(distance)) : Array<h2d.col.IPoint>));

@@ -245,7 +245,7 @@ class ClusterGrenader extends en.Mob {
         tPoint_cx2[0] = -1;
         tPoint_cy2[0] = -1;
         var tLocked:Bool = false;
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("mainGrenade");
+        var inf: Data.Mob_skill = super.getOldSkillInfos("mainGrenade");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(maxRange, 3.0, null, null, null);
         atk.addAboveRect(12.0, 6.0, cast 7, true);
@@ -492,7 +492,7 @@ class ClusterGrenader extends en.Mob {
         var rand: Float;
         var rand2: Float;
         this.explosion(inf, g, 0.75);
-        var cInf: Rows.MobSkillRow = this.getOldSkillInfos("subGrenade");
+        var cInf: Data.Mob_skill = this.getOldSkillInfos("subGrenade");
         var rtIndex = 0;
         var propsCount: Null<Int> = cInf.props.count;
         while (rtIndex < cast(propsCount, Int)) {
@@ -524,7 +524,7 @@ class ClusterGrenader extends en.Mob {
         }
         return false;
     };
-        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("dodge");
+        var inf2: Data.Mob_skill = super.getOldSkillInfos("dodge");
         var s: OldSkill = super.createOldSkill(inf2.id, null);
         s.setTimers(inf2.charge, inf2.coolDown, null);
         s.useSoundsFromMob(inf2);
@@ -594,7 +594,7 @@ class ClusterGrenader extends en.Mob {
         }
     }
 
-    public function explosion(inf: Rows.MobSkillRow, g: en.Grenade, feedBack: Float): Void {
+    public function explosion(inf: Data.Mob_skill, g: en.Grenade, feedBack: Float): Void {
         var r: Float = inf.radius * 24.0;
         g._level.fx.deflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r, 16711680, 6041984);
         g._level.viewport.shakeS(feedBack, feedBack, 0.5 * feedBack);
