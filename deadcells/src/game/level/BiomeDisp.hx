@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level;
 
+import level.DecoTypes.DecoFlags;
 import level.BiomeDisp.MarkerRect as Pkg_level_BiomeDisp_MarkerRect;
 import level.DecoFlag;
 import level.DecoTypes.DecoTransition;
@@ -557,7 +558,7 @@ class BiomeDisp extends LevelDisp {
                 var lmap: LevelMap;
                 lmap = this.lmap;
                 var df: Int = (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei ? lmap.decoGrid[cx + cy * lmap.wid] : 0);
-                if (df & 24 == 8) {
+                if (df & DecoFlags.mask(BgWall, BgWallHole) == DecoFlags.mask(BgWall)) {
                     super.addTile(this.groupBackWalls, "backWall", cx, cy, null, null, null, null, null, null, null, null, null, null);
                 }
             }
@@ -633,7 +634,7 @@ class BiomeDisp extends LevelDisp {
                 if (df & 16384 != 0) {
                     var lmap2: LevelMap = this.lmap;
                     var decoGrid: Int = (cx >= 0 && cx < lmap2.wid && cy + 1 >= 0 && cy + 1 < lmap2.hei ? lmap2.decoGrid[cx + (cy + 1) * lmap2.wid] : 0);
-                    flag = decoGrid & 16384 == 0;
+                    flag = !DecoFlags.has(decoGrid, Ladder);
                 } else {
                     flag = false;
                 }
@@ -644,7 +645,7 @@ class BiomeDisp extends LevelDisp {
                         super.addTile(this.groupGameplayProps, "chain", cx, cy, 0.5, cast 0, 0.5, null, null, null, null, null, null, null);
                     } else {
                         if (df & 32768 != 0) {
-                            if (df & 24 == 8) {
+                            if (df & DecoFlags.mask(BgWall, BgWallHole) == DecoFlags.mask(BgWall)) {
                                 super.addTile(this.groupGameplayProps, "chainUp", cx, cy, 0.5, cast 1, 0.5, cast 1, null, null, null, null, null, null);
                             } else {
                                 super.addTile(this.groupGameplayProps, "chainAnchor", cx, cy, 0.5, cast 1, 0.5, cast 1, null, null, null, null, null, null);
@@ -730,7 +731,7 @@ class BiomeDisp extends LevelDisp {
                     }
                     var lmap13: LevelMap = this.lmap;
                     var decoGrid: Int = (cx >= 0 && cx < lmap13.wid && cy >= 0 && cy < lmap13.hei ? lmap13.decoGrid[cx + cy * lmap13.wid] : 0);
-                    var isLadder: Bool = decoGrid & 16384 != 0;
+                    var isLadder: Bool = DecoFlags.has(decoGrid, Ladder);
                     var lmap4: LevelMap = this.lmap;
                     if (!(cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei && lmap4.collisions[cx + cy * lmap4.wid] & 8 != 0 && (!lmap4.hasColl(cx, cy + 1) || cx >= 0 && cx < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei && lmap4.collisions[cx + (cy - 1) * lmap4.wid] & 512 != 0))
                         && !isLadder) {
@@ -742,7 +743,7 @@ class BiomeDisp extends LevelDisp {
                         if (this.useStonePlatform) {
                             var lmap5: LevelMap = this.lmap;
                             var decoGrid2: Int = (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0);
-                            flag6 = decoGrid2 & 1048576 != 0;
+                            flag6 = DecoFlags.has(decoGrid2, StonePlatform);
                         } else {
                             flag6 = false;
                         }
@@ -772,7 +773,7 @@ class BiomeDisp extends LevelDisp {
                         if (flag7) {
                             var lmap17: LevelMap = this.lmap;
                             var decoGrid3: Int = (cx >= 0 && cx < lmap17.wid && cy >= 0 && cy < lmap17.hei ? lmap17.decoGrid[cx + cy * lmap17.wid] : 0);
-                            flag8 = decoGrid3 & 16777216 == 0;
+                            flag8 = !DecoFlags.has(decoGrid3, FloorStamped);
                         } else {
                             flag8 = false;
                         }
@@ -800,7 +801,7 @@ class BiomeDisp extends LevelDisp {
                             if (this.useStonePlatform) {
                                 var lmap19: LevelMap = this.lmap;
                                 var decoGrid4: Int = (cx >= 0 && cx < lmap19.wid && cy >= 0 && cy < lmap19.hei ? lmap19.decoGrid[cx + cy * lmap19.wid] : 0);
-                                flag10 = decoGrid4 & 1048576 == 0;
+                                flag10 = !DecoFlags.has(decoGrid4, StonePlatform);
                             } else {
                                 flag10 = true;
                             }
@@ -941,7 +942,7 @@ class BiomeDisp extends LevelDisp {
         } else {
             var lmap7: LevelMap = this.lmap;
             var decoGrid: Int = (cx + 1 >= 0 && cx + 1 < lmap7.wid && cy >= 0 && cy < lmap7.hei ? lmap7.decoGrid[cx + 1 + cy * lmap7.wid] : 0);
-            var hasCollEq2: Bool = decoGrid & 16384 == 0 && this.lmap.hasCollEq(cx + 2, cy, 225, 1);
+            var hasCollEq2: Bool = !DecoFlags.has(decoGrid, Ladder) && this.lmap.hasCollEq(cx + 2, cy, 225, 1);
             var flag5: Bool;
             if (hasCollEq2) {
                 var lmap8: LevelMap = this.lmap;
@@ -1131,7 +1132,7 @@ class BiomeDisp extends LevelDisp {
                     var tile: h2d.Tile = this.groupFrontWallProps.getTileRandom(tileName, (null : Null<Float>), this.rng.random, flipMode, Main.ME != null && Main.ME.options.noBlood == false);
                     var pixelX: Float = cx * 24 - (isFlipped ? tile.width - 24 : 0);
                     var pixelY: Float = cy * 24;
-                    super.addPixelTile(this.groupFrontWallProps, tile, pixelX, pixelY, 268435456, null, null, null, null, null);
+                    super.addPixelTile(this.groupFrontWallProps, tile, pixelX, pixelY, DecoFlags.mask(NoFrontDeco), null, null, null, null, null);
                     tile = this.groupFrontWallProps.getTileRandom(tileUnderName, (null : Null<Float>), this.rng.random, flipMode, Main.ME != null && Main.ME.options.noBlood == false);
                     pixelX = cx * 24 - (isFlipped ? tile.width - 24 : 0);
                     pixelY = (cy + 1) * 24;
@@ -1214,7 +1215,7 @@ class BiomeDisp extends LevelDisp {
         var lmap2: LevelMap = this.lmap;
         var decoGrid: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
         var tileTest: Bool;
-        if (decoGrid & 268452032 == 64) {
+        if (decoGrid & DecoFlags.mask(Collision, OneWay, Ladder, NoFrontDeco) == DecoFlags.mask(Collision)) {
             var lmap3: LevelMap = this.lmap;
             tileTest = cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei && lmap3.collisions[cx + cy * lmap3.wid] & 64 != 0;
         } else {
@@ -1313,7 +1314,7 @@ class BiomeDisp extends LevelDisp {
                         if (this.lmap.biome.id == Data.BiomeKind.Astrolab) {
                             var lmap6: LevelMap = this.lmap;
                             var decoGrid: Int = (cx >= 0 && cx < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[cx + cy * lmap6.wid] : 0);
-                            flag4 = decoGrid & 16777216 == 0;
+                            flag4 = !DecoFlags.has(decoGrid, FloorStamped);
                         } else {
                             flag4 = true;
                         }
@@ -1589,10 +1590,10 @@ class BiomeDisp extends LevelDisp {
                 var lmap3: LevelMap = this.lmap;
                 var decoGrid: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
                 var flag: Bool;
-                if (decoGrid & 512 != 0) {
+                if (DecoFlags.has(decoGrid, OnGround)) {
                     var lmap2: LevelMap = this.lmap;
                     var decoGrid2: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
-                    flag = decoGrid2 & 131072 == 0;
+                    flag = !DecoFlags.has(decoGrid2, Door);
                 } else {
                     flag = false;
                 }
@@ -1600,7 +1601,7 @@ class BiomeDisp extends LevelDisp {
                 if (flag) {
                     var lmap4: LevelMap = this.lmap;
                     var decoGrid3: Int = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
-                    flag2 = decoGrid3 & 134217728 == 0;
+                    flag2 = !DecoFlags.has(decoGrid3, NoSmoke);
                 } else {
                     flag2 = false;
                 }
@@ -1884,11 +1885,11 @@ class BiomeDisp extends LevelDisp {
     }
 
     public function listWallTransitions(): Array<DecoTransition> {
-        var innerSel: Selector = new Selector(8, 262152, Compare.Equal, null, null);
-        var outerSel: Selector = new Selector(0, 72, Compare.Equal, null, null);
-        var borderSel: Selector = new Selector(0, 2112, Compare.NotEqual, null, null);
-        var upInnerSel: Selector = new Selector(8, 262280, Compare.Equal, null, null);
-        var upOuterSel: Selector = new Selector(0, 72, Compare.Equal, null, null);
+        var innerSel: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(BgWall, WallUsed), Compare.Equal, null, null);
+        var outerSel: Selector = new Selector(0, DecoFlags.mask(BgWall, Collision), Compare.Equal, null, null);
+        var borderSel: Selector = new Selector(0, DecoFlags.mask(Collision, OnOneWay), Compare.NotEqual, null, null);
+        var upInnerSel: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(BgWall, OneWay, WallUsed), Compare.Equal, null, null);
+        var upOuterSel: Selector = new Selector(0, DecoFlags.mask(BgWall, Collision), Compare.Equal, null, null);
         return this.lmap.listWallTransitions(innerSel, outerSel, borderSel, upInnerSel, upOuterSel);
     }
 
@@ -1976,7 +1977,7 @@ class BiomeDisp extends LevelDisp {
                 var idx: Int = tx + ty * wid2;
                 var decoGrid: Array<Int> = lmap.decoGrid;
                 var varrmw: Int = decoGrid[idx];
-                decoGrid[idx] = varrmw | 16;
+                decoGrid[idx] = varrmw | DecoFlags.mask(BgWallHole);
             }
         }
     }
@@ -2015,7 +2016,7 @@ class BiomeDisp extends LevelDisp {
                 var decoGrid: Array<Int>;
                 decoGrid = lmap.decoGrid;
                 var varrmw: Int = decoGrid[cellIdx];
-                decoGrid[cellIdx] = varrmw | 16;
+                decoGrid[cellIdx] = varrmw | DecoFlags.mask(BgWallHole);
             }
         }
     }
@@ -2046,7 +2047,7 @@ class BiomeDisp extends LevelDisp {
                 var lmap: LevelMap;
                 lmap = this.lmap;
                 var decoGrid: Int = (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei ? lmap.decoGrid[cx + cy * lmap.wid] : 0);
-                if (decoGrid & 1024 != 0) {
+                if (DecoFlags.has(decoGrid, NearCliff)) {
                     var l: PointLight = super.addDecoLight(cx * 24, (cy + 1.5) * 24.0, this.getHighlightColor());
                     l.visibilityGroup = 0;
                 }
@@ -2061,9 +2062,9 @@ class BiomeDisp extends LevelDisp {
         if (ratio == null) {
             ratio = this.lmap.biome.floorStamps;
         }
-        var excl: Int = (this.useStonePlatform ? 269484224 : 268435648);
-        var colSelector: Selector = new Selector(64, excl, Compare.Equal, null, null);
-        var ncolSelector: Selector = new Selector(0, 1073742144, Compare.Equal, null, null);
+        var excl: Int = (this.useStonePlatform ? DecoFlags.mask(Collision, OneWay, StonePlatform, NoFrontDeco) : DecoFlags.mask(Collision, OneWay, NoFrontDeco));
+        var colSelector: Selector = new Selector(DecoFlags.mask(Collision), excl, Compare.Equal, null, null);
+        var ncolSelector: Selector = new Selector(0, DecoFlags.mask(Collision, Invisible, Slope), Compare.Equal, null, null);
         var segs: Array<Segment> = this.lmap.parser.getTransitionSegments(0, colSelector, ncolSelector);
         if (cast(ratio, Float) < 1.0) {
             var newSegs: Array<Segment> = new Array();
@@ -2116,7 +2117,7 @@ class BiomeDisp extends LevelDisp {
     }
 
     public function _addFloorStamps(r: Rectangle, first: Bool, last: Bool): Void {
-        var setFlags: Int = 16777216;
+        var setFlags: Int = DecoFlags.mask(FloorStamped);
         var pwid: Int = r.wid * 24;
         var phei: Int = r.hei * 24 + this.floorStampOffset;
         var px: Int = r.x * 24;
@@ -2190,10 +2191,10 @@ class BiomeDisp extends LevelDisp {
 
     public function addCeilingStamps(name: String, scale: Null<Float> = 0.15, ratio: Null<Float>): Void {
         var self: BiomeDisp = this;
-        var creq: Int = 4194304;
-        var cexcl: Int = 256;
-        var req: Int = 64;
-        var excl: Int = 303054976;
+        var creq: Int = DecoFlags.mask(Ceiling);
+        var cexcl: Int = DecoFlags.mask(Invisible);
+        var req: Int = DecoFlags.mask(Collision);
+        var excl: Int = DecoFlags.mask(OneWay, Ladder, StonePlatform, CeilingStamped, NoFrontDeco);
         if (ratio == null) {
             ratio = 0.5;
         }
@@ -2229,7 +2230,7 @@ class BiomeDisp extends LevelDisp {
                         var decoGrid: Array<Int>;
                         decoGrid = lmap4.decoGrid;
                         var varrmw: Int = decoGrid[idx];
-                        decoGrid[idx] = varrmw | 33554432;
+                        decoGrid[idx] = varrmw | DecoFlags.mask(CeilingStamped);
                         w++;
                         if (cx + w < this.lmap.wid && w < 5) {
                             continue;
@@ -2305,10 +2306,10 @@ class BiomeDisp extends LevelDisp {
                         var lmap3: LevelMap = self.lmap;
                         var decoGrid: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
                         var flag: Bool;
-                        if (decoGrid & 64 == 0) {
+                        if (!DecoFlags.has(decoGrid, Collision)) {
                             var lmap2: LevelMap = self.lmap;
                             var decoGrid2: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
-                            flag = decoGrid2 & 8 == 0;
+                            flag = !DecoFlags.has(decoGrid2, BgWall);
                         } else {
                             flag = false;
                         }
@@ -2323,10 +2324,10 @@ class BiomeDisp extends LevelDisp {
                         var lmap4: LevelMap = self.lmap;
                         var decoGrid3: Int = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
                         var flag2: Bool;
-                        if (decoGrid3 & 64 == 0) {
+                        if (!DecoFlags.has(decoGrid3, Collision)) {
                             var lmap5: LevelMap = self.lmap;
                             var decoGrid4: Int = (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0);
-                            flag2 = decoGrid4 & 8 == 0;
+                            flag2 = !DecoFlags.has(decoGrid4, BgWall);
                         } else {
                             flag2 = false;
                         }
@@ -2451,30 +2452,30 @@ class BiomeDisp extends LevelDisp {
             if (hasLeftWall) {
                 super.addTile(this.groupBackWalls, "roofSmall", xmin - 1, cy, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
             } else {
-                super.addTile(this.groupBackWalls, "roofLeft", xmin + 1, cy, 1.0, 1.0, 1.0, 1.0, 536870912, null, null, null, null, null);
+                super.addTile(this.groupBackWalls, "roofLeft", xmin + 1, cy, 1.0, 1.0, 1.0, 1.0, DecoFlags.mask(OverStructure), null, null, null, null, null);
                 wid -= 2;
                 xmin += 2;
             }
             if (hasRightWall) {
                 super.addTile(this.groupBackWalls, "roofSmall", xmax, cy, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
             } else {
-                super.addTile(this.groupBackWalls, "roofRight", xmax - 2, cy, 0.0, 1.0, 0.0, 1.0, 536870912, null, null, null, null, null);
+                super.addTile(this.groupBackWalls, "roofRight", xmax - 2, cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(OverStructure), null, null, null, null, null);
                 wid -= 2;
             }
             cx = xmin;
             straightWid = wid;
             while (wid > 0) {
                 if (wid >= 3) {
-                    super.addTile(this.groupBackWalls, "roofBig", cx, cy, 0.0, 1.0, 0.0, 1.0, 536870912, null, null, null, null, null);
+                    super.addTile(this.groupBackWalls, "roofBig", cx, cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(OverStructure), null, null, null, null, null);
                     wid -= 3;
                     cx += 3;
                 } else {
                     if (wid >= 2) {
-                        super.addTile(this.groupBackWalls, "roofMedium", cx, cy, 0.0, 1.0, 0.0, 1.0, 536870912, null, null, null, null, null);
+                        super.addTile(this.groupBackWalls, "roofMedium", cx, cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(OverStructure), null, null, null, null, null);
                         wid -= 2;
                         cx += 2;
                     } else {
-                        super.addTile(this.groupBackWalls, "roofSmall", cx, cy, 0.0, 1.0, 0.0, 1.0, 536870912, null, null, null, null, null);
+                        super.addTile(this.groupBackWalls, "roofSmall", cx, cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(OverStructure), null, null, null, null, null);
                         wid--;
                         cx++;
                     }
@@ -2497,10 +2498,10 @@ class BiomeDisp extends LevelDisp {
                 smallWid = Math.ceil(frame2.wid / 24.0);
                 cx = xmin + (straightWid >> 1);
                 if (straightWid >= bigWid) {
-                    super.addTile(this.groupBackWalls, "domeRoof", cx, cy, 0.5, 1.0, 0.5, 1.0, null, 72, null, null, null, null);
+                    super.addTile(this.groupBackWalls, "domeRoof", cx, cy, 0.5, 1.0, 0.5, 1.0, null, DecoFlags.mask(BgWall, Collision), null, null, null, null);
                 } else {
                     if (straightWid >= smallWid) {
-                        super.addTile(this.groupBackWalls, "domeRoofSmall", cx, cy, 0.5, 1.0, 0.5, 1.0, null, 72, null, null, null, null);
+                        super.addTile(this.groupBackWalls, "domeRoofSmall", cx, cy, 0.5, 1.0, 0.5, 1.0, null, DecoFlags.mask(BgWall, Collision), null, null, null, null);
                     }
                 }
             }
@@ -2622,30 +2623,30 @@ class BiomeDisp extends LevelDisp {
         var n: Int = Std.int(px / 24.0);
         var n2: Int = Std.int(py / 24.0) - 1;
         var decoGrid3: Int = (n >= 0 && n < lmap2.wid && n2 >= 0 && n2 < lmap2.hei ? lmap2.decoGrid[n + n2 * lmap2.wid] : 0);
-        if (decoGrid3 & 262144 != 0 && checkWallUsed) {
+        if (DecoFlags.has(decoGrid3, WallUsed) && checkWallUsed) {
             return;
         }
         var lmap3: LevelMap = this.lmap;
         var n3: Int = Std.int(px / 24.0);
         var n4: Int = Std.int(py / 24.0) - 1;
         var decoGrid4: Int = (n3 >= 0 && n3 < lmap3.wid && n4 >= 0 && n4 < lmap3.hei ? lmap3.decoGrid[n3 + n4 * lmap3.wid] : 0);
-        if (decoGrid4 & 64 != 0) {
+        if (DecoFlags.has(decoGrid4, Collision)) {
             return;
         }
         var lmap4: LevelMap = this.lmap;
         var n5: Int = Std.int(px / 24.0);
         var n6: Int = Std.int(py / 24.0) - 1;
         var decoGrid5: Int = (n5 >= 0 && n5 < lmap4.wid && n6 >= 0 && n6 < lmap4.hei ? lmap4.decoGrid[n5 + n6 * lmap4.wid] : 0);
-        if (decoGrid5 & 16384 != 0) {
+        if (DecoFlags.has(decoGrid5, Ladder)) {
             return;
         }
         var px2: Int = Std.int(px);
         var py2: Int = Std.int(py);
         if (back != null) {
-            super.addPixelTile(this.groupBackWallProps, back, px2, py2, 262144, null, null, null, null, null);
+            super.addPixelTile(this.groupBackWallProps, back, px2, py2, DecoFlags.mask(WallUsed), null, null, null, null, null);
         }
         var t: h2d.Tile = Assets.common.getTile("torch", 0, 0.5, 0.0, null);
-        super.addPixelTile(this.groupBackWallProps, t, px2, py2, 262144, null, null, null, null, null);
+        super.addPixelTile(this.groupBackWallProps, t, px2, py2, DecoFlags.mask(WallUsed), null, null, null, null, null);
         this.lightPoints.push(new tool.CPoint(px2, py2));
         var light: HSpriteBE = this.addLightFX(this.fxTorch);
         var light_Pivot: SpritePivot = light.pivot;
@@ -2756,7 +2757,7 @@ class BiomeDisp extends LevelDisp {
             var n: Int = Std.int(px / 24.0);
             var n2: Int = Std.int(py / 24.0) - 1;
             var decoGrid: Int = (n >= 0 && n < lmap2.wid && n2 >= 0 && n2 < lmap2.hei ? lmap2.decoGrid[n + n2 * lmap2.wid] : 0);
-            decoGrid = decoGrid & 262144;
+            decoGrid = decoGrid & DecoFlags.mask(WallUsed);
             flag2 = decoGrid != 0;
         } else {
             flag2 = false;
@@ -2768,7 +2769,7 @@ class BiomeDisp extends LevelDisp {
         var py2: Int = Std.int(py);
         if (!fxOnly) {
             var t: h2d.Tile = Assets.common.getTile("lantern", 0, 0.5, 0.5, null);
-            this.addPixelTile(this.groupBackWallProps, t, px2, py2, 262144, null, null, null, null, null);
+            this.addPixelTile(this.groupBackWallProps, t, px2, py2, DecoFlags.mask(WallUsed), null, null, null, null, null);
         }
         this.lightPoints.push(new tool.CPoint(px2, py2));
         var assetsFx2: SpriteLib = Assets.fx;
@@ -3074,12 +3075,12 @@ class BiomeDisp extends LevelDisp {
                 var n3: Int = r.y + y;
                 var decoGrid3: Int = (n2 >= 0 && n2 < lmap3.wid && n3 >= 0 && n3 < lmap3.hei ? lmap3.decoGrid[n2 + n3 * lmap3.wid] : 0);
                 var flag: Bool;
-                if (decoGrid3 & 2 == 0) {
+                if (!DecoFlags.has(decoGrid3, NoDeco)) {
                     var lmap2: LevelMap = this.lmap;
                     var n4: Int = r.x + x;
                     var n5: Int = r.y + y;
                     var decoGrid4: Int = (n4 >= 0 && n4 < lmap2.wid && n5 >= 0 && n5 < lmap2.hei ? lmap2.decoGrid[n4 + n5 * lmap2.wid] : 0);
-                    flag = decoGrid4 & 32 == 0;
+                    flag = !DecoFlags.has(decoGrid4, NoBgWallHole);
                 } else {
                     flag = false;
                 }
@@ -3115,7 +3116,7 @@ class BiomeDisp extends LevelDisp {
                 var decoGrid: Array<Int>;
                 decoGrid = lmap4.decoGrid;
                 var varrmw: Int = decoGrid[cellIdx];
-                decoGrid[cellIdx] = varrmw | 16;
+                decoGrid[cellIdx] = varrmw | DecoFlags.mask(BgWallHole);
                 if (cx < xmin) {
                     xmin = cx;
                 } else {
@@ -3268,7 +3269,7 @@ class BiomeDisp extends LevelDisp {
     }
 
     public function addEliteFront(px: Int, py: Int): Void {
-        super.addPixelTile(this.groupBackWallProps, Assets.common.getTile("eliteRoomFront", 0, 0.5, 1.0, null), px, py, 524288, null, null, null, null, null);
+        super.addPixelTile(this.groupBackWallProps, Assets.common.getTile("eliteRoomFront", 0, 0.5, 1.0, null), px, py, DecoFlags.mask(GroundUsed), null, null, null, null, null);
         super.addDecoLight(px - 108.0, py - 12, "CandleCollector");
         super.addDecoLight(px + 96.0, py - 12, "CandleCollector");
         var fx: HSpriteBE = this.addLightFX("fxCandleEliteRight");
@@ -3383,7 +3384,7 @@ class BiomeDisp extends LevelDisp {
                 hspr.x = px;
                 hspr.y = py;
                 this.level.scroller.addChildAt(hspr, Const.DP_ROOM_BACK_DECO);
-                var setFlags: Int = 786432;
+                var setFlags: Int = DecoFlags.mask(WallUsed, GroundUsed);
                 var xmin: Int = r.x + m.cx;
                 var xmax: Int = r.x + m.cx + m.width;
                 var ymin: Int = r.y + m.cy;
@@ -3440,7 +3441,7 @@ class BiomeDisp extends LevelDisp {
                 y = py;
             } else {
                 var tile: h2d.Tile = Assets.common.getTile(tileName, 0, 0.5, 1.0, null);
-                super.addPixelTile(this.groupBackWallProps, tile, px, py, 786432, null, null, null, null, null);
+                super.addPixelTile(this.groupBackWallProps, tile, px, py, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
                 x = px - tile.width * 0.5;
                 y = py;
             }
@@ -3661,7 +3662,7 @@ class BiomeDisp extends LevelDisp {
             var py = Std.int((r.y + m.cy + m.height) * 24);
             this.addTorch(px - 168, py - 96, null);
             this.addTorch(px + 168, py - 96, null);
-            super.addPixelTile(this.groupBackWallProps, Assets.common.getTile("treasureAltar", 0, 0.5, 1.0, null), px, py, 262144, null, null, null, null, null);
+            super.addPixelTile(this.groupBackWallProps, Assets.common.getTile("treasureAltar", 0, 0.5, 1.0, null), px, py, DecoFlags.mask(WallUsed), null, null, null, null, null);
             super.addDecoLight(px, py - 144, "AmbientLight");
             super.disableDecoratorAt(r.x, r.y, r.wid, r.hei);
         } else {
@@ -3671,7 +3672,7 @@ class BiomeDisp extends LevelDisp {
                 var py = Std.int((r.y + m.cy + m.height) * 24);
                 this.addTorch(px - 168, py - 96, null);
                 this.addTorch(px + 168, py - 96, null);
-                super.addPixelTile(this.groupBackWallProps, Assets.common.getTile("eliteRoomBack", 0, 0.5, 1.0, null), px, py, 262144, null, null, null, null, null);
+                super.addPixelTile(this.groupBackWallProps, Assets.common.getTile("eliteRoomBack", 0, 0.5, 1.0, null), px, py, DecoFlags.mask(WallUsed), null, null, null, null, null);
                 this.addEliteFront(px, py);
                 super.addDecoLight(px, py - 144, "AmbientLight");
             } else {
@@ -3684,7 +3685,7 @@ class BiomeDisp extends LevelDisp {
                         var py = Std.int((r.y + m.cy + m.height) * 24);
                         this.addTorch(px - 144, py - 72, null);
                         this.addTorch(px + 144, py - 72, null);
-                        super.addPixelTile(this.groupBackWallProps, Assets.common.getTile("eliteLogoBack", 0, 0.5, 0.5, null), px, py - 120, 262144, null, null, null, null, null);
+                        super.addPixelTile(this.groupBackWallProps, Assets.common.getTile("eliteLogoBack", 0, 0.5, 0.5, null), px, py - 120, DecoFlags.mask(WallUsed), null, null, null, null, null);
                         this.addEliteFront(px, py);
                         super.addDecoLight(px, py - 144, "AmbientLight");
                     } else {
@@ -3692,7 +3693,7 @@ class BiomeDisp extends LevelDisp {
                             var m = r.getMarker("SpecialEquipment", null);
                             var px = Std.int((r.x + m.cx + m.width * 0.5) * 24.0);
                             var py = Std.int((r.y + m.cy + m.height) * 24);
-                            super.addPixelTile(this.groupBackWallProps, Assets.common.getTile("HealFlaskBack", 0, 0.5, 1.0, null), px, py, 262144, null, null, null, null, null);
+                            super.addPixelTile(this.groupBackWallProps, Assets.common.getTile("HealFlaskBack", 0, 0.5, 1.0, null), px, py, DecoFlags.mask(WallUsed), null, null, null, null, null);
                         } else {
                             if (r.rType == "Blacksmith") {
                                 var lightColor: Int = 16746560;
@@ -3702,7 +3703,7 @@ class BiomeDisp extends LevelDisp {
                                 var px = Std.int((r.x + m.cx + m.width * 0.5) * 24.0);
                                 var py = Std.int((r.y + m.cy + m.height) * 24);
                                 var tile = Assets.common.getTile("foundryBack", 0, 0.5, 1.0, null);
-                                super.addPixelTile(this.groupBackProps, tile, px, py, 786432, null, null, null, null, null);
+                                super.addPixelTile(this.groupBackProps, tile, px, py, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
                                 var cells: Array<{ var baseY: Float; var dy: Float; var hs: HSprite; var mult: Float; var rangeX: Float; var scale: Float; var speedX: Float; }> = ([] : Array<{ var baseY: Float; var dy: Float; var hs: HSprite; var mult: Float; var rangeX: Float; var scale: Float; var speedX: Float; }>);
                                 var junks: Array<{ var baseY: Float; var dir: Int; var dx: Float; var dy: Float; var hs: HSprite; var maxX: Float; var minX: Float; var speedY: Float; }>;
                                 var minX: Int;
@@ -4499,9 +4500,9 @@ class BiomeDisp extends LevelDisp {
                     var lmap2: LevelMap = this.lmap;
                     var row2 = r.y + m.cy - 1;
                     var row = row2;
-                    lmap2.decoGrid[cx+row2*lmap2.wid] = lmap2.decoGrid[cx+row*lmap2.wid] | 524288;
+                    lmap2.decoGrid[cx+row2*lmap2.wid] = lmap2.decoGrid[cx+row*lmap2.wid] | DecoFlags.mask(GroundUsed);
                 }
-                super.addPixelTile(this.groupMainProps, t, (r.x+m.cx)*24, (r.y+m.cy)*24, 262144, null, null, null, null, null);
+                super.addPixelTile(this.groupMainProps, t, (r.x+m.cx)*24, (r.y+m.cy)*24, DecoFlags.mask(WallUsed), null, null, null, null, null);
             }
         }
         for (m in r.getMarkersOfType("BreakableWall")) {
@@ -4528,7 +4529,7 @@ class BiomeDisp extends LevelDisp {
                     var scaleY: Int = cx + cy * wid;
                     var decoGrid: Array<Int> = lmap3.decoGrid;
                     var varrmw: Int = decoGrid[scaleY];
-                    decoGrid[scaleY] = varrmw | 262144;
+                    decoGrid[scaleY] = varrmw | DecoFlags.mask(WallUsed);
                 }
             }
             var groupMainProps: StaticGeometryGroup = this.groupMainProps;
@@ -4577,7 +4578,7 @@ class BiomeDisp extends LevelDisp {
                     var t: h2d.Tile = Assets.common.getTileRandom("flagMetaObject", 0.5, 0.0, this.rng.random, null);
                     var px: Float = (r.x + m.cx + m.width * 0.5) * 24.0;
                     var py: Int = (r.y + m.cy) * 24;
-                    super.addPixelTile(this.groupBackProps, t, px, py + 72, 262144, null, null, null, null, null);
+                    super.addPixelTile(this.groupBackProps, t, px, py + 72, DecoFlags.mask(WallUsed), null, null, null, null, null);
                     this.addLantern(px, py + 48);
                     var l: PointLight = super.addLight(px, py + 120, 16777215, 6.0, 0.8, 0.2, false);
                     l.depth = 0.5;
@@ -4777,7 +4778,7 @@ class BiomeDisp extends LevelDisp {
                 var decoGrid: Array<Int>;
                 decoGrid = lmap3.decoGrid;
                 var varrmw: Int = decoGrid[idx];
-                decoGrid[idx] = varrmw | 8388608;
+                decoGrid[idx] = varrmw | DecoFlags.mask(WallStamped);
             }
         }
         return true;
@@ -4785,17 +4786,17 @@ class BiomeDisp extends LevelDisp {
 
     public override function addJunk(z: DecoZone): Void {
         var d: Float = this.lmap.biome.floorJunkDensity;
-        if (d > 0.0 && z.hasGround && z.flags & 2097152 == 0) {
+        if (d > 0.0 && z.hasGround && !DecoFlags.has(z.flags, Water)) {
             this._addFloorJunk(z, d);
         }
         var d2: Float = this.lmap.biome.wallJunkDensity;
-        if (d2 > 0.0 && z.flags & 8 != 0) {
+        if (d2 > 0.0 && DecoFlags.has(z.flags, BgWall)) {
             this._addWallJunk(z, d2);
         }
     }
 
     public function _addFloorJunk(z: DecoZone, density: Float): Void {
-        var inside: Bool = z.flags & 8 != 0;
+        var inside: Bool = DecoFlags.has(z.flags, BgWall);
         var deck: RandDeck<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }>;
         switch (this.junkMode) {
             case JunkMode.OnlyInside:
@@ -4810,7 +4811,7 @@ class BiomeDisp extends LevelDisp {
         if (deck == null) {
             return;
         }
-        if (deck == this.floorJunkDeck && this.floorWallJunkDeck.size > 0 && z.gFlags & 8 != 0 && z.flags & 16 == 0 && z.flags & 262144 == 0) {
+        if (deck == this.floorJunkDeck && this.floorWallJunkDeck.size > 0 && DecoFlags.has(z.gFlags, BgWall) && !DecoFlags.has(z.flags, BgWallHole) && !DecoFlags.has(z.flags, WallUsed)) {
             deck = this.floorWallJunkDeck;
         }
         if (deck.size == 0) {
@@ -4840,7 +4841,7 @@ class BiomeDisp extends LevelDisp {
         var py: Int = z.ymax * 24;
         var ranges: Array<{ var xmax: Int; var xmin: Int; }> = ([] : Array<{ var xmax: Int; var xmin: Int; }>);
         for (e in entries) {
-            tile = super.addPixelTile(this.floorJunkTileGroup, e.entry.tile, e.px, py, this.junkDecoFlags, 524288, null, (function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float): Void {
+            tile = super.addPixelTile(this.floorJunkTileGroup, e.entry.tile, e.px, py, this.junkDecoFlags, DecoFlags.mask(GroundUsed), null, (function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float): Void {
                 ranges.push({ xmax: xmax, xmin: xmin });
                 this.onAddFloorJunk(e.entry, e.px, py, xmin, xmax, ymin, ymax);
             }), null, null);
@@ -4852,7 +4853,7 @@ class BiomeDisp extends LevelDisp {
                 var wid2: Int = lmap.wid;
                 var idx: Int = cx + (z.ymax - 1) * lmap.wid;
                 var wid3: Int = lmap.wid;
-                lmap.decoGrid[idx] = lmap.decoGrid[cx + (z.ymax - 1) * lmap.wid] | 524288;
+                lmap.decoGrid[idx] = lmap.decoGrid[cx + (z.ymax - 1) * lmap.wid] | DecoFlags.mask(GroundUsed);
             }
         }
     }
@@ -4901,9 +4902,9 @@ class BiomeDisp extends LevelDisp {
                 }
                 points = centroids;
             }
-            var setFlags: Int = 262144;
-            var abortFlags: Int = 3063890;
-            var reqFlags: Int = 8;
+            var setFlags: Int = DecoFlags.mask(WallUsed);
+            var abortFlags: Int = DecoFlags.mask(NoDeco, BgWallHole, Collision, Ladder, LadderTop, Door, WallUsed, GroundUsed, Water);
+            var reqFlags: Int = DecoFlags.mask(BgWall);
             for (i in 0...points.length) {
                 var p: h2d.col.Point = points[i];
                 var e: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; } = tiles[i];

@@ -1,10 +1,46 @@
 // This file has been completely decompiled.
 package level;
 
+#if macro
+import haxe.macro.Expr;
+#else
 import level.LevelMap;
 import level.Room;
 import light.PointLight;
+#end
 
+/** Bit masks of `DecoFlag`, the values kept in `LevelMap.decoGrid` and in deco zones. **/
+class DecoFlags {
+    #if macro
+    static function bits(flags: Array<Expr>): Int {
+        var names: Array<String> = std.Type.getEnumConstructs(DecoFlag);
+        var mask: Int = 0;
+        for (flag in flags) {
+            var index: Int = switch (flag.expr) {
+                case EConst(CIdent(name)): names.indexOf(name);
+                default: -1;
+            }
+            if (index < 0) {
+                haxe.macro.Context.error("DecoFlag name expected", flag.pos);
+            }
+            mask |= 1 << index;
+        }
+        return mask;
+    }
+    #end
+
+    /** The mask with every one of `flags` set, or 0 without any. **/
+    public static macro function mask(flags: Array<Expr>): Expr {
+        return macro $v{bits(flags)};
+    }
+
+    /** Whether `value` has any of `flags`. **/
+    public static macro function has(value: Expr, flags: Array<Expr>): Expr {
+        return macro $value & $v{bits(flags)} != 0;
+    }
+}
+
+#if !macro
 class DecoZone {
     public var xmin: Int;
     public var xmax: Int;
@@ -111,3 +147,4 @@ class AnimatedLight {
         this.intensity = l.shader.intensity;
     }
 }
+#end

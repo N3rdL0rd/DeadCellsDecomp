@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoTypes.DecoZone;
 import level.DynamicBiomeDisp;
 import level.LevelAudio.Event;
@@ -291,10 +292,10 @@ class Cliff extends DynamicBiomeDisp {
                 var lmap3: LevelMap = this.lmap;
                 var decoGrid: Int = (x >= 0 && x < lmap3.wid && y >= 0 && y < lmap3.hei ? lmap3.decoGrid[x + y * lmap3.wid] : 0);
                 var flag: Bool;
-                if (decoGrid & 8 == 0) {
+                if (!DecoFlags.has(decoGrid, BgWall)) {
                     var lmap2: LevelMap = this.lmap;
                     var decoGrid2: Int = (x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei ? lmap2.decoGrid[x + y * lmap2.wid] : 0);
-                    flag = decoGrid2 & 64 == 0;
+                    flag = !DecoFlags.has(decoGrid2, Collision);
                 } else {
                     flag = false;
                 }
@@ -319,7 +320,7 @@ class Cliff extends DynamicBiomeDisp {
             var perlin: hxd.Perlin = new hxd.Perlin();
             var scale: Float = 0.8;
             var threshold: Float = 0.55;
-            var flags: Int = 16777216;
+            var flags: Int = DecoFlags.mask(FloorStamped);
             for (y in 0...this.lmap.hei>>1) {
                 for (x in 0...this.lmap.wid >> 1) {
                     var cx = x << 1;
@@ -338,12 +339,12 @@ class Cliff extends DynamicBiomeDisp {
                         }}
                 }
             }}
-        var selector: Selector = new Selector(8, 262170, Compare.Equal, 0, null);
+        var selector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, BgWallHole, WallUsed), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(selector, SplitMode.MinRects);
         for(r in rects){var z=new DecoZone(null,null,null,null);z.xmin=r.x;z.xmax=r.x+r.wid;z.ymin=r.y;z.ymax=r.y+r.hei;z.init(this.lmap);
             this.addScroller(z);
         }
-        var selector2: Selector = new Selector(8, 311450, Compare.Equal, 0, null);
+        var selector2: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, BgWallHole, OneWay, Ladder, LadderTop, WallUsed), Compare.Equal, 0, null);
         var rects = this.lmap.parser.getCoveringRectangles(selector2, SplitMode.MinRects);
         var bigCuveWidth: Int = 4;
         var bigCuveHeight: Int = 9;
@@ -373,7 +374,7 @@ class Cliff extends DynamicBiomeDisp {
                         } else {
                             decoGrid = 0;
                         }
-                        flag2 = decoGrid & 128 == 0;
+                        flag2 = !DecoFlags.has(decoGrid, OneWay);
                     } else {
                         flag2 = false;
                     }
@@ -403,7 +404,7 @@ class Cliff extends DynamicBiomeDisp {
                     } else {
                         decoGrid2 = 0;
                     }
-                    if (decoGrid2 & 512 != 0) {
+                    if (DecoFlags.has(decoGrid2, OnGround)) {
                         if (curZone == null) {
                             curZone = { cxMin: cx, cxMax: cx, roof: false };
                         } else {
@@ -474,7 +475,7 @@ class Cliff extends DynamicBiomeDisp {
                     spriteName = spriteName + "Broken";
                 }
                 if (!abort) {
-                    this.addCompositeTile(spriteName, px, py, null, null, null, 0.5, 0.0, 786432, null, null,function(xmin:Int,xmax:Int,ymin2:Int,ymax:Int,pxmin:Float,pxmax:Float,pymin:Float,pymax:Float):Void{        var xmid: Float = (xmax + xmin) / 2.0;
+                    this.addCompositeTile(spriteName, px, py, null, null, null, 0.5, 0.0, DecoFlags.mask(WallUsed, GroundUsed), null, null,function(xmin:Int,xmax:Int,ymin2:Int,ymax:Int,pxmin:Float,pxmax:Float,pymin:Float,pymax:Float):Void{        var xmid: Float = (xmax + xmin) / 2.0;
                         var ymid: Float = (ymax + ymin2) / 2.0;
                         var cxmid: Float = (pxmax + pxmin) / 2.0;
                         var cymid: Float = (pymax + pymin) / 2.0;
@@ -533,7 +534,7 @@ class Cliff extends DynamicBiomeDisp {
                 }
             }
         }
-        var selector3: Selector = new Selector(4194304, 4198464, Compare.Equal, 0, null);
+        var selector3: Selector = new Selector(DecoFlags.mask(Ceiling), DecoFlags.mask(Collision, UnderOneWay, Ceiling), Compare.Equal, 0, null);
         var rects = this.lmap.parser.getCoveringRectangles(selector3, SplitMode.Horizontal);
         var zones: Array<DecoZone> = ([] : Array<DecoZone>);
         for (item in (cast rects:Array<Rectangle>)) {
@@ -567,7 +568,7 @@ class Cliff extends DynamicBiomeDisp {
         for (z in zones2) {
             this.addFabric(z, false, null);
         }
-        var selector = new Selector(4198400, 4198464, Compare.Equal, 0, null);
+        var selector = new Selector(DecoFlags.mask(UnderOneWay, Ceiling), DecoFlags.mask(Collision, UnderOneWay, Ceiling), Compare.Equal, 0, null);
         var rects = this.lmap.parser.getCoveringRectangles(selector, SplitMode.Horizontal);
         for (r in rects) {
             var z: DecoZone = new DecoZone(null, null, null, null);
@@ -579,7 +580,7 @@ class Cliff extends DynamicBiomeDisp {
             z.ymax = r.y + Std.int(cast Const.value1("CliffFabricMinSize"));
             var lmap18: LevelMap = this.lmap;
             z.init(lmap18);
-            if(z.flags & 64 !=0 || z.xmax-z.xmin<Std.int(cast Const.value0("CliffFabricMinSize"))||z.ymax-z.ymin<Std.int(cast Const.value1("CliffFabricMinSize")))continue;{
+            if(DecoFlags.has(z.flags, Collision) || z.xmax-z.xmin<Std.int(cast Const.value0("CliffFabricMinSize"))||z.ymax-z.ymin<Std.int(cast Const.value1("CliffFabricMinSize")))continue;{
                 this.addFabric(z, true, null);
             }
         }
@@ -635,7 +636,7 @@ class Cliff extends DynamicBiomeDisp {
                     z.init(lmap19);
                     var lmap20: LevelMap = this.lmap;
                     var room: Room = lmap20.getRoomAt(actualCx, cy);
-                    if(actualCx >= pf.left + pf.wid - 1 || room == null || room.rType == "Entrance" || z.flags & 2932946 !=0 || nearBorderRatioMax<this.getNearBorderRatioAtPos(actualCx*24,cy*24))continue;{
+                    if(actualCx >= pf.left + pf.wid - 1 || room == null || room.rType == "Entrance" || z.flags & DecoFlags.mask(NoDeco, BgWallHole, Collision, OneWay, Ladder, LadderTop, WallUsed, GroundUsed, Water) !=0 || nearBorderRatioMax<this.getNearBorderRatioAtPos(actualCx*24,cy*24))continue;{
                         possiblePlaces.push({ cx: cx, nbCuves: i });
                     }
                 }
@@ -674,14 +675,14 @@ class Cliff extends DynamicBiomeDisp {
                     } else {
                         decoGrid3 = 0;
                     }
-                    hasCeiling = decoGrid3 & 128 == 0;
+                    hasCeiling = !DecoFlags.has(decoGrid3, OneWay);
                 } else {
                     hasCeiling = false;
                 }
                 var taken:Null<Bool>=this.rng.arraySplice((cast lighted:Array<Dynamic>));var isBroken=!cast(taken,Bool);
                 var prefix: String = (hasCeiling ? "roof" : "wall");
                 var suffix: String = (!hasCeiling && isBroken ? "Broken" : "");
-                this.addCompositeTile('cuves/${prefix}CuveSmall$suffix', px, py, null, null, null, 0.5, 0.0, 262144, null, null,function(xmin:Int,xmax:Int,ymin2:Int,ymax:Int,pxmin:Float,pxmax:Float,pymin:Float,pymax:Float):Void{        var cxmid: Float = (xmax + xmin) / 2.0;
+                this.addCompositeTile('cuves/${prefix}CuveSmall$suffix', px, py, null, null, null, 0.5, 0.0, DecoFlags.mask(WallUsed), null, null,function(xmin:Int,xmax:Int,ymin2:Int,ymax:Int,pxmin:Float,pxmax:Float,pymin:Float,pymax:Float):Void{        var cxmid: Float = (xmax + xmin) / 2.0;
                     var cymid: Float = (ymax + ymin2) / 2.0;
                     var xmid: Float = cxmid * 24.0;
                     var ymid: Float = cymid * 24.0;
@@ -759,14 +760,14 @@ class Cliff extends DynamicBiomeDisp {
 
     public override function decorateZone(z: DecoZone): Void {
         super.decorateZone(z);
-        if (z.gFlags & 64 != 0) {
+        if (DecoFlags.has(z.gFlags, Collision)) {
             return;
         }
-        if (z.gFlags & 8 == 0 || z.flags & 16 != 0) {
+        if (!DecoFlags.has(z.gFlags, BgWall) || DecoFlags.has(z.flags, BgWallHole)) {
             return;
         }
         this.addScroller(z);
-        if (z.hasGround && z.xmax - z.xmin >= 7 && z.ymax - z.ymin >= 5 && z.flags & 2359296 == 0) {
+        if (z.hasGround && z.xmax - z.xmin >= 7 && z.ymax - z.ymin >= 5 && !DecoFlags.has(z.flags, WallUsed, Water)) {
             var rng: Rand = this.rng;
             var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
             rng.seed = seed;
@@ -781,7 +782,7 @@ class Cliff extends DynamicBiomeDisp {
     public function addDesk(z: DecoZone): Void {
         var px: Float = (z.xmin + z.xmax) / 2.0 * 24.0;
         var py: Int = z.ymax * 24;
-        super.addRandomPixelTile(this.groupBackWallProps, "autopsyDesk", px, py, 0.5, 1.0, 786432, null, (function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float): PointLight {
+        super.addRandomPixelTile(this.groupBackWallProps, "autopsyDesk", px, py, 0.5, 1.0, DecoFlags.mask(WallUsed, GroundUsed), null, (function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float): PointLight {
             this.lightPoints.push(new tool.CPoint(Std.int(px), py));
             var flameX: Float = pxmin + 97.0;
             var flameY: Float = pymax - 48.0;
@@ -1095,7 +1096,7 @@ class Cliff extends DynamicBiomeDisp {
             }
             var underZone: DecoZone = new DecoZone(cxMin, z.ymax, cxMax, z.ymax + 1);
             underZone.init(this.lmap);
-            if (underZone.flags & 128 != 0 || super.addPixelTile(this.groupBackWallProps, tile, px, floorY, 786432, null, null, null, null, null) == null) {
+            if (DecoFlags.has(underZone.flags, OneWay) || super.addPixelTile(this.groupBackWallProps, tile, px, floorY, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null) == null) {
                 continue;
             }
             var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
@@ -1226,7 +1227,7 @@ class Cliff extends DynamicBiomeDisp {
             } else {
                 decoGrid = 0;
             }
-            if (decoGrid & 512 == 0) {
+            if (!DecoFlags.has(decoGrid, OnGround)) {
                 onGround = false;
                 break;
             }
@@ -1241,7 +1242,7 @@ class Cliff extends DynamicBiomeDisp {
         } else {
             return;
         }
-        super.addTile(this.groupBackWallProps, spriteName, cx, cy, 0.5, 1.0, 0.5, 1.0, 262160, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float): Void {
+        super.addTile(this.groupBackWallProps, spriteName, cx, cy, 0.5, 1.0, 0.5, 1.0, DecoFlags.mask(BgWallHole, WallUsed), null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float): Void {
             this.placedScroller.push({ cx: cx, cy: cy });
             var lightPx: Float = (xmin + xmax) / 2.0 * 24.0;
             var lightPy: Float = (ymin + ymax) / 2.0 * 24.0;
@@ -1339,7 +1340,7 @@ class Cliff extends DynamicBiomeDisp {
         } else {
             var lmap8: LevelMap = this.lmap;
             var decoGrid: Int = (cx + 1 >= 0 && cx + 1 < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[cx + 1 + cy * lmap8.wid] : 0);
-            var hasCollEq2: Bool = decoGrid & 16384 == 0 && this.lmap.hasCollEq(cx + 2, cy, 225, 1);
+            var hasCollEq2: Bool = !DecoFlags.has(decoGrid, Ladder) && this.lmap.hasCollEq(cx + 2, cy, 225, 1);
             var flag5: Bool;
             if (hasCollEq2) {
                 var lmap9: LevelMap = this.lmap;
@@ -1405,7 +1406,7 @@ class Cliff extends DynamicBiomeDisp {
         if (noCollEq) {
             var lmap16: LevelMap = this.lmap;
             var decoGrid2: Int = (cx >= 0 && cx < lmap16.wid && cy >= 0 && cy < lmap16.hei ? lmap16.decoGrid[cx + cy * lmap16.wid] : 0);
-            flag12 = decoGrid2 & 24 != 8;
+            flag12 = decoGrid2 & DecoFlags.mask(BgWall, BgWallHole) != DecoFlags.mask(BgWall);
         } else {
             flag12 = false;
         }
@@ -1440,7 +1441,7 @@ class Cliff extends DynamicBiomeDisp {
                     var lmap2: LevelMap = this.lmap;
                     var y2: Int = cy + 1;
                     var decoGrid: Int = (cx >= 0 && cx < lmap2.wid && y2 >= 0 && y2 < lmap2.hei ? lmap2.decoGrid[cx + y2 * lmap2.wid] : 0);
-                    flag = decoGrid & 16384 == 0;
+                    flag = !DecoFlags.has(decoGrid, Ladder);
                 } else {
                     flag = false;
                 }
@@ -1451,7 +1452,7 @@ class Cliff extends DynamicBiomeDisp {
                         this.addCompositeTile("chain", px, py, this.groupGameplayProps, this.groupMainAlpha, null, 0.5, (null : Null<Float>), null, null, null, null);
                     } else {
                         if (df & 32768 != 0) {
-                            if (df & 24 == 8) {
+                            if (df & DecoFlags.mask(BgWall, BgWallHole) == DecoFlags.mask(BgWall)) {
                                 this.addCompositeTile("chainUp", px, py + 24, this.groupGameplayProps, this.groupMainAlpha, null, 0.5, cast 1, null, null, null, null);
                             } else {
                                 this.addCompositeTile("chainAnchor", px, py + 24, this.groupGameplayProps, this.groupMainAlpha, null, 0.5, cast 1, null, null, null, null);
@@ -1479,7 +1480,7 @@ class Cliff extends DynamicBiomeDisp {
                     decoGrid = 0;
                 }
                 var flag: Bool;
-                if (decoGrid & 8 == 0) {
+                if (!DecoFlags.has(decoGrid, BgWall)) {
                     var lmap2: LevelMap = this.lmap;
                     var decoGrid2: Int;
                     if (x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei) {
@@ -1487,7 +1488,7 @@ class Cliff extends DynamicBiomeDisp {
                     } else {
                         decoGrid2 = 0;
                     }
-                    if (decoGrid2 & 64 != 0) {
+                    if (DecoFlags.has(decoGrid2, Collision)) {
                         var lmap3: LevelMap = this.lmap;
                         var decoGrid3: Int;
                         if (x >= 0 && x < lmap3.wid && y >= 0 && y < lmap3.hei) {
@@ -1495,7 +1496,7 @@ class Cliff extends DynamicBiomeDisp {
                         } else {
                             decoGrid3 = 0;
                         }
-                        flag = decoGrid3 & 128 != 0;
+                        flag = DecoFlags.has(decoGrid3, OneWay);
                     } else {
                         flag = true;
                     }

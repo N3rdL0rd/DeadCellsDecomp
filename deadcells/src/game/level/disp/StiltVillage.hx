@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoTypes.DecoPlatform;
 import level.DecoTypes.DecoZone;
 import level.LevelMap;
@@ -347,8 +348,8 @@ class StiltVillage extends BiomeDisp {
             e.wid = t.width;
             e.onUpdate = () -> this.level.fx.waterShore(this.sbWaterFx, e);
         }
-        var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(5, 520, 133122);
-        list = cast list.concat(this.lmap.listDecoPlatforms(5, 8200, 133122));
+        var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(5, DecoFlags.mask(BgWall, OnGround), DecoFlags.mask(NoDeco, OnOneWay, Door));
+        list = cast list.concat(this.lmap.listDecoPlatforms(5, DecoFlags.mask(BgWall, OnInvisible), DecoFlags.mask(NoDeco, OnOneWay, Door)));
         var pSource = list;
         for (p in pSource) {
             if ((p.cy + 3) * 24 < this.horizonY) {
@@ -371,12 +372,12 @@ class StiltVillage extends BiomeDisp {
                             var n2: Int = tx + ty * lmap2.wid;
                             var decoGrid2: Array<Int> = lmap2.decoGrid;
                             var varrmw: Int = decoGrid2[n2];
-                            decoGrid2[n2] = varrmw | 262144;
+                            decoGrid2[n2] = varrmw | DecoFlags.mask(WallUsed);
                             var lmap3: LevelMap = this.lmap;
                             var n3: Int = tx + ty * lmap3.wid;
                             var decoGrid3: Array<Int> = lmap3.decoGrid;
                             var varrmw: Int = decoGrid3[n3];
-                            decoGrid3[n3] = varrmw | 16;
+                            decoGrid3[n3] = varrmw | DecoFlags.mask(BgWallHole);
                         }
                     }
                     cx += 5;
@@ -387,13 +388,13 @@ class StiltVillage extends BiomeDisp {
 
     public override function decorateZone(z: DecoZone): Void {
     var self = this;
-    if (z.gFlags & 64 != 0) {
+    if (DecoFlags.has(z.gFlags, Collision)) {
         return;
     }
     var sliceWid: Int = 3;
     var sliceHei: Int = 4;
     var sliceSpace: Int = 1;
-    if (z.hasGround && z.gFlags & 8 != 0 && z.flags & 16 == 0) {
+    if (z.hasGround && DecoFlags.has(z.gFlags, BgWall) && !DecoFlags.has(z.flags, BgWallHole)) {
         var ymax: Int;
         var py: Int = z.ymax * 24;
         var nslices: Int = Math.floor((z.xmax - z.xmin - sliceWid) / (sliceWid + sliceSpace));
@@ -428,11 +429,11 @@ class StiltVillage extends BiomeDisp {
                         n = (idoor == 0 ? -1 : 1);
                     }
                     var tileRandom: h2d.Tile = self.level.slib.getTileRandom("smallDoor", 0.5 + 0.25 * n, 1.0, self.rng.random, null);
-                    self.addPixelTile(self.groupBackWallProps, tileRandom, px, py, 262144, null, null, null, null, null);
+                    self.addPixelTile(self.groupBackWallProps, tileRandom, px, py, DecoFlags.mask(WallUsed), null, null, null, null, null);
                     self.addLantern(px + n * 24, py - 60.0);
                 } else {
                     var tileRandom2: h2d.Tile = self.level.slib.getTileRandom("windowLight", 0.5, 1.33, self.rng.random, null);
-                    self.addPixelTile(self.groupBackWallProps, tileRandom2, px, py, 262144, null, null, null, null, null);
+                    self.addPixelTile(self.groupBackWallProps, tileRandom2, px, py, DecoFlags.mask(WallUsed), null, null, null, null, null);
                     self.addDecoLight(px, py - 60.0, "StiltWindow");
                 }
             }
@@ -470,7 +471,7 @@ class StiltVillage extends BiomeDisp {
                 var lmap: LevelMap;
                 lmap = this.lmap;
                 var decoGrid: Int = (tx >= 0 && tx < lmap.wid && ty >= 0 && ty < lmap.hei ? lmap.decoGrid[tx + ty * lmap.wid] : 0);
-                if (decoGrid & 16712 != 0) {
+                if (DecoFlags.has(decoGrid, BgWall, Collision, Invisible, Ladder)) {
                     return false;
                 }
             }
@@ -494,7 +495,7 @@ class StiltVillage extends BiomeDisp {
     }
 
     public function decorateInvisibleCollRoofs(): Void {
-        var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(4, 768, 0, 0, 163850);
+        var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(4, DecoFlags.mask(Invisible, OnGround), 0, 0, DecoFlags.mask(NoDeco, BgWall, LadderTop, Door));
         for (pf in list) {
             var cx: Int;
             super.addTile(this.groupFrontWallProps, "roofLeft", pf.cx, pf.cy, cast 0, cast 1, cast 0, cast 1, null, null, null, null, null, null);

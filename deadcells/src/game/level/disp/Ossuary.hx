@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoFlag;
 import level.DecoTypes.DecoZone;
 import level.LevelMap;
@@ -95,7 +96,7 @@ class Ossuary extends BiomeDisp {
 
     public override function decorateZone(z: DecoZone): Void {
         super.decorateZone(z);
-        if (z.gFlags & 64 != 0) {
+        if (DecoFlags.has(z.gFlags, Collision)) {
             return;
         }
         if (z.hasGround && z.ymax - z.ymin >= 2 && z.xmax - z.xmin >= 2) {
@@ -117,7 +118,7 @@ class Ossuary extends BiomeDisp {
                     var lmap2: LevelMap = (cast this : Ossuary).lmap;
                     var zXmin: Int = z.xmin;
                     var diff: Int = z.ymax - thei;
-                    flag = (zXmin >= 0 && zXmin < lmap2.wid && diff >= 0 && diff < lmap2.hei ? lmap2.decoGrid[zXmin + diff * lmap2.wid] : 0) & 65536 != 0;
+                    flag = (zXmin >= 0 && zXmin < lmap2.wid && diff >= 0 && diff < lmap2.hei ? lmap2.decoGrid[zXmin + diff * lmap2.wid] : 0) & DecoFlags.mask(NearWall) != 0;
                 } else {
                     flag = false;
                 }
@@ -126,7 +127,7 @@ class Ossuary extends BiomeDisp {
                     var lmap3: LevelMap = (cast this : Ossuary).lmap;
                     var zXmin2: Int = z.xmin;
                     var prevYmax: Int = z.ymax - 1;
-                    flag2 = (zXmin2 >= 0 && zXmin2 < lmap3.wid && prevYmax >= 0 && prevYmax < lmap3.hei ? lmap3.decoGrid[zXmin2 + prevYmax * lmap3.wid] : 0) & 65536 != 0;
+                    flag2 = (zXmin2 >= 0 && zXmin2 < lmap3.wid && prevYmax >= 0 && prevYmax < lmap3.hei ? lmap3.decoGrid[zXmin2 + prevYmax * lmap3.wid] : 0) & DecoFlags.mask(NearWall) != 0;
                 } else {
                     flag2 = false;
                 }
@@ -158,7 +159,7 @@ class Ossuary extends BiomeDisp {
                     var lmap4: LevelMap = (cast this : Ossuary).lmap;
                     var prevXmax: Int = z.xmax - 1;
                     var diff: Int = z.ymax - thei;
-                    flag3 = (prevXmax >= 0 && prevXmax < lmap4.wid && diff >= 0 && diff < lmap4.hei ? lmap4.decoGrid[prevXmax + diff * lmap4.wid] : 0) & 65536 != 0;
+                    flag3 = (prevXmax >= 0 && prevXmax < lmap4.wid && diff >= 0 && diff < lmap4.hei ? lmap4.decoGrid[prevXmax + diff * lmap4.wid] : 0) & DecoFlags.mask(NearWall) != 0;
                 } else {
                     flag3 = false;
                 }
@@ -167,7 +168,7 @@ class Ossuary extends BiomeDisp {
                     var lmap5: LevelMap = (cast this : Ossuary).lmap;
                     var prevXmax: Int = z.xmax - 1;
                     var prevYmax: Int = z.ymax - 1;
-                    flag4 = (prevXmax >= 0 && prevXmax < lmap5.wid && prevYmax >= 0 && prevYmax < lmap5.hei ? lmap5.decoGrid[prevXmax + prevYmax * lmap5.wid] : 0) & 65536 != 0;
+                    flag4 = (prevXmax >= 0 && prevXmax < lmap5.wid && prevYmax >= 0 && prevYmax < lmap5.hei ? lmap5.decoGrid[prevXmax + prevYmax * lmap5.wid] : 0) & DecoFlags.mask(NearWall) != 0;
                 } else {
                     flag4 = false;
                 }
@@ -200,7 +201,7 @@ class Ossuary extends BiomeDisp {
                     var lmap6: LevelMap = (cast this : Ossuary).lmap;
                     var prevXmax: Int = z.xmax - 1;
                     var diff: Int = z.ymax - thei;
-                    flag5 = (prevXmax >= 0 && prevXmax < lmap6.wid && diff >= 0 && diff < lmap6.hei ? lmap6.decoGrid[prevXmax + diff * lmap6.wid] : 0) & 65536 != 0;
+                    flag5 = (prevXmax >= 0 && prevXmax < lmap6.wid && diff >= 0 && diff < lmap6.hei ? lmap6.decoGrid[prevXmax + diff * lmap6.wid] : 0) & DecoFlags.mask(NearWall) != 0;
                 } else {
                     flag5 = false;
                 }
@@ -209,7 +210,7 @@ class Ossuary extends BiomeDisp {
                     var lmap7: LevelMap = (cast this : Ossuary).lmap;
                     var prevXmax: Int = z.xmax - 1;
                     var prevYmax: Int = z.ymax - 1;
-                    flag6 = (prevXmax >= 0 && prevXmax < lmap7.wid && prevYmax >= 0 && prevYmax < lmap7.hei ? lmap7.decoGrid[prevXmax + prevYmax * lmap7.wid] : 0) & 65536 != 0;
+                    flag6 = (prevXmax >= 0 && prevXmax < lmap7.wid && prevYmax >= 0 && prevYmax < lmap7.hei ? lmap7.decoGrid[prevXmax + prevYmax * lmap7.wid] : 0) & DecoFlags.mask(NearWall) != 0;
                 } else {
                     flag6 = false;
                 }
@@ -241,7 +242,7 @@ class Ossuary extends BiomeDisp {
                     var lmap8: LevelMap = (cast this : Ossuary).lmap;
                     var zXmin3: Int = z.xmin;
                     var diff: Int = z.ymax - thei;
-                    flag7 = (zXmin3 >= 0 && zXmin3 < lmap8.wid && diff >= 0 && diff < lmap8.hei ? lmap8.decoGrid[zXmin3 + diff * lmap8.wid] : 0) & 65536 != 0;
+                    flag7 = (zXmin3 >= 0 && zXmin3 < lmap8.wid && diff >= 0 && diff < lmap8.hei ? lmap8.decoGrid[zXmin3 + diff * lmap8.wid] : 0) & DecoFlags.mask(NearWall) != 0;
                 } else {
                     flag7 = false;
                 }
@@ -250,7 +251,7 @@ class Ossuary extends BiomeDisp {
                     var lmap9: LevelMap = (cast this : Ossuary).lmap;
                     var zXmin4: Int = z.xmin;
                     var prevYmax: Int = z.ymax - 1;
-                    flag8 = (zXmin4 >= 0 && zXmin4 < lmap9.wid && prevYmax >= 0 && prevYmax < lmap9.hei ? lmap9.decoGrid[zXmin4 + prevYmax * lmap9.wid] : 0) & 65536 != 0;
+                    flag8 = (zXmin4 >= 0 && zXmin4 < lmap9.wid && prevYmax >= 0 && prevYmax < lmap9.hei ? lmap9.decoGrid[zXmin4 + prevYmax * lmap9.wid] : 0) & DecoFlags.mask(NearWall) != 0;
                 } else {
                     flag8 = false;
                 }
@@ -276,9 +277,9 @@ class Ossuary extends BiomeDisp {
                     hSpriteBE8.scaleY = addTile5.height / hSpriteBE8.t.height;
                 }
             }
-            if (z.flags & 2048 == 0 && remainingWid >= 5) {
+            if (!DecoFlags.has(z.flags, OnOneWay) && remainingWid >= 5) {
                 var flag9: Bool;
-                if (z.flags & 16 == 0) {
+                if (!DecoFlags.has(z.flags, BgWallHole)) {
                     var rng3: Rand = this.rng;
                     var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
                     rng3.seed = seed2;
@@ -334,7 +335,7 @@ class Ossuary extends BiomeDisp {
                     e.scaleX = t.width / e.t.width;
                     e.scaleY = t.height * 2 / e.t.height;
                 } else {
-                    if (z.flags & 16 == 0 && z.flags & 262144 == 0) {
+                    if (!DecoFlags.has(z.flags, BgWallHole) && !DecoFlags.has(z.flags, WallUsed)) {
                         if (remainingWid >= 10) {
                             this.addAlcoves(z);
                         } else {
@@ -399,7 +400,7 @@ class Ossuary extends BiomeDisp {
     public function addSmallArch(z: DecoZone): Void {
         var cx: Int = Std.int((z.xmax + z.xmin) * 0.5);
         var cy: Int = z.ymax - 1;
-        super.addTile(this.groupBackWallProps, "archeSmall", cx, cy, 0.5, 1.0, 0.5, 1.0, 262160, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
+        super.addTile(this.groupBackWallProps, "archeSmall", cx, cy, 0.5, 1.0, 0.5, 1.0, DecoFlags.mask(BgWallHole, WallUsed), null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
         var bg2: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.ossuary.archeBigBg2.toTile(), 0.4, null, true, null, null);
         var bg1: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.ossuary.archeBigBg1.toTile(), 0.5, null, true, null, null);
         var bg0: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.ossuary.archeBigBg0.toTile(), 0.6, null, true, null, null);
@@ -421,7 +422,7 @@ class Ossuary extends BiomeDisp {
         var cx: Int;
         var hei: Int;
         var value: Float;
-        for (dp in this.lmap.listDecoPlatforms(4, 4194304, 4096)) {
+        for (dp in this.lmap.listDecoPlatforms(4, DecoFlags.mask(Ceiling), DecoFlags.mask(UnderOneWay))) {
             var cy = dp.cy;
             for (cx in dp.cx + 1...dp.cx + dp.wid) {
                 var px: Int = cx * 24;
@@ -431,7 +432,7 @@ class Ossuary extends BiomeDisp {
                 var lmap3: LevelMap = this.lmap;
                 var n: Int = cy + (cMaxHei >> 1);
                 var decoGrid: Int = (cx >= 0 && cx < lmap3.wid && n >= 0 && n < lmap3.hei ? lmap3.decoGrid[cx + n * lmap3.wid] : 0);
-                if (decoGrid & 2 != 0) continue;
+                if (DecoFlags.has(decoGrid, NoDeco)) continue;
                 if (cMaxHei < 5) {
                     continue;
                 }
@@ -456,13 +457,13 @@ class Ossuary extends BiomeDisp {
                 (new en.deco.DeadCorpse(this.level, px + (-12.0 + ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 * 24.0), py + hei)).init();
             }
         }
-        for (dp in this.lmap.listDecoPlatforms(4, 512, 2263042)) {
+        for (dp in this.lmap.listDecoPlatforms(4, DecoFlags.mask(OnGround), DecoFlags.mask(NoDeco, OnOneWay, LadderTop, Door, Water))) {
             super.hfill(this.groupBackProps, this.spikeDeck, dp.cx, dp.cy, dp.wid, 0.3);
             super.hfill(this.groupBackProps, this.backBodyDeck, dp.cx, dp.cy, dp.wid, 0.5);
             super.hfill(this.groupFrontWalls, this.frontBodyDeck, dp.cx, dp.cy, dp.wid, 0.7);
         }
         var roomsWithBigArch: Array<Room> = ([] : Array<Room>);
-        for (dp in this.lmap.listDecoPlatforms(11, 512, 2230274)) {
+        for (dp in this.lmap.listDecoPlatforms(11, DecoFlags.mask(OnGround), DecoFlags.mask(NoDeco, OnOneWay, Door, Water))) {
             var ceilY: Int = 0;
             for (cx in dp.cx...dp.cx + dp.wid) {
                 var tmp: Int = this.lmap.getCeilY(cx, dp.cy, true, null);
@@ -485,7 +486,7 @@ class Ossuary extends BiomeDisp {
                 var seed6: Float = (seed3 * 16807.0) % 2147483647.0;
                 rng5.seed = seed6;
                 var cx = Std.int(dpCx + ((Std.int(seed6) & 1073741823) : Int) % 10007 / 10007.0 * (value3 - dpCx));
-                super.addTile(this.groupBackWallProps, "arche", cx, dp.cy, 0.0, 1.0, 0.0, 1.0, 262160, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
+                super.addTile(this.groupBackWallProps, "arche", cx, dp.cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(BgWallHole, WallUsed), null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
         var bg2: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.ossuary.archeBigBg2.toTile(), 0.4, null, true, null, null);
         var fo2: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.ossuary.fog.toTile(), 0.45, null, true, null, null);
         var bg1: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.ossuary.archeBigBg1.toTile(), 0.5, null, true, null, null);
@@ -506,7 +507,7 @@ class Ossuary extends BiomeDisp {
         var perlin: hxd.Perlin = new hxd.Perlin();
         var scale: Float = 0.8;
         var threshold: Float = 0.66;
-        var flags: Int = 16777216;
+        var flags: Int = DecoFlags.mask(FloorStamped);
         for (y in 0...this.lmap.hei >> 1) {
             for (x in 0...this.lmap.wid >> 1) {
                 var cx = x << 1;

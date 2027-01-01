@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.LevelMap;
 import level.Room;
 import level.disp.Castle;
@@ -16,7 +17,7 @@ class CastleVegan extends Castle {
     public override function decorateRoom(r: Room): Void {
         for (m in r.getMarkersOfType("CustomDeco")) {
             if (m.customId == "LandmarkVegan" && this.landmarksActivated) {
-                super.addTile(this.groupBackWallProps, "landmarkVegan", r.x + m.cx, r.y + m.cy, 0.0, 0.0, 0.0, 0.0, 262144, null, null, null, null, null);
+                super.addTile(this.groupBackWallProps, "landmarkVegan", r.x + m.cx, r.y + m.cy, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
                 var glow: HSprite = this.level.slib.h_get("landmarkVeganGlow", 0.0, 0);
                 glow.x = (r.x + m.cx) * 24;
                 glow.y = (r.y + m.cy) * 24;

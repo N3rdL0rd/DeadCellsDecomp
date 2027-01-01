@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoFlag;
 import level.LevelMap;
 import level.Room;
@@ -47,27 +48,27 @@ class Observatory extends Astrolab {
         }
         for (m in r.getMarkersOfType("CustomDeco")) {
             if (m.customId == "alcoveMagic") {
-                super.addTile(this.groupBackWallProps, "alcoveMagic", r.x + m.cx, r.y + m.cy, 0.0, 0.0, 0.0, 0.0, 262144, null, null, null, null, null);
+                super.addTile(this.groupBackWallProps, "alcoveMagic", r.x + m.cx, r.y + m.cy, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
                 addFlagRect(this.lmap, DecoFlag.BgWallHole, r.x + m.cx, r.y + m.cy, m.width, m.height);
             } else {
                 if (m.customId == "alcoveCacA") {
-                    super.addTile(this.groupBackWallProps, "alcoveCac_a", r.x + m.cx, r.y + m.cy, cast 0, 1.0, cast 0, 1.0, 262144, null, null, null, null, null);
+                    super.addTile(this.groupBackWallProps, "alcoveCac_a", r.x + m.cx, r.y + m.cy, cast 0, 1.0, cast 0, 1.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
                     addFlagRect(this.lmap, DecoFlag.BgWallHole, r.x + m.cx + 1, r.y + m.cy - 7, 6, 8);
                 } else {
                     if (m.customId == "alcoveCacB") {
-                        super.addTile(this.groupBackWallProps, "alcoveCac_b", r.x + m.cx, r.y + m.cy, cast 0, 1.0, cast 0, 1.0, 262144, null, null, null, null, null);
+                        super.addTile(this.groupBackWallProps, "alcoveCac_b", r.x + m.cx, r.y + m.cy, cast 0, 1.0, cast 0, 1.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
                         addFlagRect(this.lmap, DecoFlag.BgWallHole, r.x + m.cx + 1, r.y + m.cy - 10, 6, 11);
                     } else {
                         if (m.customId == "alcoveCacC") {
-                            super.addTile(this.groupBackWallProps, "alcoveCac_c", r.x + m.cx, r.y + m.cy, cast 0, 1.0, cast 0, 1.0, 262144, null, null, null, null, null);
+                            super.addTile(this.groupBackWallProps, "alcoveCac_c", r.x + m.cx, r.y + m.cy, cast 0, 1.0, cast 0, 1.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
                             addFlagRect(this.lmap, DecoFlag.BgWallHole, r.x + m.cx + 1, r.y + m.cy - 7, 6, 8);
                         } else {
                             if (m.customId == "alcoveMonster") {
-                                super.addTile(this.groupBackWallProps, "alcoveMonster", r.x + m.cx, r.y + m.cy, 0.5, 1.0, 0.5, 1.0, 262144, null, null, null, null, null);
+                                super.addTile(this.groupBackWallProps, "alcoveMonster", r.x + m.cx, r.y + m.cy, 0.5, 1.0, 0.5, 1.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
                                 addFlagRect(this.lmap, DecoFlag.BgWallHole, r.x + m.cx - 5, r.y + m.cy - 10, 11, 11);
                             } else {
                                 if (m.customId == "observatoryAlcoveCure") {
-                                    super.addTile(this.groupBackWallProps, "alcoveCure", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, cast 0, 262144, null, null, null, null, null);
+                                    super.addTile(this.groupBackWallProps, "alcoveCure", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, cast 0, DecoFlags.mask(WallUsed), null, null, null, null, null);
                                     addFlagRect(this.lmap, DecoFlag.BgWallHole, r.x + m.cx, r.y + m.cy, 12, 12);
                                 } else {
                                     var t: h2d.Tile;
@@ -104,7 +105,7 @@ class Observatory extends Astrolab {
                                                                     super.addTorch((r.x + m.cx + 0.5) * 24.0, (r.y + m.cy) * 24, this.level.slib.getTileRandom("torchBack", 0.5, 0.33, this.rng.random, null), false);
                                                                 } else {
                                                                     if (m.customId == "alcoveStart") {
-                                                                        super.addTile(this.groupBackWallProps, "alcoveStart", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, cast 0, 262144, null, null, null, null, null);
+                                                                        super.addTile(this.groupBackWallProps, "alcoveStart", r.x + m.cx, r.y + m.cy, cast 0, cast 0, cast 0, cast 0, DecoFlags.mask(WallUsed), null, null, null, null, null);
                                                                         addFlagRect(this.lmap, DecoFlag.BgWallHole, r.x + m.cx, r.y + m.cy, 12, 12);
                                                                     }
                                                                 }

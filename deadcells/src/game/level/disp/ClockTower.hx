@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoTypes.DecoZone;
 import level.LevelMap;
 import level.Room;
@@ -66,7 +67,7 @@ class ClockTower extends BiomeDisp {
 
     public override function decorateLevel(): Void {
         super.decorateLevel();
-        var ncolSelector: Selector = new Selector(8, 26, Compare.Equal, 0, null);
+        var ncolSelector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, BgWallHole), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
         for (r in rects) {
             if (r.wid >= 6 && r.hei >= 8) {
@@ -76,26 +77,26 @@ class ClockTower extends BiomeDisp {
                     var cx = r.x + windowWid * i + (windowWid >> 1) - 3;
                     var cy = r.y + r.hei - 1;
                     var remainingHei: Int = r.hei;
-                    super.addTile(this.groupBackWalls, "windowBot", cx, cy, 0.0, 1.0, 0.0, 1.0, 262160, 262144, null, null, null, null);
+                    super.addTile(this.groupBackWalls, "windowBot", cx, cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(BgWallHole, WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
                     remainingHei -= 2;
                     cy -= 2;
                     while (remainingHei >= 9) {
-                        super.addTile(this.groupBackWalls, "windowMid", cx, cy, 0.0, 1.0, 0.0, 1.0, 262160, 262144, null, null, null, null);
+                        super.addTile(this.groupBackWalls, "windowMid", cx, cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(BgWallHole, WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
                         remainingHei -= 3;
                         cy -= 3;
                     }
-                    super.addTile(this.groupBackWalls, "windowTop", cx, cy, 0.0, 1.0, 0.0, 1.0, 262160, 262144, null, null, null, null);
+                    super.addTile(this.groupBackWalls, "windowTop", cx, cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(BgWallHole, WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
                 }
             } else {
                 if (r.wid >= 6 && r.hei >= 6) {
-                    super.addTile(this.groupBackWalls, "windowSquare", r.x + (r.wid >> 1) - 3, r.y + (r.hei >> 1) - 3, 0.0, 0.0, 0.0, 0.0, 262160, 262144, null, null, null, null);
+                    super.addTile(this.groupBackWalls, "windowSquare", r.x + (r.wid >> 1) - 3, r.y + (r.hei >> 1) - 3, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(BgWallHole, WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
                 }
             }
         }
         var topDecks: Array<SizedTileDeck> = SizedTileDecks.fromGroup(this.level.slib, "concaveTop", 0.0, 0.0, this.rng.random);
         var botDecks: Array<SizedTileDeck> = SizedTileDecks.fromGroup(this.level.slib, "flyingButress", 0.0, 1.0, this.rng.random);
-        var innerSel: Selector = new Selector(0, 72, Compare.Equal, 64, null);
-        var outerSel: Selector = new Selector(64, 64, Compare.Equal, 0, null);
+        var innerSel: Selector = new Selector(0, DecoFlags.mask(BgWall, Collision), Compare.Equal, DecoFlags.mask(Collision), null);
+        var outerSel: Selector = new Selector(DecoFlags.mask(Collision), DecoFlags.mask(Collision), Compare.Equal, 0, null);
         var corners: Array<Corner> = this.lmap.parser.getCorners(innerSel, outerSel, true);
         var t2: h2d.Tile;
         for (c in corners) {
@@ -120,13 +121,13 @@ class ClockTower extends BiomeDisp {
             if (flip) {
                 t2.flipX();
             }
-            var abortFlags: Int = 64;
+            var abortFlags: Int = DecoFlags.mask(Collision);
             super.addPixelTile(this.groupFrontWalls, t2, c.x * 24, c.y * 24, null, abortFlags, null, null, null, null);
         }
         var topCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = [{ tileName: "convexTop_big", angleSize: 8 }, { tileName: "convexTop_medium", angleSize: 5 }, { tileName: "convexTop_small", angleSize: 2 }];
         var botCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = [{ tileName: "convexBot_medium", angleSize: 5 }, { tileName: "convexBot_small", angleSize: 2 }];
-        var innerSel2: Selector = new Selector(0, 72, Compare.NotEqual, 0, null);
-        var outerSel2: Selector = new Selector(0, 72, Compare.Equal, 64, null);
+        var innerSel2: Selector = new Selector(0, DecoFlags.mask(BgWall, Collision), Compare.NotEqual, 0, null);
+        var outerSel2: Selector = new Selector(0, DecoFlags.mask(BgWall, Collision), Compare.Equal, DecoFlags.mask(Collision), null);
         corners = this.lmap.parser.getCorners(innerSel2, outerSel2, true);
         for (c in corners) {
             var hdir: Int = 0;
@@ -182,10 +183,10 @@ class ClockTower extends BiomeDisp {
                             var lmap3: LevelMap = this.lmap;
                             var decoGrid3: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
                             var flag: Bool;
-                            if (decoGrid3 & 64 == 0) {
+                            if (!DecoFlags.has(decoGrid3, Collision)) {
                                 var lmap2: LevelMap = this.lmap;
                                 var decoGrid4: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
-                                flag = decoGrid4 & 2 != 0;
+                                flag = DecoFlags.has(decoGrid4, NoDeco);
                             } else {
                                 flag = true;
                             }
@@ -207,14 +208,14 @@ class ClockTower extends BiomeDisp {
                             var cellIdx: Int = cx + cy * lmap4.wid;
                             var decoGrid: Array<Int> = lmap4.decoGrid;
                             var varrmw: Int = decoGrid[cellIdx];
-                            decoGrid[cellIdx] = varrmw | 2;
+                            decoGrid[cellIdx] = varrmw | DecoFlags.mask(NoDeco);
                         }
                     }
                     super.addPixelTile(this.groupFrontWalls, t2, px, py + (vdir > 0 ? 2 : 0), null, null, null, null, null, null);
                     break;
             }
         }
-        for (dp in this.lmap.listDecoPlatforms(2, 768, 10)) {
+        for (dp in this.lmap.listDecoPlatforms(2, DecoFlags.mask(Invisible, OnGround), DecoFlags.mask(NoDeco, BgWall))) {
             var nramps: Int = Math.floor(dp.wid / 2.0);
             if (nramps < 2) {
                 continue;
@@ -261,8 +262,8 @@ class ClockTower extends BiomeDisp {
 
     public override function decorateZone(z: DecoZone): Void {
         super.decorateZone(z);
-        if (z.gFlags & 64 == 0 && z.hasGround) {
-            if (z.gFlags & 8 == 0 || z.flags & 16 != 0) {
+        if (!DecoFlags.has(z.gFlags, Collision) && z.hasGround) {
+            if (!DecoFlags.has(z.gFlags, BgWall) || DecoFlags.has(z.flags, BgWallHole)) {
                 return;
             }
             if (z.xmax - z.xmin >= 7 && z.ymax - z.ymin >= 5) {
@@ -295,7 +296,7 @@ class ClockTower extends BiomeDisp {
                 var lightX: Int = doorX + (Std.int(tile.width + margin) >> 1);
                 super.addTorch(lightX, lightY, null);
             }
-            super.addPixelTile(this.groupBackWallProps, tile, doorX, floorY, 262144, null, null, null, null, null);
+            super.addPixelTile(this.groupBackWallProps, tile, doorX, floorY, DecoFlags.mask(WallUsed), null, null, null, null, null);
         }
     }
 
@@ -318,7 +319,7 @@ var rngRandom2 = (rngRandom == null ? Std.random : rngRandom);
 var frame = rngRandom2((levelSlib.groups.get("alcove") : LibGroup).frames.length);
 var tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
 var px = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
-tile = super.addPixelTile(this.groupBackWallProps, tile, px, floorY, 786432, null, null, null, null, null);
+tile = super.addPixelTile(this.groupBackWallProps, tile, px, floorY, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
 if (tile == null) continue;
 if (fxLevelCandle != null) {
 var sb = this.sbAlcovesTorches;
@@ -364,7 +365,7 @@ super.addDecoLight(px, floorY - 24, "Lantern");
     public override function renderFrontCorner(type: CornerType, cx: Int, cy: Int, wid: Int, hei: Int, stonePF: Bool): Void {
         var lmap: LevelMap = this.lmap;
         var decoGrid: Int = (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei ? lmap.decoGrid[cx + cy * lmap.wid] : 0);
-        if (decoGrid & 8 != 0) {
+        if (DecoFlags.has(decoGrid, BgWall)) {
             super.renderFrontCorner(type, cx, cy, wid, hei, stonePF);
         }
     }
@@ -542,8 +543,8 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         var noise_freqs: Array<Float> = [1.0, 2.0, 4.0, 8.0, 16.0, 32.0];
         var noise_weights: Array<Float> = [0.2, 0.5, 1.0, 0.7, 0.5, 0.4];
         var density: Float = 0.25;
-        var nColSel: Selector = new Selector(0, 72, Compare.Equal, null, null);
-        var yColSel: Selector = new Selector(64, 64, Compare.Equal, null, null);
+        var nColSel: Selector = new Selector(0, DecoFlags.mask(BgWall, Collision), Compare.Equal, null, null);
+        var yColSel: Selector = new Selector(DecoFlags.mask(Collision), DecoFlags.mask(Collision), Compare.Equal, null, null);
         var segs: Array<Segment> = this.lmap.parser.getTransitionSegments(2, yColSel, nColSel);
         for (s in segs) {
             var rmap: RandMap = new RandMap(s.b.x - s.a.x, noise_freqs, noise_weights, this.rng.rand);

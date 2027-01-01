@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoFlag;
 import level.LevelMap;
 import level.Platform;
@@ -70,7 +71,7 @@ class Distillery extends BiomeDisp {
         var ladderGlowShader: GlowKey = new GlowKey(colorsData);
         this.groupGameplayProps.addShader(ladderGlowShader);
         this.fxTorch = "fxTorchBlue";
-        this.junkDecoFlags = 262144;
+        this.junkDecoFlags = DecoFlags.mask(WallUsed);
         this.pshhtMachines = ([] : Array<{ var r: Float; var x: Float; var y: Float; }>);
         var ctx: h2d.Object = new h2d.Object(null);
         this.level.scroller.addChildAt(ctx, Const.DP_ROOM_WALLS_BG);
@@ -160,7 +161,7 @@ class Distillery extends BiomeDisp {
                 bg.blendMode = h2d.BlendMode.Alpha;
             }
                 };
-            var setFlags: Int = 262160;
+            var setFlags: Int = DecoFlags.mask(BgWallHole, WallUsed);
             super.addPixelTile(this.groupBackWallProps, startTile, x, y, setFlags, null, null, null, null, null);
             super.addPixelTile(this.groupArchesAdd, startLight, x, y, null, null, null, null, null, null);
             x += startTile.width;
@@ -222,16 +223,16 @@ class Distillery extends BiomeDisp {
                     var px: Float = 0.0;
                     var py: Float = 0.0;
                     var cancel: Bool = false;
-                    if (df & 49152 != 0) {
+                    if (DecoFlags.has(df, Ladder, LadderTop)) {
                         var lmap3: LevelMap = this.lmap;
                     var rpCX = cx - 1;
                         var decoGrid3: Int = (rpCX >= 0 && rpCX < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[rpCX + cy * lmap3.wid] : 0);
                         var hasLeftSpace: Bool;
-                        if (decoGrid3 & 512 != 0) {
+                        if (DecoFlags.has(decoGrid3, OnGround)) {
                             var lmap4: LevelMap = this.lmap;
                     var rpCX = cx - 1;
                             var decoGrid4: Int = (rpCX >= 0 && rpCX < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[rpCX + cy * lmap4.wid] : 0);
-                            hasLeftSpace = decoGrid4 & 131072 == 0;
+                            hasLeftSpace = !DecoFlags.has(decoGrid4, Door);
                         } else {
                             hasLeftSpace = false;
                         }
@@ -239,11 +240,11 @@ class Distillery extends BiomeDisp {
                     var rpCX = cx + 1;
                         var decoGrid5: Int = (rpCX >= 0 && rpCX < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[rpCX + cy * lmap6.wid] : 0);
                         var hasRightSpace: Bool;
-                        if (decoGrid5 & 512 != 0) {
+                        if (DecoFlags.has(decoGrid5, OnGround)) {
                             var lmap5: LevelMap = this.lmap;
                     var rpCX = cx + 1;
                             var decoGrid6: Int = (rpCX >= 0 && rpCX < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[rpCX + cy * lmap5.wid] : 0);
-                            hasRightSpace = decoGrid6 & 131072 == 0;
+                            hasRightSpace = !DecoFlags.has(decoGrid6, Door);
                         } else {
                             hasRightSpace = false;
                         }
@@ -286,7 +287,7 @@ class Distillery extends BiomeDisp {
                         var cellIdx: Int = cx + cy * lmap7.wid;
                         var decoGrid: Array<Int> = lmap7.decoGrid;
                         var varrmw: Int = decoGrid[cellIdx];
-                        decoGrid[cellIdx] = varrmw | 524288;
+                        decoGrid[cellIdx] = varrmw | DecoFlags.mask(GroundUsed);
                     }
                 }
             }
@@ -319,7 +320,7 @@ class Distillery extends BiomeDisp {
         var archInfo: Array<{ var frame: Int; var h: Float; var w: Float; }> = cast this.archInfo;
         archInfo.sort(function(a,b) {var dh = Std.int(b.h - a.h); if (dh == 0) return Std.int(b.w - a.w); return dh;});
         this.zones = ([] : Array<{ var h: Int; var w: Int; var x: Int; var y: Int; }>);
-        for (dp in this.lmap.listDecoPlatforms(Math.floor(minWidth), 512, 6422528)) {
+        for (dp in this.lmap.listDecoPlatforms(Math.floor(minWidth), DecoFlags.mask(OnGround), DecoFlags.mask(Door, Water, Ceiling))) {
             this.parsePlatform(dp.cx, dp.cy, dp.wid, Std.int(minWidth), Std.int(minHeight));
         }
         var zones: Array<{ var h: Int; var w: Int; var x: Int; var y: Int; }> = cast this.zones;
@@ -328,7 +329,7 @@ class Distillery extends BiomeDisp {
             this.drawArches(zone.x, zone.y, zone.w, zone.h);
         }
         this.addFloorWallJunks();
-        var selector: Selector = new Selector(8, 262282, Compare.Equal, null, null);
+        var selector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, OneWay, WallUsed), Compare.Equal, null, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(selector, SplitMode.Vertical);
         for (rect in rects) {
             if (!(rect.hei >= 7 && rect.wid >= 2 && this.lmap.getRoomAt(rect.x, rect.y).rType != "Shop")) { continue; }
@@ -395,7 +396,7 @@ class Distillery extends BiomeDisp {
                 addBottles(true);
                 addBottles(false);
         }
-        var selector = new Selector(8, 278554, Compare.Equal, null, null);
+        var selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, BgWallHole, Ladder, WallUsed), Compare.Equal, null, null);
         var rects = this.lmap.parser.getCoveringRectangles(selector, SplitMode.Vertical);
         for (rect in rects) {
             if (!(rect.hei >= 5 && rect.hei <= 15 && rect.wid >= 3)) { continue; }
@@ -406,7 +407,7 @@ class Distillery extends BiomeDisp {
             var py = rect.y * 24;
             var placeTile = function(px: String):Int {
                 var t = this.level.slib.getTileRandom(px, 0.5, cast 0, this.rng.random, null);
-                this.addPixelTile(this.groupBackWallProps, t, px2, py, 262144, null, null, null, null, null);
+                this.addPixelTile(this.groupBackWallProps, t, px2, py, DecoFlags.mask(WallUsed), null, null, null, null, null);
                 return py += t.height;
             };
                     var count: Int = Math.floor((rect.hei - 2) / 3.0);
@@ -465,7 +466,7 @@ class Distillery extends BiomeDisp {
             }
         }
         this.zones = ([] : Array<{ var h: Int; var w: Int; var x: Int; var y: Int; }>);
-        for (dp in this.lmap.listDecoPlatforms(Math.floor(minWidth), 512, 2228226)) {
+        for (dp in this.lmap.listDecoPlatforms(Math.floor(minWidth), DecoFlags.mask(OnGround), DecoFlags.mask(NoDeco, Door, Water))) {
             this.parsePlatform(dp.cx, dp.cy, dp.wid, Std.int(minWidth / 24), Std.int(minHeight / 24));
         }
         for (zone in this.zones) {
@@ -495,7 +496,7 @@ class Distillery extends BiomeDisp {
             }
             px = value2 * 24.0 + value3 * dx * n;
             py = (zone.y + 1) * 24;
-            super.addPixelTile(this.groupBackProps, tile, px, py, 262144, null, null, null, null, null);
+            super.addPixelTile(this.groupBackProps, tile, px, py, DecoFlags.mask(WallUsed), null, null, null, null, null);
         }
     }
 
@@ -658,7 +659,7 @@ class Distillery extends BiomeDisp {
     }
 
     public override function renderBackWalls(): Void {
-        var selector: Selector = new Selector(8, 278618, Compare.Equal, null, null);
+        var selector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, BgWallHole, Collision, Ladder, WallUsed), Compare.Equal, null, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(selector, SplitMode.Vertical);
         for (rect in rects) {
             if (rect.hei >= 6 && rect.wid >= 3) {
@@ -783,7 +784,7 @@ class Distillery extends BiomeDisp {
         this.lightPoints.push(new tool.CPoint(Std.int(px), Std.int(py)));
         if (!flamesOnly) {
             var tile: h2d.Tile = this.level.slib.getTile("lamp1", (null : Null<Int>), 0.5, 0.77, null);
-            super.addPixelTile(this.groupBackWallProps, tile, px, py, 262144, null, null, null, null, null);
+            super.addPixelTile(this.groupBackWallProps, tile, px, py, DecoFlags.mask(WallUsed), null, null, null, null, null);
         }
     }
 
@@ -997,7 +998,7 @@ class Distillery extends BiomeDisp {
         var cx: Int = Math.floor(px / 24.0);
         var cy: Int = Math.floor(ymax / 24.0);
         var idx: Int = cx + cy * lmap.wid;
-        lmap.decoGrid[idx] = (lmap.decoGrid[idx] : Int) | 262144;
+        lmap.decoGrid[idx] = (lmap.decoGrid[idx] : Int) | DecoFlags.mask(WallUsed);
     }
 
     public override function render(): Void {
@@ -1005,7 +1006,7 @@ class Distillery extends BiomeDisp {
         var perlin: hxd.Perlin = new hxd.Perlin();
         var scale: Float = 0.5;
         var threshold: Float = 0.15;
-        var selector: Selector = new Selector(64, 285475008, Compare.Equal, null, null);
+        var selector: Selector = new Selector(DecoFlags.mask(Collision), DecoFlags.mask(Collision, OneWay, WallUsed, FloorStamped, NoFrontDeco), Compare.Equal, null, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(selector, SplitMode.MinRects);
         for (rect in rects) {
             var rectWid: Int = rect.wid;
@@ -1027,7 +1028,7 @@ class Distillery extends BiomeDisp {
                         rng2.seed = seed;
                         var frame: Int = ((Std.int(seed) & 1073741823) : Int) % ((prevFrameCount + 1) : Int);
                         var t: h2d.Tile = this.level.slib.getTile("bigPipe", frame, cast 0, cast 0, null);
-                        var pipe: h2d.Tile = super.addPixelTile(this.groupFrontWallProps, t, px, py, 262144, 17039368, 64, null, null, null);
+                        var pipe: h2d.Tile = super.addPixelTile(this.groupFrontWallProps, t, px, py, DecoFlags.mask(WallUsed), DecoFlags.mask(BgWall, WallUsed, FloorStamped), DecoFlags.mask(Collision), null, null, null);
                         var rng3: Rand = this.rng;
                         var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
                         rng3.seed = seed2;

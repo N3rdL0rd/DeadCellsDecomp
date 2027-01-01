@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoTypes.DecoPlatform;
 import level.DecoTypes.DecoZone;
 import level.JunkMode;
@@ -133,7 +134,7 @@ class PrisonRoof extends BiomeDisp {
     }
 
     public override function decorateZone(z: DecoZone): Void {
-        if (z.gFlags & 64 != 0) {
+        if (DecoFlags.has(z.gFlags, Collision)) {
             var cw: Int = 3;
             var ch: Int = 4;
             var chSpace: Float = 1.0;
@@ -179,8 +180,8 @@ class PrisonRoof extends BiomeDisp {
             return;
         }
         var flag2: Bool;
-        if (!z.hasGround && z.ymax - z.ymin > z.xmax - z.xmin && z.ymax - z.ymin > 2 && z.xmax - z.xmin >= 2 && z.gFlags & 8 != 0 && z.hasCeiling) {
-            if (z.flags & 16 == 0) {
+        if (!z.hasGround && z.ymax - z.ymin > z.xmax - z.xmin && z.ymax - z.ymin > 2 && z.xmax - z.xmin >= 2 && DecoFlags.has(z.gFlags, BgWall) && z.hasCeiling) {
+            if (!DecoFlags.has(z.flags, BgWallHole)) {
                 var rng5: Rand = this.rng;
                 var seed5: Float = (rng5.seed * 16807.0) % 2147483647.0;
                 rng5.seed = seed5;
@@ -211,9 +212,9 @@ class PrisonRoof extends BiomeDisp {
                 this.addSuspendedCage(px, z.ymin * 24, cast(heights.pop(), Int));
             }
         }
-        if (z.gFlags & 8 == 0 || z.flags & 16 != 0) {
+        if (!DecoFlags.has(z.gFlags, BgWall) || DecoFlags.has(z.flags, BgWallHole)) {
             var flag3: Bool;
-            if (z.hasGround && z.xmax - z.xmin > 5 && z.flags & 264 == 0) {
+            if (z.hasGround && z.xmax - z.xmin > 5 && !DecoFlags.has(z.flags, BgWall, Invisible)) {
                 var rng7: Rand = this.rng;
                 var seed7: Float = (rng7.seed * 16807.0) % 2147483647.0;
                 rng7.seed = seed7;
@@ -334,7 +335,7 @@ class PrisonRoof extends BiomeDisp {
                     var sy: Int = z.ymin + Std.int((z.ymax - z.ymin - 1 - nh * 8) * 0.5 + 1.0);
                     for (x in 0...nw) {
                         for (y in 0...nh) {
-                            super.addTile(this.groupBackWallProps, "windowRoof", sx + x * 5, sy + y * 8, 0.0, 0.0, 0.0, 0.0, 262160, 262144, null, null, null, null);
+                            super.addTile(this.groupBackWallProps, "windowRoof", sx + x * 5, sy + y * 8, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(BgWallHole, WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
                         }
                     }
                 } else {
@@ -342,7 +343,7 @@ class PrisonRoof extends BiomeDisp {
                     var sy: Int = z.ymin + Std.int((z.ymax - z.ymin - 1 - nh * 6) * 0.5 + 1.0);
                     for (x in 0...nw) {
                         for (y in 0...nh) {
-                            var t: h2d.Tile = super.addTile(this.groupBackWallProps, "windowRoofSmall", sx + x * 5, sy + y * 6, 0.0, 0.0, 0.0, 0.0, 262160, 262144, null, null, null, null);
+                            var t: h2d.Tile = super.addTile(this.groupBackWallProps, "windowRoofSmall", sx + x * 5, sy + y * 6, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(BgWallHole, WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
                             if (t != null && z.hasGround) {
                                 var lightX: Float = sx + x * 5 + 3.5;
                                 var lightY: Int = sy + y * 6 + 2;
@@ -398,7 +399,7 @@ class PrisonRoof extends BiomeDisp {
                     var cellIdx: Int = x + y * lmap2.wid;
                     var decoGrid2: Array<Int> = lmap2.decoGrid;
                     var varrmw: Int = decoGrid2[cellIdx];
-                    decoGrid2[cellIdx] = varrmw | 262144;
+                    decoGrid2[cellIdx] = varrmw | DecoFlags.mask(WallUsed);
                 }
                 var prevYmax: Int = z.ymax - 1;
                 for (y in z.ymax - 4...prevYmax) {
@@ -407,7 +408,7 @@ class PrisonRoof extends BiomeDisp {
                     var cellIdx: Int = x + y * lmap3.wid;
                     var decoGrid3: Array<Int> = lmap3.decoGrid;
                     var varrmw: Int = decoGrid3[cellIdx];
-                    decoGrid3[cellIdx] = varrmw | 16;
+                    decoGrid3[cellIdx] = varrmw | DecoFlags.mask(BgWallHole);
                 }
             }
             var lightX: Int;
@@ -769,7 +770,7 @@ class PrisonRoof extends BiomeDisp {
         var topTiles: Array<h2d.Tile> = [atlas.getTile(rpKey358, 0, 0.0, 1.0, null)];
         var rpKey359 = "bg/" + "towerWall4_tile";
         var botTiles: Array<h2d.Tile> = [atlas.getTile(rpKey359, 0)];
-        var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(0, 67108864, 0);
+        var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(0, DecoFlags.mask(FatalFall), 0);
         for (plat in list) {
             if (plat.cx == 0 || plat.cx + plat.wid >= this.lmap.wid) { continue; }
                 var xmin: Int = plat.cx * 24;
@@ -917,7 +918,7 @@ class PrisonRoof extends BiomeDisp {
                 var lmap: LevelMap;
                 lmap = this.lmap;
                 var decoGrid: Int = (tx >= 0 && tx < lmap.wid && ty >= 0 && ty < lmap.hei ? lmap.decoGrid[tx + ty * lmap.wid] : 0);
-                if (decoGrid & 16712 != 0) {
+                if (DecoFlags.has(decoGrid, BgWall, Collision, Invisible, Ladder)) {
                     return false;
                 }
             }
@@ -941,7 +942,7 @@ class PrisonRoof extends BiomeDisp {
     }
 
     public function decorateInvisibleCollRoofs(): Void {
-        var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(4, 768, 0, 0, 163850);
+        var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(4, DecoFlags.mask(Invisible, OnGround), 0, 0, DecoFlags.mask(NoDeco, BgWall, LadderTop, Door));
         for (pf in list) {
             var size: Int;
             var cx: Int;
@@ -969,22 +970,22 @@ class PrisonRoof extends BiomeDisp {
     }
 
     public function addCrenels(): Void {
-        var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(4, 512, 0, 0, 147722);
+        var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(4, DecoFlags.mask(OnGround), 0, 0, DecoFlags.mask(NoDeco, BgWall, Invisible, Ladder, Door));
         for (pf in list) {
             var lmap4: LevelMap = this.lmap;
             var pfCx: Int = pf.cx;
             var pfCy: Int = pf.cy;
-            if (!((pfCx >= 0 && pfCx < lmap4.wid && pfCy >= 0 && pfCy < lmap4.hei ? lmap4.decoGrid[pfCx + pfCy * lmap4.wid] : 0) & 2048 == 0 && this.isTransparent(pf.cx - 1, pf.cy, 2, 3, -1))) continue;
+            if (!((pfCx >= 0 && pfCx < lmap4.wid && pfCy >= 0 && pfCy < lmap4.hei ? lmap4.decoGrid[pfCx + pfCy * lmap4.wid] : 0) & DecoFlags.mask(OnOneWay) == 0 && this.isTransparent(pf.cx - 1, pf.cy, 2, 3, -1))) continue;
             var lmap2: LevelMap = this.lmap;
             var n: Int = pf.cx + pf.wid - 1;
             var pfCy2: Int = pf.cy;
-            if (!((n >= 0 && n < lmap2.wid && pfCy2 >= 0 && pfCy2 < lmap2.hei ? lmap2.decoGrid[n + pfCy2 * lmap2.wid] : 0) & 2048 == 0 && this.isTransparent(pf.cx + pf.wid, pf.cy, 2, 3, 1))) continue;
+            if (!((n >= 0 && n < lmap2.wid && pfCy2 >= 0 && pfCy2 < lmap2.hei ? lmap2.decoGrid[n + pfCy2 * lmap2.wid] : 0) & DecoFlags.mask(OnOneWay) == 0 && this.isTransparent(pf.cx + pf.wid, pf.cy, 2, 3, 1))) continue;
             var valid = true;
             for (cx in pf.cx...pf.cx + pf.wid) {
                 var lmap3: LevelMap = this.lmap;
                 var belowPfCy = pf.cy + 1;
                 var decoGrid: Int = (cx >= 0 && cx < lmap3.wid && belowPfCy >= 0 && belowPfCy < lmap3.hei ? lmap3.decoGrid[cx + belowPfCy * lmap3.wid] : 0);
-                if (decoGrid & 1048576 != 0) {
+                if (DecoFlags.has(decoGrid, StonePlatform)) {
                     valid = false;
                     break;
                 }
@@ -1102,7 +1103,7 @@ class PrisonRoof extends BiomeDisp {
     }
 
     public function addFences(): Void {
-        var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(4, 512, 182282, 0, 256);
+        var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(4, DecoFlags.mask(OnGround), DecoFlags.mask(NoDeco, BgWall, OnOneWay, Ladder, LadderTop, Door), 0, DecoFlags.mask(Invisible));
         for (pf in list) {
             var cx: Int;
             cx = pf.cx;
@@ -1210,7 +1211,7 @@ class PrisonRoof extends BiomeDisp {
 
     public override function renderFloorStamps(): Void {
         super.addFloorStamps("floorStamp", null, null);
-        var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(10, 512, 34816, 0, 264);
+        var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(10, DecoFlags.mask(OnGround), DecoFlags.mask(OnOneWay, LadderTop), 0, DecoFlags.mask(BgWall, Invisible));
         for (pf in list) {
             var valid: Bool = true;
             var n: Int = pf.cx + pf.wid;
@@ -1219,7 +1220,7 @@ class PrisonRoof extends BiomeDisp {
                 lmap = this.lmap;
                 var n2: Int = pf.cy + 2;
                 var decoGrid: Int = (cx >= 0 && cx < lmap.wid && n2 >= 0 && n2 < lmap.hei ? lmap.decoGrid[cx + n2 * lmap.wid] : 0);
-                if (decoGrid & 192 != 64) {
+                if (decoGrid & DecoFlags.mask(Collision, OneWay) != DecoFlags.mask(Collision)) {
                     valid = false;
                     break;
                 }

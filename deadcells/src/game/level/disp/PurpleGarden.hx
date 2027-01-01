@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoFlag;
 import level.DecoTypes.DecoZone;
 import level.JunkMode;
@@ -109,8 +110,8 @@ class PurpleGarden extends BiomeDisp {
                 for (x in 0...room.wid) {
                     var cx = room.x + x;
                     var cy = room.y + y;
-                    var flagsToTest: Int = (room.name == "start" ? 2568 : 2570);
-                    var expectedResult: Int = 512;
+                    var flagsToTest: Int = (room.name == "start" ? DecoFlags.mask(BgWall, OnGround, OnOneWay) : DecoFlags.mask(NoDeco, BgWall, OnGround, OnOneWay));
+                    var expectedResult: Int = DecoFlags.mask(OnGround);
                     var lmap3: LevelMap = this.lmap;
                     if ((cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0) & flagsToTest == expectedResult) {
                             addToGrids(cx, cy);
@@ -291,7 +292,7 @@ class PurpleGarden extends BiomeDisp {
     }
 
     public function addColumns(r: Room): Void {
-        var abortFlags: Int = 262144;
+        var abortFlags: Int = DecoFlags.mask(WallUsed);
         for (pf in this.lmap.getRoomPlatforms(r.id, true)) {
             if (pf.wid < 5) {
                 continue;
@@ -369,7 +370,7 @@ class PurpleGarden extends BiomeDisp {
     }
 
     public function addColumnsInArea(xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
-        var setFlags: Int = 262144;
+        var setFlags: Int = DecoFlags.mask(WallUsed);
         var abortFlags: Int = 0;
         var requiredFlags: Int = 0;
         var group: StaticGeometryGroup = this.groupBackWallProps;
@@ -406,8 +407,8 @@ class PurpleGarden extends BiomeDisp {
         if (z.xmax - z.xmin < 4 || z.ymax - z.ymin < 5) {
             return;
         }
-        var abortFlags: Int = 262144;
-        var requiredFlags: Int = 8;
+        var abortFlags: Int = DecoFlags.mask(WallUsed);
+        var requiredFlags: Int = DecoFlags.mask(BgWall);
         var flag: Bool;
         if (this.isAboveGround(z) && !this.level.isSubLevel) {
             var rng: Rand = this.rng;
@@ -418,14 +419,14 @@ class PurpleGarden extends BiomeDisp {
             flag = true;
         }
         if (flag) {
-            var setFlags: Int = 786432;
+            var setFlags: Int = DecoFlags.mask(WallUsed, GroundUsed);
             var assetList: Array<String> = ["alcove"];
-            if (z.flags & 2097152 == 0) {
+            if (!DecoFlags.has(z.flags, Water)) {
                 assetList.push("cheminee");
             }
             this.fillHorizontalCenteredZone(z, 1, 3, z.ymax - 1, 0.0, 1.0, 0.7, assetList, setFlags, abortFlags, requiredFlags, this.groupBackWallProps, null);
         } else {
-            this.fillHorizontalCenteredZone(z, 1, 3, z.ymax - 1, 0.0, 1.0, 0.7, ["arche_open"], 786448, abortFlags, requiredFlags, this.groupBackWallProps, null);
+            this.fillHorizontalCenteredZone(z, 1, 3, z.ymax - 1, 0.0, 1.0, 0.7, ["arche_open"], DecoFlags.mask(BgWallHole, WallUsed, GroundUsed), abortFlags, requiredFlags, this.groupBackWallProps, null);
         }
     }
 
@@ -433,9 +434,9 @@ class PurpleGarden extends BiomeDisp {
         if (z.xmax - z.xmin < 4 || z.ymax - z.ymin < 6) {
             return;
         }
-        var setFlags: Int = 262160;
-        var abortFlags: Int = 262160;
-        var requiredFlags: Int = 8;
+        var setFlags: Int = DecoFlags.mask(BgWallHole, WallUsed);
+        var abortFlags: Int = DecoFlags.mask(BgWallHole, WallUsed);
+        var requiredFlags: Int = DecoFlags.mask(BgWall);
         var marginY: Int = 3;
         var paddingY: Int = 4;
         var marginX: Int = 1;
@@ -558,10 +559,10 @@ class PurpleGarden extends BiomeDisp {
 
     public override function decorateZone(z: DecoZone): Void {
         super.decorateZone(z);
-        if (z.gFlags & 64 != 0) {
+        if (DecoFlags.has(z.gFlags, Collision)) {
             return;
         }
-        if (z.flags & 16 == 0 && z.flags & 8 != 0) {
+        if (!DecoFlags.has(z.flags, BgWallHole) && DecoFlags.has(z.flags, BgWall)) {
             if (z.hasGround) {
                 this.addAlcoves(z);
             }
@@ -731,10 +732,10 @@ class PurpleGarden extends BiomeDisp {
         var lmap2: LevelMap = this.lmap;
         var decoGrid: Int = (cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx - 1 + cy * lmap2.wid] : 0);
         var flag: Bool;
-        if (decoGrid & 64 == 0) {
+        if (!DecoFlags.has(decoGrid, Collision)) {
             var lmap3: LevelMap = this.lmap;
             var decoGrid2: Int = (cx - 1 >= 0 && cx - 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx - 1 + cy * lmap3.wid] : 0);
-            flag = decoGrid2 & 8 != 0;
+            flag = DecoFlags.has(decoGrid2, BgWall);
         } else {
             flag = true;
         }
@@ -743,11 +744,11 @@ class PurpleGarden extends BiomeDisp {
             var lmap5: LevelMap = this.lmap;
             var leftCx: Int = cx - 1;
             var decoGrid3: Int = (leftCx >= 0 && leftCx < lmap5.wid && cy - 1 >= 0 && cy - 1 < lmap5.hei ? lmap5.decoGrid[leftCx + (cy - 1) * lmap5.wid] : 0);
-            if (decoGrid3 & 64 == 0) {
+            if (!DecoFlags.has(decoGrid3, Collision)) {
                 var lmap4: LevelMap = this.lmap;
                 var leftCx: Int = cx - 1;
                 var decoGrid4: Int = (leftCx >= 0 && leftCx < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei ? lmap4.decoGrid[leftCx + (cy - 1) * lmap4.wid] : 0);
-                flag2 = decoGrid4 & 8 != 0;
+                flag2 = DecoFlags.has(decoGrid4, BgWall);
             } else {
                 flag2 = true;
             }
@@ -758,10 +759,10 @@ class PurpleGarden extends BiomeDisp {
         if (flag2) {
             var lmap6: LevelMap = this.lmap;
             var decoGrid5: Int = (cx >= 0 && cx < lmap6.wid && cy - 1 >= 0 && cy - 1 < lmap6.hei ? lmap6.decoGrid[cx + (cy - 1) * lmap6.wid] : 0);
-            if (decoGrid5 & 64 == 0) {
+            if (!DecoFlags.has(decoGrid5, Collision)) {
                 var lmap7: LevelMap = this.lmap;
                 var decoGrid6: Int = (cx >= 0 && cx < lmap7.wid && cy - 1 >= 0 && cy - 1 < lmap7.hei ? lmap7.decoGrid[cx + (cy - 1) * lmap7.wid] : 0);
-                flag3 = decoGrid6 & 8 != 0;
+                flag3 = DecoFlags.has(decoGrid6, BgWall);
             } else {
                 flag3 = true;
             }
@@ -772,10 +773,10 @@ class PurpleGarden extends BiomeDisp {
         if (flag3) {
             var lmap8: LevelMap = this.lmap;
             var decoGrid7: Int = (cx >= 0 && cx < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[cx + cy * lmap8.wid] : 0);
-            if (decoGrid7 & 64 == 0) {
+            if (!DecoFlags.has(decoGrid7, Collision)) {
                 var lmap9: LevelMap = this.lmap;
                 var decoGrid8: Int = (cx >= 0 && cx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[cx + cy * lmap9.wid] : 0);
-                flag4 = decoGrid8 & 8 != 0;
+                flag4 = DecoFlags.has(decoGrid8, BgWall);
             } else {
                 flag4 = true;
             }
@@ -792,11 +793,11 @@ class PurpleGarden extends BiomeDisp {
         var lmap2: LevelMap = this.lmap;
         var decoGrid: Int = (cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx - 1 + cy * lmap2.wid] : 0);
         var flag: Bool;
-        if (decoGrid & 16 == 0) {
+        if (!DecoFlags.has(decoGrid, BgWallHole)) {
             var lmap3: LevelMap = this.lmap;
             var leftCx: Int = cx - 1;
             var decoGrid2: Int = (leftCx >= 0 && leftCx < lmap3.wid && cy - 1 >= 0 && cy - 1 < lmap3.hei ? lmap3.decoGrid[leftCx + (cy - 1) * lmap3.wid] : 0);
-            flag = decoGrid2 & 16 != 0;
+            flag = DecoFlags.has(decoGrid2, BgWallHole);
         } else {
             flag = true;
         }
@@ -804,7 +805,7 @@ class PurpleGarden extends BiomeDisp {
         if (!flag) {
             var lmap4: LevelMap = this.lmap;
             var decoGrid3: Int = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
-            flag2 = decoGrid3 & 16 != 0;
+            flag2 = DecoFlags.has(decoGrid3, BgWallHole);
         } else {
             flag2 = true;
         }
@@ -819,7 +820,7 @@ class PurpleGarden extends BiomeDisp {
         } else {
             return true;
         }
-        return decoGrid4 & 16 != 0;
+        return DecoFlags.has(decoGrid4, BgWallHole);
     }
 
     public override function renderWallTransitions(): Void {
@@ -833,7 +834,7 @@ class PurpleGarden extends BiomeDisp {
         for (y in 0...this.lmap.hei) {
             for (x in 0...this.lmap.wid) {
                 var lmap: LevelMap = this.lmap;
-                hg[(x + y * this.lmap.wid)] = ((x >= 0 && x < lmap.wid && y >= 0 && y < lmap.hei ? lmap.decoGrid[x + y * lmap.wid] : 0)) & 8 == 0;
+                hg[(x + y * this.lmap.wid)] = ((x >= 0 && x < lmap.wid && y >= 0 && y < lmap.hei ? lmap.decoGrid[x + y * lmap.wid] : 0)) & DecoFlags.mask(BgWall) == 0;
             }
         }
         var isHole: ((Int, Int, Array<Bool>) -> Bool) = function(cx: Int, cy: Int, holeGrid: Array<Bool>): Bool {
@@ -841,7 +842,7 @@ class PurpleGarden extends BiomeDisp {
             return false;
         }
         var arg0Lmap: LevelMap = this.lmap;
-        if (((cx >= 0 && cx < arg0Lmap.wid && cy >= 0 && cy < arg0Lmap.hei ? arg0Lmap.decoGrid[cx + cy * arg0Lmap.wid] : 0)) & 64 != 0) {
+        if (((cx >= 0 && cx < arg0Lmap.wid && cy >= 0 && cy < arg0Lmap.hei ? arg0Lmap.decoGrid[cx + cy * arg0Lmap.wid] : 0)) & DecoFlags.mask(Collision) != 0) {
             return true;
         }
         return holeGrid[cx + cy * this.lmap.wid];
@@ -911,12 +912,12 @@ class PurpleGarden extends BiomeDisp {
             var centerY: Float;
             switch (mCustomId) {
                 case "arche":
-                    super.addTile(this.groupBackWalls, m.customId, mcx, mcy, cast 0, cast 0, cast 0, cast 0, 16, null, null, null, null, null);
+                    super.addTile(this.groupBackWalls, m.customId, mcx, mcy, cast 0, cast 0, cast 0, cast 0, DecoFlags.mask(BgWallHole), null, null, null, null, null);
                 case "rosace":
                     t = this.groupBackWalls.getTile(m.customId, 0, 0.5, cast 0, null);
                     centerX = mcx * 24 + t.width / 2.0;
                     centerY = mcy * 24 + t.height / 2.0;
-                    super.addPixelTile(this.groupBackWalls, t, centerX, mcy * 24, 16, null, null, null, null, null);
+                    super.addPixelTile(this.groupBackWalls, t, centerX, mcy * 24, DecoFlags.mask(BgWallHole), null, null, null, null, null);
                     super.addDecoLight(centerX, centerY, "PurpleGardenRosace");
                 default:
                     continue;

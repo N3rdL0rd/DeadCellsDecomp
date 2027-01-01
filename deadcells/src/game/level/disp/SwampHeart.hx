@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.JunkMode;
 import level.LevelMap;
 import level.LevelTypes.Marker;
@@ -742,7 +743,7 @@ class SwampHeart extends BiomeDisp {
         var perlin: hxd.Perlin = new hxd.Perlin();
         var scale: Float = 0.5;
         var threshold: Float = 0.25;
-        var selector: Selector = new Selector(64, 285475008, Compare.Equal, null, null);
+        var selector: Selector = new Selector(DecoFlags.mask(Collision), DecoFlags.mask(Collision, OneWay, WallUsed, FloorStamped, NoFrontDeco), Compare.Equal, null, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(selector, SplitMode.MinRects);
         for (rect in rects) {
             for (x in 0...rect.wid) {
@@ -752,7 +753,7 @@ class SwampHeart extends BiomeDisp {
                         var px: Int = (rect.x + x) * 24;
                         var py: Int = (rect.y + y) * 24;
                         t = this.level.slib.getTileRandom("wallStampBranch", cast 0, cast 0, this.rng.random, null);
-                        super.addPixelTile(this.groupFrontWallProps, t, px, py, 262144, 262152, 64, null, null, null);
+                        super.addPixelTile(this.groupFrontWallProps, t, px, py, DecoFlags.mask(WallUsed), DecoFlags.mask(BgWall, WallUsed), DecoFlags.mask(Collision), null, null, null);
                     }
                 }
             }
@@ -771,8 +772,8 @@ class SwampHeart extends BiomeDisp {
         var noise_freqs: Array<Float> = [1.0, 2.0, 4.0, 8.0, 16.0, 32.0];
         var noise_weights: Array<Float> = [0.2, 0.5, 1.0, 0.7, 0.5, 0.4];
         var density: Float = 0.25;
-        var outsideSel: Selector = new Selector(0, 262474, Compare.Equal, null, null);
-        var wallSel: Selector = new Selector(64, 64, Compare.Equal, null, null);
+        var outsideSel: Selector = new Selector(0, DecoFlags.mask(NoDeco, BgWall, Collision, Invisible, WallUsed), Compare.Equal, null, null);
+        var wallSel: Selector = new Selector(DecoFlags.mask(Collision), DecoFlags.mask(Collision), Compare.Equal, null, null);
         var segs: Array<Segment> = this.lmap.parser.getTransitionSegments(dir, wallSel, outsideSel);
         for (s in segs) {
             rmap = new RandMap(s.b.y - s.a.y, noise_freqs, noise_weights, this.rng.rand);
@@ -791,7 +792,7 @@ class SwampHeart extends BiomeDisp {
                     if (s.b.y - s.a.y - i < hei) {
                         break;
                     }
-                    super.addPixelTile(this.groupBackWallProps, t, px, py, 262144, null, null, null, null, null);
+                    super.addPixelTile(this.groupBackWallProps, t, px, py, DecoFlags.mask(WallUsed), null, null, null, null, null);
                     i += hei;
                 } else {
                     i++;

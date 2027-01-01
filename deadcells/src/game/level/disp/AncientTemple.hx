@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoFlag;
 import level.DecoTypes.DecoZone;
 import level.LevelMap;
@@ -87,7 +88,7 @@ class AncientTemple extends BiomeDisp {
         var perlin: hxd.Perlin = new hxd.Perlin();
         var scale: Float = 0.8;
         var threshold: Float = 0.66;
-        var flags: Int = 16777216;
+        var flags: Int = DecoFlags.mask(FloorStamped);
         inline function isFlagged(lm: LevelMap, px: Int, py: Int): Bool {
             return px >= 0 && px < lm.wid && py >= 0 && py < lm.hei && lm.collisions[px + py * lm.wid] & 64 != 0;
         }
@@ -115,14 +116,14 @@ class AncientTemple extends BiomeDisp {
             }
         }
         }
-        for (dp in this.lmap.listDecoPlatforms(4, 512, 2263042)) {
+        for (dp in this.lmap.listDecoPlatforms(4, DecoFlags.mask(OnGround), DecoFlags.mask(NoDeco, OnOneWay, LadderTop, Door, Water))) {
             super.hfill(this.groupFrontWalls, this.groundFoliageDeck, dp.cx, dp.cy, dp.wid, 0.7);
         }
     }
 
     public override function decorateZone(z: DecoZone): Void {
         super.decorateZone(z);
-        if (z.gFlags & 64 != 0) {
+        if (DecoFlags.has(z.gFlags, Collision)) {
             return;
         }
         if (z.hasGround && z.ymax - z.ymin >= 2 && z.xmax - z.xmin >= 2) {
@@ -142,7 +143,7 @@ class AncientTemple extends BiomeDisp {
                     var zXmin: Int = z.xmin;
                     var diff: Int = z.ymax - thei;
                     var decoGrid: Int = (zXmin >= 0 && zXmin < lmap2.wid && diff >= 0 && diff < lmap2.hei ? lmap2.decoGrid[zXmin + diff * lmap2.wid] : 0);
-                    flag = decoGrid & 65536 != 0;
+                    flag = DecoFlags.has(decoGrid, NearWall);
                 } else {
                     flag = false;
                 }
@@ -152,12 +153,12 @@ class AncientTemple extends BiomeDisp {
                     var zXmin2: Int = z.xmin;
                     var prevYmax: Int = z.ymax - 1;
                     var decoGrid2: Int = (zXmin2 >= 0 && zXmin2 < lmap3.wid && prevYmax >= 0 && prevYmax < lmap3.hei ? lmap3.decoGrid[zXmin2 + prevYmax * lmap3.wid] : 0);
-                    flag2 = decoGrid2 & 65536 != 0;
+                    flag2 = DecoFlags.has(decoGrid2, NearWall);
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
-                    var str: String = 'rockLeft${(z.flags & 16 != 0 ? "Hole" : "")}${(min2 > 2 ? "Big" : "Medium")}';
+                    var str: String = 'rockLeft${(DecoFlags.has(z.flags, BgWallHole) ? "Hole" : "")}${(min2 > 2 ? "Big" : "Medium")}';
                     super.addTile((this : level.LevelDisp).groupBackProps, str, z.xmin, z.ymax - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmin + 1) * 24, (z.ymax - 1) * 24, "BodyStack");
                     var xmin2: Int = xmin + min2;
@@ -170,7 +171,7 @@ class AncientTemple extends BiomeDisp {
                     var prevXmax: Int = z.xmax - 1;
                     var diff: Int = z.ymax - thei;
                     var decoGrid3: Int = (prevXmax >= 0 && prevXmax < lmap4.wid && diff >= 0 && diff < lmap4.hei ? lmap4.decoGrid[prevXmax + diff * lmap4.wid] : 0);
-                    flag3 = decoGrid3 & 65536 != 0;
+                    flag3 = DecoFlags.has(decoGrid3, NearWall);
                 } else {
                     flag3 = false;
                 }
@@ -180,12 +181,12 @@ class AncientTemple extends BiomeDisp {
                     var prevXmax: Int = z.xmax - 1;
                     var prevYmax: Int = z.ymax - 1;
                     var decoGrid4: Int = (prevXmax >= 0 && prevXmax < lmap5.wid && prevYmax >= 0 && prevYmax < lmap5.hei ? lmap5.decoGrid[prevXmax + prevYmax * lmap5.wid] : 0);
-                    flag4 = decoGrid4 & 65536 != 0;
+                    flag4 = DecoFlags.has(decoGrid4, NearWall);
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
-                    var str2: String = 'rockRight${(z.flags & 16 != 0 ? "Hole" : "")}${(min3 > 2 ? "Big" : "Medium")}';
+                    var str2: String = 'rockRight${(DecoFlags.has(z.flags, BgWallHole) ? "Hole" : "")}${(min3 > 2 ? "Big" : "Medium")}';
                     super.addTile((this : level.LevelDisp).groupBackProps, str2, z.xmax - 1, z.ymax - 1, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmax - 1) * 24, (z.ymax - 1) * 24, "BodyStack");
                     var xmax2: Int = xmax - min3;
@@ -199,7 +200,7 @@ class AncientTemple extends BiomeDisp {
                     var prevXmax: Int = z.xmax - 1;
                     var diff: Int = z.ymax - thei;
                     var decoGrid5: Int = (prevXmax >= 0 && prevXmax < lmap6.wid && diff >= 0 && diff < lmap6.hei ? lmap6.decoGrid[prevXmax + diff * lmap6.wid] : 0);
-                    flag5 = decoGrid5 & 65536 != 0;
+                    flag5 = DecoFlags.has(decoGrid5, NearWall);
                 } else {
                     flag5 = false;
                 }
@@ -209,12 +210,12 @@ class AncientTemple extends BiomeDisp {
                     var prevXmax: Int = z.xmax - 1;
                     var prevYmax: Int = z.ymax - 1;
                     var decoGrid6: Int = (prevXmax >= 0 && prevXmax < lmap7.wid && prevYmax >= 0 && prevYmax < lmap7.hei ? lmap7.decoGrid[prevXmax + prevYmax * lmap7.wid] : 0);
-                    flag6 = decoGrid6 & 65536 != 0;
+                    flag6 = DecoFlags.has(decoGrid6, NearWall);
                 } else {
                     flag6 = false;
                 }
                 if (flag6) {
-                    var str3: String = 'rockRight${(z.flags & 16 != 0 ? "Hole" : "")}${(min4 > 2 ? "Big" : "Medium")}';
+                    var str3: String = 'rockRight${(DecoFlags.has(z.flags, BgWallHole) ? "Hole" : "")}${(min4 > 2 ? "Big" : "Medium")}';
                     super.addTile((this : level.LevelDisp).groupBackProps, str3, z.xmax - 1, z.ymax - 1, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmax - 1) * 24, (z.ymax - 1) * 24, "BodyStack");
                     xmax -= min4;
@@ -227,7 +228,7 @@ class AncientTemple extends BiomeDisp {
                     var zXmin3: Int = z.xmin;
                     var diff: Int = z.ymax - thei;
                     var decoGrid7: Int = (zXmin3 >= 0 && zXmin3 < lmap8.wid && diff >= 0 && diff < lmap8.hei ? lmap8.decoGrid[zXmin3 + diff * lmap8.wid] : 0);
-                    flag7 = decoGrid7 & 65536 != 0;
+                    flag7 = DecoFlags.has(decoGrid7, NearWall);
                 } else {
                     flag7 = false;
                 }
@@ -237,20 +238,20 @@ class AncientTemple extends BiomeDisp {
                     var zXmin4: Int = z.xmin;
                     var prevYmax: Int = z.ymax - 1;
                     var decoGrid8: Int = (zXmin4 >= 0 && zXmin4 < lmap9.wid && prevYmax >= 0 && prevYmax < lmap9.hei ? lmap9.decoGrid[zXmin4 + prevYmax * lmap9.wid] : 0);
-                    flag8 = decoGrid8 & 65536 != 0;
+                    flag8 = DecoFlags.has(decoGrid8, NearWall);
                 } else {
                     flag8 = false;
                 }
                 if (flag8) {
-                    var str4: String = 'rockLeft${(z.flags & 16 != 0 ? "Hole" : "")}${(min5 > 2 ? "Big" : "Medium")}';
+                    var str4: String = 'rockLeft${(DecoFlags.has(z.flags, BgWallHole) ? "Hole" : "")}${(min5 > 2 ? "Big" : "Medium")}';
                     super.addTile((this : level.LevelDisp).groupBackProps, str4, z.xmin, z.ymax - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmin + 1) * 24, (z.ymax - 1) * 24, "BodyStack");
                     xmin += min5;
                     remainingWid -= min5 + 1;
                 }
             }
-            if (z.flags & 16 == 0 && z.flags & 262144 == 0) {
-                if (z.flags & 2048 == 0 && remainingWid >= 10) {
+            if (!DecoFlags.has(z.flags, BgWallHole) && !DecoFlags.has(z.flags, WallUsed)) {
+                if (!DecoFlags.has(z.flags, OnOneWay) && remainingWid >= 10) {
                     this.addAlcoves(z);
                 } else {
                     if (remainingWid >= 3 && z.ymax - z.ymin >= 5) {
@@ -319,21 +320,21 @@ class AncientTemple extends BiomeDisp {
         var n: Int = Std.int(px / 24.0);
         var n2: Int = Std.int(py / 24.0) - 1;
         var decoGrid: Int = (n >= 0 && n < lmap2.wid && n2 >= 0 && n2 < lmap2.hei ? lmap2.decoGrid[n + n2 * lmap2.wid] : 0);
-        if (decoGrid & 262144 != 0) {
+        if (DecoFlags.has(decoGrid, WallUsed)) {
             return;
         }
         var lmap3: LevelMap = this.lmap;
         var n3: Int = Std.int(px / 24.0);
         var n4: Int = Std.int(py / 24.0) - 1;
         var decoGrid2: Int = (n3 >= 0 && n3 < lmap3.wid && n4 >= 0 && n4 < lmap3.hei ? lmap3.decoGrid[n3 + n4 * lmap3.wid] : 0);
-        if (decoGrid2 & 64 != 0) {
+        if (DecoFlags.has(decoGrid2, Collision)) {
             return;
         }
         var px2: Int = Std.int(px);
         var py2: Int = Std.int(py);
         this.lightPoints.push(new tool.CPoint(px2, py2));
         var t: h2d.Tile = this.level.slib.getTile("torchAT", 0, 0.5, 0.5, null);
-        super.addPixelTile(this.groupBackWallProps, t, px2, py2, 262144, null, null, null, null, null);
+        super.addPixelTile(this.groupBackWallProps, t, px2, py2, DecoFlags.mask(WallUsed), null, null, null, null, null);
         var l: PointLight = super.addDecoLight(px2, py2, "Torch");
         var assetsFx: SpriteLib = Assets.fx;
         var sbAddProps: HSpriteBatch = this.sbAddProps;
@@ -352,7 +353,7 @@ class AncientTemple extends BiomeDisp {
                 var lmap: LevelMap = this.lmap;
                 var cx: Int = r.x + x;
                 var cy: Int = r.y + y;
-                rGrid[x + y * r.wid] = (((cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei) ? lmap.decoGrid[cx + cy * lmap.wid] : 0) & 32) == 0;
+                rGrid[x + y * r.wid] = (((cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei) ? lmap.decoGrid[cx + cy * lmap.wid] : 0) & DecoFlags.mask(NoBgWallHole)) == 0;
             }
         }
         return rGrid;

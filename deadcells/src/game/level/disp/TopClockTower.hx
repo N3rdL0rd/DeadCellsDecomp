@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoTypes.DecoZone;
 import level.LevelMap;
 import level.LevelTypes.Marker;
@@ -205,7 +206,7 @@ class TopClockTower extends BiomeDisp {
 
     public override function decorateZone(z: DecoZone): Void {
         super.decorateZone(z);
-        if (z.gFlags & 64 != 0 || !z.hasGround) {
+        if (DecoFlags.has(z.gFlags, Collision) || !z.hasGround) {
             return;
         }
         if (z.xmax - z.xmin >= 7 && z.ymax - z.ymin >= 5) {
@@ -233,7 +234,7 @@ class TopClockTower extends BiomeDisp {
 		var frame: Int = (rngRandom == null ? Std.random : rngRandom)((levelSlib.groups.get("alcove") : LibGroup).frames.length);
 		tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
 		var px: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
-		var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, tile, px, floorY, 786432, null, null, null, null, null);
+		var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, tile, px, floorY, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
 		if (t == null) {
 			continue;
 		}

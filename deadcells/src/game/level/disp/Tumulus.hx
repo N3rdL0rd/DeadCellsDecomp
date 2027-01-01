@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.JunkMode;
 import level.LevelMap;
 import level.LevelTypes.Marker;
@@ -186,7 +187,7 @@ class Tumulus extends BiomeDisp {
         var fog3: h2d.Tile = this.level.slib.getTile("bg/fog3", frameNull, 0.5, 0.75, null);
         var fog5: h2d.Tile = this.level.slib.getTile("bg/fog5", frameNull, 0.5, 0.75, null);
         var fog10: h2d.Tile = this.level.slib.getTile("bg/fog10", frameNull, 0.5, 0.75, null);
-        var ncolSelector: Selector = new Selector(512, 520, Compare.Equal, 0, null);
+        var ncolSelector: Selector = new Selector(DecoFlags.mask(OnGround), DecoFlags.mask(BgWall, OnGround), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
         for (rect in rects) {
             if (rect.y < this.lmap.hei / 2.0) {
@@ -241,7 +242,7 @@ class Tumulus extends BiomeDisp {
                 while (true) {
                     var lmap2: LevelMap = this.lmap;
                     var y=start.y;
-                    if (((endX>=0 && endX<lmap2.wid && y>=0 && y<lmap2.hei ? lmap2.decoGrid[endX+y*lmap2.wid] : 0)&2) != 0) {
+                    if (((endX>=0 && endX<lmap2.wid && y>=0 && y<lmap2.hei ? lmap2.decoGrid[endX+y*lmap2.wid] : 0) & DecoFlags.mask(NoDeco)) != 0) {
                         break;
                     }
                     endX++;
@@ -267,41 +268,41 @@ class Tumulus extends BiomeDisp {
                     }
                     var groupOutsideBackWalls2: StaticGeometryGroup = this.groupOutsideBackWalls;
                     var value2 = "dirtExtTopHorizontal" + sample;
-                    super.addTile(groupOutsideBackWalls2, value2, cxOrigin, cyOrigin, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
+                    super.addTile(groupOutsideBackWalls2, value2, cxOrigin, cyOrigin, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(NoDeco), null, null, flipMode, null, null);
                     cxOrigin+=sample;
                 }
             } }
-        {     var ncolSelector: Selector = new Selector(512, 2105864, Compare.Equal, 0, null);
+        {     var ncolSelector: Selector = new Selector(DecoFlags.mask(OnGround), DecoFlags.mask(BgWall, OnGround, OnInvisible, Water), Compare.Equal, 0, null);
             var rects2: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
             for(rect in rects2){
                 this.createRainDropEmitter(rect, true);
             } }
-        { var ncolSelector = new Selector(65536, 274792456, Compare.Equal, 0, null);
+        { var ncolSelector = new Selector(DecoFlags.mask(NearWall), DecoFlags.mask(BgWall, NearWall, Water, Ceiling, NoFrontDeco), Compare.Equal, 0, null);
             var rects2: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
             for(rect in rects2){
                 var lmap=this.lmap;var x=rect.x+1;var y=rect.y;
                 var left:Bool;
-                if(((x>=0 && x<lmap.wid && y>=0 && y<lmap.hei ? lmap.decoGrid[x+y*lmap.wid] : 0)&128)==0) {
+                if(((x>=0 && x<lmap.wid && y>=0 && y<lmap.hei ? lmap.decoGrid[x+y*lmap.wid] : 0) & DecoFlags.mask(OneWay))==0) {
                     var m=this.lmap; var x=rect.x-1; var y=rect.y;
-                    left=((x>=0 && x<m.wid && y>=0 && y<m.hei ? m.decoGrid[x+y*m.wid] : 0)&128)==0;
+                    left=((x>=0 && x<m.wid && y>=0 && y<m.hei ? m.decoGrid[x+y*m.wid] : 0) & DecoFlags.mask(OneWay))==0;
                 } else left=false;
                 var pass:Bool;
                 if(left){
                     var m=this.lmap; var x=rect.x-1;var y=rect.y;
-                    pass=((x>=0 && x<m.wid && y>=0 && y<m.hei ? m.decoGrid[x+y*m.wid] : 0)&64)==0;
+                    pass=((x>=0 && x<m.wid && y>=0 && y<m.hei ? m.decoGrid[x+y*m.wid] : 0) & DecoFlags.mask(Collision))==0;
                 }else pass=false;
                 if(pass){
                     this.createRainDropEmitter(rect, false);
                 }
             } }
-        { var ncolSelector = new Selector(8192, 532488, Compare.Equal, 0, null);
+        { var ncolSelector = new Selector(DecoFlags.mask(OnInvisible), DecoFlags.mask(BgWall, OnInvisible, GroundUsed), Compare.Equal, 0, null);
             var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
             for(rect in rects){
                 this.createRainDropEmitter(rect, true, 0.25);
                 this.createRainDropEmitter(new Rectangle(rect.x-1, rect.y+1, 1,1), false, 0.2);
             } }
         this.displayLittleTumulus();
-        {     var ncolSelector: Selector = new Selector(512, 2099722, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
+        {     var ncolSelector: Selector = new Selector(DecoFlags.mask(OnGround), DecoFlags.mask(NoDeco, BgWall, OnGround, OnOneWay, Water), Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
             var rects2 = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
             var horizontalOffset: Int = 0;
             var flipMode = TileFlipMode.None;
@@ -317,11 +318,11 @@ class Tumulus extends BiomeDisp {
                     }
                     var groupOutsideBackWalls3: StaticGeometryGroup = this.groupOutsideBackWalls;
                     var value3 = "grass" + value;
-                    super.addTile(groupOutsideBackWalls3, value3, rect.x+horizontalOffset, rect.y, 0.0, 1.0, 0.0, 1.0, 0, 0, null, flipMode, null, null); horizontalOffset+=value;
+                    super.addTile(groupOutsideBackWalls3, value3, rect.x+horizontalOffset, rect.y, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(), DecoFlags.mask(), null, flipMode, null, null); horizontalOffset+=value;
                 }
                 horizontalOffset=0;
             } }
-        {     var ncolSelector: Selector = new Selector(4194304, 272650250, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
+        {     var ncolSelector: Selector = new Selector(DecoFlags.mask(Ceiling), DecoFlags.mask(NoDeco, BgWall, UnderOneWay, Ladder, Ceiling, NoFrontDeco), Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
             var rects2 = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
             var rects=rects2.filter(function(obj) return obj.wid>4);
             for(rect in rects){
@@ -332,7 +333,7 @@ class Tumulus extends BiomeDisp {
                 }
                 this.displayPlatformBottom(rect);
             } }
-        { var ncolSelector = new Selector(8, 26, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
+        { var ncolSelector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, BgWallHole), Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
             var rects2 = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
             var bigRects=rects2.filter(function(r) return r.wid>9 && r.hei>4);
             var midRects=rects2.filter(function(r) return r.wid>4 && r.hei>4);
@@ -348,15 +349,15 @@ class Tumulus extends BiomeDisp {
                     if (m.customId == "column") {
                         var cx:Int; cx=r.x+m.cx; var cy:Int; cy=r.y+m.cy;var numberOfMid=Std.int((m.height-4)/2.0);
                         var groupBackWallProps2: StaticGeometryGroup = this.groupBackWallProps;
-                        super.addTile(groupBackWallProps2, "colonneTop", cx, cy, 0.0, 0.0, 0.0, 0.0, 262144, 0, null, TileFlipMode.None, null, null);
+                        super.addTile(groupBackWallProps2, "colonneTop", cx, cy, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(WallUsed), DecoFlags.mask(), null, TileFlipMode.None, null, null);
                         var numberOfMid2: Int = numberOfMid;
                         for (i in 0...numberOfMid) {
                             var spriteName: String = (i % 2 == 0 && i < numberOfMid - 1 ? "colonneMidSnake" : "colonneMid");
                             var groupBackWallProps3: StaticGeometryGroup = this.groupBackWallProps;
-                            super.addTile(groupBackWallProps3, spriteName, cx, cy + (i + 1) * 2, 0.0, 0.0, 0.0, 0.0, 262144, 0, null, TileFlipMode.None, null, null);
+                            super.addTile(groupBackWallProps3, spriteName, cx, cy + (i + 1) * 2, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(WallUsed), DecoFlags.mask(), null, TileFlipMode.None, null, null);
                         }
                         var groupBackWallProps4: StaticGeometryGroup = this.groupBackWallProps;
-                        super.addTile(groupBackWallProps4, "colonneBot", cx, cy+m.height-3, 0.0, 0.0, 0.0, 0.0, 262144, 0, null, TileFlipMode.None, null, null);
+                        super.addTile(groupBackWallProps4, "colonneBot", cx, cy+m.height-3, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(WallUsed), DecoFlags.mask(), null, TileFlipMode.None, null, null);
                     }
                 }
             } }
@@ -404,7 +405,7 @@ class Tumulus extends BiomeDisp {
         var value20: Float;
         { var r: Rectangle;
             if (this.lmap == null || this.lmap.rooms[0] == null || this.lmap.rooms[0].genData.specificBiome == null || this.lmap.rooms[0].genData.specificBiome != "TumulusInt") {
-                var ncolSelector = new Selector(8, 268697626, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
+                var ncolSelector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, BgWallHole, WallUsed, NoFrontDeco), Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
                 var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
                 rects=rects.filter(function(obj) return obj.hei>3 && obj.wid>3);
                 var flipMode=TileFlipMode.None;
@@ -412,7 +413,7 @@ class Tumulus extends BiomeDisp {
                     if(r.wid>5 && r.hei>5){
                         var groupBackWalls = this.groupBackWalls;
                         var value8 = "ouverture" + frame;
-                        var addTile = super.addTile(groupBackWalls, value8, r.x, r.y, 0.0, 0.0, 0.0, 0.0, 786448, 262144, null, flipMode, null, null);
+                        var addTile = super.addTile(groupBackWalls, value8, r.x, r.y, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(BgWallHole, WallUsed, GroundUsed), DecoFlags.mask(WallUsed), null, flipMode, null, null);
                         if (addTile != null) {
                             var value13 = "tmOuvertureGlow" + frame;
                             var beGlow=super.addFX(value13,r.x,r.y,0.0,0.0); beGlow.x=r.x*24; beGlow.y=r.y*24; beGlow.a=0.25;
@@ -423,7 +424,7 @@ class Tumulus extends BiomeDisp {
                     }
                 }
             } }
-        var ncolSelector = new Selector(4194304, 272650250, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
+        var ncolSelector = new Selector(DecoFlags.mask(Ceiling), DecoFlags.mask(NoDeco, BgWall, UnderOneWay, Ladder, Ceiling, NoFrontDeco), Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
         var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
         for(rect in rects){
             for (i in 0...rect.wid) {
@@ -480,11 +481,11 @@ class Tumulus extends BiomeDisp {
         var cxOrigin: Int = rect.x - 1;
         var cyOrigin: Int = rect.y - 1;
         for (sample in sampleArray) {
-            super.addTile(this.groupFrontWalls, "platformBottom" + sample, cxOrigin, cyOrigin + 1, 0.0, 0.0, 0.0, 0.0, 2, null, null, null, null, null);
+            super.addTile(this.groupFrontWalls, "platformBottom" + sample, cxOrigin, cyOrigin + 1, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(NoDeco), null, null, null, null, null);
             cxOrigin += sample;
         }
         if (innerWidth > 0) {
-            super.addTile(this.groupFrontWalls, "platformBottom" + innerWidth, cxOrigin, cyOrigin + 1, 0.0, 0.0, 0.0, 0.0, 2, null, null, null, null, null);
+            super.addTile(this.groupFrontWalls, "platformBottom" + innerWidth, cxOrigin, cyOrigin + 1, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(NoDeco), null, null, null, null, null);
         }
     }
 
@@ -554,7 +555,7 @@ class Tumulus extends BiomeDisp {
     }
 
     public function disposeAlcove(rects: Array<Rectangle>, spriteName: String, spriteWidth: Int): Void {
-        var onGroundFlag: Int = 512;
+        var onGroundFlag: Int = DecoFlags.mask(OnGround);
         for (r in rects) {
             var isOnGround: Bool = true;
             var rWid: Int = r.wid;
@@ -564,7 +565,7 @@ class Tumulus extends BiomeDisp {
                 var n: Int = r.x + cx;
                 var n2: Int = r.y + r.hei - 1;
                 var decoGrid: Int = (n >= 0 && n < lmap.wid && n2 >= 0 && n2 < lmap.hei ? lmap.decoGrid[n + n2 * lmap.wid] : 0);
-                if (decoGrid & 512 == 0) {
+                if (!DecoFlags.has(decoGrid, OnGround)) {
                     isOnGround = false;
                     break;
                 }
@@ -580,7 +581,7 @@ class Tumulus extends BiomeDisp {
                     rng.seed = seed;
                     spriteOffset = ((Std.int(seed) & 1073741823) : Int) % ((diff + 1) : Int);
                 }
-                super.addTile(this.groupBackWallProps, spriteName, r.x + spriteOffset, r.y + r.hei, 0.0, cast 1, 0.0, cast 1, 262152, null, null, null, null, null);
+                super.addTile(this.groupBackWallProps, spriteName, r.x + spriteOffset, r.y + r.hei, 0.0, cast 1, 0.0, cast 1, DecoFlags.mask(BgWall, WallUsed), null, null, null, null, null);
             }
         }
     }
@@ -874,10 +875,10 @@ class Tumulus extends BiomeDisp {
                         var lmap2: LevelMap = this.lmap;
                         var decoGrid3: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
                         var flag: Bool;
-                        if (decoGrid3 & 512 != 0) {
+                        if (DecoFlags.has(decoGrid3, OnGround)) {
                             var lmap3: LevelMap = this.lmap;
                             var decoGrid4: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
-                            flag = decoGrid4 & 2 == 0;
+                            flag = !DecoFlags.has(decoGrid4, NoDeco);
                         } else {
                             flag = false;
                         }
@@ -888,7 +889,7 @@ class Tumulus extends BiomeDisp {
                             var decoGrid: Array<Int>;
                             decoGrid = lmap4.decoGrid;
                             var varrmw: Int = decoGrid[cellIdx];
-                            decoGrid[cellIdx] = varrmw | 4;
+                            decoGrid[cellIdx] = varrmw | DecoFlags.mask(Decorated);
                         }
                     }
                 }
@@ -904,7 +905,7 @@ class Tumulus extends BiomeDisp {
                     if (m.customId == "golgoth") {
                         cx = r.x + m.cx;
                         cy = r.y + m.cy;
-                        super.addTile(this.groupBackWalls, "GOLGOTH", cx, cy + 1, cast 0, cast 0, 0.5, cast 1, 2, null, null, null, null, null);
+                        super.addTile(this.groupBackWalls, "GOLGOTH", cx, cy + 1, cast 0, cast 0, 0.5, cast 1, DecoFlags.mask(NoDeco), null, null, null, null, null);
                     }
                 }
         }
@@ -922,7 +923,7 @@ class Tumulus extends BiomeDisp {
         var roomAt: Room;
         var cx: Int;
         var cy: Int;
-        var ncolSelector: Selector = new Selector(8, 8, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
+        var ncolSelector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(BgWall), Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
         var rects2: Array<Rectangle> = ([] : Array<Rectangle>);
         for (rect in rects) {
@@ -941,7 +942,7 @@ class Tumulus extends BiomeDisp {
         for (r in rects) {
             cx = r.x + Std.int(r.wid / 2.0);
             cy = r.y + r.hei;
-            super.addTile(this.groupOutsideBackWalls, "tumulusExt", cx, cy, cast 0, cast 0, 0.5, cast 1, 2, null, null, null, null, null);
+            super.addTile(this.groupOutsideBackWalls, "tumulusExt", cx, cy, cast 0, cast 0, 0.5, cast 1, DecoFlags.mask(NoDeco), null, null, null, null, null);
         }
     }
 
@@ -962,7 +963,7 @@ class Tumulus extends BiomeDisp {
                 }
                 var lmap3: LevelMap = this.lmap;
                 var decoGrid: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
-                if (decoGrid & 8 != 0) {
+                if (DecoFlags.has(decoGrid, BgWall)) {
                     continue;
                 }
                 var lmap4: LevelMap = this.lmap;
@@ -973,7 +974,7 @@ class Tumulus extends BiomeDisp {
                     var lmap5: LevelMap = this.lmap;
                     var rpPos = cx - 1;
                     var decoGrid2: Int = (rpPos >= 0 && rpPos < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[rpPos + cy * lmap5.wid] : 0);
-                    flag3 = decoGrid2 & 131072 != 0;
+                    flag3 = DecoFlags.has(decoGrid2, Door);
                 } else {
                     flag3 = true;
                 }
@@ -982,7 +983,7 @@ class Tumulus extends BiomeDisp {
                     var lmap8: LevelMap = this.lmap;
                     var rpPos = cx - 1;
                     var decoGrid3: Int = (rpPos >= 0 && rpPos < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[rpPos + cy * lmap8.wid] : 0);
-                    flag4 = decoGrid3 & 256 != 0;
+                    flag4 = DecoFlags.has(decoGrid3, Invisible);
                 } else {
                     flag4 = true;
                 }
@@ -1039,7 +1040,7 @@ class Tumulus extends BiomeDisp {
                     if (!flag9) {
                         var lmap6: LevelMap = this.lmap;
                         var rpPos = cx + 1;
-                        flag10 = (rpPos >= 0 && rpPos < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[rpPos + cy * lmap6.wid] : 0) & 131072 != 0;
+                        flag10 = (rpPos >= 0 && rpPos < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[rpPos + cy * lmap6.wid] : 0) & DecoFlags.mask(Door) != 0;
                     } else {
                         flag10 = true;
                     }
@@ -1047,7 +1048,7 @@ class Tumulus extends BiomeDisp {
                     if (!flag10) {
                         var lmap13: LevelMap = this.lmap;
                         var rpPos = cx + 1;
-                        flag11 = (rpPos >= 0 && rpPos < lmap13.wid && cy >= 0 && cy < lmap13.hei ? lmap13.decoGrid[rpPos + cy * lmap13.wid] : 0) & 256 != 0;
+                        flag11 = (rpPos >= 0 && rpPos < lmap13.wid && cy >= 0 && cy < lmap13.hei ? lmap13.decoGrid[rpPos + cy * lmap13.wid] : 0) & DecoFlags.mask(Invisible) != 0;
                     } else {
                         flag11 = true;
                     }
@@ -1166,7 +1167,7 @@ class Tumulus extends BiomeDisp {
                         if (!flag20) {
                             var lmap7: LevelMap = this.lmap;
                             var diff = cx - dx;
-                            flag21 = (diff >= 0 && diff < lmap7.wid && ty >= 0 && ty < lmap7.hei ? lmap7.decoGrid[diff + ty * lmap7.wid] : 0) & 131072 != 0;
+                            flag21 = (diff >= 0 && diff < lmap7.wid && ty >= 0 && ty < lmap7.hei ? lmap7.decoGrid[diff + ty * lmap7.wid] : 0) & DecoFlags.mask(Door) != 0;
                         } else {
                             flag21 = true;
                         }
@@ -1174,7 +1175,7 @@ class Tumulus extends BiomeDisp {
                         if (!flag21) {
                             var lmap22: LevelMap = this.lmap;
                             var diff = cx - dx;
-                            flag22 = (diff >= 0 && diff < lmap22.wid && ty >= 0 && ty < lmap22.hei ? lmap22.decoGrid[diff + ty * lmap22.wid] : 0) & 256 != 0;
+                            flag22 = (diff >= 0 && diff < lmap22.wid && ty >= 0 && ty < lmap22.hei ? lmap22.decoGrid[diff + ty * lmap22.wid] : 0) & DecoFlags.mask(Invisible) != 0;
                         } else {
                             flag22 = true;
                         }
@@ -1292,34 +1293,34 @@ class Tumulus extends BiomeDisp {
                 case 0:
                     rectX = rect.x;
                     rectY = rect.y;
-                    super.addTile(this.groupOutsideBackWalls, "dirtExtHorizontal" + rect.wid, rectX, rectY, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
+                    super.addTile(this.groupOutsideBackWalls, "dirtExtHorizontal" + rect.wid, rectX, rectY, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(NoDeco), null, null, flipMode, null, null);
                 case 1:
                     rectX = rect.x;
                     rectY = rect.y;
-                    super.addTile(this.groupOutsideBackWalls, "dirtExtVertical" + rect.hei, rectX, rectY, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
+                    super.addTile(this.groupOutsideBackWalls, "dirtExtVertical" + rect.hei, rectX, rectY, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(NoDeco), null, null, flipMode, null, null);
                 case 2:
                     rectX = rect.x;
                     rectY = rect.y;
-                    super.addTile(this.groupOutsideBackWalls, "dirtExtIntCorner", rectX, rectY, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
+                    super.addTile(this.groupOutsideBackWalls, "dirtExtIntCorner", rectX, rectY, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(NoDeco), null, null, flipMode, null, null);
                 case 3:
                     rectX = rect.x;
                     rectY = rect.y;
-                    super.addTile(this.groupOutsideBackWalls, "dirtExtExtcorner", rectX, rectY, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
+                    super.addTile(this.groupOutsideBackWalls, "dirtExtExtcorner", rectX, rectY, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(NoDeco), null, null, flipMode, null, null);
                 case 4:
                     rectX = rect.x;
                     rectY = rect.y;
-                    super.addTile(this.groupOutsideBackWalls, "dirtExtBase", rectX, rectY, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
+                    super.addTile(this.groupOutsideBackWalls, "dirtExtBase", rectX, rectY, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(NoDeco), null, null, flipMode, null, null);
                 case 5:
                     rectX = rect.x;
                     rectY = rect.y;
-                    super.addTile(this.groupOutsideBackWalls, "dirtExtTopCorner", rectX, rectY, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
+                    super.addTile(this.groupOutsideBackWalls, "dirtExtTopCorner", rectX, rectY, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(NoDeco), null, null, flipMode, null, null);
             }
         }
     }
 
     public function displayTumulusBottom(room: Room): Void {
         if (room.rGroup == 88) {
-            super.addTile(this.groupFrontWalls, "tumulusBottomMid", room.x, room.y + room.hei - 1, 0.0, 0.0, 0.0, 0.0, 268435456, null, null, null, null, null);
+            super.addTile(this.groupFrontWalls, "tumulusBottomMid", room.x, room.y + room.hei - 1, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(NoFrontDeco), null, null, null, null, null);
         } else {
             var cx: Int;
             var flipMode: TileFlipMode;
@@ -1344,7 +1345,7 @@ class Tumulus extends BiomeDisp {
                 var n2: Int = (cast(room.genData.shouldBeFlipped, Bool) ? -1 : 1);
                 var n3: Int = cx + n2;
                 var decoGrid: Int = (cx + n2 >= 0 && cx + n2 < lmap.wid && ry >= 0 && ry < lmap.hei ? lmap.decoGrid[n3 + ry * lmap.wid] : 0);
-                if (decoGrid & 4194304 != 0) {
+                if (DecoFlags.has(decoGrid, Ceiling)) {
                     break;
                 }
             }
@@ -1372,7 +1373,7 @@ class Tumulus extends BiomeDisp {
                 default:
                     spriteName = "todo";
             }
-            super.addTile(this.groupFrontWalls, spriteName, cx, cy, 0.0, 0.0, px, 0.0, 268435456, null, null, flipMode, null, null);
+            super.addTile(this.groupFrontWalls, spriteName, cx, cy, 0.0, 0.0, px, 0.0, DecoFlags.mask(NoFrontDeco), null, null, flipMode, null, null);
         }
     }
 
@@ -1383,7 +1384,7 @@ class Tumulus extends BiomeDisp {
         var shouldDisplayWindAndLeaves: Bool = true;
         if (hero != null) {
             var levelMap: LevelMap = this.level.map;
-            shouldDisplayDust = (hero.cx >= 0 && hero.cx < levelMap.wid && hero.cy >= 0 && hero.cy < levelMap.hei ? levelMap.decoGrid[hero.cx + hero.cy * levelMap.wid] : 0) & 8 == 0;
+            shouldDisplayDust = (hero.cx >= 0 && hero.cx < levelMap.wid && hero.cy >= 0 && hero.cy < levelMap.hei ? levelMap.decoGrid[hero.cx + hero.cy * levelMap.wid] : 0) & DecoFlags.mask(BgWall) == 0;
             var room: Room = this.level.map.getRoomAt(hero.cx, hero.cy);
             if (room != null && room.isInZBranch()) {
                 shouldDisplayWindAndLeaves = false;

@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoFlag;
 import level.DecoTypes.DecoZone;
 import level.LevelMap;
@@ -39,7 +40,7 @@ class SecretRooms extends BiomeDisp {
 
     public override function decorateZone(z: DecoZone): Void {
         super.decorateZone(z);
-        if (z.gFlags & 64 != 0) {
+        if (DecoFlags.has(z.gFlags, Collision)) {
             return;
         }
         var canGear: Bool = true;
@@ -49,7 +50,7 @@ class SecretRooms extends BiomeDisp {
                 var lmap2: LevelMap = this.lmap;
                 var prevYmin: Int = z.ymin - 1;
                 var decoGrid: Int = (x >= 0 && x < lmap2.wid && prevYmin >= 0 && prevYmin < lmap2.hei ? lmap2.decoGrid[x + prevYmin * lmap2.wid] : 0);
-                flag = decoGrid & 128 != 0;
+                flag = DecoFlags.has(decoGrid, OneWay);
             } else {
                 flag = true;
             }
@@ -88,11 +89,11 @@ class SecretRooms extends BiomeDisp {
                 var prevYmin: Int = z.ymin - 1;
                 var decoGrid2: Int = (x >= 0 && x < lmap5.wid && prevYmin >= 0 && prevYmin < lmap5.hei ? lmap5.decoGrid[x + prevYmin * lmap5.wid] : 0);
                 var flag4: Bool;
-                if (decoGrid2 & 64 != 0) {
+                if (DecoFlags.has(decoGrid2, Collision)) {
                     var lmap3: LevelMap = this.lmap;
                     var n4: Int = z.ymin - 2;
                     var decoGrid3: Int = (x >= 0 && x < lmap3.wid && n4 >= 0 && n4 < lmap3.hei ? lmap3.decoGrid[x + n4 * lmap3.wid] : 0);
-                    flag4 = decoGrid3 & 64 == 0;
+                    flag4 = !DecoFlags.has(decoGrid3, Collision);
                 } else {
                     flag4 = true;
                 }
@@ -173,11 +174,11 @@ class SecretRooms extends BiomeDisp {
         var rng8: Rand = this.rng;
         var seed6: Float = (rng8.seed * 16807.0) % 2147483647.0;
         rng8.seed = seed6;
-        if (((Std.int(seed6) & 1073741823) : Int) % 100 < 25 && z.flags & 16 == 0 && z.hasGround && z.xmax - z.xmin >= 3 && z.ymax - z.ymin >= 4) {
+        if (((Std.int(seed6) & 1073741823) : Int) % 100 < 25 && !DecoFlags.has(z.flags, BgWallHole) && z.hasGround && z.xmax - z.xmin >= 3 && z.ymax - z.ymin >= 4) {
             this.addSmallDoors(z);
         }
         z.updateFlags(this.lmap);
-        if (z.hasGround && z.xmax - z.xmin >= 5 && z.ymax - z.ymin >= 5 && z.flags & 16 == 0 && z.flags & 262144 == 0) {
+        if (z.hasGround && z.xmax - z.xmin >= 5 && z.ymax - z.ymin >= 5 && !DecoFlags.has(z.flags, BgWallHole) && !DecoFlags.has(z.flags, WallUsed)) {
             var rng3: Rand = this.rng;
             var seed7: Float = (rng3.seed * 16807.0) % 2147483647.0;
             rng3.seed = seed7;
@@ -305,7 +306,7 @@ class SecretRooms extends BiomeDisp {
                 idx = cx + cy * wid;
                 decoGrid = lmap.decoGrid;
                 var varrmw: Int = decoGrid[idx];
-                decoGrid[idx] = varrmw | 16;
+                decoGrid[idx] = varrmw | DecoFlags.mask(BgWallHole);
             }
         }
         var bg2: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.secretRooms.archeSmallBg_0.toTile(), 0.75, cast 1, (null:Null<Float>), null);

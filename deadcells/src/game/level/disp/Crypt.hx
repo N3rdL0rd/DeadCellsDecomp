@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoFlag;
 import level.DecoTypes.DecoZone;
 import level.LevelMap;
@@ -51,7 +52,7 @@ class Crypt extends BiomeDisp {
 
     public override function decorateLevel(): Void {
         super.decorateLevel();
-        for (dp in this.lmap.listDecoPlatforms(4, 512, 2263042)) {
+        for (dp in this.lmap.listDecoPlatforms(4, DecoFlags.mask(OnGround), DecoFlags.mask(NoDeco, OnOneWay, LadderTop, Door, Water))) {
             var pwid: Int = dp.wid * 24;
             var phei: Int = 75;
             var px: Int = dp.cx * 24;
@@ -86,7 +87,7 @@ class Crypt extends BiomeDisp {
                 px += t.wid;
             }
         }
-        for (dp in this.lmap.listDecoPlatforms(4, 4194304, 2265090)) {
+        for (dp in this.lmap.listDecoPlatforms(4, DecoFlags.mask(Ceiling), DecoFlags.mask(NoDeco, UnderOneWay, LadderTop, Door, Water))) {
             var pwid: Int = dp.wid * 24;
             var phei: Int = 75;
             var px: Int = dp.cx * 24;
@@ -121,7 +122,7 @@ class Crypt extends BiomeDisp {
                 px += t.wid;
             }
         }
-        var ncolSelector: Selector = new Selector(0, 320, Compare.Equal, 64, null);
+        var ncolSelector: Selector = new Selector(0, DecoFlags.mask(Collision, Invisible), Compare.Equal, DecoFlags.mask(Collision), null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
         for (r in rects) {
             if (r.wid >= 6 && r.hei >= 3) {
@@ -131,13 +132,13 @@ class Crypt extends BiomeDisp {
                     var lmap5: LevelMap = this.lmap;
                     var leftRX: Int = r.x - 1;
                     var decoGrid: Int = (leftRX >= 0 && leftRX < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[leftRX + cy * lmap5.wid] : 0);
-                    if (decoGrid & 64 != 0) {
+                    if (DecoFlags.has(decoGrid, Collision)) {
                         validLeft = false;
                     }
                     var lmap2: LevelMap = this.lmap;
                     var n2: Int = r.x + r.wid;
                     var decoGrid2: Int = (n2 >= 0 && n2 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[n2 + cy * lmap2.wid] : 0);
-                    if (decoGrid2 & 64 != 0) {
+                    if (DecoFlags.has(decoGrid2, Collision)) {
                         validRight = false;
                     }
                     if (!validLeft && !validRight) {
@@ -149,28 +150,28 @@ class Crypt extends BiomeDisp {
                     var n3: Int = r.x + i;
                     var aboveRY: Int = r.y - 1;
                     var decoGrid3: Int = (n3 >= 0 && n3 < lmap6.wid && aboveRY >= 0 && aboveRY < lmap6.hei ? lmap6.decoGrid[n3 + aboveRY * lmap6.wid] : 0);
-                    if (decoGrid3 & 128 != 0) {
+                    if (DecoFlags.has(decoGrid3, OneWay)) {
                         validLeft = false;
                     }
                     var lmap7: LevelMap = this.lmap;
                     var n5: Int = r.x + i;
                     var n6: Int = r.y + r.hei;
                     var decoGrid4: Int = (n5 >= 0 && n5 < lmap7.wid && n6 >= 0 && n6 < lmap7.hei ? lmap7.decoGrid[n5 + n6 * lmap7.wid] : 0);
-                    if (decoGrid4 & 128 != 0) {
+                    if (DecoFlags.has(decoGrid4, OneWay)) {
                         validLeft = false;
                     }
                     var lmap3: LevelMap = this.lmap;
                     var n7: Int = r.x + r.wid - i - 1;
                     var aboveRY2: Int = r.y - 1;
                     var decoGrid5: Int = (n7 >= 0 && n7 < lmap3.wid && aboveRY2 >= 0 && aboveRY2 < lmap3.hei ? lmap3.decoGrid[n7 + aboveRY2 * lmap3.wid] : 0);
-                    if (decoGrid5 & 128 != 0) {
+                    if (DecoFlags.has(decoGrid5, OneWay)) {
                         validRight = false;
                     }
                     var lmap4: LevelMap = this.lmap;
                     var n9: Int = r.x + r.wid - i - 1;
                     var n10: Int = r.y + r.hei;
                     var decoGrid6: Int = (n9 >= 0 && n9 < lmap4.wid && n10 >= 0 && n10 < lmap4.hei ? lmap4.decoGrid[n9 + n10 * lmap4.wid] : 0);
-                    if (decoGrid6 & 128 != 0) {
+                    if (DecoFlags.has(decoGrid6, OneWay)) {
                         validRight = false;
                     }
                     if (!validLeft && !validRight) {
@@ -204,11 +205,11 @@ class Crypt extends BiomeDisp {
 
     public override function decorateZone(z: DecoZone): Void {
         super.decorateZone(z);
-        if (z.gFlags & 64 != 0) {
+        if (DecoFlags.has(z.gFlags, Collision)) {
             return;
         }
         if (!z.hasGround && z.xmax - z.xmin >= 5 && z.ymax - z.ymin >= 5) {
-            super.addRandomPixelTile(this.groupBackWallProps, "CircleWall", (z.xmax + z.xmin) * 0.5 * 24.0, (z.ymax + z.ymin) * 0.5 * 24.0, 0.5, 0.5, 262144, 262144, null, null, null, null, null);
+            super.addRandomPixelTile(this.groupBackWallProps, "CircleWall", (z.xmax + z.xmin) * 0.5 * 24.0, (z.ymax + z.ymin) * 0.5 * 24.0, 0.5, 0.5, DecoFlags.mask(WallUsed), DecoFlags.mask(WallUsed), null, null, null, null, null);
         } else {
             if (z.hasGround) {
                 if (z.xmax - z.xmin >= 7 && z.ymax - z.ymin >= 5) {
@@ -239,7 +240,7 @@ class Crypt extends BiomeDisp {
         var lightY: Int = floorY - 72;
         for (i in 0...nalcoves) {
             var px: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
-            super.addPixelTile(this.groupBackWallProps, tile, px, floorY, null, 2048, null, null, null, null);
+            super.addPixelTile(this.groupBackWallProps, tile, px, floorY, null, DecoFlags.mask(OnOneWay), null, null, null, null);
             var lightX: Int;
             if (i < nalcoves - 1) {
                 lightX = px + (Std.int(tile.width + margin) >> 1);
@@ -286,7 +287,7 @@ class Crypt extends BiomeDisp {
         var px: Float = (z.xmax + z.xmin) * 0.5 * 24.0;
         var py: Int = z.ymax * 24;
         var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
-        super.addPixelTile(this.groupBackWallProps, t, px, py, 786432, null, null, null, null, null);
+        super.addPixelTile(this.groupBackWallProps, t, px, py, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
         if (fxLevelCandle != null && frame == 0) {
             var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
             var fx: HSpriteBE = fxLevelCandle.hbe_get(sbAlcovesTorches, "fxCandleVault");
@@ -340,7 +341,7 @@ class Crypt extends BiomeDisp {
         var t: h2d.Tile = this.level.slib.getTile("skeletonBone", frame, 0.5, 1.0, null);
         var px: Float = (z.xmax + z.xmin) * 0.5 * 24.0;
         var py: Int = z.ymax * 24;
-        super.addPixelTile(this.groupBackWallProps, t, px, py, 786432, 2048, null, null, null, null);
+        super.addPixelTile(this.groupBackWallProps, t, px, py, DecoFlags.mask(WallUsed, GroundUsed), DecoFlags.mask(OnOneWay), null, null, null, null);
     }
 
     public function addColumn(px: Int, py: Int, height: Int): Void {
@@ -348,7 +349,7 @@ class Crypt extends BiomeDisp {
         while (height >= t.height) {
             var px2: Float = px;
             var py2: Float = py;
-            super.addPixelTile(this.groupBackWallProps, t, px2, py2, 2, null, null, null, null, null);
+            super.addPixelTile(this.groupBackWallProps, t, px2, py2, DecoFlags.mask(NoDeco), null, null, null, null, null);
             height -= t.height;
             py -= t.height;
         }
@@ -357,7 +358,7 @@ class Crypt extends BiomeDisp {
             while (height >= t.height) {
                 var px3: Float = px;
                 var py3: Float = py;
-                super.addPixelTile(this.groupBackWallProps, t, px3, py3, 2, null, null, null, null, null);
+                super.addPixelTile(this.groupBackWallProps, t, px3, py3, DecoFlags.mask(NoDeco), null, null, null, null, null);
                 height -= t.height;
                 py -= t.height;
             }

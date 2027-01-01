@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.LevelMap;
 import level.Room;
 import libs.Rand;
@@ -39,10 +40,10 @@ class CastleTorture extends Castle {
                     var lmap2: LevelMap = this.lmap;
                     var decoGrid: Int = (x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei ? lmap2.decoGrid[x + y * lmap2.wid] : 0);
                     var flag: Bool;
-                    if (decoGrid & 4194304 != 0) {
+                    if (DecoFlags.has(decoGrid, Ceiling)) {
                         var lmap3: LevelMap = this.lmap;
                         var decoGrid2: Int = (x >= 0 && x < lmap3.wid && y >= 0 && y < lmap3.hei ? lmap3.decoGrid[x + y * lmap3.wid] : 0);
-                        flag = decoGrid2 & 4096 == 0;
+                        flag = !DecoFlags.has(decoGrid2, UnderOneWay);
                     } else {
                         flag = false;
                     }
@@ -50,7 +51,7 @@ class CastleTorture extends Castle {
                     if (flag) {
                         var lmap4: LevelMap = this.lmap;
                         var decoGrid3: Int = (x >= 0 && x < lmap4.wid && y >= 0 && y < lmap4.hei ? lmap4.decoGrid[x + y * lmap4.wid] : 0);
-                        flag2 = decoGrid3 & 2 == 0;
+                        flag2 = !DecoFlags.has(decoGrid3, NoDeco);
                     } else {
                         flag2 = false;
                     }
@@ -62,7 +63,7 @@ class CastleTorture extends Castle {
                         var lmap5: LevelMap = this.lmap;
                         var n3: Int = y + (cMaxHei >> 1);
                         var decoGrid4: Int = (x >= 0 && x < lmap5.wid && y + (cMaxHei >> 1) >= 0 && y + (cMaxHei >> 1) < lmap5.hei ? lmap5.decoGrid[x + n3 * lmap5.wid] : 0);
-                        if (decoGrid4 & 2 != 0 || cMaxHei < 5) {
+                        if (DecoFlags.has(decoGrid4, NoDeco) || cMaxHei < 5) {
                             continue;
                         }
                         var rng2: Rand = this.rng;

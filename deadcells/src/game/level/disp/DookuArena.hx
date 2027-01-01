@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DynamicBiomeDisp;
 import level.LevelAudio.Event;
 import level.LevelMap;
@@ -259,7 +260,7 @@ class DookuArena extends DynamicBiomeDisp {
             for (cx in 0...lmapWid) {
                 var lmap5: LevelMap = this.lmap;
                 var df: Int = (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0);
-                if (df & 24 == 8) {
+                if (df & DecoFlags.mask(BgWall, BgWallHole) == DecoFlags.mask(BgWall)) {
                     var lmap2: LevelMap = this.lmap;
                     if (lmap2.hasCollEq(cx, cy + 1, 225, 1)) {
                         var tileToAdd: String = "frieze";

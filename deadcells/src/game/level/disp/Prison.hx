@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoTypes.DecoZone;
 import level.LevelMap;
 import level.LevelTypes.Marker;
@@ -86,7 +87,7 @@ class Prison extends BiomeDisp {
         var perlin: hxd.Perlin = new hxd.Perlin();
         var scale: Float = 0.8;
         var threshold: Float = 0.66;
-        var flags: Int = 16777216;
+        var flags: Int = DecoFlags.mask(FloorStamped);
         for (y in 0...(this.lmap.hei >> 1)) {
             for (x in 0...(this.lmap.wid >> 1)) {
                 var cx: Int = x << 1;
@@ -188,7 +189,7 @@ class Prison extends BiomeDisp {
             if (up != null) {
                 var gx: Int = (r.x + up.cx) * 24;
                 var gy: Int = (r.y + up.cy) * 24 - 2;
-                super.addPixelTile(this.groupFrontWallProps, this.level.slib.getTile("groundCells", 0, 0.5, 0.0, null), gx, gy, 16777216, null, null, null, null, null);
+                super.addPixelTile(this.groupFrontWallProps, this.level.slib.getTile("groundCells", 0, 0.5, 0.0, null), gx, gy, DecoFlags.mask(FloorStamped), null, null, null, null, null);
                 var fx: HSprite = this.level.slib.h_get("groundCellsAdd", 0.5, 0.0);
                 fx.blendMode = h2d.BlendMode.Add;
                 this.level.scroller.addChildAt(fx, Const.DP_FOREGROUND_FX);
@@ -212,14 +213,14 @@ class Prison extends BiomeDisp {
                 var posX: Int = (r.x + marker.cx) * 24;
                 var posY: Int = (r.y + marker.cy + 1) * 24;
                 var tile: h2d.Tile = this.level.slib.getTile("gardenerGonePathSprite", 0, 0.0, 1.0, null);
-                super.addPixelTile(this.groupMainProps, tile, posX, posY, 786432, null, null, null, null, null);
+                super.addPixelTile(this.groupMainProps, tile, posX, posY, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
             }
         }
         for (cx in r.x...r.x + r.wid) {
             for (cy in r.y...r.y + r.hei) {
                 var lmap5: LevelMap = this.lmap;
                 var df: Int = (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0);
-                if (df & 512 == 0 || df & 49152 == 0 || df & 2097152 != 0) {
+                if (df & 512 == 0 || !DecoFlags.has(df, Ladder, LadderTop) || df & 2097152 != 0) {
                     continue;
                 }
                 {
@@ -227,11 +228,11 @@ class Prison extends BiomeDisp {
                     var x_var248: Int = cx - 1;
                     var decoGrid: Int = (x_var248 >= 0 && x_var248 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[x_var248 + cy * lmap2.wid] : 0);
                     var hasLeftSpace: Bool;
-                    if (decoGrid & 512 != 0) {
+                    if (DecoFlags.has(decoGrid, OnGround)) {
                         var lmap3: LevelMap = this.lmap;
                         var x_var265: Int = cx - 1;
                     var decoGrid2: Int = (x_var265 >= 0 && x_var265 < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[x_var265 + cy * lmap3.wid] : 0);
-                        hasLeftSpace = decoGrid2 & 131072 == 0;
+                        hasLeftSpace = !DecoFlags.has(decoGrid2, Door);
                     } else {
                         hasLeftSpace = false;
                     }
@@ -239,11 +240,11 @@ class Prison extends BiomeDisp {
                     var x_var285: Int = cx + 1;
                     var decoGrid3: Int = (x_var285 >= 0 && x_var285 < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[x_var285 + cy * lmap6.wid] : 0);
                     var hasRightSpace: Bool;
-                    if (decoGrid3 & 512 != 0) {
+                    if (DecoFlags.has(decoGrid3, OnGround)) {
                         var lmap4: LevelMap = this.lmap;
                         var x_var302: Int = cx + 1;
                     var decoGrid4: Int = (x_var302 >= 0 && x_var302 < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[x_var302 + cy * lmap4.wid] : 0);
-                        hasRightSpace = decoGrid4 & 131072 == 0;
+                        hasRightSpace = !DecoFlags.has(decoGrid4, Door);
                     } else {
                         hasRightSpace = false;
                     }
@@ -306,10 +307,10 @@ class Prison extends BiomeDisp {
 
     public override function decorateZone(z: DecoZone): Void {
         super.decorateZone(z);
-        if (z.gFlags & 64 != 0) {
+        if (DecoFlags.has(z.gFlags, Collision)) {
             return;
         }
-        if (z.flags & 16 == 0 && z.hasGround && z.xmax - z.xmin >= 3) {
+        if (!DecoFlags.has(z.flags, BgWallHole) && z.hasGround && z.xmax - z.xmin >= 3) {
             if (z.xmax - z.xmin < z.ymax - z.ymin && z.xmax - z.xmin < 6 && z.ymax - z.ymin < 12) {
                 var rng2: Rand = this.rng;
                 var seed3: Float = (rng2.seed * 16807.0) % 2147483647.0;
@@ -334,8 +335,8 @@ class Prison extends BiomeDisp {
         } else {
             if (!z.hasGround && z.xmax - z.xmin < z.ymax - z.ymin && z.ymax - z.ymin > 2 && z.xmax - z.xmin >= 2) {
                 var flag: Bool;
-                if (z.hasCeiling && z.flags & 262144 == 0) {
-                    if (z.flags & 16 == 0) {
+                if (z.hasCeiling && !DecoFlags.has(z.flags, WallUsed)) {
+                    if (!DecoFlags.has(z.flags, BgWallHole)) {
                         var rng3: Rand = this.rng;
                         var seed4: Float = (rng3.seed * 16807.0) % 2147483647.0;
                         rng3.seed = seed4;
@@ -369,7 +370,7 @@ class Prison extends BiomeDisp {
                         this.addSuspendedCage(px, z.ymin * 24, cast(heights.pop(), Int));
                     }
                 } else {
-                    if (z.flags & 16 == 0) {
+                    if (!DecoFlags.has(z.flags, BgWallHole)) {
                         this.addWindows(z);
                     }
                 }
@@ -397,7 +398,7 @@ class Prison extends BiomeDisp {
             var seed: Float = margin + tile.width;
             seed *= i + 1;
             var doorX: Int = Std.int(xminPx + seed - (tile.width >> 1));
-            super.addPixelTile(this.groupBackWallProps, tile, doorX, floorY, 262144, null, null, null, null, null);
+            super.addPixelTile(this.groupBackWallProps, tile, doorX, floorY, DecoFlags.mask(WallUsed), null, null, null, null, null);
             var flag: Bool;
             if (d.tile == "prisonBigAlcove") {
                 var rng2: Rand = this.rng;
@@ -455,7 +456,7 @@ class Prison extends BiomeDisp {
         var floorY: Int = z.ymax * 24;
         for (i in 0...ndoors) {
             var doorX: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
-            super.addPixelTile(this.groupBackWallProps, tile, doorX, floorY, 262144, null, null, null, null, null);
+            super.addPixelTile(this.groupBackWallProps, tile, doorX, floorY, DecoFlags.mask(WallUsed), null, null, null, null, null);
         }
     }
 
@@ -499,7 +500,7 @@ class Prison extends BiomeDisp {
                 seed = rng.seed;
                 var seed3: Float = (rng.seed * 16807.0) % 2147483647.0;
                 rng.seed = seed3;
-                super.addPixelTile(groupBackWallProps, tiles[((Std.int(seed3) & 1073741823) : Int) % tilesLength], Std.int(z.xmin * 24 + (i + 0.5) * twid), Std.int(z.ymin * 24 + (j + 1.5) * thei), 262144, 262144, null, null, null, null);
+                super.addPixelTile(groupBackWallProps, tiles[((Std.int(seed3) & 1073741823) : Int) % tilesLength], Std.int(z.xmin * 24 + (i + 0.5) * twid), Std.int(z.ymin * 24 + (j + 1.5) * thei), DecoFlags.mask(WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
             }
         }
     }
@@ -510,7 +511,7 @@ class Prison extends BiomeDisp {
         var top: h2d.Tile = this.groupBackWallProps.getTile("bannerRoomTop", 0, 0.5, (null : Null<Float>), (null : Null<Bool>));
         var mid: h2d.Tile = this.groupBackWallProps.getTile("bannerRoomTiled", 0, 0.5, (null : Null<Float>), (null : Null<Bool>));
         var bot: h2d.Tile = this.groupBackWallProps.getTile("bannerRoomBot", 0, 0.5, (null : Null<Float>), (null : Null<Bool>));
-        var flags: Int = 262144;
+        var flags: Int = DecoFlags.mask(WallUsed);
         var ymax: Int = py2 + phei - bot.height;
         super.addPixelTile(this.groupBackWallProps, top, px2, py2, flags, null, null, null, null, null);
         py2 += top.height;
@@ -542,7 +543,7 @@ class Prison extends BiomeDisp {
             n = 1;
         }
         var dy: Float = (z.ymax - z.ymin) * 24 / n;
-        var flags: Int = 262144;
+        var flags: Int = DecoFlags.mask(WallUsed);
         for (i in 0...n) {
             var py: Int = Std.int(z.ymin * 24 + dy * (i + 0.5));
             super.addPixelTile(this.groupBackWallProps, tile, px, py, flags, flags, null, null, null, null);
@@ -702,7 +703,7 @@ class Prison extends BiomeDisp {
     public function addSmallArch(z: DecoZone): Void {
         var cx: Int = Std.int((z.xmax + z.xmin) * 0.5);
         var cy: Int = z.ymax - 1;
-        super.addTile(this.groupBackWallProps, "archeSmall", cx, cy, 0.5, 1.0, 0.5, 1.0, 262160, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
+        super.addTile(this.groupBackWallProps, "archeSmall", cx, cy, 0.5, 1.0, 0.5, 1.0, DecoFlags.mask(BgWallHole, WallUsed), null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
         var arg0Rng: Rand = this.rng;
         var smallHoleBgTexLength: Int = this.smallHoleBgTex.length;
         var seed: Float = (arg0Rng.seed * 16807.0) % 2147483647.0;

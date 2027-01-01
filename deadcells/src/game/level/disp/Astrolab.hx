@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoFlag;
 import level.DecoTypes.DecoZone;
 import level.LevelMap;
@@ -109,7 +110,7 @@ class Astrolab extends BiomeDisp {
         this.renderBackground();
     }
 
-    public override function decorateRoom(r: Room): Void { var self: Astrolab = this; super.decorateRoom(r); for (m in r.getMarkersOfType("CustomDeco")) { var mcx: Int = r.x + m.cx; var mcy: Int = r.y + m.cy; switch (m.customId) { case "alcoveBig": { var t: h2d.Tile = this.level.slib.getTile("alcoveBig", 0, (null : libs.heaps.slib.TileFlipMode)); super.addPixelTile(this.groupBackWallProps, t, mcx * 24, mcy * 24, 262144, null, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) { var lmap: LevelMap = this.lmap; var bgWallHole: DecoFlag = DecoFlag.BgWallHole; var nextXmin: Int = xmin + 1; var nextYmin: Int = ymin + 1; var n3: Int = xmax - xmin - 2; var prevDiff: Int = ymax - ymin - 1; for (i in 0...prevDiff) { for (i2 in 0...n3) { var centerFactorX: Int = nextXmin + i2 + (nextYmin + i) * lmap.wid; var decoGrid: Array<Int> = lmap.decoGrid; var n5: Int = 1 << Type.enumIndex(bgWallHole); var varrmw: Int = decoGrid[centerFactorX]; decoGrid[centerFactorX] = varrmw | n5; } } }, null, null); } case "astrolabEntrance": { var t: h2d.Tile = this.level.slib.getTile("alcovesmall", 3, (null : libs.heaps.slib.TileFlipMode)); super.addPixelTile(this.groupBackWallProps, t, mcx * 24, mcy * 24, 262144, null, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) { var lmap: LevelMap = this.lmap; var bgWallHole: DecoFlag = DecoFlag.BgWallHole; var diff: Int = xmax - xmin; var diff2: Int = ymax - ymin; for (i3 in 0...diff2) { for (i4 in 0...diff) { var idx: Int = xmin + i4 + (ymin + i3) * lmap.wid; var decoGrid: Array<Int> = lmap.decoGrid; var n3: Int = 1 << Type.enumIndex(bgWallHole); var varrmw: Int = decoGrid[idx]; decoGrid[idx] = varrmw | n3; } } }, null, null); } case "bridgeArch": { var e: HSprite = self.level.slib.h_get("bridgeArch", 0.0, 1.0); e.blendMode = h2d.BlendMode.None; e.x = mcx * 24; e.y = (mcy + 1) * 24; self.level.scroller.addChildAt(e, Const.DP_ROOM_WALLS_BG); self.sprites.push(e); e.scaleX = m.dir; (cast e.getShader(NormalMap) : NormalMap).scale.x = e.scaleX; } } } this.fxTorch = "fxTorchYellow"; }
+    public override function decorateRoom(r: Room): Void { var self: Astrolab = this; super.decorateRoom(r); for (m in r.getMarkersOfType("CustomDeco")) { var mcx: Int = r.x + m.cx; var mcy: Int = r.y + m.cy; switch (m.customId) { case "alcoveBig": { var t: h2d.Tile = this.level.slib.getTile("alcoveBig", 0, (null : libs.heaps.slib.TileFlipMode)); super.addPixelTile(this.groupBackWallProps, t, mcx * 24, mcy * 24, DecoFlags.mask(WallUsed), null, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) { var lmap: LevelMap = this.lmap; var bgWallHole: DecoFlag = DecoFlag.BgWallHole; var nextXmin: Int = xmin + 1; var nextYmin: Int = ymin + 1; var n3: Int = xmax - xmin - 2; var prevDiff: Int = ymax - ymin - 1; for (i in 0...prevDiff) { for (i2 in 0...n3) { var centerFactorX: Int = nextXmin + i2 + (nextYmin + i) * lmap.wid; var decoGrid: Array<Int> = lmap.decoGrid; var n5: Int = 1 << Type.enumIndex(bgWallHole); var varrmw: Int = decoGrid[centerFactorX]; decoGrid[centerFactorX] = varrmw | n5; } } }, null, null); } case "astrolabEntrance": { var t: h2d.Tile = this.level.slib.getTile("alcovesmall", 3, (null : libs.heaps.slib.TileFlipMode)); super.addPixelTile(this.groupBackWallProps, t, mcx * 24, mcy * 24, DecoFlags.mask(WallUsed), null, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) { var lmap: LevelMap = this.lmap; var bgWallHole: DecoFlag = DecoFlag.BgWallHole; var diff: Int = xmax - xmin; var diff2: Int = ymax - ymin; for (i3 in 0...diff2) { for (i4 in 0...diff) { var idx: Int = xmin + i4 + (ymin + i3) * lmap.wid; var decoGrid: Array<Int> = lmap.decoGrid; var n3: Int = 1 << Type.enumIndex(bgWallHole); var varrmw: Int = decoGrid[idx]; decoGrid[idx] = varrmw | n3; } } }, null, null); } case "bridgeArch": { var e: HSprite = self.level.slib.h_get("bridgeArch", 0.0, 1.0); e.blendMode = h2d.BlendMode.None; e.x = mcx * 24; e.y = (mcy + 1) * 24; self.level.scroller.addChildAt(e, Const.DP_ROOM_WALLS_BG); self.sprites.push(e); e.scaleX = m.dir; (cast e.getShader(NormalMap) : NormalMap).scale.x = e.scaleX; } } } this.fxTorch = "fxTorchYellow"; }
 
     public override function canStampOn(df: Int): Bool {
         return super.canStampOn(df) && df & 2 == 0;
@@ -117,7 +118,7 @@ class Astrolab extends BiomeDisp {
 
     public override function decorateLevel(): Void {
         super.decorateLevel();
-        var ncolSelector: Selector = new Selector(8, 154, Compare.Equal, 0, null);
+        var ncolSelector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, BgWallHole, OneWay), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
         for (r in rects) {
             var onGround: Bool = true;
@@ -128,7 +129,7 @@ class Astrolab extends BiomeDisp {
                 lmap = this.lmap;
                 var n2: Int = r.y + r.hei;
                 var decoGrid3: Int = (cx >= 0 && cx < lmap.wid && n2 >= 0 && n2 < lmap.hei ? lmap.decoGrid[cx + n2 * lmap.wid] : 0);
-                if (decoGrid3 & 64 == 0) {
+                if (!DecoFlags.has(decoGrid3, Collision)) {
                     onGround = false;
                     break;
                 }
@@ -144,7 +145,7 @@ class Astrolab extends BiomeDisp {
                 for (i in 0...nwindows) {
                     cx = r.x + windowWid * i + (windowWid >> 1) - 4;
                     cy = r.y + r.hei - 1;
-                    t = super.addTile(this.groupBackWallProps, "alcoveBig", cx, cy, 0.0, 1.0, 0.0, 1.0, 262144, 2359312, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
+                    t = super.addTile(this.groupBackWallProps, "alcoveBig", cx, cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(WallUsed), DecoFlags.mask(BgWallHole, WallUsed, Water), function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
         var idx: Int;
         var decoGrid: Array<Int>;
         var n4: Int;
@@ -179,7 +180,7 @@ class Astrolab extends BiomeDisp {
                         var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
                         rng3.seed = seed2;
                         left = ((Std.int(seed2) & 1073741823) : Int) % 100 < 50;
-                        t = super.addTile(this.groupBackWallProps, "telescope" + (left ? "Left" : ""), cx + (left ? 2 : 7), cy, 0.5, 1.0, 0.5, 1.0, 524288, 16384, null, null, null, null);
+                        t = super.addTile(this.groupBackWallProps, "telescope" + (left ? "Left" : ""), cx + (left ? 2 : 7), cy, 0.5, 1.0, 0.5, 1.0, DecoFlags.mask(GroundUsed), DecoFlags.mask(Ladder), null, null, null, null);
                     }
                 }
             } else {
@@ -189,7 +190,7 @@ class Astrolab extends BiomeDisp {
                     for (i in 0...nwindows) {
                         cx = r.x + windowWid * i + (windowWid >> 1) - 5;
                         cy = r.y + r.hei - 1;
-                        t = super.addTile(this.groupBackWallProps, "alcoveMedium", cx, cy, 0.0, 1.0, 0.0, 1.0, 262144, 2359296, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
+                        t = super.addTile(this.groupBackWallProps, "alcoveMedium", cx, cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(WallUsed), DecoFlags.mask(WallUsed, Water), function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
         var idx: Int;
         var decoGrid: Array<Int>;
         var n10: Int;
@@ -222,7 +223,7 @@ class Astrolab extends BiomeDisp {
                             var seed4: Float = (rng5.seed * 16807.0) % 2147483647.0;
                             rng5.seed = seed4;
                             left = ((Std.int(seed4) & 1073741823) : Int) % 100 < 50;
-                            t = super.addTile(this.groupBackWallProps, "telescope" + (left ? "Left" : ""), cx + (left ? 2 : 7), cy, 0.5, 1.0, 0.5, 1.0, 524288, 16384, null, null, null, null);
+                            t = super.addTile(this.groupBackWallProps, "telescope" + (left ? "Left" : ""), cx + (left ? 2 : 7), cy, 0.5, 1.0, 0.5, 1.0, DecoFlags.mask(GroundUsed), DecoFlags.mask(Ladder), null, null, null, null);
                         }
                     }
                 } else {
@@ -232,7 +233,7 @@ class Astrolab extends BiomeDisp {
                         for (i in 0...nwindows) {
                             cx = r.x + (r.wid - 5 >> 1);
                             cy = r.y + 1 + i * windowHei;
-                            super.addTile(this.groupBackWallProps, "alcovesmall", cx, cy, 0.0, 0.0, 0.0, 0.0, 262144, 2359296, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
+                            super.addTile(this.groupBackWallProps, "alcovesmall", cx, cy, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(WallUsed), DecoFlags.mask(WallUsed, Water), function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
         var idx: Int;
         var decoGrid: Array<Int>;
         var n7: Int;
@@ -258,8 +259,8 @@ class Astrolab extends BiomeDisp {
         if (this.lmap.id == "Astrolab") {
             var topDecks: Array<SizedTileDeck> = SizedTileDecks.fromGroup(this.level.slib, "concaveTop", 0.0, 0.0, this.rng.random);
             var botDecks: Array<SizedTileDeck> = SizedTileDecks.fromGroup(this.level.slib, "flyingButress", 0.0, 1.0, this.rng.random);
-            var innerSel: Selector = new Selector(0, 72, Compare.Equal, 64, null);
-            var outerSel: Selector = new Selector(64, 64, Compare.Equal, 0, null);
+            var innerSel: Selector = new Selector(0, DecoFlags.mask(BgWall, Collision), Compare.Equal, DecoFlags.mask(Collision), null);
+            var outerSel: Selector = new Selector(DecoFlags.mask(Collision), DecoFlags.mask(Collision), Compare.Equal, 0, null);
             var corners: Array<Corner> = this.lmap.parser.getCorners(innerSel, outerSel, true);
             for (c in corners) {
                 var flip: Bool = false;
@@ -286,7 +287,7 @@ class Astrolab extends BiomeDisp {
                 if (flip) {
                     t2.flipX();
                 }
-                var abortFlags: Int = 64;
+                var abortFlags: Int = DecoFlags.mask(Collision);
                 super.addPixelTile(this.groupBackStructures, t2, c.x * 24, c.y * 24, null, abortFlags, null, null, null, null);
             }
         }
@@ -294,14 +295,14 @@ class Astrolab extends BiomeDisp {
 
     public override function decorateZone(z: DecoZone): Void {
         super.decorateZone(z);
-        if (z.gFlags & 64 != 0 || z.gFlags & 8 == 0 || z.flags & 2097152 != 0) {
+        if (DecoFlags.has(z.gFlags, Collision) || !DecoFlags.has(z.gFlags, BgWall) || DecoFlags.has(z.flags, Water)) {
             return;
         }
-        if (z.hasGround && z.flags & 16 == 0) {
+        if (z.hasGround && !DecoFlags.has(z.flags, BgWallHole)) {
             if (z.xmax - z.xmin >= 10 && z.ymax - z.ymin >= 5) {
                 this.addBigShelves(z);
             } else {
-                if (z.xmax - z.xmin >= 5 && z.ymax - z.ymin >= 5 && z.flags & 2048 == 0) {
+                if (z.xmax - z.xmin >= 5 && z.ymax - z.ymin >= 5 && !DecoFlags.has(z.flags, OnOneWay)) {
                     this.addMedShelf(z);
                 } else {
                     if (z.xmax - z.xmin >= 4 && z.ymax - z.ymin >= 5) {
@@ -338,8 +339,8 @@ class Astrolab extends BiomeDisp {
         if (this.lmap.id == "Astrolab" || this.lmap.id == "Observatory") {
             var topCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = ([{ tileName: "convexTop_big", angleSize: 8 }, { tileName: "convexTop_medium", angleSize: 5 }, { tileName: "convexTop_small", angleSize: 2 }] : Array<{ var angleSize: Int; var tileName: String; }>);
             var botCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = ([{ tileName: "convexBot_medium", angleSize: 5 }, { tileName: "convexBot_small", angleSize: 2 }] : Array<{ var angleSize: Int; var tileName: String; }>);
-            var innerSel: Selector = new Selector(64, 192, Compare.Equal, 0, null);
-            var outerSel: Selector = new Selector(0, 72, Compare.Equal, 0, null);
+            var innerSel: Selector = new Selector(DecoFlags.mask(Collision), DecoFlags.mask(Collision, OneWay), Compare.Equal, 0, null);
+            var outerSel: Selector = new Selector(0, DecoFlags.mask(BgWall, Collision), Compare.Equal, 0, null);
             var corners: Array<Corner> = this.lmap.parser.getCorners(innerSel, outerSel, true);
             for (c in corners) {
                 var hdir: Int = 0;
@@ -393,13 +394,13 @@ class Astrolab extends BiomeDisp {
                                     && cy >= 0
                                     && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
                                 var flag: Bool;
-                                if (decoGrid3 & 64 == 0) {
+                                if (!DecoFlags.has(decoGrid3, Collision)) {
                                     var lmap2: LevelMap = this.lmap;
                                     var decoGrid4: Int = (cx >= 0
                                         && cx < lmap2.wid
                                         && cy >= 0
                                         && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
-                                    flag = decoGrid4 & 2 != 0;
+                                    flag = DecoFlags.has(decoGrid4, NoDeco);
                                 } else {
                                     flag = true;
                                 }
@@ -411,7 +412,7 @@ class Astrolab extends BiomeDisp {
                                             && cx < lmap4.wid
                                             && cy >= 0
                                             && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
-                                        flag2 = decoGrid5 & 536870912 != 0;
+                                        flag2 = DecoFlags.has(decoGrid5, OverStructure);
                                     } else {
                                         flag2 = false;
                                     }
@@ -440,7 +441,7 @@ class Astrolab extends BiomeDisp {
                                 var decoGrid: Array<Int>;
                                 decoGrid = lmap5.decoGrid;
                                 var varrmw: Int = decoGrid[cellIdx];
-                                decoGrid[cellIdx] = varrmw | 2;
+                                decoGrid[cellIdx] = varrmw | DecoFlags.mask(NoDeco);
                             }
                         }
                         super.addPixelTile(this.groupBackStructures, t, px, py + (vdir > 0 ? 2 : 0), null, null, null, null, null, null);
@@ -463,7 +464,7 @@ class Astrolab extends BiomeDisp {
         for (i in 0...n) {
             var tile: h2d.Tile = this.shelfDeck.pop();
             var px: Int = Std.int(z.xmin * 24 + (margin + dx) * (i + 1) - (dx >> 1));
-            super.addPixelTile(this.groupBackWallProps, tile, px, py, 786432, null, null, null, null, null);
+            super.addPixelTile(this.groupBackWallProps, tile, px, py, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
             var lx: Int;
             if (i < n - 1) {
                 lx = px + (Std.int(dx + margin) >> 1);
@@ -486,7 +487,7 @@ class Astrolab extends BiomeDisp {
         var tile: h2d.Tile = this.level.slib.getTileRandom("shelfMedium", 0.5, 1.0, this.rng.random, null);
         var px: Float = (z.xmax + z.xmin) * 0.5 * 24.0;
         var py: Int = z.ymax * 24;
-        super.addPixelTile(this.groupBackWallProps, tile, px, py, 786432, null, null, null, null, null);
+        super.addPixelTile(this.groupBackWallProps, tile, px, py, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
         var n: Int = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
         var rng: Rand = this.rng;
         var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
@@ -500,21 +501,21 @@ class Astrolab extends BiomeDisp {
         var tile: h2d.Tile = this.level.slib.getTileRandom("shelfSmall", 0.5, 1.0, this.rng.random, null);
         var px: Float = (z.xmax + z.xmin) * 0.5 * 24.0;
         var py: Int = z.ymax * 24;
-        super.addPixelTile(this.groupBackWallProps, tile, px, py, 786432, null, null, null, null, null);
+        super.addPixelTile(this.groupBackWallProps, tile, px, py, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
     }
 
     public function addBigPoster(z: DecoZone): Void {
         var tile: h2d.Tile = this.level.slib.getTileRandom("posterBig", 0.5, 0.5, this.rng.random, null);
         var px: Float = (z.xmax + z.xmin) * 0.5 * 24.0;
         var py: Float = (z.ymax + z.ymin) * 0.5 * 24.0;
-        super.addPixelTile(this.groupBackWallProps, tile, px, py, 262144, null, null, null, null, null);
+        super.addPixelTile(this.groupBackWallProps, tile, px, py, DecoFlags.mask(WallUsed), null, null, null, null, null);
     }
 
     public function addMedPoster(z: DecoZone): Void {
         var tile: h2d.Tile = this.level.slib.getTileRandom("posterMedium", 0.5, 0.5, this.rng.random, null);
         var px: Float = (z.xmax + z.xmin) * 0.5 * 24.0;
         var py: Float = (z.ymax + z.ymin) * 0.5 * 24.0;
-        super.addPixelTile(this.groupBackWallProps, tile, px, py, 262144, null, null, null, null, null);
+        super.addPixelTile(this.groupBackWallProps, tile, px, py, DecoFlags.mask(WallUsed), null, null, null, null, null);
     }
 
     public function addDecoTorch(z: DecoZone): Void {

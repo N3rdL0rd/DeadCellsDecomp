@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoFlag;
 import level.DecoTypes.DecoPlatform;
 import level.DecoTypes.DecoZone;
@@ -72,7 +73,7 @@ class Sewer extends BiomeDisp {
                         var n3: Int = r.x + n + i2;
                         var n4: Int = r.y + dy - i3;
                         var decoGrid: Int = (n3 >= 0 && n3 < lmap.wid && n4 >= 0 && n4 < lmap.hei ? lmap.decoGrid[n3 + n4 * lmap.wid] : 0);
-                        if (decoGrid & 2 == 0 && this.lmap.toCeilY(n + r.x + i2, listDecoPlatform.cy, null) + 1 >= 5) {
+                        if (!DecoFlags.has(decoGrid, NoDeco) && this.lmap.toCeilY(n + r.x + i2, listDecoPlatform.cy, null) + 1 >= 5) {
                             continue;
                         }
                         flag = false;
@@ -117,7 +118,7 @@ class Sewer extends BiomeDisp {
                 var n: Int = r.x + cx - 1;
                 var n2: Int = r.y + cy - 3;
                 var decoGrid3: Int = (n >= 0 && n < lmap2.wid && n2 >= 0 && n2 < lmap2.hei ? lmap2.decoGrid[n + n2 * lmap2.wid] : 0);
-                flag = decoGrid3 & 262144 == 0;
+                flag = !DecoFlags.has(decoGrid3, WallUsed);
             } else {
                 flag = false;
             }
@@ -130,7 +131,7 @@ class Sewer extends BiomeDisp {
                     var n3: Int = r.x + cx + 5;
                     var n4: Int = r.y + cy - 3;
                     var decoGrid4: Int = (n3 >= 0 && n3 < lmap4.wid && n4 >= 0 && n4 < lmap4.hei ? lmap4.decoGrid[n3 + n4 * lmap4.wid] : 0);
-                    flag2 = decoGrid4 & 262144 == 0;
+                    flag2 = !DecoFlags.has(decoGrid4, WallUsed);
                 } else {
                     flag2 = false;
                 }
@@ -144,14 +145,14 @@ class Sewer extends BiomeDisp {
                 var n5: Int = r.x + cx - 1;
                 var n6: Int = r.y + cy - 3;
                 var decoGrid5: Int = (n5 >= 0 && n5 < lmap5.wid && n6 >= 0 && n6 < lmap5.hei ? lmap5.decoGrid[n5 + n6 * lmap5.wid] : 0);
-                if (decoGrid5 & 262144 == 0) {
+                if (!DecoFlags.has(decoGrid5, WallUsed)) {
                     super.addTorch((cx - 0.5) * 24.0, (cy - 3) * 24, null);
                 }
                 var lmap3: LevelMap = this.lmap;
                 var n7: Int = r.x + cx + 5;
                 var n8: Int = r.y + cy - 3;
                 var decoGrid6: Int = (n7 >= 0 && n7 < lmap3.wid && n8 >= 0 && n8 < lmap3.hei ? lmap3.decoGrid[n7 + n8 * lmap3.wid] : 0);
-                if (decoGrid6 & 262144 == 0) {
+                if (!DecoFlags.has(decoGrid6, WallUsed)) {
                     super.addTorch((cx + 5.5) * 24.0, (cy - 3) * 24, null);
                 }
             }
@@ -214,7 +215,7 @@ class Sewer extends BiomeDisp {
                 var n5: Int = r.x + cx - 1;
                 var n6: Int = r.y + cy - 3;
                 var decoGrid3: Int = (n5 >= 0 && n5 < lmap4.wid && n6 >= 0 && n6 < lmap4.hei ? lmap4.decoGrid[n5 + n6 * lmap4.wid] : 0);
-                flag = decoGrid3 & 262144 == 0;
+                flag = !DecoFlags.has(decoGrid3, WallUsed);
             } else {
                 flag = false;
             }
@@ -227,7 +228,7 @@ class Sewer extends BiomeDisp {
                     var n7: Int = r.x + cx + 5;
                     var n8: Int = r.y + cy - 3;
                     var decoGrid4: Int = (n7 >= 0 && n7 < lmap5.wid && n8 >= 0 && n8 < lmap5.hei ? lmap5.decoGrid[n7 + n8 * lmap5.wid] : 0);
-                    flag2 = decoGrid4 & 262144 == 0;
+                    flag2 = !DecoFlags.has(decoGrid4, WallUsed);
                 } else {
                     flag2 = false;
                 }
@@ -241,14 +242,14 @@ class Sewer extends BiomeDisp {
                 var n9: Int = r.x + cx - 1;
                 var n10: Int = r.y + cy - 3;
                 var decoGrid5: Int = (n9 >= 0 && n9 < lmap6.wid && n10 >= 0 && n10 < lmap6.hei ? lmap6.decoGrid[n9 + n10 * lmap6.wid] : 0);
-                if (decoGrid5 & 262144 == 0) {
+                if (!DecoFlags.has(decoGrid5, WallUsed)) {
                     super.addTorch((cx + r.x - 0.5) * 24.0, (cy + r.y - 2) * 24, null);
                 }
                 var lmap3: LevelMap = this.lmap;
                 var n11: Int = r.x + cx + 5;
                 var n12: Int = r.y + cy - 3;
                 var decoGrid6: Int = (n11 >= 0 && n11 < lmap3.wid && n12 >= 0 && n12 < lmap3.hei ? lmap3.decoGrid[n11 + n12 * lmap3.wid] : 0);
-                if (decoGrid6 & 262144 == 0) {
+                if (!DecoFlags.has(decoGrid6, WallUsed)) {
                     super.addTorch((cx + r.x + 5.5) * 24.0, (cy + r.y - 2) * 24, null);
                 }
             }
@@ -339,7 +340,7 @@ class Sewer extends BiomeDisp {
         var decoGrid7: Int;
         var decoGrid8: Int;
         var decoGrid9: Int;
-        for (l in this.lmap.listDecoPlatforms(0, 512, 182274)) {
+        for (l in this.lmap.listDecoPlatforms(0, DecoFlags.mask(OnGround), DecoFlags.mask(NoDeco, OnOneWay, Ladder, LadderTop, Door))) {
             var xStart: Int = -1;
             var xEnd: Int = -1;
             if (l.wid < 6) {
@@ -356,7 +357,7 @@ class Sewer extends BiomeDisp {
                     } else {
                         decoGrid = 0;
                     }
-                    flag = decoGrid & 128 == 0;
+                    flag = !DecoFlags.has(decoGrid, OneWay);
                 } else {
                     flag = false;
                 }
@@ -394,11 +395,11 @@ class Sewer extends BiomeDisp {
                     } else {
                         decoGrid6 = 0;
                     }
-                    if (decoGrid6 & 4194304 != 0) {
+                    if (DecoFlags.has(decoGrid6, Ceiling)) {
                         var lmap2: LevelMap = this.lmap;
                         var cellIdx: Int = i + (j - 1) * lmap2.wid;
                         var decoGrid2: Array<Int> = lmap2.decoGrid;
-                        decoGrid2[cellIdx] = (decoGrid2[cellIdx] : Int) | 33554432;
+                        decoGrid2[cellIdx] = (decoGrid2[cellIdx] : Int) | DecoFlags.mask(CeilingStamped);
                     }
                     var lmap6: LevelMap = this.lmap;
                     if (i >= 0 && i < lmap6.wid && j >= 0 && j < lmap6.hei) {
@@ -406,11 +407,11 @@ class Sewer extends BiomeDisp {
                     } else {
                         decoGrid7 = 0;
                     }
-                    if (decoGrid7 & 512 != 0) {
+                    if (DecoFlags.has(decoGrid7, OnGround)) {
                         var lmap3: LevelMap = this.lmap;
                         var cellIdx: Int = i + (j + 1) * lmap3.wid;
                         var decoGrid3: Array<Int> = lmap3.decoGrid;
-                        decoGrid3[cellIdx] = (decoGrid3[cellIdx] : Int) | 16777216;
+                        decoGrid3[cellIdx] = (decoGrid3[cellIdx] : Int) | DecoFlags.mask(FloorStamped);
                     }
                 }
             }
@@ -425,7 +426,7 @@ class Sewer extends BiomeDisp {
                     } else {
                         decoGrid8 = 0;
                     }
-                    if (decoGrid8 & 4194304 != 0) {
+                    if (DecoFlags.has(decoGrid8, Ceiling)) {
                         var lmap8: LevelMap = this.lmap;
                         var cellIdx: Int = i + (j - 1) * lmap8.wid;
                         var decoGrid4: Array<Int> = lmap8.decoGrid;
@@ -437,7 +438,7 @@ class Sewer extends BiomeDisp {
                     } else {
                         decoGrid9 = 0;
                     }
-                    if (decoGrid9 & 512 != 0) {
+                    if (DecoFlags.has(decoGrid9, OnGround)) {
                         var lmap10: LevelMap = this.lmap;
                         var cellIdx: Int = i + (j + 1) * lmap10.wid;
                         var decoGrid5: Array<Int> = lmap10.decoGrid;
@@ -450,10 +451,10 @@ class Sewer extends BiomeDisp {
 
     public override function decorateZone(z: DecoZone): Void {
         super.decorateZone(z);
-        if (z.hasGround && z.flags & 2048 == 0 && z.flags & 2097152 != 0 && z.xmax - z.xmin >= 4 && z.ymax - z.ymin >= 3) {
+        if (z.hasGround && !DecoFlags.has(z.flags, OnOneWay) && DecoFlags.has(z.flags, Water) && z.xmax - z.xmin >= 4 && z.ymax - z.ymin >= 3) {
             this.addPipeFall(z);
         } else {
-            if (z.hasGround && z.flags & 2048 == 0 && z.flags & 16 == 0 && z.flags & 262144 == 0 && z.xmax - z.xmin >= 4 && z.ymax - z.ymin >= 3) {
+            if (z.hasGround && !DecoFlags.has(z.flags, OnOneWay) && !DecoFlags.has(z.flags, BgWallHole) && !DecoFlags.has(z.flags, WallUsed) && z.xmax - z.xmin >= 4 && z.ymax - z.ymin >= 3) {
                 this.addGridFloor(z);
             }
         }
@@ -565,14 +566,14 @@ class Sewer extends BiomeDisp {
                 var flag4:Bool;
                 if (flag3) {
                     var lmap9: LevelMap = this.lmap;
-                    flag4 = (cx >= 0 && cx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[cx + cy * lmap9.wid] : 0) & 262144 == 0;
+                    flag4 = (cx >= 0 && cx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[cx + cy * lmap9.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag4 = false;
                 }
                 var flag5:Bool;
                 if (flag4) {
                     var lmap10: LevelMap = this.lmap;
-                    flag5 = (cx >= 0 && cx < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.decoGrid[cx + cy * lmap10.wid] : 0) & 2 == 0;
+                    flag5 = (cx >= 0 && cx < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.decoGrid[cx + cy * lmap10.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag5 = false;
                 }
@@ -580,7 +581,7 @@ class Sewer extends BiomeDisp {
                 if (flag5 && cx >= 0 && cx < this.lmap.wid && cy >= 0 && cy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
                     var leftCx: Int = cx - 1;
-                    flag6 = (leftCx >= 0 && leftCx < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[leftCx + cy * lmap11.wid] : 0) & 65536 == 0;
+                    flag6 = (leftCx >= 0 && leftCx < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[leftCx + cy * lmap11.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag6 = false;
                 }
@@ -588,7 +589,7 @@ class Sewer extends BiomeDisp {
                 if (flag6) {
                     var lmap12: LevelMap = this.lmap;
                     var rightCx: Int = cx + 1;
-                    flag7 = (rightCx >= 0 && rightCx < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[rightCx + cy * lmap12.wid] : 0) & 65536 == 0;
+                    flag7 = (rightCx >= 0 && rightCx < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[rightCx + cy * lmap12.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag7 = false;
                 }
@@ -596,7 +597,7 @@ class Sewer extends BiomeDisp {
                 if (flag7) {
                     var lmap13: LevelMap = this.lmap;
                     var belowCy: Int = cy + 1;
-                    flag8 = (cx >= 0 && cx < lmap13.wid && belowCy >= 0 && belowCy < lmap13.hei ? lmap13.decoGrid[cx + belowCy * lmap13.wid] : 0) & 4194304 == 0;
+                    flag8 = (cx >= 0 && cx < lmap13.wid && belowCy >= 0 && belowCy < lmap13.hei ? lmap13.decoGrid[cx + belowCy * lmap13.wid] : 0) & DecoFlags.mask(Ceiling) == 0;
                 } else {
                     flag8 = false;
                 }
@@ -605,7 +606,7 @@ class Sewer extends BiomeDisp {
                     var lmap14: LevelMap = this.lmap;
                     var rightCx: Int = cx + 1;
                     var aboveCy: Int = cy - 1;
-                    flag2 = (rightCx >= 0 && rightCx < lmap14.wid && aboveCy >= 0 && aboveCy < lmap14.hei ? lmap14.decoGrid[rightCx + aboveCy * lmap14.wid] : 0) & 512 == 0;
+                    flag2 = (rightCx >= 0 && rightCx < lmap14.wid && aboveCy >= 0 && aboveCy < lmap14.hei ? lmap14.decoGrid[rightCx + aboveCy * lmap14.wid] : 0) & DecoFlags.mask(OnGround) == 0;
                 } else {
                     flag2 = false;
                 }
@@ -634,14 +635,14 @@ class Sewer extends BiomeDisp {
                 var flag4:Bool;
                 if (flag3) {
                     var lmap9: LevelMap = this.lmap;
-                    flag4 = (cx >= 0 && cx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[cx + cy * lmap9.wid] : 0) & 262144 == 0;
+                    flag4 = (cx >= 0 && cx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[cx + cy * lmap9.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag4 = false;
                 }
                 var flag5:Bool;
                 if (flag4) {
                     var lmap10: LevelMap = this.lmap;
-                    flag5 = (cx >= 0 && cx < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.decoGrid[cx + cy * lmap10.wid] : 0) & 2 == 0;
+                    flag5 = (cx >= 0 && cx < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.decoGrid[cx + cy * lmap10.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag5 = false;
                 }
@@ -649,7 +650,7 @@ class Sewer extends BiomeDisp {
                 if (flag5 && cx >= 0 && cx < this.lmap.wid && cy >= 0 && cy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
                     var leftCx: Int = cx - 1;
-                    flag6 = (leftCx >= 0 && leftCx < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[leftCx + cy * lmap11.wid] : 0) & 65536 == 0;
+                    flag6 = (leftCx >= 0 && leftCx < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[leftCx + cy * lmap11.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag6 = false;
                 }
@@ -657,7 +658,7 @@ class Sewer extends BiomeDisp {
                 if (flag6) {
                     var lmap12: LevelMap = this.lmap;
                     var rightCx: Int = cx + 1;
-                    flag7 = (rightCx >= 0 && rightCx < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[rightCx + cy * lmap12.wid] : 0) & 65536 == 0;
+                    flag7 = (rightCx >= 0 && rightCx < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[rightCx + cy * lmap12.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag7 = false;
                 }
@@ -665,7 +666,7 @@ class Sewer extends BiomeDisp {
                 if (flag7) {
                     var lmap13: LevelMap = this.lmap;
                     var belowCy: Int = cy + 1;
-                    flag8 = (cx >= 0 && cx < lmap13.wid && belowCy >= 0 && belowCy < lmap13.hei ? lmap13.decoGrid[cx + belowCy * lmap13.wid] : 0) & 4194304 == 0;
+                    flag8 = (cx >= 0 && cx < lmap13.wid && belowCy >= 0 && belowCy < lmap13.hei ? lmap13.decoGrid[cx + belowCy * lmap13.wid] : 0) & DecoFlags.mask(Ceiling) == 0;
                 } else {
                     flag8 = false;
                 }
@@ -674,7 +675,7 @@ class Sewer extends BiomeDisp {
                     var lmap14: LevelMap = this.lmap;
                     var rightCx: Int = cx + 1;
                     var aboveCy: Int = cy - 1;
-                    flag9 = (rightCx >= 0 && rightCx < lmap14.wid && aboveCy >= 0 && aboveCy < lmap14.hei ? lmap14.decoGrid[rightCx + aboveCy * lmap14.wid] : 0) & 512 == 0;
+                    flag9 = (rightCx >= 0 && rightCx < lmap14.wid && aboveCy >= 0 && aboveCy < lmap14.hei ? lmap14.decoGrid[rightCx + aboveCy * lmap14.wid] : 0) & DecoFlags.mask(OnGround) == 0;
                 } else {
                     flag9 = false;
                 }
@@ -693,14 +694,14 @@ class Sewer extends BiomeDisp {
                 var flag4:Bool;
                 if (flag3) {
                     var lmap9: LevelMap = this.lmap;
-                    flag4 = (cx >= 0 && cx < lmap9.wid && belowCy >= 0 && belowCy < lmap9.hei ? lmap9.decoGrid[cx + belowCy * lmap9.wid] : 0) & 262144 == 0;
+                    flag4 = (cx >= 0 && cx < lmap9.wid && belowCy >= 0 && belowCy < lmap9.hei ? lmap9.decoGrid[cx + belowCy * lmap9.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag4 = false;
                 }
                 var flag5:Bool;
                 if (flag4) {
                     var lmap10: LevelMap = this.lmap;
-                    flag5 = (cx >= 0 && cx < lmap10.wid && belowCy >= 0 && belowCy < lmap10.hei ? lmap10.decoGrid[cx + belowCy * lmap10.wid] : 0) & 2 == 0;
+                    flag5 = (cx >= 0 && cx < lmap10.wid && belowCy >= 0 && belowCy < lmap10.hei ? lmap10.decoGrid[cx + belowCy * lmap10.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag5 = false;
                 }
@@ -708,7 +709,7 @@ class Sewer extends BiomeDisp {
                 if (flag5 && cx >= 0 && cx < this.lmap.wid && belowCy >= 0 && belowCy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
                     var leftCx: Int = cx - 1;
-                    flag6 = (leftCx >= 0 && leftCx < lmap11.wid && belowCy >= 0 && belowCy < lmap11.hei ? lmap11.decoGrid[leftCx + belowCy * lmap11.wid] : 0) & 65536 == 0;
+                    flag6 = (leftCx >= 0 && leftCx < lmap11.wid && belowCy >= 0 && belowCy < lmap11.hei ? lmap11.decoGrid[leftCx + belowCy * lmap11.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag6 = false;
                 }
@@ -716,7 +717,7 @@ class Sewer extends BiomeDisp {
                 if (flag6) {
                     var lmap12: LevelMap = this.lmap;
                     var rightCx: Int = cx + 1;
-                    flag7 = (rightCx >= 0 && rightCx < lmap12.wid && belowCy >= 0 && belowCy < lmap12.hei ? lmap12.decoGrid[rightCx + belowCy * lmap12.wid] : 0) & 65536 == 0;
+                    flag7 = (rightCx >= 0 && rightCx < lmap12.wid && belowCy >= 0 && belowCy < lmap12.hei ? lmap12.decoGrid[rightCx + belowCy * lmap12.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag7 = false;
                 }
@@ -724,7 +725,7 @@ class Sewer extends BiomeDisp {
                 if (flag7) {
                     var lmap13: LevelMap = this.lmap;
                     var belowBelowCy: Int = belowCy + 1;
-                    flag8 = (cx >= 0 && cx < lmap13.wid && belowBelowCy >= 0 && belowBelowCy < lmap13.hei ? lmap13.decoGrid[cx + belowBelowCy * lmap13.wid] : 0) & 4194304 == 0;
+                    flag8 = (cx >= 0 && cx < lmap13.wid && belowBelowCy >= 0 && belowBelowCy < lmap13.hei ? lmap13.decoGrid[cx + belowBelowCy * lmap13.wid] : 0) & DecoFlags.mask(Ceiling) == 0;
                 } else {
                     flag8 = false;
                 }
@@ -733,7 +734,7 @@ class Sewer extends BiomeDisp {
                     var lmap14: LevelMap = this.lmap;
                     var rightCx: Int = cx + 1;
                     var rpOkD1: Int = belowCy - 1;
-                    rpOkD = (rightCx >= 0 && rightCx < lmap14.wid && rpOkD1 >= 0 && rpOkD1 < lmap14.hei ? lmap14.decoGrid[rightCx + rpOkD1 * lmap14.wid] : 0) & 512 == 0;
+                    rpOkD = (rightCx >= 0 && rightCx < lmap14.wid && rpOkD1 >= 0 && rpOkD1 < lmap14.hei ? lmap14.decoGrid[rightCx + rpOkD1 * lmap14.wid] : 0) & DecoFlags.mask(OnGround) == 0;
                 } else {
                     rpOkD = false;
                 }
@@ -749,14 +750,14 @@ class Sewer extends BiomeDisp {
                 var flag4:Bool;
                 if (flag3) {
                     var lmap9: LevelMap = this.lmap;
-                    flag4 = (cx >= 0 && cx < lmap9.wid && aboveCy >= 0 && aboveCy < lmap9.hei ? lmap9.decoGrid[cx + aboveCy * lmap9.wid] : 0) & 262144 == 0;
+                    flag4 = (cx >= 0 && cx < lmap9.wid && aboveCy >= 0 && aboveCy < lmap9.hei ? lmap9.decoGrid[cx + aboveCy * lmap9.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag4 = false;
                 }
                 var flag5:Bool;
                 if (flag4) {
                     var lmap10: LevelMap = this.lmap;
-                    flag5 = (cx >= 0 && cx < lmap10.wid && aboveCy >= 0 && aboveCy < lmap10.hei ? lmap10.decoGrid[cx + aboveCy * lmap10.wid] : 0) & 2 == 0;
+                    flag5 = (cx >= 0 && cx < lmap10.wid && aboveCy >= 0 && aboveCy < lmap10.hei ? lmap10.decoGrid[cx + aboveCy * lmap10.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag5 = false;
                 }
@@ -764,7 +765,7 @@ class Sewer extends BiomeDisp {
                 if (flag5 && cx >= 0 && cx < this.lmap.wid && aboveCy >= 0 && aboveCy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
                     var leftCx: Int = cx - 1;
-                    flag6 = (leftCx >= 0 && leftCx < lmap11.wid && aboveCy >= 0 && aboveCy < lmap11.hei ? lmap11.decoGrid[leftCx + aboveCy * lmap11.wid] : 0) & 65536 == 0;
+                    flag6 = (leftCx >= 0 && leftCx < lmap11.wid && aboveCy >= 0 && aboveCy < lmap11.hei ? lmap11.decoGrid[leftCx + aboveCy * lmap11.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag6 = false;
                 }
@@ -772,7 +773,7 @@ class Sewer extends BiomeDisp {
                 if (flag6) {
                     var lmap12: LevelMap = this.lmap;
                     var rightCx: Int = cx + 1;
-                    flag7 = (rightCx >= 0 && rightCx < lmap12.wid && aboveCy >= 0 && aboveCy < lmap12.hei ? lmap12.decoGrid[rightCx + aboveCy * lmap12.wid] : 0) & 65536 == 0;
+                    flag7 = (rightCx >= 0 && rightCx < lmap12.wid && aboveCy >= 0 && aboveCy < lmap12.hei ? lmap12.decoGrid[rightCx + aboveCy * lmap12.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag7 = false;
                 }
@@ -780,7 +781,7 @@ class Sewer extends BiomeDisp {
                 if (flag7) {
                     var lmap13: LevelMap = this.lmap;
                     var belowAboveCy: Int = aboveCy + 1;
-                    flag8 = (cx >= 0 && cx < lmap13.wid && belowAboveCy >= 0 && belowAboveCy < lmap13.hei ? lmap13.decoGrid[cx + belowAboveCy * lmap13.wid] : 0) & 4194304 == 0;
+                    flag8 = (cx >= 0 && cx < lmap13.wid && belowAboveCy >= 0 && belowAboveCy < lmap13.hei ? lmap13.decoGrid[cx + belowAboveCy * lmap13.wid] : 0) & DecoFlags.mask(Ceiling) == 0;
                 } else {
                     flag8 = false;
                 }
@@ -789,7 +790,7 @@ class Sewer extends BiomeDisp {
                     var lmap14: LevelMap = this.lmap;
                     var rightCx: Int = cx + 1;
                     var rpOkU1: Int = aboveCy - 1;
-                    rpOkU = (rightCx >= 0 && rightCx < lmap14.wid && rpOkU1 >= 0 && rpOkU1 < lmap14.hei ? lmap14.decoGrid[rightCx + rpOkU1 * lmap14.wid] : 0) & 512 == 0;
+                    rpOkU = (rightCx >= 0 && rightCx < lmap14.wid && rpOkU1 >= 0 && rpOkU1 < lmap14.hei ? lmap14.decoGrid[rightCx + rpOkU1 * lmap14.wid] : 0) & DecoFlags.mask(OnGround) == 0;
                 } else {
                     rpOkU = false;
                 }
@@ -805,14 +806,14 @@ class Sewer extends BiomeDisp {
                 var flag4:Bool;
                 if (flag3) {
                     var lmap9: LevelMap = this.lmap;
-                    flag4 = (rightCx >= 0 && rightCx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[rightCx + cy * lmap9.wid] : 0) & 262144 == 0;
+                    flag4 = (rightCx >= 0 && rightCx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[rightCx + cy * lmap9.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag4 = false;
                 }
                 var flag5:Bool;
                 if (flag4) {
                     var lmap10: LevelMap = this.lmap;
-                    flag5 = (rightCx >= 0 && rightCx < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.decoGrid[rightCx + cy * lmap10.wid] : 0) & 2 == 0;
+                    flag5 = (rightCx >= 0 && rightCx < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.decoGrid[rightCx + cy * lmap10.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag5 = false;
                 }
@@ -820,7 +821,7 @@ class Sewer extends BiomeDisp {
                 if (flag5 && rightCx >= 0 && rightCx < this.lmap.wid && cy >= 0 && cy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
                     var leftRightCx: Int = rightCx - 1;
-                    flag6 = (leftRightCx >= 0 && leftRightCx < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[leftRightCx + cy * lmap11.wid] : 0) & 65536 == 0;
+                    flag6 = (leftRightCx >= 0 && leftRightCx < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[leftRightCx + cy * lmap11.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag6 = false;
                 }
@@ -828,7 +829,7 @@ class Sewer extends BiomeDisp {
                 if (flag6) {
                     var lmap12: LevelMap = this.lmap;
                     var rightRightCx: Int = rightCx + 1;
-                    flag7 = (rightRightCx >= 0 && rightRightCx < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[rightRightCx + cy * lmap12.wid] : 0) & 65536 == 0;
+                    flag7 = (rightRightCx >= 0 && rightRightCx < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[rightRightCx + cy * lmap12.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag7 = false;
                 }
@@ -836,7 +837,7 @@ class Sewer extends BiomeDisp {
                 if (flag7) {
                     var lmap13: LevelMap = this.lmap;
                     var belowCy: Int = cy + 1;
-                    flag8 = (rightCx >= 0 && rightCx < lmap13.wid && belowCy >= 0 && belowCy < lmap13.hei ? lmap13.decoGrid[rightCx + belowCy * lmap13.wid] : 0) & 4194304 == 0;
+                    flag8 = (rightCx >= 0 && rightCx < lmap13.wid && belowCy >= 0 && belowCy < lmap13.hei ? lmap13.decoGrid[rightCx + belowCy * lmap13.wid] : 0) & DecoFlags.mask(Ceiling) == 0;
                 } else {
                     flag8 = false;
                 }
@@ -845,7 +846,7 @@ class Sewer extends BiomeDisp {
                     var lmap14: LevelMap = this.lmap;
                     var rightRightCx: Int = rightCx + 1;
                     var rpOkR1: Int = cy - 1;
-                    rpOkR = (rightRightCx >= 0 && rightRightCx < lmap14.wid && rpOkR1 >= 0 && rpOkR1 < lmap14.hei ? lmap14.decoGrid[rightRightCx + rpOkR1 * lmap14.wid] : 0) & 512 == 0;
+                    rpOkR = (rightRightCx >= 0 && rightRightCx < lmap14.wid && rpOkR1 >= 0 && rpOkR1 < lmap14.hei ? lmap14.decoGrid[rightRightCx + rpOkR1 * lmap14.wid] : 0) & DecoFlags.mask(OnGround) == 0;
                 } else {
                     rpOkR = false;
                 }
@@ -861,14 +862,14 @@ class Sewer extends BiomeDisp {
                 var flag4:Bool;
                 if (flag3) {
                     var lmap9: LevelMap = this.lmap;
-                    flag4 = (leftCx >= 0 && leftCx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[leftCx + cy * lmap9.wid] : 0) & 262144 == 0;
+                    flag4 = (leftCx >= 0 && leftCx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[leftCx + cy * lmap9.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag4 = false;
                 }
                 var flag5:Bool;
                 if (flag4) {
                     var lmap10: LevelMap = this.lmap;
-                    flag5 = (leftCx >= 0 && leftCx < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.decoGrid[leftCx + cy * lmap10.wid] : 0) & 2 == 0;
+                    flag5 = (leftCx >= 0 && leftCx < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.decoGrid[leftCx + cy * lmap10.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag5 = false;
                 }
@@ -876,7 +877,7 @@ class Sewer extends BiomeDisp {
                 if (flag5 && leftCx >= 0 && leftCx < this.lmap.wid && cy >= 0 && cy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
                     var leftLeftCx: Int = leftCx - 1;
-                    flag6 = (leftLeftCx >= 0 && leftLeftCx < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[leftLeftCx + cy * lmap11.wid] : 0) & 65536 == 0;
+                    flag6 = (leftLeftCx >= 0 && leftLeftCx < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[leftLeftCx + cy * lmap11.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag6 = false;
                 }
@@ -884,7 +885,7 @@ class Sewer extends BiomeDisp {
                 if (flag6) {
                     var lmap12: LevelMap = this.lmap;
                     var rightLeftCx: Int = leftCx + 1;
-                    flag7 = (rightLeftCx >= 0 && rightLeftCx < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[rightLeftCx + cy * lmap12.wid] : 0) & 65536 == 0;
+                    flag7 = (rightLeftCx >= 0 && rightLeftCx < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[rightLeftCx + cy * lmap12.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag7 = false;
                 }
@@ -892,7 +893,7 @@ class Sewer extends BiomeDisp {
                 if (flag7) {
                     var lmap13: LevelMap = this.lmap;
                     var belowCy: Int = cy + 1;
-                    flag8 = (leftCx >= 0 && leftCx < lmap13.wid && belowCy >= 0 && belowCy < lmap13.hei ? lmap13.decoGrid[leftCx + belowCy * lmap13.wid] : 0) & 4194304 == 0;
+                    flag8 = (leftCx >= 0 && leftCx < lmap13.wid && belowCy >= 0 && belowCy < lmap13.hei ? lmap13.decoGrid[leftCx + belowCy * lmap13.wid] : 0) & DecoFlags.mask(Ceiling) == 0;
                 } else {
                     flag8 = false;
                 }
@@ -901,7 +902,7 @@ class Sewer extends BiomeDisp {
                     var lmap14: LevelMap = this.lmap;
                     var rightLeftCx: Int = leftCx + 1;
                     var rpOkL1: Int = cy - 1;
-                    rpOkL = (rightLeftCx >= 0 && rightLeftCx < lmap14.wid && rpOkL1 >= 0 && rpOkL1 < lmap14.hei ? lmap14.decoGrid[rightLeftCx + rpOkL1 * lmap14.wid] : 0) & 512 == 0;
+                    rpOkL = (rightLeftCx >= 0 && rightLeftCx < lmap14.wid && rpOkL1 >= 0 && rpOkL1 < lmap14.hei ? lmap14.decoGrid[rightLeftCx + rpOkL1 * lmap14.wid] : 0) & DecoFlags.mask(OnGround) == 0;
                 } else {
                     rpOkL = false;
                 }
@@ -979,35 +980,35 @@ class Sewer extends BiomeDisp {
                     var flag3: Bool;
                     if (!flag2) {
                         var lmap2: LevelMap = this.lmap;
-                        flag3 = ((cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0) & 262144 == 0;
+                        flag3 = ((cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                     } else {
                         flag3 = false;
                     }
                     var flag4: Bool;
                     if (flag3) {
                         var lmap5: LevelMap = this.lmap;
-                        flag4 = ((cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei) ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0) & 16384 == 0;
+                        flag4 = ((cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei) ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0) & DecoFlags.mask(Ladder) == 0;
                     } else {
                         flag4 = false;
                     }
                     var flag5: Bool;
                     if (flag4) {
                         var lmap6: LevelMap = this.lmap;
-                        flag5 = ((cx >= 0 && cx < lmap6.wid && cy >= 0 && cy < lmap6.hei) ? lmap6.decoGrid[cx + cy * lmap6.wid] : 0) & 32768 == 0;
+                        flag5 = ((cx >= 0 && cx < lmap6.wid && cy >= 0 && cy < lmap6.hei) ? lmap6.decoGrid[cx + cy * lmap6.wid] : 0) & DecoFlags.mask(LadderTop) == 0;
                     } else {
                         flag5 = false;
                     }
                     var flag6: Bool;
                     if (flag5) {
                         var lmap7: LevelMap = this.lmap;
-                        flag6 = ((cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei) ? lmap7.decoGrid[cx + cy * lmap7.wid] : 0) & 2 == 0;
+                        flag6 = ((cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei) ? lmap7.decoGrid[cx + cy * lmap7.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                     } else {
                         flag6 = false;
                     }
                     var flag7: Bool;
                     if (flag6) {
                         var lmap8: LevelMap = this.lmap;
-                        flag7 = ((cx >= 0 && cx < lmap8.wid && cy >= 0 && cy < lmap8.hei) ? lmap8.decoGrid[cx + cy * lmap8.wid] : 0) & 16 == 0;
+                        flag7 = ((cx >= 0 && cx < lmap8.wid && cy >= 0 && cy < lmap8.hei) ? lmap8.decoGrid[cx + cy * lmap8.wid] : 0) & DecoFlags.mask(BgWallHole) == 0;
                     } else {
                         flag7 = false;
                     }
@@ -1039,35 +1040,35 @@ class Sewer extends BiomeDisp {
                 var flag10: Bool;
                 if (!flag9) {
                     var lmap10: LevelMap = this.lmap;
-                    flag10 = ((cx >= 0 && cx < lmap10.wid && cy >= 0 && cy < lmap10.hei) ? lmap10.decoGrid[cx + cy * lmap10.wid] : 0) & 262144 == 0;
+                    flag10 = ((cx >= 0 && cx < lmap10.wid && cy >= 0 && cy < lmap10.hei) ? lmap10.decoGrid[cx + cy * lmap10.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag10 = false;
                 }
                 var flag11: Bool;
                 if (flag10) {
                     var lmap11: LevelMap = this.lmap;
-                    flag11 = ((cx >= 0 && cx < lmap11.wid && cy >= 0 && cy < lmap11.hei) ? lmap11.decoGrid[cx + cy * lmap11.wid] : 0) & 16384 == 0;
+                    flag11 = ((cx >= 0 && cx < lmap11.wid && cy >= 0 && cy < lmap11.hei) ? lmap11.decoGrid[cx + cy * lmap11.wid] : 0) & DecoFlags.mask(Ladder) == 0;
                 } else {
                     flag11 = false;
                 }
                 var flag12: Bool;
                 if (flag11) {
                     var lmap12: LevelMap = this.lmap;
-                    flag12 = ((cx >= 0 && cx < lmap12.wid && cy >= 0 && cy < lmap12.hei) ? lmap12.decoGrid[cx + cy * lmap12.wid] : 0) & 32768 == 0;
+                    flag12 = ((cx >= 0 && cx < lmap12.wid && cy >= 0 && cy < lmap12.hei) ? lmap12.decoGrid[cx + cy * lmap12.wid] : 0) & DecoFlags.mask(LadderTop) == 0;
                 } else {
                     flag12 = false;
                 }
                 var flag13: Bool;
                 if (flag12) {
                     var lmap13: LevelMap = this.lmap;
-                    flag13 = ((cx >= 0 && cx < lmap13.wid && cy >= 0 && cy < lmap13.hei) ? lmap13.decoGrid[cx + cy * lmap13.wid] : 0) & 2 == 0;
+                    flag13 = ((cx >= 0 && cx < lmap13.wid && cy >= 0 && cy < lmap13.hei) ? lmap13.decoGrid[cx + cy * lmap13.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag13 = false;
                 }
                 var flag14: Bool;
                 if (flag13) {
                     var lmap14: LevelMap = this.lmap;
-                    flag14 = ((cx >= 0 && cx < lmap14.wid && cy >= 0 && cy < lmap14.hei) ? lmap14.decoGrid[cx + cy * lmap14.wid] : 0) & 16 == 0;
+                    flag14 = ((cx >= 0 && cx < lmap14.wid && cy >= 0 && cy < lmap14.hei) ? lmap14.decoGrid[cx + cy * lmap14.wid] : 0) & DecoFlags.mask(BgWallHole) == 0;
                 } else {
                     flag14 = false;
                 }
@@ -1091,35 +1092,35 @@ class Sewer extends BiomeDisp {
                 var flag17: Bool;
                 if (!flag16) {
                     var lmap16: LevelMap = this.lmap;
-                    flag17 = ((cx >= 0 && cx < lmap16.wid && belowCy >= 0 && belowCy < lmap16.hei) ? lmap16.decoGrid[cx + belowCy * lmap16.wid] : 0) & 262144 == 0;
+                    flag17 = ((cx >= 0 && cx < lmap16.wid && belowCy >= 0 && belowCy < lmap16.hei) ? lmap16.decoGrid[cx + belowCy * lmap16.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag17 = false;
                 }
                 var flag18: Bool;
                 if (flag17) {
                     var lmap17: LevelMap = this.lmap;
-                    flag18 = ((cx >= 0 && cx < lmap17.wid && belowCy >= 0 && belowCy < lmap17.hei) ? lmap17.decoGrid[cx + belowCy * lmap17.wid] : 0) & 16384 == 0;
+                    flag18 = ((cx >= 0 && cx < lmap17.wid && belowCy >= 0 && belowCy < lmap17.hei) ? lmap17.decoGrid[cx + belowCy * lmap17.wid] : 0) & DecoFlags.mask(Ladder) == 0;
                 } else {
                     flag18 = false;
                 }
                 var flag19: Bool;
                 if (flag18) {
                     var lmap18: LevelMap = this.lmap;
-                    flag19 = ((cx >= 0 && cx < lmap18.wid && belowCy >= 0 && belowCy < lmap18.hei) ? lmap18.decoGrid[cx + belowCy * lmap18.wid] : 0) & 32768 == 0;
+                    flag19 = ((cx >= 0 && cx < lmap18.wid && belowCy >= 0 && belowCy < lmap18.hei) ? lmap18.decoGrid[cx + belowCy * lmap18.wid] : 0) & DecoFlags.mask(LadderTop) == 0;
                 } else {
                     flag19 = false;
                 }
                 var flag20: Bool;
                 if (flag19) {
                     var lmap19: LevelMap = this.lmap;
-                    flag20 = ((cx >= 0 && cx < lmap19.wid && belowCy >= 0 && belowCy < lmap19.hei) ? lmap19.decoGrid[cx + belowCy * lmap19.wid] : 0) & 2 == 0;
+                    flag20 = ((cx >= 0 && cx < lmap19.wid && belowCy >= 0 && belowCy < lmap19.hei) ? lmap19.decoGrid[cx + belowCy * lmap19.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag20 = false;
                 }
                 var flag21: Bool;
                 if (flag20) {
                     var lmap20: LevelMap = this.lmap;
-                    flag21 = ((cx >= 0 && cx < lmap20.wid && belowCy >= 0 && belowCy < lmap20.hei) ? lmap20.decoGrid[cx + belowCy * lmap20.wid] : 0) & 16 == 0;
+                    flag21 = ((cx >= 0 && cx < lmap20.wid && belowCy >= 0 && belowCy < lmap20.hei) ? lmap20.decoGrid[cx + belowCy * lmap20.wid] : 0) & DecoFlags.mask(BgWallHole) == 0;
                 } else {
                     flag21 = false;
                 }
@@ -1132,35 +1133,35 @@ class Sewer extends BiomeDisp {
                 var flag23: Bool;
                 if (!(lmap21.hasCollEq(cx, aboveCy, 225, 1))) {
                     var lmap22: LevelMap = this.lmap;
-                    flag23 = ((cx >= 0 && cx < lmap22.wid && aboveCy >= 0 && aboveCy < lmap22.hei ? lmap22.decoGrid[cx + aboveCy * lmap22.wid] : 0)) & 262144 == 0;
+                    flag23 = ((cx >= 0 && cx < lmap22.wid && aboveCy >= 0 && aboveCy < lmap22.hei ? lmap22.decoGrid[cx + aboveCy * lmap22.wid] : 0)) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag23 = false;
                 }
                 var flag24: Bool;
                 if (flag23) {
                     var lmap23: LevelMap = this.lmap;
-                    flag24 = ((cx >= 0 && cx < lmap23.wid && aboveCy >= 0 && aboveCy < lmap23.hei ? lmap23.decoGrid[cx + aboveCy * lmap23.wid] : 0)) & 16384 == 0;
+                    flag24 = ((cx >= 0 && cx < lmap23.wid && aboveCy >= 0 && aboveCy < lmap23.hei ? lmap23.decoGrid[cx + aboveCy * lmap23.wid] : 0)) & DecoFlags.mask(Ladder) == 0;
                 } else {
                     flag24 = false;
                 }
                 var flag25: Bool;
                 if (flag24) {
                     var lmap24: LevelMap = this.lmap;
-                    flag25 = ((cx >= 0 && cx < lmap24.wid && aboveCy >= 0 && aboveCy < lmap24.hei ? lmap24.decoGrid[cx + aboveCy * lmap24.wid] : 0)) & 32768 == 0;
+                    flag25 = ((cx >= 0 && cx < lmap24.wid && aboveCy >= 0 && aboveCy < lmap24.hei ? lmap24.decoGrid[cx + aboveCy * lmap24.wid] : 0)) & DecoFlags.mask(LadderTop) == 0;
                 } else {
                     flag25 = false;
                 }
                 var flag26: Bool;
                 if (flag25) {
                     var lmap25: LevelMap = this.lmap;
-                    flag26 = ((cx >= 0 && cx < lmap25.wid && aboveCy >= 0 && aboveCy < lmap25.hei ? lmap25.decoGrid[cx + aboveCy * lmap25.wid] : 0)) & 2 == 0;
+                    flag26 = ((cx >= 0 && cx < lmap25.wid && aboveCy >= 0 && aboveCy < lmap25.hei ? lmap25.decoGrid[cx + aboveCy * lmap25.wid] : 0)) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag26 = false;
                 }
                 var flag27: Bool;
                 if (flag26) {
                     var lmap26: LevelMap = this.lmap;
-                    flag27 = ((cx >= 0 && cx < lmap26.wid && aboveCy >= 0 && aboveCy < lmap26.hei ? lmap26.decoGrid[cx + aboveCy * lmap26.wid] : 0)) & 16 == 0;
+                    flag27 = ((cx >= 0 && cx < lmap26.wid && aboveCy >= 0 && aboveCy < lmap26.hei ? lmap26.decoGrid[cx + aboveCy * lmap26.wid] : 0)) & DecoFlags.mask(BgWallHole) == 0;
                 } else {
                     flag27 = false;
                 }
@@ -1179,35 +1180,35 @@ class Sewer extends BiomeDisp {
                 var flag30: Bool;
                 if (!flag29) {
                     var lmap28: LevelMap = this.lmap;
-                    flag30 = ((rightCx >= 0 && rightCx < lmap28.wid && cy >= 0 && cy < lmap28.hei ? lmap28.decoGrid[rightCx + cy * lmap28.wid] : 0)) & 262144 == 0;
+                    flag30 = ((rightCx >= 0 && rightCx < lmap28.wid && cy >= 0 && cy < lmap28.hei ? lmap28.decoGrid[rightCx + cy * lmap28.wid] : 0)) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag30 = false;
                 }
                 var flag31: Bool;
                 if (flag30) {
                     var lmap29: LevelMap = this.lmap;
-                    flag31 = ((rightCx >= 0 && rightCx < lmap29.wid && cy >= 0 && cy < lmap29.hei ? lmap29.decoGrid[rightCx + cy * lmap29.wid] : 0)) & 16384 == 0;
+                    flag31 = ((rightCx >= 0 && rightCx < lmap29.wid && cy >= 0 && cy < lmap29.hei ? lmap29.decoGrid[rightCx + cy * lmap29.wid] : 0)) & DecoFlags.mask(Ladder) == 0;
                 } else {
                     flag31 = false;
                 }
                 var flag32: Bool;
                 if (flag31) {
                     var lmap30: LevelMap = this.lmap;
-                    flag32 = ((rightCx >= 0 && rightCx < lmap30.wid && cy >= 0 && cy < lmap30.hei ? lmap30.decoGrid[rightCx + cy * lmap30.wid] : 0)) & 32768 == 0;
+                    flag32 = ((rightCx >= 0 && rightCx < lmap30.wid && cy >= 0 && cy < lmap30.hei ? lmap30.decoGrid[rightCx + cy * lmap30.wid] : 0)) & DecoFlags.mask(LadderTop) == 0;
                 } else {
                     flag32 = false;
                 }
                 var flag33: Bool;
                 if (flag32) {
                     var lmap31: LevelMap = this.lmap;
-                    flag33 = ((rightCx >= 0 && rightCx < lmap31.wid && cy >= 0 && cy < lmap31.hei ? lmap31.decoGrid[rightCx + cy * lmap31.wid] : 0)) & 2 == 0;
+                    flag33 = ((rightCx >= 0 && rightCx < lmap31.wid && cy >= 0 && cy < lmap31.hei ? lmap31.decoGrid[rightCx + cy * lmap31.wid] : 0)) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag33 = false;
                 }
                 var flag34: Bool;
                 if (flag33) {
                     var lmap32: LevelMap = this.lmap;
-                    flag34 = ((rightCx >= 0 && rightCx < lmap32.wid && cy >= 0 && cy < lmap32.hei ? lmap32.decoGrid[rightCx + cy * lmap32.wid] : 0)) & 16 == 0;
+                    flag34 = ((rightCx >= 0 && rightCx < lmap32.wid && cy >= 0 && cy < lmap32.hei ? lmap32.decoGrid[rightCx + cy * lmap32.wid] : 0)) & DecoFlags.mask(BgWallHole) == 0;
                 } else {
                     flag34 = false;
                 }
@@ -1226,35 +1227,35 @@ class Sewer extends BiomeDisp {
                 var flag37: Bool;
                 if (!flag36) {
                     var lmap34: LevelMap = this.lmap;
-                    flag37 = ((leftCx >= 0 && leftCx < lmap34.wid && cy >= 0 && cy < lmap34.hei) ? lmap34.decoGrid[leftCx + cy * lmap34.wid] : 0) & 262144 == 0;
+                    flag37 = ((leftCx >= 0 && leftCx < lmap34.wid && cy >= 0 && cy < lmap34.hei) ? lmap34.decoGrid[leftCx + cy * lmap34.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag37 = false;
                 }
                 var flag38: Bool;
                 if (flag37) {
                     var lmap35: LevelMap = this.lmap;
-                    flag38 = ((leftCx >= 0 && leftCx < lmap35.wid && cy >= 0 && cy < lmap35.hei) ? lmap35.decoGrid[leftCx + cy * lmap35.wid] : 0) & 16384 == 0;
+                    flag38 = ((leftCx >= 0 && leftCx < lmap35.wid && cy >= 0 && cy < lmap35.hei) ? lmap35.decoGrid[leftCx + cy * lmap35.wid] : 0) & DecoFlags.mask(Ladder) == 0;
                 } else {
                     flag38 = false;
                 }
                 var flag39: Bool;
                 if (flag38) {
                     var lmap36: LevelMap = this.lmap;
-                    flag39 = ((leftCx >= 0 && leftCx < lmap36.wid && cy >= 0 && cy < lmap36.hei) ? lmap36.decoGrid[leftCx + cy * lmap36.wid] : 0) & 32768 == 0;
+                    flag39 = ((leftCx >= 0 && leftCx < lmap36.wid && cy >= 0 && cy < lmap36.hei) ? lmap36.decoGrid[leftCx + cy * lmap36.wid] : 0) & DecoFlags.mask(LadderTop) == 0;
                 } else {
                     flag39 = false;
                 }
                 var flag40: Bool;
                 if (flag39) {
                     var lmap37: LevelMap = this.lmap;
-                    flag40 = ((leftCx >= 0 && leftCx < lmap37.wid && cy >= 0 && cy < lmap37.hei) ? lmap37.decoGrid[leftCx + cy * lmap37.wid] : 0) & 2 == 0;
+                    flag40 = ((leftCx >= 0 && leftCx < lmap37.wid && cy >= 0 && cy < lmap37.hei) ? lmap37.decoGrid[leftCx + cy * lmap37.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag40 = false;
                 }
                 var flag41: Bool;
                 if (flag40) {
                     var lmap38: LevelMap = this.lmap;
-                    flag41 = ((leftCx >= 0 && leftCx < lmap38.wid && cy >= 0 && cy < lmap38.hei) ? lmap38.decoGrid[leftCx + cy * lmap38.wid] : 0) & 16 == 0;
+                    flag41 = ((leftCx >= 0 && leftCx < lmap38.wid && cy >= 0 && cy < lmap38.hei) ? lmap38.decoGrid[leftCx + cy * lmap38.wid] : 0) & DecoFlags.mask(BgWallHole) == 0;
                 } else {
                     flag41 = false;
                 }
@@ -1293,31 +1294,31 @@ class Sewer extends BiomeDisp {
                     || lmap2.collisions[cx + cy * lmap2.wid] & 225 == 1;
                 if (!rpColl) {
                     var lmap3: LevelMap = this.lmap;
-                    flag2 = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0) & 262144 == 0;
+                    flag2 = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap4: LevelMap = this.lmap;
-                    flag3 = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0) & 16384 == 0;
+                    flag3 = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0) & DecoFlags.mask(Ladder) == 0;
                 } else {
                     flag3 = false;
                 }
                 if (flag3) {
                     var lmap5: LevelMap = this.lmap;
-                    flag4 = (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0) & 32768 == 0;
+                    flag4 = (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0) & DecoFlags.mask(LadderTop) == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap6: LevelMap = this.lmap;
-                    flag5 = (cx >= 0 && cx < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[cx + cy * lmap6.wid] : 0) & 2 == 0;
+                    flag5 = (cx >= 0 && cx < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[cx + cy * lmap6.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap7: LevelMap = this.lmap;
-                    flag6 = (cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei ? lmap7.decoGrid[cx + cy * lmap7.wid] : 0) & 16 == 0;
+                    flag6 = (cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei ? lmap7.decoGrid[cx + cy * lmap7.wid] : 0) & DecoFlags.mask(BgWallHole) == 0;
                 } else {
                     flag6 = false;
                 }
@@ -1329,34 +1330,34 @@ class Sewer extends BiomeDisp {
                     || lmap8.collisions[cx + cy * lmap8.wid] & 225 == 1;
                 if (rpColl) {
                     var lmap9: LevelMap = this.lmap;
-                    flag2 = (cx >= 0 && cx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[cx + cy * lmap9.wid] : 0) & 262144 == 0;
+                    flag2 = (cx >= 0 && cx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[cx + cy * lmap9.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap10: LevelMap = this.lmap;
-                    flag3 = (cx >= 0 && cx < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.decoGrid[cx + cy * lmap10.wid] : 0) & 2 == 0;
+                    flag3 = (cx >= 0 && cx < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.decoGrid[cx + cy * lmap10.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag3 = false;
                 }
                 if (flag3 && cx >= 0 && cx < this.lmap.wid && cy >= 0 && cy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
                     var leftCx: Int = cx - 1;
-                    flag4 = (leftCx >= 0 && leftCx < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[leftCx + cy * lmap11.wid] : 0) & 65536 == 0;
+                    flag4 = (leftCx >= 0 && leftCx < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[leftCx + cy * lmap11.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap12: LevelMap = this.lmap;
                     var rightCx: Int = cx + 1;
-                    flag5 = (rightCx >= 0 && rightCx < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[rightCx + cy * lmap12.wid] : 0) & 65536 == 0;
+                    flag5 = (rightCx >= 0 && rightCx < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[rightCx + cy * lmap12.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap13: LevelMap = this.lmap;
                     var belowCy: Int = cy + 1;
-                    flag = (cx >= 0 && cx < lmap13.wid && belowCy >= 0 && belowCy < lmap13.hei ? lmap13.decoGrid[cx + belowCy * lmap13.wid] : 0) & 4194304 == 0;
+                    flag = (cx >= 0 && cx < lmap13.wid && belowCy >= 0 && belowCy < lmap13.hei ? lmap13.decoGrid[cx + belowCy * lmap13.wid] : 0) & DecoFlags.mask(Ceiling) == 0;
                 } else {
                     flag = false;
                 }
@@ -1364,7 +1365,7 @@ class Sewer extends BiomeDisp {
                     var lmap14: LevelMap = this.lmap;
                     var rightCx: Int = cx + 1;
                     var aboveCy: Int = cy - 1;
-                    (rightCx >= 0 && rightCx < lmap14.wid && aboveCy >= 0 && aboveCy < lmap14.hei ? lmap14.decoGrid[rightCx + aboveCy * lmap14.wid] : 0) & 512 == 0;
+                    (rightCx >= 0 && rightCx < lmap14.wid && aboveCy >= 0 && aboveCy < lmap14.hei ? lmap14.decoGrid[rightCx + aboveCy * lmap14.wid] : 0) & DecoFlags.mask(OnGround) == 0;
                 } else {
                     false;
                 }
@@ -1412,31 +1413,31 @@ class Sewer extends BiomeDisp {
                     || lmap2.collisions[nx + nextNy * lmap2.wid] & 225 == 1;
                 if (!rpColl) {
                     var lmap3: LevelMap = this.lmap;
-                    flag2 = (nx >= 0 && nx < lmap3.wid && nextNy >= 0 && nextNy < lmap3.hei ? lmap3.decoGrid[nx + nextNy * lmap3.wid] : 0) & 262144 == 0;
+                    flag2 = (nx >= 0 && nx < lmap3.wid && nextNy >= 0 && nextNy < lmap3.hei ? lmap3.decoGrid[nx + nextNy * lmap3.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap4: LevelMap = this.lmap;
-                    flag3 = (nx >= 0 && nx < lmap4.wid && nextNy >= 0 && nextNy < lmap4.hei ? lmap4.decoGrid[nx + nextNy * lmap4.wid] : 0) & 16384 == 0;
+                    flag3 = (nx >= 0 && nx < lmap4.wid && nextNy >= 0 && nextNy < lmap4.hei ? lmap4.decoGrid[nx + nextNy * lmap4.wid] : 0) & DecoFlags.mask(Ladder) == 0;
                 } else {
                     flag3 = false;
                 }
                 if (flag3) {
                     var lmap5: LevelMap = this.lmap;
-                    flag4 = (nx >= 0 && nx < lmap5.wid && nextNy >= 0 && nextNy < lmap5.hei ? lmap5.decoGrid[nx + nextNy * lmap5.wid] : 0) & 32768 == 0;
+                    flag4 = (nx >= 0 && nx < lmap5.wid && nextNy >= 0 && nextNy < lmap5.hei ? lmap5.decoGrid[nx + nextNy * lmap5.wid] : 0) & DecoFlags.mask(LadderTop) == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap6: LevelMap = this.lmap;
-                    flag5 = (nx >= 0 && nx < lmap6.wid && nextNy >= 0 && nextNy < lmap6.hei ? lmap6.decoGrid[nx + nextNy * lmap6.wid] : 0) & 2 == 0;
+                    flag5 = (nx >= 0 && nx < lmap6.wid && nextNy >= 0 && nextNy < lmap6.hei ? lmap6.decoGrid[nx + nextNy * lmap6.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap7: LevelMap = this.lmap;
-                    flag6 = (nx >= 0 && nx < lmap7.wid && nextNy >= 0 && nextNy < lmap7.hei ? lmap7.decoGrid[nx + nextNy * lmap7.wid] : 0) & 16 == 0;
+                    flag6 = (nx >= 0 && nx < lmap7.wid && nextNy >= 0 && nextNy < lmap7.hei ? lmap7.decoGrid[nx + nextNy * lmap7.wid] : 0) & DecoFlags.mask(BgWallHole) == 0;
                 } else {
                     flag6 = false;
                 }
@@ -1448,34 +1449,34 @@ class Sewer extends BiomeDisp {
                     || lmap8.collisions[nx + nextNy * lmap8.wid] & 225 == 1;
                 if (rpColl) {
                     var lmap9: LevelMap = this.lmap;
-                    flag2 = (nx >= 0 && nx < lmap9.wid && nextNy >= 0 && nextNy < lmap9.hei ? lmap9.decoGrid[nx + nextNy * lmap9.wid] : 0) & 262144 == 0;
+                    flag2 = (nx >= 0 && nx < lmap9.wid && nextNy >= 0 && nextNy < lmap9.hei ? lmap9.decoGrid[nx + nextNy * lmap9.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap10: LevelMap = this.lmap;
-                    flag3 = (nx >= 0 && nx < lmap10.wid && nextNy >= 0 && nextNy < lmap10.hei ? lmap10.decoGrid[nx + nextNy * lmap10.wid] : 0) & 2 == 0;
+                    flag3 = (nx >= 0 && nx < lmap10.wid && nextNy >= 0 && nextNy < lmap10.hei ? lmap10.decoGrid[nx + nextNy * lmap10.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag3 = false;
                 }
                 if (flag3 && nx >= 0 && nx < this.lmap.wid && nextNy >= 0 && nextNy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
                     var prevNx: Int = nx - 1;
-                    flag4 = (prevNx >= 0 && prevNx < lmap11.wid && nextNy >= 0 && nextNy < lmap11.hei ? lmap11.decoGrid[prevNx + nextNy * lmap11.wid] : 0) & 65536 == 0;
+                    flag4 = (prevNx >= 0 && prevNx < lmap11.wid && nextNy >= 0 && nextNy < lmap11.hei ? lmap11.decoGrid[prevNx + nextNy * lmap11.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap12: LevelMap = this.lmap;
                     var nextNx: Int = nx + 1;
-                    flag5 = (nextNx >= 0 && nextNx < lmap12.wid && nextNy >= 0 && nextNy < lmap12.hei ? lmap12.decoGrid[nextNx + nextNy * lmap12.wid] : 0) & 65536 == 0;
+                    flag5 = (nextNx >= 0 && nextNx < lmap12.wid && nextNy >= 0 && nextNy < lmap12.hei ? lmap12.decoGrid[nextNx + nextNy * lmap12.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap13: LevelMap = this.lmap;
                     var nextNextNy: Int = nextNy + 1;
-                    flag = (nx >= 0 && nx < lmap13.wid && nextNextNy >= 0 && nextNextNy < lmap13.hei ? lmap13.decoGrid[nx + nextNextNy * lmap13.wid] : 0) & 4194304 == 0;
+                    flag = (nx >= 0 && nx < lmap13.wid && nextNextNy >= 0 && nextNextNy < lmap13.hei ? lmap13.decoGrid[nx + nextNextNy * lmap13.wid] : 0) & DecoFlags.mask(Ceiling) == 0;
                 } else {
                     flag = false;
                 }
@@ -1483,7 +1484,7 @@ class Sewer extends BiomeDisp {
                     var lmap14: LevelMap = this.lmap;
                     var nextNx: Int = nx + 1;
                     var prevNextNy: Int = nextNy - 1;
-                    (nextNx >= 0 && nextNx < lmap14.wid && prevNextNy >= 0 && prevNextNy < lmap14.hei ? lmap14.decoGrid[nextNx + prevNextNy * lmap14.wid] : 0) & 512 == 0;
+                    (nextNx >= 0 && nextNx < lmap14.wid && prevNextNy >= 0 && prevNextNy < lmap14.hei ? lmap14.decoGrid[nextNx + prevNextNy * lmap14.wid] : 0) & DecoFlags.mask(OnGround) == 0;
                 } else {
                     false;
                 }
@@ -1499,31 +1500,31 @@ class Sewer extends BiomeDisp {
                     || lmap2.collisions[nx + prevNy * lmap2.wid] & 225 == 1;
                 if (!rpColl) {
                     var lmap3: LevelMap = this.lmap;
-                    flag2 = (nx >= 0 && nx < lmap3.wid && prevNy >= 0 && prevNy < lmap3.hei ? lmap3.decoGrid[nx + prevNy * lmap3.wid] : 0) & 262144 == 0;
+                    flag2 = (nx >= 0 && nx < lmap3.wid && prevNy >= 0 && prevNy < lmap3.hei ? lmap3.decoGrid[nx + prevNy * lmap3.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap4: LevelMap = this.lmap;
-                    flag3 = (nx >= 0 && nx < lmap4.wid && prevNy >= 0 && prevNy < lmap4.hei ? lmap4.decoGrid[nx + prevNy * lmap4.wid] : 0) & 16384 == 0;
+                    flag3 = (nx >= 0 && nx < lmap4.wid && prevNy >= 0 && prevNy < lmap4.hei ? lmap4.decoGrid[nx + prevNy * lmap4.wid] : 0) & DecoFlags.mask(Ladder) == 0;
                 } else {
                     flag3 = false;
                 }
                 if (flag3) {
                     var lmap5: LevelMap = this.lmap;
-                    flag4 = (nx >= 0 && nx < lmap5.wid && prevNy >= 0 && prevNy < lmap5.hei ? lmap5.decoGrid[nx + prevNy * lmap5.wid] : 0) & 32768 == 0;
+                    flag4 = (nx >= 0 && nx < lmap5.wid && prevNy >= 0 && prevNy < lmap5.hei ? lmap5.decoGrid[nx + prevNy * lmap5.wid] : 0) & DecoFlags.mask(LadderTop) == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap6: LevelMap = this.lmap;
-                    flag5 = (nx >= 0 && nx < lmap6.wid && prevNy >= 0 && prevNy < lmap6.hei ? lmap6.decoGrid[nx + prevNy * lmap6.wid] : 0) & 2 == 0;
+                    flag5 = (nx >= 0 && nx < lmap6.wid && prevNy >= 0 && prevNy < lmap6.hei ? lmap6.decoGrid[nx + prevNy * lmap6.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap7: LevelMap = this.lmap;
-                    flag6 = (nx >= 0 && nx < lmap7.wid && prevNy >= 0 && prevNy < lmap7.hei ? lmap7.decoGrid[nx + prevNy * lmap7.wid] : 0) & 16 == 0;
+                    flag6 = (nx >= 0 && nx < lmap7.wid && prevNy >= 0 && prevNy < lmap7.hei ? lmap7.decoGrid[nx + prevNy * lmap7.wid] : 0) & DecoFlags.mask(BgWallHole) == 0;
                 } else {
                     flag6 = false;
                 }
@@ -1535,34 +1536,34 @@ class Sewer extends BiomeDisp {
                     || lmap8.collisions[nx + prevNy * lmap8.wid] & 225 == 1;
                 if (rpColl) {
                     var lmap9: LevelMap = this.lmap;
-                    flag2 = (nx >= 0 && nx < lmap9.wid && prevNy >= 0 && prevNy < lmap9.hei ? lmap9.decoGrid[nx + prevNy * lmap9.wid] : 0) & 262144 == 0;
+                    flag2 = (nx >= 0 && nx < lmap9.wid && prevNy >= 0 && prevNy < lmap9.hei ? lmap9.decoGrid[nx + prevNy * lmap9.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap10: LevelMap = this.lmap;
-                    flag3 = (nx >= 0 && nx < lmap10.wid && prevNy >= 0 && prevNy < lmap10.hei ? lmap10.decoGrid[nx + prevNy * lmap10.wid] : 0) & 2 == 0;
+                    flag3 = (nx >= 0 && nx < lmap10.wid && prevNy >= 0 && prevNy < lmap10.hei ? lmap10.decoGrid[nx + prevNy * lmap10.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag3 = false;
                 }
                 if (flag3 && nx >= 0 && nx < this.lmap.wid && prevNy >= 0 && prevNy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
                     var prevNx: Int = nx - 1;
-                    flag4 = (prevNx >= 0 && prevNx < lmap11.wid && prevNy >= 0 && prevNy < lmap11.hei ? lmap11.decoGrid[prevNx + prevNy * lmap11.wid] : 0) & 65536 == 0;
+                    flag4 = (prevNx >= 0 && prevNx < lmap11.wid && prevNy >= 0 && prevNy < lmap11.hei ? lmap11.decoGrid[prevNx + prevNy * lmap11.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap12: LevelMap = this.lmap;
                     var nextNx: Int = nx + 1;
-                    flag5 = (nextNx >= 0 && nextNx < lmap12.wid && prevNy >= 0 && prevNy < lmap12.hei ? lmap12.decoGrid[nextNx + prevNy * lmap12.wid] : 0) & 65536 == 0;
+                    flag5 = (nextNx >= 0 && nextNx < lmap12.wid && prevNy >= 0 && prevNy < lmap12.hei ? lmap12.decoGrid[nextNx + prevNy * lmap12.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap13: LevelMap = this.lmap;
                     var nextPrevNy: Int = prevNy + 1;
-                    flag = (nx >= 0 && nx < lmap13.wid && nextPrevNy >= 0 && nextPrevNy < lmap13.hei ? lmap13.decoGrid[nx + nextPrevNy * lmap13.wid] : 0) & 4194304 == 0;
+                    flag = (nx >= 0 && nx < lmap13.wid && nextPrevNy >= 0 && nextPrevNy < lmap13.hei ? lmap13.decoGrid[nx + nextPrevNy * lmap13.wid] : 0) & DecoFlags.mask(Ceiling) == 0;
                 } else {
                     flag = false;
                 }
@@ -1570,7 +1571,7 @@ class Sewer extends BiomeDisp {
                     var lmap14: LevelMap = this.lmap;
                     var nextNx: Int = nx + 1;
                     var prevPrevNy: Int = prevNy - 1;
-                    (nextNx >= 0 && nextNx < lmap14.wid && prevPrevNy >= 0 && prevPrevNy < lmap14.hei ? lmap14.decoGrid[nextNx + prevPrevNy * lmap14.wid] : 0) & 512 == 0;
+                    (nextNx >= 0 && nextNx < lmap14.wid && prevPrevNy >= 0 && prevPrevNy < lmap14.hei ? lmap14.decoGrid[nextNx + prevPrevNy * lmap14.wid] : 0) & DecoFlags.mask(OnGround) == 0;
                 } else {
                     false;
                 }
@@ -1606,31 +1607,31 @@ class Sewer extends BiomeDisp {
                     || lmap2.collisions[nextNx + ny * lmap2.wid] & 225 == 1;
                 if (!rpColl) {
                     var lmap3: LevelMap = this.lmap;
-                    flag2 = (nextNx >= 0 && nextNx < lmap3.wid && ny >= 0 && ny < lmap3.hei ? lmap3.decoGrid[nextNx + ny * lmap3.wid] : 0) & 262144 == 0;
+                    flag2 = (nextNx >= 0 && nextNx < lmap3.wid && ny >= 0 && ny < lmap3.hei ? lmap3.decoGrid[nextNx + ny * lmap3.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap4: LevelMap = this.lmap;
-                    flag3 = (nextNx >= 0 && nextNx < lmap4.wid && ny >= 0 && ny < lmap4.hei ? lmap4.decoGrid[nextNx + ny * lmap4.wid] : 0) & 16384 == 0;
+                    flag3 = (nextNx >= 0 && nextNx < lmap4.wid && ny >= 0 && ny < lmap4.hei ? lmap4.decoGrid[nextNx + ny * lmap4.wid] : 0) & DecoFlags.mask(Ladder) == 0;
                 } else {
                     flag3 = false;
                 }
                 if (flag3) {
                     var lmap5: LevelMap = this.lmap;
-                    flag4 = (nextNx >= 0 && nextNx < lmap5.wid && ny >= 0 && ny < lmap5.hei ? lmap5.decoGrid[nextNx + ny * lmap5.wid] : 0) & 32768 == 0;
+                    flag4 = (nextNx >= 0 && nextNx < lmap5.wid && ny >= 0 && ny < lmap5.hei ? lmap5.decoGrid[nextNx + ny * lmap5.wid] : 0) & DecoFlags.mask(LadderTop) == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap6: LevelMap = this.lmap;
-                    flag5 = (nextNx >= 0 && nextNx < lmap6.wid && ny >= 0 && ny < lmap6.hei ? lmap6.decoGrid[nextNx + ny * lmap6.wid] : 0) & 2 == 0;
+                    flag5 = (nextNx >= 0 && nextNx < lmap6.wid && ny >= 0 && ny < lmap6.hei ? lmap6.decoGrid[nextNx + ny * lmap6.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap7: LevelMap = this.lmap;
-                    flag6 = (nextNx >= 0 && nextNx < lmap7.wid && ny >= 0 && ny < lmap7.hei ? lmap7.decoGrid[nextNx + ny * lmap7.wid] : 0) & 16 == 0;
+                    flag6 = (nextNx >= 0 && nextNx < lmap7.wid && ny >= 0 && ny < lmap7.hei ? lmap7.decoGrid[nextNx + ny * lmap7.wid] : 0) & DecoFlags.mask(BgWallHole) == 0;
                 } else {
                     flag6 = false;
                 }
@@ -1642,34 +1643,34 @@ class Sewer extends BiomeDisp {
                     || lmap8.collisions[nextNx + ny * lmap8.wid] & 225 == 1;
                 if (rpColl) {
                     var lmap9: LevelMap = this.lmap;
-                    flag2 = (nextNx >= 0 && nextNx < lmap9.wid && ny >= 0 && ny < lmap9.hei ? lmap9.decoGrid[nextNx + ny * lmap9.wid] : 0) & 262144 == 0;
+                    flag2 = (nextNx >= 0 && nextNx < lmap9.wid && ny >= 0 && ny < lmap9.hei ? lmap9.decoGrid[nextNx + ny * lmap9.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap10: LevelMap = this.lmap;
-                    flag3 = (nextNx >= 0 && nextNx < lmap10.wid && ny >= 0 && ny < lmap10.hei ? lmap10.decoGrid[nextNx + ny * lmap10.wid] : 0) & 2 == 0;
+                    flag3 = (nextNx >= 0 && nextNx < lmap10.wid && ny >= 0 && ny < lmap10.hei ? lmap10.decoGrid[nextNx + ny * lmap10.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag3 = false;
                 }
                 if (flag3 && nextNx >= 0 && nextNx < this.lmap.wid && ny >= 0 && ny < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
                     var prevNextNx: Int = nextNx - 1;
-                    flag4 = (prevNextNx >= 0 && prevNextNx < lmap11.wid && ny >= 0 && ny < lmap11.hei ? lmap11.decoGrid[prevNextNx + ny * lmap11.wid] : 0) & 65536 == 0;
+                    flag4 = (prevNextNx >= 0 && prevNextNx < lmap11.wid && ny >= 0 && ny < lmap11.hei ? lmap11.decoGrid[prevNextNx + ny * lmap11.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap12: LevelMap = this.lmap;
                     var nextNextNx: Int = nextNx + 1;
-                    flag5 = (nextNextNx >= 0 && nextNextNx < lmap12.wid && ny >= 0 && ny < lmap12.hei ? lmap12.decoGrid[nextNextNx + ny * lmap12.wid] : 0) & 65536 == 0;
+                    flag5 = (nextNextNx >= 0 && nextNextNx < lmap12.wid && ny >= 0 && ny < lmap12.hei ? lmap12.decoGrid[nextNextNx + ny * lmap12.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap13: LevelMap = this.lmap;
                     var nextNy: Int = ny + 1;
-                    flag = (nextNx >= 0 && nextNx < lmap13.wid && nextNy >= 0 && nextNy < lmap13.hei ? lmap13.decoGrid[nextNx + nextNy * lmap13.wid] : 0) & 4194304 == 0;
+                    flag = (nextNx >= 0 && nextNx < lmap13.wid && nextNy >= 0 && nextNy < lmap13.hei ? lmap13.decoGrid[nextNx + nextNy * lmap13.wid] : 0) & DecoFlags.mask(Ceiling) == 0;
                 } else {
                     flag = false;
                 }
@@ -1677,7 +1678,7 @@ class Sewer extends BiomeDisp {
                     var lmap14: LevelMap = this.lmap;
                     var nextNextNx: Int = nextNx + 1;
                     var prevNy: Int = ny - 1;
-                    (nextNextNx >= 0 && nextNextNx < lmap14.wid && prevNy >= 0 && prevNy < lmap14.hei ? lmap14.decoGrid[nextNextNx + prevNy * lmap14.wid] : 0) & 512 == 0;
+                    (nextNextNx >= 0 && nextNextNx < lmap14.wid && prevNy >= 0 && prevNy < lmap14.hei ? lmap14.decoGrid[nextNextNx + prevNy * lmap14.wid] : 0) & DecoFlags.mask(OnGround) == 0;
                 } else {
                     false;
                 }
@@ -1693,31 +1694,31 @@ class Sewer extends BiomeDisp {
                     || lmap2.collisions[prevNx + ny * lmap2.wid] & 225 == 1;
                 if (!rpColl) {
                     var lmap3: LevelMap = this.lmap;
-                    flag2 = (prevNx >= 0 && prevNx < lmap3.wid && ny >= 0 && ny < lmap3.hei ? lmap3.decoGrid[prevNx + ny * lmap3.wid] : 0) & 262144 == 0;
+                    flag2 = (prevNx >= 0 && prevNx < lmap3.wid && ny >= 0 && ny < lmap3.hei ? lmap3.decoGrid[prevNx + ny * lmap3.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap4: LevelMap = this.lmap;
-                    flag3 = (prevNx >= 0 && prevNx < lmap4.wid && ny >= 0 && ny < lmap4.hei ? lmap4.decoGrid[prevNx + ny * lmap4.wid] : 0) & 16384 == 0;
+                    flag3 = (prevNx >= 0 && prevNx < lmap4.wid && ny >= 0 && ny < lmap4.hei ? lmap4.decoGrid[prevNx + ny * lmap4.wid] : 0) & DecoFlags.mask(Ladder) == 0;
                 } else {
                     flag3 = false;
                 }
                 if (flag3) {
                     var lmap5: LevelMap = this.lmap;
-                    flag4 = (prevNx >= 0 && prevNx < lmap5.wid && ny >= 0 && ny < lmap5.hei ? lmap5.decoGrid[prevNx + ny * lmap5.wid] : 0) & 32768 == 0;
+                    flag4 = (prevNx >= 0 && prevNx < lmap5.wid && ny >= 0 && ny < lmap5.hei ? lmap5.decoGrid[prevNx + ny * lmap5.wid] : 0) & DecoFlags.mask(LadderTop) == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap6: LevelMap = this.lmap;
-                    flag5 = (prevNx >= 0 && prevNx < lmap6.wid && ny >= 0 && ny < lmap6.hei ? lmap6.decoGrid[prevNx + ny * lmap6.wid] : 0) & 2 == 0;
+                    flag5 = (prevNx >= 0 && prevNx < lmap6.wid && ny >= 0 && ny < lmap6.hei ? lmap6.decoGrid[prevNx + ny * lmap6.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap7: LevelMap = this.lmap;
-                    flag6 = (prevNx >= 0 && prevNx < lmap7.wid && ny >= 0 && ny < lmap7.hei ? lmap7.decoGrid[prevNx + ny * lmap7.wid] : 0) & 16 == 0;
+                    flag6 = (prevNx >= 0 && prevNx < lmap7.wid && ny >= 0 && ny < lmap7.hei ? lmap7.decoGrid[prevNx + ny * lmap7.wid] : 0) & DecoFlags.mask(BgWallHole) == 0;
                 } else {
                     flag6 = false;
                 }
@@ -1729,34 +1730,34 @@ class Sewer extends BiomeDisp {
                     || lmap8.collisions[prevNx + ny * lmap8.wid] & 225 == 1;
                 if (rpColl) {
                     var lmap9: LevelMap = this.lmap;
-                    flag2 = (prevNx >= 0 && prevNx < lmap9.wid && ny >= 0 && ny < lmap9.hei ? lmap9.decoGrid[prevNx + ny * lmap9.wid] : 0) & 262144 == 0;
+                    flag2 = (prevNx >= 0 && prevNx < lmap9.wid && ny >= 0 && ny < lmap9.hei ? lmap9.decoGrid[prevNx + ny * lmap9.wid] : 0) & DecoFlags.mask(WallUsed) == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap10: LevelMap = this.lmap;
-                    flag3 = (prevNx >= 0 && prevNx < lmap10.wid && ny >= 0 && ny < lmap10.hei ? lmap10.decoGrid[prevNx + ny * lmap10.wid] : 0) & 2 == 0;
+                    flag3 = (prevNx >= 0 && prevNx < lmap10.wid && ny >= 0 && ny < lmap10.hei ? lmap10.decoGrid[prevNx + ny * lmap10.wid] : 0) & DecoFlags.mask(NoDeco) == 0;
                 } else {
                     flag3 = false;
                 }
                 if (flag3 && prevNx >= 0 && prevNx < this.lmap.wid && ny >= 0 && ny < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
                     var prevPrevNx: Int = prevNx - 1;
-                    flag4 = (prevPrevNx >= 0 && prevPrevNx < lmap11.wid && ny >= 0 && ny < lmap11.hei ? lmap11.decoGrid[prevPrevNx + ny * lmap11.wid] : 0) & 65536 == 0;
+                    flag4 = (prevPrevNx >= 0 && prevPrevNx < lmap11.wid && ny >= 0 && ny < lmap11.hei ? lmap11.decoGrid[prevPrevNx + ny * lmap11.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap12: LevelMap = this.lmap;
                     var nextPrevNx: Int = prevNx + 1;
-                    flag5 = (nextPrevNx >= 0 && nextPrevNx < lmap12.wid && ny >= 0 && ny < lmap12.hei ? lmap12.decoGrid[nextPrevNx + ny * lmap12.wid] : 0) & 65536 == 0;
+                    flag5 = (nextPrevNx >= 0 && nextPrevNx < lmap12.wid && ny >= 0 && ny < lmap12.hei ? lmap12.decoGrid[nextPrevNx + ny * lmap12.wid] : 0) & DecoFlags.mask(NearWall) == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap13: LevelMap = this.lmap;
                     var nextNy: Int = ny + 1;
-                    flag = (prevNx >= 0 && prevNx < lmap13.wid && nextNy >= 0 && nextNy < lmap13.hei ? lmap13.decoGrid[prevNx + nextNy * lmap13.wid] : 0) & 4194304 == 0;
+                    flag = (prevNx >= 0 && prevNx < lmap13.wid && nextNy >= 0 && nextNy < lmap13.hei ? lmap13.decoGrid[prevNx + nextNy * lmap13.wid] : 0) & DecoFlags.mask(Ceiling) == 0;
                 } else {
                     flag = false;
                 }
@@ -1764,7 +1765,7 @@ class Sewer extends BiomeDisp {
                     var lmap14: LevelMap = this.lmap;
                     var nextPrevNx: Int = prevNx + 1;
                     var prevNy: Int = ny - 1;
-                    (nextPrevNx >= 0 && nextPrevNx < lmap14.wid && prevNy >= 0 && prevNy < lmap14.hei ? lmap14.decoGrid[nextPrevNx + prevNy * lmap14.wid] : 0) & 512 == 0;
+                    (nextPrevNx >= 0 && nextPrevNx < lmap14.wid && prevNy >= 0 && prevNy < lmap14.hei ? lmap14.decoGrid[nextPrevNx + prevNy * lmap14.wid] : 0) & DecoFlags.mask(OnGround) == 0;
                 } else {
                     false;
                 }
@@ -1801,7 +1802,7 @@ class Sewer extends BiomeDisp {
         var cellIdx: Int = cx + cy * lmap.wid;
         var decoGrid: Array<Int> = lmap.decoGrid;
         var varrmw: Int = decoGrid[cellIdx];
-        decoGrid[cellIdx] = varrmw | 262144;
+        decoGrid[cellIdx] = varrmw | DecoFlags.mask(WallUsed);
         return pipe;
     }
 

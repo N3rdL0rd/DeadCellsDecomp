@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoTypes.DecoZone;
 import level.JunkMode;
 import level.LevelMap;
@@ -256,7 +257,7 @@ class DookuCastle extends BiomeDisp {
                         for (i2 in 0...rWid) {
                             var n2: Int = rX + i2;
                             var n3: Int = rY + i;
-                            lmap2.decoGrid[n2 + n3 * lmap2.wid] = (lmap2.decoGrid[n2 + n3 * lmap2.wid] : Int) | 32;
+                            lmap2.decoGrid[n2 + n3 * lmap2.wid] = (lmap2.decoGrid[n2 + n3 * lmap2.wid] : Int) | DecoFlags.mask(NoBgWallHole);
                         }
                     }
                     var lmap3: LevelMap = this.lmap;
@@ -279,7 +280,7 @@ class DookuCastle extends BiomeDisp {
                         for (i6 in 0...mWidth2) {
                             var n9: Int = n7 + i6;
                             var n10: Int = n8 + i5;
-                            lmap4.decoGrid[n9 + n10 * lmap4.wid] = (lmap4.decoGrid[n9 + n10 * lmap4.wid] : Int) | 18;
+                            lmap4.decoGrid[n9 + n10 * lmap4.wid] = (lmap4.decoGrid[n9 + n10 * lmap4.wid] : Int) | DecoFlags.mask(NoDeco, BgWallHole);
                         }
                     }
                     this.createHoles(r, false, true);
@@ -331,9 +332,9 @@ class DookuCastle extends BiomeDisp {
 
     public override function decorateZone(z: DecoZone): Void {
         super.decorateZone(z);
-        if (z.gFlags & 64 == 0 && z.flags & 256 == 0) {
+        if (!DecoFlags.has(z.gFlags, Collision) && !DecoFlags.has(z.flags, Invisible)) {
             if (z.hasGround) {
-                if (z.flags & 16 == 0 && z.flags & 8 != 0) {
+                if (!DecoFlags.has(z.flags, BgWallHole) && DecoFlags.has(z.flags, BgWall)) {
                     if (z.xmax - z.xmin >= 7 && z.ymax - z.ymin >= 5) {
                         var rng2: Rand = this.rng;
                         var seed: Float;
@@ -362,9 +363,9 @@ class DookuCastle extends BiomeDisp {
                 }
             }
             if (!z.hasGround) {
-                if (z.hasCeiling && z.flags & 262144 == 0 && z.ymax - z.ymin > 4) {
+                if (z.hasCeiling && !DecoFlags.has(z.flags, WallUsed) && z.ymax - z.ymin > 4) {
                     var flag: Bool;
-                    if (z.flags & 16 == 0) {
+                    if (!DecoFlags.has(z.flags, BgWallHole)) {
                         var rng4: Rand = this.rng;
                         var seed3: Float = (rng4.seed * 16807.0) % 2147483647.0;
                         rng4.seed = seed3;
@@ -376,7 +377,7 @@ class DookuCastle extends BiomeDisp {
                         this.addSuspendedCages(z);
                     }
                 }
-                if (z.flags & 16 == 0 && z.flags & 8 != 0) {
+                if (!DecoFlags.has(z.flags, BgWallHole) && DecoFlags.has(z.flags, BgWall)) {
                 }
             }
             return;
@@ -429,7 +430,7 @@ class DookuCastle extends BiomeDisp {
                 this.addAnimatedPainting(x, y);
             } else {
                 tile = alcove.tile;
-                var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, tile, x, y, 786432, 262144, null, null, null, null);
+                var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, tile, x, y, DecoFlags.mask(WallUsed, GroundUsed), DecoFlags.mask(WallUsed), null, null, null, null);
                 if (t == null) {
                     continue;
                 }
@@ -592,7 +593,7 @@ class DookuCastle extends BiomeDisp {
         }
         var centerOffset: Int = Std.int(toFill / 2);
         for (window in windowsToPlace) {
-            this.placeWindow(window.x + centerOffset, window.y, z.ymax - z.ymin + 1, 4, "windowSmallBot", 2, "windowSmallMid", 1, "windowSmallTop", 3, 262144);
+            this.placeWindow(window.x + centerOffset, window.y, z.ymax - z.ymin + 1, 4, "windowSmallBot", 2, "windowSmallMid", 1, "windowSmallTop", 3, DecoFlags.mask(WallUsed));
         }
     }
 
@@ -707,62 +708,62 @@ class DookuCastle extends BiomeDisp {
         var idx: Int = cx + -1 + floorCy * lmap2.wid;
         var decoGrid2: Array<Int> = lmap2.decoGrid;
         var varrmw: Int = decoGrid2[idx];
-        decoGrid2[idx] = varrmw | 524288;
+        decoGrid2[idx] = varrmw | DecoFlags.mask(GroundUsed);
         var lmap3: LevelMap = this.lmap;
         var idx2: Int = cx + -1 + (cy + -1) * lmap3.wid;
         var decoGrid3: Array<Int> = lmap3.decoGrid;
         var varrmw: Int = decoGrid3[idx2];
-        decoGrid3[idx2] = varrmw | 262144;
+        decoGrid3[idx2] = varrmw | DecoFlags.mask(WallUsed);
         var lmap4: LevelMap = this.lmap;
         var idx3: Int = cx + -1 + cy * lmap4.wid;
         var decoGrid4: Array<Int> = lmap4.decoGrid;
         var varrmw: Int = decoGrid4[idx3];
-        decoGrid4[idx3] = varrmw | 262144;
+        decoGrid4[idx3] = varrmw | DecoFlags.mask(WallUsed);
         var lmap5: LevelMap = this.lmap;
         var idx4: Int = cx + -1 + (cy + 1) * lmap5.wid;
         var decoGrid5: Array<Int> = lmap5.decoGrid;
         var varrmw: Int = decoGrid5[idx4];
-        decoGrid5[idx4] = varrmw | 262144;
+        decoGrid5[idx4] = varrmw | DecoFlags.mask(WallUsed);
         var lmap6: LevelMap = this.lmap;
         var cellIdx: Int = cx + floorCy * lmap6.wid;
         var decoGrid6: Array<Int> = lmap6.decoGrid;
         var varrmw: Int = decoGrid6[cellIdx];
-        decoGrid6[cellIdx] = varrmw | 524288;
+        decoGrid6[cellIdx] = varrmw | DecoFlags.mask(GroundUsed);
         var lmap7: LevelMap = this.lmap;
         var cellIdx2: Int = cx + (cy + -1) * lmap7.wid;
         var decoGrid7: Array<Int> = lmap7.decoGrid;
         var varrmw: Int = decoGrid7[cellIdx2];
-        decoGrid7[cellIdx2] = varrmw | 262144;
+        decoGrid7[cellIdx2] = varrmw | DecoFlags.mask(WallUsed);
         var lmap8: LevelMap = this.lmap;
         var cellIdx3: Int = cx + cy * lmap8.wid;
         var decoGrid8: Array<Int> = lmap8.decoGrid;
         var varrmw: Int = decoGrid8[cellIdx3];
-        decoGrid8[cellIdx3] = varrmw | 262144;
+        decoGrid8[cellIdx3] = varrmw | DecoFlags.mask(WallUsed);
         var lmap9: LevelMap = this.lmap;
         var cellIdx4: Int = cx + (cy + 1) * lmap9.wid;
         var decoGrid9: Array<Int> = lmap9.decoGrid;
         var varrmw: Int = decoGrid9[cellIdx4];
-        decoGrid9[cellIdx4] = varrmw | 262144;
+        decoGrid9[cellIdx4] = varrmw | DecoFlags.mask(WallUsed);
         var lmap10: LevelMap = this.lmap;
         var idx5: Int = cx + 1 + floorCy * lmap10.wid;
         var decoGrid10: Array<Int> = lmap10.decoGrid;
         var varrmw: Int = decoGrid10[idx5];
-        decoGrid10[idx5] = varrmw | 524288;
+        decoGrid10[idx5] = varrmw | DecoFlags.mask(GroundUsed);
         var lmap11: LevelMap = this.lmap;
         var idx6: Int = cx + 1 + (cy + -1) * lmap11.wid;
         var decoGrid11: Array<Int> = lmap11.decoGrid;
         var varrmw: Int = decoGrid11[idx6];
-        decoGrid11[idx6] = varrmw | 262144;
+        decoGrid11[idx6] = varrmw | DecoFlags.mask(WallUsed);
         var lmap12: LevelMap = this.lmap;
         var idx7: Int = cx + 1 + cy * lmap12.wid;
         var decoGrid12: Array<Int> = lmap12.decoGrid;
         var varrmw: Int = decoGrid12[idx7];
-        decoGrid12[idx7] = varrmw | 262144;
+        decoGrid12[idx7] = varrmw | DecoFlags.mask(WallUsed);
         var lmap13: LevelMap = this.lmap;
         var idx8: Int = cx + 1 + (cy + 1) * lmap13.wid;
         var decoGrid13: Array<Int> = lmap13.decoGrid;
         var varrmw: Int = decoGrid13[idx8];
-        decoGrid13[idx8] = varrmw | 262144;
+        decoGrid13[idx8] = varrmw | DecoFlags.mask(WallUsed);
     }
 
     public override function renderBackWalls(): Void {
@@ -787,13 +788,13 @@ class DookuCastle extends BiomeDisp {
                 var lmap4: LevelMap = this.lmap;
                 var decoGrid3: Int = (x >= 0 && x < lmap4.wid && y >= 0 && y < lmap4.hei ? lmap4.decoGrid[x + y * lmap4.wid] : 0);
                 var flag: Bool;
-                if (decoGrid3 & 8 == 0) {
+                if (!DecoFlags.has(decoGrid3, BgWall)) {
                     var lmap2: LevelMap = this.lmap;
                     var decoGrid4: Int = (x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei ? lmap2.decoGrid[x + y * lmap2.wid] : 0);
-                    if (decoGrid4 & 64 != 0) {
+                    if (DecoFlags.has(decoGrid4, Collision)) {
                         var lmap3: LevelMap = this.lmap;
                         var decoGrid5: Int = (x >= 0 && x < lmap3.wid && y >= 0 && y < lmap3.hei ? lmap3.decoGrid[x + y * lmap3.wid] : 0);
-                        flag = decoGrid5 & 128 != 0;
+                        flag = DecoFlags.has(decoGrid5, OneWay);
                     } else {
                         flag = true;
                     }
@@ -845,7 +846,7 @@ class DookuCastle extends BiomeDisp {
                 var decoGrid: Array<Int>;
                 decoGrid = lmap5.decoGrid;
                 var varrmw: Int = decoGrid[cellIdx];
-                decoGrid[cellIdx] = varrmw | 262144;
+                decoGrid[cellIdx] = varrmw | DecoFlags.mask(WallUsed);
             }
         }
     }
@@ -870,7 +871,7 @@ class DookuCastle extends BiomeDisp {
                 } else {
                     df = 0;
                 }
-                if (df & 24 == 8 && canPlaceFrise(cx, cy)) {
+                if (df & DecoFlags.mask(BgWall, BgWallHole) == DecoFlags.mask(BgWall) && canPlaceFrise(cx, cy)) {
                     var canPlace: Bool = true;
                     tileToAdd = "frieze";
                     var collRight: Bool = canPlaceFrise(cx + 1, cy);
@@ -962,7 +963,7 @@ class DookuCastle extends BiomeDisp {
                     var lmap2: LevelMap = this.lmap;
                     var xx: Int = cx - 1;
                     var decoGrid3: Int = (xx >= 0 && xx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[xx + cy * lmap2.wid] : 0);
-                    if (decoGrid3 & 1 == 0) {
+                    if (!DecoFlags.has(decoGrid3, Tmp)) {
                         if (widthLeft < 2) {
                             tile = "crenelSmallLeft";
                             widthLeft = 1;
@@ -1019,7 +1020,7 @@ class DookuCastle extends BiomeDisp {
                         var lmap3: LevelMap = this.lmap;
                         var xx2: Int = cx + 1;
                         var decoGrid4: Int = (xx2 >= 0 && xx2 < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[xx2 + cy * lmap3.wid] : 0);
-                        if (decoGrid4 & 64 != 0) {
+                        if (DecoFlags.has(decoGrid4, Collision)) {
                             tile = "crenelSlopeLeft";
                         } else {
                             tile = "crenelSlopeRight";
@@ -1039,7 +1040,7 @@ class DookuCastle extends BiomeDisp {
                     var decoGrid: Array<Int>;
                     decoGrid = lmap4.decoGrid;
                     var varrmw: Int = decoGrid[idx];
-                    decoGrid[idx] = varrmw | 1;
+                    decoGrid[idx] = varrmw | DecoFlags.mask(Tmp);
                 }
             }
         }
@@ -1060,7 +1061,7 @@ class DookuCastle extends BiomeDisp {
                 var idx: Int = x + y * r.wid;
                 var len: Int = rGrid.length;
                 var v: Int = (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei) ? lmap.decoGrid[cx + cy * lmap.wid] : 0;
-                rGrid[idx] = v & 32 == 0;
+                rGrid[idx] = !DecoFlags.has(v, NoBgWallHole);
             }
         }
         return rGrid;
@@ -1198,46 +1199,46 @@ class DookuCastle extends BiomeDisp {
                 }
             }
         }
-        super.addTile(this.groupBackWalls, nameBot, cx, cy, 0.0, 1.0, 0.0, 1.0, 262160, null, null, null, null, null);
+        super.addTile(this.groupBackWalls, nameBot, cx, cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(BgWallHole, WallUsed), null, null, null, null, null);
         super.addDecoLight((cx + wid / 1.5) * 24.0, (cy - botHei / 2.0) * 24.0, "DookuCastleWindow");
         var remainingHei: Int = hei - botHei;
         cy -= botHei;
         while (remainingHei >= topHei + midHei) {
-            super.addTile(this.groupBackWalls, nameMid, cx, cy, 0.0, 1.0, 0.0, 1.0, 262160, null, null, null, null, null);
+            super.addTile(this.groupBackWalls, nameMid, cx, cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(BgWallHole, WallUsed), null, null, null, null, null);
             var value: Float = (cx + wid / 1.5) * 24.0;
             var cy2: Float = cy;
             super.addDecoLight(value, (cy2 - midHei / 2.0) * 24.0, "DookuCastleWindow");
             remainingHei -= midHei;
             cy -= midHei;
         }
-        super.addTile(this.groupBackWalls, nameTop, cx, cy, 0.0, 1.0, 0.0, 1.0, 262160, null, null, null, null, null);
+        super.addTile(this.groupBackWalls, nameTop, cx, cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(BgWallHole, WallUsed), null, null, null, null, null);
         super.addDecoLight((cx + wid / 1.5) * 24.0, (cy - topHei / 2.0) * 24.0, "DookuCastleWindow");
     }
 
     public function placeColumn(cx: Int, cyTop: Int, cyBot: Int, hei: Int, nameBot: String, nameMid: String, nameBeforeTop: String, nameTop: String, nameLeftCorner: String, nameRightCorner: String, overrideGroup: StaticGeometryGroup): Void {
         var group: StaticGeometryGroup = (overrideGroup == null ? this.groupBackWallProps : overrideGroup);
         if (nameLeftCorner != null && nameTop != null) {
-            super.addTile(group, nameLeftCorner, cx, cyTop, 0.0, 1.0, 1.0, 0.0, 262144, null, null, null, null, null);
+            super.addTile(group, nameLeftCorner, cx, cyTop, 0.0, 1.0, 1.0, 0.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
         }
         var topHei: Int = 0;
         var topWid: Int = 0;
         if (nameTop != null) {
-            var topTile: h2d.Tile = super.addTile(group, nameTop, cx, cyTop, 0.0, 1.0, 0.0, 0.0, 262144, null, null, null, null, null);
+            var topTile: h2d.Tile = super.addTile(group, nameTop, cx, cyTop, 0.0, 1.0, 0.0, 0.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
             topHei = Math.ceil(topTile.height / 24.0);
             topWid = Math.ceil(topTile.width / 24.0);
         }
         if (nameRightCorner != null && nameTop != null) {
-            super.addTile(group, nameRightCorner, cx + topWid, cyTop, 0.0, 1.0, 0.0, 0.0, 262144, null, null, null, null, null);
+            super.addTile(group, nameRightCorner, cx + topWid, cyTop, 0.0, 1.0, 0.0, 0.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
         }
         cyTop += topHei;
-        var beforeTopTile: h2d.Tile = super.addTile(group, nameBeforeTop, cx, cyTop, 0.0, 1.0, 0.0, 0.0, 262144, null, null, null, null, null);
+        var beforeTopTile: h2d.Tile = super.addTile(group, nameBeforeTop, cx, cyTop, 0.0, 1.0, 0.0, 0.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
         var beforeTopHei: Int = Math.ceil(beforeTopTile.height / 24.0);
-        var botTile: h2d.Tile = super.addTile(group, nameBot, cx, cyBot, 0.0, 1.0, 0.0, 1.0, 262144, null, null, null, null, null);
+        var botTile: h2d.Tile = super.addTile(group, nameBot, cx, cyBot, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
         var botHei: Int = Math.ceil(botTile.height / 24.0);
         var remainingHei: Int = hei - botHei;
         cyBot -= botHei;
         while (remainingHei >= topHei + beforeTopHei) {
-            var midTile: h2d.Tile = super.addTile(group, nameMid, cx, cyBot, 0.0, 1.0, 0.0, 1.0, 262144, null, null, null, null, null);
+            var midTile: h2d.Tile = super.addTile(group, nameMid, cx, cyBot, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
             var midHei: Int = Math.ceil(midTile.height / 24.0);
             remainingHei -= midHei;
             cyBot -= midHei;
@@ -1268,11 +1269,11 @@ class DookuCastle extends BiomeDisp {
             var offsetCx: Int = 0;
             var newCy: Int = cy - offsetCy;
             var tileWid: Int = 2;
-            super.addTile(group, "WallRoofLeft", cx + tileWid, newCy, 0.0, 0.0, 1.0, 1.0, 262144, null, null, null, null, null);
+            super.addTile(group, "WallRoofLeft", cx + tileWid, newCy, 0.0, 0.0, 1.0, 1.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
             remainingWid = wid - tileWid;
             offsetCx += tileWid;
             tileWid = 2;
-            super.addTile(group, "WallRoofRight", cx + wid - tileWid, newCy, 0.0, 0.0, 0.0, 1.0, 262144, null, null, null, null, null);
+            super.addTile(group, "WallRoofRight", cx + wid - tileWid, newCy, 0.0, 0.0, 0.0, 1.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
             remainingWid -= tileWid;
             if (remainingWid <= 0) {
                 continue;
@@ -1290,7 +1291,7 @@ class DookuCastle extends BiomeDisp {
             }
             var shuffled: Array<{ var name: String; var wid: Int; }> = cast ArrayStd.shuffle((cast middleTiles : Array<Dynamic>), null);
             for (tile in middleTiles) {
-                super.addTile(group, tile.name, cx + offsetCx, newCy, 0.0, 0.0, 0.0, 1.0, 262144, null, null, null, null, null);
+                super.addTile(group, tile.name, cx + offsetCx, newCy, 0.0, 0.0, 0.0, 1.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
                 offsetCx += tile.wid;
             }
         }
@@ -1298,11 +1299,11 @@ class DookuCastle extends BiomeDisp {
         offsetCy = hei - 1;
         var newCy: Int = cy - offsetCy;
         var tileWid: Int = 2;
-        super.addTile(group, "roofLeft", cx + tileWid, newCy, 0.0, 0.0, 1.0, 1.0, 262144, null, null, null, null, null);
+        super.addTile(group, "roofLeft", cx + tileWid, newCy, 0.0, 0.0, 1.0, 1.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
         remainingWid = wid - tileWid;
         offsetCx += tileWid;
         tileWid = 2;
-        super.addTile(group, "roofRight", cx + wid - tileWid, newCy, 0.0, 0.0, 0.0, 1.0, 262144, null, null, null, null, null);
+        super.addTile(group, "roofRight", cx + wid - tileWid, newCy, 0.0, 0.0, 0.0, 1.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
         remainingWid -= tileWid;
         if (remainingWid <= 0) {
             return;
@@ -1320,7 +1321,7 @@ class DookuCastle extends BiomeDisp {
         }
         var shuffled: Array<{ var name: String; var wid: Int; }> = cast ArrayStd.shuffle((cast middleTiles : Array<Dynamic>), null);
             for (tile in middleTiles) {
-            super.addTile(group, tile.name, cx + offsetCx, newCy, 0.0, 0.0, 0.0, 1.0, 262144, null, null, null, null, null);
+            super.addTile(group, tile.name, cx + offsetCx, newCy, 0.0, 0.0, 0.0, 1.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
             offsetCx += tile.wid;
         }
     }

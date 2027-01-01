@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.JunkMode;
 import level.LevelMap;
 import libs.heaps.slib.AnimManager;
@@ -119,13 +120,13 @@ class DeathArena extends BiomeDisp {
                 }
                 var lmap14: LevelMap = this.lmap;
                 var decoGrid: Int = (cx >= 0 && cx < lmap14.wid && cy >= 0 && cy < lmap14.hei ? lmap14.decoGrid[cx + cy * lmap14.wid] : 0);
-                var isLadder: Bool = decoGrid & 16384 != 0;
+                var isLadder: Bool = DecoFlags.has(decoGrid, Ladder);
                 var lmap5: LevelMap = this.lmap;
                 if (!(cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei && lmap5.collisions[cx + cy * lmap5.wid] & 8 != 0 && (!lmap5.hasColl(cx, cy + 1) || cx >= 0 && cx < lmap5.wid && cy - 1 >= 0 && cy - 1 < lmap5.hei && lmap5.collisions[cx + (cy - 1) * lmap5.wid] & 512 != 0))
                     && !isLadder) {
                     var lmap6: LevelMap = this.lmap;
                     var decoGrid2: Int = (cx >= 0 && cx < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[cx + cy * lmap6.wid] : 0);
-                    if (decoGrid2 & 16777216 == 0) {
+                    if (!DecoFlags.has(decoGrid2, FloorStamped)) {
                         var t: String = "dirt";
                         if (!lc || !rc) {
                             t = "stoneWall";
@@ -134,7 +135,7 @@ class DeathArena extends BiomeDisp {
                         if (this.useStonePlatform) {
                             var lmap7: LevelMap = this.lmap;
                             var decoGrid3: Int = (cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei ? lmap7.decoGrid[cx + cy * lmap7.wid] : 0);
-                            flag5 = decoGrid3 & 1048576 != 0;
+                            flag5 = DecoFlags.has(decoGrid3, StonePlatform);
                         } else {
                             flag5 = false;
                         }
@@ -184,7 +185,7 @@ class DeathArena extends BiomeDisp {
                             if (this.useStonePlatform) {
                                 var lmap19: LevelMap = this.lmap;
                                 var decoGrid4: Int = (cx >= 0 && cx < lmap19.wid && cy >= 0 && cy < lmap19.hei ? lmap19.decoGrid[cx + cy * lmap19.wid] : 0);
-                                flag8 = decoGrid4 & 1048576 == 0;
+                                flag8 = !DecoFlags.has(decoGrid4, StonePlatform);
                             } else {
                                 flag8 = true;
                             }
@@ -203,7 +204,7 @@ class DeathArena extends BiomeDisp {
     }
 
     public override function _addFloorStamps(r: Rectangle, first: Bool, last: Bool): Void {
-        var setFlags = 16777216;
+        var setFlags = DecoFlags.mask(FloorStamped);
         for (cy in r.y...r.y + 2) {
             for (cx in r.x - 3...r.x + r.wid + 4) {
                 var lmap = this.lmap;

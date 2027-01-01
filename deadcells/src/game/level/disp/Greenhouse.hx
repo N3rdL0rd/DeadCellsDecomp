@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoTypes.DecoZone;
 import level.DynamicBiomeDisp;
 import level.LevelMap;
@@ -77,7 +78,7 @@ class Greenhouse extends DynamicBiomeDisp {
 
     public override function render(): Void {
         super.render();
-        var ncolSelector: Selector = new Selector(8, 9175194, Compare.Equal, 0, null);
+        var ncolSelector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, BgWallHole, OneWay, WallUsed, GroundUsed, WallStamped), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
         var rectangles: Array<Rectangle> = ([] : Array<Rectangle>);
         for (rect in rects) {
@@ -102,15 +103,15 @@ class Greenhouse extends DynamicBiomeDisp {
 
     public override function decorateLevel(): Void {
         for (x in 0...this.lmap.wid) {
-            if (this.lmap.getRoomAt(x, this.horizonCY - 1) == null) super.addTile(this.groupFrontWallProps, "ground", x, this.horizonCY - 1, 0.0, 1.0, 0.0, 1.0, 512, null, null, null, null, null);
+            if (this.lmap.getRoomAt(x, this.horizonCY - 1) == null) super.addTile(this.groupFrontWallProps, "ground", x, this.horizonCY - 1, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(OnGround), null, null, null, null, null);
             for (y in this.horizonCY...this.lmap.hei) {
-                if (this.lmap.getRoomAt(x, y) == null) super.addTile(this.groupFrontWalls, "dirt", x, y, 0.0, 0.0, 0.0, 0.0, 64, null, null, null, null, null);
+                if (this.lmap.getRoomAt(x, y) == null) super.addTile(this.groupFrontWalls, "dirt", x, y, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(Collision), null, null, null, null, null);
             }
         }
         for (x in 0...this.lmap.wid) {
             var lm = this.lmap;
             var y = this.horizonCY;
-            if ((((x >= 0 && x < lm.wid && y >= 0 && y < lm.hei) ? lm.decoGrid[x + y * lm.wid]: 0) & 8) != 0 || this.lmap.getRoomAt(x, this.horizonCY) == null) super.addTile(this.groupBackWallProps, "metalicBeam", x, this.horizonCY, 0.0, 0.0, 0.0, 0.0, 262144, null, null, null, null, null);
+            if ((((x >= 0 && x < lm.wid && y >= 0 && y < lm.hei) ? lm.decoGrid[x + y * lm.wid]: 0) & DecoFlags.mask(BgWall)) != 0 || this.lmap.getRoomAt(x, this.horizonCY) == null) super.addTile(this.groupBackWallProps, "metalicBeam", x, this.horizonCY, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
         }
         super.decorateLevel();
         var splitRectangle = function(rectangle: Rectangle, wid: Int, hei: Int, paddingWid: Int = 0, paddingHei: Int = 0, random: Bool = true, marginWid: Int = 0, marginHei: Int = 0): Array<Rectangle> {
@@ -145,7 +146,7 @@ class Greenhouse extends DynamicBiomeDisp {
             return ret;
         };
         {
-            var ncolSelector: Selector = new Selector(8, 262170, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
+            var ncolSelector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, BgWallHole, WallUsed), Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
             var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
             rects = rects.filter(r -> r.y + r.hei < this.horizonCY);
             for (r in rects) {
@@ -155,7 +156,7 @@ class Greenhouse extends DynamicBiomeDisp {
             }
         }
         {
-            var ncolSelector: Selector = new Selector(8, 262810, Compare.Equal, 0, null);
+            var ncolSelector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, BgWallHole, OneWay, OnGround, WallUsed), Compare.Equal, 0, null);
             var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
             var cutRects: Array<Rectangle> = ([] : Array<Rectangle>);
             for (rect in rects) {
@@ -181,7 +182,7 @@ class Greenhouse extends DynamicBiomeDisp {
                 farAway = cutRects.filter(fitlerFunction);
             }
             for (r in selectedRects) {
-                super.addTile(this.groupBackWallProps, "stainedGlass", r.x, r.y, 0.0, 0.0, 0.0, 0.0, 262144, 262144, null, null, null, null);
+                super.addTile(this.groupBackWallProps, "stainedGlass", r.x, r.y, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
                 super.addDecoLight((r.x + r.wid / 2.0) * 24.0, (r.y + r.hei / 2.0) * 24.0, "GreenhouseRedWindow");
                 var be: HSpriteBE = super.addFX("BloomStainedGlass", r.x, r.y, 0.3, 0.18);
                 var val = (r.y - this.horizonCY) / 150.0;
@@ -190,7 +191,7 @@ class Greenhouse extends DynamicBiomeDisp {
             }
         }
         {
-            var ncolSelector: Selector = new Selector(768, 840, Compare.Equal, 0, null);
+            var ncolSelector: Selector = new Selector(DecoFlags.mask(Invisible, OnGround), DecoFlags.mask(BgWall, Collision, Invisible, OnGround), Compare.Equal, 0, null);
             var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
             var cornerWid: Int = 5;
             var repeatWid: Int = 1;
@@ -202,29 +203,29 @@ class Greenhouse extends DynamicBiomeDisp {
                 z.ymin = r.y + r.hei - 7;
                 z.ymax = r.y + r.hei;
                 z.init(this.lmap);
-                return (z.flags & 64) == 0;
+                return (z.flags & DecoFlags.mask(Collision)) == 0;
             });
             for (r in rects) {
                 var cx = r.x;
                 var cy = r.y + r.hei;
                 var remainingWid = r.wid;
-                super.addTile(this.groupFrontWallProps, "RoofLeft", cx + cornerWid - 1, cy, 1.0, 1.0, 1.0, 1.0, 524288, null, null, null, null, null);
+                super.addTile(this.groupFrontWallProps, "RoofLeft", cx + cornerWid - 1, cy, 1.0, 1.0, 1.0, 1.0, DecoFlags.mask(GroundUsed), null, null, null, null, null);
                 remainingWid -= cornerWid;
                 cx += cornerWid;
                 var deco = false;
                 while (remainingWid >= repeatWid + cornerWid) {
-                    super.addTile(this.groupFrontWallProps, "RoofCenter", cx, cy, 0.0, 1.0, 0.0, 1.0, 524288, null, null, null, null, null);
+                    super.addTile(this.groupFrontWallProps, "RoofCenter", cx, cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(GroundUsed), null, null, null, null, null);
                     if (deco) super.addRandomPixelTile(this.groupFrontWallProps, "RoofDeco", cx * 24, (cy - hei + 1) * 24, 0.5, 1.0, null, null, null, null, null, null, null);
                     deco = !deco;
                     remainingWid -= repeatWid;
                     cx += repeatWid;
                 }
-                super.addTile(this.groupFrontWallProps, "RoofRight", r.x + r.wid - cornerWid, cy, 0.0, 1.0, 0.0, 1.0, 524288, null, null, null, null, null);
+                super.addTile(this.groupFrontWallProps, "RoofRight", r.x + r.wid - cornerWid, cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(GroundUsed), null, null, null, null, null);
                 super.addRandomPixelTile(this.groupFrontWallProps, "RoofDeco", (r.x + r.wid - cornerWid) * 24, (cy - hei + 1) * 24, 0.5, 1.0, null, null, null, null, null, null, null);
             }
         }
         {
-            var ncolSelector = new Selector(768, 525128, Compare.Equal, 0, null);
+            var ncolSelector = new Selector(DecoFlags.mask(Invisible, OnGround), DecoFlags.mask(BgWall, Collision, Invisible, OnGround, GroundUsed), Compare.Equal, 0, null);
             var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
             rects = rects.filter(r -> this.lmap.getRoomAt(r.x, r.y + r.hei + 1) != null);
             for (r in rects) for (x in r.x...r.x + r.wid) {
@@ -252,11 +253,11 @@ class Greenhouse extends DynamicBiomeDisp {
                 if (posX > r.wid / 2.0) {
                     tile.flipX();
                 }
-                super.addPixelTile(this.groupFrontWallProps, tile, (r.x + posX) * 24, (r.y + 1) * 24, 524544, 524288, null, null, null, null);
+                super.addPixelTile(this.groupFrontWallProps, tile, (r.x + posX) * 24, (r.y + 1) * 24, DecoFlags.mask(Invisible, GroundUsed), DecoFlags.mask(GroundUsed), null, null, null, null);
             }
         }
         {
-            var ncolSelector = new Selector(8, 2883594, Compare.Equal, 0, null);
+            var ncolSelector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, WallUsed, GroundUsed, Water), Compare.Equal, 0, null);
             var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
             rects = rects.filter(r -> r.wid >= 5 && r.hei > 9);
             for (r in rects) {
@@ -278,14 +279,14 @@ class Greenhouse extends DynamicBiomeDisp {
                 if (r.hei > 12 && r.wid > 6) {
                     var groupMainProps: StaticGeometryGroup = this.groupMainProps;
                     var plant = r.y > this.horizonCY ? "lettuceRedBig": "lettuceGreenBig";
-                    super.addRandomPixelTile(groupMainProps, plant, px, py, 0.5, 1.0, 524288, 786432, null, null, null, null, null);
+                    super.addRandomPixelTile(groupMainProps, plant, px, py, 0.5, 1.0, DecoFlags.mask(GroundUsed), DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
                 } else {
                     this.addFlask("FlaskBigRound", px, py, 0.5, 1.0, null);
                 }
             }
         }
         {
-            var ncolSelector = new Selector(64, 285475008, Compare.Equal, 0, null);
+            var ncolSelector = new Selector(DecoFlags.mask(Collision), DecoFlags.mask(Collision, OneWay, WallUsed, FloorStamped, NoFrontDeco), Compare.Equal, 0, null);
             var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
             rects = rects.filter(r -> r.wid > 22 && r.hei > 20);
             var rng5: Rand = this.rng;
@@ -296,26 +297,26 @@ class Greenhouse extends DynamicBiomeDisp {
                 var r: Rectangle = this.rng.arraySplice(cast rects);
                 nbGigaRoot--;
                 if (this.lmap.getRoomAt(r.x, r.y) != null) {
-                    super.addTile(this.groupFrontWallProps, "gigaRoot", r.x, r.y, 0.0, 0.0, 0.0, 0.0, 262208, 262144, null, null, null, null);
+                    super.addTile(this.groupFrontWallProps, "gigaRoot", r.x, r.y, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(Collision, WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
                 } else if (this.lmap.getRoomAt(r.x, r.y + r.hei) != null) {
-                    super.addTile(this.groupFrontWallProps, "gigaRoot", r.x, r.y + r.hei - 21, 0.0, 0.0, 0.0, 0.0, 262208, 262144, null, null, null, null);
+                    super.addTile(this.groupFrontWallProps, "gigaRoot", r.x, r.y + r.hei - 21, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(Collision, WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
                 } else if (this.lmap.getRoomAt(r.x + r.wid, r.y) != null) {
-                    super.addTile(this.groupFrontWallProps, "gigaRoot", r.x + r.wid - 23, r.y, 0.0, 0.0, 0.0, 0.0, 262208, 262144, null, null, null, null);
+                    super.addTile(this.groupFrontWallProps, "gigaRoot", r.x + r.wid - 23, r.y, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(Collision, WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
                 } else if (this.lmap.getRoomAt(r.x + r.wid, r.y + r.hei) != null) {
-                    super.addTile(this.groupFrontWallProps, "gigaRoot", r.x + r.wid - 23, r.y + r.hei - 21, 0.0, 0.0, 0.0, 0.0, 262208, 262144, null, null, null, null);
+                    super.addTile(this.groupFrontWallProps, "gigaRoot", r.x + r.wid - 23, r.y + r.hei - 21, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(Collision, WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
                 } else {
                     nbGigaRoot++;
                 }
             }
         }
         {
-            var ncolSelector = new Selector(64, 285475008, Compare.Equal, 0, null);
+            var ncolSelector = new Selector(DecoFlags.mask(Collision), DecoFlags.mask(Collision, OneWay, WallUsed, FloorStamped, NoFrontDeco), Compare.Equal, 0, null);
             var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
             for (r in rects) {
                 if (r.wid >= 8 && r.hei >= 9) {
                     var splitRects = splitRectangle(r, 5, 6, 3, 3);
                     for (splitRect in splitRects) {
-                        super.addTile(this.groupFrontWallProps, "platformDecoRoot", splitRect.x, splitRect.y, 0.0, 0.0, 0.0, 0.0, 262208, 262144, null, null, null, null);
+                        super.addTile(this.groupFrontWallProps, "platformDecoRoot", splitRect.x, splitRect.y, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(Collision, WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
                     }
                 }
                 var splitRects = ([] : Array<Rectangle>);
@@ -331,7 +332,7 @@ class Greenhouse extends DynamicBiomeDisp {
                     }
                 }
                 for (splitRect in splitRects) {
-                    super.addTile(this.groupFrontWallProps, "platformDecoMush", splitRect.x, splitRect.y, 0.0, 0.0, 0.0, 0.0, 262208, 262144, null, null, null, null);
+                    super.addTile(this.groupFrontWallProps, "platformDecoMush", splitRect.x, splitRect.y, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(Collision, WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
                 }
             }
         }
@@ -456,19 +457,19 @@ class Greenhouse extends DynamicBiomeDisp {
                         var lm = this.lmap;
                         return !(checkX >= 0 && checkX<lm.wid && y >= 0 && y < lm.hei ? (lm.collisions[checkX + y * lm.wid] & 225) == 1: true);
                     });
-                    if (z.flags & 524362 == 0 && ys.length == 0) {
+                    if (!DecoFlags.has(z.flags, NoDeco, BgWall, Collision, GroundUsed) && ys.length == 0) {
                         var levelSlib2: SpriteLib = this.level.slib;
                         var tile = levelSlib2.getTileRandom("butress", 0.0, 1.0, this.rng.random, null);
                         if (!left) {
                             tile.flipX();
                         }
-                        super.addPixelTile(this.groupFrontWallProps, tile, (x + (left ? 0 : 1)) * 24, this.horizonY, 786432, null, null, null, null, null);
+                        super.addPixelTile(this.groupFrontWallProps, tile, (x + (left ? 0 : 1)) * 24, this.horizonY, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
                     }
                 }
             }
         }
         {
-            var ncolSelector = new Selector(65792, 328008, Compare.Equal, 0, null);
+            var ncolSelector = new Selector(DecoFlags.mask(Invisible, NearWall), DecoFlags.mask(BgWall, Collision, Invisible, NearWall, WallUsed), Compare.Equal, 0, null);
             var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
             rects = rects.filter(r -> r.hei > 10 && r.x > 0 && r.x < this.lmap.wid - 1);
             var cutRects = ([] : Array<Rectangle>);
@@ -498,7 +499,7 @@ class Greenhouse extends DynamicBiomeDisp {
                 if (!flip) {
                     tile.flipX();
                 }
-                super.addPixelTile(this.groupFrontWallProps, tile, (r.x + (flip ? 0 : 1)) * 24, (r.y + height + 1) * 24, 262144, null, null, null, null, null);
+                super.addPixelTile(this.groupFrontWallProps, tile, (r.x + (flip ? 0 : 1)) * 24, (r.y + height + 1) * 24, DecoFlags.mask(WallUsed), null, null, null, null, null);
             }
         }
     }
@@ -509,7 +510,7 @@ class Greenhouse extends DynamicBiomeDisp {
         if (wid > 4 && hei > 3) {
             var lmap: LevelMap = this.lmap;
             var decoGrid: Int = (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei ? lmap.decoGrid[cx + cy * lmap.wid] : 0);
-            flag = decoGrid & 8 != 0;
+            flag = DecoFlags.has(decoGrid, BgWall);
         } else {
             flag = false;
         }
@@ -524,14 +525,14 @@ class Greenhouse extends DynamicBiomeDisp {
                     seed = (rng2.seed * 16807.0) % 2147483647.0;
                     rng2.seed = seed;
                     if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 > 0.3) {
-                        super.addRandomPixelTile(this.groupGameplayProps, "bottomCorner_right", (cx + 1) * 24, (cy + 1) * 24, 1.0, 1.0, 524288, 524288, null, null, null, null, null);
+                        super.addRandomPixelTile(this.groupGameplayProps, "bottomCorner_right", (cx + 1) * 24, (cy + 1) * 24, 1.0, 1.0, DecoFlags.mask(GroundUsed), DecoFlags.mask(GroundUsed), null, null, null, null, null);
                     }
                 case BotLeft:
                     rng3 = this.rng;
                     seed2 = (rng3.seed * 16807.0) % 2147483647.0;
                     rng3.seed = seed2;
                     if (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 > 0.3) {
-                        super.addRandomPixelTile(this.groupGameplayProps, "bottomCorner_left", (cx - 0.5) * 24.0, (cy + 1) * 24, 0.0, 1.0, 524288, 524288, null, null, null, null, null);
+                        super.addRandomPixelTile(this.groupGameplayProps, "bottomCorner_left", (cx - 0.5) * 24.0, (cy + 1) * 24, 0.0, 1.0, DecoFlags.mask(GroundUsed), DecoFlags.mask(GroundUsed), null, null, null, null, null);
                     }
                 default:
                     return;
@@ -587,7 +588,7 @@ class Greenhouse extends DynamicBiomeDisp {
         var t: h2d.Tile;
         if (flag) {
             tile = this.level.slib.getTile(groupName + "_BG", i, rx, ry);
-            t = super.addPixelTile(this.groupBackProps, tile, px, py, 524288, 524290, null, null);
+            t = super.addPixelTile(this.groupBackProps, tile, px, py, DecoFlags.mask(GroundUsed), DecoFlags.mask(NoDeco, GroundUsed), null, null);
         }
         var levelSlib6: libs.heaps.slib.SpriteLib = this.level.slib;
         var str5: String = groupName + "_alpha";
@@ -668,13 +669,13 @@ class Greenhouse extends DynamicBiomeDisp {
                         this.placeWindow(mcx, mcy + m.height - 1, m.height, 6, "fenetre5px_bas", 2, "fenetre5px_centre", 1, "fenetre5px_haut", 4);
                     }
                 case "redWindow":
-                    super.addTile(this.groupBackWallProps, "stainedGlass", mcx, mcy, 0.0, 0.0, 0.0, 0.0, 262144, 262144, null, null, null, null);
+                    super.addTile(this.groupBackWallProps, "stainedGlass", mcx, mcy, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
                     super.addDecoLight((mcx + m.width / 2.0) * 24.0, (mcy + m.height / 2.0) * 24.0, "GreenhouseRedWindow");
                     var be: HSpriteBE = super.addFX("BloomStainedGlass", mcx, mcy, 0.3, 0.18);
                     be.a = 0.6;
                 case "roundWindow":
                     if (mcy < this.horizonCY) {
-                        super.addTile(this.groupBackWalls, "windowSquare", mcx, mcy, 0.0, 0.0, 0.0, 0.0, 262160, 262144, null, null, null, null);
+                        super.addTile(this.groupBackWalls, "windowSquare", mcx, mcy, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(BgWallHole, WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
                     }
                 case "smallWindow":
                     if (mcy < this.horizonCY) {
@@ -697,7 +698,7 @@ class Greenhouse extends DynamicBiomeDisp {
                 z.ymin = r.y + marker.cy - 4;
                 z.ymax = z.ymin + 3;
                 z.init(this.lmap);
-                if (z.flags & 8 != 0 && z.flags & 278738 == 0) {
+                if (DecoFlags.has(z.flags, BgWall) && !DecoFlags.has(z.flags, NoDeco, BgWallHole, Collision, OneWay, Ladder, WallUsed)) {
                     potentialPlaces.push(z);
                 }
             }
@@ -708,7 +709,7 @@ class Greenhouse extends DynamicBiomeDisp {
                 for (cx in z.xmin...z.xmax) {
                     var lmap2: LevelMap = this.lmap;
                     var rpGrid = lmap2.decoGrid;
-                    rpGrid[cx + cy * lmap2.wid] = lmap2.decoGrid[cx + cy * lmap2.wid] | 262144;
+                    rpGrid[cx + cy * lmap2.wid] = lmap2.decoGrid[cx + cy * lmap2.wid] | DecoFlags.mask(WallUsed);
                 }
             }
             (new en.deco.GreenhouseFountain(this.level, z.xmin + 2, z.ymin, 1)).init();
@@ -718,10 +719,10 @@ class Greenhouse extends DynamicBiomeDisp {
             var centerX: Float = (r.getMarkerCenter(entranceMarker).cx + 0.5) * 24.0;
             var lmap3: LevelMap = this.lmap;
             var pf: Platform = lmap3.platformGrid[r.x + entranceMarker.cx + this.horizonCY * lmap3.wid];
-            super.addRandomPixelTile(this.groupBackWallProps, "SmallWall_Corner", pf.left * 24, this.horizonY, 0.0, 1.0, 524288, null, null, null, null, null, null);
+            super.addRandomPixelTile(this.groupBackWallProps, "SmallWall_Corner", pf.left * 24, this.horizonY, 0.0, 1.0, DecoFlags.mask(GroundUsed), null, null, null, null, null, null);
             var cornerTile: h2d.Tile = this.level.slib.getTileRandom("SmallWall_Corner", 0.0, 1.0, this.rng.random, null);
             cornerTile.flipX();
-            super.addPixelTile(this.groupBackWallProps, cornerTile, (pf.left + pf.wid - 1 + 1) * 24, this.horizonY, 524288, null, null, null, null, null);
+            super.addPixelTile(this.groupBackWallProps, cornerTile, (pf.left + pf.wid - 1 + 1) * 24, this.horizonY, DecoFlags.mask(GroundUsed), null, null, null, null, null);
             var randDeck: RandDeck<Int> = new RandDeck(this.rng.random);
             var frames = (this.level.slib.groups.get("SmallWall") : LibGroup).frames;
             for (i in 0...frames.length) {
@@ -748,7 +749,7 @@ class Greenhouse extends DynamicBiomeDisp {
                 }
                 remainingWid -= tile.width;
                 var offset: Int = (flip ? tile.width : 0);
-                var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, tile, x + offset, this.horizonY, 524288, null, null, null, null, null);
+                var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, tile, x + offset, this.horizonY, DecoFlags.mask(GroundUsed), null, null, null, null, null);
 
                 var width: Int = (t != null ? t.width : 24);
                 x += width;
@@ -783,19 +784,19 @@ class Greenhouse extends DynamicBiomeDisp {
     }
 
     public function placeWindow(cx: Int, cy: Int, hei: Int, wid: Int, nameBot: String, botHei: Int, nameMid: String, midHei: Int, nameTop: String, topHei: Int): Void {
-        super.addTile(this.groupBackWalls, nameBot, cx, cy, 0.0, 1.0, 0.0, 1.0, 262160, 262144, null, null, null, null);
+        super.addTile(this.groupBackWalls, nameBot, cx, cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(BgWallHole, WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
         super.addDecoLight((cx + wid / 1.5) * 24.0, (cy - botHei / 2.0) * 24.0, "GreenhouseOutsideWindow");
         var remainingHei: Int = hei - botHei;
         cy -= botHei;
         while (remainingHei >= topHei + midHei) {
-            super.addTile(this.groupBackWalls, nameMid, cx, cy, 0.0, 1.0, 0.0, 1.0, 262160, 262144, null, null, null, null);
+            super.addTile(this.groupBackWalls, nameMid, cx, cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(BgWallHole, WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
             var value: Float = (cx + wid / 1.5) * 24.0;
             var cy2: Float = cy;
             super.addDecoLight(value, (cy2 - midHei / 2.0) * 24.0, "GreenhouseOutsideWindow");
             remainingHei -= midHei;
             cy -= midHei;
         }
-        super.addTile(this.groupBackWalls, nameTop, cx, cy, 0.0, 1.0, 0.0, 1.0, 262160, 262144, null, null, null, null);
+        super.addTile(this.groupBackWalls, nameTop, cx, cy, 0.0, 1.0, 0.0, 1.0, DecoFlags.mask(BgWallHole, WallUsed), DecoFlags.mask(WallUsed), null, null, null, null);
         super.addDecoLight((cx + wid / 1.5) * 24.0, (cy - topHei / 2.0) * 24.0, "GreenhouseOutsideWindow");
     }
 
@@ -1209,11 +1210,11 @@ class Greenhouse extends DynamicBiomeDisp {
 
     public override function addJunk(z: DecoZone): Void {
         if (z.ymin <= this.horizonCY) {
-            if (z.hasGround && z.flags & 2097152 == 0) {
+            if (z.hasGround && !DecoFlags.has(z.flags, Water)) {
                 this.addJunkInFloorZone(z, this.mainBiome.floorJunkDensity, this.surfaceDeck);
             }
         } else {
-            if (z.hasGround && z.flags & 2097152 == 0) {
+            if (z.hasGround && !DecoFlags.has(z.flags, Water)) {
                 this.addJunkInFloorZone(z, this.mainBiome.floorJunkDensity, this.undergroundDeck);
             }
         }
@@ -1239,7 +1240,7 @@ class Greenhouse extends DynamicBiomeDisp {
             decoZone.ymin = z.ymax - Math.floor(tile.height / 24.0);
             decoZone.ymax = z.ymax - 1;
             decoZone.init(this.lmap);
-            if (decoZone.flags & 64 != 0) {
+            if (DecoFlags.has(decoZone.flags, Collision)) {
                 var rejected: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; } = (deck.draw(null) : RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>).pop();
             } else {
                 var t: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; } = (deck.draw(null) : RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>).pop();
@@ -1260,13 +1261,13 @@ class Greenhouse extends DynamicBiomeDisp {
         };
         for (t in tiles) {
             if (t.foreground != null) {
-                super.addPixelTile(this.groupMainProps, t.foreground, t.px, py, null, 524288, null, pushRange, null, null);
+                super.addPixelTile(this.groupMainProps, t.foreground, t.px, py, null, DecoFlags.mask(GroundUsed), null, pushRange, null, null);
             }
             if (t.alpha != null) {
-                super.addPixelTile(this.groupAlpha, t.alpha, t.px, py, null, 524288, null, pushRange, null, null);
+                super.addPixelTile(this.groupAlpha, t.alpha, t.px, py, null, DecoFlags.mask(GroundUsed), null, pushRange, null, null);
             }
             if (t.background != null) {
-                super.addPixelTile(this.groupBackProps, t.background, t.px, py, null, 524288, null, pushRange, null, null);
+                super.addPixelTile(this.groupBackProps, t.background, t.px, py, null, DecoFlags.mask(GroundUsed), null, pushRange, null, null);
             }
         }
         for (r in ranges) {
@@ -1274,11 +1275,11 @@ class Greenhouse extends DynamicBiomeDisp {
                 var lmap2: LevelMap = this.lmap;
                 var prevYmax: Int = z.ymax - 1;
                 var decoGrid2: Array<Int> = lmap2.decoGrid;
-                decoGrid2[(cx + prevYmax * lmap2.wid)] = lmap2.decoGrid[cx + prevYmax * lmap2.wid] | 524288;
+                decoGrid2[(cx + prevYmax * lmap2.wid)] = lmap2.decoGrid[cx + prevYmax * lmap2.wid] | DecoFlags.mask(GroundUsed);
                 for (cy in r.ymin...r.ymax) {
                     var lmap3: LevelMap = this.lmap;
                     var decoGrid3: Array<Int> = lmap3.decoGrid;
-                    decoGrid3[(cx + cy * lmap3.wid)] = lmap3.decoGrid[cx + cy * lmap3.wid] | 262144;
+                    decoGrid3[(cx + cy * lmap3.wid)] = lmap3.decoGrid[cx + cy * lmap3.wid] | DecoFlags.mask(WallUsed);
                 }
             }
         }

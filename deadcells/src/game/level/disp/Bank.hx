@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoFlag;
 import level.DecoTypes.DecoZone;
 import level.JunkMode;
@@ -265,15 +266,15 @@ class Bank extends BiomeDisp {
 
     public override function decorateZone(z: DecoZone): Void {
         super.decorateZone(z);
-        if (z.gFlags & 64 != 0) {
+        if (DecoFlags.has(z.gFlags, Collision)) {
             return;
         }
-        if (z.hasGround && z.flags & 16 == 0 && z.flags & 8 != 0 && z.flags & 64 == 0 && z.ymax - z.ymin >= 5 && z.xmax - z.xmin >= 5) {
+        if (z.hasGround && !DecoFlags.has(z.flags, BgWallHole) && DecoFlags.has(z.flags, BgWall) && !DecoFlags.has(z.flags, Collision) && z.ymax - z.ymin >= 5 && z.xmax - z.xmin >= 5) {
             this.addAlcoves(z, 5);
         }
         if (!z.hasGround && z.xmax - z.xmin < z.ymax - z.ymin && z.ymax - z.ymin > 2 && z.xmax - z.xmin >= 2) {
             var flag: Bool;
-            if (z.hasCeiling && z.flags & 262144 == 0 && z.flags & 2 == 0 && z.flags & 256 == 0) {
+            if (z.hasCeiling && !DecoFlags.has(z.flags, WallUsed) && !DecoFlags.has(z.flags, NoDeco) && !DecoFlags.has(z.flags, Invisible)) {
                 var rooms: Array<Room> = ([] : Array<Room>);
                 for (room in z.rooms) {
                     if (room.flags.toInt() & 512 != 0) {
@@ -286,7 +287,7 @@ class Bank extends BiomeDisp {
             }
             var flag2: Bool;
             if (flag) {
-                if (z.flags & 16 == 0) {
+                if (!DecoFlags.has(z.flags, BgWallHole)) {
                     var rng2: Rand = this.rng;
                     var seed: Float;
                     seed = (rng2.seed * 16807.0) % 2147483647.0;
@@ -510,7 +511,7 @@ class Bank extends BiomeDisp {
                 var lmap: LevelMap;
                 lmap = this.lmap;
                 var df: Int = (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei ? lmap.decoGrid[cx + cy * lmap.wid] : 0);
-                if (df & 24 == 8) {
+                if (df & DecoFlags.mask(BgWall, BgWallHole) == DecoFlags.mask(BgWall)) {
                     super.addTile(this.groupBackWalls, "backWall", cx, cy, null, null, null, null, null, null, null, null, null, null);
                 }
             }
@@ -531,7 +532,7 @@ class Bank extends BiomeDisp {
     }
 
     public function renderTorches(): Void {
-        var ncolSelector: Selector = new Selector(8, 13418650, Compare.Equal, 0, null);
+        var ncolSelector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, BgWallHole, OneWay, Ladder, LadderTop, WallUsed, GroundUsed, Ceiling, WallStamped), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
         var rectangles: Array<Rectangle> = ([] : Array<Rectangle>);
         for (rect in rects) {
@@ -577,7 +578,7 @@ class Bank extends BiomeDisp {
                 var idx: Int = cx + i + (cy + j) * lmap3.wid;
                 var decoGrid: Array<Int> = lmap3.decoGrid;
                 var varrmw: Int = decoGrid[idx];
-                decoGrid[idx] = varrmw | 8388608;
+                decoGrid[idx] = varrmw | DecoFlags.mask(WallStamped);
             }
         }
         return true;
@@ -641,12 +642,12 @@ class Bank extends BiomeDisp {
                         var n: Int = cy + size - 1;
                         var decoGrid: Int = (cx >= 0 && cx < lmap4.wid && cy + size - 1 >= 0 && cy + size - 1 < lmap4.hei ? lmap4.decoGrid[cx + n * lmap4.wid] : 0);
                         var flag2: Bool;
-                        if (decoGrid & 64 != 0) {
+                        if (DecoFlags.has(decoGrid, Collision)) {
                             var lmap2: LevelMap = this.lmap;
                             var n2: Int = cx + size - 1;
                             var n3: Int = cy + size - 1;
                             var decoGrid2: Int = (n2 >= 0 && n2 < lmap2.wid && cy + size - 1 >= 0 && cy + size - 1 < lmap2.hei ? lmap2.decoGrid[n2 + n3 * lmap2.wid] : 0);
-                            flag2 = decoGrid2 & 64 != 0;
+                            flag2 = DecoFlags.has(decoGrid2, Collision);
                         } else {
                             flag2 = false;
                         }
@@ -656,17 +657,17 @@ class Bank extends BiomeDisp {
                             var lmap5: LevelMap = this.lmap;
                             var decoGrid3: Int = (cx >= 0 && cx < lmap5.wid && cy + size >= 0 && cy + size < lmap5.hei ? lmap5.decoGrid[cx + (cy + size) * lmap5.wid] : 0);
                             var flag3: Bool;
-                            if (decoGrid3 & 64 != 0) {
+                            if (DecoFlags.has(decoGrid3, Collision)) {
                                 var lmap3: LevelMap = this.lmap;
                                 var n4: Int = cx + size - 1;
                                 var decoGrid4: Int = (n4 >= 0 && n4 < lmap3.wid && cy + size >= 0 && cy + size < lmap3.hei ? lmap3.decoGrid[n4 + (cy + size) * lmap3.wid] : 0);
-                                flag3 = decoGrid4 & 64 != 0;
+                                flag3 = DecoFlags.has(decoGrid4, Collision);
                             } else {
                                 flag3 = false;
                             }
                             newWindow = (flag3 ? "windows/windowArc" : "windows/windowSquare");
                         }
-                        super.addTileAtFrame(this.groupBackWalls, newWindow, cx, cy, 0, 0.0, 0.0, 0.0, 0.0, 786448, 262144, null, null, null, null);
+                        super.addTileAtFrame(this.groupBackWalls, newWindow, cx, cy, 0, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(BgWallHole, WallUsed, GroundUsed), DecoFlags.mask(WallUsed), null, null, null, null);
                     }
                 }
             }
@@ -732,10 +733,10 @@ class Bank extends BiomeDisp {
         var lmap2: LevelMap = this.lmap;
         var decoGrid: Int = (cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx - 1 + cy * lmap2.wid] : 0);
         var flag: Bool;
-        if (decoGrid & 64 == 0) {
+        if (!DecoFlags.has(decoGrid, Collision)) {
             var lmap3: LevelMap = this.lmap;
             var decoGrid2: Int = (cx - 1 >= 0 && cx - 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx - 1 + cy * lmap3.wid] : 0);
-            flag = decoGrid2 & 8 != 0;
+            flag = DecoFlags.has(decoGrid2, BgWall);
         } else {
             flag = true;
         }
@@ -744,11 +745,11 @@ class Bank extends BiomeDisp {
             var lmap5: LevelMap = this.lmap;
             var leftCx: Int = cx - 1;
             var decoGrid3: Int = (leftCx >= 0 && leftCx < lmap5.wid && cy - 1 >= 0 && cy - 1 < lmap5.hei ? lmap5.decoGrid[leftCx + (cy - 1) * lmap5.wid] : 0);
-            if (decoGrid3 & 64 == 0) {
+            if (!DecoFlags.has(decoGrid3, Collision)) {
                 var lmap4: LevelMap = this.lmap;
                 var leftCx: Int = cx - 1;
                 var decoGrid4: Int = (leftCx >= 0 && leftCx < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei ? lmap4.decoGrid[leftCx + (cy - 1) * lmap4.wid] : 0);
-                flag2 = decoGrid4 & 8 != 0;
+                flag2 = DecoFlags.has(decoGrid4, BgWall);
             } else {
                 flag2 = true;
             }
@@ -759,10 +760,10 @@ class Bank extends BiomeDisp {
         if (flag2) {
             var lmap6: LevelMap = this.lmap;
             var decoGrid5: Int = (cx >= 0 && cx < lmap6.wid && cy - 1 >= 0 && cy - 1 < lmap6.hei ? lmap6.decoGrid[cx + (cy - 1) * lmap6.wid] : 0);
-            if (decoGrid5 & 64 == 0) {
+            if (!DecoFlags.has(decoGrid5, Collision)) {
                 var lmap7: LevelMap = this.lmap;
                 var decoGrid6: Int = (cx >= 0 && cx < lmap7.wid && cy - 1 >= 0 && cy - 1 < lmap7.hei ? lmap7.decoGrid[cx + (cy - 1) * lmap7.wid] : 0);
-                flag3 = decoGrid6 & 8 != 0;
+                flag3 = DecoFlags.has(decoGrid6, BgWall);
             } else {
                 flag3 = true;
             }
@@ -773,10 +774,10 @@ class Bank extends BiomeDisp {
         if (flag3) {
             var lmap8: LevelMap = this.lmap;
             var decoGrid7: Int = (cx >= 0 && cx < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[cx + cy * lmap8.wid] : 0);
-            if (decoGrid7 & 64 == 0) {
+            if (!DecoFlags.has(decoGrid7, Collision)) {
                 var lmap9: LevelMap = this.lmap;
                 var decoGrid8: Int = (cx >= 0 && cx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[cx + cy * lmap9.wid] : 0);
-                flag4 = decoGrid8 & 8 != 0;
+                flag4 = DecoFlags.has(decoGrid8, BgWall);
             } else {
                 flag4 = true;
             }
@@ -799,7 +800,7 @@ class Bank extends BiomeDisp {
         for (y in 0...this.lmap.hei) {
             for (x in 0...this.lmap.wid) {
                 var lmap: LevelMap = this.lmap;
-                hg[(x + y * this.lmap.wid)] = ((x >= 0 && x < lmap.wid && y >= 0 && y < lmap.hei ? lmap.decoGrid[x + y * lmap.wid] : 0)) & 8 == 0;
+                hg[(x + y * this.lmap.wid)] = ((x >= 0 && x < lmap.wid && y >= 0 && y < lmap.hei ? lmap.decoGrid[x + y * lmap.wid] : 0)) & DecoFlags.mask(BgWall) == 0;
             }
         }
         var isHole: ((Int, Int, Array<Bool>) -> Bool) = function(cx: Int, cy: Int, holeGrid: Array<Bool>): Bool {
@@ -807,7 +808,7 @@ class Bank extends BiomeDisp {
             return false;
         }
         var arg0Lmap: LevelMap = this.lmap;
-        if (((cx >= 0 && cx < arg0Lmap.wid && cy >= 0 && cy < arg0Lmap.hei ? arg0Lmap.decoGrid[cx + cy * arg0Lmap.wid] : 0)) & 64 != 0) {
+        if (((cx >= 0 && cx < arg0Lmap.wid && cy >= 0 && cy < arg0Lmap.hei ? arg0Lmap.decoGrid[cx + cy * arg0Lmap.wid] : 0)) & DecoFlags.mask(Collision) != 0) {
             return true;
         }
         return holeGrid[cx + cy * this.lmap.wid];

@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoFlag;
 import level.DecoTypes.DecoZone;
 import level.JunkMode;
@@ -71,7 +72,7 @@ class PrisonCourtyard extends BiomeDisp {
 
     public override function decorateZone(z: DecoZone): Void {
         super.decorateZone(z);
-        if (z.gFlags & 64 != 0 || z.gFlags & 8 == 0 || z.flags & 16 != 0 || !z.hasGround) {
+        if (DecoFlags.has(z.gFlags, Collision) || !DecoFlags.has(z.gFlags, BgWall) || DecoFlags.has(z.flags, BgWallHole) || !z.hasGround) {
             return;
         }
         var underHorizon: Bool = (z.ymax - 4) * 24 >= this.horizonY;
@@ -116,7 +117,7 @@ class PrisonCourtyard extends BiomeDisp {
         var t: h2d.Tile = this.level.slib.getTile((alt ? "lampB" : "lampA"), 0, 0.5, 1.0, null);
         var px: Float = (z.xmax + z.xmin) * 0.5 * 24.0;
         var py: Int = z.ymax * 24;
-        super.addPixelTile(this.groupMainProps, t, px, py, 786432, null, null, null, null, null);
+        super.addPixelTile(this.groupMainProps, t, px, py, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
         super.addLantern(px + (alt ? 4 : -11), py + (alt ? -39 : -36), true);
     }
 
@@ -157,7 +158,7 @@ class PrisonCourtyard extends BiomeDisp {
                     super.addTorch(lightX, lightY, null);
                 }
             }
-            super.addPixelTile(this.groupBackWallProps, tile, doorX, floorY, 262144, null, null, null, null, null);
+            super.addPixelTile(this.groupBackWallProps, tile, doorX, floorY, DecoFlags.mask(WallUsed), null, null, null, null, null);
         }
         var lmap: LevelMap = this.lmap;
         var wallUsed: DecoFlag = DecoFlag.WallUsed;
@@ -202,7 +203,7 @@ class PrisonCourtyard extends BiomeDisp {
             if (frame == 1) {
                 super.addLantern(px - 16, floorY - 94, true);
             }
-            super.addPixelTile(this.groupBackWallProps, tile, px, floorY, 262144, null, null, null, null, null);
+            super.addPixelTile(this.groupBackWallProps, tile, px, floorY, DecoFlags.mask(WallUsed), null, null, null, null, null);
         }
         var lmap: LevelMap = this.lmap;
         var wallUsed: DecoFlag = DecoFlag.WallUsed;
@@ -225,7 +226,7 @@ class PrisonCourtyard extends BiomeDisp {
     public function addParrallaxAlcove(z: DecoZone, withParallax: Bool): Void {
         var cx: Int = Std.int((z.xmax + z.xmin) * 0.5);
         var cy: Int = z.ymax - 1;
-        super.addTile(this.groupBackWallProps, "archeParallax", cx, cy, 0.5, 1.0, 0.5, 1.0, 262160, null, (xmin2, xmax2, ymin2, ymax2, pxmin2, pxmax2, pymin2, pymax) -> {
+        super.addTile(this.groupBackWallProps, "archeParallax", cx, cy, 0.5, 1.0, 0.5, 1.0, DecoFlags.mask(BgWallHole, WallUsed), null, (xmin2, xmax2, ymin2, ymax2, pxmin2, pxmax2, pymin2, pymax) -> {
         if (withParallax) {
             var toTile2: h2d.Tile = hxd.Res.scroller.courtyard.archeSmallBg_0.toTile();
             this.addBgScroller(xmin2, xmax2, ymin2, ymax2, toTile2, 0.75, 1.0, true, null, null);

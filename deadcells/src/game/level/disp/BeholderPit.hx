@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoTypes.DecoZone;
 import level.JunkMode;
 import level.LevelMap;
@@ -206,10 +207,10 @@ class BeholderPit extends BiomeDisp {
 
     public override function decorateZone(z: DecoZone): Void {
         super.decorateZone(z);
-        if (z.gFlags & 64 != 0 || !z.hasGround) {
+        if (DecoFlags.has(z.gFlags, Collision) || !z.hasGround) {
             return;
         }
-        if (z.gFlags & 8 != 0 && z.flags & 16 == 0) {
+        if (DecoFlags.has(z.gFlags, BgWall) && !DecoFlags.has(z.flags, BgWallHole)) {
             if (z.xmax - z.xmin >= 4 && z.ymax - z.ymin <= 3 && z.ymax - z.ymin >= 2) {
                 this.addCandleBones(z);
             } else {
@@ -248,7 +249,7 @@ class BeholderPit extends BiomeDisp {
         var px: Float = (z.xmax + z.xmin) * 0.5 * 24.0;
         var py: Int = z.ymax * 24;
         var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
-        super.addPixelTile(this.groupBackWallProps, t, px, py, 786432, null, null, null, null, null);
+        super.addPixelTile(this.groupBackWallProps, t, px, py, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
         if (fxLevelCandle != null && frame > 1) {
             var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
             var group: String = "fxCandlePillar_" + frame;
@@ -299,7 +300,7 @@ class BeholderPit extends BiomeDisp {
         var px: Float = (z.xmax + z.xmin) * 0.5 * 24.0;
         var py: Int = z.ymax * 24;
         var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
-        super.addPixelTile(this.groupBackWallProps, t, px, py, 786432, null, null, null, null, null);
+        super.addPixelTile(this.groupBackWallProps, t, px, py, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
         if (fxLevelCandle != null && frame == 0) {
             var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
             var fx: HSpriteBE = fxLevelCandle.hbe_get(sbAlcovesTorches, "fxCandleVault");
@@ -354,7 +355,7 @@ class BeholderPit extends BiomeDisp {
                 var lightX: Int = doorX + (Std.int(tile.width + margin) >> 1);
                 super.addTorch(lightX, lightY, null);
             }
-            super.addPixelTile(this.groupBackWallProps, tile, doorX, floorY, 262144, null, null, null, null, null);
+            super.addPixelTile(this.groupBackWallProps, tile, doorX, floorY, DecoFlags.mask(WallUsed), null, null, null, null, null);
         }
     }
 
@@ -379,7 +380,7 @@ class BeholderPit extends BiomeDisp {
             var frame: Int = rngRandom2((levelSlib.groups.get("alcove") : LibGroup).frames.length);
             tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
             var px: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
-            var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, tile, px, floorY, 786432, null, null, null, null, null);
+            var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, tile, px, floorY, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
             if (t == null) {
                 continue;
             }
@@ -443,7 +444,7 @@ class BeholderPit extends BiomeDisp {
         var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
         for (i in 0...n) {
             var candleX: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
-            super.addPixelTile(this.groupMainProps, tile, candleX, floorY, 786432, null, null, null, null, null);
+            super.addPixelTile(this.groupMainProps, tile, candleX, floorY, DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null, null);
             if (fxLevelCandle != null) {
                 var sbAlcovesTorches: HSpriteBatch;
                 sbAlcovesTorches = this.sbAlcovesTorches;

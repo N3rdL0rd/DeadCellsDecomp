@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoFlag;
 import level.DecoTypes.DecoZone;
 import level.LevelMap;
@@ -31,14 +32,14 @@ class RichterCastle extends DookuCastle {
         var n: Int = Std.int(px / 24.0);
         var n2: Int = Std.int(py / 24.0) - 1;
         var decoGrid: Int = (n >= 0 && n < lmap2.wid && n2 >= 0 && n2 < lmap2.hei ? lmap2.decoGrid[n + n2 * lmap2.wid] : 0);
-        if (decoGrid & 64 != 0) {
+        if (DecoFlags.has(decoGrid, Collision)) {
             return;
         }
         var lmap3: LevelMap = this.lmap;
         var n3: Int = Std.int(px / 24.0);
         var n4: Int = Std.int(py / 24.0) - 1;
         var decoGrid4: Int = (n3 >= 0 && n3 < lmap3.wid && n4 >= 0 && n4 < lmap3.hei ? lmap3.decoGrid[n3 + n4 * lmap3.wid] : 0);
-        if (decoGrid4 & 16384 != 0) {
+        if (DecoFlags.has(decoGrid4, Ladder)) {
             return;
         }
         var px2: Int = Std.int(px);
@@ -120,7 +121,7 @@ class RichterCastle extends DookuCastle {
                 }
                 var lmap3: LevelMap = this.lmap;
                 var decoGrid3: Int = (mcx >= 0 && mcx < lmap3.wid && mcy >= 0 && mcy < lmap3.hei ? lmap3.decoGrid[mcx + mcy * lmap3.wid] : 0);
-                super.addAlcoves(z, decoGrid3 & 16 != 0);
+                super.addAlcoves(z, DecoFlags.has(decoGrid3, BgWallHole));
             }
         }
     }

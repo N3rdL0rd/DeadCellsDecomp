@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoFlag;
 import level.DynamicBiomeDisp;
 import level.LevelMap;
@@ -140,30 +141,30 @@ class Shipwreck extends DynamicBiomeDisp {
         var n: Int = Std.int(px / 24.0);
         var n2: Int = Std.int(py / 24.0) - 1;
         var decoGrid3: Int = (n >= 0 && n < lmap2.wid && n2 >= 0 && n2 < lmap2.hei ? lmap2.decoGrid[n + n2 * lmap2.wid] : 0);
-        if (decoGrid3 & 262144 != 0 && checkWallUsed) {
+        if (DecoFlags.has(decoGrid3, WallUsed) && checkWallUsed) {
             return;
         }
         var lmap3: LevelMap = this.lmap;
         var n3: Int = Std.int(px / 24.0);
         var n4: Int = Std.int(py / 24.0) - 1;
         var decoGrid4: Int = (n3 >= 0 && n3 < lmap3.wid && n4 >= 0 && n4 < lmap3.hei ? lmap3.decoGrid[n3 + n4 * lmap3.wid] : 0);
-        if (decoGrid4 & 64 != 0) {
+        if (DecoFlags.has(decoGrid4, Collision)) {
             return;
         }
         var lmap4: LevelMap = this.lmap;
         var n5: Int = Std.int(px / 24.0);
         var n6: Int = Std.int(py / 24.0) - 1;
         var decoGrid5: Int = (n5 >= 0 && n5 < lmap4.wid && n6 >= 0 && n6 < lmap4.hei ? lmap4.decoGrid[n5 + n6 * lmap4.wid] : 0);
-        if (decoGrid5 & 16384 != 0) {
+        if (DecoFlags.has(decoGrid5, Ladder)) {
             return;
         }
         var px2: Int = Std.int(px);
         var py2: Int = Std.int(py);
         if (back != null) {
-            super.addPixelTile(this.groupBackWallProps, back, px2, py2, 262144, null, null, null, null, null);
+            super.addPixelTile(this.groupBackWallProps, back, px2, py2, DecoFlags.mask(WallUsed), null, null, null, null, null);
         }
         var t: h2d.Tile = Assets.common.getTile("torch", 0, 0.5, 0.0, null);
-        super.addPixelTile(this.groupBackWallProps, t, px2, py2, 262144, null, null, null, null, null);
+        super.addPixelTile(this.groupBackWallProps, t, px2, py2, DecoFlags.mask(WallUsed), null, null, null, null, null);
         this.lightPoints.push(new tool.CPoint(px2, py2));
         var light: HSpriteBE = (this.horizonY < py2 ? super.addLightFX("fxTorchTurquoise") : super.addLightFX("fxTorchYellow"));
         var light_Pivot: SpritePivot = light.pivot;
@@ -287,10 +288,10 @@ class Shipwreck extends DynamicBiomeDisp {
                 var lmap3: LevelMap = this.lmap;
                 var decoGrid: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
                 var flag: Bool;
-                if (decoGrid & 512 != 0) {
+                if (DecoFlags.has(decoGrid, OnGround)) {
                     var lmap2: LevelMap = this.lmap;
                     var decoGrid2: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
-                    flag = decoGrid2 & 131072 == 0;
+                    flag = !DecoFlags.has(decoGrid2, Door);
                 } else {
                     flag = false;
                 }
@@ -298,7 +299,7 @@ class Shipwreck extends DynamicBiomeDisp {
                 if (flag) {
                     var lmap4: LevelMap = this.lmap;
                     var decoGrid3: Int = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
-                    flag2 = decoGrid3 & 134217728 == 0;
+                    flag2 = !DecoFlags.has(decoGrid3, NoSmoke);
                 } else {
                     flag2 = false;
                 }
@@ -361,7 +362,7 @@ class Shipwreck extends DynamicBiomeDisp {
     }
 
     public function renderTorches(): Void {
-        var ncolSelector: Selector = new Selector(8, 9175194, Compare.Equal, 0, null);
+        var ncolSelector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, BgWallHole, OneWay, WallUsed, GroundUsed, WallStamped), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
         var rectangles: Array<Rectangle> = ([] : Array<Rectangle>);
         for (rect in rects) {
@@ -377,7 +378,7 @@ class Shipwreck extends DynamicBiomeDisp {
                 var rX: Int = r.x;
                 var rY: Int = r.y;
                 var decoGrid: Int = (rX >= 0 && rX < lmap.wid && rY >= 0 && rY < lmap.hei ? lmap.decoGrid[rX + rY * lmap.wid] : 0);
-                if (decoGrid & 4194304 != 0 && r.hei <= 3) {
+                if (DecoFlags.has(decoGrid, Ceiling) && r.hei <= 3) {
                     continue;
                 }
                 this.addTorch((r.x + r.wid * 0.5) * 24.0, (r.y + r.hei - 2) * 24, null);
@@ -386,7 +387,7 @@ class Shipwreck extends DynamicBiomeDisp {
     }
 
     public function renderWindows(): Void {
-        var ncolSelector: Selector = new Selector(8, 262170, Compare.Equal, 0, null);
+        var ncolSelector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, BgWallHole, WallUsed), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
         var windowSpriteSizes: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSize("window/window");
         if (windowSpriteSizes.length != 0) {
@@ -410,7 +411,7 @@ class Shipwreck extends DynamicBiomeDisp {
                     if (Math.random() > 0.5) {
                         flipMode = TileFlipMode.FlipX;
                     }
-                    super.addTileAtFrame(this.groupBackWalls, "window/window", r.x, r.y, frame, 0.0, 0.0, 0.0, 0.0, 786448, 262144, null, flipMode, null, null);
+                    super.addTileAtFrame(this.groupBackWalls, "window/window", r.x, r.y, frame, 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(BgWallHole, WallUsed, GroundUsed), DecoFlags.mask(WallUsed), null, flipMode, null, null);
                 }
                 flipMode = TileFlipMode.None;
             }
@@ -418,7 +419,7 @@ class Shipwreck extends DynamicBiomeDisp {
     }
 
     public function renderAlcoves(): Void {
-        var ncolSelector: Selector = new Selector(520, 262682, Compare.Equal, 0, null);
+        var ncolSelector: Selector = new Selector(DecoFlags.mask(BgWall, OnGround), DecoFlags.mask(NoDeco, BgWall, BgWallHole, OnGround, WallUsed), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
         var alcoveSpriteSize: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSize("alcove/alcove");
         var length: Int;
@@ -454,7 +455,7 @@ class Shipwreck extends DynamicBiomeDisp {
                     var offset: Int = Std.random(longestLength % (smallestTile.width : Int) + 1);
                     for (i in 0...n) {
                         cx = cxBiggestSpot + offset + i * smallestTile.width;
-                        super.addTileAtFrame(this.groupBackWallProps, "alcove/alcove", cx, cy, smallestTile.frames[Std.random(smallestTile.frames.length - 1 + 1)], 0.0, 0.0, 0.0, 0.0, 786448, 786432, null, null, null, null);
+                        super.addTileAtFrame(this.groupBackWallProps, "alcove/alcove", cx, cy, smallestTile.frames[Std.random(smallestTile.frames.length - 1 + 1)], 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(BgWallHole, WallUsed, GroundUsed), DecoFlags.mask(WallUsed, GroundUsed), null, null, null, null);
                     }
                 }
             }
@@ -462,7 +463,7 @@ class Shipwreck extends DynamicBiomeDisp {
     }
 
     public function renderPatchs(): Void {
-        var ncolSelector: Selector = new Selector(8, 24, Compare.Equal, 0, null);
+        var ncolSelector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(BgWall, BgWallHole), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
         var patchSpriteSizes: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSize("patch/patch");
         if (patchSpriteSizes.length != 0) {
@@ -489,7 +490,7 @@ class Shipwreck extends DynamicBiomeDisp {
     }
 
     public function renderBlorgs(): Void {
-        var ncolSelector: Selector = new Selector(8, 287578, Compare.Equal, 0, null);
+        var ncolSelector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, BgWallHole, Collision, Invisible, OnGround, OnInvisible, Ladder, WallUsed), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
         var blorgSpriteSizes: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSize("blorg/blorg");
         var blorgGlowSpriteSizes: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSize("blorg/blorgGlow");
@@ -577,10 +578,10 @@ class Shipwreck extends DynamicBiomeDisp {
     }
 
     public function renderJunkBoatOutline(spriteName: String): Void {
-        var ncolSelector: Selector = new Selector(65792, 65800, Compare.Equal, 0, null);
+        var ncolSelector: Selector = new Selector(DecoFlags.mask(Invisible, NearWall), DecoFlags.mask(BgWall, Invisible, NearWall), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
         {
-            ncolSelector = new Selector(768, 776, Compare.Equal, 0, null);
+            ncolSelector = new Selector(DecoFlags.mask(Invisible, OnGround), DecoFlags.mask(BgWall, Invisible, OnGround), Compare.Equal, 0, null);
             var iterator2: { function hasNext(): Bool; function next(): Rectangle; } = (cast this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects) : { function iterator(): { function hasNext(): Bool; function next(): Rectangle; }; }).iterator();
             while (iterator2.hasNext()) {
                 var sequenceValue = iterator2.next();
@@ -588,7 +589,7 @@ class Shipwreck extends DynamicBiomeDisp {
             }
         }
         {
-            ncolSelector = new Selector(4194560, 4194568, Compare.Equal, 0, null);
+            ncolSelector = new Selector(DecoFlags.mask(Invisible, Ceiling), DecoFlags.mask(BgWall, Invisible, Ceiling), Compare.Equal, 0, null);
             var iterator3: { function hasNext(): Bool; function next(): Rectangle; } = (cast this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects) : { function iterator(): { function hasNext(): Bool; function next(): Rectangle; }; }).iterator();
             while (iterator3.hasNext()) {
                 var sequenceValue = iterator3.next();
@@ -645,9 +646,9 @@ class Shipwreck extends DynamicBiomeDisp {
                     for (sample in samples) {
                         frame = sample.frames[0];
                         if (flipMode == TileFlipMode.FlipX) {
-                            super.addTileAtFrame(this.groupFrontWalls, spriteName, cx - this.getWidthForFrame(spriteName, frame, frontJunkSpriteSizes) + 1, cy, frame, cast 0, cast 0, cast 0, cast 0, 2, null, null, flipMode, null, null);
+                            super.addTileAtFrame(this.groupFrontWalls, spriteName, cx - this.getWidthForFrame(spriteName, frame, frontJunkSpriteSizes) + 1, cy, frame, cast 0, cast 0, cast 0, cast 0, DecoFlags.mask(NoDeco), null, null, flipMode, null, null);
                         } else {
-                            super.addTileAtFrame(this.groupFrontWalls, spriteName, cx, cy, frame, cast 0, cast 0, cast 0, cast 0, 2, null, null, flipMode, null, null);
+                            super.addTileAtFrame(this.groupFrontWalls, spriteName, cx, cy, frame, cast 0, cast 0, cast 0, cast 0, DecoFlags.mask(NoDeco), null, null, flipMode, null, null);
                         }
                         cy += sample.height;
                     }
@@ -678,9 +679,9 @@ class Shipwreck extends DynamicBiomeDisp {
                     for (sample in samples) {
                         frame = sample.frames[0];
                         if (flipMode == TileFlipMode.FlipX) {
-                            super.addRotatedTileAtFrame(this.groupFrontWalls, spriteName, cx, cy + this.getWidthForFrame(spriteName, frame, frontJunkSpriteSizes), frame, cast 0, cast 0, cast 0, cast 0, 2, 0, flipMode, -Math.PI / 2.0, null);
+                            super.addRotatedTileAtFrame(this.groupFrontWalls, spriteName, cx, cy + this.getWidthForFrame(spriteName, frame, frontJunkSpriteSizes), frame, cast 0, cast 0, cast 0, cast 0, DecoFlags.mask(NoDeco), DecoFlags.mask(), flipMode, -Math.PI / 2.0, null);
                         } else {
-                            super.addRotatedTileAtFrame(this.groupFrontWalls, spriteName, cx, cy + 1, frame, cast 0, cast 0, cast 0, cast 0, 2, 0, flipMode, -Math.PI / 2.0, null);
+                            super.addRotatedTileAtFrame(this.groupFrontWalls, spriteName, cx, cy + 1, frame, cast 0, cast 0, cast 0, cast 0, DecoFlags.mask(NoDeco), DecoFlags.mask(), flipMode, -Math.PI / 2.0, null);
                         }
                         cx += sample.height;
                     }
@@ -690,15 +691,15 @@ class Shipwreck extends DynamicBiomeDisp {
     }
 
     public function renderBigBoatOutline(spriteName: String): Void {
-        var ncolSelector: Selector = new Selector(65792, 65800, Compare.Equal, 0, null);
+        var ncolSelector: Selector = new Selector(DecoFlags.mask(Invisible, NearWall), DecoFlags.mask(BgWall, Invisible, NearWall), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
-        ncolSelector = new Selector(768, 776, Compare.Equal, 0, null);
+        ncolSelector = new Selector(DecoFlags.mask(Invisible, OnGround), DecoFlags.mask(BgWall, Invisible, OnGround), Compare.Equal, 0, null);
         var iterator2: { function hasNext(): Bool; function next(): Rectangle; } = (cast this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects) : { function iterator(): { function hasNext(): Bool; function next(): Rectangle; }; }).iterator();
         while (iterator2.hasNext()) {
             var sequenceValue: Rectangle = iterator2.next();
             rects.push(sequenceValue);
         }
-        var ncolSelector2: Selector = new Selector(4194560, 4194568, Compare.Equal, 0, null);
+        var ncolSelector2: Selector = new Selector(DecoFlags.mask(Invisible, Ceiling), DecoFlags.mask(BgWall, Invisible, Ceiling), Compare.Equal, 0, null);
         var iterator3: { function hasNext(): Bool; function next(): Rectangle; } = (cast this.lmap.parser.getCoveringRectangles(ncolSelector2, SplitMode.MinRects) : { function iterator(): { function hasNext(): Bool; function next(): Rectangle; }; }).iterator();
         while (iterator3.hasNext()) {
             var sequenceValue: Rectangle = iterator3.next();
@@ -732,7 +733,7 @@ class Shipwreck extends DynamicBiomeDisp {
                                 var last: Int = outlineBoatSpriteSizes[id].frames.length - 1;
                                 frame = outlineBoatSpriteSizes[id].frames[Std.random(last + 1)];
                                 offsetY = Std.random(Std.int(Math.max(0.0, rect.hei - this.getHeightForFrame(spriteName, frame, outlineBoatSpriteSizes))) + 1);
-                                super.addTileAtFrame(this.groupFrontWalls, spriteName, rect.x, rect.y + offsetY, frame, cast 0, cast 0, cast 0, cast 0, 2, 0, null, flipMode, null, null);
+                                super.addTileAtFrame(this.groupFrontWalls, spriteName, rect.x, rect.y + offsetY, frame, cast 0, cast 0, cast 0, cast 0, DecoFlags.mask(NoDeco), DecoFlags.mask(), null, flipMode, null, null);
                             }
                         } else {
                             minSpace = this.getMinWidthSpaceInLevelMap(rect, maxWidth, true);
@@ -742,7 +743,7 @@ class Shipwreck extends DynamicBiomeDisp {
                                 frame = outlineBoatSpriteSizes[id].frames[Std.random(last + 1)];
                                 offsetX = 1 - this.getWidthForFrame(spriteName, frame, outlineBoatSpriteSizes);
                                 offsetY = Std.random(Std.int(Math.max(0.0, rect.hei - this.getHeightForFrame(spriteName, frame, outlineBoatSpriteSizes))) + 1);
-                                super.addTileAtFrame(this.groupFrontWalls, spriteName, rect.x + offsetX, rect.y + offsetY, frame, cast 0, cast 0, cast 0, cast 0, 2, 0, null, flipMode, null, null);
+                                super.addTileAtFrame(this.groupFrontWalls, spriteName, rect.x + offsetX, rect.y + offsetY, frame, cast 0, cast 0, cast 0, cast 0, DecoFlags.mask(NoDeco), DecoFlags.mask(), null, flipMode, null, null);
                             }
                         }
                     } else {
@@ -761,7 +762,7 @@ class Shipwreck extends DynamicBiomeDisp {
                                     var last: Int = outlineBoatSpriteSizes[id].frames.length - 1;
                                     frame = outlineBoatSpriteSizes[id].frames[Std.random(last + 1)];
                                     offsetX = Std.random(Std.int(Math.max(0.0, rect.wid - this.getHeightForFrame(spriteName, frame, outlineBoatSpriteSizes))) + 1);
-                                    super.addRotatedTileAtFrame(this.groupFrontWalls, spriteName, rect.x + offsetX, rect.y + 1, frame, cast 0, cast 0, cast 0, cast 0, 2, 0, flipMode, -Math.PI / 2.0, null);
+                                    super.addRotatedTileAtFrame(this.groupFrontWalls, spriteName, rect.x + offsetX, rect.y + 1, frame, cast 0, cast 0, cast 0, cast 0, DecoFlags.mask(NoDeco), DecoFlags.mask(), flipMode, -Math.PI / 2.0, null);
                                 }
                             } else {
                                 minSpace = this.getMinHeightSpaceInLevelMap(rect, maxWidth, true);
@@ -771,7 +772,7 @@ class Shipwreck extends DynamicBiomeDisp {
                                     frame = outlineBoatSpriteSizes[id].frames[Std.random(last + 1)];
                                     offsetX = Std.random(Std.int(Math.max(0.0, rect.wid - this.getHeightForFrame(spriteName, frame, outlineBoatSpriteSizes))) + 1);
                                     offsetY = this.getWidthForFrame(spriteName, frame, outlineBoatSpriteSizes);
-                                    super.addRotatedTileAtFrame(this.groupFrontWalls, spriteName, rect.x + offsetX, rect.y + offsetY, frame, cast 0, cast 0, cast 0, cast 0, 2, 0, flipMode, -Math.PI / 2.0, null);
+                                    super.addRotatedTileAtFrame(this.groupFrontWalls, spriteName, rect.x + offsetX, rect.y + offsetY, frame, cast 0, cast 0, cast 0, cast 0, DecoFlags.mask(NoDeco), DecoFlags.mask(), flipMode, -Math.PI / 2.0, null);
                                 }
                             }
                         }
@@ -782,9 +783,9 @@ class Shipwreck extends DynamicBiomeDisp {
     }
 
     public function renderCornerBoatOutline(spriteName: String): Void {
-        var ncolSelector: Selector = new Selector(65792, 65800, Compare.Equal, 0, null);
+        var ncolSelector: Selector = new Selector(DecoFlags.mask(Invisible, NearWall), DecoFlags.mask(BgWall, Invisible, NearWall), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
-        ncolSelector = new Selector(768, 776, Compare.Equal, 0, null);
+        ncolSelector = new Selector(DecoFlags.mask(Invisible, OnGround), DecoFlags.mask(BgWall, Invisible, OnGround), Compare.Equal, 0, null);
         {
             var iterator2: { function hasNext(): Bool; function next(): Rectangle; } = (cast this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects) : { function iterator(): { function hasNext(): Bool; function next(): Rectangle; }; }).iterator();
             while (iterator2.hasNext()) {
@@ -792,7 +793,7 @@ class Shipwreck extends DynamicBiomeDisp {
                 rects.push(r);
             }
         }
-        var ncolSelector2: Selector = new Selector(4194560, 4194568, Compare.Equal, 0, null);
+        var ncolSelector2: Selector = new Selector(DecoFlags.mask(Invisible, Ceiling), DecoFlags.mask(BgWall, Invisible, Ceiling), Compare.Equal, 0, null);
         {
             var iterator3: { function hasNext(): Bool; function next(): Rectangle; } = (cast this.lmap.parser.getCoveringRectangles(ncolSelector2, SplitMode.MinRects) : { function iterator(): { function hasNext(): Bool; function next(): Rectangle; }; }).iterator();
             while (iterator3.hasNext()) {
@@ -901,7 +902,7 @@ class Shipwreck extends DynamicBiomeDisp {
                         cy += hei - tileData.height;
                 }
                 var frame: Int = tileData.frames[Std.random(tileData.frames.length - 1 + 1)];
-                super.addTileAtFrame(this.groupFrontWalls, spriteName2, cx, cy, frame, cast 0, cast 0, cast 0, cast 0, 2, 0, null, flipMode, null, null);
+                super.addTileAtFrame(this.groupFrontWalls, spriteName2, cx, cy, frame, cast 0, cast 0, cast 0, cast 0, DecoFlags.mask(NoDeco), DecoFlags.mask(), null, flipMode, null, null);
             }
         }
     }
@@ -937,7 +938,7 @@ class Shipwreck extends DynamicBiomeDisp {
                         }
                     }
                     if (shouldDisplay) {
-                        super.addTileAtFrame(this.groupFrontWalls, "outlineBoatCornerFront", cx, cy, 6, cast 0, cast 0, cast 0, cast 0, 2, 0, null, flipMode, null, null);
+                        super.addTileAtFrame(this.groupFrontWalls, "outlineBoatCornerFront", cx, cy, 6, cast 0, cast 0, cast 0, cast 0, DecoFlags.mask(NoDeco), DecoFlags.mask(), null, flipMode, null, null);
                     }
                 }
             }
@@ -1542,7 +1543,7 @@ class Shipwreck extends DynamicBiomeDisp {
         if (wid > 4 && hei > 3) {
             var lmap: LevelMap = this.lmap;
             var decoGrid: Int = (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei ? lmap.decoGrid[cx + cy * lmap.wid] : 0);
-            flag = decoGrid & 8 != 0;
+            flag = DecoFlags.has(decoGrid, BgWall);
         } else {
             flag = false;
         }
@@ -1552,12 +1553,12 @@ class Shipwreck extends DynamicBiomeDisp {
                 case BotRight:
                     room = this.level.map.getRoomAt(cx - 1, cy - 1);
                     if (room.rType != "Entrance" && room.rType != "Exit") {
-                        super.addRandomPixelTile(this.groupBackProps, "bottomCorner_right", (cx + 1) * 24, (cy + 1) * 24, 1.0, 1.0, 524288, 524288, null, null, null, null, null);
+                        super.addRandomPixelTile(this.groupBackProps, "bottomCorner_right", (cx + 1) * 24, (cy + 1) * 24, 1.0, 1.0, DecoFlags.mask(GroundUsed), DecoFlags.mask(GroundUsed), null, null, null, null, null);
                     }
                 case BotLeft:
                     room = this.level.map.getRoomAt(cx + 1, cy - 1);
                     if (room.rType != "Entrance" && room.rType != "Exit") {
-                        super.addRandomPixelTile(this.groupBackProps, "bottomCorner_left", (cx - 0.5) * 24.0, (cy + 1) * 24, 0.0, 1.0, 524288, 524288, null, null, null, null, null);
+                        super.addRandomPixelTile(this.groupBackProps, "bottomCorner_left", (cx - 0.5) * 24.0, (cy + 1) * 24, 0.0, 1.0, DecoFlags.mask(GroundUsed), DecoFlags.mask(GroundUsed), null, null, null, null, null);
                     }
                 default:
                     return;
@@ -1653,12 +1654,12 @@ class Shipwreck extends DynamicBiomeDisp {
                 var n3: Int = r.y + y;
                 var decoGrid3: Int = (n2 >= 0 && n2 < lmap2.wid && n3 >= 0 && n3 < lmap2.hei ? lmap2.decoGrid[n2 + n3 * lmap2.wid] : 0);
                 var flag: Bool;
-                if (decoGrid3 & 2 == 0) {
+                if (!DecoFlags.has(decoGrid3, NoDeco)) {
                     var lmap3: LevelMap = this.lmap;
                     var n4: Int = r.x + x;
                     var n5: Int = r.y + y;
                     var decoGrid4: Int = (n4 >= 0 && n4 < lmap3.wid && n5 >= 0 && n5 < lmap3.hei ? lmap3.decoGrid[n4 + n5 * lmap3.wid] : 0);
-                    flag = decoGrid4 & 32 == 0;
+                    flag = !DecoFlags.has(decoGrid4, NoBgWallHole);
                 } else {
                     flag = false;
                 }
@@ -1694,7 +1695,7 @@ class Shipwreck extends DynamicBiomeDisp {
                 var decoGrid: Array<Int>;
                 decoGrid = lmap4.decoGrid;
                 var varrmw: Int = decoGrid[cellIdx];
-                decoGrid[cellIdx] = varrmw | 16;
+                decoGrid[cellIdx] = varrmw | DecoFlags.mask(BgWallHole);
                 if (cx < xmin) {
                     xmin = cx;
                 } else {

@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoFlag;
 import level.DecoTypes.DecoZone;
 import level.LevelMap;
@@ -38,7 +39,7 @@ class CastleAlchemy extends Castle {
                     for (i2 in 0...rWid) {
                         var n: Int = rX + i2;
                         var n2: Int = rY + i;
-                        lmap2.decoGrid[n + n2 * lmap2.wid] = (lmap2.decoGrid[n + n2 * lmap2.wid] : Int) | 32;
+                        lmap2.decoGrid[n + n2 * lmap2.wid] = (lmap2.decoGrid[n + n2 * lmap2.wid] : Int) | DecoFlags.mask(NoBgWallHole);
                     }
                 }
                 var lmap3: LevelMap = this.lmap;
@@ -62,7 +63,7 @@ class CastleAlchemy extends Castle {
                     for (i6 in 0...mWidth2) {
                         var n8: Int = n6 + i6;
                         var n9: Int = n7 + i5;
-                        lmap4.decoGrid[n8 + n9 * lmap4.wid] = (lmap4.decoGrid[n8 + n9 * lmap4.wid] : Int) | 18;
+                        lmap4.decoGrid[n8 + n9 * lmap4.wid] = (lmap4.decoGrid[n8 + n9 * lmap4.wid] : Int) | DecoFlags.mask(NoDeco, BgWallHole);
                     }
                 }
                 this.createHoles(r, false, true);
@@ -70,7 +71,7 @@ class CastleAlchemy extends Castle {
                 if (m.customId == "RockStampL" && this.landmarksActivated) {
                     for (x in m.cx...m.cx + m.width) {
                         for (y in m.cy...m.cy + m.height) {
-                            this.addTile(this.groupBackWallProps, "rockStamp", Std.int(x + r.x), Std.int(y + r.y), 1.0, 0.0, 1.0, 0.0, 262144, null, null, null, null, null);
+                            this.addTile(this.groupBackWallProps, "rockStamp", Std.int(x + r.x), Std.int(y + r.y), 1.0, 0.0, 1.0, 0.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
                         }
                     }
                 } else {
@@ -79,7 +80,7 @@ class CastleAlchemy extends Castle {
                         for (x in m.cx...n10) {
                             var n11: Int = m.cy + m.height;
                             for (y in m.cy...n11) {
-                                this.addTile(this.groupBackWallProps, "rockStamp", Std.int(x + r.x), Std.int(y + r.y), 0.0, 0.0, 0.0, 0.0, 262144, null, null, null, null, null);
+                                this.addTile(this.groupBackWallProps, "rockStamp", Std.int(x + r.x), Std.int(y + r.y), 0.0, 0.0, 0.0, 0.0, DecoFlags.mask(WallUsed), null, null, null, null, null);
                             }
                         }
                     }

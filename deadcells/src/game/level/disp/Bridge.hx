@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoTypes.DecoTransition;
 import level.JunkMode;
 import level.LevelMap;
@@ -294,7 +295,7 @@ class Bridge extends BiomeDisp {
 
     public override function decorateLevel(): Void {
         super.decorateLevel();
-        for (pf in this.lmap.listDecoPlatforms(15, 8192, 10)) {
+        for (pf in this.lmap.listDecoPlatforms(15, DecoFlags.mask(OnInvisible), DecoFlags.mask(NoDeco, BgWall))) {
             var count: Int = Std.int(pf.wid / 3.0);
             if (count >= 2) {
                 super.addTile(this.groupBackWalls, "bridgeRampL", pf.cx, pf.cy, cast 0, cast 1, cast 0, cast 1, null, null, null, null, null, null);
@@ -488,11 +489,11 @@ class Bridge extends BiomeDisp {
     }
 
     public override function listWallTransitions(): Array<DecoTransition> {
-        var innerSel: Selector = new Selector(8, 262152, Compare.Equal, null, null);
-        var outerSel: Selector = new Selector(0, 72, Compare.Equal, null, null);
-        var borderSel: Selector = new Selector(0, 2368, Compare.NotEqual, null, null);
-        var upInnerSel: Selector = new Selector(8, 262280, Compare.Equal, null, null);
-        var upOuterSel: Selector = new Selector(0, 72, Compare.Equal, null, null);
+        var innerSel: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(BgWall, WallUsed), Compare.Equal, null, null);
+        var outerSel: Selector = new Selector(0, DecoFlags.mask(BgWall, Collision), Compare.Equal, null, null);
+        var borderSel: Selector = new Selector(0, DecoFlags.mask(Collision, Invisible, OnOneWay), Compare.NotEqual, null, null);
+        var upInnerSel: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(BgWall, OneWay, WallUsed), Compare.Equal, null, null);
+        var upOuterSel: Selector = new Selector(0, DecoFlags.mask(BgWall, Collision), Compare.Equal, null, null);
         return this.lmap.listWallTransitions(innerSel, outerSel, borderSel, upInnerSel, upOuterSel);
     }
 

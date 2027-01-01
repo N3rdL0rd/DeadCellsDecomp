@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level;
 
+import level.DecoTypes.DecoFlags;
 import level.DecoFlag;
 import level.DecoTypes.AnimatedLight;
 import level.DecoTypes.DecoZone;
@@ -442,7 +443,7 @@ class LevelDisp extends Process {
         for (z in this.decoZones) {
             this.decorateZone(z);
             z.updateFlags(this.lmap);
-            if (z.gFlags & 64 == 0 && z.gFlags & 256 == 0) {
+            if (!DecoFlags.has(z.gFlags, Collision) && !DecoFlags.has(z.gFlags, Invisible)) {
                 this.addJunk(z);
             }
             var n2: Int = i;
@@ -954,7 +955,7 @@ class LevelDisp extends Process {
                 var flag2: Bool;
                 if (flag) {
                     var lmap8: LevelMap = this.lmap;
-                    flag2 = ((cx >= 0 && cx < lmap8.wid && cy - 1 >= 0 && cy - 1 < lmap8.hei ? lmap8.decoGrid[cx + (cy - 1) * lmap8.wid] : 0)) & 16384 == 0;
+                    flag2 = ((cx >= 0 && cx < lmap8.wid && cy - 1 >= 0 && cy - 1 < lmap8.hei ? lmap8.decoGrid[cx + (cy - 1) * lmap8.wid] : 0)) & DecoFlags.mask(Ladder) == 0;
                 } else {
                     flag2 = false;
                 }
@@ -989,7 +990,7 @@ class LevelDisp extends Process {
                     var flag6: Bool;
                     if (flag5) {
                         var lmap11: LevelMap = this.lmap;
-                        flag6 = ((cx >= 0 && cx < lmap11.wid && cy - 1 >= 0 && cy - 1 < lmap11.hei ? lmap11.decoGrid[cx + (cy - 1) * lmap11.wid] : 0)) & 16384 == 0;
+                        flag6 = ((cx >= 0 && cx < lmap11.wid && cy - 1 >= 0 && cy - 1 < lmap11.hei ? lmap11.decoGrid[cx + (cy - 1) * lmap11.wid] : 0)) & DecoFlags.mask(Ladder) == 0;
                     } else {
                         flag6 = false;
                     }
@@ -1022,7 +1023,7 @@ class LevelDisp extends Process {
                         var flag10: Bool;
                         if (flag9) {
                             var lmap14: LevelMap = this.lmap;
-                            flag10 = ((cx >= 0 && cx < lmap14.wid && cy + 1 >= 0 && cy + 1 < lmap14.hei ? lmap14.decoGrid[cx + (cy + 1) * lmap14.wid] : 0)) & 16384 == 0;
+                            flag10 = ((cx >= 0 && cx < lmap14.wid && cy + 1 >= 0 && cy + 1 < lmap14.hei ? lmap14.decoGrid[cx + (cy + 1) * lmap14.wid] : 0)) & DecoFlags.mask(Ladder) == 0;
                         } else {
                             flag10 = false;
                         }
@@ -1037,7 +1038,7 @@ class LevelDisp extends Process {
                             var flag11: Bool;
                             if (hasCollEq) {
                                 var lmap16: LevelMap = this.lmap;
-                                flag11 = ((cx >= 0 && cx < lmap16.wid && cy + 1 >= 0 && cy + 1 < lmap16.hei ? lmap16.decoGrid[cx + (cy + 1) * lmap16.wid] : 0)) & 16384 == 0;
+                                flag11 = ((cx >= 0 && cx < lmap16.wid && cy + 1 >= 0 && cy + 1 < lmap16.hei ? lmap16.decoGrid[cx + (cy + 1) * lmap16.wid] : 0)) & DecoFlags.mask(Ladder) == 0;
                             } else {
                                 flag11 = false;
                             }
@@ -1096,13 +1097,13 @@ class LevelDisp extends Process {
                     }
                     if (flag13) {
                         var lmap20: LevelMap = this.lmap;
-                        valid = ((tx >= 0 && tx < lmap20.wid && cy - dy >= 0 && cy - dy < lmap20.hei ? lmap20.decoGrid[tx + (cy - dy) * lmap20.wid] : 0)) & 16384 == 0;
+                        valid = ((tx >= 0 && tx < lmap20.wid && cy - dy >= 0 && cy - dy < lmap20.hei ? lmap20.decoGrid[tx + (cy - dy) * lmap20.wid] : 0)) & DecoFlags.mask(Ladder) == 0;
                     } else {
                         valid = false;
                     }
                     if (!stonePF) {
                         var lmap21: LevelMap = this.lmap;
-                        stonePF = ((tx >= 0 && tx < lmap21.wid && cy - 1 >= 0 && cy - 1 < lmap21.hei ? lmap21.decoGrid[tx + (cy - 1) * lmap21.wid] : 0)) & 1048576 != 0;
+                        stonePF = ((tx >= 0 && tx < lmap21.wid && cy - 1 >= 0 && cy - 1 < lmap21.hei ? lmap21.decoGrid[tx + (cy - 1) * lmap21.wid] : 0)) & DecoFlags.mask(StonePlatform) != 0;
                     } else {
                         stonePF = true;
                     }
@@ -1613,13 +1614,13 @@ class LevelDisp extends Process {
                 var cellIdx: Int = x + y * lmap2.wid;
                 var decoGrid2: Array<Int> = lmap2.decoGrid;
                 var varrmw: Int = decoGrid2[cellIdx];
-                decoGrid2[cellIdx] = varrmw | 2;
+                decoGrid2[cellIdx] = varrmw | DecoFlags.mask(NoDeco);
                 if (noStamp) {
                     var lmap3: LevelMap = this.lmap;
                     var cellIdx: Int = x + y * lmap3.wid;
                     var decoGrid3: Array<Int> = lmap3.decoGrid;
                     var varrmw: Int = decoGrid3[cellIdx];
-                    decoGrid3[cellIdx] = varrmw | 8388608;
+                    decoGrid3[cellIdx] = varrmw | DecoFlags.mask(WallStamped);
                 }
             }
         }
@@ -2571,17 +2572,17 @@ class LevelDisp extends Process {
 
     public function parseDecoZones(): Array<DecoZone> {
         var self = this;    var zones: Array<DecoZone> = ([] : Array<DecoZone>);
-        var bgMask: Int = 24;
-        var bgReq: Int = 8;
+        var bgMask: Int = DecoFlags.mask(BgWall, BgWallHole);
+        var bgReq: Int = DecoFlags.mask(BgWall);
         for (cy in 0...this.lmap.hei){
             var cx=0;
             while (cx < this.lmap.wid - 1) {
                 var lmap7: LevelMap = this.lmap;
-                if ((cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei ? lmap7.decoGrid[cx + cy * lmap7.wid]:0) & 180742 == 512) {
+                if ((cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei ? lmap7.decoGrid[cx + cy * lmap7.wid]:0) & DecoFlags.mask(NoDeco, Decorated, OnGround, Ladder, LadderTop, Door) == DecoFlags.mask(OnGround)) {
                     var lmap2: LevelMap = this.lmap;
                     var bgWall: Bool = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid]:0) & bgMask == bgReq;
                     var lmap3: LevelMap = this.lmap;
-                    var inv: Bool = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid]:0) & 256 != 0;
+                    var inv: Bool = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid]:0) & DecoFlags.mask(Invisible) != 0;
                     var ymin = cy;
                     var xmin = cx;
                     while (true) {
@@ -2589,7 +2590,7 @@ class LevelDisp extends Process {
                         if (cy + 1 - ymin < 5) {
                             var lmap4: LevelMap = this.lmap;
                             var adj = ymin - 1;
-                            flag = (cx >= 0 && cx < lmap4.wid && adj >= 0 && adj < lmap4.hei ? lmap4.decoGrid[cx + (adj) * lmap4.wid]:0) & 180294 == 0;
+                            flag = (cx >= 0 && cx < lmap4.wid && adj >= 0 && adj < lmap4.hei ? lmap4.decoGrid[cx + (adj) * lmap4.wid]:0) & DecoFlags.mask(NoDeco, Decorated, Collision, Ladder, LadderTop, Door) == 0;
                         } else {
                             flag = false;
                         }
@@ -2605,7 +2606,7 @@ class LevelDisp extends Process {
                         if (flag2) {
                             var lmap9: LevelMap = this.lmap;
                             var adj = ymin - 1;
-                            flag3 = inv == ((cx >= 0 && cx < lmap9.wid && adj >= 0 && adj < lmap9.hei ? lmap9.decoGrid[cx + (adj) * lmap9.wid]:0) & 256 != 0);
+                            flag3 = inv == ((cx >= 0 && cx < lmap9.wid && adj >= 0 && adj < lmap9.hei ? lmap9.decoGrid[cx + (adj) * lmap9.wid]:0) & DecoFlags.mask(Invisible) != 0);
                         } else {
                             flag3 = false;
                         }
@@ -2622,7 +2623,7 @@ class LevelDisp extends Process {
                                     var lmap10: LevelMap = this.lmap;
                                     var adj = cx + 1;var n:Int = adj >= 0 && adj < lmap10.wid && y >= 0 && y < lmap10.hei ? lmap10.decoGrid[adj + y * lmap10.wid]:0;
                                     var flag4: Bool;
-                                    if (n & 180806 == 512) {
+                                    if (n & DecoFlags.mask(NoDeco, Decorated, Collision, OnGround, Ladder, LadderTop, Door) == DecoFlags.mask(OnGround)) {
                                         var lmap5: LevelMap = this.lmap;
                                         var adj = cx + 1;
                                         flag4 = bgWall == ((adj >= 0 && adj < lmap5.wid && y >= 0 && y < lmap5.hei ? lmap5.decoGrid[adj + y * lmap5.wid]:0) & bgMask == bgReq);
@@ -2632,7 +2633,7 @@ class LevelDisp extends Process {
                                     if (flag4) {
                                         var lmap11: LevelMap = this.lmap;
                                         var adj = cx + 1;
-                                        valid = inv == ((adj >= 0 && adj < lmap11.wid && y >= 0 && y < lmap11.hei ? lmap11.decoGrid[adj + y * lmap11.wid]:0) & 256 != 0);
+                                        valid = inv == ((adj >= 0 && adj < lmap11.wid && y >= 0 && y < lmap11.hei ? lmap11.decoGrid[adj + y * lmap11.wid]:0) & DecoFlags.mask(Invisible) != 0);
                                     } else {
                                         valid = false;
                                     }
@@ -2640,7 +2641,7 @@ class LevelDisp extends Process {
                                     var lmap12: LevelMap = this.lmap;
                                     var adj = cx + 1;var n2:Int = adj >= 0 && adj < lmap12.wid && y >= 0 && y < lmap12.hei ? lmap12.decoGrid[adj + y * lmap12.wid]:0;
                                     var flag5: Bool;
-                                    if (n2 & 180294 == 0) {
+                                    if (!DecoFlags.has(n2, NoDeco, Decorated, Collision, Ladder, LadderTop, Door)) {
                                         var lmap13: LevelMap = this.lmap;
                                         var adj = cx + 1;
                                         flag5 = bgWall == ((adj >= 0 && adj < lmap13.wid && y >= 0 && y < lmap13.hei ? lmap13.decoGrid[adj + y * lmap13.wid]:0) & bgMask == bgReq);
@@ -2650,7 +2651,7 @@ class LevelDisp extends Process {
                                     if (flag5) {
                                         var lmap14: LevelMap = this.lmap;
                                         var adj = cx + 1;
-                                        valid = inv == ((adj >= 0 && adj < lmap14.wid && y >= 0 && y < lmap14.hei ? lmap14.decoGrid[adj + y * lmap14.wid]:0) & 256 != 0);
+                                        valid = inv == ((adj >= 0 && adj < lmap14.wid && y >= 0 && y < lmap14.hei ? lmap14.decoGrid[adj + y * lmap14.wid]:0) & DecoFlags.mask(Invisible) != 0);
                                     } else {
                                         valid = false;
                                     }
@@ -2705,13 +2706,13 @@ class LevelDisp extends Process {
             for (cx in 0...this.lmap.wid - 1) {
                 var lmap18: LevelMap = this.lmap;
                 var flags:Int = cx >= 0 && cx < lmap18.wid && cy >= 0 && cy < lmap18.hei ? lmap18.decoGrid[cx + cy * lmap18.wid]:0;
-                if (flags & 180230 == 0 && flags & 8704 != 0) {
+                if (!DecoFlags.has(flags, NoDeco, Decorated, Ladder, LadderTop, Door) && DecoFlags.has(flags, OnGround, OnInvisible)) {
                     var lmap19: LevelMap = this.lmap;
                     var flag6: Null<Bool> = (cx >= 0 && cx < lmap19.wid && cy >= 0 && cy < lmap19.hei ? lmap19.decoGrid[cx + cy * lmap19.wid]:0) & bgMask == bgReq;
                     var flag7: Bool;
                     if (bgWall == flag6) {
                         var lmap20: LevelMap = this.lmap;
-                        flag7 = inv != ((cx >= 0 && cx < lmap20.wid && cy >= 0 && cy < lmap20.hei ? lmap20.decoGrid[cx + cy * lmap20.wid]:0) & 256 != 0);
+                        flag7 = inv != ((cx >= 0 && cx < lmap20.wid && cy >= 0 && cy < lmap20.hei ? lmap20.decoGrid[cx + cy * lmap20.wid]:0) & DecoFlags.mask(Invisible) != 0);
                     } else {
                         flag7 = true;
                     }
@@ -2730,7 +2731,7 @@ class LevelDisp extends Process {
                                 if (ymax > 0) {
                                     var lmap21: LevelMap = self.lmap;
                                     var adj = ymax - 1;
-                                    flag8 = (i3 >= 0 && i3 < lmap21.wid && adj >= 0 && adj < lmap21.hei ? lmap21.decoGrid[i3 + (adj) * lmap21.wid]:0) & 70 == 0;
+                                    flag8 = (i3 >= 0 && i3 < lmap21.wid && adj >= 0 && adj < lmap21.hei ? lmap21.decoGrid[i3 + (adj) * lmap21.wid]:0) & DecoFlags.mask(NoDeco, Decorated, Collision) == 0;
                                 } else {
                                     flag8 = false;
                                 }
@@ -2769,7 +2770,7 @@ class LevelDisp extends Process {
                         var lmap24: LevelMap = this.lmap;
                         bgWall = (cx >= 0 && cx < lmap24.wid && cy >= 0 && cy < lmap24.hei ? lmap24.decoGrid[cx + cy * lmap24.wid]:0) & bgMask == bgReq;
                         var lmap25: LevelMap = this.lmap;
-                        inv = (cx >= 0 && cx < lmap25.wid && cy >= 0 && cy < lmap25.hei ? lmap25.decoGrid[cx + cy * lmap25.wid]:0) & 256 != 0;
+                        inv = (cx >= 0 && cx < lmap25.wid && cy >= 0 && cy < lmap25.hei ? lmap25.decoGrid[cx + cy * lmap25.wid]:0) & DecoFlags.mask(Invisible) != 0;
                     }
                 } else {
                     if (start > -1) {
@@ -2787,7 +2788,7 @@ class LevelDisp extends Process {
                                 if (ymax2 > 0) {
                                     var lmap26: LevelMap = self.lmap;
                                     var adj = ymax2 - 1;
-                                    flag9 = (i6 >= 0 && i6 < lmap26.wid && adj >= 0 && adj < lmap26.hei ? lmap26.decoGrid[i6 + (adj) * lmap26.wid]:0) & 70 == 0;
+                                    flag9 = (i6 >= 0 && i6 < lmap26.wid && adj >= 0 && adj < lmap26.hei ? lmap26.decoGrid[i6 + (adj) * lmap26.wid]:0) & DecoFlags.mask(NoDeco, Decorated, Collision) == 0;
                                 } else {
                                     flag9 = false;
                                 }
@@ -2831,13 +2832,13 @@ class LevelDisp extends Process {
             inv = null;
             for (cx in 0...this.lmap.wid - 1) {
                 var lmap30: LevelMap = this.lmap;
-                if ((cx >= 0 && cx < lmap30.wid && cy >= 0 && cy < lmap30.hei ? lmap30.decoGrid[cx + cy * lmap30.wid]:0) & 4341766 == 4194304) {
+                if ((cx >= 0 && cx < lmap30.wid && cy >= 0 && cy < lmap30.hei ? lmap30.decoGrid[cx + cy * lmap30.wid]:0) & DecoFlags.mask(NoDeco, Decorated, Ladder, Door, Ceiling) == DecoFlags.mask(Ceiling)) {
                     var lmap31: LevelMap = this.lmap;
                     var flag10: Null<Bool> = (cx >= 0 && cx < lmap31.wid && cy >= 0 && cy < lmap31.hei ? lmap31.decoGrid[cx + cy * lmap31.wid]:0) & bgMask == bgReq;
                     var flag11: Bool;
                     if (bgWall == flag10) {
                         var lmap32: LevelMap = this.lmap;
-                        flag11 = inv != ((cx >= 0 && cx < lmap32.wid && cy >= 0 && cy < lmap32.hei ? lmap32.decoGrid[cx + cy * lmap32.wid]:0) & 256 != 0);
+                        flag11 = inv != ((cx >= 0 && cx < lmap32.wid && cy >= 0 && cy < lmap32.hei ? lmap32.decoGrid[cx + cy * lmap32.wid]:0) & DecoFlags.mask(Invisible) != 0);
                     } else {
                         flag11 = true;
                     }
@@ -2858,7 +2859,7 @@ class LevelDisp extends Process {
                             if (flag12) {
                                 var lmap34: LevelMap = self.lmap;
                                 var adj = cy - 1;
-                                flag13 = (i9 >= 0 && i9 < lmap34.wid && adj >= 0 && adj < lmap34.hei ? lmap34.decoGrid[i9 + (adj) * lmap34.wid]:0) & 128 != 0;
+                                flag13 = (i9 >= 0 && i9 < lmap34.wid && adj >= 0 && adj < lmap34.hei ? lmap34.decoGrid[i9 + (adj) * lmap34.wid]:0) & DecoFlags.mask(OneWay) != 0;
                             } else {
                                 flag13 = true;
                             }
@@ -2871,7 +2872,7 @@ class LevelDisp extends Process {
                                 var flag14: Bool;
                                 if (ymin2 < self.lmap.hei) {
                                     var lmap35: LevelMap = self.lmap;
-                                    flag14 = (i9 >= 0 && i9 < lmap35.wid && ymin2 >= 0 && ymin2 < lmap35.hei ? lmap35.decoGrid[i9 + ymin2 * lmap35.wid]:0) & 32838 == 0;
+                                    flag14 = (i9 >= 0 && i9 < lmap35.wid && ymin2 >= 0 && ymin2 < lmap35.hei ? lmap35.decoGrid[i9 + ymin2 * lmap35.wid]:0) & DecoFlags.mask(NoDeco, Decorated, Collision, LadderTop) == 0;
                                 } else {
                                     flag14 = false;
                                 }
@@ -2907,7 +2908,7 @@ class LevelDisp extends Process {
                         var lmap38: LevelMap = this.lmap;
                         bgWall = (cx >= 0 && cx < lmap38.wid && cy >= 0 && cy < lmap38.hei ? lmap38.decoGrid[cx + cy * lmap38.wid]:0) & bgMask == bgReq;
                         var lmap39: LevelMap = this.lmap;
-                        inv = (cx >= 0 && cx < lmap39.wid && cy >= 0 && cy < lmap39.hei ? lmap39.decoGrid[cx + cy * lmap39.wid]:0) & 256 != 0;
+                        inv = (cx >= 0 && cx < lmap39.wid && cy >= 0 && cy < lmap39.hei ? lmap39.decoGrid[cx + cy * lmap39.wid]:0) & DecoFlags.mask(Invisible) != 0;
                     }
                 } else {
                     if (start > -1) {
@@ -2927,7 +2928,7 @@ class LevelDisp extends Process {
                             if (flag15) {
                                 var lmap41: LevelMap = self.lmap;
                                 var adj = cy - 1;
-                                flag16 = (i12 >= 0 && i12 < lmap41.wid && adj >= 0 && adj < lmap41.hei ? lmap41.decoGrid[i12 + (adj) * lmap41.wid]:0) & 128 != 0;
+                                flag16 = (i12 >= 0 && i12 < lmap41.wid && adj >= 0 && adj < lmap41.hei ? lmap41.decoGrid[i12 + (adj) * lmap41.wid]:0) & DecoFlags.mask(OneWay) != 0;
                             } else {
                                 flag16 = true;
                             }
@@ -2940,7 +2941,7 @@ class LevelDisp extends Process {
                                 var flag17: Bool;
                                 if (ymin4 < self.lmap.hei) {
                                     var lmap42: LevelMap = self.lmap;
-                                    flag17 = (i12 >= 0 && i12 < lmap42.wid && ymin4 >= 0 && ymin4 < lmap42.hei ? lmap42.decoGrid[i12 + ymin4 * lmap42.wid]:0) & 32838 == 0;
+                                    flag17 = (i12 >= 0 && i12 < lmap42.wid && ymin4 >= 0 && ymin4 < lmap42.hei ? lmap42.decoGrid[i12 + ymin4 * lmap42.wid]:0) & DecoFlags.mask(NoDeco, Decorated, Collision, LadderTop) == 0;
                                 } else {
                                     flag17 = false;
                                 }
@@ -2976,8 +2977,8 @@ class LevelDisp extends Process {
         }
         Boot.tryRender();
         if (Main.ME.options.debug == null || !cast(Main.ME.options.debug.speedDeco, Bool)) {
-            zones = cast zones.concat(this.lmap.listDecoZones(64, 4));
-            var freeWallZones: Array<DecoZone> = this.lmap.listDecoZones(8, 4, 147462);
+            zones = cast zones.concat(this.lmap.listDecoZones(DecoFlags.mask(Collision), 4));
+            var freeWallZones: Array<DecoZone> = this.lmap.listDecoZones(DecoFlags.mask(BgWall), 4, DecoFlags.mask(NoDeco, Decorated, Ladder, Door));
             for (z in freeWallZones) {
                 var lmap45: LevelMap = this.lmap;
                 var decorated6: DecoFlag = DecoFlag.Decorated;

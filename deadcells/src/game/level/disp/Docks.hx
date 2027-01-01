@@ -1,6 +1,7 @@
 // This file has been completely decompiled.
 package level.disp;
 
+import level.DecoTypes.DecoFlags;
 import level.JunkMode;
 import level.LevelMap;
 import level.LevelTypes.Marker;
@@ -296,7 +297,7 @@ class Docks extends BiomeDisp {
 
     public override function decorateLevel(): Void {
         super.decorateLevel();
-        for (pf in this.lmap.listDecoPlatforms(15, 8192, 10)) {
+        for (pf in this.lmap.listDecoPlatforms(15, DecoFlags.mask(OnInvisible), DecoFlags.mask(NoDeco, BgWall))) {
             for (x in 0...Std.int(pf.wid / 3.0)) {
                 super.addTile(this.groupBackWalls, "bridgeRamp", pf.cx + x * 3, pf.cy, cast 0, cast 1, cast 0, cast 1, null, null, null, null, null, null);
             }
