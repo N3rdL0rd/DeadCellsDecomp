@@ -327,7 +327,7 @@ class Struct {
         Lib.shuffleArray(cast _array, tool.mod.script.Struct.p_LevelStruct.rng.random);
     }
 
-    public static var p_allRooms: Array<tool.mod.script.RoomNode> = [];
+    public static var p_allRooms: Array<tool.mod.script.RoomNode> = new Array();
     public static var p_LevelStruct: level.LevelStruct;
     public static var p_OnHeroChangeExitRoomID: Int = -1;
     public static var p_OnHeroDiesID: Int = -1;

@@ -7,7 +7,7 @@ import libs.misc.Color;
 import ui.Text;
 
 class ControlIcon extends h2d.Object {
-    public static var ALL: Array<ControlIcon> = [];
+    public static var ALL: Array<ControlIcon> = cast ([] : Array<{ var act: Null<Int>; var onSync: () -> Void; var setAction: Null<Int> -> Void; }>);
 
     public var id: tool.MainKey;
     public var act: Null<Int>;
