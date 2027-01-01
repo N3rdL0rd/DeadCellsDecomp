@@ -715,8 +715,8 @@ class Owl extends en.Pet {
             }
             dps2 = baseInfCache7.props.dps;
         }
-        var rpRng: libs.Rand = null;
-        var rpMode: Bool = false;
+        var rng: libs.Rand = null;
+        var mode: Bool = false;
         var dps3: Float;
         if (dps2 == null) {
             dps3 = 0.0;
@@ -731,14 +731,14 @@ class Owl extends en.Pet {
                     if (var38 == hl.types.ArrayBase) {
                         var dps4: Array<Float> = dps2;
                         if (dps4.length == 1) {
-                            if (!rpMode && !Cdb.NO_RANDOM) {
+                            if (!mode && !Cdb.NO_RANDOM) {
                                 var dp: Float = dps4[0];
                                 var value2: Float;
-                                if (rpRng == null) {
+                                if (rng == null) {
                                     value2 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var seed: Float = (rpRng.seed * 16807.0) % 2147483647.0;
-                                    rpRng.seed = seed;
+                                    var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+                                    rng.seed = seed;
                                     value2 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var value3: Float = dp * value2;
@@ -753,17 +753,17 @@ class Owl extends en.Pet {
                                 dps3 = dps4[0];
                             }
                         } else {
-                            if (rpMode) {
+                            if (mode) {
                                 dps3 = (dps4[0] + dps4[1]) * 0.5;
                             } else {
-                                if (rpRng == null) {
+                                if (rng == null) {
                                     var dp2: Float = dps4[0];
-                                    var rpHigh: Float = dps4[1];
-                                    dps3 = dp2 + Math.random() * (rpHigh - dp2);
+                                    var high: Float = dps4[1];
+                                    dps3 = dp2 + Math.random() * (high - dp2);
                                 } else {
                                     var dp3: Float = dps4[0];
-                                    var seed2: Float = (rpRng.seed * 16807.0) % 2147483647.0;
-                                    rpRng.seed = seed2;
+                                    var seed2: Float = (rng.seed * 16807.0) % 2147483647.0;
+                                    rng.seed = seed2;
                                     dps3 = dp3 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (dps4[1] - dp3);
                                 }
                             }
@@ -1161,8 +1161,8 @@ class Owl extends en.Pet {
                 if (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei) {
                     if (levelMap.collisions[cx2 + cy2 * levelMap.wid] & 8 != 0) {
                         if (levelMap.hasColl(cx2, cy2 + 1)) {
-                            var rpAbove = cy2 - 1;
-                            flag3 = cx2 >= 0 && cx2 < levelMap.wid && rpAbove >= 0 && rpAbove < levelMap.hei && levelMap.collisions[cx2 + rpAbove * levelMap.wid] & 512 != 0;
+                            var above = cy2 - 1;
+                            flag3 = cx2 >= 0 && cx2 < levelMap.wid && above >= 0 && above < levelMap.hei && levelMap.collisions[cx2 + above * levelMap.wid] & 512 != 0;
                         } else {
                             flag3 = true;
                         }
@@ -1190,8 +1190,8 @@ class Owl extends en.Pet {
                     if (cx3 >= 0 && cx3 < levelMap2.wid && aboveCy >= 0 && aboveCy < levelMap2.hei) {
                         if (levelMap2.collisions[cx3 + aboveCy * levelMap2.wid] & 8 != 0) {
                             if (levelMap2.hasColl(cx3, aboveCy + 1)) {
-                                var rpAbove2 = aboveCy - 1;
-                                flag5 = cx3 >= 0 && cx3 < levelMap2.wid && rpAbove2 >= 0 && rpAbove2 < levelMap2.hei && levelMap2.collisions[cx3 + rpAbove2 * levelMap2.wid] & 512 != 0;
+                                var above2 = aboveCy - 1;
+                                flag5 = cx3 >= 0 && cx3 < levelMap2.wid && above2 >= 0 && above2 < levelMap2.hei && levelMap2.collisions[cx3 + above2 * levelMap2.wid] & 512 != 0;
                             } else {
                                 flag5 = true;
                             }
@@ -1222,8 +1222,8 @@ class Owl extends en.Pet {
                     if (cx4 >= 0 && cx4 < levelMap3.wid && cy >= 0 && cy < levelMap3.hei) {
                         if (levelMap3.collisions[cx4 + cy * levelMap3.wid] & 8 != 0) {
                             if (levelMap3.hasColl(cx4, cy + 1)) {
-                                var rpAbove3 = cy - 1;
-                                flag7 = cx4 >= 0 && cx4 < levelMap3.wid && rpAbove3 >= 0 && rpAbove3 < levelMap3.hei && levelMap3.collisions[cx4 + rpAbove3 * levelMap3.wid] & 512 != 0;
+                                var above3 = cy - 1;
+                                flag7 = cx4 >= 0 && cx4 < levelMap3.wid && above3 >= 0 && above3 < levelMap3.hei && levelMap3.collisions[cx4 + above3 * levelMap3.wid] & 512 != 0;
                             } else {
                                 flag7 = true;
                             }
@@ -1274,8 +1274,8 @@ class Owl extends en.Pet {
         }
         {
             var spr4: HSprite = this.spr;
-            var rpY2 = spr4.y + Math.sin(pr.Game.ME.ftime * 0.041) * 2.0;
-            spr4.y = rpY2;
+            var y = spr4.y + Math.sin(pr.Game.ME.ftime * 0.041) * 2.0;
+            spr4.y = y;
         }
         if (this.cd != null && this.cd.has("buffed")) {
             if (!this.cd.hasSetS("mainFx", 0.03, false)) {

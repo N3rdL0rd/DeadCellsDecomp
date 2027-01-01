@@ -374,12 +374,12 @@ class QueenArena extends BiomeDisp {
                 var y: Int = 0;
                 var rx: Float = parallaxFireFront.x + x;
                 var ry: Float = parallaxFireFront.y + y;
-                var rpMargin = 100;
-                var rpX = rx - viewport.x;
+                var margin = 100;
+                var x2 = rx - viewport.x;
                 var flag: Bool;
-                if ((rpX < 0.0 ? -rpX : rpX) <= (viewport.wid >> 1) + rpMargin) {
-                    var rpY = ry - viewport.y;
-                    flag = (rpY < 0.0 ? -rpY : rpY) <= (viewport.hei >> 1) + rpMargin;
+                if ((x2 < 0.0 ? -x2 : x2) <= (viewport.wid >> 1) + margin) {
+                    var y2 = ry - viewport.y;
+                    flag = (y2 < 0.0 ? -y2 : y2) <= (viewport.hei >> 1) + margin;
                 } else {
                     flag = false;
                 }
@@ -401,9 +401,9 @@ class QueenArena extends BiomeDisp {
                     p.alphaFlicker = 0.6;
                     p.frictX = 0.97;
                     p.frictY = 0.999;
-                    var rpDelay = rnd(0.0, 0.05) + 0.2 * i / n;
-                    var rpF = rpDelay * p.fps;
-                    p.delayF = rpF;
+                    var delay = rnd(0.0, 0.05) + 0.2 * i / n;
+                    var f = delay * p.fps;
+                    p.delayF = f;
                     p.lifeS = rnd(0.2, 0.6);
                 }
                 var n = 2;

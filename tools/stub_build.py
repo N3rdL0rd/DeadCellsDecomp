@@ -108,7 +108,7 @@ HAXE = ROOT / ".haxe-4.0.5" / "haxe"
 EXTERN_PREFIXES = (
     "haxe.", "hl.", "sys.", "h2d.", "h3d.", "hxd.", "hxsl.", "hxbit.", "format.", "sdl.", "openal.",
     "cdb.", "hscript.", "steam.", "castle.", "spine.",
-    "GameSetup", "RecoveredField", "RecoveryCases", "TypedEffect",
+    "GameSetup", "RecoveryCases", "TypedEffect",
 )
 STDLIB_TOP = {
     "Std", "String", "Int", "Float", "Bool", "Void", "Dynamic", "Any", "Array",

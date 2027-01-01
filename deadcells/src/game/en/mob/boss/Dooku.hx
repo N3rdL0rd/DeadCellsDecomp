@@ -408,9 +408,9 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (gameHero2 == null) {
                 distSq = 99999.0;
             } else {
-                var rpHalf = 0.020833333333333332;
+                var half = 0.020833333333333332;
                 var dx: Float = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                var centerY: Float = this.cy + this.yr - rpHalf * this.hei - (gameHero2.cy + gameHero2.yr - rpHalf * gameHero2.hei);
+                var centerY: Float = this.cy + this.yr - half * this.hei - (gameHero2.cy + gameHero2.yr - half * gameHero2.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             dist = Math.sqrt(distSq);
@@ -493,15 +493,15 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var taunt: String;
         if (!this._level.game.hero.hasSkin(null, "RichterROB") && !this._level.game.hero.hasSkin(null, "Simon") && !this._level.game.hero.hasSkin(null, "Trevor")) {
             if (this._level.game.hero.hasSkin("beheadedDooku", null)) {
-                var rtMotionLast291 = this.levelUptauntsDooku.length - 1;
-                taunt = this.levelUptauntsDooku[Std.random(rtMotionLast291 + 1)];
+                var motionLast = this.levelUptauntsDooku.length - 1;
+                taunt = this.levelUptauntsDooku[Std.random(motionLast + 1)];
             } else {
-                var rtMotionLast405 = this.levelUptaunts.length - 1;
-                taunt = this.levelUptaunts[Std.random(rtMotionLast405 + 1)];
+                var motionLast2 = this.levelUptaunts.length - 1;
+                taunt = this.levelUptaunts[Std.random(motionLast2 + 1)];
             }
         } else {
-            var rtMotionLast515 = this.levelUptauntsBourvil.length - 1;
-            taunt = this.levelUptauntsBourvil[Std.random(rtMotionLast515 + 1)];
+            var motionLast3 = this.levelUptauntsBourvil.length - 1;
+            taunt = this.levelUptauntsBourvil[Std.random(motionLast3 + 1)];
         }
         this.sayTaunt(taunt, 5, 8);
     }
@@ -548,11 +548,11 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (a.sourceWeapon != null && Std.is(a.sourceWeapon, tool.weap.VampireKiller)) {
             if (!this._level.game.hero.hasSkin(null, "RichterROB") && !this._level.game.hero.hasSkin(null, "Simon") && !this._level.game.hero.hasSkin(null, "Trevor")) {
-                var rtMotionLast591 = this.hitVampireKillerAsAnyTaunts.length - 1;
-                taunt = this.hitVampireKillerAsAnyTaunts[Std.random(rtMotionLast591 + 1)];
+                var motionLast = this.hitVampireKillerAsAnyTaunts.length - 1;
+                taunt = this.hitVampireKillerAsAnyTaunts[Std.random(motionLast + 1)];
             } else {
-                var rtMotionLast723 = this.hitVampireKillerAsBourvilTaunts.length - 1;
-                taunt = this.hitVampireKillerAsBourvilTaunts[Std.random(rtMotionLast723 + 1)];
+                var motionLast2 = this.hitVampireKillerAsBourvilTaunts.length - 1;
+                taunt = this.hitVampireKillerAsBourvilTaunts[Std.random(motionLast2 + 1)];
             }
             if (!this.cd.hasSetS("VKTaunt", 31.0, false)) {
                 this.sayTaunt(taunt, 5, 10);
@@ -567,8 +567,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 flag = false;
             }
             if (flag) {
-                var rtMotionLast3825 = this.hitByCatTaunts.length - 1;
-                taunt = this.hitByCatTaunts[Std.random(rtMotionLast3825 + 1)];
+                var motionLast3 = this.hitByCatTaunts.length - 1;
+                taunt = this.hitByCatTaunts[Std.random(motionLast3 + 1)];
                 if (!this.cd.hasSetS("catTaunt", 31.0, false)) {
                     this.sayTaunt(taunt, 5, 10);
                 }
@@ -581,8 +581,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         }
         if (item == "BatVolley") {
-            var rtMotionLast = this.playerUseBatVolleyTaunts.length - 1;
-            var taunt: String = this.playerUseBatVolleyTaunts[Std.random(rtMotionLast + 1)];
+            var motionLast = this.playerUseBatVolleyTaunts.length - 1;
+            var taunt: String = this.playerUseBatVolleyTaunts[Std.random(motionLast + 1)];
             if (!this.cd.hasSetF("heroBatTaunt", 31.0 * this.cd.baseFps, false)) {
                 this.sayTaunt(taunt, 5, 10);
             }
@@ -619,7 +619,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.sayCombatTaunt();
             return;
         };
-        atk.dynOnExecute = function(rtLiftedArg: Float): Void {
+        atk.dynOnExecute = function(liftedArg: Float): Void {
             this.dir = this.lockedDir;
             this.spr.anim.play("atkCoatLoop", null, null).loop(null);
             var dir: Int = this.dir;
@@ -952,7 +952,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk6.dynOnChargeStart = function(): Void { this.sayCombatTaunt(); };
         atk6.dynOnCharging = (r) -> {};
         atk6.dynOnAttackAnim = () -> {};
-        atk6.dynOnExecute = function(rtLiftedArg: Float): Void {
+        atk6.dynOnExecute = function(liftedArg: Float): Void {
             this.sayCombatTaunt();
             this.spr.anim.play("hitGround", null, null).setSpeed(cast(inf.execAnimSpd, Float));
             var baseWidPos: Float = 0.0;

@@ -183,9 +183,9 @@ class Pitcher extends en.Mob {
             if (!dh.all[i].out) {
                 var item2: tool.CPoint = dh.all[i].item;
                 var dx: Int = item2.cx - (this : Pitcher).cx;
-                var rpDelta = dx < 0 ? -dx : dx;
-                var rpAbs: Float = rpDelta;
-                if (!(cast(inf.props.distance, Float) >= rpAbs)) {
+                var delta = dx < 0 ? -dx : dx;
+                var abs: Float = delta;
+                if (!(cast(inf.props.distance, Float) >= abs)) {
                     levelMap = (this : Pitcher).getLevelMap();
                     var cx2: Int = item2.cx;
                     hasColl = levelMap.hasColl(cx2, item2.cy);
@@ -293,7 +293,7 @@ class Pitcher extends en.Mob {
         }
         for (i10 in 0...(dh.elementsCount)) {
             if (!dh.all[i10].out) {
-                var rpItem = dh.all[i10].item;
+                var item7 = dh.all[i10].item;
                 var all5: tool.DecisionHelper.DecisionElement<tool.CPoint> = dh.all[i10];
                 all5.score += Math.random() * 3.0;
             }
@@ -387,7 +387,7 @@ class Pitcher extends en.Mob {
         this.grabHardyAtk.canUse = function(): Bool {
         var dir6: Float;
         var dx: Float;
-        var rpY2: Float;
+        var y2: Float;
         var value9: Bool;
         if (this.aTarget != null && this.aTarget.pf == this.pf && !(0.0 < this.getOldSkill("throw").coolDownF)) {
             var arg0ATarget: Entity = this.aTarget;
@@ -399,8 +399,8 @@ class Pitcher extends en.Mob {
                     dir6 = 99999.0;
                 } else {
                     dx = this.cx + this.xr - (arg0ATarget.cx + arg0ATarget.xr);
-                    rpY2 = this.cy + this.yr - 0.020833333333333332 * this.hei - (arg0ATarget.cy + arg0ATarget.yr - 0.020833333333333332 * arg0ATarget.hei);
-                    dir6 = dx * dx + rpY2 * rpY2;
+                    y2 = this.cy + this.yr - 0.020833333333333332 * this.hei - (arg0ATarget.cy + arg0ATarget.yr - 0.020833333333333332 * arg0ATarget.hei);
+                    dir6 = dx * dx + y2 * y2;
                 }
                 value10 = Math.sqrt(dir6);
             }
@@ -476,7 +476,7 @@ class Pitcher extends en.Mob {
         }
         for (i6 in 0...dHardy.elementsCount) {
             if (!dHardy.all[i6].out) {
-                var rpEntry: en.mob.ThrowableMushroom = dHardy.all[i6].item;
+                var entry: en.mob.ThrowableMushroom = dHardy.all[i6].item;
                 var all3: tool.DecisionHelper.DecisionElement<en.mob.ThrowableMushroom> = dHardy.all[i6];
                 all3.score += Math.random();
             }
@@ -530,7 +530,7 @@ class Pitcher extends en.Mob {
     };
         var tPoint_cy2: Array<Int> = ([] : Array<Int>);
         var tPoint_cx2: Array<Int> = ([] : Array<Int>);
-        var rpUid = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
+        var uid = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
         tPoint_cx2[0] = -1;
         tPoint_cy2[0] = -1;
         var tLocked = false;
@@ -550,10 +550,10 @@ class Pitcher extends en.Mob {
         this.spr.anim.play(inf4.chargeAnim, null, null).setSpeed(cast(inf4.chargeAnimSpd, Float)).stopOnLastFrame();
         tLocked = false;
         var aTargetCy: Int = this.aTarget.cy;
-        var rpX3: Array<Int> = tPoint_cx;
-        rpX3[0] = this.aTarget.cx;
-        var rpY2: Array<Int> = tPoint_cy;
-        rpY2[0] = aTargetCy;
+        var x2: Array<Int> = tPoint_cx;
+        x2[0] = this.aTarget.cx;
+        var y2: Array<Int> = tPoint_cy;
+        y2[0] = aTargetCy;
         this.throwHardyAtk.playChargeSfx(null, null);
         return;
     };
@@ -561,10 +561,10 @@ class Pitcher extends en.Mob {
             var tLocked2: Bool = tLocked;
             if (!tLocked2 && this.throwHardyAtk.getTouchingAreaFor(this.aTarget) != null) {
                 var aTargetCy: Int = this.aTarget.cy;
-                var rpX2: Array<Int> = tPoint_cx;
-                rpX2[0] = this.aTarget.cx;
-                var rpY3: Array<Int> = tPoint_cy;
-                rpY3[0] = aTargetCy;
+                var x3: Array<Int> = tPoint_cx;
+                x3[0] = this.aTarget.cx;
+                var y3: Array<Int> = tPoint_cy;
+                y3[0] = aTargetCy;
             }
         };
         this.throwHardyAtk.dynOnAnnounce = () -> {

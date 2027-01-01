@@ -100,9 +100,9 @@ class Prison extends BiomeDisp {
                     continue;
                 }
                 var lmap3: LevelMap = this.lmap;
-                var rtSolid = cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.collisions[cx + cy * lmap3.wid] & 225 == 1 : true;
+                var solid = cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.collisions[cx + cy * lmap3.wid] & 225 == 1 : true;
                 var flag: Bool;
-                if (rtSolid) {
+                if (solid) {
                     var lmap2: LevelMap = this.lmap;
                     flag = !(cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei && lmap2.collisions[cx + cy * lmap2.wid] & 64 != 0);
                 } else {

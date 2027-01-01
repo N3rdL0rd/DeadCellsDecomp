@@ -446,10 +446,10 @@ class Ossuary extends BiomeDisp {
                     continue;
                 }
                 var rng3: Rand = this.rng;
-                var rpMin = pMaxHei * 0.25;
+                var min = pMaxHei * 0.25;
                 var seed4 = (rng3.seed * 16807.0) % 2147483647.0;
                 rng3.seed = seed4;
-                var hei = Std.int(rpMin + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (pMaxHei * 0.75 - rpMin));
+                var hei = Std.int(min + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (pMaxHei * 0.75 - min));
                 var rng4: Rand = this.rng;
                 var seed2: Float = rng4.seed;
                 var seed5: Float = (seed2 * 16807.0) % 2147483647.0;
@@ -529,8 +529,8 @@ class Ossuary extends BiomeDisp {
                 var flag2: Bool;
                 if (hasCollEq) {
                     var lmap6: LevelMap = this.lmap;
-                    var rpNext = cx + 1;
-                    flag2 = !(rpNext >= 0 && rpNext < lmap6.wid && cy >= 0 && cy < lmap6.hei && lmap6.collisions[rpNext + cy * lmap6.wid] & 64 != 0);
+                    var next = cx + 1;
+                    flag2 = !(next >= 0 && next < lmap6.wid && cy >= 0 && cy < lmap6.hei && lmap6.collisions[next + cy * lmap6.wid] & 64 != 0);
                 } else {
                     flag2 = false;
                 }
@@ -538,8 +538,8 @@ class Ossuary extends BiomeDisp {
                 var flag3: Bool;
                 if (hasCollEq2) {
                     var lmap8: LevelMap = this.lmap;
-                    var rpNext = cy + 1;
-                    flag3 = !(cx >= 0 && cx < lmap8.wid && rpNext >= 0 && rpNext < lmap8.hei && lmap8.collisions[cx + rpNext * lmap8.wid] & 64 != 0);
+                    var next = cy + 1;
+                    flag3 = !(cx >= 0 && cx < lmap8.wid && next >= 0 && next < lmap8.hei && lmap8.collisions[cx + next * lmap8.wid] & 64 != 0);
                 } else {
                     flag3 = false;
                 }
@@ -555,8 +555,8 @@ class Ossuary extends BiomeDisp {
                 if (hasCollEq3) {
                     var lmap10: LevelMap = this.lmap;
                     var rightCx: Int = cx + 1;
-                    var rpNext = cy + 1;
-                    flag4 = !(rightCx >= 0 && rightCx < lmap10.wid && rpNext >= 0 && rpNext < lmap10.hei && lmap10.collisions[rightCx + rpNext * lmap10.wid] & 64 != 0);
+                    var next = cy + 1;
+                    flag4 = !(rightCx >= 0 && rightCx < lmap10.wid && next >= 0 && next < lmap10.hei && lmap10.collisions[rightCx + next * lmap10.wid] & 64 != 0);
                 } else {
                     flag4 = false;
                 }

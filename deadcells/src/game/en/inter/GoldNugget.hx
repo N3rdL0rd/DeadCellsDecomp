@@ -51,14 +51,14 @@ class GoldNugget extends en.Interactive {
         this.shards = shards;
         for (i in 0...this.shards.length) {
             var assetsCommon: SpriteLib = Assets.common;
-            var rtSpriteRandom: ((Int) -> Int) = null;
-            var rtSpriteParent: h2d.Object = null;
-            var rtSpriteZero: Int = 0;
-            if (rtSpriteZero < 0 || !assetsCommon.groups.exists("goldNugget") || (assetsCommon.groups.get("goldNugget") : LibGroup).frames.length <= rtSpriteZero) {
+            var spriteRandom: ((Int) -> Int) = null;
+            var spriteParent: h2d.Object = null;
+            var spriteZero: Int = 0;
+            if (spriteZero < 0 || !assetsCommon.groups.exists("goldNugget") || (assetsCommon.groups.get("goldNugget") : LibGroup).frames.length <= spriteZero) {
                 throw "Unknown group " + "goldNugget";
             }
-            var rtSpriteRandom2: ((Int) -> Int) = (rtSpriteRandom == null ? Std.random : rtSpriteRandom);
-            var s: HSprite = assetsCommon.h_get("goldNugget", rtSpriteRandom2((assetsCommon.groups.get("goldNugget") : LibGroup).frames.length), rtSpriteParent);
+            var spriteRandom2: ((Int) -> Int) = (spriteRandom == null ? Std.random : spriteRandom);
+            var s: HSprite = assetsCommon.h_get("goldNugget", spriteRandom2((assetsCommon.groups.get("goldNugget") : LibGroup).frames.length), spriteParent);
             s.setCenterRatio(0.5, 0.5);
             this._level.scroller.addChildAt(s, Const.DP_ROOM_BACK);
             this.shards[i] = s;

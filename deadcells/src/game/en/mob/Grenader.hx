@@ -138,7 +138,7 @@ class Grenader extends en.Mob {
         var maxRange: Int = Std.int(cast Const.value0("ShootRange"));
         var tPoint_cy2: Array<Int> = ([] : Array<Int>);
         var tPoint_cx2: Array<Int> = ([] : Array<Int>);
-        var rtID:Int = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
+        var iD:Int = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
         tPoint_cx2[0] = -1;
         tPoint_cy2[0] = -1;
         var tLocked:Bool = false;
@@ -150,7 +150,7 @@ class Grenader extends en.Mob {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
-        var rtCellY2: Int;
+        var cellY: Int;
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var levelMap4: LevelMap;
@@ -162,8 +162,8 @@ class Grenader extends en.Mob {
             if (levelMap != null) {
                 levelMap2 = this.getLevelMap();
                 arg0Cx = this.cx;
-                rtCellY2 = this.cy + 1;
-                if (!levelMap2.hasColl(arg0Cx, rtCellY2) || !(this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr)) || this.dy != 0.0) {
+                cellY = this.cy + 1;
+                if (!levelMap2.hasColl(arg0Cx, cellY) || !(this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr)) || this.dy != 0.0) {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                     levelMap4 = this.getLevelMap();
                 arg0Cx2 = this.cx;
@@ -187,10 +187,10 @@ class Grenader extends en.Mob {
         this.spr.anim.play("atkLoad", null, null).loop(null);
         tLocked = false;
         var aTargetCy: Int = this.aTarget.cy;
-        var rtCellX2: Array<Int> = tPoint_cx;
-        rtCellX2[0] = this.aTarget.cx;
-        var rtCellY3: Array<Int> = tPoint_cy;
-        rtCellY3[0] = aTargetCy;
+        var cellX: Array<Int> = tPoint_cx;
+        cellX[0] = this.aTarget.cx;
+        var cellY2: Array<Int> = tPoint_cy;
+        cellY2[0] = aTargetCy;
         atk.playChargeSfx(null, null);
         return;
     };
@@ -198,10 +198,10 @@ class Grenader extends en.Mob {
             var tLocked2: Bool = tLocked;
             if (!tLocked2 && atk.getTouchingAreaFor(this.aTarget) != null) {
                 var aTargetCy: Int = this.aTarget.cy;
-                var rtCellX3: Array<Int> = tPoint_cx;
-                rtCellX3[0] = this.aTarget.cx;
-                var rtCellY2: Array<Int> = tPoint_cy;
-                rtCellY2[0] = aTargetCy;
+                var cellX2: Array<Int> = tPoint_cx;
+                cellX2[0] = this.aTarget.cx;
+                var cellY: Array<Int> = tPoint_cy;
+                cellY[0] = aTargetCy;
             }
         };
         atk.dynOnAnnounce = () -> {
@@ -223,12 +223,12 @@ class Grenader extends en.Mob {
         return;
     };
         atk.dynNeedFacing = function(): Bool {
-        var rtCellX4: Float;
+        var cellX3: Float;
         var dy: Float = this.aTarget.cy - this.cy;
         if ((dy < 0.0 ? -dy : dy) >= 2.0) {
-            var rtCellX2: Float = this.cx - this.aTarget.cx;
-            rtCellX4 = (rtCellX2 < 0.0 ? -rtCellX2 : rtCellX2);
-            return rtCellX4 >= 2.0;
+            var cellX: Float = this.cx - this.aTarget.cx;
+            cellX3 = (cellX < 0.0 ? -cellX : cellX);
+            return cellX3 >= 2.0;
         }
         return false;
     };
@@ -239,8 +239,8 @@ class Grenader extends en.Mob {
         s.dynOnChargeStart = () -> {
         var play: AnimManager = this.spr.anim.play("backDash", null, null);
         if (!play.destroyed && play.stack.length > 0) {
-            var rtCellX3: AnimInstance = play.stack[play.stack.length - 1];
-            rtCellX3.speed = cast(inf2.props.speed, Float);
+            var cellX2: AnimInstance = play.stack[play.stack.length - 1];
+            cellX2.speed = cast(inf2.props.speed, Float);
         }
         return;
     };

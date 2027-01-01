@@ -106,14 +106,14 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         this.chains = chains;
         for (i in 0...this.chains.length) {
             var assetsGameElements: SpriteLib = Assets.gameElements;
-            var rtSpriteRandom: ((Int) -> Int) = null;
-            var rtSpriteParent: h2d.Object = null;
-            var rtSpriteZero: Int = 0;
-            if (rtSpriteZero < 0 || !assetsGameElements.groups.exists("chainBank") || (assetsGameElements.groups.get("chainBank") : LibGroup).frames.length <= rtSpriteZero) {
+            var spriteRandom: ((Int) -> Int) = null;
+            var spriteParent: h2d.Object = null;
+            var spriteZero: Int = 0;
+            if (spriteZero < 0 || !assetsGameElements.groups.exists("chainBank") || (assetsGameElements.groups.get("chainBank") : LibGroup).frames.length <= spriteZero) {
                 throw "Unknown group " + "chainBank";
             }
-            var rtSpriteRandom2: ((Int) -> Int) = (rtSpriteRandom == null ? Std.random : rtSpriteRandom);
-            var e: HSprite = assetsGameElements.h_get("chainBank", rtSpriteRandom2((assetsGameElements.groups.get("chainBank") : LibGroup).frames.length), rtSpriteParent);
+            var spriteRandom2: ((Int) -> Int) = (spriteRandom == null ? Std.random : spriteRandom);
+            var e: HSprite = assetsGameElements.h_get("chainBank", spriteRandom2((assetsGameElements.groups.get("chainBank") : LibGroup).frames.length), spriteParent);
             var px: Float = (this.cx + (this.rot == 0 || this.rot == 2 ? 1 : 0)) * 24 + Assets.gameElements.getTile("chainBank").width * i * dirX;
             var py: Float = this.cy * 24 + Assets.gameElements.getTile("chainBank").width * i * dirY;
             e.x = px;

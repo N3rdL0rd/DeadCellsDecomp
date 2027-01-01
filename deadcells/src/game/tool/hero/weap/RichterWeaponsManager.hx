@@ -40,8 +40,8 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
             var heroController: tool.Controller.ControllerAccess = this.hero.controller;
             var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = heroController.getMovementSticks(null);
-            var rtAxis11_656 = 11;
-            var rtAxis13_656 = 13;
+            var axis11_ = 11;
+            var axis13_ = 13;
             var leftDeadZone2: Null<Float> = heroController.leftDeadZone;
             var value: Float;
             if (heroController.manualLock || heroController.parent.isLocked || (heroController.parent.exclusiveId != null && heroController.parent.exclusiveId != heroController.id) || Sys.time() < heroController.parent.suspendTimer) {
@@ -49,13 +49,13 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
             } else {
                 var parent3: tool.Controller = heroController.parent;
                 var primary: Int;
-                primary = parent3.bindings.primary[rtAxis11_656];
+                primary = parent3.bindings.primary[axis11_];
                 var isDown: Bool;
                 isDown = parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary);
                 var isDown2: Bool;
                 if (!isDown) {
                     var secondary: Int;
-                    secondary = parent3.bindings.secondary[rtAxis11_656];
+                    secondary = parent3.bindings.secondary[axis11_];
                     isDown2 = parent3.mode & tool.Controller.ENABLE_KEY == 0 || secondary < 0 ? false : hxd.Key.isDown(secondary);
                 } else {
                     isDown2 = true;
@@ -63,21 +63,21 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                 var isDown3: Bool;
                 if (!isDown2) {
                     var third: Int;
-                    third = parent3.bindings.third[rtAxis11_656];
+                    third = parent3.bindings.third[axis11_];
                     isDown3 = parent3.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isDown(third);
                 } else {
                     isDown3 = true;
                 }
-                if (!(!isDown3 && !parent3.padIsDown(parent3.bindings.padA[rtAxis11_656]) && !parent3.padIsDown(parent3.bindings.padB[rtAxis11_656])) || parent3.padIsDown(parent3.bindings.padC[rtAxis11_656])) {
+                if (!(!isDown3 && !parent3.padIsDown(parent3.bindings.padA[axis11_]) && !parent3.padIsDown(parent3.bindings.padB[axis11_])) || parent3.padIsDown(parent3.bindings.padC[axis11_])) {
                     value = -1.0 * n;
                 } else {
                     var parent2: tool.Controller = heroController.parent;
-                    var primary2: Int = parent2.bindings.primary[rtAxis13_656];
+                    var primary2: Int = parent2.bindings.primary[axis13_];
                     var isDown4: Bool = parent2.mode & tool.Controller.ENABLE_KEY == 0
                         || primary2 < 0 ? false : hxd.Key.isDown(primary2);
                     var isDown5: Bool;
                     if (!isDown4) {
-                        var secondary2: Int = parent2.bindings.secondary[rtAxis13_656];
+                        var secondary2: Int = parent2.bindings.secondary[axis13_];
                         isDown5 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                     } else {
@@ -85,12 +85,12 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                     }
                     var isDown6: Bool;
                     if (!isDown5) {
-                        var third2: Int = parent2.bindings.third[rtAxis13_656];
+                        var third2: Int = parent2.bindings.third[axis13_];
                         isDown6 = parent2.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isDown(third2);
                     } else {
                         isDown6 = true;
                     }
-                    if (!(!isDown6 && !parent2.padIsDown(parent2.bindings.padA[rtAxis13_656]) && !parent2.padIsDown(parent2.bindings.padB[rtAxis13_656])) || parent2.padIsDown(parent2.bindings.padC[rtAxis13_656])) {
+                    if (!(!isDown6 && !parent2.padIsDown(parent2.bindings.padA[axis13_]) && !parent2.padIsDown(parent2.bindings.padB[axis13_])) || parent2.padIsDown(parent2.bindings.padC[axis13_])) {
                         value = 1.0 * n;
                     } else {
                         if (heroController.parent.gc == null) {
@@ -129,20 +129,20 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                 var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
                 var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks2: Array<Int> = heroController2.getMovementSticks(null);
-                var rtAxis11_6905 = 11;
-                var rtAxis13_6905 = 13;
+                var axis11_2 = 11;
+                var axis13_2 = 13;
                 var leftDeadZone3: Null<Float> = heroController2.leftDeadZone;
                 var value6: Float;
                 if (heroController2.manualLock || heroController2.parent.isLocked || (heroController2.parent.exclusiveId != null && heroController2.parent.exclusiveId != heroController2.id) || Sys.time() < heroController2.parent.suspendTimer) {
                     value6 = 0.0;
                 } else {
                     var parent4: tool.Controller = heroController2.parent;
-                    var primary3: Int = parent4.bindings.primary[rtAxis11_6905];
+                    var primary3: Int = parent4.bindings.primary[axis11_2];
                     var isDown7: Bool = parent4.mode & tool.Controller.ENABLE_KEY == 0
                         || primary3 < 0 ? false : hxd.Key.isDown(primary3);
                     var isDown8: Bool;
                     if (!isDown7) {
-                        var secondary3: Int = parent4.bindings.secondary[rtAxis11_6905];
+                        var secondary3: Int = parent4.bindings.secondary[axis11_2];
                         isDown8 = parent4.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary3 < 0 ? false : hxd.Key.isDown(secondary3);
                     } else {
@@ -150,21 +150,21 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                     }
                     var isDown9: Bool;
                     if (!isDown8) {
-                        var third3: Int = parent4.bindings.third[rtAxis11_6905];
+                        var third3: Int = parent4.bindings.third[axis11_2];
                         isDown9 = parent4.mode & tool.Controller.ENABLE_KEY == 0 || third3 < 0 ? false : hxd.Key.isDown(third3);
                     } else {
                         isDown9 = true;
                     }
-                    if (!(!isDown9 && !parent4.padIsDown(parent4.bindings.padA[rtAxis11_6905]) && !parent4.padIsDown(parent4.bindings.padB[rtAxis11_6905])) || parent4.padIsDown(parent4.bindings.padC[rtAxis11_6905])) {
+                    if (!(!isDown9 && !parent4.padIsDown(parent4.bindings.padA[axis11_2]) && !parent4.padIsDown(parent4.bindings.padB[axis11_2])) || parent4.padIsDown(parent4.bindings.padC[axis11_2])) {
                         value6 = -1.0 * n2;
                     } else {
                         var parent5: tool.Controller = heroController2.parent;
-                        var primary4: Int = parent5.bindings.primary[rtAxis13_6905];
+                        var primary4: Int = parent5.bindings.primary[axis13_2];
                         var isDown10: Bool = parent5.mode & tool.Controller.ENABLE_KEY == 0
                             || primary4 < 0 ? false : hxd.Key.isDown(primary4);
                         var isDown11: Bool;
                         if (!isDown10) {
-                            var secondary4: Int = parent5.bindings.secondary[rtAxis13_6905];
+                            var secondary4: Int = parent5.bindings.secondary[axis13_2];
                             isDown11 = parent5.mode & tool.Controller.ENABLE_KEY == 0
                                 || secondary4 < 0 ? false : hxd.Key.isDown(secondary4);
                         } else {
@@ -172,13 +172,13 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                         }
                         var isDown12: Bool;
                         if (!isDown11) {
-                            var third4: Int = parent5.bindings.third[rtAxis13_6905];
+                            var third4: Int = parent5.bindings.third[axis13_2];
                             isDown12 = parent5.mode & tool.Controller.ENABLE_KEY == 0
                                 || third4 < 0 ? false : hxd.Key.isDown(third4);
                         } else {
                             isDown12 = true;
                         }
-                        if (!(!isDown12 && !parent5.padIsDown(parent5.bindings.padA[rtAxis13_6905]) && !parent5.padIsDown(parent5.bindings.padB[rtAxis13_6905])) || parent5.padIsDown(parent5.bindings.padC[rtAxis13_6905])) {
+                        if (!(!isDown12 && !parent5.padIsDown(parent5.bindings.padA[axis13_2]) && !parent5.padIsDown(parent5.bindings.padB[axis13_2])) || parent5.padIsDown(parent5.bindings.padC[axis13_2])) {
                             value6 = 1.0 * n2;
                         } else {
                             if (heroController2.parent.gc == null) {

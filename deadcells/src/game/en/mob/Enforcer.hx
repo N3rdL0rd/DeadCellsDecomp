@@ -114,8 +114,8 @@ class Enforcer extends en.Mob {
             if (aTarget == null) {
                 group = this.dir;
             } else {
-                var rpPosX = this.getFootX();
-                group = (aTarget.getFootX() < rpPosX ? -1 : 1);
+                var posX = this.getFootX();
+                group = (aTarget.getFootX() < posX ? -1 : 1);
             }
             this.dir = group;
         }

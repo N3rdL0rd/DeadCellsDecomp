@@ -192,9 +192,9 @@ class Bomber extends en.Mob {
                             if (listCurrentQuadElement == null) {
                                 distSq = 99999.0;
                             } else {
-                                var rpHalf = 0.020833333333333332;
+                                var half = 0.020833333333333332;
                                 var dx: Float = g.cx + g.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
-                                var gCenterY: Float = g.cy + g.yr - rpHalf * g.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - rpHalf * listCurrentQuadElement.hei);
+                                var gCenterY: Float = g.cy + g.yr - half * g.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - half * listCurrentQuadElement.hei);
                                 distSq = dx * dx + gCenterY * gCenterY;
                             }
                             dist = Math.sqrt(distSq);
@@ -301,9 +301,9 @@ class Bomber extends en.Mob {
                         if (e == null) {
                             spotFlags = 99999.0;
                         } else {
-                            var rpHalf2 = 0.020833333333333332;
+                            var half2 = 0.020833333333333332;
                             var dx = this.cx + this.xr - (e.cx + e.xr);
-                            var centerY = this.cy + this.yr - rpHalf2 * this.hei - (e.cy + e.yr - rpHalf2 * e.hei);
+                            var centerY = this.cy + this.yr - half2 * this.hei - (e.cy + e.yr - half2 * e.hei);
                             spotFlags = dx * dx + centerY * centerY;
                         }
                         levelMap3 = Math.sqrt(spotFlags);
@@ -650,9 +650,9 @@ class Bomber extends en.Mob {
                         if (aTarget6 == null) {
                             distSq = 99999.0;
                         } else {
-                            var rpHalf = 0.020833333333333332;
+                            var half = 0.020833333333333332;
                             var dx: Float = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
-                            var centerY = this.cy + this.yr - rpHalf * this.hei - (aTarget6.cy + aTarget6.yr - rpHalf * aTarget6.hei);
+                            var centerY = this.cy + this.yr - half * this.hei - (aTarget6.cy + aTarget6.yr - half * aTarget6.hei);
                             distSq = dx * dx + centerY * centerY;
                         }
                         dist = Math.sqrt(distSq);

@@ -393,7 +393,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.chargeCaster(this, r, 16711680);
         this._level.fx.chargeExplosion(this.getFootX(), this.getCenterY(), r, 16711680);
     };
-            atk.dynOnExecute = function(rtElapsed:Float): Void {
+            atk.dynOnExecute = function(elapsed:Float): Void {
             atk.playReleaseSfx(null, null);
             this._level.fx.radiusCase(this.getFootX(), this.getCenterY(), cast(inf.props.distance, Float) * 24.0, 16711680, null);
             var cd2: tool.Cooldown = this.cd;

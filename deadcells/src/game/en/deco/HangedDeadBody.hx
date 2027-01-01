@@ -23,14 +23,14 @@ class HangedDeadBody extends en.deco.Pendulum {
         this.sbChain = this._level.sbPendulum_ChainBack;
         super.initGfx();
         var slib: SpriteLib = this._level.slib;
-        var rtChooser:Int->Int = null;
-        var rtParent:Null<h2d.Object> = null;
-        var rtFirst = 0;
-        if (rtFirst < 0 || !slib.groups.exists("cadavre") || (slib.groups.get("cadavre") : LibGroup).frames.length <= rtFirst) {
+        var chooser:Int->Int = null;
+        var parent:Null<h2d.Object> = null;
+        var first = 0;
+        if (first < 0 || !slib.groups.exists("cadavre") || (slib.groups.get("cadavre") : LibGroup).frames.length <= first) {
             throw "Unknown group " + "cadavre";
         }
-        var rtChooser2: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
-        var hSprite: HSprite = slib.h_get("cadavre", rtChooser2((slib.groups.get("cadavre") : LibGroup).frames.length), rtParent);
+        var chooser2: ((Int) -> Int) = (chooser == null ? Std.random : chooser);
+        var hSprite: HSprite = slib.h_get("cadavre", chooser2((slib.groups.get("cadavre") : LibGroup).frames.length), parent);
         this.dc = hSprite;
         this.dc.setCenterRatio(0.5, 0.5);
         this.cont.addChild(this.dc);

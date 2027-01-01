@@ -533,9 +533,9 @@ class HookChain extends Process {
                     if (hooked == null) {
                         distSq = 99999.0;
                     } else {
-                        var rpHalf = 0.020833333333333332;
+                        var half = 0.020833333333333332;
                         var dx: Float = owner19.cx + owner19.xr - (hooked.cx + hooked.xr);
-                        var ownerCenterY: Float = owner19.cy + owner19.yr - rpHalf * owner19.hei - (hooked.cy + hooked.yr - rpHalf * hooked.hei);
+                        var ownerCenterY: Float = owner19.cy + owner19.yr - half * owner19.hei - (hooked.cy + hooked.yr - half * hooked.hei);
                         distSq = dx * dx + ownerCenterY * ownerCenterY;
                     }
                     dist = Math.sqrt(distSq);

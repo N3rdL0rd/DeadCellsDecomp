@@ -587,11 +587,11 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 if (delay < 0.0) {
                     delay = 0.0;
                 }
-                var rtDelayer = inf.delayer;
-                var rtWave = shockWaveHit;
-                var rtWaveX = (cx + 0.5) * 24.0;
-                var rtWaveY:Float = (this._level.map.getGroundY(cx, this.cy) + 1) * 24;
-                rtDelayer.addS(null, rtWave.bind(rtWaveX,rtWaveY), delay);
+                var delayer = inf.delayer;
+                var wave = shockWaveHit;
+                var waveX = (cx + 0.5) * 24.0;
+                var waveY:Float = (this._level.map.getGroundY(cx, this.cy) + 1) * 24;
+                delayer.addS(null, wave.bind(waveX,waveY), delay);
             }
             var backDist: Int = Std.int(cast(inf2.props.distance, Float));
 
@@ -607,11 +607,11 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 if (delay < 0.0) {
                     delay = 0.0;
                 }
-                var rtDelayer = inf.delayer;
-                var rtWave = shockWaveHit;
-                var rtWaveX = (cx + 0.5) * 24.0;
-                var rtWaveY:Float = (this._level.map.getGroundY(cx, this.cy) + 1) * 24;
-                rtDelayer.addS(null, rtWave.bind(rtWaveX,rtWaveY), delay);
+                var delayer = inf.delayer;
+                var wave = shockWaveHit;
+                var waveX = (cx + 0.5) * 24.0;
+                var waveY:Float = (this._level.map.getGroundY(cx, this.cy) + 1) * 24;
+                delayer.addS(null, wave.bind(waveX,waveY), delay);
             }
         };
         var inf4: Data.Mob_skill = super.getOldSkillInfos("cc");
@@ -1291,8 +1291,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
                             this.bdx *= 0.2;
                             this.dir = targetDir;
                             var cd5: tool.Cooldown = this.cd;
-                            var rpCD = this.cd;
-                            cd5.setF("wait", cast(super.getOldSkillInfos("wreckingBallThrow").props.triggerDelay, Float) * rpCD.baseFps, false);
+                            var cD = this.cd;
+                            cd5.setF("wait", cast(super.getOldSkillInfos("wreckingBallThrow").props.triggerDelay, Float) * cD.baseFps, false);
                             return;
                         }
                     }

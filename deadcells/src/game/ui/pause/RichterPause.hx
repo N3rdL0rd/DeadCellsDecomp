@@ -461,10 +461,10 @@ class RichterPause extends Pause {
         var y: Float = (cast(v02, Float) * 0.01 * customStageHeight - Std.int(value)) * 0.5;
         title4.y = y;
         }
-        var rpGuiKey = "pa_paddingLeftRight";
-        var v07: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
+        var guiKey = "pa_paddingLeftRight";
+        var v07: Null<Float> = Data.gui.byId.get(guiKey).v0;
         if (v07 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey;
+            throw "Castle - GUI : there is no float value for " + guiKey;
         }
         var padH: Float = cast(v07, Float) * this.pixelScale;
         var customStageWidth2: Int = w();
@@ -524,8 +524,8 @@ class RichterPause extends Pause {
             var value2: Float = (customStageWidth4 - n2 - this.botMenu.paddingLeft * 2) / this.options.length;
             var minWidth: Int = Std.int(value2);
             var properties: h2d.Flow.FlowProperties = this.botMenu.getProperties(option.t);
-            var rpWanted: Float = cast((properties.minWidth = minWidth), Int);
-            t2.maxWidthWanted = rpWanted;
+            var wanted: Float = cast((properties.minWidth = minWidth), Int);
+            t2.maxWidthWanted = wanted;
             t2.onResize();
             var inter: h2d.Interactive = option.inter;
             inter.width = cast(this.botMenu.getProperties(option.t).minWidth, Int) / option.t.scaleX;
@@ -544,8 +544,8 @@ class RichterPause extends Pause {
         var process4: Process = bg3.process;
         var value4: Float = cast(v05, Float) * 0.01;
         var customStageHeight5: Int = h();
-        var rpHeight = value4 * customStageHeight5;
-        botMenu4.minHeight = botMenu3.maxHeight = Std.int(rpHeight);
+        var height = value4 * customStageHeight5;
+        botMenu4.minHeight = botMenu3.maxHeight = Std.int(height);
         this.botMenu.reflow();
         var botMenu5: h2d.Flow = this.botMenu;
         var customStageHeight6: Int = h();
@@ -648,8 +648,8 @@ class RichterPause extends Pause {
                 var selection3: HSprite = this.selection;
                 selection3.y = y;
                 var cd2: Cooldown = this.cd;
-                var rtTimer4273 = this.cd;
-                cd2.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * rtTimer4273.baseFps, true, null);
+                var timer = this.cd;
+                cd2.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * timer.baseFps, true, null);
                 var cd3: Cooldown = this.cd;
                 cd3.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }
@@ -684,8 +684,8 @@ class RichterPause extends Pause {
                 var selection5: HSprite = this.selection;
                 selection5.y = y2;
                 var cd4: Cooldown = this.cd;
-                var rtTimer8653 = this.cd;
-                cd4.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * rtTimer8653.baseFps, true, null);
+                var timer2 = this.cd;
+                cd4.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * timer2.baseFps, true, null);
                 var cd5: Cooldown = this.cd;
                 cd5.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }

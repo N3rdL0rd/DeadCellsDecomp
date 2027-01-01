@@ -172,20 +172,20 @@ class Scissor extends tool.Weapon {
         this.owner.spr.anim.suspendForF(60.0 * (cast(this.itemInf.props.duration, Float) * 1.2));
         {
         var ownerSpr: HSprite = this.owner.spr;
-        var rtVisualChooser17:Int->Int = null;
+        var visualChooser:Int->Int = null;
         if (!ownerSpr.destroyed && ownerSpr.lib != null && ownerSpr.groupName != null) {
-            var rtVisualLibrary17:SpriteLib = null;
+            var visualLibrary:SpriteLib = null;
             var groupName2: String = ownerSpr.groupName;
-            var rtVisualChooser: ((Int) -> Int) = (rtVisualChooser17 == null ? Std.random : rtVisualChooser17);
+            var visualChooser2: ((Int) -> Int) = (visualChooser == null ? Std.random : visualChooser);
             var lib2: SpriteLib = ownerSpr.lib;
-            var rtVisualFirst17:Int = 0;
-            if (groupName2 == null || rtVisualFirst17 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= rtVisualFirst17) {
+            var visualFirst:Int = 0;
+            if (groupName2 == null || visualFirst < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= visualFirst) {
                 throw "Unknown group " + groupName2;
             }
             var currentGroup: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
-            var idx: Int = (rtVisualChooser == null ? Std.random : rtVisualChooser)(currentGroup.frames.length);
-            if (rtVisualLibrary17 != null) {
-                if (rtVisualLibrary17.pages == null || rtVisualLibrary17.pages.length == 0) {
+            var idx: Int = (visualChooser2 == null ? Std.random : visualChooser2)(currentGroup.frames.length);
+            if (visualLibrary != null) {
+                if (visualLibrary.pages == null || visualLibrary.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (groupName2 == null) {
@@ -196,7 +196,7 @@ class Scissor extends tool.Weapon {
                 if (ownerSpr.allocated && ownerSpr.lib != null) {
                     ownerSpr.lib.removeChild(ownerSpr);
                 }
-                ownerSpr.lib = rtVisualLibrary17;
+                ownerSpr.lib = visualLibrary;
                 if (ownerSpr.allocated) {
                     ownerSpr.lib.addChild(ownerSpr);
                 }
@@ -235,20 +235,20 @@ class Scissor extends tool.Weapon {
         } else {
             while (this.lastRndFrame == this.owner.spr.frame) {
                 var ownerSpr2: HSprite = this.owner.spr;
-                var rtVisualChooser95: ((Int) -> Int) = null;
+                var visualChooser3: ((Int) -> Int) = null;
                 if (!ownerSpr2.destroyed && ownerSpr2.lib != null && ownerSpr2.groupName != null) {
-                    var rtVisualLibrary95: SpriteLib = null;
+                    var visualLibrary2: SpriteLib = null;
                     var groupName5: String = ownerSpr2.groupName;
-                                                            var rtVisualChooser2: ((Int) -> Int) = (rtVisualChooser95 == null ? Std.random : rtVisualChooser95);
+                                                            var visualChooser4: ((Int) -> Int) = (visualChooser3 == null ? Std.random : visualChooser3);
                     var lib5: SpriteLib = ownerSpr2.lib;
-                    var rtVisualFirst95: Int = 0;
-                    if (groupName5 == null || rtVisualFirst95 < 0 || !lib5.groups.exists(groupName5) || (lib5.groups.get(groupName5) : LibGroup).frames.length <= rtVisualFirst95) {
+                    var visualFirst2: Int = 0;
+                    if (groupName5 == null || visualFirst2 < 0 || !lib5.groups.exists(groupName5) || (lib5.groups.get(groupName5) : LibGroup).frames.length <= visualFirst2) {
                         throw "Unknown group " + groupName5;
                     }
                     var currentGroup4: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
-                    var idx: Int = (rtVisualChooser2 == null ? Std.random : rtVisualChooser2)(currentGroup4.frames.length);
-                    if (rtVisualLibrary95 != null) {
-                        if (rtVisualLibrary95.pages == null || rtVisualLibrary95.pages.length == 0) {
+                    var idx: Int = (visualChooser4 == null ? Std.random : visualChooser4)(currentGroup4.frames.length);
+                    if (visualLibrary2 != null) {
+                        if (visualLibrary2.pages == null || visualLibrary2.pages.length == 0) {
                             throw "sprite sheet has no backing texture, please generate one";
                         }
                         if (groupName5 == null) {
@@ -259,7 +259,7 @@ class Scissor extends tool.Weapon {
                         if (ownerSpr2.allocated && ownerSpr2.lib != null) {
                             ownerSpr2.lib.removeChild(ownerSpr2);
                         }
-                        ownerSpr2.lib = rtVisualLibrary95;
+                        ownerSpr2.lib = visualLibrary2;
                         if (ownerSpr2.allocated) {
                             ownerSpr2.lib.addChild(ownerSpr2);
                         }

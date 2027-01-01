@@ -21,7 +21,7 @@ class SnakeFang extends tool.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var rtThis = this;
+        var self = this;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
         var owner2: en.Hero = this.owner;
@@ -63,7 +63,7 @@ class SnakeFang extends tool.Weapon {
         var value8: Float;
 
         for (item in reset.toArray()) {
-            var area: tool.Area = (rtThis.areas != null ? rtThis.areas[rtThis.cycle] : null);
+            var area: tool.Area = (self.areas != null ? self.areas[self.cycle] : null);
             var flag: Bool;
             if (item.life <= 0 || item.destroyed) { flag = false; } else {
                 if (item.useRectHitbox) {
@@ -264,7 +264,7 @@ class SnakeFang extends tool.Weapon {
             }
             var flag9: Bool;
             if (flag) {
-                var owner4: en.Hero = rtThis.owner;
+                var owner4: en.Hero = self.owner;
                 var dist: Float;
                 if (item == null) {
                     dist = 99999.0;
@@ -273,14 +273,14 @@ class SnakeFang extends tool.Weapon {
                     if (item == null) {
                         distSq = 99999.0;
                     } else {
-                        var rtFactor = 0.020833333333333332;
+                        var factor = 0.020833333333333332;
                         var dx: Float = owner4.cx + owner4.xr - (item.cx + item.xr);
-                        var ownerCenterY: Float = owner4.cy + owner4.yr - rtFactor * owner4.hei - (item.cy + item.yr - rtFactor * item.hei);
+                        var ownerCenterY: Float = owner4.cy + owner4.yr - factor * owner4.hei - (item.cy + item.yr - factor * item.hei);
                         distSq = dx * dx + ownerCenterY * ownerCenterY;
                     }
                     dist = Math.sqrt(distSq);
                 }
-                flag9 = dist <= cast(rtThis.itemInf.props.distance, Float);
+                flag9 = dist <= cast(self.itemInf.props.distance, Float);
             } else {
                 flag9 = false;
             }
@@ -336,7 +336,7 @@ class SnakeFang extends tool.Weapon {
         var value37: Float;
         var relativeTo21: Entity;
         var relativeTo22: Entity;
-        var arg0TpArea: tool.Area = rtThis.tpArea;
+        var arg0TpArea: tool.Area = self.tpArea;
         if (e.life <= 0 || e.destroyed) return false;
         if (e.useRectHitbox) {
             if (arg0TpArea.isCircle) {
@@ -520,7 +520,7 @@ class SnakeFang extends tool.Weapon {
     });
 
             th.scoreDistance(this.tpArea.widPx / 24.0);
-            var rtIndex = 0;
+            var index = 0;
             th.currents.sort((var0: ScoredTarget, var1: ScoredTarget) -> -Reflect.compare(var0.score, var1.score));
             var entitys: Array<Entity> = ([] : Array<Entity>);
             for (current in th.currents) {

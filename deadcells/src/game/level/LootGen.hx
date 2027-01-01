@@ -4120,12 +4120,12 @@ class LootGen {
                 if (!generateStats) {
                     var obj: Dynamic = "Failed to generate affixes for " + Std.string(i) + "!";
                     level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj), c: 16711680 });
-                    var rpLabel: String = null;
-                    if (rpLabel == null) {
+                    var label: String = null;
+                    if (label == null) {
                         level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                     } else {
                         level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                        level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + rpLabel + " ============================================================", c: 16777215 });
+                        level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + label + " ============================================================", c: 16777215 });
                         level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                     }
                 }
@@ -5012,8 +5012,8 @@ class LootGen {
     public function initLegendayPool(): Void {
         this.legendItems = new RandList(this.rseed.random, cast null);
         var item: tool.InventItem;
-        var rtIterator153Rows = Data.item.all;
-        for (kind in rtIterator153Rows.castArray()) {
+        var iterator153Rows = Data.item.all;
+        for (kind in iterator153Rows.castArray()) {
             if (!kind.droppable) {
                 continue;
             }
@@ -5054,7 +5054,7 @@ class LootGen {
     }
 
     public function generateLegendaries(): Void {
-        var rpSelf = this;
+        var self = this;
         var legendaryAltarBonus: Float = (pr.Game.ME == null ? 0.0 : pr.Game.ME.data.legendaryAltarBonus);
         var bonus: Float = legendaryAltarBonus * Const.value0("LegendaryAltarBonus");
         var chance: Float = Const.value0("LegendaryAltarBase") + bonus;
@@ -5081,15 +5081,15 @@ class LootGen {
                     var item3: Room = dh.all[i2].item;
                     var all2: tool.DecisionHelper.DecisionElement<Room> = dh.all[i2];
                     var score2: Float = all2.score;
-                    var occupiedRoom: Null<Int> = (rpSelf.occupiedRooms.exists(item3) ? rpSelf.occupiedRooms.get(item3) : 0);
+                    var occupiedRoom: Null<Int> = (self.occupiedRooms.exists(item3) ? self.occupiedRooms.get(item3) : 0);
                     all2.score = score2 + -cast(occupiedRoom, Int) * 2;
                 }
             }
             for (i3 in 0...dh.elementsCount) {
                 if (!dh.all[i3].out) {
                     var all3: tool.DecisionHelper.DecisionElement<Room> = dh.all[i3];
-                    var rpRoom = dh.all[i3].item;
-                    var rseed3: Rand = rpSelf.rseed;
+                    var room3 = dh.all[i3].item;
+                    var rseed3: Rand = self.rseed;
                     var seed2: Float = (rseed3.seed * 16807.0) % 2147483647.0;
                     rseed3.seed = seed2;
                     all3.score += ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0;
@@ -5177,8 +5177,8 @@ class LootGen {
                     for (i7 in 0...dh.elementsCount) {
                         if (!dh.all[i7].out) {
                             var all6: tool.DecisionHelper.DecisionElement<PlatformColumn> = dh.all[i7];
-                            var rpPoint = dh.all[i7].item;
-                            var rseed4: Rand = rpSelf.rseed;
+                            var point = dh.all[i7].item;
+                            var rseed4: Rand = self.rseed;
                             var seed3: Float = (rseed4.seed * 16807.0) % 2147483647.0;
                             rseed4.seed = seed3;
                             all6.score += ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0;

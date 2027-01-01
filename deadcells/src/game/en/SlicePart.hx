@@ -139,8 +139,8 @@ class SlicePart extends Entity {
             spr3.rotation = rotation2;
         }
         if (!this.cd.has("alive")) {
-            var rtMotionSelf = this;
-            rtMotionSelf.sprScaleX = rtMotionSelf.sprScaleY = (rtMotionSelf.sprScaleX + rtMotionSelf.sprScaleY) * 0.5 * 0.993;
+            var motionSelf = this;
+            motionSelf.sprScaleX = motionSelf.sprScaleY = (motionSelf.sprScaleX + motionSelf.sprScaleY) * 0.5 * 0.993;
             if ((this.sprScaleX + this.sprScaleY) * 0.5 <= 0.2) {
                 super.destroy();
             }

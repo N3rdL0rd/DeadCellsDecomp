@@ -510,18 +510,18 @@ class ItemAltar extends en.Interactive {
     }
 
     public override function preUpdate(): Void {
-        var rtSelf = this;
+        var self = this;
         super.preUpdate();
         if (!this.linked) {
             var itemAltars: Array<en.inter.ItemAltar> = ([] : Array<en.inter.ItemAltar>);
             for (item in this._level.getEntities(en.inter.ItemAltar)) {
                 var cellToRoom2: Int;
-                if (rtSelf._level == null) {
+                if (self._level == null) {
                     cellToRoom2 = -1;
                 } else {
-                    var levelMap: LevelMap = rtSelf.getLevelMap();
-                    var cx2: Int = rtSelf.cx;
-                    var cy2: Int = rtSelf.cy;
+                    var levelMap: LevelMap = self.getLevelMap();
+                    var cx2: Int = self.cx;
+                    var cy2: Int = self.cy;
                     var cellToRoom: Int;
                     if (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei) {
                         cellToRoom = levelMap.cellToRoom[cx2 + cy2 * levelMap.wid];
@@ -545,7 +545,7 @@ class ItemAltar extends en.Interactive {
                     }
                     cellToRoom = cellToRoom2;
                 }
-                if (cellToRoom2 == cellToRoom && !item.linked && item.cy == rtSelf.cy) {
+                if (cellToRoom2 == cellToRoom && !item.linked && item.cy == self.cy) {
                     itemAltars.push(item);
                 }
             }

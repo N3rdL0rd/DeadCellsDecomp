@@ -569,16 +569,16 @@ class LifeBar extends h2d.Object {
                     var assetsUi2: SpriteLib = Assets.ui;
                     var hSpriteBE: HSpriteBE = assetsUi2.hbe_get(activeBatchStep, "walterWhite");
                     beBackground = hSpriteBE;
-                    var rtChannelWeight53: Float = 1.0;
+                    var channelWeight: Float = 1.0;
                     {
-                    beBackground.colorize(3487029, rtChannelWeight53);
+                    beBackground.colorize(3487029, channelWeight);
                     }
                     var assetsUi3: SpriteLib = Assets.ui;
                     var hSpriteBE2: HSpriteBE = assetsUi3.hbe_get(activeBatchStep, "walterWhite");
                     beActiveStep = hSpriteBE2;
-                    var rtChannelWeight74: Float = 1.0;
+                    var channelWeight2: Float = 1.0;
                     {
-                    beActiveStep.colorize(16744448, rtChannelWeight74);
+                    beActiveStep.colorize(16744448, channelWeight2);
                     }
                     this.fInfection.addChild(activeBatchStep);
                 } else {
@@ -759,9 +759,9 @@ class LifeBar extends h2d.Object {
             var oldStateOuterWid5: Float = this.oldState.outerWid;
             var n4: Int = Std.int((this.curState.outerWid - oldStateOuterWid5) * this.stateFade + oldStateOuterWid5) - 2 * Std.int(3.0 * this.pixelScale);
             var oldStateOuterWid6: Float = this.oldState.outerWid;
-            var totalvar314: Int = Std.int((this.curState.outerWid - oldStateOuterWid6) * this.stateFade + oldStateOuterWid6);
-            var padvar314: Float = 3.0 * this.pixelScale;
-            var x: Float = n3 + (n4 - (totalvar314 - 2 * Std.int(padvar314)) / 2.0);
+            var total: Int = Std.int((this.curState.outerWid - oldStateOuterWid6) * this.stateFade + oldStateOuterWid6);
+            var value10: Float = 3.0 * this.pixelScale;
+            var x: Float = n3 + (n4 - (total - 2 * Std.int(value10)) / 2.0);
             iconTacticLimit4.x = x;
             var iconTacticLimit5: HSprite = this.iconTacticLimit;
             var y: Float = Std.int(2.0 * this.pixelScale);
@@ -780,9 +780,9 @@ class LifeBar extends h2d.Object {
             var oldStateOuterWid7: Float = this.oldState.outerWid;
             var n6: Int = Std.int((this.curState.outerWid - oldStateOuterWid7) * this.stateFade + oldStateOuterWid7) - 2 * Std.int(3.0 * this.pixelScale);
             var oldStateOuterWid8: Float = this.oldState.outerWid;
-            var totalvar401: Int = Std.int((this.curState.outerWid - oldStateOuterWid8) * this.stateFade + oldStateOuterWid8);
-            var padvar401: Float = 3.0 * this.pixelScale;
-            var x2: Float = n5 + (n6 - (totalvar401 - 2 * Std.int(padvar401)) / 3.0);
+            var total2: Int = Std.int((this.curState.outerWid - oldStateOuterWid8) * this.stateFade + oldStateOuterWid8);
+            var value11: Float = 3.0 * this.pixelScale;
+            var x2: Float = n5 + (n6 - (total2 - 2 * Std.int(value11)) / 3.0);
             iconSurvivalLimit4.x = x2;
             var iconSurvivalLimit5: HSprite = this.iconSurvivalLimit;
             var y2: Float = Std.int(2.0 * this.pixelScale);

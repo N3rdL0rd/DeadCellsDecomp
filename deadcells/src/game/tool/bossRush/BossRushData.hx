@@ -166,16 +166,16 @@ class BossRushData implements hxbit.Serializable {
     }
 
     public function hasSeenEnoughBoss(isShort: Bool): Bool {
-        var rtIterator57Rows = Data.bossRush.all;
-        var rtIterator57Index: Int = 0;
-        while (rtIterator57Index < rtIterator57Rows.length) {
-            var brData = rtIterator57Rows[rtIterator57Index++];
+        var iterator57Rows = Data.bossRush.all;
+        var iterator57Index: Int = 0;
+        while (iterator57Index < iterator57Rows.length) {
+            var brData = iterator57Rows[iterator57Index++];
             var count: Int = 0;
             var length: Int = (isShort ? 1 : brData.longModeLength);
-            var rtIterator345Rows = brData.bosses;
-            var rtIterator345Index: Int = 0;
-            while (rtIterator345Index < rtIterator345Rows.length) {
-                var stage = rtIterator345Rows[rtIterator345Index++];
+            var iterator345Rows = brData.bosses;
+            var iterator345Index: Int = 0;
+            while (iterator345Index < iterator345Rows.length) {
+                var stage = iterator345Rows[iterator345Index++];
                 var dlc2: String = stage.boss.dlcId.toString();
                 var installMaskCacheDirty: Bool;
                 if (dlc2 != null) {

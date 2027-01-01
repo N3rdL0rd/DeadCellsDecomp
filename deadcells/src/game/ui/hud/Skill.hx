@@ -557,10 +557,10 @@ class Skill extends h2d.Layers {
         var text2: String;
         var item: Data.Item;
         var newActiveTiers: Array<Data.Tier> = ([] : Array<Data.Tier>);
-        var rtIterator8916Rows = Data.tier.all;
-        var rtIterator8916Index: Int = 0;
-        while (rtIterator8916Index < rtIterator8916Rows.length) {
-            var t = rtIterator8916Rows[rtIterator8916Index++];
+        var iterator8916Rows = Data.tier.all;
+        var iterator8916Index: Int = 0;
+        while (iterator8916Index < iterator8916Rows.length) {
+            var t = iterator8916Rows[iterator8916Index++];
             var flag: Bool;
             if (pr.Game.ME == null) {
                 var ii2: tool.InventItem = this.ii;
@@ -859,49 +859,49 @@ class Skill extends h2d.Layers {
             this.availableTiers = ([] : Array<Data.Tier>);
             this.activeTiers = ([] : Array<Data.Tier>);
             if (this.ii != null) {
-                var rpTiers = Data.tier.all;
-                var rpIdx = 0;
-                while (rpIdx < rpTiers.length) {
-                    var rpTier = rpTiers[rpIdx++];
+                var tiers = Data.tier.all;
+                var idx = 0;
+                while (idx < tiers.length) {
+                    var tier = tiers[idx++];
                     var ii3: tool.InventItem = this.ii;
-                    var id2: String = rpTier.id.toString();
+                    var id2: String = tier.id.toString();
                     if (ii3._itemData == null) {
-                        var rpKey:String;
+                        var key:String;
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        rpKey = ii3.getKindId();
-                        ii3._itemData = dataItem.byId.get(rpKey);
+                        key = ii3.getKindId();
+                        ii3._itemData = dataItem.byId.get(key);
                     }
-                    var rpHasTier: Bool;
+                    var hasTier: Bool;
                     if (ii3._itemData.tier1Id.toString() != id2) {
                         if (ii3._itemData == null) {
-                            var rpKey:String;
+                            var key:String;
                             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            rpKey = ii3.getKindId();
-                            ii3._itemData = dataItem2.byId.get(rpKey);
+                            key = ii3.getKindId();
+                            ii3._itemData = dataItem2.byId.get(key);
                         }
-                        rpHasTier = ii3._itemData.tier2Id.toString() == id2;
+                        hasTier = ii3._itemData.tier2Id.toString() == id2;
                     } else {
-                        rpHasTier = true;
+                        hasTier = true;
                     }
-                    if (rpHasTier) {
-                        this.availableTiers.push(rpTier);
+                    if (hasTier) {
+                        this.availableTiers.push(tier);
                     }
                     var flag2: Bool;
                     if (pr.Game.ME == null) {
                         var ii2: tool.InventItem = this.ii;
-                        var id3: String = rpTier.id.toString();
+                        var id3: String = tier.id.toString();
                         if (ii2._itemData == null) {
-                            var rpKey:String;
+                            var key:String;
                             var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            rpKey = ii2.getKindId();
-                            ii2._itemData = dataItem3.byId.get(rpKey);
+                            key = ii2.getKindId();
+                            ii2._itemData = dataItem3.byId.get(key);
                         }
                         if (ii2._itemData.tier1Id.toString() != id3) {
                             if (ii2._itemData == null) {
-                                var rpKey:String;
+                                var key:String;
                                 var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                rpKey = ii2.getKindId();
-                                ii2._itemData = dataItem4.byId.get(rpKey);
+                                key = ii2.getKindId();
+                                ii2._itemData = dataItem4.byId.get(key);
                             }
                             flag2 = ii2._itemData.tier2Id.toString() == id3;
                         } else {
@@ -910,8 +910,8 @@ class Skill extends h2d.Layers {
                     } else {
                         flag2 = false;
                     }
-                    if (flag2 || (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, rpTier.id.toString()))) {
-                        this.activeTiers.push(rpTier);
+                    if (flag2 || (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, tier.id.toString()))) {
+                        this.activeTiers.push(tier);
                     }
                 }
                 this.updateAmmo();
@@ -979,49 +979,49 @@ class Skill extends h2d.Layers {
             this.availableTiers = ([] : Array<Data.Tier>);
             this.activeTiers = ([] : Array<Data.Tier>);
             if (this.ii != null) {
-                var rpTiers = Data.tier.all;
-                var rpIdx = 0;
-                while (rpIdx < rpTiers.length) {
-                    var rpTier2 = rpTiers[rpIdx++];
+                var tiers = Data.tier.all;
+                var idx = 0;
+                while (idx < tiers.length) {
+                    var tier2 = tiers[idx++];
                     var ii4: tool.InventItem = this.ii;
-                    var id4: String = rpTier2.id.toString();
+                    var id4: String = tier2.id.toString();
                     if (ii4._itemData == null) {
-                        var rpKey:String;
+                        var key:String;
                         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        rpKey = ii4.getKindId();
-                        ii4._itemData = dataItem5.byId.get(rpKey);
+                        key = ii4.getKindId();
+                        ii4._itemData = dataItem5.byId.get(key);
                     }
                     var flag4: Bool;
                     if (ii4._itemData.tier1Id.toString() != id4) {
                         if (ii4._itemData == null) {
-                            var rpKey:String;
+                            var key:String;
                             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            rpKey = ii4.getKindId();
-                            ii4._itemData = dataItem6.byId.get(rpKey);
+                            key = ii4.getKindId();
+                            ii4._itemData = dataItem6.byId.get(key);
                         }
                         flag4 = ii4._itemData.tier2Id.toString() == id4;
                     } else {
                         flag4 = true;
                     }
                     if (flag4) {
-                        this.availableTiers.push(rpTier2);
+                        this.availableTiers.push(tier2);
                     }
                     var flag5: Bool;
                     if (pr.Game.ME == null) {
                         var ii5: tool.InventItem = this.ii;
-                        var id5: String = rpTier2.id.toString();
+                        var id5: String = tier2.id.toString();
                         if (ii5._itemData == null) {
-                            var rpKey:String;
+                            var key:String;
                             var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            rpKey = ii5.getKindId();
-                            ii5._itemData = dataItem7.byId.get(rpKey);
+                            key = ii5.getKindId();
+                            ii5._itemData = dataItem7.byId.get(key);
                         }
                         if (ii5._itemData.tier1Id.toString() != id5) {
                             if (ii5._itemData == null) {
-                                var rpKey:String;
+                                var key:String;
                                 var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                rpKey = ii5.getKindId();
-                                ii5._itemData = dataItem8.byId.get(rpKey);
+                                key = ii5.getKindId();
+                                ii5._itemData = dataItem8.byId.get(key);
                             }
                             flag5 = ii5._itemData.tier2Id.toString() == id5;
                         } else {
@@ -1030,8 +1030,8 @@ class Skill extends h2d.Layers {
                     } else {
                         flag5 = false;
                     }
-                    if (flag5 || (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, rpTier2.id.toString()))) {
-                        this.activeTiers.push(rpTier2);
+                    if (flag5 || (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, tier2.id.toString()))) {
+                        this.activeTiers.push(tier2);
                     }
                 }
                 this.updateAmmo();
@@ -1084,59 +1084,59 @@ class Skill extends h2d.Layers {
             this.availableTiers = ([] : Array<Data.Tier>);
             this.activeTiers = ([] : Array<Data.Tier>);
             if (this.ii != null) {
-                var rpTiers = Data.tier.all;
-                var rpIdx = 0;
-                while (rpIdx < rpTiers.length) {
-                    var rpTier3 = rpTiers[rpIdx++];
+                var tiers = Data.tier.all;
+                var idx = 0;
+                while (idx < tiers.length) {
+                    var tier3 = tiers[idx++];
                     var ii6: tool.InventItem = this.ii;
-                    var id6: String = rpTier3.id.toString();
+                    var id6: String = tier3.id.toString();
                     if (ii6._itemData == null) {
-                        var rpKey:String;
+                        var key:String;
                         var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        rpKey = ii6.getKindId();
-                        ii6._itemData = dataItem9.byId.get(rpKey);
+                        key = ii6.getKindId();
+                        ii6._itemData = dataItem9.byId.get(key);
                     }
                     var flag6: Bool;
                     if (ii6._itemData.tier1Id.toString() != id6) {
                         if (ii6._itemData == null) {
-                            var rpKey:String;
+                            var key:String;
                             var dataItem10: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            rpKey = ii6.getKindId();
-                            ii6._itemData = dataItem10.byId.get(rpKey);
+                            key = ii6.getKindId();
+                            ii6._itemData = dataItem10.byId.get(key);
                         }
                         flag6 = ii6._itemData.tier2Id.toString() == id6;
                     } else {
                         flag6 = true;
                     }
                     if (flag6) {
-                        this.availableTiers.push(rpTier3);
+                        this.availableTiers.push(tier3);
                     }
                     var flag7: Bool;
                     if (pr.Game.ME == null) {
                         var ii7: tool.InventItem = this.ii;
-                        var rpTierId = rpTier3.id.toString();
+                        var tierId = tier3.id.toString();
                         if (ii7._itemData == null) {
-                            var rpKey:String;
+                            var key:String;
                             var dataItem11: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            rpKey = ii7.getKindId();
-                            ii7._itemData = dataItem11.byId.get(rpKey);
+                            key = ii7.getKindId();
+                            ii7._itemData = dataItem11.byId.get(key);
                         }
-                        if (ii7._itemData.tier1Id.toString() != rpTierId) {
+                        if (ii7._itemData.tier1Id.toString() != tierId) {
                             if (ii7._itemData == null) {
-                                var rpKey:String;
+                                var key:String;
                                 var dataItem12: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                rpKey = ii7.getKindId();
-                                ii7._itemData = dataItem12.byId.get(rpKey);
+                                key = ii7.getKindId();
+                                ii7._itemData = dataItem12.byId.get(key);
                             }
-                            flag7 = ii7._itemData.tier2Id.toString() == rpTierId;
+                            flag7 = ii7._itemData.tier2Id.toString() == tierId;
                         } else {
                             flag7 = true;
                         }
                     } else {
                         flag7 = false;
                     }
-                    if (flag7 || (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, rpTier3.id.toString()))) {
-                        this.activeTiers.push(rpTier3);
+                    if (flag7 || (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, tier3.id.toString()))) {
+                        this.activeTiers.push(tier3);
                     }
                 }
                 this.updateAmmo();
@@ -1163,49 +1163,49 @@ class Skill extends h2d.Layers {
                 this.availableTiers = ([] : Array<Data.Tier>);
                 this.activeTiers = ([] : Array<Data.Tier>);
                 if (this.ii != null) {
-                    var rpTiers = Data.tier.all;
-                    var rpIdx = 0;
-                    while (rpIdx < rpTiers.length) {
-                        var rpTier4 = rpTiers[rpIdx++];
+                    var tiers = Data.tier.all;
+                    var idx = 0;
+                    while (idx < tiers.length) {
+                        var tier4 = tiers[idx++];
                         var ii8: tool.InventItem = this.ii;
-                        var id7: String = rpTier4.id.toString();
+                        var id7: String = tier4.id.toString();
                         if (ii8._itemData == null) {
-                        var rpKey:String;
+                        var key:String;
                             var dataItem13: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            rpKey = ii8.getKindId();
-                            ii8._itemData = dataItem13.byId.get(rpKey);
+                            key = ii8.getKindId();
+                            ii8._itemData = dataItem13.byId.get(key);
                         }
                         var flag8: Bool;
                         if (ii8._itemData.tier1Id.toString() != id7) {
                             if (ii8._itemData == null) {
-                        var rpKey:String;
+                        var key:String;
                                 var dataItem14: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                rpKey = ii8.getKindId();
-                                ii8._itemData = dataItem14.byId.get(rpKey);
+                                key = ii8.getKindId();
+                                ii8._itemData = dataItem14.byId.get(key);
                             }
                             flag8 = ii8._itemData.tier2Id.toString() == id7;
                         } else {
                             flag8 = true;
                         }
                         if (flag8) {
-                            this.availableTiers.push(rpTier4);
+                            this.availableTiers.push(tier4);
                         }
                         var flag: Bool;
                         if (pr.Game.ME == null) {
                             var ii9: tool.InventItem = this.ii;
-                            var id8: String = rpTier4.id.toString();
+                            var id8: String = tier4.id.toString();
                             if (ii9._itemData == null) {
-                        var rpKey:String;
+                        var key:String;
                                 var dataItem15: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                rpKey = ii9.getKindId();
-                                ii9._itemData = dataItem15.byId.get(rpKey);
+                                key = ii9.getKindId();
+                                ii9._itemData = dataItem15.byId.get(key);
                             }
                             if (ii9._itemData.tier1Id.toString() != id8) {
                                 if (ii9._itemData == null) {
-                        var rpKey:String;
+                        var key:String;
                                     var dataItem16: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                    rpKey = ii9.getKindId();
-                                    ii9._itemData = dataItem16.byId.get(rpKey);
+                                    key = ii9.getKindId();
+                                    ii9._itemData = dataItem16.byId.get(key);
                                 }
                                 flag = ii9._itemData.tier2Id.toString() == id8;
                             } else {
@@ -1214,8 +1214,8 @@ class Skill extends h2d.Layers {
                         } else {
                             flag = false;
                         }
-                        if (flag || (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, rpTier4.id.toString()))) {
-                            this.activeTiers.push(rpTier4);
+                        if (flag || (pr.Game.ME != null && this.ii.isAffectedByTier(pr.Game.ME.hero, tier4.id.toString()))) {
+                            this.activeTiers.push(tier4);
                         }
                     }
                     this.updateAmmo();
@@ -1617,13 +1617,13 @@ class Skill extends h2d.Layers {
                 var realWid2: Float = frameData2.realWid;
                 var realHei2: Float = frameData2.realHei;
                 iPoint = new h2d.col.IPoint();
-                var rpPivot = gbHL2.pivot;
-                if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                var pivot = gbHL2.pivot;
+                if (!pivot.isUndefined && !pivot.usingFactor) {
                     iPoint.x = -Std.int(gbHL2.pivot.coordX + realX2);
                     iPoint.y = -Std.int(gbHL2.pivot.coordY + realY2);
                 } else {
-                    var rpPivot2 = gbHL2.pivot;
-                    if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                    var pivot2 = gbHL2.pivot;
+                    if (!pivot2.isUndefined && pivot2.usingFactor) {
                         iPoint.x = -Std.int(realWid2 * gbHL2.pivot.centerFactorX + realX2);
                         iPoint.y = -Std.int(realHei2 * gbHL2.pivot.centerFactorY + realY2);
                     }
@@ -1632,13 +1632,13 @@ class Skill extends h2d.Layers {
                 var rawTileWidth: Float = gbHL2.rawTile.width;
                 var rawTileHeight: Float = gbHL2.rawTile.height;
                 iPoint = new h2d.col.IPoint();
-                var rpPivot3 = gbHL2.pivot;
-                if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                var pivot3 = gbHL2.pivot;
+                if (!pivot3.isUndefined && !pivot3.usingFactor) {
                     iPoint.x = -Std.int(gbHL2.pivot.coordX);
                     iPoint.y = -Std.int(gbHL2.pivot.coordY);
                 } else {
-                    var rpPivot4 = gbHL2.pivot;
-                    if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                    var pivot4 = gbHL2.pivot;
+                    if (!pivot4.isUndefined && pivot4.usingFactor) {
                         iPoint.x = -Std.int(rawTileWidth * gbHL2.pivot.centerFactorX);
                         iPoint.y = -Std.int(rawTileHeight * gbHL2.pivot.centerFactorY);
                     }
@@ -1824,13 +1824,13 @@ class Skill extends h2d.Layers {
                 var realWid3: Float = frameData3.realWid;
                 var realHei3: Float = frameData3.realHei;
                 iPoint2 = new h2d.col.IPoint();
-                var rpPivot5 = lvlBg4.pivot;
-                if (!rpPivot5.isUndefined && !rpPivot5.usingFactor) {
+                var pivot5 = lvlBg4.pivot;
+                if (!pivot5.isUndefined && !pivot5.usingFactor) {
                     iPoint2.x = -Std.int(lvlBg4.pivot.coordX + realX3);
                     iPoint2.y = -Std.int(lvlBg4.pivot.coordY + realY3);
                 } else {
-                    var rpPivot6 = lvlBg4.pivot;
-                    if (!rpPivot6.isUndefined && rpPivot6.usingFactor) {
+                    var pivot6 = lvlBg4.pivot;
+                    if (!pivot6.isUndefined && pivot6.usingFactor) {
                         iPoint2.x = -Std.int(realWid3 * lvlBg4.pivot.centerFactorX + realX3);
                         iPoint2.y = -Std.int(realHei3 * lvlBg4.pivot.centerFactorY + realY3);
                     }
@@ -1839,13 +1839,13 @@ class Skill extends h2d.Layers {
                 var rawTileWidth2: Float = lvlBg4.rawTile.width;
                 var rawTileHeight2: Float = lvlBg4.rawTile.height;
                 iPoint2 = new h2d.col.IPoint();
-                var rpPivot7 = lvlBg4.pivot;
-                if (!rpPivot7.isUndefined && !rpPivot7.usingFactor) {
+                var pivot7 = lvlBg4.pivot;
+                if (!pivot7.isUndefined && !pivot7.usingFactor) {
                     iPoint2.x = -Std.int(lvlBg4.pivot.coordX);
                     iPoint2.y = -Std.int(lvlBg4.pivot.coordY);
                 } else {
-                    var rpPivot8 = lvlBg4.pivot;
-                    if (!rpPivot8.isUndefined && rpPivot8.usingFactor) {
+                    var pivot8 = lvlBg4.pivot;
+                    if (!pivot8.isUndefined && pivot8.usingFactor) {
                         iPoint2.x = -Std.int(rawTileWidth2 * lvlBg4.pivot.centerFactorX);
                         iPoint2.y = -Std.int(rawTileHeight2 * lvlBg4.pivot.centerFactorY);
                     }

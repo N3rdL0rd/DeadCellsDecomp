@@ -151,14 +151,14 @@ class CrossBow extends tool.weap.BaseBow {
             b.maxDist = (cast Const.value0("ShootRange")) * 0.8 * 24.0;
             b.tail = en.BulletTail.Line(16744448, 0.3, null);
             var bSpr: HSprite = b.spr;
-            var rtLib:SpriteLib = null;
-            var rtRandom = Std.random;
+            var lib2:SpriteLib = null;
+            var random = Std.random;
             var lib: SpriteLib = bSpr.lib;
-            var rtFrame = 0;
-            if (rtFrame < 0 || !lib.groups.exists("smallBolt") || (lib.groups.get("smallBolt") : LibGroup).frames.length <= rtFrame) {
+            var frame = 0;
+            if (frame < 0 || !lib.groups.exists("smallBolt") || (lib.groups.get("smallBolt") : LibGroup).frames.length <= frame) {
                 throw "Unknown group " + "smallBolt";
             }
-                        bSpr.set(rtLib, "smallBolt", (((rtRandom == null ? Std.random : rtRandom))(lib.groups.get("smallBolt").frames.length)));
+                        bSpr.set(lib2, "smallBolt", (((random == null ? Std.random : random))(lib.groups.get("smallBolt").frames.length)));
             b.createBulletLight(16719904, 2);
             b.hitLightIntensity = 1.0 / n;
             this.owner._level.fx.shoot(super.get_shootX(), this.shootY, ang, b.getTailColor());

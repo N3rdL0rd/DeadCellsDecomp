@@ -131,7 +131,7 @@ class TPSword extends tool.Weapon {
     }
 
     public function prepareTeleport(): Void {
-        var rtThis = this;
+        var self = this;
         var owner2: en.Hero = this.owner;
         var reset: tool.Team.TeamIterator;
         if (owner2._team == null) {
@@ -144,8 +144,8 @@ class TPSword extends tool.Weapon {
         var relativeTo61: Entity;
         for (item in reset.toArray()) {
             var area: tool.Area;
-            if (rtThis.areas != null) {
-                area = rtThis.areas[rtThis.cycle];
+            if (self.areas != null) {
+                area = self.areas[self.cycle];
             } else {
                 area = null;
             }
@@ -441,7 +441,7 @@ class TPSword extends tool.Weapon {
         var value43: Float;
         var relativeTo42: Entity;
         var relativeTo43: Entity;
-        var arg0TpArea: tool.Area = rtThis.tpArea;
+        var arg0TpArea: tool.Area = self.tpArea;
         var flag8: Bool;
         if (e.life <= 0 || e.destroyed) { flag8 = false; } else {
             if (e.useRectHitbox) {
@@ -628,7 +628,7 @@ class TPSword extends tool.Weapon {
             }
         }
         if (!flag8) {
-            var arg0TpAreaUp: tool.Area = rtThis.tpAreaUp;
+            var arg0TpAreaUp: tool.Area = self.tpAreaUp;
             if (e.life <= 0 || e.destroyed) return false;
             if (e.useRectHitbox) {
                 if (arg0TpAreaUp.isCircle) {
@@ -815,7 +815,7 @@ class TPSword extends tool.Weapon {
     });
 
             th.scoreDistance(this.tpArea.widPx / 24.0);
-            var rtIndex = 0;
+            var index = 0;
             th.currents.sort((var0: ScoredTarget, var1: ScoredTarget) -> -Reflect.compare(var0.score, var1.score));
             var entitys: Array<Entity> = ([] : Array<Entity>);
             for (current in th.currents) {
@@ -832,7 +832,7 @@ class TPSword extends tool.Weapon {
             }
             this.owner._level.viewport.shakeS(0.5, 0.1, 0.3);
         } else {
-            rtThis.cycle = rtThis.cycle + (this.skills.length >> 1);
+            self.cycle = self.cycle + (this.skills.length >> 1);
         }
     }
 

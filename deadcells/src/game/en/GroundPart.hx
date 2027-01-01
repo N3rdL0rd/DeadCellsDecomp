@@ -146,8 +146,8 @@ class GroundPart extends Entity {
             this.canHit = true;
         }
         if (this.isOnGround() && !this.cd.has("alive") && !this.cd.hasSetS("decay", 0.3, false)) {
-            var rtMotionSelf = this;
-            rtMotionSelf.sprScaleX = rtMotionSelf.sprScaleY = (rtMotionSelf.sprScaleX + rtMotionSelf.sprScaleY) * 0.5 * 0.97;
+            var motionSelf = this;
+            motionSelf.sprScaleX = motionSelf.sprScaleY = (motionSelf.sprScaleX + motionSelf.sprScaleY) * 0.5 * 0.97;
             if ((this.sprScaleX + this.sprScaleY) * 0.5 <= 0.1) {
                 this.destroy();
             }

@@ -209,23 +209,23 @@ class NewsPanel extends Process {
         var flag: Bool;
         if (this.controller != null) {
             var controller: tool.Controller.ControllerAccess = this.controller;
-            var rtAction:Int = 14;
+            var action:Int = 14;
             if (!controller.manualLock && !controller.parent.isLocked && (controller.parent.exclusiveId == null || controller.parent.exclusiveId == controller.id) && !(Sys.time() < controller.parent.suspendTimer)) {
                 parent = controller.parent;
-                if (!parent.padIsPressed(parent.bindings.padA[rtAction]) && !parent.padIsPressed(parent.bindings.padB[rtAction]) && !parent.padIsPressed(parent.bindings.padC[rtAction])) {
-                    var primary: Int = parent.bindings.primary[rtAction];
+                if (!parent.padIsPressed(parent.bindings.padA[action]) && !parent.padIsPressed(parent.bindings.padB[action]) && !parent.padIsPressed(parent.bindings.padC[action])) {
+                    var primary: Int = parent.bindings.primary[action];
                     var isPressed: Bool;
                     isPressed = parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isPressed(primary);
                     var isPressed2: Bool;
                     if (!isPressed) {
-                        var secondary: Int = parent.bindings.secondary[rtAction];
+                        var secondary: Int = parent.bindings.secondary[action];
                         isPressed2 = parent.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                     } else {
                         isPressed2 = true;
                     }
                     if (!isPressed2) {
-                        var third: Int = parent.bindings.third[rtAction];
+                        var third: Int = parent.bindings.third[action];
                         var isPressed3: Bool = parent.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third);
                         flag = isPressed3;
                     } else {

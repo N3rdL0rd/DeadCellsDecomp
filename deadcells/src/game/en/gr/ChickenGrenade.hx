@@ -31,7 +31,7 @@ class ChickenGrenade extends en.Grenade {
     }
 
     public override function onTouch(e: Entity): Void {
-        var rtCaptured:en.Grenade = this;
+        var captured:en.Grenade = this;
         super.onTouch(e);
         if (Std.is(e, en.inter.Door) && this.canTrigger() && this.parent != null && e._targetable && this.collisionMode != CollisionMode.None && this.canTrigger() && !this.destroyed && !this.cd.has("triggerOnce")) {
             var cd2: tool.Cooldown = this.cd;
@@ -41,8 +41,8 @@ class ChickenGrenade extends en.Grenade {
             if (super.hasReceivedAffix("OilDeploy")) {
                 inf2 = Data.affix.byId.get("OilDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
-        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
-            rtCaptured._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
+        if (captured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            captured._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
         }
         return;
     });
@@ -50,11 +50,11 @@ class ChickenGrenade extends en.Grenade {
             if (super.hasReceivedAffix("PoisonDeploy")) {
                 var inf3: Data.Affix = Data.affix.byId.get("PoisonDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf3.props.radius, Float)), (inf, var2) -> {
-        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
-            var level2: pr.Level = rtCaptured._level;
+        if (captured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            var level2: pr.Level = captured._level;
             var inf2: Float = 0.7 + Math.random() * 0.5;
-            var value: Float = (rtCaptured.brutalityTier + rtCaptured.survivalTier + rtCaptured.tacticTier) / 3.0;
-            level2.addAreaAffectS(inf, var2, inf2 * cast(inf3.props.aoeDuration, Float), 90, cast(inf3.props.duration, Float), Const.scaleHeroValueToTier(inf3.props.dps, Std.int(value)) * rtCaptured.dmgMul, null);
+            var value: Float = (captured.brutalityTier + captured.survivalTier + captured.tacticTier) / 3.0;
+            level2.addAreaAffectS(inf, var2, inf2 * cast(inf3.props.aoeDuration, Float), 90, cast(inf3.props.duration, Float), Const.scaleHeroValueToTier(inf3.props.dps, Std.int(value)) * captured.dmgMul, null);
         }
         return;
     });
@@ -68,8 +68,8 @@ class ChickenGrenade extends en.Grenade {
                 var hero: en.Hero;
                 hero = pr.Game.ME.hero;
                 var i: Int = 0;
-                var rtBound:Int = n;
-                while (i < rtBound) {
+                var bound:Int = n;
+                while (i < bound) {
                     i++;
                     var create: en.mob.S_HeroChicken;
                     create = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);

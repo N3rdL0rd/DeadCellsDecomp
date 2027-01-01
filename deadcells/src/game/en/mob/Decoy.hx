@@ -120,8 +120,8 @@ class Decoy extends en.Mob {
                                 if (n13 >= 0 && n13 < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
                                     if (levelMap3.collisions[n13 + y * levelMap3.wid] & 8 != 0) {
                                         if (levelMap3.hasColl(n13, y + 1)) {
-                                            var rtIndex = y - 1;
-                                            flag4 = n13 >= 0 && n13 < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n13 + (rtIndex) * levelMap3.wid] & 512 != 0;
+                                            var index = y - 1;
+                                            flag4 = n13 >= 0 && n13 < levelMap3.wid && index >= 0 && index < levelMap3.hei && levelMap3.collisions[n13 + (index) * levelMap3.wid] & 512 != 0;
                                         } else {
                                             flag4 = true;
                                         }
@@ -161,8 +161,8 @@ class Decoy extends en.Mob {
                                     if (n15 >= 0 && n15 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) {
                                         if (levelMap6.collisions[n15 + y2 * levelMap6.wid] & 8 != 0) {
                                             if (levelMap6.hasColl(n15, y2 + 1)) {
-                                                var rtIndex = y2 - 1;
-                                                flag7 = n15 >= 0 && n15 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n15 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                                                var index = y2 - 1;
+                                                flag7 = n15 >= 0 && n15 < levelMap6.wid && index >= 0 && index < levelMap6.hei && levelMap6.collisions[n15 + (index) * levelMap6.wid] & 512 != 0;
                                             } else {
                                                 flag7 = true;
                                             }
@@ -236,8 +236,8 @@ class Decoy extends en.Mob {
                                             if (n11 >= 0 && n11 < levelMap9.wid && i2 >= 0 && i2 < levelMap9.hei) {
                                                 if (levelMap9.collisions[n11 + i2 * levelMap9.wid] & 8 != 0) {
                                                     if (levelMap9.hasColl(n11, i2 + 1)) {
-                                                        var rtIndex = i2 - 1;
-                                                        flag11 = n11 >= 0 && n11 < levelMap9.wid && rtIndex >= 0 && rtIndex < levelMap9.hei && levelMap9.collisions[n11 + (rtIndex) * levelMap9.wid] & 512 != 0;
+                                                        var index = i2 - 1;
+                                                        flag11 = n11 >= 0 && n11 < levelMap9.wid && index >= 0 && index < levelMap9.hei && levelMap9.collisions[n11 + (index) * levelMap9.wid] & 512 != 0;
                                                     } else {
                                                         flag11 = true;
                                                     }
@@ -289,8 +289,8 @@ class Decoy extends en.Mob {
                                             if (i3 >= 0 && i3 < levelMap12.wid && n11 >= 0 && n11 < levelMap12.hei) {
                                                 if (levelMap12.collisions[i3 + n11 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(i3, n11 + 1)) {
-                                                        var rtIndex = n11 - 1;
-                                                        flag14 = i3 >= 0 && i3 < levelMap12.wid && rtIndex >= 0 && rtIndex < levelMap12.hei && levelMap12.collisions[i3 + (rtIndex) * levelMap12.wid] & 512 != 0;
+                                                        var index = n11 - 1;
+                                                        flag14 = i3 >= 0 && i3 < levelMap12.wid && index >= 0 && index < levelMap12.hei && levelMap12.collisions[i3 + (index) * levelMap12.wid] & 512 != 0;
                                                     } else {
                                                         flag14 = true;
                                                     }

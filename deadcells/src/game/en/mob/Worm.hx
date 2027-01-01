@@ -81,16 +81,16 @@ class Worm extends en.Mob {
             var rand2: Float = 0.1 + Math.random() * 0.5;
             g.throwFree(rand * (i % 2 == 0 ? -1 : 1), -rand2);
             var gSpr: HSprite = g.spr;
-            var rtVisualLibrary:SpriteLib = null;
-            var rtVisualFrame:Int = 0;
-            if (rtVisualLibrary != null) {
-                if (rtVisualLibrary.pages == null || rtVisualLibrary.pages.length == 0) {
+            var visualLibrary:SpriteLib = null;
+            var visualFrame:Int = 0;
+            if (visualLibrary != null) {
+                if (visualLibrary.pages == null || visualLibrary.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (gSpr.allocated && gSpr.lib != null) {
                     gSpr.lib.removeChild(gSpr);
                 }
-                gSpr.lib = rtVisualLibrary;
+                gSpr.lib = visualLibrary;
                 if (gSpr.allocated) {
                     gSpr.lib.addChild(gSpr);
                 }
@@ -104,10 +104,10 @@ class Worm extends en.Mob {
             if (!gSpr.destroyed && gSpr.lib != null && gSpr.groupName != null) {
                 var currentGroup: LibGroup = (gSpr.groupName == null ? gSpr.lib.currentGroup : gSpr.lib.groups.get(gSpr.groupName));
                 gSpr.group = currentGroup;
-                var frame: FrameData = gSpr.lib.getFrameData(gSpr.groupName, rtVisualFrame);
+                var frame: FrameData = gSpr.lib.getFrameData(gSpr.groupName, visualFrame);
                 gSpr.frameData = frame;
                 if (gSpr.frameData == null) {
-                    throw 'Unknown frame: ${gSpr.groupName}(${rtVisualFrame})';
+                    throw 'Unknown frame: ${gSpr.groupName}(${visualFrame})';
                 }
                 if (gSpr.rawTile == null) {
                     gSpr.rawTile = gSpr.lib.pages[gSpr.frameData.page].clone();
@@ -118,7 +118,7 @@ class Worm extends en.Mob {
                     gSpr.onPageChange();
                 }
                 gSpr.lastPage = gSpr.frameData.page;
-                gSpr.setFrame(rtVisualFrame);
+                gSpr.setFrame(visualFrame);
             } else {
                 gSpr.setEmptyTexture();
             }

@@ -231,14 +231,14 @@ class HiddenBlock extends en.Interactive {
         e.minimapTracking();
         e.cancelVelocities();
         var spr: HSprite = this.spr;
-        var rtVisualLibrary: SpriteLib = null;
+        var visualLibrary: SpriteLib = null;
         var slib: SpriteLib = this._level.slib;
         var str: String = "override_" + "wallSecretBroken";
         currentGroup3 = (str == null ? slib.currentGroup : slib.groups.get(str));
         groupName = (currentGroup3 != null ? "override_" + "wallSecretBroken" : "wallSecretBroken");
-        var rtVisualFrame:Int = 0;
-        if (rtVisualLibrary != null) {
-            if (rtVisualLibrary.pages == null || rtVisualLibrary.pages.length == 0) {
+        var visualFrame:Int = 0;
+        if (visualLibrary != null) {
+            if (visualLibrary.pages == null || visualLibrary.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (groupName == null) {
@@ -249,7 +249,7 @@ class HiddenBlock extends en.Interactive {
             if (spr.allocated && spr.lib != null) {
                 spr.lib.removeChild(spr);
             }
-            spr.lib = rtVisualLibrary;
+            spr.lib = visualLibrary;
             if (spr.allocated) {
                 spr.lib.addChild(spr);
             }
@@ -272,10 +272,10 @@ class HiddenBlock extends en.Interactive {
             var lib2: SpriteLib = spr.lib;
             var groupName3: String = spr.groupName;
             currentGroup2 = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            frame = (currentGroup2 == null ? null : currentGroup2.frames[rtVisualFrame]);
+            frame = (currentGroup2 == null ? null : currentGroup2.frames[visualFrame]);
             spr.frameData = frame;
             if (spr.frameData == null) {
-                throw 'Unknown frame: ${spr.groupName}(${rtVisualFrame})';
+                throw 'Unknown frame: ${spr.groupName}(${visualFrame})';
             }
             if (spr.rawTile == null) {
                 spr.rawTile = spr.lib.pages[spr.frameData.page].clone();
@@ -286,7 +286,7 @@ class HiddenBlock extends en.Interactive {
                 spr.onPageChange();
             }
             spr.lastPage = spr.frameData.page;
-            spr.setFrame(rtVisualFrame);
+            spr.setFrame(visualFrame);
         } else {
             spr.setEmptyTexture();
         }

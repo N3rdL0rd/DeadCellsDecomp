@@ -235,9 +235,9 @@ class Active extends Entity {
                             if (e == null) {
                                 distSq = 99999.0;
                             } else {
-                                var rpHalf228 = 0.020833333333333332;
+                                var half = 0.020833333333333332;
                                 var dx228 = g.cx + g.xr - (e.cx + e.xr);
-                                var dy228 = g.cy + g.yr - rpHalf228 * g.hei - (e.cy + e.yr - rpHalf228 * e.hei);
+                                var dy228 = g.cy + g.yr - half * g.hei - (e.cy + e.yr - half * e.hei);
                                 distSq = dx228 * dx228 + dy228 * dy228;
                             }
                             dist = Math.sqrt(distSq);
@@ -261,12 +261,12 @@ class Active extends Entity {
                 var propsPower: Dynamic = x2.props.power;
                 var propsPower2: Float = Const.toFloat(propsPower);
                 if (!(0.0 >= propsPower2) && g._level != null) {
-                    var rpGen:Null<Int>=null;var rpLoot:Null<Int>=null;
+                    var gen:Null<Int>=null;var loot:Null<Int>=null;
                     var n2: Null<Int> = 5;
-                    var rpMeta:Null<Int>=null;var rpVisual:Null<Int>=null;
+                    var meta:Null<Int>=null;var visual:Null<Int>=null;
                     var infosFlagsProps: Data.Level_flagsProps = g._level.map.infos.flagsProps;
-                    var hasFlag: Bool = rpGen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen, Int) != 0 : rpLoot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(rpLoot, Int) != 0 : n2 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0 : rpMeta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0 : rpVisual == null
-                        || infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVisual, Int) != 0;
+                    var hasFlag: Bool = gen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0 : loot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0 : n2 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0 : meta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0 : visual == null
+                        || infosFlagsProps.visualFlags.toInt() & 1 << cast(visual, Int) != 0;
                     if (hasFlag) {
                         var dist: Float;
                         for (listCurrentQuadElement in g._level.listCurrentQuadElements) {
@@ -277,9 +277,9 @@ class Active extends Entity {
                                 if (listCurrentQuadElement == null) {
                                     distSq = 99999.0;
                                 } else {
-                                    var rpHalf752 = 0.020833333333333332;
+                                    var half2 = 0.020833333333333332;
                                     var dx752 = g.cx + g.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
-                                    var dy752 = g.cy + g.yr - rpHalf752 * g.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - rpHalf752 * listCurrentQuadElement.hei);
+                                    var dy752 = g.cy + g.yr - half2 * g.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - half2 * listCurrentQuadElement.hei);
                                     distSq = dx752 * dx752 + dy752 * dy752;
                                 }
                                 dist = Math.sqrt(distSq);
@@ -370,9 +370,9 @@ class Active extends Entity {
                     if (e == null) {
                         distSq = 99999.0;
                     } else {
-                        var rpHalf885 = 0.020833333333333332;
+                        var half3 = 0.020833333333333332;
                         var dx885 = this.cx + this.xr - (e.cx + e.xr);
-                        var dy885 = this.cy + this.yr - rpHalf885 * this.hei - (e.cy + e.yr - rpHalf885 * e.hei);
+                        var dy885 = this.cy + this.yr - half3 * this.hei - (e.cy + e.yr - half3 * e.hei);
                         distSq = dx885 * dx885 + dy885 * dy885;
                     }
                     dist = Math.sqrt(distSq);

@@ -35,15 +35,15 @@ class FrostCrossBow extends tool.weap.BaseBow {
         b.maxDist = super.get_curSkillInf().area.width * 24.0;
         b.tail = en.BulletTail.Line(767893, 0.1 + Math.random() * 0.30000000000000004, null);
         var bSpr: HSprite = b.spr;
-        var rtLib:SpriteLib = null;
-        var rtRandom = Std.random;
+        var lib2:SpriteLib = null;
+        var random = Std.random;
         var lib: SpriteLib = bSpr.lib;
-        var rtFrame = 0;
-        if (rtFrame < 0 || !lib.groups.exists("iceArrow") || (lib.groups.get("iceArrow") : LibGroup).frames.length <= rtFrame) {
+        var frame = 0;
+        if (frame < 0 || !lib.groups.exists("iceArrow") || (lib.groups.get("iceArrow") : LibGroup).frames.length <= frame) {
             throw "Unknown group " + "iceArrow";
         }
-        var n: Int = (rtRandom == null ? Std.random : rtRandom)((lib.groups.get("iceArrow") : LibGroup).frames.length);
-                bSpr.set(rtLib, "iceArrow", n);
+        var n: Int = (random == null ? Std.random : random)((lib.groups.get("iceArrow") : LibGroup).frames.length);
+                bSpr.set(lib2, "iceArrow", n);
         b.createBulletLight(65497, 2);
         b.onFixedUpdate = function() {
         b._level.addTickAreaAffectS(b.cx, b.cy + -1, 92, 4.0, 0.0);
@@ -185,22 +185,22 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         b.createBulletLight(glow, 2);
         }
         var bSpr: HSprite = b.spr;
-        var rtLib:SpriteLib = null;
-        var rtRandom = Std.random;
+        var lib:SpriteLib = null;
+        var random = Std.random;
         var lib2: SpriteLib = bSpr.lib;
-        var rtFrame = 0;
-        if (rtFrame < 0 || !lib2.groups.exists("iceArrow") || (lib2.groups.get("iceArrow") : LibGroup).frames.length <= rtFrame) {
+        var frame2 = 0;
+        if (frame2 < 0 || !lib2.groups.exists("iceArrow") || (lib2.groups.get("iceArrow") : LibGroup).frames.length <= frame2) {
             throw "Unknown group " + "iceArrow";
         }
-        var idx: Int = (rtRandom == null ? Std.random : rtRandom)((lib2.groups.get("iceArrow") : LibGroup).frames.length);
-        if (rtLib != null) {
-            if (rtLib.pages == null || rtLib.pages.length == 0) {
+        var idx: Int = (random == null ? Std.random : random)((lib2.groups.get("iceArrow") : LibGroup).frames.length);
+        if (lib != null) {
+            if (lib.pages == null || lib.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (bSpr.allocated && bSpr.lib != null) {
                 bSpr.lib.removeChild(bSpr);
             }
-            bSpr.lib = rtLib;
+            bSpr.lib = lib;
             if (bSpr.allocated) {
                 bSpr.lib.addChild(bSpr);
             }

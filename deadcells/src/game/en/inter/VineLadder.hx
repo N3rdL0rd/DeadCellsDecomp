@@ -217,12 +217,12 @@ class VineLadder extends en.Interactive {
             while (true) {
                 var levelMap: LevelMap = this.getLevelMap();
                 var spotK = 1;
-                var rpvar70 = this.cx + Std.int(y) * levelMap.wid;
+                var value = this.cx + Std.int(y) * levelMap.wid;
                 var flag: Bool;
-                if (rpvar70 >= levelMap.fastSpots.length) {
+                if (value >= levelMap.fastSpots.length) {
                     flag = false;
                 } else {
-                    var fastSpot: SpotFlags = levelMap.fastSpots[rpvar70];
+                    var fastSpot: SpotFlags = levelMap.fastSpots[value];
                     flag = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                 }
                 if (flag) {
@@ -230,25 +230,25 @@ class VineLadder extends en.Interactive {
                 }
                 var levelMap2: LevelMap = this.getLevelMap();
                 var spotK2 = 1;
-                var rpvar26 = this.cx + (y - 1) * levelMap2.wid;
+                var value2 = this.cx + (y - 1) * levelMap2.wid;
                 var isLast: Bool;
-                if (rpvar26 >= levelMap2.fastSpots.length) {
+                if (value2 >= levelMap2.fastSpots.length) {
                     isLast = false;
                 } else {
-                    var fastSpot2: SpotFlags = levelMap2.fastSpots[rpvar26];
+                    var fastSpot2: SpotFlags = levelMap2.fastSpots[value2];
                     isLast = fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0;
                 }
                 var assetsGameElements: SpriteLib = Assets.gameElements;
                 var str: String = (isLast ? "vineTopOn" : "vine");
-                var rpRng2: Int -> Int = null;
-                var rpParent2: h2d.Object = null;
-                var rpFrame2: Int = 0;
-                if (str == null || rpFrame2 < 0 || !assetsGameElements.groups.exists(str) || (assetsGameElements.groups.get(str) : LibGroup).frames.length <= rpFrame2) {
+                var rng: Int -> Int = null;
+                var parent: h2d.Object = null;
+                var frame: Int = 0;
+                if (str == null || frame < 0 || !assetsGameElements.groups.exists(str) || (assetsGameElements.groups.get(str) : LibGroup).frames.length <= frame) {
                     throw "Unknown group " + str;
                 }
                 var currentGroup: LibGroup = (str == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(str));
-                var rpRng3: ((Int) -> Int) = (rpRng2 == null ? Std.random : rpRng2);
-                e = assetsGameElements.h_get(str, rpRng3(currentGroup.frames.length), rpParent2);
+                var rng2: ((Int) -> Int) = (rng == null ? Std.random : rng);
+                e = assetsGameElements.h_get(str, rng2(currentGroup.frames.length), parent);
                 e.blendMode = h2d.BlendMode.None;
                 this._level.lDisp.applyLayerConf(e, "MainProps");
                 var addShader2: hxsl.Shader = e.addShader(nrmShader);
@@ -268,12 +268,12 @@ class VineLadder extends en.Interactive {
             while (true) {
                 var levelMap3: LevelMap = this.getLevelMap();
                 var spotK3 = 2;
-                var rpvar132 = this.cx + Std.int(y) * levelMap3.wid;
+                var value3 = this.cx + Std.int(y) * levelMap3.wid;
                 var flag2: Bool;
-                if (rpvar132 >= levelMap3.fastSpots.length) {
+                if (value3 >= levelMap3.fastSpots.length) {
                     flag2 = false;
                 } else {
-                    var fastSpot3: SpotFlags = levelMap3.fastSpots[rpvar132];
+                    var fastSpot3: SpotFlags = levelMap3.fastSpots[value3];
                     flag2 = fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0;
                 }
                 if (flag2) {
@@ -281,15 +281,15 @@ class VineLadder extends en.Interactive {
                 }
                 var assetsGameElements2: SpriteLib = Assets.gameElements;
                 var str2: String = (first ? "vineTopOn" : "vine");
-                var rpRng: Int -> Int = null;
-                var rpParent: h2d.Object = null;
-                var rpFrame: Int = 0;
-                if (str2 == null || rpFrame < 0 || !assetsGameElements2.groups.exists(str2) || (assetsGameElements2.groups.get(str2) : LibGroup).frames.length <= rpFrame) {
+                var rng3: Int -> Int = null;
+                var parent2: h2d.Object = null;
+                var frame2: Int = 0;
+                if (str2 == null || frame2 < 0 || !assetsGameElements2.groups.exists(str2) || (assetsGameElements2.groups.get(str2) : LibGroup).frames.length <= frame2) {
                     throw "Unknown group " + str2;
                 }
                 var currentGroup2: LibGroup = (str2 == null ? assetsGameElements2.currentGroup : assetsGameElements2.groups.get(str2));
-                var rpRng4: ((Int) -> Int) = (rpRng == null ? Std.random : rpRng);
-                e = assetsGameElements2.h_get(str2, rpRng4(currentGroup2.frames.length), rpParent);
+                var rng4: ((Int) -> Int) = (rng3 == null ? Std.random : rng3);
+                e = assetsGameElements2.h_get(str2, rng4(currentGroup2.frames.length), parent2);
                 first = false;
                 e.blendMode = h2d.BlendMode.None;
                 this._level.lDisp.applyLayerConf(e, "MainProps");

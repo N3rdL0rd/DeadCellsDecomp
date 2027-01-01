@@ -597,14 +597,14 @@ class Astrolab extends BiomeDisp {
                     var enumIndex: Int = Type.enumIndex(Type.typeof(6405550));
                     var n3: Int = switch (enumIndex) {
                         case 1:
-                            var rpFirst:UInt = cast(6405550, UInt);
-                            var rpLast:UInt = cast(14155417, UInt);
-                            var red: Float = rpFirst >>> 16;
-                            var mixedRed: Float = red + ((rpLast >>> 16) - red) * value;
-                            var green: Float = rpFirst >>> 8 & 255;
-                            var mixedGreen: Float = green + ((rpLast >>> 8 & 255) - green) * value;
-                            var value6: Float = rpFirst & 255;
-                            var value7: Float = value6 + ((rpLast & 255) - value6) * value;
+                            var first:UInt = cast(6405550, UInt);
+                            var last:UInt = cast(14155417, UInt);
+                            var red: Float = first >>> 16;
+                            var mixedRed: Float = red + ((last >>> 16) - red) * value;
+                            var green: Float = first >>> 8 & 255;
+                            var mixedGreen: Float = green + ((last >>> 8 & 255) - green) * value;
+                            var value6: Float = first & 255;
+                            var value7: Float = value6 + ((last & 255) - value6) * value;
                             var n4: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16;
                             var n5: Int = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8;
                             var n6: Int = n4 | n5;

@@ -483,7 +483,7 @@ class NewItemDesc extends h2d.Layers {
         var scrollableMask3: h2d.Mask;
         var str130: String;
         var clSell: ControlLabel;
-        var rpPos: Int;
+        var pos: Int;
         var n4: Int;
         var hei3: Int;
         var hei: Int;
@@ -628,12 +628,12 @@ class NewItemDesc extends h2d.Layers {
             titleBg = hSprite;
             { var posX:Float = Std.int(this.pixelScale);
                 var posY:Float = Std.int(this.pixelScale);
-                var rpPos: Float = posX;
+                var pos: Float = posX;
                 titleBg.posChanged = true;
-                @:bypassAccessor titleBg.x = rpPos;
-                var rpPos2: Float = posY;
+                @:bypassAccessor titleBg.x = pos;
+                var pos2: Float = posY;
                 titleBg.posChanged = true;
-                @:bypassAccessor titleBg.y = rpPos2; }
+                @:bypassAccessor titleBg.y = pos2; }
             {         var n5: Int = this.wid - Std.int(this.pixelScale * 2.0);
                 if (!titleBg.destroyed && titleBg.lib != null && titleBg.groupName != null && titleBg.frameData != null) {
                     var frameData2 = hSprite.frameData;
@@ -649,8 +649,8 @@ class NewItemDesc extends h2d.Layers {
                         iPoint.x = -Std.int(hSprite.pivot.coordX + realX);
                         iPoint.y = -Std.int(hSprite.pivot.coordY + realY3);
                     } else {
-                        var rpPivot = hSprite.pivot;
-                        if (!rpPivot.isUndefined && rpPivot.usingFactor) {
+                        var pivot = hSprite.pivot;
+                        if (!pivot.isUndefined && pivot.usingFactor) {
                             iPoint.x = -Std.int(realWid3 * hSprite.pivot.centerFactorX + realX);
                             iPoint.y = -Std.int(realHei2 * hSprite.pivot.centerFactorY + realY3);
                         }
@@ -664,8 +664,8 @@ class NewItemDesc extends h2d.Layers {
                         iPoint.x = -Std.int(hSprite.pivot.coordX);
                         iPoint.y = -Std.int(hSprite.pivot.coordY);
                     } else {
-                        var rpPivot2 = hSprite.pivot;
-                        if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                        var pivot2 = hSprite.pivot;
+                        if (!pivot2.isUndefined && pivot2.usingFactor) {
                             iPoint.x = -Std.int(realX * hSprite.pivot.centerFactorX);
                             iPoint.y = -Std.int(rawTileHeight * hSprite.pivot.centerFactorY);
                         }
@@ -674,8 +674,8 @@ class NewItemDesc extends h2d.Layers {
                 titleBg.rawTile.dx = iPoint.x;
                 titleBg.rawTile.dy = iPoint.y;
                 titleBg.posChanged = true;
-                var rpPos3: Float = n5 / titleBg.rawTile.width;
-                @:bypassAccessor titleBg.scaleX = rpPos3; }
+                var pos3: Float = n5 / titleBg.rawTile.width;
+                @:bypassAccessor titleBg.scaleX = pos3; }
             var flag2: Bool;
             var flag2:Bool;        var ii2: tool.InventItem = this.ii;
             if (ii2._itemData == null) {
@@ -763,13 +763,13 @@ class NewItemDesc extends h2d.Layers {
                         var realWid4:Float = frameData3.realWid;
                         var realHei4:Float = frameData3.realHei;
                         iPoint2 = new h2d.col.IPoint();
-                        var rpPivot3 = hSprite.pivot;
-                        if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                        var pivot7 = hSprite.pivot;
+                        if (!pivot7.isUndefined && !pivot7.usingFactor) {
                             iPoint2.x = -Std.int(hSprite.pivot.coordX + realX);
                             iPoint2.y = -Std.int(hSprite.pivot.coordY + realY4);
                         } else {
-                            var rpPivot4 = hSprite.pivot;
-                            if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                            var pivot8 = hSprite.pivot;
+                            if (!pivot8.isUndefined && pivot8.usingFactor) {
                                 iPoint2.x = -Std.int(realWid4 * hSprite.pivot.centerFactorX + realX);
                                 iPoint2.y = -Std.int(realHei4 * hSprite.pivot.centerFactorY + realY4);
                             }
@@ -778,13 +778,13 @@ class NewItemDesc extends h2d.Layers {
                         var realX:Float = hSprite.rawTile.width;
                         var rawTileHeight2:Float = hSprite.rawTile.height;
                         iPoint2 = new h2d.col.IPoint();
-                        var rpPivot5 = hSprite.pivot;
-                        if (!rpPivot5.isUndefined && !rpPivot5.usingFactor) {
+                        var pivot9 = hSprite.pivot;
+                        if (!pivot9.isUndefined && !pivot9.usingFactor) {
                             iPoint2.x = -Std.int(hSprite.pivot.coordX);
                             iPoint2.y = -Std.int(hSprite.pivot.coordY);
                         } else {
-                            var rpPivot6 = hSprite.pivot;
-                            if (!rpPivot6.isUndefined && rpPivot6.usingFactor) {
+                            var pivot10 = hSprite.pivot;
+                            if (!pivot10.isUndefined && pivot10.usingFactor) {
                                 iPoint2.x = -Std.int(realX * hSprite.pivot.centerFactorX);
                                 iPoint2.y = -Std.int(rawTileHeight2 * hSprite.pivot.centerFactorY);
                             }
@@ -793,8 +793,8 @@ class NewItemDesc extends h2d.Layers {
                     hSprite.rawTile.dx = iPoint2.x;
                     hSprite.rawTile.dy = iPoint2.y;
                     hSprite.posChanged = true;
-                    var rpPos4: Float = value / hSprite.rawTile.height;
-                    @:bypassAccessor hSprite.scaleY = rpPos4; }
+                    var pos4: Float = value / hSprite.rawTile.height;
+                    @:bypassAccessor hSprite.scaleY = pos4; }
             } else {
                 { var value2 = Std.int(this.pixelScale * 29.0);
                     var iPoint3:h2d.col.IPoint;            if (!hSprite.destroyed && hSprite.lib != null && hSprite.groupName != null && hSprite.frameData != null) {
@@ -806,13 +806,13 @@ class NewItemDesc extends h2d.Layers {
                         var realWid5:Float = frameData4.realWid;
                         var realHei5:Float = frameData4.realHei;
                         iPoint3 = new h2d.col.IPoint();
-                        var rpPivot7 = hSprite.pivot;
-                        if (!rpPivot7.isUndefined && !rpPivot7.usingFactor) {
+                        var pivot11 = hSprite.pivot;
+                        if (!pivot11.isUndefined && !pivot11.usingFactor) {
                             iPoint3.x = -Std.int(hSprite.pivot.coordX + realX);
                             iPoint3.y = -Std.int(hSprite.pivot.coordY + realY5);
                         } else {
-                            var rpPivot8 = hSprite.pivot;
-                            if (!rpPivot8.isUndefined && rpPivot8.usingFactor) {
+                            var pivot12 = hSprite.pivot;
+                            if (!pivot12.isUndefined && pivot12.usingFactor) {
                                 iPoint3.x = -Std.int(realWid5 * hSprite.pivot.centerFactorX + realX);
                                 iPoint3.y = -Std.int(realHei5 * hSprite.pivot.centerFactorY + realY5);
                             }
@@ -821,13 +821,13 @@ class NewItemDesc extends h2d.Layers {
                         var realX:Float = hSprite.rawTile.width;
                         var rawTileHeight3:Float = hSprite.rawTile.height;
                         iPoint3 = new h2d.col.IPoint();
-                        var rpPivot9 = hSprite.pivot;
-                        if (!rpPivot9.isUndefined && !rpPivot9.usingFactor) {
+                        var pivot13 = hSprite.pivot;
+                        if (!pivot13.isUndefined && !pivot13.usingFactor) {
                             iPoint3.x = -Std.int(hSprite.pivot.coordX);
                             iPoint3.y = -Std.int(hSprite.pivot.coordY);
                         } else {
-                            var rpPivot10 = hSprite.pivot;
-                            if (!rpPivot10.isUndefined && rpPivot10.usingFactor) {
+                            var pivot14 = hSprite.pivot;
+                            if (!pivot14.isUndefined && pivot14.usingFactor) {
                                 iPoint3.x = -Std.int(realX * hSprite.pivot.centerFactorX);
                                 iPoint3.y = -Std.int(rawTileHeight3 * hSprite.pivot.centerFactorY);
                             }
@@ -836,8 +836,8 @@ class NewItemDesc extends h2d.Layers {
                     hSprite.rawTile.dx = iPoint3.x;
                     hSprite.rawTile.dy = iPoint3.y;
                     hSprite.posChanged = true;
-                    var rpPos5: Float = value2 / hSprite.rawTile.height;
-                    @:bypassAccessor hSprite.scaleY = rpPos5; }
+                    var pos5: Float = value2 / hSprite.rawTile.height;
+                    @:bypassAccessor hSprite.scaleY = pos5; }
             }
             titleBg.alpha = 0.2;
             this.colorize(titleBg, 16627754, 16769190, 11714781);
@@ -868,12 +868,12 @@ class NewItemDesc extends h2d.Layers {
             if (pr.Game.ME != null && pr.Game.ME.hero != null && Std.is(pr.Game.ME.hero, en.hero.Richter)) {
                 hSprite2 = Assets.gameElements.h_get("RichterHeart", flow);
                 { var realX = this.pixelScale * 0.5;
-                    var rpPos6: Float = realX;
+                    var pos6: Float = realX;
                     hSprite2.posChanged = true;
-                    @:bypassAccessor hSprite2.scaleX = rpPos6;
-                    var rpPos7: Float = realX;
+                    @:bypassAccessor hSprite2.scaleX = pos6;
+                    var pos7: Float = realX;
                     hSprite2.posChanged = true;
-                    @:bypassAccessor hSprite2.scaleY = rpPos7; }
+                    @:bypassAccessor hSprite2.scaleY = pos7; }
                 langT = Lang.t;
                 var heartsCost:Float=this.ii.getHeartsCost();
                 var value21: Float = Math.pow(10.0, 1.0);
@@ -882,26 +882,26 @@ class NewItemDesc extends h2d.Layers {
             } else {
                 hSprite3 = Assets.ui.h_get("hourglass", flow);
                 { var realX = this.pixelScale;
-                    var rpPos8: Float = realX;
+                    var pos8: Float = realX;
                     hSprite3.posChanged = true;
-                    @:bypassAccessor hSprite3.scaleX = rpPos8;
-                    var rpPos9: Float = realX;
+                    @:bypassAccessor hSprite3.scaleX = pos8;
+                    var pos9: Float = realX;
                     hSprite3.posChanged = true;
-                    @:bypassAccessor hSprite3.scaleY = rpPos9; }
+                    @:bypassAccessor hSprite3.scaleY = pos9; }
                 var langT2 = Lang.t;
                 var realX = Math.pow(10.0, 1.0);
                 var value23: Float = activeCD * realX;
                 Assets.makeText(langT2.untranslated(Std.int((value23 > 0.0 ? value23 + 0.5 : (value23 < 0.0 ? value23 - 0.5 : 0.0))) / realX), null, null, flow);
             }
-            var rpPos: Float = this.wid - flowCD.outerWidth - Std.int(this.pixelScale * 4.0);
+            var pos: Float = this.wid - flowCD.outerWidth - Std.int(this.pixelScale * 4.0);
             var combo: Float = Skill.ICONBG_SIZE + (iconWeapon.mainBg == null ? 0 : 12);
-            var rpPos2: Float = (Std.int(iconWeapon.pixelScale * combo) - flowCD.outerHeight) * 0.5;
-            var rpPos10: Float = rpPos;
+            var pos2: Float = (Std.int(iconWeapon.pixelScale * combo) - flowCD.outerHeight) * 0.5;
+            var pos10: Float = pos;
             flowCD.posChanged = true;
-            @:bypassAccessor flowCD.x = rpPos10;
-            var rpPos11: Float = rpPos2;
+            @:bypassAccessor flowCD.x = pos10;
+            var pos11: Float = pos2;
             flowCD.posChanged = true;
-            @:bypassAccessor flowCD.y = rpPos11;
+            @:bypassAccessor flowCD.y = pos11;
         }
         var nameText: Text = new Text(this, true, null, Main.ME.options.itemNameTextScale, null, null);
         var ii12: tool.InventItem = this.ii;
@@ -2512,15 +2512,15 @@ class NewItemDesc extends h2d.Layers {
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + str131;
             }
-            var rpPos: Float = value28 + Std.int(this.pixelScale * cast(v03, Float));
+            var pos: Float = value28 + Std.int(this.pixelScale * cast(v03, Float));
             var combined: Float = Skill.ICONBG_SIZE + (iconWeapon.mainBg == null ? 0 : 12);
-            var rpPos2: Float = (Std.int(iconWeapon.pixelScale*combined) - Std.int(nameText.textHeight * nameText.scaleY)) * 0.5;
-            var rpPos12: Float = rpPos;
+            var pos2: Float = (Std.int(iconWeapon.pixelScale*combined) - Std.int(nameText.textHeight * nameText.scaleY)) * 0.5;
+            var pos12: Float = pos;
             nameText.posChanged = true;
-            @:bypassAccessor nameText.x = rpPos12;
-            var rpPos13: Float = rpPos2;
+            @:bypassAccessor nameText.x = pos12;
+            var pos13: Float = pos2;
             nameText.posChanged = true;
-            @:bypassAccessor nameText.y = rpPos13; }
+            @:bypassAccessor nameText.y = pos13; }
         var iconY=iconWeapon.y;     var sizeCombo:Float = Skill.ICONBG_SIZE + (iconWeapon.mainBg == null ? 0 : 12);
         var lastY: Float = iconY + Std.int(iconWeapon.pixelScale * sizeCombo);
         var ii13: tool.InventItem = this.ii;
@@ -2698,13 +2698,13 @@ class NewItemDesc extends h2d.Layers {
                     var realWid6:Float = frameData5.realWid;
                     var realHei6:Float = frameData5.realHei;
                     iPoint4 = new h2d.col.IPoint();
-                    var rpPivot11 = hSprite4.pivot;
-                    if (!rpPivot11.isUndefined && !rpPivot11.usingFactor) {
+                    var pivot15 = hSprite4.pivot;
+                    if (!pivot15.isUndefined && !pivot15.usingFactor) {
                         iPoint4.x = -Std.int(hSprite4.pivot.coordX + realX2);
                         iPoint4.y = -Std.int(hSprite4.pivot.coordY + realY);
                     } else {
-                        var rpPivot12 = hSprite4.pivot;
-                        if (!rpPivot12.isUndefined && rpPivot12.usingFactor) {
+                        var pivot16 = hSprite4.pivot;
+                        if (!pivot16.isUndefined && pivot16.usingFactor) {
                             iPoint4.x = -Std.int(realWid6 * hSprite4.pivot.centerFactorX + realX2);
                             iPoint4.y = -Std.int(realHei6 * hSprite4.pivot.centerFactorY + realY);
                         }
@@ -2713,13 +2713,13 @@ class NewItemDesc extends h2d.Layers {
                     var rawTileWidth:Float = hSprite4.rawTile.width;
                     var realY:Float = hSprite4.rawTile.height;
                     iPoint4 = new h2d.col.IPoint();
-                    var rpPivot13 = hSprite4.pivot;
-                    if (!rpPivot13.isUndefined && !rpPivot13.usingFactor) {
+                    var pivot17 = hSprite4.pivot;
+                    if (!pivot17.isUndefined && !pivot17.usingFactor) {
                         iPoint4.x = -Std.int(hSprite4.pivot.coordX);
                         iPoint4.y = -Std.int(hSprite4.pivot.coordY);
                     } else {
-                        var rpPivot14 = hSprite4.pivot;
-                        if (!rpPivot14.isUndefined && rpPivot14.usingFactor) {
+                        var pivot18 = hSprite4.pivot;
+                        if (!pivot18.isUndefined && pivot18.usingFactor) {
                             iPoint4.x = -Std.int(rawTileWidth * hSprite4.pivot.centerFactorX);
                             iPoint4.y = -Std.int(realY * hSprite4.pivot.centerFactorY);
                         }
@@ -2728,8 +2728,8 @@ class NewItemDesc extends h2d.Layers {
                 mainInfoBg.rawTile.dx = iPoint4.x;
                 mainInfoBg.rawTile.dy = iPoint4.y;
                 mainInfoBg.posChanged = true;
-                var rpPos14: Float = (wid2 - n) / mainInfoBg.rawTile.width;
-                @:bypassAccessor mainInfoBg.scaleX = rpPos14; }
+                var pos14: Float = (wid2 - n) / mainInfoBg.rawTile.width;
+                @:bypassAccessor mainInfoBg.scaleX = pos14; }
             var tile2:h2d.Tile;{         var n7: Int = Std.int(this.pixelScale * 27.0);
                 if (!mainInfoBg.destroyed && mainInfoBg.lib != null && mainInfoBg.groupName != null && mainInfoBg.frameData != null) {
                     var frameData6 = hSprite4.frameData;
@@ -2740,13 +2740,13 @@ class NewItemDesc extends h2d.Layers {
                     var realWid7:Float = frameData6.realWid;
                     var realHei7:Float = frameData6.realHei;
                     iPoint5 = new h2d.col.IPoint();
-                    var rpPivot15 = hSprite4.pivot;
-                    if (!rpPivot15.isUndefined && !rpPivot15.usingFactor) {
+                    var pivot19 = hSprite4.pivot;
+                    if (!pivot19.isUndefined && !pivot19.usingFactor) {
                         iPoint5.x = -Std.int(hSprite4.pivot.coordX + realY);
                         iPoint5.y = -Std.int(hSprite4.pivot.coordY + realY6);
                     } else {
-                        var rpPivot16 = hSprite4.pivot;
-                        if (!rpPivot16.isUndefined && rpPivot16.usingFactor) {
+                        var pivot20 = hSprite4.pivot;
+                        if (!pivot20.isUndefined && pivot20.usingFactor) {
                             iPoint5.x = -Std.int(realWid7 * hSprite4.pivot.centerFactorX + realY);
                             iPoint5.y = -Std.int(realHei7 * hSprite4.pivot.centerFactorY + realY6);
                         }
@@ -2755,13 +2755,13 @@ class NewItemDesc extends h2d.Layers {
                     var realY:Float = hSprite4.rawTile.width;
                     var rawTileHeight4:Float = hSprite4.rawTile.height;
                     iPoint5 = new h2d.col.IPoint();
-                    var rpPivot17 = hSprite4.pivot;
-                    if (!rpPivot17.isUndefined && !rpPivot17.usingFactor) {
+                    var pivot21 = hSprite4.pivot;
+                    if (!pivot21.isUndefined && !pivot21.usingFactor) {
                         iPoint5.x = -Std.int(hSprite4.pivot.coordX);
                         iPoint5.y = -Std.int(hSprite4.pivot.coordY);
                     } else {
-                        var rpPivot18 = hSprite4.pivot;
-                        if (!rpPivot18.isUndefined && rpPivot18.usingFactor) {
+                        var pivot22 = hSprite4.pivot;
+                        if (!pivot22.isUndefined && pivot22.usingFactor) {
                             iPoint5.x = -Std.int(realY * hSprite4.pivot.centerFactorX);
                             iPoint5.y = -Std.int(rawTileHeight4 * hSprite4.pivot.centerFactorY);
                         }
@@ -2777,12 +2777,12 @@ class NewItemDesc extends h2d.Layers {
                 } else {
                     realY = 0.0;
                 }
-                var rpPos15: Float = realY;
+                var pos15: Float = realY;
                 mainInfoBg.posChanged = true;
-                @:bypassAccessor mainInfoBg.x = rpPos15;
-                var rpPos16: Float = lastY;
+                @:bypassAccessor mainInfoBg.x = pos15;
+                var pos16: Float = lastY;
                 mainInfoBg.posChanged = true;
-                @:bypassAccessor mainInfoBg.y = rpPos16; }
+                @:bypassAccessor mainInfoBg.y = pos16; }
             this.colorize(mainInfoBg, 16750592, 8487297, 11714781);
             var flowTierInfo: h2d.Flow = new h2d.Flow(this);
             flowTierInfo.isVertical = false;
@@ -2818,12 +2818,12 @@ class NewItemDesc extends h2d.Layers {
                     }
                     bmp = new h2d.Bitmap(tile2, null);
                     var realY = this.pixelScale;
-                    var rpPos17: Float = realY;
+                    var pos17: Float = realY;
                     bmp.posChanged = true;
-                    @:bypassAccessor bmp.scaleX = rpPos17;
-                    var rpPos18: Float = realY;
+                    @:bypassAccessor bmp.scaleX = pos17;
+                    var pos18: Float = realY;
                     bmp.posChanged = true;
-                    @:bypassAccessor bmp.scaleY = rpPos18;
+                    @:bypassAccessor bmp.scaleY = pos18;
                     flowTierInfo.addChild(bmp);
                     var langT13 = Lang.t;
                     var ii6 = this.ii; var key2867="ColorlessUp";
@@ -2846,12 +2846,12 @@ class NewItemDesc extends h2d.Layers {
                 if (value8 > 0) {
                     bmp3 = Icon.createItemIcon("BrutalityUp", null);
                     var realY = this.pixelScale;
-                    var rpPos19: Float = realY;
+                    var pos19: Float = realY;
                     bmp3.posChanged = true;
-                    @:bypassAccessor bmp3.scaleX = rpPos19;
-                    var rpPos20: Float = realY;
+                    @:bypassAccessor bmp3.scaleX = pos19;
+                    var pos20: Float = realY;
                     bmp3.posChanged = true;
-                    @:bypassAccessor bmp3.scaleY = rpPos20;
+                    @:bypassAccessor bmp3.scaleY = pos20;
                     flowTierInfo.addChild(bmp3);
                     var langT14 = Lang.t;
                     var ii7 = this.ii; var key2899="BrutalityUp";
@@ -2877,12 +2877,12 @@ class NewItemDesc extends h2d.Layers {
                     }
                     bmp3 = Icon.createItemIcon("TacticUp", null);
                     var realY = this.pixelScale;
-                    var rpPos21: Float = realY;
+                    var pos21: Float = realY;
                     bmp3.posChanged = true;
-                    @:bypassAccessor bmp3.scaleX = rpPos21;
-                    var rpPos22: Float = realY;
+                    @:bypassAccessor bmp3.scaleX = pos21;
+                    var pos22: Float = realY;
                     bmp3.posChanged = true;
-                    @:bypassAccessor bmp3.scaleY = rpPos22;
+                    @:bypassAccessor bmp3.scaleY = pos22;
                     flowTierInfo.addChild(bmp3);
                     var langT15 = Lang.t;
                     var ii8 = this.ii; var key2934="TacticUp";
@@ -2908,12 +2908,12 @@ class NewItemDesc extends h2d.Layers {
                     }
                     bmp3 = Icon.createItemIcon("SurvivalUp", null);
                     var realY = this.pixelScale;
-                    var rpPos23: Float = realY;
+                    var pos23: Float = realY;
                     bmp3.posChanged = true;
-                    @:bypassAccessor bmp3.scaleX = rpPos23;
-                    var rpPos24: Float = realY;
+                    @:bypassAccessor bmp3.scaleX = pos23;
+                    var pos24: Float = realY;
                     bmp3.posChanged = true;
-                    @:bypassAccessor bmp3.scaleY = rpPos24;
+                    @:bypassAccessor bmp3.scaleY = pos24;
                     flowTierInfo.addChild(bmp3);
                     var langT16 = Lang.t;
                     var ii9 = this.ii; var key2969="SurvivalUp";
@@ -2926,14 +2926,14 @@ class NewItemDesc extends h2d.Layers {
                     flowTierInfo.addChild(Assets.makeText(langT16.untranslated(value7), null, null, null));
                 }
                 flowTierInfo.reflow();
-                var rpPos:Float = Std.int(this.wid - 4.0 * this.pixelScale - flowTierInfo.outerWidth);
-                var rpPos2:Float = Std.int(43.5 * this.pixelScale - flowTierInfo.outerHeight * 0.5);
-                var rpPos25: Float = rpPos;
+                var pos:Float = Std.int(this.wid - 4.0 * this.pixelScale - flowTierInfo.outerWidth);
+                var pos2:Float = Std.int(43.5 * this.pixelScale - flowTierInfo.outerHeight * 0.5);
+                var pos25: Float = pos;
                 flowTierInfo.posChanged = true;
-                @:bypassAccessor flowTierInfo.x = rpPos25;
-                var rpPos26: Float = rpPos2;
+                @:bypassAccessor flowTierInfo.x = pos25;
+                var pos26: Float = pos2;
                 flowTierInfo.posChanged = true;
-                @:bypassAccessor flowTierInfo.y = rpPos26;
+                @:bypassAccessor flowTierInfo.y = pos26;
             }
             if (Main.ME.options.tierIcons && (this.mainTier != null || this.ii.hasAffix("Colorless"))) {
                 if (this.ii.hasAffix("Colorless") && pr.Game.ME != null) {
@@ -2946,12 +2946,12 @@ class NewItemDesc extends h2d.Layers {
                 flowTierType.horizontalAlign = h2d.Flow.FlowAlign.Middle;
                 bmp2 = new TierIcon(tier, null);
                 { var realY=this.pixelScale*0.6*Main.ME.options.itemNameTextScale;
-                    var rpPos27: Float = realY;
+                    var pos27: Float = realY;
                     bmp2.posChanged = true;
-                    @:bypassAccessor bmp2.scaleX = rpPos27;
-                    var rpPos28: Float = realY;
+                    @:bypassAccessor bmp2.scaleX = pos27;
+                    var pos28: Float = realY;
                     bmp2.posChanged = true;
-                    @:bypassAccessor bmp2.scaleY = rpPos28; }
+                    @:bypassAccessor bmp2.scaleY = pos28; }
                 flowTierType.addChild(bmp2);
                 mainTier3 = Lang.getTierName(tier);
                 text = Assets.makeText(mainTier3, null, null, flowTierType);
@@ -2960,30 +2960,30 @@ class NewItemDesc extends h2d.Layers {
                     flowTierInfo.addSpacing(Std.int(4.0 * this.pixelScale));
                 }
                 flowTierInfo.addChild(flowTierType);
-                var rpPos:Float = Std.int(this.wid - 4.0 * this.pixelScale - flowTierInfo.outerWidth);
-                var rpPos2:Float = Std.int(43.5 * this.pixelScale - flowTierInfo.outerHeight * 0.5);
-                var rpPos29: Float = rpPos;
+                var pos:Float = Std.int(this.wid - 4.0 * this.pixelScale - flowTierInfo.outerWidth);
+                var pos2:Float = Std.int(43.5 * this.pixelScale - flowTierInfo.outerHeight * 0.5);
+                var pos29: Float = pos;
                 flowTierInfo.posChanged = true;
-                @:bypassAccessor flowTierInfo.x = rpPos29;
-                var rpPos30: Float = rpPos2;
+                @:bypassAccessor flowTierInfo.x = pos29;
+                var pos30: Float = pos2;
                 flowTierInfo.posChanged = true;
-                @:bypassAccessor flowTierInfo.y = rpPos30;
+                @:bypassAccessor flowTierInfo.y = pos30;
             }
             var mainInfo: Text = new Text(this, false, null, Main.ME.options.itemNameTextScale, null, null);
             {mainInfo.maxWidthWanted=this.wid-Std.int(this.pixelScale*6.0)-(flowTierInfo!=null?flowTierInfo.outerWidth:0);
                 mainInfo.onResize();}
             mainInfo.textColor = 16777215;
             this.setWeaponMainInfo(mainInfo);
-            {         var rpPos: Float = Std.int(this.pixelScale * 3.0);
+            {         var pos: Float = Std.int(this.pixelScale * 3.0);
                 var n8: Int = Std.int(this.pixelScale * 43.5);
                 var measuredHeight=mainInfo.textHeight * mainInfo.scaleY;
-                var rpPos2:Float=n8 - Std.int(measuredHeight) * 0.5;
-                var rpPos31: Float = rpPos;
+                var pos2:Float=n8 - Std.int(measuredHeight) * 0.5;
+                var pos31: Float = pos;
                 mainInfo.posChanged = true;
-                @:bypassAccessor mainInfo.x = rpPos31;
-                var rpPos32: Float = rpPos2;
+                @:bypassAccessor mainInfo.x = pos31;
+                var pos32: Float = pos2;
                 mainInfo.posChanged = true;
-                @:bypassAccessor mainInfo.y = rpPos32; }
+                @:bypassAccessor mainInfo.y = pos32; }
             var mainInfoBgScaleY: Float = mainInfoBg.scaleY;
             if (!mainInfoBg.destroyed && mainInfoBg.lib != null && mainInfoBg.groupName != null && mainInfoBg.frameData != null) {
                 mainInfoBgFrameData = mainInfoBg.frameData;
@@ -2994,13 +2994,13 @@ class NewItemDesc extends h2d.Layers {
                 var realWid8:Float = mainInfoBgFrameData.realWid;
                 var realHei8:Float = mainInfoBgFrameData.realHei;
                 iPoint6 = new h2d.col.IPoint();
-                var rpPivot19 = mainInfoBg.pivot;
-                if (!rpPivot19.isUndefined && !rpPivot19.usingFactor) {
+                var pivot23 = mainInfoBg.pivot;
+                if (!pivot23.isUndefined && !pivot23.usingFactor) {
                     iPoint6.x = -Std.int(mainInfoBg.pivot.coordX + realX3);
                     iPoint6.y = -Std.int(mainInfoBg.pivot.coordY + realY7);
                 } else {
-                    var rpPivot20 = mainInfoBg.pivot;
-                    if (!rpPivot20.isUndefined && rpPivot20.usingFactor) {
+                    var pivot24 = mainInfoBg.pivot;
+                    if (!pivot24.isUndefined && pivot24.usingFactor) {
                         iPoint6.x = -Std.int(realWid8 * mainInfoBg.pivot.centerFactorX + realX3);
                         iPoint6.y = -Std.int(realHei8 * mainInfoBg.pivot.centerFactorY + realY7);
                     }
@@ -3009,13 +3009,13 @@ class NewItemDesc extends h2d.Layers {
                 var rawTileWidth2:Float = mainInfoBg.rawTile.width;
                 var rawTileHeight5:Float = mainInfoBg.rawTile.height;
                 iPoint6 = new h2d.col.IPoint();
-                var rpPivot21 = mainInfoBg.pivot;
-                if (!rpPivot21.isUndefined && !rpPivot21.usingFactor) {
+                var pivot25 = mainInfoBg.pivot;
+                if (!pivot25.isUndefined && !pivot25.usingFactor) {
                     iPoint6.x = -Std.int(mainInfoBg.pivot.coordX);
                     iPoint6.y = -Std.int(mainInfoBg.pivot.coordY);
                 } else {
-                    var rpPivot22 = mainInfoBg.pivot;
-                    if (!rpPivot22.isUndefined && rpPivot22.usingFactor) {
+                    var pivot26 = mainInfoBg.pivot;
+                    if (!pivot26.isUndefined && pivot26.usingFactor) {
                         iPoint6.x = -Std.int(rawTileWidth2 * mainInfoBg.pivot.centerFactorX);
                         iPoint6.y = -Std.int(rawTileHeight5 * mainInfoBg.pivot.centerFactorY);
                     }
@@ -3036,13 +3036,13 @@ class NewItemDesc extends h2d.Layers {
                     var realWid2:Float = mainInfoBgFrameData2.realWid;
                     var realHei3:Float = mainInfoBgFrameData2.realHei;
                     iPoint7 = new h2d.col.IPoint();
-                    var rpPivot23 = mainInfoBg.pivot;
-                    if (!rpPivot23.isUndefined && !rpPivot23.usingFactor) {
+                    var pivot27 = mainInfoBg.pivot;
+                    if (!pivot27.isUndefined && !pivot27.usingFactor) {
                         iPoint7.x = -Std.int(mainInfoBg.pivot.coordX + realX6);
                         iPoint7.y = -Std.int(mainInfoBg.pivot.coordY + realY2);
                     } else {
-                        var rpPivot24 = mainInfoBg.pivot;
-                        if (!rpPivot24.isUndefined && rpPivot24.usingFactor) {
+                        var pivot28 = mainInfoBg.pivot;
+                        if (!pivot28.isUndefined && pivot28.usingFactor) {
                             iPoint7.x = -Std.int(realWid2 * mainInfoBg.pivot.centerFactorX + realX6);
                             iPoint7.y = -Std.int(realHei3 * mainInfoBg.pivot.centerFactorY + realY2);
                         }
@@ -3051,13 +3051,13 @@ class NewItemDesc extends h2d.Layers {
                     var realX6:Float = mainInfoBg.rawTile.width;
                     var rawTileHeight6:Float = mainInfoBg.rawTile.height;
                     iPoint7 = new h2d.col.IPoint();
-                    var rpPivot25 = mainInfoBg.pivot;
-                    if (!rpPivot25.isUndefined && !rpPivot25.usingFactor) {
+                    var pivot29 = mainInfoBg.pivot;
+                    if (!pivot29.isUndefined && !pivot29.usingFactor) {
                         iPoint7.x = -Std.int(mainInfoBg.pivot.coordX);
                         iPoint7.y = -Std.int(mainInfoBg.pivot.coordY);
                     } else {
-                        var rpPivot26 = mainInfoBg.pivot;
-                        if (!rpPivot26.isUndefined && rpPivot26.usingFactor) {
+                        var pivot30 = mainInfoBg.pivot;
+                        if (!pivot30.isUndefined && pivot30.usingFactor) {
                             iPoint7.x = -Std.int(realX6 * mainInfoBg.pivot.centerFactorX);
                             iPoint7.y = -Std.int(rawTileHeight6 * mainInfoBg.pivot.centerFactorY);
                         }
@@ -3076,13 +3076,13 @@ class NewItemDesc extends h2d.Layers {
                         var realWid9:Float = mainInfoBgFrameData3.realWid;
                         var realHei9:Float = mainInfoBgFrameData3.realHei;
                         iPoint8 = new h2d.col.IPoint();
-                        var rpPivot27 = mainInfoBg.pivot;
-                        if (!rpPivot27.isUndefined && !rpPivot27.usingFactor) {
+                        var pivot31 = mainInfoBg.pivot;
+                        if (!pivot31.isUndefined && !pivot31.usingFactor) {
                             iPoint8.x = -Std.int(mainInfoBg.pivot.coordX + realX4);
                             iPoint8.y = -Std.int(mainInfoBg.pivot.coordY + realY8);
                         } else {
-                            var rpPivot28 = mainInfoBg.pivot;
-                            if (!rpPivot28.isUndefined && rpPivot28.usingFactor) {
+                            var pivot32 = mainInfoBg.pivot;
+                            if (!pivot32.isUndefined && pivot32.usingFactor) {
                                 iPoint8.x = -Std.int(realWid9 * mainInfoBg.pivot.centerFactorX + realX4);
                                 iPoint8.y = -Std.int(realHei9 * mainInfoBg.pivot.centerFactorY + realY8);
                             }
@@ -3091,13 +3091,13 @@ class NewItemDesc extends h2d.Layers {
                         var rawTileWidth3:Float = mainInfoBg.rawTile.width;
                         var rawTileHeight7:Float = mainInfoBg.rawTile.height;
                         iPoint8 = new h2d.col.IPoint();
-                        var rpPivot29 = mainInfoBg.pivot;
-                        if (!rpPivot29.isUndefined && !rpPivot29.usingFactor) {
+                        var pivot33 = mainInfoBg.pivot;
+                        if (!pivot33.isUndefined && !pivot33.usingFactor) {
                             iPoint8.x = -Std.int(mainInfoBg.pivot.coordX);
                             iPoint8.y = -Std.int(mainInfoBg.pivot.coordY);
                         } else {
-                            var rpPivot30 = mainInfoBg.pivot;
-                            if (!rpPivot30.isUndefined && rpPivot30.usingFactor) {
+                            var pivot34 = mainInfoBg.pivot;
+                            if (!pivot34.isUndefined && pivot34.usingFactor) {
                                 iPoint8.x = -Std.int(rawTileWidth3 * mainInfoBg.pivot.centerFactorX);
                                 iPoint8.y = -Std.int(rawTileHeight7 * mainInfoBg.pivot.centerFactorY);
                             }
@@ -3106,12 +3106,12 @@ class NewItemDesc extends h2d.Layers {
                     mainInfoBg.rawTile.dx = iPoint8.x;
                     mainInfoBg.rawTile.dy = iPoint8.y;
                     mainInfoBg.posChanged = true;
-                    var rpPos33: Float = value7 / mainInfoBg.rawTile.height;
-                    @:bypassAccessor mainInfoBg.scaleY = rpPos33;}
-                { var rpPos:Float = mainInfo.y + Std.int(this.pixelScale * 3.0);
-                    var rpPos34: Float = rpPos;
+                    var pos33: Float = value7 / mainInfoBg.rawTile.height;
+                    @:bypassAccessor mainInfoBg.scaleY = pos33;}
+                { var pos:Float = mainInfo.y + Std.int(this.pixelScale * 3.0);
+                    var pos34: Float = pos;
                     mainInfo.posChanged = true;
-                    @:bypassAccessor mainInfo.y = rpPos34; }
+                    @:bypassAccessor mainInfo.y = pos34; }
                 if (titleBg != null) {
                     var titleBgScaleY = titleBg.scaleY;
                     if (!titleBg.destroyed && titleBg.lib != null && titleBg.groupName != null && titleBg.frameData != null) {
@@ -3123,13 +3123,13 @@ class NewItemDesc extends h2d.Layers {
                         var realWid10:Float = titleBgFrameData.realWid;
                         var realHei10:Float = titleBgFrameData.realHei;
                         iPoint9 = new h2d.col.IPoint();
-                        var rpPivot31 = titleBg.pivot;
-                        if (!rpPivot31.isUndefined && !rpPivot31.usingFactor) {
+                        var pivot35 = titleBg.pivot;
+                        if (!pivot35.isUndefined && !pivot35.usingFactor) {
                             iPoint9.x = -Std.int(titleBg.pivot.coordX + realX5);
                             iPoint9.y = -Std.int(titleBg.pivot.coordY + realY9);
                         } else {
-                            var rpPivot32 = titleBg.pivot;
-                            if (!rpPivot32.isUndefined && rpPivot32.usingFactor) {
+                            var pivot36 = titleBg.pivot;
+                            if (!pivot36.isUndefined && pivot36.usingFactor) {
                                 iPoint9.x = -Std.int(realWid10 * titleBg.pivot.centerFactorX + realX5);
                                 iPoint9.y = -Std.int(realHei10 * titleBg.pivot.centerFactorY + realY9);
                             }
@@ -3138,13 +3138,13 @@ class NewItemDesc extends h2d.Layers {
                         var rawTileWidth4:Float = titleBg.rawTile.width;
                         var rawTileHeight8:Float = titleBg.rawTile.height;
                         iPoint9 = new h2d.col.IPoint();
-                        var rpPivot33 = titleBg.pivot;
-                        if (!rpPivot33.isUndefined && !rpPivot33.usingFactor) {
+                        var pivot37 = titleBg.pivot;
+                        if (!pivot37.isUndefined && !pivot37.usingFactor) {
                             iPoint9.x = -Std.int(titleBg.pivot.coordX);
                             iPoint9.y = -Std.int(titleBg.pivot.coordY);
                         } else {
-                            var rpPivot34 = titleBg.pivot;
-                            if (!rpPivot34.isUndefined && rpPivot34.usingFactor) {
+                            var pivot38 = titleBg.pivot;
+                            if (!pivot38.isUndefined && pivot38.usingFactor) {
                                 iPoint9.x = -Std.int(rawTileWidth4 * titleBg.pivot.centerFactorX);
                                 iPoint9.y = -Std.int(rawTileHeight8 * titleBg.pivot.centerFactorY);
                             }
@@ -3153,8 +3153,8 @@ class NewItemDesc extends h2d.Layers {
                     titleBg.rawTile.dx = iPoint9.x;
                     titleBg.rawTile.dy = iPoint9.y;
                     titleBg.posChanged = true;
-                    var rpPos35: Float = titleBgScaleY + heightDiff / titleBg.rawTile.height;
-                    @:bypassAccessor titleBg.scaleY = rpPos35;
+                    var pos35: Float = titleBgScaleY + heightDiff / titleBg.rawTile.height;
+                    @:bypassAccessor titleBg.scaleY = pos35;
                 }
             }
             var mainInfoBgScaleY2: Float = mainInfoBg.scaleY;
@@ -3167,13 +3167,13 @@ class NewItemDesc extends h2d.Layers {
                 var realX6:Float = mainInfoBgFrameData4.realWid;
                 var realHei11:Float = mainInfoBgFrameData4.realHei;
                 iPoint10 = new h2d.col.IPoint();
-                var rpPivot35 = mainInfoBg.pivot;
-                if (!rpPivot35.isUndefined && !rpPivot35.usingFactor) {
+                var pivot39 = mainInfoBg.pivot;
+                if (!pivot39.isUndefined && !pivot39.usingFactor) {
                     iPoint10.x = -Std.int(mainInfoBg.pivot.coordX + realX7);
                     iPoint10.y = -Std.int(mainInfoBg.pivot.coordY + scaleY);
                 } else {
-                    var rpPivot36 = mainInfoBg.pivot;
-                    if (!rpPivot36.isUndefined && rpPivot36.usingFactor) {
+                    var pivot40 = mainInfoBg.pivot;
+                    if (!pivot40.isUndefined && pivot40.usingFactor) {
                         iPoint10.x = -Std.int(realX6 * mainInfoBg.pivot.centerFactorX + realX7);
                         iPoint10.y = -Std.int(realHei11 * mainInfoBg.pivot.centerFactorY + scaleY);
                     }
@@ -3182,13 +3182,13 @@ class NewItemDesc extends h2d.Layers {
                 var realX7:Float = mainInfoBg.rawTile.width;
                 var scaleY:Float = mainInfoBg.rawTile.height;
                 iPoint10 = new h2d.col.IPoint();
-                var rpPivot37 = mainInfoBg.pivot;
-                if (!rpPivot37.isUndefined && !rpPivot37.usingFactor) {
+                var pivot41 = mainInfoBg.pivot;
+                if (!pivot41.isUndefined && !pivot41.usingFactor) {
                     iPoint10.x = -Std.int(mainInfoBg.pivot.coordX);
                     iPoint10.y = -Std.int(mainInfoBg.pivot.coordY);
                 } else {
-                    var rpPivot38 = mainInfoBg.pivot;
-                    if (!rpPivot38.isUndefined && rpPivot38.usingFactor) {
+                    var pivot42 = mainInfoBg.pivot;
+                    if (!pivot42.isUndefined && pivot42.usingFactor) {
                         iPoint10.x = -Std.int(realX7 * mainInfoBg.pivot.centerFactorX);
                         iPoint10.y = -Std.int(scaleY * mainInfoBg.pivot.centerFactorY);
                     }
@@ -3201,21 +3201,21 @@ class NewItemDesc extends h2d.Layers {
         lastY += Std.int(this.pixelScale * 3.0);
         this.scrollableMask = new h2d.Mask(this.wid - Std.int(this.pixelScale * 6.0), Std.int(this.hei - lastY) + Std.int(this.pixelScale), this);
         {     var scrollableMask2: h2d.Mask = this.scrollableMask;
-            var rpPos = Std.int(this.pixelScale * 3.0);
-            var rpPos36: Float = rpPos;
+            var pos = Std.int(this.pixelScale * 3.0);
+            var pos36: Float = pos;
             scrollableMask2.posChanged = true;
-            @:bypassAccessor scrollableMask2.x = rpPos36;
-            var rpPos37: Float = lastY;
+            @:bypassAccessor scrollableMask2.x = pos36;
+            var pos37: Float = lastY;
             scrollableMask2.posChanged = true;
-            @:bypassAccessor scrollableMask2.y = rpPos37; }
+            @:bypassAccessor scrollableMask2.y = pos37; }
         this.scrollableContent = new h2d.Layers(this.scrollableMask);
         {     var scrollableContent2: h2d.Layers = this.scrollableContent;
             scrollableContent2.posChanged = true;
-            var rpPos38: Float = 0.0;
-            @:bypassAccessor scrollableContent2.x = rpPos38;
+            var pos38: Float = 0.0;
+            @:bypassAccessor scrollableContent2.x = pos38;
             scrollableContent2.posChanged = true;
-            var rpPos39: Float = 0.0;
-            @:bypassAccessor scrollableContent2.y = rpPos39; }
+            var pos39: Float = 0.0;
+            @:bypassAccessor scrollableContent2.y = pos39; }
         var lastScrollableY: Float = Std.int(this.pixelScale * 2.0);
         var descInfo: Text = null;
         var ii19: tool.InventItem = this.ii;
@@ -3322,11 +3322,11 @@ class NewItemDesc extends h2d.Layers {
             t2 = t + onlyName85;
             mainTier3=descInfo.text = t2;
             {         descInfo.posChanged = true;
-                var rpPos40: Float = 0.0;
-                @:bypassAccessor descInfo.x = rpPos40;
-                var rpPos41: Float = lastScrollableY;
+                var pos40: Float = 0.0;
+                @:bypassAccessor descInfo.x = pos40;
+                var pos41: Float = lastScrollableY;
                 descInfo.posChanged = true;
-                @:bypassAccessor descInfo.y = rpPos41; }
+                @:bypassAccessor descInfo.y = pos41; }
             lastScrollableY += Std.int(descInfo.textHeight * descInfo.scaleY) + Std.int(this.pixelScale * 3.0);
         }
         var affixBg: HSprite=null;
@@ -3382,13 +3382,13 @@ class NewItemDesc extends h2d.Layers {
                     var realWid11:Float = affixBgFrameData.realWid;
                     var realHei12:Float = affixBgFrameData.realHei;
                     iPoint11 = new h2d.col.IPoint();
-                    var rpPivot39 = affixBg.pivot;
-                    if (!rpPivot39.isUndefined && !rpPivot39.usingFactor) {
+                    var pivot43 = affixBg.pivot;
+                    if (!pivot43.isUndefined && !pivot43.usingFactor) {
                         iPoint11.x = -Std.int(affixBg.pivot.coordX + scaleY);
                         iPoint11.y = -Std.int(affixBg.pivot.coordY + realX6);
                     } else {
-                        var rpPivot40 = affixBg.pivot;
-                        if (!rpPivot40.isUndefined && rpPivot40.usingFactor) {
+                        var pivot44 = affixBg.pivot;
+                        if (!pivot44.isUndefined && pivot44.usingFactor) {
                             iPoint11.x = -Std.int(realWid11 * affixBg.pivot.centerFactorX + scaleY);
                             iPoint11.y = -Std.int(realHei12 * affixBg.pivot.centerFactorY + realX6);
                         }
@@ -3397,13 +3397,13 @@ class NewItemDesc extends h2d.Layers {
                     var scaleY:Float = affixBg.rawTile.width;
                     var realX6:Float = affixBg.rawTile.height;
                     iPoint11 = new h2d.col.IPoint();
-                    var rpPivot41 = affixBg.pivot;
-                    if (!rpPivot41.isUndefined && !rpPivot41.usingFactor) {
+                    var pivot45 = affixBg.pivot;
+                    if (!pivot45.isUndefined && !pivot45.usingFactor) {
                         iPoint11.x = -Std.int(affixBg.pivot.coordX);
                         iPoint11.y = -Std.int(affixBg.pivot.coordY);
                     } else {
-                        var rpPivot42 = affixBg.pivot;
-                        if (!rpPivot42.isUndefined && rpPivot42.usingFactor) {
+                        var pivot46 = affixBg.pivot;
+                        if (!pivot46.isUndefined && pivot46.usingFactor) {
                             iPoint11.x = -Std.int(scaleY * affixBg.pivot.centerFactorX);
                             iPoint11.y = -Std.int(realX6 * affixBg.pivot.centerFactorY);
                         }
@@ -3412,8 +3412,8 @@ class NewItemDesc extends h2d.Layers {
                 affixBg.rawTile.dx = iPoint11.x;
                 affixBg.rawTile.dy = iPoint11.y;
                 affixBg.posChanged = true;
-                var rpPos42: Float = wid / affixBg.rawTile.width;
-                @:bypassAccessor affixBg.scaleX = rpPos42; }
+                var pos42: Float = wid / affixBg.rawTile.width;
+                @:bypassAccessor affixBg.scaleX = pos42; }
             { var value7 = Std.int(this.pixelScale * 56.0);
                 if (!affixBg.destroyed && affixBg.lib != null && affixBg.groupName != null && affixBg.frameData != null) {
                     affixBgFrameData2 = affixBg.frameData;
@@ -3424,13 +3424,13 @@ class NewItemDesc extends h2d.Layers {
                     var realWid12:Float = affixBgFrameData2.realWid;
                     var realHei13:Float = affixBgFrameData2.realHei;
                     iPoint12 = new h2d.col.IPoint();
-                    var rpPivot43 = affixBg.pivot;
-                    if (!rpPivot43.isUndefined && !rpPivot43.usingFactor) {
+                    var pivot47 = affixBg.pivot;
+                    if (!pivot47.isUndefined && !pivot47.usingFactor) {
                         iPoint12.x = -Std.int(affixBg.pivot.coordX + realX6);
                         iPoint12.y = -Std.int(affixBg.pivot.coordY + realY10);
                     } else {
-                        var rpPivot44 = affixBg.pivot;
-                        if (!rpPivot44.isUndefined && rpPivot44.usingFactor) {
+                        var pivot48 = affixBg.pivot;
+                        if (!pivot48.isUndefined && pivot48.usingFactor) {
                             iPoint12.x = -Std.int(realWid12 * affixBg.pivot.centerFactorX + realX6);
                             iPoint12.y = -Std.int(realHei13 * affixBg.pivot.centerFactorY + realY10);
                         }
@@ -3439,13 +3439,13 @@ class NewItemDesc extends h2d.Layers {
                     var realX6:Float = affixBg.rawTile.width;
                     var rawTileHeight9:Float = affixBg.rawTile.height;
                     iPoint12 = new h2d.col.IPoint();
-                    var rpPivot45 = affixBg.pivot;
-                    if (!rpPivot45.isUndefined && !rpPivot45.usingFactor) {
+                    var pivot49 = affixBg.pivot;
+                    if (!pivot49.isUndefined && !pivot49.usingFactor) {
                         iPoint12.x = -Std.int(affixBg.pivot.coordX);
                         iPoint12.y = -Std.int(affixBg.pivot.coordY);
                     } else {
-                        var rpPivot46 = affixBg.pivot;
-                        if (!rpPivot46.isUndefined && rpPivot46.usingFactor) {
+                        var pivot50 = affixBg.pivot;
+                        if (!pivot50.isUndefined && pivot50.usingFactor) {
                             iPoint12.x = -Std.int(realX6 * affixBg.pivot.centerFactorX);
                             iPoint12.y = -Std.int(rawTileHeight9 * affixBg.pivot.centerFactorY);
                         }
@@ -3454,18 +3454,18 @@ class NewItemDesc extends h2d.Layers {
                 affixBg.rawTile.dx = iPoint12.x;
                 affixBg.rawTile.dy = iPoint12.y;
                 affixBg.posChanged = true;
-                var rpPos43: Float = value7 / affixBg.rawTile.height;
-                @:bypassAccessor affixBg.scaleY = rpPos43; }
+                var pos43: Float = value7 / affixBg.rawTile.height;
+                @:bypassAccessor affixBg.scaleY = pos43; }
             affixBg.alpha = 0.08;
             { var wid = this.wid;
                 var pixelScale2: Int = Std.int(this.pixelScale); var pos44:Float=wid-pixelScale2;
-                var rpPos: Float = lastScrollableY + this.hei - Std.int(this.pixelScale);
-                var rpPos44: Float = pos44;
+                var pos: Float = lastScrollableY + this.hei - Std.int(this.pixelScale);
+                var pos45: Float = pos44;
                 affixBg.posChanged = true;
-                @:bypassAccessor affixBg.x = rpPos44;
-                var rpPos45: Float = rpPos;
+                @:bypassAccessor affixBg.x = pos45;
+                var pos46: Float = pos;
                 affixBg.posChanged = true;
-                @:bypassAccessor affixBg.y = rpPos45; }
+                @:bypassAccessor affixBg.y = pos46; }
             this.colorize(affixBg, 15514148, 12566463, 11714781);
         }
         var list: Array<String> = ([] : Array<String>);
@@ -3481,20 +3481,20 @@ class NewItemDesc extends h2d.Layers {
                 line = Assets.ui.h_get("walterWhite", this.scrollableContent);
                 { var wid3 = this.wid;
                     var value16 = Std.int(this.pixelScale * 6.0);
-                    var rpPos46: Float = wid3 - value16;
+                    var pos47: Float = wid3 - value16;
                     line.posChanged = true;
-                    @:bypassAccessor line.scaleX = rpPos46; }
+                    @:bypassAccessor line.scaleX = pos47; }
                 {             var scaleY = this.pixelScale;
-                    var rpPos47: Float = scaleY;
+                    var pos48: Float = scaleY;
                     line.posChanged = true;
-                    @:bypassAccessor line.scaleY = rpPos47; }
+                    @:bypassAccessor line.scaleY = pos48; }
                 line.alpha = 0.2;
                 {             line.posChanged = true;
-                    var rpPos48: Float = 0.0;
-                    @:bypassAccessor line.x = rpPos48;
-                    var rpPos49: Float = lastScrollableY;
+                    var pos49: Float = 0.0;
+                    @:bypassAccessor line.x = pos49;
+                    var pos50: Float = lastScrollableY;
                     line.posChanged = true;
-                    @:bypassAccessor line.y = rpPos49; }
+                    @:bypassAccessor line.y = pos50; }
                 lastScrollableY += Std.int(this.pixelScale * 3.0) + line.scaleY;
             }
             if (this.ii.hasTag("NoAmmoPerk")) {
@@ -3503,18 +3503,18 @@ class NewItemDesc extends h2d.Layers {
                 {             affixInfo.maxWidthWanted = this.wid - Std.int(this.pixelScale * 6.0);
                     affixInfo.onResize();}
                 {             affixInfo.posChanged = true;
-                    var rpPos50: Float = 0.0;
-                    @:bypassAccessor affixInfo.x = rpPos50;
-                    var rpPos51: Float = lastScrollableY;
+                    var pos51: Float = 0.0;
+                    @:bypassAccessor affixInfo.x = pos51;
+                    var pos52: Float = lastScrollableY;
                     affixInfo.posChanged = true;
-                    @:bypassAccessor affixInfo.y = rpPos51; }
+                    @:bypassAccessor affixInfo.y = pos52; }
                 var t = "";
                 fromItem = tool.InventItem.fromItem("P_Ammo", null);
-                var rpShortName = false;
+                var shortName = false;
                 var kind28 = fromItem.kind;
                 switch (kind28) {
                     case Weapon(_):
-                        var onlyName85 = fromItem.getOnlyName(rpShortName);
+                        var onlyName85 = fromItem.getOnlyName(shortName);
                         if (fromItem.hasLevels()) {
                             mutationName2 = (" " : LocaleString).add(fromItem.getNameSuffix());
                         } else {
@@ -3522,7 +3522,7 @@ class NewItemDesc extends h2d.Layers {
                         }
                         mutationName2 = (onlyName85 : LocaleString).add(mutationName2);
                     case Active(_):
-                        var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
+                        var onlyName85 = fromItem.getOnlyName(shortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
                             suffixText = (" " : LocaleString).add(fromItem.getNameSuffix());
                         } else {
@@ -3530,7 +3530,7 @@ class NewItemDesc extends h2d.Layers {
                         }
                         mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case Talisman(_):
-                        var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
+                        var onlyName85 = fromItem.getOnlyName(shortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
                             suffixText = (" " : LocaleString).add(fromItem.getNameSuffix());
                         } else {
@@ -3538,7 +3538,7 @@ class NewItemDesc extends h2d.Layers {
                         }
                         mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case BagItem(_):
-                        var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
+                        var onlyName85 = fromItem.getOnlyName(shortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
                             suffixText = (" " : LocaleString).add(fromItem.getNameSuffix());
                         } else {
@@ -3548,7 +3548,7 @@ class NewItemDesc extends h2d.Layers {
                     case __D_Passive:
                         mutationName2 = "";
                     case Consumable(_):
-                        var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
+                        var onlyName85 = fromItem.getOnlyName(shortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
                             suffixText = (" " : LocaleString).add(fromItem.getNameSuffix());
                         } else {
@@ -3556,7 +3556,7 @@ class NewItemDesc extends h2d.Layers {
                         }
                         mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case PreciousLoot(_):
-                        var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
+                        var onlyName85 = fromItem.getOnlyName(shortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
                             suffixText = (" " : LocaleString).add(fromItem.getNameSuffix());
                         } else {
@@ -3564,7 +3564,7 @@ class NewItemDesc extends h2d.Layers {
                         }
                         mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case Meta(_):
-                        var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
+                        var onlyName85 = fromItem.getOnlyName(shortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
                             suffixText = (" " : LocaleString).add(fromItem.getNameSuffix());
                         } else {
@@ -3572,7 +3572,7 @@ class NewItemDesc extends h2d.Layers {
                         }
                         mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case Perk(_):
-                        var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
+                        var onlyName85 = fromItem.getOnlyName(shortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
                             suffixText = (" " : LocaleString).add(fromItem.getNameSuffix());
                         } else {
@@ -3580,7 +3580,7 @@ class NewItemDesc extends h2d.Layers {
                         }
                         mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case Skin(_):
-                        var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
+                        var onlyName85 = fromItem.getOnlyName(shortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
                             suffixText = (" " : LocaleString).add(fromItem.getNameSuffix());
                         } else {
@@ -3588,7 +3588,7 @@ class NewItemDesc extends h2d.Layers {
                         }
                         mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case Head(_):
-                        var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
+                        var onlyName85 = fromItem.getOnlyName(shortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
                             suffixText = (" " : LocaleString).add(fromItem.getNameSuffix());
                         } else {
@@ -3596,7 +3596,7 @@ class NewItemDesc extends h2d.Layers {
                         }
                         mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case Aspect(_):
-                        var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
+                        var onlyName85 = fromItem.getOnlyName(shortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
                             suffixText = (" " : LocaleString).add(fromItem.getNameSuffix());
                         } else {
@@ -3604,7 +3604,7 @@ class NewItemDesc extends h2d.Layers {
                         }
                         mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case BossRushStatueUnlock(_):
-                        var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
+                        var onlyName85 = fromItem.getOnlyName(shortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
                             suffixText = (" " : LocaleString).add(fromItem.getNameSuffix());
                         } else {
@@ -3685,11 +3685,11 @@ class NewItemDesc extends h2d.Layers {
                     affixInfo.maxWidthWanted = wid4 - Std.int(pixelScale3 * 6.0); }
                 affixInfo.onResize();
                 {             affixInfo.posChanged = true;
-                    var rpPos52: Float = 0.0;
-                    @:bypassAccessor affixInfo.x = rpPos52;
-                    var rpPos53: Float = lastScrollableY;
+                    var pos53: Float = 0.0;
+                    @:bypassAccessor affixInfo.x = pos53;
+                    var pos54: Float = lastScrollableY;
                     affixInfo.posChanged = true;
-                    @:bypassAccessor affixInfo.y = rpPos53; }
+                    @:bypassAccessor affixInfo.y = pos54; }
                 var t = "";
                 var hasSynergyIcon: Bool;
                 var hasSynergyIcon = false;
@@ -3766,15 +3766,15 @@ class NewItemDesc extends h2d.Layers {
             var flag9: Bool = this.scrollableMask == null ? false : this.scrollableContentHeight > this.scrollableMask.height;
             if (flag9) {
                 clScroll = new ControlLabel([10, 12, 26, 27], Lang.t.untranslated(""), null, null, null, null);
-                var rpPos:Float = this.wid - clScroll.outerWidth >> 1;
+                var pos:Float = this.wid - clScroll.outerWidth >> 1;
                 var hei2 = this.hei;
                 var outerHeight = clScroll.outerHeight; var pos55:Float=hei2-outerHeight;
-                var rpPos54: Float = rpPos;
+                var pos56: Float = pos;
                 clScroll.posChanged = true;
-                @:bypassAccessor clScroll.x = rpPos54;
-                var rpPos55: Float = pos55;
+                @:bypassAccessor clScroll.x = pos56;
+                var pos57: Float = pos55;
                 clScroll.posChanged = true;
-                @:bypassAccessor clScroll.y = rpPos55;
+                @:bypassAccessor clScroll.y = pos57;
                 super.addChild(clScroll);
                 scrollableMask3 = this.scrollableMask;
                 scrollableMask3.height -= clScroll.outerHeight;
@@ -3796,18 +3796,18 @@ class NewItemDesc extends h2d.Layers {
             }
             flowButton.reflow();
             {         flowButton.posChanged = true;
-                var rpPos56: Float = 0.0;
-                @:bypassAccessor flowButton.x = rpPos56;
-                var rpPos57: Float = lastY;
+                var pos58: Float = 0.0;
+                @:bypassAccessor flowButton.x = pos58;
+                var pos59: Float = lastY;
                 flowButton.posChanged = true;
-                @:bypassAccessor flowButton.y = rpPos57; }
+                @:bypassAccessor flowButton.y = pos59; }
             if (flowButton.outerWidth >= this.wid) {
                 valid = false;
             } else {
-                rpPos = this.wid - flowButton.outerWidth >> 1;
-                var rpPos58: Float = rpPos;
+                pos = this.wid - flowButton.outerWidth >> 1;
+                var pos60: Float = pos;
                 flowButton.posChanged = true;
-                @:bypassAccessor flowButton.x = rpPos58;
+                @:bypassAccessor flowButton.x = pos60;
             }
             this.hei = Std.int(flowButton.y + flowButton.outerHeight + Std.int(this.pixelScale * 2.0));
             if (this.ii.hasAffix("Legendary")) {

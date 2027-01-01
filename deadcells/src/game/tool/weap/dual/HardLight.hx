@@ -33,9 +33,9 @@ class HardLightSword extends tool.Weapon {
             return;
         }
         for (paramA in affectsInfoToRemove) {
-            var rtReferenceScale: Float = 60.0;
+            var referenceScale: Float = 60.0;
             var duration4: Float = cast(this.itemInf.props.duration, Float);
-            var value: Float = rtReferenceScale * duration4;
+            var value: Float = referenceScale * duration4;
             paramA.t = (value < 0.0 ? 0.0 : value);
         }
     }

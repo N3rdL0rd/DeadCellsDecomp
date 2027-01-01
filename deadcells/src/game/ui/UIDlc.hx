@@ -464,14 +464,14 @@ class DLCWindow extends h2d.Layers {
         {
         var screenCd: Cooldown = screen.cd;
         var installMask: Int = 281018368 | (Type.enumIndex(dlcId) & 4194303);
-        var rtCd = 1.0;
+        var cd = 1.0;
         var cb: (Void -> Void) = function() {
         inter.onMove = function(e: hxd.Event): Void {
         };
         inter.onClick = function(e: hxd.Event): Void {
         };
     };
-        var ffloor: Float = Math.ffloor(rtCd * 1000.0);
+        var ffloor: Float = Math.ffloor(cd * 1000.0);
         ffloor /= 1000.0;
         var getCdObject: CdInst = screenCd._getCdObject(installMask);
         if (!(getCdObject != null && ffloor < getCdObject.frames && false)) {
@@ -547,8 +547,8 @@ class DLCWindow extends h2d.Layers {
         tSlot.maxWidthWanted = wid;
         tSlot.onResize();
         tSlot.textAlign = h2d.Text.Align.Center;
-        var rtY:Float = pixel(3.0);
-        tSlot.y = rtY;
+        var y3:Float = pixel(3.0);
+        tSlot.y = y3;
         var zzSmooth: Null<Bool> = null;
         var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         super.addChild(line);
@@ -570,13 +570,13 @@ class DLCWindow extends h2d.Layers {
             var realWid: Float = lineFrameData.realWid;
             var realHei: Float = lineFrameData.realHei;
             iPoint = new h2d.col.IPoint();
-            var rtP = line.pivot;
-            if (!rtP.isUndefined && !rtP.usingFactor) {
+            var p = line.pivot;
+            if (!p.isUndefined && !p.usingFactor) {
                 iPoint.x = -Std.int(line.pivot.coordX + ffloor);
                 iPoint.y = -Std.int(line.pivot.coordY + bmp2);
             } else {
-                var rtP = line.pivot;
-                if (!rtP.isUndefined && rtP.usingFactor) {
+                var p = line.pivot;
+                if (!p.isUndefined && p.usingFactor) {
                     iPoint.x = -Std.int(realWid * line.pivot.centerFactorX + ffloor);
                     iPoint.y = -Std.int(realHei * line.pivot.centerFactorY + bmp2);
                 }
@@ -585,13 +585,13 @@ class DLCWindow extends h2d.Layers {
             ffloor = line.rawTile.width;
             bmp2 = line.rawTile.height;
             iPoint = new h2d.col.IPoint();
-            var rtP = line.pivot;
-            if (!rtP.isUndefined && !rtP.usingFactor) {
+            var p = line.pivot;
+            if (!p.isUndefined && !p.usingFactor) {
                 iPoint.x = -Std.int(line.pivot.coordX);
                 iPoint.y = -Std.int(line.pivot.coordY);
             } else {
-                var rtP = line.pivot;
-                if (!rtP.isUndefined && rtP.usingFactor) {
+                var p = line.pivot;
+                if (!p.isUndefined && p.usingFactor) {
                     iPoint.x = -Std.int(ffloor * line.pivot.centerFactorX);
                     iPoint.y = -Std.int(bmp2 * line.pivot.centerFactorY);
                 }
@@ -629,8 +629,8 @@ class DLCWindow extends h2d.Layers {
     };
         imageSlot.reflow();
         var tDesc: Text = Assets.makeText(dlcInfo.desc, null, false, this);
-        var rtMax: Float = wid - pixel(12.0);
-        tDesc.maxWidthWanted = rtMax;
+        var max: Float = wid - pixel(12.0);
+        tDesc.maxWidthWanted = max;
         tDesc.onResize();
         tDesc.textAlign = h2d.Text.Align.Center;
         var pixel2: Float = pixel(6.0);

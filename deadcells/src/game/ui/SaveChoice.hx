@@ -770,13 +770,13 @@ class SaveWindow extends h2d.Layers {
                 var realWid2: Float = lineFrameData.realWid;
                 var realHei2: Float = lineFrameData.realHei;
                 iPoint = new h2d.col.IPoint();
-                var rpPivot = line.pivot;
-                if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                var pivot = line.pivot;
+                if (!pivot.isUndefined && !pivot.usingFactor) {
                     iPoint.x = -Std.int(line.pivot.coordX + realX2);
                     iPoint.y = -Std.int(line.pivot.coordY + realY2);
                 } else {
-                    var rpPivot2 = line.pivot;
-                    if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                    var pivot2 = line.pivot;
+                    if (!pivot2.isUndefined && pivot2.usingFactor) {
                         iPoint.x = -Std.int(realWid2 * line.pivot.centerFactorX + realX2);
                         iPoint.y = -Std.int(realHei2 * line.pivot.centerFactorY + realY2);
                     }
@@ -785,13 +785,13 @@ class SaveWindow extends h2d.Layers {
                 var rawTileWidth: Float = line.rawTile.width;
                 var rawTileHeight: Float = line.rawTile.height;
                 iPoint = new h2d.col.IPoint();
-                var rpPivot3 = line.pivot;
-                if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                var pivot3 = line.pivot;
+                if (!pivot3.isUndefined && !pivot3.usingFactor) {
                     iPoint.x = -Std.int(line.pivot.coordX);
                     iPoint.y = -Std.int(line.pivot.coordY);
                 } else {
-                    var rpPivot4 = line.pivot;
-                    if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                    var pivot4 = line.pivot;
+                    if (!pivot4.isUndefined && pivot4.usingFactor) {
                         iPoint.x = -Std.int(rawTileWidth * line.pivot.centerFactorX);
                         iPoint.y = -Std.int(rawTileHeight * line.pivot.centerFactorY);
                     }
@@ -900,13 +900,13 @@ class SaveWindow extends h2d.Layers {
                 var realWid3: Float = frameData.realWid;
                 var realHei3: Float = frameData.realHei;
                 iPoint2 = new h2d.col.IPoint();
-                var rpPivot5 = hSprite.pivot;
-                if (!rpPivot5.isUndefined && !rpPivot5.usingFactor) {
+                var pivot5 = hSprite.pivot;
+                if (!pivot5.isUndefined && !pivot5.usingFactor) {
                     iPoint2.x = -Std.int(hSprite.pivot.coordX + realX3);
                     iPoint2.y = -Std.int(hSprite.pivot.coordY + realY3);
                 } else {
-                    var rpPivot6 = hSprite.pivot;
-                    if (!rpPivot6.isUndefined && rpPivot6.usingFactor) {
+                    var pivot6 = hSprite.pivot;
+                    if (!pivot6.isUndefined && pivot6.usingFactor) {
                         iPoint2.x = -Std.int(realWid3 * hSprite.pivot.centerFactorX + realX3);
                         iPoint2.y = -Std.int(realHei3 * hSprite.pivot.centerFactorY + realY3);
                     }
@@ -915,13 +915,13 @@ class SaveWindow extends h2d.Layers {
                 var rawTileWidth2: Float = hSprite.rawTile.width;
                 var rawTileHeight2: Float = hSprite.rawTile.height;
                 iPoint2 = new h2d.col.IPoint();
-                var rpPivot7 = hSprite.pivot;
-                if (!rpPivot7.isUndefined && !rpPivot7.usingFactor) {
+                var pivot7 = hSprite.pivot;
+                if (!pivot7.isUndefined && !pivot7.usingFactor) {
                     iPoint2.x = -Std.int(hSprite.pivot.coordX);
                     iPoint2.y = -Std.int(hSprite.pivot.coordY);
                 } else {
-                    var rpPivot8 = hSprite.pivot;
-                    if (!rpPivot8.isUndefined && rpPivot8.usingFactor) {
+                    var pivot8 = hSprite.pivot;
+                    if (!pivot8.isUndefined && pivot8.usingFactor) {
                         iPoint2.x = -Std.int(rawTileWidth2 * hSprite.pivot.centerFactorX);
                         iPoint2.y = -Std.int(rawTileHeight2 * hSprite.pivot.centerFactorY);
                     }
@@ -970,13 +970,13 @@ class SaveWindow extends h2d.Layers {
             var realWid4: Float = lineFrameData2.realWid;
             var realHei4: Float = lineFrameData2.realHei;
             iPoint3 = new h2d.col.IPoint();
-            var rpPivot9 = line.pivot;
-            if (!rpPivot9.isUndefined && !rpPivot9.usingFactor) {
+            var pivot9 = line.pivot;
+            if (!pivot9.isUndefined && !pivot9.usingFactor) {
                 iPoint3.x = -Std.int(line.pivot.coordX + realX4);
                 iPoint3.y = -Std.int(line.pivot.coordY + realY4);
             } else {
-                var rpPivot10 = line.pivot;
-                if (!rpPivot10.isUndefined && rpPivot10.usingFactor) {
+                var pivot10 = line.pivot;
+                if (!pivot10.isUndefined && pivot10.usingFactor) {
                     iPoint3.x = -Std.int(realWid4 * line.pivot.centerFactorX + realX4);
                     iPoint3.y = -Std.int(realHei4 * line.pivot.centerFactorY + realY4);
                 }
@@ -985,13 +985,13 @@ class SaveWindow extends h2d.Layers {
             var rawTileWidth3: Float = line.rawTile.width;
             var rawTileHeight3: Float = line.rawTile.height;
             iPoint3 = new h2d.col.IPoint();
-            var rpPivot11 = line.pivot;
-            if (!rpPivot11.isUndefined && !rpPivot11.usingFactor) {
+            var pivot11 = line.pivot;
+            if (!pivot11.isUndefined && !pivot11.usingFactor) {
                 iPoint3.x = -Std.int(line.pivot.coordX);
                 iPoint3.y = -Std.int(line.pivot.coordY);
             } else {
-                var rpPivot12 = line.pivot;
-                if (!rpPivot12.isUndefined && rpPivot12.usingFactor) {
+                var pivot12 = line.pivot;
+                if (!pivot12.isUndefined && pivot12.usingFactor) {
                     iPoint3.x = -Std.int(rawTileWidth3 * line.pivot.centerFactorX);
                     iPoint3.y = -Std.int(rawTileHeight3 * line.pivot.centerFactorY);
                 }

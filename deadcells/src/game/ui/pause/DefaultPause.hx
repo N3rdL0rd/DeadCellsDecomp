@@ -688,13 +688,13 @@ class DefaultPause extends Pause {
             var backpackName: Text = this.backpackName;
             var untranslated: String;
             if (item != null) {
-                var rpShortName:Bool = false;
+                var shortName:Bool = false;
                 if (item.hasAffix("Legendary")) {
                     var langT: GetText = Lang.t;
                     var itemKind4: tool.InventItemKind = item.kind;
                     switch (itemKind4) {
                         case Weapon(_):
-                            var onlyName: String = item.getOnlyName(rpShortName);
+                            var onlyName: String = item.getOnlyName(shortName);
                             if (item.hasLevels()) {
                                 str = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
@@ -702,7 +702,7 @@ class DefaultPause extends Pause {
                             }
                             str = (onlyName : LocaleString).add(str);
                         case Active(_):
-                            var onlyName2: String = item.getOnlyName(rpShortName);
+                            var onlyName2: String = item.getOnlyName(shortName);
                             var str3: String;
                             if (item.hasLevels()) {
                                 str3 = (" " : LocaleString).add(item.getNameSuffix());
@@ -711,7 +711,7 @@ class DefaultPause extends Pause {
                             }
                             str = (onlyName2 : LocaleString).add(str3);
                         case Talisman(_):
-                            var onlyName3: String = item.getOnlyName(rpShortName);
+                            var onlyName3: String = item.getOnlyName(shortName);
                             var str4: String;
                             if (item.hasLevels()) {
                                 str4 = (" " : LocaleString).add(item.getNameSuffix());
@@ -720,7 +720,7 @@ class DefaultPause extends Pause {
                             }
                             str = (onlyName3 : LocaleString).add(str4);
                         case BagItem(_):
-                            var onlyName4: String = item.getOnlyName(rpShortName);
+                            var onlyName4: String = item.getOnlyName(shortName);
                             var str5: String;
                             if (item.hasLevels()) {
                                 str5 = (" " : LocaleString).add(item.getNameSuffix());
@@ -731,7 +731,7 @@ class DefaultPause extends Pause {
                         case __D_Passive:
                             str = "";
                         case Consumable(_):
-                            var onlyName5: String = item.getOnlyName(rpShortName);
+                            var onlyName5: String = item.getOnlyName(shortName);
                             var str6: String;
                             if (item.hasLevels()) {
                                 str6 = (" " : LocaleString).add(item.getNameSuffix());
@@ -740,7 +740,7 @@ class DefaultPause extends Pause {
                             }
                             str = (onlyName5 : LocaleString).add(str6);
                         case PreciousLoot(_):
-                            var onlyName6: String = item.getOnlyName(rpShortName);
+                            var onlyName6: String = item.getOnlyName(shortName);
                             var str7: String;
                             if (item.hasLevels()) {
                                 str7 = (" " : LocaleString).add(item.getNameSuffix());
@@ -749,7 +749,7 @@ class DefaultPause extends Pause {
                             }
                             str = (onlyName6 : LocaleString).add(str7);
                         case Meta(_):
-                            var onlyName7: String = item.getOnlyName(rpShortName);
+                            var onlyName7: String = item.getOnlyName(shortName);
                             var str8: String;
                             if (item.hasLevels()) {
                                 str8 = (" " : LocaleString).add(item.getNameSuffix());
@@ -758,7 +758,7 @@ class DefaultPause extends Pause {
                             }
                             str = (onlyName7 : LocaleString).add(str8);
                         case Perk(_):
-                            var onlyName8: String = item.getOnlyName(rpShortName);
+                            var onlyName8: String = item.getOnlyName(shortName);
                             var str9: String;
                             if (item.hasLevels()) {
                                 str9 = (" " : LocaleString).add(item.getNameSuffix());
@@ -767,7 +767,7 @@ class DefaultPause extends Pause {
                             }
                             str = (onlyName8 : LocaleString).add(str9);
                         case Skin(_):
-                            var onlyName9: String = item.getOnlyName(rpShortName);
+                            var onlyName9: String = item.getOnlyName(shortName);
                             var str10: String;
                             if (item.hasLevels()) {
                                 str10 = (" " : LocaleString).add(item.getNameSuffix());
@@ -776,7 +776,7 @@ class DefaultPause extends Pause {
                             }
                             str = (onlyName9 : LocaleString).add(str10);
                         case Head(_):
-                            var onlyName10: String = item.getOnlyName(rpShortName);
+                            var onlyName10: String = item.getOnlyName(shortName);
                             var str11: String;
                             if (item.hasLevels()) {
                                 str11 = (" " : LocaleString).add(item.getNameSuffix());
@@ -785,7 +785,7 @@ class DefaultPause extends Pause {
                             }
                             str = (onlyName10 : LocaleString).add(str11);
                         case Aspect(_):
-                            var onlyName11: String = item.getOnlyName(rpShortName);
+                            var onlyName11: String = item.getOnlyName(shortName);
                             var str12: String;
                             if (item.hasLevels()) {
                                 str12 = (" " : LocaleString).add(item.getNameSuffix());
@@ -794,7 +794,7 @@ class DefaultPause extends Pause {
                             }
                             str = (onlyName11 : LocaleString).add(str12);
                         case BossRushStatueUnlock(_):
-                            var onlyName12: String = item.getOnlyName(rpShortName);
+                            var onlyName12: String = item.getOnlyName(shortName);
                             var str13: String;
                             if (item.hasLevels()) {
                                 str13 = (" " : LocaleString).add(item.getNameSuffix());
@@ -810,7 +810,7 @@ class DefaultPause extends Pause {
                         var itemKind5: tool.InventItemKind = item.kind;
                         switch (itemKind5) {
                             case Weapon(_):
-                                var onlyName13: String = item.getOnlyName(rpShortName);
+                                var onlyName13: String = item.getOnlyName(shortName);
                                 if (item.hasLevels()) {
                                     text2 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
@@ -818,7 +818,7 @@ class DefaultPause extends Pause {
                                 }
                                 text2 = (onlyName13 : LocaleString).add(text2);
                             case Active(_):
-                                var onlyName14: String = item.getOnlyName(rpShortName);
+                                var onlyName14: String = item.getOnlyName(shortName);
                                 var str14: String;
                                 if (item.hasLevels()) {
                                     str14 = (" " : LocaleString).add(item.getNameSuffix());
@@ -827,7 +827,7 @@ class DefaultPause extends Pause {
                                 }
                                 text2 = (onlyName14 : LocaleString).add(str14);
                             case Talisman(_):
-                                var onlyName15: String = item.getOnlyName(rpShortName);
+                                var onlyName15: String = item.getOnlyName(shortName);
                                 var str15: String;
                                 if (item.hasLevels()) {
                                     str15 = (" " : LocaleString).add(item.getNameSuffix());
@@ -836,7 +836,7 @@ class DefaultPause extends Pause {
                                 }
                                 text2 = (onlyName15 : LocaleString).add(str15);
                             case BagItem(_):
-                                var onlyName16: String = item.getOnlyName(rpShortName);
+                                var onlyName16: String = item.getOnlyName(shortName);
                                 var str16: String;
                                 if (item.hasLevels()) {
                                     str16 = (" " : LocaleString).add(item.getNameSuffix());
@@ -847,7 +847,7 @@ class DefaultPause extends Pause {
                             case __D_Passive:
                                 text2 = "";
                             case Consumable(_):
-                                var onlyName17: String = item.getOnlyName(rpShortName);
+                                var onlyName17: String = item.getOnlyName(shortName);
                                 var str17: String;
                                 if (item.hasLevels()) {
                                     str17 = (" " : LocaleString).add(item.getNameSuffix());
@@ -856,7 +856,7 @@ class DefaultPause extends Pause {
                                 }
                                 text2 = (onlyName17 : LocaleString).add(str17);
                             case PreciousLoot(_):
-                                var onlyName18: String = item.getOnlyName(rpShortName);
+                                var onlyName18: String = item.getOnlyName(shortName);
                                 var str18: String;
                                 if (item.hasLevels()) {
                                     str18 = (" " : LocaleString).add(item.getNameSuffix());
@@ -865,7 +865,7 @@ class DefaultPause extends Pause {
                                 }
                                 text2 = (onlyName18 : LocaleString).add(str18);
                             case Meta(_):
-                                var onlyName19: String = item.getOnlyName(rpShortName);
+                                var onlyName19: String = item.getOnlyName(shortName);
                                 var str19: String;
                                 if (item.hasLevels()) {
                                     str19 = (" " : LocaleString).add(item.getNameSuffix());
@@ -874,7 +874,7 @@ class DefaultPause extends Pause {
                                 }
                                 text2 = (onlyName19 : LocaleString).add(str19);
                             case Perk(_):
-                                var onlyName20: String = item.getOnlyName(rpShortName);
+                                var onlyName20: String = item.getOnlyName(shortName);
                                 var str20: String;
                                 if (item.hasLevels()) {
                                     str20 = (" " : LocaleString).add(item.getNameSuffix());
@@ -883,7 +883,7 @@ class DefaultPause extends Pause {
                                 }
                                 text2 = (onlyName20 : LocaleString).add(str20);
                             case Skin(_):
-                                var onlyName21: String = item.getOnlyName(rpShortName);
+                                var onlyName21: String = item.getOnlyName(shortName);
                                 var str21: String;
                                 if (item.hasLevels()) {
                                     str21 = (" " : LocaleString).add(item.getNameSuffix());
@@ -892,7 +892,7 @@ class DefaultPause extends Pause {
                                 }
                                 text2 = (onlyName21 : LocaleString).add(str21);
                             case Head(_):
-                                var onlyName22: String = item.getOnlyName(rpShortName);
+                                var onlyName22: String = item.getOnlyName(shortName);
                                 var str22: String;
                                 if (item.hasLevels()) {
                                     str22 = (" " : LocaleString).add(item.getNameSuffix());
@@ -901,7 +901,7 @@ class DefaultPause extends Pause {
                                 }
                                 text2 = (onlyName22 : LocaleString).add(str22);
                             case Aspect(_):
-                                var onlyName23: String = item.getOnlyName(rpShortName);
+                                var onlyName23: String = item.getOnlyName(shortName);
                                 var str23: String;
                                 if (item.hasLevels()) {
                                     str23 = (" " : LocaleString).add(item.getNameSuffix());
@@ -910,7 +910,7 @@ class DefaultPause extends Pause {
                                 }
                                 text2 = (onlyName23 : LocaleString).add(str23);
                             case BossRushStatueUnlock(_):
-                                var onlyName24: String = item.getOnlyName(rpShortName);
+                                var onlyName24: String = item.getOnlyName(shortName);
                                 var str24: String;
                                 if (item.hasLevels()) {
                                     str24 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1813,7 +1813,7 @@ class DefaultPause extends Pause {
                                 var itemKind16: tool.InventItemKind = item.kind;
                                 switch (itemKind16) {
                                     case Weapon(_):
-                                        var onlyName97: String = item.getOnlyName(rpShortName);
+                                        var onlyName97: String = item.getOnlyName(shortName);
                                         if (item.hasLevels()) {
                                             text2 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -1821,7 +1821,7 @@ class DefaultPause extends Pause {
                                         }
                                         text2 = (onlyName97 : LocaleString).add(text2);
                                     case Active(_):
-                                        var onlyName98: String = item.getOnlyName(rpShortName);
+                                        var onlyName98: String = item.getOnlyName(shortName);
                                         var str93: String;
                                         if (item.hasLevels()) {
                                             str93 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1830,7 +1830,7 @@ class DefaultPause extends Pause {
                                         }
                                         text2 = (onlyName98 : LocaleString).add(str93);
                                     case Talisman(_):
-                                        var onlyName99: String = item.getOnlyName(rpShortName);
+                                        var onlyName99: String = item.getOnlyName(shortName);
                                         var str94: String;
                                         if (item.hasLevels()) {
                                             str94 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1839,7 +1839,7 @@ class DefaultPause extends Pause {
                                         }
                                         text2 = (onlyName99 : LocaleString).add(str94);
                                     case BagItem(_):
-                                        var onlyName100: String = item.getOnlyName(rpShortName);
+                                        var onlyName100: String = item.getOnlyName(shortName);
                                         var str95: String;
                                         if (item.hasLevels()) {
                                             str95 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1850,7 +1850,7 @@ class DefaultPause extends Pause {
                                     case __D_Passive:
                                         text2 = "";
                                     case Consumable(_):
-                                        var onlyName101: String = item.getOnlyName(rpShortName);
+                                        var onlyName101: String = item.getOnlyName(shortName);
                                         var str96: String;
                                         if (item.hasLevels()) {
                                             str96 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1859,7 +1859,7 @@ class DefaultPause extends Pause {
                                         }
                                         text2 = (onlyName101 : LocaleString).add(str96);
                                     case PreciousLoot(_):
-                                        var onlyName102: String = item.getOnlyName(rpShortName);
+                                        var onlyName102: String = item.getOnlyName(shortName);
                                         var str97: String;
                                         if (item.hasLevels()) {
                                             str97 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1868,7 +1868,7 @@ class DefaultPause extends Pause {
                                         }
                                         text2 = (onlyName102 : LocaleString).add(str97);
                                     case Meta(_):
-                                        var onlyName103: String = item.getOnlyName(rpShortName);
+                                        var onlyName103: String = item.getOnlyName(shortName);
                                         var str98: String;
                                         if (item.hasLevels()) {
                                             str98 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1877,7 +1877,7 @@ class DefaultPause extends Pause {
                                         }
                                         text2 = (onlyName103 : LocaleString).add(str98);
                                     case Perk(_):
-                                        var onlyName104: String = item.getOnlyName(rpShortName);
+                                        var onlyName104: String = item.getOnlyName(shortName);
                                         var str99: String;
                                         if (item.hasLevels()) {
                                             str99 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1886,7 +1886,7 @@ class DefaultPause extends Pause {
                                         }
                                         text2 = (onlyName104 : LocaleString).add(str99);
                                     case Skin(_):
-                                        var onlyName105: String = item.getOnlyName(rpShortName);
+                                        var onlyName105: String = item.getOnlyName(shortName);
                                         var str100: String;
                                         if (item.hasLevels()) {
                                             str100 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1895,7 +1895,7 @@ class DefaultPause extends Pause {
                                         }
                                         text2 = (onlyName105 : LocaleString).add(str100);
                                     case Head(_):
-                                        var onlyName106: String = item.getOnlyName(rpShortName);
+                                        var onlyName106: String = item.getOnlyName(shortName);
                                         var str101: String;
                                         if (item.hasLevels()) {
                                             str101 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1904,7 +1904,7 @@ class DefaultPause extends Pause {
                                         }
                                         text2 = (onlyName106 : LocaleString).add(str101);
                                     case Aspect(_):
-                                        var onlyName107: String = item.getOnlyName(rpShortName);
+                                        var onlyName107: String = item.getOnlyName(shortName);
                                         var str102: String;
                                         if (item.hasLevels()) {
                                             str102 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1913,7 +1913,7 @@ class DefaultPause extends Pause {
                                         }
                                         text2 = (onlyName107 : LocaleString).add(str102);
                                     case BossRushStatueUnlock(_):
-                                        var onlyName108: String = item.getOnlyName(rpShortName);
+                                        var onlyName108: String = item.getOnlyName(shortName);
                                         var str103: String;
                                         if (item.hasLevels()) {
                                             str103 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1929,7 +1929,7 @@ class DefaultPause extends Pause {
                                     var itemKind17: tool.InventItemKind = item.kind;
                                     switch (itemKind17) {
                                         case Weapon(_):
-                                            var onlyName109: String = item.getOnlyName(rpShortName);
+                                            var onlyName109: String = item.getOnlyName(shortName);
                                             if (item.hasLevels()) {
                                                 text2 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -1937,7 +1937,7 @@ class DefaultPause extends Pause {
                                             }
                                             text2 = (onlyName109 : LocaleString).add(text2);
                                         case Active(_):
-                                            var onlyName110: String = item.getOnlyName(rpShortName);
+                                            var onlyName110: String = item.getOnlyName(shortName);
                                             var str104: String;
                                             if (item.hasLevels()) {
                                                 str104 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1946,7 +1946,7 @@ class DefaultPause extends Pause {
                                             }
                                             text2 = (onlyName110 : LocaleString).add(str104);
                                         case Talisman(_):
-                                            var onlyName111: String = item.getOnlyName(rpShortName);
+                                            var onlyName111: String = item.getOnlyName(shortName);
                                             var str105: String;
                                             if (item.hasLevels()) {
                                                 str105 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1955,7 +1955,7 @@ class DefaultPause extends Pause {
                                             }
                                             text2 = (onlyName111 : LocaleString).add(str105);
                                         case BagItem(_):
-                                            var onlyName112: String = item.getOnlyName(rpShortName);
+                                            var onlyName112: String = item.getOnlyName(shortName);
                                             var str106: String;
                                             if (item.hasLevels()) {
                                                 str106 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1966,7 +1966,7 @@ class DefaultPause extends Pause {
                                         case __D_Passive:
                                             text2 = "";
                                         case Consumable(_):
-                                            var onlyName113: String = item.getOnlyName(rpShortName);
+                                            var onlyName113: String = item.getOnlyName(shortName);
                                             var str107: String;
                                             if (item.hasLevels()) {
                                                 str107 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1975,7 +1975,7 @@ class DefaultPause extends Pause {
                                             }
                                             text2 = (onlyName113 : LocaleString).add(str107);
                                         case PreciousLoot(_):
-                                            var onlyName114: String = item.getOnlyName(rpShortName);
+                                            var onlyName114: String = item.getOnlyName(shortName);
                                             var str108: String;
                                             if (item.hasLevels()) {
                                                 str108 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1984,7 +1984,7 @@ class DefaultPause extends Pause {
                                             }
                                             text2 = (onlyName114 : LocaleString).add(str108);
                                         case Meta(_):
-                                            var onlyName115: String = item.getOnlyName(rpShortName);
+                                            var onlyName115: String = item.getOnlyName(shortName);
                                             var str109: String;
                                             if (item.hasLevels()) {
                                                 str109 = (" " : LocaleString).add(item.getNameSuffix());
@@ -1993,7 +1993,7 @@ class DefaultPause extends Pause {
                                             }
                                             text2 = (onlyName115 : LocaleString).add(str109);
                                         case Perk(_):
-                                            var onlyName116: String = item.getOnlyName(rpShortName);
+                                            var onlyName116: String = item.getOnlyName(shortName);
                                             var str110: String;
                                             if (item.hasLevels()) {
                                                 str110 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2002,7 +2002,7 @@ class DefaultPause extends Pause {
                                             }
                                             text2 = (onlyName116 : LocaleString).add(str110);
                                         case Skin(_):
-                                            var onlyName117: String = item.getOnlyName(rpShortName);
+                                            var onlyName117: String = item.getOnlyName(shortName);
                                             var str111: String;
                                             if (item.hasLevels()) {
                                                 str111 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2011,7 +2011,7 @@ class DefaultPause extends Pause {
                                             }
                                             text2 = (onlyName117 : LocaleString).add(str111);
                                         case Head(_):
-                                            var onlyName118: String = item.getOnlyName(rpShortName);
+                                            var onlyName118: String = item.getOnlyName(shortName);
                                             var str112: String;
                                             if (item.hasLevels()) {
                                                 str112 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2020,7 +2020,7 @@ class DefaultPause extends Pause {
                                             }
                                             text2 = (onlyName118 : LocaleString).add(str112);
                                         case Aspect(_):
-                                            var onlyName119: String = item.getOnlyName(rpShortName);
+                                            var onlyName119: String = item.getOnlyName(shortName);
                                             var str113: String;
                                             if (item.hasLevels()) {
                                                 str113 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2029,7 +2029,7 @@ class DefaultPause extends Pause {
                                             }
                                             text2 = (onlyName119 : LocaleString).add(str113);
                                         case BossRushStatueUnlock(_):
-                                            var onlyName120: String = item.getOnlyName(rpShortName);
+                                            var onlyName120: String = item.getOnlyName(shortName);
                                             var str114: String;
                                             if (item.hasLevels()) {
                                                 str114 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2045,7 +2045,7 @@ class DefaultPause extends Pause {
                                         var itemKind18: tool.InventItemKind = item.kind;
                                         switch (itemKind18) {
                                             case Weapon(_):
-                                                var onlyName121: String = item.getOnlyName(rpShortName);
+                                                var onlyName121: String = item.getOnlyName(shortName);
                                                 if (item.hasLevels()) {
                                                     text2 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2053,7 +2053,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 text2 = (onlyName121 : LocaleString).add(text2);
                                             case Active(_):
-                                                var onlyName122: String = item.getOnlyName(rpShortName);
+                                                var onlyName122: String = item.getOnlyName(shortName);
                                                 var str115: String;
                                                 if (item.hasLevels()) {
                                                     str115 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2062,7 +2062,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 text2 = (onlyName122 : LocaleString).add(str115);
                                             case Talisman(_):
-                                                var onlyName123: String = item.getOnlyName(rpShortName);
+                                                var onlyName123: String = item.getOnlyName(shortName);
                                                 var str116: String;
                                                 if (item.hasLevels()) {
                                                     str116 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2071,7 +2071,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 text2 = (onlyName123 : LocaleString).add(str116);
                                             case BagItem(_):
-                                                var onlyName124: String = item.getOnlyName(rpShortName);
+                                                var onlyName124: String = item.getOnlyName(shortName);
                                                 var str117: String;
                                                 if (item.hasLevels()) {
                                                     str117 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2082,7 +2082,7 @@ class DefaultPause extends Pause {
                                             case __D_Passive:
                                                 text2 = "";
                                             case Consumable(_):
-                                                var onlyName125: String = item.getOnlyName(rpShortName);
+                                                var onlyName125: String = item.getOnlyName(shortName);
                                                 var str118: String;
                                                 if (item.hasLevels()) {
                                                     str118 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2091,7 +2091,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 text2 = (onlyName125 : LocaleString).add(str118);
                                             case PreciousLoot(_):
-                                                var onlyName126: String = item.getOnlyName(rpShortName);
+                                                var onlyName126: String = item.getOnlyName(shortName);
                                                 var str119: String;
                                                 if (item.hasLevels()) {
                                                     str119 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2100,7 +2100,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 text2 = (onlyName126 : LocaleString).add(str119);
                                             case Meta(_):
-                                                var onlyName127: String = item.getOnlyName(rpShortName);
+                                                var onlyName127: String = item.getOnlyName(shortName);
                                                 var str120: String;
                                                 if (item.hasLevels()) {
                                                     str120 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2109,7 +2109,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 text2 = (onlyName127 : LocaleString).add(str120);
                                             case Perk(_):
-                                                var onlyName128: String = item.getOnlyName(rpShortName);
+                                                var onlyName128: String = item.getOnlyName(shortName);
                                                 var str121: String;
                                                 if (item.hasLevels()) {
                                                     str121 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2118,7 +2118,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 text2 = (onlyName128 : LocaleString).add(str121);
                                             case Skin(_):
-                                                var onlyName129: String = item.getOnlyName(rpShortName);
+                                                var onlyName129: String = item.getOnlyName(shortName);
                                                 var str122: String;
                                                 if (item.hasLevels()) {
                                                     str122 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2127,7 +2127,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 text2 = (onlyName129 : LocaleString).add(str122);
                                             case Head(_):
-                                                var onlyName130: String = item.getOnlyName(rpShortName);
+                                                var onlyName130: String = item.getOnlyName(shortName);
                                                 var str123: String;
                                                 if (item.hasLevels()) {
                                                     str123 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2136,7 +2136,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 text2 = (onlyName130 : LocaleString).add(str123);
                                             case Aspect(_):
-                                                var onlyName131: String = item.getOnlyName(rpShortName);
+                                                var onlyName131: String = item.getOnlyName(shortName);
                                                 var str124: String;
                                                 if (item.hasLevels()) {
                                                     str124 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2145,7 +2145,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 text2 = (onlyName131 : LocaleString).add(str124);
                                             case BossRushStatueUnlock(_):
-                                                var onlyName132: String = item.getOnlyName(rpShortName);
+                                                var onlyName132: String = item.getOnlyName(shortName);
                                                 var str125: String;
                                                 if (item.hasLevels()) {
                                                     str125 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2159,7 +2159,7 @@ class DefaultPause extends Pause {
                                         var itemKind19: tool.InventItemKind = item.kind;
                                         switch (itemKind19) {
                                             case Weapon(_):
-                                                var onlyName133: String = item.getOnlyName(rpShortName);
+                                                var onlyName133: String = item.getOnlyName(shortName);
                                                 var str126: String;
                                                 if (item.hasLevels()) {
                                                     str126 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2168,7 +2168,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 untranslated = (onlyName133 : LocaleString).add(str126);
                                             case Active(_):
-                                                var onlyName134: String = item.getOnlyName(rpShortName);
+                                                var onlyName134: String = item.getOnlyName(shortName);
                                                 var str127: String;
                                                 if (item.hasLevels()) {
                                                     str127 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2177,7 +2177,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 untranslated = (onlyName134 : LocaleString).add(str127);
                                             case Talisman(_):
-                                                var onlyName135: String = item.getOnlyName(rpShortName);
+                                                var onlyName135: String = item.getOnlyName(shortName);
                                                 var str128: String;
                                                 if (item.hasLevels()) {
                                                     str128 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2186,7 +2186,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 untranslated = (onlyName135 : LocaleString).add(str128);
                                             case BagItem(_):
-                                                var onlyName136: String = item.getOnlyName(rpShortName);
+                                                var onlyName136: String = item.getOnlyName(shortName);
                                                 var str129: String;
                                                 if (item.hasLevels()) {
                                                     str129 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2197,7 +2197,7 @@ class DefaultPause extends Pause {
                                             case __D_Passive:
                                                 untranslated = "";
                                             case Consumable(_):
-                                                var onlyName137: String = item.getOnlyName(rpShortName);
+                                                var onlyName137: String = item.getOnlyName(shortName);
                                                 var str130: String;
                                                 if (item.hasLevels()) {
                                                     str130 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2206,7 +2206,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 untranslated = (onlyName137 : LocaleString).add(str130);
                                             case PreciousLoot(_):
-                                                var onlyName138: String = item.getOnlyName(rpShortName);
+                                                var onlyName138: String = item.getOnlyName(shortName);
                                                 var str131: String;
                                                 if (item.hasLevels()) {
                                                     str131 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2215,7 +2215,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 untranslated = (onlyName138 : LocaleString).add(str131);
                                             case Meta(_):
-                                                var onlyName139: String = item.getOnlyName(rpShortName);
+                                                var onlyName139: String = item.getOnlyName(shortName);
                                                 var str132: String;
                                                 if (item.hasLevels()) {
                                                     str132 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2224,7 +2224,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 untranslated = (onlyName139 : LocaleString).add(str132);
                                             case Perk(_):
-                                                var onlyName140: String = item.getOnlyName(rpShortName);
+                                                var onlyName140: String = item.getOnlyName(shortName);
                                                 var str133: String;
                                                 if (item.hasLevels()) {
                                                     str133 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2233,7 +2233,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 untranslated = (onlyName140 : LocaleString).add(str133);
                                             case Skin(_):
-                                                var onlyName141: String = item.getOnlyName(rpShortName);
+                                                var onlyName141: String = item.getOnlyName(shortName);
                                                 var str134: String;
                                                 if (item.hasLevels()) {
                                                     str134 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2242,7 +2242,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 untranslated = (onlyName141 : LocaleString).add(str134);
                                             case Head(_):
-                                                var onlyName142: String = item.getOnlyName(rpShortName);
+                                                var onlyName142: String = item.getOnlyName(shortName);
                                                 var str135: String;
                                                 if (item.hasLevels()) {
                                                     str135 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2251,7 +2251,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 untranslated = (onlyName142 : LocaleString).add(str135);
                                             case Aspect(_):
-                                                var onlyName143: String = item.getOnlyName(rpShortName);
+                                                var onlyName143: String = item.getOnlyName(shortName);
                                                 var str136: String;
                                                 if (item.hasLevels()) {
                                                     str136 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2260,7 +2260,7 @@ class DefaultPause extends Pause {
                                                 }
                                                 untranslated = (onlyName143 : LocaleString).add(str136);
                                             case BossRushStatueUnlock(_):
-                                                var onlyName144: String = item.getOnlyName(rpShortName);
+                                                var onlyName144: String = item.getOnlyName(shortName);
                                                 var str137: String;
                                                 if (item.hasLevels()) {
                                                     str137 = (" " : LocaleString).add(item.getNameSuffix());
@@ -2311,13 +2311,13 @@ class DefaultPause extends Pause {
                         var realWid: Float = frameData.realWid;
                         var realHei: Float = frameData.realHei;
                         iPoint = new h2d.col.IPoint();
-                        var rpPivot = pL.pivot;
-                        if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                        var pivot = pL.pivot;
+                        if (!pivot.isUndefined && !pivot.usingFactor) {
                             iPoint.x = -Std.int(pL.pivot.coordX + realX2);
                             iPoint.y = -Std.int(pL.pivot.coordY + realY2);
                         } else {
-                            var rpPivot2 = pL.pivot;
-                            if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                            var pivot2 = pL.pivot;
+                            if (!pivot2.isUndefined && pivot2.usingFactor) {
                                 iPoint.x = -Std.int(realWid * pL.pivot.centerFactorX + realX2);
                                 iPoint.y = -Std.int(realHei * pL.pivot.centerFactorY + realY2);
                             }
@@ -2326,13 +2326,13 @@ class DefaultPause extends Pause {
                         var rawTileWidth: Float = pL.rawTile.width;
                         var rawTileHeight: Float = pL.rawTile.height;
                         iPoint = new h2d.col.IPoint();
-                        var rpPivot3 = pL.pivot;
-                        if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                        var pivot3 = pL.pivot;
+                        if (!pivot3.isUndefined && !pivot3.usingFactor) {
                             iPoint.x = -Std.int(pL.pivot.coordX);
                             iPoint.y = -Std.int(pL.pivot.coordY);
                         } else {
-                            var rpPivot4 = pL.pivot;
-                            if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                            var pivot4 = pL.pivot;
+                            if (!pivot4.isUndefined && pivot4.usingFactor) {
                                 iPoint.x = -Std.int(rawTileWidth * pL.pivot.centerFactorX);
                                 iPoint.y = -Std.int(rawTileHeight * pL.pivot.centerFactorY);
                             }
@@ -2614,20 +2614,20 @@ class DefaultPause extends Pause {
         var value4: Float = customStageHeight4 - (value2 + value3 * customStageHeight5);
         var padV: Int = Std.int((value4 - this.weaLeft.hei * 2) / 3.0);
         var weaLeft2: NewItemDesc = this.weaLeft;
-        var rpGuiKey = "pa_paddingLeftRight";
-        var v04: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
+        var guiKey = "pa_paddingLeftRight";
+        var v04: Null<Float> = Data.gui.byId.get(guiKey).v0;
         if (v04 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey;
+            throw "Castle - GUI : there is no float value for " + guiKey;
         }
         var x2: Float = cast(v04, Float) * this.pixelScale;
         weaLeft2.posChanged = true;
         @:bypassAccessor weaLeft2.x = x2;
         var weaLeft3: NewItemDesc = this.weaLeft;
         var bg2: BG = this.bg;
-        rpGuiKey = (bg2.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-        var v08: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
+        guiKey = (bg2.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
+        var v08: Null<Float> = Data.gui.byId.get(guiKey).v0;
         if (v08 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey;
+            throw "Castle - GUI : there is no float value for " + guiKey;
         }
         var process4: Process = bg2.process;
         var customStageHeight6: Int = h();
@@ -2716,10 +2716,10 @@ class DefaultPause extends Pause {
         @:bypassAccessor amulet3.y = this.weaLeft.y;
         var amulet4: NewItemDesc = this.amulet;
         var value5: Float = w() - this.amulet.x;
-        rpGuiKey = "pa_paddingLeftRight";
-        var v09: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
+        guiKey = "pa_paddingLeftRight";
+        var v09: Null<Float> = Data.gui.byId.get(guiKey).v0;
         if (v09 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey;
+            throw "Castle - GUI : there is no float value for " + guiKey;
         }
         amulet4.onResize(value5 - cast(v09, Float) * this.pixelScale, this.hasBackpack ? this.weaRight.hei - backpackFlowHeight - padV : -1.0);
         if (this.hasBackpack) {
@@ -2743,14 +2743,14 @@ class DefaultPause extends Pause {
             var skillBackpack3: Skill = this.skillBackpack;
             skillBackpack3.posChanged = true;
             @:bypassAccessor skillBackpack3.y = 0.0;
-            var rpTextA = this.backpackTextFlow;
-            var rpTextB = this.backpackTextFlow;
+            var textA = this.backpackTextFlow;
+            var textB = this.backpackTextFlow;
             var amuletWid: Int = this.amulet.wid;
             var skillBackpack4: Skill = this.skillBackpack;
 
-            var rpIcon: Float = Skill.ICONBG_SIZE + (skillBackpack4.mainBg == null ? 0 : 2);
-            var rpSize = skillBackpack4.pixelScale * rpIcon;
-            rpTextA.minWidth = rpTextB.maxWidth = amuletWid - Std.int(rpSize);
+            var icon: Float = Skill.ICONBG_SIZE + (skillBackpack4.mainBg == null ? 0 : 2);
+            var size = skillBackpack4.pixelScale * icon;
+            textA.minWidth = textB.maxWidth = amuletWid - Std.int(size);
             this.backpackTextFlow.minHeight = this.backpackTextFlow.maxHeight = backpackFlowHeight;
             this.backpackFlow.reflow();
         }
@@ -2795,8 +2795,8 @@ class DefaultPause extends Pause {
             var value7: Float = (customStageWidth2 - n2 - this.botMenu.paddingLeft * 2) / this.options.length;
             var minWidth: Int = Std.int(value7);
             var properties: h2d.Flow.FlowProperties = this.botMenu.getProperties(option.t);
-            var rpWanted: Float = cast((properties.minWidth = minWidth), Int);
-            t2.maxWidthWanted = rpWanted;
+            var wanted: Float = cast((properties.minWidth = minWidth), Int);
+            t2.maxWidthWanted = wanted;
             t2.onResize();
             var inter: h2d.Interactive = option.inter;
             inter.width = cast(this.botMenu.getProperties(option.t).minWidth, Int) / option.t.scaleX;
@@ -2814,8 +2814,8 @@ class DefaultPause extends Pause {
         }
         var process7: Process = bg6.process;
         var value9: Float = cast(v05, Float) * 0.01;
-        var rpHeight = value9 * h();
-        botMenu3.minHeight = botMenu4.maxHeight = Std.int(rpHeight);
+        var height = value9 * h();
+        botMenu3.minHeight = botMenu4.maxHeight = Std.int(height);
         this.botMenu.reflow();
         {
         var botMenu5: h2d.Flow = this.botMenu;
@@ -2932,8 +2932,8 @@ class DefaultPause extends Pause {
                 var selection3: HSprite = this.selection;
                 selection3.y = y;
                 var cd2: Cooldown = this.cd;
-                var rtTimer4324 = this.cd;
-                cd2.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * rtTimer4324.baseFps, true, null);
+                var timer = this.cd;
+                cd2.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * timer.baseFps, true, null);
                 var cd3: Cooldown = this.cd;
                 cd3.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }
@@ -2968,8 +2968,8 @@ class DefaultPause extends Pause {
                 var selection5: HSprite = this.selection;
                 selection5.y = y2;
                 var cd4: Cooldown = this.cd;
-                var rtTimer8707 = this.cd;
-                cd4.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * rtTimer8707.baseFps, true, null);
+                var timer2 = this.cd;
+                cd4.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * timer2.baseFps, true, null);
                 var cd5: Cooldown = this.cd;
                 cd5.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }

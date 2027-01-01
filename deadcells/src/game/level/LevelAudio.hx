@@ -166,13 +166,13 @@ class LevelAudio extends Process {
                 }
                 c = closestEvent.snd.play(null,null,chanGroup,closestDist>=0.0 ? Audio.ME.localEventSoundGroup : null);
                 if(closestEvent.pitch != 1.0){
-                    var effect43 = TypedEffect.attach(c.addEffect(new hxd.snd.effect.Pitch(closestEvent.pitch)));
+                    var effect = TypedEffect.attach(c.addEffect(new hxd.snd.effect.Pitch(closestEvent.pitch)));
                 }
                 var closestEvent2: Event = closestEvent;
                 if (closestEvent2.lowPass != null) {
                     lowPassEffect = new hxd.snd.effect.LowPass();
                     lowPassEffect.gainHF = cast(closestEvent.lowPass, Float);
-                    var effect49 = TypedEffect.attach(c.addEffect(lowPassEffect));
+                    var effect7 = TypedEffect.attach(c.addEffect(lowPassEffect));
                 }
                 c.priority = Std.int(this.ftime);
                 var fadeInTime: Float = closestEvent.fadeInTime;
@@ -190,7 +190,7 @@ class LevelAudio extends Process {
                     s = this.createEventSpace();
                     s.position.x = center.x;
                     s.position.y = center.y;
-                    var effect69 = TypedEffect.attach(c.addEffect(s));
+                    var effect8 = TypedEffect.attach(c.addEffect(s));
                 }
             };
             var e: Event;
@@ -202,12 +202,12 @@ class LevelAudio extends Process {
                 var spatialized: Bool = e.pos != null || e.target != null;
                 var c = e.snd.play(e.loop,e.volume,chanGroup,spatialized?Audio.ME.localEventSoundGroup:null);
                 if (e.pitch != 1.0) {
-                    var effect95 = TypedEffect.attach(c.addEffect(new hxd.snd.effect.Pitch(e.pitch)));
+                    var effect9 = TypedEffect.attach(c.addEffect(new hxd.snd.effect.Pitch(e.pitch)));
                 }
                 if (e.lowPass != null) {
                     var lowPassEffect: hxd.snd.effect.LowPass = new hxd.snd.effect.LowPass();
                     lowPassEffect.gainHF = cast(e.lowPass, Float);
-                    var effect100 = TypedEffect.attach(c.addEffect(lowPassEffect));
+                    var effect10 = TypedEffect.attach(c.addEffect(lowPassEffect));
                 }
                 if (spatialized) {
                     var s: hxd.snd.effect.Spatialization = this.createEventSpace();
@@ -220,7 +220,7 @@ class LevelAudio extends Process {
                         s.position.x = e.pos.x / 24.0;
                         s.position.y = e.pos.y / 24.0;
                     }
-                    var effect113 = TypedEffect.attach(c.addEffect(s));
+                    var effect11 = TypedEffect.attach(c.addEffect(s));
                 }
                 if (e.fadeInTime > 0.0) {
                     c.volume = 0.0;

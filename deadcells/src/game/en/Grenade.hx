@@ -364,7 +364,7 @@ if (t <= 0.0) {
     }
 
     public override function onTouchGround(): Void {
-        var rtCaptured:en.Grenade = this;
+        var captured:en.Grenade = this;
         var dy2: Float = this.dy;
         if ((dy2 < 0.0 ? -dy2 : dy2) <= 0.2) {
             this.dy = 0.0;
@@ -380,8 +380,8 @@ if (t <= 0.0) {
             if (super.hasReceivedAffix("OilDeploy")) {
                 var inf2: Data.Affix = Data.affix.byId.get("OilDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
-        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
-            rtCaptured._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
+        if (captured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            captured._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
         }
         return;
     });
@@ -389,11 +389,11 @@ if (t <= 0.0) {
             if (super.hasReceivedAffix("PoisonDeploy")) {
                 var inf2: Data.Affix = Data.affix.byId.get("PoisonDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
-        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
-            var level2: pr.Level = rtCaptured._level;
+        if (captured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            var level2: pr.Level = captured._level;
             var rand: Float = 0.7 + Math.random() * 0.5;
-            var value2: Float = (rtCaptured.brutalityTier + rtCaptured.survivalTier + rtCaptured.tacticTier) / 3.0;
-            level2.addAreaAffectS(inf, var2, rand * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value2)) * rtCaptured.dmgMul, null);
+            var value2: Float = (captured.brutalityTier + captured.survivalTier + captured.tacticTier) / 3.0;
+            level2.addAreaAffectS(inf, var2, rand * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value2)) * captured.dmgMul, null);
         }
         return;
     });
@@ -407,8 +407,8 @@ if (t <= 0.0) {
                 var hero: en.Hero;
                 hero = pr.Game.ME.hero;
                 var i: Int = 0;
-                var rtBound:Int = n;
-                while (i < rtBound) {
+                var bound:Int = n;
+                while (i < bound) {
                     i++;
                     var create: en.mob.S_HeroChicken;
                     create = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
@@ -428,7 +428,7 @@ if (t <= 0.0) {
     }
 
     public override function onTouchWall(wDir: Int): Void {
-        var rtCaptured:en.Grenade = this;
+        var captured:en.Grenade = this;
         this.dx = -this.dx * this.bounceX;
         this.onWallBounce();
         if (this.triggerOnWall && this.canTrigger() && this.canTrigger() && !this.destroyed && !this.cd.has("triggerOnce")) {
@@ -438,8 +438,8 @@ if (t <= 0.0) {
             if (super.hasReceivedAffix("OilDeploy")) {
                 var inf2: Data.Affix = Data.affix.byId.get("OilDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
-        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
-            rtCaptured._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
+        if (captured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            captured._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
         }
         return;
     });
@@ -447,11 +447,11 @@ if (t <= 0.0) {
             if (super.hasReceivedAffix("PoisonDeploy")) {
                 var inf2: Data.Affix = Data.affix.byId.get("PoisonDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
-        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
-            var level2: pr.Level = rtCaptured._level;
+        if (captured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            var level2: pr.Level = captured._level;
             var rand: Float = 0.7 + Math.random() * 0.5;
-            var value2: Float = (rtCaptured.brutalityTier + rtCaptured.survivalTier + rtCaptured.tacticTier) / 3.0;
-            level2.addAreaAffectS(inf, var2, rand * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value2)) * rtCaptured.dmgMul, null);
+            var value2: Float = (captured.brutalityTier + captured.survivalTier + captured.tacticTier) / 3.0;
+            level2.addAreaAffectS(inf, var2, rand * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value2)) * captured.dmgMul, null);
         }
         return;
     });
@@ -465,8 +465,8 @@ if (t <= 0.0) {
                 var hero: en.Hero;
                 hero = pr.Game.ME.hero;
                 var i: Int = 0;
-                var rtBound:Int = n;
-                while (i < rtBound) {
+                var bound:Int = n;
+                while (i < bound) {
                     i++;
                     var create: en.mob.S_HeroChicken;
                     create = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
@@ -486,7 +486,7 @@ if (t <= 0.0) {
     }
 
     public override function onTouch(e: Entity): Void {
-        var rtCaptured:en.Grenade = this;
+        var captured:en.Grenade = this;
         super.onTouch(e);
         if (this.canTrigger() && this.collisionMode != CollisionMode.None && this.triggerOnTouchOpponent && this.canTouch(e) && Std.is(e, en.Mob) && e._targetable && (super.isOpponent(e) || this.parent != null && this.parent.isOpponent(e)) && this.canTrigger() && !this.destroyed && !this.cd.has("triggerOnce")) {
             var cd2: tool.Cooldown = this.cd;
@@ -495,8 +495,8 @@ if (t <= 0.0) {
             if (super.hasReceivedAffix("OilDeploy")) {
                 var inf2: Data.Affix = Data.affix.byId.get("OilDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
-        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
-            rtCaptured._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
+        if (captured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            captured._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
         }
         return;
     });
@@ -504,11 +504,11 @@ if (t <= 0.0) {
             if (super.hasReceivedAffix("PoisonDeploy")) {
                 var inf2: Data.Affix = Data.affix.byId.get("PoisonDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
-        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
-            var level2: pr.Level = rtCaptured._level;
+        if (captured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            var level2: pr.Level = captured._level;
             var rand: Float = 0.7 + Math.random() * 0.5;
-            var value2: Float = (rtCaptured.brutalityTier + rtCaptured.survivalTier + rtCaptured.tacticTier) / 3.0;
-            level2.addAreaAffectS(inf, var2, rand * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value2)) * rtCaptured.dmgMul, null);
+            var value2: Float = (captured.brutalityTier + captured.survivalTier + captured.tacticTier) / 3.0;
+            level2.addAreaAffectS(inf, var2, rand * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value2)) * captured.dmgMul, null);
         }
         return;
     });
@@ -522,8 +522,8 @@ if (t <= 0.0) {
                 var hero: en.Hero;
                 hero = pr.Game.ME.hero;
                 var i: Int = 0;
-                var rtBound:Int = n;
-                while (i < rtBound) {
+                var bound:Int = n;
+                while (i < bound) {
                     i++;
                     var create: en.mob.S_HeroChicken;
                     create = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
@@ -576,10 +576,10 @@ if (t <= 0.0) {
         if (this.useFakePhysics) {
             var ang: Float = Math.atan2(this.getFootY() - this.origin.y, this.getFootX() - this.origin.x);
             var ang2: Float = Math.atan2(this.target.y - this.origin.y, this.target.x - this.origin.x);
-            var rpFirst:Float;
-            var rpSecond:Float;
-            rpFirst = ang2;
-            rpSecond = rpFirst;
+            var first:Float;
+            var second:Float;
+            first = ang2;
+            second = first;
             var ang3 = ang;
             while (ang3 < -3.141592653589793) {
                 ang3 += 6.283185307179586;
@@ -587,15 +587,15 @@ if (t <= 0.0) {
             while (ang3 > 3.141592653589793) {
                 ang3 -= 6.283185307179586;
             }
-            rpFirst = ang3;
-            var rpSecond2: Float = rpSecond;
-            while (rpSecond2 < -3.141592653589793) {
-                rpSecond2 += 6.283185307179586;
+            first = ang3;
+            var second2: Float = second;
+            while (second2 < -3.141592653589793) {
+                second2 += 6.283185307179586;
             }
-            while (rpSecond2 > 3.141592653589793) {
-                rpSecond2 -= 6.283185307179586;
+            while (second2 > 3.141592653589793) {
+                second2 -= 6.283185307179586;
             }
-            var value10: Float = rpFirst - rpSecond2;
+            var value10: Float = first - second2;
             while (value10 < -3.141592653589793) {
                 value10 += 6.283185307179586;
             }
@@ -604,16 +604,16 @@ if (t <= 0.0) {
             }
             var value11: Float = (value10 < 0.0 ? -value10 : value10);
             var origin4: tool.FPoint = this.origin;
-            var rpE: Entity = null;
+            var e: Entity = null;
             var xPx: Null<Float> = this.getFootX();
             var yPx: Null<Float> = this.getFootY();
             var dist: Float;
-            if (rpE != null) {
+            if (e != null) {
                 var x2: Float = origin4.x;
                 var y2: Float = origin4.y;
-                var rpEX: Float = rpE.getFootX();
-                var rpECenterY: Float = rpE.getCenterY();
-                dist = Math.sqrt((rpEX - x2) * (rpEX - x2) + (rpECenterY - y2) * (rpECenterY - y2));
+                var eX: Float = e.getFootX();
+                var eCenterY: Float = e.getCenterY();
+                dist = Math.sqrt((eX - x2) * (eX - x2) + (eCenterY - y2) * (eCenterY - y2));
             } else {
                 var x3: Float = origin4.x;
                 var y3: Float = origin4.y;
@@ -623,16 +623,16 @@ if (t <= 0.0) {
             }
             var dx: Float = dist * Math.cos(value11);
             var origin2: tool.FPoint = this.origin;
-            var rpE: Entity = null;
+            var e: Entity = null;
             var targetX: Null<Float> = this.target.x;
             var targetY: Null<Float> = this.target.y;
             var dist2: Float;
-            if (rpE != null) {
+            if (e != null) {
                 var x4: Float = origin2.x;
                 var y4: Float = origin2.y;
-                var rpEX: Float = rpE.getFootX();
-                var rpECenterY: Float = rpE.getCenterY();
-                dist2 = Math.sqrt((rpEX - x4) * (rpEX - x4) + (rpECenterY - y4) * (rpECenterY - y4));
+                var eX: Float = e.getFootX();
+                var eCenterY: Float = e.getCenterY();
+                dist2 = Math.sqrt((eX - x4) * (eX - x4) + (eCenterY - y4) * (eCenterY - y4));
             } else {
                 var x5: Float = origin2.x;
                 var y5: Float = origin2.y;
@@ -647,7 +647,7 @@ if (t <= 0.0) {
                 var a: Float = Math.atan2(this.target.y - this.getFootY(), this.target.x - this.getFootX());
                 var ang: Float = Math.atan2(this.getFootY() - this.origin.y, this.getFootX() - this.origin.x);
                 var ang2: Float = Math.atan2(this.target.y - this.origin.y, this.target.x - this.origin.x);
-                var rpSecond = ang2;
+                var second = ang2;
                 var ang3: Float = ang;
                 while (ang3 < -3.141592653589793) {
                     ang3 += 6.283185307179586;
@@ -655,15 +655,15 @@ if (t <= 0.0) {
                 while (ang3 > 3.141592653589793) {
                     ang3 -= 6.283185307179586;
                 }
-                var rpFirst = ang3;
-                var rpSecond3: Float = rpSecond;
-                while (rpSecond3 < -3.141592653589793) {
-                    rpSecond3 += 6.283185307179586;
+                var first = ang3;
+                var second3: Float = second;
+                while (second3 < -3.141592653589793) {
+                    second3 += 6.283185307179586;
                 }
-                while (rpSecond3 > 3.141592653589793) {
-                    rpSecond3 -= 6.283185307179586;
+                while (second3 > 3.141592653589793) {
+                    second3 -= 6.283185307179586;
                 }
-                var value27: Float = rpFirst - rpSecond3;
+                var value27: Float = first - second3;
                 while (value27 < -3.141592653589793) {
                     value27 += 6.283185307179586;
                 }
@@ -672,16 +672,16 @@ if (t <= 0.0) {
                 }
                 var value28: Float = (value27 < 0.0 ? -value27 : value27);
                 var origin5: tool.FPoint = this.origin;
-                var rpE: Entity = null;
+                var e: Entity = null;
                 var xPx: Null<Float> = this.getFootX();
                 var yPx: Null<Float> = this.getFootY();
                 var dist: Float;
-                if (rpE != null) {
+                if (e != null) {
                     var x6: Float = origin5.x;
                     var y6: Float = origin5.y;
-                    var rpEX: Float = rpE.getFootX();
-                    var rpECenterY: Float = rpE.getCenterY();
-                    dist = Math.sqrt((rpEX - x6) * (rpEX - x6) + (rpECenterY - y6) * (rpECenterY - y6));
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
+                    dist = Math.sqrt((eX - x6) * (eX - x6) + (eCenterY - y6) * (eCenterY - y6));
                 } else {
                     var x7: Float = origin5.x;
                     var y7: Float = origin5.y;
@@ -691,16 +691,16 @@ if (t <= 0.0) {
                 }
                 var dx: Float = dist * Math.cos(value28);
                 var origin3: tool.FPoint = this.origin;
-                var rpE: Entity = null;
+                var e: Entity = null;
                 var targetX2: Null<Float> = this.target.x;
                 var targetY2: Null<Float> = this.target.y;
                 var dist2: Float;
-                if (rpE != null) {
+                if (e != null) {
                     var x8: Float = origin3.x;
                     var y8: Float = origin3.y;
-                    var rpEX: Float = rpE.getFootX();
-                    var rpECenterY: Float = rpE.getCenterY();
-                    dist2 = Math.sqrt((rpEX - x8) * (rpEX - x8) + (rpECenterY - y8) * (rpECenterY - y8));
+                    var eX: Float = e.getFootX();
+                    var eCenterY: Float = e.getCenterY();
+                    dist2 = Math.sqrt((eX - x8) * (eX - x8) + (eCenterY - y8) * (eCenterY - y8));
                 } else {
                     var x9: Float = origin3.x;
                     var y9: Float = origin3.y;
@@ -770,7 +770,7 @@ if (t <= 0.0) {
                 var propsPower2: Float = Const.toFloat(propsPower);
                 var n4: Int = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
                 var hero: en.Hero = pr.Game.ME.hero;
-            for (rpI in 0...n4) {
+            for (i in 0...n4) {
                     var create: en.mob.S_HeroChicken = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                     hero.addSideKick(create);
                     create.team = hero._team;

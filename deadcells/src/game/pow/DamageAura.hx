@@ -123,16 +123,16 @@ class DamageAura extends Power {
             var e: HSprite = parts[i];
             if (e == null) {
                 var assetsGameElements: SpriteLib = Assets.gameElements;
-                var rtSpriteRandom: ((Int) -> Int) = null;
-                var rtSpriteParent: h2d.Object = null;
-                var rtSpriteZero: Int = 0;
-                if (rtSpriteZero < 0 || !assetsGameElements.groups.exists("auraShard") || (assetsGameElements.groups.get("auraShard") : LibGroup).frames.length <= rtSpriteZero) {
+                var spriteRandom: ((Int) -> Int) = null;
+                var spriteParent: h2d.Object = null;
+                var spriteZero: Int = 0;
+                if (spriteZero < 0 || !assetsGameElements.groups.exists("auraShard") || (assetsGameElements.groups.get("auraShard") : LibGroup).frames.length <= spriteZero) {
                     throw "Unknown group " + "auraShard";
                 }
-                var rtSpriteRandom2: ((Int) -> Int) = (rtSpriteRandom == null ? Std.random : rtSpriteRandom);
+                var spriteRandom2: ((Int) -> Int) = (spriteRandom == null ? Std.random : spriteRandom);
                 n = (assetsGameElements.groups.get("auraShard") : LibGroup).frames.length;
-                n = rtSpriteRandom2(n);
-                var hSprite: HSprite = assetsGameElements.h_get("auraShard", n, rtSpriteParent);
+                n = spriteRandom2(n);
+                var hSprite: HSprite = assetsGameElements.h_get("auraShard", n, spriteParent);
                 e = hSprite;
                 e.setCenterRatio(0.5, 0.5);
                 this.owner._level.scroller.addChildAt(e, Const.DP_FOREGROUND);

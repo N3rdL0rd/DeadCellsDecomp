@@ -1043,10 +1043,10 @@ class Mob extends Entity {
         if (emitterConfs.length > 0) {
             this.particleEmitters = ([] : Array<Emitter>);
             var i: Int = 0;
-            var rpConfs = emitterConfs;
-            var rpI = 0;
-            while (rpI < rpConfs.length) {
-                var emitterConf = rpConfs[rpI++];
+            var confs = emitterConfs;
+            var i2 = 0;
+            while (i2 < confs.length) {
+                var emitterConf = confs[i2++];
                 var fx2: Fx = this._level.fx;
                 var sprX: Null<Float> = this.spr.x;
                 var sprY: Null<Float> = this.spr.y;
@@ -1112,32 +1112,32 @@ class Mob extends Entity {
                             var tracker: Array<Int> = (this.animationTracks.get(this.spr.groupName) : haxe.ds.StringMap<Dynamic>).get(emitterConf.trackerName);
                             var posX = this.spr.x - this.spr.frameData.realWid * this.spr.pivot.centerFactorX * this.dir + (tracker : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
                             var posY = this.spr.y - this.spr.frameData.realHei * this.spr.pivot.centerFactorY + (tracker : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
-                            var rpW: Null<Float> = null;
-                            var rpH: Null<Float> = null;
+                            var w: Null<Float> = null;
+                            var h: Null<Float> = null;
                             particleEmitter.x = posX;
                             particleEmitter.y = posY;
-                            if (rpW != null) particleEmitter.wid = cast(rpW,Float);
-                            if (rpH != null) particleEmitter.hei = cast(rpH,Float);
-                            if (rpH == null && rpW != null) particleEmitter.hei = cast(rpW,Float);
+                            if (w != null) particleEmitter.wid = cast(w,Float);
+                            if (h != null) particleEmitter.hei = cast(h,Float);
+                            if (h == null && w != null) particleEmitter.hei = cast(w,Float);
                         } else {
                             var y = this.spr.y;
-                            var rpW: Null<Float> = null;
-                            var rpH: Null<Float> = null;
+                            var w: Null<Float> = null;
+                            var h: Null<Float> = null;
                             particleEmitter.x = this.spr.x;
                             particleEmitter.y = y;
-                            if (rpW != null) particleEmitter.wid = cast(rpW,Float);
-                            if (rpH != null) particleEmitter.hei = cast(rpH,Float);
-                            if (rpH == null && rpW != null) particleEmitter.hei = cast(rpW,Float);
+                            if (w != null) particleEmitter.wid = cast(w,Float);
+                            if (h != null) particleEmitter.hei = cast(h,Float);
+                            if (h == null && w != null) particleEmitter.hei = cast(w,Float);
                         }
                     } else {
                         var y = this.spr.y;
-                        var rpW: Null<Float> = null;
-                        var rpH: Null<Float> = null;
+                        var w: Null<Float> = null;
+                        var h: Null<Float> = null;
                         particleEmitter.x = this.spr.x;
                         particleEmitter.y = y;
-                        if (rpW != null) particleEmitter.wid = cast(rpW,Float);
-                        if (rpH != null) particleEmitter.hei = cast(rpH,Float);
-                        if (rpH == null && rpW != null) particleEmitter.hei = cast(rpW,Float);
+                        if (w != null) particleEmitter.wid = cast(w,Float);
+                        if (h != null) particleEmitter.hei = cast(h,Float);
+                        if (h == null && w != null) particleEmitter.hei = cast(w,Float);
                     }
                     var j: Int = 0;
                     var count2: Int = emitterConf.count;
@@ -1583,7 +1583,7 @@ class Mob extends Entity {
             this.interruptRunningEliteSkills();
             return;
         };
-        this.aggrTeleport.dynOnExecute = function(rtLiftedArg: Float): Void {
+        this.aggrTeleport.dynOnExecute = function(liftedArg: Float): Void {
             ui.Console.ME.flags.exists("aggTel");
             var btTargetCx: Int = this.btTarget.cx;
             var dir: Int;
@@ -1723,7 +1723,7 @@ class Mob extends Entity {
                     this._level.fx.linePreview(this.getFootX(), this.getCenterY(), ang, inf.radius * 24.0, inf.charge, 16711680, null);
                     return;
                 };
-                atk.dynOnExecute = function(rtLiftedArg: Float): Void {
+                atk.dynOnExecute = function(liftedArg: Float): Void {
                     var cd2: tool.Cooldown = this.cd;
                     cd2.setF("rotorRunning", cast(inf.props.duration, Float) * this.cd.baseFps, false);
                 };
@@ -1810,10 +1810,10 @@ class Mob extends Entity {
                 var atk: tool.skill.OldMobSkill = this.createOldMobSkill(inf);
                 atk.addSurroundingCircle(inf.radius * 1.75);
                 atk.canUse = () -> !this.cd.has("aoeShockRunning");
-                atk.dynOnCharging = function(rtLiftedArg: Float): Void {
-                    this._level.fx.chargeCircle(this.getFootX(), this.getCenterY(), inf.radius * 24.0, rtLiftedArg, 16711680);
+                atk.dynOnCharging = function(liftedArg: Float): Void {
+                    this._level.fx.chargeCircle(this.getFootX(), this.getCenterY(), inf.radius * 24.0, liftedArg, 16711680);
                 };
-                atk.dynOnExecute = function(rtLiftedArg: Float): Void {
+                atk.dynOnExecute = function(liftedArg: Float): Void {
                     var cd2: tool.Cooldown = this.cd;
                     cd2.setF("aoeShockRunning", cast(inf.props.duration, Float) * this.cd.baseFps, false);
                 };
@@ -1909,7 +1909,7 @@ class Mob extends Entity {
                     return !(levelMap.hasColl(arg0Cx, arg0Cy));
                 };
                 atk.dynOnChargeStart = function(): Void { this._level.fx.linePreviewBasic(this.getFootX() - cast(inf.props.distance, Float) * 24.0, this.getFootY() - cast(inf.props.height, Float), 0.0, cast(inf.props.distance, Float) * 2.0 * 24.0, inf.charge, 11800078); };
-                atk.dynOnExecute = function(rtLiftedArg: Float): Void {
+                atk.dynOnExecute = function(liftedArg: Float): Void {
                     var cd2: tool.Cooldown = this.cd;
                     cd2.setF("groundShockRunning", cast(inf.props.duration, Float) * this.cd.baseFps, false);
                 };
@@ -2087,7 +2087,7 @@ class Mob extends Entity {
                 var cell13: Array<Int> = ([] : Array<Int>);
                 var cell14: Array<Int> = ([] : Array<Int>);
                 var cell15: Array<Int> = ([] : Array<Int>);var cell=cell15;var inf4=cell14;var cell2=cell10;var cell3=cell13;
-                var rpUid = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
+                var uid = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
                 cell[0] = 0;
                 inf4[0] = 0;
                 cell2[0] = 1;
@@ -4288,119 +4288,119 @@ class Mob extends Entity {
             Boot.ME.slowMo(1.5, 0.33, null, null);
             var gameLog: LogManager = this._level.game.log;
             var langT: GetText = Lang.t;
-            var rtNeutral: Bool = false;
+            var neutral: Bool = false;
             var iKind: tool.InventItemKind = i.kind;
             switch (iKind) {
                 case Weapon(_):
-                    var rtName = i.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (rtName : LocaleString).add(rtSuffix);
+                    str = (name2 : LocaleString).add(suffix);
                 case Active(_):
-                    var rtName = i.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (rtName : LocaleString).add(rtSuffix);
+                    str = (name2 : LocaleString).add(suffix);
                 case Talisman(_):
-                    var rtName = i.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (rtName : LocaleString).add(rtSuffix);
+                    str = (name2 : LocaleString).add(suffix);
                 case BagItem(_):
-                    var rtName = i.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (rtName : LocaleString).add(rtSuffix);
+                    str = (name2 : LocaleString).add(suffix);
                 case __D_Passive:
                     str = "";
                 case Consumable(_):
-                    var rtName = i.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (rtName : LocaleString).add(rtSuffix);
+                    str = (name2 : LocaleString).add(suffix);
                 case PreciousLoot(_):
-                    var rtName = i.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (rtName : LocaleString).add(rtSuffix);
+                    str = (name2 : LocaleString).add(suffix);
                 case Meta(_):
-                    var rtName = i.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (rtName : LocaleString).add(rtSuffix);
+                    str = (name2 : LocaleString).add(suffix);
                 case Perk(_):
-                    var rtName = i.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (rtName : LocaleString).add(rtSuffix);
+                    str = (name2 : LocaleString).add(suffix);
                 case Skin(_):
-                    var rtName = i.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (rtName : LocaleString).add(rtSuffix);
+                    str = (name2 : LocaleString).add(suffix);
                 case Head(_):
-                    var rtName = i.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (rtName : LocaleString).add(rtSuffix);
+                    str = (name2 : LocaleString).add(suffix);
                 case Aspect(_):
-                    var rtName = i.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (rtName : LocaleString).add(rtSuffix);
+                    str = (name2 : LocaleString).add(suffix);
                 case BossRushStatueUnlock(_):
-                    var rtName = i.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (rtName : LocaleString).add(rtSuffix);
+                    str = (name2 : LocaleString).add(suffix);
             }
             var text: String = langT._("Utilisez ::name:: !",{ name: str });
             var iKind2: tool.InventItemKind = i.kind;
@@ -4716,7 +4716,7 @@ class Mob extends Entity {
                     var propsPrct4: Float = Const.toFloat(propsPrct);
                     var pct = Const.scaleValueToTier(propsPrct4, hero.getRelevantPerkTier(inf.id.toString()), cast(inf.commonProps.customScaling, Float));
                     var aBaseDmg: Dynamic = a.baseDmg;
-                    var rpUnused1:libs.Rand = null;
+                    var unused:libs.Rand = null;
                     var aBaseDmg3:Float;
                     if(aBaseDmg==null) aBaseDmg3=0.; else switch(Type.typeof(aBaseDmg)){
                         case TInt,TFloat: aBaseDmg3 = cast(aBaseDmg,Float);
@@ -4754,7 +4754,7 @@ class Mob extends Entity {
                 var propsPrct5: Float = Const.toFloat(propsPrct2);
                 var pct = Const.scaleValueToTier(propsPrct5, hero.getRelevantPerkTier(inf.id.toString()), cast(inf.commonProps.customScaling, Float));
                 var aBaseDmg2: Dynamic = a.baseDmg;
-                var rpUnused2:libs.Rand = null;
+                var unused2:libs.Rand = null;
                 var aBaseDmg4:Float;
                 if(aBaseDmg2==null) aBaseDmg4=0.; else switch(Type.typeof(aBaseDmg2)){
                     case TInt,TFloat: aBaseDmg4 = cast(aBaseDmg2,Float);

@@ -28,9 +28,9 @@ class EnterRoomQueenBoss extends GameCinematic {
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
         pr.Game.ME.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
         var customStageWidth: Int = w();
-        var rpX2: Int = Std.int(customStageWidth - Std.int(nameBossTxt.textWidth * nameBossTxt.scaleX)) >> 1;
-        var rpX: Float = rpX2;
-        nameBossTxt.x = rpX;
+        var x: Int = Std.int(customStageWidth - Std.int(nameBossTxt.textWidth * nameBossTxt.scaleX)) >> 1;
+        var x2: Float = x;
+        nameBossTxt.x = x2;
         var customStageHeight: Int = h();
         nameBossTxt.y = customStageHeight * 0.18;
         nameBossTxt.alpha = 0.0;

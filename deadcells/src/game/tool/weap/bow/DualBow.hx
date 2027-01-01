@@ -158,7 +158,7 @@ class DualBow extends tool.weap.BaseBow {
             var line: en.BulletTail = en.BulletTail.Line(glowColor3, 0.3, null);
             b.tail = line;
             var bSpr: HSprite = b.spr;
-            var rtLib: SpriteLib = null;
+            var lib: SpriteLib = null;
             var groupName: String = (super.isLastCycle() ? "markArrow" : "smallBolt");
             var chooser: ((Int) -> Int) = Std.random;
             var lib2: SpriteLib = bSpr.lib;
@@ -169,8 +169,8 @@ class DualBow extends tool.weap.BaseBow {
             var currentGroup: LibGroup;
             currentGroup = (groupName == null ? lib2.currentGroup : lib2.groups.get(groupName));
             var n2: Int = (chooser == null ? Std.random : chooser)(currentGroup.frames.length);
-                        if (rtLib != null) {
-                if (rtLib.pages == null || rtLib.pages.length == 0) {
+                        if (lib != null) {
+                if (lib.pages == null || lib.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (groupName == null) {
@@ -181,7 +181,7 @@ class DualBow extends tool.weap.BaseBow {
                 if (bSpr.allocated && bSpr.lib != null) {
                     bSpr.lib.removeChild(bSpr);
                 }
-                bSpr.lib = rtLib;
+                bSpr.lib = lib;
                 if (bSpr.allocated) {
                     bSpr.lib.addChild(bSpr);
                 }

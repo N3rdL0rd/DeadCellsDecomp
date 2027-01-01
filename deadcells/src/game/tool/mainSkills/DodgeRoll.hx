@@ -239,9 +239,9 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         this.hero.removeAllAffects(98);
         this.hero.removeAllAffects(96);
         this.hero.disableRepellingForS(this.duration, true);
-        var rpCooldown = this.cd;
-        var rpTimer = this.cd;
-        rpCooldown.setF("noDodgeCancel", this.duration * this.getNoDodgeCancelRatio() * rpTimer.baseFps, false);
+        var cooldown = this.cd;
+        var timer = this.cd;
+        cooldown.setF("noDodgeCancel", this.duration * this.getNoDodgeCancelRatio() * timer.baseFps, false);
         this.stopDodgeOnCliff = false;
         var pf: Platform = this.hero.pf;
         if (pf != null) {
@@ -299,9 +299,9 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             var play: AnimManager = this.hero.spr.anim.play("rollStart", null, null);
             var propsSpeedComboRoll: Float = this.hero.infos.props.speedComboRoll;
             var hero14: en.Hero = this.hero;
-            var rpPower = 0.75;
+            var power = 0.75;
             var value3: Float = 1.0 + propsSpeedComboRoll * (hero14.spdComboKills >= hero14.infos.props.speedComboMaxMobs ? 1.0 : (hero14.spdComboKills >= hero14.infos.props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
-            var rpEffect = 0.33;
+            var effect = 0.33;
             var highestAffectValue: Float = (this.hero.affects[116].length > 0 ? this.hero.getHighestAffectValue(116) : 0.0);
             var prct: Null<Float>;
             if (this.hero.affects[72].length > 0) {
@@ -309,7 +309,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             } else {
                 prct = 0.0;
             }
-            var speed: Float = rpPower * (value3 + rpEffect * (highestAffectValue + cast(prct, Float) + (this.hero.affects[69].length > 0 ? 0.4 : 0.0) + (this.hero.affects[71].length > 0 ? 0.2 : 0.0) + (this.hero.affects[70].length > 0 ? 0.2 : 0.0) + this.hero.activeSkillsManager.getDodgeSpeedMul()));
+            var speed: Float = power * (value3 + effect * (highestAffectValue + cast(prct, Float) + (this.hero.affects[69].length > 0 ? 0.4 : 0.0) + (this.hero.affects[71].length > 0 ? 0.2 : 0.0) + (this.hero.affects[70].length > 0 ? 0.2 : 0.0) + this.hero.activeSkillsManager.getDodgeSpeedMul()));
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = speed;
             }

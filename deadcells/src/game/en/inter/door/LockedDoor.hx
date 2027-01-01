@@ -195,122 +195,122 @@ class LockedDoorButton extends en.Interactive {
             this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, this.getFootX(), this.getCenterY(), null, null, null);
             i = tool.InventItem.fromItem(this.door.keyKind, null);
             var langT: GetText = Lang.t;
-            var rtNeutral2015: Bool = false;
+            var neutral: Bool = false;
             var iKind: tool.InventItemKind = i.kind;
-            var rtResult917: String;
+            var result: String;
             switch (iKind) {
                 case Weapon(_):
-                    var rtName = i.getOnlyName(rtNeutral2015);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult917 = (rtName : LocaleString).add(rtSuffix);
+                    result = (name2 : LocaleString).add(suffix);
                 case Active(_):
-                    var rtName = i.getOnlyName(rtNeutral2015);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult917 = (rtName : LocaleString).add(rtSuffix);
+                    result = (name2 : LocaleString).add(suffix);
                 case Talisman(_):
-                    var rtName = i.getOnlyName(rtNeutral2015);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult917 = (rtName : LocaleString).add(rtSuffix);
+                    result = (name2 : LocaleString).add(suffix);
                 case BagItem(_):
-                    var rtName = i.getOnlyName(rtNeutral2015);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult917 = (rtName : LocaleString).add(rtSuffix);
+                    result = (name2 : LocaleString).add(suffix);
                 case __D_Passive:
-                    rtResult917 = "";
+                    result = "";
                 case Consumable(_):
-                    var rtName = i.getOnlyName(rtNeutral2015);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult917 = (rtName : LocaleString).add(rtSuffix);
+                    result = (name2 : LocaleString).add(suffix);
                 case PreciousLoot(_):
-                    var rtName = i.getOnlyName(rtNeutral2015);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult917 = (rtName : LocaleString).add(rtSuffix);
+                    result = (name2 : LocaleString).add(suffix);
                 case Meta(_):
-                    var rtName = i.getOnlyName(rtNeutral2015);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult917 = (rtName : LocaleString).add(rtSuffix);
+                    result = (name2 : LocaleString).add(suffix);
                 case Perk(_):
-                    var rtName = i.getOnlyName(rtNeutral2015);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult917 = (rtName : LocaleString).add(rtSuffix);
+                    result = (name2 : LocaleString).add(suffix);
                 case Skin(_):
-                    var rtName = i.getOnlyName(rtNeutral2015);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult917 = (rtName : LocaleString).add(rtSuffix);
+                    result = (name2 : LocaleString).add(suffix);
                 case Head(_):
-                    var rtName = i.getOnlyName(rtNeutral2015);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult917 = (rtName : LocaleString).add(rtSuffix);
+                    result = (name2 : LocaleString).add(suffix);
                 case Aspect(_):
-                    var rtName = i.getOnlyName(rtNeutral2015);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult917 = (rtName : LocaleString).add(rtSuffix);
+                    result = (name2 : LocaleString).add(suffix);
                 case BossRushStatueUnlock(_):
-                    var rtName = i.getOnlyName(rtNeutral2015);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult917 = (rtName : LocaleString).add(rtSuffix);
+                    result = (name2 : LocaleString).add(suffix);
             }
-            by.sayAside(langT._("Clé requise : ::name::",{ name: rtResult917 }));
+            by.sayAside(langT._("Clé requise : ::name::",{ name: result }));
             return;
         }
         if (this.door._closed && this.hasKey()) {
@@ -319,123 +319,123 @@ class LockedDoorButton extends en.Interactive {
             this.door.openWithAKick(by);
             i = tool.InventItem.fromItem(this.door.keyKind, null);
             var langT2: GetText = Lang.t;
-            var rtNeutral7166: Bool = false;
-            var rtResult6652: String;
+            var neutral2: Bool = false;
+            var result2: String;
             switch (i.kind) {
                 case Weapon(_):
-                    var rtName = i.getOnlyName(rtNeutral7166);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral2);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult6652 = (rtName : LocaleString).add(rtSuffix);
+                    result2 = (name2 : LocaleString).add(suffix);
                 case Active(_):
-                    var rtName = i.getOnlyName(rtNeutral7166);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral2);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult6652 = (rtName : LocaleString).add(rtSuffix);
+                    result2 = (name2 : LocaleString).add(suffix);
                 case Talisman(_):
-                    var rtName = i.getOnlyName(rtNeutral7166);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral2);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult6652 = (rtName : LocaleString).add(rtSuffix);
+                    result2 = (name2 : LocaleString).add(suffix);
                 case BagItem(_):
-                    var rtName = i.getOnlyName(rtNeutral7166);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral2);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult6652 = (rtName : LocaleString).add(rtSuffix);
+                    result2 = (name2 : LocaleString).add(suffix);
                 case __D_Passive:
-                    rtResult6652 = "";
+                    result2 = "";
                 case Consumable(_):
-                    var rtName = i.getOnlyName(rtNeutral7166);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral2);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult6652 = (rtName : LocaleString).add(rtSuffix);
+                    result2 = (name2 : LocaleString).add(suffix);
                 case PreciousLoot(_):
-                    var rtName = i.getOnlyName(rtNeutral7166);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral2);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult6652 = (rtName : LocaleString).add(rtSuffix);
+                    result2 = (name2 : LocaleString).add(suffix);
                 case Meta(_):
-                    var rtName = i.getOnlyName(rtNeutral7166);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral2);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult6652 = (rtName : LocaleString).add(rtSuffix);
+                    result2 = (name2 : LocaleString).add(suffix);
                 case Perk(_):
-                    var rtName = i.getOnlyName(rtNeutral7166);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral2);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult6652 = (rtName : LocaleString).add(rtSuffix);
+                    result2 = (name2 : LocaleString).add(suffix);
                 case Skin(_):
-                    var rtName = i.getOnlyName(rtNeutral7166);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral2);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult6652 = (rtName : LocaleString).add(rtSuffix);
+                    result2 = (name2 : LocaleString).add(suffix);
                 case Head(_):
-                    var rtName = i.getOnlyName(rtNeutral7166);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral2);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult6652 = (rtName : LocaleString).add(rtSuffix);
+                    result2 = (name2 : LocaleString).add(suffix);
                 case Aspect(_):
-                    var rtName = i.getOnlyName(rtNeutral7166);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral2);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult6652 = (rtName : LocaleString).add(rtSuffix);
+                    result2 = (name2 : LocaleString).add(suffix);
                 case BossRushStatueUnlock(_):
-                    var rtName = i.getOnlyName(rtNeutral7166);
-                    var rtSuffix: String;
+                    var name2 = i.getOnlyName(neutral2);
+                    var suffix: String;
                     if (i.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(i.getNameSuffix());
+                        suffix = (" " : LocaleString).add(i.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    rtResult6652 = (rtName : LocaleString).add(rtSuffix);
+                    result2 = (name2 : LocaleString).add(suffix);
             }
-            var rtResult: String = rtResult6652;
-            var rtResult2 = rtResult6652;
-            super.popText(langT2._("Ouvert avec : ::key:: !",{ key: rtResult2 }), 16768768);
+            var result3: String = result2;
+            var result4 = result2;
+            super.popText(langT2._("Ouvert avec : ::key:: !",{ key: result4 }), 16768768);
             this._level.game.hero.inventory.removeOne(this.door.keyKind);
             var me: HUD = HUD.ME;
             me.keyStock.removeChildren();

@@ -170,10 +170,10 @@ class CustomItemManager extends Process {
             all = cast this.metaItems;
         } else {
             if (this.group != null) {
-                var rtIterator855Rows = Data.item.all;
-                var rtIterator855Index: Int = 0;
-                while (rtIterator855Index < rtIterator855Rows.length) {
-                    var s = rtIterator855Rows[rtIterator855Index++];
+                var iterator855Rows = Data.item.all;
+                var iterator855Index: Int = 0;
+                while (iterator855Index < iterator855Rows.length) {
+                    var s = iterator855Rows[iterator855Index++];
                     if (s.group.toInt() == this.group && s.droppable && !tool.DLC.itemIsPressHidden(s.id.toString())) {
                         all.push(s.id.toString());
                     }

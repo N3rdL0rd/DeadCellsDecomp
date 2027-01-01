@@ -52,8 +52,8 @@ class SideDoor extends en.inter.Exit {
         var hSprite2: HSprite = this._level.slib.h_get("enterDoorGrid", 0.5, 1);
         this.grid = hSprite2;
         nrmShader = new NormalMap(this._level.norm);
-        var nrmShaderScale__2: h3d.Vector = nrmShader.scale;
-        nrmShaderScale__2.set((this.dir < 0 ? -1.0 : 1.0), 1.0, 1.0);
+        var nrmShaderScale: h3d.Vector = nrmShader.scale;
+        nrmShaderScale.set((this.dir < 0 ? -1.0 : 1.0), 1.0, 1.0);
         (cast this.grid.addShader(nrmShader) : NormalMap);
         this._level.scroller.addChildAt(this.grid, Const.DP_ROOM_WALLS);
         this.grid.blendMode = h2d.BlendMode.None;
@@ -64,11 +64,11 @@ class SideDoor extends en.inter.Exit {
             light.invalidateDebug = true;
             light.l.setColor(destColor2);
             var destColor3: Int = cast(this.destColor, Int);
-            var rtChannelScale: Float = 0.00392156862745098;
-            var value: Float = (destColor3 >> 16 & 255) * rtChannelScale;
-            var value2: Float = (destColor3 >> 8 & 255) * rtChannelScale;
-            var value3: Float = (destColor3 & 255) * rtChannelScale;
-            var value4: Float = (destColor3 >>> 24) * rtChannelScale;
+            var channelScale: Float = 0.00392156862745098;
+            var value: Float = (destColor3 >> 16 & 255) * channelScale;
+            var value2: Float = (destColor3 >> 8 & 255) * channelScale;
+            var value3: Float = (destColor3 & 255) * channelScale;
+            var value4: Float = (destColor3 >>> 24) * channelScale;
             var value5: Float = value * 0.3;
             var value6: Float = value2 * 0.3;
             var value7: Float = value3 * 0.3;

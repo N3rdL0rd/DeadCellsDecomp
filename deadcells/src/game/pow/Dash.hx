@@ -152,11 +152,11 @@ class Dash extends Power {
         (cast this.owner : en.Hero).spr.anim.play("dash", null, null).loop(null);
         tool.OnionSkin.fromEntity((cast this.owner : en.Hero), null, 16777011, 1.0, 1.0, false);
         if (isBack) {
-            var rtPaired26693Obj = this.owner._level.lAudio;
-            rtPaired26693Obj.playEvent(hxd.Res.sfx.enm.enm_berserk_release1, null, null, null);
+            var paired26693Obj = this.owner._level.lAudio;
+            paired26693Obj.playEvent(hxd.Res.sfx.enm.enm_berserk_release1, null, null, null);
         } else {
-            var rtPaired26882Obj = this.owner._level.lAudio;
-            rtPaired26882Obj.playEvent(hxd.Res.sfx.enm.enm_berserk_release2, null, null, null);
+            var paired26882Obj = this.owner._level.lAudio;
+            paired26882Obj.playEvent(hxd.Res.sfx.enm.enm_berserk_release2, null, null, null);
         }
         this.startCX = o.cx;
         this.startX = o.getFootX();

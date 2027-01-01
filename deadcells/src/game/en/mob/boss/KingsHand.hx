@@ -872,7 +872,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var marker: Marker = downcast2[0];
             var unusedCX = marker.cx + this.bossRoom.x;
             var n12: Int = marker.cy + this.bossRoom.y;
-            var rpUid = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
+            var uid = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
             var spawnY=n12;    var width: Int = marker.width;
             var height: Int = marker.height;
             var bossRushModifiers2: KingsHandBossRushModifiers = this.bossRushModifiers;
@@ -1442,15 +1442,15 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cx: Int = cast(x, Int);
         var levelMap3: LevelMap = this.getLevelMap();
         var e: en.Mob = en.Mob.create(k, this._level, cx, cy, levelMap3.mobDmgTier);
-        var shared99999_0: Float = 99999.0;
-        e.setAffectS(35, shared99999_0);
+        var value: Float = 99999.0;
+        e.setAffectS(35, value);
         e.setAffectS(63, 3.0);
         e.setNemesisTarget(this.aTarget);
         var i: Int = 0;
         var countAffect: Int = super.countAffect(115);
         while (i < countAffect) {
             i++;
-            e.setAffectS(115, shared99999_0, cast 0, null);
+            e.setAffectS(115, value, cast 0, null);
         }
         e.reveal();
         if (cast(elite, Bool)) {
@@ -2745,8 +2745,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var flag4: Bool;
             if (this.stompLeft != -1.0 || this.stompRight != -1.0) {
                 var cd5: tool.Cooldown = this.cd;
-                var rpCd = this.cd;
-                var frames: Float = cast(super.getOldSkillInfos("ccStomp2").props.tick, Float) * rpCd.baseFps;
+                var cd = this.cd;
+                var frames: Float = cast(super.getOldSkillInfos("ccStomp2").props.tick, Float) * cd.baseFps;
                 var flag5: Bool;
                 if (cd5.has("stompProgress")) {
                     flag5 = true;
@@ -2765,8 +2765,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this.stompLeft != -1.0) {
                     this.stompLeft -= cast(inf.props.speed, Float);
                     var hasColl: Bool;
-                var rpLeft = this.stompLeft;
-                if (!(this.stompStart - cast(inf.props.distance, Float) >= rpLeft)) {
+                var left2 = this.stompLeft;
+                if (!(this.stompStart - cast(inf.props.distance, Float) >= left2)) {
                         var levelMap: LevelMap = this.getLevelMap();
                         var stompLeft2: Int = Std.int(this.stompLeft);
                         var stompY2: Int = this.stompY;

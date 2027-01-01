@@ -229,8 +229,8 @@ class Blueprint extends en.Loot {
             });
             pt = dh.getBest();
             if (pt != null) {
-                var rtMotionSelf = this;
-                rtMotionSelf.dir = rtMotionSelf.dir * -1;
+                var motionSelf = this;
+                motionSelf.dir = motionSelf.dir * -1;
                 super.setPosCase(pt.x, pt.y, null, null);
             } else {
                 super.destroy();

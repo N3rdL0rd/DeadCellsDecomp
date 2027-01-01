@@ -494,14 +494,14 @@ class Golem extends en.Mob {
         var n: Int = 5 + Std.random(2);
         for (i in 0...n) {
             var assetsFxEnemy: SpriteLib = Assets.fxEnemy;
-            var rtChooser:Int->Int = null;
-            var rtParent:Null<h2d.Object> = null;
-            var rtFirst = 0;
-            if (rtFirst < 0 || !assetsFxEnemy.groups.exists("golemOrgue") || (assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length <= rtFirst) {
+            var chooser:Int->Int = null;
+            var parent:Null<h2d.Object> = null;
+            var first = 0;
+            if (first < 0 || !assetsFxEnemy.groups.exists("golemOrgue") || (assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length <= first) {
                 throw "Unknown group " + "golemOrgue";
             }
-            var rtChooser2: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
-            var e: HSprite = assetsFxEnemy.h_get("golemOrgue", rtChooser2((assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length), rtParent);
+            var chooser2: ((Int) -> Int) = (chooser == null ? Std.random : chooser);
+            var e: HSprite = assetsFxEnemy.h_get("golemOrgue", chooser2((assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length), parent);
             e.setCenterRatio(0.5, 0.95);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
             e.x = (tcx + 0.2 + 0.6 * i / n) * 24.0;

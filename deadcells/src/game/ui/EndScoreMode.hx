@@ -337,24 +337,24 @@ class EndScoreMode extends Process {
             this.cm.update(this.tmod);
             if (!this.controller.isInputLocked() && !this.cd.has("lockCtrl")) {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
-                var rtInputAction602: Int = 16;
+                var inputAction: Int = 16;
                 var isPressed: Bool;
                 if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                     var parent2: tool.Controller = controller2.parent;
-                    if (!parent2.padIsPressed(parent2.bindings.padA[rtInputAction602]) && !parent2.padIsPressed(parent2.bindings.padB[rtInputAction602]) && !parent2.padIsPressed(parent2.bindings.padC[rtInputAction602])) {
-                        var primary: Int = parent2.bindings.primary[rtInputAction602];
+                    if (!parent2.padIsPressed(parent2.bindings.padA[inputAction]) && !parent2.padIsPressed(parent2.bindings.padB[inputAction]) && !parent2.padIsPressed(parent2.bindings.padC[inputAction])) {
+                        var primary: Int = parent2.bindings.primary[inputAction];
                         var isPressed2: Bool = parent2.mode & tool.Controller.ENABLE_KEY == 0
                             || primary < 0 ? false : hxd.Key.isPressed(primary);
                         var isPressed3: Bool;
                         if (!isPressed2) {
-                            var secondary: Int = parent2.bindings.secondary[rtInputAction602];
+                            var secondary: Int = parent2.bindings.secondary[inputAction];
                             isPressed3 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                                 || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                         } else {
                             isPressed3 = true;
                         }
                         if (!isPressed3) {
-                            var third: Int = parent2.bindings.third[rtInputAction602];
+                            var third: Int = parent2.bindings.third[inputAction];
                             isPressed = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third));
                         } else {
                             isPressed = true;
@@ -379,23 +379,23 @@ class EndScoreMode extends Process {
                     }
                 } else {
                     var controller3: tool.Controller.ControllerAccess = this.controller;
-                    var rtInputAction3452: Int = 14;
+                    var inputAction2: Int = 14;
                     var isPressed4: Bool;
                     if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                         var parent3: tool.Controller = controller3.parent;
-                        if (!parent3.padIsPressed(parent3.bindings.padA[rtInputAction3452]) && !parent3.padIsPressed(parent3.bindings.padB[rtInputAction3452]) && !parent3.padIsPressed(parent3.bindings.padC[rtInputAction3452])) {
-                            var primary2: Int = parent3.bindings.primary[rtInputAction3452];
+                        if (!parent3.padIsPressed(parent3.bindings.padA[inputAction2]) && !parent3.padIsPressed(parent3.bindings.padB[inputAction2]) && !parent3.padIsPressed(parent3.bindings.padC[inputAction2])) {
+                            var primary2: Int = parent3.bindings.primary[inputAction2];
                             var isPressed5: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isPressed(primary2));
                             var isPressed6: Bool;
                             if (!isPressed5) {
-                                var secondary2: Int = parent3.bindings.secondary[rtInputAction3452];
+                                var secondary2: Int = parent3.bindings.secondary[inputAction2];
                                 isPressed6 = parent3.mode & tool.Controller.ENABLE_KEY == 0
                                     || secondary2 < 0 ? false : hxd.Key.isPressed(secondary2);
                             } else {
                                 isPressed6 = true;
                             }
                             if (!isPressed6) {
-                                var third2: Int = parent3.bindings.third[rtInputAction3452];
+                                var third2: Int = parent3.bindings.third[inputAction2];
                                 isPressed4 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isPressed(third2));
                             } else {
                                 isPressed4 = true;

@@ -244,14 +244,14 @@ class HeadSelector extends GridSelector {
                 }
                 var fromItem2: tool.InventItem = tool.InventItem.fromItem(head3.id, null);
                 var tier:String = null;
-                var rpShortName = false;
+                var shortName = false;
                 var untranslated: String;
                 if (fromItem2.hasAffix("Legendary")) {
                     var langT: GetText = Lang.t;
                     var kind2: tool.InventItemKind = fromItem2.kind;
                     switch (kind2) {
                         case Weapon(_):
-                            var onlyName: String = fromItem2.getOnlyName(rpShortName);
+                            var onlyName: String = fromItem2.getOnlyName(shortName);
                             if (fromItem2.hasLevels()) {
                                 str = (" " : LocaleString).add(fromItem2.getNameSuffix());
                             } else {
@@ -259,7 +259,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName : LocaleString).add(str);
                         case Active(_):
-                            var onlyName2: String = fromItem2.getOnlyName(rpShortName);
+                            var onlyName2: String = fromItem2.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem2.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -268,7 +268,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName2 : LocaleString).add(suffixText);
                         case Talisman(_):
-                            var onlyName3: String = fromItem2.getOnlyName(rpShortName);
+                            var onlyName3: String = fromItem2.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem2.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -277,7 +277,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName3 : LocaleString).add(suffixText);
                         case BagItem(_):
-                            var onlyName4: String = fromItem2.getOnlyName(rpShortName);
+                            var onlyName4: String = fromItem2.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem2.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -288,7 +288,7 @@ class HeadSelector extends GridSelector {
                         case __D_Passive:
                             str = "";
                         case Consumable(_):
-                            var onlyName5: String = fromItem2.getOnlyName(rpShortName);
+                            var onlyName5: String = fromItem2.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem2.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -297,7 +297,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName5 : LocaleString).add(suffixText);
                         case PreciousLoot(_):
-                            var onlyName6: String = fromItem2.getOnlyName(rpShortName);
+                            var onlyName6: String = fromItem2.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem2.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -306,7 +306,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName6 : LocaleString).add(suffixText);
                         case Meta(_):
-                            var onlyName7: String = fromItem2.getOnlyName(rpShortName);
+                            var onlyName7: String = fromItem2.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem2.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -315,7 +315,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName7 : LocaleString).add(suffixText);
                         case Perk(_):
-                            var onlyName8: String = fromItem2.getOnlyName(rpShortName);
+                            var onlyName8: String = fromItem2.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem2.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -324,7 +324,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName8 : LocaleString).add(suffixText);
                         case Skin(_):
-                            var onlyName9: String = fromItem2.getOnlyName(rpShortName);
+                            var onlyName9: String = fromItem2.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem2.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -333,7 +333,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName9 : LocaleString).add(suffixText);
                         case Head(_):
-                            var onlyName10: String = fromItem2.getOnlyName(rpShortName);
+                            var onlyName10: String = fromItem2.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem2.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -342,7 +342,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName10 : LocaleString).add(suffixText);
                         case Aspect(_):
-                            var onlyName11: String = fromItem2.getOnlyName(rpShortName);
+                            var onlyName11: String = fromItem2.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem2.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -351,7 +351,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName11 : LocaleString).add(suffixText);
                         case BossRushStatueUnlock(_):
-                            var onlyName12: String = fromItem2.getOnlyName(rpShortName);
+                            var onlyName12: String = fromItem2.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem2.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -367,7 +367,7 @@ class HeadSelector extends GridSelector {
                         var kind3: tool.InventItemKind = fromItem2.kind;
                         switch (kind3) {
                             case Weapon(_):
-                                var onlyName13: String = fromItem2.getOnlyName(rpShortName);
+                                var onlyName13: String = fromItem2.getOnlyName(shortName);
                                 if (fromItem2.hasLevels()) {
                                     text = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                 } else {
@@ -375,7 +375,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName13 : LocaleString).add(text);
                             case Active(_):
-                                var onlyName14: String = fromItem2.getOnlyName(rpShortName);
+                                var onlyName14: String = fromItem2.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem2.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -384,7 +384,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName14 : LocaleString).add(suffixText);
                             case Talisman(_):
-                                var onlyName15: String = fromItem2.getOnlyName(rpShortName);
+                                var onlyName15: String = fromItem2.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem2.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -393,7 +393,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName15 : LocaleString).add(suffixText);
                             case BagItem(_):
-                                var onlyName16: String = fromItem2.getOnlyName(rpShortName);
+                                var onlyName16: String = fromItem2.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem2.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -404,7 +404,7 @@ class HeadSelector extends GridSelector {
                             case __D_Passive:
                                 text = "";
                             case Consumable(_):
-                                var onlyName17: String = fromItem2.getOnlyName(rpShortName);
+                                var onlyName17: String = fromItem2.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem2.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -413,7 +413,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName17 : LocaleString).add(suffixText);
                             case PreciousLoot(_):
-                                var onlyName18: String = fromItem2.getOnlyName(rpShortName);
+                                var onlyName18: String = fromItem2.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem2.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -422,7 +422,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName18 : LocaleString).add(suffixText);
                             case Meta(_):
-                                var onlyName19: String = fromItem2.getOnlyName(rpShortName);
+                                var onlyName19: String = fromItem2.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem2.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -431,7 +431,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName19 : LocaleString).add(suffixText);
                             case Perk(_):
-                                var onlyName20: String = fromItem2.getOnlyName(rpShortName);
+                                var onlyName20: String = fromItem2.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem2.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -440,7 +440,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName20 : LocaleString).add(suffixText);
                             case Skin(_):
-                                var onlyName21: String = fromItem2.getOnlyName(rpShortName);
+                                var onlyName21: String = fromItem2.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem2.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -449,7 +449,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName21 : LocaleString).add(suffixText);
                             case Head(_):
-                                var onlyName22: String = fromItem2.getOnlyName(rpShortName);
+                                var onlyName22: String = fromItem2.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem2.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -458,7 +458,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName22 : LocaleString).add(suffixText);
                             case Aspect(_):
-                                var onlyName23: String = fromItem2.getOnlyName(rpShortName);
+                                var onlyName23: String = fromItem2.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem2.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -467,7 +467,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName23 : LocaleString).add(suffixText);
                             case BossRushStatueUnlock(_):
-                                var onlyName24: String = fromItem2.getOnlyName(rpShortName);
+                                var onlyName24: String = fromItem2.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem2.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1369,7 +1369,7 @@ class HeadSelector extends GridSelector {
                                 var kind14: tool.InventItemKind = fromItem2.kind;
                                 switch (kind14) {
                                     case Weapon(_):
-                                        var onlyName97: String = fromItem2.getOnlyName(rpShortName);
+                                        var onlyName97: String = fromItem2.getOnlyName(shortName);
                                         if (fromItem2.hasLevels()) {
                                             text = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
@@ -1377,7 +1377,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName97 : LocaleString).add(text);
                                     case Active(_):
-                                        var onlyName98: String = fromItem2.getOnlyName(rpShortName);
+                                        var onlyName98: String = fromItem2.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem2.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1386,7 +1386,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName98 : LocaleString).add(suffixText);
                                     case Talisman(_):
-                                        var onlyName99: String = fromItem2.getOnlyName(rpShortName);
+                                        var onlyName99: String = fromItem2.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem2.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1395,7 +1395,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName99 : LocaleString).add(suffixText);
                                     case BagItem(_):
-                                        var onlyName100: String = fromItem2.getOnlyName(rpShortName);
+                                        var onlyName100: String = fromItem2.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem2.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1406,7 +1406,7 @@ class HeadSelector extends GridSelector {
                                     case __D_Passive:
                                         text = "";
                                     case Consumable(_):
-                                        var onlyName101: String = fromItem2.getOnlyName(rpShortName);
+                                        var onlyName101: String = fromItem2.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem2.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1415,7 +1415,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName101 : LocaleString).add(suffixText);
                                     case PreciousLoot(_):
-                                        var onlyName102: String = fromItem2.getOnlyName(rpShortName);
+                                        var onlyName102: String = fromItem2.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem2.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1424,7 +1424,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName102 : LocaleString).add(suffixText);
                                     case Meta(_):
-                                        var onlyName103: String = fromItem2.getOnlyName(rpShortName);
+                                        var onlyName103: String = fromItem2.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem2.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1433,7 +1433,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName103 : LocaleString).add(suffixText);
                                     case Perk(_):
-                                        var onlyName104: String = fromItem2.getOnlyName(rpShortName);
+                                        var onlyName104: String = fromItem2.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem2.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1442,7 +1442,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName104 : LocaleString).add(suffixText);
                                     case Skin(_):
-                                        var onlyName105: String = fromItem2.getOnlyName(rpShortName);
+                                        var onlyName105: String = fromItem2.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem2.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1451,7 +1451,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName105 : LocaleString).add(suffixText);
                                     case Head(_):
-                                        var onlyName106: String = fromItem2.getOnlyName(rpShortName);
+                                        var onlyName106: String = fromItem2.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem2.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1460,7 +1460,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName106 : LocaleString).add(suffixText);
                                     case Aspect(_):
-                                        var onlyName107: String = fromItem2.getOnlyName(rpShortName);
+                                        var onlyName107: String = fromItem2.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem2.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1469,7 +1469,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName107 : LocaleString).add(suffixText);
                                     case BossRushStatueUnlock(_):
-                                        var onlyName108: String = fromItem2.getOnlyName(rpShortName);
+                                        var onlyName108: String = fromItem2.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem2.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1485,7 +1485,7 @@ class HeadSelector extends GridSelector {
                                     var kind15: tool.InventItemKind = fromItem2.kind;
                                     switch (kind15) {
                                         case Weapon(_):
-                                            var onlyName109: String = fromItem2.getOnlyName(rpShortName);
+                                            var onlyName109: String = fromItem2.getOnlyName(shortName);
                                             if (fromItem2.hasLevels()) {
                                                 text = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
@@ -1493,7 +1493,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName109 : LocaleString).add(text);
                                         case Active(_):
-                                            var onlyName110: String = fromItem2.getOnlyName(rpShortName);
+                                            var onlyName110: String = fromItem2.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem2.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1502,7 +1502,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName110 : LocaleString).add(suffixText);
                                         case Talisman(_):
-                                            var onlyName111: String = fromItem2.getOnlyName(rpShortName);
+                                            var onlyName111: String = fromItem2.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem2.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1511,7 +1511,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName111 : LocaleString).add(suffixText);
                                         case BagItem(_):
-                                            var onlyName112: String = fromItem2.getOnlyName(rpShortName);
+                                            var onlyName112: String = fromItem2.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem2.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1522,7 +1522,7 @@ class HeadSelector extends GridSelector {
                                         case __D_Passive:
                                             text = "";
                                         case Consumable(_):
-                                            var onlyName113: String = fromItem2.getOnlyName(rpShortName);
+                                            var onlyName113: String = fromItem2.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem2.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1531,7 +1531,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName113 : LocaleString).add(suffixText);
                                         case PreciousLoot(_):
-                                            var onlyName114: String = fromItem2.getOnlyName(rpShortName);
+                                            var onlyName114: String = fromItem2.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem2.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1540,7 +1540,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName114 : LocaleString).add(suffixText);
                                         case Meta(_):
-                                            var onlyName115: String = fromItem2.getOnlyName(rpShortName);
+                                            var onlyName115: String = fromItem2.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem2.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1549,7 +1549,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName115 : LocaleString).add(suffixText);
                                         case Perk(_):
-                                            var onlyName116: String = fromItem2.getOnlyName(rpShortName);
+                                            var onlyName116: String = fromItem2.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem2.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1558,7 +1558,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName116 : LocaleString).add(suffixText);
                                         case Skin(_):
-                                            var onlyName117: String = fromItem2.getOnlyName(rpShortName);
+                                            var onlyName117: String = fromItem2.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem2.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1567,7 +1567,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName117 : LocaleString).add(suffixText);
                                         case Head(_):
-                                            var onlyName118: String = fromItem2.getOnlyName(rpShortName);
+                                            var onlyName118: String = fromItem2.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem2.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1576,7 +1576,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName118 : LocaleString).add(suffixText);
                                         case Aspect(_):
-                                            var onlyName119: String = fromItem2.getOnlyName(rpShortName);
+                                            var onlyName119: String = fromItem2.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem2.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1585,7 +1585,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName119 : LocaleString).add(suffixText);
                                         case BossRushStatueUnlock(_):
-                                            var onlyName120: String = fromItem2.getOnlyName(rpShortName);
+                                            var onlyName120: String = fromItem2.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem2.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1601,7 +1601,7 @@ class HeadSelector extends GridSelector {
                                         var kind16: tool.InventItemKind = fromItem2.kind;
                                         switch (kind16) {
                                             case Weapon(_):
-                                                var onlyName121: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName121: String = fromItem2.getOnlyName(shortName);
                                                 if (fromItem2.hasLevels()) {
                                                     text = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
@@ -1609,7 +1609,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName121 : LocaleString).add(text);
                                             case Active(_):
-                                                var onlyName122: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName122: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1618,7 +1618,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName122 : LocaleString).add(suffixText);
                                             case Talisman(_):
-                                                var onlyName123: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName123: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1627,7 +1627,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName123 : LocaleString).add(suffixText);
                                             case BagItem(_):
-                                                var onlyName124: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName124: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1638,7 +1638,7 @@ class HeadSelector extends GridSelector {
                                             case __D_Passive:
                                                 text = "";
                                             case Consumable(_):
-                                                var onlyName125: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName125: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1647,7 +1647,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName125 : LocaleString).add(suffixText);
                                             case PreciousLoot(_):
-                                                var onlyName126: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName126: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1656,7 +1656,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName126 : LocaleString).add(suffixText);
                                             case Meta(_):
-                                                var onlyName127: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName127: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1665,7 +1665,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName127 : LocaleString).add(suffixText);
                                             case Perk(_):
-                                                var onlyName128: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName128: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1674,7 +1674,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName128 : LocaleString).add(suffixText);
                                             case Skin(_):
-                                                var onlyName129: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName129: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1683,7 +1683,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName129 : LocaleString).add(suffixText);
                                             case Head(_):
-                                                var onlyName130: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName130: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1692,7 +1692,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName130 : LocaleString).add(suffixText);
                                             case Aspect(_):
-                                                var onlyName131: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName131: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1701,7 +1701,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName131 : LocaleString).add(suffixText);
                                             case BossRushStatueUnlock(_):
-                                                var onlyName132: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName132: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1715,7 +1715,7 @@ class HeadSelector extends GridSelector {
                                         var kind17: tool.InventItemKind = fromItem2.kind;
                                         switch (kind17) {
                                             case Weapon(_):
-                                                var onlyName133: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName133: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1724,7 +1724,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated = (onlyName133 : LocaleString).add(suffixText);
                                             case Active(_):
-                                                var onlyName134: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName134: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1733,7 +1733,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated = (onlyName134 : LocaleString).add(suffixText);
                                             case Talisman(_):
-                                                var onlyName135: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName135: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1742,7 +1742,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated = (onlyName135 : LocaleString).add(suffixText);
                                             case BagItem(_):
-                                                var onlyName136: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName136: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1753,7 +1753,7 @@ class HeadSelector extends GridSelector {
                                             case __D_Passive:
                                                 untranslated = "";
                                             case Consumable(_):
-                                                var onlyName137: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName137: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1762,7 +1762,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated = (onlyName137 : LocaleString).add(suffixText);
                                             case PreciousLoot(_):
-                                                var onlyName138: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName138: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1771,7 +1771,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated = (onlyName138 : LocaleString).add(suffixText);
                                             case Meta(_):
-                                                var onlyName139: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName139: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1780,7 +1780,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated = (onlyName139 : LocaleString).add(suffixText);
                                             case Perk(_):
-                                                var onlyName140: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName140: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1789,7 +1789,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated = (onlyName140 : LocaleString).add(suffixText);
                                             case Skin(_):
-                                                var onlyName141: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName141: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1798,7 +1798,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated = (onlyName141 : LocaleString).add(suffixText);
                                             case Head(_):
-                                                var onlyName142: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName142: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1807,7 +1807,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated = (onlyName142 : LocaleString).add(suffixText);
                                             case Aspect(_):
-                                                var onlyName143: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName143: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1816,7 +1816,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated = (onlyName143 : LocaleString).add(suffixText);
                                             case BossRushStatueUnlock(_):
-                                                var onlyName144: String = fromItem2.getOnlyName(rpShortName);
+                                                var onlyName144: String = fromItem2.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
@@ -1854,14 +1854,14 @@ class HeadSelector extends GridSelector {
                 }
                 var fromItem3: tool.InventItem = tool.InventItem.fromItem(head5.id, null);
                 var tier:String = null;
-                var rpShortName = false;
+                var shortName = false;
                 var untranslated2: String;
                 if (fromItem3.hasAffix("Legendary")) {
                     var langT11: GetText = Lang.t;
                     var kind18: tool.InventItemKind = fromItem3.kind;
                     switch (kind18) {
                         case Weapon(_):
-                            var onlyName145: String = fromItem3.getOnlyName(rpShortName);
+                            var onlyName145: String = fromItem3.getOnlyName(shortName);
                             if (fromItem3.hasLevels()) {
                                 str = (" " : LocaleString).add(fromItem3.getNameSuffix());
                             } else {
@@ -1869,7 +1869,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName145 : LocaleString).add(str);
                         case Active(_):
-                            var onlyName146: String = fromItem3.getOnlyName(rpShortName);
+                            var onlyName146: String = fromItem3.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem3.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -1878,7 +1878,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName146 : LocaleString).add(suffixText);
                         case Talisman(_):
-                            var onlyName147: String = fromItem3.getOnlyName(rpShortName);
+                            var onlyName147: String = fromItem3.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem3.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -1887,7 +1887,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName147 : LocaleString).add(suffixText);
                         case BagItem(_):
-                            var onlyName148: String = fromItem3.getOnlyName(rpShortName);
+                            var onlyName148: String = fromItem3.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem3.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -1898,7 +1898,7 @@ class HeadSelector extends GridSelector {
                         case __D_Passive:
                             str = "";
                         case Consumable(_):
-                            var onlyName149: String = fromItem3.getOnlyName(rpShortName);
+                            var onlyName149: String = fromItem3.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem3.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -1907,7 +1907,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName149 : LocaleString).add(suffixText);
                         case PreciousLoot(_):
-                            var onlyName150: String = fromItem3.getOnlyName(rpShortName);
+                            var onlyName150: String = fromItem3.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem3.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -1916,7 +1916,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName150 : LocaleString).add(suffixText);
                         case Meta(_):
-                            var onlyName151: String = fromItem3.getOnlyName(rpShortName);
+                            var onlyName151: String = fromItem3.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem3.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -1925,7 +1925,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName151 : LocaleString).add(suffixText);
                         case Perk(_):
-                            var onlyName152: String = fromItem3.getOnlyName(rpShortName);
+                            var onlyName152: String = fromItem3.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem3.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -1934,7 +1934,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName152 : LocaleString).add(suffixText);
                         case Skin(_):
-                            var onlyName153: String = fromItem3.getOnlyName(rpShortName);
+                            var onlyName153: String = fromItem3.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem3.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -1943,7 +1943,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName153 : LocaleString).add(suffixText);
                         case Head(_):
-                            var onlyName154: String = fromItem3.getOnlyName(rpShortName);
+                            var onlyName154: String = fromItem3.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem3.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -1952,7 +1952,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName154 : LocaleString).add(suffixText);
                         case Aspect(_):
-                            var onlyName155: String = fromItem3.getOnlyName(rpShortName);
+                            var onlyName155: String = fromItem3.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem3.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -1961,7 +1961,7 @@ class HeadSelector extends GridSelector {
                             }
                             str = (onlyName155 : LocaleString).add(suffixText);
                         case BossRushStatueUnlock(_):
-                            var onlyName156: String = fromItem3.getOnlyName(rpShortName);
+                            var onlyName156: String = fromItem3.getOnlyName(shortName);
                             var suffixText: String;
                             if (fromItem3.hasLevels()) {
                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -1977,7 +1977,7 @@ class HeadSelector extends GridSelector {
                         var kind19: tool.InventItemKind = fromItem3.kind;
                         switch (kind19) {
                             case Weapon(_):
-                                var onlyName157: String = fromItem3.getOnlyName(rpShortName);
+                                var onlyName157: String = fromItem3.getOnlyName(shortName);
                                 if (fromItem3.hasLevels()) {
                                     text = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                 } else {
@@ -1985,7 +1985,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName157 : LocaleString).add(text);
                             case Active(_):
-                                var onlyName158: String = fromItem3.getOnlyName(rpShortName);
+                                var onlyName158: String = fromItem3.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem3.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -1994,7 +1994,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName158 : LocaleString).add(suffixText);
                             case Talisman(_):
-                                var onlyName159: String = fromItem3.getOnlyName(rpShortName);
+                                var onlyName159: String = fromItem3.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem3.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -2003,7 +2003,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName159 : LocaleString).add(suffixText);
                             case BagItem(_):
-                                var onlyName160: String = fromItem3.getOnlyName(rpShortName);
+                                var onlyName160: String = fromItem3.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem3.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -2014,7 +2014,7 @@ class HeadSelector extends GridSelector {
                             case __D_Passive:
                                 text = "";
                             case Consumable(_):
-                                var onlyName161: String = fromItem3.getOnlyName(rpShortName);
+                                var onlyName161: String = fromItem3.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem3.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -2023,7 +2023,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName161 : LocaleString).add(suffixText);
                             case PreciousLoot(_):
-                                var onlyName162: String = fromItem3.getOnlyName(rpShortName);
+                                var onlyName162: String = fromItem3.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem3.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -2032,7 +2032,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName162 : LocaleString).add(suffixText);
                             case Meta(_):
-                                var onlyName163: String = fromItem3.getOnlyName(rpShortName);
+                                var onlyName163: String = fromItem3.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem3.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -2041,7 +2041,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName163 : LocaleString).add(suffixText);
                             case Perk(_):
-                                var onlyName164: String = fromItem3.getOnlyName(rpShortName);
+                                var onlyName164: String = fromItem3.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem3.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -2050,7 +2050,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName164 : LocaleString).add(suffixText);
                             case Skin(_):
-                                var onlyName165: String = fromItem3.getOnlyName(rpShortName);
+                                var onlyName165: String = fromItem3.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem3.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -2059,7 +2059,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName165 : LocaleString).add(suffixText);
                             case Head(_):
-                                var onlyName166: String = fromItem3.getOnlyName(rpShortName);
+                                var onlyName166: String = fromItem3.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem3.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -2068,7 +2068,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName166 : LocaleString).add(suffixText);
                             case Aspect(_):
-                                var onlyName167: String = fromItem3.getOnlyName(rpShortName);
+                                var onlyName167: String = fromItem3.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem3.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -2077,7 +2077,7 @@ class HeadSelector extends GridSelector {
                                 }
                                 text = (onlyName167 : LocaleString).add(suffixText);
                             case BossRushStatueUnlock(_):
-                                var onlyName168: String = fromItem3.getOnlyName(rpShortName);
+                                var onlyName168: String = fromItem3.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (fromItem3.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -2979,7 +2979,7 @@ class HeadSelector extends GridSelector {
                                 var kind30: tool.InventItemKind = fromItem3.kind;
                                 switch (kind30) {
                                     case Weapon(_):
-                                        var onlyName241: String = fromItem3.getOnlyName(rpShortName);
+                                        var onlyName241: String = fromItem3.getOnlyName(shortName);
                                         if (fromItem3.hasLevels()) {
                                             text = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
@@ -2987,7 +2987,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName241 : LocaleString).add(text);
                                     case Active(_):
-                                        var onlyName242: String = fromItem3.getOnlyName(rpShortName);
+                                        var onlyName242: String = fromItem3.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem3.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -2996,7 +2996,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName242 : LocaleString).add(suffixText);
                                     case Talisman(_):
-                                        var onlyName243: String = fromItem3.getOnlyName(rpShortName);
+                                        var onlyName243: String = fromItem3.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem3.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3005,7 +3005,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName243 : LocaleString).add(suffixText);
                                     case BagItem(_):
-                                        var onlyName244: String = fromItem3.getOnlyName(rpShortName);
+                                        var onlyName244: String = fromItem3.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem3.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3016,7 +3016,7 @@ class HeadSelector extends GridSelector {
                                     case __D_Passive:
                                         text = "";
                                     case Consumable(_):
-                                        var onlyName245: String = fromItem3.getOnlyName(rpShortName);
+                                        var onlyName245: String = fromItem3.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem3.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3025,7 +3025,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName245 : LocaleString).add(suffixText);
                                     case PreciousLoot(_):
-                                        var onlyName246: String = fromItem3.getOnlyName(rpShortName);
+                                        var onlyName246: String = fromItem3.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem3.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3034,7 +3034,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName246 : LocaleString).add(suffixText);
                                     case Meta(_):
-                                        var onlyName247: String = fromItem3.getOnlyName(rpShortName);
+                                        var onlyName247: String = fromItem3.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem3.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3043,7 +3043,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName247 : LocaleString).add(suffixText);
                                     case Perk(_):
-                                        var onlyName248: String = fromItem3.getOnlyName(rpShortName);
+                                        var onlyName248: String = fromItem3.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem3.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3052,7 +3052,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName248 : LocaleString).add(suffixText);
                                     case Skin(_):
-                                        var onlyName249: String = fromItem3.getOnlyName(rpShortName);
+                                        var onlyName249: String = fromItem3.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem3.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3061,7 +3061,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName249 : LocaleString).add(suffixText);
                                     case Head(_):
-                                        var onlyName250: String = fromItem3.getOnlyName(rpShortName);
+                                        var onlyName250: String = fromItem3.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem3.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3070,7 +3070,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName250 : LocaleString).add(suffixText);
                                     case Aspect(_):
-                                        var onlyName251: String = fromItem3.getOnlyName(rpShortName);
+                                        var onlyName251: String = fromItem3.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem3.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3079,7 +3079,7 @@ class HeadSelector extends GridSelector {
                                         }
                                         text = (onlyName251 : LocaleString).add(suffixText);
                                     case BossRushStatueUnlock(_):
-                                        var onlyName252: String = fromItem3.getOnlyName(rpShortName);
+                                        var onlyName252: String = fromItem3.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (fromItem3.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3095,7 +3095,7 @@ class HeadSelector extends GridSelector {
                                     var kind31: tool.InventItemKind = fromItem3.kind;
                                     switch (kind31) {
                                         case Weapon(_):
-                                            var onlyName253: String = fromItem3.getOnlyName(rpShortName);
+                                            var onlyName253: String = fromItem3.getOnlyName(shortName);
                                             if (fromItem3.hasLevels()) {
                                                 text = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
@@ -3103,7 +3103,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName253 : LocaleString).add(text);
                                         case Active(_):
-                                            var onlyName254: String = fromItem3.getOnlyName(rpShortName);
+                                            var onlyName254: String = fromItem3.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem3.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3112,7 +3112,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName254 : LocaleString).add(suffixText);
                                         case Talisman(_):
-                                            var onlyName255: String = fromItem3.getOnlyName(rpShortName);
+                                            var onlyName255: String = fromItem3.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem3.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3121,7 +3121,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName255 : LocaleString).add(suffixText);
                                         case BagItem(_):
-                                            var onlyName256: String = fromItem3.getOnlyName(rpShortName);
+                                            var onlyName256: String = fromItem3.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem3.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3132,7 +3132,7 @@ class HeadSelector extends GridSelector {
                                         case __D_Passive:
                                             text = "";
                                         case Consumable(_):
-                                            var onlyName257: String = fromItem3.getOnlyName(rpShortName);
+                                            var onlyName257: String = fromItem3.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem3.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3141,7 +3141,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName257 : LocaleString).add(suffixText);
                                         case PreciousLoot(_):
-                                            var onlyName258: String = fromItem3.getOnlyName(rpShortName);
+                                            var onlyName258: String = fromItem3.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem3.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3150,7 +3150,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName258 : LocaleString).add(suffixText);
                                         case Meta(_):
-                                            var onlyName259: String = fromItem3.getOnlyName(rpShortName);
+                                            var onlyName259: String = fromItem3.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem3.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3159,7 +3159,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName259 : LocaleString).add(suffixText);
                                         case Perk(_):
-                                            var onlyName260: String = fromItem3.getOnlyName(rpShortName);
+                                            var onlyName260: String = fromItem3.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem3.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3168,7 +3168,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName260 : LocaleString).add(suffixText);
                                         case Skin(_):
-                                            var onlyName261: String = fromItem3.getOnlyName(rpShortName);
+                                            var onlyName261: String = fromItem3.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem3.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3177,7 +3177,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName261 : LocaleString).add(suffixText);
                                         case Head(_):
-                                            var onlyName262: String = fromItem3.getOnlyName(rpShortName);
+                                            var onlyName262: String = fromItem3.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem3.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3186,7 +3186,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName262 : LocaleString).add(suffixText);
                                         case Aspect(_):
-                                            var onlyName263: String = fromItem3.getOnlyName(rpShortName);
+                                            var onlyName263: String = fromItem3.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem3.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3195,7 +3195,7 @@ class HeadSelector extends GridSelector {
                                             }
                                             text = (onlyName263 : LocaleString).add(suffixText);
                                         case BossRushStatueUnlock(_):
-                                            var onlyName264: String = fromItem3.getOnlyName(rpShortName);
+                                            var onlyName264: String = fromItem3.getOnlyName(shortName);
                                             var suffixText: String;
                                             if (fromItem3.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3211,7 +3211,7 @@ class HeadSelector extends GridSelector {
                                         var kind32: tool.InventItemKind = fromItem3.kind;
                                         switch (kind32) {
                                             case Weapon(_):
-                                                var onlyName265: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName265: String = fromItem3.getOnlyName(shortName);
                                                 if (fromItem3.hasLevels()) {
                                                     text = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
@@ -3219,7 +3219,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName265 : LocaleString).add(text);
                                             case Active(_):
-                                                var onlyName266: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName266: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3228,7 +3228,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName266 : LocaleString).add(suffixText);
                                             case Talisman(_):
-                                                var onlyName267: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName267: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3237,7 +3237,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName267 : LocaleString).add(suffixText);
                                             case BagItem(_):
-                                                var onlyName268: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName268: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3248,7 +3248,7 @@ class HeadSelector extends GridSelector {
                                             case __D_Passive:
                                                 text = "";
                                             case Consumable(_):
-                                                var onlyName269: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName269: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3257,7 +3257,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName269 : LocaleString).add(suffixText);
                                             case PreciousLoot(_):
-                                                var onlyName270: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName270: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3266,7 +3266,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName270 : LocaleString).add(suffixText);
                                             case Meta(_):
-                                                var onlyName271: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName271: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3275,7 +3275,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName271 : LocaleString).add(suffixText);
                                             case Perk(_):
-                                                var onlyName272: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName272: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3284,7 +3284,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName272 : LocaleString).add(suffixText);
                                             case Skin(_):
-                                                var onlyName273: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName273: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3293,7 +3293,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName273 : LocaleString).add(suffixText);
                                             case Head(_):
-                                                var onlyName274: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName274: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3302,7 +3302,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName274 : LocaleString).add(suffixText);
                                             case Aspect(_):
-                                                var onlyName275: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName275: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3311,7 +3311,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 text = (onlyName275 : LocaleString).add(suffixText);
                                             case BossRushStatueUnlock(_):
-                                                var onlyName276: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName276: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3325,7 +3325,7 @@ class HeadSelector extends GridSelector {
                                         var kind33: tool.InventItemKind = fromItem3.kind;
                                         switch (kind33) {
                                             case Weapon(_):
-                                                var onlyName277: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName277: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3334,7 +3334,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated2 = (onlyName277 : LocaleString).add(suffixText);
                                             case Active(_):
-                                                var onlyName278: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName278: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3343,7 +3343,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated2 = (onlyName278 : LocaleString).add(suffixText);
                                             case Talisman(_):
-                                                var onlyName279: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName279: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3352,7 +3352,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated2 = (onlyName279 : LocaleString).add(suffixText);
                                             case BagItem(_):
-                                                var onlyName280: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName280: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3363,7 +3363,7 @@ class HeadSelector extends GridSelector {
                                             case __D_Passive:
                                                 untranslated2 = "";
                                             case Consumable(_):
-                                                var onlyName281: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName281: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3372,7 +3372,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated2 = (onlyName281 : LocaleString).add(suffixText);
                                             case PreciousLoot(_):
-                                                var onlyName282: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName282: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3381,7 +3381,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated2 = (onlyName282 : LocaleString).add(suffixText);
                                             case Meta(_):
-                                                var onlyName283: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName283: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3390,7 +3390,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated2 = (onlyName283 : LocaleString).add(suffixText);
                                             case Perk(_):
-                                                var onlyName284: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName284: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3399,7 +3399,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated2 = (onlyName284 : LocaleString).add(suffixText);
                                             case Skin(_):
-                                                var onlyName285: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName285: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3408,7 +3408,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated2 = (onlyName285 : LocaleString).add(suffixText);
                                             case Head(_):
-                                                var onlyName286: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName286: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3417,7 +3417,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated2 = (onlyName286 : LocaleString).add(suffixText);
                                             case Aspect(_):
-                                                var onlyName287: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName287: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
@@ -3426,7 +3426,7 @@ class HeadSelector extends GridSelector {
                                                 }
                                                 untranslated2 = (onlyName287 : LocaleString).add(suffixText);
                                             case BossRushStatueUnlock(_):
-                                                var onlyName288: String = fromItem3.getOnlyName(rpShortName);
+                                                var onlyName288: String = fromItem3.getOnlyName(shortName);
                                                 var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());

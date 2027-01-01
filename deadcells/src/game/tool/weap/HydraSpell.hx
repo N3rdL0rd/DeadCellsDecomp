@@ -92,7 +92,7 @@ class HydraSpell extends tool.Weapon {
         var propsHitFx: String = super.get_curSkillInf().props.hitFx;
         var plays: Null<Int> = 1;
         var isLastCycle: Null<Bool> = this.isLastCycle();
-        var rtSmooth: Null<Bool> = null;
+        var smooth: Null<Bool> = null;
         var ownerSpr: h2d.Object = this.owner.spr;
         if (isLastCycle == null) {
             isLastCycle = false;
@@ -100,7 +100,7 @@ class HydraSpell extends tool.Weapon {
         if (plays == null) {
             plays = 99999;
         }
-        var hSprite: HSprite = assetsFxWeapon.h_get(propsHitFx, rtSmooth, ownerSpr);
+        var hSprite: HSprite = assetsFxWeapon.h_get(propsHitFx, smooth, ownerSpr);
         hSprite.anim.play(propsHitFx, plays, null);
         if (cast(isLastCycle, Bool)) {
             hSprite.anim.killAfterPlay();

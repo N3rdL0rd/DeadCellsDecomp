@@ -1346,14 +1346,14 @@ class DookuCastle extends BiomeDisp {
 
     public function addCustomParallaxElement(name: String, posX: Int, posY: Int, speedX: Float, speedY: Float): CustomParallaxElement {
         var levelSlib: SpriteLib = this.level.slib;
-        var rtChooser:Int->Int = null;
-        var rtParent:Null<h2d.Object> = null;
-        var rtFirst = 0;
-        if (name == null || rtFirst < 0 || !levelSlib.groups.exists(name) || (levelSlib.groups.get(name) : LibGroup).frames.length <= rtFirst) {
+        var chooser:Int->Int = null;
+        var parent:Null<h2d.Object> = null;
+        var first = 0;
+        if (name == null || first < 0 || !levelSlib.groups.exists(name) || (levelSlib.groups.get(name) : LibGroup).frames.length <= first) {
             throw "Unknown group " + name;
         }
         var currentGroup: LibGroup = (name == null ? levelSlib.currentGroup : levelSlib.groups.get(name));
-        var sprite: HSprite = levelSlib.h_get(name, (rtChooser == null ? Std.random : rtChooser)(currentGroup.frames.length), rtParent);
+        var sprite: HSprite = levelSlib.h_get(name, (chooser == null ? Std.random : chooser)(currentGroup.frames.length), parent);
         sprite.x = posX;
         sprite.y = posY;
         var element: CustomParallaxElement = { sprite: sprite, posX: posX, posY: posY, speedX: speedX, speedY: speedY };

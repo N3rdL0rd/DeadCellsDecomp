@@ -2023,10 +2023,10 @@ class Hero extends Entity {
                             flag = false;
                         }
                         if (flag) {
-                            var rpShort = false;
+                            var short = false;
                             switch (i.kind) {
                                 case Weapon(_):
-                                    var onlyName: String = i.getOnlyName(rpShort);
+                                    var onlyName: String = i.getOnlyName(short);
                                     var nameSuffix: String;
                                     if (i.hasLevels()) {
                                         text2 = " ";
@@ -2037,128 +2037,128 @@ class Hero extends Entity {
                                     }
                                     text2 = (onlyName : LocaleString).add(nameSuffix);
                                 case Active(_):
-                                    var onlyName2: String = i.getOnlyName(rpShort);
-                                    var rpSpace2: String;
+                                    var onlyName2: String = i.getOnlyName(short);
+                                    var space: String;
                                     if (i.hasLevels()) {
-                                        var rpSpace = " ";
-                                        rpSpace2 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                        var space2 = " ";
+                                        space = (space2 : LocaleString).add(i.getNameSuffix());
                                     } else {
-                                        var rpSpace = "";
-                                        rpSpace2 = rpSpace;
+                                        var space2 = "";
+                                        space = space2;
                                     }
-                                    text2 = (onlyName2 : LocaleString).add(rpSpace2);
+                                    text2 = (onlyName2 : LocaleString).add(space);
                                 case Talisman(_):
-                                    var onlyName3: String = i.getOnlyName(rpShort);
-                                    var rpSpace3: String;
+                                    var onlyName3: String = i.getOnlyName(short);
+                                    var space3: String;
                                     if (i.hasLevels()) {
-                                        var rpSpace = " ";
-                                        rpSpace3 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                        var space2 = " ";
+                                        space3 = (space2 : LocaleString).add(i.getNameSuffix());
                                     } else {
-                                        var rpSpace = "";
-                                        rpSpace3 = rpSpace;
+                                        var space2 = "";
+                                        space3 = space2;
                                     }
-                                    text2 = (onlyName3 : LocaleString).add(rpSpace3);
+                                    text2 = (onlyName3 : LocaleString).add(space3);
                                 case BagItem(_):
-                                    var onlyName4: String = i.getOnlyName(rpShort);
-                                    var rpSpace4: String;
+                                    var onlyName4: String = i.getOnlyName(short);
+                                    var space4: String;
                                     if (i.hasLevels()) {
-                                        var rpSpace = " ";
-                                        rpSpace4 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                        var space2 = " ";
+                                        space4 = (space2 : LocaleString).add(i.getNameSuffix());
                                     } else {
-                                        var rpSpace = "";
-                                        rpSpace4 = rpSpace;
+                                        var space2 = "";
+                                        space4 = space2;
                                     }
-                                    text2 = (onlyName4 : LocaleString).add(rpSpace4);
+                                    text2 = (onlyName4 : LocaleString).add(space4);
                                 case __D_Passive:
                                     text2 = "";
                                 case Consumable(_):
-                                    var onlyName5: String = i.getOnlyName(rpShort);
-                                    var rpSpace5: String;
+                                    var onlyName5: String = i.getOnlyName(short);
+                                    var space5: String;
                                     if (i.hasLevels()) {
-                                        var rpSpace = " ";
-                                        rpSpace5 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                        var space2 = " ";
+                                        space5 = (space2 : LocaleString).add(i.getNameSuffix());
                                     } else {
-                                        var rpSpace = "";
-                                        rpSpace5 = rpSpace;
+                                        var space2 = "";
+                                        space5 = space2;
                                     }
-                                    text2 = (onlyName5 : LocaleString).add(rpSpace5);
+                                    text2 = (onlyName5 : LocaleString).add(space5);
                                 case PreciousLoot(_):
-                                    var onlyName6: String = i.getOnlyName(rpShort);
-                                    var rpSpace6: String;
+                                    var onlyName6: String = i.getOnlyName(short);
+                                    var space6: String;
                                     if (i.hasLevels()) {
-                                        var rpSpace = " ";
-                                        rpSpace6 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                        var space2 = " ";
+                                        space6 = (space2 : LocaleString).add(i.getNameSuffix());
                                     } else {
-                                        var rpSpace = "";
-                                        rpSpace6 = rpSpace;
+                                        var space2 = "";
+                                        space6 = space2;
                                     }
-                                    text2 = (onlyName6 : LocaleString).add(rpSpace6);
+                                    text2 = (onlyName6 : LocaleString).add(space6);
                                 case Meta(_):
-                                    var onlyName7: String = i.getOnlyName(rpShort);
-                                    var rpSpace7: String;
+                                    var onlyName7: String = i.getOnlyName(short);
+                                    var space7: String;
                                     if (i.hasLevels()) {
-                                        var rpSpace = " ";
-                                        rpSpace7 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                        var space2 = " ";
+                                        space7 = (space2 : LocaleString).add(i.getNameSuffix());
                                     } else {
-                                        var rpSpace = "";
-                                        rpSpace7 = rpSpace;
+                                        var space2 = "";
+                                        space7 = space2;
                                     }
-                                    text2 = (onlyName7 : LocaleString).add(rpSpace7);
+                                    text2 = (onlyName7 : LocaleString).add(space7);
                                 case Perk(_):
-                                    var onlyName8: String = i.getOnlyName(rpShort);
-                                    var rpSpace8: String;
+                                    var onlyName8: String = i.getOnlyName(short);
+                                    var space8: String;
                                     if (i.hasLevels()) {
-                                        var rpSpace = " ";
-                                        rpSpace8 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                        var space2 = " ";
+                                        space8 = (space2 : LocaleString).add(i.getNameSuffix());
                                     } else {
-                                        var rpSpace = "";
-                                        rpSpace8 = rpSpace;
+                                        var space2 = "";
+                                        space8 = space2;
                                     }
-                                    text2 = (onlyName8 : LocaleString).add(rpSpace8);
+                                    text2 = (onlyName8 : LocaleString).add(space8);
                                 case Skin(_):
-                                    var onlyName9: String = i.getOnlyName(rpShort);
-                                    var rpSpace9: String;
+                                    var onlyName9: String = i.getOnlyName(short);
+                                    var space9: String;
                                     if (i.hasLevels()) {
-                                        var rpSpace = " ";
-                                        rpSpace9 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                        var space2 = " ";
+                                        space9 = (space2 : LocaleString).add(i.getNameSuffix());
                                     } else {
-                                        var rpSpace = "";
-                                        rpSpace9 = rpSpace;
+                                        var space2 = "";
+                                        space9 = space2;
                                     }
-                                    text2 = (onlyName9 : LocaleString).add(rpSpace9);
+                                    text2 = (onlyName9 : LocaleString).add(space9);
                                 case Head(_):
-                                    var onlyName10: String = i.getOnlyName(rpShort);
-                                    var rpSpace10: String;
+                                    var onlyName10: String = i.getOnlyName(short);
+                                    var space10: String;
                                     if (i.hasLevels()) {
-                                        var rpSpace = " ";
-                                        rpSpace10 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                        var space2 = " ";
+                                        space10 = (space2 : LocaleString).add(i.getNameSuffix());
                                     } else {
-                                        var rpSpace = "";
-                                        rpSpace10 = rpSpace;
+                                        var space2 = "";
+                                        space10 = space2;
                                     }
-                                    text2 = (onlyName10 : LocaleString).add(rpSpace10);
+                                    text2 = (onlyName10 : LocaleString).add(space10);
                                 case Aspect(_):
-                                    var onlyName11: String = i.getOnlyName(rpShort);
-                                    var rpSpace11: String;
+                                    var onlyName11: String = i.getOnlyName(short);
+                                    var space11: String;
                                     if (i.hasLevels()) {
-                                        var rpSpace = " ";
-                                        rpSpace11 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                        var space2 = " ";
+                                        space11 = (space2 : LocaleString).add(i.getNameSuffix());
                                     } else {
-                                        var rpSpace = "";
-                                        rpSpace11 = rpSpace;
+                                        var space2 = "";
+                                        space11 = space2;
                                     }
-                                    text2 = (onlyName11 : LocaleString).add(rpSpace11);
+                                    text2 = (onlyName11 : LocaleString).add(space11);
                                 case BossRushStatueUnlock(_):
-                                    var onlyName12: String = i.getOnlyName(rpShort);
-                                    var rpSpace12: String;
+                                    var onlyName12: String = i.getOnlyName(short);
+                                    var space12: String;
                                     if (i.hasLevels()) {
-                                        var rpSpace = " ";
-                                        rpSpace12 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                        var space2 = " ";
+                                        space12 = (space2 : LocaleString).add(i.getNameSuffix());
                                     } else {
-                                        var rpSpace = "";
-                                        rpSpace12 = rpSpace;
+                                        var space2 = "";
+                                        space12 = space2;
                                     }
-                                    text2 = (onlyName12 : LocaleString).add(rpSpace12);
+                                    text2 = (onlyName12 : LocaleString).add(space12);
                             }
                             new tool.vote.Praise(text2);
                         }
@@ -3401,11 +3401,11 @@ class Hero extends Entity {
                 }
                 if (i.hasTag("Key")) {
                     var gameLog5: LogManager = this._level.game.log;
-                    var rpShort = false;
+                    var short = false;
                     var iKind21: tool.InventItemKind = i.kind;
                     switch (iKind21) {
                         case Weapon(_):
-                            var onlyName: String = i.getOnlyName(rpShort);
+                            var onlyName: String = i.getOnlyName(short);
                             var nameSuffix: String;
                             if (i.hasLevels()) {
                                 text2 = " ";
@@ -3416,128 +3416,128 @@ class Hero extends Entity {
                             }
                             text2 = (onlyName : LocaleString).add(nameSuffix);
                         case Active(_):
-                            var onlyName2: String = i.getOnlyName(rpShort);
-                            var rpSpace2: String;
+                            var onlyName2: String = i.getOnlyName(short);
+                            var space: String;
                             if (i.hasLevels()) {
-                                var rpSpace = " ";
-                                rpSpace2 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                var space2 = " ";
+                                space = (space2 : LocaleString).add(i.getNameSuffix());
                             } else {
-                                var rpSpace = "";
-                                rpSpace2 = rpSpace;
+                                var space2 = "";
+                                space = space2;
                             }
-                            text2 = (onlyName2 : LocaleString).add(rpSpace2);
+                            text2 = (onlyName2 : LocaleString).add(space);
                         case Talisman(_):
-                            var onlyName3: String = i.getOnlyName(rpShort);
-                            var rpSpace3: String;
+                            var onlyName3: String = i.getOnlyName(short);
+                            var space3: String;
                             if (i.hasLevels()) {
-                                var rpSpace = " ";
-                                rpSpace3 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                var space2 = " ";
+                                space3 = (space2 : LocaleString).add(i.getNameSuffix());
                             } else {
-                                var rpSpace = "";
-                                rpSpace3 = rpSpace;
+                                var space2 = "";
+                                space3 = space2;
                             }
-                            text2 = (onlyName3 : LocaleString).add(rpSpace3);
+                            text2 = (onlyName3 : LocaleString).add(space3);
                         case BagItem(_):
-                            var onlyName4: String = i.getOnlyName(rpShort);
-                            var rpSpace4: String;
+                            var onlyName4: String = i.getOnlyName(short);
+                            var space4: String;
                             if (i.hasLevels()) {
-                                var rpSpace = " ";
-                                rpSpace4 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                var space2 = " ";
+                                space4 = (space2 : LocaleString).add(i.getNameSuffix());
                             } else {
-                                var rpSpace = "";
-                                rpSpace4 = rpSpace;
+                                var space2 = "";
+                                space4 = space2;
                             }
-                            text2 = (onlyName4 : LocaleString).add(rpSpace4);
+                            text2 = (onlyName4 : LocaleString).add(space4);
                         case __D_Passive:
                             text2 = "";
                         case Consumable(_):
-                            var onlyName5: String = i.getOnlyName(rpShort);
-                            var rpSpace5: String;
+                            var onlyName5: String = i.getOnlyName(short);
+                            var space5: String;
                             if (i.hasLevels()) {
-                                var rpSpace = " ";
-                                rpSpace5 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                var space2 = " ";
+                                space5 = (space2 : LocaleString).add(i.getNameSuffix());
                             } else {
-                                var rpSpace = "";
-                                rpSpace5 = rpSpace;
+                                var space2 = "";
+                                space5 = space2;
                             }
-                            text2 = (onlyName5 : LocaleString).add(rpSpace5);
+                            text2 = (onlyName5 : LocaleString).add(space5);
                         case PreciousLoot(_):
-                            var onlyName6: String = i.getOnlyName(rpShort);
-                            var rpSpace6: String;
+                            var onlyName6: String = i.getOnlyName(short);
+                            var space6: String;
                             if (i.hasLevels()) {
-                                var rpSpace = " ";
-                                rpSpace6 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                var space2 = " ";
+                                space6 = (space2 : LocaleString).add(i.getNameSuffix());
                             } else {
-                                var rpSpace = "";
-                                rpSpace6 = rpSpace;
+                                var space2 = "";
+                                space6 = space2;
                             }
-                            text2 = (onlyName6 : LocaleString).add(rpSpace6);
+                            text2 = (onlyName6 : LocaleString).add(space6);
                         case Meta(_):
-                            var onlyName7: String = i.getOnlyName(rpShort);
-                            var rpSpace7: String;
+                            var onlyName7: String = i.getOnlyName(short);
+                            var space7: String;
                             if (i.hasLevels()) {
-                                var rpSpace = " ";
-                                rpSpace7 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                var space2 = " ";
+                                space7 = (space2 : LocaleString).add(i.getNameSuffix());
                             } else {
-                                var rpSpace = "";
-                                rpSpace7 = rpSpace;
+                                var space2 = "";
+                                space7 = space2;
                             }
-                            text2 = (onlyName7 : LocaleString).add(rpSpace7);
+                            text2 = (onlyName7 : LocaleString).add(space7);
                         case Perk(_):
-                            var onlyName8: String = i.getOnlyName(rpShort);
-                            var rpSpace8: String;
+                            var onlyName8: String = i.getOnlyName(short);
+                            var space8: String;
                             if (i.hasLevels()) {
-                                var rpSpace = " ";
-                                rpSpace8 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                var space2 = " ";
+                                space8 = (space2 : LocaleString).add(i.getNameSuffix());
                             } else {
-                                var rpSpace = "";
-                                rpSpace8 = rpSpace;
+                                var space2 = "";
+                                space8 = space2;
                             }
-                            text2 = (onlyName8 : LocaleString).add(rpSpace8);
+                            text2 = (onlyName8 : LocaleString).add(space8);
                         case Skin(_):
-                            var onlyName9: String = i.getOnlyName(rpShort);
-                            var rpSpace9: String;
+                            var onlyName9: String = i.getOnlyName(short);
+                            var space9: String;
                             if (i.hasLevels()) {
-                                var rpSpace = " ";
-                                rpSpace9 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                var space2 = " ";
+                                space9 = (space2 : LocaleString).add(i.getNameSuffix());
                             } else {
-                                var rpSpace = "";
-                                rpSpace9 = rpSpace;
+                                var space2 = "";
+                                space9 = space2;
                             }
-                            text2 = (onlyName9 : LocaleString).add(rpSpace9);
+                            text2 = (onlyName9 : LocaleString).add(space9);
                         case Head(_):
-                            var onlyName10: String = i.getOnlyName(rpShort);
-                            var rpSpace10: String;
+                            var onlyName10: String = i.getOnlyName(short);
+                            var space10: String;
                             if (i.hasLevels()) {
-                                var rpSpace = " ";
-                                rpSpace10 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                var space2 = " ";
+                                space10 = (space2 : LocaleString).add(i.getNameSuffix());
                             } else {
-                                var rpSpace = "";
-                                rpSpace10 = rpSpace;
+                                var space2 = "";
+                                space10 = space2;
                             }
-                            text2 = (onlyName10 : LocaleString).add(rpSpace10);
+                            text2 = (onlyName10 : LocaleString).add(space10);
                         case Aspect(_):
-                            var onlyName11: String = i.getOnlyName(rpShort);
-                            var rpSpace11: String;
+                            var onlyName11: String = i.getOnlyName(short);
+                            var space11: String;
                             if (i.hasLevels()) {
-                                var rpSpace = " ";
-                                rpSpace11 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                var space2 = " ";
+                                space11 = (space2 : LocaleString).add(i.getNameSuffix());
                             } else {
-                                var rpSpace = "";
-                                rpSpace11 = rpSpace;
+                                var space2 = "";
+                                space11 = space2;
                             }
-                            text2 = (onlyName11 : LocaleString).add(rpSpace11);
+                            text2 = (onlyName11 : LocaleString).add(space11);
                         case BossRushStatueUnlock(_):
-                            var onlyName12: String = i.getOnlyName(rpShort);
-                            var rpSpace12: String;
+                            var onlyName12: String = i.getOnlyName(short);
+                            var space12: String;
                             if (i.hasLevels()) {
-                                var rpSpace = " ";
-                                rpSpace12 = (rpSpace : LocaleString).add(i.getNameSuffix());
+                                var space2 = " ";
+                                space12 = (space2 : LocaleString).add(i.getNameSuffix());
                             } else {
-                                var rpSpace = "";
-                                rpSpace12 = rpSpace;
+                                var space2 = "";
+                                space12 = space2;
                             }
-                            text2 = (onlyName12 : LocaleString).add(rpSpace12);
+                            text2 = (onlyName12 : LocaleString).add(space12);
                     }
                     var value4 = Std.string(text2);
                     var iKind22: tool.InventItemKind = i.kind;
@@ -4036,7 +4036,7 @@ class Hero extends Entity {
                             }
                             inf2 = (cast i._itemData);
                             var propsPower: Dynamic = inf2.props.power;
-                            var rpRand:libs.Rand = null;
+                            var rand:libs.Rand = null;
                             var propsPower2: Float;
                             if (propsPower == null) {
                                 propsPower2 = 0.0;
@@ -5452,10 +5452,10 @@ class Hero extends Entity {
                         if (e == null) {
                             distSq = 99999.0;
                         } else {
-                            var rpHalf = 0.020833333333333332;
+                            var half = 0.020833333333333332;
                             var dx = this.cx + this.xr - (e.cx + e.xr);
-                            var rpY = this.cy + this.yr - rpHalf * this.hei - (e.cy + e.yr - rpHalf * e.hei);
-                            distSq = dx * dx + rpY * rpY;
+                            var y = this.cy + this.yr - half * this.hei - (e.cy + e.yr - half * e.hei);
+                            distSq = dx * dx + y * y;
                         }
                         dist = Math.sqrt(distSq);
                     }
@@ -5472,11 +5472,11 @@ class Hero extends Entity {
                 var fromItem: tool.InventItem = tool.InventItem.fromItem("P_YoloDepleted", null);
                 this.transformInventoryPerk(i, fromItem);
                 var gameLog: LogManager = this._level.game.log;
-                var rpShort = false;
+                var short = false;
                 var iKind3: tool.InventItemKind = i.kind;
                 switch (iKind3) {
                     case Weapon(_):
-                        var onlyName: String = i.getOnlyName(rpShort);
+                        var onlyName: String = i.getOnlyName(short);
                         var hasLevels = i.hasLevels();
                         var str3: String;
                         if (hasLevels) {
@@ -5488,139 +5488,139 @@ class Hero extends Entity {
                         }
                         str2 = (onlyName : LocaleString).add(str3);
                     case Active(_):
-                        var onlyName2: String = i.getOnlyName(rpShort);
+                        var onlyName2: String = i.getOnlyName(short);
                         var hasLevels5 = i.hasLevels();
-                        var rpSpace: String;
+                        var space: String;
                         if (hasLevels5) {
-    var rpSpace537 = " ";
-                            rpSpace = (rpSpace537 : LocaleString).add(i.getNameSuffix());
+    var space2 = " ";
+                            space = (space2 : LocaleString).add(i.getNameSuffix());
                         } else {
-    var rpSpace537 = "";
-                            rpSpace = rpSpace537;
+    var space2 = "";
+                            space = space2;
                         }
-                        str2 = (onlyName2 : LocaleString).add(rpSpace);
+                        str2 = (onlyName2 : LocaleString).add(space);
                     case Talisman(_):
-                        var onlyName3: String = i.getOnlyName(rpShort);
+                        var onlyName3: String = i.getOnlyName(short);
                         var hasLevels6 = i.hasLevels();
-                        var rpSpace2: String;
+                        var space3: String;
                         if (hasLevels6) {
-    var rpSpace548 = " ";
-                            rpSpace2 = (rpSpace548 : LocaleString).add(i.getNameSuffix());
+    var space4 = " ";
+                            space3 = (space4 : LocaleString).add(i.getNameSuffix());
                         } else {
-    var rpSpace548 = "";
-                            rpSpace2 = rpSpace548;
+    var space4 = "";
+                            space3 = space4;
                         }
-                        str2 = (onlyName3 : LocaleString).add(rpSpace2);
+                        str2 = (onlyName3 : LocaleString).add(space3);
                     case BagItem(_):
-                        var onlyName4: String = i.getOnlyName(rpShort);
+                        var onlyName4: String = i.getOnlyName(short);
                         var hasLevels7 = i.hasLevels();
-                        var rpSpace3: String;
+                        var space5: String;
                         if (hasLevels7) {
-    var rpSpace559 = " ";
-                            rpSpace3 = (rpSpace559 : LocaleString).add(i.getNameSuffix());
+    var space6 = " ";
+                            space5 = (space6 : LocaleString).add(i.getNameSuffix());
                         } else {
-    var rpSpace559 = "";
-                            rpSpace3 = rpSpace559;
+    var space6 = "";
+                            space5 = space6;
                         }
-                        str2 = (onlyName4 : LocaleString).add(rpSpace3);
+                        str2 = (onlyName4 : LocaleString).add(space5);
                     case __D_Passive:
                         str2 = "";
                     case Consumable(_):
-                        var onlyName5: String = i.getOnlyName(rpShort);
+                        var onlyName5: String = i.getOnlyName(short);
                         var hasLevels8 = i.hasLevels();
-                        var rpSpace4: String;
+                        var space7: String;
                         if (hasLevels8) {
-    var rpSpace572 = " ";
-                            rpSpace4 = (rpSpace572 : LocaleString).add(i.getNameSuffix());
+    var space8 = " ";
+                            space7 = (space8 : LocaleString).add(i.getNameSuffix());
                         } else {
-    var rpSpace572 = "";
-                            rpSpace4 = rpSpace572;
+    var space8 = "";
+                            space7 = space8;
                         }
-                        str2 = (onlyName5 : LocaleString).add(rpSpace4);
+                        str2 = (onlyName5 : LocaleString).add(space7);
                     case PreciousLoot(_):
-                        var onlyName6: String = i.getOnlyName(rpShort);
+                        var onlyName6: String = i.getOnlyName(short);
                         var hasLevels9 = i.hasLevels();
-                        var rpSpace5: String;
+                        var space9: String;
                         if (hasLevels9) {
-    var rpSpace583 = " ";
-                            rpSpace5 = (rpSpace583 : LocaleString).add(i.getNameSuffix());
+    var space10 = " ";
+                            space9 = (space10 : LocaleString).add(i.getNameSuffix());
                         } else {
-    var rpSpace583 = "";
-                            rpSpace5 = rpSpace583;
+    var space10 = "";
+                            space9 = space10;
                         }
-                        str2 = (onlyName6 : LocaleString).add(rpSpace5);
+                        str2 = (onlyName6 : LocaleString).add(space9);
                     case Meta(_):
-                        var onlyName7: String = i.getOnlyName(rpShort);
+                        var onlyName7: String = i.getOnlyName(short);
                         var hasLevels10 = i.hasLevels();
-                        var rpSpace6: String;
+                        var space11: String;
                         if (hasLevels10) {
-    var rpSpace594 = " ";
-                            rpSpace6 = (rpSpace594 : LocaleString).add(i.getNameSuffix());
+    var space12 = " ";
+                            space11 = (space12 : LocaleString).add(i.getNameSuffix());
                         } else {
-    var rpSpace594 = "";
-                            rpSpace6 = rpSpace594;
+    var space12 = "";
+                            space11 = space12;
                         }
-                        str2 = (onlyName7 : LocaleString).add(rpSpace6);
+                        str2 = (onlyName7 : LocaleString).add(space11);
                     case Perk(_):
-                        var onlyName8: String = i.getOnlyName(rpShort);
+                        var onlyName8: String = i.getOnlyName(short);
                         var hasLevels11 = i.hasLevels();
-                        var rpSpace7: String;
+                        var space13: String;
                         if (hasLevels11) {
-    var rpSpace605 = " ";
-                            rpSpace7 = (rpSpace605 : LocaleString).add(i.getNameSuffix());
+    var space14 = " ";
+                            space13 = (space14 : LocaleString).add(i.getNameSuffix());
                         } else {
-    var rpSpace605 = "";
-                            rpSpace7 = rpSpace605;
+    var space14 = "";
+                            space13 = space14;
                         }
-                        str2 = (onlyName8 : LocaleString).add(rpSpace7);
+                        str2 = (onlyName8 : LocaleString).add(space13);
                     case Skin(_):
-                        var onlyName9: String = i.getOnlyName(rpShort);
+                        var onlyName9: String = i.getOnlyName(short);
                         var hasLevels12 = i.hasLevels();
-                        var rpSpace8: String;
+                        var space15: String;
                         if (hasLevels12) {
-    var rpSpace616 = " ";
-                            rpSpace8 = (rpSpace616 : LocaleString).add(i.getNameSuffix());
+    var space16 = " ";
+                            space15 = (space16 : LocaleString).add(i.getNameSuffix());
                         } else {
-    var rpSpace616 = "";
-                            rpSpace8 = rpSpace616;
+    var space16 = "";
+                            space15 = space16;
                         }
-                        str2 = (onlyName9 : LocaleString).add(rpSpace8);
+                        str2 = (onlyName9 : LocaleString).add(space15);
                     case Head(_):
-                        var onlyName10: String = i.getOnlyName(rpShort);
+                        var onlyName10: String = i.getOnlyName(short);
                         var hasLevels2: Bool = i.hasLevels();
-                        var rpSpace9: String;
+                        var space17: String;
                         if (hasLevels2) {
-    var rpSpace627 = " ";
-                            rpSpace9 = (rpSpace627 : LocaleString).add(i.getNameSuffix());
+    var space18 = " ";
+                            space17 = (space18 : LocaleString).add(i.getNameSuffix());
                         } else {
-    var rpSpace627 = "";
-                            rpSpace9 = rpSpace627;
+    var space18 = "";
+                            space17 = space18;
                         }
-                        str2 = (onlyName10 : LocaleString).add(rpSpace9);
+                        str2 = (onlyName10 : LocaleString).add(space17);
                     case Aspect(_):
-                        var onlyName11: String = i.getOnlyName(rpShort);
+                        var onlyName11: String = i.getOnlyName(short);
                         var hasLevels3: Bool = i.hasLevels();
-                        var rpSpace10: String;
+                        var space19: String;
                         if (hasLevels3) {
-    var rpSpace638 = " ";
-                            rpSpace10 = (rpSpace638 : LocaleString).add(i.getNameSuffix());
+    var space20 = " ";
+                            space19 = (space20 : LocaleString).add(i.getNameSuffix());
                         } else {
-    var rpSpace638 = "";
-                            rpSpace10 = rpSpace638;
+    var space20 = "";
+                            space19 = space20;
                         }
-                        str2 = (onlyName11 : LocaleString).add(rpSpace10);
+                        str2 = (onlyName11 : LocaleString).add(space19);
                     case BossRushStatueUnlock(_):
-                        var onlyName12: String = i.getOnlyName(rpShort);
+                        var onlyName12: String = i.getOnlyName(short);
                         var hasLevels4: Bool = i.hasLevels();
-                        var rpSpace11: String;
+                        var space21: String;
                         if (hasLevels4) {
-    var rpSpace649 = " ";
-                            rpSpace11 = (rpSpace649 : LocaleString).add(i.getNameSuffix());
+    var space22 = " ";
+                            space21 = (space22 : LocaleString).add(i.getNameSuffix());
                         } else {
-    var rpSpace649 = "";
-                            rpSpace11 = rpSpace649;
+    var space22 = "";
+                            space21 = space22;
                         }
-                        str2 = (onlyName12 : LocaleString).add(rpSpace11);
+                        str2 = (onlyName12 : LocaleString).add(space21);
                 }
                 gameLog.textWithTitle(str2, Lang.t._("Mort évitée !"), null, Assets.gameElements.getTile("affectCurse"));
                 this._level.fx.yolo(this.getFootX(), this.getCenterY());
@@ -5860,120 +5860,120 @@ class Hero extends Entity {
                 this._level.fx.dust(this.getFootX(), this.getCenterY(), 48.0, 60, 15843890);
                 Audio.ME.playJingle(hxd.Res.sfx.inter.epic_mutation);
                 var gameLog: LogManager = this._level.game.log;
-                var rtNeutral: Bool = false;
+                var neutral: Bool = false;
                 var itemToLegKind4: tool.InventItemKind = itemToLeg.kind;
                 var ctlLabel: String;
                 switch (itemToLegKind4) {
                     case Weapon(_):
-                        ctlValue2 = itemToLeg.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        ctlValue2 = itemToLeg.getOnlyName(neutral);
+                        var suffix: String;
                         if (itemToLeg.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
+                            suffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        ctlLabel = (ctlValue2 : LocaleString).add(rtSuffix);
+                        ctlLabel = (ctlValue2 : LocaleString).add(suffix);
                     case Active(_):
-                        ctlValue2 = itemToLeg.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        ctlValue2 = itemToLeg.getOnlyName(neutral);
+                        var suffix: String;
                         if (itemToLeg.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
+                            suffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        ctlLabel = (ctlValue2 : LocaleString).add(rtSuffix);
+                        ctlLabel = (ctlValue2 : LocaleString).add(suffix);
                     case Talisman(_):
-                        ctlValue2 = itemToLeg.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        ctlValue2 = itemToLeg.getOnlyName(neutral);
+                        var suffix: String;
                         if (itemToLeg.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
+                            suffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        ctlLabel = (ctlValue2 : LocaleString).add(rtSuffix);
+                        ctlLabel = (ctlValue2 : LocaleString).add(suffix);
                     case BagItem(_):
-                        ctlValue2 = itemToLeg.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        ctlValue2 = itemToLeg.getOnlyName(neutral);
+                        var suffix: String;
                         if (itemToLeg.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
+                            suffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        ctlLabel = (ctlValue2 : LocaleString).add(rtSuffix);
+                        ctlLabel = (ctlValue2 : LocaleString).add(suffix);
                     case __D_Passive:
                         ctlLabel = "";
                     case Consumable(_):
-                        ctlValue2 = itemToLeg.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        ctlValue2 = itemToLeg.getOnlyName(neutral);
+                        var suffix: String;
                         if (itemToLeg.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
+                            suffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        ctlLabel = (ctlValue2 : LocaleString).add(rtSuffix);
+                        ctlLabel = (ctlValue2 : LocaleString).add(suffix);
                     case PreciousLoot(_):
-                        ctlValue2 = itemToLeg.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        ctlValue2 = itemToLeg.getOnlyName(neutral);
+                        var suffix: String;
                         if (itemToLeg.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
+                            suffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        ctlLabel = (ctlValue2 : LocaleString).add(rtSuffix);
+                        ctlLabel = (ctlValue2 : LocaleString).add(suffix);
                     case Meta(_):
-                        ctlValue2 = itemToLeg.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        ctlValue2 = itemToLeg.getOnlyName(neutral);
+                        var suffix: String;
                         if (itemToLeg.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
+                            suffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        ctlLabel = (ctlValue2 : LocaleString).add(rtSuffix);
+                        ctlLabel = (ctlValue2 : LocaleString).add(suffix);
                     case Perk(_):
-                        ctlValue2 = itemToLeg.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        ctlValue2 = itemToLeg.getOnlyName(neutral);
+                        var suffix: String;
                         if (itemToLeg.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
+                            suffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        ctlLabel = (ctlValue2 : LocaleString).add(rtSuffix);
+                        ctlLabel = (ctlValue2 : LocaleString).add(suffix);
                     case Skin(_):
-                        ctlValue2 = itemToLeg.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        ctlValue2 = itemToLeg.getOnlyName(neutral);
+                        var suffix: String;
                         if (itemToLeg.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
+                            suffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        ctlLabel = (ctlValue2 : LocaleString).add(rtSuffix);
+                        ctlLabel = (ctlValue2 : LocaleString).add(suffix);
                     case Head(_):
-                        ctlValue2 = itemToLeg.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        ctlValue2 = itemToLeg.getOnlyName(neutral);
+                        var suffix: String;
                         if (itemToLeg.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
+                            suffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        ctlLabel = (ctlValue2 : LocaleString).add(rtSuffix);
+                        ctlLabel = (ctlValue2 : LocaleString).add(suffix);
                     case Aspect(_):
-                        ctlValue2 = itemToLeg.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        ctlValue2 = itemToLeg.getOnlyName(neutral);
+                        var suffix: String;
                         if (itemToLeg.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
+                            suffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        ctlLabel = (ctlValue2 : LocaleString).add(rtSuffix);
+                        ctlLabel = (ctlValue2 : LocaleString).add(suffix);
                     case BossRushStatueUnlock(_):
-                        ctlValue2 = itemToLeg.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        ctlValue2 = itemToLeg.getOnlyName(neutral);
+                        var suffix: String;
                         if (itemToLeg.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
+                            suffix = (" " : LocaleString).add(itemToLeg.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        ctlLabel = (ctlValue2 : LocaleString).add(rtSuffix);
+                        ctlLabel = (ctlValue2 : LocaleString).add(suffix);
                 }
                 var text: String = Lang.t._("U31_WISHES_GRANTED");
                 truelleData = Data.truelle.byId.get("WishGranted");
@@ -6565,8 +6565,8 @@ class Hero extends Entity {
                                 if (cx >= 0 && cx < levelMap4.wid && cy >= 0 && cy < levelMap4.hei) {
                                     if (levelMap4.collisions[cx + cy * levelMap4.wid] & 8 != 0) {
                                         if (levelMap4.hasColl(cx, cy + 1)) {
-                                            var rpAbove = cy - 1;
-                                            flag3 = cx >= 0 && cx < levelMap4.wid && rpAbove >= 0 && rpAbove < levelMap4.hei && levelMap4.collisions[cx + rpAbove * levelMap4.wid] & 512 != 0;
+                                            var above = cy - 1;
+                                            flag3 = cx >= 0 && cx < levelMap4.wid && above >= 0 && above < levelMap4.hei && levelMap4.collisions[cx + above * levelMap4.wid] & 512 != 0;
                                         } else {
                                             flag3 = true;
                                         }
@@ -6614,8 +6614,8 @@ class Hero extends Entity {
                                     if (x >= 0 && x < levelMap8.wid && y >= 0 && y < levelMap8.hei) {
                                         if (levelMap8.collisions[x + y * levelMap8.wid] & 8 != 0) {
                                             if (levelMap8.hasColl(x, y + 1)) {
-                                                var rpAbove3 = y - 1;
-                                                hasColl2 = x >= 0 && x < levelMap8.wid && rpAbove3 >= 0 && rpAbove3 < levelMap8.hei && levelMap8.collisions[x + rpAbove3 * levelMap8.wid] & 512 != 0;
+                                                var above2 = y - 1;
+                                                hasColl2 = x >= 0 && x < levelMap8.wid && above2 >= 0 && above2 < levelMap8.hei && levelMap8.collisions[x + above2 * levelMap8.wid] & 512 != 0;
                                             } else {
                                                 hasColl2 = true;
                                             }
@@ -6701,8 +6701,8 @@ class Hero extends Entity {
                                             if (cy5 >= 0 && cy5 < levelMap12.wid && i4 >= 0 && i4 < levelMap12.hei) {
                                                 if (levelMap12.collisions[cy5 + i4 * levelMap12.wid] & 8 != 0) {
                                                     if (levelMap12.hasColl(cy5, i4 + 1)) {
-                                                        var rpAbove5 = i4 - 1;
-                                                        flag13 = cy5 >= 0 && cy5 < levelMap12.wid && rpAbove5 >= 0 && rpAbove5 < levelMap12.hei && levelMap12.collisions[cy5 + rpAbove5 * levelMap12.wid] & 512 != 0;
+                                                        var above3 = i4 - 1;
+                                                        flag13 = cy5 >= 0 && cy5 < levelMap12.wid && above3 >= 0 && above3 < levelMap12.hei && levelMap12.collisions[cy5 + above3 * levelMap12.wid] & 512 != 0;
                                                     } else {
                                                         flag13 = true;
                                                     }
@@ -6762,8 +6762,8 @@ class Hero extends Entity {
                                             if (i5 >= 0 && i5 < levelMap16.wid && cy5 >= 0 && cy5 < levelMap16.hei) {
                                                 if (levelMap16.collisions[i5 + cy5 * levelMap16.wid] & 8 != 0) {
                                                     if (levelMap16.hasColl(i5, cy5 + 1)) {
-                                                        var rpAbove7 = cy5 - 1;
-                                                        flag16 = i5 >= 0 && i5 < levelMap16.wid && rpAbove7 >= 0 && rpAbove7 < levelMap16.hei && levelMap16.collisions[i5 + rpAbove7 * levelMap16.wid] & 512 != 0;
+                                                        var above4 = cy5 - 1;
+                                                        flag16 = i5 >= 0 && i5 < levelMap16.wid && above4 >= 0 && above4 < levelMap16.hei && levelMap16.collisions[i5 + above4 * levelMap16.wid] & 512 != 0;
                                                     } else {
                                                         flag16 = true;
                                                     }
@@ -7498,14 +7498,14 @@ class Hero extends Entity {
         super.onDie();
         tool.log.LogUtils.logInformation("Hero died", cast { fileName: "src/en/Hero.hx", lineNumber: 3393, className: "en.Hero", methodName: "onDie" });
         if (this.lastAtkData != null) {
-            var rtBatchAttack = this.lastAtkData;
-            if (rtBatchAttack.source != null && Std.is(rtBatchAttack.source, en.Mob)) {
+            var batchAttack = this.lastAtkData;
+            if (batchAttack.source != null && Std.is(batchAttack.source, en.Mob)) {
                 userUserStats = this._level.game.user.userStats;
                 lastAtkDataSource = (cast this.lastAtkData.source : en.Mob);
                 userUserStats.killedByMob(lastAtkDataSource.infos.id.toString());
             } else {
-                var rtBatchAttack = this.lastAtkData;
-                if (rtBatchAttack.source != null && Std.is(rtBatchAttack.source, en.LevelTrap)) {
+                var batchAttack = this.lastAtkData;
+                if (batchAttack.source != null && Std.is(batchAttack.source, en.LevelTrap)) {
                     if (this._level.isSecret) {
                         this._level.slm.fail();
                         userUserStats2 = this._level.game.user.userStats;
@@ -10326,14 +10326,14 @@ class Hero extends Entity {
         this.activeSkillsManager.postUpdate();
         this.weaponsManager.postUpdate();
         var levelMap: LevelMap = this.getLevelMap();
-        var rpGen2: Null<Int> = null;
-        var rpLoot2: Null<Int> = null;
+        var gen: Null<Int> = null;
+        var loot: Null<Int> = null;
         var n2: Null<Int> = 3;
-        var rpMeta2: Null<Int> = null;
-        var rpVisual2: Null<Int> = null;
+        var meta: Null<Int> = null;
+        var visual: Null<Int> = null;
         var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
-        var flag3: Bool = rpGen2 != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen2, Int) != 0 : rpLoot2 != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(rpLoot2, Int) != 0 : n2 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0 : rpMeta2 != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta2, Int) != 0 : rpVisual2 == null
-            || infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVisual2, Int) != 0;
+        var flag3: Bool = gen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0 : loot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0 : n2 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0 : meta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0 : visual == null
+            || infosFlagsProps.visualFlags.toInt() & 1 << cast(visual, Int) != 0;
         if ((flag3 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) && this.darknessDeferred == null) {
             this.darknessDeferred = new DarknessRemover(null);
             this._level.scroller.addChildAt(this.darknessDeferred, Const.DP_FOREGROUND);
@@ -10365,14 +10365,14 @@ class Hero extends Entity {
                 this.darknessHoles.push({s:s, dr:(0.0005 + Math.random() * 0.0005) * 4.0 * (3 % 2 == 0 ? -1 : 1), scale:0.3999999999999999});}
         }
         var levelMap2: LevelMap = this.getLevelMap();
-        var rpGen: Null<Int> = null;
-        var rpLoot: Null<Int> = null;
+        var gen2: Null<Int> = null;
+        var loot2: Null<Int> = null;
         var n3: Null<Int> = 3;
-        var rpMeta: Null<Int> = null;
-        var rpVisual: Null<Int> = null;
+        var meta2: Null<Int> = null;
+        var visual2: Null<Int> = null;
         var infosFlagsProps2: Data.Level_flagsProps = levelMap2.infos.flagsProps;
-        var flag4: Bool = rpGen != null ? infosFlagsProps2.genFlags.toInt() & 1 << cast(rpGen, Int) != 0 : rpLoot != null ? infosFlagsProps2.lootFlags.toInt() & 1 << cast(rpLoot, Int) != 0 : n3 != null ? infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(n3, Int) != 0 : rpMeta != null ? infosFlagsProps2.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0 : rpVisual == null
-            || infosFlagsProps2.visualFlags.toInt() & 1 << cast(rpVisual, Int) != 0;
+        var flag4: Bool = gen2 != null ? infosFlagsProps2.genFlags.toInt() & 1 << cast(gen2, Int) != 0 : loot2 != null ? infosFlagsProps2.lootFlags.toInt() & 1 << cast(loot2, Int) != 0 : n3 != null ? infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(n3, Int) != 0 : meta2 != null ? infosFlagsProps2.metaFlags.toInt() & 1 << cast(meta2, Int) != 0 : visual2 == null
+            || infosFlagsProps2.visualFlags.toInt() & 1 << cast(visual2, Int) != 0;
         if (!flag4 && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || levelMap2.infos.group == Data.Level_group.Challenge || levelMap2.infos.group == Data.Level_group.Transition) && this.darknessDeferred != null) {
             var darknessDeferred7: DarknessRemover = this.darknessDeferred;
             if (darknessDeferred7 != null && darknessDeferred7.parent != null) {
@@ -10418,13 +10418,13 @@ class Hero extends Entity {
                         var realWid:Float = frameData.realWid;
                         var realHei: Float = frameData.realHei;
                         iPoint = new h2d.col.IPoint();
-                        var rpPivot = eS7.pivot;
-                        if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                        var pivot = eS7.pivot;
+                        if (!pivot.isUndefined && !pivot.usingFactor) {
                             iPoint.x = -Std.int((eS7.pivot).coordX + realX3);
                             iPoint.y = -Std.int((eS7.pivot).coordY + realY3);
                         } else {
-                            var rpPivot2 = eS7.pivot;
-                            if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                            var pivot2 = eS7.pivot;
+                            if (!pivot2.isUndefined && pivot2.usingFactor) {
                                 iPoint.x = -Std.int(realWid * (eS7.pivot).centerFactorX + realX3);
                                 iPoint.y = -Std.int(realHei * (eS7.pivot).centerFactorY + realY3);
                             }
@@ -10435,14 +10435,14 @@ class Hero extends Entity {
                         var rawTile3: h2d.Tile = eS7.rawTile;
                         var rawTileHeight: Float = rawTile3.height;
                         iPoint = new h2d.col.IPoint();
-                        var rpPivot3 = eS7.pivot;
-                        if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                        var pivot3 = eS7.pivot;
+                        if (!pivot3.isUndefined && !pivot3.usingFactor) {
                             var realWid = (eS7.pivot).coordX;
                             iPoint.x = -Std.int(realWid);
                             iPoint.y = -Std.int((eS7.pivot).coordY);
                         } else {
-                            var rpPivot4 = eS7.pivot;
-                            if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                            var pivot4 = eS7.pivot;
+                            if (!pivot4.isUndefined && pivot4.usingFactor) {
                                 iPoint.x = -Std.int(rawTileWidth * (eS7.pivot).centerFactorX);
                                 iPoint.y = -Std.int(rawTileHeight * (eS7.pivot).centerFactorY);
                             }

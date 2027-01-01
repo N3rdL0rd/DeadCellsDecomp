@@ -81,12 +81,12 @@ class DeathArenaWall extends en.inter.ForceField {
     };
         while (endY < curY) {
             var assetsGameElements: SpriteLib = Assets.gameElements;
-            var rtSpriteParent25: h2d.Object = null;
+            var spriteParent: h2d.Object = null;
             var spriteFrame: Int = 0;
             if (spriteFrame < 0 || !assetsGameElements.groups.exists("WallCorps") || (assetsGameElements.groups.get("WallCorps") : LibGroup).frames.length <= spriteFrame) {
                 throw "Unknown group " + "WallCorps";
             }
-            var spr: HSprite = assetsGameElements.h_get("WallCorps", (rndFunc == null ? Std.random : rndFunc)((assetsGameElements.groups.get("WallCorps") : LibGroup).frames.length), rtSpriteParent25);
+            var spr: HSprite = assetsGameElements.h_get("WallCorps", (rndFunc == null ? Std.random : rndFunc)((assetsGameElements.groups.get("WallCorps") : LibGroup).frames.length), spriteParent);
             lastFrame = spr.frame;
             spr.setCenterRatio(0.5, 0.5);
             spr.rotation += Math.PI / 2.0;

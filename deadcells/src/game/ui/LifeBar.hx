@@ -161,13 +161,13 @@ class LifeBar {
         this.lastMax = hSpriteBE3;
         {
         var lastMax2: HSpriteBE = this.lastMax;
-        var rtChannelWeight174: Float = 1.0;
+        var channelWeight: Float = 1.0;
         var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        lastMax2.r = libs.MLib.round(red + ((((16777215 : UInt) >>> 16) : UInt) - red) * rtChannelWeight174) / 255.0;
+        lastMax2.r = libs.MLib.round(red + ((((16777215 : UInt) >>> 16) : UInt) - red) * channelWeight) / 255.0;
         var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        lastMax2.g = libs.MLib.round(green + ((((16777215 : UInt) >>> 8 & 255) : UInt) - green) * rtChannelWeight174) / 255.0;
+        lastMax2.g = libs.MLib.round(green + ((((16777215 : UInt) >>> 8 & 255) : UInt) - green) * channelWeight) / 255.0;
         var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        lastMax2.b = libs.MLib.round(blue + ((((16777215 : UInt) & 255) : UInt) - blue) * rtChannelWeight174) / 255.0;
+        lastMax2.b = libs.MLib.round(blue + ((((16777215 : UInt) & 255) : UInt) - blue) * channelWeight) / 255.0;
         }
         this.lastMax.a = 0.75;
         this.lastMax.scaleX = 0.0;

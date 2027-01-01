@@ -3547,13 +3547,13 @@ class CustomItemChooser extends Process {
                 };
                 var inter: h2d.Interactive = new h2d.Interactive(24.0, 24.0, bmp, null);
                 var onMove: ((hxd.Event) -> Void);
-                var rpUI = this;
+                var uI = this;
                 var item = item;
                 onMove = (e) -> {
-                    if (rpUI.curSkillSelected == null) {
-                        rpUI.curX = item.cx;
-                        rpUI.curY = item.cy;
-                        rpUI.updateSelection();
+                    if (uI.curSkillSelected == null) {
+                        uI.curX = item.cx;
+                        uI.curY = item.cy;
+                        uI.updateSelection();
                     }
                     return;
                 };

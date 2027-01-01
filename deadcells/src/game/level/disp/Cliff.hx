@@ -2335,8 +2335,8 @@ class Cliff extends DynamicBiomeDisp {
 
     public function renderFrontRocks(): Void {
         var levelSlib: SpriteLib = this.level.slib;
-        var rtStartFrame:Int = 0;
-        if (rtStartFrame < 0 || !levelSlib.groups.exists("rockGard") || (levelSlib.groups.get("rockGard") : LibGroup).frames.length <= rtStartFrame) {
+        var startFrame:Int = 0;
+        if (startFrame < 0 || !levelSlib.groups.exists("rockGard") || (levelSlib.groups.get("rockGard") : LibGroup).frames.length <= startFrame) {
             throw "Unknown group " + "rockGard";
         }
         var frames: Int = (levelSlib.groups.get("rockGard") : LibGroup).frames.length;
@@ -2354,8 +2354,8 @@ class Cliff extends DynamicBiomeDisp {
             }
             var seed = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = seed;
-            var rtMod = ((Std.int(seed) & 1073741823) : Int) % 10007;
-            var value3:Float = rtMod / 10007.0 * value2;
+            var mod = ((Std.int(seed) & 1073741823) : Int) % 10007;
+            var value3:Float = mod / 10007.0 * value2;
             var n2: Int;
             if (cast(flag, Bool)) {
                 var seed2 = (rng2.seed * 16807.0) % 2147483647.0;

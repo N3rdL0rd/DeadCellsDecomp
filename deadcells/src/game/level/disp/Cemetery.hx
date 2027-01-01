@@ -378,9 +378,9 @@ class Cemetery extends BiomeDisp {
                 var rng4: Rand = this.rng;
                 var seed3: Float = (rng4.seed * 16807.0) % 2147483647.0;
                 rng4.seed = seed3;
-                var rpYP = min - (2.0 + ((Std.int(seed3) & 1073741823) % 10007) / 10007.0 * 6.0) * 24.0 * (1.0 - scrollX * scrollX);
+                var yP = min - (2.0 + ((Std.int(seed3) & 1073741823) % 10007) / 10007.0 * 6.0) * 24.0 * (1.0 - scrollX * scrollX);
                 p.x = x;
-                p.y = rpYP;
+                p.y = yP;
                 if (fxLevelFire != null) {
                     var e: HSprite = fxLevelFire.h_getAndPlay("fxWillo/fxWillo", p);
                     e.setCenterRatio(0.5, 1.0);
@@ -426,11 +426,11 @@ class Cemetery extends BiomeDisp {
         p.x = (lmapBounds.xMax - lmapBounds.xMin) * 0.25;
         p.y = horizonY - 312;
         var scat: Scatterer = new Scatterer(p);
-        var rpKey140 = "bg/" + "moon";
-        var moon: h2d.Bitmap = atlas.getBitmap(rpKey140, 0.5, 0.5, scat);
+        var key = "bg/" + "moon";
+        var moon: h2d.Bitmap = atlas.getBitmap(key, 0.5, 0.5, scat);
         super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
         moon.blendMode = h2d.BlendMode.None;
-        var rpThis = this;
+        var self = this;
         var levelSlib: SpriteLib = this.level.slib;
         if (levelSlib.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -438,34 +438,34 @@ class Cemetery extends BiomeDisp {
         var p3: ParallaxBatch = super.createParallaxBatch(levelSlib.pages[0], Const.DP_BACKGROUND);
         (cast p3.addShader(new LScatContrib(0.25)) : LScatContrib);
         var l: ParallaxLayer = p3.createLayer(0, 0.02, 1.0);
-        var rpKey151 = "bg/" + "moonClouds";
-        var e: ParallaxElement = l.alloc(atlas.getTile(rpKey151, 0, 0.5, 0.5, null));
+        var key2 = "bg/" + "moonClouds";
+        var e: ParallaxElement = l.alloc(atlas.getTile(key2, 0, 0.5, 0.5, null));
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
         e.setPosition((lmapBounds2.xMax - lmapBounds2.xMin) * 0.25, horizonY - 312);
         var l = p3.createLayer(1, 0.2, 1.0);
-        var rpThis = this;
+        var self = this;
         var levelSlib2: SpriteLib = this.level.slib;
         var tiles2: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (item in (levelSlib2.groups.get("bg/cloudBg") : LibGroup).anim) {
-            tiles2.push(rpThis.level.slib.getTile("bg/cloudBg", item, 0.0, 0.5, null));
+            tiles2.push(self.level.slib.getTile("bg/cloudBg", item, 0.0, 0.5, null));
         }
         l.hfill(tiles2, horizonY - 264, null, null, null, null, null);
         var l = p3.createLayer(1, 0.25, 1.0);
-        var rpThis = this;
+        var self = this;
         var levelSlib3: SpriteLib = this.level.slib;
         var seed3: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (item in (levelSlib3.groups.get("bg/cloudBg") : LibGroup).anim) {
-            seed3.push(rpThis.level.slib.getTile("bg/cloudBg", item, 0.0, 0.5, null));
+            seed3.push(self.level.slib.getTile("bg/cloudBg", item, 0.0, 0.5, null));
         }
         l.hfill(seed3, horizonY - 336, null, null, null, null, null);
         var p2: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.25, 1.0);
         p2.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p2, "BackgroundFar");
-        var rpThis = this;
+        var self = this;
         var levelSlib4: SpriteLib = this.level.slib;
         var tiles3: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (item in (levelSlib4.groups.get("bg/bgFarA") : LibGroup).anim) {
-            tiles3.push(rpThis.level.slib.getTile("bg/bgFarA", item, 0.0, 1.0, null));
+            tiles3.push(self.level.slib.getTile("bg/bgFarA", item, 0.0, 1.0, null));
         }
         p2.hfill(tiles3, horizonY, null, null, 1.0, this.rng.random, null);
         var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.3, 1.0);
@@ -478,21 +478,21 @@ class Cemetery extends BiomeDisp {
         p2Color.w = cloudColor2.w;
         (cast p2.addShader(cloudShader) : Foggy);
         this.cloudGroups.push(p2);
-        var rpThis = this;
+        var self = this;
         var levelSlib5: SpriteLib = this.level.slib;
         var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (item in (levelSlib5.groups.get("bg/fog") : LibGroup).anim) {
-            tiles.push(rpThis.level.slib.getTile("bg/fog", item, 0.0, 1.1, null));
+            tiles.push(self.level.slib.getTile("bg/fog", item, 0.0, 1.1, null));
         }
         p2.hfill(tiles, horizonY, null, null, null, this.rng.random, null);
         var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.7, 1.0);
         p2.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p2, "BackgroundNear");
-        var rpThis = this;
+        var self = this;
         var levelSlib6: SpriteLib = this.level.slib;
         var botTiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (item in (levelSlib6.groups.get("bg/bgNearC") : LibGroup).anim) {
-            botTiles.push(rpThis.level.slib.getTile("bg/bgNearC", item, 0.0, 1.0, null));
+            botTiles.push(self.level.slib.getTile("bg/bgNearC", item, 0.0, 1.0, null));
         }
         p2.hfill(botTiles, horizonY, null, null, 1.0, this.rng.random, null);
         var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.75, 1.0);
@@ -505,22 +505,22 @@ class Cemetery extends BiomeDisp {
         p2Color2.w = cloudColor3.w;
         (cast p2.addShader(cloudShader) : Foggy);
         this.cloudGroups.push(p2);
-        var rpThis = this;
+        var self = this;
         var levelSlib7: SpriteLib = this.level.slib;
         var tiles = ([] : Array<h2d.Tile>);
         for (item in (levelSlib7.groups.get("bg/fog") : LibGroup).anim) {
-            tiles.push(rpThis.level.slib.getTile("bg/fog", item, 0.0, 0.85, null));
+            tiles.push(self.level.slib.getTile("bg/fog", item, 0.0, 0.85, null));
         }
         p2.hfill(tiles, horizonY, null, null, null, this.rng.random, null);
         addWillos(0.8, 0.7, horizonY - 144);
         var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.8, 1.0);
         p2.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p2, "BackgroundNear");
-        var rpThis = this;
+        var self = this;
         var levelSlib8: SpriteLib = this.level.slib;
         var botTiles = ([] : Array<h2d.Tile>);
         for (item in (levelSlib8.groups.get("bg/bgNearB") : LibGroup).anim) {
-            botTiles.push(rpThis.level.slib.getTile("bg/bgNearB", item, 0.0, 1.0, null));
+            botTiles.push(self.level.slib.getTile("bg/bgNearB", item, 0.0, 1.0, null));
         }
         p2.hfill(botTiles, horizonY, null, null, 1.0, this.rng.random, null);
         var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.85, 1.0);
@@ -533,19 +533,19 @@ class Cemetery extends BiomeDisp {
         p2Color3.w = cloudColor4.w;
         (cast p2.addShader(cloudShader) : Foggy);
         this.cloudGroups.push(p2);
-        var rpThis = this;
+        var self = this;
         var levelSlib9: SpriteLib = this.level.slib;
         var tiles = ([] : Array<h2d.Tile>);
         for (item in (levelSlib9.groups.get("bg/fog") : LibGroup).anim) {
-            tiles.push(rpThis.level.slib.getTile("bg/fog", item, 0.0, 0.7, null));
+            tiles.push(self.level.slib.getTile("bg/fog", item, 0.0, 0.7, null));
         }
         p2.hfill(tiles, horizonY, null, null, null, this.rng.random, null);
         var e2: h2d.Bitmap;
         if (this.lmap.infos.id == Data.LevelKind.Cemetery) {
             p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         {
-        var rpKey287 = "bg/" + "linearGradientAlpha";
-            e2 = new h2d.Bitmap(atlas.getTile(rpKey287, 0), p);
+        var key3 = "bg/" + "linearGradientAlpha";
+            e2 = new h2d.Bitmap(atlas.getTile(key3, 0), p);
             e2.y = -1.0;
             var vwid: Float = p.vwid;
             var pBounds3: h2d.col.Bounds = p.bounds;
@@ -563,16 +563,16 @@ class Cemetery extends BiomeDisp {
         var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.9, 1.0);
         p2.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p2, "BackgroundNear");
-        var rpThis = this;
+        var self = this;
         var levelSlib10: SpriteLib = this.level.slib;
         var botTiles = ([] : Array<h2d.Tile>);
         for (value3 in (levelSlib10.groups.get("bg/bgNearA") : LibGroup).anim) {
-            botTiles.push(rpThis.level.slib.getTile("bg/bgNearA", value3, 0.0, 1.0, null));
+            botTiles.push(self.level.slib.getTile("bg/bgNearA", value3, 0.0, 1.0, null));
         }
         p2.hfill(botTiles, horizonY, null, null, 1.0, this.rng.random, null);
         {
-        var rpKey321 = "bg/" + "bgBot";
-        var tile: h2d.Tile = atlas.getTile(rpKey321, 0, cast 0, cast 0, null);
+        var key4 = "bg/" + "bgBot";
+        var tile: h2d.Tile = atlas.getTile(key4, 0, cast 0, cast 0, null);
         var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
         var diff = Math.ceil(lmapBounds3.xMax - lmapBounds3.xMin);
         var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
@@ -590,11 +590,11 @@ class Cemetery extends BiomeDisp {
         p2Color4.w = cloudColor5.w;
         (cast p2.addShader(cloudShader) : Foggy);
         this.cloudGroups.push(p2);
-        var rpThis = this;
+        var self = this;
         var levelSlib11: SpriteLib = this.level.slib;
         var tiles = ([] : Array<h2d.Tile>);
         for (item2 in (levelSlib11.groups.get("bg/fog") : LibGroup).anim) {
-            tiles.push(rpThis.level.slib.getTile("bg/fog", item2, 0.0, 0.55, null));
+            tiles.push(self.level.slib.getTile("bg/fog", item2, 0.0, 0.55, null));
         }
         p2.hfill(tiles, horizonY, null, null, null, this.rng.random, null);
         if (this.lmap.infos.id == Data.LevelKind.Cemetery) {
@@ -602,8 +602,8 @@ class Cemetery extends BiomeDisp {
             var pBounds5: h2d.col.Bounds = p.bounds;
             p.x = 0.0;
             p.y = pBounds5.yMax - pBounds5.yMin;
-        var rpKey352 = "bg/" + "linearGradientAlpha";
-            t = atlas.getTile(rpKey352, 0);
+        var key5 = "bg/" + "linearGradientAlpha";
+            t = atlas.getTile(key5, 0);
             t.flipY();
             t.dx = -Std.int(0.0 * t.width);
             t.dy = -Std.int(1.0 * t.height);

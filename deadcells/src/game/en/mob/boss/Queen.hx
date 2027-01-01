@@ -1896,7 +1896,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.switchToDefensive();
                 return;
             };
-            this.repelBulletSkill.dynOnInterrupt = function(rtLiftedArg: Float): Void {
+            this.repelBulletSkill.dynOnInterrupt = function(liftedArg: Float): Void {
                 var n4: Int = 0;
                 while(n4 < capturedBullets.length){
                     var bullet: en.Bullet = capturedBullets[n4];
@@ -1969,7 +1969,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 return;
             };
-            this.disableGrenadeSkill.dynOnCharging = function(rtLiftedArg: Float): Void {
+            this.disableGrenadeSkill.dynOnCharging = function(liftedArg: Float): Void {
                 if (this.focusedGrenade != null) {
                     var focusedGrenade2: en.Grenade = this.focusedGrenade;
                     if (!focusedGrenade2.destroyed) {
@@ -2228,7 +2228,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.maxFallBeforeTp = cast(inf.props.max, Int);
         this.maxFallLeniency = cast(inf.props.count, Int);
         this.fallTpSkill = super.createOldMobSkill(inf);
-        this.fallTpSkill.dynOnExecute = function(rtLiftedArg: Float): Void {
+        this.fallTpSkill.dynOnExecute = function(liftedArg: Float): Void {
             this.move.stop();
             var cx2: Int = this.cx;
             var tpDir: Int = (this.middlePoint.cx < cx2 ? -1 : 1);
@@ -3100,9 +3100,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (nemesisTarget2 == null) {
                         distSq = 99999.0;
                     } else {
-                        var rpHalf = 0.020833333333333332;
+                        var half = 0.020833333333333332;
                         var dx: Float = this.cx + this.xr - (nemesisTarget2.cx + nemesisTarget2.xr);
-                        var centerY: Float = this.cy + this.yr - rpHalf * this.hei - (nemesisTarget2.cy + nemesisTarget2.yr - rpHalf * nemesisTarget2.hei);
+                        var centerY: Float = this.cy + this.yr - half * this.hei - (nemesisTarget2.cy + nemesisTarget2.yr - half * nemesisTarget2.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     dist = Math.sqrt(distSq);
@@ -3166,9 +3166,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 if (r == null) {
                                     distSq = 99999.0;
                                 } else {
-                                    var rpHalf2 = 0.020833333333333332;
+                                    var half2 = 0.020833333333333332;
                                     var dx: Float = this.cx + this.xr - (r.cx + r.xr);
-                                    var centerY: Float = this.cy + this.yr - rpHalf2 * this.hei - (r.cy + r.yr - rpHalf2 * r.hei);
+                                    var centerY: Float = this.cy + this.yr - half2 * this.hei - (r.cy + r.yr - half2 * r.hei);
                                     distSq = dx * dx + centerY * centerY;
                                 }
                                 dist = Math.sqrt(distSq);
@@ -3188,9 +3188,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 if (r == null) {
                                     distSq = 99999.0;
                                 } else {
-                                    var rpHalf3 = 0.020833333333333332;
+                                    var half3 = 0.020833333333333332;
                                     var dx: Float = this.cx + this.xr - (r.cx + r.xr);
-                                    var centerY: Float = this.cy + this.yr - rpHalf3 * this.hei - (r.cy + r.yr - rpHalf3 * r.hei);
+                                    var centerY: Float = this.cy + this.yr - half3 * this.hei - (r.cy + r.yr - half3 * r.hei);
                                     distSq = dx * dx + centerY * centerY;
                                 }
                                 dist = Math.sqrt(distSq);
@@ -4370,8 +4370,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         this.dy = 0.3 * (this.middlePoint.cy - 4.5 - this.cy) / 24.0;
                     }
                 };
-                var rtPaired2309Obj = this._level.lAudio;
-                rtPaired2309Obj.playEventOn(hxd.Res.sfx.enm.enm_queen_split_anim, this, null, null, null);
+                var paired2309Obj = this._level.lAudio;
+                paired2309Obj.playEventOn(hxd.Res.sfx.enm.enm_queen_split_anim, this, null, null, null);
             }
             return;
         }
@@ -5457,9 +5457,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (gameHero2 == null) {
                 distSq = 99999.0;
             } else {
-                var rpHalf = 0.020833333333333332;
+                var half = 0.020833333333333332;
                 var dx: Float = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                var centerY: Float = this.cy + this.yr - rpHalf * this.hei - (gameHero2.cy + gameHero2.yr - rpHalf * gameHero2.hei);
+                var centerY: Float = this.cy + this.yr - half * this.hei - (gameHero2.cy + gameHero2.yr - half * gameHero2.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             dist = Math.sqrt(distSq);

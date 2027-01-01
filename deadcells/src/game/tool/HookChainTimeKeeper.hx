@@ -177,8 +177,8 @@ class HookChainTimeKeeper extends Process {
                     }
                 }
             } else {
-                var rtW: Float = e1.rawTile.width;
-                var rtH: Float = e1.rawTile.height;
+                var w: Float = e1.rawTile.width;
+                var h: Float = e1.rawTile.height;
                 iPoint2 = new h2d.col.IPoint();
                 var piv1 = e1.pivot;
                 if (!piv1.isUndefined && !piv1.usingFactor) {
@@ -191,10 +191,10 @@ class HookChainTimeKeeper extends Process {
                 } else {
                     var piv2 = e1.pivot;
                     if (!piv2.isUndefined && piv2.usingFactor) {
-                        coordX = Std.int(rtW * e1.pivot.centerFactorX);
+                        coordX = Std.int(w * e1.pivot.centerFactorX);
                         coordX = -coordX;
                         iPoint2.x = coordX;
-                        coordX = Std.int(rtH * e1.pivot.centerFactorY);
+                        coordX = Std.int(h * e1.pivot.centerFactorY);
                         coordX = -coordX;
                         iPoint2.y = coordX;
                     }

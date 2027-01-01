@@ -162,23 +162,23 @@ class Duelist extends en.Mob {
             } else {
                 flag2 = false;
             }
-            var rtMotionDefault2: Bool;
+            var motionDefault: Bool;
             if (flag2) {
                 var levelMap2: LevelMap = this.getLevelMap();
                 var spotK: Int = 17;
                 var idx: Int = this.aTarget.cx + dirTo * distBehind + this.pf.walkY * levelMap2.wid;
                 if (idx >= levelMap2.fastSpots.length) {
-                    rtMotionDefault2 = false;
+                    motionDefault = false;
                 } else {
                     var fastSpot: SpotFlags = levelMap2.fastSpots[idx];
-                    rtMotionDefault2 = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
+                    motionDefault = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                 }
-                rtMotionDefault2 = !rtMotionDefault2;
+                motionDefault = !motionDefault;
             } else {
-                var rtMotionDefault: Bool = false;
-                rtMotionDefault2 = rtMotionDefault;
+                var motionDefault2: Bool = false;
+                motionDefault = motionDefault2;
             }
-            if (rtMotionDefault2) {
+            if (motionDefault) {
                 levelMap = this.getLevelMap();
             } else {
                 return false;

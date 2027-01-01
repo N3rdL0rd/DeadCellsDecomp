@@ -324,7 +324,7 @@ class TierSelectFree extends TierSelect {
         var isDownDir4: Bool = this.controller.isDownDir(GameAction.RIGHT);
         var flag5: Bool;
         if (!isDownDir4) {
-            var rtInputAction2781: Int = 11;
+            var inputAction: Int = 11;
             var isDownDir: Bool;
             isDownDir = this.controller.isDownDir(GameAction.LEFT);
             flag5 = !isDownDir;
@@ -333,7 +333,7 @@ class TierSelectFree extends TierSelect {
         }
         var notIsDownDir: Bool;
         if (flag5) {
-            var rtInputAction5004: Int = 10;
+            var inputAction2: Int = 10;
             var isDownDir2: Bool = this.controller.isDownDir(GameAction.UP);
             notIsDownDir = !isDownDir2;
         } else {
@@ -341,7 +341,7 @@ class TierSelectFree extends TierSelect {
         }
         var flag11: Bool;
         if (notIsDownDir) {
-            var rtInputAction7227: Int = 12;
+            var inputAction3: Int = 12;
             var isDownDir3: Bool = this.controller.isDownDir(GameAction.DOWN);
             flag11 = !isDownDir3;
         } else {

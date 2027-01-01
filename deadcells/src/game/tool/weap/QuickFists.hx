@@ -147,7 +147,7 @@ class QuickFists extends tool.Weapon {
         this.owner._level.fx.dispShockWave(e.getFootX(), e.getCenterY(), 1.0, null, null);
         var entitiesToHit: Array<Entity> = ([] : Array<Entity>);
         var typeof: Type.ValueType;
-        var rtLimit2: Float;
+        var limit: Float;
         var canHitEntity: ((Entity) -> Bool) = (e) -> {
         var dist: Float;
         var distSq: Float;

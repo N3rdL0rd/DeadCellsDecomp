@@ -243,11 +243,11 @@ class WorkshopManager {
                 return;
             });
         };
-        var rpManager = this;
+        var manager = this;
         var updateItem: ((Item) -> Void) = function(item2: Item): Void {
                 var shouldUpdateProps: Bool = true;
                 if (shouldUpdateProps) {
-                    var h: ItemUpdate = ItemUpdate.start(rpManager.appId, item2.id);
+                    var h: ItemUpdate = ItemUpdate.start(manager.appId, item2.id);
                     h.setMetadata(haxe.format.JsonPrinter.print(dat, null, null));
                     if (r == null) {
                         h.setTitle(dat.name);
@@ -265,14 +265,14 @@ class WorkshopManager {
                         var filesContent: haxe.ds.StringMap<Dynamic> = new haxe.ds.StringMap<Dynamic>();
                         var fileTree: haxe.ds.StringMap<Array<Dynamic>> = new haxe.ds.StringMap<Array<Dynamic>>();
                         tool.mod.CDBManager.instance.expand(jsonStr, filesContent, fileTree);
-                        tool.mod.CDBManager.instance.parseOverloadedCDB(function(rpFolder: String, _subDirName: hxd.fmt.pak.FileSystem.PakEntry, _entry: String): Bool {
+                        tool.mod.CDBManager.instance.parseOverloadedCDB(function(folder: String, _subDirName: hxd.fmt.pak.FileSystem.PakEntry, _entry: String): Bool {
                             var cellCost: Dynamic;
-                            var toLowerCase: String = rpFolder.toLowerCase();
-                            var rpItem = toLowerCase == "item/";
-                            warn = rpItem;
+                            var toLowerCase: String = folder.toLowerCase();
+                            var item3 = toLowerCase == "item/";
+                            warn = item3;
                             var warn2: Bool = warn;
                             if (warn2) {
-                                var oldData: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser((cast filesContent.get(rpFolder + _subDirName.name) : CdbFileContent).content)).doParse());
+                                var oldData: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser((cast filesContent.get(folder + _subDirName.name) : CdbFileContent).content)).doParse());
                                 var newData: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(_subDirName.getBytes().toString())).doParse());
                                 try {
                                     cellCost = (newData : Dynamic).cellCost;

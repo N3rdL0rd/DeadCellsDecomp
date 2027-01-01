@@ -1324,8 +1324,8 @@ class BiomeDisp extends LevelDisp {
                 if (cx2 >= 0 && cx2 < lmap2.wid && cx >= 0 && cx < lmap2.hei) {
                     if (lmap2.collisions[cx2 + cx * lmap2.wid] & 8 != 0) {
                         if (lmap2.hasColl(cx2, cx + 1)) {
-                            var rpAbove = cx - 1;
-                            flag = cx2 >= 0 && cx2 < lmap2.wid && rpAbove >= 0 && rpAbove < lmap2.hei && lmap2.collisions[cx2 + rpAbove * lmap2.wid] & 512 != 0;
+                            var above = cx - 1;
+                            flag = cx2 >= 0 && cx2 < lmap2.wid && above >= 0 && above < lmap2.hei && lmap2.collisions[cx2 + above * lmap2.wid] & 512 != 0;
                         } else {
                             flag = true;
                         }
@@ -1484,8 +1484,8 @@ class BiomeDisp extends LevelDisp {
                                 if (cx >= 0 && cx < lmap12.wid && cy >= 0 && cy < lmap12.hei) {
                                     if (lmap12.collisions[cx + cy * lmap12.wid] & 8 != 0) {
                                         if (lmap12.hasColl(cx, cy + 1)) {
-                                            var rpAbove2 = cy - 1;
-                                            flag10 = cx >= 0 && cx < lmap12.wid && rpAbove2 >= 0 && rpAbove2 < lmap12.hei && lmap12.collisions[cx + rpAbove2 * lmap12.wid] & 512 != 0;
+                                            var above2 = cy - 1;
+                                            flag10 = cx >= 0 && cx < lmap12.wid && above2 >= 0 && above2 < lmap12.hei && lmap12.collisions[cx + above2 * lmap12.wid] & 512 != 0;
                                         } else {
                                             flag10 = true;
                                         }
@@ -1575,8 +1575,8 @@ class BiomeDisp extends LevelDisp {
                                 if (cx >= 0 && cx < lmap14.wid && cy >= 0 && cy < lmap14.hei) {
                                     if (lmap14.collisions[cx + cy * lmap14.wid] & 8 != 0) {
                                         if (lmap14.hasColl(cx, cy + 1)) {
-                                            var rpAbove3 = cy - 1;
-                                            flag14 = cx >= 0 && cx < lmap14.wid && rpAbove3 >= 0 && rpAbove3 < lmap14.hei && lmap14.collisions[cx + rpAbove3 * lmap14.wid] & 512 != 0;
+                                            var above3 = cy - 1;
+                                            flag14 = cx >= 0 && cx < lmap14.wid && above3 >= 0 && above3 < lmap14.hei && lmap14.collisions[cx + above3 * lmap14.wid] & 512 != 0;
                                         } else {
                                             flag14 = true;
                                         }
@@ -1770,8 +1770,8 @@ class BiomeDisp extends LevelDisp {
                     var bColor: h3d.Vector = b.color;
                     var lmapBiome: Data.Biome = (this.lmap.biome);
                     var water2: Int = lmapBiome.water;
-                    var rpAlpha = 255.0;
-                    var n9: Int = Std.int(rpAlpha) << 24 | water2;
+                    var alpha = 255.0;
+                    var n9: Int = Std.int(alpha) << 24 | water2;
                     bColor.x = (n9 >> 16 & 255) / 255.0;
                     bColor.y = (n9 >> 8 & 255) / 255.0;
                     bColor.z = (n9 & 255) / 255.0;
@@ -1796,7 +1796,7 @@ class BiomeDisp extends LevelDisp {
                     var seed: Float = (seed2 * 16807.0) % 2147483647.0;
                     rng2.seed = seed;
                     var value3: Float = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0;
-                    var rpAmp = value3 * 10.0;
+                    var amp = value3 * 10.0;
                 var n10: Int;
                     if (cast(flag, Bool)) {
                         var seed4: Float = (rng2.seed * 16807.0) % 2147483647.0;
@@ -1809,7 +1809,7 @@ class BiomeDisp extends LevelDisp {
                     var seed3: Float = rng3.seed;
                     var seed5: Float = (seed3 * 16807.0) % 2147483647.0;
                     rng3.seed = seed5;
-                    super.addDecoLight(x + rpAmp * n10 + (i + 0.5) * 24.0, y - ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 * 2.0 * 24.0, this.getOverWaterLight());
+                    super.addDecoLight(x + amp * n10 + (i + 0.5) * 24.0, y - ((Std.int(seed5) & 1073741823) : Int) % 10007 / 10007.0 * 2.0 * 24.0, this.getOverWaterLight());
                 }
                 var levelFx2: Fx = this.level.fx;
                 var rtxe: Null<Float> = null;
@@ -3386,19 +3386,19 @@ class BiomeDisp extends LevelDisp {
             y = 0.0;
             var flag: Bool;
             if (!(this.lmap.infos.dlcId != Data.DlcKind.Purple && pr.Game.ME.user.br_numActivated() == 5)) {
-                var rpGen2: Null<Int> = null;
+                var gen: Null<Int> = null;
                 var n: Null<Int> = 6;
-                var rpGameplay2: Null<Int> = null;
-                var rpMeta2: Null<Int> = null;
-                var rpVisual2: Null<Int> = null;
+                var gameplay: Null<Int> = null;
+                var meta: Null<Int> = null;
+                var visual: Null<Int> = null;
                 var infosFlagsProps: Data.Level_flagsProps = this.lmap.infos.flagsProps;
-                flag = rpGen2 != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen2, Int) != 0 : n != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(n, Int) != 0 : rpGameplay2 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(rpGameplay2, Int) != 0 : rpMeta2 != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta2, Int) != 0 : rpVisual2 == null
-                    || infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVisual2, Int) != 0;
+                flag = gen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0 : n != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(n, Int) != 0 : gameplay != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(gameplay, Int) != 0 : meta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0 : visual == null
+                    || infosFlagsProps.visualFlags.toInt() & 1 << cast(visual, Int) != 0;
             } else { flag = true; }
             var tileName: String = (flag ? "collectorBackEmpty" : "collectorBack");
             var assetsCommon: SpriteLib = Assets.common;
-            var rpFrame = 0;
-            if (tileName == null || rpFrame < 0 || !assetsCommon.groups.exists(tileName) || (assetsCommon.groups.get(tileName) : LibGroup).frames .length <= rpFrame) {
+            var frame = 0;
+            if (tileName == null || frame < 0 || !assetsCommon.groups.exists(tileName) || (assetsCommon.groups.get(tileName) : LibGroup).frames .length <= frame) {
                 throw "Unknown group " + tileName;
             }
             var currentGroup: LibGroup = (tileName == null ? assetsCommon.currentGroup : assetsCommon.groups.get(tileName));
@@ -3423,8 +3423,8 @@ class BiomeDisp extends LevelDisp {
                 for (cy in ymin...ymax) {
                     for (cx in xmin...xmax) {
                         var lmap: LevelMap = this.lmap;
-                        var rpGrid = lmap.decoGrid;
-                        rpGrid[cx + cy * lmap.wid] = lmap.decoGrid[cx + cy * lmap.wid] | setFlags;
+                        var grid = lmap.decoGrid;
+                        grid[cx + cy * lmap.wid] = lmap.decoGrid[cx + cy * lmap.wid] | setFlags;
                     }
                 }
                 var iPoint: h2d.col.IPoint;
@@ -3437,13 +3437,13 @@ class BiomeDisp extends LevelDisp {
                     var realWid: Float = hsprFrameData.realWid;
                     var realHei: Float = hsprFrameData.realHei;
                     iPoint = new h2d.col.IPoint();
-                    var rpPivot = hspr.pivot;
-                    if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                    var pivot = hspr.pivot;
+                    if (!pivot.isUndefined && !pivot.usingFactor) {
                         iPoint.x = -Std.int(hspr.pivot.coordX + realX);
                         iPoint.y = -Std.int(hspr.pivot.coordY + realY);
                     } else {
-                        var rpPivot2 = hspr.pivot;
-                        if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                        var pivot2 = hspr.pivot;
+                        if (!pivot2.isUndefined && pivot2.usingFactor) {
                             iPoint.x = -Std.int(realWid * hspr.pivot.centerFactorX + realX);
                             iPoint.y = -Std.int(realHei * hspr.pivot.centerFactorY + realY);
                         }
@@ -3452,13 +3452,13 @@ class BiomeDisp extends LevelDisp {
                     var realX: Float = hspr.rawTile.width;
                     var realY: Float = hspr.rawTile.height;
                     iPoint = new h2d.col.IPoint();
-                    var rpPivot3 = hspr.pivot;
-                    if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                    var pivot3 = hspr.pivot;
+                    if (!pivot3.isUndefined && !pivot3.usingFactor) {
                         iPoint.x = -Std.int(hspr.pivot.coordX);
                         iPoint.y = -Std.int(hspr.pivot.coordY);
                     } else {
-                        var rpPivot4 = hspr.pivot;
-                        if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                        var pivot4 = hspr.pivot;
+                        if (!pivot4.isUndefined && pivot4.usingFactor) {
                             iPoint.x = -Std.int(realX * hspr.pivot.centerFactorX);
                             iPoint.y = -Std.int(realY * hspr.pivot.centerFactorY);
                         }
@@ -3478,14 +3478,14 @@ class BiomeDisp extends LevelDisp {
             }
             var flag2: Bool;
             if (!(this.lmap.infos.dlcId != Data.DlcKind.Purple && pr.Game.ME.user.br_numActivated() == 5)) {
-                var rpGen: Null<Int> = null;
+                var gen2: Null<Int> = null;
                 var n2: Null<Int> = 6;
-                var rpGameplay: Null<Int> = null;
-                var rpMeta: Null<Int> = null;
-                var rpVisual: Null<Int> = null;
+                var gameplay2: Null<Int> = null;
+                var meta2: Null<Int> = null;
+                var visual2: Null<Int> = null;
                 var infosFlagsProps2: Data.Level_flagsProps = this.lmap.infos.flagsProps;
-                flag2 = rpGen != null ? infosFlagsProps2.genFlags.toInt() & 1 << cast(rpGen, Int) != 0 : n2 != null ? infosFlagsProps2.lootFlags.toInt() & 1 << cast(n2, Int) != 0 : rpGameplay != null ? infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(rpGameplay, Int) != 0 : rpMeta != null ? infosFlagsProps2.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0 : rpVisual == null
-                    || infosFlagsProps2.visualFlags.toInt() & 1 << cast(rpVisual, Int) != 0;
+                flag2 = gen2 != null ? infosFlagsProps2.genFlags.toInt() & 1 << cast(gen2, Int) != 0 : n2 != null ? infosFlagsProps2.lootFlags.toInt() & 1 << cast(n2, Int) != 0 : gameplay2 != null ? infosFlagsProps2.gameplayFlags.toInt() & 1 << cast(gameplay2, Int) != 0 : meta2 != null ? infosFlagsProps2.metaFlags.toInt() & 1 << cast(meta2, Int) != 0 : visual2 == null
+                    || infosFlagsProps2.visualFlags.toInt() & 1 << cast(visual2, Int) != 0;
             } else { flag2 = true; }
             if (!flag2) {
                 var fx: HSpriteBE = this.addLightFX("fxCandleCollectorLeft");
@@ -3566,12 +3566,12 @@ class BiomeDisp extends LevelDisp {
                     if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e.hei) return false;
                     return true;
                 };
-                var rpW:Null<Float> = null; var rpH:Null<Float> = null;
+                var w:Null<Float> = null; var h:Null<Float> = null;
                 e.x = x + 76.80000000000001;
                 e.y = y - 96.0;
-                if (rpW != null) e.wid = cast(rpW, Float);
-                if (rpH != null) e.hei = cast(rpH, Float);
-                if (rpH == null && rpW != null) e.hei = cast(rpW, Float);
+                if (w != null) e.wid = cast(w, Float);
+                if (h != null) e.hei = cast(h, Float);
+                if (h == null && w != null) e.hei = cast(w, Float);
                 e.tickS = 0.03;
                 e.onUpdate = () -> {
         this.level.fx.collectorBubbles(e.x, e.y, 32.0, 15226780, null, null);
@@ -3597,12 +3597,12 @@ class BiomeDisp extends LevelDisp {
                     if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e4.hei) return false;
                     return true;
                 };
-                var rpW:Null<Float> = null; var rpH:Null<Float> = null;
+                var w:Null<Float> = null; var h:Null<Float> = null;
                 e4.x = x + 230.0;
                 e4.y = y - 144.0;
-                if (rpW != null) e4.wid = cast(rpW, Float);
-                if (rpH != null) e4.hei = cast(rpH, Float);
-                if (rpH == null && rpW != null) e4.hei = cast(rpW, Float);
+                if (w != null) e4.wid = cast(w, Float);
+                if (h != null) e4.hei = cast(h, Float);
+                if (h == null && w != null) e4.hei = cast(w, Float);
                 e4.tickS = 0.03;
                 e4.onUpdate = () -> {
         this.level.fx.collectorBubbles(e4.x, e4.y, 64.0, 8428515, 2.34, cast 20);
@@ -3628,12 +3628,12 @@ class BiomeDisp extends LevelDisp {
                     if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e2.hei) return false;
                     return true;
                 };
-                var rpW:Null<Float> = null; var rpH:Null<Float> = null;
+                var w:Null<Float> = null; var h:Null<Float> = null;
                 e2.x = x + 330.0;
                 e2.y = y - 48.0;
-                if (rpW != null) e2.wid = cast(rpW, Float);
-                if (rpH != null) e2.hei = cast(rpH, Float);
-                if (rpH == null && rpW != null) e2.hei = cast(rpW, Float);
+                if (w != null) e2.wid = cast(w, Float);
+                if (h != null) e2.hei = cast(h, Float);
+                if (h == null && w != null) e2.hei = cast(w, Float);
                 e2.tickS = 0.03;
                 e2.onUpdate = () -> {
         this.level.fx.collectorBubbles(e2.x, e2.y, 32.0, 14595681, 1.5, cast 7);
@@ -3659,12 +3659,12 @@ class BiomeDisp extends LevelDisp {
                     if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e3.hei) return false;
                     return true;
                 };
-                var rpW:Null<Float> = null; var rpH:Null<Float> = null;
+                var w:Null<Float> = null; var h:Null<Float> = null;
                 e3.x = x + 435.0;
                 e3.y = y - 84.0;
-                if (rpW != null) e3.wid = cast(rpW, Float);
-                if (rpH != null) e3.hei = cast(rpH, Float);
-                if (rpH == null && rpW != null) e3.hei = cast(rpW, Float);
+                if (w != null) e3.wid = cast(w, Float);
+                if (h != null) e3.hei = cast(h, Float);
+                if (h == null && w != null) e3.hei = cast(w, Float);
                 e3.tickS = 0.03;
                 e3.onUpdate = () -> {
         this.level.fx.collectorBubbles(e3.x, e3.y, 32.0, 4502908, cast 3, cast 8);
@@ -3838,13 +3838,13 @@ class BiomeDisp extends LevelDisp {
                                             var realWid2: Float = hammerTopFrameData.realWid;
                                             var realHei2: Float = hammerTopFrameData.realHei;
                                             iPoint = new h2d.col.IPoint();
-                                            var rpPivot = hammerTop.pivot;
-                                            if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                                            var pivot = hammerTop.pivot;
+                                            if (!pivot.isUndefined && !pivot.usingFactor) {
                                                 iPoint.x = -Std.int(hammerTop.pivot.coordX + realX2);
                                                 iPoint.y = -Std.int(hammerTop.pivot.coordY + realY2);
                                             } else {
-                                                var rpPivot2 = hammerTop.pivot;
-                                                if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                                                var pivot2 = hammerTop.pivot;
+                                                if (!pivot2.isUndefined && pivot2.usingFactor) {
                                                     iPoint.x = -Std.int(realWid2 * hammerTop.pivot.centerFactorX + realX2);
                                                     iPoint.y = -Std.int(realHei2 * hammerTop.pivot.centerFactorY + realY2);
                                                 }
@@ -3853,13 +3853,13 @@ class BiomeDisp extends LevelDisp {
                                             var rawTileWidth: Float = hammerTop.rawTile.width;
                                             var rawTileHeight: Float = hammerTop.rawTile.height;
                                             iPoint = new h2d.col.IPoint();
-                                            var rpPivot3 = hammerTop.pivot;
-                                            if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                                            var pivot3 = hammerTop.pivot;
+                                            if (!pivot3.isUndefined && !pivot3.usingFactor) {
                                                 iPoint.x = -Std.int(hammerTop.pivot.coordX);
                                                 iPoint.y = -Std.int(hammerTop.pivot.coordY);
                                             } else {
-                                                var rpPivot4 = hammerTop.pivot;
-                                                if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                                                var pivot4 = hammerTop.pivot;
+                                                if (!pivot4.isUndefined && pivot4.usingFactor) {
                                                     iPoint.x = -Std.int(rawTileWidth * hammerTop.pivot.centerFactorX);
                                                     iPoint.y = -Std.int(rawTileHeight * hammerTop.pivot.centerFactorY);
                                                 }
@@ -3882,13 +3882,13 @@ class BiomeDisp extends LevelDisp {
                                             var realWid3: Float = hammerTopFrameData2.realWid;
                                             var realHei3: Float = hammerTopFrameData2.realHei;
                                             iPoint2 = new h2d.col.IPoint();
-                                            var rpPivot5 = hammerTop.pivot;
-                                            if (!rpPivot5.isUndefined && !rpPivot5.usingFactor) {
+                                            var pivot5 = hammerTop.pivot;
+                                            if (!pivot5.isUndefined && !pivot5.usingFactor) {
                                                 iPoint2.x = -Std.int(hammerTop.pivot.coordX + realX3);
                                                 iPoint2.y = -Std.int(hammerTop.pivot.coordY + realY3);
                                             } else {
-                                                var rpPivot6 = hammerTop.pivot;
-                                                if (!rpPivot6.isUndefined && rpPivot6.usingFactor) {
+                                                var pivot6 = hammerTop.pivot;
+                                                if (!pivot6.isUndefined && pivot6.usingFactor) {
                                                     iPoint2.x = -Std.int(realWid3 * hammerTop.pivot.centerFactorX + realX3);
                                                     iPoint2.y = -Std.int(realHei3 * hammerTop.pivot.centerFactorY + realY3);
                                                 }
@@ -3897,13 +3897,13 @@ class BiomeDisp extends LevelDisp {
                                             var rawTileWidth2: Float = hammerTop.rawTile.width;
                                             var rawTileHeight2: Float = hammerTop.rawTile.height;
                                             iPoint2 = new h2d.col.IPoint();
-                                            var rpPivot7 = hammerTop.pivot;
-                                            if (!rpPivot7.isUndefined && !rpPivot7.usingFactor) {
+                                            var pivot7 = hammerTop.pivot;
+                                            if (!pivot7.isUndefined && !pivot7.usingFactor) {
                                                 iPoint2.x = -Std.int(hammerTop.pivot.coordX);
                                                 iPoint2.y = -Std.int(hammerTop.pivot.coordY);
                                             } else {
-                                                var rpPivot8 = hammerTop.pivot;
-                                                if (!rpPivot8.isUndefined && rpPivot8.usingFactor) {
+                                                var pivot8 = hammerTop.pivot;
+                                                if (!pivot8.isUndefined && pivot8.usingFactor) {
                                                     iPoint2.x = -Std.int(rawTileWidth2 * hammerTop.pivot.centerFactorX);
                                                     iPoint2.y = -Std.int(rawTileHeight2 * hammerTop.pivot.centerFactorY);
                                                 }
@@ -3938,13 +3938,13 @@ class BiomeDisp extends LevelDisp {
                                                     var realWid2: Float = hammerTopFrameData.realWid;
                                                     var realHei2: Float = hammerTopFrameData.realHei;
                                                     origin = new h2d.col.IPoint();
-                                                    var rpPivot = hammerTop.pivot;
-                                                    if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                                                    var pivot = hammerTop.pivot;
+                                                    if (!pivot.isUndefined && !pivot.usingFactor) {
                                                         origin.x = -Std.int(hammerTop.pivot.coordX + realX2);
                                                         origin.y = -Std.int(hammerTop.pivot.coordY + realY2);
                                                     } else {
-                                                        var rpPivot2 = hammerTop.pivot;
-                                                        if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                                                        var pivot2 = hammerTop.pivot;
+                                                        if (!pivot2.isUndefined && pivot2.usingFactor) {
                                                             origin.x = -Std.int(realWid2 * hammerTop.pivot.centerFactorX + realX2);
                                                             origin.y = -Std.int(realHei2 * hammerTop.pivot.centerFactorY + realY2);
                                                         }
@@ -3953,13 +3953,13 @@ class BiomeDisp extends LevelDisp {
                                                     var rawTileWidth: Float = hammerTop.rawTile.width;
                                                     var rawTileHeight: Float = hammerTop.rawTile.height;
                                                     origin = new h2d.col.IPoint();
-                                                    var rpPivot3 = hammerTop.pivot;
-                                                    if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                                                    var pivot3 = hammerTop.pivot;
+                                                    if (!pivot3.isUndefined && !pivot3.usingFactor) {
                                                         origin.x = -Std.int(hammerTop.pivot.coordX);
                                                         origin.y = -Std.int(hammerTop.pivot.coordY);
                                                     } else {
-                                                        var rpPivot4 = hammerTop.pivot;
-                                                        if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                                                        var pivot4 = hammerTop.pivot;
+                                                        if (!pivot4.isUndefined && pivot4.usingFactor) {
                                                             origin.x = -Std.int(rawTileWidth * hammerTop.pivot.centerFactorX);
                                                             origin.y = -Std.int(rawTileHeight * hammerTop.pivot.centerFactorY);
                                                         }
@@ -3979,13 +3979,13 @@ class BiomeDisp extends LevelDisp {
                                                     var realWid2: Float = hammerBotFrameData.realWid;
                                                     var realHei2: Float = hammerBotFrameData.realHei;
                                                     origin = new h2d.col.IPoint();
-                                                    var rpPivot = hammerBot.pivot;
-                                                    if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                                                    var pivot = hammerBot.pivot;
+                                                    if (!pivot.isUndefined && !pivot.usingFactor) {
                                                         origin.x = -Std.int(hammerBot.pivot.coordX + realX2);
                                                         origin.y = -Std.int(hammerBot.pivot.coordY + realY2);
                                                     } else {
-                                                        var rpPivot2 = hammerBot.pivot;
-                                                        if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                                                        var pivot2 = hammerBot.pivot;
+                                                        if (!pivot2.isUndefined && pivot2.usingFactor) {
                                                             origin.x = -Std.int(realWid2 * hammerBot.pivot.centerFactorX + realX2);
                                                             origin.y = -Std.int(realHei2 * hammerBot.pivot.centerFactorY + realY2);
                                                         }
@@ -3994,13 +3994,13 @@ class BiomeDisp extends LevelDisp {
                                                     var rawTileWidth: Float = hammerBot.rawTile.width;
                                                     var rawTileHeight: Float = hammerBot.rawTile.height;
                                                     origin = new h2d.col.IPoint();
-                                                    var rpPivot3 = hammerBot.pivot;
-                                                    if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                                                    var pivot3 = hammerBot.pivot;
+                                                    if (!pivot3.isUndefined && !pivot3.usingFactor) {
                                                         origin.x = -Std.int(hammerBot.pivot.coordX);
                                                         origin.y = -Std.int(hammerBot.pivot.coordY);
                                                     } else {
-                                                        var rpPivot4 = hammerBot.pivot;
-                                                        if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                                                        var pivot4 = hammerBot.pivot;
+                                                        if (!pivot4.isUndefined && pivot4.usingFactor) {
                                                             origin.x = -Std.int(rawTileWidth * hammerBot.pivot.centerFactorX);
                                                             origin.y = -Std.int(rawTileHeight * hammerBot.pivot.centerFactorY);
                                                         }
@@ -4196,13 +4196,13 @@ class BiomeDisp extends LevelDisp {
                                         var realWid4: Float = bellowFrameData.realWid;
                                         var realHei4: Float = bellowFrameData.realHei;
                                         iPoint3 = new h2d.col.IPoint();
-                                        var rpPivot9 = bellow.pivot;
-                                        if (!rpPivot9.isUndefined && !rpPivot9.usingFactor) {
+                                        var pivot9 = bellow.pivot;
+                                        if (!pivot9.isUndefined && !pivot9.usingFactor) {
                                             iPoint3.x = -Std.int(bellow.pivot.coordX + realX4);
                                             iPoint3.y = -Std.int(bellow.pivot.coordY + realY4);
                                         } else {
-                                            var rpPivot10 = bellow.pivot;
-                                            if (!rpPivot10.isUndefined && rpPivot10.usingFactor) {
+                                            var pivot10 = bellow.pivot;
+                                            if (!pivot10.isUndefined && pivot10.usingFactor) {
                                                 iPoint3.x = -Std.int(realWid4 * bellow.pivot.centerFactorX + realX4);
                                                 iPoint3.y = -Std.int(realHei4 * bellow.pivot.centerFactorY + realY4);
                                             }
@@ -4211,13 +4211,13 @@ class BiomeDisp extends LevelDisp {
                                         var rawTileWidth3: Float = bellow.rawTile.width;
                                         var rawTileHeight3: Float = bellow.rawTile.height;
                                         iPoint3 = new h2d.col.IPoint();
-                                        var rpPivot11 = bellow.pivot;
-                                        if (!rpPivot11.isUndefined && !rpPivot11.usingFactor) {
+                                        var pivot11 = bellow.pivot;
+                                        if (!pivot11.isUndefined && !pivot11.usingFactor) {
                                             iPoint3.x = -Std.int(bellow.pivot.coordX);
                                             iPoint3.y = -Std.int(bellow.pivot.coordY);
                                         } else {
-                                            var rpPivot12 = bellow.pivot;
-                                            if (!rpPivot12.isUndefined && rpPivot12.usingFactor) {
+                                            var pivot12 = bellow.pivot;
+                                            if (!pivot12.isUndefined && pivot12.usingFactor) {
                                                 iPoint3.x = -Std.int(rawTileWidth3 * bellow.pivot.centerFactorX);
                                                 iPoint3.y = -Std.int(rawTileHeight3 * bellow.pivot.centerFactorY);
                                             }
@@ -4255,13 +4255,13 @@ class BiomeDisp extends LevelDisp {
                                                 var realWid2: Float = bellowFrameData.realWid;
                                                 var realHei2: Float = bellowFrameData.realHei;
                                                 origin = new h2d.col.IPoint();
-                                                var rpPivot = bellow.pivot;
-                                                if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                                                var pivot = bellow.pivot;
+                                                if (!pivot.isUndefined && !pivot.usingFactor) {
                                                     origin.x = -Std.int(bellow.pivot.coordX + realX2);
                                                     origin.y = -Std.int(bellow.pivot.coordY + realY2);
                                                 } else {
-                                                    var rpPivot2 = bellow.pivot;
-                                                    if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                                                    var pivot2 = bellow.pivot;
+                                                    if (!pivot2.isUndefined && pivot2.usingFactor) {
                                                         origin.x = -Std.int(realWid2 * bellow.pivot.centerFactorX + realX2);
                                                         origin.y = -Std.int(realHei2 * bellow.pivot.centerFactorY + realY2);
                                                     }
@@ -4270,13 +4270,13 @@ class BiomeDisp extends LevelDisp {
                                                 var rawTileWidth: Float = bellow.rawTile.width;
                                                 var rawTileHeight: Float = bellow.rawTile.height;
                                                 origin = new h2d.col.IPoint();
-                                                var rpPivot3 = bellow.pivot;
-                                                if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                                                var pivot3 = bellow.pivot;
+                                                if (!pivot3.isUndefined && !pivot3.usingFactor) {
                                                     origin.x = -Std.int(bellow.pivot.coordX);
                                                     origin.y = -Std.int(bellow.pivot.coordY);
                                                 } else {
-                                                    var rpPivot4 = bellow.pivot;
-                                                    if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                                                    var pivot4 = bellow.pivot;
+                                                    if (!pivot4.isUndefined && pivot4.usingFactor) {
                                                         origin.x = -Std.int(rawTileWidth * bellow.pivot.centerFactorX);
                                                         origin.y = -Std.int(rawTileHeight * bellow.pivot.centerFactorY);
                                                     }
@@ -4388,13 +4388,13 @@ class BiomeDisp extends LevelDisp {
                                             var realWid2: Float = cell1FrameData.realWid;
                                             var realHei2: Float = cell1FrameData.realHei;
                                             iPoint4 = new h2d.col.IPoint();
-                                            var rpPivot = cell1.pivot;
-                                            if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                                            var pivot = cell1.pivot;
+                                            if (!pivot.isUndefined && !pivot.usingFactor) {
                                                 iPoint4.x = -Std.int(cell1.pivot.coordX + realX2);
                                                 iPoint4.y = -Std.int(cell1.pivot.coordY + realY2);
                                             } else {
-                                                var rpPivot2 = cell1.pivot;
-                                                if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                                                var pivot2 = cell1.pivot;
+                                                if (!pivot2.isUndefined && pivot2.usingFactor) {
                                                     iPoint4.x = -Std.int(realWid2 * cell1.pivot.centerFactorX + realX2);
                                                     iPoint4.y = -Std.int(realHei2 * cell1.pivot.centerFactorY + realY2);
                                                 }
@@ -4403,13 +4403,13 @@ class BiomeDisp extends LevelDisp {
                                             var rawTileWidth: Float = cell1.rawTile.width;
                                             var rawTileHeight: Float = cell1.rawTile.height;
                                             iPoint4 = new h2d.col.IPoint();
-                                            var rpPivot3 = cell1.pivot;
-                                            if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                                            var pivot3 = cell1.pivot;
+                                            if (!pivot3.isUndefined && !pivot3.usingFactor) {
                                                 iPoint4.x = -Std.int(cell1.pivot.coordX);
                                                 iPoint4.y = -Std.int(cell1.pivot.coordY);
                                             } else {
-                                                var rpPivot4 = cell1.pivot;
-                                                if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                                                var pivot4 = cell1.pivot;
+                                                if (!pivot4.isUndefined && pivot4.usingFactor) {
                                                     iPoint4.x = -Std.int(rawTileWidth * cell1.pivot.centerFactorX);
                                                     iPoint4.y = -Std.int(rawTileHeight * cell1.pivot.centerFactorY);
                                                 }

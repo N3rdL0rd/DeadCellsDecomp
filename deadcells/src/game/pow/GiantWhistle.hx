@@ -254,8 +254,8 @@ class GiantWhistle extends Power {
                 if (eCx >= 0 && eCx < levelMap.wid && belowECy >= 0 && belowECy < levelMap.hei) {
                     if (levelMap.collisions[eCx + belowECy * levelMap.wid] & 8 != 0) {
                         if (levelMap.hasColl(eCx, belowECy + 1)) {
-                            var rpAbove = belowECy - 1;
-                            flag3 = eCx >= 0 && eCx < levelMap.wid && rpAbove >= 0 && rpAbove < levelMap.hei && levelMap.collisions[eCx + rpAbove * levelMap.wid] & 512 != 0;
+                            var above = belowECy - 1;
+                            flag3 = eCx >= 0 && eCx < levelMap.wid && above >= 0 && above < levelMap.hei && levelMap.collisions[eCx + above * levelMap.wid] & 512 != 0;
                         } else {
                             flag3 = true;
                         }
@@ -318,9 +318,9 @@ class GiantWhistle extends Power {
                     if (e == null) {
                         distSq = 99999.0;
                     } else {
-                        var rpHalf = 0.020833333333333332;
+                        var half = 0.020833333333333332;
                         var dx: Float = oth2.cx + oth2.xr - (e.cx + e.xr);
-                        var othCenterY: Float = oth2.cy + oth2.yr - rpHalf * oth2.hei - (e.cy + e.yr - rpHalf * e.hei);
+                        var othCenterY: Float = oth2.cy + oth2.yr - half * oth2.hei - (e.cy + e.yr - half * e.hei);
                         distSq = dx * dx + othCenterY * othCenterY;
                     }
                     dist = Math.sqrt(distSq);
@@ -356,14 +356,14 @@ class GiantWhistle extends Power {
             }
             var flag4: Bool;
             if (this.owner._level != null) {
-                var rpGen: Null<Int> = null;
-                var rpLoot: Null<Int> = null;
+                var gen: Null<Int> = null;
+                var loot: Null<Int> = null;
                 var n2: Null<Int> = 5;
-                var rpMeta: Null<Int> = null;
-                var rpVisual: Null<Int> = null;
+                var meta: Null<Int> = null;
+                var visual: Null<Int> = null;
                 var infosFlagsProps: Data.Level_flagsProps = this.owner._level.map.infos.flagsProps;
-                flag4 = rpGen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen, Int) != 0 : rpLoot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(rpLoot, Int) != 0 : n2 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0 : rpMeta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0 : rpVisual == null
-                    || infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVisual, Int) != 0;
+                flag4 = gen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0 : loot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0 : n2 != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n2, Int) != 0 : meta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0 : visual == null
+                    || infosFlagsProps.visualFlags.toInt() & 1 << cast(visual, Int) != 0;
             } else {
                 flag4 = false;
             }
@@ -377,9 +377,9 @@ class GiantWhistle extends Power {
                         if (entity == null) {
                             distSq = 99999.0;
                         } else {
-                            var rpHalf = 0.020833333333333332;
+                            var half = 0.020833333333333332;
                             var dx: Float = e.cx + e.xr - (entity.cx + entity.xr);
-                            var eCenterY: Float = e.cy + e.yr - rpHalf * e.hei - (entity.cy + entity.yr - rpHalf * entity.hei);
+                            var eCenterY: Float = e.cy + e.yr - half * e.hei - (entity.cy + entity.yr - half * entity.hei);
                             distSq = dx * dx + eCenterY * eCenterY;
                         }
                         dist = Math.sqrt(distSq);

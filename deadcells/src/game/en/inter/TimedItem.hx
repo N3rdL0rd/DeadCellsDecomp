@@ -204,120 +204,120 @@ class TimedItem extends en.Interactive {
                     item3 = Assets.getItem(var70);
             }
             var item: tool.InventItem = this.item;
-            var rtNeutral: Bool = false;
+            var neutral: Bool = false;
             var kind: tool.InventItemKind = item.kind;
             switch (kind) {
                 case Weapon(_):
-                    onlyName = item.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    onlyName = item.getOnlyName(neutral);
+                    var suffix: String;
                     if (item.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(item.getNameSuffix());
+                        suffix = (" " : LocaleString).add(item.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (onlyName : LocaleString).add(rtSuffix);
+                    str = (onlyName : LocaleString).add(suffix);
                 case Active(_):
-                    onlyName = item.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    onlyName = item.getOnlyName(neutral);
+                    var suffix: String;
                     if (item.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(item.getNameSuffix());
+                        suffix = (" " : LocaleString).add(item.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (onlyName : LocaleString).add(rtSuffix);
+                    str = (onlyName : LocaleString).add(suffix);
                 case Talisman(_):
-                    onlyName = item.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    onlyName = item.getOnlyName(neutral);
+                    var suffix: String;
                     if (item.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(item.getNameSuffix());
+                        suffix = (" " : LocaleString).add(item.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (onlyName : LocaleString).add(rtSuffix);
+                    str = (onlyName : LocaleString).add(suffix);
                 case BagItem(_):
-                    onlyName = item.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    onlyName = item.getOnlyName(neutral);
+                    var suffix: String;
                     if (item.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(item.getNameSuffix());
+                        suffix = (" " : LocaleString).add(item.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (onlyName : LocaleString).add(rtSuffix);
+                    str = (onlyName : LocaleString).add(suffix);
                 case __D_Passive:
                     onlyName = "";
                     str = "";
                 case Consumable(_):
-                    onlyName = item.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    onlyName = item.getOnlyName(neutral);
+                    var suffix: String;
                     if (item.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(item.getNameSuffix());
+                        suffix = (" " : LocaleString).add(item.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (onlyName : LocaleString).add(rtSuffix);
+                    str = (onlyName : LocaleString).add(suffix);
                 case PreciousLoot(_):
-                    onlyName = item.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    onlyName = item.getOnlyName(neutral);
+                    var suffix: String;
                     if (item.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(item.getNameSuffix());
+                        suffix = (" " : LocaleString).add(item.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (onlyName : LocaleString).add(rtSuffix);
+                    str = (onlyName : LocaleString).add(suffix);
                 case Meta(_):
-                    onlyName = item.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    onlyName = item.getOnlyName(neutral);
+                    var suffix: String;
                     if (item.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(item.getNameSuffix());
+                        suffix = (" " : LocaleString).add(item.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (onlyName : LocaleString).add(rtSuffix);
+                    str = (onlyName : LocaleString).add(suffix);
                 case Perk(_):
-                    onlyName = item.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    onlyName = item.getOnlyName(neutral);
+                    var suffix: String;
                     if (item.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(item.getNameSuffix());
+                        suffix = (" " : LocaleString).add(item.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (onlyName : LocaleString).add(rtSuffix);
+                    str = (onlyName : LocaleString).add(suffix);
                 case Skin(_):
-                    onlyName = item.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    onlyName = item.getOnlyName(neutral);
+                    var suffix: String;
                     if (item.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(item.getNameSuffix());
+                        suffix = (" " : LocaleString).add(item.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (onlyName : LocaleString).add(rtSuffix);
+                    str = (onlyName : LocaleString).add(suffix);
                 case Head(_):
-                    onlyName = item.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    onlyName = item.getOnlyName(neutral);
+                    var suffix: String;
                     if (item.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(item.getNameSuffix());
+                        suffix = (" " : LocaleString).add(item.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (onlyName : LocaleString).add(rtSuffix);
+                    str = (onlyName : LocaleString).add(suffix);
                 case Aspect(_):
-                    onlyName = item.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    onlyName = item.getOnlyName(neutral);
+                    var suffix: String;
                     if (item.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(item.getNameSuffix());
+                        suffix = (" " : LocaleString).add(item.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (onlyName : LocaleString).add(rtSuffix);
+                    str = (onlyName : LocaleString).add(suffix);
                 case BossRushStatueUnlock(_):
-                    onlyName = item.getOnlyName(rtNeutral);
-                    var rtSuffix: String;
+                    onlyName = item.getOnlyName(neutral);
+                    var suffix: String;
                     if (item.hasLevels()) {
-                        rtSuffix = (" " : LocaleString).add(item.getNameSuffix());
+                        suffix = (" " : LocaleString).add(item.getNameSuffix());
                     } else {
-                        rtSuffix = "";
+                        suffix = "";
                     }
-                    str = (onlyName : LocaleString).add(rtSuffix);
+                    str = (onlyName : LocaleString).add(suffix);
             }
             onlyName = this.item.getKindId();
             minimap.track(this, null, null, null, null, item3, str, onlyName);

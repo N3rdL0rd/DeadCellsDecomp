@@ -234,8 +234,8 @@ class KunaiMaster extends en.Mob {
         a.dynOnCharging = function(r: Float): Void {
             this._level.fx.chargeCircleToDot(this.shootX - this.dir * 24, this.shootY, 24.0, r, 16632320, 16580608);
             if (aiming[0]) {
-                var rtAim: Float = (this.getClampedShootAng(this.aTarget, (this.dir == 1 ? 0.0 : 3.14), cast(inf.props.ang, Float)) : Float);
-                ang[0] = rtAim;
+                var aim: Float = (this.getClampedShootAng(this.aTarget, (this.dir == 1 ? 0.0 : 3.14), cast(inf.props.ang, Float)) : Float);
+                ang[0] = aim;
             }
         };
         a.dynOnExecute = function(r: Float): Void {
@@ -274,8 +274,8 @@ class KunaiMaster extends en.Mob {
         a2.dynOnCharging = function(r: Float): Void {
             this._level.fx.chargeCircleToDot(this.shootX, this.shootY, 24.0, r, 16632320, 16580608);
             if (aiming[0]) {
-                var rtAim: Float = (this.getClampedShootAng(this.aTarget, lastShootAng[0], cast(inf4.props.ang, Float)) : Float);
-                ang[0] = rtAim;
+                var aim: Float = (this.getClampedShootAng(this.aTarget, lastShootAng[0], cast(inf4.props.ang, Float)) : Float);
+                ang[0] = aim;
             }
         };
         a2.dynOnExecute = function(r: Float): Void {

@@ -423,195 +423,195 @@ class AmazonManager extends Entity {
             if(hero6.life<=0 || hero6.destroyed){touch=false;}else{
                 if (hero6.useRectHitbox) {
                     if (hitAreaFire3.isCircle) {
-                        var rpHit0Var17: Float;
+                        var hit: Float;
                         if (hitAreaFire3.relativeTo == null) {
-                            rpHit0Var17 = hitAreaFire3.x;
+                            hit = hitAreaFire3.x;
                         } else {
-                            var rpHit0Relativeto2: Entity = hitAreaFire3.relativeTo;
-                            rpHit0Var17 = rpHit0Relativeto2.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
+                            var hit0Relativeto: Entity = hitAreaFire3.relativeTo;
+                            hit = hit0Relativeto.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
                         }
-                        var rpHit0Var22: Bool;
-                        if (rpHit0Var17 >= hero6.getFootX() - hero6.radius - hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                            var rpHit0Var64: Float;
+                        var hit2: Bool;
+                        if (hit >= hero6.getFootX() - hero6.radius - hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            var hit3: Float;
                             if (hitAreaFire3.relativeTo == null) {
-                                rpHit0Var64 = hitAreaFire3.x;
+                                hit3 = hitAreaFire3.x;
                             } else {
-                                var rpHit0Relativeto3: Entity = hitAreaFire3.relativeTo;
-                                rpHit0Var64 = rpHit0Relativeto3.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
+                                var hit0Relativeto2: Entity = hitAreaFire3.relativeTo;
+                                hit3 = hit0Relativeto2.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
                             }
-                            rpHit0Var22 = rpHit0Var64 < hero6.getFootX() + hero6.radius + hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            hit2 = hit3 < hero6.getFootX() + hero6.radius + hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
-                            rpHit0Var22 = false;
+                            hit2 = false;
                         }
-                        var rpHit0Var26: Bool;
-                        if (rpHit0Var22) {
-                            var rpHit0Var95: Float;
+                        var hit4: Bool;
+                        if (hit2) {
+                            var hit5: Float;
                             if (hitAreaFire3.relativeTo == null) {
-                                rpHit0Var95 = hitAreaFire3.y;
-                            } else {
-                                if (hitAreaFire3.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto4: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var95 = rpHit0Relativeto4.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
-                                } else {
-                                    var rpHit0Relativeto5: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var95 = rpHit0Relativeto5.getCenterY() + hitAreaFire3.y;
-                                }
-                            }
-                            rpHit0Var26 = rpHit0Var95 >= hero6.getCenterY() - hero6.hei * 0.5 - hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
-                        } else {
-                            rpHit0Var26 = false;
-                        }
-                        if (rpHit0Var26) {
-                            var rpHit0Var153: Float;
-                            if (hitAreaFire3.relativeTo == null) {
-                                rpHit0Var153 = hitAreaFire3.y;
+                                hit5 = hitAreaFire3.y;
                             } else {
                                 if (hitAreaFire3.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto6: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var153 = rpHit0Relativeto6.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
+                                    var hit0Relativeto3: Entity = hitAreaFire3.relativeTo;
+                                    hit5 = hit0Relativeto3.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
                                 } else {
-                                    var rpHit0Relativeto7: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var153 = rpHit0Relativeto7.getCenterY() + hitAreaFire3.y;
+                                    var hit0Relativeto4: Entity = hitAreaFire3.relativeTo;
+                                    hit5 = hit0Relativeto4.getCenterY() + hitAreaFire3.y;
                                 }
                             }
-                            touch = rpHit0Var153 < hero6.getCenterY() + hero6.hei * 0.5 + hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            hit4 = hit5 >= hero6.getCenterY() - hero6.hei * 0.5 - hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        } else {
+                            hit4 = false;
+                        }
+                        if (hit4) {
+                            var hit6: Float;
+                            if (hitAreaFire3.relativeTo == null) {
+                                hit6 = hitAreaFire3.y;
+                            } else {
+                                if (hitAreaFire3.relativeTo.affects[0].length > 0) {
+                                    var hit0Relativeto5: Entity = hitAreaFire3.relativeTo;
+                                    hit6 = hit0Relativeto5.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
+                                } else {
+                                    var hit0Relativeto6: Entity = hitAreaFire3.relativeTo;
+                                    hit6 = hit0Relativeto6.getCenterY() + hitAreaFire3.y;
+                                }
+                            }
+                            touch = hit6 < hero6.getCenterY() + hero6.hei * 0.5 + hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             touch = false;
                         }
                     } else {
-                        var rpHit0Var215: Float;
+                        var hit7: Float;
                         if (hitAreaFire3.relativeTo == null) {
-                            rpHit0Var215 = hitAreaFire3.x;
+                            hit7 = hitAreaFire3.x;
                         } else {
-                            var rpHit0Relativeto8: Entity = hitAreaFire3.relativeTo;
-                            rpHit0Var215 = rpHit0Relativeto8.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
+                            var hit0Relativeto7: Entity = hitAreaFire3.relativeTo;
+                            hit7 = hit0Relativeto7.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
                         }
-                        var rpHit0Var266: Bool;
-                        if (rpHit0Var215 >= hero6.getFootX() - hero6.radius - hitAreaFire3.widPx * 0.5) {
-                            var rpHit0Var241: Float;
+                        var hit8: Bool;
+                        if (hit7 >= hero6.getFootX() - hero6.radius - hitAreaFire3.widPx * 0.5) {
+                            var hit9: Float;
                             if (hitAreaFire3.relativeTo == null) {
-                                rpHit0Var241 = hitAreaFire3.x;
+                                hit9 = hitAreaFire3.x;
                             } else {
-                                var rpHit0Relativeto9: Entity = hitAreaFire3.relativeTo;
-                                rpHit0Var241 = rpHit0Relativeto9.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
+                                var hit0Relativeto8: Entity = hitAreaFire3.relativeTo;
+                                hit9 = hit0Relativeto8.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
                             }
-                            rpHit0Var266 = rpHit0Var241 < hero6.getFootX() + hero6.radius + hitAreaFire3.widPx * 0.5;
+                            hit8 = hit9 < hero6.getFootX() + hero6.radius + hitAreaFire3.widPx * 0.5;
                         } else {
-                            rpHit0Var266 = false;
+                            hit8 = false;
                         }
-                        var rpHit0Var321: Bool;
-                        if (rpHit0Var266) {
-                            var rpHit0Var268: Float;
+                        var hit10: Bool;
+                        if (hit8) {
+                            var hit11: Float;
                             if (hitAreaFire3.relativeTo == null) {
-                                rpHit0Var268 = hitAreaFire3.y;
-                            } else {
-                                if (hitAreaFire3.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto10: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var268 = rpHit0Relativeto10.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
-                                } else {
-                                    var rpHit0Relativeto11: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var268 = rpHit0Relativeto11.getCenterY() + hitAreaFire3.y;
-                                }
-                            }
-                            rpHit0Var321 = rpHit0Var268 >= hero6.getCenterY() - hero6.hei * 0.5 - hitAreaFire3.heiPx * 0.5;
-                        } else {
-                            rpHit0Var321 = false;
-                        }
-                        if (rpHit0Var321) {
-                            var rpHit0Var323: Float;
-                            if (hitAreaFire3.relativeTo == null) {
-                                rpHit0Var323 = hitAreaFire3.y;
+                                hit11 = hitAreaFire3.y;
                             } else {
                                 if (hitAreaFire3.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto12: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var323 = rpHit0Relativeto12.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
+                                    var hit0Relativeto9: Entity = hitAreaFire3.relativeTo;
+                                    hit11 = hit0Relativeto9.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
                                 } else {
-                                    var rpHit0Relativeto13: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var323 = rpHit0Relativeto13.getCenterY() + hitAreaFire3.y;
+                                    var hit0Relativeto10: Entity = hitAreaFire3.relativeTo;
+                                    hit11 = hit0Relativeto10.getCenterY() + hitAreaFire3.y;
                                 }
                             }
-                            touch = rpHit0Var323 < hero6.getCenterY() + hero6.hei * 0.5 + hitAreaFire3.heiPx * 0.5;
+                            hit10 = hit11 >= hero6.getCenterY() - hero6.hei * 0.5 - hitAreaFire3.heiPx * 0.5;
+                        } else {
+                            hit10 = false;
+                        }
+                        if (hit10) {
+                            var hit12: Float;
+                            if (hitAreaFire3.relativeTo == null) {
+                                hit12 = hitAreaFire3.y;
+                            } else {
+                                if (hitAreaFire3.relativeTo.affects[0].length > 0) {
+                                    var hit0Relativeto11: Entity = hitAreaFire3.relativeTo;
+                                    hit12 = hit0Relativeto11.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
+                                } else {
+                                    var hit0Relativeto12: Entity = hitAreaFire3.relativeTo;
+                                    hit12 = hit0Relativeto12.getCenterY() + hitAreaFire3.y;
+                                }
+                            }
+                            touch = hit12 < hero6.getCenterY() + hero6.hei * 0.5 + hitAreaFire3.heiPx * 0.5;
                         } else {
                             touch = false;
                         }
                     }
                 } else {
                     if (hitAreaFire3.isCircle) {
-                        var rpHit0Var16: Float;
+                        var hit13: Float;
                         if (hitAreaFire3.relativeTo == null) {
-                            rpHit0Var16 = hitAreaFire3.x;
+                            hit13 = hitAreaFire3.x;
                         } else {
-                            var rpHit0Relativeto14: Entity = hitAreaFire3.relativeTo;
-                            rpHit0Var16 = rpHit0Relativeto14.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
+                            var hit0Relativeto13: Entity = hitAreaFire3.relativeTo;
+                            hit13 = hit0Relativeto13.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
                         }
-                        var rpHit0Var396: Float;
+                        var hit14: Float;
                         if (hitAreaFire3.relativeTo == null) {
-                            rpHit0Var396 = hitAreaFire3.y;
+                            hit14 = hitAreaFire3.y;
                         } else {
                             if (hitAreaFire3.relativeTo.affects[0].length > 0) {
-                                var rpHit0Relativeto15: Entity = hitAreaFire3.relativeTo;
-                                rpHit0Var396 = rpHit0Relativeto15.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
+                                var hit0Relativeto14: Entity = hitAreaFire3.relativeTo;
+                                hit14 = hit0Relativeto14.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
                             } else {
-                                var rpHit0Relativeto16: Entity = hitAreaFire3.relativeTo;
-                                rpHit0Var396 = rpHit0Relativeto16.getCenterY() + hitAreaFire3.y;
+                                var hit0Relativeto15: Entity = hitAreaFire3.relativeTo;
+                                hit14 = hit0Relativeto15.getCenterY() + hitAreaFire3.y;
                             }
                         }
-                        var rpHit0Var438: Float = hero6.getFootX();
-                        var rpHit0Var448: Float = hero6.getCenterY();
-                        touch = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 + hero6.radius) * (hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 + hero6.radius);
+                        var hit15: Float = hero6.getFootX();
+                        var hit16: Float = hero6.getCenterY();
+                        touch = (hit13 - hit15) * (hit13 - hit15) + (hit14 - hit16) * (hit14 - hit16) <= (hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 + hero6.radius) * (hitAreaFire3.widPx / 24.0 * 24.0 * 0.5 + hero6.radius);
                     } else {
-                        var rpHit0Var476: Float;
+                        var hit17: Float;
                         if (hitAreaFire3.relativeTo == null) {
-                            rpHit0Var476 = hitAreaFire3.x;
+                            hit17 = hitAreaFire3.x;
                         } else {
-                            var rpHit0Relativeto17: Entity = hitAreaFire3.relativeTo;
-                            rpHit0Var476 = rpHit0Relativeto17.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
+                            var hit0Relativeto16: Entity = hitAreaFire3.relativeTo;
+                            hit17 = hit0Relativeto16.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
                         }
-                        var rpHit0Var534: Bool;
-                        if (hero6.getFootX() >= rpHit0Var476 - hitAreaFire3.widPx * 0.5 - hero6.radius * 0.75) {
-                            var rpHit0Var506: Float;
+                        var hit18: Bool;
+                        if (hero6.getFootX() >= hit17 - hitAreaFire3.widPx * 0.5 - hero6.radius * 0.75) {
+                            var hit19: Float;
                             if (hitAreaFire3.relativeTo == null) {
-                                rpHit0Var506 = hitAreaFire3.x;
+                                hit19 = hitAreaFire3.x;
                             } else {
-                                var rpHit0Relativeto18: Entity = hitAreaFire3.relativeTo;
-                                rpHit0Var506 = rpHit0Relativeto18.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
+                                var hit0Relativeto17: Entity = hitAreaFire3.relativeTo;
+                                hit19 = hit0Relativeto17.getFootX() + hitAreaFire3.x * hitAreaFire3.relativeTo.dir;
                             }
-                            rpHit0Var534 = hero6.getFootX() < rpHit0Var506 + hitAreaFire3.widPx * 0.5 + hero6.radius * 0.75;
+                            hit18 = hero6.getFootX() < hit19 + hitAreaFire3.widPx * 0.5 + hero6.radius * 0.75;
                         } else {
-                            rpHit0Var534 = false;
+                            hit18 = false;
                         }
-                        var rpHit0Var592: Bool;
-                        if (rpHit0Var534) {
-                            var rpHit0Var537: Float;
+                        var hit20: Bool;
+                        if (hit18) {
+                            var hit21: Float;
                             if (hitAreaFire3.relativeTo == null) {
-                                rpHit0Var537 = hitAreaFire3.y;
-                            } else {
-                                if (hitAreaFire3.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto19: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var537 = rpHit0Relativeto19.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
-                                } else {
-                                    var rpHit0Relativeto20: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var537 = rpHit0Relativeto20.getCenterY() + hitAreaFire3.y;
-                                }
-                            }
-                            rpHit0Var592 = hero6.getCenterY() >= rpHit0Var537 - hitAreaFire3.heiPx * 0.5 - hero6.radius * 0.75;
-                        } else {
-                            rpHit0Var592 = false;
-                        }
-                        if (rpHit0Var592) {
-                            var rpHit0Var595: Float;
-                            if (hitAreaFire3.relativeTo == null) {
-                                rpHit0Var595 = hitAreaFire3.y;
+                                hit21 = hitAreaFire3.y;
                             } else {
                                 if (hitAreaFire3.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto21: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var595 = rpHit0Relativeto21.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
+                                    var hit0Relativeto18: Entity = hitAreaFire3.relativeTo;
+                                    hit21 = hit0Relativeto18.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
                                 } else {
-                                    var rpHit0Relativeto22: Entity = hitAreaFire3.relativeTo;
-                                    rpHit0Var595 = rpHit0Relativeto22.getCenterY() + hitAreaFire3.y;
+                                    var hit0Relativeto19: Entity = hitAreaFire3.relativeTo;
+                                    hit21 = hit0Relativeto19.getCenterY() + hitAreaFire3.y;
                                 }
                             }
-                            touch = hero6.getCenterY() < rpHit0Var595 + hitAreaFire3.heiPx * 0.5 + hero6.radius * 0.75;
+                            hit20 = hero6.getCenterY() >= hit21 - hitAreaFire3.heiPx * 0.5 - hero6.radius * 0.75;
+                        } else {
+                            hit20 = false;
+                        }
+                        if (hit20) {
+                            var hit22: Float;
+                            if (hitAreaFire3.relativeTo == null) {
+                                hit22 = hitAreaFire3.y;
+                            } else {
+                                if (hitAreaFire3.relativeTo.affects[0].length > 0) {
+                                    var hit0Relativeto20: Entity = hitAreaFire3.relativeTo;
+                                    hit22 = hit0Relativeto20.getFootY() - hitAreaFire3.relativeTo.hei * 0.5 + hitAreaFire3.y;
+                                } else {
+                                    var hit0Relativeto21: Entity = hitAreaFire3.relativeTo;
+                                    hit22 = hit0Relativeto21.getCenterY() + hitAreaFire3.y;
+                                }
+                            }
+                            touch = hero6.getCenterY() < hit22 + hitAreaFire3.heiPx * 0.5 + hero6.radius * 0.75;
                         } else {
                             touch = false;
                         }
@@ -624,195 +624,195 @@ class AmazonManager extends Entity {
             if(hero7.life<=0 || hero7.destroyed){flag5=false;}else{
                 if (hero7.useRectHitbox) {
                     if (hitAreaFire2.isCircle) {
-                        var rpHit1Var17: Float;
+                        var hit23: Float;
                         if (hitAreaFire2.relativeTo == null) {
-                            rpHit1Var17 = hitAreaFire2.x;
+                            hit23 = hitAreaFire2.x;
                         } else {
-                            var rpHit1Relativeto2: Entity = hitAreaFire2.relativeTo;
-                            rpHit1Var17 = rpHit1Relativeto2.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
+                            var hit1Relativeto: Entity = hitAreaFire2.relativeTo;
+                            hit23 = hit1Relativeto.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
                         }
-                        var rpHit1Var22: Bool;
-                        if (rpHit1Var17 >= hero7.getFootX() - hero7.radius - hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                            var rpHit1Var64: Float;
+                        var hit24: Bool;
+                        if (hit23 >= hero7.getFootX() - hero7.radius - hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            var hit25: Float;
                             if (hitAreaFire2.relativeTo == null) {
-                                rpHit1Var64 = hitAreaFire2.x;
+                                hit25 = hitAreaFire2.x;
                             } else {
-                                var rpHit1Relativeto3: Entity = hitAreaFire2.relativeTo;
-                                rpHit1Var64 = rpHit1Relativeto3.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
+                                var hit1Relativeto2: Entity = hitAreaFire2.relativeTo;
+                                hit25 = hit1Relativeto2.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
                             }
-                            rpHit1Var22 = rpHit1Var64 < hero7.getFootX() + hero7.radius + hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            hit24 = hit25 < hero7.getFootX() + hero7.radius + hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
-                            rpHit1Var22 = false;
+                            hit24 = false;
                         }
-                        var rpHit1Var26: Bool;
-                        if (rpHit1Var22) {
-                            var rpHit1Var95: Float;
+                        var hit26: Bool;
+                        if (hit24) {
+                            var hit27: Float;
                             if (hitAreaFire2.relativeTo == null) {
-                                rpHit1Var95 = hitAreaFire2.y;
-                            } else {
-                                if (hitAreaFire2.relativeTo.affects[0].length > 0) {
-                                    var rpHit1Relativeto4: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var95 = rpHit1Relativeto4.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
-                                } else {
-                                    var rpHit1Relativeto5: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var95 = rpHit1Relativeto5.getCenterY() + hitAreaFire2.y;
-                                }
-                            }
-                            rpHit1Var26 = rpHit1Var95 >= hero7.getCenterY() - hero7.hei * 0.5 - hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
-                        } else {
-                            rpHit1Var26 = false;
-                        }
-                        if (rpHit1Var26) {
-                            var rpHit1Var153: Float;
-                            if (hitAreaFire2.relativeTo == null) {
-                                rpHit1Var153 = hitAreaFire2.y;
+                                hit27 = hitAreaFire2.y;
                             } else {
                                 if (hitAreaFire2.relativeTo.affects[0].length > 0) {
-                                    var rpHit1Relativeto6: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var153 = rpHit1Relativeto6.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
+                                    var hit1Relativeto3: Entity = hitAreaFire2.relativeTo;
+                                    hit27 = hit1Relativeto3.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
                                 } else {
-                                    var rpHit1Relativeto7: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var153 = rpHit1Relativeto7.getCenterY() + hitAreaFire2.y;
+                                    var hit1Relativeto4: Entity = hitAreaFire2.relativeTo;
+                                    hit27 = hit1Relativeto4.getCenterY() + hitAreaFire2.y;
                                 }
                             }
-                            flag5 = rpHit1Var153 < hero7.getCenterY() + hero7.hei * 0.5 + hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            hit26 = hit27 >= hero7.getCenterY() - hero7.hei * 0.5 - hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        } else {
+                            hit26 = false;
+                        }
+                        if (hit26) {
+                            var hit28: Float;
+                            if (hitAreaFire2.relativeTo == null) {
+                                hit28 = hitAreaFire2.y;
+                            } else {
+                                if (hitAreaFire2.relativeTo.affects[0].length > 0) {
+                                    var hit1Relativeto5: Entity = hitAreaFire2.relativeTo;
+                                    hit28 = hit1Relativeto5.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
+                                } else {
+                                    var hit1Relativeto6: Entity = hitAreaFire2.relativeTo;
+                                    hit28 = hit1Relativeto6.getCenterY() + hitAreaFire2.y;
+                                }
+                            }
+                            flag5 = hit28 < hero7.getCenterY() + hero7.hei * 0.5 + hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag5 = false;
                         }
                     } else {
-                        var rpHit1Var215: Float;
+                        var hit29: Float;
                         if (hitAreaFire2.relativeTo == null) {
-                            rpHit1Var215 = hitAreaFire2.x;
+                            hit29 = hitAreaFire2.x;
                         } else {
-                            var rpHit1Relativeto8: Entity = hitAreaFire2.relativeTo;
-                            rpHit1Var215 = rpHit1Relativeto8.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
+                            var hit1Relativeto7: Entity = hitAreaFire2.relativeTo;
+                            hit29 = hit1Relativeto7.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
                         }
-                        var rpHit1Var266: Bool;
-                        if (rpHit1Var215 >= hero7.getFootX() - hero7.radius - hitAreaFire2.widPx * 0.5) {
-                            var rpHit1Var241: Float;
+                        var hit30: Bool;
+                        if (hit29 >= hero7.getFootX() - hero7.radius - hitAreaFire2.widPx * 0.5) {
+                            var hit31: Float;
                             if (hitAreaFire2.relativeTo == null) {
-                                rpHit1Var241 = hitAreaFire2.x;
+                                hit31 = hitAreaFire2.x;
                             } else {
-                                var rpHit1Relativeto9: Entity = hitAreaFire2.relativeTo;
-                                rpHit1Var241 = rpHit1Relativeto9.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
+                                var hit1Relativeto8: Entity = hitAreaFire2.relativeTo;
+                                hit31 = hit1Relativeto8.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
                             }
-                            rpHit1Var266 = rpHit1Var241 < hero7.getFootX() + hero7.radius + hitAreaFire2.widPx * 0.5;
+                            hit30 = hit31 < hero7.getFootX() + hero7.radius + hitAreaFire2.widPx * 0.5;
                         } else {
-                            rpHit1Var266 = false;
+                            hit30 = false;
                         }
-                        var rpHit1Var321: Bool;
-                        if (rpHit1Var266) {
-                            var rpHit1Var268: Float;
+                        var hit32: Bool;
+                        if (hit30) {
+                            var hit33: Float;
                             if (hitAreaFire2.relativeTo == null) {
-                                rpHit1Var268 = hitAreaFire2.y;
-                            } else {
-                                if (hitAreaFire2.relativeTo.affects[0].length > 0) {
-                                    var rpHit1Relativeto10: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var268 = rpHit1Relativeto10.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
-                                } else {
-                                    var rpHit1Relativeto11: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var268 = rpHit1Relativeto11.getCenterY() + hitAreaFire2.y;
-                                }
-                            }
-                            rpHit1Var321 = rpHit1Var268 >= hero7.getCenterY() - hero7.hei * 0.5 - hitAreaFire2.heiPx * 0.5;
-                        } else {
-                            rpHit1Var321 = false;
-                        }
-                        if (rpHit1Var321) {
-                            var rpHit1Var323: Float;
-                            if (hitAreaFire2.relativeTo == null) {
-                                rpHit1Var323 = hitAreaFire2.y;
+                                hit33 = hitAreaFire2.y;
                             } else {
                                 if (hitAreaFire2.relativeTo.affects[0].length > 0) {
-                                    var rpHit1Relativeto12: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var323 = rpHit1Relativeto12.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
+                                    var hit1Relativeto9: Entity = hitAreaFire2.relativeTo;
+                                    hit33 = hit1Relativeto9.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
                                 } else {
-                                    var rpHit1Relativeto13: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var323 = rpHit1Relativeto13.getCenterY() + hitAreaFire2.y;
+                                    var hit1Relativeto10: Entity = hitAreaFire2.relativeTo;
+                                    hit33 = hit1Relativeto10.getCenterY() + hitAreaFire2.y;
                                 }
                             }
-                            flag5 = rpHit1Var323 < hero7.getCenterY() + hero7.hei * 0.5 + hitAreaFire2.heiPx * 0.5;
+                            hit32 = hit33 >= hero7.getCenterY() - hero7.hei * 0.5 - hitAreaFire2.heiPx * 0.5;
+                        } else {
+                            hit32 = false;
+                        }
+                        if (hit32) {
+                            var hit34: Float;
+                            if (hitAreaFire2.relativeTo == null) {
+                                hit34 = hitAreaFire2.y;
+                            } else {
+                                if (hitAreaFire2.relativeTo.affects[0].length > 0) {
+                                    var hit1Relativeto11: Entity = hitAreaFire2.relativeTo;
+                                    hit34 = hit1Relativeto11.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
+                                } else {
+                                    var hit1Relativeto12: Entity = hitAreaFire2.relativeTo;
+                                    hit34 = hit1Relativeto12.getCenterY() + hitAreaFire2.y;
+                                }
+                            }
+                            flag5 = hit34 < hero7.getCenterY() + hero7.hei * 0.5 + hitAreaFire2.heiPx * 0.5;
                         } else {
                             flag5 = false;
                         }
                     }
                 } else {
                     if (hitAreaFire2.isCircle) {
-                        var rpHit1Var16: Float;
+                        var hit35: Float;
                         if (hitAreaFire2.relativeTo == null) {
-                            rpHit1Var16 = hitAreaFire2.x;
+                            hit35 = hitAreaFire2.x;
                         } else {
-                            var rpHit1Relativeto14: Entity = hitAreaFire2.relativeTo;
-                            rpHit1Var16 = rpHit1Relativeto14.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
+                            var hit1Relativeto13: Entity = hitAreaFire2.relativeTo;
+                            hit35 = hit1Relativeto13.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
                         }
-                        var rpHit1Var396: Float;
+                        var hit36: Float;
                         if (hitAreaFire2.relativeTo == null) {
-                            rpHit1Var396 = hitAreaFire2.y;
+                            hit36 = hitAreaFire2.y;
                         } else {
                             if (hitAreaFire2.relativeTo.affects[0].length > 0) {
-                                var rpHit1Relativeto15: Entity = hitAreaFire2.relativeTo;
-                                rpHit1Var396 = rpHit1Relativeto15.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
+                                var hit1Relativeto14: Entity = hitAreaFire2.relativeTo;
+                                hit36 = hit1Relativeto14.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
                             } else {
-                                var rpHit1Relativeto16: Entity = hitAreaFire2.relativeTo;
-                                rpHit1Var396 = rpHit1Relativeto16.getCenterY() + hitAreaFire2.y;
+                                var hit1Relativeto15: Entity = hitAreaFire2.relativeTo;
+                                hit36 = hit1Relativeto15.getCenterY() + hitAreaFire2.y;
                             }
                         }
-                        var rpHit1Var438: Float = hero7.getFootX();
-                        var rpHit1Var448: Float = hero7.getCenterY();
-                        flag5 = (rpHit1Var16 - rpHit1Var438) * (rpHit1Var16 - rpHit1Var438) + (rpHit1Var396 - rpHit1Var448) * (rpHit1Var396 - rpHit1Var448) <= (hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 + hero7.radius) * (hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 + hero7.radius);
+                        var hit37: Float = hero7.getFootX();
+                        var hit38: Float = hero7.getCenterY();
+                        flag5 = (hit35 - hit37) * (hit35 - hit37) + (hit36 - hit38) * (hit36 - hit38) <= (hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 + hero7.radius) * (hitAreaFire2.widPx / 24.0 * 24.0 * 0.5 + hero7.radius);
                     } else {
-                        var rpHit1Var476: Float;
+                        var hit39: Float;
                         if (hitAreaFire2.relativeTo == null) {
-                            rpHit1Var476 = hitAreaFire2.x;
+                            hit39 = hitAreaFire2.x;
                         } else {
-                            var rpHit1Relativeto17: Entity = hitAreaFire2.relativeTo;
-                            rpHit1Var476 = rpHit1Relativeto17.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
+                            var hit1Relativeto16: Entity = hitAreaFire2.relativeTo;
+                            hit39 = hit1Relativeto16.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
                         }
-                        var rpHit1Var534: Bool;
-                        if (hero7.getFootX() >= rpHit1Var476 - hitAreaFire2.widPx * 0.5 - hero7.radius * 0.75) {
-                            var rpHit1Var506: Float;
+                        var hit40: Bool;
+                        if (hero7.getFootX() >= hit39 - hitAreaFire2.widPx * 0.5 - hero7.radius * 0.75) {
+                            var hit41: Float;
                             if (hitAreaFire2.relativeTo == null) {
-                                rpHit1Var506 = hitAreaFire2.x;
+                                hit41 = hitAreaFire2.x;
                             } else {
-                                var rpHit1Relativeto18: Entity = hitAreaFire2.relativeTo;
-                                rpHit1Var506 = rpHit1Relativeto18.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
+                                var hit1Relativeto17: Entity = hitAreaFire2.relativeTo;
+                                hit41 = hit1Relativeto17.getFootX() + hitAreaFire2.x * hitAreaFire2.relativeTo.dir;
                             }
-                            rpHit1Var534 = hero7.getFootX() < rpHit1Var506 + hitAreaFire2.widPx * 0.5 + hero7.radius * 0.75;
+                            hit40 = hero7.getFootX() < hit41 + hitAreaFire2.widPx * 0.5 + hero7.radius * 0.75;
                         } else {
-                            rpHit1Var534 = false;
+                            hit40 = false;
                         }
-                        var rpHit1Var592: Bool;
-                        if (rpHit1Var534) {
-                            var rpHit1Var537: Float;
+                        var hit42: Bool;
+                        if (hit40) {
+                            var hit43: Float;
                             if (hitAreaFire2.relativeTo == null) {
-                                rpHit1Var537 = hitAreaFire2.y;
-                            } else {
-                                if (hitAreaFire2.relativeTo.affects[0].length > 0) {
-                                    var rpHit1Relativeto19: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var537 = rpHit1Relativeto19.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
-                                } else {
-                                    var rpHit1Relativeto20: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var537 = rpHit1Relativeto20.getCenterY() + hitAreaFire2.y;
-                                }
-                            }
-                            rpHit1Var592 = hero7.getCenterY() >= rpHit1Var537 - hitAreaFire2.heiPx * 0.5 - hero7.radius * 0.75;
-                        } else {
-                            rpHit1Var592 = false;
-                        }
-                        if (rpHit1Var592) {
-                            var rpHit1Var595: Float;
-                            if (hitAreaFire2.relativeTo == null) {
-                                rpHit1Var595 = hitAreaFire2.y;
+                                hit43 = hitAreaFire2.y;
                             } else {
                                 if (hitAreaFire2.relativeTo.affects[0].length > 0) {
-                                    var rpHit1Relativeto21: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var595 = rpHit1Relativeto21.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
+                                    var hit1Relativeto18: Entity = hitAreaFire2.relativeTo;
+                                    hit43 = hit1Relativeto18.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
                                 } else {
-                                    var rpHit1Relativeto22: Entity = hitAreaFire2.relativeTo;
-                                    rpHit1Var595 = rpHit1Relativeto22.getCenterY() + hitAreaFire2.y;
+                                    var hit1Relativeto19: Entity = hitAreaFire2.relativeTo;
+                                    hit43 = hit1Relativeto19.getCenterY() + hitAreaFire2.y;
                                 }
                             }
-                            flag5 = hero7.getCenterY() < rpHit1Var595 + hitAreaFire2.heiPx * 0.5 + hero7.radius * 0.75;
+                            hit42 = hero7.getCenterY() >= hit43 - hitAreaFire2.heiPx * 0.5 - hero7.radius * 0.75;
+                        } else {
+                            hit42 = false;
+                        }
+                        if (hit42) {
+                            var hit44: Float;
+                            if (hitAreaFire2.relativeTo == null) {
+                                hit44 = hitAreaFire2.y;
+                            } else {
+                                if (hitAreaFire2.relativeTo.affects[0].length > 0) {
+                                    var hit1Relativeto20: Entity = hitAreaFire2.relativeTo;
+                                    hit44 = hit1Relativeto20.getFootY() - hitAreaFire2.relativeTo.hei * 0.5 + hitAreaFire2.y;
+                                } else {
+                                    var hit1Relativeto21: Entity = hitAreaFire2.relativeTo;
+                                    hit44 = hit1Relativeto21.getCenterY() + hitAreaFire2.y;
+                                }
+                            }
+                            flag5 = hero7.getCenterY() < hit44 + hitAreaFire2.heiPx * 0.5 + hero7.radius * 0.75;
                         } else {
                             flag5 = false;
                         }

@@ -1931,8 +1931,8 @@ class Homunculus extends Entity {
                 if (cx9 >= 0 && cx9 < levelMap8.wid && aboveCy >= 0 && aboveCy < levelMap8.hei) {
                     if (levelMap8.collisions[cx9 + aboveCy * levelMap8.wid] & 8 != 0) {
                         if (levelMap8.hasColl(cx9, aboveCy + 1)) {
-                            var rpAbove = aboveCy - 1;
-                            flag13 = cx9 >= 0 && cx9 < levelMap8.wid && rpAbove >= 0 && rpAbove < levelMap8.hei && levelMap8.collisions[cx9 + rpAbove * levelMap8.wid] & 512 != 0;
+                            var above = aboveCy - 1;
+                            flag13 = cx9 >= 0 && cx9 < levelMap8.wid && above >= 0 && above < levelMap8.hei && levelMap8.collisions[cx9 + above * levelMap8.wid] & 512 != 0;
                         } else {
                             flag13 = true;
                         }
@@ -2140,9 +2140,9 @@ class Homunculus extends Entity {
                     if (gameHero3 == null) {
                         distSq = 99999.0;
                     } else {
-                        var rpHalf = 0.020833333333333332;
+                        var half = 0.020833333333333332;
                         var dx: Float = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
-                        var centerY: Float = this.cy + this.yr - rpHalf * this.hei - (gameHero3.cy + gameHero3.yr - rpHalf * gameHero3.hei);
+                        var centerY: Float = this.cy + this.yr - half * this.hei - (gameHero3.cy + gameHero3.yr - half * gameHero3.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     dist = Math.sqrt(distSq);
@@ -2163,9 +2163,9 @@ class Homunculus extends Entity {
                     if (gameHero5 == null) {
                         distSq = 99999.0;
                     } else {
-                        var rpHalf2 = 0.020833333333333332;
+                        var half2 = 0.020833333333333332;
                         var dx: Float = this.cx + this.xr - (gameHero5.cx + gameHero5.xr);
-                        var centerY: Float = this.cy + this.yr - rpHalf2 * this.hei - (gameHero5.cy + gameHero5.yr - rpHalf2 * gameHero5.hei);
+                        var centerY: Float = this.cy + this.yr - half2 * this.hei - (gameHero5.cy + gameHero5.yr - half2 * gameHero5.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     dist = Math.sqrt(distSq);
@@ -2860,9 +2860,9 @@ class Homunculus extends Entity {
                 if (gameHero6 == null) {
                     distSq = 99999.0;
                 } else {
-                    var rpHalf3 = 0.020833333333333332;
+                    var half3 = 0.020833333333333332;
                     var dx: Float = this.cx + this.xr - (gameHero6.cx + gameHero6.xr);
-                    var centerY: Float = this.cy + this.yr - rpHalf3 * this.hei - (gameHero6.cy + gameHero6.yr - rpHalf3 * gameHero6.hei);
+                    var centerY: Float = this.cy + this.yr - half3 * this.hei - (gameHero6.cy + gameHero6.yr - half3 * gameHero6.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);

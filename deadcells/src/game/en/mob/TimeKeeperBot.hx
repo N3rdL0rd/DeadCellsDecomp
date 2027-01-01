@@ -179,7 +179,7 @@ class TimeKeeperBot extends en.Mob {
         return;
     };
         this.dash.dynOnChargeComplete = function(): Void { this.dash.playReleaseSfx(null, null); };
-        this.dash.dynOnExecute = function(rtLiftedArg: Float): Void {
+        this.dash.dynOnExecute = function(liftedArg: Float): Void {
             this.isDashing = true;
             this.mvWalk.hJump(this.dir * distance, 0.0, cast(this.dashInf.props.speed, Float), false);
             this.spr.anim.play("slash", null, null).loop(null);

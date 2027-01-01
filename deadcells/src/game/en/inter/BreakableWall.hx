@@ -109,13 +109,13 @@ class BreakableWall extends en.Interactive {
                 if (isSide) {
                     var slib: SpriteLib;
                     slib = this._level.slib;
-                    var rtSpriteRandom: ((Int) -> Int) = null;
+                    var spriteRandom: ((Int) -> Int) = null;
                     var root3: h2d.Object = this.root;
-                    var rtSpriteZero: Int = 0;
-                    if (rtSpriteZero < 0 || !slib.groups.exists("stoneWall") || (slib.groups.get("stoneWall") : LibGroup).frames.length <= rtSpriteZero) {
+                    var spriteZero: Int = 0;
+                    if (spriteZero < 0 || !slib.groups.exists("stoneWall") || (slib.groups.get("stoneWall") : LibGroup).frames.length <= spriteZero) {
                         throw "Unknown group " + "stoneWall";
                     }
-                    tile = slib.h_get("stoneWall", (rtSpriteRandom == null ? Std.random : rtSpriteRandom)((slib.groups.get("stoneWall") : LibGroup).frames.length), root3);
+                    tile = slib.h_get("stoneWall", (spriteRandom == null ? Std.random : spriteRandom)((slib.groups.get("stoneWall") : LibGroup).frames.length), root3);
                 } else {
                     tile = this._level.slib.h_get("dirt", this.root);
                 }

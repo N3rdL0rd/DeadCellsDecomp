@@ -240,7 +240,7 @@ class BoneThrower extends en.Mob {
         var maxRange: Int = Std.int(cast Const.value0("ShootRange"));
         var tPoint_cy2: Array<Int> = ([] : Array<Int>);
         var tPoint_cx2: Array<Int> = ([] : Array<Int>);
-        var rtID:Int = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
+        var iD:Int = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
         tPoint_cx2[0] = -1;
         tPoint_cy2[0] = -1;
         var tLocked:Bool = false;
@@ -294,10 +294,10 @@ class BoneThrower extends en.Mob {
         tLocked = false;
         var cx: Int = Std.int(this.aTarget.headX / 24.0);
         var belowATargetHeadCy: Int = Std.int(this.aTarget.headY / 24.0) + 1;
-        var rtCellX2: Array<Int> = tPoint_cx;
-        rtCellX2[0] = cx;
-        var rtCellY2: Array<Int> = tPoint_cy;
-        rtCellY2[0] = belowATargetHeadCy;
+        var cellX: Array<Int> = tPoint_cx;
+        cellX[0] = cx;
+        var cellY: Array<Int> = tPoint_cy;
+        cellY[0] = belowATargetHeadCy;
         atk.playChargeSfx(null, null);
         return;
     };
@@ -306,10 +306,10 @@ class BoneThrower extends en.Mob {
             if (!tLocked2 && atk.getTouchingAreaFor(this.aTarget) != null) {
                 var aTargetHeadCx: Int = Std.int(this.aTarget.headX / 24.0);
                 var belowATargetHeadCy: Int = Std.int(this.aTarget.headY / 24.0) + 1;
-                var rtCellX3: Array<Int> = tPoint_cx;
-                rtCellX3[0] = aTargetHeadCx;
-                var rtCellY3: Array<Int> = tPoint_cy;
-                rtCellY3[0] = belowATargetHeadCy;
+                var cellX2: Array<Int> = tPoint_cx;
+                cellX2[0] = aTargetHeadCx;
+                var cellY2: Array<Int> = tPoint_cy;
+                cellY2[0] = belowATargetHeadCy;
             }
         };
         atk.dynOnAnnounce = function(): Void { tLocked = true; };

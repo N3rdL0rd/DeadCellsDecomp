@@ -345,9 +345,9 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                             if (item2 == null) {
                                 distSq = 99999.0;
                             } else {
-                                var rpHalf = 0.020833333333333332;
+                                var half = 0.020833333333333332;
                                 var dx: Float = parent2.cx + parent2.xr - (item2.cx + item2.xr);
-                                var parentCenterY: Float = parent2.cy + parent2.yr - rpHalf * parent2.hei - (item2.cy + item2.yr - rpHalf * item2.hei);
+                                var parentCenterY: Float = parent2.cy + parent2.yr - half * parent2.hei - (item2.cy + item2.yr - half * item2.hei);
                                 distSq = dx * dx + parentCenterY * parentCenterY;
                             }
                             dist = Math.sqrt(distSq);
@@ -361,9 +361,9 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                             var distSq:Float;                    if (item2 == null) {
                                 distSq = 99999.0;
                             } else {
-                                var rpHalf2 = 0.020833333333333332;
+                                var half2 = 0.020833333333333332;
                                 var dx: Float = this.cx + this.xr - (item2.cx + item2.xr);
-                                var centerY: Float = this.cy + this.yr - rpHalf2 * this.hei - (item2.cy + item2.yr - rpHalf2 * item2.hei);
+                                var centerY: Float = this.cy + this.yr - half2 * this.hei - (item2.cy + item2.yr - half2 * item2.hei);
                                 distSq = dx * dx + centerY * centerY;
                             }
                             dist = Math.sqrt(distSq);
@@ -445,9 +445,9 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 if (arg0Parent == null) {
                     distSq = 99999.0;
                 } else {
-                    var rpHalf3 = 0.020833333333333332;
+                    var half3 = 0.020833333333333332;
                     var dx: Float = this.cx + this.xr - (arg0Parent.cx + arg0Parent.xr);
-                    var centerY: Float = this.cy + this.yr - rpHalf3 * this.hei - (arg0Parent.cy + arg0Parent.yr - rpHalf3 * arg0Parent.hei);
+                    var centerY: Float = this.cy + this.yr - half3 * this.hei - (arg0Parent.cy + arg0Parent.yr - half3 * arg0Parent.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
@@ -554,14 +554,14 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_mushroom_die, this.getFootX(), this.getCenterY(), null, null, null);
             var flag: Bool;
             if (this._level != null) {
-                var rpGen: Null<Int> = null;
-                var rpLoot: Null<Int> = null;
+                var gen: Null<Int> = null;
+                var loot: Null<Int> = null;
                 var n: Null<Int> = 5;
-                var rpMeta: Null<Int> = null;
-                var rpVisual: Null<Int> = null;
+                var meta: Null<Int> = null;
+                var visual: Null<Int> = null;
                 var infosFlagsProps: Data.Level_flagsProps = this._level.map.infos.flagsProps;
-                flag = rpGen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen, Int) != 0 : rpLoot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(rpLoot, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : rpMeta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0 : rpVisual == null
-                    || infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVisual, Int) != 0;
+                flag = gen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0 : loot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : meta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0 : visual == null
+                    || infosFlagsProps.visualFlags.toInt() & 1 << cast(visual, Int) != 0;
             } else {
                 flag = false;
             }

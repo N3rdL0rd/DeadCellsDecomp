@@ -68,8 +68,8 @@ class ThrowingSpearWeapon extends tool.Weapon {
                 tcy--;
             } else {
                 var levelMap: LevelMap = this.owner._level.map;
-                var rtProbeX = tcx - dirToAmmo;
-                if (!((rtProbeX >= 0 && rtProbeX < levelMap.wid && tcy >= 0 && tcy < levelMap.hei ? levelMap.collisions[rtProbeX + tcy * levelMap.wid] & 1 != 0 : true))) {
+                var probeX = tcx - dirToAmmo;
+                if (!((probeX >= 0 && probeX < levelMap.wid && tcy >= 0 && tcy < levelMap.hei ? levelMap.collisions[probeX + tcy * levelMap.wid] & 1 != 0 : true))) {
                     tcx -= dirToAmmo;
                     txr = 0.5 + 0.4 * dirToAmmo;
                 } else {

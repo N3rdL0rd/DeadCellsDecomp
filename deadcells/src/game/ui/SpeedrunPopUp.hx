@@ -555,7 +555,7 @@ class SpeedrunPopUp extends Process {
         super.update();
         if (this.controller != null) {
             var controller5: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction220: Int = 14;
+            var inputAction: Int = 14;
             var isPressed: Bool = controller5.isPressed(GameAction.VALIDATE);
             if (isPressed) {
                 Audio.ME.playUIEvent(this.validSfx, null);
@@ -567,7 +567,7 @@ class SpeedrunPopUp extends Process {
                 return;
             }
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction2456: Int = 27;
+            var inputAction2: Int = 27;
             var isDown: Bool = controller2.isDown(GameAction.MAP_DOWN);
             var flag: Bool;
             if (!isDown) {
@@ -584,7 +584,7 @@ class SpeedrunPopUp extends Process {
                 this.scroll(true);
             }
             var controller6: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction10795: Int = 26;
+            var inputAction3: Int = 26;
             var isDown2: Bool = controller6.isDown(GameAction.MAP_UP);
             var flag2: Bool;
             if (!isDown2) {

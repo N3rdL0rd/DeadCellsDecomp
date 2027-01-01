@@ -224,9 +224,9 @@ class LightedLayers extends h2d.Layers {
         this.decalB = new h3d.Vector();
         this.decalC = new h3d.Vector();
         this.decalD = new h3d.Vector();
-        var rtFree: Array<h3d.mat.Texture> = ([] : Array<h3d.mat.Texture>);
-        rtFree[31] = cast null;
-        this.rtFree = rtFree;
+        var free: Array<h3d.mat.Texture> = ([] : Array<h3d.mat.Texture>);
+        free[31] = cast null;
+        this.rtFree = free;
         if (!h3d.Engine.CURRENT.driver.hasFeature(h3d.impl.Driver.Feature.MultipleRenderTargets)) {
             throw "no mrt";
         }
@@ -426,8 +426,8 @@ class LightedLayers extends h2d.Layers {
             this.lightningMaskFx.shader.mask = depth;
             this.lightningMaskFx.shader.effectIntensity = this.lightningAmount;
             this.lightningMaskFx.shader.shadowIntensity = this.lightningShadowIntensity;
-            var lightPos__2: h3d.Vector = this.lightningMaskFx.shader.lightPos;
-            lightPos__2.set(this.lightningPos.x, this.lightningPos.y);
+            var lightPos: h3d.Vector = this.lightningMaskFx.shader.lightPos;
+            lightPos.set(this.lightningPos.x, this.lightningPos.y);
             var newOutput: h3d.mat.Texture = if (this.rtFreeIdx > 0) {
                 this.rtFree[--this.rtFreeIdx];
             } else {
@@ -547,14 +547,14 @@ class LightedLayers extends h2d.Layers {
         this.releaseRenderTarget(splatters);
         this.setState(this.transpState);
         var levelMap: LevelMap = this.level.map;
-        var rpGen: Null<Int> = null;
-        var rpLoot: Null<Int> = null;
+        var gen: Null<Int> = null;
+        var loot: Null<Int> = null;
         var n: Null<Int> = 3;
-        var rpMeta: Null<Int> = null;
-        var rpVisual: Null<Int> = null;
+        var meta: Null<Int> = null;
+        var visual: Null<Int> = null;
         var infosFlagsProps: Data.Level_flagsProps = levelMap.infos.flagsProps;
-        captureFrameRTs = rpGen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen, Int) != 0 : rpLoot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(rpLoot, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : rpMeta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0 : rpVisual == null
-            || infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVisual, Int) != 0;
+        captureFrameRTs = gen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0 : loot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : meta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0 : visual == null
+            || infosFlagsProps.visualFlags.toInt() & 1 << cast(visual, Int) != 0;
         if (captureFrameRTs || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != Data.Level_group.Challenge && levelMap.infos.group != Data.Level_group.Transition) {
             var t: h3d.mat.Texture = if (this.rtFreeIdx > 0) {
                 this.rtFree[--this.rtFreeIdx];
@@ -596,11 +596,11 @@ class LightedLayers extends h2d.Layers {
             this.darknessFx.shader.srcTex = output;
             this.darknessFx.shader.bplTex = t;
             this.darknessFx.shader.time = this.level.game.ftime / hxd.Timer.wantedFPS;
-            var viewport__2: h3d.Vector = this.darknessFx.shader.viewport;
-            viewport__2.x = xmin;
-            viewport__2.y = ymin;
-            viewport__2.z = width;
-            viewport__2.w = height;
+            var viewport: h3d.Vector = this.darknessFx.shader.viewport;
+            viewport.x = xmin;
+            viewport.y = ymin;
+            viewport.z = width;
+            viewport.w = height;
             this.darknessFx.shader.depthTex = lightData;
             this.ctx.pushTarget(newOutput, xmin, ymin, width, height);
             owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
@@ -846,8 +846,8 @@ class LightedLayers extends h2d.Layers {
         this.releaseRenderTarget(lscatocc);
         displace.filter = h3d.mat.Data.Filter.Nearest;
         this.displaceFx.shader.normalMap = displace;
-        var displacement__2: h3d.Vector = this.displaceFx.shader.displacement;
-        displacement__2.set(6.0 / width, 6.0 / height);
+        var displacement: h3d.Vector = this.displaceFx.shader.displacement;
+        displacement.set(6.0 / width, 6.0 / height);
         var newOutput =     if (this.rtFreeIdx > 0) {
             this.rtFree[--this.rtFreeIdx];
         } else {
@@ -1108,10 +1108,10 @@ class LightedLayers extends h2d.Layers {
         var invD: Float = this.matA * invDet;
         var invX: Float = -(this.absX * invA + this.absY * invC);
         var invY: Float = -(this.absX * invB + this.absY * invD);
-        var shader_FilterMatrixA__2: h3d.Vector = shader.filterMatrixA__;
-        shader_FilterMatrixA__2.set(invA, invC, invX);
-        var shader_FilterMatrixB__2: h3d.Vector = shader.filterMatrixB__;
-        shader_FilterMatrixB__2.set(invB, invD, invY);
+        var shader_FilterMatrixA: h3d.Vector = shader.filterMatrixA__;
+        shader_FilterMatrixA.set(invA, invC, invX);
+        var shader_FilterMatrixB: h3d.Vector = shader.filterMatrixB__;
+        shader_FilterMatrixB.set(invB, invD, invY);
         ctx.globalAlpha = 1.0;
         ctx.onBeginDraw = this.onBeginDraw;
         ctx.inFilter = this;
@@ -1150,16 +1150,16 @@ class LightedLayers extends h2d.Layers {
         var finalTile: h2d.Tile = this.render(xmin, ymin, this.maxWid, this.maxHei, width, height);
         finalTile.dx = xmin;
         finalTile.dy = ymin;
-        var shader_FilterMatrixA__3: h3d.Vector = shader.filterMatrixA__;
-        shader_FilterMatrixA__3.x = x3;
-        shader_FilterMatrixA__3.y = y2;
-        shader_FilterMatrixA__3.z = z2;
-        shader_FilterMatrixA__3.w = w2;
-        var shader_FilterMatrixB__3: h3d.Vector = shader.filterMatrixB__;
-        shader_FilterMatrixB__3.x = x2;
-        shader_FilterMatrixB__3.y = y3;
-        shader_FilterMatrixB__3.z = z3;
-        shader_FilterMatrixB__3.w = w3;
+        var shader_FilterMatrixA2: h3d.Vector = shader.filterMatrixA__;
+        shader_FilterMatrixA2.x = x3;
+        shader_FilterMatrixA2.y = y2;
+        shader_FilterMatrixA2.z = z2;
+        shader_FilterMatrixA2.w = w2;
+        var shader_FilterMatrixB2: h3d.Vector = shader.filterMatrixB__;
+        shader_FilterMatrixB2.x = x2;
+        shader_FilterMatrixB2.y = y3;
+        shader_FilterMatrixB2.z = z3;
+        shader_FilterMatrixB2.w = w3;
         ctx.globalAlpha = oldAlpha * this.alpha;
         ctx.onBeginDraw = oldBD;
         ctx.inFilter = oldF;

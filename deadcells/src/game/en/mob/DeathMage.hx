@@ -378,8 +378,8 @@ class DeathMage extends en.Mob {
         if (aTarget2 == null) {
             dir = this.dir;
         } else {
-            var rtCenter = this.getFootX();
-            dir = (aTarget2.getFootX() < rtCenter ? -1 : 1);
+            var center = this.getFootX();
+            dir = (aTarget2.getFootX() < center ? -1 : 1);
         }
         this.dir = dir;
         {

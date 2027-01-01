@@ -400,9 +400,9 @@ class Blowgunner extends en.Mob {
                 if (aTarget6 == null) {
                     distSq = 99999.0;
                 } else {
-                    var rpHalf = 0.020833333333333332;
+                    var half = 0.020833333333333332;
                     var dx: Float = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
-                    centerY = this.cy + this.yr - rpHalf * this.hei - (aTarget6.cy + aTarget6.yr - rpHalf * aTarget6.hei);
+                    centerY = this.cy + this.yr - half * this.hei - (aTarget6.cy + aTarget6.yr - half * aTarget6.hei);
                     distSq = dx * dx + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);

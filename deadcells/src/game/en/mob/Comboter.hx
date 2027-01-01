@@ -222,7 +222,7 @@ class Comboter extends en.Mob {
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     diff = cellX - left;
-                    value = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                    value = {var tmp: Float = diff; tmp < 0.0 ? -tmp : tmp;};
                 }
                 if (value5 < value) {
                     this.bump(dx, 0.0, true);
@@ -249,8 +249,8 @@ class Comboter extends en.Mob {
                     if (e == null) {
                         dir = this.dir;
                     } else {
-                        var rpPosX = this.getFootX();
-                        dir = (e.getFootX() < rpPosX ? -1 : 1);
+                        var posX = this.getFootX();
+                        dir = (e.getFootX() < posX ? -1 : 1);
                     }
                     e.bump(dir * 0.1, 0.2, null);
                 }
@@ -289,7 +289,7 @@ class Comboter extends en.Mob {
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     diff = cellX - left;
-                    value = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                    value = {var tmp: Float = diff; tmp < 0.0 ? -tmp : tmp;};
                 }
                 if (value5 < value) {
                     this.bump(dx, 0.0, true);
@@ -316,8 +316,8 @@ class Comboter extends en.Mob {
                     if (inf == null) {
                         dir = this.dir;
                     } else {
-                        var rpPosX = this.getFootX();
-                        dir = (inf.getFootX() < rpPosX ? -1 : 1);
+                        var posX = this.getFootX();
+                        dir = (inf.getFootX() < posX ? -1 : 1);
                     }
                     inf.bump(dir * 0.5, -0.2, null);
                 }
@@ -360,8 +360,8 @@ class Comboter extends en.Mob {
                         if (e == null) {
                             dir5 = this.dir;
                         } else {
-                            var rpPosX = this.getFootX();
-                            dir5 = (e.getFootX() < rpPosX ? -1 : 1);
+                            var posX = this.getFootX();
+                            dir5 = (e.getFootX() < posX ? -1 : 1);
                         }
                         e.bump(dir5 * 0.2, 0.3, null);
                     }
@@ -392,7 +392,7 @@ class Comboter extends en.Mob {
                         pf = this.pf;
                         downcast = pf.left + pf.wid - 1 + 1;
                     }
-                    value8 = {var rpTmp: Float = ((cellX - downcast) : Float); rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                    value8 = {var tmp: Float = ((cellX - downcast) : Float); tmp < 0.0 ? -tmp : tmp;};
                 }
                 if (value7 < value8) {
                     this.bump(dx, 0.0, true);
@@ -431,8 +431,8 @@ class Comboter extends en.Mob {
                 if (inf == null) {
                     dir2 = this.dir;
                 } else {
-                    var rpPosX = this.getFootX();
-                    dir2 = (inf.getFootX() < rpPosX ? -1 : 1);
+                    var posX = this.getFootX();
+                    dir2 = (inf.getFootX() < posX ? -1 : 1);
                 }
                 inf.bump(dir2 * 0.2, 0.3, null);
                 inf.cd.setF("slash2Hit" + this.__uid, 0.5 * inf.cd.baseFps, false);
@@ -493,15 +493,15 @@ class Comboter extends en.Mob {
                 if (aTarget == null) {
                     dir3 = this.dir;
                 } else {
-                    var rpPosX = this.getFootX();
-                    dir3 = (aTarget.getFootX() < rpPosX ? -1 : 1);
+                    var posX = this.getFootX();
+                    dir3 = (aTarget.getFootX() < posX ? -1 : 1);
                 }
                 var aTarget4: Entity;
                 var dir4: Int;
                 var flag13: Bool = dir3 == -1 && element3.cx > this.aTarget.cx || {aTarget4=this.aTarget;
                     if (aTarget4==null) dir4=this.dir; else {
-                        var rpPosX = (this.cx + this.xr)*24.0;
-                        dir4 = ((aTarget4.cx + aTarget4.xr)*24.0 < rpPosX ? -1:1);
+                        var posX = (this.cx + this.xr)*24.0;
+                        dir4 = ((aTarget4.cx + aTarget4.xr)*24.0 < posX ? -1:1);
                     }
                     dir4==1 && element3.cx < this.aTarget.cx;};
                 return flag13 ? 3.0 : 0.0;

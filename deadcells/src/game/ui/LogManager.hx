@@ -220,9 +220,9 @@ class LogManager extends Process {
         box.y = n4 + n5;
         return;
     };
-        var rtFlow = fb;
-        var rtX: Float = -fb.outerWidth;
-        fb.x = rtX;
+        var flow = fb;
+        var x2: Float = -fb.outerWidth;
+        fb.x = x2;
         var content: Array<TimedFlow> = cast this.content;
         var secToFrames: Float = super.secToFrames(timeDisplay);
         content.unshift({ e: fb, t: secToFrames });
@@ -247,8 +247,8 @@ class LogManager extends Process {
         }
 
         this.tw.createMs(fb.alpha, 0>1.0, TType.TEaseOut, 200.0);
-        var rtHide = ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
-        rtFlow.visible = !rtHide;
+        var hide = ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
+        flow.visible = !hide;
     }
 
     public function titleWithIconList(title: String, iconList: Array<h2d.Tile>, c: Null<Int> = 16760576, icon: h2d.Tile): Void {
@@ -1007,10 +1007,10 @@ class LogManager extends Process {
         var fn12: (Void -> Float);
         var fn13: ((Float) -> Void);
         var fb2: h2d.Flow = fb;
-        var rtFlow = fb;
+        var flow = fb;
         var value3: Float = 1.0 + desc.length * 0.09;
-        var rtX: Float = -fb2.outerWidth;
-        fb2.x = rtX;
+        var x2: Float = -fb2.outerWidth;
+        fb2.x = x2;
         var content: Array<TimedFlow> = cast this.content;
         var secToFrames: Float = this.secToFrames(value3);
         content.unshift({ e: fb2, t: secToFrames });
@@ -1034,8 +1034,8 @@ class LogManager extends Process {
             n7++;
         }
         this.tw.createMs(fb2.alpha, 0>1.0, TType.TEaseOut, 200.0);
-        var rtHide = ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
-        fb2.visible = !rtHide;
+        var hide = ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
+        fb2.visible = !hide;
         return;
     });
     }
@@ -1223,9 +1223,9 @@ class LogManager extends Process {
         box.y = n5 + n6;
         return;
     };
-        var rtFlow = fb;
-        var rtX: Float = -fb.outerWidth;
-        fb.x = rtX;
+        var flow = fb;
+        var x2: Float = -fb.outerWidth;
+        fb.x = x2;
         var content: Array<TimedFlow> = cast this.content;
         var secToFrames: Float = super.secToFrames(5.0);
         content.unshift({ e: fb, t: secToFrames });
@@ -1250,8 +1250,8 @@ class LogManager extends Process {
         }
 
         this.tw.createMs(fb.alpha, 0>1.0, TType.TEaseOut, 200.0);
-        var rtHide = ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
-        rtFlow.visible = !rtHide;
+        var hide = ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
+        flow.visible = !hide;
     }
 
     public function blueprint(k: String, baseRarity: String, isRevealed: Bool, isScoring: Bool): Void {
@@ -1266,10 +1266,10 @@ class LogManager extends Process {
         title.textColor = 16767232;
         if (isScoring) {
             var step: Null<Int> = null;
-            var rtIterator1356Rows = Data.dailyReward.all;
-            var rtIterator1356Index: Int = 0;
-            while (rtIterator1356Index < rtIterator1356Rows.length) {
-                var dr = rtIterator1356Rows[rtIterator1356Index++];
+            var iterator1356Rows = Data.dailyReward.all;
+            var iterator1356Index: Int = 0;
+            while (iterator1356Index < iterator1356Rows.length) {
+                var dr = iterator1356Rows[iterator1356Index++];
                 if (dr.itemId.toString() == k) {
                     step = dr.step;
                 }

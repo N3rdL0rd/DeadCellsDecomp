@@ -28,14 +28,14 @@ class SuspendedChest extends en.deco.Pendulum {
         super.initGfx();
         var slib: SpriteLib = this._level.slib;
         var bottomName: String = this.bottomName;
-        var rtChooser:Int->Int = null;
-        var rtParent:Null<h2d.Object> = null;
-        var rtFirst = 0;
-        if (bottomName == null || rtFirst < 0 || !slib.groups.exists(bottomName) || (slib.groups.get(bottomName) : LibGroup).frames.length <= rtFirst) {
+        var chooser:Int->Int = null;
+        var parent:Null<h2d.Object> = null;
+        var first = 0;
+        if (bottomName == null || first < 0 || !slib.groups.exists(bottomName) || (slib.groups.get(bottomName) : LibGroup).frames.length <= first) {
             throw "Unknown group " + bottomName;
         }
         var currentGroup: LibGroup = (bottomName == null ? slib.currentGroup : slib.groups.get(bottomName));
-        var hSprite: HSprite = slib.h_get(bottomName, (rtChooser == null ? Std.random : rtChooser)(currentGroup.frames.length), rtParent);
+        var hSprite: HSprite = slib.h_get(bottomName, (chooser == null ? Std.random : chooser)(currentGroup.frames.length), parent);
         this.dc = hSprite;
         this.dc.setCenterRatio(0.5, 0.5);
         if (this.flipX) {

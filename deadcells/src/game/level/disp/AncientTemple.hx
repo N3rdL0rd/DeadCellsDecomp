@@ -666,7 +666,7 @@ class AncientTemple extends BiomeDisp {
         tgSmokeColor.w = (n >>> 24) / 255.0;
         for (fx in this.lightFxs) {
             var assetsFx: SpriteLib = Assets.fx;
-            var rpFrame = 0;
+            var frame = 0;
             var changed: Bool = false;
             if (assetsFx != null && fx.lib != assetsFx) {
                 changed = true;
@@ -696,9 +696,9 @@ class AncientTemple extends BiomeDisp {
                 changed = true;
                 fx.groupName = lightFxTile;
             }
-            if (rpFrame != fx.frame) {
+            if (frame != fx.frame) {
                 changed = true;
-                fx.frame = rpFrame;
+                fx.frame = frame;
             }
             if (!fx.destroyed && fx.groupName != null && changed) {
                 var lib3: libs.heaps.slib.SpriteLib = fx.lib;
@@ -706,9 +706,9 @@ class AncientTemple extends BiomeDisp {
                 var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 fx.group = currentGroup;
                 var lib2: libs.heaps.slib.SpriteLib = fx.lib;
-                fx.frameData = lib2.getFrameData(fx.groupName, rpFrame);
+                fx.frameData = lib2.getFrameData(fx.groupName, frame);
                 if (fx.frameData == null) {
-                    throw 'Unknown frame: ${fx.groupName}($rpFrame)';
+                    throw 'Unknown frame: ${fx.groupName}($frame)';
                 }
                 fx.updateTile();
                 if (fx.onFrameChange != null) {

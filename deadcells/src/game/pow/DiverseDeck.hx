@@ -476,9 +476,9 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
                 if (mob == null) {
                     distSq = 99999.0;
                 } else {
-                    var rpHalf = 0.020833333333333332;
+                    var half = 0.020833333333333332;
                     var dx: Float = owner.cx + owner.xr - (mob.cx + mob.xr);
-                    var ownerCenterY: Float = owner.cy + owner.yr - rpHalf * owner.hei - (mob.cy + mob.yr - rpHalf * mob.hei);
+                    var ownerCenterY: Float = owner.cy + owner.yr - half * owner.hei - (mob.cy + mob.yr - half * mob.hei);
                     distSq = dx * dx + ownerCenterY * ownerCenterY;
                 }
                 dist = Math.sqrt(distSq);

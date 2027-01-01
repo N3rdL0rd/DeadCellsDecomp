@@ -10647,12 +10647,12 @@ class Fx extends Process {
     }
 
     public function _fallingRocks(): ((HParticle) -> Void) {
-        inline function rtFloor(v: Float): Int {
+        inline function floor(v: Float): Int {
             if (v >= 0.0) return Std.int(v);
             var i = Std.int(v);
             return v == i ? i : i - 1;
         }
-        inline function rtCeil(v: Float): Int {
+        inline function ceil(v: Float): Int {
             return if (v > 0.0) {
                 var t = Std.int(v + 0.5);
                 t < v ? t + 1 : t;
@@ -10676,12 +10676,12 @@ class Fx extends Process {
             var cx: Int = Std.int(x / 24.0);
             var cy: Int = Std.int(y / 24.0);
             if (!(this.level.map.hasColl(cx, cy - 1))) {
-                y = rtFloor(y / 24.0) * 24;
+                y = floor(y / 24.0) * 24;
                 if (!(this.level.map.hasColl(cx - 1, cy))) {
-                    x = rtCeil(x / 12.0) * 12;
+                    x = ceil(x / 12.0) * 12;
                 }
                 if (!(this.level.map.hasColl(cx + 1, cy))) {
-                    x = rtFloor(x / 12.0) * 12;
+                    x = floor(x / 12.0) * 12;
                 }
                 this.stoneExplosion(x, y, 0.4 * size, 3487029, false, Std.int(20.0 * size));
             }
@@ -11147,8 +11147,8 @@ class Fx extends Process {
         var ang2: Float = ang;
         var smokeColor1: Int = n2;
         var smokeColor2: Int = n3;
-        var rtBatchFx = this;
-        var p: HParticle = rtBatchFx.allocTop(fxTile._fxLightningBall[Std.random(fxTile._fxLightningBall.length)], e.getFootX() + rnd(0.0, 2.0, true), e.getCenterY() + rnd(0.0, 2.0, true));
+        var batchFx = this;
+        var p: HParticle = batchFx.allocTop(fxTile._fxLightningBall[Std.random(fxTile._fxLightningBall.length)], e.getFootX() + rnd(0.0, 2.0, true), e.getCenterY() + rnd(0.0, 2.0, true));
         p.colorize(c);
         p.setFadeS(rnd(0.7, 0.9), 0.0, 0.2);
         p.dr = rnd(0.1, 0.2, true);
@@ -21510,12 +21510,12 @@ class Fx extends Process {
         while (i1 < n) {
             i1++;
             a = Math.random() * 6.28;
-            var rtLoopInput: Float = Math.random() * r;
+            var loopInput: Float = Math.random() * r;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             var root2: tool.FxTileCache.FxTile = assetsFxTile2._root[Std.random(assetsFxTile2._root.length)];
             var cosVal: Float = Math.cos(a);
             var sinVal: Float = Math.sin(a);
-            p = this.allocBgNormal(root2, x + cosVal * rtLoopInput, y + sinVal * rtLoopInput);
+            p = this.allocBgNormal(root2, x + cosVal * loopInput, y + sinVal * loopInput);
             p.a = 0.4 + Math.random() * 0.6;
             p.colorize(c);
             var random: Float = Math.random();
@@ -23368,9 +23368,9 @@ class Fx extends Process {
             var rand: Float = Math.random() * (value4 - value2);
             var x: Float = value2 + rand + this.viewport.dx * 65.0;
             var viewport8: Viewport = this.viewport;
-            var rpHeight: Float = this.viewport.hei;
+            var height: Float = this.viewport.hei;
 
-            p = pool3.alloc(rainLayer2, fxLineWhite, x, viewport8.realY - viewport8.hei * 0.5 - Math.random() * rpHeight * (Std.random(2) * 2 - 1), (null : AllocPos), null);
+            p = pool3.alloc(rainLayer2, fxLineWhite, x, viewport8.realY - viewport8.hei * 0.5 - Math.random() * height * (Std.random(2) * 2 - 1), (null : AllocPos), null);
             p.rotation = 1.2560000000000002;
             p.colorize(water);
             p.a = 1.0;
@@ -24359,8 +24359,8 @@ class Fx extends Process {
             var fxViewport2: Viewport = fx.viewport;
             var cellIdx: Float = fxViewport2.realX + fxViewport2.wid * 0.5;
             var value4: Float = cast(value, Float);
-            var maxvar158: Float = cellIdx + value4;
-            px = value2 + Math.random() * (maxvar158 - value2) + fx.viewport.dx * 65.0;
+            var max2: Float = cellIdx + value4;
+            px = value2 + Math.random() * (max2 - value2) + fx.viewport.dx * 65.0;
             var value5: Null<Float> = cast 100;
             if (value5 == null) {
                 value5 = 200.0;
@@ -24370,8 +24370,8 @@ class Fx extends Process {
             var fxViewport3: Viewport = fx.viewport;
             var value7: Float = fxViewport3.realY + fxViewport3.hei * 0.5;
             var value8: Float = cast(value5, Float);
-            var maxvar183: Float = value7 + value8;
-            py = value6 + Math.random() * (maxvar183 - value6) + fx.viewport.dy * 65.0;
+            var max3: Float = value7 + value8;
+            py = value6 + Math.random() * (max3 - value6) + fx.viewport.dy * 65.0;
             var isSkyHidden: Bool = _isSkyHidden(px, py);
             if (isSkyHidden) {
                 continue;
@@ -24402,8 +24402,8 @@ class Fx extends Process {
             var fxViewport6: Viewport = fx.viewport;
             var cellIdx: Float = fxViewport6.realX + fxViewport6.wid * 0.5;
             var value18: Float = cast(value15, Float);
-            var mxvar287: Float = cellIdx + value18;
-            var rand: Float = Math.random() * (mxvar287 - value16);
+            var mx: Float = cellIdx + value18;
+            var rand: Float = Math.random() * (mx - value16);
             px = value16 + rand + fx.viewport.dx * 65.0;
             var value20: Null<Float> = cast 100;
             if (value20 == null) {
@@ -24414,8 +24414,8 @@ class Fx extends Process {
             var fxViewport8: Viewport = fx.viewport;
             var value22: Float = fxViewport8.realY + fxViewport8.hei * 0.5;
             var value23: Float = cast(value20, Float);
-            var mxvar318: Float = value22 + value23;
-            var rand2: Float = Math.random() * (mxvar318 - value21);
+            var mx2: Float = value22 + value23;
+            var rand2: Float = Math.random() * (mx2 - value21);
             py = value21 + rand2 + fx.viewport.dy * 65.0;
             var isSkyHidden2: Bool = _isSkyHidden(px, py);
             if (isSkyHidden2) {
@@ -24449,8 +24449,8 @@ class Fx extends Process {
             var fxViewport10: Viewport = fx.viewport;
             var cellIdx: Float = fxViewport10.realX + fxViewport10.wid * 0.5;
             var value34: Float = cast(value31, Float);
-            var mxvar443: Float = cellIdx + value34;
-            var fpCx: Int = floor((value32 + Math.random() * (mxvar443 - value32) + fx.viewport.dx * 65.0) / 24.0);
+            var mx3: Float = cellIdx + value34;
+            var fpCx: Int = floor((value32 + Math.random() * (mx3 - value32) + fx.viewport.dx * 65.0) / 24.0);
             var cx: Int = fpCx;
             cx = fpCx;
             var value35: Null<Float> = cast 0;
@@ -24462,8 +24462,8 @@ class Fx extends Process {
             var fxViewport12: Viewport = fx.viewport;
             var value37: Float = fxViewport12.realY + fxViewport12.hei * 0.5;
             var value38: Float = cast(value35, Float);
-            var mxvar476: Float = value37 + value38;
-            var fpCy: Int = floor((value36 + Math.random() * (mxvar476 - value36) + fx.viewport.dy * 65.0) / 24.0);
+            var mx4: Float = value37 + value38;
+            var fpCy: Int = floor((value36 + Math.random() * (mx4 - value36) + fx.viewport.dy * 65.0) / 24.0);
             var levelMap: LevelMap = level2.map;
             var hasCollBit: Bool = (fpCx >= 0 && fpCx < levelMap.wid && fpCy >= 0 && fpCy < levelMap.hei ? levelMap.collisions[fpCx + fpCy * levelMap.wid] & 1 != 0 : true);
             if (!hasCollBit) {
@@ -24572,8 +24572,8 @@ class Fx extends Process {
             var fxViewport2: Viewport = level.viewport;
             var cellIdx: Float = fxViewport2.realX + fxViewport2.wid * 0.5;
             var value4: Float = cast(value, Float);
-            var maxvar140: Float = cellIdx + value4;
-            var fpCx: Int = floor((value2 + Math.random() * (maxvar140 - value2) + level.viewport.dx * 65.0) / 24.0);
+            var max2: Float = cellIdx + value4;
+            var fpCx: Int = floor((value2 + Math.random() * (max2 - value2) + level.viewport.dx * 65.0) / 24.0);
             var cx: Int = fpCx;
             cx = fpCx;
             var value5: Null<Float> = cast 0;
@@ -24585,8 +24585,8 @@ class Fx extends Process {
             var fxViewport3: Viewport = level.viewport;
             var value7: Float = fxViewport3.realY + fxViewport3.hei * 0.5;
             var value8: Float = cast(value5, Float);
-            var maxvar168: Float = value7 + value8;
-            var fpCy: Int = floor((value6 + Math.random() * (maxvar168 - value6) + level.viewport.dy * 65.0) / 24.0);
+            var max3: Float = value7 + value8;
+            var fpCy: Int = floor((value6 + Math.random() * (max3 - value6) + level.viewport.dy * 65.0) / 24.0);
             var levelMap: LevelMap = level2.map;
             var hasCollBit: Bool = (fpCx >= 0 && fpCx < levelMap.wid && fpCy >= 0 && fpCy < levelMap.hei ? levelMap.collisions[fpCx + fpCy * levelMap.wid] & 1 != 0 : true);
             if (!hasCollBit) {
@@ -28795,7 +28795,7 @@ class Fx extends Process {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxLightningBall: tool.FxTileCache.FxTile = assetsFxTile._fxLightningBall[Std.random(assetsFxTile._fxLightningBall.length)];
         var value: Float = e.radius * 0.7;
-        var p: HParticle = this.allocMid(fxLightningBall, e.getFootX() + Math.random() * value * (Std.random(2) * 2 - 1), { var rtBatchHeight = e.hei; e.getFootY() - (3.0 + Math.random() * (rtBatchHeight - 3.0)); });
+        var p: HParticle = this.allocMid(fxLightningBall, e.getFootX() + Math.random() * value * (Std.random(2) * 2 - 1), { var batchHeight = e.hei; e.getFootY() - (3.0 + Math.random() * (batchHeight - 3.0)); });
         p.colorize(5230056);
         p.setFadeS(0.4 + Math.random() * 0.29999999999999993, 0.0, 0.0);
         p.rotation = Math.random() * 6.28;
@@ -28811,7 +28811,7 @@ class Fx extends Process {
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var fxLightningBall2: tool.FxTileCache.FxTile = assetsFxTile2._fxLightningBall[Std.random(assetsFxTile2._fxLightningBall.length)];
         var value8: Float = e.radius * 0.7;
-        p = this.allocMid(fxLightningBall2, e.getFootX() + Math.random() * value8 * (Std.random(2) * 2 - 1), { var rtBatchHeight = e.hei; e.getFootY() - (3.0 + Math.random() * (rtBatchHeight - 3.0)); });
+        p = this.allocMid(fxLightningBall2, e.getFootX() + Math.random() * value8 * (Std.random(2) * 2 - 1), { var batchHeight = e.hei; e.getFootY() - (3.0 + Math.random() * (batchHeight - 3.0)); });
         p.colorize(5230056);
         p.setFadeS(0.4 + Math.random() * 0.29999999999999993, 0.0, 0.0);
         p.rotation = Math.random() * 6.28;
@@ -28830,7 +28830,7 @@ class Fx extends Process {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var fxLightningBall: tool.FxTileCache.FxTile = assetsFxTile._fxLightningBall[Std.random(assetsFxTile._fxLightningBall.length)];
         var value: Float = e.radius * 0.7;
-        var p: HParticle = this.allocMid(fxLightningBall, e.getFootX() + Math.random() * value * (Std.random(2) * 2 - 1), { var rtBatchHeight = e.hei; e.getFootY() - (3.0 + Math.random() * (rtBatchHeight - 3.0)); });
+        var p: HParticle = this.allocMid(fxLightningBall, e.getFootX() + Math.random() * value * (Std.random(2) * 2 - 1), { var batchHeight = e.hei; e.getFootY() - (3.0 + Math.random() * (batchHeight - 3.0)); });
         p.colorize(5230056);
         p.setFadeS(0.4 + Math.random() * 0.29999999999999993, 0.0, 0.0);
         p.rotation = Math.random() * 6.28;
@@ -28846,7 +28846,7 @@ class Fx extends Process {
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var fxLightningBall2: tool.FxTileCache.FxTile = assetsFxTile2._fxLightningBall[Std.random(assetsFxTile2._fxLightningBall.length)];
         var value8: Float = e.radius * 0.7;
-        p = this.allocMid(fxLightningBall2, e.getFootX() + Math.random() * value8 * (Std.random(2) * 2 - 1), { var rtBatchHeight = e.hei; e.getFootY() - (3.0 + Math.random() * (rtBatchHeight - 3.0)); });
+        p = this.allocMid(fxLightningBall2, e.getFootX() + Math.random() * value8 * (Std.random(2) * 2 - 1), { var batchHeight = e.hei; e.getFootY() - (3.0 + Math.random() * (batchHeight - 3.0)); });
         p.colorize(5230056);
         p.setFadeS(0.4 + Math.random() * 0.29999999999999993, 0.0, 0.0);
         p.rotation = Math.random() * 6.28;
@@ -33520,10 +33520,10 @@ class Fx extends Process {
     }
 
     public function trueLightningBolt(fx: Float, fy: Float, tx: Float, ty: Float, segments: Int, maxChildren: Int = 2, widthScale: Float = 2.0): Void {
-        var rpX = fx;
-        var rpY = fy;
+        var x = fx;
+        var y = fy;
         var to: h2d.col.Point = new h2d.col.Point(tx, ty);
-        var dir: h2d.col.Point = new h2d.col.Point(to.x - rpX, to.y - rpY);
+        var dir: h2d.col.Point = new h2d.col.Point(to.x - x, to.y - y);
         var length: Float = Math.sqrt(dir.x * dir.x + dir.y * dir.y) / segments;
         dir.normalize();
         var dirY: Float = dir.y;
@@ -33542,13 +33542,13 @@ class Fx extends Process {
                 var rand = length * (i + 1 + Math.random() * 0.4 * (Std.random(2) * 2 - 1));
                 dirX *= rand;
                 dirY2 *= rand;
-                stop = new h2d.col.Point(rpX + dirX, rpY + dirY2);
-                var rpDirX = dirY;
-                var rpDirY = negDirX;
+                stop = new h2d.col.Point(x + dirX, y + dirY2);
+                var dirX2 = dirY;
+                var dirY3 = negDirX;
                 var value3 = Math.sin(deviation) * 24.0 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
-                rpDirX *= value3;
-                rpDirY *= value3;
-                stop = new h2d.col.Point(stop.x + rpDirX, stop.y + rpDirY);
+                dirX2 *= value3;
+                dirY3 *= value3;
+                stop = new h2d.col.Point(stop.x + dirX2, stop.y + dirY3);
                 deviation += deviationSign * Math.PI * (0.05 + Math.random() * 0.09999999999999999);
             } else {
                 stop = to;
@@ -33576,28 +33576,28 @@ class Fx extends Process {
             p.lifeS = 0.5;
             if (maxChildren > 0 && segments >= 8 && i < segments - 1 && branchChance >= Math.random()) {
                 var newSegments = Math.round(segments / 4.0) + Std.random(3) * (Std.random(2) * 2 - 1);
-                var rpDiffX = stop.x - previous.x;
-                var rpDiffY = stop.y - previous.y;
-                var newEnd = new h2d.col.Point(rpDiffX, rpDiffY);
+                var diffX = stop.x - previous.x;
+                var diffY = stop.y - previous.y;
+                var newEnd = new h2d.col.Point(diffX, diffY);
                 newEnd.normalize();
                 {
-                    var rpPerp = -newEnd.x;
+                    var perp = -newEnd.x;
                     newEnd.x = newEnd.y;
-                    newEnd.y = rpPerp;
+                    newEnd.y = perp;
                 }
                 {
-                    var rpSpread = Math.PI * 0.125;
-                    var rpAngle = lastChildDir * (Math.random() * rpSpread);
-                    var rpCos = Math.cos(rpAngle);
-                    var rpSin = Math.sin(rpAngle);
-                    var rpRotX = newEnd.x * rpCos - newEnd.y * rpSin;
-                    var rpRotY = newEnd.x * rpSin + newEnd.y * rpCos;
-                    newEnd.x = rpRotX;
-                    newEnd.y = rpRotY;
+                    var spread = Math.PI * 0.125;
+                    var angle = lastChildDir * (Math.random() * spread);
+                    var cos = Math.cos(angle);
+                    var sin = Math.sin(angle);
+                    var rotX = newEnd.x * cos - newEnd.y * sin;
+                    var rotY = newEnd.x * sin + newEnd.y * cos;
+                    newEnd.x = rotX;
+                    newEnd.y = rotY;
                 }
-                var rpLength = lastChildDir * length * newSegments;
-                newEnd.x *= rpLength;
-                newEnd.y *= rpLength;
+                var length2 = lastChildDir * length * newSegments;
+                newEnd.x *= length2;
+                newEnd.y *= length2;
                 newEnd = new h2d.col.Point(newEnd.x + stop.x, newEnd.y + stop.y);
                 this.trueLightningBolt(stop.x, stop.y, newEnd.x, newEnd.y, newSegments, maxChildren - 1, widthScale * 0.5);
                 branchChance = 0.0;

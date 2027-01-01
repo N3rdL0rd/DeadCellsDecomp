@@ -22,8 +22,8 @@ class IceShards extends tool.Weapon {
         this.owner._level.viewport.bumpDir(-this.owner.dir, 0.3);
         var n: Null<Int> = super.get_curSkillInf().props.count;
         var i = 0;
-        var rpN = n;
-        while (i < rpN) {
+        var n2 = n;
+        while (i < n2) {
             var i = i++;
             var owner4: Entity = this.owner;
             var createFromHero: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this.owner, 0, null);
@@ -84,17 +84,17 @@ class IceShards extends tool.Weapon {
             var e: Entity = e.next();
             var flag21: Bool;
             if (e.life > 0 && !e.destroyed && e.canBeHitBy(b)) {
-                var rpDist: Float;
+                var dist: Float;
                 if (e == null) {
-                    rpDist = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var rpX = b.getFootX();
-                    var rpY = b.getCenterY();
-                    var rpEX = e.getFootX();
-                    var rpEY = e.getCenterY();
-                    rpDist = Math.sqrt((rpX - rpEX) * (rpX - rpEX) + (rpY - rpEY) * (rpY - rpEY));
+                    var x = b.getFootX();
+                    var y = b.getCenterY();
+                    var eX = e.getFootX();
+                    var eY = e.getCenterY();
+                    dist = Math.sqrt((x - eX) * (x - eX) + (y - eY) * (y - eY));
                 }
-                flag21 = rpDist <= r + e.radius;
+                flag21 = dist <= r + e.radius;
             } else {
                 flag21 = false;
             }

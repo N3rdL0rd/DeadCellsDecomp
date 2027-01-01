@@ -448,25 +448,25 @@ class DynamicBiomeDisp extends BiomeDisp {
         var value5: Float = (otherBiomeFog >>> 8 & 255) / (255 : UInt);
         var value6: Float = (otherBiomeFog & 255) / (255 : UInt);
         var min: Float = Math.min(1.0, Math.max(0.0, blendRatio));
-        var rtMix0 = (value + (value4 - value) * min);
-        var rtMix1 = (value2 + (value5 - value2) * min);
-        var rtMix2 = (value3 + (value6 - value3) * min);
-        var rtScale0 = rtMix0 * 255.0;
-        var rtScale1 = rtMix1 * 255.0;
-        var rtScale2 = rtMix2 * 255.0;
-        var fogColorBlend: Int = Std.int(rtScale0) << 16 | Std.int(rtScale1) << 8 | Std.int(rtScale2);
+        var mix = (value + (value4 - value) * min);
+        var mix2 = (value2 + (value5 - value2) * min);
+        var mix3 = (value3 + (value6 - value3) * min);
+        var scale = mix * 255.0;
+        var scale2 = mix2 * 255.0;
+        var scale3 = mix3 * 255.0;
+        var fogColorBlend: Int = Std.int(scale) << 16 | Std.int(scale2) << 8 | Std.int(scale3);
         var scrollerFogColor: h3d.Vector = this.level.scroller.fogColor;
         var n: Int = -16777216 | fogColorBlend;
         scrollerFogColor.x = (n >> 16 & 255) / 255.0;
         scrollerFogColor.y = (n >> 8 & 255) / 255.0;
         scrollerFogColor.z = (n & 255) / 255.0;
         scrollerFogColor.w = (n >>> 24) / 255.0;
-        var fogColor__2: h3d.Vector = this.level.scroller.lightCombine.shader.fogColor;
+        var fogColor: h3d.Vector = this.level.scroller.lightCombine.shader.fogColor;
         var scrollerFogColor2: h3d.Vector = this.level.scroller.fogColor;
-        fogColor__2.x = scrollerFogColor2.x;
-        fogColor__2.y = scrollerFogColor2.y;
-        fogColor__2.z = scrollerFogColor2.z;
-        fogColor__2.w = scrollerFogColor2.w;
+        fogColor.x = scrollerFogColor2.x;
+        fogColor.y = scrollerFogColor2.y;
+        fogColor.z = scrollerFogColor2.z;
+        fogColor.w = scrollerFogColor2.w;
     }
 
     public function updateGroundSmoke(): Void {

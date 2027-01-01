@@ -539,13 +539,13 @@ class MiniMap extends Process {
             tdDot.scaleX = tdDot.scaleY = 2.0;
             var tdDot2: h2d.SpriteBatch.BatchElement = td.dot;
             var col2: Int = cast(col, Int);
-            var rtChannelWeight27: Float = 1.0;
+            var channelWeight: Float = 1.0;
             var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-            tdDot2.r = libs.MLib.round(red + (((col2 >>> 16) : UInt) - red) * rtChannelWeight27) / 255.0;
+            tdDot2.r = libs.MLib.round(red + (((col2 >>> 16) : UInt) - red) * channelWeight) / 255.0;
             var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            tdDot2.g = libs.MLib.round(green + (((col2 >>> 8 & 255) : UInt) - green) * rtChannelWeight27) / 255.0;
+            tdDot2.g = libs.MLib.round(green + (((col2 >>> 8 & 255) : UInt) - green) * channelWeight) / 255.0;
             var blue: Float = (((16777215 : UInt) & 255) : UInt);
-            tdDot2.b = libs.MLib.round(blue + (((col2 & 255) : UInt) - blue) * rtChannelWeight27) / 255.0;
+            tdDot2.b = libs.MLib.round(blue + (((col2 & 255) : UInt) - blue) * channelWeight) / 255.0;
         }
         var icon: h2d.SpriteBatch.BatchElement;
         if (iconId != null) {
@@ -563,13 +563,13 @@ class MiniMap extends Process {
             if (hasIconColor) {
                 var forcedIconColor2: Int = cast(forcedIconColor, Int);
                 var red: Float;
-                var rtChannelWeight53: Float = 1.0;
+                var channelWeight2: Float = 1.0;
                 red = (((16777215 : UInt) >>> 16) : UInt);
-                icon.r = libs.MLib.round(red + (((forcedIconColor2 >>> 16) : UInt) - red) * rtChannelWeight53) / 255.0;
+                icon.r = libs.MLib.round(red + (((forcedIconColor2 >>> 16) : UInt) - red) * channelWeight2) / 255.0;
                 var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                icon.g = libs.MLib.round(green + (((forcedIconColor2 >>> 8 & 255) : UInt) - green) * rtChannelWeight53) / 255.0;
+                icon.g = libs.MLib.round(green + (((forcedIconColor2 >>> 8 & 255) : UInt) - green) * channelWeight2) / 255.0;
                 var blue: Float = (((16777215 : UInt) & 255) : UInt);
-                icon.b = libs.MLib.round(blue + (((forcedIconColor2 & 255) : UInt) - blue) * rtChannelWeight53) / 255.0;
+                icon.b = libs.MLib.round(blue + (((forcedIconColor2 & 255) : UInt) - blue) * channelWeight2) / 255.0;
             }
             td.icons.push(icon);
         }
@@ -658,7 +658,7 @@ class MiniMap extends Process {
     }
 
     public function renderRooms(refreshMinimapLocaly: Bool = false): Void {
-        var rpOwner = this;
+        var owner = this;
         var lMap: LevelMap = this.level.map;
         var cellsScale: Int = 10;
         if (this.fgIcons != null) {
@@ -786,27 +786,27 @@ class MiniMap extends Process {
             for (y in yMin...yMax) {
                 if (colorGrid[x][y] > -1) {
                     var colorGrid2: Int = colorGrid[x][y];
-                    rpOwner.cells.content.add(x * cellsScale, y * cellsScale, (colorGrid2 >> 16) / 255.0, (colorGrid2 >> 8 & 255) / 255.0, (colorGrid2 & 255) / 255.0, 1.0, rpOwner.cells.tile);
+                    owner.cells.content.add(x * cellsScale, y * cellsScale, (colorGrid2 >> 16) / 255.0, (colorGrid2 >> 8 & 255) / 255.0, (colorGrid2 & 255) / 255.0, 1.0, owner.cells.tile);
                 }
                 var notRpFlag: Bool;
                 if (x >= 0 && x < lMap.wid && y >= 0 && y < lMap.hei) {
                     var spotK: Int = 24;
                         var cellIdx: Int = x + y * lMap.wid;
-                    var rpFlag: Bool;
+                    var flag: Bool;
                     if (cellIdx >= lMap.fastSpots.length) {
-                        rpFlag = false;
+                        flag = false;
                     } else {
                         var fastSpot: SpotFlags = lMap.fastSpots[cellIdx];
-                        rpFlag = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
+                        flag = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                     }
-                    notRpFlag = !rpFlag;
+                    notRpFlag = !flag;
                 } else {
                     notRpFlag = false;
                 }
                 if (!(notRpFlag ? lMap.collisions[x + y * lMap.wid] & 289 == 1 || lMap.collisions[x + y * lMap.wid] & 512 != 0 : true) && x >= 0 && x < lMap.wid && y >= 0 && y < lMap.hei) {
                     if (lMap.collisions[x + y * lMap.wid] & 16 != 0) {
-                        var cells7: h2d.TileGroup = rpOwner.cells;
-                        cells7.content.addTransform(x * cellsScale + 2, y * cellsScale + 2, 0.6, 0.6, 0.0, cells7.curColor, rpOwner.cells.tile);
+                        var cells7: h2d.TileGroup = owner.cells;
+                        cells7.content.addTransform(x * cellsScale + 2, y * cellsScale + 2, 0.6, 0.6, 0.0, cells7.curColor, owner.cells.tile);
                     }
                 }
                 var flag2: Bool;
@@ -846,7 +846,7 @@ class MiniMap extends Process {
                     var gridCase = altColorGrid[x][y];
                     if (gridCase != null) {
                         var gridCaseColor: Int = gridCase.color;
-                        rpOwner.altCells.content.add(x * cellsScale, y * cellsScale, (gridCaseColor >> 16) / 255.0, (gridCaseColor >> 8 & 255) / 255.0, (gridCaseColor & 255) / 255.0, gridCase.alpha, rpOwner.altCells.tile);
+                        owner.altCells.content.add(x * cellsScale, y * cellsScale, (gridCaseColor >> 16) / 255.0, (gridCaseColor >> 8 & 255) / 255.0, (gridCaseColor & 255) / 255.0, gridCase.alpha, owner.altCells.tile);
                     }
                 }
             }

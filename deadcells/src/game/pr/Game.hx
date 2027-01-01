@@ -2756,13 +2756,13 @@ class Game extends Process implements hxbit.Serializable {
                 var realWid2: Float = eFrameData.realWid;
                 var realHei2: Float = eFrameData.realHei;
                 iPoint = new h2d.col.IPoint();
-                var rpPivot = e.pivot;
-                if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                var pivot = e.pivot;
+                if (!pivot.isUndefined && !pivot.usingFactor) {
                     iPoint.x = -Std.int(e.pivot.coordX + realX2);
                     iPoint.y = -Std.int(e.pivot.coordY + realY2);
                 } else {
-                    var rpPivot2 = e.pivot;
-                    if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                    var pivot2 = e.pivot;
+                    if (!pivot2.isUndefined && pivot2.usingFactor) {
                         iPoint.x = -Std.int(realWid2 * e.pivot.centerFactorX + realX2);
                         iPoint.y = -Std.int(realHei2 * e.pivot.centerFactorY + realY2);
                     }
@@ -2771,13 +2771,13 @@ class Game extends Process implements hxbit.Serializable {
                 var rawTileWidth: Float = e.rawTile.width;
                 var rawTileHeight: Float = e.rawTile.height;
                 iPoint = new h2d.col.IPoint();
-                var rpPivot3 = e.pivot;
-                if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                var pivot3 = e.pivot;
+                if (!pivot3.isUndefined && !pivot3.usingFactor) {
                     iPoint.x = -Std.int(e.pivot.coordX);
                     iPoint.y = -Std.int(e.pivot.coordY);
                 } else {
-                    var rpPivot4 = e.pivot;
-                    if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                    var pivot4 = e.pivot;
+                    if (!pivot4.isUndefined && pivot4.usingFactor) {
                         iPoint.x = -Std.int(rawTileWidth * e.pivot.centerFactorX);
                         iPoint.y = -Std.int(rawTileHeight * e.pivot.centerFactorY);
                     }
@@ -2798,13 +2798,13 @@ class Game extends Process implements hxbit.Serializable {
                 var realWid3: Float = eFrameData2.realWid;
                 var realHei3: Float = eFrameData2.realHei;
                 iPoint2 = new h2d.col.IPoint();
-                var rpPivot5 = e.pivot;
-                if (!rpPivot5.isUndefined && !rpPivot5.usingFactor) {
+                var pivot5 = e.pivot;
+                if (!pivot5.isUndefined && !pivot5.usingFactor) {
                     iPoint2.x = -Std.int(e.pivot.coordX + realX3);
                     iPoint2.y = -Std.int(e.pivot.coordY + realY3);
                 } else {
-                    var rpPivot6 = e.pivot;
-                    if (!rpPivot6.isUndefined && rpPivot6.usingFactor) {
+                    var pivot6 = e.pivot;
+                    if (!pivot6.isUndefined && pivot6.usingFactor) {
                         iPoint2.x = -Std.int(realWid3 * e.pivot.centerFactorX + realX3);
                         iPoint2.y = -Std.int(realHei3 * e.pivot.centerFactorY + realY3);
                     }
@@ -2813,13 +2813,13 @@ class Game extends Process implements hxbit.Serializable {
                 var rawTileWidth2: Float = e.rawTile.width;
                 var rawTileHeight2: Float = e.rawTile.height;
                 iPoint2 = new h2d.col.IPoint();
-                var rpPivot7 = e.pivot;
-                if (!rpPivot7.isUndefined && !rpPivot7.usingFactor) {
+                var pivot7 = e.pivot;
+                if (!pivot7.isUndefined && !pivot7.usingFactor) {
                     iPoint2.x = -Std.int(e.pivot.coordX);
                     iPoint2.y = -Std.int(e.pivot.coordY);
                 } else {
-                    var rpPivot8 = e.pivot;
-                    if (!rpPivot8.isUndefined && rpPivot8.usingFactor) {
+                    var pivot8 = e.pivot;
+                    if (!pivot8.isUndefined && pivot8.usingFactor) {
                         iPoint2.x = -Std.int(rawTileWidth2 * e.pivot.centerFactorX);
                         iPoint2.y = -Std.int(rawTileHeight2 * e.pivot.centerFactorY);
                     }
@@ -2837,14 +2837,14 @@ class Game extends Process implements hxbit.Serializable {
         var flag: Bool;
         if (this.curLevel != null) {
             var curLevelMap: LevelMap = this.curLevel.map;
-            var rpGen: Null<Int> = null;
-            var rpLoot: Null<Int> = null;
+            var gen: Null<Int> = null;
+            var loot: Null<Int> = null;
             var n: Null<Int> = 3;
-            var rpMeta: Null<Int> = null;
-            var rpVisual: Null<Int> = null;
+            var meta: Null<Int> = null;
+            var visual: Null<Int> = null;
             var infosFlagsProps: Data.Level_flagsProps = curLevelMap.infos.flagsProps;
-            flag = rpGen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(rpGen, Int) != 0 : rpLoot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(rpLoot, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : rpMeta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(rpMeta, Int) != 0 : rpVisual == null
-                || infosFlagsProps.visualFlags.toInt() & 1 << cast(rpVisual, Int) != 0;
+            flag = gen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0 : loot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : meta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0 : visual == null
+                || infosFlagsProps.visualFlags.toInt() & 1 << cast(visual, Int) != 0;
             flag = flag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && curLevelMap.infos.group != Data.Level_group.Challenge && curLevelMap.infos.group != Data.Level_group.Transition;
         } else {
             flag = false;

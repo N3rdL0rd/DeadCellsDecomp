@@ -48,16 +48,16 @@ class MagicBow extends tool.weap.BaseBow {
             var line: en.BulletTail = en.BulletTail.Line((cast(curSkillInf.glowColor, Int)), 0.3, null);
             bullet.tail = line;
             var bulletSpr: HSprite = bullet.spr;
-            var rtVisualLibrary:SpriteLib = null;
-            var rtVisualFrame:Int = 0;
-            if (rtVisualLibrary != null) {
-                if (rtVisualLibrary.pages == null || rtVisualLibrary.pages.length == 0) {
+            var visualLibrary:SpriteLib = null;
+            var visualFrame:Int = 0;
+            if (visualLibrary != null) {
+                if (visualLibrary.pages == null || visualLibrary.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (bulletSpr.allocated && bulletSpr.lib != null) {
                     bulletSpr.lib.removeChild(bulletSpr);
                 }
-                bulletSpr.lib = rtVisualLibrary;
+                bulletSpr.lib = visualLibrary;
                 if (bulletSpr.allocated) {
                     bulletSpr.lib.addChild(bulletSpr);
                 }
@@ -74,10 +74,10 @@ class MagicBow extends tool.weap.BaseBow {
                 var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 bulletSpr.group = currentGroup;
                 var lib2: SpriteLib = bulletSpr.lib;
-                var frame: FrameData = lib2.getFrameData(bulletSpr.groupName, rtVisualFrame);
+                var frame: FrameData = lib2.getFrameData(bulletSpr.groupName, visualFrame);
                 bulletSpr.frameData = frame;
                 if (bulletSpr.frameData == null) {
-                    throw 'Unknown frame: ${bulletSpr.groupName}(${rtVisualFrame})';
+                    throw 'Unknown frame: ${bulletSpr.groupName}(${visualFrame})';
                 }
                 if (bulletSpr.rawTile == null) {
                     bulletSpr.rawTile = bulletSpr.lib.pages[bulletSpr.frameData.page].clone();
@@ -88,7 +88,7 @@ class MagicBow extends tool.weap.BaseBow {
                     bulletSpr.onPageChange();
                 }
                 bulletSpr.lastPage = bulletSpr.frameData.page;
-                bulletSpr.setFrame(rtVisualFrame);
+                bulletSpr.setFrame(visualFrame);
             } else {
                 bulletSpr.setEmptyTexture();
             }

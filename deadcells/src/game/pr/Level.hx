@@ -2562,7 +2562,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
     }
 
     public function generateSecretExit(rseed: Rand): Void {
-        var rpOwner = this;
+        var owner = this;
         for (r in this.map.rooms) {
             for (item in (cast r.secretLevels : Array<tool.InventItem>)) {
                 var pfs: Array<Platform> = this.map.getRoomPlatforms(r.id, false);
@@ -2583,8 +2583,8 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                             if (cx >= 0 && cx < levelMap.wid && pfCollY >= 0 && pfCollY < levelMap.hei) {
                                 if (levelMap.collisions[cx + pfCollY * levelMap.wid] & 8 != 0) {
                                     if (levelMap.hasColl(cx, pfCollY + 1)) {
-                                        var rpAbove = pfCollY - 1;
-                                        flag2 = cx >= 0 && cx < levelMap.wid && rpAbove >= 0 && rpAbove < levelMap.hei && levelMap.collisions[cx + rpAbove * levelMap.wid] & 512 != 0;
+                                        var above = pfCollY - 1;
+                                        flag2 = cx >= 0 && cx < levelMap.wid && above >= 0 && above < levelMap.hei && levelMap.collisions[cx + above * levelMap.wid] & 512 != 0;
                                     } else {
                                         flag2 = true;
                                     }
@@ -2671,7 +2671,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 for (i8 in 0...dh.elementsCount) {
                     if (!dh.all[i8].out) {
                         var all6: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i8];
-                        var rpItem: PlatformCell = dh.all[i8].item;
+                        var item7: PlatformCell = dh.all[i8].item;
                         var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
                         rseed.seed = seed;
                         all6.score += ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 3.0;
@@ -2732,7 +2732,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                     var flag9: Bool;
                     if (!dh.all[i10].out) {
                         var item4: PlatformCell = dh.all[i10].item;
-                        var levelMap: LevelMap = rpOwner.map;
+                        var levelMap: LevelMap = owner.map;
                             var spotK12: Int = 0;
                         var cellIdx: Int = item4.cx + item4.cy * levelMap.wid;
                         var flag10: Bool;
@@ -2743,7 +2743,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                             flag10 = fastSpot3 != null && (spotK12 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK12 != 0;
                         }
                         if (!flag10) {
-                            var levelMap: LevelMap = rpOwner.map;
+                            var levelMap: LevelMap = owner.map;
                                 var spotK13: Int = 1;
                             var cellIdx: Int = item4.cx + item4.cy * levelMap.wid;
                             if (cellIdx >= levelMap.fastSpots.length) {
@@ -2774,7 +2774,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
                 for (i12 in 0...dh.elementsCount) {
                     if (!dh.all[i12].out) {
                         var all8: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i12];
-                        var rpItem: PlatformCell = dh.all[i12].item;
+                        var item7: PlatformCell = dh.all[i12].item;
                         var seed2: Float = (rseed.seed * 16807.0) % 2147483647.0;
                         rseed.seed = seed2;
                         all8.score += ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * 3.0;

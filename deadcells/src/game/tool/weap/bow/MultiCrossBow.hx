@@ -150,16 +150,16 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             b.tail = line;
             }
             var bSpr: HSprite = b.spr;
-            var rpLib: SpriteLib = null;
-            var rpRand = Std.random;
+            var lib2: SpriteLib = null;
+            var rand = Std.random;
             var lib: SpriteLib = bSpr.lib;
-            var rpIndex = 0;
-            if (rpIndex < 0 || !lib.groups.exists("smallBolt") || (lib.groups.get("smallBolt") : LibGroup).frames .length <= rpIndex) {
+            var index = 0;
+            if (index < 0 || !lib.groups.exists("smallBolt") || (lib.groups.get("smallBolt") : LibGroup).frames .length <= index) {
                 throw "Unknown group " + "smallBolt";
             }
-            var rpRand2 = rpRand == null ? Std.random : rpRand;
-            var value = rpRand2((lib.groups.get("smallBolt") : LibGroup).frames.length);
-            bSpr.set(rpLib, "smallBolt", value);
+            var rand2 = rand == null ? Std.random : rand;
+            var value = rand2((lib.groups.get("smallBolt") : LibGroup).frames.length);
+            bSpr.set(lib2, "smallBolt", value);
             var curSkillInf2: Data.Weapon_strikeChain = super.get_curSkillInf();
             var glowColor2: Null<Int> = curSkillInf2.glowColor;
             var glowColor3: Int = cast(glowColor2, Int);

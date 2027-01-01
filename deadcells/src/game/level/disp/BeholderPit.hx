@@ -57,7 +57,7 @@ class BeholderPit extends BiomeDisp {
     }
 
     public override function decorateRoom(r: Room): Void {
-        var rpOwner = this;
+        var owner = this;
         super.decorateRoom(r);
         var colorsData: Array<GlowKeyParams> = [{ inner: 1160175, outer: 63231, animationTextureMask: hxd.Res.rgbCloud.toTexture(), animationSpeed: 0.049999999999999996 }];
         var glowShader: GlowKey = new GlowKey(colorsData);
@@ -70,7 +70,7 @@ class BeholderPit extends BiomeDisp {
                     case "CemBuilding":
                         {
                         var dpRoomWallsBg: Int = Const.DP_ROOM_WALLS_BG;
-                        var hSprite: HSprite = rpOwner.level.slib.h_get("buildingTop", 0.0, 1.0);
+                        var hSprite: HSprite = owner.level.slib.h_get("buildingTop", 0.0, 1.0);
                         hSprite.blendMode = h2d.BlendMode.None;
                         hSprite.x = mcx * 24;
                         hSprite.y = mcy * 24;
@@ -78,13 +78,13 @@ class BeholderPit extends BiomeDisp {
                         (cast addShader2 : NormalMap);
                         var addShader3: hxsl.Shader = hSprite.addShader(glowShader);
                         (cast addShader3 : GlowKey);
-                        rpOwner.level.lDisp.applyLayerConf(hSprite, "MainBackWalls");
-                        rpOwner.level.scroller.addChildAt(hSprite, dpRoomWallsBg);
-                        rpOwner.sprites.push(hSprite);
+                        owner.level.lDisp.applyLayerConf(hSprite, "MainBackWalls");
+                        owner.level.scroller.addChildAt(hSprite, dpRoomWallsBg);
+                        owner.sprites.push(hSprite);
                         }
                         {
                         var dpRoomWallsBg2: Int = Const.DP_ROOM_WALLS_BG;
-                        var hSprite2: HSprite = rpOwner.level.slib.h_get("buildingBot", 0.0, 0.0);
+                        var hSprite2: HSprite = owner.level.slib.h_get("buildingBot", 0.0, 0.0);
                         hSprite2.blendMode = h2d.BlendMode.None;
                         hSprite2.x = mcx * 24;
                         hSprite2.y = mcy * 24;
@@ -92,13 +92,13 @@ class BeholderPit extends BiomeDisp {
                         (cast addShader4 : NormalMap);
                         var addShader5: hxsl.Shader = hSprite2.addShader(glowShader);
                         (cast addShader5 : GlowKey);
-                        rpOwner.level.lDisp.applyLayerConf(hSprite2, "MainBackWalls");
-                        rpOwner.level.scroller.addChildAt(hSprite2, dpRoomWallsBg2);
-                        rpOwner.sprites.push(hSprite2);
+                        owner.level.lDisp.applyLayerConf(hSprite2, "MainBackWalls");
+                        owner.level.scroller.addChildAt(hSprite2, dpRoomWallsBg2);
+                        owner.sprites.push(hSprite2);
                         }
                         var x: Int = Std.int((mcx + m.width - 14.5) * 24.0);
                         var dpRoomWallsBg3: Int = Const.DP_ROOM_WALLS_BG;
-                        var e: HSprite = rpOwner.level.slib.h_get("buildingTop", 1.0, 1.0);
+                        var e: HSprite = owner.level.slib.h_get("buildingTop", 1.0, 1.0);
                         e.blendMode = h2d.BlendMode.None;
                         e.x = x;
                         e.y = mcy * 24;
@@ -106,14 +106,14 @@ class BeholderPit extends BiomeDisp {
                         (cast addShader6 : NormalMap);
                         var addShader7: hxsl.Shader = e.addShader(glowShader);
                         (cast addShader7 : GlowKey);
-                        rpOwner.level.lDisp.applyLayerConf(e, "MainBackWalls");
-                        rpOwner.level.scroller.addChildAt(e, dpRoomWallsBg3);
-                        rpOwner.sprites.push(e);
+                        owner.level.lDisp.applyLayerConf(e, "MainBackWalls");
+                        owner.level.scroller.addChildAt(e, dpRoomWallsBg3);
+                        owner.sprites.push(e);
                         e.scaleX = -1.0;
                         (cast e.getShader(NormalMap) : NormalMap).scale.x = -1.0;
                     var x2 = Std.int(((mcx + m.width - 5) * 24 : Float));
                         var dpRoomWallsBg4: Int = Const.DP_ROOM_WALLS_BG;
-                        e = rpOwner.level.slib.h_get("buildingBot", 1.0, 0.0);
+                        e = owner.level.slib.h_get("buildingBot", 1.0, 0.0);
                         e.blendMode = h2d.BlendMode.None;
                         e.x = x2;
                         e.y = mcy * 24;
@@ -121,9 +121,9 @@ class BeholderPit extends BiomeDisp {
                         (cast addShader8 : NormalMap);
                         var addShader9: hxsl.Shader = e.addShader(glowShader);
                         (cast addShader9 : GlowKey);
-                        rpOwner.level.lDisp.applyLayerConf(e, "MainBackWalls");
-                        rpOwner.level.scroller.addChildAt(e, dpRoomWallsBg4);
-                        rpOwner.sprites.push(e);
+                        owner.level.lDisp.applyLayerConf(e, "MainBackWalls");
+                        owner.level.scroller.addChildAt(e, dpRoomWallsBg4);
+                        owner.sprites.push(e);
                         e.scaleX = -1.0;
                         (cast e.getShader(NormalMap) : NormalMap).scale.x = -1.0;
                         e = this.level.slib.h_get("buildingInterior", 0.5, 1.0);
@@ -140,70 +140,70 @@ class BeholderPit extends BiomeDisp {
                     super.addCauldronBrasero(Std.int((mcx + m.width * 0.5 + 5.0) * 24.0), (mcy + m.height) * 24);
                     case "botLeft":
                         var dpRoomWalls: Int = Const.DP_ROOM_WALLS;
-                        var hSprite3: HSprite = rpOwner.level.slib.h_get("botLeft", 0.0, 0.0);
+                        var hSprite3: HSprite = owner.level.slib.h_get("botLeft", 0.0, 0.0);
                         hSprite3.blendMode = h2d.BlendMode.None;
                         hSprite3.x = mcx * 24;
                         hSprite3.y = mcy * 24;
                         (cast hSprite3.addShader(normalShader) : NormalMap);
                         (cast hSprite3.addShader(glowShader) : GlowKey);
-                        rpOwner.level.lDisp.applyLayerConf(hSprite3, "MainBackWalls");
-                        rpOwner.level.scroller.addChildAt(hSprite3, dpRoomWalls);
-                        rpOwner.sprites.push(hSprite3);
+                        owner.level.lDisp.applyLayerConf(hSprite3, "MainBackWalls");
+                        owner.level.scroller.addChildAt(hSprite3, dpRoomWalls);
+                        owner.sprites.push(hSprite3);
                     case "botRight":
                         var dpRoomWalls2: Int = Const.DP_ROOM_WALLS;
-                        var hSprite4: HSprite = rpOwner.level.slib.h_get("botRight", 0.0, 0.0);
+                        var hSprite4: HSprite = owner.level.slib.h_get("botRight", 0.0, 0.0);
                         hSprite4.blendMode = h2d.BlendMode.None;
                         hSprite4.x = mcx * 24;
                         hSprite4.y = mcy * 24;
                         (cast hSprite4.addShader(normalShader) : NormalMap);
                         (cast hSprite4.addShader(glowShader) : GlowKey);
-                        rpOwner.level.lDisp.applyLayerConf(hSprite4, "MainBackWalls");
-                        rpOwner.level.scroller.addChildAt(hSprite4, dpRoomWalls2);
-                        rpOwner.sprites.push(hSprite4);
+                        owner.level.lDisp.applyLayerConf(hSprite4, "MainBackWalls");
+                        owner.level.scroller.addChildAt(hSprite4, dpRoomWalls2);
+                        owner.sprites.push(hSprite4);
                     case "fluid":
                         var dpRoomMainBack: Int = Const.DP_ROOM_MAIN_BACK;
-                        var hSprite5: HSprite = rpOwner.level.slib.h_get("fluid", 0.0, 0.0);
+                        var hSprite5: HSprite = owner.level.slib.h_get("fluid", 0.0, 0.0);
                         hSprite5.blendMode = h2d.BlendMode.None;
                         hSprite5.x = mcx * 24;
                         hSprite5.y = mcy * 24;
                         (cast hSprite5.addShader(normalShader) : NormalMap);
                         (cast hSprite5.addShader(glowShader) : GlowKey);
-                        rpOwner.level.lDisp.applyLayerConf(hSprite5, "MainBackWalls");
-                        rpOwner.level.scroller.addChildAt(hSprite5, dpRoomMainBack);
-                        rpOwner.sprites.push(hSprite5);
+                        owner.level.lDisp.applyLayerConf(hSprite5, "MainBackWalls");
+                        owner.level.scroller.addChildAt(hSprite5, dpRoomMainBack);
+                        owner.sprites.push(hSprite5);
                     case "mid":
                         var dpRoomWalls3: Int = Const.DP_ROOM_WALLS;
-                        var hSprite6: HSprite = rpOwner.level.slib.h_get("mid", 0.0, 0.0);
+                        var hSprite6: HSprite = owner.level.slib.h_get("mid", 0.0, 0.0);
                         hSprite6.blendMode = h2d.BlendMode.None;
                         hSprite6.x = mcx * 24;
                         hSprite6.y = mcy * 24;
                         (cast hSprite6.addShader(normalShader) : NormalMap);
                         (cast hSprite6.addShader(glowShader) : GlowKey);
-                        rpOwner.level.lDisp.applyLayerConf(hSprite6, "MainBackWalls");
-                        rpOwner.level.scroller.addChildAt(hSprite6, dpRoomWalls3);
-                        rpOwner.sprites.push(hSprite6);
+                        owner.level.lDisp.applyLayerConf(hSprite6, "MainBackWalls");
+                        owner.level.scroller.addChildAt(hSprite6, dpRoomWalls3);
+                        owner.sprites.push(hSprite6);
                     case "topLeft":
                         var dpRoomWalls4: Int = Const.DP_ROOM_WALLS;
-                        var hSprite7: HSprite = rpOwner.level.slib.h_get("topLeft", 0.0, 0.0);
+                        var hSprite7: HSprite = owner.level.slib.h_get("topLeft", 0.0, 0.0);
                         hSprite7.blendMode = h2d.BlendMode.None;
                         hSprite7.x = mcx * 24;
                         hSprite7.y = mcy * 24;
                         (cast hSprite7.addShader(normalShader) : NormalMap);
                         (cast hSprite7.addShader(glowShader) : GlowKey);
-                        rpOwner.level.lDisp.applyLayerConf(hSprite7, "MainBackWalls");
-                        rpOwner.level.scroller.addChildAt(hSprite7, dpRoomWalls4);
-                        rpOwner.sprites.push(hSprite7);
+                        owner.level.lDisp.applyLayerConf(hSprite7, "MainBackWalls");
+                        owner.level.scroller.addChildAt(hSprite7, dpRoomWalls4);
+                        owner.sprites.push(hSprite7);
                     case "topRight":
                         var dpRoomWalls5: Int = Const.DP_ROOM_WALLS;
-                        var hSprite8: HSprite = rpOwner.level.slib.h_get("topRight", 0.0, 0.0);
+                        var hSprite8: HSprite = owner.level.slib.h_get("topRight", 0.0, 0.0);
                         hSprite8.blendMode = h2d.BlendMode.None;
                         hSprite8.x = mcx * 24;
                         hSprite8.y = mcy * 24;
                         (cast hSprite8.addShader(normalShader) : NormalMap);
                         (cast hSprite8.addShader(glowShader) : GlowKey);
-                        rpOwner.level.lDisp.applyLayerConf(hSprite8, "MainBackWalls");
-                        rpOwner.level.scroller.addChildAt(hSprite8, dpRoomWalls5);
-                        rpOwner.sprites.push(hSprite8);
+                        owner.level.lDisp.applyLayerConf(hSprite8, "MainBackWalls");
+                        owner.level.scroller.addChildAt(hSprite8, dpRoomWalls5);
+                        owner.sprites.push(hSprite8);
                 }
             }
         }

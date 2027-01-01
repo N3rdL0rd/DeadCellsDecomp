@@ -558,8 +558,8 @@ class Bridge extends BiomeDisp {
         var l: ParallaxLayer = p2.createLayer(1, 0.05, 1.0);
         var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (i in 0...({
-            var rtFrame: Int = 0;
-            if (rtFrame < 0 || !atlas.groups.exists("cloudTile") || (atlas.groups.get("cloudTile") : LibGroup).frames.length <= rtFrame) {
+            var frame: Int = 0;
+            if (frame < 0 || !atlas.groups.exists("cloudTile") || (atlas.groups.get("cloudTile") : LibGroup).frames.length <= frame) {
                 throw "Unknown group " + "cloudTile";
             }
             (atlas.groups.get("cloudTile") : LibGroup).frames.length;
@@ -613,13 +613,13 @@ class Bridge extends BiomeDisp {
                 e.setPosition(vpX + vpW * x[f], this.horizonY + y[f]);
                 var boats = this.boats;
                 var rngA = this.rng;
-                var rtA = (rngA.seed * 16807.0) % 2147483647.0;
-                rngA.seed = rtA;
-                var rtS = ((Std.int(rtA) & 1073741823) : Int) % 10007 / 10007.0 * 15.0;
+                var a = (rngA.seed * 16807.0) % 2147483647.0;
+                rngA.seed = a;
+                var s2 = ((Std.int(a) & 1073741823) : Int) % 10007 / 10007.0 * 15.0;
                 var rngB = this.rng;
-                var rtB = (rngB.seed * 16807.0) % 2147483647.0;
-                rngB.seed = rtB;
-                boats.push({e: e, s: rtS, r: 0.004 + ((Std.int(rtB) & 1073741823) : Int) % 10007 / 10007.0 * 0.002});
+                var b = (rngB.seed * 16807.0) % 2147483647.0;
+                rngB.seed = b;
+                boats.push({e: e, s: s2, r: 0.004 + ((Std.int(b) & 1073741823) : Int) % 10007 / 10007.0 * 0.002});
             }
         }
         l = p2.createLayer(1, 0.8, 1.0);

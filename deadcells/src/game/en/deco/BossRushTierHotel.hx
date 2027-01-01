@@ -152,15 +152,15 @@ class BossRushTierHotel extends Entity {
             case Tactic: frame2 = 1;
         }
         var spr: HSprite = this.spr;
-        var rtVisualLibrary:SpriteLib = null;
-        if (rtVisualLibrary != null) {
-            if (rtVisualLibrary.pages == null || rtVisualLibrary.pages.length == 0) {
+        var visualLibrary:SpriteLib = null;
+        if (visualLibrary != null) {
+            if (visualLibrary.pages == null || visualLibrary.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
             }
             if (spr.allocated && spr.lib != null) {
                 spr.lib.removeChild(spr);
             }
-            spr.lib = rtVisualLibrary;
+            spr.lib = visualLibrary;
             if (spr.allocated) {
                 spr.lib.addChild(spr);
             }

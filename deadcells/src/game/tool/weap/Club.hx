@@ -200,8 +200,8 @@ class Club extends tool.Weapon {
             if (isHeavyHit) {
                 var owner7: en.Hero = this.owner;
                 var ownerCx: Int = this.owner.cx;
-                var rpDelta = this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float);
-                owner7.breakBreakableGround(ownerCx + Std.int(rpDelta), this.owner.cy);
+                var delta = this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float);
+                owner7.breakBreakableGround(ownerCx + Std.int(delta), this.owner.cy);
             }
         } else {
             var cx: Int = this.owner.cx + this.owner.dir * 0;
@@ -372,17 +372,17 @@ class ClubBroken extends tool.Weapon {
         return { i: (n > 0 ? n : 0), max: null };
     };
         if (i.hasAffix("Legendary") && !i.hasAffix(this.itemInf.legendAffixes[0].affixId.toString())) {
-            var rtBatchRecord = Data.item.byId.get("Club");
-            var rtAffixes = rtBatchRecord.legendAffixes;
-            var rtBatchI = 0;
-            while (rtBatchI < rtAffixes.length) {
-                var affix = rtAffixes[rtBatchI++];
+            var batchRecord = Data.item.byId.get("Club");
+            var affixes = batchRecord.legendAffixes;
+            var batchI = 0;
+            while (batchI < affixes.length) {
+                var affix = affixes[batchI++];
                 i.removeOneAffix(affix.affixId.toString());
             }
-            var rtBatchOther = this.itemInf.legendAffixes;
-            var rtBatchI = 0;
-            while (rtBatchI < rtBatchOther.length) {
-                var affix = rtBatchOther[rtBatchI++];
+            var batchOther = this.itemInf.legendAffixes;
+            var batchI = 0;
+            while (batchI < batchOther.length) {
+                var affix = batchOther[batchI++];
                 i.addAffix(affix.affixId.toString());
             }
         }

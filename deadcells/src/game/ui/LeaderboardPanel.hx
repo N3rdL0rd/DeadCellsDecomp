@@ -348,7 +348,7 @@ class LeaderboardPanel extends Process {
         super.update();
         if (!this.isLocked) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction211: Int = 26;
+            var inputAction: Int = 26;
             var isDown: Bool = controller2.isDown(GameAction.MAP_UP);
             var flag: Bool;
             if (!isDown) {
@@ -389,12 +389,12 @@ class LeaderboardPanel extends Process {
                 this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction18149: Int = 27;
+            var inputAction2: Int = 27;
             var isDown3: Bool = controller10.isDown(GameAction.MAP_DOWN);
             var flag3: Bool;
             if (!isDown3) {
                 var controller5: tool.Controller.ControllerAccess = this.controller;
-                var rtInputAction20113: Int = 26;
+                var inputAction3: Int = 26;
                 var isDown4: Bool = controller5.isDown(GameAction.MAP_UP);
                 flag3 = !isDown4;
             } else {
@@ -425,27 +425,27 @@ class LeaderboardPanel extends Process {
                 }
             }
             var controller12: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction29742: Int = 20;
+            var inputAction4: Int = 20;
             var isPressed: Bool = controller12.isPressed(GameAction.UI_SWAP);
             if (isPressed && this.visible) {
                 this.rewindDays = 0;
                 this.refreshData();
             }
             var controller6: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction31780: Int = 21;
+            var inputAction5: Int = 21;
             var isPressed2: Bool = controller6.isPressed(GameAction.UI_SWAP_ALT);
             if (isPressed2 && this.visible) {
                 this.focusMine();
             }
             var controller7: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction33772: Int = 22;
+            var inputAction6: Int = 22;
             var isPressed3: Bool = controller7.isPressed(GameAction.UI_PREV);
             if (isPressed3 && this.visible) {
                 this.rewindDays++;
                 this.refreshData();
             }
             var controller8: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction35801: Int = 23;
+            var inputAction7: Int = 23;
             var isPressed4: Bool = controller8.isPressed(GameAction.UI_NEXT);
             if (isPressed4 && this.visible) {
                 this.rewindDays--;

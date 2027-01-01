@@ -209,7 +209,7 @@ class CaptainChicken extends en.TwitchPet {
             flag = false;
         }
         if (flag && !this.cd.has("chickPickLock")) {
-            var rpCd1 = this.cd; var rpCd2 = this.cd; rpCd1.setF("chickPicking", (0.8+Math.random()*0.3999999999999999)*rpCd2.baseFps, false);
+            var cd = this.cd; var cd2 = this.cd; cd.setF("chickPicking", (0.8+Math.random()*0.3999999999999999)*cd2.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
             cd3.setF("chickPickLock", (this.cd.getF("chickPicking") / this.cd.baseFps + (0.5 + Math.random() * 1.3)) * cd4.baseFps, false);
@@ -222,16 +222,16 @@ class CaptainChicken extends en.TwitchPet {
                 if (parent2 == null) {
                     value = 99999.0;
                 } else {
-                    var rpDist:Float;
+                    var dist3:Float;
                     if (parent2 == null) {
-                        rpDist = 99999.0;
+                        dist3 = 99999.0;
                     } else {
-                        var rpHalf = 0.020833333333333332;
+                        var half = 0.020833333333333332;
                         var dx: Float = this.cx + this.xr - (parent2.cx + parent2.xr);
-                        var centerY: Float = this.cy + this.yr - rpHalf * this.hei - (parent2.cy + parent2.yr - rpHalf * parent2.hei);
-                        rpDist = dx * dx + centerY * centerY;
+                        var centerY: Float = this.cy + this.yr - half * this.hei - (parent2.cy + parent2.yr - half * parent2.hei);
+                        dist3 = dx * dx + centerY * centerY;
                     }
-                    value = Math.sqrt(rpDist);
+                    value = Math.sqrt(dist3);
                 }
                 var noColl: Bool = value <= 7.0
                     && bpf != null
@@ -327,9 +327,9 @@ class CaptainChicken extends en.TwitchPet {
                             if (e == null) {
                                 distSq = 99999.0;
                             } else {
-                                var rpHalf194 = 0.020833333333333332;
+                                var half2 = 0.020833333333333332;
                                 var dx194 = this.cx + this.xr - (e.cx + e.xr);
-                                var dy194 = this.cy + this.yr - rpHalf194 * this.hei - (e.cy + e.yr - rpHalf194 * e.hei);
+                                var dy194 = this.cy + this.yr - half2 * this.hei - (e.cy + e.yr - half2 * e.hei);
                                 distSq = dx194 * dx194 + dy194 * dy194;
                             }
                             dist = Math.sqrt(distSq);
@@ -358,9 +358,9 @@ class CaptainChicken extends en.TwitchPet {
                                 if (e == null) {
                                     distSq = 99999.0;
                                 } else {
-                                    var rpHalf783 = 0.020833333333333332;
+                                    var half3 = 0.020833333333333332;
                                     var dx783 = gameHero5.cx + gameHero5.xr - (e.cx + e.xr);
-                                    var dy783 = gameHero5.cy + gameHero5.yr - rpHalf783 * gameHero5.hei - (e.cy + e.yr - rpHalf783 * e.hei);
+                                    var dy783 = gameHero5.cy + gameHero5.yr - half3 * gameHero5.hei - (e.cy + e.yr - half3 * e.hei);
                                     distSq = dx783 * dx783 + dy783 * dy783;
                                 }
                                 dist = Math.sqrt(distSq);
@@ -375,9 +375,9 @@ class CaptainChicken extends en.TwitchPet {
                                 if (target == null) {
                                     distSq = 99999.0;
                                 } else {
-                                    var rpHalf817 = 0.020833333333333332;
+                                    var half4 = 0.020833333333333332;
                                     var dx817 = gameHero2.cx + gameHero2.xr - (target.cx + target.xr);
-                                    var dy817 = gameHero2.cy + gameHero2.yr - rpHalf817 * gameHero2.hei - (target.cy + target.yr - rpHalf817 * target.hei);
+                                    var dy817 = gameHero2.cy + gameHero2.yr - half4 * gameHero2.hei - (target.cy + target.yr - half4 * target.hei);
                                     distSq = dx817 * dx817 + dy817 * dy817;
                                 }
                                 dist2 = Math.sqrt(distSq);
@@ -397,7 +397,7 @@ class CaptainChicken extends en.TwitchPet {
                     var cd7: tool.Cooldown = this.cd;
                     cd7.unset("chickPicking");
                     var values: Array<Float> = [100.0];
-                    var rpRand:libs.Rand = null;
+                    var rand:libs.Rand = null;
                     var dps: Float = Const.rollRange(values);
                     var tick: Float = Const.value1("TwitchModChickenDmg");
                     var dps2: Dynamic = dps;

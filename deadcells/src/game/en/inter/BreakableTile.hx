@@ -95,14 +95,14 @@ class BreakableTile extends en.Interactive {
             name = "breakableVertical";
         }
         var slib2: SpriteLib = this._level.slib;
-        var rtSpriteRandom18: ((Int) -> Int) = null;
+        var spriteRandom: ((Int) -> Int) = null;
         var root3: h2d.Object = this.root;
-        var rtSpriteZero18: Int = 0;
-        if (name == null || rtSpriteZero18 < 0 || !slib2.groups.exists(name) || rtSpriteZero18 >= (slib2.groups.get(name) : LibGroup).frames.length) {
+        var spriteZero: Int = 0;
+        if (name == null || spriteZero < 0 || !slib2.groups.exists(name) || spriteZero >= (slib2.groups.get(name) : LibGroup).frames.length) {
             throw "Unknown group " + name;
         }
         var currentGroup: LibGroup = (name == null ? slib2.currentGroup : slib2.groups.get(name));
-        var tile: HSprite = slib2.h_get(name, (rtSpriteRandom18 == null ? Std.random : rtSpriteRandom18)(currentGroup.frames.length), root3);
+        var tile: HSprite = slib2.h_get(name, (spriteRandom == null ? Std.random : spriteRandom)(currentGroup.frames.length), root3);
         tile.setCenterRatio(0.25, 0.25);
         tile.x = 0.0;
         tile.y = 0.0;
@@ -110,22 +110,22 @@ class BreakableTile extends en.Interactive {
         this._level.lDisp.applyLayerConf(tile, "MainFrontWalls");
         if (this.horizontal) {
             var slib3: SpriteLib = this._level.slib;
-            var rtSpriteRandom52: ((Int) -> Int) = null;
+            var spriteRandom2: ((Int) -> Int) = null;
             var root4: h2d.Object = this.root;
-            var rtSpriteZero52: Int = 0;
-            if (rtSpriteZero52 < 0 || !slib3.groups.exists("breakableStampRight") || rtSpriteZero52 >= (slib3.groups.get("breakableStampRight") : LibGroup).frames.length) {
+            var spriteZero2: Int = 0;
+            if (spriteZero2 < 0 || !slib3.groups.exists("breakableStampRight") || spriteZero2 >= (slib3.groups.get("breakableStampRight") : LibGroup).frames.length) {
                 throw "Unknown group " + "breakableStampRight";
             }
-            var hSprite: HSprite = slib3.h_get("breakableStampRight", (rtSpriteRandom52 == null ? Std.random : rtSpriteRandom52)((slib3.groups.get("breakableStampRight") : LibGroup).frames.length), root4);
+            var hSprite: HSprite = slib3.h_get("breakableStampRight", (spriteRandom2 == null ? Std.random : spriteRandom2)((slib3.groups.get("breakableStampRight") : LibGroup).frames.length), root4);
             this.tileRight = hSprite;
             var slib4: SpriteLib = this._level.slib;
-            var rtSpriteRandom77: ((Int) -> Int) = null;
+            var spriteRandom3: ((Int) -> Int) = null;
             var root5: h2d.Object = this.root;
-            var rtSpriteZero77: Int = 0;
-            if (rtSpriteZero77 < 0 || !slib4.groups.exists("breakableStampLeft") || rtSpriteZero77 >= (slib4.groups.get("breakableStampLeft") : LibGroup).frames.length) {
+            var spriteZero3: Int = 0;
+            if (spriteZero3 < 0 || !slib4.groups.exists("breakableStampLeft") || spriteZero3 >= (slib4.groups.get("breakableStampLeft") : LibGroup).frames.length) {
                 throw "Unknown group " + "breakableStampLeft";
             }
-            var hSprite2: HSprite = slib4.h_get("breakableStampLeft", (rtSpriteRandom77 == null ? Std.random : rtSpriteRandom77)((slib4.groups.get("breakableStampLeft") : LibGroup).frames.length), root5);
+            var hSprite2: HSprite = slib4.h_get("breakableStampLeft", (spriteRandom3 == null ? Std.random : spriteRandom3)((slib4.groups.get("breakableStampLeft") : LibGroup).frames.length), root5);
             this.tileLeft = hSprite2;
             var tileLeft: HSprite = this.tileLeft;
             tileLeft.x = -0.5;
@@ -144,21 +144,21 @@ class BreakableTile extends en.Interactive {
         } else {
             var slib5: SpriteLib = this._level.slib;
             var root6: h2d.Object = this.root;
-            var rtSpriteRandom129: ((Int) -> Int) = null;
-            var rtSpriteZero129: Int = 0;
-            if (rtSpriteZero129 < 0 || !slib5.groups.exists("breakableStampUp") || rtSpriteZero129 >= (slib5.groups.get("breakableStampUp") : LibGroup).frames.length) {
+            var spriteRandom4: ((Int) -> Int) = null;
+            var spriteZero4: Int = 0;
+            if (spriteZero4 < 0 || !slib5.groups.exists("breakableStampUp") || spriteZero4 >= (slib5.groups.get("breakableStampUp") : LibGroup).frames.length) {
                 throw "Unknown group " + "breakableStampUp";
             }
-            var hSprite3: HSprite = slib5.h_get("breakableStampUp", (rtSpriteRandom129 == null ? Std.random : rtSpriteRandom129)((slib5.groups.get("breakableStampUp") : LibGroup).frames.length), root6);
+            var hSprite3: HSprite = slib5.h_get("breakableStampUp", (spriteRandom4 == null ? Std.random : spriteRandom4)((slib5.groups.get("breakableStampUp") : LibGroup).frames.length), root6);
             this.tileUp = hSprite3;
             var slib6: SpriteLib = this._level.slib;
             var root7: h2d.Object = this.root;
-            var rtSpriteRandom154: ((Int) -> Int) = null;
-            var rtSpriteZero154: Int = 0;
-            if (rtSpriteZero154 < 0 || !slib6.groups.exists("breakableStampDown") || rtSpriteZero154 >= (slib6.groups.get("breakableStampDown") : LibGroup).frames.length) {
+            var spriteRandom5: ((Int) -> Int) = null;
+            var spriteZero5: Int = 0;
+            if (spriteZero5 < 0 || !slib6.groups.exists("breakableStampDown") || spriteZero5 >= (slib6.groups.get("breakableStampDown") : LibGroup).frames.length) {
                 throw "Unknown group " + "breakableStampDown";
             }
-            var hSprite4: HSprite = slib6.h_get("breakableStampDown", (rtSpriteRandom154 == null ? Std.random : rtSpriteRandom154)((slib6.groups.get("breakableStampDown") : LibGroup).frames.length), root7);
+            var hSprite4: HSprite = slib6.h_get("breakableStampDown", (spriteRandom5 == null ? Std.random : spriteRandom5)((slib6.groups.get("breakableStampDown") : LibGroup).frames.length), root7);
             this.tileDown = hSprite4;
             var tileUp: HSprite = this.tileUp;
             tileUp.x = 0.0;

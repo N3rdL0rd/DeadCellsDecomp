@@ -348,8 +348,8 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
                             if (cx >= 0 && cx < levelMap7.wid && n >= 0 && n < levelMap7.hei) {
                                 if (levelMap7.collisions[cx + n * levelMap7.wid] & 8 != 0) {
                                     if (levelMap7.hasColl(cx, n + 1)) {
-                                        var rpAbove = n - 1;
-                                        flag5 = cx >= 0 && cx < levelMap7.wid && rpAbove >= 0 && rpAbove < levelMap7.hei && levelMap7.collisions[cx + rpAbove * levelMap7.wid] & 512 != 0;
+                                        var above = n - 1;
+                                        flag5 = cx >= 0 && cx < levelMap7.wid && above >= 0 && above < levelMap7.hei && levelMap7.collisions[cx + above * levelMap7.wid] & 512 != 0;
                                     } else {
                                         flag5 = true;
                                     }
@@ -393,8 +393,8 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
                                 if (n2 >= 0 && n2 < levelMap11.wid && n3 >= 0 && n3 < levelMap11.hei) {
                                     if (levelMap11.collisions[n2 + n3 * levelMap11.wid] & 8 != 0) {
                                         if (levelMap11.hasColl(n2, n3 + 1)) {
-                                            var rpAbove3 = n3 - 1;
-                                            flag9 = n2 >= 0 && n2 < levelMap11.wid && rpAbove3 >= 0 && rpAbove3 < levelMap11.hei && levelMap11.collisions[n2 + rpAbove3 * levelMap11.wid] & 512 != 0;
+                                            var above2 = n3 - 1;
+                                            flag9 = n2 >= 0 && n2 < levelMap11.wid && above2 >= 0 && above2 < levelMap11.hei && levelMap11.collisions[n2 + above2 * levelMap11.wid] & 512 != 0;
                                         } else {
                                             flag9 = true;
                                         }
@@ -476,8 +476,8 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
                                         if (n17 >= 0 && n17 < levelMap15.wid && i4 >= 0 && i4 < levelMap15.hei) {
                                             if (levelMap15.collisions[n17 + i4 * levelMap15.wid] & 8 != 0) {
                                                 if (levelMap15.hasColl(n17, i4 + 1)) {
-                                                    var rpAbove5 = i4 - 1;
-                                                    flag15 = n17 >= 0 && n17 < levelMap15.wid && rpAbove5 >= 0 && rpAbove5 < levelMap15.hei && levelMap15.collisions[n17 + rpAbove5 * levelMap15.wid] & 512 != 0;
+                                                    var above3 = i4 - 1;
+                                                    flag15 = n17 >= 0 && n17 < levelMap15.wid && above3 >= 0 && above3 < levelMap15.hei && levelMap15.collisions[n17 + above3 * levelMap15.wid] & 512 != 0;
                                                 } else {
                                                     flag15 = true;
                                                 }
@@ -533,8 +533,8 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
                                         if (i5 >= 0 && i5 < levelMap19.wid && n17 >= 0 && n17 < levelMap19.hei) {
                                             if (levelMap19.collisions[i5 + n17 * levelMap19.wid] & 8 != 0) {
                                                 if (levelMap19.hasColl(i5, n17 + 1)) {
-                                                    var rpAbove7 = n17 - 1;
-                                                    flag18 = i5 >= 0 && i5 < levelMap19.wid && rpAbove7 >= 0 && rpAbove7 < levelMap19.hei && levelMap19.collisions[i5 + rpAbove7 * levelMap19.wid] & 512 != 0;
+                                                    var above4 = n17 - 1;
+                                                    flag18 = i5 >= 0 && i5 < levelMap19.wid && above4 >= 0 && above4 < levelMap19.hei && levelMap19.collisions[i5 + above4 * levelMap19.wid] & 512 != 0;
                                                 } else {
                                                     flag18 = true;
                                                 }

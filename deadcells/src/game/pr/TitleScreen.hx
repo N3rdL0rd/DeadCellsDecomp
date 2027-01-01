@@ -1375,8 +1375,8 @@ class TitleScreen extends UiProcess {
         var controller11: tool.Controller.ControllerAccess = this.controller;
         var isPressed: Bool = controller11.isPressed(GameAction.CANCEL);
         if (isPressed && this.fControlLabel.visible) {
-            var rtPaired21997Obj = Audio.ME;
-            rtPaired21997Obj.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
+            var paired21997Obj = Audio.ME;
+            paired21997Obj.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
             if (this.leaderboard != null) {
                 this.leaderboard.set_visible(false);
                 if (this.news != null) {
@@ -1395,12 +1395,12 @@ class TitleScreen extends UiProcess {
             var isPressed2: Bool = controller5.isPressed(GameAction.VALIDATE);
             if (isPressed2 && this.menuItems.length != 0) {
                 if (this.menuItems[this.curMenu].isEnable && !this.newsSelected) {
-                    var rtPaired24817Obj = Audio.ME;
-                    rtPaired24817Obj.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
+                    var paired24817Obj = Audio.ME;
+                    paired24817Obj.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
                     this.menuItems[this.curMenu].cb();
                 } else {
-                    var rtPaired25041Obj = Audio.ME;
-                    rtPaired25041Obj.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
+                    var paired25041Obj = Audio.ME;
+                    paired25041Obj.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
                 }
             }
         }

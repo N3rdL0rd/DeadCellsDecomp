@@ -477,9 +477,9 @@ class AdeleScytheGhost extends en.Mob {
         var canHit: Bool = e.canBeHitBy(this) && !Std.is(e, en.inter.door.MoneyDoor);
         var flag2: Bool;
         if (e != this.chargeTarget) {
-            var rtLimit0:Null<Int> = null;
+            var limit:Null<Int> = null;
             var this2: Entity = this;
-            var rtOwner0:Entity = this;
+            var owner:Entity = this;
             flag2 = this.sightCheck(e, true);
         } else {
             flag2 = true;

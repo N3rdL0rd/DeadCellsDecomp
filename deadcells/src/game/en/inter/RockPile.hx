@@ -45,13 +45,13 @@ class RockPile extends en.Interactive {
             var d: Float = 3.0 + Math.random() * 10.0;
             var slib: SpriteLib;
             slib = this._level.slib;
-            var rtSpriteRandom: ((Int) -> Int) = null;
-            var rtSpriteParent: h2d.Object = null;
-            var rtSpriteZero: Int = 0;
-            if (rtSpriteZero < 0 || !slib.groups.exists("gravatsParticle") || (slib.groups.get("gravatsParticle") : LibGroup).frames.length <= rtSpriteZero) {
+            var spriteRandom: ((Int) -> Int) = null;
+            var spriteParent: h2d.Object = null;
+            var spriteZero: Int = 0;
+            if (spriteZero < 0 || !slib.groups.exists("gravatsParticle") || (slib.groups.get("gravatsParticle") : LibGroup).frames.length <= spriteZero) {
                 throw "Unknown group " + "gravatsParticle";
             }
-            e = slib.h_get("gravatsParticle", (rtSpriteRandom == null ? Std.random : rtSpriteRandom)((slib.groups.get("gravatsParticle") : LibGroup).frames.length), rtSpriteParent);
+            e = slib.h_get("gravatsParticle", (spriteRandom == null ? Std.random : spriteRandom)((slib.groups.get("gravatsParticle") : LibGroup).frames.length), spriteParent);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK_FX);
             var value: Float = Math.random() * 0.3;
             var randSign: Float = Std.random(2) * 2 - 1;

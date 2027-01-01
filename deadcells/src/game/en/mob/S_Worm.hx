@@ -192,8 +192,8 @@ class S_Worm extends en.Mob {
                 inRange = false;
             }
             if (inRange) {
-                var rtSaved = e.cd;
-                e.cd.setF("blockTeleport", cast(inf3.props.stunTime, Float) * (0.8 + Math.random() * 0.3999999999999999) * rtSaved.baseFps, false);
+                var saved = e.cd;
+                e.cd.setF("blockTeleport", cast(inf3.props.stunTime, Float) * (0.8 + Math.random() * 0.3999999999999999) * saved.baseFps, false);
             }
         }
         return;
@@ -286,7 +286,7 @@ class S_Worm extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var rpOwner = this;
+        var owner = this;
         var flag: Bool;
         if (super.get_pf() != null) {
             var flag2: Bool = this.isOnGround();
@@ -314,8 +314,8 @@ class S_Worm extends en.Mob {
                             var dx = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
                             var centerY: Float = this.cy + this.yr - ctlHalf * this.hei;
                             var aTargetCenterY: Float = aTarget3.cy + aTarget3.yr - ctlHalf * aTarget3.hei;
-                            var rpDy = centerY - aTargetCenterY;
-                            distSq = dx * dx + rpDy * rpDy;
+                            var dy = centerY - aTargetCenterY;
+                            distSq = dx * dx + dy * dy;
                         }
                         dist = Math.sqrt(distSq);
                     }
@@ -326,12 +326,12 @@ class S_Worm extends en.Mob {
                 var flag5: Bool;
                 if (inRange && super.getOldSkill("teleport").isReady() && !this.cd.has("blockTeleport")) {
                     var cd2: tool.Cooldown = this.cd;
-                    var rpFrames = 0.3 * this.cd.baseFps;
+                    var frames = 0.3 * this.cd.baseFps;
                     var flag6: Bool;
                     if (cd2.has("teleportCheck")) {
                         flag6 = true;
                     } else {
-                        cd2.setF("teleportCheck", rpFrames, false);
+                        cd2.setF("teleportCheck", frames, false);
                         flag6 = false;
                     }
                     flag5 = !flag6;
@@ -350,7 +350,7 @@ class S_Worm extends en.Mob {
                     for (i in 0...dh.elementsCount) {
                         if (!dh.all[i].out) {
                             var all: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i];
-                        all.score += (cast(dh.all[i].item, Int) == rpOwner.aTarget.cx ? -10.0 : 0.0);
+                        all.score += (cast(dh.all[i].item, Int) == owner.aTarget.cx ? -10.0 : 0.0);
                         }
                     }
                     for (i2 in 0...dh.elementsCount) {
@@ -358,7 +358,7 @@ class S_Worm extends en.Mob {
                             var all2: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i2];
                             var item3: Dynamic = all2.item;
                             var item4: Int = cast(item3, Int);
-                            var aTarget4: Entity = rpOwner.aTarget;
+                            var aTarget4: Entity = owner.aTarget;
                             var diff: Int = item4 - aTarget4.cx;
                             var all3: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i2];
                             all3.score += ((diff < 0 ? -diff : diff) <= 5 ? -5.0 : 0.0);
@@ -370,18 +370,18 @@ class S_Worm extends en.Mob {
                             var item5: Dynamic = all4.item;
                             var item6: Int = cast(item5, Int);
                             var flag7: Bool;
-                            if (rpOwner.aTarget.cx < item6) {
-                                var aTarget5: Entity = rpOwner.aTarget;
-                                var dir = (aTarget5 == null ? rpOwner.dir : (rpOwner.getFootX() > aTarget5.getFootX() ? -1 : 1));
+                            if (owner.aTarget.cx < item6) {
+                                var aTarget5: Entity = owner.aTarget;
+                                var dir = (aTarget5 == null ? owner.dir : (owner.getFootX() > aTarget5.getFootX() ? -1 : 1));
                                 flag7 = dir == -1;
                             } else {
                                 flag7 = false;
                             }
                             var flag8: Bool;
                             if (!flag7) {
-                                if (item6 < rpOwner.aTarget.cx) {
-                                    var aTarget6: Entity = rpOwner.aTarget;
-                                var dir6 = (aTarget6 == null ? rpOwner.dir : (rpOwner.getFootX() > aTarget6.getFootX() ? -1 : 1));
+                                if (item6 < owner.aTarget.cx) {
+                                    var aTarget6: Entity = owner.aTarget;
+                                var dir6 = (aTarget6 == null ? owner.dir : (owner.getFootX() > aTarget6.getFootX() ? -1 : 1));
                                     flag8 = dir6 == 1;
                                 } else {
                                     flag8 = false;
@@ -398,7 +398,7 @@ class S_Worm extends en.Mob {
                             var all6: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i4];
                             var item7: Dynamic = all6.item;
                             var item8: Int = cast(item7, Int);
-                            var aTarget7: Entity = rpOwner.aTarget;
+                            var aTarget7: Entity = owner.aTarget;
                             var diff: Int = item8 - aTarget7.cx;
                             var all7: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i4];
                             all7.score += -(diff < 0 ? -diff : diff);
@@ -431,10 +431,10 @@ class S_Worm extends en.Mob {
                 if (flag10 && super.get_pf() == this.aTarget.pf && !super.getOldSkill("cc").isReady() && super.getOldSkill("jumpAbove").isReady()) {
                     var pf3: Platform = super.get_pf();
                     var cx11: Int = this.cx;
-                    var rpDistance2: Int = (this.dir == -1 ? cx11 - pf3.left : pf3.left + pf3.wid - 1 - cx11);
-                    var rpDistance: Float = rpDistance2;
+                    var distance2: Int = (this.dir == -1 ? cx11 - pf3.left : pf3.left + pf3.wid - 1 - cx11);
+                    var distance3: Float = distance2;
                     var distance = cast(super.getOldSkillInfos("jumpAbove").props.distance, Float);
-                    flag11 = rpDistance >= distance;
+                    flag11 = distance3 >= distance;
                 } else {
                     flag11 = false;
                 }
@@ -557,8 +557,8 @@ class S_Worm extends en.Mob {
                                     dist = Math.sqrt(distSq);
                                 }
                                 if (dist > 2.0) {
-                var rpGoal = this.aTarget.cx;
-                                    if (this.cx < rpGoal) {
+                var goal = this.aTarget.cx;
+                                    if (this.cx < goal) {
                                         var cx15: Int = this.cx;
                                         var pf5: Platform = super.get_pf();
                                         if (cx15 < pf5.left + pf5.wid - 1) {
@@ -569,8 +569,8 @@ class S_Worm extends en.Mob {
                                             move2.goto((n12 < aTargetCx ? n12 : aTargetCx), super.get_pf().walkY);
                                         }
                                     } else {
-                    var rpHere = this.cx;
-                                        if (super.get_pf().left < rpHere) {
+                    var here = this.cx;
+                                        if (super.get_pf().left < here) {
                                             var move3: tool.AutoMove = this.move;
                                             var left: Int = super.get_pf().left;
                                             var aTargetCx2: Int = this.aTarget.cx;

@@ -9,17 +9,17 @@ class SnakeSwordWeapon extends tool.weap.dual.SnakeSword.SnakeSwordBase {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         if (this.item.hasAffix("Legendary") && !this.item.hasAffix(this.itemInf.legendAffixes[0].affixId.toString())) {
-            var rtBatchRecord = Data.item.byId.get("SnakeSwordWeaponAlt");
-            var rtAffixes = rtBatchRecord.legendAffixes;
-            var rtBatchI = 0;
-            while (rtBatchI < rtAffixes.length) {
-                var affix = rtAffixes[rtBatchI++];
+            var batchRecord = Data.item.byId.get("SnakeSwordWeaponAlt");
+            var affixes = batchRecord.legendAffixes;
+            var batchI = 0;
+            while (batchI < affixes.length) {
+                var affix = affixes[batchI++];
                 this.item.removeOneAffix(affix.affixId.toString());
             }
-            var rtBatchOther = this.itemInf.legendAffixes;
-            var rtBatchI = 0;
-            while (rtBatchI < rtBatchOther.length) {
-                var affix = rtBatchOther[rtBatchI++];
+            var batchOther = this.itemInf.legendAffixes;
+            var batchI = 0;
+            while (batchI < batchOther.length) {
+                var affix = batchOther[batchI++];
                 this.item.addAffix(affix.affixId.toString());
             }
         }
@@ -78,17 +78,17 @@ class SnakeSwordWeaponAlt extends tool.weap.dual.SnakeSword.SnakeSwordBase {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         if (this.item.hasAffix("Legendary") && !this.item.hasAffix(this.itemInf.legendAffixes[0].affixId.toString())) {
-            var rtBatchRecord = Data.item.byId.get("SnakeSwordWeapon");
-            var rtAffixes = rtBatchRecord.legendAffixes;
-            var rtBatchI = 0;
-            while (rtBatchI < rtAffixes.length) {
-                var affix = rtAffixes[rtBatchI++];
+            var batchRecord = Data.item.byId.get("SnakeSwordWeapon");
+            var affixes = batchRecord.legendAffixes;
+            var batchI = 0;
+            while (batchI < affixes.length) {
+                var affix = affixes[batchI++];
                 this.item.removeOneAffix(affix.affixId.toString());
             }
-            var rtBatchOther = this.itemInf.legendAffixes;
-            var rtBatchI = 0;
-            while (rtBatchI < rtBatchOther.length) {
-                var affix = rtBatchOther[rtBatchI++];
+            var batchOther = this.itemInf.legendAffixes;
+            var batchI = 0;
+            while (batchI < batchOther.length) {
+                var affix = batchOther[batchI++];
                 this.item.addAffix(affix.affixId.toString());
             }
         }

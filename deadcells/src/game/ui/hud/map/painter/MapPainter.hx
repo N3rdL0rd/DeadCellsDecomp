@@ -327,10 +327,10 @@ class MapPainter {
         var flag7: Bool;
         if (x >= 0 && x < levelMap7.wid && y >= 0 && y < levelMap7.hei) {
             if (levelMap7.collisions[x + y * levelMap7.wid] & 8 != 0) {
-                var rpBelow = y + 1;
-                if ((((x >= 0 && x < levelMap7.wid && rpBelow >= 0 && rpBelow < levelMap7.hei ? levelMap7.collisions[x + (rpBelow) * levelMap7.wid] & 1 != 0 : true)) : Bool)) {
-                    var rpAbove = y - 1;
-                    flag7 = x >= 0 && x < levelMap7.wid && rpAbove >= 0 && rpAbove < levelMap7.hei && levelMap7.collisions[x + rpAbove * levelMap7.wid] & 512 != 0;
+                var below = y + 1;
+                if ((((x >= 0 && x < levelMap7.wid && below >= 0 && below < levelMap7.hei ? levelMap7.collisions[x + (below) * levelMap7.wid] & 1 != 0 : true)) : Bool)) {
+                    var above = y - 1;
+                    flag7 = x >= 0 && x < levelMap7.wid && above >= 0 && above < levelMap7.hei && levelMap7.collisions[x + above * levelMap7.wid] & 512 != 0;
                 } else {
                     flag7 = true;
                 }
@@ -572,9 +572,9 @@ class MapPainter {
                             return -1;
                         }
                         var levelMap17: LevelMap = this.level.map;
-                        var rpNextY = y + 1;
+                        var nextY = y + 1;
                         var flag35: Bool;
-                        if (x >= 0 && x < levelMap17.wid && rpNextY >= 0 && rpNextY < levelMap17.hei && levelMap17.collisions[x + (rpNextY) * levelMap17.wid] & 32 != 0) {
+                        if (x >= 0 && x < levelMap17.wid && nextY >= 0 && nextY < levelMap17.hei && levelMap17.collisions[x + (nextY) * levelMap17.wid] & 32 != 0) {
                             var levelMap5: LevelMap = this.level.map;
                             var n27: Int = y - 1;
                             var flag36: Bool;

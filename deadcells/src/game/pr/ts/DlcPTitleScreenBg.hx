@@ -413,13 +413,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             iPoint = new h2d.col.IPoint();
-            var rpPivot = bg2.pivot;
-            if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+            var pivot = bg2.pivot;
+            if (!pivot.isUndefined && !pivot.usingFactor) {
                 iPoint.x = -Std.int(bg2.pivot.coordX + realX2);
                 iPoint.y = -Std.int(bg2.pivot.coordY + realY2);
             } else {
-                var rpPivot2 = bg2.pivot;
-                if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                var pivot10 = bg2.pivot;
+                if (!pivot10.isUndefined && pivot10.usingFactor) {
                     iPoint.x = -Std.int(realWid2 * bg2.pivot.centerFactorX + realX2);
                     iPoint.y = -Std.int(realHei2 * bg2.pivot.centerFactorY + realY2);
                 }
@@ -428,13 +428,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth: Float = bg2.rawTile.width;
             var rawTileHeight: Float = bg2.rawTile.height;
             iPoint = new h2d.col.IPoint();
-            var rpPivot3 = bg2.pivot;
-            if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+            var pivot11 = bg2.pivot;
+            if (!pivot11.isUndefined && !pivot11.usingFactor) {
                 iPoint.x = -Std.int(bg2.pivot.coordX);
                 iPoint.y = -Std.int(bg2.pivot.coordY);
             } else {
-                var rpPivot4 = bg2.pivot;
-                if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                var pivot12 = bg2.pivot;
+                if (!pivot12.isUndefined && pivot12.usingFactor) {
                     iPoint.x = -Std.int(rawTileWidth * bg2.pivot.centerFactorX);
                     iPoint.y = -Std.int(rawTileHeight * bg2.pivot.centerFactorY);
                 }
@@ -456,13 +456,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid3: Float = frameData3.realWid;
             var realHei4: Float = frameData3.realHei;
             iPoint2 = new h2d.col.IPoint();
-            var rpPivot5 = bg3.pivot;
-            if (!rpPivot5.isUndefined && !rpPivot5.usingFactor) {
+            var pivot13 = bg3.pivot;
+            if (!pivot13.isUndefined && !pivot13.usingFactor) {
                 iPoint2.x = -Std.int(bg3.pivot.coordX + realX3);
                 iPoint2.y = -Std.int(bg3.pivot.coordY + realY3);
             } else {
-                var rpPivot6 = bg3.pivot;
-                if (!rpPivot6.isUndefined && rpPivot6.usingFactor) {
+                var pivot14 = bg3.pivot;
+                if (!pivot14.isUndefined && pivot14.usingFactor) {
                     iPoint2.x = -Std.int(realWid3 * bg3.pivot.centerFactorX + realX3);
                     iPoint2.y = -Std.int(realHei4 * bg3.pivot.centerFactorY + realY3);
                 }
@@ -471,13 +471,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth2: Float = bg3.rawTile.width;
             var rawTileHeight2: Float = bg3.rawTile.height;
             iPoint2 = new h2d.col.IPoint();
-            var rpPivot7 = bg3.pivot;
-            if (!rpPivot7.isUndefined && !rpPivot7.usingFactor) {
+            var pivot15 = bg3.pivot;
+            if (!pivot15.isUndefined && !pivot15.usingFactor) {
                 iPoint2.x = -Std.int(bg3.pivot.coordX);
                 iPoint2.y = -Std.int(bg3.pivot.coordY);
             } else {
-                var rpPivot8 = bg3.pivot;
-                if (!rpPivot8.isUndefined && rpPivot8.usingFactor) {
+                var pivot16 = bg3.pivot;
+                if (!pivot16.isUndefined && pivot16.usingFactor) {
                     iPoint2.x = -Std.int(rawTileWidth2 * bg3.pivot.centerFactorX);
                     iPoint2.y = -Std.int(rawTileHeight2 * bg3.pivot.centerFactorY);
                 }
@@ -499,13 +499,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid4: Float = frameData4.realWid;
             var realHei5: Float = frameData4.realHei;
             iPoint3 = new h2d.col.IPoint();
-            var rpPivot9 = bg4.pivot;
-            if (!rpPivot9.isUndefined && !rpPivot9.usingFactor) {
+            var pivot17 = bg4.pivot;
+            if (!pivot17.isUndefined && !pivot17.usingFactor) {
                 iPoint3.x = -Std.int(bg4.pivot.coordX + realX4);
                 iPoint3.y = -Std.int(bg4.pivot.coordY + realY4);
             } else {
-                var rpPivot10 = bg4.pivot;
-                if (!rpPivot10.isUndefined && rpPivot10.usingFactor) {
+                var pivot18 = bg4.pivot;
+                if (!pivot18.isUndefined && pivot18.usingFactor) {
                     iPoint3.x = -Std.int(realWid4 * bg4.pivot.centerFactorX + realX4);
                     iPoint3.y = -Std.int(realHei5 * bg4.pivot.centerFactorY + realY4);
                 }
@@ -514,13 +514,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth3: Float = bg4.rawTile.width;
             var rawTileHeight3: Float = bg4.rawTile.height;
             iPoint3 = new h2d.col.IPoint();
-            var rpPivot11 = bg4.pivot;
-            if (!rpPivot11.isUndefined && !rpPivot11.usingFactor) {
+            var pivot19 = bg4.pivot;
+            if (!pivot19.isUndefined && !pivot19.usingFactor) {
                 iPoint3.x = -Std.int(bg4.pivot.coordX);
                 iPoint3.y = -Std.int(bg4.pivot.coordY);
             } else {
-                var rpPivot12 = bg4.pivot;
-                if (!rpPivot12.isUndefined && rpPivot12.usingFactor) {
+                var pivot20 = bg4.pivot;
+                if (!pivot20.isUndefined && pivot20.usingFactor) {
                     iPoint3.x = -Std.int(rawTileWidth3 * bg4.pivot.centerFactorX);
                     iPoint3.y = -Std.int(rawTileHeight3 * bg4.pivot.centerFactorY);
                 }
@@ -542,13 +542,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid5: Float = frameData5.realWid;
             var realHei6: Float = frameData5.realHei;
             iPoint4 = new h2d.col.IPoint();
-            var rpPivot13 = bg5.pivot;
-            if (!rpPivot13.isUndefined && !rpPivot13.usingFactor) {
+            var pivot21 = bg5.pivot;
+            if (!pivot21.isUndefined && !pivot21.usingFactor) {
                 iPoint4.x = -Std.int(bg5.pivot.coordX + realX5);
                 iPoint4.y = -Std.int(bg5.pivot.coordY + realY5);
             } else {
-                var rpPivot14 = bg5.pivot;
-                if (!rpPivot14.isUndefined && rpPivot14.usingFactor) {
+                var pivot22 = bg5.pivot;
+                if (!pivot22.isUndefined && pivot22.usingFactor) {
                     iPoint4.x = -Std.int(realWid5 * bg5.pivot.centerFactorX + realX5);
                     iPoint4.y = -Std.int(realHei6 * bg5.pivot.centerFactorY + realY5);
                 }
@@ -557,13 +557,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth4: Float = bg5.rawTile.width;
             var rawTileHeight4: Float = bg5.rawTile.height;
             iPoint4 = new h2d.col.IPoint();
-            var rpPivot15 = bg5.pivot;
-            if (!rpPivot15.isUndefined && !rpPivot15.usingFactor) {
+            var pivot23 = bg5.pivot;
+            if (!pivot23.isUndefined && !pivot23.usingFactor) {
                 iPoint4.x = -Std.int(bg5.pivot.coordX);
                 iPoint4.y = -Std.int(bg5.pivot.coordY);
             } else {
-                var rpPivot16 = bg5.pivot;
-                if (!rpPivot16.isUndefined && rpPivot16.usingFactor) {
+                var pivot24 = bg5.pivot;
+                if (!pivot24.isUndefined && pivot24.usingFactor) {
                     iPoint4.x = -Std.int(rawTileWidth4 * bg5.pivot.centerFactorX);
                     iPoint4.y = -Std.int(rawTileHeight4 * bg5.pivot.centerFactorY);
                 }
@@ -585,13 +585,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid6: Float = frameData6.realWid;
             var realHei7: Float = frameData6.realHei;
             iPoint5 = new h2d.col.IPoint();
-            var rpPivot17 = bg6.pivot;
-            if (!rpPivot17.isUndefined && !rpPivot17.usingFactor) {
+            var pivot25 = bg6.pivot;
+            if (!pivot25.isUndefined && !pivot25.usingFactor) {
                 iPoint5.x = -Std.int(bg6.pivot.coordX + realX6);
                 iPoint5.y = -Std.int(bg6.pivot.coordY + realY6);
             } else {
-                var rpPivot18 = bg6.pivot;
-                if (!rpPivot18.isUndefined && rpPivot18.usingFactor) {
+                var pivot26 = bg6.pivot;
+                if (!pivot26.isUndefined && pivot26.usingFactor) {
                     iPoint5.x = -Std.int(realWid6 * bg6.pivot.centerFactorX + realX6);
                     iPoint5.y = -Std.int(realHei7 * bg6.pivot.centerFactorY + realY6);
                 }
@@ -600,13 +600,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth5: Float = bg6.rawTile.width;
             var rawTileHeight5: Float = bg6.rawTile.height;
             iPoint5 = new h2d.col.IPoint();
-            var rpPivot19 = bg6.pivot;
-            if (!rpPivot19.isUndefined && !rpPivot19.usingFactor) {
+            var pivot27 = bg6.pivot;
+            if (!pivot27.isUndefined && !pivot27.usingFactor) {
                 iPoint5.x = -Std.int(bg6.pivot.coordX);
                 iPoint5.y = -Std.int(bg6.pivot.coordY);
             } else {
-                var rpPivot20 = bg6.pivot;
-                if (!rpPivot20.isUndefined && rpPivot20.usingFactor) {
+                var pivot28 = bg6.pivot;
+                if (!pivot28.isUndefined && pivot28.usingFactor) {
                     iPoint5.x = -Std.int(rawTileWidth5 * bg6.pivot.centerFactorX);
                     iPoint5.y = -Std.int(rawTileHeight5 * bg6.pivot.centerFactorY);
                 }
@@ -628,13 +628,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid7: Float = frameData7.realWid;
             var realHei8: Float = frameData7.realHei;
             iPoint6 = new h2d.col.IPoint();
-            var rpPivot21 = bg7.pivot;
-            if (!rpPivot21.isUndefined && !rpPivot21.usingFactor) {
+            var pivot29 = bg7.pivot;
+            if (!pivot29.isUndefined && !pivot29.usingFactor) {
                 iPoint6.x = -Std.int(bg7.pivot.coordX + realX7);
                 iPoint6.y = -Std.int(bg7.pivot.coordY + realY7);
             } else {
-                var rpPivot22 = bg7.pivot;
-                if (!rpPivot22.isUndefined && rpPivot22.usingFactor) {
+                var pivot30 = bg7.pivot;
+                if (!pivot30.isUndefined && pivot30.usingFactor) {
                     iPoint6.x = -Std.int(realWid7 * bg7.pivot.centerFactorX + realX7);
                     iPoint6.y = -Std.int(realHei8 * bg7.pivot.centerFactorY + realY7);
                 }
@@ -643,13 +643,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth6: Float = bg7.rawTile.width;
             var rawTileHeight6: Float = bg7.rawTile.height;
             iPoint6 = new h2d.col.IPoint();
-            var rpPivot23 = bg7.pivot;
-            if (!rpPivot23.isUndefined && !rpPivot23.usingFactor) {
+            var pivot31 = bg7.pivot;
+            if (!pivot31.isUndefined && !pivot31.usingFactor) {
                 iPoint6.x = -Std.int(bg7.pivot.coordX);
                 iPoint6.y = -Std.int(bg7.pivot.coordY);
             } else {
-                var rpPivot24 = bg7.pivot;
-                if (!rpPivot24.isUndefined && rpPivot24.usingFactor) {
+                var pivot32 = bg7.pivot;
+                if (!pivot32.isUndefined && pivot32.usingFactor) {
                     iPoint6.x = -Std.int(rawTileWidth6 * bg7.pivot.centerFactorX);
                     iPoint6.y = -Std.int(rawTileHeight6 * bg7.pivot.centerFactorY);
                 }
@@ -671,13 +671,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid8: Float = frameData8.realWid;
             var realHei9: Float = frameData8.realHei;
             iPoint7 = new h2d.col.IPoint();
-            var rpPivot25 = bg8.pivot;
-            if (!rpPivot25.isUndefined && !rpPivot25.usingFactor) {
+            var pivot33 = bg8.pivot;
+            if (!pivot33.isUndefined && !pivot33.usingFactor) {
                 iPoint7.x = -Std.int(bg8.pivot.coordX + realX8);
                 iPoint7.y = -Std.int(bg8.pivot.coordY + realY8);
             } else {
-                var rpPivot26 = bg8.pivot;
-                if (!rpPivot26.isUndefined && rpPivot26.usingFactor) {
+                var pivot34 = bg8.pivot;
+                if (!pivot34.isUndefined && pivot34.usingFactor) {
                     iPoint7.x = -Std.int(realWid8 * bg8.pivot.centerFactorX + realX8);
                     iPoint7.y = -Std.int(realHei9 * bg8.pivot.centerFactorY + realY8);
                 }
@@ -686,13 +686,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth7: Float = bg8.rawTile.width;
             var rawTileHeight7: Float = bg8.rawTile.height;
             iPoint7 = new h2d.col.IPoint();
-            var rpPivot27 = bg8.pivot;
-            if (!rpPivot27.isUndefined && !rpPivot27.usingFactor) {
+            var pivot35 = bg8.pivot;
+            if (!pivot35.isUndefined && !pivot35.usingFactor) {
                 iPoint7.x = -Std.int(bg8.pivot.coordX);
                 iPoint7.y = -Std.int(bg8.pivot.coordY);
             } else {
-                var rpPivot28 = bg8.pivot;
-                if (!rpPivot28.isUndefined && rpPivot28.usingFactor) {
+                var pivot36 = bg8.pivot;
+                if (!pivot36.isUndefined && pivot36.usingFactor) {
                     iPoint7.x = -Std.int(rawTileWidth7 * bg8.pivot.centerFactorX);
                     iPoint7.y = -Std.int(rawTileHeight7 * bg8.pivot.centerFactorY);
                 }
@@ -714,13 +714,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid9: Float = frameData9.realWid;
             var realHei10: Float = frameData9.realHei;
             iPoint8 = new h2d.col.IPoint();
-            var rpPivot29 = bg9.pivot;
-            if (!rpPivot29.isUndefined && !rpPivot29.usingFactor) {
+            var pivot37 = bg9.pivot;
+            if (!pivot37.isUndefined && !pivot37.usingFactor) {
                 iPoint8.x = -Std.int(bg9.pivot.coordX + realX9);
                 iPoint8.y = -Std.int(bg9.pivot.coordY + realY9);
             } else {
-                var rpPivot30 = bg9.pivot;
-                if (!rpPivot30.isUndefined && rpPivot30.usingFactor) {
+                var pivot38 = bg9.pivot;
+                if (!pivot38.isUndefined && pivot38.usingFactor) {
                     iPoint8.x = -Std.int(realWid9 * bg9.pivot.centerFactorX + realX9);
                     iPoint8.y = -Std.int(realHei10 * bg9.pivot.centerFactorY + realY9);
                 }
@@ -729,13 +729,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth8: Float = bg9.rawTile.width;
             var rawTileHeight8: Float = bg9.rawTile.height;
             iPoint8 = new h2d.col.IPoint();
-            var rpPivot31 = bg9.pivot;
-            if (!rpPivot31.isUndefined && !rpPivot31.usingFactor) {
+            var pivot39 = bg9.pivot;
+            if (!pivot39.isUndefined && !pivot39.usingFactor) {
                 iPoint8.x = -Std.int(bg9.pivot.coordX);
                 iPoint8.y = -Std.int(bg9.pivot.coordY);
             } else {
-                var rpPivot32 = bg9.pivot;
-                if (!rpPivot32.isUndefined && rpPivot32.usingFactor) {
+                var pivot40 = bg9.pivot;
+                if (!pivot40.isUndefined && pivot40.usingFactor) {
                     iPoint8.x = -Std.int(rawTileWidth8 * bg9.pivot.centerFactorX);
                     iPoint8.y = -Std.int(rawTileHeight8 * bg9.pivot.centerFactorY);
                 }
@@ -760,13 +760,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid10: Float = frameData10.realWid;
             var realHei11: Float = frameData10.realHei;
             iPoint9 = new h2d.col.IPoint();
-            var rpPivot33 = bg10.pivot;
-            if (!rpPivot33.isUndefined && !rpPivot33.usingFactor) {
+            var pivot41 = bg10.pivot;
+            if (!pivot41.isUndefined && !pivot41.usingFactor) {
                 iPoint9.x = -Std.int(bg10.pivot.coordX + realX10);
                 iPoint9.y = -Std.int(bg10.pivot.coordY + realY10);
             } else {
-                var rpPivot34 = bg10.pivot;
-                if (!rpPivot34.isUndefined && rpPivot34.usingFactor) {
+                var pivot42 = bg10.pivot;
+                if (!pivot42.isUndefined && pivot42.usingFactor) {
                     iPoint9.x = -Std.int(realWid10 * bg10.pivot.centerFactorX + realX10);
                     iPoint9.y = -Std.int(realHei11 * bg10.pivot.centerFactorY + realY10);
                 }
@@ -775,13 +775,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth9: Float = bg10.rawTile.width;
             var rawTileHeight9: Float = bg10.rawTile.height;
             iPoint9 = new h2d.col.IPoint();
-            var rpPivot35 = bg10.pivot;
-            if (!rpPivot35.isUndefined && !rpPivot35.usingFactor) {
+            var pivot43 = bg10.pivot;
+            if (!pivot43.isUndefined && !pivot43.usingFactor) {
                 iPoint9.x = -Std.int(bg10.pivot.coordX);
                 iPoint9.y = -Std.int(bg10.pivot.coordY);
             } else {
-                var rpPivot36 = bg10.pivot;
-                if (!rpPivot36.isUndefined && rpPivot36.usingFactor) {
+                var pivot44 = bg10.pivot;
+                if (!pivot44.isUndefined && pivot44.usingFactor) {
                     iPoint9.x = -Std.int(rawTileWidth9 * bg10.pivot.centerFactorX);
                     iPoint9.y = -Std.int(rawTileHeight9 * bg10.pivot.centerFactorY);
                 }
@@ -803,13 +803,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid11: Float = frameData11.realWid;
             var realHei12: Float = frameData11.realHei;
             iPoint10 = new h2d.col.IPoint();
-            var rpPivot37 = bg11.pivot;
-            if (!rpPivot37.isUndefined && !rpPivot37.usingFactor) {
+            var pivot45 = bg11.pivot;
+            if (!pivot45.isUndefined && !pivot45.usingFactor) {
                 iPoint10.x = -Std.int(bg11.pivot.coordX + realX11);
                 iPoint10.y = -Std.int(bg11.pivot.coordY + realY11);
             } else {
-                var rpPivot38 = bg11.pivot;
-                if (!rpPivot38.isUndefined && rpPivot38.usingFactor) {
+                var pivot46 = bg11.pivot;
+                if (!pivot46.isUndefined && pivot46.usingFactor) {
                     iPoint10.x = -Std.int(realWid11 * bg11.pivot.centerFactorX + realX11);
                     iPoint10.y = -Std.int(realHei12 * bg11.pivot.centerFactorY + realY11);
                 }
@@ -818,13 +818,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth10: Float = bg11.rawTile.width;
             var rawTileHeight10: Float = bg11.rawTile.height;
             iPoint10 = new h2d.col.IPoint();
-            var rpPivot39 = bg11.pivot;
-            if (!rpPivot39.isUndefined && !rpPivot39.usingFactor) {
+            var pivot47 = bg11.pivot;
+            if (!pivot47.isUndefined && !pivot47.usingFactor) {
                 iPoint10.x = -Std.int(bg11.pivot.coordX);
                 iPoint10.y = -Std.int(bg11.pivot.coordY);
             } else {
-                var rpPivot40 = bg11.pivot;
-                if (!rpPivot40.isUndefined && rpPivot40.usingFactor) {
+                var pivot48 = bg11.pivot;
+                if (!pivot48.isUndefined && pivot48.usingFactor) {
                     iPoint10.x = -Std.int(rawTileWidth10 * bg11.pivot.centerFactorX);
                     iPoint10.y = -Std.int(rawTileHeight10 * bg11.pivot.centerFactorY);
                 }
@@ -846,13 +846,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid12: Float = frameData12.realWid;
             var realHei13: Float = frameData12.realHei;
             iPoint11 = new h2d.col.IPoint();
-            var rpPivot41 = bg12.pivot;
-            if (!rpPivot41.isUndefined && !rpPivot41.usingFactor) {
+            var pivot49 = bg12.pivot;
+            if (!pivot49.isUndefined && !pivot49.usingFactor) {
                 iPoint11.x = -Std.int(bg12.pivot.coordX + realX12);
                 iPoint11.y = -Std.int(bg12.pivot.coordY + realY12);
             } else {
-                var rpPivot42 = bg12.pivot;
-                if (!rpPivot42.isUndefined && rpPivot42.usingFactor) {
+                var pivot50 = bg12.pivot;
+                if (!pivot50.isUndefined && pivot50.usingFactor) {
                     iPoint11.x = -Std.int(realWid12 * bg12.pivot.centerFactorX + realX12);
                     iPoint11.y = -Std.int(realHei13 * bg12.pivot.centerFactorY + realY12);
                 }
@@ -861,13 +861,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth11: Float = bg12.rawTile.width;
             var rawTileHeight11: Float = bg12.rawTile.height;
             iPoint11 = new h2d.col.IPoint();
-            var rpPivot43 = bg12.pivot;
-            if (!rpPivot43.isUndefined && !rpPivot43.usingFactor) {
+            var pivot51 = bg12.pivot;
+            if (!pivot51.isUndefined && !pivot51.usingFactor) {
                 iPoint11.x = -Std.int(bg12.pivot.coordX);
                 iPoint11.y = -Std.int(bg12.pivot.coordY);
             } else {
-                var rpPivot44 = bg12.pivot;
-                if (!rpPivot44.isUndefined && rpPivot44.usingFactor) {
+                var pivot52 = bg12.pivot;
+                if (!pivot52.isUndefined && pivot52.usingFactor) {
                     iPoint11.x = -Std.int(rawTileWidth11 * bg12.pivot.centerFactorX);
                     iPoint11.y = -Std.int(rawTileHeight11 * bg12.pivot.centerFactorY);
                 }
@@ -889,13 +889,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid13: Float = frameData13.realWid;
             var realHei14: Float = frameData13.realHei;
             iPoint12 = new h2d.col.IPoint();
-            var rpPivot45 = bg13.pivot;
-            if (!rpPivot45.isUndefined && !rpPivot45.usingFactor) {
+            var pivot53 = bg13.pivot;
+            if (!pivot53.isUndefined && !pivot53.usingFactor) {
                 iPoint12.x = -Std.int(bg13.pivot.coordX + realX13);
                 iPoint12.y = -Std.int(bg13.pivot.coordY + realY13);
             } else {
-                var rpPivot46 = bg13.pivot;
-                if (!rpPivot46.isUndefined && rpPivot46.usingFactor) {
+                var pivot54 = bg13.pivot;
+                if (!pivot54.isUndefined && pivot54.usingFactor) {
                     iPoint12.x = -Std.int(realWid13 * bg13.pivot.centerFactorX + realX13);
                     iPoint12.y = -Std.int(realHei14 * bg13.pivot.centerFactorY + realY13);
                 }
@@ -904,13 +904,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth12: Float = bg13.rawTile.width;
             var rawTileHeight12: Float = bg13.rawTile.height;
             iPoint12 = new h2d.col.IPoint();
-            var rpPivot47 = bg13.pivot;
-            if (!rpPivot47.isUndefined && !rpPivot47.usingFactor) {
+            var pivot55 = bg13.pivot;
+            if (!pivot55.isUndefined && !pivot55.usingFactor) {
                 iPoint12.x = -Std.int(bg13.pivot.coordX);
                 iPoint12.y = -Std.int(bg13.pivot.coordY);
             } else {
-                var rpPivot48 = bg13.pivot;
-                if (!rpPivot48.isUndefined && rpPivot48.usingFactor) {
+                var pivot56 = bg13.pivot;
+                if (!pivot56.isUndefined && pivot56.usingFactor) {
                     iPoint12.x = -Std.int(rawTileWidth12 * bg13.pivot.centerFactorX);
                     iPoint12.y = -Std.int(rawTileHeight12 * bg13.pivot.centerFactorY);
                 }
@@ -1012,15 +1012,15 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var realHei15: Int = frameData14.realHei;
                 var realHei3: Float = frameData14.realHei;
                 iPoint13 = new h2d.col.IPoint();
-                var rpPivot49 = bg14.pivot;
-                if (!rpPivot49.isUndefined && !rpPivot49.usingFactor) {
+                var pivot57 = bg14.pivot;
+                if (!pivot57.isUndefined && !pivot57.usingFactor) {
                     var pivot2: SpritePivot = bg14.pivot;
                     iPoint13.x = -Std.int(bg14.pivot.coordX + realX15);
                     var pivot3: SpritePivot = bg14.pivot;
                     iPoint13.y = -Std.int(bg14.pivot.coordY + realY15);
                 } else {
-                    var rpPivot50 = bg14.pivot;
-                    if (!rpPivot50.isUndefined && rpPivot50.usingFactor) {
+                    var pivot58 = bg14.pivot;
+                    if (!pivot58.isUndefined && pivot58.usingFactor) {
                         var pivot4: SpritePivot = bg14.pivot;
                         iPoint13.x = -Std.int(realWid15 * bg14.pivot.centerFactorX + realX15);
                         var pivot5: SpritePivot = bg14.pivot;
@@ -1033,15 +1033,15 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var rawTile3: h2d.Tile = bg14.rawTile;
                 var rawTileHeight13: Float = bg14.rawTile.height;
                 iPoint13 = new h2d.col.IPoint();
-                var rpPivot51 = bg14.pivot;
-                if (!rpPivot51.isUndefined && !rpPivot51.usingFactor) {
+                var pivot59 = bg14.pivot;
+                if (!pivot59.isUndefined && !pivot59.usingFactor) {
                     var pivot6: SpritePivot = bg14.pivot;
                     iPoint13.x = -Std.int(bg14.pivot.coordX);
                     var pivot7: SpritePivot = bg14.pivot;
                     iPoint13.y = -Std.int(bg14.pivot.coordY);
                 } else {
-                    var rpPivot52 = bg14.pivot;
-                    if (!rpPivot52.isUndefined && rpPivot52.usingFactor) {
+                    var pivot60 = bg14.pivot;
+                    if (!pivot60.isUndefined && pivot60.usingFactor) {
                         var pivot8: SpritePivot = bg14.pivot;
                         iPoint13.x = -Std.int(rawTileWidth13 * bg14.pivot.centerFactorX);
                         var pivot9: SpritePivot = bg14.pivot;
@@ -1057,8 +1057,8 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         var flag: Bool;
         if (!this.gameOverVersion) {
             var cd2: Cooldown = this.cd;
-            var rpBat = this.cd;
-            var rand: Float = (4.0 + Math.random() * 6.0) * rpBat.baseFps;
+            var bat = this.cd;
+            var rand: Float = (4.0 + Math.random() * 6.0) * bat.baseFps;
             var flag2: Bool;
             if (cd2.has("batWave")) {
                 flag2 = true;
@@ -1739,13 +1739,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var realWid2: Float = frameData2.realWid;
                 var realHei2: Float = frameData2.realHei;
                 iPoint = new h2d.col.IPoint();
-                var rtDustPivot = bg2.pivot;
-                if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
+                var dustPivot = bg2.pivot;
+                if (!dustPivot.isUndefined && !dustPivot.usingFactor) {
                     iPoint.x = -Std.int(bg2.pivot.coordX + realX2);
                     iPoint.y = -Std.int(bg2.pivot.coordY + realY2);
                 } else {
-                    var rtDustPivot = bg2.pivot;
-                    if (!rtDustPivot.isUndefined && rtDustPivot.usingFactor) {
+                    var dustPivot = bg2.pivot;
+                    if (!dustPivot.isUndefined && dustPivot.usingFactor) {
                         iPoint.x = -Std.int(realWid2 * bg2.pivot.centerFactorX + realX2);
                         iPoint.y = -Std.int(realHei2 * bg2.pivot.centerFactorY + realY2);
                     }
@@ -1754,13 +1754,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var rawTileWidth: Float = bg2.rawTile.width;
                 var rawTileHeight: Float = bg2.rawTile.height;
                 iPoint = new h2d.col.IPoint();
-                var rtDustPivot = bg2.pivot;
-                if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
+                var dustPivot = bg2.pivot;
+                if (!dustPivot.isUndefined && !dustPivot.usingFactor) {
                     iPoint.x = -Std.int(bg2.pivot.coordX);
                     iPoint.y = -Std.int(bg2.pivot.coordY);
                 } else {
-                    var rtDustPivot = bg2.pivot;
-                    if (!rtDustPivot.isUndefined && rtDustPivot.usingFactor) {
+                    var dustPivot = bg2.pivot;
+                    if (!dustPivot.isUndefined && dustPivot.usingFactor) {
                         iPoint.x = -Std.int(rawTileWidth * bg2.pivot.centerFactorX);
                         iPoint.y = -Std.int(rawTileHeight * bg2.pivot.centerFactorY);
                     }
@@ -1782,13 +1782,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var realWid3: Float = frameData3.realWid;
                 var realHei3: Float = frameData3.realHei;
                 iPoint2 = new h2d.col.IPoint();
-                var rtDustPivot = bg3.pivot;
-                if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
+                var dustPivot = bg3.pivot;
+                if (!dustPivot.isUndefined && !dustPivot.usingFactor) {
                     iPoint2.x = -Std.int(bg3.pivot.coordX + realX3);
                     iPoint2.y = -Std.int(bg3.pivot.coordY + realY3);
                 } else {
-                    var rtDustPivot = bg3.pivot;
-                    if (!rtDustPivot.isUndefined && rtDustPivot.usingFactor) {
+                    var dustPivot = bg3.pivot;
+                    if (!dustPivot.isUndefined && dustPivot.usingFactor) {
                         iPoint2.x = -Std.int(realWid3 * bg3.pivot.centerFactorX + realX3);
                         iPoint2.y = -Std.int(realHei3 * bg3.pivot.centerFactorY + realY3);
                     }
@@ -1797,13 +1797,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var rawTileWidth2: Float = bg3.rawTile.width;
                 var rawTileHeight2: Float = bg3.rawTile.height;
                 iPoint2 = new h2d.col.IPoint();
-                var rtDustPivot = bg3.pivot;
-                if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
+                var dustPivot = bg3.pivot;
+                if (!dustPivot.isUndefined && !dustPivot.usingFactor) {
                     iPoint2.x = -Std.int(bg3.pivot.coordX);
                     iPoint2.y = -Std.int(bg3.pivot.coordY);
                 } else {
-                    var rtDustPivot = bg3.pivot;
-                    if (!rtDustPivot.isUndefined && rtDustPivot.usingFactor) {
+                    var dustPivot = bg3.pivot;
+                    if (!dustPivot.isUndefined && dustPivot.usingFactor) {
                         iPoint2.x = -Std.int(rawTileWidth2 * bg3.pivot.centerFactorX);
                         iPoint2.y = -Std.int(rawTileHeight2 * bg3.pivot.centerFactorY);
                     }
@@ -1836,13 +1836,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var realWid4: Float = frameData4.realWid;
                 var realHei4: Float = frameData4.realHei;
                 iPoint3 = new h2d.col.IPoint();
-                var rtDustPivot = bg4.pivot;
-                if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
+                var dustPivot = bg4.pivot;
+                if (!dustPivot.isUndefined && !dustPivot.usingFactor) {
                     iPoint3.x = -Std.int(bg4.pivot.coordX + realX4);
                     iPoint3.y = -Std.int(bg4.pivot.coordY + realY4);
                 } else {
-                    var rtDustPivot = bg4.pivot;
-                    if (!rtDustPivot.isUndefined && rtDustPivot.usingFactor) {
+                    var dustPivot = bg4.pivot;
+                    if (!dustPivot.isUndefined && dustPivot.usingFactor) {
                         iPoint3.x = -Std.int(realWid4 * bg4.pivot.centerFactorX + realX4);
                         iPoint3.y = -Std.int(realHei4 * bg4.pivot.centerFactorY + realY4);
                     }
@@ -1851,13 +1851,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var rawTileWidth3: Float = bg4.rawTile.width;
                 var rawTileHeight3: Float = bg4.rawTile.height;
                 iPoint3 = new h2d.col.IPoint();
-                var rtDustPivot = bg4.pivot;
-                if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
+                var dustPivot = bg4.pivot;
+                if (!dustPivot.isUndefined && !dustPivot.usingFactor) {
                     iPoint3.x = -Std.int(bg4.pivot.coordX);
                     iPoint3.y = -Std.int(bg4.pivot.coordY);
                 } else {
-                    var rtDustPivot = bg4.pivot;
-                    if (!rtDustPivot.isUndefined && rtDustPivot.usingFactor) {
+                    var dustPivot = bg4.pivot;
+                    if (!dustPivot.isUndefined && dustPivot.usingFactor) {
                         iPoint3.x = -Std.int(rawTileWidth3 * bg4.pivot.centerFactorX);
                         iPoint3.y = -Std.int(rawTileHeight3 * bg4.pivot.centerFactorY);
                     }
@@ -1879,13 +1879,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var realWid5: Float = frameData5.realWid;
                 var realHei5: Float = frameData5.realHei;
                 iPoint4 = new h2d.col.IPoint();
-                var rtDustPivot = bg5.pivot;
-                if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
+                var dustPivot = bg5.pivot;
+                if (!dustPivot.isUndefined && !dustPivot.usingFactor) {
                     iPoint4.x = -Std.int(bg5.pivot.coordX + realX5);
                     iPoint4.y = -Std.int(bg5.pivot.coordY + realY5);
                 } else {
-                    var rtDustPivot = bg5.pivot;
-                    if (!rtDustPivot.isUndefined && rtDustPivot.usingFactor) {
+                    var dustPivot = bg5.pivot;
+                    if (!dustPivot.isUndefined && dustPivot.usingFactor) {
                         iPoint4.x = -Std.int(realWid5 * bg5.pivot.centerFactorX + realX5);
                         iPoint4.y = -Std.int(realHei5 * bg5.pivot.centerFactorY + realY5);
                     }
@@ -1894,13 +1894,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var rawTileWidth4: Float = bg5.rawTile.width;
                 var rawTileHeight4: Float = bg5.rawTile.height;
                 iPoint4 = new h2d.col.IPoint();
-                var rtDustPivot = bg5.pivot;
-                if (!rtDustPivot.isUndefined && !rtDustPivot.usingFactor) {
+                var dustPivot = bg5.pivot;
+                if (!dustPivot.isUndefined && !dustPivot.usingFactor) {
                     iPoint4.x = -Std.int(bg5.pivot.coordX);
                     iPoint4.y = -Std.int(bg5.pivot.coordY);
                 } else {
-                    var rtDustPivot = bg5.pivot;
-                    if (!rtDustPivot.isUndefined && rtDustPivot.usingFactor) {
+                    var dustPivot = bg5.pivot;
+                    if (!dustPivot.isUndefined && dustPivot.usingFactor) {
                         iPoint4.x = -Std.int(rawTileWidth4 * bg5.pivot.centerFactorX);
                         iPoint4.y = -Std.int(rawTileHeight4 * bg5.pivot.centerFactorY);
                     }

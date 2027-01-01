@@ -48,16 +48,16 @@ class MobStatue extends Entity {
         var sprLib: SpriteLib = this.spr.lib;
         if (sprLib.exists("atkA")) {
             var spr2: HSprite = this.spr;
-            var rtLibA:SpriteLib = null;
-            var rtFrameA = 0;
-            if (rtLibA != null) {
-                if (rtLibA.pages == null || rtLibA.pages.length == 0) {
+            var libA:SpriteLib = null;
+            var frameA = 0;
+            if (libA != null) {
+                if (libA.pages == null || libA.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (spr2.allocated && spr2.lib != null) {
                     spr2.lib.removeChild(spr2);
                 }
-                spr2.lib = rtLibA;
+                spr2.lib = libA;
                 if (spr2.allocated) {
                     spr2.lib.addChild(spr2);
                 }
@@ -74,10 +74,10 @@ class MobStatue extends Entity {
                 var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 spr2.group = currentGroup;
                 var lib2: SpriteLib = spr2.lib;
-                var frame: FrameData = lib2.getFrameData(spr2.groupName, rtFrameA);
+                var frame: FrameData = lib2.getFrameData(spr2.groupName, frameA);
                 spr2.frameData = frame;
                 if (spr2.frameData == null) {
-                    throw 'Unknown frame: ${spr2.groupName}($rtFrameA)';
+                    throw 'Unknown frame: ${spr2.groupName}($frameA)';
                 }
                 if (spr2.rawTile == null) {
                     spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
@@ -88,26 +88,26 @@ class MobStatue extends Entity {
                     spr2.onPageChange();
                 }
                 spr2.lastPage = spr2.frameData.page;
-                spr2.setFrame(rtFrameA);
+                spr2.setFrame(frameA);
             } else {
                 spr2.setEmptyTexture();
             }
         }
         var spr3: HSprite = this.spr;
-        var rtRandom:Int->Int = Std.random;
+        var random:Int->Int = Std.random;
         if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null) {
-            var rtLibB:SpriteLib = null;
+            var libB:SpriteLib = null;
             var groupName4: String = spr3.groupName;
-            var rtRandom2: ((Int) -> Int) = (rtRandom == null ? Std.random : rtRandom);
+            var random2: ((Int) -> Int) = (random == null ? Std.random : random);
             var lib4: SpriteLib = spr3.lib;
-            var rtFirstB = 0;
-            if (groupName4 == null || rtFirstB < 0 || !lib4.groups.exists(groupName4) || (lib4.groups.get(groupName4) : LibGroup).frames.length <= rtFirstB) {
+            var firstB = 0;
+            if (groupName4 == null || firstB < 0 || !lib4.groups.exists(groupName4) || (lib4.groups.get(groupName4) : LibGroup).frames.length <= firstB) {
                 throw "Unknown group " + groupName4;
             }
             var currentGroup3: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
-            var idx: Int = (rtRandom2 == null ? Std.random : rtRandom2)(currentGroup3.frames.length);
-            if (rtLibB != null) {
-                if (rtLibB.pages == null || rtLibB.pages.length == 0) {
+            var idx: Int = (random2 == null ? Std.random : random2)(currentGroup3.frames.length);
+            if (libB != null) {
+                if (libB.pages == null || libB.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (groupName4 == null) {
@@ -118,7 +118,7 @@ class MobStatue extends Entity {
                 if (spr3.allocated && spr3.lib != null) {
                     spr3.lib.removeChild(spr3);
                 }
-                spr3.lib = rtLibB;
+                spr3.lib = libB;
                 if (spr3.allocated) {
                     spr3.lib.addChild(spr3);
                 }
@@ -174,13 +174,13 @@ class MobStatue extends Entity {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             iPoint = new h2d.col.IPoint();
-            var rtPivot = spr4.pivot;
-            if (!rtPivot.isUndefined && !rtPivot.usingFactor) {
+            var pivot = spr4.pivot;
+            if (!pivot.isUndefined && !pivot.usingFactor) {
                 iPoint.x = -Std.int(spr4.pivot.coordX + realX2);
                 iPoint.y = -Std.int(spr4.pivot.coordY + realY2);
             } else {
-                var rtPivot = spr4.pivot;
-                if (!rtPivot.isUndefined && rtPivot.usingFactor) {
+                var pivot = spr4.pivot;
+                if (!pivot.isUndefined && pivot.usingFactor) {
                     iPoint.x = -Std.int(realWid2 * spr4.pivot.centerFactorX + realX2);
                     iPoint.y = -Std.int(realHei2 * spr4.pivot.centerFactorY + realY2);
                 }
@@ -189,13 +189,13 @@ class MobStatue extends Entity {
             var rawTileWidth: Float = spr4.rawTile.width;
             var rawTileHeight: Float = spr4.rawTile.height;
             iPoint = new h2d.col.IPoint();
-            var rtPivot = spr4.pivot;
-            if (!rtPivot.isUndefined && !rtPivot.usingFactor) {
+            var pivot = spr4.pivot;
+            if (!pivot.isUndefined && !pivot.usingFactor) {
                 iPoint.x = -Std.int(spr4.pivot.coordX);
                 iPoint.y = -Std.int(spr4.pivot.coordY);
             } else {
-                var rtPivot = spr4.pivot;
-                if (!rtPivot.isUndefined && rtPivot.usingFactor) {
+                var pivot = spr4.pivot;
+                if (!pivot.isUndefined && pivot.usingFactor) {
                     iPoint.x = -Std.int(rawTileWidth * spr4.pivot.centerFactorX);
                     iPoint.y = -Std.int(rawTileHeight * spr4.pivot.centerFactorY);
                 }
@@ -215,13 +215,13 @@ class MobStatue extends Entity {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             iPoint2 = new h2d.col.IPoint();
-            var rtPivot = spr5.pivot;
-            if (!rtPivot.isUndefined && !rtPivot.usingFactor) {
+            var pivot = spr5.pivot;
+            if (!pivot.isUndefined && !pivot.usingFactor) {
                 iPoint2.x = -Std.int(spr5.pivot.coordX + realX3);
                 iPoint2.y = -Std.int(spr5.pivot.coordY + realY3);
             } else {
-                var rtPivot = spr5.pivot;
-                if (!rtPivot.isUndefined && rtPivot.usingFactor) {
+                var pivot = spr5.pivot;
+                if (!pivot.isUndefined && pivot.usingFactor) {
                     iPoint2.x = -Std.int(realWid3 * spr5.pivot.centerFactorX + realX3);
                     iPoint2.y = -Std.int(realHei3 * spr5.pivot.centerFactorY + realY3);
                 }
@@ -230,13 +230,13 @@ class MobStatue extends Entity {
             var rawTileWidth2: Float = spr5.rawTile.width;
             var rawTileHeight2: Float = spr5.rawTile.height;
             iPoint2 = new h2d.col.IPoint();
-            var rtPivot = spr5.pivot;
-            if (!rtPivot.isUndefined && !rtPivot.usingFactor) {
+            var pivot = spr5.pivot;
+            if (!pivot.isUndefined && !pivot.usingFactor) {
                 iPoint2.x = -Std.int(spr5.pivot.coordX);
                 iPoint2.y = -Std.int(spr5.pivot.coordY);
             } else {
-                var rtPivot = spr5.pivot;
-                if (!rtPivot.isUndefined && rtPivot.usingFactor) {
+                var pivot = spr5.pivot;
+                if (!pivot.isUndefined && pivot.usingFactor) {
                     iPoint2.x = -Std.int(rawTileWidth2 * spr5.pivot.centerFactorX);
                     iPoint2.y = -Std.int(rawTileHeight2 * spr5.pivot.centerFactorY);
                 }

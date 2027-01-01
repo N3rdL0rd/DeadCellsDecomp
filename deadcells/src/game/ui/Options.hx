@@ -217,9 +217,9 @@ class Options extends OptionsBase {
     public function showGamepad(): Void {
         super.createScroller(0.0);
         var padTxt: String = this.getPadTxt();
-        var rtReceiver = this.title;
-        var rtArgument = padTxt.toUpperCase();
-        rtReceiver.text = rtArgument;
+        var receiver = this.title;
+        var argument = padTxt.toUpperCase();
+        receiver.text = argument;
         super.addSimpleWidget(Lang.t._("U30_REBIND_GAMEPAD"), null, () -> this.setSection(OptionsSection.S_GamepadRebind), 5, this.scrollerFlow);
         var defaultPadTxt: String = Lang.t._("Rétablit les touches d'origine. || XBox Terminology");
         super.addSimpleWidget(Lang.t._("Configuration par défaut"), defaultPadTxt, function() {
@@ -284,12 +284,12 @@ class Options extends OptionsBase {
         var scrollerFlow3: h2d.Flow = this.scrollerFlow;
         var scrollerFlow4: h2d.Flow = this.scrollerFlow;
         var customStageWidth2: Int = w();
-        var rtScale = customStageWidth2 * 0.8;
-        scrollerFlow3.minWidth = scrollerFlow4.maxWidth = Std.int(rtScale);
+        var scale = customStageWidth2 * 0.8;
+        scrollerFlow3.minWidth = scrollerFlow4.maxWidth = Std.int(scale);
         var padTxt: String = this.getPadTxt();
-        var rtReceiver = this.title;
-        var rtArgument = padTxt.toUpperCase();
-        rtReceiver.text = rtArgument;
+        var receiver = this.title;
+        var argument = padTxt.toUpperCase();
+        receiver.text = argument;
         super.addGamepadWidget(this.scrollerFlow, Lang.t._("Sauter"), GameAction.JUMP);
         if (Main.ME.options.diveAttackBind == 3) {
             super.addGamepadWidget(this.scrollerFlow, Lang.t._("U29_DIVE_ATTACK"), GameAction.DIVE_ATTACK);
@@ -531,7 +531,7 @@ class Options extends OptionsBase {
     }
 
     public function showVideo(): Void {
-        var rpMenu = this;
+        var menu = this;
         super.createScroller(0.0);
         this.title.text = Lang.t._("VIDÉO");
         super.addRadioWidget(Lang.t._("Plein écran"), null, function(): Void { Main.ME.options.displayMode = 1; }, Main.ME.options.displayMode == 1, this.scrollerFlow);
@@ -593,12 +593,12 @@ class Options extends OptionsBase {
         var f: String;
         while (i < available_fonts.length) {
             f = available_fonts[i];
-            var rpFonts = Lang.CUSTOM_FONTS;
+            var fonts = Lang.CUSTOM_FONTS;
             var n2: Int = -1;
             var n3: Int = -1;
-            for (rpFont in rpFonts) {
+            for (font in fonts) {
                 n3++;
-                if (rpFont == f) {
+                if (font == f) {
                     n2 = n3;
                     break;
                 }
@@ -626,7 +626,7 @@ class Options extends OptionsBase {
             super.addListWidget(text, null, function(v: Int): Void {
                 Main.ME.options.font = available_fonts[v];
                 Lang.set(Lang.LANG);
-                rpMenu.onResize();
+                menu.onResize();
             }, index, available_fontsLength, texts, this.scrollerFlow).needResize = true;
         }
         if (Main.ME.options.speedrunMode) {
@@ -768,10 +768,10 @@ class Options extends OptionsBase {
             var text: Text = new Text(this.scrollerFlow, true, null);
             text.text = Lang.t._("NO_BLOOD_OPTION_IMPOSSIBLE");
             text.textColor = cast(Text.COLORS.get("MI"), Int);
-            var rpGuiKey = "op_paddingLeftSub";
-            var v02: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
+            var guiKey = "op_paddingLeftSub";
+            var v02: Null<Float> = Data.gui.byId.get(guiKey).v0;
             if (v02 == null) {
-                throw "Castle - GUI : there is no float value for " + rpGuiKey;
+                throw "Castle - GUI : there is no float value for " + guiKey;
             }
             var value: Float = cast(v02, Float) * 0.01;
             var customStageWidth: Int = w();
@@ -852,59 +852,59 @@ class Options extends OptionsBase {
         super.addHSVColorWidget(Lang.t._("U29_MOBS_OUTLINE"), Lang.t._("U29_MOBS_OUTLINE_DESC"), function(): Bool {
         Main.ME.options.outlineMobs = !Main.ME.options.outlineMobs;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
-            { var rpEntities = (cast pr.Game.ME.curLevel.getEntities(en.Mob));
-            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineMobs, pr.Game.ME.curLevel.teamMob); }
+            { var entities = (cast pr.Game.ME.curLevel.getEntities(en.Mob));
+            this.toggleOutlineFor(entities, Main.ME.options.outlineMobs, pr.Game.ME.curLevel.teamMob); }
         }
         return Main.ME.options.outlineMobs;
     }, Main.ME.options.outlineMobs, function(v: Int) {
         Main.ME.options.outlineMobsColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
-            { var rpEntities = (cast pr.Game.ME.curLevel.getEntities(en.Mob));
-            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineMobsColor, pr.Game.ME.curLevel.teamMob); }
+            { var entities = (cast pr.Game.ME.curLevel.getEntities(en.Mob));
+            this.setOutlineColorFor(entities, Main.ME.options.outlineMobsColor, pr.Game.ME.curLevel.teamMob); }
         }
     }, Main.ME.options.outlineMobsColor, this.scrollerFlow).needResize = true;
         super.addHSVColorWidget(Lang.t._("U29_NPCS_OUTLINE"), Lang.t._("U29_NPCS_OUTLINE_DESC"), function(): Bool {
         Main.ME.options.outlineNPCs = !Main.ME.options.outlineNPCs;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = (cast curLevel.getEntities(en.inter.Npc));
-            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineNPCs, null); }
-            { var rpEntities = (cast curLevel.getEntities(en.inter.Merchant));
-            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineNPCs, null); }
+            { var entities = (cast curLevel.getEntities(en.inter.Npc));
+            this.toggleOutlineFor(entities, Main.ME.options.outlineNPCs, null); }
+            { var entities = (cast curLevel.getEntities(en.inter.Merchant));
+            this.toggleOutlineFor(entities, Main.ME.options.outlineNPCs, null); }
         }
         return Main.ME.options.outlineNPCs;
     }, Main.ME.options.outlineNPCs, function(v: Int) {
         Main.ME.options.outlineNPCsColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = (cast curLevel.getEntities(en.inter.Npc));
-            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineNPCsColor, null); }
-            { var rpEntities = (cast curLevel.getEntities(en.inter.Merchant));
-            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineNPCsColor, null); }
+            { var entities = (cast curLevel.getEntities(en.inter.Npc));
+            this.setOutlineColorFor(entities, Main.ME.options.outlineNPCsColor, null); }
+            { var entities = (cast curLevel.getEntities(en.inter.Merchant));
+            this.setOutlineColorFor(entities, Main.ME.options.outlineNPCsColor, null); }
         }
     }, Main.ME.options.outlineNPCsColor, this.scrollerFlow).needResize = true;
         super.addHSVColorWidget(Lang.t._("U29_ACTIVES_OUTLINE"), Lang.t._("U29_ACTIVES_OUTLINE_DESC"), function(): Bool {
         Main.ME.options.outlineActives = !Main.ME.options.outlineActives;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = (cast curLevel.getEntities(en.Active));
-            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineActives, null); }
-            { var rpEntities = (cast curLevel.getEntities(en.Pet));
-            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineActives, null); }
-            { var rpEntities = (cast curLevel.getEntities(en.Mob));
-            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineActives, pr.Game.ME.curLevel.teamHero); }
+            { var entities = (cast curLevel.getEntities(en.Active));
+            this.toggleOutlineFor(entities, Main.ME.options.outlineActives, null); }
+            { var entities = (cast curLevel.getEntities(en.Pet));
+            this.toggleOutlineFor(entities, Main.ME.options.outlineActives, null); }
+            { var entities = (cast curLevel.getEntities(en.Mob));
+            this.toggleOutlineFor(entities, Main.ME.options.outlineActives, pr.Game.ME.curLevel.teamHero); }
         }
         return Main.ME.options.outlineActives;
     }, Main.ME.options.outlineActives, function(v: Int) {
         Main.ME.options.outlineActivesColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = (cast curLevel.getEntities(en.Active));
-            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineActivesColor, null); }
-            { var rpEntities = (cast curLevel.getEntities(en.Pet));
-            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineActivesColor, null); }
-            { var rpEntities = (cast curLevel.getEntities(en.Mob));
-            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineActivesColor, pr.Game.ME.curLevel.teamHero); }
+            { var entities = (cast curLevel.getEntities(en.Active));
+            this.setOutlineColorFor(entities, Main.ME.options.outlineActivesColor, null); }
+            { var entities = (cast curLevel.getEntities(en.Pet));
+            this.setOutlineColorFor(entities, Main.ME.options.outlineActivesColor, null); }
+            { var entities = (cast curLevel.getEntities(en.Mob));
+            this.setOutlineColorFor(entities, Main.ME.options.outlineActivesColor, pr.Game.ME.curLevel.teamHero); }
         }
     }, Main.ME.options.outlineActivesColor, this.scrollerFlow).needResize = true;
         super.addHSVColorWidget(Lang.t._("U29_PROJECTILES_OUTLINE"), Lang.t._("U29_PROJECTILES_OUTLINE_DESC"), function(): Bool {
@@ -917,42 +917,42 @@ class Options extends OptionsBase {
         Main.ME.options.outlineSecrets = !Main.ME.options.outlineSecrets;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = (cast curLevel.getEntities(en.inter.HiddenBlock));
-            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSecrets, null); }
-            { var rpEntities = (cast curLevel.getEntities(en.inter.HiddenGroundBlock));
-            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSecrets, null); }
-            { var rpEntities = (cast curLevel.getEntities(en.inter.SecretLever));
-            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSecrets, null); }
-            { var rpEntities = (cast curLevel.getEntities(en.inter.BreakableGround));
-            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSecrets, null); }
+            { var entities = (cast curLevel.getEntities(en.inter.HiddenBlock));
+            this.toggleOutlineFor(entities, Main.ME.options.outlineSecrets, null); }
+            { var entities = (cast curLevel.getEntities(en.inter.HiddenGroundBlock));
+            this.toggleOutlineFor(entities, Main.ME.options.outlineSecrets, null); }
+            { var entities = (cast curLevel.getEntities(en.inter.SecretLever));
+            this.toggleOutlineFor(entities, Main.ME.options.outlineSecrets, null); }
+            { var entities = (cast curLevel.getEntities(en.inter.BreakableGround));
+            this.toggleOutlineFor(entities, Main.ME.options.outlineSecrets, null); }
         }
         return Main.ME.options.outlineSecrets;
     }, Main.ME.options.outlineSecrets, function(v: Int) {
         Main.ME.options.outlineSecretsColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = (cast curLevel.getEntities(en.inter.HiddenBlock));
-            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSecretsColor, null); }
-            { var rpEntities = (cast curLevel.getEntities(en.inter.HiddenGroundBlock));
-            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSecretsColor, null); }
-            { var rpEntities = (cast curLevel.getEntities(en.inter.SecretLever));
-            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSecretsColor, null); }
-            { var rpEntities = (cast curLevel.getEntities(en.inter.BreakableGround));
-            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSecretsColor, null); }
+            { var entities = (cast curLevel.getEntities(en.inter.HiddenBlock));
+            this.setOutlineColorFor(entities, Main.ME.options.outlineSecretsColor, null); }
+            { var entities = (cast curLevel.getEntities(en.inter.HiddenGroundBlock));
+            this.setOutlineColorFor(entities, Main.ME.options.outlineSecretsColor, null); }
+            { var entities = (cast curLevel.getEntities(en.inter.SecretLever));
+            this.setOutlineColorFor(entities, Main.ME.options.outlineSecretsColor, null); }
+            { var entities = (cast curLevel.getEntities(en.inter.BreakableGround));
+            this.setOutlineColorFor(entities, Main.ME.options.outlineSecretsColor, null); }
         }
     }, Main.ME.options.outlineSecretsColor, this.scrollerFlow).needResize = true;
         super.addHSVColorWidget(Lang.t._("U35_SPIKES_OUTLINE"), Lang.t._("U35_SPIKES_OUTLINE_DESC"), function(): Bool {
         Main.ME.options.outlineSpikes = !Main.ME.options.outlineSpikes;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
-            { var rpEntities = (cast pr.Game.ME.curLevel.getEntities(en.ltrap.Spikes));
-            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSpikes, null); }
+            { var entities = (cast pr.Game.ME.curLevel.getEntities(en.ltrap.Spikes));
+            this.toggleOutlineFor(entities, Main.ME.options.outlineSpikes, null); }
         }
         return Main.ME.options.outlineSpikes;
     }, Main.ME.options.outlineSpikes, function(v: Int) {
         Main.ME.options.outlineSpikesColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
-            { var rpEntities = (cast pr.Game.ME.curLevel.getEntities(en.ltrap.Spikes));
-            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSpikesColor, null); }
+            { var entities = (cast pr.Game.ME.curLevel.getEntities(en.ltrap.Spikes));
+            this.setOutlineColorFor(entities, Main.ME.options.outlineSpikesColor, null); }
         }
     }, Main.ME.options.outlineSpikesColor, this.scrollerFlow).needResize = true;
         super.addSeparator(Lang.t._("U29_ACCESS_SEPARATOR_TIERS"), this.scrollerFlow);
@@ -1182,10 +1182,10 @@ class Options extends OptionsBase {
         if (needScroller) {
             super.createScroller(1.0);
         }
-        var rtIterator2813Rows: Array<Data.MusicPack> = Data.musicPack.all;
-        var rtIterator2813Index: Int = 0;
-        while (rtIterator2813Index < rtIterator2813Rows.length) {
-            var pack = rtIterator2813Rows[rtIterator2813Index++];
+        var iterator2813Rows: Array<Data.MusicPack> = Data.musicPack.all;
+        var iterator2813Index: Int = 0;
+        while (iterator2813Index < iterator2813Rows.length) {
+            var pack = iterator2813Rows[iterator2813Index++];
             var packDlc: String = pack.dlcId.toString();
             var flag: Bool;
             if (packDlc != null) {
@@ -1974,23 +1974,23 @@ class Options extends OptionsBase {
             if (this.curSection == OptionsSection.S_Credits && this.creditsFlow != null && this.cbmpScroller != null) {
                 if (this.creditsFlow.outerHeight > this.cbmpScroller.height) {
                     var controller2: tool.Controller.ControllerAccess = this.controller;
-                    var rtInputAction568: Int = 12;
+                    var inputAction: Int = 12;
                     var flag: Bool;
                     if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                         var parent2: tool.Controller = controller2.parent;
                         var isDown: Bool;
-                        if (!parent2.padIsDown(parent2.bindings.padA[rtInputAction568]) && !parent2.padIsDown(parent2.bindings.padB[rtInputAction568]) && !parent2.padIsDown(parent2.bindings.padC[rtInputAction568])) {
-                            var primary: Int = parent2.bindings.primary[rtInputAction568];
+                        if (!parent2.padIsDown(parent2.bindings.padA[inputAction]) && !parent2.padIsDown(parent2.bindings.padB[inputAction]) && !parent2.padIsDown(parent2.bindings.padC[inputAction])) {
+                            var primary: Int = parent2.bindings.primary[inputAction];
                             var isDown2: Bool;
                             if (!((parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary)))) {
-                                var secondary: Int = parent2.bindings.secondary[rtInputAction568];
+                                var secondary: Int = parent2.bindings.secondary[inputAction];
                                 isDown2 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                                     || secondary < 0 ? false : hxd.Key.isDown(secondary);
                             } else {
                                 isDown2 = true;
                             }
                             if (!isDown2) {
-                                var third: Int = parent2.bindings.third[rtInputAction568];
+                                var third: Int = parent2.bindings.third[inputAction];
                                 isDown = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isDown(third));
                             } else {
                                 isDown = true;
@@ -1998,7 +1998,7 @@ class Options extends OptionsBase {
                         } else {
                             isDown = true;
                         }
-                        flag = isDown || parent2.padIsDown(parent2.defaultInputsForDir(rtInputAction568)[0]) || parent2.padIsDown(parent2.defaultInputsForDir(rtInputAction568)[1]);
+                        flag = isDown || parent2.padIsDown(parent2.defaultInputsForDir(inputAction)[0]) || parent2.padIsDown(parent2.defaultInputsForDir(inputAction)[1]);
                     } else {
                         flag = false;
                     }
@@ -2009,23 +2009,23 @@ class Options extends OptionsBase {
                         creditsFlow2.y = ((value < value2 ? value2 : value));
                     }
                     var controller3: tool.Controller.ControllerAccess = this.controller;
-                    var rtInputAction3625: Int = 10;
+                    var inputAction2: Int = 10;
                     var flag2: Bool;
                     if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                         var parent3: tool.Controller = controller3.parent;
                         var isDown3: Bool;
-                        if (!parent3.padIsDown(parent3.bindings.padA[rtInputAction3625]) && !parent3.padIsDown(parent3.bindings.padB[rtInputAction3625]) && !parent3.padIsDown(parent3.bindings.padC[rtInputAction3625])) {
-                            var primary2: Int = parent3.bindings.primary[rtInputAction3625];
+                        if (!parent3.padIsDown(parent3.bindings.padA[inputAction2]) && !parent3.padIsDown(parent3.bindings.padB[inputAction2]) && !parent3.padIsDown(parent3.bindings.padC[inputAction2])) {
+                            var primary2: Int = parent3.bindings.primary[inputAction2];
                             var isDown4: Bool;
                             if (!((parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isDown(primary2)))) {
-                                var secondary2: Int = parent3.bindings.secondary[rtInputAction3625];
+                                var secondary2: Int = parent3.bindings.secondary[inputAction2];
                                 isDown4 = parent3.mode & tool.Controller.ENABLE_KEY == 0
                                     || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                             } else {
                                 isDown4 = true;
                             }
                             if (!isDown4) {
-                                var third2: Int = parent3.bindings.third[rtInputAction3625];
+                                var third2: Int = parent3.bindings.third[inputAction2];
                                 isDown3 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isDown(third2));
                             } else {
                                 isDown3 = true;
@@ -2033,7 +2033,7 @@ class Options extends OptionsBase {
                         } else {
                             isDown3 = true;
                         }
-                        flag2 = isDown3 || parent3.padIsDown(parent3.defaultInputsForDir(rtInputAction3625)[0]) || parent3.padIsDown(parent3.defaultInputsForDir(rtInputAction3625)[1]);
+                        flag2 = isDown3 || parent3.padIsDown(parent3.defaultInputsForDir(inputAction2)[0]) || parent3.padIsDown(parent3.defaultInputsForDir(inputAction2)[1]);
                     } else {
                         flag2 = false;
                     }
@@ -2048,22 +2048,22 @@ class Options extends OptionsBase {
                 }
             }
             var controller4: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction7225: Int = 9;
+            var inputAction3: Int = 9;
             var isPressed: Bool;
             if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
                 var parent4: tool.Controller = controller4.parent;
-                if (!parent4.padIsPressed(parent4.bindings.padA[rtInputAction7225]) && !parent4.padIsPressed(parent4.bindings.padB[rtInputAction7225]) && !parent4.padIsPressed(parent4.bindings.padC[rtInputAction7225])) {
-                    var primary3: Int = parent4.bindings.primary[rtInputAction7225];
+                if (!parent4.padIsPressed(parent4.bindings.padA[inputAction3]) && !parent4.padIsPressed(parent4.bindings.padB[inputAction3]) && !parent4.padIsPressed(parent4.bindings.padC[inputAction3])) {
+                    var primary3: Int = parent4.bindings.primary[inputAction3];
                     var isPressed2: Bool;
                     if (!((parent4.mode & tool.Controller.ENABLE_KEY == 0 || primary3 < 0 ? false : hxd.Key.isPressed(primary3)))) {
-                        var secondary3: Int = parent4.bindings.secondary[rtInputAction7225];
+                        var secondary3: Int = parent4.bindings.secondary[inputAction3];
                         isPressed2 = parent4.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary3 < 0 ? false : hxd.Key.isPressed(secondary3);
                     } else {
                         isPressed2 = true;
                     }
                     if (!isPressed2) {
-                        var third3: Int = parent4.bindings.third[rtInputAction7225];
+                        var third3: Int = parent4.bindings.third[inputAction3];
                         isPressed = (parent4.mode & tool.Controller.ENABLE_KEY == 0 || third3 < 0 ? false : hxd.Key.isPressed(third3));
                     } else {
                         isPressed = true;

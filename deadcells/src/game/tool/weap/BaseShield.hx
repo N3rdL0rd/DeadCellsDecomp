@@ -29,7 +29,7 @@ class BaseShield extends tool.Weapon {
 
     public static function createCounterBullet(owner: en.Hero, item: tool.InventItem, sourceAtk: tool.atk.AttackData, cBullet: en.Bullet): en.Bullet {
         var values: Array<Float> = [80.0];
-        var rtRand:libs.Rand = null;
+        var rand:libs.Rand = null;
         var value: Float = Const.rollRange(values);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner, item, value);
         atk.addTag(1);

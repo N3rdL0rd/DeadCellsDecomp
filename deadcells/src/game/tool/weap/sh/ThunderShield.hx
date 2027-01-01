@@ -80,10 +80,10 @@ class ThunderShield extends tool.weap.BaseShield {
                     if (e == null) {
                         distSq = 99999.0;
                     } else {
-                        var rpHalf = 0.020833333333333332;
-                        var rpDX = (owner5.cx + owner5.xr) - (e.cx + e.xr);
-                        var rpDY = (owner5.cy + owner5.yr - rpHalf * owner5.hei) - (e.cy + e.yr - rpHalf * e.hei);
-                        distSq = rpDX * rpDX + rpDY * rpDY;
+                        var half = 0.020833333333333332;
+                        var dX = (owner5.cx + owner5.xr) - (e.cx + e.xr);
+                        var dY = (owner5.cy + owner5.yr - half * owner5.hei) - (e.cy + e.yr - half * e.hei);
+                        distSq = dX * dX + dY * dY;
                     }
                     dist = Math.sqrt(distSq);
                 }

@@ -17,22 +17,22 @@ class JumpBeheaded extends tool.mainSkills.Jump {
         var jumpKeyDown: Bool;
         if (!this.hero.controlsLocked()) {
             var heroController: tool.Controller.ControllerAccess = this.hero.controller;
-            var rtInputAction: Int = 0;
+            var inputAction: Int = 0;
             if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
                 var parent: tool.Controller = heroController.parent;
-                if (!parent.padIsDown(parent.bindings.padA[rtInputAction]) && !parent.padIsDown(parent.bindings.padB[rtInputAction]) && !parent.padIsDown(parent.bindings.padC[rtInputAction])) {
-                    var primary: Int = parent.bindings.primary[rtInputAction];
+                if (!parent.padIsDown(parent.bindings.padA[inputAction]) && !parent.padIsDown(parent.bindings.padB[inputAction]) && !parent.padIsDown(parent.bindings.padC[inputAction])) {
+                    var primary: Int = parent.bindings.primary[inputAction];
                     var isDown2: Bool = (parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary));
                     var isDown: Bool;
                     if (!isDown2) {
-                        var secondary: Int = parent.bindings.secondary[rtInputAction];
+                        var secondary: Int = parent.bindings.secondary[inputAction];
                         isDown = parent.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary < 0 ? false : hxd.Key.isDown(secondary);
                     } else {
                         isDown = true;
                     }
                     if (!isDown) {
-                        var third: Int = parent.bindings.third[rtInputAction];
+                        var third: Int = parent.bindings.third[inputAction];
                         jumpKeyDown = (parent.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isDown(third));
                     } else {
                         jumpKeyDown = true;

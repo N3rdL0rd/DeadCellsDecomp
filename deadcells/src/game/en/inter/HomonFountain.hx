@@ -135,9 +135,9 @@ class HomonFountain extends en.Interactive {
         if (!this.cd.hasSetS("dripLeft", 0.06, false)) {
             this._level.fx.throneFountainDrips(this.getFootX() - 55.199999999999996, this.getFootY() - 60.0, 1 + Std.random(3), 7979208);
         }
-        var rtClock = this.cd;
-        var rtRate = this.cd;
-        if (!rtClock.hasSetF("dripRight", (0.7 + Math.random() * 1.8) * rtRate.baseFps, false)) {
+        var clock = this.cd;
+        var rate = this.cd;
+        if (!clock.hasSetF("dripRight", (0.7 + Math.random() * 1.8) * rate.baseFps, false)) {
             this._level.fx.throneFountainDrips(this.getFootX() + 54.0, this.getFootY() - 60.0, 1, 7979208);
         }
         if (!this.cd.hasSetS("glow", 0.03, false)) {

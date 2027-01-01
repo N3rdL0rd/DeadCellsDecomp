@@ -94,8 +94,8 @@ class LoreManager implements hxbit.Serializable {
             }
         }
         var eid: Int = 0;
-        var rpListeInf: Array<Data.LoreRoom_fxEmitters> = this.data.fxEmitters;
-        for (eInf in rpListeInf) {
+        var listeInf: Array<Data.LoreRoom_fxEmitters> = this.data.fxEmitters;
+        for (eInf in listeInf) {
             var rFlags: hxbit.EnumFlagsProxy<level.RoomFlag> = this.r.flags;
             var value: Int = rFlags.toInt();
             var x: Float = if (value & 4 != 0) (this.r.x + this.r.wid - eInf.cx) * 24.0 else (this.r.x + eInf.cx) * 24.0;
@@ -151,8 +151,8 @@ class LoreManager implements hxbit.Serializable {
         var fx: Fx = this.fx;
         var value4: Float = (eInf.wid == null ? 20.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
         var activeCond: Float = e.x + Math.random() * value4 * (Std.random(2) * 2 - 1);
-                    var rpHeight = eInf.hei == null ? 20.0 : cast(eInf.hei, Float) * 0.5 * 24.0;
-        fx.flies(activeCond, e.y + Math.random() * rpHeight * (Std.random(2) * 2 - 1), null, null);
+                    var height3 = eInf.hei == null ? 20.0 : cast(eInf.hei, Float) * 0.5 * 24.0;
+        fx.flies(activeCond, e.y + Math.random() * height3 * (Std.random(2) * 2 - 1), null, null);
         return;
     };
                 case "hollowKnightFireflies":
@@ -160,8 +160,8 @@ class LoreManager implements hxbit.Serializable {
         var fx: Fx = this.fx;
         var value4: Float = (eInf.wid == null ? 20.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
         var activeCond: Float = e.x + Math.random() * value4 * (Std.random(2) * 2 - 1);
-                    var rpHeight = eInf.hei == null ? 20.0 : cast(eInf.hei, Float) * 0.5 * 24.0;
-        fx.hollowKnightFireflies(activeCond, e.y + Math.random() * rpHeight * (Std.random(2) * 2 - 1), null, null);
+                    var height3 = eInf.hei == null ? 20.0 : cast(eInf.hei, Float) * 0.5 * 24.0;
+        fx.hollowKnightFireflies(activeCond, e.y + Math.random() * height3 * (Std.random(2) * 2 - 1), null, null);
         return;
     };
                 case "hollowKnightSoulBubbles":
@@ -195,15 +195,15 @@ class LoreManager implements hxbit.Serializable {
         var fx: Fx = this.fx;
         var value4: Float = (eInf.wid == null ? 40.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
         var x: Float = e.x + Math.random() * value4 * (Std.random(2) * 2 - 1);
-                    var rpHeight = eInf.hei == null ? 20.0 : cast(eInf.hei, Float) * 0.5 * 24.0;
-        fx.smellSmokeXY(x, e.y + Math.random() * rpHeight * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
+                    var height3 = eInf.hei == null ? 20.0 : cast(eInf.hei, Float) * 0.5 * 24.0;
+        fx.smellSmokeXY(x, e.y + Math.random() * height3 * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
         return;
     };
             }
             this.emitters.push(e);
         }
-        var rpListsInf: Array<Data.LoreRoom_sprites> = this.data.sprites;
-        for (sInf in rpListsInf) {
+        var listsInf: Array<Data.LoreRoom_sprites> = this.data.sprites;
+        for (sInf in listsInf) {
             this.attachSprite(sInf);
         }
     }
@@ -373,8 +373,8 @@ class LoreManager implements hxbit.Serializable {
             case "candleLoreA":
                 this.blinkers.push(new tool.FPoint(sprite.x + 12.0 * sprite.scaleX, sprite.y + 12.0));
                 var plays: Null<Int> = 999999;
-                var rpParent: h2d.Object = null;
-                s = atlas.h_getAndPlay("fxCandleLoreA", plays, rpParent);
+                var parent: h2d.Object = null;
+                s = atlas.h_getAndPlay("fxCandleLoreA", plays, parent);
                 s.anim.genSpeed = 0.25;
                 this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN);
                 s.blendMode = h2d.BlendMode.Add;
@@ -388,8 +388,8 @@ class LoreManager implements hxbit.Serializable {
             case "candleLoreB":
                 this.blinkers.push(new tool.FPoint(sprite.x + 12.0 * sprite.scaleX, sprite.y + 12.0));
                 var plays2: Null<Int> = 999999;
-                var rpParent: h2d.Object = null;
-                s = atlas.h_getAndPlay("fxCandleLoreB", plays2, rpParent);
+                var parent: h2d.Object = null;
+                s = atlas.h_getAndPlay("fxCandleLoreB", plays2, parent);
                 s.anim.genSpeed = 0.25;
                 this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN);
                 s.blendMode = h2d.BlendMode.Add;
@@ -421,13 +421,13 @@ class LoreManager implements hxbit.Serializable {
                         var realWid2: Float = frameData2.realWid;
                         var realHei2: Float = frameData2.realHei;
                         iPoint = new h2d.col.IPoint();
-                        var rpPivot = sprite.pivot;
-                        if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                        var pivot = sprite.pivot;
+                        if (!pivot.isUndefined && !pivot.usingFactor) {
                             iPoint.x = -Std.int(sprite.pivot.coordX + realX);
                             iPoint.y = -Std.int(sprite.pivot.coordY + realY2);
                         } else {
-                            var rpPivot = sprite.pivot;
-                            if (!rpPivot.isUndefined && rpPivot.usingFactor) {
+                            var pivot = sprite.pivot;
+                            if (!pivot.isUndefined && pivot.usingFactor) {
                                 iPoint.x = -Std.int(realWid2 * sprite.pivot.centerFactorX + realX);
                                 iPoint.y = -Std.int(realHei2 * sprite.pivot.centerFactorY + realY2);
                             }
@@ -436,13 +436,13 @@ class LoreManager implements hxbit.Serializable {
                         var realX:Float = sprite.rawTile.width;
                         var rawTileHeight: Float = sprite.rawTile.height;
                         iPoint = new h2d.col.IPoint();
-                        var rpPivot = sprite.pivot;
-                        if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                        var pivot = sprite.pivot;
+                        if (!pivot.isUndefined && !pivot.usingFactor) {
                             iPoint.x = -Std.int(sprite.pivot.coordX);
                             iPoint.y = -Std.int(sprite.pivot.coordY);
                         } else {
-                            var rpPivot = sprite.pivot;
-                            if (!rpPivot.isUndefined && rpPivot.usingFactor) {
+                            var pivot = sprite.pivot;
+                            if (!pivot.isUndefined && pivot.usingFactor) {
                                 iPoint.x = -Std.int(realX * sprite.pivot.centerFactorX);
                                 iPoint.y = -Std.int(rawTileHeight * sprite.pivot.centerFactorY);
                             }
@@ -462,13 +462,13 @@ class LoreManager implements hxbit.Serializable {
                         var realWid3: Float = frameData3.realWid;
                         var realHei3: Float = frameData3.realHei;
                         iPoint2 = new h2d.col.IPoint();
-                        var rpPivot = sprite.pivot;
-                        if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                        var pivot = sprite.pivot;
+                        if (!pivot.isUndefined && !pivot.usingFactor) {
                             iPoint2.x = -Std.int(sprite.pivot.coordX + realX2);
                             iPoint2.y = -Std.int(sprite.pivot.coordY + realY3);
                         } else {
-                            var rpPivot = sprite.pivot;
-                            if (!rpPivot.isUndefined && rpPivot.usingFactor) {
+                            var pivot = sprite.pivot;
+                            if (!pivot.isUndefined && pivot.usingFactor) {
                                 iPoint2.x = -Std.int(realWid3 * sprite.pivot.centerFactorX + realX2);
                                 iPoint2.y = -Std.int(realHei3 * sprite.pivot.centerFactorY + realY3);
                             }
@@ -477,13 +477,13 @@ class LoreManager implements hxbit.Serializable {
                         var rawTileWidth: Float = sprite.rawTile.width;
                         var rawTileHeight2: Float = sprite.rawTile.height;
                         iPoint2 = new h2d.col.IPoint();
-                        var rpPivot = sprite.pivot;
-                        if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                        var pivot = sprite.pivot;
+                        if (!pivot.isUndefined && !pivot.usingFactor) {
                             iPoint2.x = -Std.int(sprite.pivot.coordX);
                             iPoint2.y = -Std.int(sprite.pivot.coordY);
                         } else {
-                            var rpPivot = sprite.pivot;
-                            if (!rpPivot.isUndefined && rpPivot.usingFactor) {
+                            var pivot = sprite.pivot;
+                            if (!pivot.isUndefined && pivot.usingFactor) {
                                 iPoint2.x = -Std.int(rawTileWidth * sprite.pivot.centerFactorX);
                                 iPoint2.y = -Std.int(rawTileHeight2 * sprite.pivot.centerFactorY);
                             }
@@ -545,13 +545,13 @@ class LoreManager implements hxbit.Serializable {
                         var realWid4: Float = frameData4.realWid;
                         var realHei4: Float = frameData4.realHei;
                         iPoint3 = new h2d.col.IPoint();
-                        var rpPivot = sprite.pivot;
-                        if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                        var pivot = sprite.pivot;
+                        if (!pivot.isUndefined && !pivot.usingFactor) {
                             iPoint3.x = -Std.int(sprite.pivot.coordX + x);
                             iPoint3.y = -Std.int(sprite.pivot.coordY + realX);
                         } else {
-                            var rpPivot = sprite.pivot;
-                            if (!rpPivot.isUndefined && rpPivot.usingFactor) {
+                            var pivot = sprite.pivot;
+                            if (!pivot.isUndefined && pivot.usingFactor) {
                                 iPoint3.x = -Std.int(realWid4 * sprite.pivot.centerFactorX + x);
                                 iPoint3.y = -Std.int(realHei4 * sprite.pivot.centerFactorY + realX);
                             }
@@ -560,13 +560,13 @@ class LoreManager implements hxbit.Serializable {
                         var x:Float = sprite.rawTile.width;
                         var realX:Float = sprite.rawTile.height;
                         iPoint3 = new h2d.col.IPoint();
-                        var rpPivot = sprite.pivot;
-                        if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                        var pivot = sprite.pivot;
+                        if (!pivot.isUndefined && !pivot.usingFactor) {
                             iPoint3.x = -Std.int(sprite.pivot.coordX);
                             iPoint3.y = -Std.int(sprite.pivot.coordY);
                         } else {
-                            var rpPivot = sprite.pivot;
-                            if (!rpPivot.isUndefined && rpPivot.usingFactor) {
+                            var pivot = sprite.pivot;
+                            if (!pivot.isUndefined && pivot.usingFactor) {
                                 iPoint3.x = -Std.int(x * sprite.pivot.centerFactorX);
                                 iPoint3.y = -Std.int(realX * sprite.pivot.centerFactorY);
                             }
@@ -879,8 +879,8 @@ class LoreManager implements hxbit.Serializable {
             if (e.examineFrom == 1) {
                 for (i3 in 0...dh.elementsCount) {
                     if (!dh.all[i3].out) {
-                        var rpDecision = cast(dh.all[i3].item, Int);
-                        if (e.cx < rpDecision) {
+                        var decision = cast(dh.all[i3].item, Int);
+                        if (e.cx < decision) {
                             dh.all[i3].out = true;
                         }
                     }
@@ -1033,8 +1033,8 @@ class LoreManager implements hxbit.Serializable {
                 this.gc.cm.chain({
                     @:step {
                         var f = this.gc.signal;
-                        var rpSignal2: (Void -> Void) = () -> f("pause");
-                        this.level.delayer.addS(null, rpSignal2, t);
+                        var signal: (Void -> Void) = () -> f("pause");
+                        this.level.delayer.addS(null, signal, t);
                     };
                     end("pause");
                 });

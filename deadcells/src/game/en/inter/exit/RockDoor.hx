@@ -235,11 +235,11 @@ class RockDoor extends en.inter.Exit {
         var light: tool.EntityLight = super.createConfLight("Exit");
         if (this.destColor != null) {
             var destColor2: Int = cast(this.destColor, Int);
-            var rtChannelScale: Float = 0.00392156862745098;
-            var value: Float = (destColor2 >> 16 & 255) * rtChannelScale;
-            var value2: Float = (destColor2 >> 8 & 255) * rtChannelScale;
-            var value3: Float = (destColor2 & 255) * rtChannelScale;
-            var value4: Float = (destColor2 >>> 24) * rtChannelScale;
+            var channelScale: Float = 0.00392156862745098;
+            var value: Float = (destColor2 >> 16 & 255) * channelScale;
+            var value2: Float = (destColor2 >> 8 & 255) * channelScale;
+            var value3: Float = (destColor2 & 255) * channelScale;
+            var value4: Float = (destColor2 >>> 24) * channelScale;
             var value5: Float = value * 0.3;
             var value6: Float = value2 * 0.3;
             var value7: Float = value3 * 0.3;

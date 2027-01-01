@@ -111,7 +111,7 @@ class KillQueenCinem extends KeyframesCinematic {
                     dist = MLib.dist2Sq;
                     deg = MLib.toDeg;
                     cos = Math.cos;
-                var rpOwner = this;
+                var owner = this;
                     var value2: Float = w() / this.fxSbAdd.scaleX;
                     var n: Int;
                     if (value2 > 0.0) {
@@ -167,7 +167,7 @@ class KillQueenCinem extends KeyframesCinematic {
                             n10 = 0;
                         }
                     }
-                    var rpHeight: Float = n10;
+                    var height: Float = n10;
                     var frame: Float = this.kfs[this.cur].curFrame;
                     clamp = MLib.fclamp;
                     ceil = MLib.ceil;
@@ -181,7 +181,7 @@ class KillQueenCinem extends KeyframesCinematic {
                     var centerX: Float = centerX2;
                     var centerY: Float = centerY2;
                     var wid: Float = value7;
-                    var hei: Float = rpHeight;
+                    var hei: Float = height;
                     var frequency2: Float = frequency;
                     var amount: Int = ceil(frequency * 100.0);
                     var p: HParticle;
@@ -192,9 +192,9 @@ class KillQueenCinem extends KeyframesCinematic {
                             var me: pr.Game = pr.Game.ME;
                             var curLevel: pr.Level = me.curLevel;
                             var makeFxTile: tool.FxTileCache.FxTile = curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxDotLarge", (null : Int -> Int), null), null);
-                            var rpX = centerX - rnd(0.0, wid, true) / 2.0;
-                    var rpY = centerY - rnd(0.0, hei, true) / 2.0;
-                    p = rpOwner.fxPool.alloc(rpOwner.fxSbAdd, makeFxTile, rpX, rpY, (null : AllocPos), null);
+                            var x = centerX - rnd(0.0, wid, true) / 2.0;
+                    var y = centerY - rnd(0.0, hei, true) / 2.0;
+                    p = owner.fxPool.alloc(owner.fxSbAdd, makeFxTile, x, y, (null : AllocPos), null);
                             p.colorize(4443621);
                             p.scaleMul = rnd(0.98, 0.99);
                             p.setFadeS(rnd(0.98, 1.02), 0.0, 1.0);

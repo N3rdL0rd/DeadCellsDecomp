@@ -275,8 +275,8 @@ class SeismicStomp extends Power {
             this.stompHit(itemData8, this.stompRight, this.stompY, 1);
             if (this.stompLeft != -1.0) {
                 var stompLeft2: Float;
-                var rtBatchstompLeft = this;
-                stompLeft2 = rtBatchstompLeft.stompLeft;
+                var batchstompLeft = this;
+                stompLeft2 = batchstompLeft.stompLeft;
                 var itemData9: Data.Item;
                 if (this.item == null) {
                     itemData9 = null;
@@ -284,7 +284,7 @@ class SeismicStomp extends Power {
                     var item11: tool.InventItem = this.item;
                     itemData9 = (item11.getItemData());
                 }
-                rtBatchstompLeft.stompLeft = stompLeft2 - cast(itemData9.props.speed, Float);
+                batchstompLeft.stompLeft = stompLeft2 - cast(itemData9.props.speed, Float);
                 var stompLeft3: Float = this.stompLeft;
                 var stompStart2: Float = this.stompStart;
                 var itemData10: Data.Item;
@@ -318,8 +318,8 @@ class SeismicStomp extends Power {
             }
             if (this.stompRight != -1.0) {
                 var stompRight2: Float;
-                var rtBatchstompRight = this;
-                stompRight2 = rtBatchstompRight.stompRight;
+                var batchstompRight = this;
+                stompRight2 = batchstompRight.stompRight;
                 var itemData11: Data.Item;
                 if (this.item == null) {
                     itemData11 = null;
@@ -327,7 +327,7 @@ class SeismicStomp extends Power {
                     var item13: tool.InventItem = this.item;
                     itemData11 = (item13.getItemData());
                 }
-                rtBatchstompRight.stompRight = stompRight2 + cast(itemData11.props.speed, Float);
+                batchstompRight.stompRight = stompRight2 + cast(itemData11.props.speed, Float);
                 var stompRight3: Float = this.stompRight;
                 var stompStart3: Float = this.stompStart;
                 var itemData12: Data.Item;
@@ -486,11 +486,11 @@ class SeismicStomp extends Power {
     }
 
     public function getDiveAttackData(): Data.Hero_skills {
-        var rtBatchRecord = Data.hero.byId.get("Beheaded");
-        var rtBatchList = rtBatchRecord.skills;
-        var rtBatchPos = 0;
-        while (rtBatchPos < rtBatchList.length) {
-            var skill = rtBatchList[rtBatchPos++];
+        var batchRecord = Data.hero.byId.get("Beheaded");
+        var batchList = batchRecord.skills;
+        var batchPos = 0;
+        while (batchPos < batchList.length) {
+            var skill = batchList[batchPos++];
             if (skill.skillId == Data.HeroSkillKind.DiveAttack) {
                 return skill;
             }

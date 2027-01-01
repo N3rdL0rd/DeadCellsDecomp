@@ -91,8 +91,8 @@ class PurpleGarden extends BiomeDisp {
 
     public function renderBgGrids(): Void {
         var levelSlib: SpriteLib = this.level.slib;
-        var rpFrame = 0;
-        if (rpFrame < 0 || !levelSlib.groups.exists("bgGrille") || (levelSlib.groups.get("bgGrille") : LibGroup).frames.length <= rpFrame) {
+        var frame = 0;
+        if (frame < 0 || !levelSlib.groups.exists("bgGrille") || (levelSlib.groups.get("bgGrille") : LibGroup).frames.length <= frame) {
             return;
         }
         var grids: Array<Grid> = ([] : Array<Grid>);

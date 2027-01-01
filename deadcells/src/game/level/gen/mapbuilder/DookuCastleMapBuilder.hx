@@ -90,10 +90,10 @@ class DookuCastleMapBuilder extends MapBuilder {
             this.extensionPossibleRooms.set(template.wid, ([template] : Array<RoomTemplate>));
         }
     };
-        var rtIterator644Rows = Data.room.all;
-        var rtIterator644Index: Int = 0;
-        while (rtIterator644Index < rtIterator644Rows.length) {
-            var rdat = rtIterator644Rows[rtIterator644Index++];
+        var iterator644Rows = Data.room.all;
+        var iterator644Index: Int = 0;
+        while (iterator644Index < iterator644Rows.length) {
+            var rdat = iterator644Rows[iterator644Index++];
             if (rdat.group == Data.Room_group.DookuCastleBigRoomExtensions) {
                 template = RoomTemplate.getTemplate(rdat, null, null);
                 wid = template.wid;

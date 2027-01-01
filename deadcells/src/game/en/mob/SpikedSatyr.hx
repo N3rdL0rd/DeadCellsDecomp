@@ -91,7 +91,7 @@ class SpikedSatyr extends en.Mob {
         super.initSkills();
         var inf: Data.Mob_skill = super.getEliteSkillInfos("aggressiveTeleport");
         var sfxRelease: hxd.res.Sound = hxd.Res.load(inf.sfxRelease).toSound();
-        this.aggrTeleport.dynOnExecute = function(rtLiftedArg: Float): Void {
+        this.aggrTeleport.dynOnExecute = function(liftedArg: Float): Void {
             ui.Console.ME.flags.exists("aggTel");
             this.setPosCase(this.btTarget.cx, this.btTarget.cy, null, null);
             var game: pr.Game = this._level.game;
@@ -192,7 +192,7 @@ class SpikedSatyr extends en.Mob {
                 s.playReleaseSfx(null, null);
             }
         };
-        s.dynOnCharging = function(rtLiftedArg: Float): Void {
+        s.dynOnCharging = function(liftedArg: Float): Void {
             if (this.moveBlocked()) {
                 s.interrupt();
                 return;

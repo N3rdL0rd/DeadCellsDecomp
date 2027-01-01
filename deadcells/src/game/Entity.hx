@@ -3491,8 +3491,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var flag5: Bool;
         if (this.affects[79].length > 0) {
             var cd4: tool.Cooldown = this.cd;
-            var rtMotionClock = this.cd;
-            var rand: Float = (0.3 + Math.random() * 0.3) * rtMotionClock.baseFps;
+            var motionClock = this.cd;
+            var rand: Float = (0.3 + Math.random() * 0.3) * motionClock.baseFps;
             var flag6: Bool;
             if (cd4.has("necromancySparkleFx")) {
                 flag6 = true;
@@ -4161,9 +4161,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         if (hero == null) {
                             distSq = 99999.0;
                         } else {
-                            var rpHalf = 0.020833333333333332;
+                            var half = 0.020833333333333332;
                             var dx = this.cx + this.xr - (hero.cx + hero.xr);
-                            var centerY = this.cy + this.yr - rpHalf * this.hei - (hero.cy + hero.yr - rpHalf * hero.hei);
+                            var centerY = this.cy + this.yr - half * this.hei - (hero.cy + hero.yr - half * hero.hei);
                             distSq = dx * dx + centerY * centerY;
                         }
                         dist = Math.sqrt(distSq);
@@ -4593,8 +4593,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             if (cx >= 0 && cx < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei) {
                                 if (levelMap2.collisions[cx + cy3 * levelMap2.wid] & 8 != 0) {
                                     if (levelMap2.hasColl(cx, cy3 + 1)) {
-                                        var rpAbove = cy3 - 1;
-                                        flag4 = cx >= 0 && cx < levelMap2.wid && rpAbove >= 0 && rpAbove < levelMap2.hei && levelMap2.collisions[cx + rpAbove * levelMap2.wid] & 512 != 0;
+                                        var above = cy3 - 1;
+                                        flag4 = cx >= 0 && cx < levelMap2.wid && above >= 0 && above < levelMap2.hei && levelMap2.collisions[cx + above * levelMap2.wid] & 512 != 0;
                                     } else {
                                         flag4 = true;
                                     }
@@ -4670,8 +4670,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                         if (cx >= 0 && cx < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei) {
                                             if (levelMap2.collisions[cx + cy3 * levelMap2.wid] & 8 != 0) {
                                                 if (levelMap2.hasColl(cx, cy3 + 1)) {
-                                                    var rpAbove = cy3 - 1;
-                                                    flag4 = cx >= 0 && cx < levelMap2.wid && rpAbove >= 0 && rpAbove < levelMap2.hei && levelMap2.collisions[cx + rpAbove * levelMap2.wid] & 512 != 0;
+                                                    var above = cy3 - 1;
+                                                    flag4 = cx >= 0 && cx < levelMap2.wid && above >= 0 && above < levelMap2.hei && levelMap2.collisions[cx + above * levelMap2.wid] & 512 != 0;
                                                 } else {
                                                     flag4 = true;
                                                 }
@@ -4731,8 +4731,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                         if (cx >= 0 && cx < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei) {
                                             if (levelMap2.collisions[cx + cy3 * levelMap2.wid] & 8 != 0) {
                                                 if (levelMap2.hasColl(cx, cy3 + 1)) {
-                                                    var rpAbove = cy3 - 1;
-                                                    flag4 = cx >= 0 && cx < levelMap2.wid && rpAbove >= 0 && rpAbove < levelMap2.hei && levelMap2.collisions[cx + rpAbove * levelMap2.wid] & 512 != 0;
+                                                    var above = cy3 - 1;
+                                                    flag4 = cx >= 0 && cx < levelMap2.wid && above >= 0 && above < levelMap2.hei && levelMap2.collisions[cx + above * levelMap2.wid] & 512 != 0;
                                                 } else {
                                                     flag4 = true;
                                                 }
@@ -4790,8 +4790,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                     if (cx >= 0 && cx < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei) {
                                         if (levelMap2.collisions[cx + cy3 * levelMap2.wid] & 8 != 0) {
                                             if (levelMap2.hasColl(cx, cy3 + 1)) {
-                                                var rpAbove = cy3 - 1;
-                                                flag4 = cx >= 0 && cx < levelMap2.wid && rpAbove >= 0 && rpAbove < levelMap2.hei && levelMap2.collisions[cx + rpAbove * levelMap2.wid] & 512 != 0;
+                                                var above = cy3 - 1;
+                                                flag4 = cx >= 0 && cx < levelMap2.wid && above >= 0 && above < levelMap2.hei && levelMap2.collisions[cx + above * levelMap2.wid] & 512 != 0;
                                             } else {
                                                 flag4 = true;
                                             }
@@ -4910,8 +4910,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (cx17 >= 0 && cx17 < levelMap11.wid && belowCy >= 0 && belowCy < levelMap11.hei) {
                 if (levelMap11.collisions[cx17 + belowCy * levelMap11.wid] & 8 != 0) {
                     if (levelMap11.hasColl(cx17, belowCy + 1)) {
-                        var rpAbove5 = belowCy - 1;
-                        flag13 = cx17 >= 0 && cx17 < levelMap11.wid && rpAbove5 >= 0 && rpAbove5 < levelMap11.hei && levelMap11.collisions[cx17 + rpAbove5 * levelMap11.wid] & 512 != 0;
+                        var above2 = belowCy - 1;
+                        flag13 = cx17 >= 0 && cx17 < levelMap11.wid && above2 >= 0 && above2 < levelMap11.hei && levelMap11.collisions[cx17 + above2 * levelMap11.wid] & 512 != 0;
                     } else {
                         flag13 = true;
                     }
@@ -5068,8 +5068,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 if (cx31 >= 0 && cx31 < levelMap18.wid && belowCy >= 0 && belowCy < levelMap18.hei) {
                     if (levelMap18.collisions[cx31 + belowCy * levelMap18.wid] & 8 != 0) {
                         if (levelMap18.hasColl(cx31, belowCy + 1)) {
-                            var rpAbove6 = belowCy - 1;
-                            flag26 = cx31 >= 0 && cx31 < levelMap18.wid && rpAbove6 >= 0 && rpAbove6 < levelMap18.hei && levelMap18.collisions[cx31 + rpAbove6 * levelMap18.wid] & 512 != 0;
+                            var above3 = belowCy - 1;
+                            flag26 = cx31 >= 0 && cx31 < levelMap18.wid && above3 >= 0 && above3 < levelMap18.hei && levelMap18.collisions[cx31 + above3 * levelMap18.wid] & 512 != 0;
                         } else {
                             flag26 = true;
                         }

@@ -63,8 +63,8 @@ class DiverseDeckLightningBall extends Entity {
         var itemData3: Data.Item;
         super.postUpdate();
         this.dx = this.dy = 0.0;
-        var rtBatchAngle = this;
-        var lastAng: Float = rtBatchAngle.lastAng;
+        var batchAngle = this;
+        var lastAng: Float = batchAngle.lastAng;
         var angStep: Float = this.angStep;
         var power4: pow.DiverseDeck.DiverseDeckBase = this.power;
         var itemData4: Data.Item;
@@ -74,7 +74,7 @@ class DiverseDeckLightningBall extends Entity {
             var item3: tool.InventItem = power4.item;
             itemData4 = (item3.getItemData());
         }
-        rtBatchAngle.lastAng = lastAng + angStep * cast(itemData4.props.speed, Float) * super.get_tmod();
+        batchAngle.lastAng = lastAng + angStep * cast(itemData4.props.speed, Float) * super.get_tmod();
         var parentHero: en.Hero = this.parentHero;
         if (parentHero.spr != null) {
             value = parentHero.spr.x;

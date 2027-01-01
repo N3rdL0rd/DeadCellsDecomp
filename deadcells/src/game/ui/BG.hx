@@ -95,29 +95,29 @@ class BG extends h2d.Layers {
         var bgBlack2: HSprite = this.bgBlack;
         var process2: Process = this.process;
         var customStageWidth: Int = process2.w();
-        var rpvar68: Float = customStageWidth;
-        bgBlack2.scaleX = rpvar68;
+        var value7: Float = customStageWidth;
+        bgBlack2.scaleX = value7;
         var bgBlack3: HSprite = this.bgBlack;
         var process12: Process = this.process;
         var customStageHeight: Int = process12.h();
-        var rpvar75: Float = customStageHeight;
-        bgBlack3.scaleY = rpvar75;
+        var value8: Float = customStageHeight;
+        bgBlack3.scaleY = value8;
         var gUIColor: Int = Cdb.getGUIColor("co_colorBGDark");
-        var rpvar88 = gUIColor >> 16 & 255;
-        var rpvar90 = gUIColor >> 8 & 255;
-        var rpvar92 = gUIColor & 255;
-        var value: Float = rpvar88 / 255.0;
-        var value2: Float = rpvar90 / 255.0;
-        var value3: Float = rpvar92 / 255.0;
-        var rpAlphavar92: Float = 1.0;
+        var value9 = gUIColor >> 16 & 255;
+        var value10 = gUIColor >> 8 & 255;
+        var value11 = gUIColor & 255;
+        var value: Float = value9 / 255.0;
+        var value2: Float = value10 / 255.0;
+        var value3: Float = value11 / 255.0;
+        var alphavar: Float = 1.0;
         var gUIColor2: Int = Cdb.getGUIColor("co_colorBGLight");
-        var rpvar102 = gUIColor2 >> 16 & 255;
-        var rpvar104 = gUIColor2 >> 8 & 255;
-        var rpvar106 = gUIColor2 & 255;
-        var value4: Float = rpvar102 / 255.0;
-        var value5: Float = rpvar104 / 255.0;
-        var value6: Float = rpvar106 / 255.0;
-        var rpAlphavar106: Float = 1.0;
+        var value12 = gUIColor2 >> 16 & 255;
+        var value13 = gUIColor2 >> 8 & 255;
+        var value14 = gUIColor2 & 255;
+        var value4: Float = value12 / 255.0;
+        var value5: Float = value13 / 255.0;
+        var value6: Float = value14 / 255.0;
+        var alphavar2: Float = 1.0;
         this.bgColor.clear();
         this.bgColor.beginFill(0);
         this.bgColor.addVertex(0.0, 0.0, value4, value5, value6, 1.0);
@@ -176,13 +176,13 @@ class BG extends h2d.Layers {
             var realWid: Float = frameData.realWid;
             var realHei: Float = frameData.realHei;
             iPoint = new h2d.col.IPoint();
-            var rpPivot = botGradient2.pivot;
-            if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+            var pivot = botGradient2.pivot;
+            if (!pivot.isUndefined && !pivot.usingFactor) {
                 iPoint.x = -Std.int(botGradient2.pivot.coordX + realX2);
                 iPoint.y = -Std.int(botGradient2.pivot.coordY + realY2);
             } else {
-                var rpPivot2 = botGradient2.pivot;
-                if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                var pivot2 = botGradient2.pivot;
+                if (!pivot2.isUndefined && pivot2.usingFactor) {
                     iPoint.x = -Std.int(realWid * botGradient2.pivot.centerFactorX + realX2);
                     iPoint.y = -Std.int(realHei * botGradient2.pivot.centerFactorY + realY2);
                 }
@@ -191,13 +191,13 @@ class BG extends h2d.Layers {
             var rawTileWidth: Float = botGradient2.rawTile.width;
             var rawTileHeight: Float = botGradient2.rawTile.height;
             iPoint = new h2d.col.IPoint();
-            var rpPivot3 = botGradient2.pivot;
-            if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+            var pivot3 = botGradient2.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
                 iPoint.x = -Std.int(botGradient2.pivot.coordX);
                 iPoint.y = -Std.int(botGradient2.pivot.coordY);
             } else {
-                var rpPivot4 = botGradient2.pivot;
-                if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                var pivot4 = botGradient2.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
                     iPoint.x = -Std.int(rawTileWidth * botGradient2.pivot.centerFactorX);
                     iPoint.y = -Std.int(rawTileHeight * botGradient2.pivot.centerFactorY);
                 }
@@ -251,12 +251,12 @@ class BG extends h2d.Layers {
         var logo3: HSprite = this.logo;
         var process20: Process = this.process;
         var customStageWidth8: Int = process20.w();
-        var rpvar420: Float = customStageWidth8;
-        logo3.x = rpvar420;
+        var value15: Float = customStageWidth8;
+        logo3.x = value15;
         var logo4: HSprite = this.logo;
         var process21: Process = this.process;
         var customStageHeight5: Int = process21.h();
-        var rpvar430: Float = customStageHeight5;
-        logo4.y = rpvar430;
+        var value16: Float = customStageHeight5;
+        logo4.y = value16;
     }
 }

@@ -29,10 +29,10 @@ class KingSkin extends Entity {
     public override function initGfx(): Void {
         super.initGfx();
         var skin: Data.Skin = null;
-        var rtIterator382Rows = Data.skin.all;
-        var rtIterator382Index: Int = 0;
-        while (rtIterator382Index < rtIterator382Rows.length) {
-            var s = rtIterator382Rows[rtIterator382Index++];
+        var iterator382Rows = Data.skin.all;
+        var iterator382Index: Int = 0;
+        while (iterator382Index < iterator382Rows.length) {
+            var s = iterator382Rows[iterator382Index++];
             if (s.itemId == Data.ItemKind.KingDefault) {
                 skin = s;
                 break;
@@ -69,8 +69,8 @@ class KingSkin extends Entity {
         var n5: Int;
         var flag4: Bool;
         if (!this.cd.has("forceRunAnim") && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
-            var rtStaged = this.isOnGround();
-            flag4 = !rtStaged;
+            var staged = this.isOnGround();
+            flag4 = !staged;
         } else {
             flag4 = false;
         }
@@ -137,8 +137,8 @@ class KingSkin extends Entity {
         var value: Float = this.runSpd * 0.25;
         var flag4: Bool;
         if (arg0Dx2 >= value) {
-            var rtStaged = this.isOnGround();
-            flag4 = rtStaged || this.cd.has("forceRunAnim");
+            var staged = this.isOnGround();
+            flag4 = staged || this.cd.has("forceRunAnim");
         } else {
             flag4 = false;
         }

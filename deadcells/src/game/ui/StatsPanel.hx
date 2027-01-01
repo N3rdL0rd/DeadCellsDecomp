@@ -197,10 +197,10 @@ class StatsPanel extends Process {
             this.fContent.minWidth = this.fContent.maxWidth = this.contentMask.width - Std.int(this.pixelScale * 30.0);
             this.fContent.padding = Std.int(this.pixelScale * 3.0);
             var fContent: h2d.Flow = this.fContent;
-            var rpGuiKey = "st_spacingContent";
-            var v02: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
+            var guiKey = "st_spacingContent";
+            var v02: Null<Float> = Data.gui.byId.get(guiKey).v0;
             if (v02 == null) {
-                throw "Castle - GUI : there is no float value for " + rpGuiKey;
+                throw "Castle - GUI : there is no float value for " + guiKey;
             }
             fContent.verticalSpacing = Std.int(this.pixelScale * cast(v02, Float));
             this.fContent.removeChildren();
@@ -242,13 +242,13 @@ class StatsPanel extends Process {
                 var realWid2: Float = frameData2.realWid;
                 var realHei2: Float = frameData2.realHei;
                 iPoint = new h2d.col.IPoint();
-                var rpPivot = gb3.pivot;
-                if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                var pivot = gb3.pivot;
+                if (!pivot.isUndefined && !pivot.usingFactor) {
                     iPoint.x = -Std.int(gb3.pivot.coordX + realX2);
                     iPoint.y = -Std.int(gb3.pivot.coordY + realY2);
                 } else {
-                    var rpPivot2 = gb3.pivot;
-                    if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                    var pivot2 = gb3.pivot;
+                    if (!pivot2.isUndefined && pivot2.usingFactor) {
                         iPoint.x = -Std.int(realWid2 * gb3.pivot.centerFactorX + realX2);
                         iPoint.y = -Std.int(realHei2 * gb3.pivot.centerFactorY + realY2);
                     }
@@ -257,13 +257,13 @@ class StatsPanel extends Process {
                 var rawTileWidth: Float = gb3.rawTile.width;
                 var rawTileHeight: Float = gb3.rawTile.height;
                 iPoint = new h2d.col.IPoint();
-                var rpPivot3 = gb3.pivot;
-                if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                var pivot3 = gb3.pivot;
+                if (!pivot3.isUndefined && !pivot3.usingFactor) {
                     iPoint.x = -Std.int(gb3.pivot.coordX);
                     iPoint.y = -Std.int(gb3.pivot.coordY);
                 } else {
-                    var rpPivot4 = gb3.pivot;
-                    if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                    var pivot4 = gb3.pivot;
+                    if (!pivot4.isUndefined && pivot4.usingFactor) {
                         iPoint.x = -Std.int(rawTileWidth * gb3.pivot.centerFactorX);
                         iPoint.y = -Std.int(rawTileHeight * gb3.pivot.centerFactorY);
                     }
@@ -291,13 +291,13 @@ class StatsPanel extends Process {
                 var realWid3: Float = frameData3.realWid;
                 var realHei3: Float = frameData3.realHei;
                 iPoint2 = new h2d.col.IPoint();
-                var rpPivot5 = gb6.pivot;
-                if (!rpPivot5.isUndefined && !rpPivot5.usingFactor) {
+                var pivot5 = gb6.pivot;
+                if (!pivot5.isUndefined && !pivot5.usingFactor) {
                     iPoint2.x = -Std.int(gb6.pivot.coordX + realX3);
                     iPoint2.y = -Std.int(gb6.pivot.coordY + realY3);
                 } else {
-                    var rpPivot6 = gb6.pivot;
-                    if (!rpPivot6.isUndefined && rpPivot6.usingFactor) {
+                    var pivot6 = gb6.pivot;
+                    if (!pivot6.isUndefined && pivot6.usingFactor) {
                         iPoint2.x = -Std.int(realWid3 * gb6.pivot.centerFactorX + realX3);
                         iPoint2.y = -Std.int(realHei3 * gb6.pivot.centerFactorY + realY3);
                     }
@@ -306,13 +306,13 @@ class StatsPanel extends Process {
                 var rawTileWidth2: Float = gb6.rawTile.width;
                 var rawTileHeight2: Float = gb6.rawTile.height;
                 iPoint2 = new h2d.col.IPoint();
-                var rpPivot7 = gb6.pivot;
-                if (!rpPivot7.isUndefined && !rpPivot7.usingFactor) {
+                var pivot7 = gb6.pivot;
+                if (!pivot7.isUndefined && !pivot7.usingFactor) {
                     iPoint2.x = -Std.int(gb6.pivot.coordX);
                     iPoint2.y = -Std.int(gb6.pivot.coordY);
                 } else {
-                    var rpPivot8 = gb6.pivot;
-                    if (!rpPivot8.isUndefined && rpPivot8.usingFactor) {
+                    var pivot8 = gb6.pivot;
+                    if (!pivot8.isUndefined && pivot8.usingFactor) {
                         iPoint2.x = -Std.int(rawTileWidth2 * gb6.pivot.centerFactorX);
                         iPoint2.y = -Std.int(rawTileHeight2 * gb6.pivot.centerFactorY);
                     }
@@ -330,10 +330,10 @@ class StatsPanel extends Process {
             var fStats2: h2d.Flow = this.fStats;
             var fStats3: h2d.Flow = this.fStats;
             var customStageWidth: Int = w();
-            var rpGuiKey2 = "co_windowWid";
-            var v02: Null<Float> = Data.gui.byId.get(rpGuiKey2).v0;
+            var guiKey2 = "co_windowWid";
+            var v02: Null<Float> = Data.gui.byId.get(guiKey2).v0;
             if (v02 == null) {
-                throw "Castle - GUI : there is no float value for " + rpGuiKey2;
+                throw "Castle - GUI : there is no float value for " + guiKey2;
             }
             fStats2.minWidth = fStats3.maxWidth = Std.int(customStageWidth * (cast(v02, Float) * 0.01));
             fCategory.reflow();
@@ -931,10 +931,10 @@ class StatsPanel extends Process {
             var userStatsRuns: Dynamic = pr.Game.ME.user.userStats.runs;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -969,10 +969,10 @@ class StatsPanel extends Process {
             var obj: Dynamic = pr.Game.ME.user.userStats.runsCompleted + " (" + n + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -991,10 +991,10 @@ class StatsPanel extends Process {
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale: Float = this.pixelScale;
             hSprite.scaleY = pixelScale;
-            var rpGuiKey7 = "co_alphaLine";
-            var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
+            var guiKey2 = "co_alphaLine";
+            var v08: Null<Float> = Data.gui.byId.get(guiKey2).v0;
             if (v08 == null) {
-                throw "Castle - GUI : there is no float value for " + rpGuiKey7;
+                throw "Castle - GUI : there is no float value for " + guiKey2;
             }
             hSprite.alpha = cast(v08, Float);
         }
@@ -1003,10 +1003,10 @@ class StatsPanel extends Process {
             var userStatsGreaterQuantityGold: Dynamic = pr.Game.ME.user.userStats.greaterQuantityGold;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -1025,10 +1025,10 @@ class StatsPanel extends Process {
             var userStatsGoldEarned: Dynamic = pr.Game.ME.user.userStats.goldEarned;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -1047,10 +1047,10 @@ class StatsPanel extends Process {
             var userStatsGoldSpent: Dynamic = pr.Game.ME.user.userStats.goldSpent;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -1069,10 +1069,10 @@ class StatsPanel extends Process {
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale: Float = this.pixelScale;
             hSprite.scaleY = pixelScale;
-            var rpGuiKey7 = "co_alphaLine";
-            var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
+            var guiKey2 = "co_alphaLine";
+            var v08: Null<Float> = Data.gui.byId.get(guiKey2).v0;
             if (v08 == null) {
-                throw "Castle - GUI : there is no float value for " + rpGuiKey7;
+                throw "Castle - GUI : there is no float value for " + guiKey2;
             }
             hSprite.alpha = cast(v08, Float);
         }
@@ -1081,10 +1081,10 @@ class StatsPanel extends Process {
             var userStatsGreaterQuantityCell: Dynamic = pr.Game.ME.user.userStats.greaterQuantityCell;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -1103,10 +1103,10 @@ class StatsPanel extends Process {
             var userStatsCellsEarned: Dynamic = pr.Game.ME.user.userStats.cellsEarned;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -1125,10 +1125,10 @@ class StatsPanel extends Process {
             var userStatsCellsSpent: Dynamic = pr.Game.ME.user.userStats.cellsSpent;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -1147,10 +1147,10 @@ class StatsPanel extends Process {
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale: Float = this.pixelScale;
             hSprite.scaleY = pixelScale;
-            var rpGuiKey7 = "co_alphaLine";
-            var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
+            var guiKey2 = "co_alphaLine";
+            var v08: Null<Float> = Data.gui.byId.get(guiKey2).v0;
             if (v08 == null) {
-                throw "Castle - GUI : there is no float value for " + rpGuiKey7;
+                throw "Castle - GUI : there is no float value for " + guiKey2;
             }
             hSprite.alpha = cast(v08, Float);
         }
@@ -1159,10 +1159,10 @@ class StatsPanel extends Process {
             var userStatsTeleportation: Dynamic = pr.Game.ME.user.userStats.teleportation;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -1181,10 +1181,10 @@ class StatsPanel extends Process {
             var userStatsHealUsed: Dynamic = pr.Game.ME.user.userStats.healUsed;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -1203,10 +1203,10 @@ class StatsPanel extends Process {
             var userStatsCurseSurvived: Dynamic = pr.Game.ME.user.userStats.curseSurvived;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -1225,13 +1225,13 @@ class StatsPanel extends Process {
     public function showExploration(): Void {
         {
             var text: String = Lang.t._("Coffres normaux ouverts");
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.normalChestOpened;
+            var value3: Dynamic = pr.Game.ME.user.userStats.normalChestOpened;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
@@ -1243,17 +1243,17 @@ class StatsPanel extends Process {
             properties.minWidth = minWidth;
             makeText.maxWidthWanted = cast(minWidth, Int);
             makeText.onResize();
-            Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
+            Assets.makeText(Lang.t.untranslated("{" + Std.string(value3) + "@PE}"), null, true, flow);
         }
         {
             var text: String = Lang.t._("Coffres maudits ouverts");
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.cursedChestOpened;
+            var value3: Dynamic = pr.Game.ME.user.userStats.cursedChestOpened;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
@@ -1265,29 +1265,29 @@ class StatsPanel extends Process {
             properties.minWidth = minWidth;
             makeText.maxWidthWanted = cast(minWidth, Int);
             makeText.onResize();
-            Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
+            Assets.makeText(Lang.t.untranslated("{" + Std.string(value3) + "@PE}"), null, true, flow);
         }
         {
             var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale: Float = this.pixelScale;
             hSprite.scaleY = pixelScale;
-            var rpGuiKey7 = "co_alphaLine";
-            var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
+            var guiKey2 = "co_alphaLine";
+            var v08: Null<Float> = Data.gui.byId.get(guiKey2).v0;
             if (v08 == null) {
-                throw "Castle - GUI : there is no float value for " + rpGuiKey7;
+                throw "Castle - GUI : there is no float value for " + guiKey2;
             }
             hSprite.alpha = cast(v08, Float);
         }
         {
             var text: String = Lang.t._("Portails secrets ouverts");
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.secretPortalOpened;
+            var value3: Dynamic = pr.Game.ME.user.userStats.secretPortalOpened;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
@@ -1299,7 +1299,7 @@ class StatsPanel extends Process {
             properties.minWidth = minWidth;
             makeText.maxWidthWanted = cast(minWidth, Int);
             makeText.onResize();
-            Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
+            Assets.makeText(Lang.t.untranslated("{" + Std.string(value3) + "@PE}"), null, true, flow);
         }
         var npk = pr.Game.ME.user.userStats.challengeSucceded + pr.Game.ME.user.userStats.challengeFailed;
         var npkS: Float;
@@ -1324,13 +1324,13 @@ class StatsPanel extends Process {
         }
         {
             var text: String = Lang.t._("Défis de portail secret réussis");
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.challengeSucceded + " (" + npkS + "%)";
+            var value3: Dynamic = pr.Game.ME.user.userStats.challengeSucceded + " (" + npkS + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
@@ -1342,7 +1342,7 @@ class StatsPanel extends Process {
             properties.minWidth = minWidth;
             makeText.maxWidthWanted = cast(minWidth, Int);
             makeText.onResize();
-            Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
+            Assets.makeText(Lang.t.untranslated("{" + Std.string(value3) + "@PE}"), null, true, flow);
         }
         var npkF: Float;
         if (npk == 0) {
@@ -1366,13 +1366,13 @@ class StatsPanel extends Process {
         }
         {
             var text: String = Lang.t._("Défis de portail secret ratés");
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.challengeFailed + " (" + npkF + "%)";
+            var value3: Dynamic = pr.Game.ME.user.userStats.challengeFailed + " (" + npkF + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
@@ -1384,17 +1384,17 @@ class StatsPanel extends Process {
             properties.minWidth = minWidth;
             makeText.maxWidthWanted = cast(minWidth, Int);
             makeText.onResize();
-            Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
+            Assets.makeText(Lang.t.untranslated("{" + Std.string(value3) + "@PE}"), null, true, flow);
         }
         {
             var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale: Float = this.pixelScale;
             hSprite.scaleY = pixelScale;
-            var rpGuiKey7 = "co_alphaLine";
-            var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
+            var guiKey2 = "co_alphaLine";
+            var v08: Null<Float> = Data.gui.byId.get(guiKey2).v0;
             if (v08 == null) {
-                throw "Castle - GUI : there is no float value for " + rpGuiKey7;
+                throw "Castle - GUI : there is no float value for " + guiKey2;
             }
             hSprite.alpha = cast(v08, Float);
         }
@@ -1441,13 +1441,13 @@ class StatsPanel extends Process {
         }
         {
             var text: String = Lang.t._("Défis de porte chronométré réussis");
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.timedDoorChallSucceeded + " (" + npkS + "%)";
+            var value3: Dynamic = pr.Game.ME.user.userStats.timedDoorChallSucceeded + " (" + npkS + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
@@ -1459,17 +1459,17 @@ class StatsPanel extends Process {
             properties.minWidth = minWidth;
             makeText.maxWidthWanted = cast(minWidth, Int);
             makeText.onResize();
-            Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
+            Assets.makeText(Lang.t.untranslated("{" + Std.string(value3) + "@PE}"), null, true, flow);
         }
         {
             var text: String = Lang.t._("Défis de porte chronométré ratés");
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.timedDoorChallFailed + " (" + npkF + "%)";
+            var value3: Dynamic = pr.Game.ME.user.userStats.timedDoorChallFailed + " (" + npkF + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
@@ -1481,17 +1481,17 @@ class StatsPanel extends Process {
             properties.minWidth = minWidth;
             makeText.maxWidthWanted = cast(minWidth, Int);
             makeText.onResize();
-            Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
+            Assets.makeText(Lang.t.untranslated("{" + Std.string(value3) + "@PE}"), null, true, flow);
         }
         {
             var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale: Float = this.pixelScale;
             hSprite.scaleY = pixelScale;
-            var rpGuiKey7 = "co_alphaLine";
-            var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
+            var guiKey2 = "co_alphaLine";
+            var v08: Null<Float> = Data.gui.byId.get(guiKey2).v0;
             if (v08 == null) {
-                throw "Castle - GUI : there is no float value for " + rpGuiKey7;
+                throw "Castle - GUI : there is no float value for " + guiKey2;
             }
             hSprite.alpha = cast(v08, Float);
         }
@@ -1538,13 +1538,13 @@ class StatsPanel extends Process {
         }
         {
             var text: String = Lang.t._("Défis de porte de perfection réussis");
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.perfectKillsChallSucceeded + " (" + npkS + "%)";
+            var value3: Dynamic = pr.Game.ME.user.userStats.perfectKillsChallSucceeded + " (" + npkS + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
@@ -1556,17 +1556,17 @@ class StatsPanel extends Process {
             properties.minWidth = minWidth;
             makeText.maxWidthWanted = cast(minWidth, Int);
             makeText.onResize();
-            Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
+            Assets.makeText(Lang.t.untranslated("{" + Std.string(value3) + "@PE}"), null, true, flow);
         }
         {
             var text: String = Lang.t._("Défis de porte de perfection ratés");
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.perfectKillsChallFailed + " (" + npkF + "%)";
+            var value3: Dynamic = pr.Game.ME.user.userStats.perfectKillsChallFailed + " (" + npkF + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n;
@@ -1578,7 +1578,7 @@ class StatsPanel extends Process {
             properties.minWidth = minWidth;
             makeText.maxWidthWanted = cast(minWidth, Int);
             makeText.onResize();
-            Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
+            Assets.makeText(Lang.t.untranslated("{" + Std.string(value3) + "@PE}"), null, true, flow);
         }
     }
 
@@ -1659,10 +1659,10 @@ class StatsPanel extends Process {
         makeText3.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(n2) + "@PE}"), null, true, flow3);
         }
-        var rtIterator2629Rows = Data.mob.all;
-        var rtIterator2629Index: Int = 0;
-        while (rtIterator2629Index < rtIterator2629Rows.length) {
-            var m = rtIterator2629Rows[rtIterator2629Index++];
+        var iterator2629Rows = Data.mob.all;
+        var iterator2629Index: Int = 0;
+        while (iterator2629Index < iterator2629Rows.length) {
+            var m = iterator2629Rows[iterator2629Index++];
             if (m.active) {
                 for (ms in pr.Game.ME.user.userStats.monsters) {
                     if (ms.id == m.id.toString() && !cast(m.props.hideInStatPanel, Bool) && !tool.DLC.mobIsPressHidden(m.id.toString())) {
@@ -1749,13 +1749,13 @@ class StatsPanel extends Process {
     public function showDeath(): Void {
         {
             var text: String = Lang.t._("Morts");
-            var rpValue: Int = ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; });
+            var value3: Int = ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; });
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -1767,7 +1767,7 @@ class StatsPanel extends Process {
             properties.minWidth = minWidth;
             makeText.maxWidthWanted = cast(minWidth, Int);
             makeText.onResize();
-            Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
+            Assets.makeText(Lang.t.untranslated("{" + Std.string(value3) + "@PE}"), null, true, flow);
         }
         var n = 0; for (m in pr.Game.ME.user.userStats.monsters) n += m.killedBy;
         var prct: Float;
@@ -1790,10 +1790,10 @@ class StatsPanel extends Process {
             var text: String = Lang.t._("Morts par un ennemi");
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -1825,13 +1825,13 @@ class StatsPanel extends Process {
         }
         {
             var text: String = Lang.t._("Morts par un piège");
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.deathByTrap + " (" + prct + "%)";
+            var value3: Dynamic = pr.Game.ME.user.userStats.deathByTrap + " (" + prct + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -1843,7 +1843,7 @@ class StatsPanel extends Process {
                 properties.minWidth = minWidth;
                 makeText.maxWidthWanted = cast(minWidth, Int);
                 makeText.onResize(); }
-            Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
+            Assets.makeText(Lang.t.untranslated("{" + Std.string(value3) + "@PE}"), null, true, flow);
         }
         var prct: Float;
         var value = (({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; }) == 0 ? 0.0 : pr.Game.ME.user.userStats.deathByTrapCL / ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; })) * 100.0;
@@ -1863,13 +1863,13 @@ class StatsPanel extends Process {
         }
         {
             var text: String = Lang.t._("Morts dans une salle de Défi");
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.deathByTrapCL + " (" + prct + "%)";
+            var value3: Dynamic = pr.Game.ME.user.userStats.deathByTrapCL + " (" + prct + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -1881,7 +1881,7 @@ class StatsPanel extends Process {
                 properties.minWidth = minWidth;
                 makeText.maxWidthWanted = cast(minWidth, Int);
                 makeText.onResize(); }
-            Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
+            Assets.makeText(Lang.t.untranslated("{" + Std.string(value3) + "@PE}"), null, true, flow);
         }
         var prct: Float;
         var value = (({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; }) == 0 ? 0.0 : pr.Game.ME.user.userStats.deathByFatalFall / ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; })) * 100.0;
@@ -1901,13 +1901,13 @@ class StatsPanel extends Process {
         }
         {
             var text: String = Lang.t._("Morts par chute mortelle");
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.deathByFatalFall + " (" + prct + "%)";
+            var value3: Dynamic = pr.Game.ME.user.userStats.deathByFatalFall + " (" + prct + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -1919,7 +1919,7 @@ class StatsPanel extends Process {
                 properties.minWidth = minWidth;
                 makeText.maxWidthWanted = cast(minWidth, Int);
                 makeText.onResize(); }
-            Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
+            Assets.makeText(Lang.t.untranslated("{" + Std.string(value3) + "@PE}"), null, true, flow);
         }
         var prct: Float;
         var value = pr.Game.ME.user.userStats.deathByInfection / ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; }) * 100.0;
@@ -1939,13 +1939,13 @@ class StatsPanel extends Process {
         }
         {
             var text: String = Lang.t._("Morts par infection");
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.deathByInfection + " (" + prct + "%)";
+            var value3: Dynamic = pr.Game.ME.user.userStats.deathByInfection + " (" + prct + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -1957,7 +1957,7 @@ class StatsPanel extends Process {
                 properties.minWidth = minWidth;
                 makeText.maxWidthWanted = cast(minWidth, Int);
                 makeText.onResize(); }
-            Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
+            Assets.makeText(Lang.t.untranslated("{" + Std.string(value3) + "@PE}"), null, true, flow);
         }
         var prct: Float;
         var value = (({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; }) == 0 ? 0.0 : pr.Game.ME.user.userStats.deathBySuicide / ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; })) * 100.0;
@@ -1977,13 +1977,13 @@ class StatsPanel extends Process {
         }
         {
             var text: String = Lang.t._("Morts par suicide");
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.deathBySuicide + " (" + prct + "%)";
+            var value3: Dynamic = pr.Game.ME.user.userStats.deathBySuicide + " (" + prct + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -1995,29 +1995,29 @@ class StatsPanel extends Process {
                 properties.minWidth = minWidth;
                 makeText.maxWidthWanted = cast(minWidth, Int);
                 makeText.onResize(); }
-            Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
+            Assets.makeText(Lang.t.untranslated("{" + Std.string(value3) + "@PE}"), null, true, flow);
         }
         {
             var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fContent);
             hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale: Float = this.pixelScale;
             hSprite.scaleY = pixelScale;
-            var rpGuiKey7 = "co_alphaLine";
-            var v08: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
+            var guiKey2 = "co_alphaLine";
+            var v08: Null<Float> = Data.gui.byId.get(guiKey2).v0;
             if (v08 == null) {
-                throw "Castle - GUI : there is no float value for " + rpGuiKey7;
+                throw "Castle - GUI : there is no float value for " + guiKey2;
             }
             hSprite.alpha = cast(v08, Float);
         }
         {
             var text: String = Lang.t._("Cellules perdus");
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.cellsLost;
+            var value3: Dynamic = pr.Game.ME.user.userStats.cellsLost;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
-                var rpGuiKey12 = "st_counterReducing";
-                var v013: Null<Float> = Data.gui.byId.get(rpGuiKey12).v0;
+                var guiKey = "st_counterReducing";
+                var v013: Null<Float> = Data.gui.byId.get(guiKey).v0;
                 if (v013 == null) {
-                    throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                    throw "Castle - GUI : there is no float value for " + guiKey;
                 }
                 var n2: Int = Std.int(this.pixelScale * cast(v013, Float));
                 this.fContent.getProperties(flow).paddingTop = -n2;
@@ -2029,7 +2029,7 @@ class StatsPanel extends Process {
             properties.minWidth = minWidth;
             makeText.maxWidthWanted = cast(minWidth, Int);
             makeText.onResize();
-            Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
+            Assets.makeText(Lang.t.untranslated("{" + Std.string(value3) + "@PE}"), null, true, flow);
         }
     }
 
@@ -3919,10 +3919,10 @@ class StatsPanel extends Process {
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale: Float = this.pixelScale;
         hSprite.scaleY = pixelScale;
-        var rpGuiKey = "co_alphaLine";
-        var v02: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
+        var guiKey = "co_alphaLine";
+        var v02: Null<Float> = Data.gui.byId.get(guiKey).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey;
+            throw "Castle - GUI : there is no float value for " + guiKey;
         }
         hSprite.alpha = cast(v02, Float);
         }
@@ -4131,10 +4131,10 @@ class StatsPanel extends Process {
         hSprite2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale2: Float = this.pixelScale;
         hSprite2.scaleY = pixelScale2;
-        var rpGuiKey2 = "co_alphaLine";
-        var v03: Null<Float> = Data.gui.byId.get(rpGuiKey2).v0;
+        var guiKey2 = "co_alphaLine";
+        var v03: Null<Float> = Data.gui.byId.get(guiKey2).v0;
         if (v03 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey2;
+            throw "Castle - GUI : there is no float value for " + guiKey2;
         }
         hSprite2.alpha = cast(v03, Float);
         }
@@ -5143,10 +5143,10 @@ class StatsPanel extends Process {
         hSprite3.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale3: Float = this.pixelScale;
         hSprite3.scaleY = pixelScale3;
-        var rpGuiKey3 = "co_alphaLine";
-        var v04: Null<Float> = Data.gui.byId.get(rpGuiKey3).v0;
+        var guiKey3 = "co_alphaLine";
+        var v04: Null<Float> = Data.gui.byId.get(guiKey3).v0;
         if (v04 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey3;
+            throw "Castle - GUI : there is no float value for " + guiKey3;
         }
         hSprite3.alpha = cast(v04, Float);
         }
@@ -5635,10 +5635,10 @@ class StatsPanel extends Process {
         hSprite4.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale4: Float = this.pixelScale;
         hSprite4.scaleY = pixelScale4;
-        var rpGuiKey4 = "co_alphaLine";
-        var v05: Null<Float> = Data.gui.byId.get(rpGuiKey4).v0;
+        var guiKey4 = "co_alphaLine";
+        var v05: Null<Float> = Data.gui.byId.get(guiKey4).v0;
         if (v05 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey4;
+            throw "Castle - GUI : there is no float value for " + guiKey4;
         }
         hSprite4.alpha = cast(v05, Float);
         }
@@ -5807,10 +5807,10 @@ class StatsPanel extends Process {
         hSprite5.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale5: Float = this.pixelScale;
         hSprite5.scaleY = pixelScale5;
-        var rpGuiKey5 = "co_alphaLine";
-        var v06: Null<Float> = Data.gui.byId.get(rpGuiKey5).v0;
+        var guiKey5 = "co_alphaLine";
+        var v06: Null<Float> = Data.gui.byId.get(guiKey5).v0;
         if (v06 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey5;
+            throw "Castle - GUI : there is no float value for " + guiKey5;
         }
         hSprite5.alpha = cast(v06, Float);
         }
@@ -7160,12 +7160,12 @@ class StatsPanel extends Process {
             var isPressedDir: Bool;
             if (this.curStatId < this.stats.length - 1) {
                 var controller5: tool.Controller.ControllerAccess = this.controller;
-                var rtInputAction345: Int = 12;
+                var inputAction: Int = 12;
                 var isDownDir: Bool = controller5.isDownDir(GameAction.DOWN);
                 isPressedDir = isDownDir && !this.cd.has("moveLock");
             } else {
                 var controller6: tool.Controller.ControllerAccess = this.controller;
-                var rtInputAction2596: Int = 12;
+                var inputAction2: Int = 12;
                 isPressedDir = controller6.isPressedDir(GameAction.DOWN);
             }
             if (isPressedDir) {
@@ -7178,12 +7178,12 @@ class StatsPanel extends Process {
             var isPressedDir2: Bool;
             if (this.curStatId > 0) {
                 var controller7: tool.Controller.ControllerAccess = this.controller;
-                var rtInputAction5237: Int = 10;
+                var inputAction3: Int = 10;
                 var isDownDir2: Bool = controller7.isDownDir(GameAction.UP);
                 isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
             } else {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
-                var rtInputAction7493: Int = 10;
+                var inputAction4: Int = 10;
                 isPressedDir2 = controller8.isPressedDir(GameAction.UP);
             }
             if (isPressedDir2) {
@@ -7194,12 +7194,12 @@ class StatsPanel extends Process {
                 this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction9984: Int = 12;
+            var inputAction5: Int = 12;
             var isDownDir3: Bool = controller9.isDownDir(GameAction.DOWN);
             var flag: Bool;
             if (!isDownDir3) {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
-                var rtInputAction12106: Int = 10;
+                var inputAction6: Int = 10;
                 var isDownDir4: Bool = controller2.isDownDir(GameAction.UP);
                 flag = !isDownDir4;
             } else {
@@ -7219,7 +7219,7 @@ class StatsPanel extends Process {
                 }
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction15013: Int = 27;
+            var inputAction7: Int = 27;
             var isDown: Bool = controller10.isDown(GameAction.MAP_DOWN);
             var flag2: Bool;
             if (!isDown) {
@@ -7236,7 +7236,7 @@ class StatsPanel extends Process {
                 this.moveRightPanel(true);
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction23790: Int = 26;
+            var inputAction8: Int = 26;
             var isDown2: Bool = controller11.isDown(GameAction.MAP_UP);
             var flag3: Bool;
             if (!isDown2) {
@@ -7253,7 +7253,7 @@ class StatsPanel extends Process {
                 this.moveRightPanel(false);
             }
             var controller12: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction32633: Int = 16;
+            var inputAction9: Int = 16;
             var isPressed: Bool = controller12.isPressed(GameAction.CANCEL);
             if (isPressed) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, cast 1);

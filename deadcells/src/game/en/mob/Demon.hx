@@ -540,8 +540,8 @@ class Demon extends en.Mob {
                             if (n >= 0 && n < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
                                 if (levelMap3.collisions[n + n2 * levelMap3.wid] & 8 != 0) {
                                     if (levelMap3.hasColl(n, n2 + 1)) {
-                                        var rpAbove = n2 - 1;
-                                        flag3 = n >= 0 && n < levelMap3.wid && rpAbove >= 0 && rpAbove < levelMap3.hei && levelMap3.collisions[n + rpAbove * levelMap3.wid] & 512 != 0;
+                                        var above = n2 - 1;
+                                        flag3 = n >= 0 && n < levelMap3.wid && above >= 0 && above < levelMap3.hei && levelMap3.collisions[n + above * levelMap3.wid] & 512 != 0;
                                     } else {
                                         flag3 = true;
                                     }
@@ -589,8 +589,8 @@ class Demon extends en.Mob {
                                 if (cx >= 0 && cx < levelMap7.wid && cy >= 0 && cy < levelMap7.hei) {
                                     if (levelMap7.collisions[cx + cy * levelMap7.wid] & 8 != 0) {
                                         if (levelMap7.hasColl(cx, cy + 1)) {
-                                            var rpAbove3 = cy - 1;
-                                            flag7 = cx >= 0 && cx < levelMap7.wid && rpAbove3 >= 0 && rpAbove3 < levelMap7.hei && levelMap7.collisions[cx + rpAbove3 * levelMap7.wid] & 512 != 0;
+                                            var above2 = cy - 1;
+                                            flag7 = cx >= 0 && cx < levelMap7.wid && above2 >= 0 && above2 < levelMap7.hei && levelMap7.collisions[cx + above2 * levelMap7.wid] & 512 != 0;
                                         } else {
                                             flag7 = true;
                                         }
@@ -675,8 +675,8 @@ class Demon extends en.Mob {
                                         if (n17 >= 0 && n17 < levelMap11.wid && i >= 0 && i < levelMap11.hei) {
                                             if (levelMap11.collisions[n17 + i * levelMap11.wid] & 8 != 0) {
                                                 if (levelMap11.hasColl(n17, i + 1)) {
-                                                    var rpAbove5 = i - 1;
-                                                    flag13 = n17 >= 0 && n17 < levelMap11.wid && rpAbove5 >= 0 && rpAbove5 < levelMap11.hei && levelMap11.collisions[n17 + rpAbove5 * levelMap11.wid] & 512 != 0;
+                                                    var above3 = i - 1;
+                                                    flag13 = n17 >= 0 && n17 < levelMap11.wid && above3 >= 0 && above3 < levelMap11.hei && levelMap11.collisions[n17 + above3 * levelMap11.wid] & 512 != 0;
                                                 } else {
                                                     flag13 = true;
                                                 }
@@ -736,8 +736,8 @@ class Demon extends en.Mob {
                                         if (i2 >= 0 && i2 < levelMap15.wid && n17 >= 0 && n17 < levelMap15.hei) {
                                             if (levelMap15.collisions[i2 + n17 * levelMap15.wid] & 8 != 0) {
                                                 if (levelMap15.hasColl(i2, n17 + 1)) {
-                                                    var rpAbove7 = n17 - 1;
-                                                    flag16 = i2 >= 0 && i2 < levelMap15.wid && rpAbove7 >= 0 && rpAbove7 < levelMap15.hei && levelMap15.collisions[i2 + rpAbove7 * levelMap15.wid] & 512 != 0;
+                                                    var above4 = n17 - 1;
+                                                    flag16 = i2 >= 0 && i2 < levelMap15.wid && above4 >= 0 && above4 < levelMap15.hei && levelMap15.collisions[i2 + above4 * levelMap15.wid] & 512 != 0;
                                                 } else {
                                                     flag16 = true;
                                                 }
@@ -1081,9 +1081,9 @@ class Demon extends en.Mob {
                     if (aTarget12 == null) {
                         distSq = 99999.0;
                     } else {
-                        var rpHalf = 0.020833333333333332;
+                        var half = 0.020833333333333332;
                         var dx = this.cx + this.xr - (aTarget12.cx + aTarget12.xr);
-                        var dy = this.cy + this.yr - rpHalf * this.hei - (aTarget12.cy + aTarget12.yr - rpHalf * aTarget12.hei);
+                        var dy = this.cy + this.yr - half * this.hei - (aTarget12.cy + aTarget12.yr - half * aTarget12.hei);
                         distSq = dx * dx + dy * dy;
                     }
                     dist = Math.sqrt(distSq);
@@ -1146,9 +1146,9 @@ class Demon extends en.Mob {
                             if (aTarget13 == null) {
                                 distSq = 99999.0;
                             } else {
-                                var rpHalf2 = 0.020833333333333332;
+                                var half2 = 0.020833333333333332;
                                 var dx: Float = this.cx + this.xr - (aTarget13.cx + aTarget13.xr);
-                                var centerY: Float = this.cy + this.yr - rpHalf2 * this.hei - (aTarget13.cy + aTarget13.yr - rpHalf2 * aTarget13.hei);
+                                var centerY: Float = this.cy + this.yr - half2 * this.hei - (aTarget13.cy + aTarget13.yr - half2 * aTarget13.hei);
                                 distSq = dx * dx + centerY * centerY;
                             }
                             dist = Math.sqrt(distSq);
@@ -1178,9 +1178,9 @@ class Demon extends en.Mob {
                                 if (aTarget16 == null) {
                                     distSq = 99999.0;
                                 } else {
-                                    var rpHalf3 = 0.020833333333333332;
+                                    var half3 = 0.020833333333333332;
                                     var dx: Float = this.cx + this.xr - (aTarget16.cx + aTarget16.xr);
-                                    var centerY: Float = this.cy + this.yr - rpHalf3 * this.hei - (aTarget16.cy + aTarget16.yr - rpHalf3 * aTarget16.hei);
+                                    var centerY: Float = this.cy + this.yr - half3 * this.hei - (aTarget16.cy + aTarget16.yr - half3 * aTarget16.hei);
                                     distSq = dx * dx + centerY * centerY;
                                 }
                                 dist = Math.sqrt(distSq);
@@ -1190,8 +1190,8 @@ class Demon extends en.Mob {
                             } else {
                                 if (!this.cd.has("flyToShoot") && !this.cd.has("airShootLock")) {
                                     ui.Console.ME.flags.exists("demon");
-                                    var rpCd = this.cd;
-                                    this.cd.setF("flyToShoot", cast(super.getOldSkillInfos("airShoot").props.delay, Float) * rpCd.baseFps, false);
+                                    var cd = this.cd;
+                                    this.cd.setF("flyToShoot", cast(super.getOldSkillInfos("airShoot").props.delay, Float) * cd.baseFps, false);
                                     this.flySkill.prepare(-1);
                                     this.remainingShots = cast(super.getOldSkillInfos("airShoot").props.count, Int);
                                 }

@@ -312,61 +312,61 @@ class Door extends en.Interactive {
             var gradient: HSprite = this.gradient;
             var scrollerAmbientLight: h3d.Vector = this._level.lDisp.level.scroller.ambientLight;
             var w2: Float = scrollerAmbientLight.w;
-            var rtChannelMin: Float;
-            var rtChannelMin3568: Float = 0.0;
-            var rtChannelMax3568: Float = 1.0;
-            if (w2 < rtChannelMin3568) {
-                rtChannelMin = rtChannelMin3568;
+            var channelMin: Float;
+            var channelMin2: Float = 0.0;
+            var channelMax: Float = 1.0;
+            if (w2 < channelMin2) {
+                channelMin = channelMin2;
             } else {
-                if (w2 > rtChannelMax3568) {
-                    rtChannelMin = rtChannelMax3568;
+                if (w2 > channelMax) {
+                    channelMin = channelMax;
                 } else {
-                    rtChannelMin = w2;
+                    channelMin = w2;
                 }
             }
-            var n3: Int = Std.int(rtChannelMin * 255.0 + 0.499) << 24;
+            var n3: Int = Std.int(channelMin * 255.0 + 0.499) << 24;
             var x2: Float = scrollerAmbientLight.x;
-            var rtChannelMin2: Float;
-            var rtChannelMin3902: Float = 0.0;
-            var rtChannelMax3902: Float = 1.0;
-            if (x2 < rtChannelMin3902) {
-                rtChannelMin2 = rtChannelMin3902;
+            var channelMin3: Float;
+            var channelMin4: Float = 0.0;
+            var channelMax2: Float = 1.0;
+            if (x2 < channelMin4) {
+                channelMin3 = channelMin4;
             } else {
-                if (x2 > rtChannelMax3902) {
-                    rtChannelMin2 = rtChannelMax3902;
+                if (x2 > channelMax2) {
+                    channelMin3 = channelMax2;
                 } else {
-                    rtChannelMin2 = x2;
+                    channelMin3 = x2;
                 }
             }
-            var color2: Int = n3 | Std.int(rtChannelMin2 * 255.0 + 0.499) << 16;
+            var color2: Int = n3 | Std.int(channelMin3 * 255.0 + 0.499) << 16;
             var y2: Float = scrollerAmbientLight.y;
-            var rtChannelMin3: Float;
-            var rtChannelMin4244: Float = 0.0;
-            var rtChannelMax4244: Float = 1.0;
-            if (y2 < rtChannelMin4244) {
-                rtChannelMin3 = rtChannelMin4244;
+            var channelMin5: Float;
+            var channelMin6: Float = 0.0;
+            var channelMax3: Float = 1.0;
+            if (y2 < channelMin6) {
+                channelMin5 = channelMin6;
             } else {
-                if (y2 > rtChannelMax4244) {
-                    rtChannelMin3 = rtChannelMax4244;
+                if (y2 > channelMax3) {
+                    channelMin5 = channelMax3;
                 } else {
-                    rtChannelMin3 = y2;
+                    channelMin5 = y2;
                 }
             }
-            var n5: Int = color2 | Std.int(rtChannelMin3 * 255.0 + 0.499) << 8;
+            var n5: Int = color2 | Std.int(channelMin5 * 255.0 + 0.499) << 8;
             var z2: Float = scrollerAmbientLight.z;
-            var rtChannelMin4: Float;
-            var rtChannelMin4585: Float = 0.0;
-            var rtChannelMax4585: Float = 1.0;
-            if (z2 < rtChannelMin4585) {
-                rtChannelMin4 = rtChannelMin4585;
+            var channelMin7: Float;
+            var channelMin8: Float = 0.0;
+            var channelMax4: Float = 1.0;
+            if (z2 < channelMin8) {
+                channelMin7 = channelMin8;
             } else {
-                if (z2 > rtChannelMax4585) {
-                    rtChannelMin4 = rtChannelMax4585;
+                if (z2 > channelMax4) {
+                    channelMin7 = channelMax4;
                 } else {
-                    rtChannelMin4 = z2;
+                    channelMin7 = z2;
                 }
             }
-            var n6: Int = n5 | Std.int(rtChannelMin4 * 255.0 + 0.499) & 16777215;
+            var n6: Int = n5 | Std.int(channelMin7 * 255.0 + 0.499) & 16777215;
             var value: Float = (n6 >> 16 & 255) / 255.0;
             var value2: Float = (n6 >> 8 & 255) / 255.0;
             var value3: Float = (n6 & 255) / 255.0;

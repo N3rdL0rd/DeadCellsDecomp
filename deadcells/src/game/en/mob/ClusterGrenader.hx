@@ -181,7 +181,7 @@ class ClusterGrenader extends en.Mob {
         var maxRange: Int = Std.int(cast Const.value0("ShootRange"));
         var tPoint_cy2: Array<Int> = ([] : Array<Int>);
         var tPoint_cx2: Array<Int> = ([] : Array<Int>);
-        var rtID:Int = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
+        var iD:Int = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
         tPoint_cx2[0] = -1;
         tPoint_cy2[0] = -1;
         var tLocked:Bool = false;
@@ -193,7 +193,7 @@ class ClusterGrenader extends en.Mob {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
-        var rtCellY2: Int;
+        var cellY: Int;
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var levelMap4: LevelMap;
@@ -205,8 +205,8 @@ class ClusterGrenader extends en.Mob {
             if (levelMap != null) {
                 levelMap2 = this.getLevelMap();
                 arg0Cx = this.cx;
-                rtCellY2 = this.cy + 1;
-                if (!levelMap2.hasColl(arg0Cx, rtCellY2) || !(this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr)) || this.dy != 0.0) {
+                cellY = this.cy + 1;
+                if (!levelMap2.hasColl(arg0Cx, cellY) || !(this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr)) || this.dy != 0.0) {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                     levelMap4 = this.getLevelMap();
                 arg0Cx2 = this.cx;
@@ -230,10 +230,10 @@ class ClusterGrenader extends en.Mob {
         this.spr.anim.play("atkLoad", null, null).loop(null);
         tLocked = false;
         var aTargetCy: Int = this.aTarget.cy;
-        var rtCellX6: Array<Int> = tPoint_cx;
-        rtCellX6[0] = this.aTarget.cx;
-        var rtCellY3: Array<Int> = tPoint_cy;
-        rtCellY3[0] = aTargetCy;
+        var cellX: Array<Int> = tPoint_cx;
+        cellX[0] = this.aTarget.cx;
+        var cellY2: Array<Int> = tPoint_cy;
+        cellY2[0] = aTargetCy;
         atk.playChargeSfx(null, null);
         return;
     };
@@ -241,10 +241,10 @@ class ClusterGrenader extends en.Mob {
             var tLocked2: Bool = tLocked;
             if (!tLocked2 && atk.getTouchingAreaFor(this.aTarget) != null) {
                 var aTargetCy: Int = this.aTarget.cy;
-                var rtCellX2: Array<Int> = tPoint_cx;
-                rtCellX2[0] = this.aTarget.cx;
-                var rtCellY2: Array<Int> = tPoint_cy;
-                rtCellY2[0] = aTargetCy;
+                var cellX2: Array<Int> = tPoint_cx;
+                cellX2[0] = this.aTarget.cx;
+                var cellY: Array<Int> = tPoint_cy;
+                cellY[0] = aTargetCy;
             }
         };
         atk.dynOnAnnounce = () -> {
@@ -263,21 +263,21 @@ class ClusterGrenader extends en.Mob {
         var libGroup: LibGroup;
         var libGroup2: LibGroup;
         var frameData: FrameData;
-        var rtOrigin:tool.CPoint = null;
+        var origin:tool.CPoint = null;
         var cx4: Null<Float> = (this.cx : Float);
         var cy3: Null<Float> = (this.cy : Float);
-        if (rtOrigin != null) {
-            var rtCellX3: Float = tPoint_cx[0];
-            var rtCellY4: Float = tPoint_cy[0];
-            var cx5: Float = rtOrigin.cx;
-            var cy4: Float = rtOrigin.cy;
-            dist = Math.sqrt((rtCellX3 - cx5) * (rtCellX3 - cx5) + (rtCellY4 - cy4) * (rtCellY4 - cy4));
+        if (origin != null) {
+            var cellX3: Float = tPoint_cx[0];
+            var cellY3: Float = tPoint_cy[0];
+            var cx5: Float = origin.cx;
+            var cy4: Float = origin.cy;
+            dist = Math.sqrt((cellX3 - cx5) * (cellX3 - cx5) + (cellY3 - cy4) * (cellY3 - cy4));
         } else {
-            var rtCellX4: Float = tPoint_cx[0];
-            var rtCellY5: Float = tPoint_cy[0];
+            var cellX4: Float = tPoint_cx[0];
+            var cellY4: Float = tPoint_cy[0];
             var cx4_2: Float = cast(cx4, Float);
             var cy3_2: Float = cast(cy3, Float);
-            dist = Math.sqrt((rtCellX4 - cx4_2) * (rtCellX4 - cx4_2) + (rtCellY5 - cy3_2) * (rtCellY5 - cy3_2));
+            dist = Math.sqrt((cellX4 - cx4_2) * (cellX4 - cx4_2) + (cellY4 - cy3_2) * (cellY4 - cy3_2));
         }
         if (dist <= 2.0) {
             a = Math.atan2(tPoint_cy[0] - this.cy, tPoint_cx[0] - this.cx);
@@ -285,10 +285,10 @@ class ClusterGrenader extends en.Mob {
             var n: Int = Std.int((offsetX > 0.0 ? offsetX + 0.5 : (offsetX < 0.0 ? offsetX - 0.5 : 0.0)));
             var offsetY: Float = this.cy + Math.sin(a) * 3.0;
             var n2: Int = Std.int((offsetY > 0.0 ? offsetY + 0.5 : (offsetY < 0.0 ? offsetY - 0.5 : 0.0)));
-            var rtCellX5: Array<Int> = tPoint_cx;
-            rtCellX5[0] = n;
-            var rtCellY6: Array<Int> = tPoint_cy;
-            rtCellY6[0] = n2;
+            var cellX5: Array<Int> = tPoint_cx;
+            cellX5[0] = n;
+            var cellY5: Array<Int> = tPoint_cy;
+            cellY5[0] = n2;
         }
         var canonAng: Float = (this.dir == 1 ? -1.0 : -2.14);
         a = Math.atan2((tPoint_cy[0] + 0.5) * 24.0 - this.shootY, (tPoint_cx[0] + 0.5) * 24.0 - this.shootX);
@@ -331,7 +331,7 @@ class ClusterGrenader extends en.Mob {
         var levelMap7: LevelMap;
         var cx3: Int;
         var cy2: Int;
-        var rtCellX6: Float;
+        var cellX: Float;
         var dy2: Float;
         var levelMap: LevelMap;
         var cx: Int;
@@ -393,7 +393,7 @@ class ClusterGrenader extends en.Mob {
         };
         g.onTrigger = () -> {
         var propsTriggerDelay: Null<Float>;
-        var rtCellY3: Float;
+        var cellY2: Float;
         var gCd: tool.Cooldown;
         var value7: Float;
         var gCd2: tool.Cooldown;
@@ -405,17 +405,17 @@ class ClusterGrenader extends en.Mob {
         var rand2: Float;
         this.explosion(inf, g, 0.75);
         var cInf: Data.Mob_skill = this.getOldSkillInfos("subGrenade");
-        var rtIndex = 0;
+        var index = 0;
         var propsCount: Null<Int> = cInf.props.count;
-        while (rtIndex < cast(propsCount, Int)) {
-            var i = rtIndex++;
+        while (index < cast(propsCount, Int)) {
+            var i = index++;
             var g = new en.gr.EnemyGrenadeSub(g);
             g.init();
             g.parent = this;
             propsTriggerDelay = cInf.props.triggerDelay;
-            rtCellY3 = 0.15 + Math.random() * 0.1;
+            cellY2 = 0.15 + Math.random() * 0.1;
             gCd = g.cd;
-            value7 = cast(propsTriggerDelay, Float) + i * rtCellY3;
+            value7 = cast(propsTriggerDelay, Float) + i * cellY2;
             gCd.setF("gTimer", value7 * g.cd.baseFps, false);
             rand = 0.1 + Math.random() * 0.04999999999999999;
             rand2 = 0.3 + Math.random() * 0.10000000000000003;
@@ -430,8 +430,8 @@ class ClusterGrenader extends en.Mob {
         var value4: Float;
         var dy: Float = this.aTarget.cy - this.cy;
         if ((dy < 0.0 ? -dy : dy) >= 2.0) {
-            var rtCellX6: Float = this.cx - this.aTarget.cx;
-            value4 = (rtCellX6 < 0.0 ? -rtCellX6 : rtCellX6);
+            var cellX: Float = this.cx - this.aTarget.cx;
+            value4 = (cellX < 0.0 ? -cellX : cellX);
             return value4 >= 2.0;
         }
         return false;

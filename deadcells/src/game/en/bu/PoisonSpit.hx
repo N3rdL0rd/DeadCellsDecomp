@@ -37,13 +37,13 @@ class PoisonSpit extends en.Bullet {
         {
             var spr: HSprite = this.spr;
             var assetsGameElements: SpriteLib = Assets.gameElements;
-            var rtRandom = Std.random;
+            var random = Std.random;
             var lib: SpriteLib = spr.lib;
-            var rtFrame = 0;
-            if (rtFrame < 0 || !lib.groups.exists("bodyPart") || (lib.groups.get("bodyPart") : LibGroup).frames.length <= rtFrame) {
+            var frame = 0;
+            if (frame < 0 || !lib.groups.exists("bodyPart") || (lib.groups.get("bodyPart") : LibGroup).frames.length <= frame) {
                 throw "Unknown group " + "bodyPart";
             }
-            var n: Int = (rtRandom == null ? Std.random : rtRandom)((lib.groups.get("bodyPart") : LibGroup).frames.length);
+            var n: Int = (random == null ? Std.random : random)((lib.groups.get("bodyPart") : LibGroup).frames.length);
             spr.set(assetsGameElements, "bodyPart", n);
         }
         super.colorize(this.mainColor, null);
@@ -52,13 +52,13 @@ class PoisonSpit extends en.Bullet {
         this.tail = en.BulletTail.Line(this.tailColor, 2.0, null);
         {
             var assetsGameElements2: SpriteLib = Assets.gameElements;
-            var rtSpriteRandom: ((Int) -> Int) = Std.random;
-            var rtSpriteParent: h2d.Object = null;
-            var rtSpriteZero: Int = 0;
-            if (rtSpriteZero < 0 || !assetsGameElements2.groups.exists("bodyPart") || rtSpriteZero >= (assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length) {
+            var spriteRandom: ((Int) -> Int) = Std.random;
+            var spriteParent: h2d.Object = null;
+            var spriteZero: Int = 0;
+            if (spriteZero < 0 || !assetsGameElements2.groups.exists("bodyPart") || spriteZero >= (assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length) {
                 throw "Unknown group " + "bodyPart";
             }
-            var hSprite: HSprite = assetsGameElements2.h_get("bodyPart", (rtSpriteRandom == null ? Std.random : rtSpriteRandom)((assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length), rtSpriteParent);
+            var hSprite: HSprite = assetsGameElements2.h_get("bodyPart", (spriteRandom == null ? Std.random : spriteRandom)((assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length), spriteParent);
             this.sec = hSprite;
         }
         this.sec.setCenterRatio(0.5, 0.5);

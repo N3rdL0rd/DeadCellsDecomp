@@ -871,10 +871,10 @@ class CustomGame extends Process {
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en obtenant les 4 Runes."), function(): Void {
                         });
                             var v02: Null<Float>;
-                            var rpGuiKey = "op_paddingLeftMain";
-                            v02 = Data.gui.byId.get(rpGuiKey).v0;
+                            var guiKey = "op_paddingLeftMain";
+                            v02 = Data.gui.byId.get(guiKey).v0;
                             if (v02 == null) {
-                                throw "Castle - GUI : there is no float value for " + rpGuiKey;
+                                throw "Castle - GUI : there is no float value for " + guiKey;
                             }
                             var value2: Float = cast(v02, Float) * 0.01;
                             var padding = value2 * w() * 1.5; cgw.paddingLeft = Std.int(padding); }
@@ -963,10 +963,10 @@ class CustomGame extends Process {
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en terminant la recherche \"::researchName::\".",{ researchName: Lang.t.get(Data.item.byId.get("ShopCategories").name, null) }), function(): Void {
                         });
                             var v03: Null<Float>;
-                            var rpGuiKey2 = "op_paddingLeftMain";
-                            v03 = Data.gui.byId.get(rpGuiKey2).v0;
+                            var guiKey2 = "op_paddingLeftMain";
+                            v03 = Data.gui.byId.get(guiKey2).v0;
                             if (v03 == null) {
-                                throw "Castle - GUI : there is no float value for " + rpGuiKey2;
+                                throw "Castle - GUI : there is no float value for " + guiKey2;
                             }
                             var value3: Float = cast(v03, Float) * 0.01;
                             var padding = value3 * w() * 1.5; cgw.paddingLeft = Std.int(padding); }
@@ -1023,30 +1023,30 @@ class CustomGame extends Process {
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(0) }), function(): Void {
                         });
                             var v04: Null<Float>;
-                            var rpGuiKey3 = "op_paddingLeftMain";
-                            v04 = Data.gui.byId.get(rpGuiKey3).v0;
+                            var guiKey3 = "op_paddingLeftMain";
+                            v04 = Data.gui.byId.get(guiKey3).v0;
                             if (v04 == null) {
-                                throw "Castle - GUI : there is no float value for " + rpGuiKey3;
+                                throw "Castle - GUI : there is no float value for " + guiKey3;
                             }
                             var value6: Float = cast(v04, Float) * 0.01;
                             var padding = value6 * w() * 1.5; cgw.paddingLeft = Std.int(padding); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(0) }), function(): Void {
                         });
                             var v05: Null<Float>;
-                            var rpGuiKey4 = "op_paddingLeftMain";
-                            v05 = Data.gui.byId.get(rpGuiKey4).v0;
+                            var guiKey4 = "op_paddingLeftMain";
+                            v05 = Data.gui.byId.get(guiKey4).v0;
                             if (v05 == null) {
-                                throw "Castle - GUI : there is no float value for " + rpGuiKey4;
+                                throw "Castle - GUI : there is no float value for " + guiKey4;
                             }
                             var value7: Float = cast(v05, Float) * 0.01;
                             var padding = value7 * w() * 1.5; cgw.paddingLeft = Std.int(padding); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(0) }), function(): Void {
                         });
                             var v06: Null<Float>;
-                            var rpGuiKey5 = "op_paddingLeftMain";
-                            v06 = Data.gui.byId.get(rpGuiKey5).v0;
+                            var guiKey5 = "op_paddingLeftMain";
+                            v06 = Data.gui.byId.get(guiKey5).v0;
                             if (v06 == null) {
-                                throw "Castle - GUI : there is no float value for " + rpGuiKey5;
+                                throw "Castle - GUI : there is no float value for " + guiKey5;
                             }
                             var value8: Float = cast(v06, Float) * 0.01;
                             var padding = value8 * w() * 1.5; cgw.paddingLeft = Std.int(padding); }
@@ -1091,40 +1091,40 @@ class CustomGame extends Process {
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(1) }), function(): Void {
                         });
                             var v07: Null<Float>;
-                            var rpGuiKey6 = "op_paddingLeftMain";
-                            v07 = Data.gui.byId.get(rpGuiKey6).v0;
+                            var guiKey6 = "op_paddingLeftMain";
+                            v07 = Data.gui.byId.get(guiKey6).v0;
                             if (v07 == null) {
-                                throw "Castle - GUI : there is no float value for " + rpGuiKey6;
+                                throw "Castle - GUI : there is no float value for " + guiKey6;
                             }
                             var value9: Float = cast(v07, Float) * 0.01;
                             var padding = value9 * w() * 1.5; cgw.paddingLeft = Std.int(padding); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(1) }), function(): Void {
                         });
                             var v08: Null<Float>;
-                            var rpGuiKey7 = "op_paddingLeftMain";
-                            v08 = Data.gui.byId.get(rpGuiKey7).v0;
+                            var guiKey7 = "op_paddingLeftMain";
+                            v08 = Data.gui.byId.get(guiKey7).v0;
                             if (v08 == null) {
-                                throw "Castle - GUI : there is no float value for " + rpGuiKey7;
+                                throw "Castle - GUI : there is no float value for " + guiKey7;
                             }
                             var value10: Float = cast(v08, Float) * 0.01;
                             var padding = value10 * w() * 1.5; cgw.paddingLeft = Std.int(padding); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(1) }), function(): Void {
                         });
                             var v09: Null<Float>;
-                            var rpGuiKey8 = "op_paddingLeftMain";
-                            v09 = Data.gui.byId.get(rpGuiKey8).v0;
+                            var guiKey8 = "op_paddingLeftMain";
+                            v09 = Data.gui.byId.get(guiKey8).v0;
                             if (v09 == null) {
-                                throw "Castle - GUI : there is no float value for " + rpGuiKey8;
+                                throw "Castle - GUI : there is no float value for " + guiKey8;
                             }
                             var value11: Float = cast(v09, Float) * 0.01;
                             var padding = value11 * w() * 1.5; cgw.paddingLeft = Std.int(padding); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(1) }), function(): Void {
                         });
                             var v010: Null<Float>;
-                            var rpGuiKey9 = "op_paddingLeftMain";
-                            v010 = Data.gui.byId.get(rpGuiKey9).v0;
+                            var guiKey9 = "op_paddingLeftMain";
+                            v010 = Data.gui.byId.get(guiKey9).v0;
                             if (v010 == null) {
-                                throw "Castle - GUI : there is no float value for " + rpGuiKey9;
+                                throw "Castle - GUI : there is no float value for " + guiKey9;
                             }
                             var value12: Float = cast(v010, Float) * 0.01;
                             var padding = value12 * w() * 1.5; cgw.paddingLeft = Std.int(padding); }
@@ -1158,30 +1158,30 @@ class CustomGame extends Process {
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(2) }), function(): Void {
                         });
                             var v011: Null<Float>;
-                            var rpGuiKey10 = "op_paddingLeftMain";
-                            v011 = Data.gui.byId.get(rpGuiKey10).v0;
+                            var guiKey10 = "op_paddingLeftMain";
+                            v011 = Data.gui.byId.get(guiKey10).v0;
                             if (v011 == null) {
-                                throw "Castle - GUI : there is no float value for " + rpGuiKey10;
+                                throw "Castle - GUI : there is no float value for " + guiKey10;
                             }
                             var value13: Float = cast(v011, Float) * 0.01;
                             var padding = value13 * w() * 1.5; cgw.paddingLeft = Std.int(padding); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(2) }), function(): Void {
                         });
                             var v012: Null<Float>;
-                            var rpGuiKey11 = "op_paddingLeftMain";
-                            v012 = Data.gui.byId.get(rpGuiKey11).v0;
+                            var guiKey11 = "op_paddingLeftMain";
+                            v012 = Data.gui.byId.get(guiKey11).v0;
                             if (v012 == null) {
-                                throw "Castle - GUI : there is no float value for " + rpGuiKey11;
+                                throw "Castle - GUI : there is no float value for " + guiKey11;
                             }
                             var value14: Float = cast(v012, Float) * 0.01;
                             var padding = value14 * w() * 1.5; cgw.paddingLeft = Std.int(padding); }
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t._("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ diff: Lang.getDifficultyName(2) }), function(): Void {
                         });
                             var v013: Null<Float>;
-                            var rpGuiKey12 = "op_paddingLeftMain";
-                            v013 = Data.gui.byId.get(rpGuiKey12).v0;
+                            var guiKey12 = "op_paddingLeftMain";
+                            v013 = Data.gui.byId.get(guiKey12).v0;
                             if (v013 == null) {
-                                throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                                throw "Castle - GUI : there is no float value for " + guiKey12;
                             }
                             var value15: Float = cast(v013, Float) * 0.01;
                             var padding = value15 * w() * 1.5; cgw.paddingLeft = Std.int(padding); }
@@ -1351,23 +1351,23 @@ class CustomGame extends Process {
         if (slotCustom != null) {
             cgw.onUpdate = function(): Void {
                     var controller2: tool.Controller.ControllerAccess = this.controller;
-                    var rtInputAction146: Int = 20;
+                    var inputAction: Int = 20;
                     var isPressed: Bool;
                     if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                         var parent2: tool.Controller = controller2.parent;
-                        if (!parent2.padIsPressed(parent2.bindings.padA[rtInputAction146]) && !parent2.padIsPressed(parent2.bindings.padB[rtInputAction146]) && !parent2.padIsPressed(parent2.bindings.padC[rtInputAction146])) {
-                            var primary: Int = parent2.bindings.primary[rtInputAction146];
+                        if (!parent2.padIsPressed(parent2.bindings.padA[inputAction]) && !parent2.padIsPressed(parent2.bindings.padB[inputAction]) && !parent2.padIsPressed(parent2.bindings.padC[inputAction])) {
+                            var primary: Int = parent2.bindings.primary[inputAction];
                             var isPressed2: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isPressed(primary));
                             var isPressed3: Bool;
                             if (!isPressed2) {
-                                var customStageWidth: Int = parent2.bindings.secondary[rtInputAction146];
+                                var customStageWidth: Int = parent2.bindings.secondary[inputAction];
                                 isPressed3 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                                     || customStageWidth < 0 ? false : hxd.Key.isPressed(customStageWidth);
                             } else {
                                 isPressed3 = true;
                             }
                             if (!isPressed3) {
-                                var third: Int = parent2.bindings.third[rtInputAction146];
+                                var third: Int = parent2.bindings.third[inputAction];
                                 isPressed = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third));
                             } else {
                                 isPressed = true;
@@ -1386,23 +1386,23 @@ class CustomGame extends Process {
                         this.flash();
                     } else {
                         var controller3: tool.Controller.ControllerAccess = this.controller;
-                        var rtInputAction2640: Int = 21;
+                        var inputAction2: Int = 21;
                         var isPressed4: Bool;
                         if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                             var parent3: tool.Controller = controller3.parent;
-                            if (!parent3.padIsPressed(parent3.bindings.padA[rtInputAction2640]) && !parent3.padIsPressed(parent3.bindings.padB[rtInputAction2640]) && !parent3.padIsPressed(parent3.bindings.padC[rtInputAction2640])) {
-                                var primary2: Int = parent3.bindings.primary[rtInputAction2640];
+                            if (!parent3.padIsPressed(parent3.bindings.padA[inputAction2]) && !parent3.padIsPressed(parent3.bindings.padB[inputAction2]) && !parent3.padIsPressed(parent3.bindings.padC[inputAction2])) {
+                                var primary2: Int = parent3.bindings.primary[inputAction2];
                                 var isPressed5: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isPressed(primary2));
                                 var isPressed6: Bool;
                                 if (!isPressed5) {
-                                    var secondary: Int = parent3.bindings.secondary[rtInputAction2640];
+                                    var secondary: Int = parent3.bindings.secondary[inputAction2];
                                     isPressed6 = parent3.mode & tool.Controller.ENABLE_KEY == 0
                                         || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                                 } else {
                                     isPressed6 = true;
                                 }
                                 if (!isPressed6) {
-                                    var third2: Int = parent3.bindings.third[rtInputAction2640];
+                                    var third2: Int = parent3.bindings.third[inputAction2];
                                     isPressed4 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isPressed(third2));
                                 } else {
                                     isPressed4 = true;
@@ -1601,11 +1601,11 @@ class CustomGame extends Process {
         var lastPage: Int;
         var frameData: FrameData;
         {
-            var rpLib: libs.heaps.slib.SpriteLib = null;
+            var lib: libs.heaps.slib.SpriteLib = null;
             var groupName: String = (cgw.isEnable ? "checkOn" : "checkOff");
-            var rpFrame = 0;
-            if (rpLib != null) {
-                if (rpLib.pages == null || rpLib.pages.length == 0) {
+            var frame = 0;
+            if (lib != null) {
+                if (lib.pages == null || lib.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (groupName == null) {
@@ -1616,13 +1616,13 @@ class CustomGame extends Process {
                 if (bmp.allocated && bmp.lib != null) {
                     bmp.lib.removeChild(bmp);
                 }
-                bmp.lib = rpLib;
+                bmp.lib = lib;
                 if (bmp.allocated) {
                     bmp.lib.addChild(bmp);
                 }
                 if (bmp.pivot.isUndefined) {
-                    var rpDefY = bmp.lib.defaultCenterY;
-                    bmp.setCenterRatio(bmp.lib.defaultCenterX, rpDefY);
+                    var defY = bmp.lib.defaultCenterY;
+                    bmp.setCenterRatio(bmp.lib.defaultCenterX, defY);
                 }
             }
             if (groupName != null && groupName != bmp.groupName) {
@@ -1634,9 +1634,9 @@ class CustomGame extends Process {
                 var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 bmp.group = currentGroup;
                 var lib2: libs.heaps.slib.SpriteLib = bmp.lib;
-                bmp.frameData = lib2.getFrameData(bmp.groupName, rpFrame);
+                bmp.frameData = lib2.getFrameData(bmp.groupName, frame);
                 if (bmp.frameData == null) {
-                    throw 'Unknown frame: ${bmp.groupName}($rpFrame)';
+                    throw 'Unknown frame: ${bmp.groupName}($frame)';
                 }
                 if (bmp.rawTile == null) {
                     bmp.rawTile = bmp.lib.pages[bmp.frameData.page].clone();
@@ -1647,7 +1647,7 @@ class CustomGame extends Process {
                     bmp.onPageChange();
                 }
                 bmp.lastPage = bmp.frameData.page;
-                bmp.setFrame(rpFrame);
+                bmp.setFrame(frame);
             } else {
                 bmp.setEmptyTexture();
             }
@@ -1884,8 +1884,8 @@ class CustomGame extends Process {
             } else {
                 customStageWidth3 = hxd.Window.getInstance().width;
             }
-            var rpMaxSt: Float = Std.int(customStageWidth3 * 0.75);
-            st.maxWidthWanted = rpMaxSt;
+            var maxSt: Float = Std.int(customStageWidth3 * 0.75);
+            st.maxWidthWanted = maxSt;
             st.onResize();
         }
         cgw.addSpacing(Std.int(this.pixelScale * 20.0));
@@ -1932,11 +1932,11 @@ class CustomGame extends Process {
         var frameData: FrameData;
         cgw.set_isEnable(!cgw.isEnable);
         {
-            var rpLib: libs.heaps.slib.SpriteLib = null;
+            var lib: libs.heaps.slib.SpriteLib = null;
             var groupName: String = (cgw.isEnable ? "checkOn" : "checkOff");
-            var rpFrame = 0;
-            if (rpLib != null) {
-                if (rpLib.pages == null || rpLib.pages.length == 0) {
+            var frame = 0;
+            if (lib != null) {
+                if (lib.pages == null || lib.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (groupName == null) {
@@ -1947,13 +1947,13 @@ class CustomGame extends Process {
                 if (bmp.allocated && bmp.lib != null) {
                     bmp.lib.removeChild(bmp);
                 }
-                bmp.lib = rpLib;
+                bmp.lib = lib;
                 if (bmp.allocated) {
                     bmp.lib.addChild(bmp);
                 }
                 if (bmp.pivot.isUndefined) {
-                    var rpDefY = bmp.lib.defaultCenterY;
-                    bmp.setCenterRatio(bmp.lib.defaultCenterX, rpDefY);
+                    var defY = bmp.lib.defaultCenterY;
+                    bmp.setCenterRatio(bmp.lib.defaultCenterX, defY);
                 }
             }
             if (groupName != null && groupName != bmp.groupName) {
@@ -1965,9 +1965,9 @@ class CustomGame extends Process {
                 var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 bmp.group = currentGroup;
                 var lib2: libs.heaps.slib.SpriteLib = bmp.lib;
-                bmp.frameData = lib2.getFrameData(bmp.groupName, rpFrame);
+                bmp.frameData = lib2.getFrameData(bmp.groupName, frame);
                 if (bmp.frameData == null) {
-                    throw 'Unknown frame: ${bmp.groupName}($rpFrame)';
+                    throw 'Unknown frame: ${bmp.groupName}($frame)';
                 }
                 if (bmp.rawTile == null) {
                     bmp.rawTile = bmp.lib.pages[bmp.frameData.page].clone();
@@ -1978,7 +1978,7 @@ class CustomGame extends Process {
                     bmp.onPageChange();
                 }
                 bmp.lastPage = bmp.frameData.page;
-                bmp.setFrame(rpFrame);
+                bmp.setFrame(frame);
             } else {
                 bmp.setEmptyTexture();
             }
@@ -2373,11 +2373,11 @@ class CustomGame extends Process {
         var lastPage: Int;
         var frameData: FrameData;
         {
-            var rpLib: libs.heaps.slib.SpriteLib = null;
+            var lib: libs.heaps.slib.SpriteLib = null;
             var groupName: String = (cgw.isEnable ? "checkOn" : "checkOff");
-            var rpFrame = 0;
-            if (rpLib != null) {
-                if (rpLib.pages == null || rpLib.pages.length == 0) {
+            var frame = 0;
+            if (lib != null) {
+                if (lib.pages == null || lib.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (groupName == null) {
@@ -2388,7 +2388,7 @@ class CustomGame extends Process {
                 if (bmp.allocated && bmp.lib != null) {
                     bmp.lib.removeChild(bmp);
                 }
-                bmp.lib = rpLib;
+                bmp.lib = lib;
                 if (bmp.allocated) {
                     bmp.lib.addChild(bmp);
                 }
@@ -2405,9 +2405,9 @@ class CustomGame extends Process {
                 var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 bmp.group = currentGroup;
                 var lib2: libs.heaps.slib.SpriteLib = bmp.lib;
-                bmp.frameData = lib2.getFrameData(bmp.groupName, rpFrame);
+                bmp.frameData = lib2.getFrameData(bmp.groupName, frame);
                 if (bmp.frameData == null) {
-                    throw 'Unknown frame: ${bmp.groupName}($rpFrame)';
+                    throw 'Unknown frame: ${bmp.groupName}($frame)';
                 }
                 if (bmp.rawTile == null) {
                     bmp.rawTile = bmp.lib.pages[bmp.frameData.page].clone();
@@ -2418,7 +2418,7 @@ class CustomGame extends Process {
                     bmp.onPageChange();
                 }
                 bmp.lastPage = bmp.frameData.page;
-                bmp.setFrame(rpFrame);
+                bmp.setFrame(frame);
             } else {
                 bmp.setEmptyTexture();
             }
@@ -3059,8 +3059,8 @@ class CustomGame extends Process {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 this.select(this.curWidgetId + 1);
                 var cd2: Cooldown = this.cd;
-                var rtTimer911 = this.cd;
-                cd2.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * rtTimer911.baseFps, true, null);
+                var timer = this.cd;
+                cd2.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * timer.baseFps, true, null);
                 var cd3: Cooldown = this.cd;
                 cd3.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }
@@ -3076,8 +3076,8 @@ class CustomGame extends Process {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 this.select(this.curWidgetId - 1);
                 var cd4: Cooldown = this.cd;
-                var rtTimer1935 = this.cd;
-                cd4.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * rtTimer1935.baseFps, true, null);
+                var timer2 = this.cd;
+                cd4.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * timer2.baseFps, true, null);
                 var cd5: Cooldown = this.cd;
                 cd5.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }

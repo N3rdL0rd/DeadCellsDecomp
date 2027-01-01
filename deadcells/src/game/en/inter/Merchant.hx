@@ -60,8 +60,8 @@ class Merchant extends en.Interactive {
         super.initGfx();
         if (this._level.map.infos.dlcId == Data.DlcKind.Purple) {
             {
-            var rtMotionSelf = this;
-            rtMotionSelf.dir = rtMotionSelf.dir * -1;
+            var motionSelf = this;
+            motionSelf.dir = motionSelf.dir * -1;
             }
             switch (Type.enumIndex(this.type)) {
                 case 2:

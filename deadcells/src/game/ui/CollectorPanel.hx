@@ -250,9 +250,9 @@ class CollectorPanel extends Process {
         if (group2 == 9) {
             str = Lang.t.get("Amélioration {permanente@PE}", null);
         } else {
-            var rpTier0 = "Brutality";
+            var tier = "Brutality";
             i.getItemData();
-            var flag: Bool = i._itemData.tier1Id.toString() == rpTier0 || i.getItemData().tier2Id.toString() == rpTier0;
+            var flag: Bool = i._itemData.tier1Id.toString() == tier || i.getItemData().tier2Id.toString() == tier;
             var noTier: Bool;
             if (flag) {
                 i.getItemData();
@@ -264,9 +264,9 @@ class CollectorPanel extends Process {
             if (noTier) {
                 str = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Brutalité@BR}", null)));
             } else {
-                var rpTier1 = "Tactic";
+                var tier2 = "Tactic";
                 i.getItemData();
-                var flag4: Bool = i._itemData.tier1Id.toString() == rpTier1 || i.getItemData().tier2Id.toString() == rpTier1;
+                var flag4: Bool = i._itemData.tier1Id.toString() == tier2 || i.getItemData().tier2Id.toString() == tier2;
                 var noTier: Bool;
                 if (flag4) {
                     i.getItemData();
@@ -278,9 +278,9 @@ class CollectorPanel extends Process {
                 if (noTier) {
                     str = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Tactique@TA}", null)));
                 } else {
-                    var rpTier2 = "Survival";
+                    var tier3 = "Survival";
                     i.getItemData();
-                    var flag7: Bool = i._itemData.tier1Id.toString() == rpTier2 || i.getItemData().tier2Id.toString() == rpTier2;
+                    var flag7: Bool = i._itemData.tier1Id.toString() == tier3 || i.getItemData().tier2Id.toString() == tier3;
                     var noTier: Bool;
                     if (flag7) {
                         i.getItemData();
@@ -292,42 +292,42 @@ class CollectorPanel extends Process {
                     if (noTier) {
                         str = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Survie@SU}", null)));
                     } else {
-                        var rpTier3 = "Brutality";
+                        var tier4 = "Brutality";
                         i.getItemData();
-                        var flag11: Bool = i._itemData.tier1Id.toString() == rpTier3
-                            || i.getItemData().tier2Id.toString() == rpTier3;
+                        var flag11: Bool = i._itemData.tier1Id.toString() == tier4
+                            || i.getItemData().tier2Id.toString() == tier4;
                         var flag12: Bool;
                         if (flag11) {
-                            var rpTier4 = "Tactic";
-                            flag12 = i.getItemData().tier1Id.toString() == rpTier4
-                                || i.getItemData().tier2Id.toString() == rpTier4;
+                            var tier5 = "Tactic";
+                            flag12 = i.getItemData().tier1Id.toString() == tier5
+                                || i.getItemData().tier2Id.toString() == tier5;
                         } else {
                             flag12 = false;
                         }
                         if (flag12) {
                             str = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Brutalité@BR} / {Tactique@TA}", null)));
                         } else {
-                            var rpTier5 = "Brutality";
+                            var tier6 = "Brutality";
                             i.getItemData();
-                            if (i._itemData.tier1Id.toString() == rpTier5 || i.getItemData().tier2Id.toString() == rpTier5) {
-                                var rpTier6 = "Survival";
-                                n2 = i.getItemData().tier1Id.toString() == rpTier6
-                                    || i.getItemData().tier2Id.toString() == rpTier6;
+                            if (i._itemData.tier1Id.toString() == tier6 || i.getItemData().tier2Id.toString() == tier6) {
+                                var tier7 = "Survival";
+                                n2 = i.getItemData().tier1Id.toString() == tier7
+                                    || i.getItemData().tier2Id.toString() == tier7;
                             } else {
                                 n2 = false;
                             }
                             if (n2) {
                                 str = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Brutalité@BR} / {Survie@SU}", null)));
                             } else {
-                                var rpTier7 = "Tactic";
+                                var tier8 = "Tactic";
                                 i.getItemData();
-                                var flag9: Bool = i._itemData.tier1Id.toString() == rpTier7
-                                    || i.getItemData().tier2Id.toString() == rpTier7;
+                                var flag9: Bool = i._itemData.tier1Id.toString() == tier8
+                                    || i.getItemData().tier2Id.toString() == tier8;
                                 var flag14: Bool;
                                 if (flag9) {
-                                    var rpTier8 = "Survival";
-                                    flag14 = i.getItemData().tier1Id.toString() == rpTier8
-                                        || i.getItemData().tier2Id.toString() == rpTier8;
+                                    var tier9 = "Survival";
+                                    flag14 = i.getItemData().tier1Id.toString() == tier9
+                                        || i.getItemData().tier2Id.toString() == tier9;
                                 } else {
                                     flag14 = false;
                                 }
@@ -345,10 +345,10 @@ class CollectorPanel extends Process {
         var title: Text = Assets.makeText(str, null, true, fTitle);
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", flow);
         var line1: HSprite = hSprite;
-        var rpGuiKey = "co_alphaLine";
-        var v02: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
+        var guiKey = "co_alphaLine";
+        var v02: Null<Float> = Data.gui.byId.get(guiKey).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey;
+            throw "Castle - GUI : there is no float value for " + guiKey;
         }
         line1.alpha = cast(v02, Float);
         var desc: Text = Assets.makeText(i.getGameplayDesc(null), null, true, flow);
@@ -362,10 +362,10 @@ class CollectorPanel extends Process {
         var lore: Text = Assets.makeText(str2, Text.COLORS.get("ST"), true, fLore);
         var hSprite2: HSprite = Assets.ui.h_get("walterWhite", flow);
         var line2: HSprite = hSprite2;
-        var rpGuiKey2 = "co_alphaLine";
-        var v03: Null<Float> = Data.gui.byId.get(rpGuiKey2).v0;
+        var guiKey2 = "co_alphaLine";
+        var v03: Null<Float> = Data.gui.byId.get(guiKey2).v0;
         if (v03 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey2;
+            throw "Castle - GUI : there is no float value for " + guiKey2;
         }
         line2.alpha = cast(v03, Float);
         var status: Text = Assets.makeText(null, null, true, flow);
@@ -451,11 +451,11 @@ class CollectorPanel extends Process {
         var value: Float = this.pixelScale * 6.0;
         var maxWidth: Int = cast(maxWidth5, Int);
         var value2: Int = Std.int(value);
-        var rpPos: Float = maxWidth - value2;
-        line1.scaleX = rpPos;
+        var pos: Float = maxWidth - value2;
+        line1.scaleX = pos;
         var pixelScale: Float = this.pixelScale;
-        var rpPos2: Float = pixelScale;
-        line1.scaleY = rpPos2;
+        var pos2: Float = pixelScale;
+        line1.scaleY = pos2;
         var paddingLeft2: Int = Std.int(this.pixelScale * 3.0);
         flow.getProperties(line1).paddingLeft = paddingLeft2;
         var paddingLeft: Int = Std.int(this.pixelScale * 5.0);
@@ -484,11 +484,11 @@ class CollectorPanel extends Process {
         var value3: Float = this.pixelScale * 6.0;
         var maxWidth8: Int = cast(maxWidth7, Int);
         var value4: Int = Std.int(value3);
-        var rpPos3: Float = maxWidth8 - value4;
-        line2.scaleX = rpPos3;
+        var pos3: Float = maxWidth8 - value4;
+        line2.scaleX = pos3;
         var pixelScale2: Float = this.pixelScale;
-        var rpPos4: Float = pixelScale2;
-        line2.scaleY = rpPos4;
+        var pos4: Float = pixelScale2;
+        line2.scaleY = pos4;
         var paddingLeft3: Int = Std.int(this.pixelScale * 3.0);
         flow.getProperties(line2).paddingLeft = paddingLeft3;
         var paddingLeft4: Int = Std.int(this.pixelScale * 5.0);
@@ -711,8 +711,8 @@ class CollectorPanel extends Process {
         if (cd2.has("animCells")) {
             flag = true;
         } else {
-            var rtCallback: Void->Void = null;
-            cd2.setF("animCells", value, true, rtCallback);
+            var callback: Void->Void = null;
+            cd2.setF("animCells", value, true, callback);
             flag = false;
         }
         if (!flag || done) {
@@ -755,24 +755,24 @@ class CollectorPanel extends Process {
                 var value3: Float = Math.random() * 3.0;
                 var p: HParticle = this.fxPool.alloc(this.fxSb, fxDotWhite, tX, value2 + value3, (null:AllocPos), null);
                 var color: Int = cast(Text.COLORS.get("CE"), Int);
-                var rtFactor = 1.0;
+                var factor = 1.0;
                 var red: Float;
-                var rtWhitevar90 = 16777215;
-                red = (rtWhitevar90 >>> 16 : UInt);
+                var whitevar = 16777215;
+                red = (whitevar >>> 16 : UInt);
                 var red2: Float = (color >>> 16 : UInt);
-                var mixedRed: Float = red + (red2 - red) * rtFactor;
+                var mixedRed: Float = red + (red2 - red) * factor;
                 p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
                 var green: Float;
-                var rtWhitevar108 = 16777215;
-                green = (rtWhitevar108 >>> 8 & 255 : UInt);
+                var whitevar2 = 16777215;
+                green = (whitevar2 >>> 8 & 255 : UInt);
                 var green2: Float = (color >>> 8 & 255 : UInt);
-                var mixedGreen: Float = green + (green2 - green) * rtFactor;
+                var mixedGreen: Float = green + (green2 - green) * factor;
                 p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
                 var value10: Float;
-                var rtWhitevar127 = 16777215;
-                value10 = (rtWhitevar127 & 255 : UInt);
+                var whitevar3 = 16777215;
+                value10 = (whitevar3 & 255 : UInt);
                 var blue: Float = (color & 255 : UInt);
-                var value12: Float = value10 + (blue - value10) * rtFactor;
+                var value12: Float = value10 + (blue - value10) * factor;
                 p.b = Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) / 255.0;
                 p.dx = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
                 p.dy = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
@@ -1667,10 +1667,10 @@ class MetaList extends h2d.Flow {
             } else {
                 var tw2: Tweenie = CollectorPanel.ME.tw;
                 var v02: Null<Float>;
-                var rtGui4510 = "ts_speedCursor";
-                v02 = Data.gui.byId.get(rtGui4510).v0;
+                var gui = "ts_speedCursor";
+                v02 = Data.gui.byId.get(gui).v0;
                 if (v02 == null) {
-                    throw "Castle - GUI : there is no float value for " + rtGui4510;
+                    throw "Castle - GUI : there is no float value for " + gui;
                 }
 
                 tw2.createS(this.listFlow.y, newY, TType.TEaseOut, cast(v02, Float));
@@ -1695,10 +1695,10 @@ class MetaList extends h2d.Flow {
                 newY = -(ptY + entry22.hei - this.listMask.height);
                 var tw3: Tweenie = CollectorPanel.ME.tw;
                 var v03: Null<Float>;
-                var rtGui6114 = "ts_speedCursor";
-                v03 = Data.gui.byId.get(rtGui6114).v0;
+                var gui2 = "ts_speedCursor";
+                v03 = Data.gui.byId.get(gui2).v0;
                 if (v03 == null) {
-                    throw "Castle - GUI : there is no float value for " + rtGui6114;
+                    throw "Castle - GUI : there is no float value for " + gui2;
                 }
 
                 tw3.createS(this.listFlow.y, newY, TType.TEaseOut, cast(v03, Float));
@@ -1707,10 +1707,10 @@ class MetaList extends h2d.Flow {
                     newY = -ptY;
                     var tw4: Tweenie = CollectorPanel.ME.tw;
                     var v04: Null<Float>;
-                    var rtGui6984 = "ts_speedCursor";
-                    v04 = Data.gui.byId.get(rtGui6984).v0;
+                    var gui3 = "ts_speedCursor";
+                    v04 = Data.gui.byId.get(gui3).v0;
                     if (v04 == null) {
-                        throw "Castle - GUI : there is no float value for " + rtGui6984;
+                        throw "Castle - GUI : there is no float value for " + gui3;
                     }
 
                     tw4.createS(this.listFlow.y, newY, TType.TEaseOut, cast(v04, Float));

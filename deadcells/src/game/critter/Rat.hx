@@ -183,8 +183,8 @@ class Rat extends Critter {
                 y++;
             }
             var levelMap4: LevelMap = this.level.map;
-            var rpX = this.cx;
-            if (!(rpX >= 0 && rpX < levelMap4.wid && y >= 0 && y < levelMap4.hei)) {
+            var x = this.cx;
+            if (!(x >= 0 && x < levelMap4.wid && y >= 0 && y < levelMap4.hei)) {
                 super.dispose();
                 return;
             }
@@ -293,16 +293,16 @@ class Rat extends Critter {
                     (this : Critter).dir = n8 > 0 ? 1 : (n8 < 0 ? -1 : (this : Critter).dir);
                     }
                         var cd10: Cooldown = this.cd;
-                    var rpCd = this.cd;
-                        cd10.setF("switchDir", (2.0 + Math.random() * 4.0) * rpCd.baseFps, true, null);
+                    var cd = this.cd;
+                        cd10.setF("switchDir", (2.0 + Math.random() * 4.0) * cd.baseFps, true, null);
                     }
                 }
             }
         } else {
             if (!this.cd.has("lookBackLock")) {
                 var cd11: Cooldown = this.cd;
-                    var rpCd = this.cd;
-                cd11.setF("lookingBack", (0.3 + Math.random() * 0.3) * rpCd.baseFps, true, null);
+                    var cd = this.cd;
+                cd11.setF("lookingBack", (0.3 + Math.random() * 0.3) * cd.baseFps, true, null);
                 var cd12: Cooldown = this.cd;
                 var cd13: Cooldown = this.cd;
                 var frames: Float = this.cd.getF("lookingBack");
@@ -311,8 +311,8 @@ class Rat extends Critter {
             }
             if (!this.cd.has("sitLock")) {
                 var cd14: Cooldown = this.cd;
-                    var rpCd = this.cd;
-                cd14.setF("sitting", (0.5 + Math.random() * 1.5) * rpCd.baseFps, true, null);
+                    var cd = this.cd;
+                cd14.setF("sitting", (0.5 + Math.random() * 1.5) * cd.baseFps, true, null);
                 var cd15: Cooldown = this.cd;
                 var cd16: Cooldown = this.cd;
                 var frames2: Float = this.cd.getF("sitting");
@@ -322,8 +322,8 @@ class Rat extends Critter {
             if (!this.cd.has("moveLock")) {
                 this.spd = 0.6 + Math.random() * 0.7000000000000001;
                 var cd17: Cooldown = this.cd;
-                    var rpCd = this.cd;
-                cd17.setF("moving", (0.1 + Math.random() * 1.0999999999999999) * rpCd.baseFps, true, null);
+                    var cd = this.cd;
+                cd17.setF("moving", (0.1 + Math.random() * 1.0999999999999999) * cd.baseFps, true, null);
                 var cd18: Cooldown = this.cd;
                 var cd19: Cooldown = this.cd;
                 var frames3: Float = this.cd.getF("moving");

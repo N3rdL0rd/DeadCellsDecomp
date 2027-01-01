@@ -94,8 +94,8 @@ class AnathemaProjectile extends Entity {
                 if (lastCx >= 0 && lastCx < levelMap3.wid && lastCy >= 0 && lastCy < levelMap3.hei) {
                     if (levelMap3.collisions[lastCx + lastCy * levelMap3.wid] & 8 != 0) {
                         if (levelMap3.hasColl(lastCx, lastCy + 1)) {
-                            var rpAbove = lastCy - 1;
-                            flag2 = lastCx >= 0 && lastCx < levelMap3.wid && rpAbove >= 0 && rpAbove < levelMap3.hei && levelMap3.collisions[lastCx + rpAbove * levelMap3.wid] & 512 != 0;
+                            var above = lastCy - 1;
+                            flag2 = lastCx >= 0 && lastCx < levelMap3.wid && above >= 0 && above < levelMap3.hei && levelMap3.collisions[lastCx + above * levelMap3.wid] & 512 != 0;
                         } else {
                             flag2 = true;
                         }
@@ -139,8 +139,8 @@ class AnathemaProjectile extends Entity {
                     if (cx >= 0 && cx < levelMap7.wid && cy >= 0 && cy < levelMap7.hei) {
                         if (levelMap7.collisions[cx + cy * levelMap7.wid] & 8 != 0) {
                             if (levelMap7.hasColl(cx, cy + 1)) {
-                                var rpAbove3 = cy - 1;
-                                flag6 = cx >= 0 && cx < levelMap7.wid && rpAbove3 >= 0 && rpAbove3 < levelMap7.hei && levelMap7.collisions[cx + rpAbove3 * levelMap7.wid] & 512 != 0;
+                                var above2 = cy - 1;
+                                flag6 = cx >= 0 && cx < levelMap7.wid && above2 >= 0 && above2 < levelMap7.hei && levelMap7.collisions[cx + above2 * levelMap7.wid] & 512 != 0;
                             } else {
                                 flag6 = true;
                             }
@@ -221,8 +221,8 @@ class AnathemaProjectile extends Entity {
                             if (lastCy3 >= 0 && lastCy3 < levelMap11.wid && i >= 0 && i < levelMap11.hei) {
                                 if (levelMap11.collisions[lastCy3 + i * levelMap11.wid] & 8 != 0) {
                                     if (levelMap11.hasColl(lastCy3, i + 1)) {
-                                        var rpAbove5 = i - 1;
-                                        flag12 = lastCy3 >= 0 && lastCy3 < levelMap11.wid && rpAbove5 >= 0 && rpAbove5 < levelMap11.hei && levelMap11.collisions[lastCy3 + rpAbove5 * levelMap11.wid] & 512 != 0;
+                                        var above3 = i - 1;
+                                        flag12 = lastCy3 >= 0 && lastCy3 < levelMap11.wid && above3 >= 0 && above3 < levelMap11.hei && levelMap11.collisions[lastCy3 + above3 * levelMap11.wid] & 512 != 0;
                                     } else {
                                         flag12 = true;
                                     }
@@ -277,8 +277,8 @@ class AnathemaProjectile extends Entity {
                             if (i2 >= 0 && i2 < levelMap15.wid && lastCy3 >= 0 && lastCy3 < levelMap15.hei) {
                                 if (levelMap15.collisions[i2 + lastCy3 * levelMap15.wid] & 8 != 0) {
                                     if (levelMap15.hasColl(i2, lastCy3 + 1)) {
-                                        var rpAbove7 = lastCy3 - 1;
-                                        flag15 = i2 >= 0 && i2 < levelMap15.wid && rpAbove7 >= 0 && rpAbove7 < levelMap15.hei && levelMap15.collisions[i2 + rpAbove7 * levelMap15.wid] & 512 != 0;
+                                        var above4 = lastCy3 - 1;
+                                        flag15 = i2 >= 0 && i2 < levelMap15.wid && above4 >= 0 && above4 < levelMap15.hei && levelMap15.collisions[i2 + above4 * levelMap15.wid] & 512 != 0;
                                     } else {
                                         flag15 = true;
                                     }
@@ -347,8 +347,8 @@ class AnathemaProjectile extends Entity {
                         if (lastCx >= 0 && lastCx < levelMap3.wid && lastCy >= 0 && lastCy < levelMap3.hei) {
                             if (levelMap3.collisions[lastCx + lastCy * levelMap3.wid] & 8 != 0) {
                                 if (levelMap3.hasColl(lastCx, lastCy + 1)) {
-                                    var rpAbove = lastCy - 1;
-                                    flag2 = lastCx >= 0 && lastCx < levelMap3.wid && rpAbove >= 0 && rpAbove < levelMap3.hei && levelMap3.collisions[lastCx + rpAbove * levelMap3.wid] & 512 != 0;
+                                    var above = lastCy - 1;
+                                    flag2 = lastCx >= 0 && lastCx < levelMap3.wid && above >= 0 && above < levelMap3.hei && levelMap3.collisions[lastCx + above * levelMap3.wid] & 512 != 0;
                                 } else {
                                     flag2 = true;
                                 }
@@ -392,8 +392,8 @@ class AnathemaProjectile extends Entity {
                             if (cx >= 0 && cx < levelMap7.wid && cy >= 0 && cy < levelMap7.hei) {
                                 if (levelMap7.collisions[cx + cy * levelMap7.wid] & 8 != 0) {
                                     if (levelMap7.hasColl(cx, cy + 1)) {
-                                        var rpAbove3 = cy - 1;
-                                        flag6 = cx >= 0 && cx < levelMap7.wid && rpAbove3 >= 0 && rpAbove3 < levelMap7.hei && levelMap7.collisions[cx + rpAbove3 * levelMap7.wid] & 512 != 0;
+                                        var above2 = cy - 1;
+                                        flag6 = cx >= 0 && cx < levelMap7.wid && above2 >= 0 && above2 < levelMap7.hei && levelMap7.collisions[cx + above2 * levelMap7.wid] & 512 != 0;
                                     } else {
                                         flag6 = true;
                                     }
@@ -474,8 +474,8 @@ class AnathemaProjectile extends Entity {
                                     if (lastCy3 >= 0 && lastCy3 < levelMap11.wid && i >= 0 && i < levelMap11.hei) {
                                         if (levelMap11.collisions[lastCy3 + i * levelMap11.wid] & 8 != 0) {
                                             if (levelMap11.hasColl(lastCy3, i + 1)) {
-                                                var rpAbove5 = i - 1;
-                                                flag12 = lastCy3 >= 0 && lastCy3 < levelMap11.wid && rpAbove5 >= 0 && rpAbove5 < levelMap11.hei && levelMap11.collisions[lastCy3 + rpAbove5 * levelMap11.wid] & 512 != 0;
+                                                var above3 = i - 1;
+                                                flag12 = lastCy3 >= 0 && lastCy3 < levelMap11.wid && above3 >= 0 && above3 < levelMap11.hei && levelMap11.collisions[lastCy3 + above3 * levelMap11.wid] & 512 != 0;
                                             } else {
                                                 flag12 = true;
                                             }
@@ -531,8 +531,8 @@ class AnathemaProjectile extends Entity {
                                     if (i2 >= 0 && i2 < levelMap15.wid && lastCy3 >= 0 && lastCy3 < levelMap15.hei) {
                                         if (levelMap15.collisions[i2 + lastCy3 * levelMap15.wid] & 8 != 0) {
                                             if (levelMap15.hasColl(i2, lastCy3 + 1)) {
-                                                var rpAbove7 = lastCy3 - 1;
-                                                flag15 = i2 >= 0 && i2 < levelMap15.wid && rpAbove7 >= 0 && rpAbove7 < levelMap15.hei && levelMap15.collisions[i2 + rpAbove7 * levelMap15.wid] & 512 != 0;
+                                                var above4 = lastCy3 - 1;
+                                                flag15 = i2 >= 0 && i2 < levelMap15.wid && above4 >= 0 && above4 < levelMap15.hei && levelMap15.collisions[i2 + above4 * levelMap15.wid] & 512 != 0;
                                             } else {
                                                 flag15 = true;
                                             }

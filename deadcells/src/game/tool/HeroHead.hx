@@ -517,24 +517,24 @@ class HeroHead implements hxbit.Serializable {
                     }
                 };
             }
-            var rtIterator18556Rows = props.anims;
-            var rtIterator18556Index: Int = 0;
-            while (rtIterator18556Index < rtIterator18556Rows.length) {
-                var anim = rtIterator18556Rows[rtIterator18556Index++];
-                var rtIterator18692Rows = anim.states;
-                var rtIterator18692Index: Int = 0;
-                while (rtIterator18692Index < rtIterator18692Rows.length) {
-                    var state = rtIterator18692Rows[rtIterator18692Index++];
+            var iterator18556Rows = props.anims;
+            var iterator18556Index: Int = 0;
+            while (iterator18556Index < iterator18556Rows.length) {
+                var anim = iterator18556Rows[iterator18556Index++];
+                var iterator18692Rows = anim.states;
+                var iterator18692Index: Int = 0;
+                while (iterator18692Index < iterator18692Rows.length) {
+                    var state = iterator18692Rows[iterator18692Index++];
                     spr.anim.registerStateAnim(state.animId, getStateAnimPrio(anim.mode.toInt(), state.state.toInt()), state.animSpd, getStateAnimCond(anim.mode.toInt(), state.state.toInt()));
                     if (state.state == Data.CustomHead_properties_anims_states_state.Idle) {
                         spr.anim.play(state.animId, null, null).loop(null).onEnd(spr.anim.stopWithStateAnims);
                         this.isPlayingInitialAnim = true;
                     }
                 }
-                var rtIterator19245Rows = anim.transitions;
-                var rtIterator19245Index: Int = 0;
-                while (rtIterator19245Index < rtIterator19245Rows.length) {
-                    var trans = rtIterator19245Rows[rtIterator19245Index++];
+                var iterator19245Rows = anim.transitions;
+                var iterator19245Index: Int = 0;
+                while (iterator19245Index < iterator19245Rows.length) {
+                    var trans = iterator19245Rows[iterator19245Index++];
                     spr.anim.registerTransition(trans.from, trans.to, trans.animId, trans.animSpd, null, null);
                 }
             }
@@ -1554,7 +1554,7 @@ class HeroHead implements hxbit.Serializable {
         randRange = MLib.frandRange;
         rand = MLib.rand;
         rad = MLib.toRad;
-        var rpPower2 = Math.pow;
+        var power = Math.pow;
         mod = MLib.sMod;
         min = MLib.fmin;
         max = MLib.fmax;

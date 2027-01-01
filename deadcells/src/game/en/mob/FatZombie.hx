@@ -342,11 +342,11 @@ class FatZombie extends en.Mob {
                         if (e == null) {
                             dist = 99999.0;
                         } else {
-                            var rtX = (this.getFootX());
-                            var rtY = ((this.getFootY()) - this.hei * 0.5);
-                            var rtEX = (e.getFootX());
-                            var rtEY = (e.getFootY()) - (e.hei * 0.5);
-                            dist = Math.sqrt((rtX - rtEX) * (rtX - rtEX) + (rtY - rtEY) * (rtY - rtEY));
+                            var x = (this.getFootX());
+                            var y = ((this.getFootY()) - this.hei * 0.5);
+                            var eX = (e.getFootX());
+                            var eY = (e.getFootY()) - (e.hei * 0.5);
+                            dist = Math.sqrt((x - eX) * (x - eX) + (y - eY) * (y - eY));
                         }
                         var flag: Bool;
                         if (inf3.radius * 24.0 >= dist) {

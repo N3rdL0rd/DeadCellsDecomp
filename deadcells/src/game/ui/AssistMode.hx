@@ -71,8 +71,8 @@ class AssistMode extends OptionsBase {
         } else {
             customStageWidth = hxd.Window.getInstance().width;
         }
-        var rpPad = customStageWidth * 0.03;
-        scrollerFlow.paddingLeft = Std.int(rpPad);
+        var pad = customStageWidth * 0.03;
+        scrollerFlow.paddingLeft = Std.int(pad);
         super.addToggleWidget(Lang.t._("U29_REVEAL_MAP"), Lang.t._("U29_REVEAL_MAP_DESC"), function(): Bool {
             var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
             var revealMap: Bool = !Main.ME.options.assistMode.revealMap;

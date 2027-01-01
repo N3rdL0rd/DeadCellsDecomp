@@ -111,7 +111,7 @@ class TierInfo {
         iconWeapon.scaleY = pixelScale;
         var nameText: Text = new Text(this.fName, true, null);
         var tier3: String = this.tier;
-        var rpShortName:Bool = false;
+        var shortName:Bool = false;
         var untranslated: String;
         var t: Text;
         var untranslated2:String;
@@ -120,7 +120,7 @@ class TierInfo {
             var iiKind2: tool.InventItemKind = ii.kind;
             switch (iiKind2) {
                 case Weapon(_):
-                    var onlyName: String = ii.getOnlyName(rpShortName);
+                    var onlyName: String = ii.getOnlyName(shortName);
                     if (ii.hasLevels()) {
                         untranslated = (" " : LocaleString).add(ii.getNameSuffix());
                     } else {
@@ -128,7 +128,7 @@ class TierInfo {
                     }
                     untranslated = (onlyName : LocaleString).add(untranslated);
                 case Active(_):
-                    var onlyName2: String = ii.getOnlyName(rpShortName);
+                    var onlyName2: String = ii.getOnlyName(shortName);
                     var suffixText: String;
                     if (ii.hasLevels()) {
                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -137,7 +137,7 @@ class TierInfo {
                     }
                     untranslated = (onlyName2 : LocaleString).add(suffixText);
                 case Talisman(_):
-                    var onlyName3: String = ii.getOnlyName(rpShortName);
+                    var onlyName3: String = ii.getOnlyName(shortName);
                     var suffixText: String;
                     if (ii.hasLevels()) {
                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -146,7 +146,7 @@ class TierInfo {
                     }
                     untranslated = (onlyName3 : LocaleString).add(suffixText);
                 case BagItem(_):
-                    var onlyName4: String = ii.getOnlyName(rpShortName);
+                    var onlyName4: String = ii.getOnlyName(shortName);
                     var suffixText: String;
                     if (ii.hasLevels()) {
                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -157,7 +157,7 @@ class TierInfo {
                 case __D_Passive:
                     untranslated = "";
                 case Consumable(_):
-                    var onlyName5: String = ii.getOnlyName(rpShortName);
+                    var onlyName5: String = ii.getOnlyName(shortName);
                     var suffixText: String;
                     if (ii.hasLevels()) {
                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -166,7 +166,7 @@ class TierInfo {
                     }
                     untranslated = (onlyName5 : LocaleString).add(suffixText);
                 case PreciousLoot(_):
-                    var onlyName6: String = ii.getOnlyName(rpShortName);
+                    var onlyName6: String = ii.getOnlyName(shortName);
                     var suffixText: String;
                     if (ii.hasLevels()) {
                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -175,7 +175,7 @@ class TierInfo {
                     }
                     untranslated = (onlyName6 : LocaleString).add(suffixText);
                 case Meta(_):
-                    var onlyName7: String = ii.getOnlyName(rpShortName);
+                    var onlyName7: String = ii.getOnlyName(shortName);
                     var suffixText: String;
                     if (ii.hasLevels()) {
                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -184,7 +184,7 @@ class TierInfo {
                     }
                     untranslated = (onlyName7 : LocaleString).add(suffixText);
                 case Perk(_):
-                    var onlyName8: String = ii.getOnlyName(rpShortName);
+                    var onlyName8: String = ii.getOnlyName(shortName);
                     var suffixText: String;
                     if (ii.hasLevels()) {
                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -193,7 +193,7 @@ class TierInfo {
                     }
                     untranslated = (onlyName8 : LocaleString).add(suffixText);
                 case Skin(_):
-                    var onlyName9: String = ii.getOnlyName(rpShortName);
+                    var onlyName9: String = ii.getOnlyName(shortName);
                     var suffixText: String;
                     if (ii.hasLevels()) {
                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -202,7 +202,7 @@ class TierInfo {
                     }
                     untranslated = (onlyName9 : LocaleString).add(suffixText);
                 case Head(_):
-                    var onlyName10: String = ii.getOnlyName(rpShortName);
+                    var onlyName10: String = ii.getOnlyName(shortName);
                     var suffixText: String;
                     if (ii.hasLevels()) {
                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -211,7 +211,7 @@ class TierInfo {
                     }
                     untranslated = (onlyName10 : LocaleString).add(suffixText);
                 case Aspect(_):
-                    var onlyName11: String = ii.getOnlyName(rpShortName);
+                    var onlyName11: String = ii.getOnlyName(shortName);
                     var suffixText: String;
                     if (ii.hasLevels()) {
                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -220,7 +220,7 @@ class TierInfo {
                     }
                     untranslated = (onlyName11 : LocaleString).add(suffixText);
                 case BossRushStatueUnlock(_):
-                    var onlyName12: String = ii.getOnlyName(rpShortName);
+                    var onlyName12: String = ii.getOnlyName(shortName);
                     var suffixText: String;
                     if (ii.hasLevels()) {
                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -237,7 +237,7 @@ class TierInfo {
                 var iiKind3: tool.InventItemKind = ii.kind;
                 switch (iiKind3) {
                     case Weapon(_):
-                        var onlyName13: String = ii.getOnlyName(rpShortName);
+                        var onlyName13: String = ii.getOnlyName(shortName);
                         if (ii.hasLevels()) {
                             text = (" " : LocaleString).add(ii.getNameSuffix());
                         } else {
@@ -245,7 +245,7 @@ class TierInfo {
                         }
                         text = (onlyName13 : LocaleString).add(text);
                     case Active(_):
-                        var onlyName14: String = ii.getOnlyName(rpShortName);
+                        var onlyName14: String = ii.getOnlyName(shortName);
                         var suffixText: String;
                         if (ii.hasLevels()) {
                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -254,7 +254,7 @@ class TierInfo {
                         }
                         text = (onlyName14 : LocaleString).add(suffixText);
                     case Talisman(_):
-                        var onlyName15: String = ii.getOnlyName(rpShortName);
+                        var onlyName15: String = ii.getOnlyName(shortName);
                         var suffixText: String;
                         if (ii.hasLevels()) {
                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -263,7 +263,7 @@ class TierInfo {
                         }
                         text = (onlyName15 : LocaleString).add(suffixText);
                     case BagItem(_):
-                        var onlyName16: String = ii.getOnlyName(rpShortName);
+                        var onlyName16: String = ii.getOnlyName(shortName);
                         var suffixText: String;
                         if (ii.hasLevels()) {
                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -274,7 +274,7 @@ class TierInfo {
                     case __D_Passive:
                         text = "";
                     case Consumable(_):
-                        var onlyName17: String = ii.getOnlyName(rpShortName);
+                        var onlyName17: String = ii.getOnlyName(shortName);
                         var suffixText: String;
                         if (ii.hasLevels()) {
                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -283,7 +283,7 @@ class TierInfo {
                         }
                         text = (onlyName17 : LocaleString).add(suffixText);
                     case PreciousLoot(_):
-                        var onlyName18: String = ii.getOnlyName(rpShortName);
+                        var onlyName18: String = ii.getOnlyName(shortName);
                         var suffixText: String;
                         if (ii.hasLevels()) {
                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -292,7 +292,7 @@ class TierInfo {
                         }
                         text = (onlyName18 : LocaleString).add(suffixText);
                     case Meta(_):
-                        var onlyName19: String = ii.getOnlyName(rpShortName);
+                        var onlyName19: String = ii.getOnlyName(shortName);
                         var suffixText: String;
                         if (ii.hasLevels()) {
                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -301,7 +301,7 @@ class TierInfo {
                         }
                         text = (onlyName19 : LocaleString).add(suffixText);
                     case Perk(_):
-                        var onlyName20: String = ii.getOnlyName(rpShortName);
+                        var onlyName20: String = ii.getOnlyName(shortName);
                         var suffixText: String;
                         if (ii.hasLevels()) {
                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -310,7 +310,7 @@ class TierInfo {
                         }
                         text = (onlyName20 : LocaleString).add(suffixText);
                     case Skin(_):
-                        var onlyName21: String = ii.getOnlyName(rpShortName);
+                        var onlyName21: String = ii.getOnlyName(shortName);
                         var suffixText: String;
                         if (ii.hasLevels()) {
                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -319,7 +319,7 @@ class TierInfo {
                         }
                         text = (onlyName21 : LocaleString).add(suffixText);
                     case Head(_):
-                        var onlyName22: String = ii.getOnlyName(rpShortName);
+                        var onlyName22: String = ii.getOnlyName(shortName);
                         var suffixText: String;
                         if (ii.hasLevels()) {
                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -328,7 +328,7 @@ class TierInfo {
                         }
                         text = (onlyName22 : LocaleString).add(suffixText);
                     case Aspect(_):
-                        var onlyName23: String = ii.getOnlyName(rpShortName);
+                        var onlyName23: String = ii.getOnlyName(shortName);
                         var suffixText: String;
                         if (ii.hasLevels()) {
                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -337,7 +337,7 @@ class TierInfo {
                         }
                         text = (onlyName23 : LocaleString).add(suffixText);
                     case BossRushStatueUnlock(_):
-                        var onlyName24: String = ii.getOnlyName(rpShortName);
+                        var onlyName24: String = ii.getOnlyName(shortName);
                         var suffixText: String;
                         if (ii.hasLevels()) {
                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -447,14 +447,14 @@ class TierInfo {
                         ii._itemData = dataItem2.byId.get(untranslated);
                     }
                     var tier12: String = ii._itemData.tier1Id.toString();
-                    var rpNested:Bool = false;
+                    var nested:Bool = false;
                     var str: String;
                     if (ii.hasAffix("Legendary")) {
                         var langT3: GetText = Lang.t;
                         var iiKind6: tool.InventItemKind = ii.kind;
                         switch (iiKind6) {
                             case Weapon(_):
-                                var onlyName25: String = ii.getOnlyName(rpNested);
+                                var onlyName25: String = ii.getOnlyName(nested);
                                 if (ii.hasLevels()) {
                                     str = (" " : LocaleString).add(ii.getNameSuffix());
                                 } else {
@@ -462,7 +462,7 @@ class TierInfo {
                                 }
                                 str = (onlyName25 : LocaleString).add(str);
                             case Active(_):
-                                var onlyName26: String = ii.getOnlyName(rpNested);
+                                var onlyName26: String = ii.getOnlyName(nested);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -471,7 +471,7 @@ class TierInfo {
                                 }
                                 str = (onlyName26 : LocaleString).add(suffixText);
                             case Talisman(_):
-                                var onlyName27: String = ii.getOnlyName(rpNested);
+                                var onlyName27: String = ii.getOnlyName(nested);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -480,7 +480,7 @@ class TierInfo {
                                 }
                                 str = (onlyName27 : LocaleString).add(suffixText);
                             case BagItem(_):
-                                var onlyName28: String = ii.getOnlyName(rpNested);
+                                var onlyName28: String = ii.getOnlyName(nested);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -491,7 +491,7 @@ class TierInfo {
                             case __D_Passive:
                                 str = "";
                             case Consumable(_):
-                                var onlyName29: String = ii.getOnlyName(rpNested);
+                                var onlyName29: String = ii.getOnlyName(nested);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -500,7 +500,7 @@ class TierInfo {
                                 }
                                 str = (onlyName29 : LocaleString).add(suffixText);
                             case PreciousLoot(_):
-                                var onlyName30: String = ii.getOnlyName(rpNested);
+                                var onlyName30: String = ii.getOnlyName(nested);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -509,7 +509,7 @@ class TierInfo {
                                 }
                                 str = (onlyName30 : LocaleString).add(suffixText);
                             case Meta(_):
-                                var onlyName31: String = ii.getOnlyName(rpNested);
+                                var onlyName31: String = ii.getOnlyName(nested);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -518,7 +518,7 @@ class TierInfo {
                                 }
                                 str = (onlyName31 : LocaleString).add(suffixText);
                             case Perk(_):
-                                var onlyName32: String = ii.getOnlyName(rpNested);
+                                var onlyName32: String = ii.getOnlyName(nested);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -527,7 +527,7 @@ class TierInfo {
                                 }
                                 str = (onlyName32 : LocaleString).add(suffixText);
                             case Skin(_):
-                                var onlyName33: String = ii.getOnlyName(rpNested);
+                                var onlyName33: String = ii.getOnlyName(nested);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -536,7 +536,7 @@ class TierInfo {
                                 }
                                 str = (onlyName33 : LocaleString).add(suffixText);
                             case Head(_):
-                                var onlyName34: String = ii.getOnlyName(rpNested);
+                                var onlyName34: String = ii.getOnlyName(nested);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -545,7 +545,7 @@ class TierInfo {
                                 }
                                 str = (onlyName34 : LocaleString).add(suffixText);
                             case Aspect(_):
-                                var onlyName35: String = ii.getOnlyName(rpNested);
+                                var onlyName35: String = ii.getOnlyName(nested);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -554,7 +554,7 @@ class TierInfo {
                                 }
                                 str = (onlyName35 : LocaleString).add(suffixText);
                             case BossRushStatueUnlock(_):
-                                var onlyName36: String = ii.getOnlyName(rpNested);
+                                var onlyName36: String = ii.getOnlyName(nested);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -571,7 +571,7 @@ class TierInfo {
                             var iiKind7: tool.InventItemKind = ii.kind;
                             switch (iiKind7) {
                                 case Weapon(_):
-                                    var onlyName37: String = ii.getOnlyName(rpNested);
+                                    var onlyName37: String = ii.getOnlyName(nested);
                                     if (ii.hasLevels()) {
                                         str = (" " : LocaleString).add(ii.getNameSuffix());
                                     } else {
@@ -579,7 +579,7 @@ class TierInfo {
                                     }
                                     str = (onlyName37 : LocaleString).add(str);
                                 case Active(_):
-                                    var onlyName38: String = ii.getOnlyName(rpNested);
+                                    var onlyName38: String = ii.getOnlyName(nested);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -588,7 +588,7 @@ class TierInfo {
                                     }
                                     str = (onlyName38 : LocaleString).add(suffixText);
                                 case Talisman(_):
-                                    var onlyName39: String = ii.getOnlyName(rpNested);
+                                    var onlyName39: String = ii.getOnlyName(nested);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -597,7 +597,7 @@ class TierInfo {
                                     }
                                     str = (onlyName39 : LocaleString).add(suffixText);
                                 case BagItem(_):
-                                    var onlyName40: String = ii.getOnlyName(rpNested);
+                                    var onlyName40: String = ii.getOnlyName(nested);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -608,7 +608,7 @@ class TierInfo {
                                 case __D_Passive:
                                     str = "";
                                 case Consumable(_):
-                                    var onlyName41: String = ii.getOnlyName(rpNested);
+                                    var onlyName41: String = ii.getOnlyName(nested);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -617,7 +617,7 @@ class TierInfo {
                                     }
                                     str = (onlyName41 : LocaleString).add(suffixText);
                                 case PreciousLoot(_):
-                                    var onlyName42: String = ii.getOnlyName(rpNested);
+                                    var onlyName42: String = ii.getOnlyName(nested);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -626,7 +626,7 @@ class TierInfo {
                                     }
                                     str = (onlyName42 : LocaleString).add(suffixText);
                                 case Meta(_):
-                                    var onlyName43: String = ii.getOnlyName(rpNested);
+                                    var onlyName43: String = ii.getOnlyName(nested);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -635,7 +635,7 @@ class TierInfo {
                                     }
                                     str = (onlyName43 : LocaleString).add(suffixText);
                                 case Perk(_):
-                                    var onlyName44: String = ii.getOnlyName(rpNested);
+                                    var onlyName44: String = ii.getOnlyName(nested);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -644,7 +644,7 @@ class TierInfo {
                                     }
                                     str = (onlyName44 : LocaleString).add(suffixText);
                                 case Skin(_):
-                                    var onlyName45: String = ii.getOnlyName(rpNested);
+                                    var onlyName45: String = ii.getOnlyName(nested);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -653,7 +653,7 @@ class TierInfo {
                                     }
                                     str = (onlyName45 : LocaleString).add(suffixText);
                                 case Head(_):
-                                    var onlyName46: String = ii.getOnlyName(rpNested);
+                                    var onlyName46: String = ii.getOnlyName(nested);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -662,7 +662,7 @@ class TierInfo {
                                     }
                                     str = (onlyName46 : LocaleString).add(suffixText);
                                 case Aspect(_):
-                                    var onlyName47: String = ii.getOnlyName(rpNested);
+                                    var onlyName47: String = ii.getOnlyName(nested);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -671,7 +671,7 @@ class TierInfo {
                                     }
                                     str = (onlyName47 : LocaleString).add(suffixText);
                                 case BossRushStatueUnlock(_):
-                                    var onlyName48: String = ii.getOnlyName(rpNested);
+                                    var onlyName48: String = ii.getOnlyName(nested);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -776,7 +776,7 @@ class TierInfo {
                                     var iiKind10: tool.InventItemKind = ii.kind;
                                     switch (iiKind10) {
                                         case Weapon(_):
-                                            var onlyName49: String = ii.getOnlyName(rpNested);
+                                            var onlyName49: String = ii.getOnlyName(nested);
                                             if (ii.hasLevels()) {
                                                 str = (" " : LocaleString).add(ii.getNameSuffix());
                                             } else {
@@ -784,7 +784,7 @@ class TierInfo {
                                             }
                                             str = (onlyName49 : LocaleString).add(str);
                                         case Active(_):
-                                            var onlyName50: String = ii.getOnlyName(rpNested);
+                                            var onlyName50: String = ii.getOnlyName(nested);
                                             var suffixText: String;
                                             if (ii.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -793,7 +793,7 @@ class TierInfo {
                                             }
                                             str = (onlyName50 : LocaleString).add(suffixText);
                                         case Talisman(_):
-                                            var onlyName51: String = ii.getOnlyName(rpNested);
+                                            var onlyName51: String = ii.getOnlyName(nested);
                                             var suffixText: String;
                                             if (ii.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -802,7 +802,7 @@ class TierInfo {
                                             }
                                             str = (onlyName51 : LocaleString).add(suffixText);
                                         case BagItem(_):
-                                            var onlyName52: String = ii.getOnlyName(rpNested);
+                                            var onlyName52: String = ii.getOnlyName(nested);
                                             var suffixText: String;
                                             if (ii.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -813,7 +813,7 @@ class TierInfo {
                                         case __D_Passive:
                                             str = "";
                                         case Consumable(_):
-                                            var onlyName53: String = ii.getOnlyName(rpNested);
+                                            var onlyName53: String = ii.getOnlyName(nested);
                                             var suffixText: String;
                                             if (ii.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -822,7 +822,7 @@ class TierInfo {
                                             }
                                             str = (onlyName53 : LocaleString).add(suffixText);
                                         case PreciousLoot(_):
-                                            var onlyName54: String = ii.getOnlyName(rpNested);
+                                            var onlyName54: String = ii.getOnlyName(nested);
                                             var suffixText: String;
                                             if (ii.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -831,7 +831,7 @@ class TierInfo {
                                             }
                                             str = (onlyName54 : LocaleString).add(suffixText);
                                         case Meta(_):
-                                            var onlyName55: String = ii.getOnlyName(rpNested);
+                                            var onlyName55: String = ii.getOnlyName(nested);
                                             var suffixText: String;
                                             if (ii.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -840,7 +840,7 @@ class TierInfo {
                                             }
                                             str = (onlyName55 : LocaleString).add(suffixText);
                                         case Perk(_):
-                                            var onlyName56: String = ii.getOnlyName(rpNested);
+                                            var onlyName56: String = ii.getOnlyName(nested);
                                             var suffixText: String;
                                             if (ii.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -849,7 +849,7 @@ class TierInfo {
                                             }
                                             str = (onlyName56 : LocaleString).add(suffixText);
                                         case Skin(_):
-                                            var onlyName57: String = ii.getOnlyName(rpNested);
+                                            var onlyName57: String = ii.getOnlyName(nested);
                                             var suffixText: String;
                                             if (ii.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -858,7 +858,7 @@ class TierInfo {
                                             }
                                             str = (onlyName57 : LocaleString).add(suffixText);
                                         case Head(_):
-                                            var onlyName58: String = ii.getOnlyName(rpNested);
+                                            var onlyName58: String = ii.getOnlyName(nested);
                                             var suffixText: String;
                                             if (ii.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -867,7 +867,7 @@ class TierInfo {
                                             }
                                             str = (onlyName58 : LocaleString).add(suffixText);
                                         case Aspect(_):
-                                            var onlyName59: String = ii.getOnlyName(rpNested);
+                                            var onlyName59: String = ii.getOnlyName(nested);
                                             var suffixText: String;
                                             if (ii.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -876,7 +876,7 @@ class TierInfo {
                                             }
                                             str = (onlyName59 : LocaleString).add(suffixText);
                                         case BossRushStatueUnlock(_):
-                                            var onlyName60: String = ii.getOnlyName(rpNested);
+                                            var onlyName60: String = ii.getOnlyName(nested);
                                             var suffixText: String;
                                             if (ii.hasLevels()) {
                                                 suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -893,7 +893,7 @@ class TierInfo {
                                         var iiKind11: tool.InventItemKind = ii.kind;
                                         switch (iiKind11) {
                                             case Weapon(_):
-                                                var onlyName61: String = ii.getOnlyName(rpNested);
+                                                var onlyName61: String = ii.getOnlyName(nested);
                                                 if (ii.hasLevels()) {
                                                     str = (" " : LocaleString).add(ii.getNameSuffix());
                                                 } else {
@@ -901,7 +901,7 @@ class TierInfo {
                                                 }
                                                 str = (onlyName61 : LocaleString).add(str);
                                             case Active(_):
-                                                var onlyName62: String = ii.getOnlyName(rpNested);
+                                                var onlyName62: String = ii.getOnlyName(nested);
                                                 var suffixText: String;
                                                 if (ii.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -910,7 +910,7 @@ class TierInfo {
                                                 }
                                                 str = (onlyName62 : LocaleString).add(suffixText);
                                             case Talisman(_):
-                                                var onlyName63: String = ii.getOnlyName(rpNested);
+                                                var onlyName63: String = ii.getOnlyName(nested);
                                                 var suffixText: String;
                                                 if (ii.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -919,7 +919,7 @@ class TierInfo {
                                                 }
                                                 str = (onlyName63 : LocaleString).add(suffixText);
                                             case BagItem(_):
-                                                var onlyName64: String = ii.getOnlyName(rpNested);
+                                                var onlyName64: String = ii.getOnlyName(nested);
                                                 var suffixText: String;
                                                 if (ii.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -930,7 +930,7 @@ class TierInfo {
                                             case __D_Passive:
                                                 str = "";
                                             case Consumable(_):
-                                                var onlyName65: String = ii.getOnlyName(rpNested);
+                                                var onlyName65: String = ii.getOnlyName(nested);
                                                 var suffixText: String;
                                                 if (ii.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -939,7 +939,7 @@ class TierInfo {
                                                 }
                                                 str = (onlyName65 : LocaleString).add(suffixText);
                                             case PreciousLoot(_):
-                                                var onlyName66: String = ii.getOnlyName(rpNested);
+                                                var onlyName66: String = ii.getOnlyName(nested);
                                                 var suffixText: String;
                                                 if (ii.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -948,7 +948,7 @@ class TierInfo {
                                                 }
                                                 str = (onlyName66 : LocaleString).add(suffixText);
                                             case Meta(_):
-                                                var onlyName67: String = ii.getOnlyName(rpNested);
+                                                var onlyName67: String = ii.getOnlyName(nested);
                                                 var suffixText: String;
                                                 if (ii.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -957,7 +957,7 @@ class TierInfo {
                                                 }
                                                 str = (onlyName67 : LocaleString).add(suffixText);
                                             case Perk(_):
-                                                var onlyName68: String = ii.getOnlyName(rpNested);
+                                                var onlyName68: String = ii.getOnlyName(nested);
                                                 var suffixText: String;
                                                 if (ii.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -966,7 +966,7 @@ class TierInfo {
                                                 }
                                                 str = (onlyName68 : LocaleString).add(suffixText);
                                             case Skin(_):
-                                                var onlyName69: String = ii.getOnlyName(rpNested);
+                                                var onlyName69: String = ii.getOnlyName(nested);
                                                 var suffixText: String;
                                                 if (ii.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -975,7 +975,7 @@ class TierInfo {
                                                 }
                                                 str = (onlyName69 : LocaleString).add(suffixText);
                                             case Head(_):
-                                                var onlyName70: String = ii.getOnlyName(rpNested);
+                                                var onlyName70: String = ii.getOnlyName(nested);
                                                 var suffixText: String;
                                                 if (ii.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -984,7 +984,7 @@ class TierInfo {
                                                 }
                                                 str = (onlyName70 : LocaleString).add(suffixText);
                                             case Aspect(_):
-                                                var onlyName71: String = ii.getOnlyName(rpNested);
+                                                var onlyName71: String = ii.getOnlyName(nested);
                                                 var suffixText: String;
                                                 if (ii.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -993,7 +993,7 @@ class TierInfo {
                                                 }
                                                 str = (onlyName71 : LocaleString).add(suffixText);
                                             case BossRushStatueUnlock(_):
-                                                var onlyName72: String = ii.getOnlyName(rpNested);
+                                                var onlyName72: String = ii.getOnlyName(nested);
                                                 var suffixText: String;
                                                 if (ii.hasLevels()) {
                                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1011,7 +1011,7 @@ class TierInfo {
                                             var iiKind12: tool.InventItemKind = ii.kind;
                                             switch (iiKind12) {
                                                 case Weapon(_):
-                                                    var onlyName73: String = ii.getOnlyName(rpNested);
+                                                    var onlyName73: String = ii.getOnlyName(nested);
                                                     if (ii.hasLevels()) {
                                                         str = (" " : LocaleString).add(ii.getNameSuffix());
                                                     } else {
@@ -1019,7 +1019,7 @@ class TierInfo {
                                                     }
                                                     str = (onlyName73 : LocaleString).add(str);
                                                 case Active(_):
-                                                    var onlyName74: String = ii.getOnlyName(rpNested);
+                                                    var onlyName74: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1028,7 +1028,7 @@ class TierInfo {
                                                     }
                                                     str = (onlyName74 : LocaleString).add(suffixText);
                                                 case Talisman(_):
-                                                    var onlyName75: String = ii.getOnlyName(rpNested);
+                                                    var onlyName75: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1037,7 +1037,7 @@ class TierInfo {
                                                     }
                                                     str = (onlyName75 : LocaleString).add(suffixText);
                                                 case BagItem(_):
-                                                    var onlyName76: String = ii.getOnlyName(rpNested);
+                                                    var onlyName76: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1048,7 +1048,7 @@ class TierInfo {
                                                 case __D_Passive:
                                                     str = "";
                                                 case Consumable(_):
-                                                    var onlyName77: String = ii.getOnlyName(rpNested);
+                                                    var onlyName77: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1057,7 +1057,7 @@ class TierInfo {
                                                     }
                                                     str = (onlyName77 : LocaleString).add(suffixText);
                                                 case PreciousLoot(_):
-                                                    var onlyName78: String = ii.getOnlyName(rpNested);
+                                                    var onlyName78: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1066,7 +1066,7 @@ class TierInfo {
                                                     }
                                                     str = (onlyName78 : LocaleString).add(suffixText);
                                                 case Meta(_):
-                                                    var onlyName79: String = ii.getOnlyName(rpNested);
+                                                    var onlyName79: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1075,7 +1075,7 @@ class TierInfo {
                                                     }
                                                     str = (onlyName79 : LocaleString).add(suffixText);
                                                 case Perk(_):
-                                                    var onlyName80: String = ii.getOnlyName(rpNested);
+                                                    var onlyName80: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1084,7 +1084,7 @@ class TierInfo {
                                                     }
                                                     str = (onlyName80 : LocaleString).add(suffixText);
                                                 case Skin(_):
-                                                    var onlyName81: String = ii.getOnlyName(rpNested);
+                                                    var onlyName81: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1093,7 +1093,7 @@ class TierInfo {
                                                     }
                                                     str = (onlyName81 : LocaleString).add(suffixText);
                                                 case Head(_):
-                                                    var onlyName82: String = ii.getOnlyName(rpNested);
+                                                    var onlyName82: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1102,7 +1102,7 @@ class TierInfo {
                                                     }
                                                     str = (onlyName82 : LocaleString).add(suffixText);
                                                 case Aspect(_):
-                                                    var onlyName83: String = ii.getOnlyName(rpNested);
+                                                    var onlyName83: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1111,7 +1111,7 @@ class TierInfo {
                                                     }
                                                     str = (onlyName83 : LocaleString).add(suffixText);
                                                 case BossRushStatueUnlock(_):
-                                                    var onlyName84: String = ii.getOnlyName(rpNested);
+                                                    var onlyName84: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1127,7 +1127,7 @@ class TierInfo {
                                             switch (iiKind13) {
                                                 case Weapon(id):
                                                     untranslated = id;
-                                                    var onlyName85: String = ii.getOnlyName(rpNested);
+                                                    var onlyName85: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1137,7 +1137,7 @@ class TierInfo {
                                                     untranslated2 = (onlyName85 : LocaleString).add(suffixText);
                                                 case Active(id):
                                                     untranslated = id;
-                                                    var onlyName86: String = ii.getOnlyName(rpNested);
+                                                    var onlyName86: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1147,7 +1147,7 @@ class TierInfo {
                                                     untranslated2 = (onlyName86 : LocaleString).add(suffixText);
                                                 case Talisman(id):
                                                     untranslated = id;
-                                                    var onlyName87: String = ii.getOnlyName(rpNested);
+                                                    var onlyName87: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1157,7 +1157,7 @@ class TierInfo {
                                                     untranslated2 = (onlyName87 : LocaleString).add(suffixText);
                                                 case BagItem(id):
                                                     untranslated = id;
-                                                    var onlyName88: String = ii.getOnlyName(rpNested);
+                                                    var onlyName88: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1170,7 +1170,7 @@ class TierInfo {
                                                     untranslated2 = untranslated;
                                                 case Consumable(id):
                                                     untranslated = id;
-                                                    var onlyName89: String = ii.getOnlyName(rpNested);
+                                                    var onlyName89: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1180,7 +1180,7 @@ class TierInfo {
                                                     untranslated2 = (onlyName89 : LocaleString).add(suffixText);
                                                 case PreciousLoot(id):
                                                     untranslated = id;
-                                                    var onlyName90: String = ii.getOnlyName(rpNested);
+                                                    var onlyName90: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1190,7 +1190,7 @@ class TierInfo {
                                                     untranslated2 = (onlyName90 : LocaleString).add(suffixText);
                                                 case Meta(id):
                                                     untranslated = id;
-                                                    var onlyName91: String = ii.getOnlyName(rpNested);
+                                                    var onlyName91: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1200,7 +1200,7 @@ class TierInfo {
                                                     untranslated2 = (onlyName91 : LocaleString).add(suffixText);
                                                 case Perk(id):
                                                     untranslated = id;
-                                                    var onlyName92: String = ii.getOnlyName(rpNested);
+                                                    var onlyName92: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1210,7 +1210,7 @@ class TierInfo {
                                                     untranslated2 = (onlyName92 : LocaleString).add(suffixText);
                                                 case Skin(id):
                                                     untranslated = id;
-                                                    var onlyName93: String = ii.getOnlyName(rpNested);
+                                                    var onlyName93: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1220,7 +1220,7 @@ class TierInfo {
                                                     untranslated2 = (onlyName93 : LocaleString).add(suffixText);
                                                 case Head(id):
                                                     untranslated = id;
-                                                    var onlyName94: String = ii.getOnlyName(rpNested);
+                                                    var onlyName94: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1230,7 +1230,7 @@ class TierInfo {
                                                     untranslated2 = (onlyName94 : LocaleString).add(suffixText);
                                                 case Aspect(id):
                                                     untranslated = id;
-                                                    var onlyName95: String = ii.getOnlyName(rpNested);
+                                                    var onlyName95: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1240,7 +1240,7 @@ class TierInfo {
                                                     untranslated2 = (onlyName95 : LocaleString).add(suffixText);
                                                 case BossRushStatueUnlock(id):
                                                     untranslated = id;
-                                                    var onlyName96: String = ii.getOnlyName(rpNested);
+                                                    var onlyName96: String = ii.getOnlyName(nested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
                                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1261,7 +1261,7 @@ class TierInfo {
                         var iiKind14: tool.InventItemKind = ii.kind;
                         switch (iiKind14) {
                             case Weapon(_):
-                                var onlyName97: String = ii.getOnlyName(rpShortName);
+                                var onlyName97: String = ii.getOnlyName(shortName);
                                 if (ii.hasLevels()) {
                                     text = (" " : LocaleString).add(ii.getNameSuffix());
                                 } else {
@@ -1269,7 +1269,7 @@ class TierInfo {
                                 }
                                 text = (onlyName97 : LocaleString).add(text);
                             case Active(_):
-                                var onlyName98: String = ii.getOnlyName(rpShortName);
+                                var onlyName98: String = ii.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1278,7 +1278,7 @@ class TierInfo {
                                 }
                                 text = (onlyName98 : LocaleString).add(suffixText);
                             case Talisman(_):
-                                var onlyName99: String = ii.getOnlyName(rpShortName);
+                                var onlyName99: String = ii.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1287,7 +1287,7 @@ class TierInfo {
                                 }
                                 text = (onlyName99 : LocaleString).add(suffixText);
                             case BagItem(_):
-                                var onlyName100: String = ii.getOnlyName(rpShortName);
+                                var onlyName100: String = ii.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1298,7 +1298,7 @@ class TierInfo {
                             case __D_Passive:
                                 text = "";
                             case Consumable(_):
-                                var onlyName101: String = ii.getOnlyName(rpShortName);
+                                var onlyName101: String = ii.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1307,7 +1307,7 @@ class TierInfo {
                                 }
                                 text = (onlyName101 : LocaleString).add(suffixText);
                             case PreciousLoot(_):
-                                var onlyName102: String = ii.getOnlyName(rpShortName);
+                                var onlyName102: String = ii.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1316,7 +1316,7 @@ class TierInfo {
                                 }
                                 text = (onlyName102 : LocaleString).add(suffixText);
                             case Meta(_):
-                                var onlyName103: String = ii.getOnlyName(rpShortName);
+                                var onlyName103: String = ii.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1325,7 +1325,7 @@ class TierInfo {
                                 }
                                 text = (onlyName103 : LocaleString).add(suffixText);
                             case Perk(_):
-                                var onlyName104: String = ii.getOnlyName(rpShortName);
+                                var onlyName104: String = ii.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1334,7 +1334,7 @@ class TierInfo {
                                 }
                                 text = (onlyName104 : LocaleString).add(suffixText);
                             case Skin(_):
-                                var onlyName105: String = ii.getOnlyName(rpShortName);
+                                var onlyName105: String = ii.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1343,7 +1343,7 @@ class TierInfo {
                                 }
                                 text = (onlyName105 : LocaleString).add(suffixText);
                             case Head(_):
-                                var onlyName106: String = ii.getOnlyName(rpShortName);
+                                var onlyName106: String = ii.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1352,7 +1352,7 @@ class TierInfo {
                                 }
                                 text = (onlyName106 : LocaleString).add(suffixText);
                             case Aspect(_):
-                                var onlyName107: String = ii.getOnlyName(rpShortName);
+                                var onlyName107: String = ii.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1361,7 +1361,7 @@ class TierInfo {
                                 }
                                 text = (onlyName107 : LocaleString).add(suffixText);
                             case BossRushStatueUnlock(_):
-                                var onlyName108: String = ii.getOnlyName(rpShortName);
+                                var onlyName108: String = ii.getOnlyName(shortName);
                                 var suffixText: String;
                                 if (ii.hasLevels()) {
                                     suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1378,7 +1378,7 @@ class TierInfo {
                             var iiKind15: tool.InventItemKind = ii.kind;
                             switch (iiKind15) {
                                 case Weapon(_):
-                                    var onlyName109: String = ii.getOnlyName(rpShortName);
+                                    var onlyName109: String = ii.getOnlyName(shortName);
                                     if (ii.hasLevels()) {
                                         text = (" " : LocaleString).add(ii.getNameSuffix());
                                     } else {
@@ -1386,7 +1386,7 @@ class TierInfo {
                                     }
                                     text = (onlyName109 : LocaleString).add(text);
                                 case Active(_):
-                                    var onlyName110: String = ii.getOnlyName(rpShortName);
+                                    var onlyName110: String = ii.getOnlyName(shortName);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1395,7 +1395,7 @@ class TierInfo {
                                     }
                                     text = (onlyName110 : LocaleString).add(suffixText);
                                 case Talisman(_):
-                                    var onlyName111: String = ii.getOnlyName(rpShortName);
+                                    var onlyName111: String = ii.getOnlyName(shortName);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1404,7 +1404,7 @@ class TierInfo {
                                     }
                                     text = (onlyName111 : LocaleString).add(suffixText);
                                 case BagItem(_):
-                                    var onlyName112: String = ii.getOnlyName(rpShortName);
+                                    var onlyName112: String = ii.getOnlyName(shortName);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1415,7 +1415,7 @@ class TierInfo {
                                 case __D_Passive:
                                     text = "";
                                 case Consumable(_):
-                                    var onlyName113: String = ii.getOnlyName(rpShortName);
+                                    var onlyName113: String = ii.getOnlyName(shortName);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1424,7 +1424,7 @@ class TierInfo {
                                     }
                                     text = (onlyName113 : LocaleString).add(suffixText);
                                 case PreciousLoot(_):
-                                    var onlyName114: String = ii.getOnlyName(rpShortName);
+                                    var onlyName114: String = ii.getOnlyName(shortName);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1433,7 +1433,7 @@ class TierInfo {
                                     }
                                     text = (onlyName114 : LocaleString).add(suffixText);
                                 case Meta(_):
-                                    var onlyName115: String = ii.getOnlyName(rpShortName);
+                                    var onlyName115: String = ii.getOnlyName(shortName);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1442,7 +1442,7 @@ class TierInfo {
                                     }
                                     text = (onlyName115 : LocaleString).add(suffixText);
                                 case Perk(_):
-                                    var onlyName116: String = ii.getOnlyName(rpShortName);
+                                    var onlyName116: String = ii.getOnlyName(shortName);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1451,7 +1451,7 @@ class TierInfo {
                                     }
                                     text = (onlyName116 : LocaleString).add(suffixText);
                                 case Skin(_):
-                                    var onlyName117: String = ii.getOnlyName(rpShortName);
+                                    var onlyName117: String = ii.getOnlyName(shortName);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1460,7 +1460,7 @@ class TierInfo {
                                     }
                                     text = (onlyName117 : LocaleString).add(suffixText);
                                 case Head(_):
-                                    var onlyName118: String = ii.getOnlyName(rpShortName);
+                                    var onlyName118: String = ii.getOnlyName(shortName);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1469,7 +1469,7 @@ class TierInfo {
                                     }
                                     text = (onlyName118 : LocaleString).add(suffixText);
                                 case Aspect(_):
-                                    var onlyName119: String = ii.getOnlyName(rpShortName);
+                                    var onlyName119: String = ii.getOnlyName(shortName);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1478,7 +1478,7 @@ class TierInfo {
                                     }
                                     text = (onlyName119 : LocaleString).add(suffixText);
                                 case BossRushStatueUnlock(_):
-                                    var onlyName120: String = ii.getOnlyName(rpShortName);
+                                    var onlyName120: String = ii.getOnlyName(shortName);
                                     var suffixText: String;
                                     if (ii.hasLevels()) {
                                         suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1496,7 +1496,7 @@ class TierInfo {
                                 var iiKind16: tool.InventItemKind = ii.kind;
                                 switch (iiKind16) {
                                     case Weapon(_):
-                                        var onlyName121: String = ii.getOnlyName(rpShortName);
+                                        var onlyName121: String = ii.getOnlyName(shortName);
                                         if (ii.hasLevels()) {
                                             text = (" " : LocaleString).add(ii.getNameSuffix());
                                         } else {
@@ -1504,7 +1504,7 @@ class TierInfo {
                                         }
                                         text = (onlyName121 : LocaleString).add(text);
                                     case Active(_):
-                                        var onlyName122: String = ii.getOnlyName(rpShortName);
+                                        var onlyName122: String = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1513,7 +1513,7 @@ class TierInfo {
                                         }
                                         text = (onlyName122 : LocaleString).add(suffixText);
                                     case Talisman(_):
-                                        var onlyName123: String = ii.getOnlyName(rpShortName);
+                                        var onlyName123: String = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1522,7 +1522,7 @@ class TierInfo {
                                         }
                                         text = (onlyName123 : LocaleString).add(suffixText);
                                     case BagItem(_):
-                                        var onlyName124: String = ii.getOnlyName(rpShortName);
+                                        var onlyName124: String = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1533,7 +1533,7 @@ class TierInfo {
                                     case __D_Passive:
                                         text = "";
                                     case Consumable(_):
-                                        var onlyName125: String = ii.getOnlyName(rpShortName);
+                                        var onlyName125: String = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1542,7 +1542,7 @@ class TierInfo {
                                         }
                                         text = (onlyName125 : LocaleString).add(suffixText);
                                     case PreciousLoot(_):
-                                        var onlyName126: String = ii.getOnlyName(rpShortName);
+                                        var onlyName126: String = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1551,7 +1551,7 @@ class TierInfo {
                                         }
                                         text = (onlyName126 : LocaleString).add(suffixText);
                                     case Meta(_):
-                                        var onlyName127: String = ii.getOnlyName(rpShortName);
+                                        var onlyName127: String = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1560,7 +1560,7 @@ class TierInfo {
                                         }
                                         text = (onlyName127 : LocaleString).add(suffixText);
                                     case Perk(_):
-                                        var onlyName128: String = ii.getOnlyName(rpShortName);
+                                        var onlyName128: String = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1569,7 +1569,7 @@ class TierInfo {
                                         }
                                         text = (onlyName128 : LocaleString).add(suffixText);
                                     case Skin(_):
-                                        var onlyName129: String = ii.getOnlyName(rpShortName);
+                                        var onlyName129: String = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1578,7 +1578,7 @@ class TierInfo {
                                         }
                                         text = (onlyName129 : LocaleString).add(suffixText);
                                     case Head(_):
-                                        var onlyName130: String = ii.getOnlyName(rpShortName);
+                                        var onlyName130: String = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1587,7 +1587,7 @@ class TierInfo {
                                         }
                                         text = (onlyName130 : LocaleString).add(suffixText);
                                     case Aspect(_):
-                                        var onlyName131: String = ii.getOnlyName(rpShortName);
+                                        var onlyName131: String = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1596,7 +1596,7 @@ class TierInfo {
                                         }
                                         text = (onlyName131 : LocaleString).add(suffixText);
                                     case BossRushStatueUnlock(_):
-                                        var onlyName132: String = ii.getOnlyName(rpShortName);
+                                        var onlyName132: String = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1611,7 +1611,7 @@ class TierInfo {
                                 var iiKind17: tool.InventItemKind = ii.kind;
                                 switch (iiKind17) {
                                     case Weapon(_):
-                                        untranslated = ii.getOnlyName(rpShortName);
+                                        untranslated = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1620,7 +1620,7 @@ class TierInfo {
                                         }
                                         untranslated2 = (untranslated : LocaleString).add(suffixText);
                                     case Active(_):
-                                        untranslated = ii.getOnlyName(rpShortName);
+                                        untranslated = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1629,7 +1629,7 @@ class TierInfo {
                                         }
                                         untranslated2 = (untranslated : LocaleString).add(suffixText);
                                     case Talisman(_):
-                                        untranslated = ii.getOnlyName(rpShortName);
+                                        untranslated = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1638,7 +1638,7 @@ class TierInfo {
                                         }
                                         untranslated2 = (untranslated : LocaleString).add(suffixText);
                                     case BagItem(_):
-                                        untranslated = ii.getOnlyName(rpShortName);
+                                        untranslated = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1650,7 +1650,7 @@ class TierInfo {
                                         untranslated = "";
                                         untranslated2 = untranslated;
                                     case Consumable(_):
-                                        untranslated = ii.getOnlyName(rpShortName);
+                                        untranslated = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1659,7 +1659,7 @@ class TierInfo {
                                         }
                                         untranslated2 = (untranslated : LocaleString).add(suffixText);
                                     case PreciousLoot(_):
-                                        untranslated = ii.getOnlyName(rpShortName);
+                                        untranslated = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1668,7 +1668,7 @@ class TierInfo {
                                         }
                                         untranslated2 = (untranslated : LocaleString).add(suffixText);
                                     case Meta(_):
-                                        untranslated = ii.getOnlyName(rpShortName);
+                                        untranslated = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1677,7 +1677,7 @@ class TierInfo {
                                         }
                                         untranslated2 = (untranslated : LocaleString).add(suffixText);
                                     case Perk(_):
-                                        untranslated = ii.getOnlyName(rpShortName);
+                                        untranslated = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1686,7 +1686,7 @@ class TierInfo {
                                         }
                                         untranslated2 = (untranslated : LocaleString).add(suffixText);
                                     case Skin(_):
-                                        untranslated = ii.getOnlyName(rpShortName);
+                                        untranslated = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1695,7 +1695,7 @@ class TierInfo {
                                         }
                                         untranslated2 = (untranslated : LocaleString).add(suffixText);
                                     case Head(_):
-                                        untranslated = ii.getOnlyName(rpShortName);
+                                        untranslated = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1704,7 +1704,7 @@ class TierInfo {
                                         }
                                         untranslated2 = (untranslated : LocaleString).add(suffixText);
                                     case Aspect(_):
-                                        untranslated = ii.getOnlyName(rpShortName);
+                                        untranslated = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1713,7 +1713,7 @@ class TierInfo {
                                         }
                                         untranslated2 = (untranslated : LocaleString).add(suffixText);
                                     case BossRushStatueUnlock(_):
-                                        untranslated = ii.getOnlyName(rpShortName);
+                                        untranslated = ii.getOnlyName(shortName);
                                         var suffixText: String;
                                         if (ii.hasLevels()) {
                                             suffixText = (" " : LocaleString).add(ii.getNameSuffix());
@@ -1743,13 +1743,13 @@ class TierInfo {
                 var realWid2: Float = lineFrameData.realWid;
                 var realHei2: Float = lineFrameData.realHei;
                 iPoint = new h2d.col.IPoint();
-                var rpPivot = line.pivot;
-                if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                var pivot = line.pivot;
+                if (!pivot.isUndefined && !pivot.usingFactor) {
                     iPoint.x = -Std.int(line.pivot.coordX + realX2);
                     iPoint.y = -Std.int(line.pivot.coordY + realY2);
                 } else {
-                    var rpPivot2 = line.pivot;
-                    if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                    var pivot2 = line.pivot;
+                    if (!pivot2.isUndefined && pivot2.usingFactor) {
                         iPoint.x = -Std.int(realWid2 * line.pivot.centerFactorX + realX2);
                         iPoint.y = -Std.int(realHei2 * line.pivot.centerFactorY + realY2);
                     }
@@ -1758,13 +1758,13 @@ class TierInfo {
                 var rawTileWidth: Float = line.rawTile.width;
                 var rawTileHeight: Float = line.rawTile.height;
                 iPoint = new h2d.col.IPoint();
-                var rpPivot3 = line.pivot;
-                if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                var pivot3 = line.pivot;
+                if (!pivot3.isUndefined && !pivot3.usingFactor) {
                     iPoint.x = -Std.int(line.pivot.coordX);
                     iPoint.y = -Std.int(line.pivot.coordY);
                 } else {
-                    var rpPivot4 = line.pivot;
-                    if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                    var pivot4 = line.pivot;
+                    if (!pivot4.isUndefined && pivot4.usingFactor) {
                         iPoint.x = -Std.int(rawTileWidth * line.pivot.centerFactorX);
                         iPoint.y = -Std.int(rawTileHeight * line.pivot.centerFactorY);
                     }
@@ -1794,13 +1794,13 @@ class TierInfo {
                 var realWid3: Float = mainInfoBgFrameData.realWid;
                 var realHei3: Float = mainInfoBgFrameData.realHei;
                 iPoint2 = new h2d.col.IPoint();
-                var rpPivot5 = mainInfoBg.pivot;
-                if (!rpPivot5.isUndefined && !rpPivot5.usingFactor) {
+                var pivot5 = mainInfoBg.pivot;
+                if (!pivot5.isUndefined && !pivot5.usingFactor) {
                     iPoint2.x = -Std.int(mainInfoBg.pivot.coordX + realX3);
                     iPoint2.y = -Std.int(mainInfoBg.pivot.coordY + realY3);
                 } else {
-                    var rpPivot6 = mainInfoBg.pivot;
-                    if (!rpPivot6.isUndefined && rpPivot6.usingFactor) {
+                    var pivot6 = mainInfoBg.pivot;
+                    if (!pivot6.isUndefined && pivot6.usingFactor) {
                         iPoint2.x = -Std.int(realWid3 * mainInfoBg.pivot.centerFactorX + realX3);
                         iPoint2.y = -Std.int(realHei3 * mainInfoBg.pivot.centerFactorY + realY3);
                     }
@@ -1809,13 +1809,13 @@ class TierInfo {
                 var rawTileWidth2: Float = mainInfoBg.rawTile.width;
                 var rawTileHeight2: Float = mainInfoBg.rawTile.height;
                 iPoint2 = new h2d.col.IPoint();
-                var rpPivot7 = mainInfoBg.pivot;
-                if (!rpPivot7.isUndefined && !rpPivot7.usingFactor) {
+                var pivot7 = mainInfoBg.pivot;
+                if (!pivot7.isUndefined && !pivot7.usingFactor) {
                     iPoint2.x = -Std.int(mainInfoBg.pivot.coordX);
                     iPoint2.y = -Std.int(mainInfoBg.pivot.coordY);
                 } else {
-                    var rpPivot8 = mainInfoBg.pivot;
-                    if (!rpPivot8.isUndefined && rpPivot8.usingFactor) {
+                    var pivot8 = mainInfoBg.pivot;
+                    if (!pivot8.isUndefined && pivot8.usingFactor) {
                         iPoint2.x = -Std.int(rawTileWidth2 * mainInfoBg.pivot.centerFactorX);
                         iPoint2.y = -Std.int(rawTileHeight2 * mainInfoBg.pivot.centerFactorY);
                     }
@@ -1837,13 +1837,13 @@ class TierInfo {
                 var realWid4: Float = mainInfoBgFrameData2.realWid;
                 var realHei4: Float = mainInfoBgFrameData2.realHei;
                 iPoint3 = new h2d.col.IPoint();
-                var rpPivot9 = mainInfoBg.pivot;
-                if (!rpPivot9.isUndefined && !rpPivot9.usingFactor) {
+                var pivot9 = mainInfoBg.pivot;
+                if (!pivot9.isUndefined && !pivot9.usingFactor) {
                     iPoint3.x = -Std.int(mainInfoBg.pivot.coordX + realX4);
                     iPoint3.y = -Std.int(mainInfoBg.pivot.coordY + realY4);
                 } else {
-                    var rpPivot10 = mainInfoBg.pivot;
-                    if (!rpPivot10.isUndefined && rpPivot10.usingFactor) {
+                    var pivot10 = mainInfoBg.pivot;
+                    if (!pivot10.isUndefined && pivot10.usingFactor) {
                         iPoint3.x = -Std.int(realWid4 * mainInfoBg.pivot.centerFactorX + realX4);
                         iPoint3.y = -Std.int(realHei4 * mainInfoBg.pivot.centerFactorY + realY4);
                     }
@@ -1852,13 +1852,13 @@ class TierInfo {
                 var rawTileWidth3: Float = mainInfoBg.rawTile.width;
                 var rawTileHeight3: Float = mainInfoBg.rawTile.height;
                 iPoint3 = new h2d.col.IPoint();
-                var rpPivot11 = mainInfoBg.pivot;
-                if (!rpPivot11.isUndefined && !rpPivot11.usingFactor) {
+                var pivot11 = mainInfoBg.pivot;
+                if (!pivot11.isUndefined && !pivot11.usingFactor) {
                     iPoint3.x = -Std.int(mainInfoBg.pivot.coordX);
                     iPoint3.y = -Std.int(mainInfoBg.pivot.coordY);
                 } else {
-                    var rpPivot12 = mainInfoBg.pivot;
-                    if (!rpPivot12.isUndefined && rpPivot12.usingFactor) {
+                    var pivot12 = mainInfoBg.pivot;
+                    if (!pivot12.isUndefined && pivot12.usingFactor) {
                         iPoint3.x = -Std.int(rawTileWidth3 * mainInfoBg.pivot.centerFactorX);
                         iPoint3.y = -Std.int(rawTileHeight3 * mainInfoBg.pivot.centerFactorY);
                     }
@@ -1908,13 +1908,13 @@ class TierInfo {
             var realWid5: Float = affixBgFrameData.realWid;
             var realHei5: Float = affixBgFrameData.realHei;
             iPoint4 = new h2d.col.IPoint();
-            var rpPivot13 = affixBg.pivot;
-            if (!rpPivot13.isUndefined && !rpPivot13.usingFactor) {
+            var pivot13 = affixBg.pivot;
+            if (!pivot13.isUndefined && !pivot13.usingFactor) {
                 iPoint4.x = -Std.int(affixBg.pivot.coordX + realX5);
                 iPoint4.y = -Std.int(affixBg.pivot.coordY + realY5);
             } else {
-                var rpPivot14 = affixBg.pivot;
-                if (!rpPivot14.isUndefined && rpPivot14.usingFactor) {
+                var pivot14 = affixBg.pivot;
+                if (!pivot14.isUndefined && pivot14.usingFactor) {
                     iPoint4.x = -Std.int(realWid5 * affixBg.pivot.centerFactorX + realX5);
                     iPoint4.y = -Std.int(realHei5 * affixBg.pivot.centerFactorY + realY5);
                 }
@@ -1923,13 +1923,13 @@ class TierInfo {
             var rawTileWidth4: Float = affixBg.rawTile.width;
             var rawTileHeight4: Float = affixBg.rawTile.height;
             iPoint4 = new h2d.col.IPoint();
-            var rpPivot15 = affixBg.pivot;
-            if (!rpPivot15.isUndefined && !rpPivot15.usingFactor) {
+            var pivot15 = affixBg.pivot;
+            if (!pivot15.isUndefined && !pivot15.usingFactor) {
                 iPoint4.x = -Std.int(affixBg.pivot.coordX);
                 iPoint4.y = -Std.int(affixBg.pivot.coordY);
             } else {
-                var rpPivot16 = affixBg.pivot;
-                if (!rpPivot16.isUndefined && rpPivot16.usingFactor) {
+                var pivot16 = affixBg.pivot;
+                if (!pivot16.isUndefined && pivot16.usingFactor) {
                     iPoint4.x = -Std.int(rawTileWidth4 * affixBg.pivot.centerFactorX);
                     iPoint4.y = -Std.int(rawTileHeight4 * affixBg.pivot.centerFactorY);
                 }
@@ -1950,13 +1950,13 @@ class TierInfo {
                 var realWid6: Float = affixBgFrameData2.realWid;
                 var realHei6: Float = affixBgFrameData2.realHei;
                 iPoint5 = new h2d.col.IPoint();
-                var rpPivot17 = affixBg.pivot;
-                if (!rpPivot17.isUndefined && !rpPivot17.usingFactor) {
+                var pivot17 = affixBg.pivot;
+                if (!pivot17.isUndefined && !pivot17.usingFactor) {
                     iPoint5.x = -Std.int(affixBg.pivot.coordX + realX6);
                     iPoint5.y = -Std.int(affixBg.pivot.coordY + realY6);
                 } else {
-                    var rpPivot18 = affixBg.pivot;
-                    if (!rpPivot18.isUndefined && rpPivot18.usingFactor) {
+                    var pivot18 = affixBg.pivot;
+                    if (!pivot18.isUndefined && pivot18.usingFactor) {
                         iPoint5.x = -Std.int(realWid6 * affixBg.pivot.centerFactorX + realX6);
                         iPoint5.y = -Std.int(realHei6 * affixBg.pivot.centerFactorY + realY6);
                     }
@@ -1965,13 +1965,13 @@ class TierInfo {
                 var rawTileWidth5: Float = affixBg.rawTile.width;
                 var rawTileHeight5: Float = affixBg.rawTile.height;
                 iPoint5 = new h2d.col.IPoint();
-                var rpPivot19 = affixBg.pivot;
-                if (!rpPivot19.isUndefined && !rpPivot19.usingFactor) {
+                var pivot19 = affixBg.pivot;
+                if (!pivot19.isUndefined && !pivot19.usingFactor) {
                     iPoint5.x = -Std.int(affixBg.pivot.coordX);
                     iPoint5.y = -Std.int(affixBg.pivot.coordY);
                 } else {
-                    var rpPivot20 = affixBg.pivot;
-                    if (!rpPivot20.isUndefined && rpPivot20.usingFactor) {
+                    var pivot20 = affixBg.pivot;
+                    if (!pivot20.isUndefined && pivot20.usingFactor) {
                         iPoint5.x = -Std.int(rawTileWidth5 * affixBg.pivot.centerFactorX);
                         iPoint5.y = -Std.int(rawTileHeight5 * affixBg.pivot.centerFactorY);
                     }
@@ -2065,13 +2065,13 @@ class TierInfo {
             var realWid7: Float = lineFrameData2.realWid;
             var realHei7: Float = lineFrameData2.realHei;
             iPoint6 = new h2d.col.IPoint();
-            var rpPivot21 = line.pivot;
-            if (!rpPivot21.isUndefined && !rpPivot21.usingFactor) {
+            var pivot21 = line.pivot;
+            if (!pivot21.isUndefined && !pivot21.usingFactor) {
                 iPoint6.x = -Std.int(line.pivot.coordX + realX7);
                 iPoint6.y = -Std.int(line.pivot.coordY + realY7);
             } else {
-                var rpPivot22 = line.pivot;
-                if (!rpPivot22.isUndefined && rpPivot22.usingFactor) {
+                var pivot22 = line.pivot;
+                if (!pivot22.isUndefined && pivot22.usingFactor) {
                     iPoint6.x = -Std.int(realWid7 * line.pivot.centerFactorX + realX7);
                     iPoint6.y = -Std.int(realHei7 * line.pivot.centerFactorY + realY7);
                 }
@@ -2080,13 +2080,13 @@ class TierInfo {
             var rawTileWidth6: Float = line.rawTile.width;
             var rawTileHeight6: Float = line.rawTile.height;
             iPoint6 = new h2d.col.IPoint();
-            var rpPivot23 = line.pivot;
-            if (!rpPivot23.isUndefined && !rpPivot23.usingFactor) {
+            var pivot23 = line.pivot;
+            if (!pivot23.isUndefined && !pivot23.usingFactor) {
                 iPoint6.x = -Std.int(line.pivot.coordX);
                 iPoint6.y = -Std.int(line.pivot.coordY);
             } else {
-                var rpPivot24 = line.pivot;
-                if (!rpPivot24.isUndefined && rpPivot24.usingFactor) {
+                var pivot24 = line.pivot;
+                if (!pivot24.isUndefined && pivot24.usingFactor) {
                     iPoint6.x = -Std.int(rawTileWidth6 * line.pivot.centerFactorX);
                     iPoint6.y = -Std.int(rawTileHeight6 * line.pivot.centerFactorY);
                 }
@@ -3147,22 +3147,22 @@ class TierSelect extends Process {
             var flag: Bool;
             if (this.curTierId < this.tiers.length - 1) {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
-                var rtInputAction311: Int = 13;
+                var inputAction: Int = 13;
                 if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                     var parent2: tool.Controller = controller2.parent;
                     var isDown: Bool;
-                    if (!parent2.padIsDown(parent2.bindings.padA[rtInputAction311]) && !parent2.padIsDown(parent2.bindings.padB[rtInputAction311]) && !parent2.padIsDown(parent2.bindings.padC[rtInputAction311])) {
-                        var primary: Int = parent2.bindings.primary[rtInputAction311];
+                    if (!parent2.padIsDown(parent2.bindings.padA[inputAction]) && !parent2.padIsDown(parent2.bindings.padB[inputAction]) && !parent2.padIsDown(parent2.bindings.padC[inputAction])) {
+                        var primary: Int = parent2.bindings.primary[inputAction];
                         var isDown2: Bool;
                         if (!((parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary)))) {
-                            var secondary: Int = parent2.bindings.secondary[rtInputAction311];
+                            var secondary: Int = parent2.bindings.secondary[inputAction];
                             isDown2 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                                 || secondary < 0 ? false : hxd.Key.isDown(secondary);
                         } else {
                             isDown2 = true;
                         }
                         if (!isDown2) {
-                            var third: Int = parent2.bindings.third[rtInputAction311];
+                            var third: Int = parent2.bindings.third[inputAction];
                             isDown = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isDown(third));
                         } else {
                             isDown = true;
@@ -3170,7 +3170,7 @@ class TierSelect extends Process {
                     } else {
                         isDown = true;
                     }
-                    flag = isDown || parent2.padIsDown(parent2.defaultInputsForDir(rtInputAction311)[0]) || parent2.padIsDown(parent2.defaultInputsForDir(rtInputAction311)[1]);
+                    flag = isDown || parent2.padIsDown(parent2.defaultInputsForDir(inputAction)[0]) || parent2.padIsDown(parent2.defaultInputsForDir(inputAction)[1]);
                 } else {
                     flag = false;
                 }
@@ -3187,22 +3187,22 @@ class TierSelect extends Process {
             var flag2: Bool;
             if (this.curTierId > 0) {
                 var controller3: tool.Controller.ControllerAccess = this.controller;
-                var rtInputAction3146: Int = 11;
+                var inputAction2: Int = 11;
                 if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                     var parent3: tool.Controller = controller3.parent;
                     var isDown3: Bool;
-                    if (!parent3.padIsDown(parent3.bindings.padA[rtInputAction3146]) && !parent3.padIsDown(parent3.bindings.padB[rtInputAction3146]) && !parent3.padIsDown(parent3.bindings.padC[rtInputAction3146])) {
-                        var primary2: Int = parent3.bindings.primary[rtInputAction3146];
+                    if (!parent3.padIsDown(parent3.bindings.padA[inputAction2]) && !parent3.padIsDown(parent3.bindings.padB[inputAction2]) && !parent3.padIsDown(parent3.bindings.padC[inputAction2])) {
+                        var primary2: Int = parent3.bindings.primary[inputAction2];
                         var isDown4: Bool;
                         if (!((parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isDown(primary2)))) {
-                            var secondary2: Int = parent3.bindings.secondary[rtInputAction3146];
+                            var secondary2: Int = parent3.bindings.secondary[inputAction2];
                             isDown4 = parent3.mode & tool.Controller.ENABLE_KEY == 0
                                 || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                         } else {
                             isDown4 = true;
                         }
                         if (!isDown4) {
-                            var third2: Int = parent3.bindings.third[rtInputAction3146];
+                            var third2: Int = parent3.bindings.third[inputAction2];
                             isDown3 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isDown(third2));
                         } else {
                             isDown3 = true;
@@ -3210,7 +3210,7 @@ class TierSelect extends Process {
                     } else {
                         isDown3 = true;
                     }
-                    flag2 = isDown3 || parent3.padIsDown(parent3.defaultInputsForDir(rtInputAction3146)[0]) || parent3.padIsDown(parent3.defaultInputsForDir(rtInputAction3146)[1]);
+                    flag2 = isDown3 || parent3.padIsDown(parent3.defaultInputsForDir(inputAction2)[0]) || parent3.padIsDown(parent3.defaultInputsForDir(inputAction2)[1]);
                 } else {
                     flag2 = false;
                 }
@@ -3226,22 +3226,22 @@ class TierSelect extends Process {
             }
             this.checkForFastCancel();
             var controller4: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction5968: Int = 14;
+            var inputAction3: Int = 14;
             var isPressed: Bool;
             if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
                 var parent4: tool.Controller = controller4.parent;
-                if (!parent4.padIsPressed(parent4.bindings.padA[rtInputAction5968]) && !parent4.padIsPressed(parent4.bindings.padB[rtInputAction5968]) && !parent4.padIsPressed(parent4.bindings.padC[rtInputAction5968])) {
-                    var primary3: Int = parent4.bindings.primary[rtInputAction5968];
+                if (!parent4.padIsPressed(parent4.bindings.padA[inputAction3]) && !parent4.padIsPressed(parent4.bindings.padB[inputAction3]) && !parent4.padIsPressed(parent4.bindings.padC[inputAction3])) {
+                    var primary3: Int = parent4.bindings.primary[inputAction3];
                     var isPressed2: Bool;
                     if (!((parent4.mode & tool.Controller.ENABLE_KEY == 0 || primary3 < 0 ? false : hxd.Key.isPressed(primary3)))) {
-                        var secondary3: Int = parent4.bindings.secondary[rtInputAction5968];
+                        var secondary3: Int = parent4.bindings.secondary[inputAction3];
                         isPressed2 = parent4.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary3 < 0 ? false : hxd.Key.isPressed(secondary3);
                     } else {
                         isPressed2 = true;
                     }
                     if (!isPressed2) {
-                        var third3: Int = parent4.bindings.third[rtInputAction5968];
+                        var third3: Int = parent4.bindings.third[inputAction3];
                         isPressed = (parent4.mode & tool.Controller.ENABLE_KEY == 0 || third3 < 0 ? false : hxd.Key.isPressed(third3));
                     } else {
                         isPressed = true;
@@ -3267,13 +3267,13 @@ class TierSelect extends Process {
         var isDownDir2: Bool = this.controller.isDownDir(GameAction.RIGHT);
         var isDownDir: Bool;
         if (!isDownDir2) {
-            var rtInputAction: Int = 11;
+            var inputAction: Int = 11;
             isDownDir = this.controller.isDownDir(GameAction.LEFT);
             var notIsDownDir: Bool = !isDownDir;
             isDownDir = notIsDownDir;
         } else {
-            var rtMotionDefault: Bool = false;
-            isDownDir = rtMotionDefault;
+            var motionDefault: Bool = false;
+            isDownDir = motionDefault;
         }
         if (isDownDir) {
             this.cd.unset("fast");

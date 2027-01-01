@@ -371,8 +371,8 @@ class BossRushChest extends en.Interactive {
                 }
                 dist = Math.sqrt(distSq);
             }
-            var rtDistance = dist - 1.0;
-            var value5: Float = (d < rtDistance ? d : rtDistance);
+            var distance = dist - 1.0;
+            var value5: Float = (d < distance ? d : distance);
             d = value5;
         }
         var value6: Float = 1.0 - d / 9.0;
@@ -390,9 +390,9 @@ class BossRushChest extends en.Interactive {
         this.ramSkullGlow.visible = this.rune.visible = this.runeGlow.visible = !this.isOpen;
         if (!this.isOpen) {
             this._level.fx.bigChestDust(this.getFootX(), this.getFootY(), this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
-            var rtClock = this.cd;
-            var rtRate = this.cd;
-            if (!rtClock.hasSetF("shine", (0.1 + Math.random() * 0.1) * rtRate.baseFps, false)) {
+            var clock = this.cd;
+            var rate = this.cd;
+            if (!clock.hasSetF("shine", (0.1 + Math.random() * 0.1) * rate.baseFps, false)) {
                 this._level.fx.bigChestShine(this.getFootX(), this.getFootY(), 80.4, 62.400000000000006);
             }
         }
@@ -415,8 +415,8 @@ class BossRushChest extends en.Interactive {
             this._level.fx.chestOpenShine(this.getFootX() - 14.0, this.getFootY() - 35.0, 64.80000000000001, 2575891);
         }
         if (this.isOpen) {
-            var rtSprite = this.godRays;
-            rtSprite.a = 0.8 + (0.2 * Math.cos(pr.Game.ME.ftime * 0.03));
+            var sprite = this.godRays;
+            sprite.a = 0.8 + (0.2 * Math.cos(pr.Game.ME.ftime * 0.03));
         } else {
             if (!this.isOpen && this.godRays.a > 0.0) {
                 var godRays: HSpriteBE;

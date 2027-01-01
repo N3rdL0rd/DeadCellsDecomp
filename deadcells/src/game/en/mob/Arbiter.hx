@@ -339,10 +339,10 @@ class Arbiter extends en.Mob {
         }
         baseAng = (flag ? newAng : baseAng);
         this._level.fx.linePreviewFaded(this.shootX + Math.cos(cast(baseAng, Float)) * 20.0, this.shootY + Math.sin(cast(baseAng, Float)) * 20.0, cast(baseAng, Float), 240.0, 0.5, 15745551, null);
-        var rtCounter = 1;
+        var counter = 1;
         var propsCount: Null<Int> = inf.props.count;
-        while (rtCounter < cast(propsCount, Int)) {
-            var i = rtCounter++;
+        while (counter < cast(propsCount, Int)) {
+            var i = counter++;
             value3 = 0.5 * cast(this.getOldSkillInfos("shoot0").props.ang, Float) * i;
             inf4 = inf;
             ad = value3 / ((cast(inf4.props.count, Int) : Int) - 1);

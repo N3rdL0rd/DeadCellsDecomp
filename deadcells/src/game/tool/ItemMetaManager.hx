@@ -103,10 +103,10 @@ class ItemMetaManager implements hxbit.Serializable {
     }
 
     public function revealAllBaseItems(): Void {
-        var rtIterator45Rows = Data.item.all;
-        var rtIterator45Index: Int = 0;
-        while (rtIterator45Index < rtIterator45Rows.length) {
-            var i = rtIterator45Rows[rtIterator45Index++];
+        var iterator45Rows = Data.item.all;
+        var iterator45Index: Int = 0;
+        while (iterator45Index < iterator45Rows.length) {
+            var i = iterator45Rows[iterator45Index++];
             var ii: tool.InventItem = tool.InventItem.fromItem(i.id.toString(), null);
             ii.getItemData();
             var itemData: Data.Item = ii._itemData;

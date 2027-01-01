@@ -946,13 +946,13 @@ class Tumulus extends BiomeDisp {
                     continue;
                 }
                 var lmap4: LevelMap = this.lmap;
-                var rpPos = cx - 1;
-                var flag2: Bool = (rpPos >= 0 && rpPos < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.collisions[rpPos + cy * lmap4.wid] & 225 == 1 : true);
+                var pos = cx - 1;
+                var flag2: Bool = (pos >= 0 && pos < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.collisions[pos + cy * lmap4.wid] & 225 == 1 : true);
                 var flag3: Bool;
                 if (!flag2) {
                     var lmap5: LevelMap = this.lmap;
-                    var rpPos = cx - 1;
-                    var decoGrid2: Int = (rpPos >= 0 && rpPos < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[rpPos + cy * lmap5.wid] : 0);
+                    var pos = cx - 1;
+                    var decoGrid2: Int = (pos >= 0 && pos < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[pos + cy * lmap5.wid] : 0);
                     flag3 = DecoFlags.has(decoGrid2, Door);
                 } else {
                     flag3 = true;
@@ -960,8 +960,8 @@ class Tumulus extends BiomeDisp {
                 var flag4: Bool;
                 if (!flag3) {
                     var lmap8: LevelMap = this.lmap;
-                    var rpPos = cx - 1;
-                    var decoGrid3: Int = (rpPos >= 0 && rpPos < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[rpPos + cy * lmap8.wid] : 0);
+                    var pos = cx - 1;
+                    var decoGrid3: Int = (pos >= 0 && pos < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[pos + cy * lmap8.wid] : 0);
                     flag4 = DecoFlags.has(decoGrid3, Invisible);
                 } else {
                     flag4 = true;
@@ -969,17 +969,17 @@ class Tumulus extends BiomeDisp {
                 var flag5: Bool;
                 if (!flag4) {
                     var lmap9: LevelMap = this.lmap;
-                    var rpPos = cx - 1;
-                    flag5 = rpPos >= 0 && rpPos < lmap9.wid && cy >= 0 && cy < lmap9.hei && lmap9.collisions[rpPos + cy * lmap9.wid] & 64 != 0;
+                    var pos = cx - 1;
+                    flag5 = pos >= 0 && pos < lmap9.wid && cy >= 0 && cy < lmap9.hei && lmap9.collisions[pos + cy * lmap9.wid] & 64 != 0;
                 } else {
                     flag5 = true;
                 }
                 var flag6: Bool;
                 if (flag5) {
                     var lmap10: LevelMap = this.lmap;
-                    var rpPos = cy + 1;
-                    flag6 = !(cx >= 0 && cx < lmap10.wid && rpPos >= 0 && rpPos < lmap10.hei)
-                        || lmap10.collisions[cx + (rpPos) * lmap10.wid] & 225 == 1;
+                    var pos = cy + 1;
+                    flag6 = !(cx >= 0 && cx < lmap10.wid && pos >= 0 && pos < lmap10.hei)
+                        || lmap10.collisions[cx + (pos) * lmap10.wid] & 225 == 1;
                 } else {
                     flag6 = false;
                 }
@@ -991,8 +991,8 @@ class Tumulus extends BiomeDisp {
                     if (cx >= 0 && cx < lmap11.wid && belowCy >= 0 && belowCy < lmap11.hei) {
                         if (lmap11.collisions[cx + belowCy * lmap11.wid] & 8 != 0) {
                             if (lmap11.hasColl(cx, belowCy + 1)) {
-                                var rpAbove = belowCy - 1;
-                                flag8 = cx >= 0 && cx < lmap11.wid && rpAbove >= 0 && rpAbove < lmap11.hei && lmap11.collisions[cx + rpAbove * lmap11.wid] & 512 != 0;
+                                var above = belowCy - 1;
+                                flag8 = cx >= 0 && cx < lmap11.wid && above >= 0 && above < lmap11.hei && lmap11.collisions[cx + above * lmap11.wid] & 512 != 0;
                             } else {
                                 flag8 = true;
                             }
@@ -1013,38 +1013,38 @@ class Tumulus extends BiomeDisp {
                     type = CornerType.BotLeft;
                 } else {
                     var lmap12: LevelMap = this.lmap;
-                    var rpPos = cx + 1;
-                    var flag9: Bool = (rpPos >= 0 && rpPos < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.collisions[rpPos + cy * lmap12.wid] & 225 == 1 : true);
+                    var pos = cx + 1;
+                    var flag9: Bool = (pos >= 0 && pos < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.collisions[pos + cy * lmap12.wid] & 225 == 1 : true);
                     var flag10: Bool;
                     if (!flag9) {
                         var lmap6: LevelMap = this.lmap;
-                        var rpPos = cx + 1;
-                        flag10 = (rpPos >= 0 && rpPos < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[rpPos + cy * lmap6.wid] : 0) & DecoFlags.mask(Door) != 0;
+                        var pos = cx + 1;
+                        flag10 = (pos >= 0 && pos < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[pos + cy * lmap6.wid] : 0) & DecoFlags.mask(Door) != 0;
                     } else {
                         flag10 = true;
                     }
                     var flag11: Bool;
                     if (!flag10) {
                         var lmap13: LevelMap = this.lmap;
-                        var rpPos = cx + 1;
-                        flag11 = (rpPos >= 0 && rpPos < lmap13.wid && cy >= 0 && cy < lmap13.hei ? lmap13.decoGrid[rpPos + cy * lmap13.wid] : 0) & DecoFlags.mask(Invisible) != 0;
+                        var pos = cx + 1;
+                        flag11 = (pos >= 0 && pos < lmap13.wid && cy >= 0 && cy < lmap13.hei ? lmap13.decoGrid[pos + cy * lmap13.wid] : 0) & DecoFlags.mask(Invisible) != 0;
                     } else {
                         flag11 = true;
                     }
                     var flag12: Bool;
                     if (!flag11) {
                         var lmap14: LevelMap = this.lmap;
-                        var rpPos = cx + 1;
-                        flag12 = rpPos >= 0 && rpPos < lmap14.wid && cy >= 0 && cy < lmap14.hei && lmap14.collisions[rpPos + cy * lmap14.wid] & 64 != 0;
+                        var pos = cx + 1;
+                        flag12 = pos >= 0 && pos < lmap14.wid && cy >= 0 && cy < lmap14.hei && lmap14.collisions[pos + cy * lmap14.wid] & 64 != 0;
                     } else {
                         flag12 = true;
                     }
                     var flag13: Bool;
                     if (flag12) {
                         var lmap15: LevelMap = this.lmap;
-                        var rpPos = cy + 1;
-                        flag13 = !(cx >= 0 && cx < lmap15.wid && rpPos >= 0 && rpPos < lmap15.hei)
-                            || lmap15.collisions[cx + (rpPos) * lmap15.wid] & 225 == 1;
+                        var pos = cy + 1;
+                        flag13 = !(cx >= 0 && cx < lmap15.wid && pos >= 0 && pos < lmap15.hei)
+                            || lmap15.collisions[cx + (pos) * lmap15.wid] & 225 == 1;
                     } else {
                         flag13 = false;
                     }
@@ -1056,8 +1056,8 @@ class Tumulus extends BiomeDisp {
                         if (cx >= 0 && cx < lmap16.wid && belowCy >= 0 && belowCy < lmap16.hei) {
                             if (lmap16.collisions[cx + belowCy * lmap16.wid] & 8 != 0) {
                                 if (lmap16.hasColl(cx, belowCy + 1)) {
-                                    var rpAbove = belowCy - 1;
-                                    flag15 = cx >= 0 && cx < lmap16.wid && rpAbove >= 0 && rpAbove < lmap16.hei && lmap16.collisions[cx + rpAbove * lmap16.wid] & 512 != 0;
+                                    var above = belowCy - 1;
+                                    flag15 = cx >= 0 && cx < lmap16.wid && above >= 0 && above < lmap16.hei && lmap16.collisions[cx + above * lmap16.wid] & 512 != 0;
                                 } else {
                                     flag15 = true;
                                 }
@@ -1123,8 +1123,8 @@ class Tumulus extends BiomeDisp {
                         if (cx >= 0 && cx < lmap20.wid && ty >= 0 && ty < lmap20.hei) {
                             if (lmap20.collisions[cx + ty * lmap20.wid] & 8 != 0) {
                                 if (lmap20.hasColl(cx, ty + 1)) {
-                                    var rpAbove = ty - 1;
-                                    flag19 = cx >= 0 && cx < lmap20.wid && rpAbove >= 0 && rpAbove < lmap20.hei && lmap20.collisions[cx + rpAbove * lmap20.wid] & 512 != 0;
+                                    var above = ty - 1;
+                                    flag19 = cx >= 0 && cx < lmap20.wid && above >= 0 && above < lmap20.hei && lmap20.collisions[cx + above * lmap20.wid] & 512 != 0;
                                 } else {
                                     flag19 = true;
                                 }
@@ -1139,9 +1139,9 @@ class Tumulus extends BiomeDisp {
                     }
                     if (flag19) {
                         var lmap21: LevelMap = this.lmap;
-                        var rpPos = cx - dx;
-                        var flag20: Bool = !(rpPos >= 0 && rpPos < lmap21.wid && ty >= 0 && ty < lmap21.hei)
-                            || lmap21.collisions[rpPos + ty*lmap21.wid] & 225 == 1;
+                        var pos = cx - dx;
+                        var flag20: Bool = !(pos >= 0 && pos < lmap21.wid && ty >= 0 && ty < lmap21.hei)
+                            || lmap21.collisions[pos + ty*lmap21.wid] & 225 == 1;
                         var flag21: Bool;
                         if (!flag20) {
                             var lmap7: LevelMap = this.lmap;

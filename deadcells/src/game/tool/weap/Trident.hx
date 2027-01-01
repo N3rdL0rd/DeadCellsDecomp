@@ -472,12 +472,12 @@ class Trident extends tool.Weapon {
             var stabbedEntitySpeed: Float = this.stabbedEntity.bdx + this.stabbedEntity.dx;
             var owner5: en.Hero = this.owner;
             var value17: Float = cast(inf.props.speed, Float) * 1.3;
-            var rpFactor2 = 1.0;
+            var factor = 1.0;
             var speedComboRun2: Float = owner5.speedComboRun;
             var spdComboKills2: Float = owner5.spdComboKills;
             var props2: Data.Hero_props = owner5.infos.props;
             var value18: Float = (spdComboKills2 >= props2.speedComboMaxMobs ? 1.0 : (owner5.spdComboKills >= owner5.infos.props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
-            var value19: Float = rpFactor2 + speedComboRun2 * value18;
+            var value19: Float = factor + speedComboRun2 * value18;
             var highestAffectValue: Float = (owner5.affects[116].length > 0 ? owner5.getHighestAffectValue(116) : 0.0);
             var value20: Float = value19 + highestAffectValue;
             var runSpeedOnTrap: Float = (owner5.affects[72].length > 0 ? owner5.runSpeedOnTrap : 0.0);
@@ -490,12 +490,12 @@ class Trident extends tool.Weapon {
         } else {
             var value21: Float = this.owner.dir * cast(inf.props.speed, Float);
             var owner6: en.Hero = this.owner;
-            var rpFactor3 = 1.0;
+            var factor2 = 1.0;
             var speedComboRun3: Float = owner6.speedComboRun;
             var spdComboKills3: Float = owner6.spdComboKills;
             var props3: Data.Hero_props = owner6.infos.props;
             var value22: Float = (spdComboKills3 >= props3.speedComboMaxMobs ? 1.0 : (owner6.spdComboKills >= owner6.infos.props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
-            var value23: Float = rpFactor3 + speedComboRun3 * value22;
+            var value23: Float = factor2 + speedComboRun3 * value22;
             var highestAffectValue2: Float = (owner6.affects[116].length > 0 ? owner6.getHighestAffectValue(116) : 0.0);
             var value24: Float = value23 + highestAffectValue2;
             var runSpeedOnTrap2: Float = (owner6.affects[72].length > 0 ? owner6.runSpeedOnTrap : 0.0);

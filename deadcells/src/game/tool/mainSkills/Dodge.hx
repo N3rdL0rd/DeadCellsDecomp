@@ -54,22 +54,22 @@ class Dodge extends tool.HeroMainSkill {
         var isDown: Bool;
         if (this.dodgeHold) {
             var heroController: tool.Controller.ControllerAccess = this.hero.controller;
-            var rtInputAction559: Int = 1;
+            var inputAction: Int = 1;
             if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
                 var parent2: tool.Controller = heroController.parent;
-                if (!parent2.padIsDown(parent2.bindings.padA[rtInputAction559]) && !parent2.padIsDown(parent2.bindings.padB[rtInputAction559]) && !parent2.padIsDown(parent2.bindings.padC[rtInputAction559])) {
-                    var primary: Int = parent2.bindings.primary[rtInputAction559];
+                if (!parent2.padIsDown(parent2.bindings.padA[inputAction]) && !parent2.padIsDown(parent2.bindings.padB[inputAction]) && !parent2.padIsDown(parent2.bindings.padC[inputAction])) {
+                    var primary: Int = parent2.bindings.primary[inputAction];
                     var isDown2: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary));
                     var isDown3: Bool;
                     if (!isDown2) {
-                        var secondary: Int = parent2.bindings.secondary[rtInputAction559];
+                        var secondary: Int = parent2.bindings.secondary[inputAction];
                         isDown3 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary < 0 ? false : hxd.Key.isDown(secondary);
                     } else {
                         isDown3 = true;
                     }
                     if (!isDown3) {
-                        var third: Int = parent2.bindings.third[rtInputAction559];
+                        var third: Int = parent2.bindings.third[inputAction];
                         isDown = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isDown(third));
                     } else {
                         isDown = true;
@@ -82,22 +82,22 @@ class Dodge extends tool.HeroMainSkill {
             }
         } else {
             var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
-            var rtInputAction2349: Int = 1;
+            var inputAction2: Int = 1;
             if (!heroController2.manualLock && !heroController2.parent.isLocked && (heroController2.parent.exclusiveId == null || heroController2.parent.exclusiveId == heroController2.id) && !(Sys.time() < heroController2.parent.suspendTimer)) {
                 var parent3: tool.Controller = heroController2.parent;
-                if (!parent3.padIsPressed(parent3.bindings.padA[rtInputAction2349]) && !parent3.padIsPressed(parent3.bindings.padB[rtInputAction2349]) && !parent3.padIsPressed(parent3.bindings.padC[rtInputAction2349])) {
-                    var primary2: Int = parent3.bindings.primary[rtInputAction2349];
+                if (!parent3.padIsPressed(parent3.bindings.padA[inputAction2]) && !parent3.padIsPressed(parent3.bindings.padB[inputAction2]) && !parent3.padIsPressed(parent3.bindings.padC[inputAction2])) {
+                    var primary2: Int = parent3.bindings.primary[inputAction2];
                     var isPressed: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isPressed(primary2));
                     var isPressed2: Bool;
                     if (!isPressed) {
-                        var secondary2: Int = parent3.bindings.secondary[rtInputAction2349];
+                        var secondary2: Int = parent3.bindings.secondary[inputAction2];
                         isPressed2 = parent3.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary2 < 0 ? false : hxd.Key.isPressed(secondary2);
                     } else {
                         isPressed2 = true;
                     }
                     if (!isPressed2) {
-                        var third2: Int = parent3.bindings.third[rtInputAction2349];
+                        var third2: Int = parent3.bindings.third[inputAction2];
                         isDown = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isPressed(third2));
                     } else {
                         isDown = true;
@@ -135,17 +135,17 @@ class Dodge extends tool.HeroMainSkill {
             var g: en.Grenade = new en.Grenade(this.hero, 3.0);
             g.init();
             var gSpr: HSprite = g.spr;
-            var rpLib: SpriteLib = null;
-            var rpFrame = 0;
+            var lib: SpriteLib = null;
+            var frame2 = 0;
             var pivot: SpritePivot;
-            if (rpLib != null) {
-                if (rpLib.pages == null || rpLib.pages.length == 0) {
+            if (lib != null) {
+                if (lib.pages == null || lib.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (gSpr.allocated && gSpr.lib != null) {
                     gSpr.lib.removeChild(gSpr);
                 }
-                gSpr.lib = rpLib;
+                gSpr.lib = lib;
                 if (gSpr.allocated) {
                     gSpr.lib.addChild(gSpr);
                 }
@@ -173,11 +173,11 @@ class Dodge extends tool.HeroMainSkill {
                 if (currentGroup2 == null) {
                     frame = null;
                 } else {
-                    frame = currentGroup2.frames[rpFrame];
+                    frame = currentGroup2.frames[frame2];
                 }
                 gSpr.frameData = frame;
                 if (gSpr.frameData == null) {
-                    throw 'Unknown frame: ${gSpr.groupName}(${rpFrame})';
+                    throw 'Unknown frame: ${gSpr.groupName}(${frame2})';
                 }
                 if (gSpr.rawTile == null) {
                     gSpr.rawTile = gSpr.lib.pages[gSpr.frameData.page].clone();
@@ -188,7 +188,7 @@ class Dodge extends tool.HeroMainSkill {
                     gSpr.onPageChange();
                 }
                 gSpr.lastPage = gSpr.frameData.page;
-                gSpr.setFrame(rpFrame);
+                gSpr.setFrame(frame2);
             } else {
                 gSpr.setEmptyTexture();
             }
@@ -223,10 +223,10 @@ class Dodge extends tool.HeroMainSkill {
                     if (e == null) {
                         distSq = 99999.0;
                     } else {
-                        var rpHalf = 0.020833333333333332;
-                        var rpX = (g.cx + g.xr) - (e.cx + e.xr);
-                        var rpY = (g.cy + g.yr - rpHalf * g.hei) - (e.cy + e.yr - rpHalf * e.hei);
-                        distSq = rpX * rpX + rpY * rpY;
+                        var half = 0.020833333333333332;
+                        var x = (g.cx + g.xr) - (e.cx + e.xr);
+                        var y = (g.cy + g.yr - half * g.hei) - (e.cy + e.yr - half * e.hei);
+                        distSq = x * x + y * y;
                     }
                     dist = Math.sqrt(distSq);
                 }

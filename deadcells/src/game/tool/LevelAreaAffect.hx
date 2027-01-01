@@ -13,26 +13,26 @@ class LevelAreaAffect implements hxbit.Serializable {
             return false;
         }
         var level_Map2: LevelMap = level.map;
-        var rpBitvar49: Int = 5;
+        var bits: Int = 5;
         var cellIdx: Int = cx + cy * level_Map2.wid;
         var flag: Bool;
         if (cellIdx >= level_Map2.fastSpots.length) {
             flag = false;
         } else {
             var fastSpot: SpotFlags = level_Map2.fastSpots[cellIdx];
-            flag = fastSpot != null && (31 < rpBitvar49 ? fastSpot.high : fastSpot.low) & 1 << rpBitvar49 != 0;
+            flag = fastSpot != null && (31 < bits ? fastSpot.high : fastSpot.low) & 1 << bits != 0;
         }
         var isWaterSurface: Bool;
         if (flag) {
             var level_Map3: LevelMap = level.map;
-            var rpBitvar66: Int = 5;
+            var bits2: Int = 5;
             var cellIdx: Int = cx + (cy - 1) * level_Map3.wid;
             var flag2: Bool;
             if (cellIdx >= level_Map3.fastSpots.length) {
                 flag2 = false;
             } else {
                 var fastSpot2: SpotFlags = level_Map3.fastSpots[cellIdx];
-                flag2 = fastSpot2 != null && (31 < rpBitvar66 ? fastSpot2.high : fastSpot2.low) & 1 << rpBitvar66 != 0;
+                flag2 = fastSpot2 != null && (31 < bits2 ? fastSpot2.high : fastSpot2.low) & 1 << bits2 != 0;
             }
             isWaterSurface = !flag2;
         } else {
@@ -41,8 +41,8 @@ class LevelAreaAffect implements hxbit.Serializable {
         switch (a) {
             case 88:
                 var areaAffect: tool.LevelAreaAffect;
-                var rpMap = level.map;
-                if (cx >= 0 && cx < rpMap.wid && cy >= 0 && cy < rpMap.hei) {
+                var map = level.map;
+                if (cx >= 0 && cx < map.wid && cy >= 0 && cy < map.hei) {
                     areaAffect = level.fastAoeAccess[cx + cy * level.map.wid];
                 } else {
                     areaAffect = null;
@@ -51,14 +51,14 @@ class LevelAreaAffect implements hxbit.Serializable {
                 var flag3: Bool;
                 if (level_Map5.hasColl(cx, cy + 1)) {
                     var level_Map4: LevelMap = level.map;
-                    var rpBitvar116: Int = 5;
+                    var bits3: Int = 5;
                     var cellIdx: Int = cx + cy * level_Map4.wid;
                     var flag4: Bool;
                     if (cellIdx >= level_Map4.fastSpots.length) {
                         flag4 = false;
                     } else {
                         var fastSpot3: SpotFlags = level_Map4.fastSpots[cellIdx];
-                        flag4 = fastSpot3 != null && (31 < rpBitvar116 ? fastSpot3.high : fastSpot3.low) & 1 << rpBitvar116 != 0;
+                        flag4 = fastSpot3 != null && (31 < bits3 ? fastSpot3.high : fastSpot3.low) & 1 << bits3 != 0;
                     }
                     flag3 = !flag4;
                 } else {
@@ -69,14 +69,14 @@ class LevelAreaAffect implements hxbit.Serializable {
                 }
             case 90:
                 var level_Map6: LevelMap = level.map;
-                var rpBitvar143: Int = 5;
+                var bits4: Int = 5;
                 var cellIdx: Int = cx + cy * level_Map6.wid;
                 var flag5: Bool;
                 if (cellIdx >= level_Map6.fastSpots.length) {
                     flag5 = false;
                 } else {
                     var fastSpot4: SpotFlags = level_Map6.fastSpots[cellIdx];
-                    flag5 = fastSpot4 != null && (31 < rpBitvar143 ? fastSpot4.high : fastSpot4.low) & 1 << rpBitvar143 != 0;
+                    flag5 = fastSpot4 != null && (31 < bits4 ? fastSpot4.high : fastSpot4.low) & 1 << bits4 != 0;
                 }
                 if (flag5) {
                     return false;
@@ -86,14 +86,14 @@ class LevelAreaAffect implements hxbit.Serializable {
                 var flag6: Bool;
                 if (!(level_Map7.hasColl(cx, cy + 1))) {
                     var level_Map8: LevelMap = level.map;
-                    var rpBitvar185: Int = 5;
+                    var bits5: Int = 5;
                     var cellIdx: Int = cx + (cy + 1) * level_Map8.wid;
                     var flag7: Bool;
                     if (cellIdx >= level_Map8.fastSpots.length) {
                         flag7 = false;
                     } else {
                         var fastSpot5: SpotFlags = level_Map8.fastSpots[cellIdx];
-                        flag7 = fastSpot5 != null && (31 < rpBitvar185 ? fastSpot5.high : fastSpot5.low) & 1 << rpBitvar185 != 0;
+                        flag7 = fastSpot5 != null && (31 < bits5 ? fastSpot5.high : fastSpot5.low) & 1 << bits5 != 0;
                     }
                     flag6 = !flag7;
                 } else {
@@ -107,14 +107,14 @@ class LevelAreaAffect implements hxbit.Serializable {
                 var flag8: Bool;
                 if (!(level_Map9.hasColl(cx, cy + 1))) {
                     var level_Map10: LevelMap = level.map;
-                    var rpBitvar230: Int = 5;
+                    var bits6: Int = 5;
                     var cellIdx: Int = cx + (cy + 1) * level_Map10.wid;
                     var flag9: Bool;
                     if (cellIdx >= level_Map10.fastSpots.length) {
                         flag9 = false;
                     } else {
                         var fastSpot6: SpotFlags = level_Map10.fastSpots[cellIdx];
-                        flag9 = fastSpot6 != null && (31 < rpBitvar230 ? fastSpot6.high : fastSpot6.low) & 1 << rpBitvar230 != 0;
+                        flag9 = fastSpot6 != null && (31 < bits6 ? fastSpot6.high : fastSpot6.low) & 1 << bits6 != 0;
                     }
                     flag8 = !flag9;
                 } else {
@@ -128,14 +128,14 @@ class LevelAreaAffect implements hxbit.Serializable {
                 var flag10: Bool;
                 if (level_Map11.hasColl(cx, cy + 1)) {
                     var level_Map12: LevelMap = level.map;
-                    var rpBitvar273: Int = 5;
+                    var bits7: Int = 5;
                     var cellIdx: Int = cx + cy * level_Map12.wid;
                     var flag11: Bool;
                     if (cellIdx >= level_Map12.fastSpots.length) {
                         flag11 = false;
                     } else {
                         var fastSpot7: SpotFlags = level_Map12.fastSpots[cellIdx];
-                        flag11 = fastSpot7 != null && (31 < rpBitvar273 ? fastSpot7.high : fastSpot7.low) & 1 << rpBitvar273 != 0;
+                        flag11 = fastSpot7 != null && (31 < bits7 ? fastSpot7.high : fastSpot7.low) & 1 << bits7 != 0;
                     }
                     flag10 = !flag11;
                 } else {
@@ -146,14 +146,14 @@ class LevelAreaAffect implements hxbit.Serializable {
                 }
             case 119:
                 var level_Map13: LevelMap = level.map;
-                var rpBitvar296: Int = 5;
+                var bits8: Int = 5;
                 var cellIdx2: Int = cx + cy * level_Map13.wid;
                 var flag12: Bool;
                 if (cellIdx2 >= level_Map13.fastSpots.length) {
                     flag12 = false;
                 } else {
                     var fastSpot8: SpotFlags = level_Map13.fastSpots[cellIdx2];
-                    flag12 = fastSpot8 != null && (31 < rpBitvar296 ? fastSpot8.high : fastSpot8.low) & 1 << rpBitvar296 != 0;
+                    flag12 = fastSpot8 != null && (31 < bits8 ? fastSpot8.high : fastSpot8.low) & 1 << bits8 != 0;
                 }
                 if (flag12) {
                     return false;

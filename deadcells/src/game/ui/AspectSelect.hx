@@ -202,57 +202,57 @@ class AspectSelect extends Process {
         var langT: GetText;
         var iiKind2: tool.InventItemKind;
         var onlyName: String;
-        var rtSuffix2: String;
+        var suffix: String;
         var str: String;
         var onlyName2: String;
-        var rtSuffix3: String;
+        var suffix2: String;
         var onlyName3: String;
-        var rtSuffix4: String;
+        var suffix3: String;
         var onlyName4: String;
-        var rtSuffix5: String;
+        var suffix4: String;
         var onlyName5: String;
-        var rtSuffix6: String;
+        var suffix5: String;
         var onlyName6: String;
-        var rtSuffix7: String;
+        var suffix6: String;
         var onlyName7: String;
-        var rtSuffix8: String;
+        var suffix7: String;
         var onlyName8: String;
-        var rtSuffix9: String;
+        var suffix8: String;
         var onlyName9: String;
-        var rtSuffix10: String;
+        var suffix9: String;
         var onlyName10: String;
-        var rtSuffix11: String;
+        var suffix10: String;
         var onlyName11: String;
-        var rtSuffix12: String;
+        var suffix11: String;
         var onlyName12: String;
-        var rtSuffix13: String;
+        var suffix12: String;
         var langT2: GetText;
         var iiKind3: tool.InventItemKind;
         var onlyName13: String;
-        var rtSuffix14: String;
+        var suffix13: String;
         var text: String;
         var onlyName14: String;
-        var rtSuffix15: String;
+        var suffix14: String;
         var onlyName15: String;
-        var rtSuffix16: String;
+        var suffix15: String;
         var onlyName16: String;
-        var rtSuffix17: String;
+        var suffix16: String;
         var onlyName17: String;
-        var rtSuffix18: String;
+        var suffix17: String;
         var onlyName18: String;
-        var rtSuffix19: String;
+        var suffix18: String;
         var onlyName19: String;
-        var rtSuffix20: String;
+        var suffix19: String;
         var onlyName20: String;
-        var rtSuffix21: String;
+        var suffix20: String;
         var onlyName21: String;
-        var rtSuffix22: String;
+        var suffix21: String;
         var onlyName22: String;
-        var rtSuffix23: String;
+        var suffix22: String;
         var onlyName23: String;
-        var rtSuffix24: String;
+        var suffix23: String;
         var onlyName24: String;
-        var rtSuffix25: String;
+        var suffix24: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iiKind4: tool.InventItemKind;
         var flag: Bool;
@@ -262,56 +262,56 @@ class AspectSelect extends Process {
         var langT3: GetText;
         var iiKind6: tool.InventItemKind;
         var onlyName25: String;
-        var rtSuffix26: String;
+        var suffix25: String;
         var str2: String;
         var onlyName26: String;
-        var rtSuffix27: String;
+        var suffix26: String;
         var onlyName27: String;
-        var rtSuffix28: String;
+        var suffix27: String;
         var onlyName28: String;
-        var rtSuffix29: String;
+        var suffix28: String;
         var onlyName29: String;
-        var rtSuffix30: String;
+        var suffix29: String;
         var onlyName30: String;
-        var rtSuffix31: String;
+        var suffix30: String;
         var onlyName31: String;
-        var rtSuffix32: String;
+        var suffix31: String;
         var onlyName32: String;
-        var rtSuffix33: String;
+        var suffix32: String;
         var onlyName33: String;
-        var rtSuffix34: String;
+        var suffix33: String;
         var onlyName34: String;
-        var rtSuffix35: String;
+        var suffix34: String;
         var onlyName35: String;
-        var rtSuffix36: String;
+        var suffix35: String;
         var onlyName36: String;
-        var rtSuffix37: String;
+        var suffix36: String;
         var langT4: GetText;
         var iiKind7: tool.InventItemKind;
         var onlyName37: String;
-        var rtSuffix38: String;
+        var suffix37: String;
         var onlyName38: String;
-        var rtSuffix39: String;
+        var suffix38: String;
         var onlyName39: String;
-        var rtSuffix40: String;
+        var suffix39: String;
         var onlyName40: String;
-        var rtSuffix41: String;
+        var suffix40: String;
         var onlyName41: String;
-        var rtSuffix42: String;
+        var suffix41: String;
         var onlyName42: String;
-        var rtSuffix43: String;
+        var suffix42: String;
         var onlyName43: String;
-        var rtSuffix44: String;
+        var suffix43: String;
         var onlyName44: String;
-        var rtSuffix45: String;
+        var suffix44: String;
         var onlyName45: String;
-        var rtSuffix46: String;
+        var suffix45: String;
         var onlyName46: String;
-        var rtSuffix47: String;
+        var suffix46: String;
         var onlyName47: String;
-        var rtSuffix48: String;
+        var suffix47: String;
         var onlyName48: String;
-        var rtSuffix49: String;
+        var suffix48: String;
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iiKind8: tool.InventItemKind;
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -319,209 +319,209 @@ class AspectSelect extends Process {
         var langT5: GetText;
         var iiKind10: tool.InventItemKind;
         var onlyName49: String;
-        var rtSuffix50: String;
+        var suffix49: String;
         var onlyName50: String;
-        var rtSuffix51: String;
+        var suffix50: String;
         var onlyName51: String;
-        var rtSuffix52: String;
+        var suffix51: String;
         var onlyName52: String;
-        var rtSuffix53: String;
+        var suffix52: String;
         var onlyName53: String;
-        var rtSuffix54: String;
+        var suffix53: String;
         var onlyName54: String;
-        var rtSuffix55: String;
+        var suffix54: String;
         var onlyName55: String;
-        var rtSuffix56: String;
+        var suffix55: String;
         var onlyName56: String;
-        var rtSuffix57: String;
+        var suffix56: String;
         var onlyName57: String;
-        var rtSuffix58: String;
+        var suffix57: String;
         var onlyName58: String;
-        var rtSuffix59: String;
+        var suffix58: String;
         var onlyName59: String;
-        var rtSuffix60: String;
+        var suffix59: String;
         var onlyName60: String;
-        var rtSuffix61: String;
+        var suffix60: String;
         var langT6: GetText;
         var iiKind11: tool.InventItemKind;
         var onlyName61: String;
-        var rtSuffix62: String;
+        var suffix61: String;
         var onlyName62: String;
-        var rtSuffix63: String;
+        var suffix62: String;
         var onlyName63: String;
-        var rtSuffix64: String;
+        var suffix63: String;
         var onlyName64: String;
-        var rtSuffix65: String;
+        var suffix64: String;
         var onlyName65: String;
-        var rtSuffix66: String;
+        var suffix65: String;
         var onlyName66: String;
-        var rtSuffix67: String;
+        var suffix66: String;
         var onlyName67: String;
-        var rtSuffix68: String;
+        var suffix67: String;
         var onlyName68: String;
-        var rtSuffix69: String;
+        var suffix68: String;
         var onlyName69: String;
-        var rtSuffix70: String;
+        var suffix69: String;
         var onlyName70: String;
-        var rtSuffix71: String;
+        var suffix70: String;
         var onlyName71: String;
-        var rtSuffix72: String;
+        var suffix71: String;
         var onlyName72: String;
-        var rtSuffix73: String;
+        var suffix72: String;
         var langT7: GetText;
         var iiKind12: tool.InventItemKind;
         var onlyName73: String;
-        var rtSuffix74: String;
+        var suffix73: String;
         var onlyName74: String;
-        var rtSuffix75: String;
+        var suffix74: String;
         var onlyName75: String;
-        var rtSuffix76: String;
+        var suffix75: String;
         var onlyName76: String;
-        var rtSuffix77: String;
+        var suffix76: String;
         var onlyName77: String;
-        var rtSuffix78: String;
+        var suffix77: String;
         var onlyName78: String;
-        var rtSuffix79: String;
+        var suffix78: String;
         var onlyName79: String;
-        var rtSuffix80: String;
+        var suffix79: String;
         var onlyName80: String;
-        var rtSuffix81: String;
+        var suffix80: String;
         var onlyName81: String;
-        var rtSuffix82: String;
+        var suffix81: String;
         var onlyName82: String;
-        var rtSuffix83: String;
+        var suffix82: String;
         var onlyName83: String;
-        var rtSuffix84: String;
+        var suffix83: String;
         var onlyName84: String;
-        var rtSuffix85: String;
+        var suffix84: String;
         var iiKind13: tool.InventItemKind;
         var onlyName85: String;
-        var rtSuffix86: String;
+        var suffix85: String;
         var onlyName86: String;
-        var rtSuffix87: String;
+        var suffix86: String;
         var onlyName87: String;
-        var rtSuffix88: String;
+        var suffix87: String;
         var onlyName88: String;
-        var rtSuffix89: String;
+        var suffix88: String;
         var onlyName89: String;
-        var rtSuffix90: String;
+        var suffix89: String;
         var onlyName90: String;
-        var rtSuffix91: String;
+        var suffix90: String;
         var onlyName91: String;
-        var rtSuffix92: String;
+        var suffix91: String;
         var onlyName92: String;
-        var rtSuffix93: String;
+        var suffix92: String;
         var onlyName93: String;
-        var rtSuffix94: String;
+        var suffix93: String;
         var onlyName94: String;
-        var rtSuffix95: String;
+        var suffix94: String;
         var onlyName95: String;
-        var rtSuffix96: String;
+        var suffix95: String;
         var onlyName96: String;
-        var rtSuffix97: String;
+        var suffix96: String;
         var langT8: GetText;
         var iiKind14: tool.InventItemKind;
         var onlyName97: String;
-        var rtSuffix98: String;
+        var suffix97: String;
         var onlyName98: String;
-        var rtSuffix99: String;
+        var suffix98: String;
         var onlyName99: String;
-        var rtSuffix100: String;
+        var suffix99: String;
         var onlyName100: String;
-        var rtSuffix101: String;
+        var suffix100: String;
         var onlyName101: String;
-        var rtSuffix102: String;
+        var suffix101: String;
         var onlyName102: String;
-        var rtSuffix103: String;
+        var suffix102: String;
         var onlyName103: String;
-        var rtSuffix104: String;
+        var suffix103: String;
         var onlyName104: String;
-        var rtSuffix105: String;
+        var suffix104: String;
         var onlyName105: String;
-        var rtSuffix106: String;
+        var suffix105: String;
         var onlyName106: String;
-        var rtSuffix107: String;
+        var suffix106: String;
         var onlyName107: String;
-        var rtSuffix108: String;
+        var suffix107: String;
         var onlyName108: String;
-        var rtSuffix109: String;
+        var suffix108: String;
         var langT9: GetText;
         var iiKind15: tool.InventItemKind;
         var onlyName109: String;
-        var rtSuffix110: String;
+        var suffix109: String;
         var onlyName110: String;
-        var rtSuffix111: String;
+        var suffix110: String;
         var onlyName111: String;
-        var rtSuffix112: String;
+        var suffix111: String;
         var onlyName112: String;
-        var rtSuffix113: String;
+        var suffix112: String;
         var onlyName113: String;
-        var rtSuffix114: String;
+        var suffix113: String;
         var onlyName114: String;
-        var rtSuffix115: String;
+        var suffix114: String;
         var onlyName115: String;
-        var rtSuffix116: String;
+        var suffix115: String;
         var onlyName116: String;
-        var rtSuffix117: String;
+        var suffix116: String;
         var onlyName117: String;
-        var rtSuffix118: String;
+        var suffix117: String;
         var onlyName118: String;
-        var rtSuffix119: String;
+        var suffix118: String;
         var onlyName119: String;
-        var rtSuffix120: String;
+        var suffix119: String;
         var onlyName120: String;
-        var rtSuffix121: String;
+        var suffix120: String;
         var langT10: GetText;
         var iiKind16: tool.InventItemKind;
         var onlyName121: String;
-        var rtSuffix122: String;
+        var suffix121: String;
         var onlyName122: String;
-        var rtSuffix123: String;
+        var suffix122: String;
         var onlyName123: String;
-        var rtSuffix124: String;
+        var suffix123: String;
         var onlyName124: String;
-        var rtSuffix125: String;
+        var suffix124: String;
         var onlyName125: String;
-        var rtSuffix126: String;
+        var suffix125: String;
         var onlyName126: String;
-        var rtSuffix127: String;
+        var suffix126: String;
         var onlyName127: String;
-        var rtSuffix128: String;
+        var suffix127: String;
         var onlyName128: String;
-        var rtSuffix129: String;
+        var suffix128: String;
         var onlyName129: String;
-        var rtSuffix130: String;
+        var suffix129: String;
         var onlyName130: String;
-        var rtSuffix131: String;
+        var suffix130: String;
         var onlyName131: String;
-        var rtSuffix132: String;
+        var suffix131: String;
         var onlyName132: String;
-        var rtSuffix133: String;
+        var suffix132: String;
         var iiKind17: tool.InventItemKind;
         var onlyName133: String;
-        var rtSuffix134: String;
+        var suffix133: String;
         var onlyName134: String;
-        var rtSuffix135: String;
+        var suffix134: String;
         var onlyName135: String;
-        var rtSuffix136: String;
+        var suffix135: String;
         var onlyName136: String;
-        var rtSuffix137: String;
+        var suffix136: String;
         var onlyName137: String;
-        var rtSuffix138: String;
+        var suffix137: String;
         var onlyName138: String;
-        var rtSuffix139: String;
+        var suffix138: String;
         var onlyName139: String;
-        var rtSuffix140: String;
+        var suffix139: String;
         var onlyName140: String;
-        var rtSuffix141: String;
+        var suffix140: String;
         var onlyName141: String;
-        var rtSuffix142: String;
+        var suffix141: String;
         var onlyName142: String;
-        var rtSuffix143: String;
+        var suffix142: String;
         var onlyName143: String;
-        var rtSuffix144: String;
+        var suffix143: String;
         var onlyName144: String;
-        var rtSuffix145: String;
+        var suffix144: String;
         var fbAspect: FlowBox = FlowBox.createBoxMain(this.aspectFlow, (ii != null ? 5 : 10), 5, 0);
         fbAspect.verticalAlign = h2d.Flow.FlowAlign.Middle;
         fbAspect.box.alpha = 0.2;
@@ -545,147 +545,147 @@ class AspectSelect extends Process {
             var icon: Icon = Icon.createItemIcon(ii.getKindId(), fbAspect);
             var tName: Text = new Text(fbAspect, true, null);
             var untranslated: String;
-            var rtTier:String = null;
-            var rtBatchNames = false;
+            var tier2:String = null;
+            var batchNames = false;
             if (ii.hasAffix("Legendary")) {
                 var langT = Lang.t;
                 var iiKind2 = ii.kind;
                 var str:String;
                 switch (iiKind2) {
-                    case Weapon(rtValue):
-                        var onlyName = ii.getOnlyName(rtBatchNames);
-                        var rtSuffix2: String;
+                    case Weapon(value):
+                        var onlyName = ii.getOnlyName(batchNames);
+                        var suffix: String;
                         if (ii.hasLevels()) {
-                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            rtSuffix2 = rtSuffix;
+                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                            suffix = suffix145;
                         } else {
-                            var rtSuffix = "";
-                            rtSuffix2 = rtSuffix;
+                            var suffix145 = "";
+                            suffix = suffix145;
                         }
-                        str = (onlyName : LocaleString).add(rtSuffix2);
-                    case Active(rtValue):
-                        var onlyName2 = ii.getOnlyName(rtBatchNames);
-                        var rtSuffix3: String;
+                        str = (onlyName : LocaleString).add(suffix);
+                    case Active(value):
+                        var onlyName2 = ii.getOnlyName(batchNames);
+                        var suffix2: String;
                         if (ii.hasLevels()) {
-                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            rtSuffix3 = rtSuffix;
+                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                            suffix2 = suffix145;
                         } else {
-                            var rtSuffix = "";
-                            rtSuffix3 = rtSuffix;
+                            var suffix145 = "";
+                            suffix2 = suffix145;
                         }
-                        str = (onlyName2 : LocaleString).add(rtSuffix3);
-                    case Talisman(rtValue):
-                        var onlyName3 = ii.getOnlyName(rtBatchNames);
-                        var rtSuffix4: String;
+                        str = (onlyName2 : LocaleString).add(suffix2);
+                    case Talisman(value):
+                        var onlyName3 = ii.getOnlyName(batchNames);
+                        var suffix3: String;
                         if (ii.hasLevels()) {
-                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            rtSuffix4 = rtSuffix;
+                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                            suffix3 = suffix145;
                         } else {
-                            var rtSuffix = "";
-                            rtSuffix4 = rtSuffix;
+                            var suffix145 = "";
+                            suffix3 = suffix145;
                         }
-                        str = (onlyName3 : LocaleString).add(rtSuffix4);
-                    case BagItem(rtValue):
-                        var onlyName4 = ii.getOnlyName(rtBatchNames);
-                        var rtSuffix5: String;
+                        str = (onlyName3 : LocaleString).add(suffix3);
+                    case BagItem(value):
+                        var onlyName4 = ii.getOnlyName(batchNames);
+                        var suffix4: String;
                         if (ii.hasLevels()) {
-                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            rtSuffix5 = rtSuffix;
+                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                            suffix4 = suffix145;
                         } else {
-                            var rtSuffix = "";
-                            rtSuffix5 = rtSuffix;
+                            var suffix145 = "";
+                            suffix4 = suffix145;
                         }
-                        str = (onlyName4 : LocaleString).add(rtSuffix5);
+                        str = (onlyName4 : LocaleString).add(suffix4);
                     case __D_Passive:
                         str = "";
-                    case Consumable(rtValue):
-                        var onlyName5 = ii.getOnlyName(rtBatchNames);
-                        var rtSuffix6: String;
+                    case Consumable(value):
+                        var onlyName5 = ii.getOnlyName(batchNames);
+                        var suffix5: String;
                         if (ii.hasLevels()) {
-                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            rtSuffix6 = rtSuffix;
+                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                            suffix5 = suffix145;
                         } else {
-                            var rtSuffix = "";
-                            rtSuffix6 = rtSuffix;
+                            var suffix145 = "";
+                            suffix5 = suffix145;
                         }
-                        str = (onlyName5 : LocaleString).add(rtSuffix6);
-                    case PreciousLoot(rtValue):
-                        var onlyName6 = ii.getOnlyName(rtBatchNames);
-                        var rtSuffix7: String;
+                        str = (onlyName5 : LocaleString).add(suffix5);
+                    case PreciousLoot(value):
+                        var onlyName6 = ii.getOnlyName(batchNames);
+                        var suffix6: String;
                         if (ii.hasLevels()) {
-                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            rtSuffix7 = rtSuffix;
+                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                            suffix6 = suffix145;
                         } else {
-                            var rtSuffix = "";
-                            rtSuffix7 = rtSuffix;
+                            var suffix145 = "";
+                            suffix6 = suffix145;
                         }
-                        str = (onlyName6 : LocaleString).add(rtSuffix7);
-                    case Meta(rtValue):
-                        var onlyName7 = ii.getOnlyName(rtBatchNames);
-                        var rtSuffix8: String;
+                        str = (onlyName6 : LocaleString).add(suffix6);
+                    case Meta(value):
+                        var onlyName7 = ii.getOnlyName(batchNames);
+                        var suffix7: String;
                         if (ii.hasLevels()) {
-                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            rtSuffix8 = rtSuffix;
+                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                            suffix7 = suffix145;
                         } else {
-                            var rtSuffix = "";
-                            rtSuffix8 = rtSuffix;
+                            var suffix145 = "";
+                            suffix7 = suffix145;
                         }
-                        str = (onlyName7 : LocaleString).add(rtSuffix8);
-                    case Perk(rtValue):
-                        var onlyName8 = ii.getOnlyName(rtBatchNames);
-                        var rtSuffix9: String;
+                        str = (onlyName7 : LocaleString).add(suffix7);
+                    case Perk(value):
+                        var onlyName8 = ii.getOnlyName(batchNames);
+                        var suffix8: String;
                         if (ii.hasLevels()) {
-                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            rtSuffix9 = rtSuffix;
+                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                            suffix8 = suffix145;
                         } else {
-                            var rtSuffix = "";
-                            rtSuffix9 = rtSuffix;
+                            var suffix145 = "";
+                            suffix8 = suffix145;
                         }
-                        str = (onlyName8 : LocaleString).add(rtSuffix9);
-                    case Skin(rtValue):
-                        var onlyName9 = ii.getOnlyName(rtBatchNames);
-                        var rtSuffix10: String;
+                        str = (onlyName8 : LocaleString).add(suffix8);
+                    case Skin(value):
+                        var onlyName9 = ii.getOnlyName(batchNames);
+                        var suffix9: String;
                         if (ii.hasLevels()) {
-                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            rtSuffix10 = rtSuffix;
+                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                            suffix9 = suffix145;
                         } else {
-                            var rtSuffix = "";
-                            rtSuffix10 = rtSuffix;
+                            var suffix145 = "";
+                            suffix9 = suffix145;
                         }
-                        str = (onlyName9 : LocaleString).add(rtSuffix10);
-                    case Head(rtValue):
-                        var onlyName10 = ii.getOnlyName(rtBatchNames);
-                        var rtSuffix11: String;
+                        str = (onlyName9 : LocaleString).add(suffix9);
+                    case Head(value):
+                        var onlyName10 = ii.getOnlyName(batchNames);
+                        var suffix10: String;
                         if (ii.hasLevels()) {
-                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            rtSuffix11 = rtSuffix;
+                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                            suffix10 = suffix145;
                         } else {
-                            var rtSuffix = "";
-                            rtSuffix11 = rtSuffix;
+                            var suffix145 = "";
+                            suffix10 = suffix145;
                         }
-                        str = (onlyName10 : LocaleString).add(rtSuffix11);
-                    case Aspect(rtValue):
-                        var onlyName11 = ii.getOnlyName(rtBatchNames);
-                        var rtSuffix12: String;
+                        str = (onlyName10 : LocaleString).add(suffix10);
+                    case Aspect(value):
+                        var onlyName11 = ii.getOnlyName(batchNames);
+                        var suffix11: String;
                         if (ii.hasLevels()) {
-                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            rtSuffix12 = rtSuffix;
+                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                            suffix11 = suffix145;
                         } else {
-                            var rtSuffix = "";
-                            rtSuffix12 = rtSuffix;
+                            var suffix145 = "";
+                            suffix11 = suffix145;
                         }
-                        str = (onlyName11 : LocaleString).add(rtSuffix12);
-                    case BossRushStatueUnlock(rtValue):
-                        var onlyName12 = ii.getOnlyName(rtBatchNames);
-                        var rtSuffix13: String;
+                        str = (onlyName11 : LocaleString).add(suffix11);
+                    case BossRushStatueUnlock(value):
+                        var onlyName12 = ii.getOnlyName(batchNames);
+                        var suffix12: String;
                         if (ii.hasLevels()) {
-                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                            rtSuffix13 = rtSuffix;
+                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                            suffix12 = suffix145;
                         } else {
-                            var rtSuffix = "";
-                            rtSuffix13 = rtSuffix;
+                            var suffix145 = "";
+                            suffix12 = suffix145;
                         }
-                        str = (onlyName12 : LocaleString).add(rtSuffix13);
+                        str = (onlyName12 : LocaleString).add(suffix12);
                 }
                 untranslated = langT.untranslated("{" + str + "@LE}");
             } else {
@@ -694,145 +694,145 @@ class AspectSelect extends Process {
                     var iiKind3 = ii.kind;
                     var text:String;
                     switch (iiKind3) {
-                        case Weapon(rtValue):
-                            var onlyName13 = ii.getOnlyName(rtBatchNames);
-                            var rtSuffix14: String;
+                        case Weapon(value):
+                            var onlyName13 = ii.getOnlyName(batchNames);
+                            var suffix13: String;
                             if (ii.hasLevels()) {
-                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                rtSuffix14 = rtSuffix;
+                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                suffix13 = suffix145;
                             } else {
-                                var rtSuffix = "";
-                                rtSuffix14 = rtSuffix;
+                                var suffix145 = "";
+                                suffix13 = suffix145;
                             }
-                            text = (onlyName13 : LocaleString).add(rtSuffix14);
-                        case Active(rtValue):
-                            var onlyName14 = ii.getOnlyName(rtBatchNames);
-                            var rtSuffix15: String;
+                            text = (onlyName13 : LocaleString).add(suffix13);
+                        case Active(value):
+                            var onlyName14 = ii.getOnlyName(batchNames);
+                            var suffix14: String;
                             if (ii.hasLevels()) {
-                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                rtSuffix15 = rtSuffix;
+                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                suffix14 = suffix145;
                             } else {
-                                var rtSuffix = "";
-                                rtSuffix15 = rtSuffix;
+                                var suffix145 = "";
+                                suffix14 = suffix145;
                             }
-                            text = (onlyName14 : LocaleString).add(rtSuffix15);
-                        case Talisman(rtValue):
-                            var onlyName15 = ii.getOnlyName(rtBatchNames);
-                            var rtSuffix16: String;
+                            text = (onlyName14 : LocaleString).add(suffix14);
+                        case Talisman(value):
+                            var onlyName15 = ii.getOnlyName(batchNames);
+                            var suffix15: String;
                             if (ii.hasLevels()) {
-                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                rtSuffix16 = rtSuffix;
+                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                suffix15 = suffix145;
                             } else {
-                                var rtSuffix = "";
-                                rtSuffix16 = rtSuffix;
+                                var suffix145 = "";
+                                suffix15 = suffix145;
                             }
-                            text = (onlyName15 : LocaleString).add(rtSuffix16);
-                        case BagItem(rtValue):
-                            var onlyName16 = ii.getOnlyName(rtBatchNames);
-                            var rtSuffix17: String;
+                            text = (onlyName15 : LocaleString).add(suffix15);
+                        case BagItem(value):
+                            var onlyName16 = ii.getOnlyName(batchNames);
+                            var suffix16: String;
                             if (ii.hasLevels()) {
-                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                rtSuffix17 = rtSuffix;
+                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                suffix16 = suffix145;
                             } else {
-                                var rtSuffix = "";
-                                rtSuffix17 = rtSuffix;
+                                var suffix145 = "";
+                                suffix16 = suffix145;
                             }
-                            text = (onlyName16 : LocaleString).add(rtSuffix17);
+                            text = (onlyName16 : LocaleString).add(suffix16);
                         case __D_Passive:
                             text = "";
-                        case Consumable(rtValue):
-                            var onlyName17 = ii.getOnlyName(rtBatchNames);
-                            var rtSuffix18: String;
+                        case Consumable(value):
+                            var onlyName17 = ii.getOnlyName(batchNames);
+                            var suffix17: String;
                             if (ii.hasLevels()) {
-                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                rtSuffix18 = rtSuffix;
+                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                suffix17 = suffix145;
                             } else {
-                                var rtSuffix = "";
-                                rtSuffix18 = rtSuffix;
+                                var suffix145 = "";
+                                suffix17 = suffix145;
                             }
-                            text = (onlyName17 : LocaleString).add(rtSuffix18);
-                        case PreciousLoot(rtValue):
-                            var onlyName18 = ii.getOnlyName(rtBatchNames);
-                            var rtSuffix19: String;
+                            text = (onlyName17 : LocaleString).add(suffix17);
+                        case PreciousLoot(value):
+                            var onlyName18 = ii.getOnlyName(batchNames);
+                            var suffix18: String;
                             if (ii.hasLevels()) {
-                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                rtSuffix19 = rtSuffix;
+                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                suffix18 = suffix145;
                             } else {
-                                var rtSuffix = "";
-                                rtSuffix19 = rtSuffix;
+                                var suffix145 = "";
+                                suffix18 = suffix145;
                             }
-                            text = (onlyName18 : LocaleString).add(rtSuffix19);
-                        case Meta(rtValue):
-                            var onlyName19 = ii.getOnlyName(rtBatchNames);
-                            var rtSuffix20: String;
+                            text = (onlyName18 : LocaleString).add(suffix18);
+                        case Meta(value):
+                            var onlyName19 = ii.getOnlyName(batchNames);
+                            var suffix19: String;
                             if (ii.hasLevels()) {
-                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                rtSuffix20 = rtSuffix;
+                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                suffix19 = suffix145;
                             } else {
-                                var rtSuffix = "";
-                                rtSuffix20 = rtSuffix;
+                                var suffix145 = "";
+                                suffix19 = suffix145;
                             }
-                            text = (onlyName19 : LocaleString).add(rtSuffix20);
-                        case Perk(rtValue):
-                            var onlyName20 = ii.getOnlyName(rtBatchNames);
-                            var rtSuffix21: String;
+                            text = (onlyName19 : LocaleString).add(suffix19);
+                        case Perk(value):
+                            var onlyName20 = ii.getOnlyName(batchNames);
+                            var suffix20: String;
                             if (ii.hasLevels()) {
-                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                rtSuffix21 = rtSuffix;
+                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                suffix20 = suffix145;
                             } else {
-                                var rtSuffix = "";
-                                rtSuffix21 = rtSuffix;
+                                var suffix145 = "";
+                                suffix20 = suffix145;
                             }
-                            text = (onlyName20 : LocaleString).add(rtSuffix21);
-                        case Skin(rtValue):
-                            var onlyName21 = ii.getOnlyName(rtBatchNames);
-                            var rtSuffix22: String;
+                            text = (onlyName20 : LocaleString).add(suffix20);
+                        case Skin(value):
+                            var onlyName21 = ii.getOnlyName(batchNames);
+                            var suffix21: String;
                             if (ii.hasLevels()) {
-                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                rtSuffix22 = rtSuffix;
+                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                suffix21 = suffix145;
                             } else {
-                                var rtSuffix = "";
-                                rtSuffix22 = rtSuffix;
+                                var suffix145 = "";
+                                suffix21 = suffix145;
                             }
-                            text = (onlyName21 : LocaleString).add(rtSuffix22);
-                        case Head(rtValue):
-                            var onlyName22 = ii.getOnlyName(rtBatchNames);
-                            var rtSuffix23: String;
+                            text = (onlyName21 : LocaleString).add(suffix21);
+                        case Head(value):
+                            var onlyName22 = ii.getOnlyName(batchNames);
+                            var suffix22: String;
                             if (ii.hasLevels()) {
-                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                rtSuffix23 = rtSuffix;
+                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                suffix22 = suffix145;
                             } else {
-                                var rtSuffix = "";
-                                rtSuffix23 = rtSuffix;
+                                var suffix145 = "";
+                                suffix22 = suffix145;
                             }
-                            text = (onlyName22 : LocaleString).add(rtSuffix23);
-                        case Aspect(rtValue):
-                            var onlyName23 = ii.getOnlyName(rtBatchNames);
-                            var rtSuffix24: String;
+                            text = (onlyName22 : LocaleString).add(suffix22);
+                        case Aspect(value):
+                            var onlyName23 = ii.getOnlyName(batchNames);
+                            var suffix23: String;
                             if (ii.hasLevels()) {
-                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                rtSuffix24 = rtSuffix;
+                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                suffix23 = suffix145;
                             } else {
-                                var rtSuffix = "";
-                                rtSuffix24 = rtSuffix;
+                                var suffix145 = "";
+                                suffix23 = suffix145;
                             }
-                            text = (onlyName23 : LocaleString).add(rtSuffix24);
-                        case BossRushStatueUnlock(rtValue):
-                            var onlyName24 = ii.getOnlyName(rtBatchNames);
-                            var rtSuffix25: String;
+                            text = (onlyName23 : LocaleString).add(suffix23);
+                        case BossRushStatueUnlock(value):
+                            var onlyName24 = ii.getOnlyName(batchNames);
+                            var suffix24: String;
                             if (ii.hasLevels()) {
-                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                rtSuffix25 = rtSuffix;
+                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                suffix24 = suffix145;
                             } else {
-                                var rtSuffix = "";
-                                rtSuffix25 = rtSuffix;
+                                var suffix145 = "";
+                                suffix24 = suffix145;
                             }
-                            text = (onlyName24 : LocaleString).add(rtSuffix25);
+                            text = (onlyName24 : LocaleString).add(suffix24);
                     }
                     untranslated = langT2.untranslated("{" + text + "@CL}");
                 } else {
                     var hasTier:Bool;
-                    if (rtTier == null) {
+                    if (tier2 == null) {
                         if (ii._itemData == null) {
                             var dataItem = Data.item;
                             var iiKind4 = ii.kind;
@@ -907,146 +907,146 @@ class AspectSelect extends Process {
                             ii._itemData = dataItem2.byId.get(str);
                         }
                         var tier = ii._itemData.tier1Id.toString();
-                        var rtInner = false;
+                        var inner = false;
                         if (ii.hasAffix("Legendary")) {
                             var langT3 = Lang.t;
                             var iiKind6 = ii.kind;
                             var str2:String;
                             switch (iiKind6) {
-                                case Weapon(rtValue):
-                                    var onlyName25 = ii.getOnlyName(rtInner);
-                                    var rtSuffix26: String;
+                                case Weapon(value):
+                                    var onlyName25 = ii.getOnlyName(inner);
+                                    var suffix25: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix26 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix25 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix26 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix25 = suffix145;
                                     }
-                                    str2 = (onlyName25 : LocaleString).add(rtSuffix26);
-                                case Active(rtValue):
-                                    var onlyName26 = ii.getOnlyName(rtInner);
-                                    var rtSuffix27: String;
+                                    str2 = (onlyName25 : LocaleString).add(suffix25);
+                                case Active(value):
+                                    var onlyName26 = ii.getOnlyName(inner);
+                                    var suffix26: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix27 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix26 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix27 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix26 = suffix145;
                                     }
-                                    str2 = (onlyName26 : LocaleString).add(rtSuffix27);
-                                case Talisman(rtValue):
-                                    var onlyName27 = ii.getOnlyName(rtInner);
-                                    var rtSuffix28: String;
+                                    str2 = (onlyName26 : LocaleString).add(suffix26);
+                                case Talisman(value):
+                                    var onlyName27 = ii.getOnlyName(inner);
+                                    var suffix27: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix28 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix27 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix28 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix27 = suffix145;
                                     }
-                                    str2 = (onlyName27 : LocaleString).add(rtSuffix28);
-                                case BagItem(rtValue):
-                                    var onlyName28 = ii.getOnlyName(rtInner);
-                                    var rtSuffix29: String;
+                                    str2 = (onlyName27 : LocaleString).add(suffix27);
+                                case BagItem(value):
+                                    var onlyName28 = ii.getOnlyName(inner);
+                                    var suffix28: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix29 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix28 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix29 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix28 = suffix145;
                                     }
-                                    str2 = (onlyName28 : LocaleString).add(rtSuffix29);
+                                    str2 = (onlyName28 : LocaleString).add(suffix28);
                                 case __D_Passive:
                                     str2 = "";
-                                case Consumable(rtValue):
-                                    var onlyName29 = ii.getOnlyName(rtInner);
-                                    var rtSuffix30: String;
+                                case Consumable(value):
+                                    var onlyName29 = ii.getOnlyName(inner);
+                                    var suffix29: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix30 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix29 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix30 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix29 = suffix145;
                                     }
-                                    str2 = (onlyName29 : LocaleString).add(rtSuffix30);
-                                case PreciousLoot(rtValue):
-                                    var onlyName30 = ii.getOnlyName(rtInner);
-                                    var rtSuffix31: String;
+                                    str2 = (onlyName29 : LocaleString).add(suffix29);
+                                case PreciousLoot(value):
+                                    var onlyName30 = ii.getOnlyName(inner);
+                                    var suffix30: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix31 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix30 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix31 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix30 = suffix145;
                                     }
-                                    str2 = (onlyName30 : LocaleString).add(rtSuffix31);
-                                case Meta(rtValue):
-                                    var onlyName31 = ii.getOnlyName(rtInner);
-                                    var rtSuffix32: String;
+                                    str2 = (onlyName30 : LocaleString).add(suffix30);
+                                case Meta(value):
+                                    var onlyName31 = ii.getOnlyName(inner);
+                                    var suffix31: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix32 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix31 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix32 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix31 = suffix145;
                                     }
-                                    str2 = (onlyName31 : LocaleString).add(rtSuffix32);
-                                case Perk(rtValue):
-                                    var onlyName32 = ii.getOnlyName(rtInner);
-                                    var rtSuffix33: String;
+                                    str2 = (onlyName31 : LocaleString).add(suffix31);
+                                case Perk(value):
+                                    var onlyName32 = ii.getOnlyName(inner);
+                                    var suffix32: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix33 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix32 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix33 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix32 = suffix145;
                                     }
-                                    str2 = (onlyName32 : LocaleString).add(rtSuffix33);
-                                case Skin(rtValue):
-                                    var onlyName33 = ii.getOnlyName(rtInner);
-                                    var rtSuffix34: String;
+                                    str2 = (onlyName32 : LocaleString).add(suffix32);
+                                case Skin(value):
+                                    var onlyName33 = ii.getOnlyName(inner);
+                                    var suffix33: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix34 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix33 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix34 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix33 = suffix145;
                                     }
-                                    str2 = (onlyName33 : LocaleString).add(rtSuffix34);
-                                case Head(rtValue):
-                                    var onlyName34 = ii.getOnlyName(rtInner);
-                                    var rtSuffix35: String;
+                                    str2 = (onlyName33 : LocaleString).add(suffix33);
+                                case Head(value):
+                                    var onlyName34 = ii.getOnlyName(inner);
+                                    var suffix34: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix35 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix34 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix35 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix34 = suffix145;
                                     }
-                                    str2 = (onlyName34 : LocaleString).add(rtSuffix35);
-                                case Aspect(rtValue):
-                                    var onlyName35 = ii.getOnlyName(rtInner);
-                                    var rtSuffix36: String;
+                                    str2 = (onlyName34 : LocaleString).add(suffix34);
+                                case Aspect(value):
+                                    var onlyName35 = ii.getOnlyName(inner);
+                                    var suffix35: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix36 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix35 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix36 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix35 = suffix145;
                                     }
-                                    str2 = (onlyName35 : LocaleString).add(rtSuffix36);
-                                case BossRushStatueUnlock(rtValue):
-                                    var onlyName36 = ii.getOnlyName(rtInner);
-                                    var rtSuffix37: String;
+                                    str2 = (onlyName35 : LocaleString).add(suffix35);
+                                case BossRushStatueUnlock(value):
+                                    var onlyName36 = ii.getOnlyName(inner);
+                                    var suffix36: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix37 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix36 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix37 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix36 = suffix145;
                                     }
-                                    str2 = (onlyName36 : LocaleString).add(rtSuffix37);
+                                    str2 = (onlyName36 : LocaleString).add(suffix36);
                             }
                             untranslated = langT3.untranslated("{" + str2 + "@LE}");
                         } else {
@@ -1055,140 +1055,140 @@ class AspectSelect extends Process {
                                 var iiKind7 = ii.kind;
                                 var str2:String;
                                 switch (iiKind7) {
-                                    case Weapon(rtValue):
-                                        var onlyName37 = ii.getOnlyName(rtInner);
-                                        var rtSuffix38: String;
+                                    case Weapon(value):
+                                        var onlyName37 = ii.getOnlyName(inner);
+                                        var suffix37: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix38 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix37 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix38 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix37 = suffix145;
                                         }
-                                        str2 = (onlyName37 : LocaleString).add(rtSuffix38);
-                                    case Active(rtValue):
-                                        var onlyName38 = ii.getOnlyName(rtInner);
-                                        var rtSuffix39: String;
+                                        str2 = (onlyName37 : LocaleString).add(suffix37);
+                                    case Active(value):
+                                        var onlyName38 = ii.getOnlyName(inner);
+                                        var suffix38: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix39 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix38 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix39 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix38 = suffix145;
                                         }
-                                        str2 = (onlyName38 : LocaleString).add(rtSuffix39);
-                                    case Talisman(rtValue):
-                                        var onlyName39 = ii.getOnlyName(rtInner);
-                                        var rtSuffix40: String;
+                                        str2 = (onlyName38 : LocaleString).add(suffix38);
+                                    case Talisman(value):
+                                        var onlyName39 = ii.getOnlyName(inner);
+                                        var suffix39: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix40 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix39 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix40 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix39 = suffix145;
                                         }
-                                        str2 = (onlyName39 : LocaleString).add(rtSuffix40);
-                                    case BagItem(rtValue):
-                                        var onlyName40 = ii.getOnlyName(rtInner);
-                                        var rtSuffix41: String;
+                                        str2 = (onlyName39 : LocaleString).add(suffix39);
+                                    case BagItem(value):
+                                        var onlyName40 = ii.getOnlyName(inner);
+                                        var suffix40: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix41 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix40 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix41 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix40 = suffix145;
                                         }
-                                        str2 = (onlyName40 : LocaleString).add(rtSuffix41);
+                                        str2 = (onlyName40 : LocaleString).add(suffix40);
                                     case __D_Passive:
                                         str2 = "";
-                                    case Consumable(rtValue):
-                                        var onlyName41 = ii.getOnlyName(rtInner);
-                                        var rtSuffix42: String;
+                                    case Consumable(value):
+                                        var onlyName41 = ii.getOnlyName(inner);
+                                        var suffix41: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix42 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix41 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix42 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix41 = suffix145;
                                         }
-                                        str2 = (onlyName41 : LocaleString).add(rtSuffix42);
-                                    case PreciousLoot(rtValue):
-                                        var onlyName42 = ii.getOnlyName(rtInner);
-                                        var rtSuffix43: String;
+                                        str2 = (onlyName41 : LocaleString).add(suffix41);
+                                    case PreciousLoot(value):
+                                        var onlyName42 = ii.getOnlyName(inner);
+                                        var suffix42: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix43 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix42 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix43 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix42 = suffix145;
                                         }
-                                        str2 = (onlyName42 : LocaleString).add(rtSuffix43);
-                                    case Meta(rtValue):
-                                        var onlyName43 = ii.getOnlyName(rtInner);
-                                        var rtSuffix44: String;
+                                        str2 = (onlyName42 : LocaleString).add(suffix42);
+                                    case Meta(value):
+                                        var onlyName43 = ii.getOnlyName(inner);
+                                        var suffix43: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix44 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix43 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix44 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix43 = suffix145;
                                         }
-                                        str2 = (onlyName43 : LocaleString).add(rtSuffix44);
-                                    case Perk(rtValue):
-                                        var onlyName44 = ii.getOnlyName(rtInner);
-                                        var rtSuffix45: String;
+                                        str2 = (onlyName43 : LocaleString).add(suffix43);
+                                    case Perk(value):
+                                        var onlyName44 = ii.getOnlyName(inner);
+                                        var suffix44: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix45 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix44 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix45 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix44 = suffix145;
                                         }
-                                        str2 = (onlyName44 : LocaleString).add(rtSuffix45);
-                                    case Skin(rtValue):
-                                        var onlyName45 = ii.getOnlyName(rtInner);
-                                        var rtSuffix46: String;
+                                        str2 = (onlyName44 : LocaleString).add(suffix44);
+                                    case Skin(value):
+                                        var onlyName45 = ii.getOnlyName(inner);
+                                        var suffix45: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix46 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix45 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix46 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix45 = suffix145;
                                         }
-                                        str2 = (onlyName45 : LocaleString).add(rtSuffix46);
-                                    case Head(rtValue):
-                                        var onlyName46 = ii.getOnlyName(rtInner);
-                                        var rtSuffix47: String;
+                                        str2 = (onlyName45 : LocaleString).add(suffix45);
+                                    case Head(value):
+                                        var onlyName46 = ii.getOnlyName(inner);
+                                        var suffix46: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix47 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix46 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix47 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix46 = suffix145;
                                         }
-                                        str2 = (onlyName46 : LocaleString).add(rtSuffix47);
-                                    case Aspect(rtValue):
-                                        var onlyName47 = ii.getOnlyName(rtInner);
-                                        var rtSuffix48: String;
+                                        str2 = (onlyName46 : LocaleString).add(suffix46);
+                                    case Aspect(value):
+                                        var onlyName47 = ii.getOnlyName(inner);
+                                        var suffix47: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix48 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix47 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix48 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix47 = suffix145;
                                         }
-                                        str2 = (onlyName47 : LocaleString).add(rtSuffix48);
-                                    case BossRushStatueUnlock(rtValue):
-                                        var onlyName48 = ii.getOnlyName(rtInner);
-                                        var rtSuffix49: String;
+                                        str2 = (onlyName47 : LocaleString).add(suffix47);
+                                    case BossRushStatueUnlock(value):
+                                        var onlyName48 = ii.getOnlyName(inner);
+                                        var suffix48: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix49 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix48 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix49 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix48 = suffix145;
                                         }
-                                        str2 = (onlyName48 : LocaleString).add(rtSuffix49);
+                                        str2 = (onlyName48 : LocaleString).add(suffix48);
                                 }
                                 untranslated = langT4.untranslated("{" + str2 + "@CL}");
                             } else {
@@ -1275,140 +1275,140 @@ class AspectSelect extends Process {
                                         var iiKind10 = ii.kind;
                                         var str2:String;
                                         switch (iiKind10) {
-                                            case Weapon(rtValue):
-                                                var onlyName49 = ii.getOnlyName(rtInner);
-                                                var rtSuffix50: String;
+                                            case Weapon(value):
+                                                var onlyName49 = ii.getOnlyName(inner);
+                                                var suffix49: String;
                                                 if (ii.hasLevels()) {
-                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    rtSuffix50 = rtSuffix;
+                                                    var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    suffix49 = suffix145;
                                                 } else {
-                                                    var rtSuffix = "";
-                                                    rtSuffix50 = rtSuffix;
+                                                    var suffix145 = "";
+                                                    suffix49 = suffix145;
                                                 }
-                                                str2 = (onlyName49 : LocaleString).add(rtSuffix50);
-                                            case Active(rtValue):
-                                                var onlyName50 = ii.getOnlyName(rtInner);
-                                                var rtSuffix51: String;
+                                                str2 = (onlyName49 : LocaleString).add(suffix49);
+                                            case Active(value):
+                                                var onlyName50 = ii.getOnlyName(inner);
+                                                var suffix50: String;
                                                 if (ii.hasLevels()) {
-                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    rtSuffix51 = rtSuffix;
+                                                    var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    suffix50 = suffix145;
                                                 } else {
-                                                    var rtSuffix = "";
-                                                    rtSuffix51 = rtSuffix;
+                                                    var suffix145 = "";
+                                                    suffix50 = suffix145;
                                                 }
-                                                str2 = (onlyName50 : LocaleString).add(rtSuffix51);
-                                            case Talisman(rtValue):
-                                                var onlyName51 = ii.getOnlyName(rtInner);
-                                                var rtSuffix52: String;
+                                                str2 = (onlyName50 : LocaleString).add(suffix50);
+                                            case Talisman(value):
+                                                var onlyName51 = ii.getOnlyName(inner);
+                                                var suffix51: String;
                                                 if (ii.hasLevels()) {
-                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    rtSuffix52 = rtSuffix;
+                                                    var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    suffix51 = suffix145;
                                                 } else {
-                                                    var rtSuffix = "";
-                                                    rtSuffix52 = rtSuffix;
+                                                    var suffix145 = "";
+                                                    suffix51 = suffix145;
                                                 }
-                                                str2 = (onlyName51 : LocaleString).add(rtSuffix52);
-                                            case BagItem(rtValue):
-                                                var onlyName52 = ii.getOnlyName(rtInner);
-                                                var rtSuffix53: String;
+                                                str2 = (onlyName51 : LocaleString).add(suffix51);
+                                            case BagItem(value):
+                                                var onlyName52 = ii.getOnlyName(inner);
+                                                var suffix52: String;
                                                 if (ii.hasLevels()) {
-                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    rtSuffix53 = rtSuffix;
+                                                    var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    suffix52 = suffix145;
                                                 } else {
-                                                    var rtSuffix = "";
-                                                    rtSuffix53 = rtSuffix;
+                                                    var suffix145 = "";
+                                                    suffix52 = suffix145;
                                                 }
-                                                str2 = (onlyName52 : LocaleString).add(rtSuffix53);
+                                                str2 = (onlyName52 : LocaleString).add(suffix52);
                                             case __D_Passive:
                                                 str2 = "";
-                                            case Consumable(rtValue):
-                                                var onlyName53 = ii.getOnlyName(rtInner);
-                                                var rtSuffix54: String;
+                                            case Consumable(value):
+                                                var onlyName53 = ii.getOnlyName(inner);
+                                                var suffix53: String;
                                                 if (ii.hasLevels()) {
-                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    rtSuffix54 = rtSuffix;
+                                                    var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    suffix53 = suffix145;
                                                 } else {
-                                                    var rtSuffix = "";
-                                                    rtSuffix54 = rtSuffix;
+                                                    var suffix145 = "";
+                                                    suffix53 = suffix145;
                                                 }
-                                                str2 = (onlyName53 : LocaleString).add(rtSuffix54);
-                                            case PreciousLoot(rtValue):
-                                                var onlyName54 = ii.getOnlyName(rtInner);
-                                                var rtSuffix55: String;
+                                                str2 = (onlyName53 : LocaleString).add(suffix53);
+                                            case PreciousLoot(value):
+                                                var onlyName54 = ii.getOnlyName(inner);
+                                                var suffix54: String;
                                                 if (ii.hasLevels()) {
-                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    rtSuffix55 = rtSuffix;
+                                                    var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    suffix54 = suffix145;
                                                 } else {
-                                                    var rtSuffix = "";
-                                                    rtSuffix55 = rtSuffix;
+                                                    var suffix145 = "";
+                                                    suffix54 = suffix145;
                                                 }
-                                                str2 = (onlyName54 : LocaleString).add(rtSuffix55);
-                                            case Meta(rtValue):
-                                                var onlyName55 = ii.getOnlyName(rtInner);
-                                                var rtSuffix56: String;
+                                                str2 = (onlyName54 : LocaleString).add(suffix54);
+                                            case Meta(value):
+                                                var onlyName55 = ii.getOnlyName(inner);
+                                                var suffix55: String;
                                                 if (ii.hasLevels()) {
-                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    rtSuffix56 = rtSuffix;
+                                                    var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    suffix55 = suffix145;
                                                 } else {
-                                                    var rtSuffix = "";
-                                                    rtSuffix56 = rtSuffix;
+                                                    var suffix145 = "";
+                                                    suffix55 = suffix145;
                                                 }
-                                                str2 = (onlyName55 : LocaleString).add(rtSuffix56);
-                                            case Perk(rtValue):
-                                                var onlyName56 = ii.getOnlyName(rtInner);
-                                                var rtSuffix57: String;
+                                                str2 = (onlyName55 : LocaleString).add(suffix55);
+                                            case Perk(value):
+                                                var onlyName56 = ii.getOnlyName(inner);
+                                                var suffix56: String;
                                                 if (ii.hasLevels()) {
-                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    rtSuffix57 = rtSuffix;
+                                                    var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    suffix56 = suffix145;
                                                 } else {
-                                                    var rtSuffix = "";
-                                                    rtSuffix57 = rtSuffix;
+                                                    var suffix145 = "";
+                                                    suffix56 = suffix145;
                                                 }
-                                                str2 = (onlyName56 : LocaleString).add(rtSuffix57);
-                                            case Skin(rtValue):
-                                                var onlyName57 = ii.getOnlyName(rtInner);
-                                                var rtSuffix58: String;
+                                                str2 = (onlyName56 : LocaleString).add(suffix56);
+                                            case Skin(value):
+                                                var onlyName57 = ii.getOnlyName(inner);
+                                                var suffix57: String;
                                                 if (ii.hasLevels()) {
-                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    rtSuffix58 = rtSuffix;
+                                                    var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    suffix57 = suffix145;
                                                 } else {
-                                                    var rtSuffix = "";
-                                                    rtSuffix58 = rtSuffix;
+                                                    var suffix145 = "";
+                                                    suffix57 = suffix145;
                                                 }
-                                                str2 = (onlyName57 : LocaleString).add(rtSuffix58);
-                                            case Head(rtValue):
-                                                var onlyName58 = ii.getOnlyName(rtInner);
-                                                var rtSuffix59: String;
+                                                str2 = (onlyName57 : LocaleString).add(suffix57);
+                                            case Head(value):
+                                                var onlyName58 = ii.getOnlyName(inner);
+                                                var suffix58: String;
                                                 if (ii.hasLevels()) {
-                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    rtSuffix59 = rtSuffix;
+                                                    var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    suffix58 = suffix145;
                                                 } else {
-                                                    var rtSuffix = "";
-                                                    rtSuffix59 = rtSuffix;
+                                                    var suffix145 = "";
+                                                    suffix58 = suffix145;
                                                 }
-                                                str2 = (onlyName58 : LocaleString).add(rtSuffix59);
-                                            case Aspect(rtValue):
-                                                var onlyName59 = ii.getOnlyName(rtInner);
-                                                var rtSuffix60: String;
+                                                str2 = (onlyName58 : LocaleString).add(suffix58);
+                                            case Aspect(value):
+                                                var onlyName59 = ii.getOnlyName(inner);
+                                                var suffix59: String;
                                                 if (ii.hasLevels()) {
-                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    rtSuffix60 = rtSuffix;
+                                                    var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    suffix59 = suffix145;
                                                 } else {
-                                                    var rtSuffix = "";
-                                                    rtSuffix60 = rtSuffix;
+                                                    var suffix145 = "";
+                                                    suffix59 = suffix145;
                                                 }
-                                                str2 = (onlyName59 : LocaleString).add(rtSuffix60);
-                                            case BossRushStatueUnlock(rtValue):
-                                                var onlyName60 = ii.getOnlyName(rtInner);
-                                                var rtSuffix61: String;
+                                                str2 = (onlyName59 : LocaleString).add(suffix59);
+                                            case BossRushStatueUnlock(value):
+                                                var onlyName60 = ii.getOnlyName(inner);
+                                                var suffix60: String;
                                                 if (ii.hasLevels()) {
-                                                    var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                    rtSuffix61 = rtSuffix;
+                                                    var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                    suffix60 = suffix145;
                                                 } else {
-                                                    var rtSuffix = "";
-                                                    rtSuffix61 = rtSuffix;
+                                                    var suffix145 = "";
+                                                    suffix60 = suffix145;
                                                 }
-                                                str2 = (onlyName60 : LocaleString).add(rtSuffix61);
+                                                str2 = (onlyName60 : LocaleString).add(suffix60);
                                         }
                                         untranslated = langT5.untranslated("{" + str2 + "@BR}");
                                     } else {
@@ -1417,140 +1417,140 @@ class AspectSelect extends Process {
                                             var iiKind11 = ii.kind;
                                             var str2:String;
                                             switch (iiKind11) {
-                                                case Weapon(rtValue):
-                                                    var onlyName61 = ii.getOnlyName(rtInner);
-                                                    var rtSuffix62: String;
+                                                case Weapon(value):
+                                                    var onlyName61 = ii.getOnlyName(inner);
+                                                    var suffix61: String;
                                                     if (ii.hasLevels()) {
-                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        rtSuffix62 = rtSuffix;
+                                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        suffix61 = suffix145;
                                                     } else {
-                                                        var rtSuffix = "";
-                                                        rtSuffix62 = rtSuffix;
+                                                        var suffix145 = "";
+                                                        suffix61 = suffix145;
                                                     }
-                                                    str2 = (onlyName61 : LocaleString).add(rtSuffix62);
-                                                case Active(rtValue):
-                                                    var onlyName62 = ii.getOnlyName(rtInner);
-                                                    var rtSuffix63: String;
+                                                    str2 = (onlyName61 : LocaleString).add(suffix61);
+                                                case Active(value):
+                                                    var onlyName62 = ii.getOnlyName(inner);
+                                                    var suffix62: String;
                                                     if (ii.hasLevels()) {
-                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        rtSuffix63 = rtSuffix;
+                                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        suffix62 = suffix145;
                                                     } else {
-                                                        var rtSuffix = "";
-                                                        rtSuffix63 = rtSuffix;
+                                                        var suffix145 = "";
+                                                        suffix62 = suffix145;
                                                     }
-                                                    str2 = (onlyName62 : LocaleString).add(rtSuffix63);
-                                                case Talisman(rtValue):
-                                                    var onlyName63 = ii.getOnlyName(rtInner);
-                                                    var rtSuffix64: String;
+                                                    str2 = (onlyName62 : LocaleString).add(suffix62);
+                                                case Talisman(value):
+                                                    var onlyName63 = ii.getOnlyName(inner);
+                                                    var suffix63: String;
                                                     if (ii.hasLevels()) {
-                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        rtSuffix64 = rtSuffix;
+                                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        suffix63 = suffix145;
                                                     } else {
-                                                        var rtSuffix = "";
-                                                        rtSuffix64 = rtSuffix;
+                                                        var suffix145 = "";
+                                                        suffix63 = suffix145;
                                                     }
-                                                    str2 = (onlyName63 : LocaleString).add(rtSuffix64);
-                                                case BagItem(rtValue):
-                                                    var onlyName64 = ii.getOnlyName(rtInner);
-                                                    var rtSuffix65: String;
+                                                    str2 = (onlyName63 : LocaleString).add(suffix63);
+                                                case BagItem(value):
+                                                    var onlyName64 = ii.getOnlyName(inner);
+                                                    var suffix64: String;
                                                     if (ii.hasLevels()) {
-                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        rtSuffix65 = rtSuffix;
+                                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        suffix64 = suffix145;
                                                     } else {
-                                                        var rtSuffix = "";
-                                                        rtSuffix65 = rtSuffix;
+                                                        var suffix145 = "";
+                                                        suffix64 = suffix145;
                                                     }
-                                                    str2 = (onlyName64 : LocaleString).add(rtSuffix65);
+                                                    str2 = (onlyName64 : LocaleString).add(suffix64);
                                                 case __D_Passive:
                                                     str2 = "";
-                                                case Consumable(rtValue):
-                                                    var onlyName65 = ii.getOnlyName(rtInner);
-                                                    var rtSuffix66: String;
+                                                case Consumable(value):
+                                                    var onlyName65 = ii.getOnlyName(inner);
+                                                    var suffix65: String;
                                                     if (ii.hasLevels()) {
-                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        rtSuffix66 = rtSuffix;
+                                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        suffix65 = suffix145;
                                                     } else {
-                                                        var rtSuffix = "";
-                                                        rtSuffix66 = rtSuffix;
+                                                        var suffix145 = "";
+                                                        suffix65 = suffix145;
                                                     }
-                                                    str2 = (onlyName65 : LocaleString).add(rtSuffix66);
-                                                case PreciousLoot(rtValue):
-                                                    var onlyName66 = ii.getOnlyName(rtInner);
-                                                    var rtSuffix67: String;
+                                                    str2 = (onlyName65 : LocaleString).add(suffix65);
+                                                case PreciousLoot(value):
+                                                    var onlyName66 = ii.getOnlyName(inner);
+                                                    var suffix66: String;
                                                     if (ii.hasLevels()) {
-                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        rtSuffix67 = rtSuffix;
+                                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        suffix66 = suffix145;
                                                     } else {
-                                                        var rtSuffix = "";
-                                                        rtSuffix67 = rtSuffix;
+                                                        var suffix145 = "";
+                                                        suffix66 = suffix145;
                                                     }
-                                                    str2 = (onlyName66 : LocaleString).add(rtSuffix67);
-                                                case Meta(rtValue):
-                                                    var onlyName67 = ii.getOnlyName(rtInner);
-                                                    var rtSuffix68: String;
+                                                    str2 = (onlyName66 : LocaleString).add(suffix66);
+                                                case Meta(value):
+                                                    var onlyName67 = ii.getOnlyName(inner);
+                                                    var suffix67: String;
                                                     if (ii.hasLevels()) {
-                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        rtSuffix68 = rtSuffix;
+                                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        suffix67 = suffix145;
                                                     } else {
-                                                        var rtSuffix = "";
-                                                        rtSuffix68 = rtSuffix;
+                                                        var suffix145 = "";
+                                                        suffix67 = suffix145;
                                                     }
-                                                    str2 = (onlyName67 : LocaleString).add(rtSuffix68);
-                                                case Perk(rtValue):
-                                                    var onlyName68 = ii.getOnlyName(rtInner);
-                                                    var rtSuffix69: String;
+                                                    str2 = (onlyName67 : LocaleString).add(suffix67);
+                                                case Perk(value):
+                                                    var onlyName68 = ii.getOnlyName(inner);
+                                                    var suffix68: String;
                                                     if (ii.hasLevels()) {
-                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        rtSuffix69 = rtSuffix;
+                                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        suffix68 = suffix145;
                                                     } else {
-                                                        var rtSuffix = "";
-                                                        rtSuffix69 = rtSuffix;
+                                                        var suffix145 = "";
+                                                        suffix68 = suffix145;
                                                     }
-                                                    str2 = (onlyName68 : LocaleString).add(rtSuffix69);
-                                                case Skin(rtValue):
-                                                    var onlyName69 = ii.getOnlyName(rtInner);
-                                                    var rtSuffix70: String;
+                                                    str2 = (onlyName68 : LocaleString).add(suffix68);
+                                                case Skin(value):
+                                                    var onlyName69 = ii.getOnlyName(inner);
+                                                    var suffix69: String;
                                                     if (ii.hasLevels()) {
-                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        rtSuffix70 = rtSuffix;
+                                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        suffix69 = suffix145;
                                                     } else {
-                                                        var rtSuffix = "";
-                                                        rtSuffix70 = rtSuffix;
+                                                        var suffix145 = "";
+                                                        suffix69 = suffix145;
                                                     }
-                                                    str2 = (onlyName69 : LocaleString).add(rtSuffix70);
-                                                case Head(rtValue):
-                                                    var onlyName70 = ii.getOnlyName(rtInner);
-                                                    var rtSuffix71: String;
+                                                    str2 = (onlyName69 : LocaleString).add(suffix69);
+                                                case Head(value):
+                                                    var onlyName70 = ii.getOnlyName(inner);
+                                                    var suffix70: String;
                                                     if (ii.hasLevels()) {
-                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        rtSuffix71 = rtSuffix;
+                                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        suffix70 = suffix145;
                                                     } else {
-                                                        var rtSuffix = "";
-                                                        rtSuffix71 = rtSuffix;
+                                                        var suffix145 = "";
+                                                        suffix70 = suffix145;
                                                     }
-                                                    str2 = (onlyName70 : LocaleString).add(rtSuffix71);
-                                                case Aspect(rtValue):
-                                                    var onlyName71 = ii.getOnlyName(rtInner);
-                                                    var rtSuffix72: String;
+                                                    str2 = (onlyName70 : LocaleString).add(suffix70);
+                                                case Aspect(value):
+                                                    var onlyName71 = ii.getOnlyName(inner);
+                                                    var suffix71: String;
                                                     if (ii.hasLevels()) {
-                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        rtSuffix72 = rtSuffix;
+                                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        suffix71 = suffix145;
                                                     } else {
-                                                        var rtSuffix = "";
-                                                        rtSuffix72 = rtSuffix;
+                                                        var suffix145 = "";
+                                                        suffix71 = suffix145;
                                                     }
-                                                    str2 = (onlyName71 : LocaleString).add(rtSuffix72);
-                                                case BossRushStatueUnlock(rtValue):
-                                                    var onlyName72 = ii.getOnlyName(rtInner);
-                                                    var rtSuffix73: String;
+                                                    str2 = (onlyName71 : LocaleString).add(suffix71);
+                                                case BossRushStatueUnlock(value):
+                                                    var onlyName72 = ii.getOnlyName(inner);
+                                                    var suffix72: String;
                                                     if (ii.hasLevels()) {
-                                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                        rtSuffix73 = rtSuffix;
+                                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                        suffix72 = suffix145;
                                                     } else {
-                                                        var rtSuffix = "";
-                                                        rtSuffix73 = rtSuffix;
+                                                        var suffix145 = "";
+                                                        suffix72 = suffix145;
                                                     }
-                                                    str2 = (onlyName72 : LocaleString).add(rtSuffix73);
+                                                    str2 = (onlyName72 : LocaleString).add(suffix72);
                                             }
                                             untranslated = langT6.untranslated("{" + str2 + "@TA}");
                                         } else {
@@ -1559,279 +1559,279 @@ class AspectSelect extends Process {
                                                 var iiKind12 = ii.kind;
                                                 var str2:String;
                                                 switch (iiKind12) {
-                                                    case Weapon(rtValue):
-                                                        var onlyName73 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix74: String;
+                                                    case Weapon(value):
+                                                        var onlyName73 = ii.getOnlyName(inner);
+                                                        var suffix73: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix74 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix73 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix74 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix73 = suffix145;
                                                         }
-                                                        str2 = (onlyName73 : LocaleString).add(rtSuffix74);
-                                                    case Active(rtValue):
-                                                        var onlyName74 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix75: String;
+                                                        str2 = (onlyName73 : LocaleString).add(suffix73);
+                                                    case Active(value):
+                                                        var onlyName74 = ii.getOnlyName(inner);
+                                                        var suffix74: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix75 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix74 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix75 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix74 = suffix145;
                                                         }
-                                                        str2 = (onlyName74 : LocaleString).add(rtSuffix75);
-                                                    case Talisman(rtValue):
-                                                        var onlyName75 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix76: String;
+                                                        str2 = (onlyName74 : LocaleString).add(suffix74);
+                                                    case Talisman(value):
+                                                        var onlyName75 = ii.getOnlyName(inner);
+                                                        var suffix75: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix76 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix75 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix76 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix75 = suffix145;
                                                         }
-                                                        str2 = (onlyName75 : LocaleString).add(rtSuffix76);
-                                                    case BagItem(rtValue):
-                                                        var onlyName76 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix77: String;
+                                                        str2 = (onlyName75 : LocaleString).add(suffix75);
+                                                    case BagItem(value):
+                                                        var onlyName76 = ii.getOnlyName(inner);
+                                                        var suffix76: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix77 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix76 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix77 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix76 = suffix145;
                                                         }
-                                                        str2 = (onlyName76 : LocaleString).add(rtSuffix77);
+                                                        str2 = (onlyName76 : LocaleString).add(suffix76);
                                                     case __D_Passive:
                                                         str2 = "";
-                                                    case Consumable(rtValue):
-                                                        var onlyName77 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix78: String;
+                                                    case Consumable(value):
+                                                        var onlyName77 = ii.getOnlyName(inner);
+                                                        var suffix77: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix78 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix77 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix78 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix77 = suffix145;
                                                         }
-                                                        str2 = (onlyName77 : LocaleString).add(rtSuffix78);
-                                                    case PreciousLoot(rtValue):
-                                                        var onlyName78 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix79: String;
+                                                        str2 = (onlyName77 : LocaleString).add(suffix77);
+                                                    case PreciousLoot(value):
+                                                        var onlyName78 = ii.getOnlyName(inner);
+                                                        var suffix78: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix79 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix78 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix79 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix78 = suffix145;
                                                         }
-                                                        str2 = (onlyName78 : LocaleString).add(rtSuffix79);
-                                                    case Meta(rtValue):
-                                                        var onlyName79 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix80: String;
+                                                        str2 = (onlyName78 : LocaleString).add(suffix78);
+                                                    case Meta(value):
+                                                        var onlyName79 = ii.getOnlyName(inner);
+                                                        var suffix79: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix80 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix79 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix80 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix79 = suffix145;
                                                         }
-                                                        str2 = (onlyName79 : LocaleString).add(rtSuffix80);
-                                                    case Perk(rtValue):
-                                                        var onlyName80 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix81: String;
+                                                        str2 = (onlyName79 : LocaleString).add(suffix79);
+                                                    case Perk(value):
+                                                        var onlyName80 = ii.getOnlyName(inner);
+                                                        var suffix80: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix81 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix80 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix81 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix80 = suffix145;
                                                         }
-                                                        str2 = (onlyName80 : LocaleString).add(rtSuffix81);
-                                                    case Skin(rtValue):
-                                                        var onlyName81 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix82: String;
+                                                        str2 = (onlyName80 : LocaleString).add(suffix80);
+                                                    case Skin(value):
+                                                        var onlyName81 = ii.getOnlyName(inner);
+                                                        var suffix81: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix82 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix81 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix82 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix81 = suffix145;
                                                         }
-                                                        str2 = (onlyName81 : LocaleString).add(rtSuffix82);
-                                                    case Head(rtValue):
-                                                        var onlyName82 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix83: String;
+                                                        str2 = (onlyName81 : LocaleString).add(suffix81);
+                                                    case Head(value):
+                                                        var onlyName82 = ii.getOnlyName(inner);
+                                                        var suffix82: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix83 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix82 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix83 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix82 = suffix145;
                                                         }
-                                                        str2 = (onlyName82 : LocaleString).add(rtSuffix83);
-                                                    case Aspect(rtValue):
-                                                        var onlyName83 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix84: String;
+                                                        str2 = (onlyName82 : LocaleString).add(suffix82);
+                                                    case Aspect(value):
+                                                        var onlyName83 = ii.getOnlyName(inner);
+                                                        var suffix83: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix84 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix83 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix84 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix83 = suffix145;
                                                         }
-                                                        str2 = (onlyName83 : LocaleString).add(rtSuffix84);
-                                                    case BossRushStatueUnlock(rtValue):
-                                                        var onlyName84 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix85: String;
+                                                        str2 = (onlyName83 : LocaleString).add(suffix83);
+                                                    case BossRushStatueUnlock(value):
+                                                        var onlyName84 = ii.getOnlyName(inner);
+                                                        var suffix84: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix85 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix84 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix85 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix84 = suffix145;
                                                         }
-                                                        str2 = (onlyName84 : LocaleString).add(rtSuffix85);
+                                                        str2 = (onlyName84 : LocaleString).add(suffix84);
                                                 }
                                                 untranslated = langT7.untranslated("{" + str2 + "@SU}");
                                             } else {
                                                 var iiKind13 = ii.kind;
                                                 switch (iiKind13) {
-                                                    case Weapon(rtValue):
-                                                        var onlyName85 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix86: String;
+                                                    case Weapon(value):
+                                                        var onlyName85 = ii.getOnlyName(inner);
+                                                        var suffix85: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix86 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix85 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix86 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix85 = suffix145;
                                                         }
-                                                        untranslated = (onlyName85 : LocaleString).add(rtSuffix86);
-                                                    case Active(rtValue):
-                                                        var onlyName86 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix87: String;
+                                                        untranslated = (onlyName85 : LocaleString).add(suffix85);
+                                                    case Active(value):
+                                                        var onlyName86 = ii.getOnlyName(inner);
+                                                        var suffix86: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix87 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix86 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix87 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix86 = suffix145;
                                                         }
-                                                        untranslated = (onlyName86 : LocaleString).add(rtSuffix87);
-                                                    case Talisman(rtValue):
-                                                        var onlyName87 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix88: String;
+                                                        untranslated = (onlyName86 : LocaleString).add(suffix86);
+                                                    case Talisman(value):
+                                                        var onlyName87 = ii.getOnlyName(inner);
+                                                        var suffix87: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix88 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix87 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix88 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix87 = suffix145;
                                                         }
-                                                        untranslated = (onlyName87 : LocaleString).add(rtSuffix88);
-                                                    case BagItem(rtValue):
-                                                        var onlyName88 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix89: String;
+                                                        untranslated = (onlyName87 : LocaleString).add(suffix87);
+                                                    case BagItem(value):
+                                                        var onlyName88 = ii.getOnlyName(inner);
+                                                        var suffix88: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix89 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix88 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix89 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix88 = suffix145;
                                                         }
-                                                        untranslated = (onlyName88 : LocaleString).add(rtSuffix89);
+                                                        untranslated = (onlyName88 : LocaleString).add(suffix88);
                                                     case __D_Passive:
                                                         untranslated = "";
-                                                    case Consumable(rtValue):
-                                                        var onlyName89 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix90: String;
+                                                    case Consumable(value):
+                                                        var onlyName89 = ii.getOnlyName(inner);
+                                                        var suffix89: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix90 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix89 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix90 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix89 = suffix145;
                                                         }
-                                                        untranslated = (onlyName89 : LocaleString).add(rtSuffix90);
-                                                    case PreciousLoot(rtValue):
-                                                        var onlyName90 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix91: String;
+                                                        untranslated = (onlyName89 : LocaleString).add(suffix89);
+                                                    case PreciousLoot(value):
+                                                        var onlyName90 = ii.getOnlyName(inner);
+                                                        var suffix90: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix91 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix90 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix91 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix90 = suffix145;
                                                         }
-                                                        untranslated = (onlyName90 : LocaleString).add(rtSuffix91);
-                                                    case Meta(rtValue):
-                                                        var onlyName91 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix92: String;
+                                                        untranslated = (onlyName90 : LocaleString).add(suffix90);
+                                                    case Meta(value):
+                                                        var onlyName91 = ii.getOnlyName(inner);
+                                                        var suffix91: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix92 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix91 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix92 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix91 = suffix145;
                                                         }
-                                                        untranslated = (onlyName91 : LocaleString).add(rtSuffix92);
-                                                    case Perk(rtValue):
-                                                        var onlyName92 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix93: String;
+                                                        untranslated = (onlyName91 : LocaleString).add(suffix91);
+                                                    case Perk(value):
+                                                        var onlyName92 = ii.getOnlyName(inner);
+                                                        var suffix92: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix93 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix92 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix93 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix92 = suffix145;
                                                         }
-                                                        untranslated = (onlyName92 : LocaleString).add(rtSuffix93);
-                                                    case Skin(rtValue):
-                                                        var onlyName93 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix94: String;
+                                                        untranslated = (onlyName92 : LocaleString).add(suffix92);
+                                                    case Skin(value):
+                                                        var onlyName93 = ii.getOnlyName(inner);
+                                                        var suffix93: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix94 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix93 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix94 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix93 = suffix145;
                                                         }
-                                                        untranslated = (onlyName93 : LocaleString).add(rtSuffix94);
-                                                    case Head(rtValue):
-                                                        var onlyName94 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix95: String;
+                                                        untranslated = (onlyName93 : LocaleString).add(suffix93);
+                                                    case Head(value):
+                                                        var onlyName94 = ii.getOnlyName(inner);
+                                                        var suffix94: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix95 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix94 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix95 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix94 = suffix145;
                                                         }
-                                                        untranslated = (onlyName94 : LocaleString).add(rtSuffix95);
-                                                    case Aspect(rtValue):
-                                                        var onlyName95 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix96: String;
+                                                        untranslated = (onlyName94 : LocaleString).add(suffix94);
+                                                    case Aspect(value):
+                                                        var onlyName95 = ii.getOnlyName(inner);
+                                                        var suffix95: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix96 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix95 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix96 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix95 = suffix145;
                                                         }
-                                                        untranslated = (onlyName95 : LocaleString).add(rtSuffix96);
-                                                    case BossRushStatueUnlock(rtValue):
-                                                        var onlyName96 = ii.getOnlyName(rtInner);
-                                                        var rtSuffix97: String;
+                                                        untranslated = (onlyName95 : LocaleString).add(suffix95);
+                                                    case BossRushStatueUnlock(value):
+                                                        var onlyName96 = ii.getOnlyName(inner);
+                                                        var suffix96: String;
                                                         if (ii.hasLevels()) {
-                                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                            rtSuffix97 = rtSuffix;
+                                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                            suffix96 = suffix145;
                                                         } else {
-                                                            var rtSuffix = "";
-                                                            rtSuffix97 = rtSuffix;
+                                                            var suffix145 = "";
+                                                            suffix96 = suffix145;
                                                         }
-                                                        untranslated = (onlyName96 : LocaleString).add(rtSuffix97);
+                                                        untranslated = (onlyName96 : LocaleString).add(suffix96);
                                                 }
                                             }
                                         }
@@ -1840,568 +1840,568 @@ class AspectSelect extends Process {
                             }
                         }
                     } else {
-                        if (rtTier == "Brutality") {
+                        if (tier2 == "Brutality") {
                             var langT8 = Lang.t;
                             var iiKind14 = ii.kind;
                             var text:String;
                             switch (iiKind14) {
-                                case Weapon(rtValue):
-                                    var onlyName97 = ii.getOnlyName(rtBatchNames);
-                                    var rtSuffix98: String;
+                                case Weapon(value):
+                                    var onlyName97 = ii.getOnlyName(batchNames);
+                                    var suffix97: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix98 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix97 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix98 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix97 = suffix145;
                                     }
-                                    text = (onlyName97 : LocaleString).add(rtSuffix98);
-                                case Active(rtValue):
-                                    var onlyName98 = ii.getOnlyName(rtBatchNames);
-                                    var rtSuffix99: String;
+                                    text = (onlyName97 : LocaleString).add(suffix97);
+                                case Active(value):
+                                    var onlyName98 = ii.getOnlyName(batchNames);
+                                    var suffix98: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix99 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix98 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix99 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix98 = suffix145;
                                     }
-                                    text = (onlyName98 : LocaleString).add(rtSuffix99);
-                                case Talisman(rtValue):
-                                    var onlyName99 = ii.getOnlyName(rtBatchNames);
-                                    var rtSuffix100: String;
+                                    text = (onlyName98 : LocaleString).add(suffix98);
+                                case Talisman(value):
+                                    var onlyName99 = ii.getOnlyName(batchNames);
+                                    var suffix99: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix100 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix99 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix100 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix99 = suffix145;
                                     }
-                                    text = (onlyName99 : LocaleString).add(rtSuffix100);
-                                case BagItem(rtValue):
-                                    var onlyName100 = ii.getOnlyName(rtBatchNames);
-                                    var rtSuffix101: String;
+                                    text = (onlyName99 : LocaleString).add(suffix99);
+                                case BagItem(value):
+                                    var onlyName100 = ii.getOnlyName(batchNames);
+                                    var suffix100: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix101 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix100 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix101 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix100 = suffix145;
                                     }
-                                    text = (onlyName100 : LocaleString).add(rtSuffix101);
+                                    text = (onlyName100 : LocaleString).add(suffix100);
                                 case __D_Passive:
                                     text = "";
-                                case Consumable(rtValue):
-                                    var onlyName101 = ii.getOnlyName(rtBatchNames);
-                                    var rtSuffix102: String;
+                                case Consumable(value):
+                                    var onlyName101 = ii.getOnlyName(batchNames);
+                                    var suffix101: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix102 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix101 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix102 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix101 = suffix145;
                                     }
-                                    text = (onlyName101 : LocaleString).add(rtSuffix102);
-                                case PreciousLoot(rtValue):
-                                    var onlyName102 = ii.getOnlyName(rtBatchNames);
-                                    var rtSuffix103: String;
+                                    text = (onlyName101 : LocaleString).add(suffix101);
+                                case PreciousLoot(value):
+                                    var onlyName102 = ii.getOnlyName(batchNames);
+                                    var suffix102: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix103 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix102 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix103 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix102 = suffix145;
                                     }
-                                    text = (onlyName102 : LocaleString).add(rtSuffix103);
-                                case Meta(rtValue):
-                                    var onlyName103 = ii.getOnlyName(rtBatchNames);
-                                    var rtSuffix104: String;
+                                    text = (onlyName102 : LocaleString).add(suffix102);
+                                case Meta(value):
+                                    var onlyName103 = ii.getOnlyName(batchNames);
+                                    var suffix103: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix104 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix103 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix104 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix103 = suffix145;
                                     }
-                                    text = (onlyName103 : LocaleString).add(rtSuffix104);
-                                case Perk(rtValue):
-                                    var onlyName104 = ii.getOnlyName(rtBatchNames);
-                                    var rtSuffix105: String;
+                                    text = (onlyName103 : LocaleString).add(suffix103);
+                                case Perk(value):
+                                    var onlyName104 = ii.getOnlyName(batchNames);
+                                    var suffix104: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix105 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix104 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix105 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix104 = suffix145;
                                     }
-                                    text = (onlyName104 : LocaleString).add(rtSuffix105);
-                                case Skin(rtValue):
-                                    var onlyName105 = ii.getOnlyName(rtBatchNames);
-                                    var rtSuffix106: String;
+                                    text = (onlyName104 : LocaleString).add(suffix104);
+                                case Skin(value):
+                                    var onlyName105 = ii.getOnlyName(batchNames);
+                                    var suffix105: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix106 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix105 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix106 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix105 = suffix145;
                                     }
-                                    text = (onlyName105 : LocaleString).add(rtSuffix106);
-                                case Head(rtValue):
-                                    var onlyName106 = ii.getOnlyName(rtBatchNames);
-                                    var rtSuffix107: String;
+                                    text = (onlyName105 : LocaleString).add(suffix105);
+                                case Head(value):
+                                    var onlyName106 = ii.getOnlyName(batchNames);
+                                    var suffix106: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix107 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix106 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix107 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix106 = suffix145;
                                     }
-                                    text = (onlyName106 : LocaleString).add(rtSuffix107);
-                                case Aspect(rtValue):
-                                    var onlyName107 = ii.getOnlyName(rtBatchNames);
-                                    var rtSuffix108: String;
+                                    text = (onlyName106 : LocaleString).add(suffix106);
+                                case Aspect(value):
+                                    var onlyName107 = ii.getOnlyName(batchNames);
+                                    var suffix107: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix108 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix107 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix108 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix107 = suffix145;
                                     }
-                                    text = (onlyName107 : LocaleString).add(rtSuffix108);
-                                case BossRushStatueUnlock(rtValue):
-                                    var onlyName108 = ii.getOnlyName(rtBatchNames);
-                                    var rtSuffix109: String;
+                                    text = (onlyName107 : LocaleString).add(suffix107);
+                                case BossRushStatueUnlock(value):
+                                    var onlyName108 = ii.getOnlyName(batchNames);
+                                    var suffix108: String;
                                     if (ii.hasLevels()) {
-                                        var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                        rtSuffix109 = rtSuffix;
+                                        var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                        suffix108 = suffix145;
                                     } else {
-                                        var rtSuffix = "";
-                                        rtSuffix109 = rtSuffix;
+                                        var suffix145 = "";
+                                        suffix108 = suffix145;
                                     }
-                                    text = (onlyName108 : LocaleString).add(rtSuffix109);
+                                    text = (onlyName108 : LocaleString).add(suffix108);
                             }
                             untranslated = langT8.untranslated("{" + text + "@BR}");
                         } else {
-                            if (rtTier == "Tactic") {
+                            if (tier2 == "Tactic") {
                                 var langT9 = Lang.t;
                                 var iiKind15 = ii.kind;
                                 var text:String;
                                 switch (iiKind15) {
-                                    case Weapon(rtValue):
-                                        var onlyName109 = ii.getOnlyName(rtBatchNames);
-                                        var rtSuffix110: String;
+                                    case Weapon(value):
+                                        var onlyName109 = ii.getOnlyName(batchNames);
+                                        var suffix109: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix110 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix109 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix110 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix109 = suffix145;
                                         }
-                                        text = (onlyName109 : LocaleString).add(rtSuffix110);
-                                    case Active(rtValue):
-                                        var onlyName110 = ii.getOnlyName(rtBatchNames);
-                                        var rtSuffix111: String;
+                                        text = (onlyName109 : LocaleString).add(suffix109);
+                                    case Active(value):
+                                        var onlyName110 = ii.getOnlyName(batchNames);
+                                        var suffix110: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix111 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix110 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix111 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix110 = suffix145;
                                         }
-                                        text = (onlyName110 : LocaleString).add(rtSuffix111);
-                                    case Talisman(rtValue):
-                                        var onlyName111 = ii.getOnlyName(rtBatchNames);
-                                        var rtSuffix112: String;
+                                        text = (onlyName110 : LocaleString).add(suffix110);
+                                    case Talisman(value):
+                                        var onlyName111 = ii.getOnlyName(batchNames);
+                                        var suffix111: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix112 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix111 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix112 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix111 = suffix145;
                                         }
-                                        text = (onlyName111 : LocaleString).add(rtSuffix112);
-                                    case BagItem(rtValue):
-                                        var onlyName112 = ii.getOnlyName(rtBatchNames);
-                                        var rtSuffix113: String;
+                                        text = (onlyName111 : LocaleString).add(suffix111);
+                                    case BagItem(value):
+                                        var onlyName112 = ii.getOnlyName(batchNames);
+                                        var suffix112: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix113 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix112 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix113 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix112 = suffix145;
                                         }
-                                        text = (onlyName112 : LocaleString).add(rtSuffix113);
+                                        text = (onlyName112 : LocaleString).add(suffix112);
                                     case __D_Passive:
                                         text = "";
-                                    case Consumable(rtValue):
-                                        var onlyName113 = ii.getOnlyName(rtBatchNames);
-                                        var rtSuffix114: String;
+                                    case Consumable(value):
+                                        var onlyName113 = ii.getOnlyName(batchNames);
+                                        var suffix113: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix114 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix113 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix114 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix113 = suffix145;
                                         }
-                                        text = (onlyName113 : LocaleString).add(rtSuffix114);
-                                    case PreciousLoot(rtValue):
-                                        var onlyName114 = ii.getOnlyName(rtBatchNames);
-                                        var rtSuffix115: String;
+                                        text = (onlyName113 : LocaleString).add(suffix113);
+                                    case PreciousLoot(value):
+                                        var onlyName114 = ii.getOnlyName(batchNames);
+                                        var suffix114: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix115 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix114 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix115 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix114 = suffix145;
                                         }
-                                        text = (onlyName114 : LocaleString).add(rtSuffix115);
-                                    case Meta(rtValue):
-                                        var onlyName115 = ii.getOnlyName(rtBatchNames);
-                                        var rtSuffix116: String;
+                                        text = (onlyName114 : LocaleString).add(suffix114);
+                                    case Meta(value):
+                                        var onlyName115 = ii.getOnlyName(batchNames);
+                                        var suffix115: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix116 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix115 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix116 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix115 = suffix145;
                                         }
-                                        text = (onlyName115 : LocaleString).add(rtSuffix116);
-                                    case Perk(rtValue):
-                                        var onlyName116 = ii.getOnlyName(rtBatchNames);
-                                        var rtSuffix117: String;
+                                        text = (onlyName115 : LocaleString).add(suffix115);
+                                    case Perk(value):
+                                        var onlyName116 = ii.getOnlyName(batchNames);
+                                        var suffix116: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix117 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix116 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix117 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix116 = suffix145;
                                         }
-                                        text = (onlyName116 : LocaleString).add(rtSuffix117);
-                                    case Skin(rtValue):
-                                        var onlyName117 = ii.getOnlyName(rtBatchNames);
-                                        var rtSuffix118: String;
+                                        text = (onlyName116 : LocaleString).add(suffix116);
+                                    case Skin(value):
+                                        var onlyName117 = ii.getOnlyName(batchNames);
+                                        var suffix117: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix118 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix117 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix118 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix117 = suffix145;
                                         }
-                                        text = (onlyName117 : LocaleString).add(rtSuffix118);
-                                    case Head(rtValue):
-                                        var onlyName118 = ii.getOnlyName(rtBatchNames);
-                                        var rtSuffix119: String;
+                                        text = (onlyName117 : LocaleString).add(suffix117);
+                                    case Head(value):
+                                        var onlyName118 = ii.getOnlyName(batchNames);
+                                        var suffix118: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix119 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix118 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix119 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix118 = suffix145;
                                         }
-                                        text = (onlyName118 : LocaleString).add(rtSuffix119);
-                                    case Aspect(rtValue):
-                                        var onlyName119 = ii.getOnlyName(rtBatchNames);
-                                        var rtSuffix120: String;
+                                        text = (onlyName118 : LocaleString).add(suffix118);
+                                    case Aspect(value):
+                                        var onlyName119 = ii.getOnlyName(batchNames);
+                                        var suffix119: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix120 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix119 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix120 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix119 = suffix145;
                                         }
-                                        text = (onlyName119 : LocaleString).add(rtSuffix120);
-                                    case BossRushStatueUnlock(rtValue):
-                                        var onlyName120 = ii.getOnlyName(rtBatchNames);
-                                        var rtSuffix121: String;
+                                        text = (onlyName119 : LocaleString).add(suffix119);
+                                    case BossRushStatueUnlock(value):
+                                        var onlyName120 = ii.getOnlyName(batchNames);
+                                        var suffix120: String;
                                         if (ii.hasLevels()) {
-                                            var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                            rtSuffix121 = rtSuffix;
+                                            var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                            suffix120 = suffix145;
                                         } else {
-                                            var rtSuffix = "";
-                                            rtSuffix121 = rtSuffix;
+                                            var suffix145 = "";
+                                            suffix120 = suffix145;
                                         }
-                                        text = (onlyName120 : LocaleString).add(rtSuffix121);
+                                        text = (onlyName120 : LocaleString).add(suffix120);
                                 }
                                 untranslated = langT9.untranslated("{" + text + "@TA}");
                             } else {
-                                if (rtTier == "Survival") {
+                                if (tier2 == "Survival") {
                                     var langT10 = Lang.t;
                                     var iiKind16 = ii.kind;
                                     var text:String;
                                     switch (iiKind16) {
-                                        case Weapon(rtValue):
-                                            var onlyName121 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix122: String;
+                                        case Weapon(value):
+                                            var onlyName121 = ii.getOnlyName(batchNames);
+                                            var suffix121: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix122 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix121 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix122 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix121 = suffix145;
                                             }
-                                            text = (onlyName121 : LocaleString).add(rtSuffix122);
-                                        case Active(rtValue):
-                                            var onlyName122 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix123: String;
+                                            text = (onlyName121 : LocaleString).add(suffix121);
+                                        case Active(value):
+                                            var onlyName122 = ii.getOnlyName(batchNames);
+                                            var suffix122: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix123 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix122 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix123 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix122 = suffix145;
                                             }
-                                            text = (onlyName122 : LocaleString).add(rtSuffix123);
-                                        case Talisman(rtValue):
-                                            var onlyName123 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix124: String;
+                                            text = (onlyName122 : LocaleString).add(suffix122);
+                                        case Talisman(value):
+                                            var onlyName123 = ii.getOnlyName(batchNames);
+                                            var suffix123: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix124 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix123 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix124 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix123 = suffix145;
                                             }
-                                            text = (onlyName123 : LocaleString).add(rtSuffix124);
-                                        case BagItem(rtValue):
-                                            var onlyName124 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix125: String;
+                                            text = (onlyName123 : LocaleString).add(suffix123);
+                                        case BagItem(value):
+                                            var onlyName124 = ii.getOnlyName(batchNames);
+                                            var suffix124: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix125 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix124 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix125 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix124 = suffix145;
                                             }
-                                            text = (onlyName124 : LocaleString).add(rtSuffix125);
+                                            text = (onlyName124 : LocaleString).add(suffix124);
                                         case __D_Passive:
                                             text = "";
-                                        case Consumable(rtValue):
-                                            var onlyName125 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix126: String;
+                                        case Consumable(value):
+                                            var onlyName125 = ii.getOnlyName(batchNames);
+                                            var suffix125: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix126 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix125 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix126 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix125 = suffix145;
                                             }
-                                            text = (onlyName125 : LocaleString).add(rtSuffix126);
-                                        case PreciousLoot(rtValue):
-                                            var onlyName126 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix127: String;
+                                            text = (onlyName125 : LocaleString).add(suffix125);
+                                        case PreciousLoot(value):
+                                            var onlyName126 = ii.getOnlyName(batchNames);
+                                            var suffix126: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix127 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix126 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix127 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix126 = suffix145;
                                             }
-                                            text = (onlyName126 : LocaleString).add(rtSuffix127);
-                                        case Meta(rtValue):
-                                            var onlyName127 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix128: String;
+                                            text = (onlyName126 : LocaleString).add(suffix126);
+                                        case Meta(value):
+                                            var onlyName127 = ii.getOnlyName(batchNames);
+                                            var suffix127: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix128 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix127 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix128 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix127 = suffix145;
                                             }
-                                            text = (onlyName127 : LocaleString).add(rtSuffix128);
-                                        case Perk(rtValue):
-                                            var onlyName128 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix129: String;
+                                            text = (onlyName127 : LocaleString).add(suffix127);
+                                        case Perk(value):
+                                            var onlyName128 = ii.getOnlyName(batchNames);
+                                            var suffix128: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix129 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix128 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix129 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix128 = suffix145;
                                             }
-                                            text = (onlyName128 : LocaleString).add(rtSuffix129);
-                                        case Skin(rtValue):
-                                            var onlyName129 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix130: String;
+                                            text = (onlyName128 : LocaleString).add(suffix128);
+                                        case Skin(value):
+                                            var onlyName129 = ii.getOnlyName(batchNames);
+                                            var suffix129: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix130 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix129 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix130 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix129 = suffix145;
                                             }
-                                            text = (onlyName129 : LocaleString).add(rtSuffix130);
-                                        case Head(rtValue):
-                                            var onlyName130 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix131: String;
+                                            text = (onlyName129 : LocaleString).add(suffix129);
+                                        case Head(value):
+                                            var onlyName130 = ii.getOnlyName(batchNames);
+                                            var suffix130: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix131 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix130 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix131 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix130 = suffix145;
                                             }
-                                            text = (onlyName130 : LocaleString).add(rtSuffix131);
-                                        case Aspect(rtValue):
-                                            var onlyName131 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix132: String;
+                                            text = (onlyName130 : LocaleString).add(suffix130);
+                                        case Aspect(value):
+                                            var onlyName131 = ii.getOnlyName(batchNames);
+                                            var suffix131: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix132 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix131 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix132 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix131 = suffix145;
                                             }
-                                            text = (onlyName131 : LocaleString).add(rtSuffix132);
-                                        case BossRushStatueUnlock(rtValue):
-                                            var onlyName132 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix133: String;
+                                            text = (onlyName131 : LocaleString).add(suffix131);
+                                        case BossRushStatueUnlock(value):
+                                            var onlyName132 = ii.getOnlyName(batchNames);
+                                            var suffix132: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix133 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix132 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix133 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix132 = suffix145;
                                             }
-                                            text = (onlyName132 : LocaleString).add(rtSuffix133);
+                                            text = (onlyName132 : LocaleString).add(suffix132);
                                     }
                                     untranslated = langT10.untranslated("{" + text + "@SU}");
                                 } else {
                                     var iiKind17 = ii.kind;
                                     switch (iiKind17) {
-                                        case Weapon(rtValue):
-                                            var onlyName133 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix134: String;
+                                        case Weapon(value):
+                                            var onlyName133 = ii.getOnlyName(batchNames);
+                                            var suffix133: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix134 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix133 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix134 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix133 = suffix145;
                                             }
-                                            untranslated = (onlyName133 : LocaleString).add(rtSuffix134);
-                                        case Active(rtValue):
-                                            var onlyName134 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix135: String;
+                                            untranslated = (onlyName133 : LocaleString).add(suffix133);
+                                        case Active(value):
+                                            var onlyName134 = ii.getOnlyName(batchNames);
+                                            var suffix134: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix135 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix134 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix135 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix134 = suffix145;
                                             }
-                                            untranslated = (onlyName134 : LocaleString).add(rtSuffix135);
-                                        case Talisman(rtValue):
-                                            var onlyName135 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix136: String;
+                                            untranslated = (onlyName134 : LocaleString).add(suffix134);
+                                        case Talisman(value):
+                                            var onlyName135 = ii.getOnlyName(batchNames);
+                                            var suffix135: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix136 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix135 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix136 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix135 = suffix145;
                                             }
-                                            untranslated = (onlyName135 : LocaleString).add(rtSuffix136);
-                                        case BagItem(rtValue):
-                                            var onlyName136 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix137: String;
+                                            untranslated = (onlyName135 : LocaleString).add(suffix135);
+                                        case BagItem(value):
+                                            var onlyName136 = ii.getOnlyName(batchNames);
+                                            var suffix136: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix137 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix136 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix137 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix136 = suffix145;
                                             }
-                                            untranslated = (onlyName136 : LocaleString).add(rtSuffix137);
+                                            untranslated = (onlyName136 : LocaleString).add(suffix136);
                                         case __D_Passive:
                                             untranslated = "";
-                                        case Consumable(rtValue):
-                                            var onlyName137 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix138: String;
+                                        case Consumable(value):
+                                            var onlyName137 = ii.getOnlyName(batchNames);
+                                            var suffix137: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix138 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix137 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix138 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix137 = suffix145;
                                             }
-                                            untranslated = (onlyName137 : LocaleString).add(rtSuffix138);
-                                        case PreciousLoot(rtValue):
-                                            var onlyName138 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix139: String;
+                                            untranslated = (onlyName137 : LocaleString).add(suffix137);
+                                        case PreciousLoot(value):
+                                            var onlyName138 = ii.getOnlyName(batchNames);
+                                            var suffix138: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix139 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix138 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix139 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix138 = suffix145;
                                             }
-                                            untranslated = (onlyName138 : LocaleString).add(rtSuffix139);
-                                        case Meta(rtValue):
-                                            var onlyName139 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix140: String;
+                                            untranslated = (onlyName138 : LocaleString).add(suffix138);
+                                        case Meta(value):
+                                            var onlyName139 = ii.getOnlyName(batchNames);
+                                            var suffix139: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix140 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix139 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix140 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix139 = suffix145;
                                             }
-                                            untranslated = (onlyName139 : LocaleString).add(rtSuffix140);
-                                        case Perk(rtValue):
-                                            var onlyName140 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix141: String;
+                                            untranslated = (onlyName139 : LocaleString).add(suffix139);
+                                        case Perk(value):
+                                            var onlyName140 = ii.getOnlyName(batchNames);
+                                            var suffix140: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix141 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix140 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix141 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix140 = suffix145;
                                             }
-                                            untranslated = (onlyName140 : LocaleString).add(rtSuffix141);
-                                        case Skin(rtValue):
-                                            var onlyName141 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix142: String;
+                                            untranslated = (onlyName140 : LocaleString).add(suffix140);
+                                        case Skin(value):
+                                            var onlyName141 = ii.getOnlyName(batchNames);
+                                            var suffix141: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix142 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix141 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix142 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix141 = suffix145;
                                             }
-                                            untranslated = (onlyName141 : LocaleString).add(rtSuffix142);
-                                        case Head(rtValue):
-                                            var onlyName142 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix143: String;
+                                            untranslated = (onlyName141 : LocaleString).add(suffix141);
+                                        case Head(value):
+                                            var onlyName142 = ii.getOnlyName(batchNames);
+                                            var suffix142: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix143 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix142 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix143 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix142 = suffix145;
                                             }
-                                            untranslated = (onlyName142 : LocaleString).add(rtSuffix143);
-                                        case Aspect(rtValue):
-                                            var onlyName143 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix144: String;
+                                            untranslated = (onlyName142 : LocaleString).add(suffix142);
+                                        case Aspect(value):
+                                            var onlyName143 = ii.getOnlyName(batchNames);
+                                            var suffix143: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix144 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix143 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix144 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix143 = suffix145;
                                             }
-                                            untranslated = (onlyName143 : LocaleString).add(rtSuffix144);
-                                        case BossRushStatueUnlock(rtValue):
-                                            var onlyName144 = ii.getOnlyName(rtBatchNames);
-                                            var rtSuffix145: String;
+                                            untranslated = (onlyName143 : LocaleString).add(suffix143);
+                                        case BossRushStatueUnlock(value):
+                                            var onlyName144 = ii.getOnlyName(batchNames);
+                                            var suffix144: String;
                                             if (ii.hasLevels()) {
-                                                var rtSuffix = (" " : LocaleString).add(ii.getNameSuffix());
-                                                rtSuffix145 = rtSuffix;
+                                                var suffix145 = (" " : LocaleString).add(ii.getNameSuffix());
+                                                suffix144 = suffix145;
                                             } else {
-                                                var rtSuffix = "";
-                                                rtSuffix145 = rtSuffix;
+                                                var suffix145 = "";
+                                                suffix144 = suffix145;
                                             }
-                                            untranslated = (onlyName144 : LocaleString).add(rtSuffix145);
+                                            untranslated = (onlyName144 : LocaleString).add(suffix144);
                                     }
                                 }
                             }
@@ -2442,16 +2442,16 @@ class AspectSelect extends Process {
         tDesc.onResize();
         if (this.isEquipped(ii.getKindId())) {
                         {
-                                var rtSheet:SpriteLib = null;
-                                var rtFrame = 0;
-                                if (rtSheet != null) {
-                                    if (rtSheet.pages == null || rtSheet.pages.length == 0) {
+                                var sheet:SpriteLib = null;
+                                var frame = 0;
+                                if (sheet != null) {
+                                    if (sheet.pages == null || sheet.pages.length == 0) {
                                         throw "sprite sheet has no backing texture, please generate one";
                                     }
                                     if (subIcon.allocated && subIcon.lib != null) {
                                         subIcon.lib.removeChild(subIcon);
                                     }
-                                    subIcon.lib = rtSheet;
+                                    subIcon.lib = sheet;
                                     if (subIcon.allocated) {
                                         subIcon.lib.addChild(subIcon);
                                     }
@@ -2468,9 +2468,9 @@ class AspectSelect extends Process {
                                     var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                                     subIcon.group = currentGroup;
                                     var lib2: SpriteLib = subIcon.lib;
-                                    subIcon.frameData = lib2.getFrameData(subIcon.groupName, rtFrame);
+                                    subIcon.frameData = lib2.getFrameData(subIcon.groupName, frame);
                                     if (subIcon.frameData == null) {
-                                        throw 'Unknown frame: ${subIcon.groupName}($rtFrame)';
+                                        throw 'Unknown frame: ${subIcon.groupName}($frame)';
                                     }
                                     if (subIcon.rawTile == null) {
                                         subIcon.rawTile = subIcon.lib.pages[subIcon.frameData.page].clone();
@@ -2481,7 +2481,7 @@ class AspectSelect extends Process {
                                         subIcon.onPageChange();
                                     }
                                     subIcon.lastPage = subIcon.frameData.page;
-                                    subIcon.setFrame(rtFrame);
+                                    subIcon.setFrame(frame);
                                 } else {
                                     subIcon.setEmptyTexture();
                                 }
@@ -2520,16 +2520,16 @@ class AspectSelect extends Process {
         var fbBox: UIBox = this.aspects[this.curAspectId].fb.box;
         var n: Int = fbBox.wid + Std.int(fbBox.padH * fbBox.pixelScale) * 2;
         var n2: Int = Std.int(this.pixelScale * 4.0);
-        var rtSpanpixelScale:Float = (n + n2);
+        var spanpixelScale:Float = (n + n2);
         var pixelScale:Float = this.pixelScale;
-        selection4.width = Std.int(rtSpanpixelScale / pixelScale);
+        selection4.width = Std.int(spanpixelScale / pixelScale);
         var selection2: h2d.ScaleGrid = this.selection;
         var fbBox2: UIBox = this.aspects[this.curAspectId].fb.box;
         var n3: Int = fbBox2.hei + Std.int(fbBox2.padV * fbBox2.pixelScale) * 2;
         var n4: Int = Std.int(this.pixelScale * 5.0);
-        var rtSpanpixelScale2:Float = (n3 + n4);
+        var spanpixelScale2:Float = (n3 + n4);
         var pixelScale2:Float = this.pixelScale;
-        selection2.height = Std.int(rtSpanpixelScale2 / pixelScale2);
+        selection2.height = Std.int(spanpixelScale2 / pixelScale2);
         var newY: Float = this.aspectFlow.y;
         if (scroll) {
             var value: Float = newY + this.aspects[this.curAspectId].fb.y;
@@ -2558,10 +2558,10 @@ class AspectSelect extends Process {
             } else {
                 var tw2: Tweenie = this.tw;
                 var v02: Null<Float>;
-                var rtGuits_speedCursor = "ts_speedCursor";
-                v02 = Data.gui.byId.get(rtGuits_speedCursor).v0;
+                var guits_speedCursor = "ts_speedCursor";
+                v02 = Data.gui.byId.get(guits_speedCursor).v0;
                 if (v02 == null) {
-                    throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
+                    throw "Castle - GUI : there is no float value for " + guits_speedCursor;
                 }
 
                 tw2.createS(this.aspectFlow.y, newY, TType.TEaseOut, cast(v02, Float));
@@ -2570,10 +2570,10 @@ class AspectSelect extends Process {
             var v03_2: Null<Float>;
             if (instant) {
                 var v03: Null<Float>;
-                var rtGuits_speedCursor = "ts_speedCursor";
-                v03 = Data.gui.byId.get(rtGuits_speedCursor).v0;
+                var guits_speedCursor = "ts_speedCursor";
+                v03 = Data.gui.byId.get(guits_speedCursor).v0;
                 if (v03 == null) {
-                    throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
+                    throw "Castle - GUI : there is no float value for " + guits_speedCursor;
                 }
                 v03_2 = v03;
             } else {
@@ -2587,10 +2587,10 @@ class AspectSelect extends Process {
             var v04_2: Null<Float>;
             if (instant) {
                 var v04: Null<Float>;
-                var rtGuits_speedCursor = "ts_speedCursor";
-                v04 = Data.gui.byId.get(rtGuits_speedCursor).v0;
+                var guits_speedCursor = "ts_speedCursor";
+                v04 = Data.gui.byId.get(guits_speedCursor).v0;
                 if (v04 == null) {
-                    throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
+                    throw "Castle - GUI : there is no float value for " + guits_speedCursor;
                 }
                 v04_2 = v04;
             } else {
@@ -2608,10 +2608,10 @@ class AspectSelect extends Process {
                 newY = -(fbY2 + (fbBox6.hei + Std.int(fbBox6.padV * fbBox6.pixelScale) * 2) - this.aspectMask.height);
                 var tw5: Tweenie = this.tw;
                 var v05: Null<Float>;
-                var rtGuits_speedCursor = "ts_speedCursor";
-                v05 = Data.gui.byId.get(rtGuits_speedCursor).v0;
+                var guits_speedCursor = "ts_speedCursor";
+                v05 = Data.gui.byId.get(guits_speedCursor).v0;
                 if (v05 == null) {
-                    throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
+                    throw "Castle - GUI : there is no float value for " + guits_speedCursor;
                 }
 
                 tw5.createS(this.aspectFlow.y, newY, TType.TEaseOut, cast(v05, Float));
@@ -2621,10 +2621,10 @@ class AspectSelect extends Process {
                     newY = -this.aspects[this.curAspectId].fb.y;
                     var tw6: Tweenie = this.tw;
                     var v06: Null<Float>;
-                    var rtGuits_speedCursor = "ts_speedCursor";
-                    v06 = Data.gui.byId.get(rtGuits_speedCursor).v0;
+                    var guits_speedCursor = "ts_speedCursor";
+                    v06 = Data.gui.byId.get(guits_speedCursor).v0;
                     if (v06 == null) {
-                        throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
+                        throw "Castle - GUI : there is no float value for " + guits_speedCursor;
                     }
 
                     tw6.createS(this.aspectFlow.y, newY, TType.TEaseOut, cast(v06, Float));

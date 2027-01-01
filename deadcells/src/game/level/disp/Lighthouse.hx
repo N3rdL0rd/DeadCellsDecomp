@@ -908,17 +908,17 @@ class Lighthouse extends DynamicBiomeDisp {
 }
 
     public override function decorateLevel(): Void {
-        var rpSelf = this;
+        var self = this;
         var ncolSelector: Selector = new Selector(DecoFlags.mask(BgWall), DecoFlags.mask(NoDeco, BgWall, Collision, OneWay, NearWall), Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
         var rectangles: Array<Rectangle> = ([] : Array<Rectangle>);
-        var rpI = 0;
-        var rpRects = rects;
-        while (rpI < rpRects.length) {
-            var rpRect = rpRects[rpI];
-            rpI++;
-            if (rpRect.y + rpRect.hei < rpSelf.horizonCY) {
-                rectangles.push(rpRect);
+        var i = 0;
+        var rects2 = rects;
+        while (i < rects2.length) {
+            var rect = rects2[i];
+            i++;
+            if (rect.y + rect.hei < self.horizonCY) {
+                rectangles.push(rect);
             }
         }
         rects = rectangles;
@@ -930,13 +930,13 @@ class Lighthouse extends DynamicBiomeDisp {
         var ncolSelector2: Selector = new Selector(DecoFlags.mask(NearWall), DecoFlags.mask(NoDeco, BgWall, Collision, NearWall, WallUsed, WallStamped), Compare.Equal, 0, null);
         var rects = this.lmap.parser.getCoveringRectangles(ncolSelector2, SplitMode.Vertical);
         var rectangles2: Array<Rectangle> = ([] : Array<Rectangle>);
-        var rpI = 0;
-        var rpRects = rects;
-        while (rpI < rpRects.length) {
-            var rpRect2 = rpRects[rpI];
-            rpI++;
-            if (rpRect2.hei > 4 && rpRect2.x > 0 && rpRect2.x < rpSelf.lmap.wid - 1) {
-                rectangles2.push(rpRect2);
+        var i = 0;
+        var rects2 = rects;
+        while (i < rects2.length) {
+            var rect2 = rects2[i];
+            i++;
+            if (rect2.hei > 4 && rect2.x > 0 && rect2.x < self.lmap.wid - 1) {
+                rectangles2.push(rect2);
             }
         }
         rects = rectangles2;
@@ -1022,9 +1022,9 @@ class Lighthouse extends DynamicBiomeDisp {
             var cornerTiles: Array<CornerTile> = (vdir > 0 ? topCornerTiles : botCornerTiles);
             for (ct in cornerTiles) {
                 var levelSlib: SpriteLib = this.level.slib;
-                var rpName = ct.tileName;
-                var rpFrame = 0;
-                if (!(rpName != null && rpFrame >= 0 && levelSlib.groups.exists(rpName) && rpFrame < (levelSlib.groups.get(rpName) : LibGroup).frames.length && c.wid >= ct.angleSize && c.hei >= ct.angleSize)) continue;
+                var name = ct.tileName;
+                var frame = 0;
+                if (!(name != null && frame >= 0 && levelSlib.groups.exists(name) && frame < (levelSlib.groups.get(name) : LibGroup).frames.length && c.wid >= ct.angleSize && c.hei >= ct.angleSize)) continue;
                 var t2 = this.level.slib.getTileRandom(ct.tileName, 0.0, (vdir > 0 ? 1.0 : 0.0), this.rng.random, null);
                 var dx: Int = (hdir > 0 ? -ct.angleSize : ct.angleSize);
                 var dy: Int = (vdir > 0 ? ct.angleSize : -ct.angleSize);
@@ -1111,13 +1111,13 @@ class Lighthouse extends DynamicBiomeDisp {
         ncolSelector = new Selector(DecoFlags.mask(Invisible, OnGround), DecoFlags.mask(BgWall, Collision, Invisible, OnGround, GroundUsed), Compare.Equal, 0, null);
         var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
         var rectangles3: Array<Rectangle> = ([] : Array<Rectangle>);
-        var rpI = 0;
-        var rpRects = rects;
-        while (rpI < rpRects.length) {
-            var rpRect3 = rpRects[rpI];
-            rpI++;
-            if (rpSelf.lmap.getRoomAt(rpRect3.x, rpRect3.y + rpRect3.hei + 1) != null) {
-                rectangles3.push(rpRect3);
+        var i = 0;
+        var rects2 = rects;
+        while (i < rects2.length) {
+            var rect3 = rects2[i];
+            i++;
+            if (self.lmap.getRoomAt(rect3.x, rect3.y + rect3.hei + 1) != null) {
+                rectangles3.push(rect3);
             }
         }
         rects = rectangles3;
@@ -1201,17 +1201,17 @@ class Lighthouse extends DynamicBiomeDisp {
                     ys.push(y);
                 }
                 var ys2 = ([] : Array<Int>);
-                var rpI = 0;
-                var rpPositions = ys;
-                while (rpI < rpPositions.length) {
-                    var rpPosition = rpPositions[rpI];
-                    rpI++;
-                    var lmap12: LevelMap = rpSelf.lmap;
+                var i = 0;
+                var positions = ys;
+                while (i < positions.length) {
+                    var position = positions[i];
+                    i++;
+                    var lmap12: LevelMap = self.lmap;
                     if (!(checkX >= 0
                         && checkX < lmap12.wid
-                        && rpPosition >= 0
-                        && rpPosition < lmap12.hei ? lmap12.collisions[checkX + rpPosition * lmap12.wid] & 225 == 1 : true)) {
-                        ys2.push(rpPosition);
+                        && position >= 0
+                        && position < lmap12.hei ? lmap12.collisions[checkX + position * lmap12.wid] & 225 == 1 : true)) {
+                        ys2.push(position);
                     }
                 }
             }

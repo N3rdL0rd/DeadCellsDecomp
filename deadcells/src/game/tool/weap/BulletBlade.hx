@@ -297,16 +297,16 @@ class BulletBlade extends tool.Weapon {
                 var curSkillInf2: Data.Weapon_strikeChain = super.get_curSkillInf();
                 b.tail = en.BulletTail.Line(cast(curSkillInf2.glowColor, Int), 0.7, null);
                 var bSpr: HSprite = b.spr;
-                var rtVisualLibrary:SpriteLib = null;
-                var rtVisualFrame:Int = 0;
-                if (rtVisualLibrary != null) {
-                    if (rtVisualLibrary.pages == null || rtVisualLibrary.pages.length == 0) {
+                var visualLibrary:SpriteLib = null;
+                var visualFrame:Int = 0;
+                if (visualLibrary != null) {
+                    if (visualLibrary.pages == null || visualLibrary.pages.length == 0) {
                         throw "sprite sheet has no backing texture, please generate one";
                     }
                     if (bSpr.allocated && bSpr.lib != null) {
                         bSpr.lib.removeChild(bSpr);
                     }
-                    bSpr.lib = rtVisualLibrary;
+                    bSpr.lib = visualLibrary;
                     if (bSpr.allocated) {
                         bSpr.lib.addChild(bSpr);
                     }
@@ -332,9 +332,9 @@ class BulletBlade extends tool.Weapon {
                     text = bSpr.groupName;
                     var currentGroup: LibGroup;
                     currentGroup = (text == null ? lib2.currentGroup : lib2.groups.get(text));
-                    bSpr.frameData = ((currentGroup == null ? null : currentGroup.frames[rtVisualFrame]));
+                    bSpr.frameData = ((currentGroup == null ? null : currentGroup.frames[visualFrame]));
                     if (bSpr.frameData == null) {
-                        throw 'Unknown frame: ${bSpr.groupName}(${rtVisualFrame})';
+                        throw 'Unknown frame: ${bSpr.groupName}(${visualFrame})';
                     }
                     if (bSpr.rawTile == null) {
                         bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
@@ -345,7 +345,7 @@ class BulletBlade extends tool.Weapon {
                         bSpr.onPageChange();
                     }
                     bSpr.lastPage = bSpr.frameData.page;
-                    bSpr.setFrame(rtVisualFrame);
+                    bSpr.setFrame(visualFrame);
                 } else {
                     bSpr.setEmptyTexture();
                 }

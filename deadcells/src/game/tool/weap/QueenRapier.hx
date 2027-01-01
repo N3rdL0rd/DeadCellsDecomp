@@ -283,7 +283,7 @@ class QueenRapier extends tool.Weapon {
         var cos: ((Float) -> Float) = Math.cos;
         var fx: Fx = this.owner._level.fx;
         var fxTile: tool.FxTileCache = Assets.fxTile;
-        var rpBatch: HSpriteBatch = null;
+        var batch: HSpriteBatch = null;
         var color: Int = 43775;
         var thickness: Float = 1.0;
         var item: tool.InventItem = this.item;
@@ -299,7 +299,7 @@ class QueenRapier extends tool.Weapon {
         var PI2: Float = 6.283185307179586;
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
-        var spriteBatch: HSpriteBatch = (rpBatch != null ? rpBatch : fx.topAddSb);
+        var spriteBatch: HSpriteBatch = (batch != null ? batch : fx.topAddSb);
         var dist2: Float = sqrt(dist(x2 - x1, y2 - y1));
         var ang: Float = atan2(y1 - y2, x1 - x2);
         var cx: Float = (x2 + x1) / 2.0;
@@ -394,8 +394,8 @@ class QueenRapier extends tool.Weapon {
                         if (n >= 0 && n < levelMap.wid && n2 >= 0 && n2 < levelMap.hei) {
                             if (levelMap.collisions[n + n2 * levelMap.wid] & 8 != 0) {
                                 if (levelMap.hasColl(n, n2 + 1)) {
-                                    var rpAbove = n2 - 1;
-                                    flag = n >= 0 && n < levelMap.wid && rpAbove >= 0 && rpAbove < levelMap.hei && levelMap.collisions[n + rpAbove * levelMap.wid] & 512 != 0;
+                                    var above = n2 - 1;
+                                    flag = n >= 0 && n < levelMap.wid && above >= 0 && above < levelMap.hei && levelMap.collisions[n + above * levelMap.wid] & 512 != 0;
                                 } else {
                                     flag = true;
                                 }
@@ -418,8 +418,8 @@ class QueenRapier extends tool.Weapon {
                             if (n3 >= 0 && n3 < levelMap2.wid && n4 >= 0 && n4 < levelMap2.hei) {
                                 if (levelMap2.collisions[n3 + n4 * levelMap2.wid] & 8 != 0) {
                                     if (levelMap2.hasColl(n3, n4 + 1)) {
-                                        var rpAbove3 = n4 - 1;
-                                        flag2 = n3 >= 0 && n3 < levelMap2.wid && rpAbove3 >= 0 && rpAbove3 < levelMap2.hei && levelMap2.collisions[n3 + rpAbove3 * levelMap2.wid] & 512 != 0;
+                                        var above2 = n4 - 1;
+                                        flag2 = n3 >= 0 && n3 < levelMap2.wid && above2 >= 0 && above2 < levelMap2.hei && levelMap2.collisions[n3 + above2 * levelMap2.wid] & 512 != 0;
                                     } else {
                                         flag2 = true;
                                     }
@@ -479,8 +479,8 @@ class QueenRapier extends tool.Weapon {
                                     if (n17 >= 0 && n17 < levelMap3.wid && i >= 0 && i < levelMap3.hei) {
                                         if (levelMap3.collisions[n17 + i * levelMap3.wid] & 8 != 0) {
                                             if (levelMap3.hasColl(n17, i + 1)) {
-                                                var rpAbove5 = i - 1;
-                                                dataItem = n17 >= 0 && n17 < levelMap3.wid && rpAbove5 >= 0 && rpAbove5 < levelMap3.hei && levelMap3.collisions[n17 + rpAbove5 * levelMap3.wid] & 512 != 0;
+                                                var above3 = i - 1;
+                                                dataItem = n17 >= 0 && n17 < levelMap3.wid && above3 >= 0 && above3 < levelMap3.hei && levelMap3.collisions[n17 + above3 * levelMap3.wid] & 512 != 0;
                                             } else {
                                                 dataItem = true;
                                             }
@@ -514,8 +514,8 @@ class QueenRapier extends tool.Weapon {
                                     if (i2 >= 0 && i2 < levelMap4.wid && n17 >= 0 && n17 < levelMap4.hei) {
                                         if (levelMap4.collisions[i2 + n17 * levelMap4.wid] & 8 != 0) {
                                             if (levelMap4.hasColl(i2, n17 + 1)) {
-                                                var rpAbove7 = n17 - 1;
-                                                flag6 = i2 >= 0 && i2 < levelMap4.wid && rpAbove7 >= 0 && rpAbove7 < levelMap4.hei && levelMap4.collisions[i2 + rpAbove7 * levelMap4.wid] & 512 != 0;
+                                                var above4 = n17 - 1;
+                                                flag6 = i2 >= 0 && i2 < levelMap4.wid && above4 >= 0 && above4 < levelMap4.hei && levelMap4.collisions[i2 + above4 * levelMap4.wid] & 512 != 0;
                                             } else {
                                                 flag6 = true;
                                             }

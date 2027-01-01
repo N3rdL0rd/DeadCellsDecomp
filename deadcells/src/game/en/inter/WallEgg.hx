@@ -180,14 +180,14 @@ class WallEgg extends en.Interactive {
         {    super.colorize(c, null);
             var assetsGameElements2: SpriteLib = Assets.gameElements;
             var str: String = (this.mobData == null ? "wallEggOpen" : "wallEgg");
-            var rpParent8: h2d.Object = null;
+            var parent: h2d.Object = null;
             var picker:Int->Int = null;
-            var rpFrame8: Int = 0;
-            if (str == null || rpFrame8 < 0 || !assetsGameElements2.groups.exists(str) || (assetsGameElements2.groups.get(str) : LibGroup).frames.length <= rpFrame8) {
+            var frame: Int = 0;
+            if (str == null || frame < 0 || !assetsGameElements2.groups.exists(str) || (assetsGameElements2.groups.get(str) : LibGroup).frames.length <= frame) {
                 throw "Unknown group " + str;
             }
             var currentGroup: LibGroup = (str == null ? assetsGameElements2.currentGroup : assetsGameElements2.groups.get(str));
-            var hSprite: HSprite = assetsGameElements2.h_get(str, (picker == null ? Std.random : picker)(currentGroup.frames.length), rpParent8);
+            var hSprite: HSprite = assetsGameElements2.h_get(str, (picker == null ? Std.random : picker)(currentGroup.frames.length), parent);
             this.core2 = hSprite;
             this.core2.setCenterRatio(0.5, 0.5);
             this._level.scroller.addChildAt(this.core2, Const.DP_FOREGROUND);
@@ -258,14 +258,14 @@ class WallEgg extends en.Interactive {
                     var tx=(pt.cx+0.5)*24.0+Math.random()*12.0*(Std.random(2)*2-1);var ty=(pt.cy+0.5)*24.0+Math.random()*12.0*(Std.random(2)*2-1);
                     for(idx in 0...dh.elementsCount) if(!dh.all[idx].out && dh.all[idx].item == pt) dh.all[idx].out=true;
                     var assetsGameElements: SpriteLib = Assets.gameElements;
-                    var rpParent7: h2d.Object = null;
+                    var parent2: h2d.Object = null;
                     var picker:Int->Int = null;
-                    var rpFrame7: Int = 0;
-                    if (rpFrame7 < 0 || !assetsGameElements.groups.exists("eggLink") || (assetsGameElements.groups.get("eggLink") : LibGroup).frames.length <= rpFrame7) {
+                    var frame2: Int = 0;
+                    if (frame2 < 0 || !assetsGameElements.groups.exists("eggLink") || (assetsGameElements.groups.get("eggLink") : LibGroup).frames.length <= frame2) {
                         throw "Unknown group " + "eggLink";
                     }
                     var picker2: ((Int) -> Int) = (picker == null ? Std.random : picker);
-                    e = assetsGameElements.h_get("eggLink", picker2((assetsGameElements.groups.get("eggLink"):LibGroup).frames.length), rpParent7);
+                    e = assetsGameElements.h_get("eggLink", picker2((assetsGameElements.groups.get("eggLink"):LibGroup).frames.length), parent2);
                     this._level.scroller.addChildAt(e,Const.DP_FOREGROUND); e.blendMode=h2d.BlendMode.None; this._level.lDisp.applyLayerConf(e,"MainFrontWalls");
                     e.setCenterRatio(0.05, 0.5);
                     var newX=(this.cx+this.xr)*24.0+Math.random()*6.0*(Std.random(2)*2-1);
@@ -292,8 +292,8 @@ class WallEgg extends en.Interactive {
                         width = eFrameData.realHei;
                         var width5: Float = width;
                         iPoint = new h2d.col.IPoint();
-                        var rpPivot = e.pivot;
-                        if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                        var pivot = e.pivot;
+                        if (!pivot.isUndefined && !pivot.usingFactor) {
                             var ePivot: SpritePivot = e.pivot;
                             width = Std.int(ePivot.coordX + width2);
                             width = -width;
@@ -303,8 +303,8 @@ class WallEgg extends en.Interactive {
                             width = -width;
                             @:bypassAccessor iPoint.y = width;
                         } else {
-                            var rpPivot2 = e.pivot;
-                            if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                            var pivot2 = e.pivot;
+                            if (!pivot2.isUndefined && pivot2.usingFactor) {
                                 var ePivot2: SpritePivot = e.pivot;
                                 width = Std.int(width4 * ePivot2.centerFactorX + width2);
                                 width = -width;
@@ -323,8 +323,8 @@ class WallEgg extends en.Interactive {
                         width = eRawTile2.height;
                         var width7: Float = width;
                         iPoint = new h2d.col.IPoint();
-                        var rpPivot3 = e.pivot;
-                        if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                        var pivot3 = e.pivot;
+                        if (!pivot3.isUndefined && !pivot3.usingFactor) {
                             var ePivot7: SpritePivot = e.pivot;
                             width = Std.int(ePivot7.coordX);
                             width = -width;
@@ -334,8 +334,8 @@ class WallEgg extends en.Interactive {
                             width = -width;
                             @:bypassAccessor iPoint.y = width;
                         } else {
-                            var rpPivot4 = e.pivot;
-                            if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                            var pivot4 = e.pivot;
+                            if (!pivot4.isUndefined && pivot4.usingFactor) {
                                 var ePivot9: SpritePivot = e.pivot;
                                 width = Std.int(width6 * ePivot9.centerFactorX);
                                 width = -width;
@@ -369,14 +369,14 @@ class WallEgg extends en.Interactive {
         this._level.scroller.over(this.spr);
         this.veins = ([] : Array<HSprite>);
         {    var assetsGameElements3: SpriteLib = Assets.gameElements;
-            var rpParent6: h2d.Object = null;
+            var parent3: h2d.Object = null;
             var picker:Int->Int = null;
-            var rpFrame6: Int = 0;
-            if (rpFrame6 < 0 || !assetsGameElements3.groups.exists("wallEggVein") || (assetsGameElements3.groups.get("wallEggVein") : LibGroup).frames.length <= rpFrame6) {
+            var frame3: Int = 0;
+            if (frame3 < 0 || !assetsGameElements3.groups.exists("wallEggVein") || (assetsGameElements3.groups.get("wallEggVein") : LibGroup).frames.length <= frame3) {
                 throw "Unknown group " + "wallEggVein";
             }
             var picker3: ((Int) -> Int) = (picker == null ? Std.random : picker);
-            var e = assetsGameElements3.h_get("wallEggVein", picker3((assetsGameElements3.groups.get("wallEggVein") : LibGroup).frames.length), rpParent6);
+            var e = assetsGameElements3.h_get("wallEggVein", picker3((assetsGameElements3.groups.get("wallEggVein") : LibGroup).frames.length), parent3);
             this.veins.push(e);
             e.setCenterRatio(0.5, 0.5);
             var eColor2: h3d.Vector = e.color;
@@ -407,14 +407,14 @@ class WallEgg extends en.Interactive {
             e.alpha = 0.3 + Math.random() * 0.3;
             this._level.scroller.addChildAt(e, Const.DP_FOREGROUND);}
         {    var assetsGameElements4: SpriteLib = Assets.gameElements;
-            var rpParent5: h2d.Object = null;
+            var parent4: h2d.Object = null;
             var picker:Int->Int = null;
-            var rpFrame5: Int = 0;
-            if (rpFrame5 < 0 || !assetsGameElements4.groups.exists("wallEggVein") || (assetsGameElements4.groups.get("wallEggVein") : LibGroup).frames.length <= rpFrame5) {
+            var frame4: Int = 0;
+            if (frame4 < 0 || !assetsGameElements4.groups.exists("wallEggVein") || (assetsGameElements4.groups.get("wallEggVein") : LibGroup).frames.length <= frame4) {
                 throw "Unknown group " + "wallEggVein";
             }
             var picker4: ((Int) -> Int) = (picker == null ? Std.random : picker);
-            var e1: HSprite = assetsGameElements4.h_get("wallEggVein", picker4((assetsGameElements4.groups.get("wallEggVein") : LibGroup).frames.length), rpParent5);
+            var e1: HSprite = assetsGameElements4.h_get("wallEggVein", picker4((assetsGameElements4.groups.get("wallEggVein") : LibGroup).frames.length), parent4);
             this.veins.push(e1);
             e1.setCenterRatio(0.5, 0.5);
             var e1Color: h3d.Vector = e1.color;
@@ -445,14 +445,14 @@ class WallEgg extends en.Interactive {
             e1.alpha = 0.3 + Math.random() * 0.3;
             this._level.scroller.addChildAt(e1, Const.DP_FOREGROUND);}
         {    var assetsGameElements5: SpriteLib = Assets.gameElements;
-            var rpParent4: h2d.Object = null;
+            var parent5: h2d.Object = null;
             var picker:Int->Int = null;
-            var rpFrame4: Int = 0;
-            if (rpFrame4 < 0 || !assetsGameElements5.groups.exists("wallEggVein") || (assetsGameElements5.groups.get("wallEggVein") : LibGroup).frames.length <= rpFrame4) {
+            var frame5: Int = 0;
+            if (frame5 < 0 || !assetsGameElements5.groups.exists("wallEggVein") || (assetsGameElements5.groups.get("wallEggVein") : LibGroup).frames.length <= frame5) {
                 throw "Unknown group " + "wallEggVein";
             }
             var picker5: ((Int) -> Int) = (picker == null ? Std.random : picker);
-            var e11: HSprite = assetsGameElements5.h_get("wallEggVein", picker5((assetsGameElements5.groups.get("wallEggVein") : LibGroup).frames.length), rpParent4);
+            var e11: HSprite = assetsGameElements5.h_get("wallEggVein", picker5((assetsGameElements5.groups.get("wallEggVein") : LibGroup).frames.length), parent5);
             this.veins.push(e11);
             e11.setCenterRatio(0.5, 0.5);
             e11.colorize(14100572);
@@ -476,14 +476,14 @@ class WallEgg extends en.Interactive {
         this.gibs = ([] : Array<EggGib>);
         var n: Int = 3;
         {    var assetsGameElements6: SpriteLib = Assets.gameElements;
-            var rpParent3: h2d.Object = null;
+            var parent6: h2d.Object = null;
             var picker:Int->Int = null;
-            var rpFrame3: Int = 0;
-            if (rpFrame3 < 0 || !assetsGameElements6.groups.exists("wallEggGib") || (assetsGameElements6.groups.get("wallEggGib") : LibGroup).frames.length <= rpFrame3) {
+            var frame6: Int = 0;
+            if (frame6 < 0 || !assetsGameElements6.groups.exists("wallEggGib") || (assetsGameElements6.groups.get("wallEggGib") : LibGroup).frames.length <= frame6) {
                 throw "Unknown group " + "wallEggGib";
             }
             var picker6: ((Int) -> Int) = (picker == null ? Std.random : picker);
-            var e = assetsGameElements6.h_get("wallEggGib", picker6((assetsGameElements6.groups.get("wallEggGib") : LibGroup).frames.length), rpParent3);
+            var e = assetsGameElements6.h_get("wallEggGib", picker6((assetsGameElements6.groups.get("wallEggGib") : LibGroup).frames.length), parent6);
             e.blendMode = h2d.BlendMode.None;
             this._level.lDisp.applyLayerConf(e, "MainFrontWalls");
             e.setCenterRatio(0.5, 0.1);
@@ -511,14 +511,14 @@ class WallEgg extends en.Interactive {
             this._level.scroller.addChildAt(e, Const.DP_FOREGROUND);
             this.gibs.push({ sy: 0.8 + Math.random() * 0.8, e: e });}
         {    var assetsGameElements7: SpriteLib = Assets.gameElements;
-            var rpParent2: h2d.Object = null;
+            var parent7: h2d.Object = null;
             var picker:Int->Int = null;
-            var rpFrame2: Int = 0;
-            if (rpFrame2 < 0 || !assetsGameElements7.groups.exists("wallEggGib") || (assetsGameElements7.groups.get("wallEggGib") : LibGroup).frames.length <= rpFrame2) {
+            var frame7: Int = 0;
+            if (frame7 < 0 || !assetsGameElements7.groups.exists("wallEggGib") || (assetsGameElements7.groups.get("wallEggGib") : LibGroup).frames.length <= frame7) {
                 throw "Unknown group " + "wallEggGib";
             }
             var picker7: ((Int) -> Int) = (picker == null ? Std.random : picker);
-            var e1 = assetsGameElements7.h_get("wallEggGib", picker7((assetsGameElements7.groups.get("wallEggGib") : LibGroup).frames.length), rpParent2);
+            var e1 = assetsGameElements7.h_get("wallEggGib", picker7((assetsGameElements7.groups.get("wallEggGib") : LibGroup).frames.length), parent7);
             e1.blendMode = h2d.BlendMode.None;
             this._level.lDisp.applyLayerConf(e1, "MainFrontWalls");
             e1.setCenterRatio(0.5, 0.1);
@@ -546,14 +546,14 @@ class WallEgg extends en.Interactive {
             this._level.scroller.addChildAt(e1, Const.DP_FOREGROUND);
             this.gibs.push({ sy: 0.8 + Math.random() * 0.8, e: e1 });}
         {    var assetsGameElements8: SpriteLib = Assets.gameElements;
-            var rpParent: h2d.Object = null;
+            var parent8: h2d.Object = null;
             var picker:Int->Int = null;
-            var rpFrame: Int = 0;
-            if (rpFrame < 0 || !assetsGameElements8.groups.exists("wallEggGib") || (assetsGameElements8.groups.get("wallEggGib") : LibGroup).frames.length <= rpFrame) {
+            var frame8: Int = 0;
+            if (frame8 < 0 || !assetsGameElements8.groups.exists("wallEggGib") || (assetsGameElements8.groups.get("wallEggGib") : LibGroup).frames.length <= frame8) {
                 throw "Unknown group " + "wallEggGib";
             }
             var picker8: ((Int) -> Int) = (picker == null ? Std.random : picker);
-            var e11 = assetsGameElements8.h_get("wallEggGib", picker8((assetsGameElements8.groups.get("wallEggGib") : LibGroup).frames.length), rpParent);
+            var e11 = assetsGameElements8.h_get("wallEggGib", picker8((assetsGameElements8.groups.get("wallEggGib") : LibGroup).frames.length), parent8);
             e11.blendMode = h2d.BlendMode.None;
             this._level.lDisp.applyLayerConf(e11, "MainFrontWalls");
             e11.setCenterRatio(0.5, 0.1);
@@ -717,8 +717,8 @@ class WallEgg extends en.Interactive {
         }
         this.setDepth(Const.DP_ROOM_BACK);
         this._level.fx.gibExplosion(this.getFootX(), this.getCenterY());
-        var rtPaired28934Obj = this._level.lAudio;
-        rtPaired28934Obj.playEventAt(hxd.Res.sfx.enm.egg_break, this.getFootX(), this.getCenterY(), null, null, null);
+        var paired28934Obj = this._level.lAudio;
+        paired28934Obj.playEventAt(hxd.Res.sfx.enm.egg_break, this.getFootX(), this.getCenterY(), null, null, null);
         var e: en.Mob = this._level.attachMob(this.mobData);
         e.setPosCase(this.cx, this.cy, null, null);
         e.dx = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
@@ -731,25 +731,25 @@ class WallEgg extends en.Interactive {
         }
         {
             var spr: HSprite = this.spr;
-            var rtLib:SpriteLib = null;
-            var rtRandom = Std.random;
+            var lib:SpriteLib = null;
+            var random = Std.random;
             var lib2: SpriteLib = spr.lib;
-            var rtFrame = 0;
-            if (rtFrame < 0 || !lib2.groups.exists("wallEggOpen") || (lib2.groups.get("wallEggOpen") : LibGroup).frames.length <= rtFrame) {
+            var frame = 0;
+            if (frame < 0 || !lib2.groups.exists("wallEggOpen") || (lib2.groups.get("wallEggOpen") : LibGroup).frames.length <= frame) {
                 throw "Unknown group " + "wallEggOpen";
             }
-            spr.set(rtLib, "wallEggOpen", ((rtRandom == null ? Std.random : rtRandom)((lib2.groups.get("wallEggOpen") : LibGroup).frames.length)));
+            spr.set(lib, "wallEggOpen", ((random == null ? Std.random : random)((lib2.groups.get("wallEggOpen") : LibGroup).frames.length)));
         }
         {
             var core: HSprite = this.core2;
-            var rtLib:SpriteLib = null;
-            var rtRandom = Std.random;
+            var lib:SpriteLib = null;
+            var random = Std.random;
             var lib5: SpriteLib = core.lib;
-            var rtFrame = 0;
-            if (rtFrame < 0 || !lib5.groups.exists("wallEggOpen") || (lib5.groups.get("wallEggOpen") : LibGroup).frames.length <= rtFrame) {
+            var frame = 0;
+            if (frame < 0 || !lib5.groups.exists("wallEggOpen") || (lib5.groups.get("wallEggOpen") : LibGroup).frames.length <= frame) {
                 throw "Unknown group " + "wallEggOpen";
             }
-            core.set(rtLib, "wallEggOpen", ((rtRandom == null ? Std.random : rtRandom)((lib5.groups.get("wallEggOpen") : LibGroup).frames.length)));
+            core.set(lib, "wallEggOpen", ((random == null ? Std.random : random)((lib5.groups.get("wallEggOpen") : LibGroup).frames.length)));
         }
         this.mobData = null;
     }

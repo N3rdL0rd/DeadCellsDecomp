@@ -49,10 +49,10 @@ class RichterCastle extends DookuCastle {
         var wallUsed: DecoFlag = DecoFlag.WallUsed;
         var n5: Int = Std.int(px2 / 24) - 1;
         var n6: Int = Std.int(py2 / 24) - 3;
-        var ctlLimitvar26 = 5;
-        for (i in 0...ctlLimitvar26) {
-            var ctlLimitvar29 = 3;
-            for (i2 in 0...ctlLimitvar29) {
+        var limit = 5;
+        for (i in 0...limit) {
+            var limit2 = 3;
+            for (i2 in 0...limit2) {
                 var idx: Int = n5 + i2 + (n6 + i) * lmap4.wid;
                 var decoGrid2: Array<Int> = lmap4.decoGrid;
                 var n8: Int = 1 << Type.enumIndex(wallUsed);
@@ -64,10 +64,10 @@ class RichterCastle extends DookuCastle {
         var noDeco: DecoFlag = DecoFlag.NoDeco;
         var n9: Int = Std.int(px2 / 24) - 1;
         var n10: Int = Std.int(py2 / 24) - 3;
-        var ctlLimitvar113 = 5;
-        for (i3 in 0...ctlLimitvar113) {
-            var ctlLimitvar116 = 3;
-            for (i4 in 0...ctlLimitvar116) {
+        var limit3 = 5;
+        for (i3 in 0...limit3) {
+            var limit4 = 3;
+            for (i4 in 0...limit4) {
                 var idx: Int = n9 + i4 + (n10 + i3) * lmap5.wid;
                 var decoGrid3: Array<Int> = lmap5.decoGrid;
                 var n12: Int = 1 << Type.enumIndex(noDeco);

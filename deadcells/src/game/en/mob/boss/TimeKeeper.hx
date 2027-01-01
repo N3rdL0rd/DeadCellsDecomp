@@ -453,9 +453,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (o == null) {
                         distSq = 99999.0;
                     } else {
-                        var rpHalf = 0.020833333333333332;
+                        var half = 0.020833333333333332;
                         var dx: Float = this.cx + this.xr - (o.cx + o.xr);
-                        var centerY: Float = this.cy + this.yr - rpHalf * this.hei - (o.cy + o.yr - rpHalf * o.hei);
+                        var centerY: Float = this.cy + this.yr - half * this.hei - (o.cy + o.yr - half * o.hei);
                         distSq = dx * dx + centerY * centerY;
                     }
                     dist = Math.sqrt(distSq);
@@ -470,9 +470,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (o == null) {
                             distSq = 99999.0;
                         } else {
-                            var rpHalf2 = 0.020833333333333332;
+                            var half2 = 0.020833333333333332;
                             var dx: Float = this.cx + this.xr - (o.cx + o.xr);
-                            var centerY: Float = this.cy + this.yr - rpHalf2 * this.hei - (o.cy + o.yr - rpHalf2 * o.hei);
+                            var centerY: Float = this.cy + this.yr - half2 * this.hei - (o.cy + o.yr - half2 * o.hei);
                             distSq = dx * dx + centerY * centerY;
                         }
                         dist = Math.sqrt(distSq);

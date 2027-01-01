@@ -202,13 +202,13 @@ class ReplaceItemWithDual extends Process {
         var offDesc: NewItemDesc = (this.curDesc == this.riDesc ? this.liDesc : this.riDesc);
         var flag: Bool;
         if (offDesc.ii != null) {
-            var rtItems = pr.Game.ME.hero.inventory.items;
+            var items = pr.Game.ME.hero.inventory.items;
             var offDescIi: tool.InventItem = offDesc.ii;
             var n2: Int = -1;
             var n3: Int = -1;
-            for (rtItem in rtItems) {
+            for (item in items) {
                 n3++;
-                if (rtItem == offDescIi) {
+                if (item == offDescIi) {
                     n2 = n3;
                     break;
                 }

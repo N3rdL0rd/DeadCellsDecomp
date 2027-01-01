@@ -388,8 +388,8 @@ class GlowKey extends hxsl.Shader {
         glowData.inner = -16777216 | glowDataInner;
         var glowDataOuter: Int = cast(glowData.outer, Int);
         glowData.outer = -16777216 | glowDataOuter;
-        var colorsCount__2: Int = this.colorsCount;
-        for (i in 0...colorsCount__2) {
+        var colorsCount: Int = this.colorsCount;
+        for (i in 0...colorsCount) {
             var colorKey: h3d.Vector = this.colorKeys[i];
             var w2: Float = colorKey.w;
             var w2_2: Float;

@@ -777,14 +777,14 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 }
                 var b: en.Bullet = en.Bullet.shoot(hero, a, ang, rand2);
         {
-                    var rpPage: SpriteLib = null;
-                    var rpFrame = 0;
-                    b.spr.set(rpPage, "magicArrow", rpFrame);
+                    var page: SpriteLib = null;
+                    var frame = 0;
+                    b.spr.set(page, "magicArrow", frame);
         }
                 var rand: Float = Math.random() * 8.0 * (Std.random(2) * 2 - 1);
                 var value5: Float = h;
-                var rpOff = cast((null : Null<Bool>), Bool) ? Math.random() * 0.5 * (Std.random(2) * 2 - 1) : Math.random() * 0.5;
-                b.offsetOrigin(rand, value5 * rpOff * (j % 2 == 0 ? -1 : 1));
+                var off = cast((null : Null<Bool>), Bool) ? Math.random() * 0.5 * (Std.random(2) * 2 - 1) : Math.random() * 0.5;
+                b.offsetOrigin(rand, value5 * off * (j % 2 == 0 ? -1 : 1));
                 b.tail = en.BulletTail.Line(33023, 0.7, null);
                 var value6: Float = 0.4 * j / cast(n, Int);
                 var value7 = value6 + Math.random() * 0.02 * (Std.random(2) * 2 - 1);

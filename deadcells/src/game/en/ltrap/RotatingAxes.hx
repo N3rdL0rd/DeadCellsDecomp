@@ -358,16 +358,16 @@ class RotatingAxes extends en.LevelTrap {
                     }
                     if (!flag && Main.ME != null && Main.ME.options.noBlood == false) {
                         var axe02: HSprite = this.axe0;
-                        var rtVisualLibrary71:SpriteLib = null;
-                        var rtVisualFrame71:Int = 0;
-                        if (rtVisualLibrary71 != null) {
-                            if (rtVisualLibrary71.pages == null || rtVisualLibrary71.pages.length == 0) {
+                        var visualLibrary:SpriteLib = null;
+                        var visualFrame:Int = 0;
+                        if (visualLibrary != null) {
+                            if (visualLibrary.pages == null || visualLibrary.pages.length == 0) {
                                 throw "sprite sheet has no backing texture, please generate one";
                             }
                             if (axe02.allocated && axe02.lib != null) {
                                 axe02.lib.removeChild(axe02);
                             }
-                            axe02.lib = rtVisualLibrary71;
+                            axe02.lib = visualLibrary;
                             if (axe02.allocated) {
                                 axe02.lib.addChild(axe02);
                             }
@@ -384,10 +384,10 @@ class RotatingAxes extends en.LevelTrap {
                             var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                             axe02.group = currentGroup;
                             var lib2: SpriteLib = axe02.lib;
-                            var frame: FrameData = lib2.getFrameData(axe02.groupName, rtVisualFrame71);
+                            var frame: FrameData = lib2.getFrameData(axe02.groupName, visualFrame);
                             axe02.frameData = frame;
                             if (axe02.frameData == null) {
-                                throw 'Unknown frame: ${axe02.groupName}(${rtVisualFrame71})';
+                                throw 'Unknown frame: ${axe02.groupName}(${visualFrame})';
                             }
                             if (axe02.rawTile == null) {
                                 axe02.rawTile = axe02.lib.pages[axe02.frameData.page].clone();
@@ -398,7 +398,7 @@ class RotatingAxes extends en.LevelTrap {
                                 axe02.onPageChange();
                             }
                             axe02.lastPage = axe02.frameData.page;
-                            axe02.setFrame(rtVisualFrame71);
+                            axe02.setFrame(visualFrame);
                         } else {
                             axe02.setEmptyTexture();
                         }
@@ -417,16 +417,16 @@ class RotatingAxes extends en.LevelTrap {
                     }
                     if (!flag2 && Main.ME != null && Main.ME.options.noBlood == false) {
                         var axe12: HSprite = this.axe1;
-                        var rtVisualLibrary143:SpriteLib = null;
-                        var rtVisualFrame143:Int = 0;
-                        if (rtVisualLibrary143 != null) {
-                            if (rtVisualLibrary143.pages == null || rtVisualLibrary143.pages.length == 0) {
+                        var visualLibrary2:SpriteLib = null;
+                        var visualFrame2:Int = 0;
+                        if (visualLibrary2 != null) {
+                            if (visualLibrary2.pages == null || visualLibrary2.pages.length == 0) {
                                 throw "sprite sheet has no backing texture, please generate one";
                             }
                             if (axe12.allocated && axe12.lib != null) {
                                 axe12.lib.removeChild(axe12);
                             }
-                            axe12.lib = rtVisualLibrary143;
+                            axe12.lib = visualLibrary2;
                             if (axe12.allocated) {
                                 axe12.lib.addChild(axe12);
                             }
@@ -443,10 +443,10 @@ class RotatingAxes extends en.LevelTrap {
                             var currentGroup3: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
                             axe12.group = currentGroup3;
                             var lib5: SpriteLib = axe12.lib;
-                            var frame2: FrameData = lib5.getFrameData(axe12.groupName, rtVisualFrame143);
+                            var frame2: FrameData = lib5.getFrameData(axe12.groupName, visualFrame2);
                             axe12.frameData = frame2;
                             if (axe12.frameData == null) {
-                                throw 'Unknown frame: ${axe12.groupName}(${rtVisualFrame143})';
+                                throw 'Unknown frame: ${axe12.groupName}(${visualFrame2})';
                             }
                             if (axe12.rawTile == null) {
                                 axe12.rawTile = axe12.lib.pages[axe12.frameData.page].clone();
@@ -457,7 +457,7 @@ class RotatingAxes extends en.LevelTrap {
                                 axe12.onPageChange();
                             }
                             axe12.lastPage = axe12.frameData.page;
-                            axe12.setFrame(rtVisualFrame143);
+                            axe12.setFrame(visualFrame2);
                         } else {
                             axe12.setEmptyTexture();
                         }

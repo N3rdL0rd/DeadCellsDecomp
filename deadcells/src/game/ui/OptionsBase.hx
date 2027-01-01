@@ -702,8 +702,8 @@ class OptionsBase extends Process {
         if (subStr != null) {
             var st: Text = Assets.makeText(subStr, Text.COLORS.get("ST"), true, subFlow);
             customStageWidth = w();
-            var rtMax: Float = Std.int(customStageWidth * 0.75);
-            st.maxWidthWanted = rtMax;
+            var max: Float = Std.int(customStageWidth * 0.75);
+            st.maxWidthWanted = max;
             st.onResize();
         }
         customStageWidth2 = w();
@@ -717,13 +717,13 @@ class OptionsBase extends Process {
             var realWid: Float = bmpFrameData.realWid;
             var realHei: Float = bmpFrameData.realHei;
             iPoint = new h2d.col.IPoint();
-            var rtP = bmp.pivot;
-            if (!rtP.isUndefined && !rtP.usingFactor) {
+            var p = bmp.pivot;
+            if (!p.isUndefined && !p.usingFactor) {
                 iPoint.x = -Std.int(bmp.pivot.coordX + realX2);
                 iPoint.y = -Std.int(bmp.pivot.coordY + realY2);
             } else {
-                var rtP = bmp.pivot;
-                if (!rtP.isUndefined && rtP.usingFactor) {
+                var p = bmp.pivot;
+                if (!p.isUndefined && p.usingFactor) {
                     iPoint.x = -Std.int(realWid * bmp.pivot.centerFactorX + realX2);
                     iPoint.y = -Std.int(realHei * bmp.pivot.centerFactorY + realY2);
                 }
@@ -732,13 +732,13 @@ class OptionsBase extends Process {
             var rawTileWidth: Float = bmp.rawTile.width;
             var rawTileHeight: Float = bmp.rawTile.height;
             iPoint = new h2d.col.IPoint();
-            var rtP = bmp.pivot;
-            if (!rtP.isUndefined && !rtP.usingFactor) {
+            var p = bmp.pivot;
+            if (!p.isUndefined && !p.usingFactor) {
                 iPoint.x = -Std.int(bmp.pivot.coordX);
                 iPoint.y = -Std.int(bmp.pivot.coordY);
             } else {
-                var rtP = bmp.pivot;
-                if (!rtP.isUndefined && rtP.usingFactor) {
+                var p = bmp.pivot;
+                if (!p.isUndefined && p.usingFactor) {
                     iPoint.x = -Std.int(rawTileWidth * bmp.pivot.centerFactorX);
                     iPoint.y = -Std.int(rawTileHeight * bmp.pivot.centerFactorY);
                 }
@@ -746,8 +746,8 @@ class OptionsBase extends Process {
         }
         bmp.rawTile.dx = iPoint.x;
         bmp.rawTile.dy = iPoint.y;
-        var rtSize = Std.int((diff : Float) - bmp.rawTile.width * this.pixelScale - ow.horizontalSpacing);
-        subFlow.maxWidth = rtSize;
+        var size = Std.int((diff : Float) - bmp.rawTile.width * this.pixelScale - ow.horizontalSpacing);
+        subFlow.maxWidth = size;
         subFlow.reflow();
         ow.reflow();
         ow.onValidate = () -> {
@@ -786,8 +786,8 @@ class OptionsBase extends Process {
                     bmp.lib.addChild(bmp);
                 }
                 if (bmp.pivot.isUndefined) {
-                    var rtY = bmp.lib.defaultCenterY;
-                    bmp.setCenterRatio(bmp.lib.defaultCenterX, rtY);
+                    var y = bmp.lib.defaultCenterY;
+                    bmp.setCenterRatio(bmp.lib.defaultCenterX, y);
                 }
             }
             if (g != null && g != bmp.groupName) {
@@ -1393,8 +1393,8 @@ class OptionsBase extends Process {
                     slider.lib.addChild(slider);
                 }
                 if (slider.pivot.isUndefined) {
-                    var rtY = slider.lib.defaultCenterY;
-                    slider.setCenterRatio(slider.lib.defaultCenterX, rtY);
+                    var y2 = slider.lib.defaultCenterY;
+                    slider.setCenterRatio(slider.lib.defaultCenterX, y2);
                 }
             }
             if (g != null && g != slider.groupName) {
@@ -1646,44 +1646,44 @@ class OptionsBase extends Process {
         flowName.verticalSpacing = Std.int(this.pixelScale * 5.0);
         var mt: Text = Assets.makeText(mainStr, null, true, flowName);
         {
-            var rpGuiKey = "op_listCenter";
-        var v04: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
+            var guiKey = "op_listCenter";
+        var v04: Null<Float> = Data.gui.byId.get(guiKey).v0;
         if (v04 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey;
+            throw "Castle - GUI : there is no float value for " + guiKey;
         }
-        var rpGuiKey2 = "op_listArrowSpacing";
-        var v05: Null<Float> = Data.gui.byId.get(rpGuiKey2).v0;
+        var guiKey2 = "op_listArrowSpacing";
+        var v05: Null<Float> = Data.gui.byId.get(guiKey2).v0;
         if (v05 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey2;
+            throw "Castle - GUI : there is no float value for " + guiKey2;
         }
-        var rpGuiKey3 = "op_listArrowTextSpacing";
-        var v06: Null<Float> = Data.gui.byId.get(rpGuiKey3).v0;
+        var guiKey3 = "op_listArrowTextSpacing";
+        var v06: Null<Float> = Data.gui.byId.get(guiKey3).v0;
         if (v06 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey3;
+            throw "Castle - GUI : there is no float value for " + guiKey3;
         }
-        var rpMaxmt: Float = Std.int(this.pixelScale * (cast(v04, Float) - cast(v05, Float) - cast(v06, Float)));
-        mt.maxWidthWanted = rpMaxmt;
+        var maxmt: Float = Std.int(this.pixelScale * (cast(v04, Float) - cast(v05, Float) - cast(v06, Float)));
+        mt.maxWidthWanted = maxmt;
         mt.onResize();
             }
         if (subStr != null) {
             var st: Text = Assets.makeText(subStr, Text.COLORS.get("ST"), true, flowName);
-            var rpGuiKey4 = "op_listCenter";
-            var v08: Null<Float> = Data.gui.byId.get(rpGuiKey4).v0;
+            var guiKey4 = "op_listCenter";
+            var v08: Null<Float> = Data.gui.byId.get(guiKey4).v0;
             if (v08 == null) {
-                throw "Castle - GUI : there is no float value for " + rpGuiKey4;
+                throw "Castle - GUI : there is no float value for " + guiKey4;
             }
-            var rpGuiKey5 = "op_listArrowSpacing";
-            var v09: Null<Float> = Data.gui.byId.get(rpGuiKey5).v0;
+            var guiKey5 = "op_listArrowSpacing";
+            var v09: Null<Float> = Data.gui.byId.get(guiKey5).v0;
             if (v09 == null) {
-                throw "Castle - GUI : there is no float value for " + rpGuiKey5;
+                throw "Castle - GUI : there is no float value for " + guiKey5;
             }
-            var rpGuiKey6 = "op_listArrowTextSpacing";
-            var v010: Null<Float> = Data.gui.byId.get(rpGuiKey6).v0;
+            var guiKey6 = "op_listArrowTextSpacing";
+            var v010: Null<Float> = Data.gui.byId.get(guiKey6).v0;
             if (v010 == null) {
-                throw "Castle - GUI : there is no float value for " + rpGuiKey6;
+                throw "Castle - GUI : there is no float value for " + guiKey6;
             }
-            var rpMaxst: Float = Std.int(this.pixelScale * (cast(v08, Float) - cast(v09, Float) - cast(v010, Float)));
-            st.maxWidthWanted = rpMaxst;
+            var maxst: Float = Std.int(this.pixelScale * (cast(v08, Float) - cast(v09, Float) - cast(v010, Float)));
+            st.maxWidthWanted = maxst;
             st.onResize();
         }
         var flowState: h2d.Flow = new h2d.Flow(ow);
@@ -1692,18 +1692,18 @@ class OptionsBase extends Process {
         arrowL.scaleX = pixelScale;
         arrowL.scaleY = pixelScale;
         var stateText: Text = Assets.makeText(texts[i], null, true, flowState);
-        var rpGuiKey7 = "op_listArrowSpacing";
-        var v011: Null<Float> = Data.gui.byId.get(rpGuiKey7).v0;
+        var guiKey7 = "op_listArrowSpacing";
+        var v011: Null<Float> = Data.gui.byId.get(guiKey7).v0;
         if (v011 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey7;
+            throw "Castle - GUI : there is no float value for " + guiKey7;
         }
-        var rpGuiKey8 = "op_listArrowTextSpacing";
-        var v07: Null<Float> = Data.gui.byId.get(rpGuiKey8).v0;
+        var guiKey8 = "op_listArrowTextSpacing";
+        var v07: Null<Float> = Data.gui.byId.get(guiKey8).v0;
         if (v07 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey8;
+            throw "Castle - GUI : there is no float value for " + guiKey8;
         }
-        var rpMaxstateText: Float = Std.int(this.pixelScale * (cast(v011, Float) * 2.0 - cast(v07, Float) * 2.0));
-        stateText.maxWidthWanted = rpMaxstateText;
+        var maxstateText: Float = Std.int(this.pixelScale * (cast(v011, Float) * 2.0 - cast(v07, Float) * 2.0));
+        stateText.maxWidthWanted = maxstateText;
         stateText.onResize();
         var arrowR: HSprite = Assets.ui.h_get("listArrowROff", 0.0, 0.5, flowState);
         var pixelScale2: Float = this.pixelScale;
@@ -1715,19 +1715,19 @@ class OptionsBase extends Process {
         }
         var center: (Void -> Void) = () -> {
         ow.reflow();
-        var rpGuiKey9 = "op_listArrowSpacing";
-        var v02: Null<Float> = Data.gui.byId.get(rpGuiKey9).v0;
+        var guiKey9 = "op_listArrowSpacing";
+        var v02: Null<Float> = Data.gui.byId.get(guiKey9).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey9;
+            throw "Castle - GUI : there is no float value for " + guiKey9;
         }
         var distBetweenTextCenterAndArrows: Int = Std.int(this.pixelScale * cast(v02, Float));
         var value: Float = flowState.getProperties(stateText).calculatedWidth / 2.0;
         var horizontalSpacing: Int = Std.int(distBetweenTextCenterAndArrows - value);
         flowState.horizontalSpacing = horizontalSpacing;
-        var rpGuiKey10 = "op_listCenter";
-        var v03: Null<Float> = Data.gui.byId.get(rpGuiKey10).v0;
+        var guiKey10 = "op_listCenter";
+        var v03: Null<Float> = Data.gui.byId.get(guiKey10).v0;
         if (v03 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey10;
+            throw "Castle - GUI : there is no float value for " + guiKey10;
         }
         var distToTextCenter: Int = Std.int(this.pixelScale * cast(v03, Float));
         var innerWidth: Int = flowName.innerWidth;
@@ -1809,11 +1809,11 @@ class OptionsBase extends Process {
             nextEntry(false);
         }
         {
-            var rpLib: libs.heaps.slib.SpriteLib = null;
+            var lib: libs.heaps.slib.SpriteLib = null;
             var groupName: String = (this.widgets[this.curWidgetId] != ow ? "listArrowLOff" : "listArrowLOn");
-            var rpFrame = 0;
-            if (rpLib != null) {
-                if (rpLib.pages == null || rpLib.pages.length == 0) {
+            var frame = 0;
+            if (lib != null) {
+                if (lib.pages == null || lib.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (groupName == null) {
@@ -1824,13 +1824,13 @@ class OptionsBase extends Process {
                 if (arrowL.allocated && arrowL.lib != null) {
                     arrowL.lib.removeChild(arrowL);
                 }
-                arrowL.lib = rpLib;
+                arrowL.lib = lib;
                 if (arrowL.allocated) {
                     arrowL.lib.addChild(arrowL);
                 }
                 if (arrowL.pivot.isUndefined) {
-                    var rpDefY = arrowL.lib.defaultCenterY;
-                    arrowL.setCenterRatio(arrowL.lib.defaultCenterX, rpDefY);
+                    var defY = arrowL.lib.defaultCenterY;
+                    arrowL.setCenterRatio(arrowL.lib.defaultCenterX, defY);
                 }
             }
             if (groupName != null && groupName != arrowL.groupName) {
@@ -1842,9 +1842,9 @@ class OptionsBase extends Process {
                 var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 arrowL.group = currentGroup;
                 var lib2: libs.heaps.slib.SpriteLib = arrowL.lib;
-                arrowL.frameData = lib2.getFrameData(arrowL.groupName, rpFrame);
+                arrowL.frameData = lib2.getFrameData(arrowL.groupName, frame);
                 if (arrowL.frameData == null) {
-                    throw 'Unknown frame: ${arrowL.groupName}($rpFrame)';
+                    throw 'Unknown frame: ${arrowL.groupName}($frame)';
                 }
                 if (arrowL.rawTile == null) {
                     arrowL.rawTile = arrowL.lib.pages[arrowL.frameData.page].clone();
@@ -1855,17 +1855,17 @@ class OptionsBase extends Process {
                     arrowL.onPageChange();
                 }
                 arrowL.lastPage = arrowL.frameData.page;
-                arrowL.setFrame(rpFrame);
+                arrowL.setFrame(frame);
             } else {
                 arrowL.setEmptyTexture();
             }
         }
         {
-            var rpLib: libs.heaps.slib.SpriteLib = null;
+            var lib: libs.heaps.slib.SpriteLib = null;
             var groupName6: String = (this.widgets[this.curWidgetId] != ow ? "listArrowROff" : "listArrowROn");
-            var rpFrame = 0;
-            if (rpLib != null) {
-                if (rpLib.pages == null || rpLib.pages.length == 0) {
+            var frame = 0;
+            if (lib != null) {
+                if (lib.pages == null || lib.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
                 }
                 if (groupName6 == null) {
@@ -1876,13 +1876,13 @@ class OptionsBase extends Process {
                 if (arrowR.allocated && arrowR.lib != null) {
                     arrowR.lib.removeChild(arrowR);
                 }
-                arrowR.lib = rpLib;
+                arrowR.lib = lib;
                 if (arrowR.allocated) {
                     arrowR.lib.addChild(arrowR);
                 }
                 if (arrowR.pivot.isUndefined) {
-                    var rpDefY = arrowR.lib.defaultCenterY;
-                    arrowR.setCenterRatio(arrowR.lib.defaultCenterX, rpDefY);
+                    var defY = arrowR.lib.defaultCenterY;
+                    arrowR.setCenterRatio(arrowR.lib.defaultCenterX, defY);
                 }
             }
             if (groupName6 != null && groupName6 != arrowR.groupName) {
@@ -1894,9 +1894,9 @@ class OptionsBase extends Process {
                 var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 arrowR.group = currentGroup;
                 var lib2: libs.heaps.slib.SpriteLib = arrowR.lib;
-                arrowR.frameData = lib2.getFrameData(arrowR.groupName, rpFrame);
+                arrowR.frameData = lib2.getFrameData(arrowR.groupName, frame);
                 if (arrowR.frameData == null) {
-                    throw 'Unknown frame: ${arrowR.groupName}($rpFrame)';
+                    throw 'Unknown frame: ${arrowR.groupName}($frame)';
                 }
                 if (arrowR.rawTile == null) {
                     arrowR.rawTile = arrowR.lib.pages[arrowR.frameData.page].clone();
@@ -1907,7 +1907,7 @@ class OptionsBase extends Process {
                     arrowR.onPageChange();
                 }
                 arrowR.lastPage = arrowR.frameData.page;
-                arrowR.setFrame(rpFrame);
+                arrowR.setFrame(frame);
             } else {
                 arrowR.setEmptyTexture();
             }
@@ -2027,8 +2027,8 @@ class OptionsBase extends Process {
                         }
                     }
                     var cd2: Cooldown = this.cd;
-                    var rtTimer1238 = this.cd;
-                    cd2.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * rtTimer1238.baseFps, true, null);
+                    var timer = this.cd;
+                    cd2.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * timer.baseFps, true, null);
                     var cd3: Cooldown = this.cd;
                     cd3.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
                 }
@@ -2048,8 +2048,8 @@ class OptionsBase extends Process {
                         }
                     }
                     var cd4: Cooldown = this.cd;
-                    var rtTimer2453 = this.cd;
-                    cd4.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * rtTimer2453.baseFps, true, null);
+                    var timer2 = this.cd;
+                    cd4.setF("moveLock", (this.cd.has("fast") ? Const.value1("MenuAutoFire") : Const.value0("MenuAutoFire")) * timer2.baseFps, true, null);
                     var cd5: Cooldown = this.cd;
                     cd5.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
                 }

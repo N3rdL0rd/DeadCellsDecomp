@@ -568,16 +568,16 @@ class TeslaCoil extends en.active.Turret {
         if (this.cd.has("firing")) {
             if (this.spr.groupName == "turretCoil") {
                 var spr2: HSprite = this.spr;
-                var rtVisualLibrary60:SpriteLib = null;
-                var rtVisualFrame60:Int = 0;
-                if (rtVisualLibrary60 != null) {
-                    if (rtVisualLibrary60.pages == null || rtVisualLibrary60.pages.length == 0) {
+                var visualLibrary:SpriteLib = null;
+                var visualFrame:Int = 0;
+                if (visualLibrary != null) {
+                    if (visualLibrary.pages == null || visualLibrary.pages.length == 0) {
                         throw "sprite sheet has no backing texture, please generate one";
                     }
                     if (spr2.allocated && spr2.lib != null) {
                         spr2.lib.removeChild(spr2);
                     }
-                    spr2.lib = rtVisualLibrary60;
+                    spr2.lib = visualLibrary;
                     if (spr2.allocated) {
                         spr2.lib.addChild(spr2);
                     }
@@ -607,11 +607,11 @@ class TeslaCoil extends en.active.Turret {
                     if (currentGroup2 == null) {
                         frame = null;
                     } else {
-                        frame = currentGroup2.frames[rtVisualFrame60];
+                        frame = currentGroup2.frames[visualFrame];
                     }
                     spr2.frameData = frame;
                     if (spr2.frameData == null) {
-                        throw 'Unknown frame: ${spr2.groupName}(${rtVisualFrame60})';
+                        throw 'Unknown frame: ${spr2.groupName}(${visualFrame})';
                     }
                     if (spr2.rawTile == null) {
                         spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
@@ -622,7 +622,7 @@ class TeslaCoil extends en.active.Turret {
                         spr2.onPageChange();
                     }
                     spr2.lastPage = spr2.frameData.page;
-                    spr2.setFrame(rtVisualFrame60);
+                    spr2.setFrame(visualFrame);
                 } else {
                     spr2.setEmptyTexture();
                 }
@@ -688,16 +688,16 @@ class TeslaCoil extends en.active.Turret {
         } else {
             if (this.spr.groupName == "turretCoilOn") {
                 var spr4: HSprite = this.spr;
-                var rtVisualLibrary349:SpriteLib = null;
-                var rtVisualFrame349:Int = 0;
-                if (rtVisualLibrary349 != null) {
-                    if (rtVisualLibrary349.pages == null || rtVisualLibrary349.pages.length == 0) {
+                var visualLibrary2:SpriteLib = null;
+                var visualFrame2:Int = 0;
+                if (visualLibrary2 != null) {
+                    if (visualLibrary2.pages == null || visualLibrary2.pages.length == 0) {
                         throw "sprite sheet has no backing texture, please generate one";
                     }
                     if (spr4.allocated && spr4.lib != null) {
                         spr4.lib.removeChild(spr4);
                     }
-                    spr4.lib = rtVisualLibrary349;
+                    spr4.lib = visualLibrary2;
                     if (spr4.allocated) {
                         spr4.lib.addChild(spr4);
                     }
@@ -727,11 +727,11 @@ class TeslaCoil extends en.active.Turret {
                     if (currentGroup4 == null) {
                         frame2 = null;
                     } else {
-                        frame2 = currentGroup4.frames[rtVisualFrame349];
+                        frame2 = currentGroup4.frames[visualFrame2];
                     }
                     spr4.frameData = frame2;
                     if (spr4.frameData == null) {
-                        throw 'Unknown frame: ${spr4.groupName}(${rtVisualFrame349})';
+                        throw 'Unknown frame: ${spr4.groupName}(${visualFrame2})';
                     }
                     if (spr4.rawTile == null) {
                         spr4.rawTile = spr4.lib.pages[spr4.frameData.page].clone();
@@ -742,7 +742,7 @@ class TeslaCoil extends en.active.Turret {
                         spr4.onPageChange();
                     }
                     spr4.lastPage = spr4.frameData.page;
-                    spr4.setFrame(rtVisualFrame349);
+                    spr4.setFrame(visualFrame2);
                 } else {
                     spr4.setEmptyTexture();
                 }

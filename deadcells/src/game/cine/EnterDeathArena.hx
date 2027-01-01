@@ -37,11 +37,11 @@ class EnterDeathArena extends GameCinematic {
     }
 
     public function getDiveAttackData(): Data.Hero_skills {
-        var rtBatchRecord = Data.hero.byId.get("Beheaded");
-        var rtBatchList = rtBatchRecord.skills;
-        var rtBatchPos = 0;
-        while (rtBatchPos < rtBatchList.length) {
-            var skill = rtBatchList[rtBatchPos++];
+        var batchRecord = Data.hero.byId.get("Beheaded");
+        var batchList = batchRecord.skills;
+        var batchPos = 0;
+        while (batchPos < batchList.length) {
+            var skill = batchList[batchPos++];
             if (skill.skillId == Data.HeroSkillKind.DiveAttack) {
                 return skill;
             }

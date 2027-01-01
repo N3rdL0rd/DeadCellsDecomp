@@ -583,14 +583,14 @@ class GridSelector extends Process {
         }
         var isPressed2: Bool;
         if (this.controller != null) {
-            var rtInputAction: Int = 16;
+            var inputAction: Int = 16;
             isPressed2 = this.controller.isPressed(GameAction.CANCEL);
         } else {
             isPressed2 = false;
         }
         if (isPressed2) {
-            var rtPaired5074Obj = Audio.ME;
-            rtPaired5074Obj.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
+            var paired5074Obj = Audio.ME;
+            paired5074Obj.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
             this.close();
         }
         return true;
@@ -613,8 +613,8 @@ class GridSelector extends Process {
                 cd2.setF("slow", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }
             var cd3: Cooldown = this.cd;
-            var rtTimer = this.cd;
-            cd3.setF("moveLock", (this.cd.has("slow") ? Const.value0("MenuAutoFire") : Const.value1("MenuAutoFire")) * rtTimer.baseFps, true, null);
+            var timer = this.cd;
+            cd3.setF("moveLock", (this.cd.has("slow") ? Const.value0("MenuAutoFire") : Const.value1("MenuAutoFire")) * timer.baseFps, true, null);
         }
     }
 

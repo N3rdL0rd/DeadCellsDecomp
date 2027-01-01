@@ -41,13 +41,13 @@ class BlobbySpit extends en.Bullet {
         this.subSpr = new Array();
         {
             var assetsGameElements2: SpriteLib = Assets.gameElements;
-            var rtSpriteRandom10: ((Int) -> Int) = Std.random;
-            var rtSpriteParent20: h2d.Object = null;
+            var spriteRandom: ((Int) -> Int) = Std.random;
+            var spriteParent: h2d.Object = null;
             var frameZero: Int = 0;
             if (frameZero < 0 || !assetsGameElements2.groups.exists("bodyPart") || frameZero >= (assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length) {
                 throw "Unknown group " + "bodyPart";
             }
-            var sub: HSprite = assetsGameElements2.h_get("bodyPart", (rtSpriteRandom10 == null ? Std.random : rtSpriteRandom10)((assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length), rtSpriteParent20);
+            var sub: HSprite = assetsGameElements2.h_get("bodyPart", (spriteRandom == null ? Std.random : spriteRandom)((assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length), spriteParent);
             this._level.scroller.addChildAt(sub, Const.DP_ROOM_BACK);
             sub.setCenterRatio(0.5, 0.5);
             sub.colorize(2065076);
@@ -60,13 +60,13 @@ class BlobbySpit extends en.Bullet {
         }
         {
             var assetsGameElements3: SpriteLib = Assets.gameElements;
-            var rtSpriteRandom58: ((Int) -> Int) = Std.random;
-            var rtSpriteParent68: h2d.Object = null;
-            var rtSpriteZero: Int = 0;
-            if (rtSpriteZero < 0 || !assetsGameElements3.groups.exists("bodyPart") || rtSpriteZero >= (assetsGameElements3.groups.get("bodyPart") : LibGroup).frames.length) {
+            var spriteRandom2: ((Int) -> Int) = Std.random;
+            var spriteParent2: h2d.Object = null;
+            var spriteZero: Int = 0;
+            if (spriteZero < 0 || !assetsGameElements3.groups.exists("bodyPart") || spriteZero >= (assetsGameElements3.groups.get("bodyPart") : LibGroup).frames.length) {
                 throw "Unknown group " + "bodyPart";
             }
-            var sub1: HSprite = assetsGameElements3.h_get("bodyPart", (rtSpriteRandom58 == null ? Std.random : rtSpriteRandom58)((assetsGameElements3.groups.get("bodyPart") : LibGroup).frames.length), rtSpriteParent68);
+            var sub1: HSprite = assetsGameElements3.h_get("bodyPart", (spriteRandom2 == null ? Std.random : spriteRandom2)((assetsGameElements3.groups.get("bodyPart") : LibGroup).frames.length), spriteParent2);
             this._level.scroller.addChildAt(sub1, Const.DP_ROOM_BACK);
             sub1.setCenterRatio(0.5, 0.5);
             sub1.colorize(2065076);

@@ -131,13 +131,13 @@ class GameInfos extends Process {
                 var realWid2: Float = scrollFrameData.realWid;
                 var realHei2:Float = scrollFrameData.realHei;
                 iPoint = new h2d.col.IPoint();
-                var rpPivot = scroll.pivot;
-                if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                var pivot = scroll.pivot;
+                if (!pivot.isUndefined && !pivot.usingFactor) {
                     iPoint.x = -Std.int(scroll.pivot.coordX + realX);
                     iPoint.y = -Std.int(scroll.pivot.coordY + realY2);
                 } else {
-                    var rpPivot2 = scroll.pivot;
-                    if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                    var pivot2 = scroll.pivot;
+                    if (!pivot2.isUndefined && pivot2.usingFactor) {
                         iPoint.x = -Std.int(realWid2 * scroll.pivot.centerFactorX + realX);
                         iPoint.y = -Std.int(realHei2 * scroll.pivot.centerFactorY + realY2);
                     }
@@ -146,13 +146,13 @@ class GameInfos extends Process {
                 var realX:Float = scroll.rawTile.width;
                 var rawTileHeight: Float = scroll.rawTile.height;
                 iPoint = new h2d.col.IPoint();
-                var rpPivot3 = scroll.pivot;
-                if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                var pivot3 = scroll.pivot;
+                if (!pivot3.isUndefined && !pivot3.usingFactor) {
                     iPoint.x = -Std.int(scroll.pivot.coordX);
                     iPoint.y = -Std.int(scroll.pivot.coordY);
                 } else {
-                    var rpPivot4 = scroll.pivot;
-                    if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                    var pivot4 = scroll.pivot;
+                    if (!pivot4.isUndefined && pivot4.usingFactor) {
                         iPoint.x = -Std.int(realX * scroll.pivot.centerFactorX);
                         iPoint.y = -Std.int(rawTileHeight * scroll.pivot.centerFactorY);
                     }
@@ -171,13 +171,13 @@ class GameInfos extends Process {
                 var realWid3: Float = scrollFrameData2.realWid;
                 var realHei3:Float = scrollFrameData2.realHei;
                 iPoint2 = new h2d.col.IPoint();
-                var rpPivot5 = scroll.pivot;
-                if (!rpPivot5.isUndefined && !rpPivot5.usingFactor) {
+                var pivot5 = scroll.pivot;
+                if (!pivot5.isUndefined && !pivot5.usingFactor) {
                     iPoint2.x = -Std.int(scroll.pivot.coordX + realX2);
                     iPoint2.y = -Std.int(scroll.pivot.coordY + realY3);
                 } else {
-                    var rpPivot6 = scroll.pivot;
-                    if (!rpPivot6.isUndefined && rpPivot6.usingFactor) {
+                    var pivot6 = scroll.pivot;
+                    if (!pivot6.isUndefined && pivot6.usingFactor) {
                         iPoint2.x = -Std.int(realWid3 * scroll.pivot.centerFactorX + realX2);
                         iPoint2.y = -Std.int(realHei3 * scroll.pivot.centerFactorY + realY3);
                     }
@@ -186,13 +186,13 @@ class GameInfos extends Process {
                 var rawTileWidth: Float = scroll.rawTile.width;
                 var rawTileHeight2: Float = scroll.rawTile.height;
                 iPoint2 = new h2d.col.IPoint();
-                var rpPivot7 = scroll.pivot;
-                if (!rpPivot7.isUndefined && !rpPivot7.usingFactor) {
+                var pivot7 = scroll.pivot;
+                if (!pivot7.isUndefined && !pivot7.usingFactor) {
                     iPoint2.x = -Std.int(scroll.pivot.coordX);
                     iPoint2.y = -Std.int(scroll.pivot.coordY);
                 } else {
-                    var rpPivot8 = scroll.pivot;
-                    if (!rpPivot8.isUndefined && rpPivot8.usingFactor) {
+                    var pivot8 = scroll.pivot;
+                    if (!pivot8.isUndefined && pivot8.usingFactor) {
                         iPoint2.x = -Std.int(rawTileWidth * scroll.pivot.centerFactorX);
                         iPoint2.y = -Std.int(rawTileHeight2 * scroll.pivot.centerFactorY);
                     }
@@ -784,23 +784,23 @@ class GameInfos extends Process {
                 super.update();
         if (this.mainFlow.outerWidth > w()) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction422: Int = 13;
+            var inputAction: Int = 13;
             var flag: Bool;
             if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
                 var parent2: tool.Controller = controller2.parent;
                 var isDown: Bool;
-                if (!parent2.padIsDown(parent2.bindings.padA[rtInputAction422]) && !parent2.padIsDown(parent2.bindings.padB[rtInputAction422]) && !parent2.padIsDown(parent2.bindings.padC[rtInputAction422])) {
-                    var primary: Int = parent2.bindings.primary[rtInputAction422];
+                if (!parent2.padIsDown(parent2.bindings.padA[inputAction]) && !parent2.padIsDown(parent2.bindings.padB[inputAction]) && !parent2.padIsDown(parent2.bindings.padC[inputAction])) {
+                    var primary: Int = parent2.bindings.primary[inputAction];
                     var isDown2: Bool;
                     if (!((parent2.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isDown(primary)))) {
-                        var secondary: Int = parent2.bindings.secondary[rtInputAction422];
+                        var secondary: Int = parent2.bindings.secondary[inputAction];
                         isDown2 = parent2.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary < 0 ? false : hxd.Key.isDown(secondary);
                     } else {
                         isDown2 = true;
                     }
                     if (!isDown2) {
-                        var third: Int = parent2.bindings.third[rtInputAction422];
+                        var third: Int = parent2.bindings.third[inputAction];
                         isDown = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isDown(third));
                     } else {
                         isDown = true;
@@ -808,7 +808,7 @@ class GameInfos extends Process {
                 } else {
                     isDown = true;
                 }
-                flag = isDown || parent2.padIsDown(parent2.defaultInputsForDir(rtInputAction422)[0]) || parent2.padIsDown(parent2.defaultInputsForDir(rtInputAction422)[1]);
+                flag = isDown || parent2.padIsDown(parent2.defaultInputsForDir(inputAction)[0]) || parent2.padIsDown(parent2.defaultInputsForDir(inputAction)[1]);
             } else {
                 flag = false;
             }
@@ -825,23 +825,23 @@ class GameInfos extends Process {
                 setX(sliderScroller2, this.boxScroller.x + ({ var box: UIBox = this.boxScroller; box.wid + Std.int(box.padH * box.pixelScale) * 2; }) * ({ var ratio: Float = -(this.mainFlow.x / (this.mainFlow.outerWidth - (w()))); ratio < 0.0 ? 0.0 : (ratio > 1.0 ? 1.0 : ratio); }));
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction4818: Int = 11;
+            var inputAction2: Int = 11;
             var flag2: Bool;
             if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
                 var parent3: tool.Controller = controller3.parent;
                 var isDown3: Bool;
-                if (!parent3.padIsDown(parent3.bindings.padA[rtInputAction4818]) && !parent3.padIsDown(parent3.bindings.padB[rtInputAction4818]) && !parent3.padIsDown(parent3.bindings.padC[rtInputAction4818])) {
-                    var primary2: Int = parent3.bindings.primary[rtInputAction4818];
+                if (!parent3.padIsDown(parent3.bindings.padA[inputAction2]) && !parent3.padIsDown(parent3.bindings.padB[inputAction2]) && !parent3.padIsDown(parent3.bindings.padC[inputAction2])) {
+                    var primary2: Int = parent3.bindings.primary[inputAction2];
                     var isDown4: Bool;
                     if (!((parent3.mode & tool.Controller.ENABLE_KEY == 0 || primary2 < 0 ? false : hxd.Key.isDown(primary2)))) {
-                        var secondary2: Int = parent3.bindings.secondary[rtInputAction4818];
+                        var secondary2: Int = parent3.bindings.secondary[inputAction2];
                         isDown4 = parent3.mode & tool.Controller.ENABLE_KEY == 0
                             || secondary2 < 0 ? false : hxd.Key.isDown(secondary2);
                     } else {
                         isDown4 = true;
                     }
                     if (!isDown4) {
-                        var third2: Int = parent3.bindings.third[rtInputAction4818];
+                        var third2: Int = parent3.bindings.third[inputAction2];
                         isDown3 = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || third2 < 0 ? false : hxd.Key.isDown(third2));
                     } else {
                         isDown3 = true;
@@ -849,7 +849,7 @@ class GameInfos extends Process {
                 } else {
                     isDown3 = true;
                 }
-                flag2 = isDown3 || parent3.padIsDown(parent3.defaultInputsForDir(rtInputAction4818)[0]) || parent3.padIsDown(parent3.defaultInputsForDir(rtInputAction4818)[1]);
+                flag2 = isDown3 || parent3.padIsDown(parent3.defaultInputsForDir(inputAction2)[0]) || parent3.padIsDown(parent3.defaultInputsForDir(inputAction2)[1]);
             } else {
                 flag2 = false;
             }
@@ -865,22 +865,22 @@ class GameInfos extends Process {
             }
         }
         var controller4: tool.Controller.ControllerAccess = this.controller;
-        var rtInputAction8613: Int = 16;
+        var inputAction3: Int = 16;
         var isPressed: Bool;
         if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
             var parent4: tool.Controller = controller4.parent;
-            if (!parent4.padIsPressed(parent4.bindings.padA[rtInputAction8613]) && !parent4.padIsPressed(parent4.bindings.padB[rtInputAction8613]) && !parent4.padIsPressed(parent4.bindings.padC[rtInputAction8613])) {
-                var primary3: Int = parent4.bindings.primary[rtInputAction8613];
+            if (!parent4.padIsPressed(parent4.bindings.padA[inputAction3]) && !parent4.padIsPressed(parent4.bindings.padB[inputAction3]) && !parent4.padIsPressed(parent4.bindings.padC[inputAction3])) {
+                var primary3: Int = parent4.bindings.primary[inputAction3];
                 var isPressed2: Bool;
                 if (!((parent4.mode & tool.Controller.ENABLE_KEY == 0 || primary3 < 0 ? false : hxd.Key.isPressed(primary3)))) {
-                    var secondary3: Int = parent4.bindings.secondary[rtInputAction8613];
+                    var secondary3: Int = parent4.bindings.secondary[inputAction3];
                     isPressed2 = parent4.mode & tool.Controller.ENABLE_KEY == 0
                         || secondary3 < 0 ? false : hxd.Key.isPressed(secondary3);
                 } else {
                     isPressed2 = true;
                 }
                 if (!isPressed2) {
-                    var third3: Int = parent4.bindings.third[rtInputAction8613];
+                    var third3: Int = parent4.bindings.third[inputAction3];
                     isPressed = (parent4.mode & tool.Controller.ENABLE_KEY == 0 || third3 < 0 ? false : hxd.Key.isPressed(third3));
                 } else {
                     isPressed = true;

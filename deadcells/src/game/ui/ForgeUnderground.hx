@@ -87,10 +87,10 @@ class ForgeUnderground extends Process {
         this.title.textAlign = h2d.Text.Align.MultilineCenter;
         var hSprite: HSprite = Assets.ui.h_get("walterWhite", this.fb);
         this.line = hSprite;
-        var rpGuiKey = "co_alphaLine";
-        var v02: Null<Float> = Data.gui.byId.get(rpGuiKey).v0;
+        var guiKey = "co_alphaLine";
+        var v02: Null<Float> = Data.gui.byId.get(guiKey).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + rpGuiKey;
+            throw "Castle - GUI : there is no float value for " + guiKey;
         }
         this.line.alpha = cast(v02, Float);
         this.subText = Assets.makeText(null, null, true, this.fb);
@@ -264,13 +264,13 @@ class ForgeUnderground extends Process {
                 var realWid: Float = lFrameData.realWid;
                 var realHei: Float = lFrameData.realHei;
                 iPoint = new h2d.col.IPoint();
-                var rpPivot = l.pivot;
-                if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                var pivot = l.pivot;
+                if (!pivot.isUndefined && !pivot.usingFactor) {
                     iPoint.x = -Std.int(l.pivot.coordX + realX2);
                     iPoint.y = -Std.int(l.pivot.coordY + realY2);
                 } else {
-                    var rpPivot2 = l.pivot;
-                    if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                    var pivot2 = l.pivot;
+                    if (!pivot2.isUndefined && pivot2.usingFactor) {
                         iPoint.x = -Std.int(realWid * l.pivot.centerFactorX + realX2);
                         iPoint.y = -Std.int(realHei * l.pivot.centerFactorY + realY2);
                     }
@@ -279,13 +279,13 @@ class ForgeUnderground extends Process {
                 var rawTileWidth: Float = l.rawTile.width;
                 var rawTileHeight: Float = l.rawTile.height;
                 iPoint = new h2d.col.IPoint();
-                var rpPivot3 = l.pivot;
-                if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                var pivot3 = l.pivot;
+                if (!pivot3.isUndefined && !pivot3.usingFactor) {
                     iPoint.x = -Std.int(l.pivot.coordX);
                     iPoint.y = -Std.int(l.pivot.coordY);
                 } else {
-                    var rpPivot4 = l.pivot;
-                    if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                    var pivot4 = l.pivot;
+                    if (!pivot4.isUndefined && pivot4.usingFactor) {
                         iPoint.x = -Std.int(rawTileWidth * l.pivot.centerFactorX);
                         iPoint.y = -Std.int(rawTileHeight * l.pivot.centerFactorY);
                     }
@@ -846,10 +846,10 @@ class ForgeUnderground extends Process {
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
         var customStageWidth: Int = w();
-        var rtGui737 = "co_windowWid";
-        var v02: Null<Float> = Data.gui.byId.get(rtGui737).v0;
+        var gui = "co_windowWid";
+        var v02: Null<Float> = Data.gui.byId.get(gui).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + rtGui737;
+            throw "Castle - GUI : there is no float value for " + gui;
         }
         fb2.minWidth = fb3.maxWidth = Std.int(customStageWidth * (cast(v02, Float) * 0.01));
         for (c in this.choices) {
@@ -857,10 +857,10 @@ class ForgeUnderground extends Process {
         }
         this.choicesFlow.reflow();
         var customStageWidth2: Int = w();
-        var rtGui1391 = "co_windowWid";
-        var v03: Null<Float> = Data.gui.byId.get(rtGui1391).v0;
+        var gui2 = "co_windowWid";
+        var v03: Null<Float> = Data.gui.byId.get(gui2).v0;
         if (v03 == null) {
-            throw "Castle - GUI : there is no float value for " + rtGui1391;
+            throw "Castle - GUI : there is no float value for " + gui2;
         }
         var width: Int = Std.int(customStageWidth2 * (cast(v03, Float) * 0.01));
         var interactive2: h2d.Interactive = this.interactive;
@@ -1051,12 +1051,12 @@ class ForgeUnderground extends Process {
                 var isPressedDir: Bool;
                 if (!this.currentIsLast()) {
                     var controller5: tool.Controller.ControllerAccess = this.controller;
-                    var rtInputAction1100: Int = 12;
+                    var inputAction: Int = 12;
                     var isDownDir: Bool = controller5.isDownDir(GameAction.DOWN);
                     isPressedDir = isDownDir && !this.cd.has("moveLock");
                 } else {
                     var controller6: tool.Controller.ControllerAccess = this.controller;
-                    var rtInputAction3499: Int = 12;
+                    var inputAction2: Int = 12;
                     isPressedDir = controller6.isPressedDir(GameAction.DOWN);
                 }
                 if (isPressedDir) {
@@ -1094,12 +1094,12 @@ class ForgeUnderground extends Process {
                 var isPressedDir2: Bool;
                 if (!this.currentIsFirst()) {
                     var controller7: tool.Controller.ControllerAccess = this.controller;
-                    var rtInputAction7953: Int = 10;
+                    var inputAction3: Int = 10;
                     var isDownDir2: Bool = controller7.isDownDir(GameAction.UP);
                     isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
                 } else {
                     var controller8: tool.Controller.ControllerAccess = this.controller;
-                    var rtInputAction10357: Int = 10;
+                    var inputAction4: Int = 10;
                     isPressedDir2 = controller8.isPressedDir(GameAction.UP);
                 }
                 if (isPressedDir2) {
@@ -1135,12 +1135,12 @@ class ForgeUnderground extends Process {
                     this.cd.setS("fast", Const.value0("MenuAutoFireDelay"), true, null);
                 }
                 var controller9: tool.Controller.ControllerAccess = this.controller;
-                var rtInputAction14677: Int = 12;
+                var inputAction5: Int = 12;
                 var isDownDir3: Bool = controller9.isDownDir(GameAction.DOWN);
                 var flag2: Bool;
                 if (!isDownDir3) {
                     var controller2: tool.Controller.ControllerAccess = this.controller;
-                    var rtInputAction16953: Int = 10;
+                    var inputAction6: Int = 10;
                     var isDownDir4: Bool = controller2.isDownDir(GameAction.UP);
                     flag2 = !isDownDir4;
                 } else {
@@ -1162,7 +1162,7 @@ class ForgeUnderground extends Process {
                 var isPressed: Bool;
                 if (this.choices[this.currentIdx] != null) {
                     var controller10: tool.Controller.ControllerAccess = this.controller;
-                    var rtInputAction20196: Int = 14;
+                    var inputAction7: Int = 14;
                     isPressed = controller10.isPressed(GameAction.VALIDATE);
                 } else {
                     isPressed = false;
@@ -1171,7 +1171,7 @@ class ForgeUnderground extends Process {
                     this.onValidate();
                 }
                 var controller11: tool.Controller.ControllerAccess = this.controller;
-                var rtInputAction22545: Int = 27;
+                var inputAction8: Int = 27;
                 var isDown: Bool = controller11.isDown(GameAction.MAP_DOWN);
                 var flag3: Bool;
                 if (!isDown) {
@@ -1201,7 +1201,7 @@ class ForgeUnderground extends Process {
                     }
                 }
                 var controller12: tool.Controller.ControllerAccess = this.controller;
-                var rtInputAction33382: Int = 26;
+                var inputAction9: Int = 26;
                 var isDown2: Bool = controller12.isDown(GameAction.MAP_UP);
                 var flag4: Bool;
                 if (!isDown2) {
@@ -1232,7 +1232,7 @@ class ForgeUnderground extends Process {
                 }
             }
             var controller13: tool.Controller.ControllerAccess = this.controller;
-            var rtInputAction44229: Int = 16;
+            var inputAction10: Int = 16;
             var isPressed2: Bool = controller13.isPressed(GameAction.CANCEL);
             if (isPressed2) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, cast 1);

@@ -559,9 +559,9 @@ class ItemDrop extends en.Interactive {
                     if (owner == null) {
                         distSq = 99999.0;
                     } else {
-                        var rpHalf = 0.020833333333333332;
+                        var half = 0.020833333333333332;
                         var dx: Float = item.cx + item.xr - (owner.cx + owner.xr);
-                        var targetCenterY: Float = item.cy + item.yr - rpHalf * item.hei - (owner.cy + owner.yr - rpHalf * owner.hei);
+                        var targetCenterY: Float = item.cy + item.yr - half * item.hei - (owner.cy + owner.yr - half * owner.hei);
                         distSq = dx * dx + targetCenterY * targetCenterY;
                     }
                     dist = Math.sqrt(distSq);
@@ -735,126 +735,126 @@ class ItemDrop extends en.Interactive {
                 tooltip.set_uMaxWid(200.0);
                 tooltip.clampInScreen = true;
                 var item6: tool.InventItem = this.item;
-                var rpAlt = null;
-                tooltip.newItem(item6, rpAlt, (!this.longPressPickup && this.allowSale && this.item.canBeSold(null) && !this._level.game.isScoring() && !this._level.game.isTraining() && this._level.map.id != "RichterCastle") ? this.item.getSellValue(null) : null);
+                var alt = null;
+                tooltip.newItem(item6, alt, (!this.longPressPickup && this.allowSale && this.item.canBeSold(null) && !this._level.game.isScoring() && !this._level.game.isTraining() && this._level.map.id != "RichterCastle") ? this.item.getSellValue(null) : null);
                 this._level.game.hud.showCanBeEquippedHighlightFor(this.item);
             } else {
                 var item7: tool.InventItem = this.item;
-                var rtNeutral: Bool = false;
+                var neutral: Bool = false;
                 var kind5: tool.InventItemKind = item7.kind;
                 switch (kind5) {
                     case Weapon(_):
-                        var rtName = item7.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        var name = item7.getOnlyName(neutral);
+                        var suffix: String;
                         if (item7.hasLevels()) {
-                            var rpSpace = " ";
-                            rtSuffix = (rpSpace : LocaleString).add(item7.getNameSuffix());
+                            var space = " ";
+                            suffix = (space : LocaleString).add(item7.getNameSuffix());
                         } else {
-                            var rpSpace = "";
-                            rtSuffix = rpSpace;
+                            var space = "";
+                            suffix = space;
                         }
-                        str = (rtName : LocaleString).add(rtSuffix);
+                        str = (name : LocaleString).add(suffix);
                     case Active(_):
-                        var rtName = item7.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        var name = item7.getOnlyName(neutral);
+                        var suffix: String;
                         if (item7.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(item7.getNameSuffix());
+                            suffix = (" " : LocaleString).add(item7.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        str = (rtName : LocaleString).add(rtSuffix);
+                        str = (name : LocaleString).add(suffix);
                     case Talisman(_):
-                        var rtName = item7.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        var name = item7.getOnlyName(neutral);
+                        var suffix: String;
                         if (item7.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(item7.getNameSuffix());
+                            suffix = (" " : LocaleString).add(item7.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        str = (rtName : LocaleString).add(rtSuffix);
+                        str = (name : LocaleString).add(suffix);
                     case BagItem(_):
-                        var rtName = item7.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        var name = item7.getOnlyName(neutral);
+                        var suffix: String;
                         if (item7.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(item7.getNameSuffix());
+                            suffix = (" " : LocaleString).add(item7.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        str = (rtName : LocaleString).add(rtSuffix);
+                        str = (name : LocaleString).add(suffix);
                     case __D_Passive:
                         str = "";
                     case Consumable(_):
-                        var rtName = item7.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        var name = item7.getOnlyName(neutral);
+                        var suffix: String;
                         if (item7.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(item7.getNameSuffix());
+                            suffix = (" " : LocaleString).add(item7.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        str = (rtName : LocaleString).add(rtSuffix);
+                        str = (name : LocaleString).add(suffix);
                     case PreciousLoot(_):
-                        var rtName = item7.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        var name = item7.getOnlyName(neutral);
+                        var suffix: String;
                         if (item7.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(item7.getNameSuffix());
+                            suffix = (" " : LocaleString).add(item7.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        str = (rtName : LocaleString).add(rtSuffix);
+                        str = (name : LocaleString).add(suffix);
                     case Meta(_):
-                        var rtName = item7.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        var name = item7.getOnlyName(neutral);
+                        var suffix: String;
                         if (item7.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(item7.getNameSuffix());
+                            suffix = (" " : LocaleString).add(item7.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        str = (rtName : LocaleString).add(rtSuffix);
+                        str = (name : LocaleString).add(suffix);
                     case Perk(_):
-                        var rtName = item7.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        var name = item7.getOnlyName(neutral);
+                        var suffix: String;
                         if (item7.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(item7.getNameSuffix());
+                            suffix = (" " : LocaleString).add(item7.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        str = (rtName : LocaleString).add(rtSuffix);
+                        str = (name : LocaleString).add(suffix);
                     case Skin(_):
-                        var rtName = item7.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        var name = item7.getOnlyName(neutral);
+                        var suffix: String;
                         if (item7.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(item7.getNameSuffix());
+                            suffix = (" " : LocaleString).add(item7.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        str = (rtName : LocaleString).add(rtSuffix);
+                        str = (name : LocaleString).add(suffix);
                     case Head(_):
-                        var rtName = item7.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        var name = item7.getOnlyName(neutral);
+                        var suffix: String;
                         if (item7.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(item7.getNameSuffix());
+                            suffix = (" " : LocaleString).add(item7.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        str = (rtName : LocaleString).add(rtSuffix);
+                        str = (name : LocaleString).add(suffix);
                     case Aspect(_):
-                        var rtName = item7.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        var name = item7.getOnlyName(neutral);
+                        var suffix: String;
                         if (item7.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(item7.getNameSuffix());
+                            suffix = (" " : LocaleString).add(item7.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        str = (rtName : LocaleString).add(rtSuffix);
+                        str = (name : LocaleString).add(suffix);
                     case BossRushStatueUnlock(_):
-                        var rtName = item7.getOnlyName(rtNeutral);
-                        var rtSuffix: String;
+                        var name = item7.getOnlyName(neutral);
+                        var suffix: String;
                         if (item7.hasLevels()) {
-                            rtSuffix = (" " : LocaleString).add(item7.getNameSuffix());
+                            suffix = (" " : LocaleString).add(item7.getNameSuffix());
                         } else {
-                            rtSuffix = "";
+                            suffix = "";
                         }
-                        str = (rtName : LocaleString).add(rtSuffix);
+                        str = (name : LocaleString).add(suffix);
                 }
                 tooltip.title(str);
                 tooltip.text(this.item.getGameplayDesc(null), null, null);
@@ -1525,7 +1525,7 @@ class ItemDrop extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var rpOwner = this;
+        var owner = this;
         var tier: Data.Tier;
         super.fixedUpdate();
             this.needsLongPress = this.longPressPickup || ((this._level.game.data.cgData != null && this._level.game.data.cgData.numRecycling >= 0 ? this._level.game.data.cgData.numRecycling > 0 : this.getUser().itemMeta.canRecycle()) && !this.longPressPickup && this.allowSale && this.item.canBeSold(null) && !this._level.game.isScoring() && !this._level.game.isTraining() && this._level.map.id != "RichterCastle");
@@ -1673,7 +1673,7 @@ class ItemDrop extends en.Interactive {
                         var all: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i];
                         var item5: h2d.col.IPoint = all.item;
                         var item2: h2d.col.IPoint = item5;
-                        var levelMap15: LevelMap = rpOwner.getLevelMap();
+                        var levelMap15: LevelMap = owner.getLevelMap();
                         var x2: Int = item2.x;
                         var y2: Int = item2.y;
                         flag14 = !(x2 >= 0 && x2 < levelMap15.wid && y2 >= 0 && y2 < levelMap15.hei)
@@ -1690,15 +1690,15 @@ class ItemDrop extends en.Interactive {
                         var all2: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i2];
                         var item6: h2d.col.IPoint = all2.item;
                         var item7: h2d.col.IPoint = item6;
-                        var cx8: Int = rpOwner.cx;
+                        var cx8: Int = owner.cx;
                         var cx9: Float = cx8;
-                        var xr2: Float = rpOwner.xr;
+                        var xr2: Float = owner.xr;
                         var value7: Float = cx9 + xr2;
-                        var cy6: Int = rpOwner.cy;
+                        var cy6: Int = owner.cy;
                         var cy7: Float = cy6;
-                        var yr4: Float = rpOwner.yr;
+                        var yr4: Float = owner.yr;
                         var value8: Float = cy7 + yr4;
-                        var value9: Float = value8 - 0.020833333333333332 * rpOwner.hei;
+                        var value9: Float = value8 - 0.020833333333333332 * owner.hei;
                         var x3: Int = item7.x;
                         var value10: Float = x3 + 0.5;
                         var y3: Int = item7.y;
@@ -1712,7 +1712,7 @@ class ItemDrop extends en.Interactive {
                         var all4: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i3];
                         var item8: h2d.col.IPoint = all4.item;
                         var item9: h2d.col.IPoint = item8;
-                        var levelMap16: LevelMap = rpOwner.getLevelMap();
+                        var levelMap16: LevelMap = owner.getLevelMap();
                         var x4: Int = item9.x;
                         var y4: Int = item9.y;
                         var nextY: Int = y4 + 1;
@@ -1747,7 +1747,7 @@ class ItemDrop extends en.Interactive {
                     var all6: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i4];
                     var item10: h2d.col.IPoint = all6.item;
                     var item11: h2d.col.IPoint = item10;
-                    var levelMap18: LevelMap = rpOwner.getLevelMap();
+                    var levelMap18: LevelMap = owner.getLevelMap();
                     var x5: Int = item11.x;
                     var y5: Int = item11.y;
                     flag17 = !!levelMap18.hasColl(x5, y5);
@@ -1763,15 +1763,15 @@ class ItemDrop extends en.Interactive {
                     var all7: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i5];
                     var item12: h2d.col.IPoint = all7.item;
                     var item13: h2d.col.IPoint = item12;
-                    var cx10: Int = rpOwner.cx;
+                    var cx10: Int = owner.cx;
                     var cx11: Float = cx10;
-                    var xr3: Float = rpOwner.xr;
+                    var xr3: Float = owner.xr;
                     var value12: Float = cx11 + xr3;
-                    var cy8: Int = rpOwner.cy;
+                    var cy8: Int = owner.cy;
                     var cy9: Float = cy8;
-                    var yr5: Float = rpOwner.yr;
+                    var yr5: Float = owner.yr;
                     var value13: Float = cy9 + yr5;
-                    var value14: Float = value13 - 0.020833333333333332 * rpOwner.hei;
+                    var value14: Float = value13 - 0.020833333333333332 * owner.hei;
                     var x6: Int = item13.x;
                     var value15: Float = x6 + 0.5;
                     var y6: Int = item13.y;
@@ -1785,7 +1785,7 @@ class ItemDrop extends en.Interactive {
                     var all9: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i6];
                     var item14: h2d.col.IPoint = all9.item;
                     var item15: h2d.col.IPoint = item14;
-                    var levelMap19: LevelMap = rpOwner.getLevelMap();
+                    var levelMap19: LevelMap = owner.getLevelMap();
                     var x7: Int = item15.x;
                     var y7: Int = item15.y;
                     var nextY: Int = y7 + 1;

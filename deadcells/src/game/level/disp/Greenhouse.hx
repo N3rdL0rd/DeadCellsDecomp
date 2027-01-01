@@ -722,8 +722,8 @@ class Greenhouse extends DynamicBiomeDisp {
             for (cy in z.ymin...z.ymax) {
                 for (cx in z.xmin...z.xmax) {
                     var lmap2: LevelMap = this.lmap;
-                    var rpGrid = lmap2.decoGrid;
-                    rpGrid[cx + cy * lmap2.wid] = lmap2.decoGrid[cx + cy * lmap2.wid] | DecoFlags.mask(WallUsed);
+                    var grid = lmap2.decoGrid;
+                    grid[cx + cy * lmap2.wid] = lmap2.decoGrid[cx + cy * lmap2.wid] | DecoFlags.mask(WallUsed);
                 }
             }
             (new en.deco.GreenhouseFountain(this.level, z.xmin + 2, z.ymin, 1)).init();
@@ -746,8 +746,8 @@ class Greenhouse extends DynamicBiomeDisp {
             }
             randDeck.shuffle();
             var x: Int = (pf.left + 3) * 24;
-            var rpEnd = pf.left + pf.wid - 1 - 2;
-            var wid: Int = (rpEnd - (pf.left + 3)) * 24;
+            var end = pf.left + pf.wid - 1 - 2;
+            var wid: Int = (end - (pf.left + 3)) * 24;
             var remainingWid: Int = wid;
             while (remainingWid > 0) {
                 var tile: h2d.Tile = this.level.slib.getTile("SmallWall", (randDeck.pop(): Null<Int>), 0.0, 1.0, null);

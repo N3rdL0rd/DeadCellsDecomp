@@ -448,8 +448,8 @@ class PrisonRoof extends BiomeDisp {
         var horizonT3: Float = this.horizonMean + horizonTierSize;
         var scrollY: Float = 0.2;
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, scrollY);
-        var rpKey20 = "bg/" + "sky";
-        var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile(rpKey20, 0), p);
+        var key = "bg/" + "sky";
+        var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile(key, 0), p);
         {
         var vwid: Float = p.vwid;
         var pBounds: h2d.col.Bounds = p.bounds;
@@ -472,16 +472,16 @@ class PrisonRoof extends BiomeDisp {
         var sun: h2d.Bitmap;
         if (this.isCorrupt()) {
             scat = new Scatterer(p);
-            var rpKey43 = "bg/" + "sun";
-            sun = atlas.getBitmap(rpKey43, 0.5, 0.5, scat);
+            var key2 = "bg/" + "sun";
+            sun = atlas.getBitmap(key2, 0.5, 0.5, scat);
             super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
             var sunColor: h3d.Vector = sun.color;
             sunColor.set(0.12549019607843137, 1.0, 0.807843137254902);
             sun.blendMode = h2d.BlendMode.None;
         } else {
             scat = new Scatterer(p);
-            var rpKey53 = "bg/" + "sun";
-            sun = atlas.getBitmap(rpKey53, 0.5, 0.5, scat);
+            var key3 = "bg/" + "sun";
+            sun = atlas.getBitmap(key3, 0.5, 0.5, scat);
             super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
             var sunColor2: h3d.Vector = sun.color;
             sunColor2.set(1.0, 0.9176470588235294, 0.7098039215686275);
@@ -490,27 +490,27 @@ class PrisonRoof extends BiomeDisp {
         }
         var tiles: Array<h2d.Tile>;
         if (this.isCorrupt()) {
-            var rpX:Null<Float> = null; var rpY:Null<Float> = null;
+            var x2:Null<Float> = null; var y2:Null<Float> = null;
             var str: String = "bg/" + "cloudTopC";
             var tiles2: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
             for (item in (str == null ? atlas.currentGroup : atlas.groups.get(str)).anim) {
-                tiles2.push(atlas.getTile(str, item, rpX, rpY, null));
+                tiles2.push(atlas.getTile(str, item, x2, y2, null));
             }
             var pC: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.25, 0.2);
             pC.hfill(tiles2, 0.0, null, null, null, this.rng.random, null);
-            var rpX:Null<Float> = null; var rpY:Null<Float> = null;
+            var x2:Null<Float> = null; var y2:Null<Float> = null;
             var str2: String = "bg/" + "cloudTopB";
             var tiles = ([] : Array<h2d.Tile>);
             for (item in (str2 == null ? atlas.currentGroup : atlas.groups.get(str2)).anim) {
-                tiles.push(atlas.getTile(str2, item, rpX, rpY, null));
+                tiles.push(atlas.getTile(str2, item, x2, y2, null));
             }
             var pB: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.35, 0.3);
             pB.hfill(tiles, 0.0, null, null, null, this.rng.random, null);
-            var rpX:Null<Float> = null; var rpY:Null<Float> = null;
+            var x2:Null<Float> = null; var y2:Null<Float> = null;
             var str3: String = "bg/" + "cloudTopA";
             var tiles = ([] : Array<h2d.Tile>);
             for (item in (str3 == null ? atlas.currentGroup : atlas.groups.get(str3)).anim) {
-                tiles.push(atlas.getTile(str3, item, rpX, rpY, null));
+                tiles.push(atlas.getTile(str3, item, x2, y2, null));
             }
             var pA: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.45, 0.4);
             pA.hfill(tiles, 0.0, null, null, null, this.rng.random, null);
@@ -531,8 +531,8 @@ class PrisonRoof extends BiomeDisp {
             p.blendMode = h2d.BlendMode.None;
             super.applyLayerConf(p, "BackgroundFar");
             var l: ParallaxLayer = p.createLayer(0, 0.0, scrollY);
-            var rpKey110 = "bg/" + "water";
-            var e: ParallaxElement = l.alloc(atlas.getTile(rpKey110, 0));
+            var key4 = "bg/" + "water";
+            var e: ParallaxElement = l.alloc(atlas.getTile(key4, 0));
             var lmapBounds5: h2d.col.Bounds = this.lmap.bounds;
             var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
             e.scaleTo(lmapBounds5.xMax - lmapBounds5.xMin, lmapBounds3.yMax - lmapBounds3.yMin);
@@ -552,8 +552,8 @@ class PrisonRoof extends BiomeDisp {
             }
             l.hfill(tiles4, horizonT3, null, null, null, this.rng.random, null);
             var l = p.createLayer(5, 0.1, scrollY);
-        var rpRock = "bg/" + "rock_d";
-            var tl: h2d.Tile = atlas.getTile(rpRock, 0, 0.0, 1.0, null);
+        var rock = "bg/" + "rock_d";
+            var tl: h2d.Tile = atlas.getTile(rock, 0, 0.0, 1.0, null);
             tl.dy += 60;
             var tr: h2d.Tile = tl.clone();
             tr.flipX();
@@ -605,27 +605,27 @@ class PrisonRoof extends BiomeDisp {
             }
             glowShader.setGlowDatas(colorsData);
         }
-        var rpTop:Array<h2d.Tile>;
+        var top:Array<h2d.Tile>;
         {
         var str7: String = "bg/" + "farTower";
         var tiles5: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (item3 in (str7 == null ? atlas.currentGroup : atlas.groups.get(str7)).anim) {
             tiles5.push(atlas.getTile(str7, item3, 0.0, 1.0, null));
         }
-            rpTop = tiles5;
+            top = tiles5;
         }
-        var rpX:Null<Float> = null; var rpY:Null<Float> = null;
+        var x2:Null<Float> = null; var y2:Null<Float> = null;
         var str8: String = "bg/" + "farTower_tile";
         var tiles6: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (item3 in (str8 == null ? atlas.currentGroup : atlas.groups.get(str8)).anim) {
-            tiles6.push(atlas.getTile(str8, item3, rpX, rpY, null));
+            tiles6.push(atlas.getTile(str8, item3, x2, y2, null));
         }
-        this.addTowers(p2, rpTop, tiles6, 0.5);
-        var rpX:Null<Float> = null; var rpY:Null<Float> = null;
+        this.addTowers(p2, top, tiles6, 0.5);
+        var x2:Null<Float> = null; var y2:Null<Float> = null;
         var str9: String = "bg/" + "fog";
         var tiles = ([] : Array<h2d.Tile>);
         for (item3 in (str9 == null ? atlas.currentGroup : atlas.groups.get(str9)).anim) {
-            tiles.push(atlas.getTile(str9, item3, rpX, rpY, null));
+            tiles.push(atlas.getTile(str9, item3, x2, y2, null));
         }
         var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.45, 0.45);
         p2.blendMode = h2d.BlendMode.Add;
@@ -661,8 +661,8 @@ class PrisonRoof extends BiomeDisp {
         var vwid2: Float;
         if (this.isCorrupt()) {
             var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-            var rpKey247 = "bg/" + "linearGradientAlpha";
-            var e = new h2d.Bitmap(atlas.getTile(rpKey247, 0), p);
+            var key5 = "bg/" + "linearGradientAlpha";
+            var e = new h2d.Bitmap(atlas.getTile(key5, 0), p);
             e.y = -1.0;
         {
             var vwid2 = p.vwid;
@@ -680,8 +680,8 @@ class PrisonRoof extends BiomeDisp {
             e.alpha = 0.65;
         } else {
             var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-            var rpKey268 = "bg/" + "linearGradientAlpha";
-            var e = new h2d.Bitmap(atlas.getTile(rpKey268, 0), p);
+            var key6 = "bg/" + "linearGradientAlpha";
+            var e = new h2d.Bitmap(atlas.getTile(key6, 0), p);
             e.y = -1.0;
         {
             var vwid2 = p.vwid;
@@ -710,27 +710,27 @@ class PrisonRoof extends BiomeDisp {
             }
             glowShader.setGlowDatas(colorsData);
         }
-        var rpTop:Array<h2d.Tile>;
+        var top:Array<h2d.Tile>;
         {
         var str10: String = "bg/" + "tower";
         var tiles7: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (item4 in (str10 == null ? atlas.currentGroup : atlas.groups.get(str10)).anim) {
             tiles7.push(atlas.getTile(str10, item4, 0.0, 1.0, null));
         }
-            rpTop = tiles7;
+            top = tiles7;
         }
-        var rpX:Null<Float> = null; var rpY:Null<Float> = null;
+        var x2:Null<Float> = null; var y2:Null<Float> = null;
         var str11: String = "bg/" + "tower_tile";
         var tiles8: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (item4 in (str11 == null ? atlas.currentGroup : atlas.groups.get(str11)).anim) {
-            tiles8.push(atlas.getTile(str11, item4, rpX, rpY, null));
+            tiles8.push(atlas.getTile(str11, item4, x2, y2, null));
         }
-        this.addTowers(p2, rpTop, tiles8, 0.66);
-        var rpX:Null<Float> = null; var rpY:Null<Float> = null;
+        this.addTowers(p2, top, tiles8, 0.66);
+        var x2:Null<Float> = null; var y2:Null<Float> = null;
         var str12: String = "bg/" + "fog";
         var tiles = ([] : Array<h2d.Tile>);
         for (item4 in (str12 == null ? atlas.currentGroup : atlas.groups.get(str12)).anim) {
-            tiles.push(atlas.getTile(str12, item4, rpX, rpY, null));
+            tiles.push(atlas.getTile(str12, item4, x2, y2, null));
         }
         var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.65, 0.65);
         p2.blendMode = h2d.BlendMode.Add;
@@ -765,10 +765,10 @@ class PrisonRoof extends BiomeDisp {
         var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 1.0, 1.0);
         p2.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p2, "BackgroundNear");
-        var rpKey358 = "bg/" + "towerWall4";
-        var topTiles: Array<h2d.Tile> = [atlas.getTile(rpKey358, 0, 0.0, 1.0, null)];
-        var rpKey359 = "bg/" + "towerWall4_tile";
-        var botTiles: Array<h2d.Tile> = [atlas.getTile(rpKey359, 0)];
+        var key7 = "bg/" + "towerWall4";
+        var topTiles: Array<h2d.Tile> = [atlas.getTile(key7, 0, 0.0, 1.0, null)];
+        var key8 = "bg/" + "towerWall4_tile";
+        var botTiles: Array<h2d.Tile> = [atlas.getTile(key8, 0)];
         var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(0, DecoFlags.mask(FatalFall), 0);
         for (plat in list) {
             if (plat.cx == 0 || plat.cx + plat.wid >= this.lmap.wid) { continue; }
@@ -785,8 +785,8 @@ class PrisonRoof extends BiomeDisp {
         var pBounds7: h2d.col.Bounds = p.bounds;
         p.x = 0.0;
         p.y = pBounds7.yMax - pBounds7.yMin;
-        var rpKey384 = "bg/" + "linearGradientAlpha";
-        var t = atlas.getTile(rpKey384, 0);
+        var key9 = "bg/" + "linearGradientAlpha";
+        var t = atlas.getTile(key9, 0);
         t.flipY();
         t.dx = -Std.int(0.0 * t.width);
         t.dy = -Std.int(1.0 * t.height);

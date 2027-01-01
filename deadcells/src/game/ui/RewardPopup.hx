@@ -318,19 +318,19 @@ var iconHei: Float = (iconbgSize + n6) * icon.pixelScale;
         super.update();
         this.fxPool.update(this.tmod * 0.5, null);
         var controller: tool.Controller.ControllerAccess = this.controller;
-        var rtAction:Int = 14;
+        var action:Int = 14;
             var flag: Bool;
         if (!controller.manualLock && !controller.parent.isLocked && (controller.parent.exclusiveId == null || controller.parent.exclusiveId == controller.id) && !(Sys.time() < controller.parent.suspendTimer)) {
             var parent: tool.Controller = controller.parent;
-            if (!parent.padIsPressed(parent.bindings.padA[rtAction]) && !parent.padIsPressed(parent.bindings.padB[rtAction]) && !parent.padIsPressed(parent.bindings.padC[rtAction])) {
+            if (!parent.padIsPressed(parent.bindings.padA[action]) && !parent.padIsPressed(parent.bindings.padB[action]) && !parent.padIsPressed(parent.bindings.padC[action])) {
                 var primary: Int;
-                primary = parent.bindings.primary[rtAction];
+                primary = parent.bindings.primary[action];
                 var isPressed: Bool;
                 isPressed = parent.mode & tool.Controller.ENABLE_KEY == 0 || primary < 0 ? false : hxd.Key.isPressed(primary);
                 var isPressed2: Bool;
                 if (!isPressed) {
                     var secondary: Int;
-                    secondary = parent.bindings.secondary[rtAction];
+                    secondary = parent.bindings.secondary[action];
                     isPressed2 = parent.mode & tool.Controller.ENABLE_KEY == 0
                         || secondary < 0 ? false : hxd.Key.isPressed(secondary);
                 } else {
@@ -338,7 +338,7 @@ var iconHei: Float = (iconbgSize + n6) * icon.pixelScale;
                 }
                 if (!isPressed2) {
                     var third: Int;
-                    third = parent.bindings.third[rtAction];
+                    third = parent.bindings.third[action];
                     var isPressed3: Bool = parent.mode & tool.Controller.ENABLE_KEY == 0 || third < 0 ? false : hxd.Key.isPressed(third);
                     flag = isPressed3;
                 } else {

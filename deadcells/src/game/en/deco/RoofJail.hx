@@ -21,14 +21,14 @@ class RoofJail extends en.deco.Pendulum {
         this.sbChain = this._level.sbPendulum_ChainBack;
         super.initGfx();
         var slib: SpriteLib = this._level.slib;
-        var rtChooser:Int->Int = null;
-        var rtParent:Null<h2d.Object> = null;
-        var rtFirst = 0;
-        if (rtFirst < 0 || !slib.groups.exists("jail") || (slib.groups.get("jail") : LibGroup).frames.length <= rtFirst) {
+        var chooser:Int->Int = null;
+        var parent:Null<h2d.Object> = null;
+        var first = 0;
+        if (first < 0 || !slib.groups.exists("jail") || (slib.groups.get("jail") : LibGroup).frames.length <= first) {
             throw "Unknown group " + "jail";
         }
-        var rtChooser2: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
-        var dc: HSprite = slib.h_get("jail", rtChooser2((slib.groups.get("jail") : LibGroup).frames.length), rtParent);
+        var chooser2: ((Int) -> Int) = (chooser == null ? Std.random : chooser);
+        var dc: HSprite = slib.h_get("jail", chooser2((slib.groups.get("jail") : LibGroup).frames.length), parent);
         dc.setCenterRatio(0.5, 0.5);
         this.cont.addChild(dc);
         this.nrmShader = new NormalMap(this._level.norm);

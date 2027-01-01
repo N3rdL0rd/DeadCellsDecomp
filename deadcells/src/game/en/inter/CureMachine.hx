@@ -253,9 +253,9 @@ class CureMachine extends en.Interactive {
         if (this.state == en.inter.CMState.EmptyLittleTank && this.cd.has("emptyLittleTank") && !this.cd.hasSetF("drop", ({ var rate: tool.Cooldown = this.cd; (0.01 + Math.random() * 0.019999999999999997) * rate.baseFps; }), false)) {
             this.dropFall();
         }
-        var rtClock = this.cd;
-        var rtRate = this.cd;
-        if (!rtClock.hasSetF("randomSteamCD", (5.0 + Math.random() * 5.0) * rtRate.baseFps, false)) {
+        var clock = this.cd;
+        var rate2 = this.cd;
+        if (!clock.hasSetF("randomSteamCD", (5.0 + Math.random() * 5.0) * rate2.baseFps, false)) {
             var cd3: tool.Cooldown = this.cd;
             var checkedCooldown = this.cd;
             cd3.setF("randomSteam", (1.0 + Math.random() * 2.0) * checkedCooldown.baseFps, false);

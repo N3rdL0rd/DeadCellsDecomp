@@ -287,8 +287,8 @@ class Medusa extends en.mob.Boss {
             } else {
                 currentGroup = sprLib.groups.get(group);
             }
-            var rpSpeed = currentGroup.anim.length * (1.0 / charge / 30.0);
-            play.stack[play.stack.length - 1].speed = rpSpeed;
+            var speed = currentGroup.anim.length * (1.0 / charge / 30.0);
+            play.stack[play.stack.length - 1].speed = speed;
         }
         this.sightCone = new h2d.Graphics(null);
         this.sightCone.blendMode = h2d.BlendMode.Add;
@@ -381,8 +381,8 @@ class Medusa extends en.mob.Boss {
             } else {
                 currentGroup2 = sprLib.groups.get(group);
             }
-            var rpSpeed = currentGroup2.anim.length * (1.0 / value4 / 30.0);
-            play.stack[play.stack.length - 1].speed = rpSpeed;
+            var speed = currentGroup2.anim.length * (1.0 / value4 / 30.0);
+            play.stack[play.stack.length - 1].speed = speed;
         }
         return;
     };
@@ -414,7 +414,7 @@ class Medusa extends en.mob.Boss {
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 diff = cellX - left;
-                this2 = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                this2 = {var tmp: Float = diff; tmp < 0.0 ? -tmp : tmp;};
             }
             if (value8 < this2) {
                 this.bump(bump, 0.0, true);
@@ -463,8 +463,8 @@ class Medusa extends en.mob.Boss {
             } else {
                 currentGroup3 = sprLib.groups.get(group);
             }
-            var rpSpeed = currentGroup3.anim.length * (1.0 / value9 / 30.0);
-            play.stack[play.stack.length - 1].speed = rpSpeed;
+            var speed = currentGroup3.anim.length * (1.0 / value9 / 30.0);
+            play.stack[play.stack.length - 1].speed = speed;
         }
         return;
     };
@@ -496,7 +496,7 @@ class Medusa extends en.mob.Boss {
                     left = pf.left + pf.wid - 1 + 1;
                 }
                 diff = cellX - left;
-                this2 = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                this2 = {var tmp: Float = diff; tmp < 0.0 ? -tmp : tmp;};
             }
             if (value8 < this2) {
                 this.bump(bump, 0.0, true);
@@ -536,8 +536,8 @@ class Medusa extends en.mob.Boss {
             } else {
                 currentGroup = sprLib.groups.get(group);
             }
-            var rpSpeed = currentGroup.anim.length * (1.0 / value10 / 30.0);
-            play.stack[play.stack.length - 1].speed = rpSpeed;
+            var speed = currentGroup.anim.length * (1.0 / value10 / 30.0);
+            play.stack[play.stack.length - 1].speed = speed;
         }
         return;
     };
@@ -833,9 +833,9 @@ class Medusa extends en.mob.Boss {
             if (gameHero == null) {
                 distSq = 99999.0;
             } else {
-                var rpHalf = 0.020833333333333332;
+                var half = 0.020833333333333332;
                 var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                var centerY: Float = this.cy + this.yr - rpHalf * this.hei - (gameHero.cy + gameHero.yr - rpHalf * gameHero.hei);
+                var centerY: Float = this.cy + this.yr - half * this.hei - (gameHero.cy + gameHero.yr - half * gameHero.hei);
                 distSq = dx * dx + centerY * centerY;
             }
             dist = Math.sqrt(distSq);

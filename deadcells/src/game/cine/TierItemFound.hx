@@ -110,7 +110,7 @@ class TierItemFound extends GameCinematic {
                                     left = pf.left + pf.wid - 1 + 1;
                                 }
                                 diff = heroCellX - left;
-                                value2 = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                                value2 = {var tmp: Float = diff; tmp < 0.0 ? -tmp : tmp;};
                             }
                             if (value6 < value2) {
                                 hero.bump(value5, 0.0, true);
@@ -174,7 +174,7 @@ class TierItemFound extends GameCinematic {
                                 left = pf.left + pf.wid - 1 + 1;
                             }
                             diff = heroCellX - left;
-                            value2 = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                            value2 = {var tmp: Float = diff; tmp < 0.0 ? -tmp : tmp;};
                         }
                         if (value6 < value2) {
                             hero.bump(value5, 0.0, true);
@@ -203,7 +203,7 @@ class TierItemFound extends GameCinematic {
                                 left2 = pf.left + pf.wid - 1 + 1;
                             }
                             diff = heroCellX - left2;
-                            value7 = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                            value7 = {var tmp: Float = diff; tmp < 0.0 ? -tmp : tmp;};
                         }
                         if (value3 < value7) {
                             hero.bump(n, 0.0, true);

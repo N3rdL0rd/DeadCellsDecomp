@@ -145,13 +145,13 @@ class HeroDeathDLCP extends HeroDeathBase {
                 var realWid2: Float = frameData2.realWid;
                 var realHei2: Float = frameData2.realHei;
                 iPoint = new h2d.col.IPoint();
-                var rtBatchPivot = titleScreenBgBg.pivot;
-                if (!rtBatchPivot.isUndefined && !rtBatchPivot.usingFactor) {
+                var batchPivot = titleScreenBgBg.pivot;
+                if (!batchPivot.isUndefined && !batchPivot.usingFactor) {
                     iPoint.x = -Std.int(titleScreenBgBg.pivot.coordX + realX2);
                     iPoint.y = -Std.int(titleScreenBgBg.pivot.coordY + realY2);
                 } else {
-                    var rtBatchPivot = titleScreenBgBg.pivot;
-                    if (!rtBatchPivot.isUndefined && rtBatchPivot.usingFactor) {
+                    var batchPivot = titleScreenBgBg.pivot;
+                    if (!batchPivot.isUndefined && batchPivot.usingFactor) {
                         iPoint.x = -Std.int(realWid2 * titleScreenBgBg.pivot.centerFactorX + realX2);
                         iPoint.y = -Std.int(realHei2 * titleScreenBgBg.pivot.centerFactorY + realY2);
                     }
@@ -160,13 +160,13 @@ class HeroDeathDLCP extends HeroDeathBase {
                 var rawTileWidth: Float = titleScreenBgBg.rawTile.width;
                 var rawTileHeight: Float = titleScreenBgBg.rawTile.height;
                 iPoint = new h2d.col.IPoint();
-                var rtBatchPivot = titleScreenBgBg.pivot;
-                if (!rtBatchPivot.isUndefined && !rtBatchPivot.usingFactor) {
+                var batchPivot = titleScreenBgBg.pivot;
+                if (!batchPivot.isUndefined && !batchPivot.usingFactor) {
                     iPoint.x = -Std.int(titleScreenBgBg.pivot.coordX);
                     iPoint.y = -Std.int(titleScreenBgBg.pivot.coordY);
                 } else {
-                    var rtBatchPivot = titleScreenBgBg.pivot;
-                    if (!rtBatchPivot.isUndefined && rtBatchPivot.usingFactor) {
+                    var batchPivot = titleScreenBgBg.pivot;
+                    if (!batchPivot.isUndefined && batchPivot.usingFactor) {
                         iPoint.x = -Std.int(rawTileWidth * titleScreenBgBg.pivot.centerFactorX);
                         iPoint.y = -Std.int(rawTileHeight * titleScreenBgBg.pivot.centerFactorY);
                     }
@@ -188,13 +188,13 @@ class HeroDeathDLCP extends HeroDeathBase {
                 var realWid3: Float = frameData3.realWid;
                 var realHei3: Float = frameData3.realHei;
                 iPoint2 = new h2d.col.IPoint();
-                var rtBatchPivot = titleScreenBgBg2.pivot;
-                if (!rtBatchPivot.isUndefined && !rtBatchPivot.usingFactor) {
+                var batchPivot = titleScreenBgBg2.pivot;
+                if (!batchPivot.isUndefined && !batchPivot.usingFactor) {
                     iPoint2.x = -Std.int(titleScreenBgBg2.pivot.coordX + realX3);
                     iPoint2.y = -Std.int(titleScreenBgBg2.pivot.coordY + realY3);
                 } else {
-                    var rtBatchPivot = titleScreenBgBg2.pivot;
-                    if (!rtBatchPivot.isUndefined && rtBatchPivot.usingFactor) {
+                    var batchPivot = titleScreenBgBg2.pivot;
+                    if (!batchPivot.isUndefined && batchPivot.usingFactor) {
                         iPoint2.x = -Std.int(realWid3 * titleScreenBgBg2.pivot.centerFactorX + realX3);
                         iPoint2.y = -Std.int(realHei3 * titleScreenBgBg2.pivot.centerFactorY + realY3);
                     }
@@ -203,13 +203,13 @@ class HeroDeathDLCP extends HeroDeathBase {
                 var rawTileWidth2: Float = titleScreenBgBg2.rawTile.width;
                 var rawTileHeight2: Float = titleScreenBgBg2.rawTile.height;
                 iPoint2 = new h2d.col.IPoint();
-                var rtBatchPivot = titleScreenBgBg2.pivot;
-                if (!rtBatchPivot.isUndefined && !rtBatchPivot.usingFactor) {
+                var batchPivot = titleScreenBgBg2.pivot;
+                if (!batchPivot.isUndefined && !batchPivot.usingFactor) {
                     iPoint2.x = -Std.int(titleScreenBgBg2.pivot.coordX);
                     iPoint2.y = -Std.int(titleScreenBgBg2.pivot.coordY);
                 } else {
-                    var rtBatchPivot = titleScreenBgBg2.pivot;
-                    if (!rtBatchPivot.isUndefined && rtBatchPivot.usingFactor) {
+                    var batchPivot = titleScreenBgBg2.pivot;
+                    if (!batchPivot.isUndefined && batchPivot.usingFactor) {
                         iPoint2.x = -Std.int(rawTileWidth2 * titleScreenBgBg2.pivot.centerFactorX);
                         iPoint2.y = -Std.int(rawTileHeight2 * titleScreenBgBg2.pivot.centerFactorY);
                     }
@@ -223,8 +223,8 @@ class HeroDeathDLCP extends HeroDeathBase {
             var customStageWidth3: Float = customStageWidth2;
             var customStageWidth4: Int = Std.int(customStageWidth3);
             var customStageHeight2: Int = h();
-            var rtBatchSize: Float = customStageHeight2;
-            titleMaskTile.setSize(customStageWidth4, Std.int(rtBatchSize));
+            var batchSize: Float = customStageHeight2;
+            titleMaskTile.setSize(customStageWidth4, Std.int(batchSize));
             this.titleScreenBg.updateTitleScreen();
         }
     }

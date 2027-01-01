@@ -29,7 +29,7 @@ class CritterGen {
     }
 
     public function generate(): Void {
-        var rpOwner = this;
+        var owner = this;
         var n2: Null<Int> = 9361908;
         if (n2 == null) {
             n2 = 16777215;
@@ -44,14 +44,14 @@ class CritterGen {
             if (r.flags.toInt() & 8 != 0 || r.flags.toInt() & 1024 != 0) continue;
                 for (pf in this.level.map.getRoomPlatforms(r.id, true)) {
                     var levelMap4: LevelMap = this.level.map;
-                    var rpBitvar104: Int = 5;
+                    var bits: Int = 5;
                     var n3: Int = pf.left + pf.walkY * levelMap4.wid;
                     var flag: Bool;
                     if (n3 >= levelMap4.fastSpots.length) {
                         flag = false;
                     } else {
                         var fastSpot: SpotFlags = levelMap4.fastSpots[n3];
-                        flag = fastSpot != null && (31 < rpBitvar104 ? fastSpot.high : fastSpot.low) & 1 << rpBitvar104 != 0;
+                        flag = fastSpot != null && (31 < bits ? fastSpot.high : fastSpot.low) & 1 << bits != 0;
                     }
                     var flag2: Bool;
                     if (!flag) {
@@ -66,14 +66,14 @@ class CritterGen {
                         continue;
                     }
                     var levelMap5: LevelMap = this.level.map;
-                    var rpBitvar139: Int = 23;
+                    var bits2: Int = 23;
                     var n4: Int = pf.left + pf.walkY * levelMap5.wid;
                     var flag3: Bool;
                     if (n4 >= levelMap5.fastSpots.length) {
                         flag3 = false;
                     } else {
                         var fastSpot2: SpotFlags = levelMap5.fastSpots[n4];
-                        flag3 = fastSpot2 != null && (31 < rpBitvar139 ? fastSpot2.high : fastSpot2.low) & 1 << rpBitvar139 != 0;
+                        flag3 = fastSpot2 != null && (31 < bits2 ? fastSpot2.high : fastSpot2.low) & 1 << bits2 != 0;
                     }
                     if (flag3) {
                         continue;
@@ -126,14 +126,14 @@ class CritterGen {
                 while (pfCount > 0 && all.length > 0) {
                     var pf: Platform = this.rseed.arraySplice(cast all);
                     var levelMap6: LevelMap = this.level.map;
-                    var rpBitvar255: Int = 5;
+                    var bits3: Int = 5;
                     var n7: Int = pf.left + pf.walkY * levelMap6.wid;
                     var flag4: Bool;
                     if (n7 >= levelMap6.fastSpots.length) {
                         flag4 = false;
                     } else {
                         var fastSpot3: SpotFlags = levelMap6.fastSpots[n7];
-                        flag4 = fastSpot3 != null && (31 < rpBitvar255 ? fastSpot3.high : fastSpot3.low) & 1 << rpBitvar255 != 0;
+                        flag4 = fastSpot3 != null && (31 < bits3 ? fastSpot3.high : fastSpot3.low) & 1 << bits3 != 0;
                     }
                     var flag5: Bool;
                     if (!flag4) {
@@ -148,14 +148,14 @@ class CritterGen {
                         continue;
                     }
                     var levelMap8: LevelMap = this.level.map;
-                    var rpBitvar297: Int = 23;
+                    var bits4: Int = 23;
                     var n8: Int = pf.left + pf.walkY * levelMap8.wid;
                     var flag6: Bool;
                     if (n8 >= levelMap8.fastSpots.length) {
                         flag6 = false;
                     } else {
                         var fastSpot4: SpotFlags = levelMap8.fastSpots[n8];
-                        flag6 = fastSpot4 != null && (31 < rpBitvar297 ? fastSpot4.high : fastSpot4.low) & 1 << rpBitvar297 != 0;
+                        flag6 = fastSpot4 != null && (31 < bits4 ? fastSpot4.high : fastSpot4.low) & 1 << bits4 != 0;
                     }
                     if (flag6) {
                         continue;
@@ -229,8 +229,8 @@ class CritterGen {
                     var n13: Int = 1;
                     while (true) {
                         var levelMap10: LevelMap = this.level.map;
-                        var rpAy = ptCy - n13;
-                        var hasCollBit: Bool = (ptCx >= 0 && ptCx < levelMap10.wid && rpAy >= 0 && rpAy < levelMap10.hei ? levelMap10.collisions[ptCx + (rpAy) * levelMap10.wid] & 1 != 0 : true);
+                        var ay = ptCy - n13;
+                        var hasCollBit: Bool = (ptCx >= 0 && ptCx < levelMap10.wid && ay >= 0 && ay < levelMap10.hei ? levelMap10.collisions[ptCx + (ay) * levelMap10.wid] & 1 != 0 : true);
                         if (hasCollBit || n13 >= 10) {
                             break;
                         }
@@ -249,14 +249,14 @@ class CritterGen {
                     continue;
                 }
                 var levelMap12: LevelMap = this.level.map;
-                var rpBitvar525: Int = 23;
+                var bits5: Int = 23;
                 var n14: Int = pt.cx + (pt.cy - h + 1) * levelMap12.wid;
                 var flag10: Bool;
                 if (n14 >= levelMap12.fastSpots.length) {
                     flag10 = false;
                 } else {
                     var fastSpot5: SpotFlags = levelMap12.fastSpots[n14];
-                    flag10 = fastSpot5 != null && (31 < rpBitvar525 ? fastSpot5.high : fastSpot5.low) & 1 << rpBitvar525 != 0;
+                    flag10 = fastSpot5 != null && (31 < bits5 ? fastSpot5.high : fastSpot5.low) & 1 << bits5 != 0;
                 }
                 if (flag10) {
                     continue;
@@ -264,20 +264,20 @@ class CritterGen {
                 var r: Int = 7;
                 var iPoints: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
                 for (item in Bresenham.getDisc(pt.cx, pt.cy - h + 1, r)) {
-                    var levelMap2: LevelMap = rpOwner.level.map;
+                    var levelMap2: LevelMap = owner.level.map;
                     var x2: Int = item.x;
                     var n15: Int = item.y - 1;
-                    var flag11: Bool = levelMap2.hasColl(x2, n15) && !(rpOwner.level.map.hasColl(item.x, item.y));
+                    var flag11: Bool = levelMap2.hasColl(x2, n15) && !(owner.level.map.hasColl(item.x, item.y));
                     var flag12: Bool;
                     if (flag11) {
-                        var levelMap13: LevelMap = rpOwner.level.map;
+                        var levelMap13: LevelMap = owner.level.map;
                         flag12 = levelMap13.collisions[item.x + (item.y - 1) * levelMap13.wid] & 8 == 0;
                     } else {
                         flag12 = false;
                     }
                     var flag13: Bool;
                     if (flag12) {
-                        var levelMap14: LevelMap = rpOwner.level.map;
+                        var levelMap14: LevelMap = owner.level.map;
                         var x4: Int = item.x;
                         var n16: Int = item.y - 1;
                         flag13 = !(x4 >= 0 && x4 < levelMap14.wid && n16 >= 0 && n16 < levelMap14.hei && levelMap14.collisions[x4 + n16 * levelMap14.wid] & 32 != 0);

@@ -291,12 +291,12 @@ class CDBManager {
                     if (groupID != -1 && !findOccurence(name)) {
                         var bFound: Bool = false;
                         var bExistedInMaster: Bool = originalSeparatorList.indexOf(sep.name, null) != -1;
-                        var removeDuplicates = function(rtLiftedArg: tool.mod.CDBManager.CDBSeparator): Void {
+                        var removeDuplicates = function(liftedArg: tool.mod.CDBManager.CDBSeparator): Void {
                             while (true) {
                                 var length: Int = separatorList.length;
                                 if (length != 0) {
                                     var i: Int = 0;
-                                    while (i < separatorList.length && separatorList[i].id != rtLiftedArg.id) {
+                                    while (i < separatorList.length && separatorList[i].id != liftedArg.id) {
                                         i++;
                                     }
                                     bFound = i < separatorList.length;
@@ -305,11 +305,11 @@ class CDBManager {
                                         while (i < separatorList.length) {
                                             var separator: tool.mod.CDBManager.CDBSeparator = separatorList[i];
                                             i++;
-                                            if (separator.id > rtLiftedArg.id) {
+                                            if (separator.id > liftedArg.id) {
                                                 separator.id += 1;
                                             }
                                         }
-                                        rtLiftedArg.id += 1;
+                                        liftedArg.id += 1;
                                     }
                                 }
                                 if (bFound != true) {
@@ -371,13 +371,13 @@ class CDBManager {
                         props = jsonObj;
                     } else {
                         var line = jsonObj;
-                        var getGroupIDForName = function(rtLiftedArg: String): Int {
+                        var getGroupIDForName = function(liftedArg: String): Int {
                             var length: Int = separatorList.length;
-                            if (length == 0 || rtLiftedArg == "") {
+                            if (length == 0 || liftedArg == "") {
                                 return -1;
                             }
                             var i: Int = 0;
-                            while (i < separatorList.length && separatorList[i].name != rtLiftedArg) {
+                            while (i < separatorList.length && separatorList[i].name != liftedArg) {
                                 i++;
                             }
                             if (i < separatorList.length) {

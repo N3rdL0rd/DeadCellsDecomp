@@ -237,8 +237,8 @@ class SpeedRunner extends en.Pet {
             var d: Float = Math.sqrt((xPx - tx2) * (xPx - tx2) + (yPx - ty2) * (yPx - ty2));
             if (d > 5.0) {
                 a = Math.atan2(this.ty - this.getFootY(), this.tx - this.getFootX());
-                var rtBody = this;
-                dx2 = rtBody.dx;
+                var body = this;
+                dx2 = body.dx;
                 cosVal = Math.cos(a);
                 if (this.cd != null && this.cd.has("buffed")) {
                     if (this._buffedInfCache != null) {
@@ -286,8 +286,8 @@ class SpeedRunner extends en.Pet {
                         buffedInfCache = this._baseInfCache;
                     }
                 }
-                rtBody.dx = dx2 + cosVal * cast(buffedInfCache.props.speed, Float);
-                dy2 = rtBody.dy;
+                body.dx = dx2 + cosVal * cast(buffedInfCache.props.speed, Float);
+                dy2 = body.dy;
                 sinVal = Math.sin(a);
                 if (this.cd != null && this.cd.has("buffed")) {
                     if (this._buffedInfCache != null) {
@@ -335,7 +335,7 @@ class SpeedRunner extends en.Pet {
                         buffedInfCache2 = this._baseInfCache;
                     }
                 }
-                rtBody.dy = dy2 + sinVal * cast(buffedInfCache2.props.speed, Float);
+                body.dy = dy2 + sinVal * cast(buffedInfCache2.props.speed, Float);
             }
             if (d <= 30.0) {
                 this.dx *= 0.92;

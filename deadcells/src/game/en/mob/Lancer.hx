@@ -388,7 +388,7 @@ class Lancer extends en.Mob {
                 var relativeTo23: Entity = areaHor5.relativeTo;
                 value26 = relativeTo23.getFootX() + areaHor5.x * areaHor5.relativeTo.dir;
             }
-            var rpStart = Std.int(value26 - areaHor5.widPx * 0.5);
+            var start = Std.int(value26 - areaHor5.widPx * 0.5);
                     var areaHor3: tool.Area = this.areaHor;
             var value28: Float;
             if (areaHor3.relativeTo == null) {
@@ -398,7 +398,7 @@ class Lancer extends en.Mob {
                 value28 = relativeTo24.getFootX() + areaHor3.x * areaHor3.relativeTo.dir;
             }
             var n4: Int = Std.int(value28 + areaHor3.widPx * 0.5);
-            for (e2 in rpStart...n4) {
+            for (e2 in start...n4) {
                 var levelMap: LevelMap = this.getLevelMap();
                 var cx: Int = Std.int(e2 / 24);
                 var areaHor4: tool.Area = this.areaHor;
@@ -1064,7 +1064,7 @@ class Lancer extends en.Mob {
             var relativeTo23: Entity = areaHor5.relativeTo;
             value40 = relativeTo23.getFootX() + areaHor5.x * areaHor5.relativeTo.dir;
         }
-        var rpStart = Std.int(value40 - areaHor5.widPx * 0.5);
+        var start = Std.int(value40 - areaHor5.widPx * 0.5);
                     var areaHor3: tool.Area = this.areaHor;
         var value41: Float;
         if (areaHor3.relativeTo == null) {
@@ -1074,7 +1074,7 @@ class Lancer extends en.Mob {
             value41 = relativeTo24.getFootX() + areaHor3.x * areaHor3.relativeTo.dir;
         }
         var n7: Int = Std.int(value41 + areaHor3.widPx * 0.5);
-        for (i in rpStart...n7) {
+        for (i in start...n7) {
             levelMap = this.getLevelMap();
             var e2 = Std.int(i / 24);
             areaHor4 = this.areaHor;

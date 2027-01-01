@@ -185,14 +185,14 @@ class EntityLight {
         var flag2: Bool;
         if (levelMap.hasColl(cellX, cellY)) {
             var levelMap2: LevelMap = this.level.map;
-            var rpBit2 = 0;
+            var bit = 0;
             var idx: Int = Std.int(this.l.x / 24.0) + Std.int(this.l.y / 24.0) * levelMap2.wid;
             var flag3: Bool;
             if (idx >= levelMap2.fastSpots.length) {
                 flag3 = false;
             } else {
                 var fastSpot: SpotFlags = levelMap2.fastSpots[idx];
-                flag3 = fastSpot != null && (31 < rpBit2 ? fastSpot.high : fastSpot.low) & (1 << rpBit2) != 0;
+                flag3 = fastSpot != null && (31 < bit ? fastSpot.high : fastSpot.low) & (1 << bit) != 0;
             }
             flag2 = !flag3;
         } else {
@@ -214,13 +214,13 @@ class EntityLight {
             var flag5: Bool;
             if (levelMap6.hasColl(cellX, cellY)) {
                 var levelMap3: LevelMap = this.level.map;
-                var rpBit3 = 0;
+                var bit2 = 0;
                 var idx: Int = Std.int(this.lastStable.x / 24.0) + Std.int(this.l.y / 24.0) * levelMap3.wid;
                 if (idx >= levelMap3.fastSpots.length) {
                     flag5 = false;
                 } else {
                     var fastSpot2: SpotFlags = levelMap3.fastSpots[idx];
-                    flag5 = fastSpot2 != null && (31 < rpBit3 ? fastSpot2.high : fastSpot2.low) & (1 << rpBit3) != 0;
+                    flag5 = fastSpot2 != null && (31 < bit2 ? fastSpot2.high : fastSpot2.low) & (1 << bit2) != 0;
                 }
             } else {
                 flag5 = true;
@@ -237,13 +237,13 @@ class EntityLight {
                 var flag6: Bool;
                 if (levelMap7.hasColl(cellX, cellY)) {
                     var levelMap4: LevelMap = this.level.map;
-                    var rpBit4 = 0;
+                    var bit3 = 0;
                     var idx: Int = Std.int(this.l.x / 24.0) + Std.int(this.lastStable.y / 24.0) * levelMap4.wid;
                     if (idx >= levelMap4.fastSpots.length) {
                         flag6 = false;
                     } else {
                         var fastSpot3: SpotFlags = levelMap4.fastSpots[idx];
-                        flag6 = fastSpot3 != null && (31 < rpBit4 ? fastSpot3.high : fastSpot3.low) & (1 << rpBit4) != 0;
+                        flag6 = fastSpot3 != null && (31 < bit3 ? fastSpot3.high : fastSpot3.low) & (1 << bit3) != 0;
                     }
                 } else {
                     flag6 = true;

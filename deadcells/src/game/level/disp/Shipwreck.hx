@@ -1269,8 +1269,8 @@ class Shipwreck extends DynamicBiomeDisp {
             bTile2.setSize(n2, n5);
             b.tileWrap = true;
             var bColor: h3d.Vector = b.color;
-            var rpAlpha = 255.0;
-            var n8: Int = Std.int(rpAlpha) << 24 | waterColor;
+            var alpha = 255.0;
+            var n8: Int = Std.int(alpha) << 24 | waterColor;
             bColor.x = (n8 >> 16 & 255) / 255.0;
             bColor.y = (n8 >> 8 & 255) / 255.0;
             bColor.z = (n8 & 255) / 255.0;
@@ -1415,13 +1415,13 @@ class Shipwreck extends DynamicBiomeDisp {
         var pixelX: Float = e2.x + rnd(6.0, e2.wid - 6.0);
         var pixelY: Float = e2.y + rnd(3.0, e2.hei - 6.0);
         var levelViewport: Viewport = this.level.viewport;
-                var rpPad = 100;
+                var pad = 100;
         var dx: Float = pixelX - levelViewport.x;
-        var rpAbsvar43 = dx < 0.0 ? -dx : dx;
+        var absvar = dx < 0.0 ? -dx : dx;
                 var flag: Bool;
-                if (((levelViewport.wid >> 1) + rpPad : Float) >= rpAbsvar43) {
+                if (((levelViewport.wid >> 1) + pad : Float) >= absvar) {
             var dy: Float = pixelY - levelViewport.y;
-            flag = (dy < 0.0 ? -dy : dy) <= ((levelViewport.hei >> 1) + rpPad : Float);
+            flag = (dy < 0.0 ? -dy : dy) <= ((levelViewport.hei >> 1) + pad : Float);
         } else {
             flag = false;
         }
@@ -1431,12 +1431,12 @@ class Shipwreck extends DynamicBiomeDisp {
         pixelX = e2.x + rnd(6.0, e2.wid - 6.0);
         pixelY = e2.y + rnd(3.0, e2.hei - 6.0);
         var levelViewport3: Viewport = this.level.viewport;
-                var rpPad3 = 100;
+                var pad2 = 100;
         var dx2: Float = pixelX - levelViewport3.x;
-        var rpAbsvar87 = dx2 < 0.0 ? -dx2 : dx2;
-                if (((levelViewport3.wid >> 1) + rpPad3 : Float) >= rpAbsvar87) {
+        var absvar2 = dx2 < 0.0 ? -dx2 : dx2;
+                if (((levelViewport3.wid >> 1) + pad2 : Float) >= absvar2) {
             var dy: Float = pixelY - levelViewport3.y;
-            flag = (dy < 0.0 ? -dy : dy) <= ((levelViewport3.hei >> 1) + rpPad3 : Float);
+            flag = (dy < 0.0 ? -dy : dy) <= ((levelViewport3.hei >> 1) + pad2 : Float);
         } else {
             flag = false;
         }
@@ -1446,12 +1446,12 @@ class Shipwreck extends DynamicBiomeDisp {
         pixelX = e2.x + rnd(2.0, e2.wid - 2.0);
         pixelY = e2.y + rnd(3.0, e2.hei);
         var levelViewport4: Viewport = this.level.viewport;
-                var rpPad4 = 100;
+                var pad3 = 100;
         var dx3: Float = pixelX - levelViewport4.x;
-        var rpAbsvar132 = dx3 < 0.0 ? -dx3 : dx3;
-                if (((levelViewport4.wid >> 1) + rpPad4 : Float) >= rpAbsvar132) {
+        var absvar3 = dx3 < 0.0 ? -dx3 : dx3;
+                if (((levelViewport4.wid >> 1) + pad3 : Float) >= absvar3) {
             var dy: Float = pixelY - levelViewport4.y;
-            flag = (dy < 0.0 ? -dy : dy) <= ((levelViewport4.hei >> 1) + rpPad4 : Float);
+            flag = (dy < 0.0 ? -dy : dy) <= ((levelViewport4.hei >> 1) + pad3 : Float);
         } else {
             flag = false;
         }
@@ -1477,14 +1477,14 @@ class Shipwreck extends DynamicBiomeDisp {
             pixelX = e2.x + rnd(14.0, e2.wid - 14.0);
                     pixelY = e2.y + rnd(0.0, 1.0, true);
                     var levelViewport2: Viewport = this.level.viewport;
-                var rpPad2 = 100;
+                var pad4 = 100;
                     var dx: Float = pixelX - levelViewport2.x;
             var absDx: Float = (dx < 0.0 ? -dx : dx);
 
             var flag2: Bool;
-            if ((levelViewport2.wid >> 1) + rpPad2 >= absDx) {
+            if ((levelViewport2.wid >> 1) + pad4 >= absDx) {
                 var dy: Float = pixelY - levelViewport2.y;
-                flag2 = (dy < 0.0 ? -dy : dy) <= ((levelViewport2.hei >> 1) + rpPad2 : Float);
+                flag2 = (dy < 0.0 ? -dy : dy) <= ((levelViewport2.hei >> 1) + pad4 : Float);
             } else {
                 flag2 = false;
             }

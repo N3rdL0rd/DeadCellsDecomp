@@ -286,7 +286,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.resistAllAffects();
             return;
         };
-        this.scytheCombo.dynOnExecute = function(rtLiftedArg: Float): Void {
+        this.scytheCombo.dynOnExecute = function(liftedArg: Float): Void {
             this.moveSpeed = cast(inf.props.speed, Float);
             this.scytheCombo.playReleaseSfx(null, null);
         };
@@ -380,7 +380,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd3: tool.Cooldown = this.cd;
             cd4.setF("waitMove", (this.spr.anim.getDurationS(60.0) + 0.15) * cd3.baseFps, false);
         };
-        this.bigScytheAtkDown.dynOnExecute = function(rtLiftedArg: Float): Void {
+        this.bigScytheAtkDown.dynOnExecute = function(liftedArg: Float): Void {
             this.bigScytheAtkDown.playReleaseSfx(null, null);
             this.scythePreshotFx_exec(preshotFxOffsetX, preshotFxOffsetY, inf1);
             if (this.bigScytheAtkUp.isReady()) {
@@ -437,7 +437,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.cd.setF("waitMove", (this.spr.anim.getDurationS(60.0) + 0.15) * cd3.baseFps, false);
             return;
         };
-        this.bigScytheAtkUp.dynOnExecute = function(rtLiftedArg: Float): Void {
+        this.bigScytheAtkUp.dynOnExecute = function(liftedArg: Float): Void {
             this.bigScytheAtkUp.playReleaseSfx(null, null);
             this.scythePreshotFx_exec(preshotFxOffsetX, preshotFxOffsetY, inf2);
             this.currentAction = en.mob.boss.death.DeathAction.None;

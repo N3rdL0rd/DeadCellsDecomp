@@ -634,10 +634,10 @@ class Collector extends en.mob.Boss {
             speed = false;
         }
         if (!speed) {
-            var rtLeft = this.pf.left;
+            var left2 = this.pf.left;
             var pf: Platform = this.pf;
             var n: Int = pf.left + pf.wid - 1 + 1;
-            for (tcx in rtLeft...n) {
+            for (tcx in left2...n) {
                 levelMap = this.getLevelMap();
                 collY2 = this.pf.collY;
                 if (levelMap.hasColl(tcx, collY2)) {
@@ -751,10 +751,10 @@ class Collector extends en.mob.Boss {
                 }
             }
         }
-        var rtBomb = 1;
+        var bomb = 1;
         var n9: Int = cast(inf.props.count, Int) + 2;
-        while (rtBomb < n9) {
-            var i = rtBomb++;
+        while (bomb < n9) {
+            var i = bomb++;
             this.delayer.addS(null, (() -> {
         var roomAt: Room;
         var levelMap: LevelMap;
@@ -779,8 +779,8 @@ class Collector extends en.mob.Boss {
             cd2.setF("globalCD", this.cd.baseFps, false);
         } else {
             if (this.numAtkBeforePause > 0) {
-                var rtClock = this.cd;
-                rtClock.setF("globalCD", 1.5 * this.cd.baseFps, false);
+                var clock = this.cd;
+                clock.setF("globalCD", 1.5 * this.cd.baseFps, false);
             } else {
                 if (this.phase == 1) {
                     var cd4: tool.Cooldown = this.cd;
@@ -832,16 +832,16 @@ class Collector extends en.mob.Boss {
                     arg0Cd3.setF("globalCD", 1.5 * this.cd.baseFps, false);
                 } else {
                     if (this.phase == 1) {
-                        var rtClock = this.cd;
-                        rtClock.setF("globalCD", (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                        var clock = this.cd;
+                        clock.setF("globalCD", (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                     } else {
                         if (this.phase == 2) {
-                            var rtClock = this.cd;
-                            rtClock.setF("globalCD", (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                            var clock = this.cd;
+                            clock.setF("globalCD", (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                         } else {
                             if (this.phase == 3) {
-                                var rtClock = this.cd;
-                                rtClock.setF("globalCD", (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                                var clock = this.cd;
+                                clock.setF("globalCD", (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                             }
                         }
                     }
@@ -982,16 +982,16 @@ class Collector extends en.mob.Boss {
                     arg0Cd3.setF("globalCD", 1.5 * this.cd.baseFps, false);
                 } else {
                     if (this.phase == 1) {
-                        var rtClock = this.cd;
-                        rtClock.setF("globalCD", (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                        var clock = this.cd;
+                        clock.setF("globalCD", (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                     } else {
                         if (this.phase == 2) {
-                            var rtClock = this.cd;
-                            rtClock.setF("globalCD", (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                            var clock = this.cd;
+                            clock.setF("globalCD", (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                         } else {
                             if (this.phase == 3) {
-                                var rtClock = this.cd;
-                                rtClock.setF("globalCD", (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+                                var clock = this.cd;
+                                clock.setF("globalCD", (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                             }
                         }
                     }
@@ -1410,7 +1410,7 @@ class Collector extends en.mob.Boss {
         var inf5: Data.Mob_skill = super.getOldSkillInfos("throwBomb");
         var tPoint_cy2: Array<Int> = ([] : Array<Int>);
         var tPoint_cx: Array<Int> = ([] : Array<Int>);
-        var rtID:Int = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
+        var iD:Int = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
         tPoint_cx[0] = -1;
         tPoint_cy2[0] = -1;
         var announced4: Bool = false;
@@ -1422,8 +1422,8 @@ class Collector extends en.mob.Boss {
         var aTargetCx: Int = this.aTarget.cx;
         var announced7: LevelMap = this.getLevelMap();
         var groundY: Int = announced7.getGroundY(this.aTarget.cx, this.aTarget.cy);
-        var rtCellX2: Array<Int> = tPoint_cx2;
-        rtCellX2[0] = aTargetCx;
+        var cellX2: Array<Int> = tPoint_cx2;
+        cellX2[0] = aTargetCx;
         var this7: Array<Int> = tPoint_cy;
         this7[0] = groundY;
         this.throwBombSkill.playChargeSfx(null, null);
@@ -1457,8 +1457,8 @@ class Collector extends en.mob.Boss {
             var groundY: Int = framesToSec2.getGroundY(this.aTarget.cx, this.aTarget.cy);
             var speed: Array<Int> = tPoint_cx2;
             speed[0] = aTargetCx;
-            var rtCellY2: Array<Int> = tPoint_cy;
-            rtCellY2[0] = groundY;
+            var cellY: Array<Int> = tPoint_cy;
+            cellY[0] = groundY;
         }
         return;
     };
@@ -1511,13 +1511,13 @@ class Collector extends en.mob.Boss {
         this.switchRoomSkill = super.createOldSkill("switchRoom", null);
         this.switchRoomSkill.setTimers(inf5.charge, 0.0, null);
         this.switchRoomSkill.dynOnChargeStart = () -> {
-        var rtClock = this.cd;
-        rtClock.setF("waitBeforeGoUp", 0.6 * this.cd.baseFps, false);
+        var clock = this.cd;
+        clock.setF("waitBeforeGoUp", 0.6 * this.cd.baseFps, false);
         this.spr.anim.stopWithStateAnims();
         this.spr.anim.play("teleport", null, null).loop(null);
         this.setAffectS(28, 99999.0);
-        var rtClock = this.cd;
-        rtClock.setF("fxSwitchPhase", (inf5.charge + 1.0) * this.cd.baseFps, false);
+        var clock = this.cd;
+        clock.setF("fxSwitchPhase", (inf5.charge + 1.0) * this.cd.baseFps, false);
         this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
         return;
     };
@@ -1580,7 +1580,7 @@ class Collector extends en.mob.Boss {
         this.battleZone = speed.getMarker("CustomSpot", "battleZone" + this.phase);
         {
             var isInCinem:Bool = false;
-            var rtRoomSelf = this;
+            var roomSelf = this;
             if (this._level == null) {
                 this10 = null;
             } else {
@@ -1619,23 +1619,23 @@ class Collector extends en.mob.Boss {
             this._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
             this._level.delayer.addS(null, function() {
                 if (!isInCinem) {
-                    rtRoomSelf._level.viewport.track(rtRoomSelf._level.game.hero, false);
+                    roomSelf._level.viewport.track(roomSelf._level.game.hero, false);
                 }
-                rtRoomSelf.sprAlpha = 1.0;
-                rtRoomSelf._level.game.hero.sprAlpha = 1.0;
+                roomSelf.sprAlpha = 1.0;
+                roomSelf._level.game.hero.sprAlpha = 1.0;
             }, 0.1);
             this._level.delayer.addS(null, function() {
-            switch (rtRoomSelf.phase) {
+            switch (roomSelf.phase) {
                 case 1:
-                    rtRoomSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom1"));
+                    roomSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom1"));
                 case 2:
-                    rtRoomSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom2"));
+                    roomSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom2"));
                 case 3:
-                    rtRoomSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom3"));
+                    roomSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom3"));
                 case 4:
-                    rtRoomSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("Observatory"));
+                    roomSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("Observatory"));
                 default:
-                    throw "There is no phase " + rtRoomSelf.phase + " during Collector Fight";
+                    throw "There is no phase " + roomSelf.phase + " during Collector Fight";
             }
             }, 0.25);
         }
@@ -1652,8 +1652,8 @@ class Collector extends en.mob.Boss {
             case 2:
                 this.stepPhase2++;
                 this._level.getEntities(en.FocusEntity)[0].isActive = true;
-                var rtClock = this.cd;
-                rtClock.setF("spawnMob", 2.0 * this.cd.baseFps, false);
+                var clock = this.cd;
+                clock.setF("spawnMob", 2.0 * this.cd.baseFps, false);
                 var arg0Cd3: tool.Cooldown = this.cd;
                 arg0Cd3.setF("disableCameraTracking", this.cd.baseFps, false);
                 this.lockAiS(99999.0);
@@ -1742,14 +1742,14 @@ class Collector extends en.mob.Boss {
         var n: Int = 5 + Std.random(2);
         for (i in 0...n) {
             var assetsFxEnemy: SpriteLib = Assets.fxEnemy;
-            var rtChooser:Int->Int = null;
-            var rtParent:Null<h2d.Object> = null;
-            var rtFirst = 0;
-            if (rtFirst < 0 || !assetsFxEnemy.groups.exists("golemOrgue") || (assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length <= rtFirst) {
+            var chooser:Int->Int = null;
+            var parent:Null<h2d.Object> = null;
+            var first = 0;
+            if (first < 0 || !assetsFxEnemy.groups.exists("golemOrgue") || (assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length <= first) {
                 throw "Unknown group " + "golemOrgue";
             }
-            var rtChooser2: ((Int) -> Int) = (rtChooser == null ? Std.random : rtChooser);
-            var e: HSprite = assetsFxEnemy.h_get("golemOrgue", rtChooser2((assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length), rtParent);
+            var chooser2: ((Int) -> Int) = (chooser == null ? Std.random : chooser);
+            var e: HSprite = assetsFxEnemy.h_get("golemOrgue", chooser2((assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length), parent);
             e.setCenterRatio(0.5, 0.95);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
             e.x = (tcx + 0.2 + 0.6 * i / n) * 24.0;
@@ -2480,8 +2480,8 @@ class Collector extends en.mob.Boss {
         this.move.stop();
         super.cleanDOT();
         var temp: Bool = this.drinkPhase >= 4;
-        var rtPaired409Obj = this._level.lAudio;
-        rtPaired409Obj.playEvent(hxd.Res.sfx.enm.enm_collector_potion_grab, null, null, null);
+        var paired409Obj = this._level.lAudio;
+        paired409Obj.playEvent(hxd.Res.sfx.enm.enm_collector_potion_grab, null, null, null);
         this.delayer.addS(null, function(): Void {
             this.powerHeal = new pow.Heal(this, this.maxLife - this.life, ((temp ? cast 5 : cast 2) : Null<Float>), null);
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_potion_drink_loop, null, null, null).holdWhile(() -> this.cd.has("drink"), true, 0.25, null);
@@ -2511,8 +2511,8 @@ class Collector extends en.mob.Boss {
         }
         if (dist <= 5.0) {
             Boot.ME.slowMo(1.0, 0.3, null, null);
-            var rtPaired2128Obj = this._level.lAudio;
-            rtPaired2128Obj.playEvent(hxd.Res.sfx.enm.enm_collector_hit_slow, null, null, null);
+            var paired2128Obj = this._level.lAudio;
+            paired2128Obj.playEvent(hxd.Res.sfx.enm.enm_collector_hit_slow, null, null, null);
             this._level.game.hero.setAffectS(8, 1.0);
             var gameHero2: Entity = this._level.game.hero;
             this._level.game.hero.bump((gameHero2 == null ? this.dir : (this.getFootX() > gameHero2.getFootX() ? -1 : 1)) * (0.6 + (Math.random() * 0.20000000000000007 : Float)), -(0.2 + Math.random() * 0.3), null);
@@ -3076,8 +3076,8 @@ class Collector extends en.mob.Boss {
         var distSq: Float;
         this.life = 1;
         Audio.ME.stopMusic(cast 1);
-        var rtPaired167Obj = this._level.lAudio;
-        rtPaired167Obj.playEvent(hxd.Res.sfx.enm.enm_collector_die, null, null, null);
+        var paired167Obj = this._level.lAudio;
+        paired167Obj.playEvent(hxd.Res.sfx.enm.enm_collector_die, null, null, null);
         this._level.game.hud.hideBossBar();
         this.cd.setS("tired", 99999.0, false);
         super.lockAiS(99999.0);

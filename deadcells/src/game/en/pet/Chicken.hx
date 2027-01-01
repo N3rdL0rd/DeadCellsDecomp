@@ -700,8 +700,8 @@ class Chicken extends en.Pet {
             }
         }
         var propsDps: Dynamic = buffedInfCache3.props.dps;
-        var rpRng: libs.Rand = null;
-        var rpMode: Bool = false;
+        var rng: libs.Rand = null;
+        var mode: Bool = false;
         var propsDps3: Float;
         if (propsDps == null) {
             propsDps3 = 0.0;
@@ -716,14 +716,14 @@ class Chicken extends en.Pet {
                     if (var38 == hl.types.ArrayBase) {
                         var propsDps2: Array<Float> = propsDps;
                         if (propsDps2.length == 1) {
-                            if (!rpMode && !Cdb.NO_RANDOM) {
+                            if (!mode && !Cdb.NO_RANDOM) {
                                 var propsDp: Float = propsDps2[0];
                                 var value2: Float;
-                                if (rpRng == null) {
+                                if (rng == null) {
                                     value2 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var seed: Float = (rpRng.seed * 16807.0) % 2147483647.0;
-                                    rpRng.seed = seed;
+                                    var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+                                    rng.seed = seed;
                                     value2 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var value3: Float = propsDp * value2;
@@ -738,17 +738,17 @@ class Chicken extends en.Pet {
                                 propsDps3 = propsDps2[0];
                             }
                         } else {
-                            if (rpMode) {
+                            if (mode) {
                                 propsDps3 = (propsDps2[0] + propsDps2[1]) * 0.5;
                             } else {
-                                if (rpRng == null) {
+                                if (rng == null) {
                                     var propsDp2: Float = propsDps2[0];
-                                    var rpHigh: Float = propsDps2[1];
-                                    propsDps3 = propsDp2 + Math.random() * (rpHigh - propsDp2);
+                                    var high: Float = propsDps2[1];
+                                    propsDps3 = propsDp2 + Math.random() * (high - propsDp2);
                                 } else {
                                     var propsDp3: Float = propsDps2[0];
-                                    var seed2: Float = (rpRng.seed * 16807.0) % 2147483647.0;
-                                    rpRng.seed = seed2;
+                                    var seed2: Float = (rng.seed * 16807.0) % 2147483647.0;
+                                    rng.seed = seed2;
                                     propsDps3 = propsDp3 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsDps2[1] - propsDp3);
                                 }
                             }

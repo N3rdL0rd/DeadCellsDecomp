@@ -76,7 +76,7 @@ class DancingGhosts extends en.Interactive {
             Audio.ME.overrideMusic(tool.MusicManager.get("ghost_dance", null), null, 1.5);
             by.spr.anim.play("sit", null, null).stopOnLastFrame();
             2000;
-            this.tw.create_(function(): Dynamic { return this.getFootY(); }, function(_setV: Dynamic): Void { var rtValue: Float = cast(_setV, Float); this.setPosPixel(this.getFootX(), rtValue); }, null, this.baseY - this.yOffsetToRoomCenter, TType.TEase, cast 3000);
+            this.tw.create_(function(): Dynamic { return this.getFootY(); }, function(_setV: Dynamic): Void { var value: Float = cast(_setV, Float); this.setPosPixel(this.getFootX(), value); }, null, this.baseY - this.yOffsetToRoomCenter, TType.TEase, cast 3000);
             this._level.fx.surprise(by, null);
             4000;
             this.mobius = true;

@@ -113,7 +113,7 @@ class ToolTipBossRune extends UiProcess {
         var n: Null<Int> = 0;
         var centerFactorX: Null<Float> = cast 0;
         var centerFactorY: Null<Float> = cast 0;
-        var rtSpriteSmooth: Null<Bool> = null;
+        var spriteSmooth: Null<Bool> = null;
         var fb2: h2d.Object = this.fb;
         if (centerFactorY == null) {
             centerFactorY = 0.0;
@@ -129,8 +129,8 @@ class ToolTipBossRune extends UiProcess {
             fb2.addChild(line);
         }
         line.setCenterRatio(cast(centerFactorX, Float), cast(centerFactorY, Float));
-        if (rtSpriteSmooth != null) {
-            line.smooth = rtSpriteSmooth;
+        if (spriteSmooth != null) {
+            line.smooth = spriteSmooth;
         }
         var layoutKey: String = "co_alphaLine";
         var v02: Null<Float> = Data.gui.byId.get(layoutKey).v0;

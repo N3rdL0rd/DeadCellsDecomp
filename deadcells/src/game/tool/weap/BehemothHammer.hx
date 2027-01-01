@@ -253,8 +253,8 @@ class BehemothHammer extends tool.Weapon {
         var cx: Int = Math.floor(x2 / 24.0);
         var cy: Int = Math.floor(y / 24.0) - 1;
         var ownerSpr: pr.Level = this.owner._level;
-                var rpMap = ownerSpr.map;
-        if (cx >= 0 && cx < rpMap.wid && cy >= 0 && cy < rpMap.hei) {
+                var map = ownerSpr.map;
+        if (cx >= 0 && cx < map.wid && cy >= 0 && cy < map.hei) {
             area = ownerSpr.fastAoeAccess[cx + cy * ownerSpr.map.wid];
         } else {
             area = null;
@@ -307,10 +307,10 @@ class BehemothHammer extends tool.Weapon {
                 var value12: Float = d;
                 var curSkillInf: Data.Weapon_strikeChain = super.get_curSkillInf();
                 if (cast(curSkillInf.props.range, Float) < value12) {
-                    var rpDelayer = this.owner.delayer;
+                    var delayer = this.owner.delayer;
                     var x = (cx + 0.5) * 24.0;
                     var y: Float = (this.owner._level.map.getGroundY(cx, this.owner.cy) + 1) * 24;
-                    rpDelayer.addS(null, function(): Void { shockWaveHit(x, y); }, (d - 1) * 0.05);
+                    delayer.addS(null, function(): Void { shockWaveHit(x, y); }, (d - 1) * 0.05);
                 }
             }
         }

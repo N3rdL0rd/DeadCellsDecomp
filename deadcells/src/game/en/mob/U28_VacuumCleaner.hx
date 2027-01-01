@@ -277,9 +277,9 @@ class U28_VacuumCleaner extends en.Mob {
             if (life > 0 && !this.destroyed) {
                 var signDx: Int = (dx > 0.0 ? 1 : -1);
                 var value4: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
-                var rpAbs2: Float;
+                var abs: Float;
                 if (this.pf == null) {
-                    rpAbs2 = 0.0;
+                    abs = 0.0;
                 } else {
                     cellX = this.cx + this.xr;
                     var left: Int;
@@ -290,10 +290,10 @@ class U28_VacuumCleaner extends en.Mob {
                         left = pf.left + pf.wid - 1 + 1;
                     }
                     var diff: Float = cellX - left;
-                    var rpAbs:Float = (diff < 0.0 ? -diff : diff);
-                    rpAbs2 = rpAbs;
+                    var abs2:Float = (diff < 0.0 ? -diff : diff);
+                    abs = abs2;
                 }
-                if (value4 < rpAbs2) {
+                if (value4 < abs) {
                     this.bump(dx, 0.0, true);
                 }
             }
@@ -504,195 +504,195 @@ class U28_VacuumCleaner extends en.Mob {
                 if(aTarget.life<=0 || aTarget.destroyed)flag4=false;else {
                     if (aTarget.useRectHitbox) {
                         if (area.isCircle) {
-                            var rpHit0Var17: Float;
+                            var hit: Float;
                             if (area.relativeTo == null) {
-                                rpHit0Var17 = area.x;
+                                hit = area.x;
                             } else {
-                                var rpHit0Relativeto2: Entity = area.relativeTo;
-                                rpHit0Var17 = rpHit0Relativeto2.getFootX() + area.x * area.relativeTo.dir;
+                                var hit0Relativeto: Entity = area.relativeTo;
+                                hit = hit0Relativeto.getFootX() + area.x * area.relativeTo.dir;
                             }
-                            var rpHit0Var22: Bool;
-                            if (rpHit0Var17 >= aTarget.getFootX() - aTarget.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
-                                var rpHit0Var64: Float;
+                            var hit2: Bool;
+                            if (hit >= aTarget.getFootX() - aTarget.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                var hit3: Float;
                                 if (area.relativeTo == null) {
-                                    rpHit0Var64 = area.x;
+                                    hit3 = area.x;
                                 } else {
-                                    var rpHit0Relativeto3: Entity = area.relativeTo;
-                                    rpHit0Var64 = rpHit0Relativeto3.getFootX() + area.x * area.relativeTo.dir;
+                                    var hit0Relativeto2: Entity = area.relativeTo;
+                                    hit3 = hit0Relativeto2.getFootX() + area.x * area.relativeTo.dir;
                                 }
-                                rpHit0Var22 = rpHit0Var64 < aTarget.getFootX() + aTarget.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                hit2 = hit3 < aTarget.getFootX() + aTarget.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
-                                rpHit0Var22 = false;
+                                hit2 = false;
                             }
-                            var rpHit0Var26: Bool;
-                            if (rpHit0Var22) {
-                                var rpHit0Var95: Float;
+                            var hit4: Bool;
+                            if (hit2) {
+                                var hit5: Float;
                                 if (area.relativeTo == null) {
-                                    rpHit0Var95 = area.y;
-                                } else {
-                                    if (area.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto4: Entity = area.relativeTo;
-                                        rpHit0Var95 = rpHit0Relativeto4.getFootY() - area.relativeTo.hei * 0.5 + area.y;
-                                    } else {
-                                        var rpHit0Relativeto5: Entity = area.relativeTo;
-                                        rpHit0Var95 = rpHit0Relativeto5.getCenterY() + area.y;
-                                    }
-                                }
-                                rpHit0Var26 = rpHit0Var95 >= aTarget.getCenterY() - aTarget.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
-                            } else {
-                                rpHit0Var26 = false;
-                            }
-                            if (rpHit0Var26) {
-                                var rpHit0Var153: Float;
-                                if (area.relativeTo == null) {
-                                    rpHit0Var153 = area.y;
+                                    hit5 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto6: Entity = area.relativeTo;
-                                        rpHit0Var153 = rpHit0Relativeto6.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                        var hit0Relativeto3: Entity = area.relativeTo;
+                                        hit5 = hit0Relativeto3.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var rpHit0Relativeto7: Entity = area.relativeTo;
-                                        rpHit0Var153 = rpHit0Relativeto7.getCenterY() + area.y;
+                                        var hit0Relativeto4: Entity = area.relativeTo;
+                                        hit5 = hit0Relativeto4.getCenterY() + area.y;
                                     }
                                 }
-                                flag4 = rpHit0Var153 < aTarget.getCenterY() + aTarget.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                hit4 = hit5 >= aTarget.getCenterY() - aTarget.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            } else {
+                                hit4 = false;
+                            }
+                            if (hit4) {
+                                var hit6: Float;
+                                if (area.relativeTo == null) {
+                                    hit6 = area.y;
+                                } else {
+                                    if (area.relativeTo.affects[0].length > 0) {
+                                        var hit0Relativeto5: Entity = area.relativeTo;
+                                        hit6 = hit0Relativeto5.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                    } else {
+                                        var hit0Relativeto6: Entity = area.relativeTo;
+                                        hit6 = hit0Relativeto6.getCenterY() + area.y;
+                                    }
+                                }
+                                flag4 = hit6 < aTarget.getCenterY() + aTarget.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag4 = false;
                             }
                         } else {
-                            var rpHit0Var215: Float;
+                            var hit7: Float;
                             if (area.relativeTo == null) {
-                                rpHit0Var215 = area.x;
+                                hit7 = area.x;
                             } else {
-                                var rpHit0Relativeto8: Entity = area.relativeTo;
-                                rpHit0Var215 = rpHit0Relativeto8.getFootX() + area.x * area.relativeTo.dir;
+                                var hit0Relativeto7: Entity = area.relativeTo;
+                                hit7 = hit0Relativeto7.getFootX() + area.x * area.relativeTo.dir;
                             }
-                            var rpHit0Var266: Bool;
-                            if (rpHit0Var215 >= aTarget.getFootX() - aTarget.radius - area.widPx * 0.5) {
-                                var rpHit0Var241: Float;
+                            var hit8: Bool;
+                            if (hit7 >= aTarget.getFootX() - aTarget.radius - area.widPx * 0.5) {
+                                var hit9: Float;
                                 if (area.relativeTo == null) {
-                                    rpHit0Var241 = area.x;
+                                    hit9 = area.x;
                                 } else {
-                                    var rpHit0Relativeto9: Entity = area.relativeTo;
-                                    rpHit0Var241 = rpHit0Relativeto9.getFootX() + area.x * area.relativeTo.dir;
+                                    var hit0Relativeto8: Entity = area.relativeTo;
+                                    hit9 = hit0Relativeto8.getFootX() + area.x * area.relativeTo.dir;
                                 }
-                                rpHit0Var266 = rpHit0Var241 < aTarget.getFootX() + aTarget.radius + area.widPx * 0.5;
+                                hit8 = hit9 < aTarget.getFootX() + aTarget.radius + area.widPx * 0.5;
                             } else {
-                                rpHit0Var266 = false;
+                                hit8 = false;
                             }
-                            var rpHit0Var321: Bool;
-                            if (rpHit0Var266) {
-                                var rpHit0Var268: Float;
+                            var hit10: Bool;
+                            if (hit8) {
+                                var hit11: Float;
                                 if (area.relativeTo == null) {
-                                    rpHit0Var268 = area.y;
-                                } else {
-                                    if (area.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto10: Entity = area.relativeTo;
-                                        rpHit0Var268 = rpHit0Relativeto10.getFootY() - area.relativeTo.hei * 0.5 + area.y;
-                                    } else {
-                                        var rpHit0Relativeto11: Entity = area.relativeTo;
-                                        rpHit0Var268 = rpHit0Relativeto11.getCenterY() + area.y;
-                                    }
-                                }
-                                rpHit0Var321 = rpHit0Var268 >= aTarget.getCenterY() - aTarget.hei * 0.5 - area.heiPx * 0.5;
-                            } else {
-                                rpHit0Var321 = false;
-                            }
-                            if (rpHit0Var321) {
-                                var rpHit0Var323: Float;
-                                if (area.relativeTo == null) {
-                                    rpHit0Var323 = area.y;
+                                    hit11 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto12: Entity = area.relativeTo;
-                                        rpHit0Var323 = rpHit0Relativeto12.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                        var hit0Relativeto9: Entity = area.relativeTo;
+                                        hit11 = hit0Relativeto9.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var rpHit0Relativeto13: Entity = area.relativeTo;
-                                        rpHit0Var323 = rpHit0Relativeto13.getCenterY() + area.y;
+                                        var hit0Relativeto10: Entity = area.relativeTo;
+                                        hit11 = hit0Relativeto10.getCenterY() + area.y;
                                     }
                                 }
-                                flag4 = rpHit0Var323 < aTarget.getCenterY() + aTarget.hei * 0.5 + area.heiPx * 0.5;
+                                hit10 = hit11 >= aTarget.getCenterY() - aTarget.hei * 0.5 - area.heiPx * 0.5;
+                            } else {
+                                hit10 = false;
+                            }
+                            if (hit10) {
+                                var hit12: Float;
+                                if (area.relativeTo == null) {
+                                    hit12 = area.y;
+                                } else {
+                                    if (area.relativeTo.affects[0].length > 0) {
+                                        var hit0Relativeto11: Entity = area.relativeTo;
+                                        hit12 = hit0Relativeto11.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                    } else {
+                                        var hit0Relativeto12: Entity = area.relativeTo;
+                                        hit12 = hit0Relativeto12.getCenterY() + area.y;
+                                    }
+                                }
+                                flag4 = hit12 < aTarget.getCenterY() + aTarget.hei * 0.5 + area.heiPx * 0.5;
                             } else {
                                 flag4 = false;
                             }
                         }
                     } else {
                         if (area.isCircle) {
-                            var rpHit0Var16: Float;
+                            var hit13: Float;
                             if (area.relativeTo == null) {
-                                rpHit0Var16 = area.x;
+                                hit13 = area.x;
                             } else {
-                                var rpHit0Relativeto14: Entity = area.relativeTo;
-                                rpHit0Var16 = rpHit0Relativeto14.getFootX() + area.x * area.relativeTo.dir;
+                                var hit0Relativeto13: Entity = area.relativeTo;
+                                hit13 = hit0Relativeto13.getFootX() + area.x * area.relativeTo.dir;
                             }
-                            var rpHit0Var396: Float;
+                            var hit14: Float;
                             if (area.relativeTo == null) {
-                                rpHit0Var396 = area.y;
+                                hit14 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
-                                    var rpHit0Relativeto15: Entity = area.relativeTo;
-                                    rpHit0Var396 = rpHit0Relativeto15.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                    var hit0Relativeto14: Entity = area.relativeTo;
+                                    hit14 = hit0Relativeto14.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
-                                    var rpHit0Relativeto16: Entity = area.relativeTo;
-                                    rpHit0Var396 = rpHit0Relativeto16.getCenterY() + area.y;
+                                    var hit0Relativeto15: Entity = area.relativeTo;
+                                    hit14 = hit0Relativeto15.getCenterY() + area.y;
                                 }
                             }
-                            var rpHit0Var438: Float = aTarget.getFootX();
-                            var rpHit0Var448: Float = aTarget.getCenterY();
-                            flag4 = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (area.widPx / 24.0 * 24.0 * 0.5 + aTarget.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + aTarget.radius);
+                            var hit15: Float = aTarget.getFootX();
+                            var hit16: Float = aTarget.getCenterY();
+                            flag4 = (hit13 - hit15) * (hit13 - hit15) + (hit14 - hit16) * (hit14 - hit16) <= (area.widPx / 24.0 * 24.0 * 0.5 + aTarget.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + aTarget.radius);
                         } else {
-                            var rpHit0Var476: Float;
+                            var hit17: Float;
                             if (area.relativeTo == null) {
-                                rpHit0Var476 = area.x;
+                                hit17 = area.x;
                             } else {
-                                var rpHit0Relativeto17: Entity = area.relativeTo;
-                                rpHit0Var476 = rpHit0Relativeto17.getFootX() + area.x * area.relativeTo.dir;
+                                var hit0Relativeto16: Entity = area.relativeTo;
+                                hit17 = hit0Relativeto16.getFootX() + area.x * area.relativeTo.dir;
                             }
-                            var rpHit0Var534: Bool;
-                            if (aTarget.getFootX() >= rpHit0Var476 - area.widPx * 0.5 - aTarget.radius * 0.75) {
-                                var rpHit0Var506: Float;
+                            var hit18: Bool;
+                            if (aTarget.getFootX() >= hit17 - area.widPx * 0.5 - aTarget.radius * 0.75) {
+                                var hit19: Float;
                                 if (area.relativeTo == null) {
-                                    rpHit0Var506 = area.x;
+                                    hit19 = area.x;
                                 } else {
-                                    var rpHit0Relativeto18: Entity = area.relativeTo;
-                                    rpHit0Var506 = rpHit0Relativeto18.getFootX() + area.x * area.relativeTo.dir;
+                                    var hit0Relativeto17: Entity = area.relativeTo;
+                                    hit19 = hit0Relativeto17.getFootX() + area.x * area.relativeTo.dir;
                                 }
-                                rpHit0Var534 = aTarget.getFootX() < rpHit0Var506 + area.widPx * 0.5 + aTarget.radius * 0.75;
+                                hit18 = aTarget.getFootX() < hit19 + area.widPx * 0.5 + aTarget.radius * 0.75;
                             } else {
-                                rpHit0Var534 = false;
+                                hit18 = false;
                             }
-                            var rpHit0Var592: Bool;
-                            if (rpHit0Var534) {
-                                var rpHit0Var537: Float;
+                            var hit20: Bool;
+                            if (hit18) {
+                                var hit21: Float;
                                 if (area.relativeTo == null) {
-                                    rpHit0Var537 = area.y;
-                                } else {
-                                    if (area.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto19: Entity = area.relativeTo;
-                                        rpHit0Var537 = rpHit0Relativeto19.getFootY() - area.relativeTo.hei * 0.5 + area.y;
-                                    } else {
-                                        var rpHit0Relativeto20: Entity = area.relativeTo;
-                                        rpHit0Var537 = rpHit0Relativeto20.getCenterY() + area.y;
-                                    }
-                                }
-                                rpHit0Var592 = aTarget.getCenterY() >= rpHit0Var537 - area.heiPx * 0.5 - aTarget.radius * 0.75;
-                            } else {
-                                rpHit0Var592 = false;
-                            }
-                            if (rpHit0Var592) {
-                                var rpHit0Var595: Float;
-                                if (area.relativeTo == null) {
-                                    rpHit0Var595 = area.y;
+                                    hit21 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
-                                        var rpHit0Relativeto21: Entity = area.relativeTo;
-                                        rpHit0Var595 = rpHit0Relativeto21.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                        var hit0Relativeto18: Entity = area.relativeTo;
+                                        hit21 = hit0Relativeto18.getFootY() - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
-                                        var rpHit0Relativeto22: Entity = area.relativeTo;
-                                        rpHit0Var595 = rpHit0Relativeto22.getCenterY() + area.y;
+                                        var hit0Relativeto19: Entity = area.relativeTo;
+                                        hit21 = hit0Relativeto19.getCenterY() + area.y;
                                     }
                                 }
-                                flag4 = aTarget.getCenterY() < rpHit0Var595 + area.heiPx * 0.5 + aTarget.radius * 0.75;
+                                hit20 = aTarget.getCenterY() >= hit21 - area.heiPx * 0.5 - aTarget.radius * 0.75;
+                            } else {
+                                hit20 = false;
+                            }
+                            if (hit20) {
+                                var hit22: Float;
+                                if (area.relativeTo == null) {
+                                    hit22 = area.y;
+                                } else {
+                                    if (area.relativeTo.affects[0].length > 0) {
+                                        var hit0Relativeto20: Entity = area.relativeTo;
+                                        hit22 = hit0Relativeto20.getFootY() - area.relativeTo.hei * 0.5 + area.y;
+                                    } else {
+                                        var hit0Relativeto21: Entity = area.relativeTo;
+                                        hit22 = hit0Relativeto21.getCenterY() + area.y;
+                                    }
+                                }
+                                flag4 = aTarget.getCenterY() < hit22 + area.heiPx * 0.5 + aTarget.radius * 0.75;
                             } else {
                                 flag4 = false;
                             }

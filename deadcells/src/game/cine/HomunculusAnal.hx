@@ -120,12 +120,12 @@ class HomunculusAnal extends GameCinematic {
                     var sprY: Float = hom.spr.y;
                     var bodyDir: Int = -this.body.dir;
                     var color2: Int = hom.color;
-                    var rpR = color2 >> 16 & 255;
-                    var rpG = color2 >> 8 & 255;
-                    var rpB = color2 & 255;
-                    var value8: Float = rpR / 255.0;
-                    var value9: Float = rpG / 255.0;
-                    var value10: Float = rpB / 255.0;
+                    var r = color2 >> 16 & 255;
+                    var g = color2 >> 8 & 255;
+                    var b2 = color2 & 255;
+                    var value8: Float = r / 255.0;
+                    var value9: Float = g / 255.0;
+                    var value10: Float = b2 / 255.0;
                     var value11: Float;
                     if (value9 >= value8 && value10 >= value8) {
                         value11 = value8;
@@ -172,52 +172,52 @@ class HomunculusAnal extends GameCinematic {
                             value14 -= 1.0;
                         }
                     }
-                    var rpValue = 0.4;
+                    var value = 0.4;
                     var value19 = 0;
                     var value20 = 0;
                     var value21 = 0;
-                    var rpValue2 = 0.0;
-                    var rpValue3 = 0.0;
-                    var rpValue4 = 0.0;
+                    var value2 = 0.0;
+                    var value3 = 0.0;
+                    var value13 = 0.0;
                     if (value15 == 0.0) {
-                        var value22 = Math.round(rpValue * 255.0);
+                        var value22 = Math.round(value * 255.0);
                         value21 = value22;
                         value20 = value22;
                         value19 = value22;
                     } else {
                         var value23 = value14 * 6.0;
                         var value24 = Math.floor(value23);
-                        var value25: Float = rpValue * (1.0 - value15);
-                        var value26: Float = rpValue * (1.0 - value15 * (value23 - value24));
-                        var value27: Float = rpValue * (1.0 - value15 * (1.0 - (value23 - value24)));
+                        var value25: Float = value * (1.0 - value15);
+                        var value26: Float = value * (1.0 - value15 * (value23 - value24));
+                        var value27: Float = value * (1.0 - value15 * (1.0 - (value23 - value24)));
                         if (value24 == 0 || value24 == 6) {
-                            rpValue2 = rpValue;
-                            rpValue3 = value27;
-                            rpValue4 = value25;
+                            value2 = value;
+                            value3 = value27;
+                            value13 = value25;
                         } else if (value24 == 1) {
-                            rpValue2 = value26;
-                            rpValue3 = rpValue;
-                            rpValue4 = value25;
+                            value2 = value26;
+                            value3 = value;
+                            value13 = value25;
                         } else if (value24 == 2) {
-                            rpValue2 = value25;
-                            rpValue3 = rpValue;
-                            rpValue4 = value27;
+                            value2 = value25;
+                            value3 = value;
+                            value13 = value27;
                         } else if (value24 == 3) {
-                            rpValue2 = value25;
-                            rpValue3 = value26;
-                            rpValue4 = rpValue;
+                            value2 = value25;
+                            value3 = value26;
+                            value13 = value;
                         } else if (value24 == 4) {
-                            rpValue2 = value27;
-                            rpValue3 = value25;
-                            rpValue4 = rpValue;
+                            value2 = value27;
+                            value3 = value25;
+                            value13 = value;
                         } else {
-                            rpValue2 = rpValue;
-                            rpValue3 = value25;
-                            rpValue4 = value26;
+                            value2 = value;
+                            value3 = value25;
+                            value13 = value26;
                         }
-                        value19 = Math.round(rpValue2 * 255.0);
-                        value20 = Math.round(rpValue3 * 255.0);
-                        value21 = Math.round(rpValue4 * 255.0);
+                        value19 = Math.round(value2 * 255.0);
+                        value20 = Math.round(value3 * 255.0);
+                        value21 = Math.round(value13 * 255.0);
                     }
                     curLevelFx.homunculusIntrospect(sprX, sprY, bodyDir, value19 << 16 | value20 << 8 | value21);
                 }
@@ -235,12 +235,12 @@ class HomunculusAnal extends GameCinematic {
                     var sprX2: Float = hom.spr.x;
                     var sprY2: Float = hom.spr.y;
                     var color3: Int = hom.color;
-                    var rpR = color3 >> 16 & 255;
-                    var rpG = color3 >> 8 & 255;
-                    var rpB = color3 & 255;
-                    var value29: Float = rpR / 255.0;
-                    var value30: Float = rpG / 255.0;
-                    var value31: Float = rpB / 255.0;
+                    var r = color3 >> 16 & 255;
+                    var g = color3 >> 8 & 255;
+                    var b2 = color3 & 255;
+                    var value29: Float = r / 255.0;
+                    var value30: Float = g / 255.0;
+                    var value31: Float = b2 / 255.0;
                     var value32: Float;
                     if (value30 >= value29 && value31 >= value29) {
                         value32 = value29;
@@ -287,52 +287,52 @@ class HomunculusAnal extends GameCinematic {
                             value35 -= 1.0;
                         }
                     }
-                    var rpValue = 0.4;
+                    var value = 0.4;
                     var value40 = 0;
                     var value41 = 0;
                     var value42 = 0;
-                    var rpValue5 = 0.0;
-                    var rpValue6 = 0.0;
-                    var rpValue7 = 0.0;
+                    var value34 = 0.0;
+                    var value50 = 0.0;
+                    var value51 = 0.0;
                     if (value36 == 0.0) {
-                        var value43 = Math.round(rpValue * 255.0);
+                        var value43 = Math.round(value * 255.0);
                         value42 = value43;
                         value41 = value43;
                         value40 = value43;
                     } else {
                         var value44 = value35 * 6.0;
                         var value45 = Math.floor(value44);
-                        var value46: Float = rpValue * (1.0 - value36);
-                        var value47: Float = rpValue * (1.0 - value36 * (value44 - value45));
-                        var value48: Float = rpValue * (1.0 - value36 * (1.0 - (value44 - value45)));
+                        var value46: Float = value * (1.0 - value36);
+                        var value47: Float = value * (1.0 - value36 * (value44 - value45));
+                        var value48: Float = value * (1.0 - value36 * (1.0 - (value44 - value45)));
                         if (value45 == 0 || value45 == 6) {
-                            rpValue5 = rpValue;
-                            rpValue6 = value48;
-                            rpValue7 = value46;
+                            value34 = value;
+                            value50 = value48;
+                            value51 = value46;
                         } else if (value45 == 1) {
-                            rpValue5 = value47;
-                            rpValue6 = rpValue;
-                            rpValue7 = value46;
+                            value34 = value47;
+                            value50 = value;
+                            value51 = value46;
                         } else if (value45 == 2) {
-                            rpValue5 = value46;
-                            rpValue6 = rpValue;
-                            rpValue7 = value48;
+                            value34 = value46;
+                            value50 = value;
+                            value51 = value48;
                         } else if (value45 == 3) {
-                            rpValue5 = value46;
-                            rpValue6 = value47;
-                            rpValue7 = rpValue;
+                            value34 = value46;
+                            value50 = value47;
+                            value51 = value;
                         } else if (value45 == 4) {
-                            rpValue5 = value48;
-                            rpValue6 = value46;
-                            rpValue7 = rpValue;
+                            value34 = value48;
+                            value50 = value46;
+                            value51 = value;
                         } else {
-                            rpValue5 = rpValue;
-                            rpValue6 = value46;
-                            rpValue7 = value47;
+                            value34 = value;
+                            value50 = value46;
+                            value51 = value47;
                         }
-                        value40 = Math.round(rpValue5 * 255.0);
-                        value41 = Math.round(rpValue6 * 255.0);
-                        value42 = Math.round(rpValue7 * 255.0);
+                        value40 = Math.round(value34 * 255.0);
+                        value41 = Math.round(value50 * 255.0);
+                        value42 = Math.round(value51 * 255.0);
                     }
                     curLevelFx2.homunculusEntrance(sprX2, sprY2, value40 << 16 | value41 << 8 | value42);
                 }

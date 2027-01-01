@@ -182,7 +182,7 @@ class HolyWater extends en.gr.GrenadeSkill {
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
-        var rtCaptured:en.Grenade = this;
+        var captured:en.Grenade = this;
         super.onCooldownEnd(k, subIndex);
         if (k == "prepare" && this.canTrigger() && !this.destroyed && !this.cd.has("triggerOnce")) {
             var cd2: tool.Cooldown = this.cd;
@@ -191,8 +191,8 @@ class HolyWater extends en.gr.GrenadeSkill {
             if (super.hasReceivedAffix("OilDeploy")) {
                 var inf2: Data.Affix = Data.affix.byId.get("OilDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
-        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
-            rtCaptured._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
+        if (captured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            captured._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
         }
         return;
     });
@@ -200,11 +200,11 @@ class HolyWater extends en.gr.GrenadeSkill {
             if (super.hasReceivedAffix("PoisonDeploy")) {
                 var inf2: Data.Affix = Data.affix.byId.get("PoisonDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
-        if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
-            var level2: pr.Level = rtCaptured._level;
+        if (captured.sightCheckCase(inf, var2, (null : Null<Int>))) {
+            var level2: pr.Level = captured._level;
             var rand: Float = 0.7 + Math.random() * 0.5;
-            var value2: Float = (rtCaptured.brutalityTier + rtCaptured.survivalTier + rtCaptured.tacticTier) / 3.0;
-            level2.addAreaAffectS(inf, var2, rand * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value2)) * rtCaptured.dmgMul, null);
+            var value2: Float = (captured.brutalityTier + captured.survivalTier + captured.tacticTier) / 3.0;
+            level2.addAreaAffectS(inf, var2, rand * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value2)) * captured.dmgMul, null);
         }
         return;
     });
@@ -218,8 +218,8 @@ class HolyWater extends en.gr.GrenadeSkill {
                 var hero: en.Hero;
                 hero = pr.Game.ME.hero;
                 var i: Int = 0;
-                var rtBound:Int = n;
-                while (i < rtBound) {
+                var bound:Int = n;
+                while (i < bound) {
                     i++;
                     var create: en.mob.S_HeroChicken;
                     create = (cast en.Mob.create(mobData.id.toString(), this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);

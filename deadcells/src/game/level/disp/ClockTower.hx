@@ -150,8 +150,8 @@ class ClockTower extends BiomeDisp {
             var cornerTiles: Array<CornerTile> = (vdir > 0 ? topCornerTiles : botCornerTiles);
             for (ct in cornerTiles) {
                 var levelSlib: SpriteLib = this.level.slib;
-                var rpName = ct.tileName;
-                if (!(levelSlib.exists(rpName) && c.wid >= ct.angleSize && c.hei >= ct.angleSize)) { continue; }
+                var name = ct.tileName;
+                if (!(levelSlib.exists(name) && c.wid >= ct.angleSize && c.hei >= ct.angleSize)) { continue; }
                     t2 = this.level.slib.getTileRandom(ct.tileName, 0.0, (vdir > 0 ? 1.0 : 0.0), this.rng.random, null);
                     var dx: Int;
                     var dx2: Int;
@@ -372,7 +372,7 @@ super.addDecoLight(px, floorY - 24, "Lantern");
     }
 
     public function renderBackground(): Void {
-        var rpOwner = this;
+        var owner = this;
         var atlas: SpriteLib = this.level.slib;
         if (atlas.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -381,8 +381,8 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         var t: h2d.Tile = atlas.pages[0];
         this.fogs = ([] : Array<h2d.Bitmap>);
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.02, 0.02);
-        var rpSky8 = "bg/" + "sky";
-        var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(rpSky8, rpOwner.rng.random, null), p);
+        var sky2 = "bg/" + "sky";
+        var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(sky2, owner.rng.random, null), p);
         {
         var vwid: Float = p.vwid;
         var pBounds: h2d.col.Bounds = p.bounds;
@@ -402,8 +402,8 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         p.y = (lmapBounds.yMax - lmapBounds.yMin) * 0.5;
         }
         var scat: Scatterer = new Scatterer(p);
-        var rpSky26 = "bg/" + "clockMoon";
-        var sun: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(rpSky26, 0.5, 0.5, rpOwner.rng.random, null), scat);
+        var sky3 = "bg/" + "clockMoon";
+        var sun: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(sky3, 0.5, 0.5, owner.rng.random, null), scat);
         super.applyScatterConf(scat, this.lmap.biome.scatterConfId.toString());
         var sunColor: h3d.Vector = sun.color;
         sunColor.set(1.0, 0.9176470588235294, 0.7098039215686275);
@@ -412,20 +412,20 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         p2.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p2, "BackgroundFar");
         var l: ParallaxLayer = p2.createLayer(0, 0.08, 0.08);
-        var rpSky38 = "bg/" + "paralax2";
-        var e: ParallaxElement = l.alloc(atlas.getTileRandom(rpSky38, 0.25, 1.0, rpOwner.rng.random, null));
+        var sky4 = "bg/" + "paralax2";
+        var e: ParallaxElement = l.alloc(atlas.getTileRandom(sky4, 0.25, 1.0, owner.rng.random, null));
         var lmapBounds7: h2d.col.Bounds = this.lmap.bounds;
         var lmapBounds8: h2d.col.Bounds = this.lmap.bounds;
         e.setPosition((lmapBounds7.xMax - lmapBounds7.xMin) * 0.5, lmapBounds8.yMax - lmapBounds8.yMin);
         l = p2.createLayer(0, 0.09, 0.09);
-        var rpSky43 = "bg/" + "paralax1";
-        e = l.alloc(atlas.getTileRandom(rpSky43, 0.25, 1.0, rpOwner.rng.random, null));
+        var sky5 = "bg/" + "paralax1";
+        e = l.alloc(atlas.getTileRandom(sky5, 0.25, 1.0, owner.rng.random, null));
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
         var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
         e.setPosition((lmapBounds2.xMax - lmapBounds2.xMin) * 0.5, lmapBounds3.yMax - lmapBounds3.yMin);
         l = p2.createLayer(0, 0.1, 0.1);
-        var rpSky48 = "bg/" + "paralax0";
-        e = l.alloc(atlas.getTileRandom(rpSky48, 0.25, 1.0, rpOwner.rng.random, null));
+        var sky6 = "bg/" + "paralax0";
+        e = l.alloc(atlas.getTileRandom(sky6, 0.25, 1.0, owner.rng.random, null));
         var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
         var lmapBounds5: h2d.col.Bounds = this.lmap.bounds;
         e.setPosition((lmapBounds4.xMax - lmapBounds4.xMin) * 0.5, lmapBounds5.yMax - lmapBounds5.yMin);
@@ -433,11 +433,11 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         super.applyLayerConf(p2, "BackgroundNear", true);
         (cast p2.addShader(new LScatContrib(0.25)) : LScatContrib);
         p2.blendMode = h2d.BlendMode.Alpha;
-        var rpX:Null<Float> = null; var rpY:Null<Float> = null;
+        var x3:Null<Float> = null; var y3:Null<Float> = null;
         var str: String = "bg/" + "cloud";
         var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (item in (str == null ? atlas.currentGroup : atlas.groups.get(str)).anim) {
-            tiles.push(atlas.getTile(str, item, rpX, rpY, null));
+            tiles.push(atlas.getTile(str, item, x3, y3, null));
         }
         var cloudTiles: Array<h2d.Tile> = tiles;
         var cloudAvgArea: Float = 0.0;
@@ -476,13 +476,13 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         layers.push(p2.createLayer(0, cloudMinScroll + 0.2, cloudMinScroll + 0.2));
         for (p2 in points) {
             l = this.rng.arrayPick(cast layers);
-            var rpSky99 = "bg/" + "cloud";
-            e = l.alloc(atlas.getTileRandom(rpSky99, 0.5, 0.5, rpOwner.rng.random, null));
+            var sky7 = "bg/" + "cloud";
+            e = l.alloc(atlas.getTileRandom(sky7, 0.5, 0.5, owner.rng.random, null));
             e.setPosition(p2.x, p2.y);
         }
         p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-        var rpSky103 = "bg/" + "linearGradientAlpha";
-        var e2: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(rpSky103, rpOwner.rng.random, null), p);
+        var sky8 = "bg/" + "linearGradientAlpha";
+        var e2: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(sky8, owner.rng.random, null), p);
         e2.y = -1.0;
         var pVwid: Float = p.vwid;
         var pBounds3: h2d.col.Bounds = p.bounds;
@@ -514,8 +514,8 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         var pBounds5: h2d.col.Bounds = p.bounds;
         p.x = 0.0;
         p.y = pBounds5.yMax - pBounds5.yMin;
-        var rpSky146 = "bg/" + "linearGradientAlpha";
-        t = atlas.getTileRandom(rpSky146, rpOwner.rng.random, null);
+        var sky9 = "bg/" + "linearGradientAlpha";
+        t = atlas.getTileRandom(sky9, owner.rng.random, null);
         t.flipY();
         t.dx = -Std.int(0.0 * t.width);
         t.dy = -Std.int(1.0 * t.height);
@@ -554,8 +554,8 @@ super.addDecoLight(px, floorY - 24, "Lantern");
                 if (rmap.data[i] >= th) {
                     var x: Float = (s.a.x + i) * 24;
                     var y: Float = s.a.y * 24;
-                    var arrayPick2: String = rpOwner.rng.arrayPick(cast ids);
-                    var levelSlib2: SpriteLib = rpOwner.level.slib;
+                    var arrayPick2: String = owner.rng.arrayPick(cast ids);
+                    var levelSlib2: SpriteLib = owner.level.slib;
                     var hSpriteBE: HSpriteBE = levelSlib2.hbe_get(sbGears, arrayPick2);
                     if (hSpriteBE._animManager == null) {
                         hSpriteBE._animManager = new AnimManager(hSpriteBE);
@@ -571,10 +571,10 @@ super.addDecoLight(px, floorY - 24, "Lantern");
                     hSpriteBE.setCenterRatio(0.5, 0.5);
                     hSpriteBE.x = x;
                     hSpriteBE.y = y;
-                    var rng2: Rand = rpOwner.rng;
+                    var rng2: Rand = owner.rng;
                     var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
                     rng2.seed = seed;
-                    rpOwner.gears.push(new Gear(hSpriteBE, 0.1 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.9));
+                    owner.gears.push(new Gear(hSpriteBE, 0.1 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.9));
                 }
             }
         }
@@ -587,8 +587,8 @@ super.addDecoLight(px, floorY - 24, "Lantern");
                 if (rmap.data[i] >= th) {
                     var x2: Float = s.a.x * 24;
                     var y2: Float = (s.a.y + i) * 24;
-                    var arrayPick3: String = rpOwner.rng.arrayPick(cast ids);
-                    var levelSlib3: SpriteLib = rpOwner.level.slib;
+                    var arrayPick3: String = owner.rng.arrayPick(cast ids);
+                    var levelSlib3: SpriteLib = owner.level.slib;
                     var hSpriteBE2: HSpriteBE = levelSlib3.hbe_get(sbGears, arrayPick3);
                     if (hSpriteBE2._animManager == null) {
                         hSpriteBE2._animManager = new AnimManager(hSpriteBE2);
@@ -604,10 +604,10 @@ super.addDecoLight(px, floorY - 24, "Lantern");
                     hSpriteBE2.setCenterRatio(0.5, 0.5);
                     hSpriteBE2.x = x2;
                     hSpriteBE2.y = y2;
-                    var rng3: Rand = rpOwner.rng;
+                    var rng3: Rand = owner.rng;
                     var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
                     rng3.seed = seed2;
-                    rpOwner.gears.push(new Gear(hSpriteBE2, 0.1 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * 0.9));
+                    owner.gears.push(new Gear(hSpriteBE2, 0.1 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * 0.9));
                 }
             }
         }

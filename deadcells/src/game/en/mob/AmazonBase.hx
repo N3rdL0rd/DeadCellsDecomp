@@ -935,7 +935,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public override function onDie(): Void {
-        var rtSelf = this;
+        var self = this;
         if (this.inThirdBossFight) {
             this.manager.onAmazonDeath();
         }
@@ -1026,11 +1026,11 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 }
                 var all: Array<Data.Mob_blueprints> = ([] : Array<Data.Mob_blueprints>);
                 for (blueprint2 in this._infos.blueprints.castArray()) {
-                    var user8: User = rtSelf.getUser();
+                    var user8: User = self.getUser();
                     var hasUnlockedItem: Bool;
                     hasUnlockedItem = user8.itemMeta.hasUnlockedItem(blueprint2.itemId.toString());
                     if (!hasUnlockedItem) {
-                        var user9: User = rtSelf.getUser();
+                        var user9: User = self.getUser();
                         if (!user9.itemMeta.hasRevealedItem(blueprint2.itemId.toString())) {
                             all.push(blueprint2);
                         }
@@ -1122,7 +1122,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             this._level.game.bossRush.onBossDeath(this);
         }
         if (this.loots != null) {
-            var rtLoot: Array<LootType> = cast ArrayStd.shuffle(this.loots, null);
+            var loot: Array<LootType> = cast ArrayStd.shuffle(this.loots, null);
         }
         super.onDie();
     }

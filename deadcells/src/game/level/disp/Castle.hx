@@ -264,21 +264,21 @@ class Castle extends BiomeDisp {
                     var cancel: Bool = false;
                     if (DecoFlags.has(df, Ladder, LadderTop)) {
                         var lmap3: LevelMap = this.lmap;
-                        var rpDx3 = cx - 1;
+                        var dx = cx - 1;
                         var hasLeftSpace: Bool;
-                        if ((rpDx3 >= 0 && rpDx3 < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[rpDx3 + cy * lmap3.wid] : 0) & DecoFlags.mask(OnGround) != 0) {
+                        if ((dx >= 0 && dx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[dx + cy * lmap3.wid] : 0) & DecoFlags.mask(OnGround) != 0) {
                             var lmap4: LevelMap = this.lmap;
-                        var rpDx4 = cx - 1;
-                            var decoGrid3: Int = (rpDx4 >= 0 && rpDx4 < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[rpDx4 + cy * lmap4.wid] : 0);
+                        var dx2 = cx - 1;
+                            var decoGrid3: Int = (dx2 >= 0 && dx2 < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[dx2 + cy * lmap4.wid] : 0);
                             hasLeftSpace = !DecoFlags.has(decoGrid3, Door);
                         } else {
                             hasLeftSpace = false;
                         }
                         var lmap6: LevelMap = this.lmap;
-                        var rpDx6 = cx + 1;
-                        rpDx6 = (rpDx6 >= 0 && rpDx6 < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[rpDx6 + cy * lmap6.wid] : 0);
+                        var dx3 = cx + 1;
+                        dx3 = (dx3 >= 0 && dx3 < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[dx3 + cy * lmap6.wid] : 0);
                         var hasRightSpace: Bool;
-                        if (rpDx6 & 512 != 0) {
+                        if (dx3 & 512 != 0) {
                             var lmap5: LevelMap = this.lmap;
                             var rightCx: Int = cx + 1;
                             var decoGrid4: Int = (rightCx >= 0 && rightCx < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[rightCx + cy * lmap5.wid] : 0);
@@ -395,8 +395,8 @@ class Castle extends BiomeDisp {
                 for (cy in r.y...(r.y + r.hei)) {
                     var levelSlib: SpriteLib = this.level.slib;
                     var rngRandom: ((Int) -> Int) = this.rng.random;
-                    var rpFrame = 0;
-                    if (specificJunkName == null || rpFrame < 0 || !levelSlib.groups.exists(specificJunkName) || (levelSlib.groups.get(specificJunkName) : LibGroup).frames.length <= rpFrame) {
+                    var frame2 = 0;
+                    if (specificJunkName == null || frame2 < 0 || !levelSlib.groups.exists(specificJunkName) || (levelSlib.groups.get(specificJunkName) : LibGroup).frames.length <= frame2) {
                         throw "Unknown group " + specificJunkName;
                     }
                     var currentGroup: LibGroup = (specificJunkName == null ? levelSlib.currentGroup : levelSlib.groups.get(specificJunkName));

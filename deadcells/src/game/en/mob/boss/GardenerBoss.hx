@@ -2544,9 +2544,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.anim.stopWithStateAnims();
             this.spr.anim.play("shovelBurry", null, null).stopOnLastFrame();
             this.spr.anim.stack[0].speed = cast((cast super.getOldSkillInfos("shovelBurry") : Data.Mob_skillDef).chargeAnimSpd, Float) * this.currentSpeed;
-            var rpCd = this.cd;
-            var rpBase = this.cd;
-            rpCd.setF("burrying", cast((cast super.getOldSkillInfos("shovelBurry") : Data.Mob_skillDef).execAnimSpd, Float) / this.currentSpeed * rpBase.baseFps, false);
+            var cd = this.cd;
+            var base = this.cd;
+            cd.setF("burrying", cast((cast super.getOldSkillInfos("shovelBurry") : Data.Mob_skillDef).execAnimSpd, Float) / this.currentSpeed * base.baseFps, false);
             return;
         }
         if (!this.isBuried && this.cd.has("burrying") && !this.cd.has("shovelDelay")) {
@@ -2599,9 +2599,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             super.setAffectResist(133, 1.0);
                             super.setAffectResist(93, 1.0);
                             super.setAffectResist(9, 1.0);
-            var rpCd = this.cd;
-            var rpBase = this.cd;
-                            rpCd.setF("shovelAppear", super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed * rpBase.baseFps, false);
+            var cd = this.cd;
+            var base = this.cd;
+                            cd.setF("shovelAppear", super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed * base.baseFps, false);
                             var value = this._level.game.hero.cx - this.roomOffsetX + this.xr;
                             if (this.mainRoomCenterX < value) {
                                 this.cx = this._level.game.hero.cx - 4;
@@ -2814,8 +2814,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.game.bossRush.onBossDeath(this);
         }
         super.onDie();
-        var rtPaired2131Obj = Audio.ME;
-        rtPaired2131Obj.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
+        var paired2131Obj = Audio.ME;
+        paired2131Obj.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
         this.removeLigaments();
         this._level.fx.heavyMobDeath(this, 6785688);
         en.BodyPart.fromEntity(this, [5669022], 1.0, null, null, null, null, null, null);

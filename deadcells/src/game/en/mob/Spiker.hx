@@ -104,9 +104,9 @@ class Spiker extends en.Mob {
                 if (e == null) {
                     distSq = 99999.0;
                 } else {
-                    var rpHalf = 0.020833333333333332;
+                    var half = 0.020833333333333332;
                     this2 = this.cx + this.xr - (e.cx + e.xr);
-                    var centerY: Float = this.cy + this.yr - rpHalf * this.hei - (e.cy + e.yr - rpHalf * e.hei);
+                    var centerY: Float = this.cy + this.yr - half * this.hei - (e.cy + e.yr - half * e.hei);
                     distSq = this2 * this2 + centerY * centerY;
                 }
                 dist = Math.sqrt(distSq);
@@ -232,9 +232,9 @@ class Spiker extends en.Mob {
                     var eName: String = "mushroomSpike";
                     var e: HSprite = null;
                     var assetsGameElements: SpriteLib = Assets.gameElements;
-                    var rpRandom:Int->Int = null;
-                        var rpFrame = 0;
-                        if (eName == null || rpFrame < 0 || !assetsGameElements.groups.exists(eName) || (assetsGameElements.groups.get(eName) : LibGroup).frames.length <= rpFrame) {
+                    var random:Int->Int = null;
+                        var frame = 0;
+                        if (eName == null || frame < 0 || !assetsGameElements.groups.exists(eName) || (assetsGameElements.groups.get(eName) : LibGroup).frames.length <= frame) {
                         throw "Unknown group " + eName;
                     }
                     var currentGroup: LibGroup;
@@ -243,7 +243,7 @@ class Spiker extends en.Mob {
                     } else {
                         currentGroup = assetsGameElements.groups.get(eName);
                     }
-                    var eFrame: Int = (rpRandom == null ? Std.random : rpRandom)(currentGroup.frames.length);
+                    var eFrame: Int = (random == null ? Std.random : random)(currentGroup.frames.length);
                     var flag5: Bool;
                     if (Main.ME == null || Main.ME.options.noBlood != false) {
                             var lib = Assets.gameElements;
@@ -271,8 +271,8 @@ class Spiker extends en.Mob {
                     tcy3 = this6.tcy;
                     var y: Float = (tcy3 + 1) * 24;
                     e.y = y;
-                    var rpRot = -1.57 + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-                    e.rotation = rpRot;
+                    var rot = -1.57 + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+                    e.rotation = rot;
                     var s: Float = 0.5 + Math.random() * 0.5;
                     var scaleX: Float = s * 1.5;
                     e.scaleX = scaleX;

@@ -176,11 +176,11 @@ class ZDoor extends en.Interactive {
         }
         if (glowColor != null) {
             var glowColor2: Int = cast(glowColor, Int);
-            var shared0_00392156862745098: Float = 0.00392156862745098;
-            var value: Float = (glowColor2 >> 16 & 255) * shared0_00392156862745098;
-            var value2: Float = (glowColor2 >> 8 & 255) * shared0_00392156862745098;
-            var value3: Float = (glowColor2 & 255) * shared0_00392156862745098;
-            var value4: Float = (glowColor2 >>> 24) * shared0_00392156862745098;
+            var value5: Float = 0.00392156862745098;
+            var value: Float = (glowColor2 >> 16 & 255) * value5;
+            var value2: Float = (glowColor2 >> 8 & 255) * value5;
+            var value3: Float = (glowColor2 & 255) * value5;
+            var value4: Float = (glowColor2 >>> 24) * value5;
             value *= 0.3;
             value2 *= 0.3;
             value3 *= 0.3;

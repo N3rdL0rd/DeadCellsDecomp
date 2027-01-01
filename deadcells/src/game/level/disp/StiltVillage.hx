@@ -602,11 +602,11 @@ class StiltVillage extends BiomeDisp {
                 var scrollX = -0.19999999999999996 * (i / (nlayers - 1)) + 0.6;
                 var scrollY = -0.1499999999999999 * (i / (nlayers - 1)) + 0.95;
                 var l = p3.createLayer(i, scrollX, scrollY);
-                var rpThis = this;
+                var self = this;
                 var levelSlib = this.level.slib;
                 var tiles2: Array<h2d.Tile> = [];
                 for (item in (levelSlib.groups.get("bg/cloudBg") : LibGroup).anim) {
-                    tiles2.push(rpThis.level.slib.getTile("bg/cloudBg", item, 0.0, 1.0, null));
+                    tiles2.push(self.level.slib.getTile("bg/cloudBg", item, 0.0, 1.0, null));
                 }
                 l.hfill(tiles2, this.horizonY - dy * (i + 1), null, null, null, this.rng.random, onSkyCloudAdd);
             }
@@ -615,11 +615,11 @@ class StiltVillage extends BiomeDisp {
         p2.blendMode = h2d.BlendMode.None;
         (cast p2.addShader(new Reflected(this.level.scroller.reflectFarY)) : Reflected);
         super.applyLayerConf(p2, "BackgroundFar");
-        var rpThis = this;
+        var self = this;
         var levelSlib2: SpriteLib = this.level.slib;
         var tiles3: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (item2 in (levelSlib2.groups.get("bg/bgB") : LibGroup).anim) {
-            tiles3.push(rpThis.level.slib.getTile("bg/bgB", item2, 0.0, 1.0, null));
+            tiles3.push(self.level.slib.getTile("bg/bgB", item2, 0.0, 1.0, null));
         }
         p2.hfill(tiles3, this.reflectY, null, null, 1.0, this.rng.random, null);
         var tfog: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
@@ -639,11 +639,11 @@ class StiltVillage extends BiomeDisp {
         p2Color.w = cloudColor2.w;
         (cast p2.addShader(cloudShader) : Foggy);
         this.cloudGroups.push(p2);
-        var rpThis = this;
+        var self = this;
         var levelSlib3: SpriteLib = this.level.slib;
         var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (item3 in (levelSlib3.groups.get("bg/fog") : LibGroup).anim) {
-            tiles.push(rpThis.level.slib.getTile("bg/fog", item3, 0.0, 1.0, null));
+            tiles.push(self.level.slib.getTile("bg/fog", item3, 0.0, 1.0, null));
         }
         p2.hfill(tiles, this.horizonY, null, null, null, this.rng.random, null);
         var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.85, 1.0);
@@ -651,11 +651,11 @@ class StiltVillage extends BiomeDisp {
         (cast p2.addShader(new Reflected(this.level.scroller.reflectFarY)) : Reflected);
         (cast p2.addShader(this.glowShader) : GlowKey);
         super.applyLayerConf(p2, "BackgroundNear");
-        var rpThis = this;
+        var self = this;
         var levelSlib4: SpriteLib = this.level.slib;
         var tiles4: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (item4 in (levelSlib4.groups.get("bg/bgA") : LibGroup).anim) {
-            tiles4.push(rpThis.level.slib.getTile("bg/bgA", item4, 0.0, 1.0, null));
+            tiles4.push(self.level.slib.getTile("bg/bgA", item4, 0.0, 1.0, null));
         }
         p2.hfill(tiles4, this.reflectY, null, null, 1.0, this.rng.random, null);
         var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.9, 1.0);
@@ -668,11 +668,11 @@ class StiltVillage extends BiomeDisp {
         p2Color2.w = cloudColor3.w;
         (cast p2.addShader(cloudShader) : Foggy);
         this.cloudGroups.push(p2);
-        var rpThis = this;
+        var self = this;
         var levelSlib5: SpriteLib = this.level.slib;
         var tiles = ([] : Array<h2d.Tile>);
         for (item5 in (levelSlib5.groups.get("bg/fog") : LibGroup).anim) {
-            tiles.push(rpThis.level.slib.getTile("bg/fog", item5, 0.0, 0.5, null));
+            tiles.push(self.level.slib.getTile("bg/fog", item5, 0.0, 0.5, null));
         }
         p2.hfill(tiles, this.horizonY, null, null, null, this.rng.random, null);
         var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
@@ -690,11 +690,11 @@ class StiltVillage extends BiomeDisp {
         e.alpha = 0.7;
         var p3 = super.createParallaxBatch(t, Const.DP_BACKGROUND);
         p3.blendMode = h2d.BlendMode.None;
-        var rpThis = this;
+        var self = this;
         var levelSlib6: SpriteLib = this.level.slib;
         var tiles = ([] : Array<h2d.Tile>);
         for (item6 in (levelSlib6.groups.get("floorTileParalax") : LibGroup).anim) {
-            tiles.push(rpThis.level.slib.getTile("floorTileParalax", item6, 0.0, 0.5, null));
+            tiles.push(self.level.slib.getTile("floorTileParalax", item6, 0.0, 0.5, null));
         }
         var l = p3.createLayer(0, 0.95, 1.0);
         super.applyLayerConf(p3, "MainBackWalls");

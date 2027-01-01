@@ -96,7 +96,7 @@ class AlchemicGun extends tool.weap.BaseBow {
             if (!(cx >= 0 && cx < sightAM.wid && cy >= 0 && cy < sightAM.hei) || sightAM.hasColl(cx, cy) && sightAM.collisions[cx + cy * sightAM.wid] & 4 == 0) {
                 if (sightOneWay) {
                     var sightAW: LevelMap = entity.getLevelMap();
-                    sightAOpen = cx >= 0 && cx < sightAW.wid && cy >= 0 && cy < sightAW.hei && (sightAW.collisions[cx + cy * sightAW.wid] & 8 != 0 && (!(sightAW.hasColl(cx, cy + 1)) || ({ var rtIndex = cy - 1; cx >= 0 && cx < sightAW.wid && rtIndex >= 0 && rtIndex < sightAW.hei && sightAW.collisions[cx + (rtIndex) * sightAW.wid] & 512 != 0; })));
+                    sightAOpen = cx >= 0 && cx < sightAW.wid && cy >= 0 && cy < sightAW.hei && (sightAW.collisions[cx + cy * sightAW.wid] & 8 != 0 && (!(sightAW.hasColl(cx, cy + 1)) || ({ var index = cy - 1; cx >= 0 && cx < sightAW.wid && index >= 0 && index < sightAW.hei && sightAW.collisions[cx + (index) * sightAW.wid] & 512 != 0; })));
                 } else {
                     sightAOpen = false;
                 }
@@ -133,7 +133,7 @@ class AlchemicGun extends tool.weap.BaseBow {
             if (!(this2 >= 0 && this2 < sightBM.wid && n5 >= 0 && n5 < sightBM.hei) || sightBM.hasColl(this2, n5) && sightBM.collisions[this2 + n5 * sightBM.wid] & 4 == 0) {
                 if (sightOneWay) {
                     var sightBW: LevelMap = entity.getLevelMap();
-                    sightBOpen = this2 >= 0 && this2 < sightBW.wid && n5 >= 0 && n5 < sightBW.hei && (sightBW.collisions[this2 + n5 * sightBW.wid] & 8 != 0 && (!(sightBW.hasColl(this2, n5 + 1)) || ({ var rtIndex = n5 - 1; this2 >= 0 && this2 < sightBW.wid && rtIndex >= 0 && rtIndex < sightBW.hei && sightBW.collisions[this2 + (rtIndex) * sightBW.wid] & 512 != 0; })));
+                    sightBOpen = this2 >= 0 && this2 < sightBW.wid && n5 >= 0 && n5 < sightBW.hei && (sightBW.collisions[this2 + n5 * sightBW.wid] & 8 != 0 && (!(sightBW.hasColl(this2, n5 + 1)) || ({ var index = n5 - 1; this2 >= 0 && this2 < sightBW.wid && index >= 0 && index < sightBW.hei && sightBW.collisions[this2 + (index) * sightBW.wid] & 512 != 0; })));
                 } else {
                     sightBOpen = false;
                 }
@@ -207,7 +207,7 @@ class AlchemicGun extends tool.weap.BaseBow {
             if (!(walk >= 0 && walk < sightPM.wid && i >= 0 && i < sightPM.hei) || sightPM.hasColl(walk, i) && sightPM.collisions[walk + i * sightPM.wid] & 4 == 0) {
                 if (sightOneWay) {
                     var sightPW: LevelMap = entity.getLevelMap();
-                    sightPOpen = walk >= 0 && walk < sightPW.wid && i >= 0 && i < sightPW.hei && (sightPW.collisions[walk + i * sightPW.wid] & 8 != 0 && (!(sightPW.hasColl(walk, i + 1)) || ({ var rtIndex = i - 1; walk >= 0 && walk < sightPW.wid && rtIndex >= 0 && rtIndex < sightPW.hei && sightPW.collisions[walk + (rtIndex) * sightPW.wid] & 512 != 0; })));
+                    sightPOpen = walk >= 0 && walk < sightPW.wid && i >= 0 && i < sightPW.hei && (sightPW.collisions[walk + i * sightPW.wid] & 8 != 0 && (!(sightPW.hasColl(walk, i + 1)) || ({ var index = i - 1; walk >= 0 && walk < sightPW.wid && index >= 0 && index < sightPW.hei && sightPW.collisions[walk + (index) * sightPW.wid] & 512 != 0; })));
                 } else {
                     sightPOpen = false;
                 }
@@ -254,7 +254,7 @@ class AlchemicGun extends tool.weap.BaseBow {
             if (!(i >= 0 && i < sightQM.wid && walk >= 0 && walk < sightQM.hei) || sightQM.hasColl(i, walk) && sightQM.collisions[i + walk * sightQM.wid] & 4 == 0) {
                 if (sightOneWay) {
                     var sightQW: LevelMap = entity.getLevelMap();
-                    sightQOpen = i >= 0 && i < sightQW.wid && walk >= 0 && walk < sightQW.hei && (sightQW.collisions[i + walk * sightQW.wid] & 8 != 0 && (!(sightQW.hasColl(i, walk + 1)) || ({ var rtIndex = walk - 1; i >= 0 && i < sightQW.wid && rtIndex >= 0 && rtIndex < sightQW.hei && sightQW.collisions[i + (rtIndex) * sightQW.wid] & 512 != 0; })));
+                    sightQOpen = i >= 0 && i < sightQW.wid && walk >= 0 && walk < sightQW.hei && (sightQW.collisions[i + walk * sightQW.wid] & 8 != 0 && (!(sightQW.hasColl(i, walk + 1)) || ({ var index = walk - 1; i >= 0 && i < sightQW.wid && index >= 0 && index < sightQW.hei && sightQW.collisions[i + (index) * sightQW.wid] & 512 != 0; })));
                 } else {
                     sightQOpen = false;
                 }
